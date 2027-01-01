@@ -1,0 +1,608 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "Garen",
+    "title": "Moc Demacie",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "Vytrvalost",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "Pokud Garen nebyl po nějakou dobu zasažen nepřátelským úderem nebo schopností, obnoví si každou sekundu určité procento celkového zdraví.",
+            "description": "Pokud Garen neutrpí poškození ani není zasažen nepřátelskými schopnostmi po dobu 9 sek., obnovuje si 0.5% maximálního zdraví zdraví za sekundu. Poškození od poskoků účinek Vytrvalosti nepřeruší.",
+            "markup": "Pokud Garen neutrpí poškození ani není zasažen nepřátelskými schopnostmi po dobu <number of=\"DamageTimer\">9</number> sek., <healing>obnovuje si <number of=\"{ee20c691}\">0.5% maximálního zdraví</number> zdraví</healing> za sekundu. Poškození od poskoků účinek <spellName>Vytrvalosti</spellName> nepřeruší.",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% maximálního zdraví",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% maximálního zdraví",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "Rozhodný úder",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                300
+            ],
+            "summary": "Garen získá bonus k rychlosti pohybu a zbaví se všech zpomalovacích účinků. Jeho příští útok zasáhne životně důležitou část protivníka, čímž mu způsobí bonusové poškození a také ho umlčí.",
+            "description": "Garen ze sebe setřese veškeré zpomalující efekty a získá na 1.5/2.25/3/3.75/4.5 sek. 35% k rychlosti pohybu.\nJeho příští základní útok způsobí 30/55/80/105/130 (+140% ÚP) bodů fyzického poškození a umlčí svůj cíl na 1.5/1.75/2/2.25/2.5 sek.",
+            "markup": "Garen ze sebe setřese veškeré zpomalující efekty a získá na <number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number> sek. <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> k rychlosti pohybu</speed>.<br><br>Jeho příští základní útok způsobí <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% ÚP)</number> bodů fyzického poškození</physicalDamage> a <status>umlčí</status> svůj cíl na <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Trvání bonusu k rychlosti pohybu",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "Trvání umlčení",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% ÚP",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "Odvaha",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "Bez ceny pro seslání",
+            "summary": "Garen má pasivně větší užitek z bonusového brnění a odolnosti vůči magii.\nAktivace: Garen si dočasně sníží utrpěné poškození a získá bonus k houževnatosti.",
+            "description": "Pasivní efekt: Garen získá z bonusů k brnění a odolnosti vůči magii o 30% více.\nAktivace: Garen obdrží na 2/3/4/5/6 sek. obranný štít, který snižuje utrpěné poškození o 30%, a získá 30% snížení účinnosti omezujících efektů.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Garen získá z bonusů k <scaleArmor>brnění</scaleArmor> a <scaleMR>odolnosti vůči magii</scaleMR> o <number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number> více.<br><br><spellActive>Aktivace: </spellActive>Garen obdrží na <number of=\"BuffDuration\">2/3/4/5/6</number> sek. obranný štít, který snižuje utrpěné poškození o <number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number>, a získá <number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number> snížení účinnosti omezujících efektů.",
+            "levelUp": [
+                {
+                    "name": "Trvání",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "Rozsudek",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                325
+            ],
+            "summary": "Garen rychle roztočí meč kolem svého těla a způsobí fyzické poškození okolním nepřátelům.",
+            "description": "Garen na 3 sek. rychle roztočí svůj meč kolem těla a každou sekundu způsobí 20/45/70/95/120 (+80/90/100/110/120% ÚP) bodů fyzického poškození nepřátelům v dosahu. (Maximální poškození: 60/135/210/285/360 (+240/270/300/330/360% ÚP))",
+            "details": "Garen může během otáčení procházet skrz jednotky, přesouvá se však při tom o 20% pomaleji.\nRozsudek může způsobit kritický zásah o síle 40/45/50/55/60% ÚP (+80/90/100/110/120% ÚP × bonusové poškození kritickým zásahem) b. bonusového poškození za sekundu.\nPoskokům a příšerám způsobuje Rozsudek 75% poškození.",
+            "markup": "Garen na <number of=\"Duration\">3</number> sek. rychle roztočí svůj meč kolem těla a každou sekundu způsobí <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% ÚP)</number> bodů fyzického poškození</physicalDamage> nepřátelům v dosahu. (Maximální poškození: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% ÚP)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "Základní poškození za sekundu",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Závislost na celkovém útočném poškození",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% ÚP",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% ÚP",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% ÚP (+80/90/100/110/120% ÚP × bonusové poškození kritickým zásahem)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% ÚP",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% ÚP × bonusové poškození kritickým zásahem",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "Zrušit Rozsudek",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "Bez ceny pro seslání",
+                    "description": "Garen přestane provádět tuto schopnost.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "Demacijská spravedlnost",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "Bez ceny pro seslání",
+            "summary": "Garen přivolá moc Demacie a pokusí se uštědřit nepřátelskému šampionovi smrtící úder.",
+            "description": "Garen přivolá moc Demacie a pokusí se způsobit nepřátelskému šampionovi smrtící úder. Způsobí mu 175/350/525 bodů magického poškození a 1 bod poškození za každých 3.5/3/2.5 bodů zdraví, které cíli chybějí.",
+            "markup": "Garen přivolá moc Demacie a pokusí se způsobit nepřátelskému šampionovi smrtící úder. Způsobí mu <magicDamage><number of=\"BaseDamage\">175/350/525</number> bodů magického poškození</magicDamage> a 1 bod poškození za každých <number of=\"ExecuteDamage\">3.5/3/2.5</number> bodů zdraví, které cíli chybějí.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Poškození v závislosti na chybějícím zdraví",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Odolnost",
+        "Dlouhodobé poškození"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,783 @@
+{
+    "id": 86,
+    "alias": "Garen",
+    "name": "Garen",
+    "title": "The Might of Demacia",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/86.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.65,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 690,
+        "healthPerLevel": 98,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "moveSpeed": 340,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GarenPassive",
+            "name": "Perseverance",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_passive.png",
+            "ranks": 1,
+            "summary": "Jika Garen tidak terkena damage atau ability musuh selama beberapa saat, ia akan memulihkan sejumlah persentase Health total miliknya tiap detik.",
+            "description": "Garen meregenerasi 1.5–10.1% (Level 1–18) Health maksimum tiap 5 detik jika dia tidak terkena damage atau hit dari Ability musuh dalam 8 detik terakhir.",
+            "details": "Damage minion dan monster jungle non-epik tidak dapat menghentikan regenerasi.",
+            "markup": "Garen meregenerasi <healing><number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (Level 1–18)</number> Health maksimum</healing> tiap 5 detik jika dia tidak terkena damage atau hit dari Ability musuh dalam <number of=\"DamageTimer\">8</number> detik terakhir.",
+            "values": {
+                "DamageTimer": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RegenCalc": {
+                    "text": "1.5–10.1% (Level 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023,
+                                0.025,
+                                0.033,
+                                0.041,
+                                0.049,
+                                0.057,
+                                0.065,
+                                0.073,
+                                0.081,
+                                0.085,
+                                0.089,
+                                0.093,
+                                0.097,
+                                0.101
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageTimer": [
+                            4
+                        ]
+                    },
+                    "description": "Garen meregenerasi 1.5–10.1% (Level 1–18) Health maksimum tiap 5 detik jika dia tidak terkena damage atau hit dari Ability musuh dalam 4 detik terakhir.",
+                    "markup": "Garen meregenerasi <healing><number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (Level 1–18)</number> Health maksimum</healing> tiap 5 detik jika dia tidak terkena damage atau hit dari Ability musuh dalam <number of=\"DamageTimer\">4</number> detik terakhir."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GarenQ",
+            "name": "Decisive Strike",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                300
+            ],
+            "summary": "Garen mendapatkan burst Move Speed sehingga semua efek slow pada dirinya akan dihilangkan. Serangan berikutnya akan menghantam bagian vital musuh, menghasilkan damage bonus dan menerapkan efek silence pada musuh.",
+            "description": "Garen menghapus semua efek Slow pada dirinya dan mendapatkan 35% Move Speed selama 1.4/1.95/2.5/3.05/3.6 detik.\nSerangan berikutnya akan menerapkan Silence selama 1.5 detik dan menghasilkan 30/60/90/120/150 (+150% AD) physical damage.",
+            "details": "Serangan yang diperkuat berakhir setelah 4.5 detik.\nAbility ini memicu efek spell saat menghasilkan damage.",
+            "markup": "Garen menghapus semua efek <status>Slow</status> pada dirinya dan mendapatkan <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> Move Speed</speed> selama <number of=\"MovementSpeedDuration\">1.4/1.95/2.5/3.05/3.6</number> detik.<br><br>Serangan berikutnya akan menerapkan <status>Silence</status> selama <number of=\"SilenceDuration\">1.5</number> detik dan menghasilkan <physicalDamage><number of=\"TotalDamage\">30/60/90/120/150 (+150% AD)</number> physical damage</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Durasi Move Speed",
+                    "text": "1.4/1.95/2.5/3.05/3.6"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.4,
+                    1.95,
+                    2.5,
+                    3.05,
+                    3.6
+                ],
+                "SilenceDuration": [
+                    1.5
+                ],
+                "tADRatio": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+150% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% AD",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GarenW",
+            "name": "Courage",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19.5,
+                17,
+                14.5,
+                12
+            ],
+            "costText": "Tanpa Biaya",
+            "summary": "Garen meningkatkan Armor dan Magic Resist secara pasif dengan membunuh musuh. Dia juga dapat mengaktifkan ability ini untuk mendapatkan shield dan tenacity selama beberapa saat, diikuti dengan lebih sedikit jumlah pengurangan damage untuk durasi yang lebih lama.",
+            "description": "Pasif: Garen memiliki 0.2 per stack Armor bonus dan 0.2 per stack Magic Resist bonus. Membunuh unit akan memberikan 0.2 resist secara permanen, hingga maksimum 30.\nAktif: Garen meningkatkan courage selama 4 detik, mengurangi damage yang akan datang sebesar 25/29/33/37/41%. Dia juga mendapatkan 65/85/105/125/145 (+18% health bonus) Shield dan 60% Tenacity selama 0.75 detik.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Garen memiliki <scaleArmor><number of=\"ResistsForTooltip\">0.2 per stack</number> Armor bonus</scaleArmor> dan <scaleMR><number of=\"ResistsForTooltip\">0.2 per stack</number> Magic Resist bonus</scaleMR>. Membunuh unit akan memberikan <attention><number of=\"ResistGainOnKillTooltip\">0.2</number> resist</attention> secara permanen, hingga maksimum <attention><number of=\"ResistMax\">30</number></attention>.<br><br><spellActive>Aktif:</spellActive> Garen meningkatkan courage selama <number of=\"DRDuration\">4</number> detik, mengurangi damage yang akan datang sebesar <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Dia juga mendapatkan <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% health bonus)</number> Shield</shield> dan <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> Tenacity</slow> selama <number of=\"UpfrontDuration\">0.75</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Jumlah Shield",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "Pengurangan Damage",
+                    "text": "25/29/33/37/41%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "22/19.5/17/14.5/12"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "BuffCounterPerKill": [
+                    1
+                ],
+                "DRDuration": [
+                    4
+                ],
+                "DRPercent": [
+                    0.25,
+                    0.29,
+                    0.33,
+                    0.37,
+                    0.41
+                ],
+                "EpicMonsterStacks": [
+                    1
+                ],
+                "LargeMonsterStacks": [
+                    1
+                ],
+                "NormalResistKillValue": [
+                    0
+                ],
+                "ResistGainOnKill": [
+                    0.2
+                ],
+                "ResistGainOnKillTooltip": [
+                    0.2
+                ],
+                "ResistMax": [
+                    30
+                ],
+                "ShieldHealthRatio": [
+                    0.18
+                ],
+                "UpfrontDuration": [
+                    0.75
+                ],
+                "UpfrontTenacity": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "ResistsForTooltip": {
+                    "text": "0.2 per stack",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.2 per stack",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "65/85/105/125/145 (+18% health bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "18% health bonus",
+                            "values": [
+                                0.18
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.4
+                        ]
+                    },
+                    "description": "Pasif: Garen memiliki 0.2 per stack Armor bonus dan 0.2 per stack Magic Resist bonus. Membunuh unit akan memberikan 0.4 resist secara permanen, hingga maksimum 30.\nAktif: Garen meningkatkan courage selama 4 detik, mengurangi damage yang akan datang sebesar 25/29/33/37/41%. Dia juga mendapatkan 65/85/105/125/145 (+18% health bonus) Shield dan 60% Tenacity selama 0.75 detik.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Garen memiliki <scaleArmor><number of=\"ResistsForTooltip\">0.2 per stack</number> Armor bonus</scaleArmor> dan <scaleMR><number of=\"ResistsForTooltip\">0.2 per stack</number> Magic Resist bonus</scaleMR>. Membunuh unit akan memberikan <attention><number of=\"ResistGainOnKillTooltip\">0.4</number> resist</attention> secara permanen, hingga maksimum <attention><number of=\"ResistMax\">30</number></attention>.<br><br><spellActive>Aktif:</spellActive> Garen meningkatkan courage selama <number of=\"DRDuration\">4</number> detik, mengurangi damage yang akan datang sebesar <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Dia juga mendapatkan <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% health bonus)</number> Shield</shield> dan <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> Tenacity</slow> selama <number of=\"UpfrontDuration\">0.75</number> detik."
+                },
+                "CHERRY": {
+                    "values": {
+                        "ResistGainOnKill": [
+                            0.5
+                        ],
+                        "ResistGainOnKillTooltip": [
+                            0.5
+                        ],
+                        "ResistMax": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "ResistsForTooltip": {
+                            "text": "0.5 per stack",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5 per stack",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Garen memiliki 0.5 per stack Armor bonus dan 0.5 per stack Magic Resist bonus. Membunuh unit akan memberikan 0.5 resist secara permanen, hingga maksimum 60.\nAktif: Garen meningkatkan courage selama 4 detik, mengurangi damage yang akan datang sebesar 25/29/33/37/41%. Dia juga mendapatkan 65/85/105/125/145 (+18% health bonus) Shield dan 60% Tenacity selama 0.75 detik.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Garen memiliki <scaleArmor><number of=\"ResistsForTooltip\">0.5 per stack</number> Armor bonus</scaleArmor> dan <scaleMR><number of=\"ResistsForTooltip\">0.5 per stack</number> Magic Resist bonus</scaleMR>. Membunuh unit akan memberikan <attention><number of=\"ResistGainOnKillTooltip\">0.5</number> resist</attention> secara permanen, hingga maksimum <attention><number of=\"ResistMax\">60</number></attention>.<br><br><spellActive>Aktif:</spellActive> Garen meningkatkan courage selama <number of=\"DRDuration\">4</number> detik, mengurangi damage yang akan datang sebesar <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Dia juga mendapatkan <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% health bonus)</number> Shield</shield> dan <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> Tenacity</slow> selama <number of=\"UpfrontDuration\">0.75</number> detik."
+                },
+                "KIWI": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.75
+                        ],
+                        "ShieldHealthRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "65/85/105/125/145 (+20% health bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "20% health bonus",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Garen memiliki 0.2 per stack Armor bonus dan 0.2 per stack Magic Resist bonus. Membunuh unit akan memberikan 0.75 resist secara permanen, hingga maksimum 30.\nAktif: Garen meningkatkan courage selama 4 detik, mengurangi damage yang akan datang sebesar 25/29/33/37/41%. Dia juga mendapatkan 65/85/105/125/145 (+20% health bonus) Shield dan 60% Tenacity selama 0.75 detik.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Garen memiliki <scaleArmor><number of=\"ResistsForTooltip\">0.2 per stack</number> Armor bonus</scaleArmor> dan <scaleMR><number of=\"ResistsForTooltip\">0.2 per stack</number> Magic Resist bonus</scaleMR>. Membunuh unit akan memberikan <attention><number of=\"ResistGainOnKillTooltip\">0.75</number> resist</attention> secara permanen, hingga maksimum <attention><number of=\"ResistMax\">30</number></attention>.<br><br><spellActive>Aktif:</spellActive> Garen meningkatkan courage selama <number of=\"DRDuration\">4</number> detik, mengurangi damage yang akan datang sebesar <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Dia juga mendapatkan <shield><number of=\"TotalShield\">65/85/105/125/145 (+20% health bonus)</number> Shield</shield> dan <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> Tenacity</slow> selama <number of=\"UpfrontDuration\">0.75</number> detik."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GarenE",
+            "name": "Judgment",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                325
+            ],
+            "summary": "Garen memutar pedang dengan cepat di sekeliling tubuhnya, menghasilkan physical damage pada musuh di sekitar.",
+            "description": "Garen memutar pedang dengan cepat selama 3 detik, menghasilkan 4/7/10/13/16 (+40/43/46/49/52% AD) physical damage @f1@ kali sepanjang durasi. Musuh terdekat menerima 25% peningkatan damage. Champion yang terkena 6 serangan akan kehilangan 25% Armor selama 6 detik.\nRecast: Garen mengakhiri Ability ini lebih awal.",
+            "details": "Mendapatkan satu serangan dari setiap 25% Attack Speed dari item dan level.\nBisa menghasilkan critical strike sebesar 5.2/9.1/13/16.9/20.8 (+52/55.9/59.8/63.7/67.6% AD) physical damage.",
+            "markup": "Garen memutar pedang dengan cepat selama <number of=\"Duration\">3</number> detik, menghasilkan <physicalDamage><number of=\"TotalDamage\">4/7/10/13/16 (+40/43/46/49/52% AD)</number> physical damage</physicalDamage> @f1@ kali sepanjang durasi. Musuh terdekat menerima <physicalDamage><number of=\"NearestEnemyBonus\" times=\"100\" unit=\"%\">25%</number> peningkatan damage</physicalDamage>. Champion yang terkena <number of=\"StacksToShred\">6</number> serangan akan kehilangan <scaleArmor><number of=\"ShredAmount\" times=\"100\" unit=\"%\">25%</number> Armor</scaleArmor> selama <number of=\"ShredDuration\">6</number> detik.<br><br><recast>Recast</recast>: Garen mengakhiri Ability ini lebih awal.",
+            "levelUp": [
+                {
+                    "name": "Damage Dasar Per Spin",
+                    "text": "4/7/10/13/16"
+                },
+                {
+                    "name": "Scaling Attack Damage Per Spin",
+                    "text": "40/43/46/49/52%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "9/8.25/7.5/6.75/6"
+                }
+            ],
+            "values": {
+                "ADRatioPerTick": [
+                    0.4,
+                    0.43,
+                    0.46,
+                    0.49,
+                    0.52
+                ],
+                "ASPerTick": [
+                    0.25
+                ],
+                "BaseDamagePerTick": [
+                    4,
+                    7,
+                    10,
+                    13,
+                    16
+                ],
+                "CritMod": [
+                    0.3
+                ],
+                "Duration": [
+                    3
+                ],
+                "NearestEnemyBonus": [
+                    0.25
+                ],
+                "NumTicks": [
+                    7
+                ],
+                "ShredAmount": [
+                    0.25
+                ],
+                "ShredDuration": [
+                    6
+                ],
+                "StacksToShred": [
+                    6
+                ]
+            },
+            "formulas": {
+                "CriticalDamage": {
+                    "text": "5.2/9.1/13/16.9/20.8 (+52/55.9/59.8/63.7/67.6% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                2.8,
+                                4.9,
+                                7,
+                                9.1,
+                                11.2
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "28/30.1/32.2/34.3/36.4% AD",
+                            "values": [
+                                0.28,
+                                0.301,
+                                0.322,
+                                0.343,
+                                0.364
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "24/25.8/27.6/29.4/31.2% AD",
+                            "values": [
+                                0.12,
+                                0.129,
+                                0.138,
+                                0.147,
+                                0.156
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.4/4.2/6/7.8/9.6",
+                            "values": [
+                                1.2,
+                                2.1,
+                                3,
+                                3.9,
+                                4.8
+                            ]
+                        }
+                    ]
+                },
+                "NumberOfStrikes": {
+                    "text": "7",
+                    "parts": [
+                        {
+                            "values": [
+                                7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "4/7/10/13/16 (+40/43/46/49/52% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10,
+                                13,
+                                16
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40/43/46/49/52% AD",
+                            "values": [
+                                0.4,
+                                0.43,
+                                0.46,
+                                0.49,
+                                0.52
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "GarenECancel",
+                    "name": "Cancel Judgment",
+                    "icon": "game/assets/characters/garen/hud/icons2d/garen_e2.png",
+                    "ranks": 5,
+                    "costText": "No Cost",
+                    "description": "Garen berhenti menggunakan Ability ini.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GarenR",
+            "name": "Demacian Justice",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Tanpa Biaya",
+            "summary": "Garen memanggil the Might of Demacia demi mengeksekusi champion musuh.",
+            "description": "Garen memanggil the Might of Demacia untuk menghabisi musuhnya, menghasilkan 125/200/275 plus 25/30/35% true damage dari Health yang hilang.",
+            "markup": "Garen memanggil the Might of Demacia untuk menghabisi musuhnya, menghasilkan <trueDamage><number of=\"BaseDamage\">125/200/275</number> plus <number of=\"ExecuteDamage\" times=\"100\" unit=\"%\">25/30/35%</number> true damage dari Health yang hilang</trueDamage>.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Damage",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Persentase Damage Health yang Hilang",
+                    "text": "25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "ExecuteDamage": [
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Tangguh",
+        "Sustained Damage"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

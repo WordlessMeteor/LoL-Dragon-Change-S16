@@ -1,0 +1,797 @@
+{
+    "id": 79,
+    "alias": "Gragas",
+    "name": "Gragas",
+    "title": "Gã Bợm Rượu",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/79.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.675,
+        "attackSpeedPerLevel": 2.05,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 115,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 185,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GragasPassive",
+            "name": "Giờ Khuyến Mãi",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragaspassiveheal.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "Sau vài giây, Gragas lại được hồi máu khi sử dụng kỹ năng.",
+            "description": "Khi Gragas sử dụng một Kỹ Năng, Gragas sẽ tự thưởng cho mình bằng một nốc rượu, hồi lại 5.5% Máu tối đa Máu.",
+            "markup": "Khi Gragas sử dụng một Kỹ Năng, Gragas sẽ tự thưởng cho mình bằng một nốc rượu, hồi lại <healing><number of=\"HealAmount\">5.5% Máu tối đa</number> Máu</healing>.",
+            "values": {
+                "AdditionalBonusAtThisLevel": [
+                    -2
+                ],
+                "BonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "HealRatio": [
+                    0.055
+                ],
+                "Level1Value": [
+                    12
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "5.5% Máu tối đa",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5.5% Máu tối đa",
+                            "values": [
+                                0.055
+                            ]
+                        }
+                    ]
+                },
+                "HealCooldown": {
+                    "text": "12/10/8/6 (Cấp độ 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonusAtThisLevel": [
+                            -1.5
+                        ],
+                        "Level1Value": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "HealCooldown": {
+                            "text": "8/6.5/5/3.5 (Cấp độ 1/6/11/16)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        3.5,
+                                        3.5,
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GragasQ",
+            "name": "Lăn Thùng Rượu",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbarrelroll.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Năng Lượng",
+            "range": [
+                850
+            ],
+            "summary": "Gragas lăn thùng rượu đến một vị trí, có thể kích hoạt để phát nổ hoặc tự phát nổ sau 4 giây. Sức mạnh của vụ nổ sẽ tăng dần theo thời gian. Những kẻ địch trúng vụ nổ sẽ bị làm chậm Tốc độ Di chuyển.",
+            "description": "Gragas quẳng thùng rượu phát nổ sau 4 giây, gây từ 80/120/160/200/240 (+80% SMPT) sát thương phép đến 120/180/240/300/360 (+120% SMPT) sát thương phép và Làm Chậm 40/45/50/55/60 - 60/67.5/75/82.5/90% trong 2 giây. Sát thương và Làm Chậm tăng theo thời gian thùng rượu tồn tại trước khi phát nổ.\nGragas có thể Tái Kích Hoạt để kích nổ thùng rượu sớm.",
+            "details": "Gây 70% sát thương lên lính.",
+            "markup": "Gragas quẳng thùng rượu phát nổ sau <number of=\"BarrelMaxDuration\">4</number> giây, gây từ <magicDamage><number of=\"MinDamage\">80/120/160/200/240 (+80% SMPT)</number> sát thương phép</magicDamage> đến <magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+120% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> <number of=\"SlowPercent\">40/45/50/55/60</number> - <number of=\"SlowPercent\" times=\"1.5\" unit=\"%\">60/67.5/75/82.5/90%</number> trong <number of=\"SlowDuration\">2</number> giây. Sát thương và <status>Làm Chậm</status> tăng theo thời gian thùng rượu tồn tại trước khi phát nổ. <br><br>Gragas có thể <recast>Tái Kích Hoạt</recast> để kích nổ thùng rượu sớm.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BarrelCookMaxAmp": [
+                    150
+                ],
+                "BarrelCookMaxTime": [
+                    2
+                ],
+                "BarrelMaxDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "MinionDamageMod": [
+                    70
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+120% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% SMPT",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "80/120/160/200/240 (+80% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasQMissile",
+                    "speed": 1000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GragasW",
+            "name": "Say Quá Hóa Cuồng",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasdrunkenrage.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Năng Lượng",
+            "range": [
+                20
+            ],
+            "summary": "Gragas uống thử loại rượu mới nhất của mình trong 1 giây. Hậu quả là hắn trở nên náo nhiệt và hiếu chiến, gây thêm sát thương phép lên tất cả kẻ địch xung quanh ở đòn đánh kế tiếp, đồng thời giảm lượng sát thương nhận vào.",
+            "description": "Gragas uống thử rượu của mình, giảm sát thương nhận vào đi 10/14/18/22/26% (+4% / 100 SMPT) trong 2.5 giây và cường hóa Đòn Đánh kế tiếp, gây 20/50/80/110/140 (+70% SMPT) + 7% Máu tối đa thành sát thương phép lên mục tiêu và những kẻ địch xung quanh.",
+            "details": "Sát thương Máu Tối Đa lên quái rừng bị giới hạn ở 300.\nGây 50% sát thương lên các công trình.",
+            "markup": "Gragas uống thử rượu của mình, giảm sát thương nhận vào đi <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 SMPT)</number> trong <number of=\"DefenseDuration\">2.5</number> giây và cường hóa Đòn Đánh kế tiếp, gây <magicDamage><number of=\"TotalDamage\">20/50/80/110/140 (+70% SMPT)</number></magicDamage> + <magicDamage><number of=\"MaxHPPercentDamage\" unit=\"%\">7%</number> Máu tối đa thành sát thương phép</magicDamage> lên mục tiêu và những kẻ địch xung quanh.",
+            "levelUp": [
+                {
+                    "name": "Giảm Sát thương",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "20/50/80/110/140"
+                }
+            ],
+            "values": {
+                "AttackDuration": [
+                    5
+                ],
+                "AttackRangeBuff": [
+                    50
+                ],
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "BaseDamageAP": [
+                    0.7
+                ],
+                "BaseDamageReduction": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "DamageReductionAP": [
+                    0.04
+                ],
+                "DefenseDuration": [
+                    2.5
+                ],
+                "MaxHPPercentDamage": [
+                    7
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "TurretDamageMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "10/14/18/22/26% (+4% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.14,
+                                0.18,
+                                0.22,
+                                0.26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 SMPT",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPPercentDamage": [
+                            9
+                        ]
+                    },
+                    "description": "Gragas uống thử rượu của mình, giảm sát thương nhận vào đi 10/14/18/22/26% (+4% / 100 SMPT) trong 2.5 giây và cường hóa Đòn Đánh kế tiếp, gây 20/50/80/110/140 (+70% SMPT) + 9% Máu tối đa thành sát thương phép lên mục tiêu và những kẻ địch xung quanh.",
+                    "markup": "Gragas uống thử rượu của mình, giảm sát thương nhận vào đi <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 SMPT)</number> trong <number of=\"DefenseDuration\">2.5</number> giây và cường hóa Đòn Đánh kế tiếp, gây <magicDamage><number of=\"TotalDamage\">20/50/80/110/140 (+70% SMPT)</number></magicDamage> + <magicDamage><number of=\"MaxHPPercentDamage\" unit=\"%\">9%</number> Máu tối đa thành sát thương phép</magicDamage> lên mục tiêu và những kẻ địch xung quanh."
+                }
+            },
+            "castTime": 0.001,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "GragasE",
+            "name": "Lăn Bụng",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbodyslam.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Năng Lượng",
+            "range": [
+                600
+            ],
+            "summary": "Gragas lao đến vị trí đã chọn và va chạm với kẻ địch đầu tiên hắn đụng phải, gây sát thương lên tất cả kẻ địch xung quanh và làm choáng chúng.",
+            "description": "Gragas lao tới, tông vào kẻ địch đầu tiên hắn va chạm, Hất Tung những kẻ địch ở gần trong 1 giây và gây 80/125/170/215/260 (+60% SMPT) sát thương phép lên chúng.\nHồi chiêu của Kỹ Năng này được giảm đi 40% nếu Gragas va chạm với một kẻ địch.",
+            "markup": "Gragas lao tới, tông vào kẻ địch đầu tiên hắn va chạm, <status>Hất Tung</status> những kẻ địch ở gần trong <number of=\"StunDuration\">1</number> giây và gây <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% SMPT)</number> sát thương phép</magicDamage> lên chúng.<br><br>Hồi chiêu của Kỹ Năng này được giảm đi <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">40%</number> nếu Gragas va chạm với một kẻ địch.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "CooldownRefund": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "ForwardHitbox": [
+                    40
+                ],
+                "HitboxArea": [
+                    180
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas lao tới, tông vào kẻ địch đầu tiên hắn va chạm, Hất Tung những kẻ địch ở gần trong 1 giây và gây 80/125/170/215/260 (+60% SMPT) sát thương phép lên chúng.\nHồi chiêu của Kỹ Năng này được giảm đi 25% nếu Gragas va chạm với một kẻ địch.",
+                    "markup": "Gragas lao tới, tông vào kẻ địch đầu tiên hắn va chạm, <status>Hất Tung</status> những kẻ địch ở gần trong <number of=\"StunDuration\">1</number> giây và gây <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% SMPT)</number> sát thương phép</magicDamage> lên chúng.<br><br>Hồi chiêu của Kỹ Năng này được giảm đi <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number> nếu Gragas va chạm với một kẻ địch."
+                },
+                "URF": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas lao tới, tông vào kẻ địch đầu tiên hắn va chạm, Hất Tung những kẻ địch ở gần trong 1 giây và gây 80/125/170/215/260 (+60% SMPT) sát thương phép lên chúng.\nHồi chiêu của Kỹ Năng này được giảm đi 25% nếu Gragas va chạm với một kẻ địch.",
+                    "markup": "Gragas lao tới, tông vào kẻ địch đầu tiên hắn va chạm, <status>Hất Tung</status> những kẻ địch ở gần trong <number of=\"StunDuration\">1</number> giây và gây <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% SMPT)</number> sát thương phép</magicDamage> lên chúng.<br><br>Hồi chiêu của Kỹ Năng này được giảm đi <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number> nếu Gragas va chạm với một kẻ địch."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GragasR",
+            "name": "Thùng Rượu Nổ",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasexplosivecask.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                1000
+            ],
+            "summary": "Gragas quẳng bình rượu đến vị trí mục tiêu, phát nổ khi tiếp xúc, gây sát thương và hất tung kẻ địch trong vụ nổ.",
+            "description": "Gragas ném bình rượu của mình đi, gây 200/300/400 (+80% SMPT) sát thương phép và Hất Văng kẻ địch khỏi vụ nổ.",
+            "details": "Kẻ địch không thể bị Hất qua tường bởi Kỹ năng này.",
+            "markup": "Gragas ném bình rượu của mình đi, gây <magicDamage><number of=\"DamageDone\">200/300/400 (+80% SMPT)</number> sát thương phép</magicDamage> và <status>Hất Văng</status> kẻ địch khỏi vụ nổ.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockbackDistance": [
+                    900
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "200/300/400 (+80% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasRBoom",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Dồn Sát Thương",
+        "Khống Chế"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01247
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GragasBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GragasCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "GragasBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

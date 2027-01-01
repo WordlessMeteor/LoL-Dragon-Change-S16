@@ -1,0 +1,608 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "ガレン",
+    "title": "デマーシアの勇士",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "タフガイ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "一定時間ダメージや敵のスキルを受けていなければ、毎秒最大体力の一定割合を回復する。",
+            "description": "9秒間ダメージや敵のスキルを受けていなければ、毎秒0.5% 最大体力の体力を自動回復する。ミニオンからのダメージではタフガイの効果は中断されない。",
+            "markup": "<number of=\"DamageTimer\">9</number>秒間ダメージや敵のスキルを受けていなければ、毎秒<healing><number of=\"{ee20c691}\">0.5% 最大体力</number>の体力を自動回復</healing>する。ミニオンからのダメージでは<spellName>タフガイ</spellName>の効果は中断されない。",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% 最大体力",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% 最大体力",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "断固たる一撃",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "コスト無し",
+            "range": [
+                300
+            ],
+            "summary": "自身にかけられたスロウ効果を解除し、移動速度が増加する。次の攻撃で敵の急所を斬りつけて追加ダメージを与え、サイレンス効果を付与する。",
+            "description": "自身にかけられたスロウ効果を解除し、1.5/2.25/3/3.75/4.5秒間、移動速度が35%増加する。\n次の通常攻撃が30/55/80/105/130 (+140% 攻撃力)の物理ダメージを与え、1.5/1.75/2/2.25/2.5秒間、対象にサイレンス効果を付与する。",
+            "markup": "自身にかけられたスロウ効果を解除し、<number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number>秒間、<speed>移動速度が<number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number></speed>増加する。<br><br>次の通常攻撃が<physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% 攻撃力)</number>の物理ダメージ</physicalDamage>を与え、<number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number>秒間、対象に<status>サイレンス効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "移動速度増加時間",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "サイレンス効果時間",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% 攻撃力",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "勇気の護り",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "コスト無し",
+            "summary": "自動効果で増加物理防御と増加魔法防御が追加で増加する。\n発動効果: 一時的に受けるダメージを軽減し、行動妨害耐性を獲得する。",
+            "description": "自動効果: 物理防御と魔法防御の値が追加で30%増加する。\n発動効果: 2/3/4/5/6秒間、防御シールドを獲得し、受けるダメージを30%軽減して、30%の行動妨害耐性を得る。",
+            "markup": "<spellPassive>自動効果:</spellPassive> <scaleArmor>物理防御</scaleArmor>と<scaleMR>魔法防御</scaleMR>の値が追加で<number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number>増加する。<br><br><spellActive>発動効果: </spellActive><number of=\"BuffDuration\">2/3/4/5/6</number>秒間、防御シールドを獲得し、受けるダメージを<number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number>軽減して、<number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number>の行動妨害耐性を得る。",
+            "levelUp": [
+                {
+                    "name": "効果時間",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "ジャッジメント",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "コスト無し",
+            "range": [
+                325
+            ],
+            "summary": "高速で回転しながら剣を振り回し、周囲の敵に物理ダメージを与える。",
+            "description": "3秒間、高速で回転しながら剣を振り回し、周囲の敵に毎秒20/45/70/95/120 (+80/90/100/110/120% 攻撃力)の物理ダメージを与える(最大ダメージ: 60/135/210/285/360 (+240/270/300/330/360% 攻撃力))。",
+            "details": "回転中はユニットをすり抜けて移動できるが、すり抜ける際は移動速度が20%低下する。\nジャッジメントはクリティカル判定があり、その際は毎秒40/45/50/55/60% 攻撃力 (+80/90/100/110/120% 攻撃力 × 増加クリティカルダメージ)の追加ダメージを与える。\nジャッジメントはミニオンとモンスターに対しては75%のダメージを与える。",
+            "markup": "<number of=\"Duration\">3</number>秒間、高速で回転しながら剣を振り回し、周囲の敵に毎秒<physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える(最大ダメージ: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% 攻撃力)</number></physicalDamage>)。",
+            "levelUp": [
+                {
+                    "name": "毎秒基本ダメージ",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "合計攻撃力反映率",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% 攻撃力",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% 攻撃力",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% 攻撃力 (+80/90/100/110/120% 攻撃力 × 増加クリティカルダメージ)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% 攻撃力",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% 攻撃力 × 増加クリティカルダメージ",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "ジャッジメントキャンセル",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "コスト無し",
+                    "description": "このスキルを中止する。",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "デマーシアの正義",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "コスト無し",
+            "summary": "デマーシア魂を燃え上がらせ、指定した敵チャンピオンに必殺の一撃を繰り出す。",
+            "description": "デマーシア魂を燃え上がらせ、指定した敵チャンピオンに必殺の一撃を繰り出し、175/350/525の魔法ダメージに加えて対象の減少体力3.5/3/2.5ごとに1ダメージを与える。",
+            "markup": "デマーシア魂を燃え上がらせ、指定した敵チャンピオンに必殺の一撃を繰り出し、<magicDamage><number of=\"BaseDamage\">175/350/525</number>の魔法ダメージ</magicDamage>に加えて対象の減少体力<number of=\"ExecuteDamage\">3.5/3/2.5</number>ごとに1ダメージを与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "減少体力ダメージ",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "耐久性",
+        "サステインダメージ"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1103 @@
+{
+    "id": 37,
+    "alias": "Sona",
+    "name": "Sona",
+    "title": "la Virtuosa de las Cuerdas",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/37.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 91,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SonaPassive",
+            "name": "Acorde Dominante",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_passive_charged.png",
+            "ranks": 1,
+            "summary": "Accelerando: Sona obtiene aceleración de habilidad de forma permanente solo para sus habilidades básicas mientras las usa adecuadamente, hasta llegar a un límite. Al sobrepasar el límite, los próximos usos con éxito reducirán el enfriamiento restante de su definitiva.\nAcorde Dominante: Tras algunos hechizos, el siguiente ataque de Sona infligirá daño mágico adicional, además de un efecto adicional según la última habilidad básica que Sona haya activado.",
+            "description": "Accelerando: Sona también obtiene acumulaciones de Accelerando al usar sus habilidades básicas. Obtiene +0.5 de Aceleración de Habilidad para habilidades básicas de forma permanente por acumulación, hasta 60 de Aceleración de Habilidad para habilidades básicas. Cuando llegue a 60 de Aceleración de Habilidad para habilidades básicas, ya no obtendrá más acumulaciones, sino que el enfriamiento de su habilidad definitiva actual se reducirá en 1.5 seg.\nAcorde Dominante: Tras usar 3 habilidades básicas, el siguiente ataque de Sona infligirá 20–240 (Nivel 1–18) (+20% PH) daño mágico adicional y es posible que tenga un efecto adicional según la última canción básica que Sona haya activado.\n• Himno del Valor: El ataque inflige 30–360 (Nivel 1–18) (+30% PH) de daño mágico.\n• Aria de la Perseverancia: El objetivo inflige un 25% (+4% / 100 PH) de daño reducido durante 3 seg.\n• Canción de la Celeridad: El objetivo queda ralentizado un 50% (+4% / 100 PH) durante 2 seg.",
+            "markup": "<passive>Accelerando</passive>: Sona también obtiene acumulaciones de Accelerando al usar sus habilidades básicas. Obtiene +<number of=\"AccelerandoAHPerStack\">0.5</number> de Aceleración de Habilidad para habilidades básicas de forma permanente por acumulación, hasta <number of=\"AccelerandoCap\">60</number> de Aceleración de Habilidad para habilidades básicas. Cuando llegue a <number of=\"AccelerandoCap\">60</number> de Aceleración de Habilidad para habilidades básicas, ya no obtendrá más acumulaciones, sino que el enfriamiento de su <keywordMajor>habilidad definitiva</keywordMajor> actual se reducirá en <number of=\"AccelerandoUltCDR\">1.5</number> seg.<br><br><passive>Acorde Dominante</passive>: Tras usar <number of=\"PowerChordPassiveCountMax\">3</number> habilidades básicas, el siguiente ataque de Sona infligirá <magicDamage><number of=\"PowerChordDamage\">20–240 (Nivel 1–18) (+20% PH)</number> daño mágico</magicDamage> adicional y es posible que tenga un efecto adicional según la última canción básica que Sona haya activado.<br><li><spellName>Himno del Valor:</spellName> El ataque inflige <magicDamage><number of=\"SonaQ:TotalStaccatoDamage\">30–360 (Nivel 1–18) (+30% PH)</number> de daño mágico</magicDamage>.<li><spellName>Aria de la Perseverancia:</spellName> El objetivo inflige un <number of=\"SonaW:TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 PH)</number> de daño reducido durante <number of=\"SonaW:DiminuendoDuration\">3</number> seg.<li><spellName>Canción de la Celeridad:</spellName> El objetivo queda <status>ralentizado</status> un <number of=\"SonaE:TotalTempoMoveSpeedSlow\" times=\"100\" unit=\"%\">50% (+4% / 100 PH)</number> durante <number of=\"SonaE:TempoDuration\">2</number> seg.",
+            "values": {
+                "AccelerandoAHPerStack": [
+                    0.5
+                ],
+                "AccelerandoCap": [
+                    60
+                ],
+                "AccelerandoUltCDR": [
+                    1.5
+                ],
+                "PowerChordPassiveCountMax": [
+                    3
+                ],
+                "TempoDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AccelerandoAHCurrent": {
+                    "text": "0.5 por acumulación",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.5 por acumulación",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PowerChordDamage": {
+                    "text": "20–240 (Nivel 1–18) (+20% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                105,
+                                120,
+                                135,
+                                150,
+                                165,
+                                180,
+                                195,
+                                210,
+                                225,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SonaE:TempoDuration": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "SonaE:TotalTempoMoveSpeedSlow": {
+                    "text": "50% (+4% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 PH",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "SonaQ:TotalStaccatoDamage": {
+                    "text": "30–360 (Nivel 1–18) (+30% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90,
+                                105,
+                                120,
+                                135,
+                                157.5,
+                                180,
+                                202.5,
+                                225,
+                                247.5,
+                                270,
+                                292.5,
+                                315,
+                                337.5,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SonaW:DiminuendoDuration": {
+                    "text": "3",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "SonaW:TotalDiminuendoWeakenPercent": {
+                    "text": "25% (+4% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 PH",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AccelerandoCap": [
+                            30
+                        ],
+                        "AccelerandoUltCDR": [
+                            1
+                        ]
+                    },
+                    "description": "Accelerando: Sona también obtiene acumulaciones de Accelerando al usar sus habilidades básicas. Obtiene +0.5 de Aceleración de Habilidad para habilidades básicas de forma permanente por acumulación, hasta 30 de Aceleración de Habilidad para habilidades básicas. Cuando llegue a 30 de Aceleración de Habilidad para habilidades básicas, ya no obtendrá más acumulaciones, sino que el enfriamiento de su habilidad definitiva actual se reducirá en 1 seg.\nAcorde Dominante: Tras usar 3 habilidades básicas, el siguiente ataque de Sona infligirá 20–240 (Nivel 1–18) (+20% PH) daño mágico adicional y es posible que tenga un efecto adicional según la última canción básica que Sona haya activado.\n• Himno del Valor: El ataque inflige 30–360 (Nivel 1–18) (+30% PH) de daño mágico.\n• Aria de la Perseverancia: El objetivo inflige un 25% (+4% / 100 PH) de daño reducido durante 3 seg.\n• Canción de la Celeridad: El objetivo queda ralentizado un 50% (+4% / 100 PH) durante 2 seg.",
+                    "markup": "<passive>Accelerando</passive>: Sona también obtiene acumulaciones de Accelerando al usar sus habilidades básicas. Obtiene +<number of=\"AccelerandoAHPerStack\">0.5</number> de Aceleración de Habilidad para habilidades básicas de forma permanente por acumulación, hasta <number of=\"AccelerandoCap\">30</number> de Aceleración de Habilidad para habilidades básicas. Cuando llegue a <number of=\"AccelerandoCap\">30</number> de Aceleración de Habilidad para habilidades básicas, ya no obtendrá más acumulaciones, sino que el enfriamiento de su <keywordMajor>habilidad definitiva</keywordMajor> actual se reducirá en <number of=\"AccelerandoUltCDR\">1</number> seg.<br><br><passive>Acorde Dominante</passive>: Tras usar <number of=\"PowerChordPassiveCountMax\">3</number> habilidades básicas, el siguiente ataque de Sona infligirá <magicDamage><number of=\"PowerChordDamage\">20–240 (Nivel 1–18) (+20% PH)</number> daño mágico</magicDamage> adicional y es posible que tenga un efecto adicional según la última canción básica que Sona haya activado.<br><li><spellName>Himno del Valor:</spellName> El ataque inflige <magicDamage><number of=\"SonaQ:TotalStaccatoDamage\">30–360 (Nivel 1–18) (+30% PH)</number> de daño mágico</magicDamage>.<li><spellName>Aria de la Perseverancia:</spellName> El objetivo inflige un <number of=\"SonaW:TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 PH)</number> de daño reducido durante <number of=\"SonaW:DiminuendoDuration\">3</number> seg.<li><spellName>Canción de la Celeridad:</spellName> El objetivo queda <status>ralentizado</status> un <number of=\"SonaE:TotalTempoMoveSpeedSlow\" times=\"100\" unit=\"%\">50% (+4% / 100 PH)</number> durante <number of=\"SonaE:TempoDuration\">2</number> seg."
+                },
+                "KIWI": {
+                    "values": {
+                        "AccelerandoCap": [
+                            30
+                        ],
+                        "AccelerandoUltCDR": [
+                            1
+                        ]
+                    },
+                    "description": "Accelerando: Sona también obtiene acumulaciones de Accelerando al usar sus habilidades básicas. Obtiene +0.5 de Aceleración de Habilidad para habilidades básicas de forma permanente por acumulación, hasta 30 de Aceleración de Habilidad para habilidades básicas. Cuando llegue a 30 de Aceleración de Habilidad para habilidades básicas, ya no obtendrá más acumulaciones, sino que el enfriamiento de su habilidad definitiva actual se reducirá en 1 seg.\nAcorde Dominante: Tras usar 3 habilidades básicas, el siguiente ataque de Sona infligirá 20–240 (Nivel 1–18) (+20% PH) daño mágico adicional y es posible que tenga un efecto adicional según la última canción básica que Sona haya activado.\n• Himno del Valor: El ataque inflige 30–360 (Nivel 1–18) (+30% PH) de daño mágico.\n• Aria de la Perseverancia: El objetivo inflige un 25% (+4% / 100 PH) de daño reducido durante 3 seg.\n• Canción de la Celeridad: El objetivo queda ralentizado un 50% (+4% / 100 PH) durante 2 seg.",
+                    "markup": "<passive>Accelerando</passive>: Sona también obtiene acumulaciones de Accelerando al usar sus habilidades básicas. Obtiene +<number of=\"AccelerandoAHPerStack\">0.5</number> de Aceleración de Habilidad para habilidades básicas de forma permanente por acumulación, hasta <number of=\"AccelerandoCap\">30</number> de Aceleración de Habilidad para habilidades básicas. Cuando llegue a <number of=\"AccelerandoCap\">30</number> de Aceleración de Habilidad para habilidades básicas, ya no obtendrá más acumulaciones, sino que el enfriamiento de su <keywordMajor>habilidad definitiva</keywordMajor> actual se reducirá en <number of=\"AccelerandoUltCDR\">1</number> seg.<br><br><passive>Acorde Dominante</passive>: Tras usar <number of=\"PowerChordPassiveCountMax\">3</number> habilidades básicas, el siguiente ataque de Sona infligirá <magicDamage><number of=\"PowerChordDamage\">20–240 (Nivel 1–18) (+20% PH)</number> daño mágico</magicDamage> adicional y es posible que tenga un efecto adicional según la última canción básica que Sona haya activado.<br><li><spellName>Himno del Valor:</spellName> El ataque inflige <magicDamage><number of=\"SonaQ:TotalStaccatoDamage\">30–360 (Nivel 1–18) (+30% PH)</number> de daño mágico</magicDamage>.<li><spellName>Aria de la Perseverancia:</spellName> El objetivo inflige un <number of=\"SonaW:TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 PH)</number> de daño reducido durante <number of=\"SonaW:DiminuendoDuration\">3</number> seg.<li><spellName>Canción de la Celeridad:</spellName> El objetivo queda <status>ralentizado</status> un <number of=\"SonaE:TotalTempoMoveSpeedSlow\" times=\"100\" unit=\"%\">50% (+4% / 100 PH)</number> durante <number of=\"SonaE:TempoDuration\">2</number> seg."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SonaPMissile",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SonaPMissile2",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SonaPMissile3",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SonaPassiveAttack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SonaQ",
+            "name": "Himno del Valor",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "range": [
+                825
+            ],
+            "summary": "Sona toca el Himno del Valor y envía ondas de sonido que infligen daño mágico a dos enemigos cercanos, dando prioridad a campeones y monstruos. Sona obtiene un aura temporal que le otorga a los aliados dentro de la zona daño adicional en su próximo ataque contra enemigos.",
+            "description": "Sona inflige 50/85/120/155/190 (+40% PH) de daño mágico a los dos enemigos más cercanos, con prioridad a campeones. Luego, comienza una nueva Melodía. Obtienes una acumulación de Accelerando por cada campeón al que le inflijas daño con esto.\nMelodía: Sona obtiene un aura durante 3 seg y les otorga a los campeones aliados 10/15/20/25/30 (+10% PH) de daño mágico adicional en su siguiente ataque en un lapso de 5 seg.\nAcorde Dominante, Staccato: Daño adicional de Acorde Dominante (30–360 (Nivel 1–18) (+30% PH) de daño mágico en total).",
+            "markup": "Sona inflige <magicDamage><number of=\"TotalDamage\">50/85/120/155/190 (+40% PH)</number> de daño mágico</magicDamage> a los dos enemigos más cercanos, con prioridad a campeones. Luego, comienza una nueva <keywordMajor>Melodía</keywordMajor>. Obtienes una acumulación de <keywordMajor>Accelerando</keywordMajor> por cada campeón al que le inflijas daño con esto.<br><br><keywordMajor>Melodía:</keywordMajor> Sona obtiene un aura durante <number of=\"AuraDuration\">3</number> seg y les otorga a los campeones aliados <magicDamage><number of=\"TotalOnHitDamage\">10/15/20/25/30 (+10% PH)</number> de daño mágico</magicDamage> adicional  en su siguiente ataque en un lapso de <number of=\"OnHitDuration\">5</number> seg.<br><br><keywordMajor>Acorde Dominante, Staccato:</keywordMajor> Daño adicional de Acorde Dominante (<magicDamage><number of=\"TotalStaccatoDamage\">30–360 (Nivel 1–18) (+30% PH)</number> de daño mágico en total</magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Daño (activación)",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "Daño (melodía)",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AuraDuration": [
+                    3
+                ],
+                "AuraRange": [
+                    400
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "BaseGlobalCD": [
+                    0.5
+                ],
+                "BaseOnHitDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "EnemiesToHit": [
+                    2
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitProcs": [
+                    1
+                ],
+                "OnHitRatio": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalOnHitDamage": {
+                    "text": "10/15/20/25/30 (+10% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalStaccatoDamage": {
+                    "text": "30–360 (Nivel 1–18) (+30% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90,
+                                105,
+                                120,
+                                135,
+                                157.5,
+                                180,
+                                202.5,
+                                225,
+                                247.5,
+                                270,
+                                292.5,
+                                315,
+                                337.5,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SonaQMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "SonaQPassiveAttack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SonaW",
+            "name": "Aria de la Perseverancia",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Maná",
+            "range": [
+                1000
+            ],
+            "summary": "Sona toca el Aria de la Perseverancia y envía melodías protectoras, lo que cura a Sona y a un aliado cercano herido. Sona obtiene un aura temporal que le otorga a los aliados dentro de la zona un escudo temporal.",
+            "description": "Activa: Sona restaura 30/45/60/75/90 (+30% PH) de Vida a ella y a un campeón aliado cercano, con prioridad al más herido. Luego comienza una nueva Melodía.\nMelodía: Sona obtiene un aura durante 3 seg y les otorga a los campeones aliados un Escudo de 25/45/65/85/105 (+25% PH) durante 1.5 seg.\nObtiene una acumulación de Accelerando al curar a otro aliado herido y al proteger a otro aliado contra al menos 25/45/65/85/105 de daño con este escudo.\nAcorde Dominante, Diminuendo: Acorde Dominante también reduce el daño físico y mágico infligido por el objetivo en 25% (+4% / 100 PH) durante 3 seg.",
+            "markup": "<spellPassive>Activa:</spellPassive> Sona restaura <healing><number of=\"TotalHeal\">30/45/60/75/90 (+30% PH)</number> de Vida</healing> a ella y a un campeón aliado cercano, con prioridad al más herido. Luego comienza una nueva <keywordMajor>Melodía</keywordMajor>.<br><br><keywordMajor>Melodía:</keywordMajor> Sona obtiene un aura durante <number of=\"AuraDuration\">3</number> seg y les otorga a los campeones aliados un <shield>Escudo de <number of=\"TotalShield\">25/45/65/85/105 (+25% PH)</number></shield> durante <number of=\"ShieldDuration\">1.5</number> seg.<br><br>Obtiene una acumulación de <keywordMajor>Accelerando</keywordMajor> al curar a otro aliado herido y al proteger a otro aliado contra al menos <number of=\"AccelerandoShieldBreakpoint\">25/45/65/85/105</number> de daño con este escudo.<br><br><keywordMajor>Acorde Dominante, Diminuendo:</keywordMajor> Acorde Dominante también reduce el daño físico y mágico infligido por el objetivo en <number of=\"TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 PH)</number> durante <number of=\"DiminuendoDuration\">3</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Curación (activación)",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Escudo (melodía)",
+                    "text": "25/45/65/85/105"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "AccelerandoShieldBreakpoint": [
+                    25,
+                    45,
+                    65,
+                    85,
+                    105
+                ],
+                "AuraDuration": [
+                    3
+                ],
+                "AuraRange": [
+                    400
+                ],
+                "BaseGlobalCD": [
+                    0.5
+                ],
+                "BaseHeal": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BaseShield": [
+                    25,
+                    45,
+                    65,
+                    85,
+                    105
+                ],
+                "DiminuendoDuration": [
+                    3
+                ],
+                "HealRange": [
+                    1000
+                ],
+                "HealRatio": [
+                    0.3
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDiminuendoWeakenPercent": {
+                    "text": "25% (+4% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 PH",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "30/45/60/75/90 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "25/45/65/85/105 (+25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                45,
+                                65,
+                                85,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseShield": [
+                            65,
+                            75,
+                            85,
+                            95,
+                            105
+                        ],
+                        "HealRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "30/45/60/75/90 (+20% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        45,
+                                        60,
+                                        75,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% PH",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalShield": {
+                            "text": "65/75/85/95/105 (+25% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        75,
+                                        85,
+                                        95,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% PH",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Activa: Sona restaura 30/45/60/75/90 (+20% PH) de Vida a ella y a un campeón aliado cercano, con prioridad al más herido. Luego comienza una nueva Melodía.\nMelodía: Sona obtiene un aura durante 3 seg y les otorga a los campeones aliados un Escudo de 65/75/85/95/105 (+25% PH) durante 1.5 seg.\nObtiene una acumulación de Accelerando al curar a otro aliado herido y al proteger a otro aliado contra al menos 25/45/65/85/105 de daño con este escudo.\nAcorde Dominante, Diminuendo: Acorde Dominante también reduce el daño físico y mágico infligido por el objetivo en 25% (+4% / 100 PH) durante 3 seg.",
+                    "markup": "<spellPassive>Activa:</spellPassive> Sona restaura <healing><number of=\"TotalHeal\">30/45/60/75/90 (+20% PH)</number> de Vida</healing> a ella y a un campeón aliado cercano, con prioridad al más herido. Luego comienza una nueva <keywordMajor>Melodía</keywordMajor>.<br><br><keywordMajor>Melodía:</keywordMajor> Sona obtiene un aura durante <number of=\"AuraDuration\">3</number> seg y les otorga a los campeones aliados un <shield>Escudo de <number of=\"TotalShield\">65/75/85/95/105 (+25% PH)</number></shield> durante <number of=\"ShieldDuration\">1.5</number> seg.<br><br>Obtiene una acumulación de <keywordMajor>Accelerando</keywordMajor> al curar a otro aliado herido y al proteger a otro aliado contra al menos <number of=\"AccelerandoShieldBreakpoint\">25/45/65/85/105</number> de daño con este escudo.<br><br><keywordMajor>Acorde Dominante, Diminuendo:</keywordMajor> Acorde Dominante también reduce el daño físico y mágico infligido por el objetivo en <number of=\"TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 PH)</number> durante <number of=\"DiminuendoDuration\">3</number> seg."
+                },
+                "CHERRY": {
+                    "values": {
+                        "HealRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "30/45/60/75/90 (+20% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        45,
+                                        60,
+                                        75,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% PH",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Activa: Sona restaura 30/45/60/75/90 (+20% PH) de Vida a ella y a un campeón aliado cercano, con prioridad al más herido. Luego comienza una nueva Melodía.\nMelodía: Sona obtiene un aura durante 3 seg y les otorga a los campeones aliados un Escudo de 25/45/65/85/105 (+25% PH) durante 1.5 seg.\nObtiene una acumulación de Accelerando al curar a otro aliado herido y al proteger a otro aliado contra al menos 25/45/65/85/105 de daño con este escudo.\nAcorde Dominante, Diminuendo: Acorde Dominante también reduce el daño físico y mágico infligido por el objetivo en 25% (+4% / 100 PH) durante 3 seg.",
+                    "markup": "<spellPassive>Activa:</spellPassive> Sona restaura <healing><number of=\"TotalHeal\">30/45/60/75/90 (+20% PH)</number> de Vida</healing> a ella y a un campeón aliado cercano, con prioridad al más herido. Luego comienza una nueva <keywordMajor>Melodía</keywordMajor>.<br><br><keywordMajor>Melodía:</keywordMajor> Sona obtiene un aura durante <number of=\"AuraDuration\">3</number> seg y les otorga a los campeones aliados un <shield>Escudo de <number of=\"TotalShield\">25/45/65/85/105 (+25% PH)</number></shield> durante <number of=\"ShieldDuration\">1.5</number> seg.<br><br>Obtiene una acumulación de <keywordMajor>Accelerando</keywordMajor> al curar a otro aliado herido y al proteger a otro aliado contra al menos <number of=\"AccelerandoShieldBreakpoint\">25/45/65/85/105</number> de daño con este escudo.<br><br><keywordMajor>Acorde Dominante, Diminuendo:</keywordMajor> Acorde Dominante también reduce el daño físico y mágico infligido por el objetivo en <number of=\"TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 PH)</number> durante <number of=\"DiminuendoDuration\">3</number> seg."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SonaWMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "SonaWPassiveAttack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SonaE",
+            "name": "Canción de la Celeridad",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Maná",
+            "range": [
+                430
+            ],
+            "summary": "Sona toca la Canción de la Celeridad y les otorga velocidad de movimiento adicional a los aliados cercanos. Sona obtiene un aura temporal que le otorga velocidad de movimiento adicional a los campeones aliados que entren a la zona.",
+            "description": "Activa: Comienza una nueva Melodía y recibe 20% (+2% / 100 PH) de Velocidad de Movimiento durante 3 seg, que se extiende hasta 7 seg si no recibe daño.\nMelodía: Sona obtiene un aura durante 3 seg y les otorga a los campeones aliados 10/12/14/16/18% (+2% / 100 PH) de Velocidad de Movimiento durante 3 seg.\nAcorde Dominante, Tempo: Acorde Dominante también Ralentiza al objetivo en 50% (+4% / 100 PH) durante 2 seg.",
+            "markup": "<spellPassive>Activa:</spellPassive> Comienza una nueva <keywordMajor>Melodía</keywordMajor> y recibe <speed><number of=\"TotalSelfMovementSpeed\" times=\"100\" unit=\"%\">20% (+2% / 100 PH)</number> de Velocidad de Movimiento</speed> durante <number of=\"SelfMovementSpeedDurationMin\">3</number> seg, que se extiende hasta <number of=\"SelfMovementSpeedDurationMax\">7</number> seg si no recibe daño. <br><br><keywordMajor>Melodía:</keywordMajor> Sona obtiene un aura durante <number of=\"AuraDuration\">3</number> seg y les otorga a los campeones aliados <speed><number of=\"TotalAllyMovementSpeed\" times=\"100\" unit=\"%\">10/12/14/16/18% (+2% / 100 PH)</number> de Velocidad de Movimiento</speed> durante <number of=\"AllyMovementSpeedDuration\">3</number> seg.<br><br><keywordMajor>Acorde Dominante, Tempo:</keywordMajor> Acorde Dominante también <status>Ralentiza</status> al objetivo en <number of=\"TotalTempoMoveSpeedSlow\" times=\"100\" unit=\"%\">50% (+4% / 100 PH)</number> durante <number of=\"TempoDuration\">2</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "AllyBaseMovementSpeed": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "AllyMovementSpeedDuration": [
+                    3
+                ],
+                "AuraDuration": [
+                    3
+                ],
+                "AuraRange": [
+                    400
+                ],
+                "BaseGlobalCD": [
+                    0.5
+                ],
+                "SelfBaseMovementSpeed": [
+                    0.2
+                ],
+                "SelfMovementSpeedDurationMax": [
+                    7
+                ],
+                "SelfMovementSpeedDurationMin": [
+                    3
+                ],
+                "TempoDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalAllyMovementSpeed": {
+                    "text": "10/12/14/16/18% (+2% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.12,
+                                0.14,
+                                0.16,
+                                0.18
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 PH",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalSelfMovementSpeed": {
+                    "text": "20% (+2% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 PH",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalTempoMoveSpeedSlow": {
+                    "text": "50% (+4% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 PH",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SonaEPassiveAttack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                430
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SonaR",
+            "name": "Crescendo",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                900
+            ],
+            "summary": "Sona toca su acorde definitivo para aturdir a campeones enemigos y obligarlos a bailar, lo que les inflige daño mágico.",
+            "description": "Sona lanza un acorde irresistible para aturdir a los enemigos durante 1.5 seg e infligirles 150/250/350 (+50% PH) de daño mágico.",
+            "details": "Los enemigos que sepan bailar, bailarán durante el aturdimiento.",
+            "markup": "Sona lanza un acorde irresistible para <status>aturdir</status> a los enemigos durante <number of=\"StunDuration\">1.5</number> seg e infligirles <magicDamage><number of=\"TotalDamage\">150/250/350 (+50% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SonaR",
+                    "speed": 2400,
+                    "width": 140,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Protector de aliados",
+        "Control de masas"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0189
+        }
+    ],
+    "attack": {
+        "castTime": 0.26680326,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "SonaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "SonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

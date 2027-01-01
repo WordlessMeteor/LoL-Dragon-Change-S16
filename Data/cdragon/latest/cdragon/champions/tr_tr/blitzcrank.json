@@ -1,0 +1,802 @@
+{
+    "id": 53,
+    "alias": "Blitzcrank",
+    "name": "Blitzcrank",
+    "title": "Büyük Buharlı Golem",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/53.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 109,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 267,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ManaBarrierIcon",
+            "name": "Mana Bariyeri",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankp.png",
+            "ranks": 1,
+            "summary": "Blitzcrank canı azaldığında manasına bağlı olarak bir kalkan kazanır.",
+            "description": "Blitzcrank canı %30 değerinin altına düştüğünde 10 saniyeliğine 35% azami mana Kalkan kazanır.",
+            "markup": "Blitzcrank canı %<number of=\"HealthThreshold\" times=\"100\">30</number> değerinin altına düştüğünde <number of=\"ShieldDuration\">10</number> saniyeliğine <shield><number of=\"ShieldAmount\">35% azami mana</number> Kalkan</shield> kazanır.",
+            "values": {
+                "Cooldown": [
+                    90
+                ],
+                "HealthThreshold": [
+                    0.3
+                ],
+                "ManaPercent": [
+                    0.35
+                ],
+                "ManaRatio": [
+                    1
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "35% azami mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% azami mana",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            20
+                        ],
+                        "ManaRatio": [
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RocketGrab",
+            "name": "Roket El",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankq.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1079
+            ],
+            "summary": "Blitzcrank'in ateşlediği sağ eli, yoluna çıkan ilk rakibe hasar verir ve onu Blitzcrank'e doğru çeker.",
+            "description": "Blitzcrank sağ elini ateşleyerek isabet alan ilk rakibi kendine çeker ve ona 110/160/210/260/310 (+120% YG) Büyü Hasarı verir.",
+            "markup": "Blitzcrank sağ elini ateşleyerek isabet alan ilk rakibi kendine <status>çeker</status> ve ona <magicDamage><number of=\"TotalDamage\">110/160/210/260/310 (+120% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "110/160/210/260/310"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "CherryBonusHaste": [
+                    0
+                ],
+                "LolipopLength": [
+                    70
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "110/160/210/260/310 (+120% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% YG",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ],
+                        "CherryBonusHaste": [
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "110/160/210/260/310 (+150% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        160,
+                                        210,
+                                        260,
+                                        310
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% YG",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Blitzcrank sağ elini ateşleyerek isabet alan ilk rakibi kendine çeker ve ona 110/160/210/260/310 (+150% YG) Büyü Hasarı verir.",
+                    "markup": "Blitzcrank sağ elini ateşleyerek isabet alan ilk rakibi kendine <status>çeker</status> ve ona <magicDamage><number of=\"TotalDamage\">110/160/210/260/310 (+150% YG)</number> Büyü Hasarı</magicDamage> verir."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RocketGrabMissile",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1079
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Overdrive",
+            "name": "Gazla",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankw.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Blitzcrank kendini aşırı yükleyerek büyük oranda hareket ve saldırı hızı kazanır. Etki sona erdikten sonra geçici olarak yavaşlar.",
+            "description": "Blitzcrank 5 saniyeliğine yüklenerek azalarak kaybolacak şekilde %60/65/70/75/80 Hareket Hızı ve %30/40/50/60/70 Saldırı Hızı kazanır.\nArdından Blitzcrank 1.5 saniyeliğine %30 yavaşlar.",
+            "details": "Hareket hızı 2.5 saniye içinde azalarak %10 olur.",
+            "markup": "Blitzcrank <number of=\"Duration\">5</number> saniyeliğine yüklenerek <speed>azalarak kaybolacak şekilde %<number of=\"MoveSpeedMod\" times=\"100\">60/65/70/75/80</number> Hareket Hızı</speed> ve <attackSpeed>%<number of=\"AttackSpeedMod\" times=\"100\">30/40/50/60/70</number> Saldırı Hızı</attackSpeed> kazanır.<br><br>Ardından Blitzcrank <number of=\"SlowDuration\">1.5</number> saniyeliğine %<number of=\"MoveSpeedModReduction\" times=\"100\">30</number> <status>yavaşlar</status>.",
+            "levelUp": [
+                {
+                    "name": "Hareket Hızı",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Saldırı Hızı",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "Duration": [
+                    5
+                ],
+                "MoveSpeedMod": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "MoveSpeedModMin": [
+                    0.1
+                ],
+                "MoveSpeedModMinTime": [
+                    2.5
+                ],
+                "MoveSpeedModReduction": [
+                    0.3
+                ],
+                "PercentHealthDamage": [
+                    0.01
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{c01903c1}": {
+                    "text": "60–220 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140,
+                                160,
+                                165,
+                                170,
+                                175,
+                                180,
+                                185,
+                                190,
+                                195,
+                                200,
+                                205,
+                                210,
+                                215,
+                                220
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackSpeedMod": [
+                            0.7,
+                            0.75,
+                            0.8,
+                            0.85,
+                            0.9
+                        ],
+                        "MoveSpeedModReduction": [
+                            0.2
+                        ],
+                        "SlowDuration": [
+                            1
+                        ]
+                    },
+                    "description": "Blitzcrank 5 saniyeliğine yüklenerek azalarak kaybolacak şekilde %60/65/70/75/80 Hareket Hızı ve %70/75/80/85/90 Saldırı Hızı kazanır.\nArdından Blitzcrank 1 saniyeliğine %20 yavaşlar.",
+                    "markup": "Blitzcrank <number of=\"Duration\">5</number> saniyeliğine yüklenerek <speed>azalarak kaybolacak şekilde %<number of=\"MoveSpeedMod\" times=\"100\">60/65/70/75/80</number> Hareket Hızı</speed> ve <attackSpeed>%<number of=\"AttackSpeedMod\" times=\"100\">70/75/80/85/90</number> Saldırı Hızı</attackSpeed> kazanır.<br><br>Ardından Blitzcrank <number of=\"SlowDuration\">1</number> saniyeliğine %<number of=\"MoveSpeedModReduction\" times=\"100\">20</number> <status>yavaşlar</status>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PowerFist",
+            "name": "Güç Yumruğu",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcranke.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Blitzcrank yumruğunu güçlendirerek bir sonraki saldırısının iki kat hasar vermesini ve hedefini havaya savurmasını sağlar.",
+            "description": "Blitzcrank yumruğunu güçlendirerek bir sonraki saldırısının hedefini 1 saniyeliğine havaya savurmasını ve ona 200% SG (+25% YG) Fiziksel Hasar vermesini sağlar.",
+            "markup": "Blitzcrank yumruğunu güçlendirerek bir sonraki saldırısının hedefini <number of=\"CCDuration\">1</number> saniyeliğine <status>havaya savurmasını</status> ve ona <physicalDamage><number of=\"TotalDamage\">200% SG (+25% YG)</number> Fiziksel Hasar</physicalDamage> vermesini sağlar.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "7/6.5/6/5.5/5"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200% SG (+25% YG)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% SG",
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% YG",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{a9d6b924}": {
+                    "text": "175% SG (+125% YG)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "175% SG",
+                            "values": [
+                                1.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% YG",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "StaticField",
+            "name": "Statik Alan",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankr.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                40,
+                20
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Blitzcrank'in saldırdığı rakipler, işaretlenerek 1 saniyenin ardından yıldırım hasarı alır. Ayrıca Blitzcrank bu yeteneği etkinleştirdiğinde yakınındaki rakiplerin kalkanlarını kaldırır, onlara hasar verir ve kısa süreliğine onları susturur.",
+            "description": "Pasif: Bu yetenek kullanılabilir haldeyken Blitzcrank'in yumrukları yıldırımlarla güçlenerek saldırdığı rakipleri işaretler. Hedefler, 1 saniyenin ardından çarpılarak 50/100/150 (+30/40/50% YG) (+2% azami mana) Büyü Hasarı alır.\nAktif: Blitzcrank aşırı yüklenerek yakınındaki rakiplere 275/400/525 (+100% YG) Büyü Hasarı verir ve onları 0.5 saniyeliğine susturur. Ayrıca rakiplerin sahip olduğu kalkanlar da yok edilir.",
+            "details": "Canavarların kalkanlarını kırmaz.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Bu yetenek kullanılabilir haldeyken Blitzcrank'in yumrukları yıldırımlarla güçlenerek saldırdığı rakipleri işaretler. Hedefler, 1 saniyenin ardından çarpılarak <magicDamage><number of=\"PassiveDamage\">50/100/150 (+30/40/50% YG) (+2% azami mana)</number> Büyü Hasarı</magicDamage> alır.<br><br><spellActive>Aktif:</spellActive> Blitzcrank aşırı yüklenerek yakınındaki rakiplere <magicDamage><number of=\"ActiveDamage\">275/400/525 (+100% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"SilenceDuration\">0.5</number> saniyeliğine <status>susturur</status>. Ayrıca rakiplerin sahip olduğu kalkanlar da yok edilir.",
+            "levelUp": [
+                {
+                    "name": "Pasif Taban Hasarı",
+                    "text": "50/100/150"
+                },
+                {
+                    "name": "Pasif YG Oranı",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Aktif Taban Hasarı",
+                    "text": "275/400/525"
+                },
+                {
+                    "name": "Aktifinin bekleme süresi",
+                    "text": "60/40/20"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveBaseDamage": [
+                    275,
+                    400,
+                    525
+                ],
+                "ActiveRange": [
+                    600
+                ],
+                "PassiveAPRatio": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "PassiveBaseDamage": [
+                    50,
+                    100,
+                    150
+                ],
+                "PassiveManaRatio": [
+                    0.05
+                ],
+                "SilenceDuration": [
+                    0.5
+                ],
+                "ZapCountdown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "275/400/525 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                275,
+                                400,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "50/100/150 (+30/40/50% YG) (+2% azami mana)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30/40/50% YG",
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "2% azami mana",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveAPRatio": [
+                            1.3
+                        ],
+                        "PassiveAPRatio": [
+                            0.4,
+                            0.5,
+                            0.6
+                        ],
+                        "PassiveBaseDamage": [
+                            60,
+                            110,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "275/400/525 (+130% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        275,
+                                        400,
+                                        525
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% YG",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveDamage": {
+                            "text": "60/110/160 (+40/50/60% YG) (+2% azami mana)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40/50/60% YG",
+                                    "values": [
+                                        0.4,
+                                        0.5,
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% azami mana",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Bu yetenek kullanılabilir haldeyken Blitzcrank'in yumrukları yıldırımlarla güçlenerek saldırdığı rakipleri işaretler. Hedefler, 1 saniyenin ardından çarpılarak 60/110/160 (+40/50/60% YG) (+2% azami mana) Büyü Hasarı alır.\nAktif: Blitzcrank aşırı yüklenerek yakınındaki rakiplere 275/400/525 (+130% YG) Büyü Hasarı verir ve onları 0.5 saniyeliğine susturur. Ayrıca rakiplerin sahip olduğu kalkanlar da yok edilir.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Bu yetenek kullanılabilir haldeyken Blitzcrank'in yumrukları yıldırımlarla güçlenerek saldırdığı rakipleri işaretler. Hedefler, 1 saniyenin ardından çarpılarak <magicDamage><number of=\"PassiveDamage\">60/110/160 (+40/50/60% YG) (+2% azami mana)</number> Büyü Hasarı</magicDamage> alır.<br><br><spellActive>Aktif:</spellActive> Blitzcrank aşırı yüklenerek yakınındaki rakiplere <magicDamage><number of=\"ActiveDamage\">275/400/525 (+130% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"SilenceDuration\">0.5</number> saniyeliğine <status>susturur</status>. Ayrıca rakiplerin sahip olduğu kalkanlar da yok edilir."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Çatışma Başlatma",
+        "Kitle Kontrolü"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03953
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BlitzcrankBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "BlitzcrankCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BlitzcrankBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

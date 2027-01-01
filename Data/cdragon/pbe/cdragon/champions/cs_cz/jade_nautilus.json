@@ -1,0 +1,762 @@
+{
+    "id": 60111,
+    "alias": "Jade_Nautilus",
+    "name": "Nautilus",
+    "title": "Titán z hlubin",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60111.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 55.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.613,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.613,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 86,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 50,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NautilusPassive",
+            "name": "Ochromující úder",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "Nautilovy základní útoky způsobují bonusové fyzické poškození a znemožňují cíli pohyb. Tento efekt se na tomtéž cíli může projevit jen jednou za několik sekund.",
+            "description": "Nautilův první útok proti cíli způsobí 8–110 (Úroveň 1–18) bodů bonusového fyzického poškození a na 0.5/0.75/1 (Úroveň 1/7/13) sek. ho znehybní.\nTento efekt má přebíjecí dobu 9.75 sek.",
+            "markup": "Nautilův první útok proti cíli způsobí <physicalDamage><number of=\"BonusDamage\">8–110 (Úroveň 1–18)</number> bodů bonusového fyzického poškození</physicalDamage> a na <number of=\"RootDuration\">0.5/0.75/1 (Úroveň 1/7/13)</number> sek. ho <status>znehybní</status>.<br><br>Tento efekt má přebíjecí dobu <number of=\"PerTargetCD\">9.75</number> sek.",
+            "formulas": {
+                "BonusDamage": {
+                    "text": "8–110 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110
+                            ]
+                        }
+                    ]
+                },
+                "PerTargetCD": {
+                    "text": "9.75",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.5/0.75/1 (Úroveň 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NautilusQ",
+            "name": "Zakotvit",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Nautilus vrhne vpřed svou kotvu. Pokud s ní zasáhne šampiona, sebe i svého protivníka přitáhne k sobě navzájem. Jestliže s ní zasáhne terén, přitáhne se Nautilus ke kotvě a přebíjecí doba schopnosti Zakotvit se zkrátí.",
+            "description": "Nautilus vrhne vpřed svou kotvu. Pokud zasáhne nepřítele, přitáhnou se s Nautilem navzájem k sobě, cíl utrpí 60/105/150/195/240 (+75% SS) bodů magického poškození a bude na chvíli omráčen.\nZásah terénu naopak přitáhne Nautila vpřed a zkrátí přebíjecí dobu této schopnosti o 50%.",
+            "markup": "Nautilus vrhne vpřed svou kotvu. Pokud zasáhne nepřítele, přitáhnou se s Nautilem navzájem k sobě, cíl utrpí <magicDamage><number of=\"QDamageCalc\">60/105/150/195/240 (+75% SS)</number> bodů magického poškození</magicDamage> a bude na chvíli <status>omráčen</status>.<br><br>Zásah terénu naopak <status>přitáhne</status> Nautila vpřed a zkrátí přebíjecí dobu této schopnosti o <number of=\"TerrainCDR\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "60/105/150/195/240 (+75% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SS",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusQ_Missile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NautilusW",
+            "name": "Titánův hněv",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Nautilus získá dočasný štít. Dokud nedojde k jeho zničení, způsobují Nautilovy útoky cíli i okolním nepřátelům poškození rozložené v čase.",
+            "description": "Nautilus se obklopí temnou energií, která mu na 10 sek. poskytne štít o síle 100/150/200/250/300 (+15% bonusového zdraví) bodů.\nDokud štít trvá, Nautilovy útoky způsobují cíli a okolním nepřátelům 40/65/90/115/140 (+40% SS) bodů magického poškození po dobu 2 sek.",
+            "markup": "Nautilus se obklopí temnou energií, která mu na <number of=\"ShieldDuration\">10</number> sek. poskytne <shield>štít o síle <number of=\"ShieldCalc\">100/150/200/250/300 (+15% bonusového zdraví)</number> bodů</shield>.<br><br>Dokud <shield>štít</shield> trvá, Nautilovy útoky způsobují cíli a okolním nepřátelům <magicDamage><number of=\"DotDamageCalc\">40/65/90/115/140 (+40% SS)</number> bodů magického poškození</magicDamage> po dobu <number of=\"DotDuration\">2</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Síla štítu",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Magické poškození",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DotDuration": [
+                    2
+                ],
+                "ShieldBase": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "ShieldDuration": [
+                    10
+                ],
+                "ShieldHealthRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "40/65/90/115/140 (+40% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "100/150/200/250/300 (+15% bonusového zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% bonusového zdraví",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NautilusE",
+            "name": "Výbušná vlna",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Nautilus udeří do země a oblast kolem něj vybuchne v sérii tří výbuchů. Každý výbuch nepřátele poškodí a zpomalí.",
+            "description": "Nautilus udeří do země a vyvolá tři exploze. Každá z nich způsobí 60/100/140/180/220 (+50% SS) bodů magického poškození a zpomalí nepřátele o 30/35/40/45/50%. Zpomalení během 2 sek. postupně odezní. Jednotku může zasáhnout více explozí, ale každá další jí způsobí jen 30/50/70/90/110 (+25% SS) bodů poškození.",
+            "markup": "Nautilus udeří do země a vyvolá tři exploze. Každá z nich způsobí <magicDamage><number of=\"DamageCalc\">60/100/140/180/220 (+50% SS)</number> bodů magického poškození</magicDamage> a <status>zpomalí</status> nepřátele o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>. Zpomalení během <number of=\"SlowDuration\">2</number> sek. postupně odezní. Jednotku může zasáhnout více explozí, ale každá další jí způsobí jen <magicDamage><number of=\"{df5a5e5b}\">30/50/70/90/110 (+25% SS)</number> bodů poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/100/140/180/220 (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "50% SS",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{df5a5e5b}": {
+                    "text": "30/50/70/90/110 (+25% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SS",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusE_Splash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NautilusR",
+            "name": "Hloubková nálož",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Nautilus do země vypustí tlakovou vlnu, která se požene za vybraným protivníkem. Tato tlaková vlna zemi nad sebou roztrhne a vyhodí nepřátele do vzduchu. Když vlna dorazí ke zvolenému cíli, vyhodí ho výbuch do vzduchu a omráčí ho.",
+            "description": "Nautilus vyšle tlakovou vlnu, která pronásleduje nepřátelského šampiona, způsobí mu 200/325/450 (+80% SS) bodů magického poškození, vyhodí ho do vzduchu a na 1/1.5/2 sek. ho omráčí. Tato tlaková vlna ostatní zasažené nepřátele také vyhodí do vzduchu, omráčí je a způsobí jim 125/175/225 (+40% SS) bodů magického poškození.",
+            "markup": "Nautilus vyšle tlakovou vlnu, která pronásleduje nepřátelského šampiona, způsobí mu <magicDamage><number of=\"PrimaryTargetDamage\">200/325/450 (+80% SS)</number> bodů magického poškození</magicDamage>, <status>vyhodí ho do vzduchu</status> a na <number of=\"StunDuration\">1/1.5/2</number> sek. ho <status>omráčí</status>. Tato tlaková vlna ostatní zasažené nepřátele také <status>vyhodí do vzduchu</status>, <status>omráčí</status> je a způsobí jim <magicDamage><number of=\"SecondaryTargetDamage\">125/175/225 (+40% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození výbuchem",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Trvání omráčení",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "Poškození při průchodu",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "200/325/450 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Zahajovač bojů",
+        "Omezující efekty"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

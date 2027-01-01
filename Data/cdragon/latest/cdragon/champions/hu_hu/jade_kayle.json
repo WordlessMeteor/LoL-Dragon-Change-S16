@@ -1,0 +1,628 @@
+{
+    "id": 60010,
+    "alias": "Jade_Kayle",
+    "name": "Kayle",
+    "title": "Az igazságosztó",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60010.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 56.3,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 501,
+        "healthPerLevel": 93,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "magicResistPerLevel": 0.75,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.485,
+        "manaRegenPerLevel": 0.065,
+        "moveSpeed": 335,
+        "selectionHeight": 240,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KaylePassive",
+            "name": "Szent szenvedély",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_eyeforaneye.png",
+            "ranks": 1,
+            "summary": "Kayle a varázserejével arányosan sebzésre, a sebzésével arányosan pedig varázserőre tesz szert.",
+            "description": "Kayle a varázsereje 15%-ával egyenlő sebzésre és a sebzésének 30%-ával egyenlő varázserőre tesz szert.\nJelenlegi bónuszok: @f1@ varázserő és @f2@ sebzés.",
+            "markup": "Kayle a varázsereje <number of=\"ADfromAP\" times=\"100\" unit=\"%\">15%</number>-ával egyenlő <physicalDamage>sebzésre</physicalDamage> és a sebzésének <number of=\"APfromAD\" times=\"100\" unit=\"%\">30%</number>-ával egyenlő <magicDamage>varázserőre</magicDamage> tesz szert.<br><br>Jelenlegi bónuszok: <magicDamage>@f1@ varázserő</magicDamage> és <physicalDamage>@f2@ sebzés</physicalDamage>.",
+            "values": {
+                "ADfromAP": [
+                    0.15
+                ],
+                "APfromAD": [
+                    0.3
+                ],
+                "LevelOneAP": [
+                    16.89
+                ]
+            },
+            "formulas": {
+                "{2c5d3763}": {
+                    "text": "16.89–32.19 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16.89,
+                                17.79,
+                                18.69,
+                                19.59,
+                                20.49,
+                                21.39,
+                                22.29,
+                                23.19,
+                                24.09,
+                                24.99,
+                                25.89,
+                                26.79,
+                                27.69,
+                                28.59,
+                                29.49,
+                                30.39,
+                                31.29,
+                                32.19
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KayleQ",
+            "name": "Leszámolás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_reckoning.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Kayle lesújt egy célpontra, amivel sebzést okoz, csökkenti a célpont mozgási sebességét és egy Szent szenvedély jelzőt alkalmaz rá.",
+            "description": "Kayle lesújt egy célpontra, akinek 60/110/160/210/260 (+80% varázserő) varázssebzést okoz, valamint 3 másodpercre 35/40/45/50/55%-kal lelassítja, és ezalatt 8/10/12/14/16%-kal nagyobb sebzést okoz neki.",
+            "markup": "Kayle lesújt egy célpontra, akinek <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+80% varázserő)</number> varázssebzést</magicDamage> okoz, valamint <number of=\"Duration\">3</number> másodpercre <number of=\"SlowPercent\" unit=\"%\">35/40/45/50/55%</number>-kal <status>lelassítja</status>, és ezalatt <number of=\"DamageAmp\" times=\"100\" unit=\"%\">8/10/12/14/16%</number>-kal nagyobb sebzést okoz neki.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Sebzésnövelés",
+                    "text": "8/10/12/14/16%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "DamageAmp": [
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16
+                ],
+                "Duration": [
+                    3
+                ],
+                "SlowPercent": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+80% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_KayleQ",
+                    "speed": 1000,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KayleW",
+            "name": "Isteni áldás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_angelicembrace.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Kayle megáld egy szövetséges hőst, amivel megnöveli a mozgási sebességét és gyógyítja őt.",
+            "description": "Kayle megáld egy szövetséges hőst, amivel 10 másodpercre 12%-kal megnöveli a mozgási sebességét, és visszatölt neki 65/105/145/185/225 (+50% varázserő) életerőt.",
+            "markup": "Kayle megáld egy szövetséges hőst, amivel <number of=\"Duration\">10</number> másodpercre <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">12%</number>-kal megnöveli a <speed>mozgási sebességét</speed>, és visszatölt neki <healing><number of=\"TotalHeal\">65/105/145/185/225 (+50% varázserő)</number> életerőt</healing>.",
+            "levelUp": [
+                {
+                    "name": "Gyógyítás",
+                    "text": "65/105/145/185/225"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseHeal": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "Duration": [
+                    10
+                ],
+                "MoveSpeed": [
+                    0.12
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "65/105/145/185/225 (+50% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                700
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KayleE",
+            "name": "Szent harag",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_righteousfury.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "summary": "Kayle megnöveli a támadási hatótávját, és az alaptámadásai további sebzést okoznak a célpontnak és a közeli ellenfeleknek.",
+            "description": "Kayle 10 másodpercig 400 támadási hatótávra tesz szert, és 4/10/16/22/28 (+30% varázserő) további varázssebzést okoz a találatokkal. A közeli ellenfelek 4/10/16/22/28 (+20/25/30/35/40% sebzés) (+30% varázserő) varázssebzést szenvednek el támadáskor.",
+            "markup": "Kayle <number of=\"Duration\">10</number> másodpercig <number of=\"BonusRange\">400</number> támadási hatótávra tesz szert, és <magicDamage><number of=\"TargetDamage\">4/10/16/22/28 (+30% varázserő)</number> további varázssebzést</magicDamage> okoz a találatokkal. A közeli ellenfelek <magicDamage><number of=\"SplashDamage\">4/10/16/22/28 (+20/25/30/35/40% sebzés) (+30% varázserő)</number> varázssebzést</magicDamage> szenvednek el támadáskor.",
+            "levelUp": [
+                {
+                    "name": "Alapsebzés",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "Szétterülő sebzés",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "BonusRange": [
+                    400
+                ],
+                "Duration": [
+                    10
+                ],
+                "SplashADRatio": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SplashRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "SplashDamage": {
+                    "text": "4/10/16/22/28 (+20/25/30/35/40% sebzés) (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/25/30/35/40% sebzés",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TargetDamage": {
+                    "text": "4/10/16/22/28 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.1,
+            "targeting": "self",
+            "canCancelChannel": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KayleR",
+            "name": "Intervenció",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_intervention.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100,
+                75,
+                50
+            ],
+            "costText": "100/75/50 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Kayle szent fénnyel veszi körül a célpontját, amivel rövid ideig immunissá teszi minden sebzéssel szemben.",
+            "description": "Kayle szent fényt sugároz egy szövetséges hősre, aki 2.5 másodpercre sebezhetetlenné válik.",
+            "markup": "Kayle szent fényt sugároz egy szövetséges hősre, aki <number of=\"Duration\">2.5</number> másodpercre sebezhetetlenné válik.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "90/75/60"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Szuperlövész",
+        "Alaptámadás"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KayleBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KayleCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

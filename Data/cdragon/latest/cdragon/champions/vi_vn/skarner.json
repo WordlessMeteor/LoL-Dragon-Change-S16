@@ -1,0 +1,979 @@
+{
+    "id": 72,
+    "alias": "Skarner",
+    "name": "Skarner",
+    "title": "Thần Quyền Cổ Đại",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/72.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SkarnerPassive",
+            "name": "Chuỗi Rung Chấn",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_passive.png",
+            "ranks": 1,
+            "summary": "Đòn đánh, Mặt Đất Vụn Vỡ, Chấn Động và Giam Cầm của Skarner sẽ đặt cộng dồn Rung Chấn lên kẻ địch. Ở cộng dồn Rung Chấn tối đa, kẻ địch sẽ phải nhận sát thương phép theo Máu tối đa trong thời gian tác dụng.",
+            "description": "Đòn đánh, Mặt Đất Vụn Vỡ, Chấn Động và Giam Cầm của Skarner sẽ đặt cộng dồn Rung Chấn lên kẻ địch trong 4 giây. Khi đạt 3 cộng dồn Rung Chấn, kẻ địch sẽ phải nhận sát thương phép bằng 5–9% (Cấp độ 1–18) Máu tối đa trong thời gian tác dụng.",
+            "details": "Tổng sát thương gây lên quái tối đa là 100–300 (Cấp độ 1–18).",
+            "markup": "Đòn đánh, <spellName>Mặt Đất Vụn Vỡ</spellName>, <spellName>Chấn Động</spellName> và <spellName>Giam Cầm</spellName> của Skarner sẽ đặt cộng dồn <keywordMajor>Rung Chấn</keywordMajor> lên kẻ địch trong <number of=\"Duration\">4</number> giây. Khi đạt <number of=\"StacksToTriggerPassive\">3</number> cộng dồn <keywordMajor>Rung Chấn</keywordMajor>, kẻ địch sẽ phải nhận <magicDamage>sát thương phép bằng <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">5–9% (Cấp độ 1–18)</number> Máu tối đa</magicDamage> trong thời gian tác dụng.",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "StacksToTriggerPassive": [
+                    3
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageMonsterCap": {
+                    "text": "100–300 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamage": {
+                    "text": "5–9% (Cấp độ 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.0523529,
+                                0.0547059,
+                                0.0570588,
+                                0.0594118,
+                                0.0617647,
+                                0.0641176,
+                                0.0664706,
+                                0.0688235,
+                                0.0711765,
+                                0.0735294,
+                                0.0758824,
+                                0.0782353,
+                                0.0805882,
+                                0.0829412,
+                                0.0852941,
+                                0.0876471,
+                                0.09
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SkarnerQ",
+            "name": "Mặt Đất Vụn Vỡ / Chấn Động",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                6.75,
+                5.5,
+                4.25,
+                3
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Năng Lượng",
+            "summary": "Skarner xé toạc mặt đất, lấy ra một tảng đá giúp cường hóa các đòn đánh và có thể ném đi như một vật thể tấn công cực mạnh.",
+            "description": "Skarner xé toạc mặt đất, lấy ra một tảng đá giúp cường hóa 3 Đòn Đánh tiếp theo với 20/25/30/35/40% Tốc Độ Đánh và gây 10/20/30/40/50 (+90% SMCK cộng thêm) (+3% Máu cộng thêm) sát thương vật lý lên những kẻ địch xung quanh. Đòn Đánh cuối cùng sẽ gây thêm 11% Máu tối đa thành sát thương vật lý và Làm Chậm những kẻ địch trúng chiêu đi 40% trong 1 giây.\nTái Kích Hoạt: Skarner kết thúc Kỹ Năng này và ném tảng đá ra xa, gây 10/20/30/40/50 (+90% SMCK cộng thêm) (+3% Máu cộng thêm) + 11% Máu tối đa thành sát thương vật lý, đồng thời Làm Chậm kẻ địch đầu tiên trúng chiêu và những kẻ địch khác xung quanh đi 40% trong 1 giây.",
+            "details": "Sát thương theo Phần trăm Máu tối đa lên quái là 150/200/250/300/350.\nKỹ Năng này gây 100% sát thương lên công trình.",
+            "markup": "Skarner xé toạc mặt đất, lấy ra một tảng đá giúp cường hóa 3 Đòn Đánh tiếp theo với <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> Tốc Độ Đánh</attackSpeed> và gây <physicalDamage><number of=\"AbilityDamage\">10/20/30/40/50 (+90% SMCK cộng thêm) (+3% Máu cộng thêm)</number> sát thương vật lý</physicalDamage> lên những kẻ địch xung quanh. Đòn Đánh cuối cùng sẽ gây thêm <physicalDamage><number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">11%</number> Máu tối đa thành sát thương vật lý</physicalDamage> và <status>Làm Chậm</status> những kẻ địch trúng chiêu đi <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> trong <number of=\"SlowDuration\">1</number> giây.<br><br><recast>Tái Kích Hoạt:</recast> Skarner kết thúc Kỹ Năng này và ném tảng đá ra xa, gây <physicalDamage><number of=\"AbilityDamage\">10/20/30/40/50 (+90% SMCK cộng thêm) (+3% Máu cộng thêm)</number> + <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">11%</number> Máu tối đa thành sát thương vật lý</physicalDamage>, đồng thời <status>Làm Chậm</status> kẻ địch đầu tiên trúng chiêu và những kẻ địch khác xung quanh đi <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> trong <number of=\"SlowDuration\">1</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Tối Đa Lên Quái",
+                    "text": "150/200/250/300/350"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "8/6.75/5.5/4.25/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "AttackRadius": [
+                    300
+                ],
+                "AttackRange": [
+                    25
+                ],
+                "AttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusHealthRatio": [
+                    0.03
+                ],
+                "MaxHPPercent": [
+                    0.11
+                ],
+                "MonsterDamageCap": [
+                    150,
+                    200,
+                    250,
+                    300,
+                    350
+                ],
+                "RockHoldDuration": [
+                    5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    0.4
+                ],
+                "TurretDamageMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "AbilityDamage": {
+                    "text": "10/20/30/40/50 (+90% SMCK cộng thêm) (+3% Máu cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% SMCK cộng thêm",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3% Máu cộng thêm",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1.5
+                        ],
+                        "BaseDamage": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ],
+                        "MaxHPPercent": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "AbilityDamage": {
+                            "text": "20/40/60/80/100 (+150% SMCK cộng thêm) (+3% Máu cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% SMCK cộng thêm",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "3% Máu cộng thêm",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner xé toạc mặt đất, lấy ra một tảng đá giúp cường hóa 3 Đòn Đánh tiếp theo với 20/25/30/35/40% Tốc Độ Đánh và gây 20/40/60/80/100 (+150% SMCK cộng thêm) (+3% Máu cộng thêm) sát thương vật lý lên những kẻ địch xung quanh. Đòn Đánh cuối cùng sẽ gây thêm 12% Máu tối đa thành sát thương vật lý và Làm Chậm những kẻ địch trúng chiêu đi 40% trong 1 giây.\nTái Kích Hoạt: Skarner kết thúc Kỹ Năng này và ném tảng đá ra xa, gây 20/40/60/80/100 (+150% SMCK cộng thêm) (+3% Máu cộng thêm) + 12% Máu tối đa thành sát thương vật lý, đồng thời Làm Chậm kẻ địch đầu tiên trúng chiêu và những kẻ địch khác xung quanh đi 40% trong 1 giây.",
+                    "markup": "Skarner xé toạc mặt đất, lấy ra một tảng đá giúp cường hóa 3 Đòn Đánh tiếp theo với <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> Tốc Độ Đánh</attackSpeed> và gây <physicalDamage><number of=\"AbilityDamage\">20/40/60/80/100 (+150% SMCK cộng thêm) (+3% Máu cộng thêm)</number> sát thương vật lý</physicalDamage> lên những kẻ địch xung quanh. Đòn Đánh cuối cùng sẽ gây thêm <physicalDamage><number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">12%</number> Máu tối đa thành sát thương vật lý</physicalDamage> và <status>Làm Chậm</status> những kẻ địch trúng chiêu đi <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> trong <number of=\"SlowDuration\">1</number> giây.<br><br><recast>Tái Kích Hoạt:</recast> Skarner kết thúc Kỹ Năng này và ném tảng đá ra xa, gây <physicalDamage><number of=\"AbilityDamage\">20/40/60/80/100 (+150% SMCK cộng thêm) (+3% Máu cộng thêm)</number> + <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">12%</number> Máu tối đa thành sát thương vật lý</physicalDamage>, đồng thời <status>Làm Chậm</status> kẻ địch đầu tiên trúng chiêu và những kẻ địch khác xung quanh đi <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> trong <number of=\"SlowDuration\">1</number> giây."
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "SkarnerQClawAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        50
+                    ]
+                },
+                {
+                    "spell": "SkarnerQRockThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SkarnerW",
+            "name": "Pháo Đài Địa Chấn",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Năng Lượng",
+            "range": [
+                700
+            ],
+            "summary": "Skarner nhận 1 lớp lá chắn và tạo ra một cơn động đất gây sát thương và làm chậm kẻ địch.",
+            "description": "Skarner nhận 8% Máu tối đa Lá Chắn trong 2.5 giây và kích hoạt một cơn động đất gây 50/70/90/110/130 (+80% SMPT) sát thương phép và Làm Chậm kẻ địch gần bên đi 20% trong 1 giây.",
+            "markup": "Skarner nhận <shield><number of=\"InitialShield\">8% Máu tối đa</number> Lá Chắn</shield> trong <number of=\"ShieldDuration\">2.5</number> giây và kích hoạt một cơn động đất gây <magicDamage><number of=\"Damage\">50/70/90/110/130 (+80% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch gần bên đi <number of=\"SlowEffect\" times=\"-100\" unit=\"%\">20%</number> trong <number of=\"SlowDuration\">1</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "DamageAPRatio": [
+                    0.8
+                ],
+                "InitialShieldRatio": [
+                    0.08
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowEffect": [
+                    -0.2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/70/90/110/130 (+80% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialShield": {
+                    "text": "8% Máu tối đa",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8% Máu tối đa",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/70/90/110/130 (+120% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% SMPT",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner nhận 8% Máu tối đa Lá Chắn trong 2.5 giây và kích hoạt một cơn động đất gây 50/70/90/110/130 (+120% SMPT) sát thương phép và Làm Chậm kẻ địch gần bên đi 20% trong 1 giây.",
+                    "markup": "Skarner nhận <shield><number of=\"InitialShield\">8% Máu tối đa</number> Lá Chắn</shield> trong <number of=\"ShieldDuration\">2.5</number> giây và kích hoạt một cơn động đất gây <magicDamage><number of=\"Damage\">50/70/90/110/130 (+120% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch gần bên đi <number of=\"SlowEffect\" times=\"-100\" unit=\"%\">20%</number> trong <number of=\"SlowDuration\">1</number> giây."
+                }
+            },
+            "castTime": 0.3,
+            "missiles": [
+                {
+                    "spell": "SkarnerW",
+                    "speed": 1650,
+                    "width": 200,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SkarnerE",
+            "name": "Động Đất Ixtal",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "range": [
+                1700
+            ],
+            "summary": "Skarner lao về phía trước và xuyên qua địa hình. Nếu chạm phải tướng hoặc quái rừng lớn, hắn có thể quật chúng vào bức tường kế tiếp để gây sát thương và làm choáng chúng.",
+            "description": "Skarner lao về phía trước, đánh lái về hướng được chọn và bỏ qua các địa hình. Nếu chạm phải tướng hoặc quái rừng lớn, Skarner kéo chúng theo cho đến hết cú đột kích.\nVa chạm vào tường khi đang kéo theo một kẻ địch sẽ gây 30/60/90/120/150 (+120% SMCK cộng thêm) (+6% Máu tối đa) sát thương vật lý và Làm Choáng chúng trong 1.1 giây.\nSkarner có thể Tái Kích Hoạt Kỹ Năng này để kết thúc sớm cú đột kích.",
+            "details": "Va chạm thành công vào tường sẽ giảm hồi chiêu của kỹ năng này đi 65%.",
+            "markup": "Skarner lao về phía trước, đánh lái về hướng được chọn và bỏ qua các địa hình. Nếu chạm phải tướng hoặc quái rừng lớn, Skarner kéo chúng theo cho đến hết cú đột kích.<br><br>Va chạm vào tường khi đang kéo theo một kẻ địch sẽ gây <physicalDamage><number of=\"PinDamage\">30/60/90/120/150 (+120% SMCK cộng thêm) (+6% Máu tối đa)</number> sát thương vật lý</physicalDamage> và <status>Làm Choáng</status> chúng trong <number of=\"StunDuration\">1.1</number> giây.<br><br>Skarner có thể <recast>Tái Kích Hoạt</recast> Kỹ Năng này để kết thúc sớm cú đột kích.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "Acceleration": [
+                    100
+                ],
+                "ChargeDuration": [
+                    2.75
+                ],
+                "DistancePostGrab": [
+                    675
+                ],
+                "FinalHitboxDelay": [
+                    0.4
+                ],
+                "GrabHitboxOffset": [
+                    90
+                ],
+                "GrabHitboxRadius": [
+                    160
+                ],
+                "GrabbedMoveSpeedBonus": [
+                    200
+                ],
+                "InitialHitboxOffset": [
+                    90
+                ],
+                "InitialHitboxRadius": [
+                    160
+                ],
+                "InitialSpeed": [
+                    150
+                ],
+                "MaximumSpeed": [
+                    950
+                ],
+                "MinGrabbedSpeed": [
+                    650
+                ],
+                "MinimumQRenew": [
+                    1.5
+                ],
+                "PinBaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "PinDamageRatio": [
+                    0.06
+                ],
+                "RefundPercent": [
+                    0.65
+                ],
+                "SecondHitboxDelay": [
+                    0.3
+                ],
+                "SecondHitboxOffset": [
+                    150
+                ],
+                "SecondHitboxRadius": [
+                    100
+                ],
+                "StunDuration": [
+                    1.1
+                ],
+                "VictimOffsetIncrease": [
+                    200
+                ],
+                "WallRevealRadius": [
+                    650
+                ],
+                "WallWarningRadius": [
+                    1750
+                ]
+            },
+            "formulas": {
+                "PinDamage": {
+                    "text": "30/60/90/120/150 (+120% SMCK cộng thêm) (+6% Máu tối đa)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% SMCK cộng thêm",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% Máu tối đa",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DistancePostGrab": [
+                            1000
+                        ],
+                        "PinBaseDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "PinDamage": {
+                            "text": "50/80/110/140/170 (+120% SMCK cộng thêm) (+6% Máu tối đa)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% SMCK cộng thêm",
+                                    "values": [
+                                        1.2
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "6% Máu tối đa",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner lao về phía trước, đánh lái về hướng được chọn và bỏ qua các địa hình. Nếu chạm phải tướng hoặc quái rừng lớn, Skarner kéo chúng theo cho đến hết cú đột kích.\nVa chạm vào tường khi đang kéo theo một kẻ địch sẽ gây 50/80/110/140/170 (+120% SMCK cộng thêm) (+6% Máu tối đa) sát thương vật lý và Làm Choáng chúng trong 1.1 giây.\nSkarner có thể Tái Kích Hoạt Kỹ Năng này để kết thúc sớm cú đột kích.",
+                    "markup": "Skarner lao về phía trước, đánh lái về hướng được chọn và bỏ qua các địa hình. Nếu chạm phải tướng hoặc quái rừng lớn, Skarner kéo chúng theo cho đến hết cú đột kích.<br><br>Va chạm vào tường khi đang kéo theo một kẻ địch sẽ gây <physicalDamage><number of=\"PinDamage\">50/80/110/140/170 (+120% SMCK cộng thêm) (+6% Máu tối đa)</number> sát thương vật lý</physicalDamage> và <status>Làm Choáng</status> chúng trong <number of=\"StunDuration\">1.1</number> giây.<br><br>Skarner có thể <recast>Tái Kích Hoạt</recast> Kỹ Năng này để kết thúc sớm cú đột kích."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SkarnerECancel",
+                    "name": "Động Đất Ixtal",
+                    "icon": "game/assets/characters/skarner/hud/icons2d/skarner_charge_cancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "description": "Skarner kết thúc đột kích và thả tự do cho nạn nhân.",
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                1700
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "R",
+            "spell": "SkarnerR",
+            "name": "Giam Cầm",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                625
+            ],
+            "summary": "Skarner quật đuôi về phía trước và áp chế tướng địch. Nếu bị bắt giữ, nạn nhân sẽ bị kéo theo Skarner khi hắn di chuyển.",
+            "description": "Skarner quật đuôi về phía trước, gây 150/250/350 (+100% SMPT) sát thương phép và Áp Chế 3 tướng địch đầu tiên trúng chiêu trong 1.5 giây. Những kẻ địch bị bắt giữ sẽ bị Skarner kéo đi trong thời gian tác dụng của kỹ năng này.\nNếu Skarner bắt được ít nhất 1 tướng, hắn nhận được 40% Tốc Độ Di Chuyển trong 1.5 giây.\nNếu Mặt Đất Vụn Vỡ đang kích hoạt, Skarner sẽ thi triển Chấn Động trước.",
+            "markup": "Skarner quật đuôi về phía trước, gây <magicDamage><number of=\"Damage\">150/250/350 (+100% SMPT)</number> sát thương phép</magicDamage> và <status>Áp Chế</status> 3 tướng địch đầu tiên trúng chiêu trong <number of=\"Duration\">1.5</number> giây. Những kẻ địch bị bắt giữ sẽ bị Skarner kéo đi trong thời gian tác dụng của kỹ năng này.<br><br>Nếu Skarner bắt được ít nhất 1 tướng, hắn nhận được <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">40%</number> Tốc Độ Di Chuyển</speed> trong <number of=\"SpeedBoostDuration\">1.5</number> giây.<br><br>Nếu <spellName>Mặt Đất Vụn Vỡ</spellName> đang kích hoạt, Skarner sẽ thi triển <spellName>Chấn Động</spellName> trước.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BackwardOffset": [
+                    50
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DropDistance": [
+                    200
+                ],
+                "Duration": [
+                    1.5
+                ],
+                "HitboxEndHalfWidth": [
+                    100
+                ],
+                "HitboxStartHalfWidth": [
+                    175
+                ],
+                "HoldDistance": [
+                    300
+                ],
+                "SpeedBoostAmount": [
+                    0.4
+                ],
+                "SpeedBoostDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            350,
+                            450,
+                            550
+                        ],
+                        "SpeedBoostAmount": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "350/450/550 (+100% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        450,
+                                        550
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% SMPT",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner quật đuôi về phía trước, gây 350/450/550 (+100% SMPT) sát thương phép và Áp Chế 3 tướng địch đầu tiên trúng chiêu trong 1.5 giây. Những kẻ địch bị bắt giữ sẽ bị Skarner kéo đi trong thời gian tác dụng của kỹ năng này.\nNếu Skarner bắt được ít nhất 1 tướng, hắn nhận được 60% Tốc Độ Di Chuyển trong 1.5 giây.\nNếu Mặt Đất Vụn Vỡ đang kích hoạt, Skarner sẽ thi triển Chấn Động trước.",
+                    "markup": "Skarner quật đuôi về phía trước, gây <magicDamage><number of=\"Damage\">350/450/550 (+100% SMPT)</number> sát thương phép</magicDamage> và <status>Áp Chế</status> 3 tướng địch đầu tiên trúng chiêu trong <number of=\"Duration\">1.5</number> giây. Những kẻ địch bị bắt giữ sẽ bị Skarner kéo đi trong thời gian tác dụng của kỹ năng này.<br><br>Nếu Skarner bắt được ít nhất 1 tướng, hắn nhận được <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">60%</number> Tốc Độ Di Chuyển</speed> trong <number of=\"SpeedBoostDuration\">1.5</number> giây.<br><br>Nếu <spellName>Mặt Đất Vụn Vỡ</spellName> đang kích hoạt, Skarner sẽ thi triển <spellName>Chấn Động</spellName> trước."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                625
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Khống Chế",
+        "Khởi Đầu Giao Tranh"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00636
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SkarnerBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,656 @@
+{
+    "id": 60019,
+    "alias": "Jade_Warwick",
+    "name": "워윅",
+    "title": "피의 사냥꾼",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60019.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 60.135,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.88,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 526,
+        "healthPerLevel": 98,
+        "healthRegen": 1.5699999,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 220,
+        "manaPerLevel": 30,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 345,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_WarwickPassive",
+            "name": "끝없는 갈증",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_innerhunger.png",
+            "ranks": 1,
+            "summary": "워윅은 기본 공격을 맞힐 때마다 체력을 회복합니다. 동일한 대상에게 연속해서 기본 공격을 맞히면 점점 더 많은 체력을 흡수합니다.",
+            "description": "워윅이 기본 공격 시 3–16 (레벨 1–18)의 추가 마법 피해를 입히고, 그와 동일한 양의 체력을 회복합니다. 이 효과는 기본 공격을 연속해서 맞히면 중첩됩니다. (최대 3회)",
+            "markup": "워윅이 기본 공격 시 <magicDamage><number of=\"OnHitDamage\">3–16 (레벨 1–18)</number>의 추가 마법 피해</magicDamage>를 입히고, 그와 동일한 양의 <healing>체력을 회복</healing>합니다. 이 효과는 기본 공격을 연속해서 맞히면 중첩됩니다. (최대 3회)",
+            "values": {
+                "Jade_WarwickPassiveStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "3–16 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.5,
+                                4,
+                                4.5,
+                                5,
+                                5.5,
+                                6,
+                                6.5,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_WarwickQ",
+            "name": "갈망의 일격",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_severarmor.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 마나",
+            "summary": "워윅이 적 유닛을 뜯어먹고 체력을 회복합니다.",
+            "description": "적에게 75/125/175/225/275 (+100% 주문력) 또는 대상 최대 체력의 8/10/12/14/16%+100% 주문력 중 더 높은 수치에 해당하는 마법 피해를 입히고(몬스터에게는 정해진 피해량만 적용), 입힌 피해의 80%만큼 체력을 회복합니다.",
+            "markup": "적에게 <magicDamage><number of=\"TotalFlatDamage\">75/125/175/225/275 (+100% 주문력)</number></magicDamage> 또는 대상 최대 체력의 <magicDamage><number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">8/10/12/14/16%</number>+<number of=\"APDamage\">100% 주문력</number></magicDamage> 중 더 높은 수치에 해당하는 <magicDamage>마법 피해</magicDamage>를 입히고(몬스터에게는 정해진 피해량만 적용), 입힌 피해의 <number of=\"HealingRatio\" times=\"100\" unit=\"%\">80%</number>만큼 <healing>체력을 회복</healing>합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "최대 체력 %",
+                    "text": "8/10/12/14/16%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "HealingRatio": [
+                    0.8
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16
+                ]
+            },
+            "formulas": {
+                "APDamage": {
+                    "text": "100% 주문력",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalFlatDamage": {
+                    "text": "75/125/175/225/275 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_WarwickW",
+            "name": "사냥 본능",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_frenziedstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                27,
+                24,
+                21,
+                18
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 마나",
+            "recharge": [
+                3
+            ],
+            "range": [
+                1250
+            ],
+            "summary": "워윅이 울부짖으며 모든 아군 챔피언의 공격 속도를 잠시 증가시킵니다.",
+            "description": "워윅이 울부짖으며 모든 아군 챔피언을 고무합니다. 10초 동안 워윅이 40/50/60/70/80%의 공격 속도를, 모든 아군 챔피언이 20/25/30/35/40%의 공격 속도를 얻습니다.",
+            "markup": "워윅이 울부짖으며 모든 아군 챔피언을 고무합니다. <number of=\"AttackSpeedDuration\">10</number>초 동안 워윅이 <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">40/50/60/70/80%</number>의 공격 속도</attackSpeed>를, 모든 아군 챔피언이 <attackSpeed><number of=\"AllyAttackSpeedMod\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>의 공격 속도</attackSpeed>를 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "30/27/24/21/18"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "AllyAttackSpeedMod": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    10
+                ],
+                "AttackSpeedMod": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "Range": [
+                    1200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "aroundSelf"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_WarwickE",
+            "name": "피비린내",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_bloodscent.png",
+            "ranks": 5,
+            "costText": "기본 지속 효과",
+            "range": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "summary": "워윅은 기본 지속 효과로 근처의 약해진 적 챔피언을 감지하며, 피비린내를 맡으면 격노하여 엄청난 속도로 이동합니다.",
+            "description": "기본 지속 효과: 워윅이 1500/2300/3100/3900/4700 거리 내에서 체력이 50% 미만인 적 챔피언을 감지합니다. 체력이 낮은 적을 감지하면 20/25/30/35/40%의 이동 속도를 얻습니다.",
+            "markup": "<spellPassive>기본 지속 효과: </spellPassive>워윅이 <number of=\"Range\">1500/2300/3100/3900/4700</number> 거리 내에서 체력이 50% 미만인 적 챔피언을 감지합니다. 체력이 낮은 적을 감지하면 <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>의 이동 속도</speed>를 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "감지 거리",
+                    "text": "1500/2300/3100/3900/4700"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "MSBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "Range": [
+                    1500,
+                    2300,
+                    3100,
+                    3900,
+                    4700
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1500,
+                        2300,
+                        3100,
+                        3900,
+                        4700
+                    ]
+                }
+            ],
+            "castRange": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "displayRange": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_WarwickR",
+            "name": "무한의 구속",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_infiniteduress.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                80,
+                70
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 마나",
+            "range": [
+                625
+            ],
+            "summary": "워윅이 적 챔피언에게 돌진해, 대상을 몇 초 동안 제압하고 마법 피해를 입힙니다.",
+            "description": "워윅이 적 챔피언에게 달려들어 1.8초 동안 제압합니다. 그동안 대상을 5회 공격하여, 총 180/300/420 (+200% 추가 공격력)의 마법 피해를 입힙니다. (적중 시 효과 5회 적용)\n지속시간 동안 워윅이 30%의 생명력 흡수를 얻습니다.",
+            "markup": "워윅이 적 챔피언에게 달려들어 <number of=\"RDuration\">1.8</number>초 동안 <status>제압</status>합니다. 그동안 대상을 <number of=\"NumberOfHits\">5</number>회 공격하여, 총 <magicDamage><number of=\"TotalDamage\">180/300/420 (+200% 추가 공격력)</number>의 마법 피해</magicDamage>를 입힙니다. (적중 시 효과 <number of=\"NumberOfHits\">5</number>회 적용)<br><br>지속시간 동안 워윅이 <number of=\"BonusLifesteal\" times=\"100\" unit=\"%\">30%</number>의 생명력 흡수를 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "180/300/420"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "90/80/70"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "ADScaling": [
+                    2
+                ],
+                "BonusLifesteal": [
+                    0.3
+                ],
+                "NumberOfHits": [
+                    5
+                ],
+                "RBaseDamage": [
+                    180,
+                    300,
+                    420
+                ],
+                "RDuration": [
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "180/300/420 (+200% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                300,
+                                420
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% 추가 공격력",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "자가 체력 회복",
+        "결투가"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

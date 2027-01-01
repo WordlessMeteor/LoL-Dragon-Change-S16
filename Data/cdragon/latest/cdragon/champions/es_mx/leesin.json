@@ -1,0 +1,903 @@
+{
+    "id": 64,
+    "alias": "LeeSin",
+    "name": "Lee Sin",
+    "title": "el Monje Ciego",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/64.png",
+    "resource": "Energía",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 108,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeeSinPassive",
+            "name": "Ráfaga",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinp.png",
+            "ranks": 1,
+            "summary": "Después de que Lee Sin usa una habilidad, sus siguientes 2 ataques básicos reciben velocidad de ataque y le restauran energía.",
+            "description": "Las habilidades de Lee Sin le otorgan un 40% de Velocidad de Ataque para dos ataques. El primer ataque restaura 20/30/40 (Nivel 1/7/13) de Energía y el segundo 10/15/20 (Nivel 1/7/13) de Energía.",
+            "markup": "Las habilidades de Lee Sin le otorgan un <attackSpeed><number of=\"PassiveAS\" unit=\"%\">40%</number> de Velocidad de Ataque</attackSpeed> para dos ataques. El primer ataque restaura <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (Nivel 1/7/13)</number> de Energía</keywordMajor> y el segundo <keywordMajor><number of=\"EnergyReturn\">10/15/20 (Nivel 1/7/13)</number> de Energía</keywordMajor>.",
+            "values": {
+                "FirstHitEnergyMult": [
+                    2
+                ],
+                "PassiveAS": [
+                    40
+                ]
+            },
+            "formulas": {
+                "EnergyReturn": {
+                    "text": "10/15/20 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TTFirstHitEnergy": {
+                    "text": "20/30/40 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "PassiveAS": [
+                            50
+                        ]
+                    },
+                    "description": "Las habilidades de Lee Sin le otorgan un 50% de Velocidad de Ataque para dos ataques. El primer ataque restaura 20/30/40 (Nivel 1/7/13) de Energía y el segundo 10/15/20 (Nivel 1/7/13) de Energía.",
+                    "markup": "Las habilidades de Lee Sin le otorgan un <attackSpeed><number of=\"PassiveAS\" unit=\"%\">50%</number> de Velocidad de Ataque</attackSpeed> para dos ataques. El primer ataque restaura <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (Nivel 1/7/13)</number> de Energía</keywordMajor> y el segundo <keywordMajor><number of=\"EnergyReturn\">10/15/20 (Nivel 1/7/13)</number> de Energía</keywordMajor>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeeSinQOne",
+            "name": "Onda Sónica / Golpe Resonante",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinq1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energía",
+            "range": [
+                1100
+            ],
+            "summary": "Onda Sónica: Lee Sin proyecta una onda sonora discordante para localizar a sus enemigos, lo que inflige daño físico al primer enemigo que encuentra. Si Onda Sónica alcanza a un enemigo, Lee Sin puede usar Golpe Resonante en los 3 seg siguientes.\nGolpe Resonante: Lee Sin se desplaza hacia el enemigo alcanzado por Onda Sónica, y le inflige daño físico según la vida faltante del objetivo.",
+            "description": "Lee Sin proyecta una onda de sonido discordante, lo que inflige 60/90/120/150/180 (+90% DA adicional) de daño físico al primer enemigo alcanzado, otorga Visión Verdadera de este y permite que Lee Sin vuelva a lanzar durante los siguientes 3 seg.\nRelanzamiento: Lee Sin se desplaza hacia el enemigo alcanzado por la onda de sonido, lo que inflige de 60/90/120/150/180 (+90% DA adicional) a 120/180/240/300/360 (+180% DA adicional) de daño físico que aumenta según la vida faltante del objetivo.",
+            "markup": "Lee Sin proyecta una onda de sonido discordante, lo que inflige <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% DA adicional)</number> de daño físico</physicalDamage> al primer enemigo alcanzado, otorga <keywordStealth>Visión Verdadera</keywordStealth> de este y permite que Lee Sin <recast>vuelva a lanzar</recast> durante los siguientes <number of=\"ReactivateTime\">3</number> seg.<br><br><recast>Relanzamiento:</recast> Lee Sin se desplaza hacia el enemigo alcanzado por la onda de sonido, lo que inflige de <physicalDamage><number of=\"RecastDamage\">60/90/120/150/180 (+90% DA adicional)</number> a <number of=\"EmpoweredDamage\">120/180/240/300/360 (+180% DA adicional)</number> de daño físico</physicalDamage> que aumenta según la vida faltante del objetivo.",
+            "levelUp": [
+                {
+                    "name": "Daño de Onda Sónica",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Daño básico mínimo de Golpe Resonante",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Daño básico máximo de Golpe Resonante",
+                    "text": "120/180/240/300/360"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "CherryBonusHaste": [
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "Q1ADRatio": [
+                    0.9
+                ],
+                "Q1BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2ADRatio": [
+                    0.9
+                ],
+                "Q2BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2MaxMissingHealthMod": [
+                    1
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "120/180/240/300/360 (+180% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% DA adicional",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+90% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% DA adicional",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "60/90/120/150/180 (+90% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% DA adicional",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "Q2BaseDamage": [
+                            80,
+                            120,
+                            160,
+                            200,
+                            240
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "160/240/320/400/480 (+180% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        160,
+                                        240,
+                                        320,
+                                        400,
+                                        480
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "180% DA adicional",
+                                    "values": [
+                                        1.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecastDamage": {
+                            "text": "80/120/160/200/240 (+90% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% DA adicional",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin proyecta una onda de sonido discordante, lo que inflige 60/90/120/150/180 (+90% DA adicional) de daño físico al primer enemigo alcanzado, otorga Visión Verdadera de este y permite que Lee Sin vuelva a lanzar durante los siguientes 3 seg.\nRelanzamiento: Lee Sin se desplaza hacia el enemigo alcanzado por la onda de sonido, lo que inflige de 80/120/160/200/240 (+90% DA adicional) a 160/240/320/400/480 (+180% DA adicional) de daño físico que aumenta según la vida faltante del objetivo.",
+                    "markup": "Lee Sin proyecta una onda de sonido discordante, lo que inflige <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% DA adicional)</number> de daño físico</physicalDamage> al primer enemigo alcanzado, otorga <keywordStealth>Visión Verdadera</keywordStealth> de este y permite que Lee Sin <recast>vuelva a lanzar</recast> durante los siguientes <number of=\"ReactivateTime\">3</number> seg.<br><br><recast>Relanzamiento:</recast> Lee Sin se desplaza hacia el enemigo alcanzado por la onda de sonido, lo que inflige de <physicalDamage><number of=\"RecastDamage\">80/120/160/200/240 (+90% DA adicional)</number> a <number of=\"EmpoweredDamage\">160/240/320/400/480 (+180% DA adicional)</number> de daño físico</physicalDamage> que aumenta según la vida faltante del objetivo."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeeSinWOne",
+            "name": "Salvaguarda / Voluntad de Hierro",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinw1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energía",
+            "range": [
+                700
+            ],
+            "summary": "Salvaguarda: Lee Sin se desplaza hacia el objetivo aliado y obtiene un escudo contra el daño. Si el objetivo aliado es un campeón, también obtendrá un escudo. Después de utilizar Salvaguarda, Lee Sin puede lanzar Voluntad de Hierro.\nVoluntad de Hierro: El intenso entrenamiento de Lee Sin le permite prosperar en batalla. Lee Sin obtiene Omnivampirismo.",
+            "description": "Lee Sin se desplaza hacia un aliado o centinela. Si el objetivo es un campeón, ambos obtienen un escudo que absorbe 60/105/150/195/240 (+80% PH) de daño durante 2 seg. Lee Sin puede volver a lanzar esta habilidad dentro de los siguientes 3 seg.\nRelanzamiento: Lee Sin obtiene un 10/14/18/22/26% de Omnivampirismo durante 4 seg.",
+            "markup": "Lee Sin se desplaza hacia un aliado o centinela. Si el objetivo es un campeón, ambos obtienen un <shield>escudo que absorbe <number of=\"ShieldAmount\">60/105/150/195/240 (+80% PH)</number> de daño</shield> durante <number of=\"ShieldDuration\">2</number> seg. Lee Sin puede <recast>volver a lanzar</recast> esta habilidad dentro de los siguientes <number of=\"W1ReactivateTime\">3</number> seg.<br><br><recast>Relanzamiento:</recast> Lee Sin obtiene un <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> de Omnivampirismo durante <number of=\"LifestealAndSpellVampTime\">4</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Salvaguarda de Absorción de escudo",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "% de Omnivampirismo de Voluntad de Hierro",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "LifestealAndSpellVampTime": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldValue": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "W1CooldownRecovered": [
+                    0.5
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "60/105/150/195/240 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "LifestealAndSpellVamp": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ],
+                        "ShieldValue": [
+                            70,
+                            140,
+                            210,
+                            280,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "70/140/210/280/350 (+80% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210,
+                                        280,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% PH",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin se desplaza hacia un aliado o centinela. Si el objetivo es un campeón, ambos obtienen un escudo que absorbe 70/140/210/280/350 (+80% PH) de daño durante 2 seg. Lee Sin puede volver a lanzar esta habilidad dentro de los siguientes 3 seg.\nRelanzamiento: Lee Sin obtiene un 15/20/25/30/35% de Omnivampirismo durante 4 seg.",
+                    "markup": "Lee Sin se desplaza hacia un aliado o centinela. Si el objetivo es un campeón, ambos obtienen un <shield>escudo que absorbe <number of=\"ShieldAmount\">70/140/210/280/350 (+80% PH)</number> de daño</shield> durante <number of=\"ShieldDuration\">2</number> seg. Lee Sin puede <recast>volver a lanzar</recast> esta habilidad dentro de los siguientes <number of=\"W1ReactivateTime\">3</number> seg.<br><br><recast>Relanzamiento:</recast> Lee Sin obtiene un <number of=\"LifestealAndSpellVamp\" unit=\"%\">15/20/25/30/35%</number> de Omnivampirismo durante <number of=\"LifestealAndSpellVampTime\">4</number> seg."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldValue": [
+                            140,
+                            200,
+                            260,
+                            320,
+                            380
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "140/200/260/320/380 (+80% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        200,
+                                        260,
+                                        320,
+                                        380
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% PH",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin se desplaza hacia un aliado o centinela. Si el objetivo es un campeón, ambos obtienen un escudo que absorbe 140/200/260/320/380 (+80% PH) de daño durante 2 seg. Lee Sin puede volver a lanzar esta habilidad dentro de los siguientes 3 seg.\nRelanzamiento: Lee Sin obtiene un 10/14/18/22/26% de Omnivampirismo durante 4 seg.",
+                    "markup": "Lee Sin se desplaza hacia un aliado o centinela. Si el objetivo es un campeón, ambos obtienen un <shield>escudo que absorbe <number of=\"ShieldAmount\">140/200/260/320/380 (+80% PH)</number> de daño</shield> durante <number of=\"ShieldDuration\">2</number> seg. Lee Sin puede <recast>volver a lanzar</recast> esta habilidad dentro de los siguientes <number of=\"W1ReactivateTime\">3</number> seg.<br><br><recast>Relanzamiento:</recast> Lee Sin obtiene un <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> de Omnivampirismo durante <number of=\"LifestealAndSpellVampTime\">4</number> seg."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeeSinEOne",
+            "name": "Tempestad / Incapacitar",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesine1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energía",
+            "range": [
+                450
+            ],
+            "summary": "Tempestad: Lee Sin golpea el suelo, lo que envía una onda expansiva que inflige daño mágico y revela a las unidades enemigas alcanzadas. Si Tempestad alcanza a un enemigo, Lee Sin puede usar Incapacitar.\nIncapacitar: Lee Sin incapacita a los enemigos cercanos que hayan recibido daño de Tempestad, lo que reduce su velocidad de movimiento. Los enemigos recuperan su velocidad de movimiento gradualmente a lo largo del efecto.",
+            "description": "Lee Sin golpea el suelo, lo que envía una onda expansiva que inflige 35/60/85/110/135 (+90% DA) de daño mágico y revela a las unidades enemigas alcanzadas durante 4 seg. Si esto impacta a un enemigo, Lee Sin puede volver a lanzar esta habilidad durante 3 seg.\nRelanzamiento: Lee Sin ralentiza a los enemigos cercanos que fueron impactados por la onda expansiva en un 35/45/55/65/75% que decae a lo largo de 4 seg.",
+            "markup": "Lee Sin golpea el suelo, lo que envía una onda expansiva que inflige <magicDamage><number of=\"InitialDamage\">35/60/85/110/135 (+90% DA)</number> de daño mágico</magicDamage> y revela a las unidades enemigas alcanzadas durante <number of=\"SlowDuration\">4</number> seg. Si esto impacta a un enemigo, Lee Sin puede <recast>volver a lanzar</recast> esta habilidad durante <number of=\"ReactivateTime\">3</number> seg.<br><br><recast>Relanzamiento:</recast> Lee Sin <status>ralentiza</status> a los enemigos cercanos que fueron impactados por la onda expansiva en un <number of=\"SlowAmount\" unit=\"%\">35/45/55/65/75%</number> que decae a lo largo de <number of=\"SlowDuration\">4</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño de Tempestad",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "Ralentización de Incapacitar",
+                    "text": "35/45/55/65/75%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/60/85/110/135 (+90% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% DA",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "E1Damage": [
+                            55,
+                            90,
+                            125,
+                            160,
+                            195
+                        ],
+                        "SlowAmount": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "55/90/125/160/195 (+90% DA)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        90,
+                                        125,
+                                        160,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "90% DA",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin golpea el suelo, lo que envía una onda expansiva que inflige 55/90/125/160/195 (+90% DA) de daño mágico y revela a las unidades enemigas alcanzadas durante 4 seg. Si esto impacta a un enemigo, Lee Sin puede volver a lanzar esta habilidad durante 3 seg.\nRelanzamiento: Lee Sin ralentiza a los enemigos cercanos que fueron impactados por la onda expansiva en un 40/50/60/70/80% que decae a lo largo de 4 seg.",
+                    "markup": "Lee Sin golpea el suelo, lo que envía una onda expansiva que inflige <magicDamage><number of=\"InitialDamage\">55/90/125/160/195 (+90% DA)</number> de daño mágico</magicDamage> y revela a las unidades enemigas alcanzadas durante <number of=\"SlowDuration\">4</number> seg. Si esto impacta a un enemigo, Lee Sin puede <recast>volver a lanzar</recast> esta habilidad durante <number of=\"ReactivateTime\">3</number> seg.<br><br><recast>Relanzamiento:</recast> Lee Sin <status>ralentiza</status> a los enemigos cercanos que fueron impactados por la onda expansiva en un <number of=\"SlowAmount\" unit=\"%\">40/50/60/70/80%</number> que decae a lo largo de <number of=\"SlowDuration\">4</number> seg."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeeSinR",
+            "name": "Furia del Dragón",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                85,
+                60
+            ],
+            "costText": "Sin costo",
+            "range": [
+                375
+            ],
+            "summary": "Lee Sin realiza una potente patada giratoria, que lanza hacia atrás al objetivo e inflige daño físico a él y a todos los enemigos con los que impacte. Estos últimos salen por el aire durante un breve tiempo. Esta técnica se la enseñó Jesse Perring, aunque Lee Sin no patea a los jugadores fuera del mapa.",
+            "description": "Lee Sin realiza una poderosa patada circular que lanza hacia atrás a un campeón enemigo y le inflige 150/350/550 (+200% DA adicional) de daño físico.\nLos enemigos con los que choca el objetivo vuelan por el aire brevemente y reciben 150/350/550 (+200% DA adicional) más un 12/15/18% de la Vida adicional del enemigo pateado como daño físico.",
+            "details": "El objetivo queda inmovilizado durante el tiempo de lanzamiento.",
+            "markup": "Lee Sin realiza una poderosa patada circular que <status>lanza hacia atrás</status> a un campeón enemigo y le inflige <physicalDamage><number of=\"Damage\">150/350/550 (+200% DA adicional)</number> de daño físico</physicalDamage>.<br><br>Los enemigos con los que choca el objetivo <status>vuelan por el aire</status> brevemente y reciben <physicalDamage><number of=\"Damage\">150/350/550 (+200% DA adicional)</number> más un <number of=\"PercentHPCarryThrough\" unit=\"%\">12/15/18%</number> de la Vida adicional del enemigo pateado como daño físico</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "150/350/550"
+                },
+                {
+                    "name": "Daño por vida adicional",
+                    "text": "12/15/18%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "110/85/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    350,
+                    550
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/350/550 (+200% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                350,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% DA adicional",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Móvil",
+        "Duelista"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.06536
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

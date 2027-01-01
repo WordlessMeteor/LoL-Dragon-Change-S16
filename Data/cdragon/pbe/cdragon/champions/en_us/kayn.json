@@ -1,0 +1,1181 @@
+{
+    "id": 141,
+    "alias": "Kayn",
+    "name": "Kayn",
+    "title": "the Shadow Reaper",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/141.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.669,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 103,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaynPassive",
+            "name": "The Darkin Scythe",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_passive_primary.png",
+            "ranks": 1,
+            "summary": "Kayn wields an ancient weapon and fights Rhaast, the darkin within it, for control. Either the Darkin will triumph, or Kayn will master Rhaast and become the Shadow Assassin.\nDarkin: Heal for a percentage of spell damage dealt to champions.\nShadow Assassin: For the first few seconds in combat with enemy champions, deal bonus damage.",
+            "description": "Kayn the Shadow Assassin fights Rhaast the Darkin Slayer for control. One will win, the other will die.\nDamaging ranged champions charges the Shadow Assassin, and damaging melee champions charges the Darkin Slayer. At full charge, Kayn can permanently transform at his fountain.\nShadow Assassin: After entering combat Kayn's Attacks and Abilities deal an additional 20–40% (level 1–18) damage dealt magic damage for 3 seconds. This only occurs if Kayn has been out of combat for 8 seconds or used Umbral Trespass.\nDarkin Slayer: Kayn heals for 25% (+0.5% / 100 bonus health) of physical damage dealt to champions.",
+            "details": "4 minutes after reaching full charge on either form, Kayn can transform into either, even if it is not at full charge. The timer is reduced by 5 seconds when gaining charge in the non-full form.\nKayn gains Homeguard after transforming.",
+            "markup": "Kayn the <keywordMajor>Shadow Assassin</keywordMajor> fights Rhaast the <keywordMajor>Darkin Slayer</keywordMajor> for control. One will win, the other will die.<br><br>Damaging ranged champions charges the <keywordMajor>Shadow Assassin</keywordMajor>, and damaging melee champions charges the <keywordMajor>Darkin Slayer</keywordMajor>. At full charge, Kayn can permanently transform at his fountain.<br><br><keywordMajor>Shadow Assassin:</keywordMajor> After entering combat Kayn's Attacks and Abilities deal an additional <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">20–40% (level 1–18)</number> damage dealt magic damage</magicDamage> for <number of=\"PAmpDurationAss\">3</number> seconds. This only occurs if Kayn has been out of combat for <number of=\"PAmpCooldownAss\">8</number> seconds or used <spellName>Umbral Trespass</spellName>.<br><br><keywordMajor>Darkin Slayer:</keywordMajor> Kayn heals for <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 bonus health)</number> of physical damage dealt to champions.",
+            "values": {
+                "BonusHealRatio": [
+                    5e-05
+                ],
+                "KaynAssMaxValue": [
+                    0.4
+                ],
+                "KaynAssMinValue": [
+                    0.2
+                ],
+                "PAmpCooldownAss": [
+                    8
+                ],
+                "PAmpDurationAss": [
+                    3
+                ],
+                "PAmpPercentBaseAss": [
+                    18.823
+                ],
+                "PAmpPercentPerLvlAss": [
+                    1.1777
+                ],
+                "PassiveSecondFormDelayTooltip": [
+                    4
+                ],
+                "SlayerHealing": [
+                    0.25
+                ],
+                "TransformationVariable": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "KaynAssBonusDamage": {
+                    "text": "20–40% (level 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.211765,
+                                0.223529,
+                                0.235294,
+                                0.247059,
+                                0.258824,
+                                0.270588,
+                                0.282353,
+                                0.294118,
+                                0.305882,
+                                0.317647,
+                                0.329412,
+                                0.341176,
+                                0.352941,
+                                0.364706,
+                                0.376471,
+                                0.388235,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "KaynSlayerHealing": {
+                    "text": "25% (+0.5% / 100 bonus health)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 bonus health",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (level 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn the Shadow Assassin fights Rhaast the Darkin Slayer for control. One will win, the other will die.\nDamaging ranged champions charges the Shadow Assassin, and damaging melee champions charges the Darkin Slayer. At full charge, Kayn can permanently transform at his fountain.\nShadow Assassin: After entering combat Kayn's Attacks and Abilities deal an additional 35–55% (level 1–18) damage dealt magic damage for 4 seconds. This only occurs if Kayn has been out of combat for 4 seconds or used Umbral Trespass.\nDarkin Slayer: Kayn heals for 25% (+0.5% / 100 bonus health) of physical damage dealt to champions.",
+                    "markup": "Kayn the <keywordMajor>Shadow Assassin</keywordMajor> fights Rhaast the <keywordMajor>Darkin Slayer</keywordMajor> for control. One will win, the other will die.<br><br>Damaging ranged champions charges the <keywordMajor>Shadow Assassin</keywordMajor>, and damaging melee champions charges the <keywordMajor>Darkin Slayer</keywordMajor>. At full charge, Kayn can permanently transform at his fountain.<br><br><keywordMajor>Shadow Assassin:</keywordMajor> After entering combat Kayn's Attacks and Abilities deal an additional <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (level 1–18)</number> damage dealt magic damage</magicDamage> for <number of=\"PAmpDurationAss\">4</number> seconds. This only occurs if Kayn has been out of combat for <number of=\"PAmpCooldownAss\">4</number> seconds or used <spellName>Umbral Trespass</spellName>.<br><br><keywordMajor>Darkin Slayer:</keywordMajor> Kayn heals for <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 bonus health)</number> of physical damage dealt to champions."
+                },
+                "CHERRY": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PAmpPercentBaseAss": [
+                            28.2353
+                        ],
+                        "SlayerHealing": [
+                            0.15
+                        ],
+                        "TransformationVariable": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (level 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "KaynSlayerHealing": {
+                            "text": "15% (+0.5% / 100 bonus health)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.5% / 100 bonus health",
+                                    "values": [
+                                        5e-05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn the Shadow Assassin fights Rhaast the Darkin Slayer for control. One will win, the other will die.\nDamaging ranged champions charges the Shadow Assassin, and damaging melee champions charges the Darkin Slayer. At full charge, Kayn can permanently transform at his fountain.\nShadow Assassin: After entering combat Kayn's Attacks and Abilities deal an additional 35–55% (level 1–18) damage dealt magic damage for 4 seconds. This only occurs if Kayn has been out of combat for 4 seconds or used Umbral Trespass.\nDarkin Slayer: Kayn heals for 15% (+0.5% / 100 bonus health) of physical damage dealt to champions.",
+                    "markup": "Kayn the <keywordMajor>Shadow Assassin</keywordMajor> fights Rhaast the <keywordMajor>Darkin Slayer</keywordMajor> for control. One will win, the other will die.<br><br>Damaging ranged champions charges the <keywordMajor>Shadow Assassin</keywordMajor>, and damaging melee champions charges the <keywordMajor>Darkin Slayer</keywordMajor>. At full charge, Kayn can permanently transform at his fountain.<br><br><keywordMajor>Shadow Assassin:</keywordMajor> After entering combat Kayn's Attacks and Abilities deal an additional <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (level 1–18)</number> damage dealt magic damage</magicDamage> for <number of=\"PAmpDurationAss\">4</number> seconds. This only occurs if Kayn has been out of combat for <number of=\"PAmpCooldownAss\">4</number> seconds or used <spellName>Umbral Trespass</spellName>.<br><br><keywordMajor>Darkin Slayer:</keywordMajor> Kayn heals for <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">15% (+0.5% / 100 bonus health)</number> of physical damage dealt to champions."
+                },
+                "KIWI": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (level 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn the Shadow Assassin fights Rhaast the Darkin Slayer for control. One will win, the other will die.\nDamaging ranged champions charges the Shadow Assassin, and damaging melee champions charges the Darkin Slayer. At full charge, Kayn can permanently transform at his fountain.\nShadow Assassin: After entering combat Kayn's Attacks and Abilities deal an additional 35–55% (level 1–18) damage dealt magic damage for 4 seconds. This only occurs if Kayn has been out of combat for 4 seconds or used Umbral Trespass.\nDarkin Slayer: Kayn heals for 25% (+0.5% / 100 bonus health) of physical damage dealt to champions.",
+                    "markup": "Kayn the <keywordMajor>Shadow Assassin</keywordMajor> fights Rhaast the <keywordMajor>Darkin Slayer</keywordMajor> for control. One will win, the other will die.<br><br>Damaging ranged champions charges the <keywordMajor>Shadow Assassin</keywordMajor>, and damaging melee champions charges the <keywordMajor>Darkin Slayer</keywordMajor>. At full charge, Kayn can permanently transform at his fountain.<br><br><keywordMajor>Shadow Assassin:</keywordMajor> After entering combat Kayn's Attacks and Abilities deal an additional <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (level 1–18)</number> damage dealt magic damage</magicDamage> for <number of=\"PAmpDurationAss\">4</number> seconds. This only occurs if Kayn has been out of combat for <number of=\"PAmpCooldownAss\">4</number> seconds or used <spellName>Umbral Trespass</spellName>.<br><br><keywordMajor>Darkin Slayer:</keywordMajor> Kayn heals for <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 bonus health)</number> of physical damage dealt to champions."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "KaynQ",
+            "name": "Reaping Slash",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_q_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Kayn dashes, then slashes. Both deal damage.",
+            "description": "Kayn dashes then spins his scythe, dealing 75/105/135/165/195 (+85% bonus AD) physical damage to enemies he passes through, then deals the damage again to nearby enemies.\nDarkin Slayer: Instead deal 65% AD plus 6% (+3.5% / 100 bonus AD) max Health physical damage.",
+            "details": "Deals an additional 40 physical damage to minions and jungle monsters (max: 200/250/300/350/400).",
+            "markup": "Kayn dashes then spins his scythe, dealing <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% bonus AD)</number> physical damage</physicalDamage> to enemies he passes through, then deals the damage again to nearby enemies.<br><br><keywordMajor>Darkin Slayer:</keywordMajor> Instead deal <physicalDamage><number of=\"DarkinFlatDamage\">65% AD</number> plus <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 bonus AD)</number> max Health physical damage</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Base Damage",
+                    "text": "75/105/135/165/195"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    75,
+                    105,
+                    135,
+                    165,
+                    195
+                ],
+                "BonusADRatio": [
+                    0.85
+                ],
+                "FlatBonusDmgToMonsters": [
+                    40
+                ],
+                "MaxDmgToMonsters": [
+                    200,
+                    250,
+                    300,
+                    350,
+                    400
+                ],
+                "SlayTADRatio": [
+                    0.65
+                ],
+                "SlayerBaseMaxHPDamage": [
+                    6
+                ],
+                "SlayerMaxHPPer100BAD": [
+                    3.5
+                ],
+                "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                    0.035
+                ]
+            },
+            "formulas": {
+                "DarkinFlatDamage": {
+                    "text": "65% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "65% AD",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "DarkinPercentDamage": {
+                    "text": "6% (+3.5% / 100 bonus AD)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 bonus AD",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/105/135/165/195 (+85% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% bonus AD",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% bonus AD",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn dashes then spins his scythe, dealing 75/105/135/165/195 (+95% bonus AD) physical damage to enemies he passes through, then deals the damage again to nearby enemies.\nDarkin Slayer: Instead deal 65% AD plus 6% (+3.5% / 100 bonus AD) max Health physical damage.",
+                    "markup": "Kayn dashes then spins his scythe, dealing <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% bonus AD)</number> physical damage</physicalDamage> to enemies he passes through, then deals the damage again to nearby enemies.<br><br><keywordMajor>Darkin Slayer:</keywordMajor> Instead deal <physicalDamage><number of=\"DarkinFlatDamage\">65% AD</number> plus <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 bonus AD)</number> max Health physical damage</physicalDamage>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "SlayerBaseMaxHPDamage": [
+                            3
+                        ],
+                        "SlayerMaxHPPer100BAD": [
+                            1.5
+                        ],
+                        "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "DarkinPercentDamage": {
+                            "text": "3% (+1.5% / 100 bonus AD)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 bonus AD",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn dashes then spins his scythe, dealing 75/105/135/165/195 (+85% bonus AD) physical damage to enemies he passes through, then deals the damage again to nearby enemies.\nDarkin Slayer: Instead deal 65% AD plus 3% (+1.5% / 100 bonus AD) max Health physical damage.",
+                    "markup": "Kayn dashes then spins his scythe, dealing <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% bonus AD)</number> physical damage</physicalDamage> to enemies he passes through, then deals the damage again to nearby enemies.<br><br><keywordMajor>Darkin Slayer:</keywordMajor> Instead deal <physicalDamage><number of=\"DarkinFlatDamage\">65% AD</number> plus <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">3% (+1.5% / 100 bonus AD)</number> max Health physical damage</physicalDamage>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% bonus AD",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn dashes then spins his scythe, dealing 75/105/135/165/195 (+95% bonus AD) physical damage to enemies he passes through, then deals the damage again to nearby enemies.\nDarkin Slayer: Instead deal 65% AD plus 6% (+3.5% / 100 bonus AD) max Health physical damage.",
+                    "markup": "Kayn dashes then spins his scythe, dealing <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% bonus AD)</number> physical damage</physicalDamage> to enemies he passes through, then deals the damage again to nearby enemies.<br><br><keywordMajor>Darkin Slayer:</keywordMajor> Instead deal <physicalDamage><number of=\"DarkinFlatDamage\">65% AD</number> plus <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 bonus AD)</number> max Health physical damage</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KaynW",
+            "name": "Blade's Reach",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_w_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Kayn damages and slows targets in a line.",
+            "description": "Kayn swipes his scythe upward, dealing 85/130/175/220/265 (+110% bonus AD) physical damage and Slowing enemies hit by 90%, decaying over 1.5 seconds.\nShadow Assassin: Kayn can move while using this Ability and increases its range.\nDarkin Slayer: Additionally Knocks Up enemies hit for 1 second.",
+            "markup": "Kayn swipes his scythe upward, dealing <physicalDamage><number of=\"TotalDamage\">85/130/175/220/265 (+110% bonus AD)</number> physical damage</physicalDamage> and <status>Slowing</status> enemies hit by 90%, decaying over 1.5 seconds.<br><br><keywordMajor>Shadow Assassin:</keywordMajor> Kayn can move while using this Ability and increases its range.<br><br><keywordMajor>Darkin Slayer:</keywordMajor> Additionally <status>Knocks Up</status> enemies hit for 1 second.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "85/130/175/220/265"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "AssRange": [
+                    900
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    220,
+                    265
+                ],
+                "BoxWidth": [
+                    160
+                ],
+                "KnockupDuration": [
+                    1
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowIntensity": [
+                    -0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/220/265 (+110% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                220,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% bonus AD",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.55,
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KaynE",
+            "name": "Shadow Step",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_e_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                19,
+                17,
+                15,
+                13
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "summary": "Kayn can walk through terrain.",
+            "description": "Kayn gains 40% Move Speed, becomes Ghosted, and can move through Terrain for 7/7.5/8/8.5/9 seconds. When he first enters terrain, he restores 90/100/110/120/130 (+45% bonus AD) Health.\nBeing Immobilized and spending more than 1.5 consecutive seconds outside of Terrain ends this Ability early.\nShadow Assassin: Gain 70% Move Speed, Slow immunity, and reduce the Cooldown to 10 seconds.",
+            "details": "Ghosted units can pass through other units.\nMaximum duration in combat with enemy champions is 1.5 seconds.",
+            "markup": "Kayn gains <speed>40% Move Speed</speed>, becomes Ghosted, and can move through Terrain for 7/7.5/8/8.5/9 seconds. When he first enters terrain, he restores <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% bonus AD)</number> Health</healing>.<br><br>Being <status>Immobilized</status> and spending more than 1.5 consecutive seconds outside of Terrain ends this Ability early.<br><br><keywordMajor>Shadow Assassin:</keywordMajor> Gain <speed>70% Move Speed</speed>, <status>Slow</status> immunity, and reduce the Cooldown to <number of=\"AssassinCDReduction\">10</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Duration",
+                    "text": "7/7.5/8/8.5/9"
+                },
+                {
+                    "name": "Healing",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "AssMS": [
+                    70
+                ],
+                "AssassinCDReduction": [
+                    10
+                ],
+                "HealAmount": [
+                    90,
+                    100,
+                    110,
+                    120,
+                    130
+                ],
+                "HealBADRatio": [
+                    0.45
+                ],
+                "LingerTime": [
+                    1.5
+                ],
+                "MS": [
+                    40
+                ],
+                "MaxInCombatTime": [
+                    1.5
+                ],
+                "WallWalkDuration": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "WarningParticleRange": [
+                    1250
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/100/110/120/130 (+45% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% bonus AD",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn gains 40% Move Speed, becomes Ghosted, and can move through Terrain for 7/7.5/8/8.5/9 seconds. When he first enters terrain, he restores 90/100/110/120/130 (+45% bonus AD) Health.\nBeing Immobilized and spending more than 1.5 consecutive seconds outside of Terrain ends this Ability early.\nShadow Assassin: Gain 70% Move Speed, Slow immunity, and reduce the Cooldown to 7 seconds.",
+                    "markup": "Kayn gains <speed>40% Move Speed</speed>, becomes Ghosted, and can move through Terrain for 7/7.5/8/8.5/9 seconds. When he first enters terrain, he restores <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% bonus AD)</number> Health</healing>.<br><br>Being <status>Immobilized</status> and spending more than 1.5 consecutive seconds outside of Terrain ends this Ability early.<br><br><keywordMajor>Shadow Assassin:</keywordMajor> Gain <speed>70% Move Speed</speed>, <status>Slow</status> immunity, and reduce the Cooldown to <number of=\"AssassinCDReduction\">7</number> seconds."
+                },
+                "CHERRY": {
+                    "values": {
+                        "AssMS": [
+                            100
+                        ],
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn gains 40% Move Speed, becomes Ghosted, and can move through Terrain for 7/7.5/8/8.5/9 seconds. When he first enters terrain, he restores 90/100/110/120/130 (+45% bonus AD) Health.\nBeing Immobilized and spending more than 1.5 consecutive seconds outside of Terrain ends this Ability early.\nShadow Assassin: Gain 70% Move Speed, Slow immunity, and reduce the Cooldown to 7 seconds.",
+                    "markup": "Kayn gains <speed>40% Move Speed</speed>, becomes Ghosted, and can move through Terrain for 7/7.5/8/8.5/9 seconds. When he first enters terrain, he restores <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% bonus AD)</number> Health</healing>.<br><br>Being <status>Immobilized</status> and spending more than 1.5 consecutive seconds outside of Terrain ends this Ability early.<br><br><keywordMajor>Shadow Assassin:</keywordMajor> Gain <speed>70% Move Speed</speed>, <status>Slow</status> immunity, and reduce the Cooldown to <number of=\"AssassinCDReduction\">7</number> seconds."
+                },
+                "KIWI": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn gains 40% Move Speed, becomes Ghosted, and can move through Terrain for 7/7.5/8/8.5/9 seconds. When he first enters terrain, he restores 90/100/110/120/130 (+45% bonus AD) Health.\nBeing Immobilized and spending more than 1.5 consecutive seconds outside of Terrain ends this Ability early.\nShadow Assassin: Gain 70% Move Speed, Slow immunity, and reduce the Cooldown to 7 seconds.",
+                    "markup": "Kayn gains <speed>40% Move Speed</speed>, becomes Ghosted, and can move through Terrain for 7/7.5/8/8.5/9 seconds. When he first enters terrain, he restores <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% bonus AD)</number> Health</healing>.<br><br>Being <status>Immobilized</status> and spending more than 1.5 consecutive seconds outside of Terrain ends this Ability early.<br><br><keywordMajor>Shadow Assassin:</keywordMajor> Gain <speed>70% Move Speed</speed>, <status>Slow</status> immunity, and reduce the Cooldown to <number of=\"AssassinCDReduction\">7</number> seconds."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KaynR",
+            "name": "Umbral Trespass",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r1_primary.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "recharge": [
+                12,
+                11,
+                10
+            ],
+            "range": [
+                550
+            ],
+            "summary": "Kayn hides in an enemy's body, dealing massive damage when he bursts out.",
+            "description": "Passive: Champions damaged by Kayn are marked for 3.15 seconds.\nKayn infests a marked enemy, becoming Untargetable. After 2.5 seconds or after Recasting, Kayn bursts out, dealing 150/250/350 (+150% bonus AD) physical damage to the enemy.\nShadow Assassin: Increases this Ability's range, the distance Kayn exits, and refreshes The Darkin Scythe's Cooldown on exit.\nDarkin Slayer: Instead deals 15% (+10% / 100 bonus AD) max Health physical damage and restores 11.25% (+7.5% / 100 bonus AD) Health (75% damage amount).",
+            "details": "Untargetable units won't be affected by enemy Attacks or Abilities unless they've already been hit by them.",
+            "markup": "<spellPassive>Passive:</spellPassive> Champions damaged by Kayn are marked for 3.15 seconds.<br><br>Kayn infests a marked enemy, becoming Untargetable. After <number of=\"InfestDuration\">2.5</number> seconds or after <recast>Recasting</recast>, Kayn bursts out, dealing <physicalDamage><number of=\"Damage\">150/250/350 (+150% bonus AD)</number> physical damage</physicalDamage> to the enemy.<br><br><keywordMajor>Shadow Assassin:</keywordMajor> Increases this Ability's range, the distance Kayn exits, and refreshes <spellName>The Darkin Scythe's</spellName> Cooldown on exit.<br><br><keywordMajor>Darkin Slayer:</keywordMajor> Instead deals <physicalDamage><number of=\"SlayerDamage\" times=\"100\" unit=\"%\">15% (+10% / 100 bonus AD)</number> max Health physical damage</physicalDamage> and restores <healing><number of=\"HealValue\" times=\"100\" unit=\"%\">11.25% (+7.5% / 100 bonus AD)</number> Health</healing> (<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">75%</number> damage amount).",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AssCastRange": [
+                    750
+                ],
+                "AssassinCastRange": [
+                    750
+                ],
+                "AssassinJumpOutDistance": [
+                    500
+                ],
+                "BaseCastRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "InfestDuration": [
+                    2.5
+                ],
+                "JumpOutDistance": [
+                    300
+                ],
+                "MinimumInfestTime": [
+                    0.5
+                ],
+                "SlayerHealPercent": [
+                    0.75
+                ],
+                "SlayerMaxHPBaseDamage": [
+                    0.15
+                ],
+                "SlayerMaxHPDamagerPer100AD": [
+                    0.001
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+150% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% bonus AD",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "HealValue": {
+                    "text": "11.25% (+7.5% / 100 bonus AD)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1125
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% / 100 bonus AD",
+                            "values": [
+                                0.00075
+                            ]
+                        }
+                    ]
+                },
+                "SlayerDamage": {
+                    "text": "15% (+10% / 100 bonus AD)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% / 100 bonus AD",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AssassinCastRange": [
+                            950
+                        ],
+                        "AssassinJumpOutDistance": [
+                            700
+                        ],
+                        "SlayerHealPercent": [
+                            0.5
+                        ],
+                        "SlayerMaxHPBaseDamage": [
+                            0.07
+                        ],
+                        "SlayerMaxHPDamagerPer100AD": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "HealValue": {
+                            "text": "3.5% (+2.5% / 100 bonus AD)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.035
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2.5% / 100 bonus AD",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        },
+                        "SlayerDamage": {
+                            "text": "7% (+5% / 100 bonus AD)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "5% / 100 bonus AD",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive: Champions damaged by Kayn are marked for 3.15 seconds.\nKayn infests a marked enemy, becoming Untargetable. After 2.5 seconds or after Recasting, Kayn bursts out, dealing 150/250/350 (+150% bonus AD) physical damage to the enemy.\nShadow Assassin: Increases this Ability's range, the distance Kayn exits, and refreshes The Darkin Scythe's Cooldown on exit.\nDarkin Slayer: Instead deals 7% (+5% / 100 bonus AD) max Health physical damage and restores 3.5% (+2.5% / 100 bonus AD) Health (50% damage amount).",
+                    "markup": "<spellPassive>Passive:</spellPassive> Champions damaged by Kayn are marked for 3.15 seconds.<br><br>Kayn infests a marked enemy, becoming Untargetable. After <number of=\"InfestDuration\">2.5</number> seconds or after <recast>Recasting</recast>, Kayn bursts out, dealing <physicalDamage><number of=\"Damage\">150/250/350 (+150% bonus AD)</number> physical damage</physicalDamage> to the enemy.<br><br><keywordMajor>Shadow Assassin:</keywordMajor> Increases this Ability's range, the distance Kayn exits, and refreshes <spellName>The Darkin Scythe's</spellName> Cooldown on exit.<br><br><keywordMajor>Darkin Slayer:</keywordMajor> Instead deals <physicalDamage><number of=\"SlayerDamage\" times=\"100\" unit=\"%\">7% (+5% / 100 bonus AD)</number> max Health physical damage</physicalDamage> and restores <healing><number of=\"HealValue\" times=\"100\" unit=\"%\">3.5% (+2.5% / 100 bonus AD)</number> Health</healing> (<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">50%</number> damage amount)."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KaynRJumpOut",
+                    "name": "Umbral Trespass",
+                    "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r2_primary.png",
+                    "ranks": 3,
+                    "range": [
+                        500
+                    ],
+                    "description": "End this Ability early.",
+                    "castTime": 0,
+                    "channel": [
+                        2
+                    ],
+                    "castRange": [
+                        450
+                    ],
+                    "displayRange": [
+                        500
+                    ],
+                    "targeting": "clampedLocation",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobile",
+        "Dive"
+    ],
+    "since": "7.14",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03239
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KaynBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.495,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "KaynCritAttack",
+            "castTime": 0.28,
+            "totalTime": 1.8,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,680 @@
+{
+    "id": 60042,
+    "alias": "Jade_Corki",
+    "name": "Corki",
+    "title": "พลระเบิดผู้อาจหาญ",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60042.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51.2,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 457,
+        "healthPerLevel": 82,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 280,
+        "manaPerLevel": 37,
+        "manaRegen": 1.41,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_CorkiPassive",
+            "name": "Hextech Shrapnel Shells",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_rapidreload.png",
+            "ranks": 1,
+            "summary": "การโจมตีปกติของ Corki สร้างโบนัสความเสียหายจริงให้กับมินเนี่ยน มอนสเตอร์ และแชมเปี้ยน",
+            "description": "การโจมตีปกติของ Corki จะสร้างความเสียหายจริงเพิ่มเติม 10% พลังโจมตี หน่วย (ไม่มีผลกับสิ่งปลูกสร้าง)",
+            "markup": "การโจมตีปกติของ Corki จะสร้าง<trueDamage>ความเสียหายจริงเพิ่มเติม <number of=\"Damage\">10% พลังโจมตี</number> หน่วย</trueDamage> (ไม่มีผลกับสิ่งปลูกสร้าง)",
+            "values": {
+                "AttackConversion": [
+                    0.2
+                ],
+                "BonusMS": [
+                    0.4
+                ],
+                "InitialCD": [
+                    10
+                ],
+                "PackageDuration": [
+                    45
+                ],
+                "SubsequentCD": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "10% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10% พลังโจมตี",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_CorkiQ",
+            "name": "Phosphorus Bomb",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_phosphorusbomb.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 มานา",
+            "range": [
+                600
+            ],
+            "summary": "Corki ยิงระเบิด สร้างความเสียหายและเปิดเผยศัตรูรอบ ๆ ระเบิด",
+            "description": "Corki ยิงระเบิด สร้างความเสียหายเวท 80/130/180/230/280 (+50% พลังเวท) หน่วย โดยจะเปิดเผยพื้นที่และแชมเปี้ยนที่โดนระเบิดเป็นเวลา 6 วินาที",
+            "details": "การเปิดเผยตำแหน่งจะไม่ลบล้างสถานะหายตัว",
+            "markup": "Corki ยิงระเบิด สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/130/180/230/280 (+50% พลังเวท)</number> หน่วย</magicDamage> โดยจะเปิดเผยพื้นที่และแชมเปี้ยนที่โดนระเบิดเป็นเวลา <number of=\"RevealDuration\">6</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_CorkiW",
+            "name": "Valkyrie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_valkyrie.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23,
+                20,
+                17,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                600
+            ],
+            "summary": "Corki บินไปยังตำแหน่งเป้าหมายพร้อมทิ้งระเบิดที่สร้างเส้นทางไฟใส่ศัตรู",
+            "description": "Corki บินไปยังตำแหน่งเป้าหมาย สร้างความเสียหายเวท 60/90/120/150/180 (+20% พลังเวท) หน่วย ต่อวินาทีให้กับศัตรูที่อยู่ในเส้นทางไฟที่เขาทิ้งไว้",
+            "markup": "<mainText>Corki บินไปยังตำแหน่งเป้าหมาย สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">60/90/120/150/180 (+20% พลังเวท)</number> หน่วย</magicDamage> ต่อวินาทีให้กับศัตรูที่อยู่ในเส้นทางไฟที่เขาทิ้งไว้</mainText>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายต่อเนื่อง",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "26/23/20/17/14"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MaxRange": [
+                    800
+                ],
+                "MaximumTicks": [
+                    5
+                ],
+                "MinRange": [
+                    300
+                ],
+                "TickAmount": [
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+20% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% พลังเวท",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_CorkiE",
+            "name": "Gatling Gun",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_gatlinggun.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 มานา",
+            "range": [
+                600
+            ],
+            "summary": "Corki รัวปืนกลด้านหน้าเขาเป็นรูปกรวย สร้างความเสียหายพร้อมทั้งลดเกราะกับต้านทานเวทของศัตรู",
+            "description": "Corki รัวปืนกลด้านหน้าเขาเป็นรูปกรวยเป็นเวลา 4 วินาที สร้างความเสียหายกายภาพ 20/32/44/56/68 (+40% โบนัสพลังโจมตี) หน่วย และลดเกราะ 2/4/6/8/10 หน่วยต่อวินาที เอฟเฟกต์ลดเกราะซ้อนทับกันได้ และคงอยู่เป็นเวลา 2 วินาที (ความเสียหายสูงสุด: 80/128/176/224/272 (+160% โบนัสพลังโจมตี) หน่วย)",
+            "markup": "Corki รัวปืนกลด้านหน้าเขาเป็นรูปกรวยเป็นเวลา <number of=\"ActiveDuration\">4</number> วินาที สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"{5f73bdfe}\">20/32/44/56/68 (+40% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และลด<status>เกราะ <number of=\"ArmorMod\" times=\"-1\">2/4/6/8/10</number> หน่วย</status>ต่อวินาที เอฟเฟกต์ลดเกราะซ้อนทับกันได้ และคงอยู่เป็นเวลา <number of=\"ShredDuration\">2</number> วินาที (ความเสียหายสูงสุด: <physicalDamage><number of=\"{442d07f7}\">80/128/176/224/272 (+160% โบนัสพลังโจมตี)</number></physicalDamage> หน่วย)",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "20/32/44/56/68"
+                },
+                {
+                    "name": "ลดเกราะ",
+                    "text": "2/4/6/8/10"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADperSecond": [
+                    0.4
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "ArmorMod": [
+                    -2,
+                    -4,
+                    -6,
+                    -8,
+                    -10
+                ],
+                "BaseDPS": [
+                    20,
+                    32,
+                    44,
+                    56,
+                    68
+                ],
+                "ShredDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "{442d07f7}": {
+                    "text": "80/128/176/224/272 (+160% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                128,
+                                176,
+                                224,
+                                272
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% โบนัสพลังโจมตี",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "{5f73bdfe}": {
+                    "text": "20/32/44/56/68 (+40% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                32,
+                                44,
+                                56,
+                                68
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% โบนัสพลังโจมตี",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_CorkiR",
+            "name": "Missile Barrage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_missilebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                1.2
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 มานา",
+            "charges": [
+                7
+            ],
+            "recharge": [
+                12,
+                10,
+                8
+            ],
+            "range": [
+                1225
+            ],
+            "summary": "Corki ยิงมิสไซล์ไปยังตำแหน่งเป้าหมาย ซึ่งจะระเบิดเมื่อปะทะและสร้างความเสียหายแก่ศัตรูในพื้นที่ มิสไซล์บางลูกจะเป็น Big One ที่สร้างความเสียหายเพิ่มเติม",
+            "description": "Corki ยิงมิสไซล์ไปยังตำแหน่งเป้าหมายซึ่งจะระเบิดใส่ศัตรูตัวแรกที่โดน มิสไซล์แต่ละลูกจะสร้างความเสียหายเวท 120/190/260 (+20% พลังโจมตี) (+30% พลังเวท) หน่วยให้กับพื้นที่โดยรอบ\nสกิลนี้สามารถเก็บสะสมได้ 7 ชาร์จ (รีเฟรช 12/10/8 วินาที)\nมิสไซล์ลูกที่ 3 จะเป็น Big One ที่สร้างความเสียหายเวท 180/285/390 (+30% พลังโจมตี) (+45% พลังเวท) หน่วย",
+            "markup": "Corki ยิงมิสไซล์ไปยังตำแหน่งเป้าหมายซึ่งจะระเบิดใส่ศัตรูตัวแรกที่โดน มิสไซล์แต่ละลูกจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">120/190/260 (+20% พลังโจมตี) (+30% พลังเวท)</number> หน่วย</magicDamage>ให้กับพื้นที่โดยรอบ<br><br>สกิลนี้สามารถเก็บสะสมได้ <number of=\"MaxAmmoTooltip\">7</number> ชาร์จ (รีเฟรช 12/10/8 วินาที)<br><br>มิสไซล์ลูกที่ 3 จะเป็น Big One ที่สร้าง<magicDamage>ความเสียหายเวท <number of=\"{ee130656}\">180/285/390 (+30% พลังโจมตี) (+45% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "120/190/260"
+                },
+                {
+                    "name": "ระยะเวลารีชาร์จ",
+                    "text": "12/10/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    120,
+                    190,
+                    260
+                ],
+                "MaxAmmoTooltip": [
+                    7
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/190/260 (+20% พลังโจมตี) (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                190,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% พลังโจมตี",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{ee130656}": {
+                    "text": "180/285/390 (+30% พลังโจมตี) (+45% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                285,
+                                390
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% พลังโจมตี",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% พลังเวท",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_CorkiR_Missile",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1225
+                    ]
+                },
+                {
+                    "spell": "Jade_CorkiR_Missile2",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1225
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1225
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "โจมตีปกติ",
+        "โจมตีวงกว้าง"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.17614695,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_CorkiBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.18,
+            "totalTime": 1.553,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_CorkiCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_CorkiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

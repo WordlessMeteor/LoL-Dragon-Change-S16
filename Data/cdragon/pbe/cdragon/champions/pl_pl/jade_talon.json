@@ -1,0 +1,604 @@
+{
+    "id": 60091,
+    "alias": "Jade_Talon",
+    "name": "Talon",
+    "title": "Cień Ostrza",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60091.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53.1,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.6684492,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.6684492,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 525,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TalonPassive",
+            "name": "Litość",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonp.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "Ataki Talona zadają więcej obrażeń wrogom pod wpływem określonych efektów kontroli tłumu.",
+            "description": "Ataki Talona zadają 10% dodatkowych obrażeń fizycznych wrogom, którzy są spowolnieni, ogłuszeni, unieruchomieni lub przygwożdżeni.",
+            "markup": "Ataki Talona zadają <physicalDamage><number of=\"BonusDamage\" times=\"100\" unit=\"%\">10%</number> dodatkowych obrażeń fizycznych</physicalDamage> wrogom, którzy są <status>spowolnieni</status>, <status>ogłuszeni</status>, <status>unieruchomieni</status> lub <status>przygwożdżeni</status>.",
+            "values": {
+                "BonusDamage": [
+                    0.1
+                ]
+            },
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TalonQ",
+            "name": "Noxiańska Dyplomacja",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Następny atak Talona zada dodatkowe obrażenia i sprawi, że wrodzy bohaterowie zaczną krwawić, co ich ujawni.",
+            "description": "Następny atak Talona w ciągu 5 sek. zadaje 30/60/90/120/150 (+100% obrażeń od ataku) (+30% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych.\nTrafienie bohatera zadaje również 12/24/36/48/60 (+100% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych w ciągu 5 sek. i ujawnia go na 6 sek.",
+            "markup": "Następny atak Talona w ciągu <number of=\"ReadyDuration\">5</number> sek. zadaje <physicalDamage><number of=\"TotalAttackDamage\">30/60/90/120/150 (+100% obrażeń od ataku) (+30% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br>Trafienie bohatera zadaje również <physicalDamage><number of=\"TotalBleedDamage\">12/24/36/48/60 (+100% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> w ciągu <number of=\"BleedDuration\">5</number> sek. i ujawnia go na <number of=\"RevealDuration\">6</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Obrażenia od krwawienia",
+                    "text": "12/24/36/48/60"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BleedBaseDamage": [
+                    12,
+                    24,
+                    36,
+                    48,
+                    60
+                ],
+                "BleedBonusADRatio": [
+                    1
+                ],
+                "BleedDuration": [
+                    5
+                ],
+                "BonusADRatio": [
+                    0.3
+                ],
+                "ReadyDuration": [
+                    5
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalAttackDamage": {
+                    "text": "30/60/90/120/150 (+100% obrażeń od ataku) (+30% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalBleedDamage": {
+                    "text": "12/24/36/48/60 (+100% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                24,
+                                36,
+                                48,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+30% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TalonW",
+            "name": "Rozpruwanie",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Talon rzuca ostrzami, które do niego wracają. Ostrza spowalniają i zadają obrażenia wrogom, przez których przenikną, zarówno po wyrzuceniu, jak i podczas powrotu.",
+            "description": "Talon rzuca ostrzami, które do niego wracają. Ostrza zadają 30/55/80/105/130 (+60% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i spowalniają o 20/25/30/35/40% na 2 sek. zarówno po wyrzuceniu, jak i podczas powrotu.",
+            "markup": "Talon rzuca ostrzami, które do niego wracają. Ostrza zadają <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+60% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <status>spowalniają</status> o <scaleBonus><number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></scaleBonus> na <number of=\"WSlowDuration\">2</number> sek. zarówno po wyrzuceniu, jak i podczas powrotu.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WSlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+60% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TalonE",
+            "name": "Rzezimieszek",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talone.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Talon miga za cel. Ucisza wrogów i zadaje im zwiększone obrażenia.",
+            "description": "Talon miga za cel. Jeśli jest to wróg, ucisza go na 1 sek. i zadaje mu 3/6/9/12/15% zwiększonych obrażeń przez 3 sek.",
+            "markup": "Talon miga za cel. Jeśli jest to wróg, <status>ucisza</status> go na <number of=\"SilenceDuration\">1</number> sek. i zadaje mu <scaleBonus><number of=\"DamageAmp\" times=\"100\" unit=\"%\">3/6/9/12/15%</number></scaleBonus> zwiększonych obrażeń przez <number of=\"AmpDuration\">3</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Zwiększenie obrażeń",
+                    "text": "3/6/9/12/15%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AmpDuration": [
+                    3
+                ],
+                "DamageAmp": [
+                    0.03,
+                    0.06,
+                    0.09,
+                    0.12,
+                    0.15
+                ],
+                "SilenceDuration": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TalonR",
+            "name": "Napaść z Cienia",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonr.png",
+            "ranks": 3,
+            "cooldown": [
+                75,
+                65,
+                55
+            ],
+            "cost": [
+                80,
+                90,
+                100
+            ],
+            "costText": "80/90/100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Talon rozrzuca ostrza i zyskuje niewidzialność oraz zwiększoną prędkość ruchu. Ostrza wracają, gdy ponownie się pojawi.",
+            "description": "Talon rozrzuca ostrza, zadając 120/170/220 (+75% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i zyskując niewidzialność oraz 40% prędkości ruchu na 2.5 sek.\nGdy niewidzialność dobiegnie końca, ostrza wracają do Talona, ponownie zadając 120/170/220 (+75% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych.\nUżyj ponownie, zaatakuj lub użyj umiejętności, aby wcześniej zakończyć niewidzialność.",
+            "markup": "Talon rozrzuca ostrza, zadając <physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i zyskując <keywordStealth>niewidzialność</keywordStealth> oraz <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">40%</number> prędkości ruchu</speed> na <number of=\"RStealthDuration\">2.5</number> sek.<br><br>Gdy niewidzialność dobiegnie końca, ostrza wracają do Talona, ponownie zadając <physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br><recast>Użyj ponownie</recast>, zaatakuj lub użyj umiejętności, aby wcześniej zakończyć niewidzialność.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "120/170/220"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "75/65/55"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    120,
+                    170,
+                    220
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "MoveSpeed": [
+                    0.4
+                ],
+                "RStealthDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220 (+75% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilny",
+        "Obrażenia eksplozywne"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TalonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TalonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TalonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

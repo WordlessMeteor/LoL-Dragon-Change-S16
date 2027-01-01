@@ -1,0 +1,714 @@
+{
+    "id": 60085,
+    "alias": "Jade_Kennen",
+    "name": "Кеннен",
+    "title": "Сердце бури",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60085.png",
+    "resource": "Энергия",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 17.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 482,
+        "healthPerLevel": 79,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KennenPassive",
+            "name": "Знак бури",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_markofstorm.png",
+            "ranks": 1,
+            "summary": "Поражая врагов умениями, Кеннен помечает их. Получив 3 метки, цель оглушается.",
+            "description": "Умения Кеннена ставят на врагов Знак бури на 6.25 сек. Получив 3 Знака бури, враг оглушается на 1.25 сек., а Кеннен получает 25 энергии.\nЕсли 1 цель оглушается Знаком бури повторно в течение 6 сек., оглушение длится 0.5 сек.",
+            "markup": "Умения Кеннена ставят на врагов <spellName>Знак бури</spellName> на <number of=\"MarkDuration\">6.25</number> сек. Получив 3 <spellName>Знака бури</spellName>, враг <status>оглушается</status> на <number of=\"StunDuration\">1.25</number> сек., а Кеннен получает <keywordMajor><number of=\"EnergyRestore\">25</number> энергии</keywordMajor>.<br><br>Если 1 цель <status>оглушается</status> <spellName>Знаком бури</spellName> повторно в течение <number of=\"DiminishingReturnDuration\">6</number> сек., <status>оглушение</status> длится <number of=\"ReducedStunDuration\">0.5</number> сек.",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6.25
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KennenQ",
+            "name": "Грохочущий сюрикен",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_thunderingshuriken.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                65,
+                60,
+                55,
+                50,
+                45
+            ],
+            "costText": "65/60/55/50/45 Энергия",
+            "range": [
+                1000
+            ],
+            "summary": "Кеннен мечет сюрикен в указанном направлении, нанося урон и накладывая Знак бури при попадании.",
+            "description": "Кеннен мечет сюрикен, наносящий 75/115/155/195/235 (+75% силы умений) ед. маг. урона первому пораженному врагу.",
+            "markup": "Кеннен мечет сюрикен, наносящий <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+75% силы умений)</number> ед. маг. урона</magicDamage> первому пораженному врагу.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "Стоимость – Энергия",
+                    "text": "65/60/55/50/45"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+75% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% силы умений",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenQ",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KennenW",
+            "name": "Скачок напряжения",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_electricalsurge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Энергия",
+            "range": [
+                725
+            ],
+            "summary": "Кеннен пассивно наносит доп. урон и накладывает на цель Знак бури раз в несколько автоатак. Активировав умение, Кеннен наносит урон врагам неподалеку и накладывает еще один Знак бури на цели с ним.",
+            "description": "Пассивно: каждую 5-ю автоатаку Кеннен дополнительно наносит 25/40/55/70/85 (+100% доп. силы атаки) ед. маг урона и накладывает на цель Знак бури.\nАктивно: во врагов со Знаками бури поблизости бьют молнии, нанося им 65/95/125/155/185 (+55% силы умений) ед. маг. урона.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> каждую <number of=\"PassiveHitsRequired\">5</number>-ю автоатаку Кеннен дополнительно наносит <magicDamage><number of=\"TotalDamagePassive\">25/40/55/70/85 (+100% доп. силы атаки)</number> ед. маг урона</magicDamage> и накладывает на цель <spellName>Знак бури</spellName>.<br><br><spellActive>Активно:</spellActive> во врагов со <spellName>Знаками бури</spellName> поблизости бьют молнии, нанося им <magicDamage><number of=\"TotalDamageActive\">65/95/125/155/185 (+55% силы умений)</number> ед. маг. урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Дополнительный урон (пассивно)",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Урон",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.55
+                ],
+                "BaseDamageActive": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamagePassive": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "PassiveHitsRequired": [
+                    5
+                ],
+                "PassiveOnHitADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "65/95/125/155/185 (+55% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% силы умений",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "25/40/55/70/85 (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenWPassiveProc",
+                    "speed": 1700,
+                    "castRange": [
+                        200
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KennenE",
+            "name": "Молниеносный рывок",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lightningrush.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                100,
+                95,
+                90,
+                85,
+                80
+            ],
+            "costText": "100/95/90/85/80 Энергия",
+            "range": [
+                170
+            ],
+            "summary": "Кеннен превращается в молнию, получая возможность проходить сквозь бойцов. Пораженные бойцы получают урон и Знак бури.",
+            "description": "Кеннен превращается в шаровую молнию на 2.2 сек., получая 100% скорости передвижения и призрачность, а также нанося 85/125/165/205/245 (+60% силы умений) ед. маг. урона врагам, через которых проходит. Также Кеннен получает 10/20/30/40/50 брони и 10/20/30/40/50 сопр. магии на 4 сек.\nКеннен восстанавливает 40 энергии, проходя через врага (не более 1 р.). Это умение наносит вдвое меньше урона миньонам (42.5/62.5/82.5/102.5/122.5 (+30% силы умений)).",
+            "details": "Призрачность позволяет проходить сквозь других бойцов.",
+            "markup": "Кеннен превращается в шаровую молнию на <number of=\"DurationAsBall\">2.2</number> сек., получая <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number> скорости передвижения</speed> и призрачность, а также нанося <magicDamage><number of=\"TotalDamage\">85/125/165/205/245 (+60% силы умений)</number> ед. маг. урона</magicDamage> врагам, через которых проходит. Также Кеннен получает <scaleArmor><number of=\"Resists\">10/20/30/40/50</number> брони</scaleArmor> и <scaleMR><number of=\"Resists\">10/20/30/40/50</number> сопр. магии</scaleMR> на <number of=\"ResistancesDuration\">4</number> сек. <br><br>Кеннен восстанавливает <keywordMajor><number of=\"EnergyRefund\">40</number> энергии</keywordMajor>, проходя через врага (не более 1 р.). Это умение наносит вдвое меньше урона миньонам (<magicDamage><number of=\"{341aec2a}\">42.5/62.5/82.5/102.5/122.5 (+30% силы умений)</number></magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "85/125/165/205/245"
+                },
+                {
+                    "name": "Доп. защ. показатели",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Стоимость – Энергия",
+                    "text": "100/95/90/85/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.5
+                ],
+                "DurationAsBall": [
+                    2.2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "ResistancesDuration": [
+                    4
+                ],
+                "Resists": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/125/165/205/245 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{341aec2a}": {
+                    "text": "42.5/62.5/82.5/102.5/122.5 (+30% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                42.5,
+                                62.5,
+                                82.5,
+                                102.5,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_KennenECancel",
+                    "name": "Отменить: Молниеносный рывок",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lrcancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "Отменить: Молниеносный рывок",
+                    "markup": "Отменить: <spellName>Молниеносный рывок</spellName>",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KennenR",
+            "name": "Убийственный шторм",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_slicingmaelstrom.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "range": [
+                550
+            ],
+            "summary": "Кеннен призывает бурю, наносящую маг. урон случайным вражеским чемпионам поблизости.",
+            "description": "На 3 сек. призывает магическую бурю, наносящую 80/145/210 (+40% силы умений) ед. маг. урона случайному вражескому чемпиону рядом с Кенненом раз в 0.5/0.4/0.3 сек. Буря не может поражать одну цель чаще 3 р.",
+            "markup": "На <number of=\"Jade_KennenRDuration\">3</number> сек. призывает магическую бурю, наносящую <magicDamage><number of=\"PerTickDamageCalculated\">80/145/210 (+40% силы умений)</number> ед. маг. урона</magicDamage> случайному вражескому чемпиону рядом с Кенненом раз в <number of=\"Jade_KennenRTickRate\">0.5/0.4/0.3</number> сек. Буря не может поражать одну цель чаще <number of=\"MaximumHitsPerCast\">3</number> р.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/145/210"
+                },
+                {
+                    "name": "Интервал между срабатываниями",
+                    "text": "0.5/0.4/0.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    80,
+                    145,
+                    210
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "Jade_KennenRDefenses": [
+                    20,
+                    40,
+                    60
+                ],
+                "Jade_KennenRDuration": [
+                    3
+                ],
+                "Jade_KennenRTickRate": [
+                    0.5,
+                    0.4,
+                    0.3
+                ],
+                "MaximumHitsPerCast": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "80/145/210 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                145,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Взрывной",
+        "УпП"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,742 @@
+{
+    "id": 60096,
+    "alias": "Jade_KogMaw",
+    "name": "코그모",
+    "title": "심연의 아귀",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60096.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 17.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.65,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 524,
+        "healthPerLevel": 84,
+        "healthRegen": 1.11,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KogMawPassive",
+            "name": "이케시아식 마무리",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_icathiansurprise.png",
+            "ranks": 1,
+            "summary": "코그모는 사망할 때 몸에서 연쇄 반응을 일으켜 몇 초 뒤에 폭발합니다. 폭발 시 주변 적에게 피해를 입힙니다.",
+            "description": "코그모는 사망한 뒤에도 4초 동안 유체화 상태로 움직일 수 있으며, 지속시간 동안 이동 속도가 37.5%까지 증가합니다. 지속시간이 종료되면 폭발하여 주변 적에게 125–550 (레벨 1–18)의 고정 피해를 입힙니다.",
+            "details": "유체화 상태인 유닛은 다른 유닛을 통과할 수 있습니다.",
+            "markup": "코그모는 사망한 뒤에도 <number of=\"passiveDuration\">4</number>초 동안 유체화 상태로 움직일 수 있으며, 지속시간 동안 <speed>이동 속도</speed>가 <number of=\"TooltipMS\" times=\"100\" unit=\"%\">37.5%</number>까지 증가합니다. 지속시간이 종료되면 폭발하여 주변 적에게 <trueDamage><number of=\"PassiveDamage\">125–550 (레벨 1–18)</number>의 고정 피해</trueDamage>를 입힙니다.",
+            "values": {
+                "TooltipMS": [
+                    0.375
+                ],
+                "passiveDuration": [
+                    4
+                ],
+                "scalingMS": [
+                    0.025
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "125–550 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                150,
+                                175,
+                                200,
+                                225,
+                                250,
+                                275,
+                                300,
+                                325,
+                                350,
+                                375,
+                                400,
+                                425,
+                                450,
+                                475,
+                                500,
+                                525,
+                                550
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawPassiveBuff",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KogMawQ",
+            "name": "부식성 침",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_causticspittle.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 마나",
+            "range": [
+                625
+            ],
+            "summary": "코그모가 부식성 침을 발사하여, 대상에게 피해를 입히고 방어력과 마법 저항력을 감소시킵니다.",
+            "description": "기본 지속 효과: 코그모가 10/15/20/25/30%의 공격 속도를 얻습니다.\n사용 시: 코그모가 부식성 침을 발사하여 처음 적중한 적에게 60/110/160/210/260 (+70% 주문력)의 마법 피해를 입히고, 4초 동안 5/10/15/20/25의 방어력과 마법 저항력을 감소시킵니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 코그모가 <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number>의 공격 속도</attackSpeed>를 얻습니다.<br><br><spellActive>사용 시:</spellActive> 코그모가 부식성 침을 발사하여 처음 적중한 적에게 <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히고, <number of=\"DebuffDuration\">4</number>초 동안 <scaleArmor><number of=\"ArmorShred\">5/10/15/20/25</number>의 방어력</scaleArmor>과 <scaleMR>마법 저항력</scaleMR>을 감소시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "공격 속도 %",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "방어력 및 마법 저항력 감소",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "ArmorShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MagicShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "PassiveAttackSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawQ",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KogMawW",
+            "name": "생체마법 폭격",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_bioarcanebarrage.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 마나",
+            "range": [
+                530
+            ],
+            "summary": "코그모의 기본 공격이 강화되어, 공격 사거리가 증가하고 대상의 최대 체력에 비례하는 마법 피해를 입힙니다.",
+            "description": "코그모가 8초 동안 130/150/170/190/210의 공격 사거리를 얻고, 기본 공격 적중 시 최대 체력에 비례하는 2/3/4/5/6% (+1% / 100 주문력)의 마법 피해를 추가로 입힙니다.",
+            "details": "몬스터에게는 최대 100의 마법 피해를 입힙니다.",
+            "markup": "코그모가 <number of=\"Duration\">8</number>초 동안 <number of=\"Range\">130/150/170/190/210</number>의 공격 사거리를 얻고, 기본 공격 <OnHit>적중 시</OnHit> <magicDamage>최대 체력에 비례하는 <number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2/3/4/5/6% (+1% / 100 주문력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "사거리",
+                    "text": "130/150/170/190/210"
+                },
+                {
+                    "name": "적 최대 체력 비례 피해량",
+                    "text": "2/3/4/5/6%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "Duration": [
+                    8
+                ],
+                "MaxHealthDamage": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "MonsterDamageCap": [
+                    100
+                ],
+                "Range": [
+                    130,
+                    150,
+                    170,
+                    190,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "2/3/4/5/6% (+1% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 주문력",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawWAttack",
+                    "speed": 1800,
+                    "width": 100,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                530
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KogMawE",
+            "name": "공허의 분비물",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_voidooze.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 마나",
+            "range": [
+                1200
+            ],
+            "summary": "코그모가 특이한 진액을 발사하여 경로상의 모든 적에게 피해를 입히고, 그 흔적을 지나는 적을 둔화시킵니다.",
+            "description": "코그모가 분비물을 뱉어 60/110/160/210/260 (+70% 주문력)의 마법 피해를 입히고 3초 동안 유지되는 분비물 흔적을 남깁니다. 흔적 안에 있는 적은 20/28/36/44/52% 둔화됩니다.",
+            "markup": "코그모가 분비물을 뱉어 <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"TrailDuration\">3</number>초 동안 유지되는 분비물 흔적을 남깁니다. 흔적 안에 있는 적은 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/28/36/44/52%</number> <status>둔화</status>됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "둔화",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "LingeringSlowDuration": [
+                    0.25
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TrailDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawEMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1280
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KogMawR",
+            "name": "살아있는 곡사포",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_livingartillery.png",
+            "ranks": 3,
+            "cooldown": [
+                2,
+                1.5,
+                1
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                1400,
+                1700,
+                2000
+            ],
+            "summary": "코그모가 매우 먼 거리로 생체 포탄을 발사하여, 대상에게 피해를 입히고 위치를 드러냅니다. 살아있는 곡사포는 짧은 시간 동안 여러 차례 사용하면 마나 소모량이 증가합니다.",
+            "description": "코그모가 폭발하는 산성 포탄을 매우 먼 거리로 발사하여, 범위 내에 80/120/160 (+30% 주문력) (+50% 추가 공격력)의 마법 피해를 입힙니다. 챔피언에게는 입히는 피해가 180/270/360 (+30% 주문력) (+50% 추가 공격력)만큼으로 증가합니다. 적중한 적은 4초 동안 위치가 드러납니다.\n6초 이내에 스킬을 재사용하면 40의 마나를 추가로 소모합니다. (최대 400의 마나 소모)",
+            "markup": "코그모가 폭발하는 산성 포탄을 매우 먼 거리로 발사하여, 범위 내에 <magicDamage><number of=\"TotalDamage\">80/120/160 (+30% 주문력) (+50% 추가 공격력)</number>의 마법 피해</magicDamage>를 입힙니다. 챔피언에게는 입히는 피해가 <magicDamage><number of=\"{5d79b569}\">180/270/360 (+30% 주문력) (+50% 추가 공격력)</number></magicDamage>만큼으로 증가합니다. 적중한 적은 <number of=\"VisionDebuffDuration\">4</number>초 동안 위치가 드러납니다.<br><br><number of=\"ManaCostDuration\">6</number>초 이내에 스킬을 재사용하면 <scaleMana><number of=\"BaseCost\">40</number>의 마나</scaleMana>를 추가로 소모합니다. (최대 <scaleMana><number of=\"ManaCostCap\">400</number>의 마나</scaleMana> 소모)",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "사거리",
+                    "text": "1400/1700/2000"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "2/1.5/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AOERadius": [
+                    240
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseCost": [
+                    40
+                ],
+                "ChampionDamageMultiplier": [
+                    2.25
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160
+                ],
+                "ManaCostCap": [
+                    400
+                ],
+                "ManaCostDuration": [
+                    6
+                ],
+                "MaxExtraCost": [
+                    360
+                ],
+                "Range": [
+                    130,
+                    155,
+                    180
+                ],
+                "VisionDebuffDuration": [
+                    4
+                ],
+                "VisionRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160 (+30% 주문력) (+50% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 추가 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{3196f833}": {
+                    "text": "180/270/360",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        }
+                    ]
+                },
+                "{5d79b569}": {
+                    "text": "180/270/360 (+30% 주문력) (+50% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 추가 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1400,
+                1700,
+                2000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "하이퍼캐리",
+        "기본 공격"
+    ],
+    "attack": {
+        "castTime": 0.24996002,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KogMawBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KogMawCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KogMawBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

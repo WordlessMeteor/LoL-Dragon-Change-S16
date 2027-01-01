@@ -1,0 +1,638 @@
+{
+    "id": 60020,
+    "alias": "Jade_Nunu",
+    "name": "نونو وويلامب",
+    "title": "راكب وحش الثلج",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60020.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.510002,
+        "attackDamagePerLevel": 3.45,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 533,
+        "healthPerLevel": 96,
+        "healthRegen": 1.5699999,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 42,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NunuPassive",
+            "name": "صاحب الرؤية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_frostnova.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                20
+            ],
+            "summary": "يستطيع نونو إلقاء تعويذة مجانًا بعد تنفيذ عدة هجمات.",
+            "description": "بعد تنفيذ 5 من الهجمات الأساسية، لا تستهلك تعويذة نونو التالية أي مانا.",
+            "markup": "<mainText>بعد تنفيذ <number of=\"AttacksRequired\">5</number> من الهجمات الأساسية، لا تستهلك تعويذة نونو التالية أي مانا.</mainText>",
+            "values": {
+                "ADRatioForAOE": [
+                    0.3
+                ],
+                "ASIncrease": [
+                    0.2
+                ],
+                "AttacksRequired": [
+                    5
+                ],
+                "BloodBoilBaseDuration": [
+                    4
+                ],
+                "LargeRadius": [
+                    1000
+                ],
+                "MSIncrease": [
+                    0.1
+                ],
+                "MonsterRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "CleaveDamage": {
+                    "text": "30% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% ضرر الهجوم",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NunuQ",
+            "name": "الالتهام",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_consume.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                15,
+                13,
+                11,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                125
+            ],
+            "summary": "يأمر نونو وحش ثلجه بعضّ تابع أو وحش مستهدف، فيلحق به ضررًا هائلًا ويعالج نفسه.",
+            "description": "يأمر نونو وحش الثلج بعضّ تابع أو وحش، فيلحق 500/625/750/875/1000 ضرر حقيقي بالهدف كما يعالج نفسه بمقدار 90/130/170/210/250 (+75% قوة القدرة).\nيكسب نونو مكافآت إضافية لمدة 120/150/180/210/240ث حسب الهدف الذي قام بالتهامه.\nالذئاب أو الزواحف: تلحق هجماتك وتعويذاتك 1% الصحة القصوى ضرر سحر إضافي.\nالغولم: زيادة في الحجم بنسبة 5% و 10% من الصحة القصوى.\nالأشباح: يمنحك قتل وحدة 15% سرعة حركة لمدة 3ث.",
+            "markup": "<mainText>يأمر نونو وحش الثلج بعضّ تابع أو وحش، فيلحق <trueDamage><number of=\"BaseDamage\">500/625/750/875/1000</number> ضرر حقيقي</trueDamage> بالهدف كما <healing>يعالج</healing> نفسه بمقدار <number of=\"TotalHealing\">90/130/170/210/250 (+75% قوة القدرة)</number>.<br><br>يكسب نونو مكافآت إضافية لمدة <number of=\"ConsumeDuration\">120/150/180/210/240</number>ث حسب الهدف الذي قام بالتهامه.<br><br><attention>الذئاب</attention> أو <attention>الزواحف: </attention>تلحق هجماتك وتعويذاتك <magicDamage><number of=\"{de93d4e5}\">1% الصحة القصوى</number> ضرر سحر</magicDamage> إضافي.<br><attention>الغولم:</attention> زيادة في الحجم بنسبة <number of=\"GolemSizeBonus\" times=\"100\" unit=\"%\">5%</number> و <scaleHealth><number of=\"GolemHealthBonus\" times=\"100\" unit=\"%\">10%</number> من الصحة القصوى</scaleHealth>.<br><attention>الأشباح:</attention> يمنحك قتل وحدة <speed><number of=\"WraithMoveSpeed\" times=\"100\" unit=\"%\">15%</number> سرعة حركة</speed> لمدة <number of=\"WraithMoveSpeedDuration\">3</number>ث</mainText>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "500/625/750/875/1000"
+                },
+                {
+                    "name": "العلاج",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "17/15/13/11/9"
+                },
+                {
+                    "name": "مدة التعزيز المستهلك",
+                    "text": "120/150/180/210/240"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    500,
+                    625,
+                    750,
+                    875,
+                    1000
+                ],
+                "BaseHealing": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ConsumeDuration": [
+                    120,
+                    150,
+                    180,
+                    210,
+                    240
+                ],
+                "GolemHealthBonus": [
+                    0.1
+                ],
+                "GolemSizeBonus": [
+                    0.05
+                ],
+                "WraithMoveSpeed": [
+                    0.15
+                ],
+                "WraithMoveSpeedDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/130/170/210/250 (+75% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% قوة القدرة",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{de93d4e5}": {
+                    "text": "1% الصحة القصوى",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1% الصحة القصوى",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3,
+            "castRange": [
+                125
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NunuW",
+            "name": "غليان الدم",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_yetismash.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                700
+            ],
+            "summary": "ينشّط نونو نفسه ووحدة حليفة عبر تسخين دمهما، مما يزيد سرعة الحركة وسرعة الهجوم لديهما.",
+            "description": "ترتفع حرارة دماء نونو وحليف مستهدف، مما يزيد سرعة الحركة بنسبة 8/9/10/11/12% وسرعة الهجوم بنسبة 25/30/35/40/45% لمدة 12ث. يستطيع نونو أن يستهدف نفسه.",
+            "markup": "<mainText>ترتفع حرارة دماء نونو وحليف مستهدف، مما يزيد <speed>سرعة الحركة بنسبة <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">8/9/10/11/12%</number></speed> و<attackSpeed>سرعة الهجوم بنسبة <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">25/30/35/40/45%</number></attackSpeed> لمدة <number of=\"BuffDuration\">12</number>ث. يستطيع نونو أن يستهدف نفسه.</mainText>",
+            "levelUp": [
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "سرعة الحركة",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "BuffDuration": [
+                    12
+                ],
+                "MoveSpeed": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "castRange": [
+                700
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NunuE",
+            "name": "الانفجار الجليدي",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_iceblast.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                75,
+                85,
+                95,
+                105,
+                115
+            ],
+            "costText": "75/85/95/105/115 المانا",
+            "range": [
+                550
+            ],
+            "summary": "يطلق نونو كرة من الجليد على وحدة معادية، فتلحق الضرر وتبطئ سرعة الحركة وسرعة الهجوم لديها مؤقتًا.",
+            "description": "يطلق نونو كرة من الجليد على وحدة معادية، فيلحق بها 85/130/175/225/275 (+100% قوة القدرة) ضرر سحر كما يبطئ سرعة الحركة لديها بنسبة 20/30/40/50/60% وسرعة الهجوم بنسبة 25% لمدة 3ث.",
+            "markup": "<mainText>يطلق نونو كرة من الجليد على وحدة معادية، فيلحق بها <magicDamage><number of=\"TotalDamage\">85/130/175/225/275 (+100% قوة القدرة)</number> ضرر سحر</magicDamage> كما <status>يبطئ</status> سرعة الحركة لديها بنسبة <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/30/40/50/60%</number> وسرعة الهجوم بنسبة <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number> لمدة <number of=\"SlowDuration\">3</number>ث.</mainText>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "85/130/175/225/275"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "75/85/95/105/115"
+                },
+                {
+                    "name": "إبطاء الحركة",
+                    "text": "20/30/40/50/60%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    225,
+                    275
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/225/275 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NunuE",
+                    "speed": 1000,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NunuR",
+            "name": "الصفر المطلق",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_shatter.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                650
+            ],
+            "summary": "يبدأ نونو باستنزاف حرارة المنطقة، فيبطئ جميع الأعداء في الجوار. وعند انتهاء التعويذة، يلحق ضررًا هائلًا بجميع الأعداء العالقين داخل المنطقة.",
+            "description": "يستنزف نونو حرارة المنطقة، فيقوم بتحضير القدرة، بينما يتم إبطاء الأعداء داخل المنطقة بنسبة 50% وتتقلص سرعة الهجوم لديهم بنسبة 25%.\nيتلقى الأعداء العالقون داخل المنطقة عند انتهاء التحضير ما يصل إلى 625/875/1125 (+250% قوة القدرة) ضرر سحر، حسب مدة تحضير التعويذة.",
+            "markup": "<mainText>يستنزف نونو حرارة المنطقة، فيقوم بتحضير القدرة، بينما يتم <status>إبطاء</status> الأعداء داخل المنطقة بنسبة <number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">50%</number> وتتقلص <attackSpeed>سرعة الهجوم</attackSpeed> لديهم بنسبة <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number>.<br><br>يتلقى الأعداء العالقون داخل المنطقة عند انتهاء التحضير ما يصل إلى <magicDamage><number of=\"TotalDamage\">625/875/1125 (+250% قوة القدرة)</number> ضرر سحر</magicDamage>، حسب مدة تحضير التعويذة.</mainText>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "625/875/1125"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    625,
+                    875,
+                    1125
+                ],
+                "MovementSpeedMod": [
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "625/875/1125 (+250% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                625,
+                                875,
+                                1125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% قوة القدرة",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "مبادر",
+        "مشعوذ قتال"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NunuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NunuCritAttack",
+            "probability": 1
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack1",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack2",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

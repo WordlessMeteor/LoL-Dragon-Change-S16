@@ -1,0 +1,971 @@
+{
+    "id": 777,
+    "alias": "Yone",
+    "name": "Ёнэ",
+    "title": "Незабытый",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/777.png",
+    "resource": "Поток",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.9,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 500,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YonePassive",
+            "name": "Путь охотника",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonepassive.png",
+            "ranks": 1,
+            "summary": "Каждая вторая автоатака Ёнэ наносит магический урон. Кроме того, у него увеличен шанс критического удара.",
+            "description": "Сталь и дух: Ёнэ использует два клинка, и каждая вторая его автоатака наносит 50% магического урона.\nНамерение: шанс критического удара Ёнэ увеличен на 100%, но наносимый критический урон уменьшен до 200%. Ёнэ получает 0.5 дополнительной силы атаки за каждый 1% шанса критического удара свыше 100%.",
+            "details": "Намерение применяется после других модификаторов шанса критического удара.\nТекущие прибавки: @f2@% шанса критического удара, @f3@ дополнительной силы атаки.",
+            "markup": "<spellPassive>Сталь и дух:</spellPassive> Ёнэ использует два клинка, и каждая вторая его автоатака наносит <magicDamage><number of=\"MagicDamageSplit\" times=\"100\" unit=\"%\">50%</number> магического урона</magicDamage>.<br><br><spellPassive>Намерение:</spellPassive> шанс критического удара Ёнэ увеличен на <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>, но наносимый критический урон уменьшен до <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Ёнэ получает <physicalDamage><number of=\"YoneCritToAD\" times=\"0.01\">0.5</number> дополнительной силы атаки</physicalDamage> за каждый 1% шанса критического удара свыше 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "MagicDamageSplit": [
+                    0.5
+                ],
+                "YoneCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YoneQ",
+            "name": "Сталь смертного",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoneq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                450
+            ],
+            "summary": "Ёнэ делает выпад вперед, нанося урон всем врагам на прямой линии.\nПри попадании Ёнэ получает заряд Надвигающейся бури на несколько секунд. После накопления 2 зарядов Ёнэ при использовании Стали смертного совершает рывок вперед с порывом ветра, подбрасывая врагов.",
+            "description": "Ёнэ делает выпад вперед, нанося 25/50/75/100/125 (+105% силы атаки) физического урона.\nПри попадании Ёнэ получает заряд на 6 сек. После накопления 2 зарядов Ёнэ при использовании этого умения совершает рывок вперед с порывом ветра, подбрасывая врагов на 0.75 сек. и нанося им 25/50/75/100/125 (+105% силы атаки) физического урона.",
+            "details": "Это умение приравнивается к автоатаке: его срабатывания могут быть критическими (при этом цели получают 25/50/75/100/125 (+210% силы атаки) физического урона) и оно накладывает эффекты при попадании на первого пораженного врага. Кроме того, на эту цель распространяется вампиризм. Перезарядка и время произнесения умения сокращаются по мере роста скорости атаки.",
+            "markup": "Ёнэ делает выпад вперед, нанося <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% силы атаки)</number> физического урона</physicalDamage>.<br><br>При попадании Ёнэ получает заряд на <number of=\"BuffDuration\">6</number> сек. После накопления 2 зарядов Ёнэ при использовании этого умения совершает рывок вперед с порывом ветра, <status>подбрасывая</status> врагов на <number of=\"Q3KnockupDuration\">0.75</number> сек. и нанося им <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% силы атаки)</number> физического урона</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Базовый урон",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Q3AoESize": [
+                    100
+                ],
+                "Q3DashSpeed": [
+                    1500
+                ],
+                "Q3KnockupDuration": [
+                    0.75
+                ],
+                "Q3KnockupHeight": [
+                    0.5
+                ],
+                "Q3MaxDistance": [
+                    450
+                ],
+                "Q3MinDistance": [
+                    450
+                ],
+                "QAttackSpeedCDMax": [
+                    0.66667
+                ],
+                "QAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "QBaseCastTime": [
+                    0.35
+                ],
+                "Width": [
+                    80
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "25/50/75/100/125 (+105% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% силы атаки",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "25/50/75/100/125 (+210% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% силы атаки",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "YoneQ3Missile",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YoneW",
+            "name": "Рассечение духа",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonew.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                700
+            ],
+            "summary": "Ёнэ совершает удар, нанося урон всем врагам в конусе перед собой. При этом Ёнэ получает щит, прочность которого зависит от количества пораженных чемпионов.\nВремя перезарядки и время произнесения Рассечения духа зависят от скорости атаки.",
+            "description": "Ёнэ совершает удар, нанося врагам перед собой физический урон в размере 5/10/15/20/25 + 4/4.5/5/5.5/6% от максимального запаса здоровья цели и магический урон в размере 5/10/15/20/25 + 4/4.5/5/5.5/6% от максимального запаса здоровья цели.\nЕсли Ёнэ попадает по врагу, он получает щит прочностью 40–90 (Уровень 1–18) (+65% доп. силы атаки) на 1.5 сек. Прочность щита зависит от количества пораженных чемпионов.",
+            "details": "Прочность щита увеличивается на 100% за первого пораженного чемпиона и на 50% за каждого последующего.\nВремя перезарядки этого умения и время произнесения сокращается в зависимости от дополнительной скорости атаки.\nУмение наносит не меньше 30–400 (Уровень 1–18) общего урона миньонам.",
+            "markup": "Ёнэ совершает удар, нанося врагам перед собой <physicalDamage>физический урон в размере <number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> от максимального запаса здоровья цели</physicalDamage> и <magicDamage>магический урон в размере <number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> от максимального запаса здоровья цели</magicDamage>.<br><br>Если Ёнэ попадает по врагу, он получает <shield>щит прочностью <number of=\"WShield\">40–90 (Уровень 1–18) (+65% доп. силы атаки)</number></shield> на <number of=\"ShieldDuration\">1.5</number> сек. Прочность <shield>щита</shield> зависит от количества пораженных чемпионов.",
+            "levelUp": [
+                {
+                    "name": "Базовый урон",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Общий урон от максимального запаса здоровья",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealing": [
+                    0
+                ],
+                "BaseShield": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "ConeWidth": [
+                    40
+                ],
+                "FirstChampShieldMultiplier": [
+                    1
+                ],
+                "HealthStealMultiplier": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ],
+                "MinionMod": [
+                    0.25
+                ],
+                "SecondChampShieldMultiplier": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldbADRatio": [
+                    0.65
+                ],
+                "WAttackSpeedCDMax": [
+                    0.57142
+                ],
+                "WAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "WAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "WAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "WBaseCastTime": [
+                    0.5
+                ],
+                "WCritMultiplier": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinimumDamageMinions": {
+                    "text": "30–400 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                240,
+                                280,
+                                320,
+                                360,
+                                400
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150–320 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270,
+                                280,
+                                290,
+                                300,
+                                310,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "WDamage": {
+                    "text": "10/20/30/40/50 (+100% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "WShield": {
+                    "text": "40–90 (Уровень 1–18) (+65% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                42.9412,
+                                45.8824,
+                                48.8235,
+                                51.7647,
+                                54.7059,
+                                57.6471,
+                                60.5882,
+                                63.5294,
+                                66.4706,
+                                69.4118,
+                                72.3529,
+                                75.2941,
+                                78.2353,
+                                81.1765,
+                                84.1176,
+                                87.0588,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% доп. силы атаки",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "{8dfeb810}": {
+                    "text": "20–100% (Уровень 1–18) силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20–100% (Уровень 1–18) силы атаки",
+                            "levels": [
+                                0.2,
+                                0.247059,
+                                0.294118,
+                                0.341176,
+                                0.388235,
+                                0.435294,
+                                0.482353,
+                                0.529412,
+                                0.576471,
+                                0.623529,
+                                0.670588,
+                                0.717647,
+                                0.764706,
+                                0.811765,
+                                0.858824,
+                                0.905882,
+                                0.952941,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldbADRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "WShield": {
+                            "text": "40–90 (Уровень 1–18) (+75% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        42.9412,
+                                        45.8824,
+                                        48.8235,
+                                        51.7647,
+                                        54.7059,
+                                        57.6471,
+                                        60.5882,
+                                        63.5294,
+                                        66.4706,
+                                        69.4118,
+                                        72.3529,
+                                        75.2941,
+                                        78.2353,
+                                        81.1765,
+                                        84.1176,
+                                        87.0588,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% доп. силы атаки",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ёнэ совершает удар, нанося врагам перед собой физический урон в размере 5/10/15/20/25 + 4/4.5/5/5.5/6% от максимального запаса здоровья цели и магический урон в размере 5/10/15/20/25 + 4/4.5/5/5.5/6% от максимального запаса здоровья цели.\nЕсли Ёнэ попадает по врагу, он получает щит прочностью 40–90 (Уровень 1–18) (+75% доп. силы атаки) на 1.5 сек. Прочность щита зависит от количества пораженных чемпионов.",
+                    "markup": "Ёнэ совершает удар, нанося врагам перед собой <physicalDamage>физический урон в размере <number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> от максимального запаса здоровья цели</physicalDamage> и <magicDamage>магический урон в размере <number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> от максимального запаса здоровья цели</magicDamage>.<br><br>Если Ёнэ попадает по врагу, он получает <shield>щит прочностью <number of=\"WShield\">40–90 (Уровень 1–18) (+75% доп. силы атаки)</number></shield> на <number of=\"ShieldDuration\">1.5</number> сек. Прочность <shield>щита</shield> зависит от количества пораженных чемпионов."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YoneE",
+            "name": "Освобожденная душа",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonee.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                25000
+            ],
+            "summary": "Ёнэ покидает тело в форме духа и увеличивает свою скорость передвижения. По окончании действия умения дух Ёнэ возвращается в тело и снова наносит часть урона, нанесенного перед этим.",
+            "description": "Ёнэ принимает форму духа на 5 сек., покидая тело и увеличивая свою скорость передвижения на 10% (со временем ускорение возрастает до 30%).\nПо окончании действия умения Ёнэ возвращается в тело и снова наносит 25/27.5/30/32.5/35% от всего урона от автоатак и умений, который он нанес чемпионам во время пребывания в форме духа. Во время действия умения его можно применить повторно.\nПовторное применение: дух Ёнэ преждевременно возвращается в тело.",
+            "details": "Ёнэ не может вернуться в тело, пока на него действует жесткий контроль.",
+            "markup": "Ёнэ принимает форму духа на <number of=\"ReturnTimer\">5</number> сек., покидая тело и увеличивая свою <speed>скорость передвижения на <number of=\"StartingMS\" times=\"100\" unit=\"%\">10%</number></speed> (со временем ускорение возрастает до <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30%</number></speed>). <br><br>По окончании действия умения Ёнэ возвращается в тело и снова наносит <number of=\"DeathmarkPercent\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35%</number> от всего урона от автоатак и умений, который он нанес чемпионам во время пребывания в форме духа. Во время действия умения его можно <recast>применить повторно</recast>.<br><br><recast>Повторное применение: </recast>дух Ёнэ преждевременно возвращается в тело.",
+            "levelUp": [
+                {
+                    "name": "Повторный урон",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "DeathmarkBase": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "DeathmarkPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "EDashRange": [
+                    300
+                ],
+                "EDashSpeed": [
+                    1200
+                ],
+                "MissingHealthPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "MovementSpeed": [
+                    0.3
+                ],
+                "OnHitIncrease": [
+                    0.25
+                ],
+                "RecastLockout": [
+                    0.5
+                ],
+                "ReturnTimer": [
+                    5
+                ],
+                "StartingMS": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{df232269}": {
+                    "text": "20/35/50/65/80 (+25% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% силы атаки",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "YoneR",
+            "name": "Решение судьбы",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoner.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                1000
+            ],
+            "summary": "Ёнэ телепортируется за последнего чемпиона на прямой, поражая всех врагов на пути с такой силой, что они подтягиваются к нему.",
+            "description": "Ёнэ поражает всех врагов на пути перед собой, нанося 100/200/300 (+40% доп. силы атаки) физического урона и 100/200/300 (+40% доп. силы атаки) магического урона. При этом Ёнэ телепортируется за последнего пораженного чемпиона и подбрасывает жертв, подтягивая их к себе.",
+            "details": "Если Ёнэ не поражает вражеских чемпионов, он телепортируется на максимальное расстояние.",
+            "markup": "Ёнэ поражает всех врагов на пути перед собой, нанося <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+40% доп. силы атаки)</number> физического урона</physicalDamage> и <magicDamage><number of=\"TooltipDamage\">100/200/300 (+40% доп. силы атаки)</number> магического урона</magicDamage>. При этом Ёнэ телепортируется за последнего пораженного чемпиона и <status>подбрасывает</status> жертв, подтягивая их к себе.",
+            "levelUp": [
+                {
+                    "name": "Базовый урон",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "BlinkDistanceBehindTarget": [
+                    200
+                ],
+                "RKnockTowardsDampener": [
+                    0.8
+                ],
+                "RKnockTowardsSpeed": [
+                    3000
+                ],
+                "RKnockupDuration": [
+                    0.75
+                ],
+                "RKnockupHeight": [
+                    0.5
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+80% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% доп. силы атаки",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TooltipDamage": {
+                    "text": "100/200/300 (+40% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% доп. силы атаки",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "200/400/600 (+100% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% доп. силы атаки",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipDamage": {
+                            "text": "100/200/300 (+50% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% доп. силы атаки",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ёнэ поражает всех врагов на пути перед собой, нанося 100/200/300 (+50% доп. силы атаки) физического урона и 100/200/300 (+50% доп. силы атаки) магического урона. При этом Ёнэ телепортируется за последнего пораженного чемпиона и подбрасывает жертв, подтягивая их к себе.",
+                    "markup": "Ёнэ поражает всех врагов на пути перед собой, нанося <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+50% доп. силы атаки)</number> физического урона</physicalDamage> и <magicDamage><number of=\"TooltipDamage\">100/200/300 (+50% доп. силы атаки)</number> магического урона</magicDamage>. При этом Ёнэ телепортируется за последнего пораженного чемпиона и <status>подбрасывает</status> жертв, подтягивая их к себе."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Подвижность",
+        "Дуэлянт"
+    ],
+    "since": "10.16",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03713
+        },
+        {
+            "position": "TOP",
+            "share": 0.03513
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YoneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

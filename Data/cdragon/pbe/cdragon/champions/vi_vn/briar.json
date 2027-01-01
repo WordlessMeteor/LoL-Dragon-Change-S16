@@ -1,0 +1,1223 @@
+{
+    "id": 233,
+    "alias": "Briar",
+    "name": "Briar",
+    "title": "Cơn Đói Vĩnh Hằng",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/233.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4.5,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.669,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 95,
+        "healthRegen": 0,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BriarP",
+            "name": "Dòng Máu Bị Nguyền",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarp.png",
+            "ranks": 1,
+            "summary": "Đòn đánh và kỹ năng của Briar tạo cộng dồn chảy máu, giúp hồi máu cho cô bằng một phần sát thương gây ra. Luôn luôn trong cơn đói, cô được tăng khả năng hồi phục theo Máu đã mất, nhưng không có Hồi Máu Cơ Bản.",
+            "description": "Đòn đánh và kỹ năng của Briar đặt hiệu ứng chảy máu trong 5 giây, cộng dồn tối đa 5 lần. Hiệu ứng chảy máu sẽ gây 10–50 (Cấp độ 1–18) (+50% SMCK cộng thêm) 20–100 (Cấp độ 1–18) (+100% SMCK cộng thêm) sát thương vật lý theo số cộng dồn và hồi cho Briar 25% sát thương trước khi giảm trừ.\nBriar được tăng tối đa 40% (+2.5% / 100 Máu cộng thêm) hiệu ứng Hồi Máu dựa trên Máu đã mất. Briar không có Hồi Máu Cơ bản và Kỹ Năng của cô tiêu hao 5% Máu hiện tại khi sử dụng.",
+            "details": "Briar hồi máu tương đương 125% sát thương chảy máu còn lại khi kẻ địch chảy máu bị hạ gục.",
+            "markup": "Đòn đánh và kỹ năng của Briar đặt hiệu ứng chảy máu trong <number of=\"BleedDuration\">5</number> giây, cộng dồn tối đa <number of=\"MaxBleedStacks\">5</number> lần. Hiệu ứng chảy máu sẽ gây <physicalDamage><number of=\"BleedDamageOverDurationTooltip\">10–50 (Cấp độ 1–18) (+50% SMCK cộng thêm)</number> <number of=\"BleedMaxDamageOverDurationTooltip\">20–100 (Cấp độ 1–18) (+100% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> theo số cộng dồn và <healing>hồi cho Briar <number of=\"HealPercent\" times=\"100\" unit=\"%\">25%</number> sát thương trước khi giảm trừ</healing>.<br><br>Briar được tăng tối đa <health><number of=\"TotalHealPerMissingHPPercentTooltip\" unit=\"%\">40% (+2.5% / 100 Máu cộng thêm)</number></health> hiệu ứng <healing>Hồi Máu</healing> dựa trên Máu đã mất. Briar không có Hồi Máu Cơ bản và Kỹ Năng của cô tiêu hao <font color='#CC3300'><number of=\"CurrentHealthPercentCost\" times=\"100\" unit=\"%\">5%</number> Máu hiện tại</font> khi sử dụng.<br>",
+            "values": {
+                "BleedDuration": [
+                    5
+                ],
+                "BleedPercentAdd": [
+                    0.25
+                ],
+                "BleedTickRate": [
+                    0.5
+                ],
+                "CurrentHealthPercentCost": [
+                    0.05
+                ],
+                "HealPercent": [
+                    0.25
+                ],
+                "HealShieldPerMissingHPPercent": [
+                    0.4
+                ],
+                "MaxBleedStacks": [
+                    5
+                ],
+                "PercentOfBleedHealedOnKill": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "BleedDamageOverDurationTooltip": {
+                    "text": "10–50 (Cấp độ 1–18) (+50% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% SMCK cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BleedMaxDamageOverDurationTooltip": {
+                    "text": "20–100 (Cấp độ 1–18) (+100% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                24.7059,
+                                29.4118,
+                                34.1176,
+                                38.8235,
+                                43.5294,
+                                48.2353,
+                                52.9412,
+                                57.6471,
+                                62.3529,
+                                67.0588,
+                                71.7647,
+                                76.4706,
+                                81.1765,
+                                85.8824,
+                                90.5882,
+                                95.2941,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealPerMissingHPPercentTooltip": {
+                    "text": "40 (+2.5% Máu cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% Máu cộng thêm",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "{15da76ad}": {
+                    "text": "2–10 (Cấp độ 1–18) (+10% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2.47059,
+                                2.94118,
+                                3.41176,
+                                3.88235,
+                                4.35294,
+                                4.82353,
+                                5.29412,
+                                5.76471,
+                                6.23529,
+                                6.70588,
+                                7.17647,
+                                7.64706,
+                                8.11765,
+                                8.58824,
+                                9.05882,
+                                9.52941,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% SMCK cộng thêm",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b38f3487}": {
+                    "text": "0.4 (+0.025% Máu cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.025% Máu cộng thêm",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                },
+                "{f06e5a79}": {
+                    "text": "6–30 (Cấp độ 1–18) (+30% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                7.41176,
+                                8.82353,
+                                10.2353,
+                                11.6471,
+                                13.0588,
+                                14.4706,
+                                15.8824,
+                                17.2941,
+                                18.7059,
+                                20.1176,
+                                21.5294,
+                                22.9412,
+                                24.3529,
+                                25.7647,
+                                27.1765,
+                                28.5882,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% SMCK cộng thêm",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealShieldPerMissingHPPercent": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealPerMissingHPPercentTooltip": {
+                            "text": "35 (+2.5% Máu cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "2.5% Máu cộng thêm",
+                                    "values": [
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b38f3487}": {
+                            "text": "0.35 (+0.025% Máu cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.025% Máu cộng thêm",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Đòn đánh và kỹ năng của Briar đặt hiệu ứng chảy máu trong 5 giây, cộng dồn tối đa 5 lần. Hiệu ứng chảy máu sẽ gây 10–50 (Cấp độ 1–18) (+50% SMCK cộng thêm) 20–100 (Cấp độ 1–18) (+100% SMCK cộng thêm) sát thương vật lý theo số cộng dồn và hồi cho Briar 25% sát thương trước khi giảm trừ.\nBriar được tăng tối đa 35% (+2.5% / 100 Máu cộng thêm) hiệu ứng Hồi Máu dựa trên Máu đã mất. Briar không có Hồi Máu Cơ bản và Kỹ Năng của cô tiêu hao 5% Máu hiện tại khi sử dụng.",
+                    "markup": "Đòn đánh và kỹ năng của Briar đặt hiệu ứng chảy máu trong <number of=\"BleedDuration\">5</number> giây, cộng dồn tối đa <number of=\"MaxBleedStacks\">5</number> lần. Hiệu ứng chảy máu sẽ gây <physicalDamage><number of=\"BleedDamageOverDurationTooltip\">10–50 (Cấp độ 1–18) (+50% SMCK cộng thêm)</number> <number of=\"BleedMaxDamageOverDurationTooltip\">20–100 (Cấp độ 1–18) (+100% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> theo số cộng dồn và <healing>hồi cho Briar <number of=\"HealPercent\" times=\"100\" unit=\"%\">25%</number> sát thương trước khi giảm trừ</healing>.<br><br>Briar được tăng tối đa <health><number of=\"TotalHealPerMissingHPPercentTooltip\" unit=\"%\">35% (+2.5% / 100 Máu cộng thêm)</number></health> hiệu ứng <healing>Hồi Máu</healing> dựa trên Máu đã mất. Briar không có Hồi Máu Cơ bản và Kỹ Năng của cô tiêu hao <font color='#CC3300'><number of=\"CurrentHealthPercentCost\" times=\"100\" unit=\"%\">5%</number> Máu hiện tại</font> khi sử dụng.<br>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BriarQ",
+            "name": "Vồ Mồi",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Tiêu hao 5% Máu hiện tại",
+            "range": [
+                475
+            ],
+            "summary": "Briar nhảy tới một mục tiêu, tấn công kẻ địch bằng cú Lộn Gót (Đau Thương), làm choáng và phá Giáp của chúng.",
+            "description": "Briar nhảy tới một mục tiêu, Làm Choáng chúng trong 0.85 giây, gây 60/85/110/135/160 (+60% SMPT) (+60% SMCK cộng thêm) sát thương vật lý, đồng thời giảm 10/12.5/15/17.5/20% Giáp và Kháng Phép của mục tiêu trong 5 giây.\nBriar sẽ ngừng ưu tiên tướng địch nếu cô dùng Kỹ Năng này lên lính hoặc quái trong thời gian tác dụng của Cuồng Huyết.",
+            "details": "Kỹ Năng này áp dụng hiệu ứng Khi Đánh Trúng.",
+            "markup": "Briar nhảy tới một mục tiêu, <status>Làm Choáng</status> chúng trong <number of=\"StunDuration\">0.85</number> giây, gây <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% SMPT) (+60% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>, đồng thời giảm <number of=\"ShredPercent\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number> <scaleArmor>Giáp</scaleArmor> và <scaleMR>Kháng Phép</scaleMR> của mục tiêu trong <number of=\"ShredDuration\">5</number> giây.<br><br><rules>Briar sẽ ngừng ưu tiên tướng địch nếu cô dùng Kỹ Năng này lên lính hoặc quái trong thời gian tác dụng của <keywordMajor>Cuồng Huyết</keywordMajor>.</rules>",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Giảm giáp và kháng phép",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DashSpeedBase": [
+                    600
+                ],
+                "ExtraDashSpeedBasedOnDistance": [
+                    300
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "ShredPercent": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "StunDuration": [
+                    0.85
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% SMPT) (+60% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% SMCK cộng thêm",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShredPercent": [
+                            0.08,
+                            0.1,
+                            0.12,
+                            0.14,
+                            0.16
+                        ],
+                        "StunDuration": [
+                            0.5
+                        ]
+                    },
+                    "description": "Briar nhảy tới một mục tiêu, Làm Choáng chúng trong 0.5 giây, gây 60/85/110/135/160 (+60% SMPT) (+60% SMCK cộng thêm) sát thương vật lý, đồng thời giảm 8/10/12/14/16% Giáp và Kháng Phép của mục tiêu trong 5 giây.\nBriar sẽ ngừng ưu tiên tướng địch nếu cô dùng Kỹ Năng này lên lính hoặc quái trong thời gian tác dụng của Cuồng Huyết.",
+                    "markup": "Briar nhảy tới một mục tiêu, <status>Làm Choáng</status> chúng trong <number of=\"StunDuration\">0.5</number> giây, gây <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% SMPT) (+60% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>, đồng thời giảm <number of=\"ShredPercent\" times=\"100\" unit=\"%\">8/10/12/14/16%</number> <scaleArmor>Giáp</scaleArmor> và <scaleMR>Kháng Phép</scaleMR> của mục tiêu trong <number of=\"ShredDuration\">5</number> giây.<br><br><rules>Briar sẽ ngừng ưu tiên tướng địch nếu cô dùng Kỹ Năng này lên lính hoặc quái trong thời gian tác dụng của <keywordMajor>Cuồng Huyết</keywordMajor>.</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BriarW",
+            "name": "Cuồng Huyết / Cắn Miếng Nào",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "costText": "Tiêu hao 5% Máu hiện tại",
+            "range": [
+                350
+            ],
+            "summary": "Briar lao tới trước và phá hủy chiếc gông của mình, tiến vào trạng thái Cuồng Huyết, cô sẽ truy đuổi không ngừng kẻ địch ở gần nhất (ưu tiên tướng). Khi đang hóa cuồng, cô được tăng Tốc Độ Đánh và Tốc Độ Di Chuyển, đồng thời đòn đánh của cô gây sát thương lan xung quanh mục tiêu.\nBriar có thể tái kích hoạt kỹ năng này khi đang hóa cuồng để NGOẠM vào mục tiêu trong đòn đánh kế tiếp, gây thêm sát thương dựa trên lượng Máu đã mất của chúng và hồi máu cho bản thân bằng một phần sát thương gây ra.",
+            "description": "Briar nhảy tới và tiến vào trạng thái Cuồng Huyết, tự khiêu khích bản thân lên kẻ địch gần nhất trong 5 giây (ưu tiên Tướng). Khi ở trong trạng thái Cuồng Huyết, cô nhận 55/65/75/85/95% Tốc Độ Đánh và 24/33/42/51/60% Tốc Độ Di Chuyển, đồng thời các Đòn Đánh của cô gây 60/70/80/90/100% SMCK sát thương vật lý lan xung quanh mục tiêu chính.\nBriar có thể Tái Kích Hoạt kỹ năng này để cường hóa Đòn Đánh tiếp theo. Đòn đánh đó sẽ gây sát thương vật lý tương đương 5/20/35/50/65 (+105% SMCK) + 9% (+2.5% / 100 SMCK cộng thêm) Máu đã mất và hồi cho Briar 5% Máu tối đa + 24/28/32/36/40% sát thương gây ra.",
+            "details": "Cú ngoạm gây thêm 10% sát thương lên lính và quái rừng (Tối đa 400 sát thương theo Máu đã mất).\nKỹ năng này không xóa bỏ hay thay thế trạng thái Cuồng Huyết nâng cao của Không Lối Thoát.",
+            "markup": "Briar nhảy tới và tiến vào trạng thái <keywordMajor>Cuồng Huyết</keywordMajor>, tự khiêu khích bản thân lên kẻ địch gần nhất trong <number of=\"BerserkDuration\">5</number> giây (ưu tiên Tướng). Khi ở trong trạng thái <keywordMajor>Cuồng Huyết</keywordMajor>, cô nhận <attackSpeed><number of=\"BerserkAS\" times=\"100\" unit=\"%\">55/65/75/85/95%</number> Tốc Độ Đánh</attackSpeed> và <speed><number of=\"BerserkMS\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> Tốc Độ Di Chuyển</speed>, đồng thời các Đòn Đánh của cô gây <physicalDamage><number of=\"TotalAoEDamage\">60/70/80/90/100% SMCK</number> sát thương vật lý</physicalDamage> lan xung quanh mục tiêu chính.<br><br>Briar có thể <recast>Tái Kích Hoạt</recast> kỹ năng này để cường hóa Đòn Đánh tiếp theo. Đòn đánh đó sẽ gây sát thương vật lý tương đương <physicalDamage><number of=\"TotalAttackBonusDamage\">5/20/35/50/65 (+105% SMCK)</number> + <number of=\"TotalAttackPercentMissingHealth\" unit=\"%\">9% (+2.5% / 100 SMCK cộng thêm)</number> Máu đã mất</physicalDamage> và <healing>hồi cho Briar <number of=\"AttackMaxHPHeal\">5% Máu tối đa</number> + <number of=\"AttackHealPercent\" times=\"100\" unit=\"%\">24/28/32/36/40%</number> sát thương gây ra</healing>.<br>",
+            "levelUp": [
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "55/65/75/85/95%"
+                },
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "24/33/42/51/60%"
+                },
+                {
+                    "name": "Tỉ Lệ Sát Thương Diện Rộng Theo SMCK",
+                    "text": "60/70/80/90/100%"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "5/20/35/50/65"
+                },
+                {
+                    "name": "Hồi Máu",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AoEAttackDamagePercent": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "AoEAttackRadius": [
+                    275
+                ],
+                "AttackBonusDamage": [
+                    5,
+                    20,
+                    35,
+                    50,
+                    65
+                ],
+                "AttackHealPercent": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ],
+                "AttackPercentMissingHealth": [
+                    9
+                ],
+                "BerserkAS": [
+                    0.55,
+                    0.65,
+                    0.75,
+                    0.85,
+                    0.95
+                ],
+                "BerserkDuration": [
+                    5
+                ],
+                "BerserkMS": [
+                    0.24,
+                    0.33,
+                    0.42,
+                    0.51,
+                    0.6
+                ],
+                "DashSpeed": [
+                    1200
+                ],
+                "MaxDashDistance": [
+                    300
+                ],
+                "MaxMonsterDamage": [
+                    400
+                ],
+                "MaxRangeOverWalls": [
+                    650
+                ],
+                "MinDashDistance": [
+                    75
+                ],
+                "MonsterAndMinionPercentMod": [
+                    0.1
+                ],
+                "TauntRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "AttackMaxHPHeal": {
+                    "text": "5% Máu tối đa",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% Máu tối đa",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalAoEDamage": {
+                    "text": "60/70/80/90/100% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/70/80/90/100% SMCK",
+                            "values": [
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.9,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackBonusDamage": {
+                    "text": "5/20/35/50/65 (+105% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                20,
+                                35,
+                                50,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% SMCK",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackPercentMissingHealth": {
+                    "text": "9 (+2.5% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% SMCK cộng thêm",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BerserkAS": [
+                            0.5,
+                            0.6,
+                            0.7,
+                            0.8,
+                            0.9
+                        ]
+                    },
+                    "description": "Briar nhảy tới và tiến vào trạng thái Cuồng Huyết, tự khiêu khích bản thân lên kẻ địch gần nhất trong 5 giây (ưu tiên Tướng). Khi ở trong trạng thái Cuồng Huyết, cô nhận 50/60/70/80/90% Tốc Độ Đánh và 24/33/42/51/60% Tốc Độ Di Chuyển, đồng thời các Đòn Đánh của cô gây 60/70/80/90/100% SMCK sát thương vật lý lan xung quanh mục tiêu chính.\nBriar có thể Tái Kích Hoạt kỹ năng này để cường hóa Đòn Đánh tiếp theo. Đòn đánh đó sẽ gây sát thương vật lý tương đương 5/20/35/50/65 (+105% SMCK) + 9% (+2.5% / 100 SMCK cộng thêm) Máu đã mất và hồi cho Briar 5% Máu tối đa + 24/28/32/36/40% sát thương gây ra.",
+                    "markup": "Briar nhảy tới và tiến vào trạng thái <keywordMajor>Cuồng Huyết</keywordMajor>, tự khiêu khích bản thân lên kẻ địch gần nhất trong <number of=\"BerserkDuration\">5</number> giây (ưu tiên Tướng). Khi ở trong trạng thái <keywordMajor>Cuồng Huyết</keywordMajor>, cô nhận <attackSpeed><number of=\"BerserkAS\" times=\"100\" unit=\"%\">50/60/70/80/90%</number> Tốc Độ Đánh</attackSpeed> và <speed><number of=\"BerserkMS\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> Tốc Độ Di Chuyển</speed>, đồng thời các Đòn Đánh của cô gây <physicalDamage><number of=\"TotalAoEDamage\">60/70/80/90/100% SMCK</number> sát thương vật lý</physicalDamage> lan xung quanh mục tiêu chính.<br><br>Briar có thể <recast>Tái Kích Hoạt</recast> kỹ năng này để cường hóa Đòn Đánh tiếp theo. Đòn đánh đó sẽ gây sát thương vật lý tương đương <physicalDamage><number of=\"TotalAttackBonusDamage\">5/20/35/50/65 (+105% SMCK)</number> + <number of=\"TotalAttackPercentMissingHealth\" unit=\"%\">9% (+2.5% / 100 SMCK cộng thêm)</number> Máu đã mất</physicalDamage> và <healing>hồi cho Briar <number of=\"AttackMaxHPHeal\">5% Máu tối đa</number> + <number of=\"AttackHealPercent\" times=\"100\" unit=\"%\">24/28/32/36/40%</number> sát thương gây ra</healing>.<br>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BriarE",
+            "name": "Tiếng Thét Ghê Rợn",
+            "icon": "game/assets/characters/briar/hud/icons2d/briare.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "costText": "Tiêu hao 5% Máu hiện tại",
+            "summary": "Briar định thần lại, xóa bỏ Cuồng Huyết và dồn sức cho một cú thét mạnh mẽ khiến kẻ địch nhận sát thương và bị làm chậm. Khi đang vận sức, cô được giảm sát thương nhận phải và được hồi một phần Máu tối đa. Nếu vận sức tối đa, tiếng thét sẽ đẩy lùi kẻ địch, gây thêm sát thương và làm choáng những kẻ địch bị va phải tường.",
+            "description": "Bắt Đầu Tụ Lực: Briar xóa bỏ Cuồng Huyết và vận sức, giảm 35% sát thương nhận phải và được hồi 10/11.5/13/14.5/16% Máu tối đa Máu trong 1 giây.\nPhóng Thích: Briar phát ra một tiếng thét ghê rợn, gây 80/115/150/185/220 (+100% SMPT) (+100% SMCK cộng thêm) sát thương phép dựa theo thời gian tụ lực và Làm Chậm kẻ địch đi 80% trong 0.5 giây. Nếu vận sức tối đa, tiếng thét sẽ Đẩy Lùi kẻ địch, gây 120/185/250/315/380 (+240% SMPT) (+200% SMCK cộng thêm) sát thương phép lên những kẻ địch va phải tường và Làm Choáng chúng trong 1.5 giây.",
+            "markup": "<charge>Bắt Đầu Tụ Lực:</charge> Briar xóa bỏ <keywordMajor>Cuồng Huyết</keywordMajor> và vận sức, giảm <number of=\"DRPercent\" unit=\"%\">35%</number> sát thương nhận phải và được hồi <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% Máu tối đa</number> Máu</healing> trong 1 giây.<br><br><release>Phóng Thích:</release> Briar phát ra một tiếng thét ghê rợn, gây <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% SMPT) (+100% SMCK cộng thêm)</number> sát thương phép</magicDamage> dựa theo thời gian tụ lực và <status>Làm Chậm</status> kẻ địch đi <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> trong <number of=\"SlowDuration\">0.5</number> giây. Nếu vận sức tối đa, tiếng thét sẽ <status>Đẩy Lùi</status> kẻ địch, gây <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% SMPT) (+200% SMCK cộng thêm)</number> sát thương phép</magicDamage> lên những kẻ địch va phải tường và <status>Làm Choáng</status> chúng trong <number of=\"WallStunDuration\">1.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Sát Thương Cộng Thêm",
+                    "text": "120/185/250/315/380"
+                },
+                {
+                    "name": "Tỉ Lệ Hồi Máu",
+                    "text": "10/11.5/13/14.5/16%"
+                }
+            ],
+            "values": {
+                "DRPercent": [
+                    35
+                ],
+                "HealHPPercent": [
+                    0.1,
+                    0.115,
+                    0.13,
+                    0.145,
+                    0.16
+                ],
+                "KnockbackDistance": [
+                    575
+                ],
+                "MaxBaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "MaxMissileRange": [
+                    600
+                ],
+                "MinMissileRange": [
+                    400
+                ],
+                "RKnockTowardsSpeed": [
+                    1800
+                ],
+                "RKnockupDuration": [
+                    0.5
+                ],
+                "RKnockupHeight": [
+                    2
+                ],
+                "RectangleDistanceBehindCaster": [
+                    100
+                ],
+                "RectangleDistanceInFrontOfCaster": [
+                    10
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ],
+                "WallHitBaseDamage": [
+                    120,
+                    185,
+                    250,
+                    315,
+                    380
+                ],
+                "WallStunDuration": [
+                    1.5
+                ],
+                "Width": [
+                    380
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/115/150/185/220 (+100% SMPT) (+100% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PercentMaxHPHeal": {
+                    "text": "10/11.5/13/14.5/16% Máu tối đa",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10/11.5/13/14.5/16% Máu tối đa",
+                            "values": [
+                                0.1,
+                                0.115,
+                                0.13,
+                                0.145,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "WallHitDamage": {
+                    "text": "120/185/250/315/380 (+240% SMPT) (+200% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                185,
+                                250,
+                                315,
+                                380
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "240% SMPT",
+                            "values": [
+                                2.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% SMCK cộng thêm",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "DRPercent": [
+                            55
+                        ]
+                    },
+                    "description": "Bắt Đầu Tụ Lực: Briar xóa bỏ Cuồng Huyết và vận sức, giảm 55% sát thương nhận phải và được hồi 10/11.5/13/14.5/16% Máu tối đa Máu trong 1 giây.\nPhóng Thích: Briar phát ra một tiếng thét ghê rợn, gây 80/115/150/185/220 (+100% SMPT) (+100% SMCK cộng thêm) sát thương phép dựa theo thời gian tụ lực và Làm Chậm kẻ địch đi 80% trong 0.5 giây. Nếu vận sức tối đa, tiếng thét sẽ Đẩy Lùi kẻ địch, gây 120/185/250/315/380 (+240% SMPT) (+200% SMCK cộng thêm) sát thương phép lên những kẻ địch va phải tường và Làm Choáng chúng trong 1.5 giây.",
+                    "markup": "<charge>Bắt Đầu Tụ Lực:</charge> Briar xóa bỏ <keywordMajor>Cuồng Huyết</keywordMajor> và vận sức, giảm <number of=\"DRPercent\" unit=\"%\">55%</number> sát thương nhận phải và được hồi <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% Máu tối đa</number> Máu</healing> trong 1 giây.<br><br><release>Phóng Thích:</release> Briar phát ra một tiếng thét ghê rợn, gây <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% SMPT) (+100% SMCK cộng thêm)</number> sát thương phép</magicDamage> dựa theo thời gian tụ lực và <status>Làm Chậm</status> kẻ địch đi <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> trong <number of=\"SlowDuration\">0.5</number> giây. Nếu vận sức tối đa, tiếng thét sẽ <status>Đẩy Lùi</status> kẻ địch, gây <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% SMPT) (+200% SMCK cộng thêm)</number> sát thương phép</magicDamage> lên những kẻ địch va phải tường và <status>Làm Choáng</status> chúng trong <number of=\"WallStunDuration\">1.5</number> giây."
+                },
+                "KIWI": {
+                    "values": {
+                        "DRPercent": [
+                            55
+                        ]
+                    },
+                    "description": "Bắt Đầu Tụ Lực: Briar xóa bỏ Cuồng Huyết và vận sức, giảm 55% sát thương nhận phải và được hồi 10/11.5/13/14.5/16% Máu tối đa Máu trong 1 giây.\nPhóng Thích: Briar phát ra một tiếng thét ghê rợn, gây 80/115/150/185/220 (+100% SMPT) (+100% SMCK cộng thêm) sát thương phép dựa theo thời gian tụ lực và Làm Chậm kẻ địch đi 80% trong 0.5 giây. Nếu vận sức tối đa, tiếng thét sẽ Đẩy Lùi kẻ địch, gây 120/185/250/315/380 (+240% SMPT) (+200% SMCK cộng thêm) sát thương phép lên những kẻ địch va phải tường và Làm Choáng chúng trong 1.5 giây.",
+                    "markup": "<charge>Bắt Đầu Tụ Lực:</charge> Briar xóa bỏ <keywordMajor>Cuồng Huyết</keywordMajor> và vận sức, giảm <number of=\"DRPercent\" unit=\"%\">55%</number> sát thương nhận phải và được hồi <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% Máu tối đa</number> Máu</healing> trong 1 giây.<br><br><release>Phóng Thích:</release> Briar phát ra một tiếng thét ghê rợn, gây <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% SMPT) (+100% SMCK cộng thêm)</number> sát thương phép</magicDamage> dựa theo thời gian tụ lực và <status>Làm Chậm</status> kẻ địch đi <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> trong <number of=\"SlowDuration\">0.5</number> giây. Nếu vận sức tối đa, tiếng thét sẽ <status>Đẩy Lùi</status> kẻ địch, gây <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% SMPT) (+200% SMCK cộng thêm)</number> sát thương phép</magicDamage> lên những kẻ địch va phải tường và <status>Làm Choáng</status> chúng trong <number of=\"WallStunDuration\">1.5</number> giây."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "BriarEMis",
+                    "speed": 1900,
+                    "width": 190,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BriarEMisStrong",
+                    "speed": 1900,
+                    "width": 190,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BriarR",
+            "name": "Không Lối Thoát",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Tiêu hao 5% Máu hiện tại",
+            "range": [
+                12000
+            ],
+            "summary": "Briar sút ra một phi tiêu máu từ chiếc gông, đánh dấu tướng địch đầu tiên trúng chiêu làm con mồi. Sau đó, cô sẽ lao thẳng tới con mồi, gây hoảng sợ cho những kẻ địch xung quanh khi tiếp cận mục tiêu, đồng thời tiến vào trạng thái cuồng máu hoàn toàn. Cô sẽ truy đuổi mục tiêu của mình cho đến khi kẻ đó bị hạ, nhận hiệu ứng Cuồng Huyết cũng như được tăng Giáp, Kháng Phép, Hút Máu và Tốc Độ Di Chuyển.",
+            "description": "Briar sút ra một phi tiêu máu từ chiếc gông và lao tới vị trí của tướng địch đầu tiên trúng phải, đánh dấu chúng làm con mồi. Khi chạm tới mục tiêu, cô gây 150/250/350 (+130% SMPT) sát thương phép lên mọi thứ ở gần và khiến những kẻ địch không phải con mồi Bỏ Chạy trong 1.5 giây. Sau đó, cô tiến vào trạng thái Cuồng Huyết nâng cao và sẽ săn đuổi con mồi của mình cho đến khi kẻ đó tử nạn. Trong thời gian này, cô được tăng 20% SMCK Giáp, Kháng Phép, 10/15/20% Hút Máu và 10/20/30% Tốc Độ Di Chuyển.",
+            "details": "Khi phi tiêu máu chạm vào mục tiêu, nó sẽ làm gián đoạn các kỹ năng vận sức. Briar có Tầm Nhìn Chuẩn của con mồi.",
+            "markup": "Briar sút ra một phi tiêu máu từ chiếc gông và lao tới vị trí của tướng địch đầu tiên trúng phải, đánh dấu chúng làm con mồi. Khi chạm tới mục tiêu, cô gây <magicDamage><number of=\"Damage\">150/250/350 (+130% SMPT)</number> sát thương phép</magicDamage> lên mọi thứ ở gần và khiến những kẻ địch không phải con mồi <status>Bỏ Chạy</status> trong <number of=\"FearDuration\">1.5</number> giây. Sau đó, cô tiến vào trạng thái <keywordMajor>Cuồng Huyết</keywordMajor> nâng cao và sẽ săn đuổi con mồi của mình cho đến khi kẻ đó tử nạn. Trong thời gian này, cô được tăng <number of=\"TotalResists\">20% SMCK</number> <scaleArmor>Giáp</scaleArmor>, <scaleMR>Kháng Phép</scaleMR>, <number of=\"LifestealPercent\" times=\"100\" unit=\"%\">10/15/20%</number> Hút Máu và <speed><number of=\"ExtraMoveSpeedPercent\" times=\"100\" unit=\"%\">10/20/30%</number> Tốc Độ Di Chuyển</speed>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Hút Máu",
+                    "text": "10/15/20%"
+                },
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    575
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "ExtraMoveSpeedPercent": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "FearDuration": [
+                    1.5
+                ],
+                "FleeSlowPercent": [
+                    0.35
+                ],
+                "HuntDuration": [
+                    25000
+                ],
+                "IdealDashTime": [
+                    0.5
+                ],
+                "LifestealPercent": [
+                    0.1,
+                    0.15,
+                    0.2
+                ],
+                "MaxDashSpeed": [
+                    5000
+                ],
+                "MinDashSpeed": [
+                    2500
+                ],
+                "ResistADRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+130% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% SMPT",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalResists": {
+                    "text": "20% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% SMCK",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            150,
+                            275,
+                            400
+                        ],
+                        "ResistADRatio": [
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "150/275/400 (+130% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        275,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% SMPT",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalResists": {
+                            "text": "10% SMCK",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "10% SMCK",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Briar sút ra một phi tiêu máu từ chiếc gông và lao tới vị trí của tướng địch đầu tiên trúng phải, đánh dấu chúng làm con mồi. Khi chạm tới mục tiêu, cô gây 150/275/400 (+130% SMPT) sát thương phép lên mọi thứ ở gần và khiến những kẻ địch không phải con mồi Bỏ Chạy trong 1.5 giây. Sau đó, cô tiến vào trạng thái Cuồng Huyết nâng cao và sẽ săn đuổi con mồi của mình cho đến khi kẻ đó tử nạn. Trong thời gian này, cô được tăng 10% SMCK Giáp, Kháng Phép, 10/15/20% Hút Máu và 10/20/30% Tốc Độ Di Chuyển.",
+                    "markup": "Briar sút ra một phi tiêu máu từ chiếc gông và lao tới vị trí của tướng địch đầu tiên trúng phải, đánh dấu chúng làm con mồi. Khi chạm tới mục tiêu, cô gây <magicDamage><number of=\"Damage\">150/275/400 (+130% SMPT)</number> sát thương phép</magicDamage> lên mọi thứ ở gần và khiến những kẻ địch không phải con mồi <status>Bỏ Chạy</status> trong <number of=\"FearDuration\">1.5</number> giây. Sau đó, cô tiến vào trạng thái <keywordMajor>Cuồng Huyết</keywordMajor> nâng cao và sẽ săn đuổi con mồi của mình cho đến khi kẻ đó tử nạn. Trong thời gian này, cô được tăng <number of=\"TotalResists\">10% SMCK</number> <scaleArmor>Giáp</scaleArmor>, <scaleMR>Kháng Phép</scaleMR>, <number of=\"LifestealPercent\" times=\"100\" unit=\"%\">10/15/20%</number> Hút Máu và <speed><number of=\"ExtraMoveSpeedPercent\" times=\"100\" unit=\"%\">10/20/30%</number> Tốc Độ Di Chuyển</speed>."
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "BriarR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        12000
+                    ]
+                }
+            ],
+            "castRange": [
+                12000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hồi Máu Bản Thân",
+        "Băng Vào"
+    ],
+    "since": "13.18",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01926
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BriarBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.553,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "BriarCritAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "BriarCritAttackFrenzy",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack5",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack6",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

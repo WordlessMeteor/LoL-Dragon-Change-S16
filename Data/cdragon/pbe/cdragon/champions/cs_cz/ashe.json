@@ -1,0 +1,879 @@
+{
+    "id": 22,
+    "alias": "Ashe",
+    "name": "Ashe",
+    "title": "Mrazivá lučištnice",
+    "roles": [
+        "marksman",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/22.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3,
+        "attackRange": 600,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 1,
+        "health": 610,
+        "healthPerLevel": 101,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AshePassive",
+            "name": "Ledová střela",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_p.png",
+            "ranks": 1,
+            "summary": "Ashiny útoky zpomalují své cíle a mají za následek, že Ashe těmto jednotkám způsobuje zvýšené poškození.\nAshiny kritické zásahy nezpůsobují žádné bonusové poškození, ale cíl ještě více zpomalí.",
+            "description": "Ashiny útoky a schopnosti cíle na 2 sek. zpomalují o 20–30% (Úroveň 1–18). Útoky způsobují 100% (+100% × šance na kritický zásah) (+100% × bonusové poškození kritickým zásahem × šance na kritický zásah) bodů poškození.\nAshiny kritické zásahy nezpůsobují žádné poškození navíc, ale zvyšují místo toho míru zpomalení na 40–60% (Úroveň 1–18), tento postih se postupně snižuje.",
+            "details": "Bonusové poškození vzrůstá v závislosti na šanci na kritický zásah a bonusu k poškození kritickým zásahem.",
+            "markup": "Ashiny útoky a schopnosti cíle na <number of=\"SlowDuration\">2</number> sek. <status>zpomalují</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20–30% (Úroveň 1–18)</number>. Útoky způsobují <number of=\"DamageBonus\" times=\"100\" unit=\"%\">100% (+100% × šance na kritický zásah) (+100% × bonusové poškození kritickým zásahem × šance na kritický zásah)</number> bodů poškození.<br><br>Ashiny kritické zásahy nezpůsobují žádné poškození navíc, ale zvyšují místo toho míru <status>zpomalení</status> na <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">40–60% (Úroveň 1–18)</number>, tento postih se postupně snižuje.",
+            "values": {
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "DamageBonus": {
+                    "text": "100% (+100% × šance na kritický zásah) (+100% × bonusové poškození kritickým zásahem × šance na kritický zásah)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "100% × bonusové poškození kritickým zásahem × šance na kritický zásah",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "100% × šance na kritický zásah",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredSlowAmount": {
+                    "text": "40–60% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.411765,
+                                0.423529,
+                                0.435294,
+                                0.447059,
+                                0.458824,
+                                0.470588,
+                                0.482353,
+                                0.494118,
+                                0.505882,
+                                0.517647,
+                                0.529412,
+                                0.541176,
+                                0.552941,
+                                0.564706,
+                                0.576471,
+                                0.588235,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmount": {
+                    "text": "20–30% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.205882,
+                                0.211765,
+                                0.217647,
+                                0.223529,
+                                0.229412,
+                                0.235294,
+                                0.241176,
+                                0.247059,
+                                0.252941,
+                                0.258824,
+                                0.264706,
+                                0.270588,
+                                0.276471,
+                                0.282353,
+                                0.288235,
+                                0.294118,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{da9201cc}": {
+                    "text": "10000% / 100 ÚP (+10000% / 100 ÚP × šance na kritický zásah) (+10000% / 100 ÚP × bonusové poškození kritickým zásahem × šance na kritický zásah)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10000% / 100 ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage*crit chance",
+                            "text": "10000% / 100 ÚP × bonusové poškození kritickým zásahem × šance na kritický zásah",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "10000% / 100 ÚP × šance na kritický zásah",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowDuration": [
+                            1.5
+                        ]
+                    },
+                    "description": "Ashiny útoky a schopnosti cíle na 1.5 sek. zpomalují o 20–30% (Úroveň 1–18). Útoky způsobují 100% (+100% × šance na kritický zásah) (+100% × bonusové poškození kritickým zásahem × šance na kritický zásah) bodů poškození.\nAshiny kritické zásahy nezpůsobují žádné poškození navíc, ale zvyšují místo toho míru zpomalení na 40–60% (Úroveň 1–18), tento postih se postupně snižuje.",
+                    "markup": "Ashiny útoky a schopnosti cíle na <number of=\"SlowDuration\">1.5</number> sek. <status>zpomalují</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20–30% (Úroveň 1–18)</number>. Útoky způsobují <number of=\"DamageBonus\" times=\"100\" unit=\"%\">100% (+100% × šance na kritický zásah) (+100% × bonusové poškození kritickým zásahem × šance na kritický zásah)</number> bodů poškození.<br><br>Ashiny kritické zásahy nezpůsobují žádné poškození navíc, ale zvyšují místo toho míru <status>zpomalení</status> na <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">40–60% (Úroveň 1–18)</number>, tento postih se postupně snižuje."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AsheQ",
+            "name": "Hraničářské soustředění",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_q.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "summary": "Ashe si útočením zvyšuje hodnotu soustředění. Na maximální hodnotě soustředění může Ashe seslat Hraničářské soustředění, čímž spotřebuje všechny stupně soustředění, dočasně si zvýší rychlost útoků a na dobu trvání schopnosti přemění svůj základní útok na silnou sérii útoků.",
+            "description": "Pasivní efekt: Ashiny útoky poskytují na 4 sek. jeden stupeň efektu. Po nasčítání 4 stupňů může tuto schopnost aktivovat.\nAktivace: Ashe získá 20/30/40/50/60% k rychlosti útoků a její útoky způsobují po dobu 6 sek. namísto běžné hodnoty 110/115/120/125/130% ÚP bodů poškození.",
+            "details": "Posílené útoky se skládají z rychlé série 5 malých útoků. Zásahové efekty se aplikují jen jednou za celou sérii útoků.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Ashiny útoky poskytují na <number of=\"StackDuration\">4</number> sek. jeden stupeň efektu. Po nasčítání <number of=\"MaxStacks\">4</number> stupňů může tuto schopnost aktivovat.<br><br><spellPassive>Aktivace:</spellPassive> Ashe získá <attackSpeed><number of=\"BonusAS\" unit=\"%\">20/30/40/50/60%</number> k rychlosti útoků</attackSpeed> a její útoky způsobují po dobu <number of=\"BuffDuration\">6</number> sek. namísto běžné hodnoty <physicalDamage><number of=\"EmpoweredDamage\">110/115/120/125/130% ÚP</number> bodů poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Rychlost útoků",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Poměr útočného poškození deště šípů",
+                    "text": "110/115/120/125/130%"
+                }
+            ],
+            "values": {
+                "BonusAS": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "DamagePerStrike": [
+                    1.1,
+                    1.15,
+                    1.2,
+                    1.25,
+                    1.3
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "ShotsPerStrike": [
+                    5
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackFalloffDuration": [
+                    1
+                ],
+                "TimerDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "110/115/120/125/130% ÚP",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110/115/120/125/130% ÚP",
+                            "values": [
+                                1.1,
+                                1.15,
+                                1.2,
+                                1.25,
+                                1.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AsheQAttack",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AsheQAttackNoOnHit",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "W",
+            "spell": "Volley",
+            "name": "Salva",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                14.5,
+                11,
+                7.5,
+                4
+            ],
+            "cost": [
+                75,
+                70,
+                65,
+                60,
+                55
+            ],
+            "costText": "75/70/65/60/55 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Ashe vypálí v kuželové výseči šípy, které způsobí zvýšené poškození. Aplikují také efekt Ledové střely.",
+            "description": "Ashe vystřelí salvu 7/8/9/10/11 šípů, z nichž každý způsobí 60/95/130/165/200 (+100% bonusového ÚP) bodů fyzického poškození. Každého nepřítele může zasáhnout více šípů najednou, poškození mu však způsobí pouze první z nich.",
+            "details": "Zásahy šampionů se pro účely Ledové střely počítají jako kritické.",
+            "markup": "Ashe vystřelí salvu <number of=\"NumberOfArrowsTooltip\">7/8/9/10/11</number> šípů, z nichž každý způsobí <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>. Každého nepřítele může zasáhnout více šípů najednou, poškození mu však způsobí pouze první z nich.",
+            "levelUp": [
+                {
+                    "name": "Vystřelené šípy",
+                    "text": "7/8/9/10/11"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "18/14.5/11/7.5/4"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "75/70/65/60/55"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "NumberOfArrowsTooltip": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1.2
+                        ],
+                        "BaseDamage": [
+                            65,
+                            105,
+                            145,
+                            185,
+                            225
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "65/105/145/185/225 (+120% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        105,
+                                        145,
+                                        185,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% bonusového ÚP",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ashe vystřelí salvu 7/8/9/10/11 šípů, z nichž každý způsobí 65/105/145/185/225 (+120% bonusového ÚP) bodů fyzického poškození. Každého nepřítele může zasáhnout více šípů najednou, poškození mu však způsobí pouze první z nich.",
+                    "markup": "Ashe vystřelí salvu <number of=\"NumberOfArrowsTooltip\">7/8/9/10/11</number> šípů, z nichž každý způsobí <physicalDamage><number of=\"TotalDamage\">65/105/145/185/225 (+120% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>. Každého nepřítele může zasáhnout více šípů najednou, poškození mu však způsobí pouze první z nich."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VolleyAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "VolleyAttackWithSound",
+                    "speed": 1500,
+                    "width": 1,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "VolleyCenterAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "VolleyRightAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AsheSpiritOfTheHawk",
+            "name": "Jestřábí střela",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_e.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "costText": "Bez ceny pro seslání",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "range": [
+                25000
+            ],
+            "summary": "Ashe vyšle svého jestřábího ducha na průzkum na libovolné místo na mapě.",
+            "description": "Ashe vyšle kupředu jestřába, který na 5 sek. poskytuje výhled na libovolné místo na mapě. Během letu zároveň odhaluje malou oblast kolem sebe.\nTato schopnost má 2 nabití (dobíjení trvá 90/80/70/60/50 sek.).",
+            "markup": "Ashe vyšle kupředu jestřába, který na 5 sek. poskytuje výhled na libovolné místo na mapě. Během letu zároveň odhaluje malou oblast kolem sebe.<br><br>Tato schopnost má 2 nabití (dobíjení trvá <number of=\"ChargeCooldown\">90/80/70/60/50</number> sek.).",
+            "levelUp": [
+                {
+                    "name": "Doba dobíjení",
+                    "text": "90/80/70/60/50"
+                }
+            ],
+            "values": {
+                "BaseCooldown": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "VisionDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "ChargeCooldown": {
+                    "text": "90/80/70/60/50",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                80,
+                                70,
+                                60,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AsheSpiritOfTheHawk",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EnchantedCrystalArrow",
+            "name": "Očarovaný křišťálový šíp",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Ashe vystřelí ledový šíp, který letí zvoleným směrem. Pokud se šíp srazí s nepřátelským šampionem, způsobí mu poškození a omráčí jej na dobu, která je přímo úměrná délce letu. Zároveň zraní a zpomalí všechny okolní nepřátelské jednotky.",
+            "description": "Ashe vystřelí ledový šíp, který omráčí prvního zasaženého šampiona a způsobí mu 200/400/600 (+120% SS) bodů magického poškození. Trvání omráčení se prodlužuje v závislosti na uražené vzdálenosti, a to až na 3.5 sek. Okolní nepřátelé budou Ledovou střelou zpomaleni.",
+            "details": "Minimální doba omráčení je 1 sek.",
+            "markup": "Ashe vystřelí ledový šíp, který <status>omráčí</status> prvního zasaženého šampiona a způsobí mu <magicDamage><number of=\"RMainDamage\">200/400/600 (+120% SS)</number> bodů magického poškození</magicDamage>. Trvání <status>omráčení</status> se prodlužuje v závislosti na uražené vzdálenosti, a to až na <number of=\"MaxStunDuration\">3.5</number> sek. Okolní nepřátelé budou <spellName>Ledovou střelou</spellName> <status>zpomaleni</status>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "AoECoefficient": [
+                    1
+                ],
+                "MaxStunDuration": [
+                    3.5
+                ],
+                "MinStunDuration": [
+                    1
+                ],
+                "RBaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "SlowRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "RMainDamage": {
+                    "text": "200/400/600 (+120% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% SS",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{6b932875}": {
+                    "text": "200/400/600 (+120% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% SS",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            2
+                        ],
+                        "MaxStunDuration": [
+                            4.5
+                        ],
+                        "MinStunDuration": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "RMainDamage": {
+                            "text": "200/400/600 (+200% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% SS",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{6b932875}": {
+                            "text": "200/400/600 (+200% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% SS",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ashe vystřelí ledový šíp, který omráčí prvního zasaženého šampiona a způsobí mu 200/400/600 (+200% SS) bodů magického poškození. Trvání omráčení se prodlužuje v závislosti na uražené vzdálenosti, a to až na 4.5 sek. Okolní nepřátelé budou Ledovou střelou zpomaleni.",
+                    "markup": "Ashe vystřelí ledový šíp, který <status>omráčí</status> prvního zasaženého šampiona a způsobí mu <magicDamage><number of=\"RMainDamage\">200/400/600 (+200% SS)</number> bodů magického poškození</magicDamage>. Trvání <status>omráčení</status> se prodlužuje v závislosti na uražené vzdálenosti, a to až na <number of=\"MaxStunDuration\">4.5</number> sek. Okolní nepřátelé budou <spellName>Ledovou střelou</spellName> <status>zpomaleni</status>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EnchantedCrystalArrow",
+                    "movement": "accelerating",
+                    "speed": 1500,
+                    "width": 130,
+                    "minSpeed": 1500,
+                    "maxSpeed": 2100,
+                    "acceleration": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Automatický útok",
+        "Omezující efekty"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.03106
+        }
+    ],
+    "attack": {
+        "castTime": 0.33328003,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AsheBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "AsheCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "AsheBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,819 @@
+{
+    "id": 13,
+    "alias": "Ryze",
+    "name": "Ryze",
+    "title": "El Hechicero Rúnico",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/13.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 124,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 300,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RyzePassive",
+            "name": "Maestría arcana",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_p.png",
+            "ranks": 1,
+            "range": [
+                625
+            ],
+            "description": "Ryze obtiene un 10% / 100 PH de maná máximo. Sus habilidades infligen daño adicional según su maná adicional.",
+            "markup": "Ryze obtiene un <scaleMana><number of=\"PassiveManaCalcTooltip\" unit=\"%\">10% / 100 PH</number> de maná máximo</scaleMana>. Sus habilidades infligen daño adicional según su <scaleMana>maná adicional</scaleMana>.",
+            "values": {
+                "APAmount": [
+                    100
+                ],
+                "PercentManaIncrease": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PassiveManaCalcTooltip": {
+                    "text": "10% PH",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{92bc0080}": {
+                    "text": "5% PH",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "5% PH",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentManaIncrease": [
+                            6.5
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveManaCalcTooltip": {
+                            "text": "6.5% PH",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "6.5% PH",
+                                    "values": [
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ryze obtiene un 6.5% / 100 PH de maná máximo. Sus habilidades infligen daño adicional según su maná adicional.",
+                    "markup": "Ryze obtiene un <scaleMana><number of=\"PassiveManaCalcTooltip\" unit=\"%\">6.5% / 100 PH</number> de maná máximo</scaleMana>. Sus habilidades infligen daño adicional según su <scaleMana>maná adicional</scaleMana>."
+                }
+            },
+            "castRange": [
+                625
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "RyzeQWrapper",
+            "name": "Descarga eléctrica",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                38,
+                36,
+                34,
+                32
+            ],
+            "costText": "40/38/36/34/32 Maná",
+            "range": [
+                1000
+            ],
+            "summary": "De forma pasiva, las demás habilidades básicas de Ryze reinician el enfriamiento de Descarga eléctrica y cargan una runa. Si Ryze lanza Descarga eléctrica con dos runas cargadas, obtiene un aumento de velocidad de movimiento durante un breve periodo.\nCon el lanzamiento, Ryze libera una carga de energía pura en línea recta que daña al primer enemigo al que alcanza. Si el objetivo está marcado con Flujo, Descarga eléctrica infligirá daño adicional y rebotará en los enemigos cercanos que también tengan una marca de Flujo.",
+            "description": "Pasiva: Prisión rúnica y Tormenta eléctrica reinician el enfriamiento de esta habilidad y cargan una runa durante 4 s (runas máximas: 2).\nActiva: Ryze libera una explosión que inflige 75/95/115/135/155 (+60% PH) (+2% maná adicional) de daño mágico al primer enemigo alcanzado. Si el objetivo está marcado con flujo, se consume y la habilidad inflige un 40/70/100% de daño adicional, además de rebotar en los enemigos cercanos que también tengan una marca de flujo.\nRyze también consume todas las runas y consigue un 30/35/40/45/50% de velocidad de movimiento durante 2 s si tenía 2 runas cargadas.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> <spellName>Prisión rúnica</spellName> y <spellName>Tormenta eléctrica</spellName> reinician el enfriamiento de esta habilidad y cargan una runa durante <number of=\"RuneDuration\">4</number> s (runas máximas: <number of=\"MaximumRunes\">2</number>).<br><br><spellActive>Activa:</spellActive> Ryze libera una explosión que inflige <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% PH) (+2% maná adicional)</number> de daño mágico</magicDamage> al primer enemigo alcanzado. Si el objetivo está marcado con <keywordMajor>flujo</keywordMajor>, se consume y la habilidad inflige un <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">40/70/100%</number> de daño adicional, además de rebotar en los enemigos cercanos que también tengan una marca de <keywordMajor>flujo</keywordMajor>.<br><br>Ryze también consume todas las runas y consigue un <speed><number of=\"MovementSpeedAmount\" unit=\"%\">30/35/40/45/50%</number> de velocidad de movimiento</speed> durante <number of=\"MovementSpeedDuration\">2</number> s si tenía <number of=\"MaximumRunes\">2</number> runas cargadas.<br>",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Coste de maná",
+                    "text": "40/38/36/34/32"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "DamageAmp": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "MaximumRunes": [
+                    2
+                ],
+                "MovementSpeedAmount": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "RuneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "75/95/115/135/155 (+60% PH) (+2% maná adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                95,
+                                115,
+                                135,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% maná adicional",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "RyzeR:OverloadDamageBonus": {
+                    "text": "40/70/100",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MovementSpeedAmount": [
+                            24,
+                            28,
+                            32,
+                            36,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RyzeR:OverloadDamageBonus": {
+                            "text": "30/50/70",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Prisión rúnica y Tormenta eléctrica reinician el enfriamiento de esta habilidad y cargan una runa durante 4 s (runas máximas: 2).\nActiva: Ryze libera una explosión que inflige 75/95/115/135/155 (+60% PH) (+2% maná adicional) de daño mágico al primer enemigo alcanzado. Si el objetivo está marcado con flujo, se consume y la habilidad inflige un 30/50/70% de daño adicional, además de rebotar en los enemigos cercanos que también tengan una marca de flujo.\nRyze también consume todas las runas y consigue un 24/28/32/36/40% de velocidad de movimiento durante 2 s si tenía 2 runas cargadas.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> <spellName>Prisión rúnica</spellName> y <spellName>Tormenta eléctrica</spellName> reinician el enfriamiento de esta habilidad y cargan una runa durante <number of=\"RuneDuration\">4</number> s (runas máximas: <number of=\"MaximumRunes\">2</number>).<br><br><spellActive>Activa:</spellActive> Ryze libera una explosión que inflige <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% PH) (+2% maná adicional)</number> de daño mágico</magicDamage> al primer enemigo alcanzado. Si el objetivo está marcado con <keywordMajor>flujo</keywordMajor>, se consume y la habilidad inflige un <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">30/50/70%</number> de daño adicional, además de rebotar en los enemigos cercanos que también tengan una marca de <keywordMajor>flujo</keywordMajor>.<br><br>Ryze también consume todas las runas y consigue un <speed><number of=\"MovementSpeedAmount\" unit=\"%\">24/28/32/36/40%</number> de velocidad de movimiento</speed> durante <number of=\"MovementSpeedDuration\">2</number> s si tenía <number of=\"MaximumRunes\">2</number> runas cargadas.<br>"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeQ",
+                    "speed": 1700,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "RyzeQMissile",
+                    "speed": 1500,
+                    "width": 55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RyzeW",
+            "name": "Prisión rúnica",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_w.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Maná",
+            "range": [
+                615
+            ],
+            "summary": "Ryze atrapa a una unidad enemiga objetivo en una prisión de runas que le inflige daño y lo ralentiza. Si el objetivo está marcado con Flujo, quedará enraizado.",
+            "description": "Ryze inflige 60/90/120/150/180 (+70% PH) (+3% maná adicional) de daño mágico y ralentiza un 50% durante 1.5 s. Si el objetivo tiene flujo, se consume y esta habilidad enraíza en lugar de ralentizar.",
+            "markup": "Ryze inflige <magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% PH) (+3% maná adicional)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> durante <number of=\"CCDuration\">1.5</number> s. Si el objetivo tiene <keywordMajor>flujo</keywordMajor>, se consume y esta habilidad <status>enraíza</status> en lugar de <status>ralentizar</status>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Coste de maná",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "WDamageCalc": {
+                    "text": "60/90/120/150/180 (+70% PH) (+3% maná adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "3% maná adicional",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDuration": [
+                            1.25
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "description": "Ryze inflige 60/90/120/150/180 (+70% PH) (+3% maná adicional) de daño mágico y ralentiza un 40% durante 1.25 s. Si el objetivo tiene flujo, se consume y esta habilidad enraíza en lugar de ralentizar.",
+                    "markup": "Ryze inflige <magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% PH) (+3% maná adicional)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> durante <number of=\"CCDuration\">1.25</number> s. Si el objetivo tiene <keywordMajor>flujo</keywordMajor>, se consume y esta habilidad <status>enraíza</status> en lugar de <status>ralentizar</status>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RyzeE",
+            "name": "Tormenta eléctrica",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_e.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5,
+                3.25,
+                3,
+                2.75,
+                2.5
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Maná",
+            "range": [
+                615
+            ],
+            "summary": "Ryze lanza un orbe de poder mágico puro que daña a un enemigo y debilita a los demás que estén cerca. Los hechizos de Ryze tienen efectos adicionales contra enemigos debilitados.",
+            "description": "Ryze lanza un orbe que inflige 60/90/120/150/180 (+60% PH) (+2% maná adicional) de daño mágico y aplica flujo durante 4 s al objetivo y a los enemigos cercanos. Los enemigos que ya estén afectados con flujo provocarán que se expanda más.",
+            "markup": "Ryze lanza un orbe que inflige <magicDamage><number of=\"EDamageCalc\">60/90/120/150/180 (+60% PH) (+2% maná adicional)</number> de daño mágico</magicDamage> y aplica <keywordMajor>flujo</keywordMajor> durante <number of=\"DebuffDuration\">4</number> s al objetivo y a los enemigos cercanos. Los enemigos que ya estén afectados con <keywordMajor>flujo</keywordMajor> provocarán que se expanda más.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "3.5/3.25/3/2.75/2.5"
+                },
+                {
+                    "name": "Coste de maná",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BounceRadius": [
+                    350
+                ],
+                "BounceRadiusLargeUnit": [
+                    400
+                ],
+                "BounceRadiusQLargeUnit": [
+                    500
+                ],
+                "BounceRadiusQSmallUnit": [
+                    350
+                ],
+                "DamageAmp": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/90/120/150/180 (+60% PH) (+2% maná adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% maná adicional",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RyzeE",
+                    "speed": 4000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "RyzeEMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RyzeR",
+            "name": "Distorsión de reinos",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                3000
+            ],
+            "summary": "De forma pasiva, Descarga eléctrica inflige más daño a los objetivos marcados con Flujo.\nCon el lanzamiento, Ryze crea un portal a una ubicación cercana. Tras unos segundos, los aliados que estén dentro del portal se teleportan a la ubicación objetivo.",
+            "description": "Pasiva: Descarga eléctrica aumenta el daño adicional contra objetivos marcados con flujo a un 40/70/100%.\nActiva: Ryze abre un portal a otra ubicación. Después de 2 s, todos los aliados que estén dentro del portal se teleportan a dicha ubicación.",
+            "details": "Si Ryze se queda inmovilizado o inhabilitado, se interrumpe la canalización del portal.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> <spellName>Descarga eléctrica</spellName> aumenta el daño adicional contra objetivos marcados con <keywordMajor>flujo</keywordMajor> a un <number of=\"OverloadDamageBonus\" unit=\"%\">40/70/100%</number>.<br><br><spellActive>Activa:</spellActive> Ryze abre un portal a otra ubicación. Después de <number of=\"ChargeTimeTooltip\">2</number> s, todos los aliados que estén dentro del portal se teleportan a dicha ubicación.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "180/160/140"
+                },
+                {
+                    "name": "Aumento del daño por Descarga eléctrica",
+                    "text": "40/70/100%"
+                }
+            ],
+            "values": {
+                "AllyIndicatorBuffDuration": [
+                    0.75
+                ],
+                "ChargeTime": [
+                    2.1
+                ],
+                "ChargeTimeTooltip": [
+                    2
+                ],
+                "HealPercentMinionMod": [
+                    0.33
+                ],
+                "MinimumCastRange": [
+                    1000
+                ],
+                "OverloadDamageBonus": [
+                    40,
+                    70,
+                    100
+                ],
+                "OverloadHealPercent": [
+                    20,
+                    25,
+                    30
+                ],
+                "TeleportTime": [
+                    0.65
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OverloadDamageBonus": [
+                            30,
+                            50,
+                            70
+                        ]
+                    },
+                    "description": "Pasiva: Descarga eléctrica aumenta el daño adicional contra objetivos marcados con flujo a un 30/50/70%.\nActiva: Ryze abre un portal a otra ubicación. Después de 2 s, todos los aliados que estén dentro del portal se teleportan a dicha ubicación.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> <spellName>Descarga eléctrica</spellName> aumenta el daño adicional contra objetivos marcados con <keywordMajor>flujo</keywordMajor> a un <number of=\"OverloadDamageBonus\" unit=\"%\">30/50/70%</number>.<br><br><spellActive>Activa:</spellActive> Ryze abre un portal a otra ubicación. Después de <number of=\"ChargeTimeTooltip\">2</number> s, todos los aliados que estén dentro del portal se teleportan a dicha ubicación."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeR2",
+                    "speed": 4000,
+                    "width": 55,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Máquina de guerra",
+        "Daño continuo"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00879
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RyzeBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack4",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

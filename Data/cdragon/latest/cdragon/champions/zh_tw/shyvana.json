@@ -1,0 +1,1399 @@
+{
+    "id": 102,
+    "alias": "Shyvana",
+    "name": "希瓦娜",
+    "title": "半龍少女",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/102.png",
+    "resource": "怒氣",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 4,
+        "attackRange": 150,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 95,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 350,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ShyvanaPassive",
+            "name": "真龍鱗甲",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_passive.png",
+            "ranks": 1,
+            "summary": "參與擊殺敵方英雄、大型士兵和大型野怪會讓希瓦娜獲得「真龍鱗甲」層數，提升其防禦力。",
+            "description": "參與擊殺英雄、大型士兵和野怪會讓希瓦娜獲得「真龍鱗甲」堆層，每層永久提升0.3物防和0.3魔防。\n額外物防：0.3/層\n額外魔防：0.3/層",
+            "details": "大型野怪和攻城士兵會提供1層。\n英雄和史詩級野怪會提供3層。",
+            "markup": "參與擊殺英雄、大型士兵和野怪會讓希瓦娜獲得「<spellName>真龍鱗甲</spellName>」堆層，每層永久提升<scaleArmor><number of=\"BonusArmor\">0.3</number>物防</scaleArmor>和<scaleMR><number of=\"BonusMagicResist\">0.3</number>魔防</scaleMR>。<br><br><scaleArmor>額外物防：<number of=\"Calc_Bonus_Armor\">0.3/層</number></scaleArmor><br><scaleMR>額外魔防：<number of=\"Calc_Bonus_MR\">0.3/層</number></scaleMR>",
+            "values": {
+                "BonusArmor": [
+                    0.3
+                ],
+                "BonusMagicResist": [
+                    0.3
+                ],
+                "PassiveScale": [
+                    0.3
+                ],
+                "Stacks_Per_Buff_Monster": [
+                    1
+                ],
+                "Stacks_Per_Champion": [
+                    3
+                ],
+                "Stacks_Per_Epic_Monster": [
+                    3
+                ],
+                "Stacks_Per_Large_Monster": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_Bonus_Armor": {
+                    "text": "0.3/層",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.3/層",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Bonus_MR": {
+                    "text": "0.3/層",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.3/層",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusArmor": [
+                            1.2
+                        ],
+                        "BonusMagicResist": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Bonus_Armor": {
+                            "text": "1.2/層",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "1.2/層",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Bonus_MR": {
+                            "text": "0.8/層",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.8/層",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "參與擊殺英雄、大型士兵和野怪會讓希瓦娜獲得「真龍鱗甲」堆層，每層永久提升1.2物防和0.8魔防。\n額外物防：1.2/層\n額外魔防：0.8/層",
+                    "markup": "參與擊殺英雄、大型士兵和野怪會讓希瓦娜獲得「<spellName>真龍鱗甲</spellName>」堆層，每層永久提升<scaleArmor><number of=\"BonusArmor\">1.2</number>物防</scaleArmor>和<scaleMR><number of=\"BonusMagicResist\">0.8</number>魔防</scaleMR>。<br><br><scaleArmor>額外物防：<number of=\"Calc_Bonus_Armor\">1.2/層</number></scaleArmor><br><scaleMR>額外魔防：<number of=\"Calc_Bonus_MR\">0.8/層</number></scaleMR>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ShyvanaQ",
+            "name": "餘燼龍擊",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "無消耗",
+            "range": [
+                25000
+            ],
+            "summary": "希瓦娜的下一次普攻會同時打擊目標及其周圍區域。此技能可重施。處於聖龍型態時，此技能可額外重施一次，對單一目標造成大量傷害。",
+            "description": "被動：希瓦娜的普攻會造成1% (+1.1% / 100 額外物理攻擊)最大生命魔法傷害命中效果，並使此技能的冷卻時間縮短0.5秒。\n主動：希瓦娜的下一次普攻會同時打擊目標及其周圍區域，造成10/15/20/25/30 (+110% 物理攻擊) (+30% 魔法攻擊)物理傷害。此技能在普攻後或短暫延遲後的4秒內可重施。\n聖龍型態：希瓦娜獲得額外重施技能次數，使其撕咬下一次普攻的目標，造成15/22.5/30/37.5/45 (+165% 物理攻擊) (+45% 魔法攻擊)真實傷害。",
+            "details": "對野怪造成額外10傷害。\n最大生命傷害對建築物無效，對非英雄單位時造成10至200傷害。\n聖龍型態的最後一次重施技能無法暴擊。",
+            "markup": "<spellPassive>被動：</spellPassive>希瓦娜的普攻會造成<magicDamage><number of=\"Calc_Max_Health_Damage\" times=\"100\" unit=\"%\">1% (+1.1% / 100 額外物理攻擊)</number>最大生命魔法傷害</magicDamage><OnHit>命中效果</OnHit>，並使此技能的冷卻時間縮短<number of=\"Cooldown_Reduction\">0.5</number>秒。<br><br><spellActive>主動：</spellActive>希瓦娜的下一次普攻會同時打擊目標及其周圍區域，造成<physicalDamage><number of=\"Calc_Damage\">10/15/20/25/30 (+110% 物理攻擊) (+30% 魔法攻擊)</number>物理傷害</physicalDamage>。此技能在普攻後或短暫延遲後的<number of=\"RecastDuration\">4</number>秒內可<recast>重施</recast>。<br><br><keywordMajor>聖龍型態：</keywordMajor>希瓦娜獲得額外<recast>重施技能</recast>次數，使其撕咬下一次普攻的目標，造成<trueDamage><number of=\"Calc_Dragon_Form_Damage\">15/22.5/30/37.5/45 (+165% 物理攻擊) (+45% 魔法攻擊)</number>真實傷害</trueDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "傷害",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "Base_Damage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Bonus_Attack_Range": [
+                    50
+                ],
+                "Cooldown_Reduction": [
+                    0.5
+                ],
+                "Damage_AD_Ratio": [
+                    1.1
+                ],
+                "Damage_Monster_Bonus": [
+                    10
+                ],
+                "EnhanceDuration": [
+                    6
+                ],
+                "LockoutDuration": [
+                    1.5
+                ],
+                "Max_Health_AD_Ratio": [
+                    0.00011
+                ],
+                "Max_Health_Damage": [
+                    0.01
+                ],
+                "Q1Length": [
+                    450
+                ],
+                "Q2Radius": [
+                    275
+                ],
+                "RecastDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "Calc_Damage": {
+                    "text": "10/15/20/25/30 (+110% 物理攻擊) (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% 物理攻擊",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Dragon_Form_Damage": {
+                    "text": "15/22.5/30/37.5/45 (+165% 物理攻擊) (+45% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "165% 物理攻擊",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔法攻擊",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Damage": {
+                    "text": "1% (+1.1% / 100 額外物理攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.1% / 100 額外物理攻擊",
+                            "values": [
+                                0.00011
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Monster_Maximum": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Monster_Minimum": {
+                    "text": "10",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Monster_Bonus": {
+                    "text": "10",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "{aee2a1e8}": {
+                    "text": "100%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage_AD_Ratio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage": {
+                            "text": "10/15/20/25/30 (+100% 物理攻擊) (+30% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% 物理攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔法攻擊",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Dragon_Form_Damage": {
+                            "text": "15/22.5/30/37.5/45 (+150% 物理攻擊) (+45% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        22.5,
+                                        30,
+                                        37.5,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "150% 物理攻擊",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% 魔法攻擊",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：希瓦娜的普攻會造成1% (+1.1% / 100 額外物理攻擊)最大生命魔法傷害命中效果，並使此技能的冷卻時間縮短0.5秒。\n主動：希瓦娜的下一次普攻會同時打擊目標及其周圍區域，造成10/15/20/25/30 (+100% 物理攻擊) (+30% 魔法攻擊)物理傷害。此技能在普攻後或短暫延遲後的4秒內可重施。\n聖龍型態：希瓦娜獲得額外重施技能次數，使其撕咬下一次普攻的目標，造成15/22.5/30/37.5/45 (+150% 物理攻擊) (+45% 魔法攻擊)真實傷害。",
+                    "markup": "<spellPassive>被動：</spellPassive>希瓦娜的普攻會造成<magicDamage><number of=\"Calc_Max_Health_Damage\" times=\"100\" unit=\"%\">1% (+1.1% / 100 額外物理攻擊)</number>最大生命魔法傷害</magicDamage><OnHit>命中效果</OnHit>，並使此技能的冷卻時間縮短<number of=\"Cooldown_Reduction\">0.5</number>秒。<br><br><spellActive>主動：</spellActive>希瓦娜的下一次普攻會同時打擊目標及其周圍區域，造成<physicalDamage><number of=\"Calc_Damage\">10/15/20/25/30 (+100% 物理攻擊) (+30% 魔法攻擊)</number>物理傷害</physicalDamage>。此技能在普攻後或短暫延遲後的<number of=\"RecastDuration\">4</number>秒內可<recast>重施</recast>。<br><br><keywordMajor>聖龍型態：</keywordMajor>希瓦娜獲得額外<recast>重施技能</recast>次數，使其撕咬下一次普攻的目標，造成<trueDamage><number of=\"Calc_Dragon_Form_Damage\">15/22.5/30/37.5/45 (+150% 物理攻擊) (+45% 魔法攻擊)</number>真實傷害</trueDamage>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "W",
+            "spell": "ShyvanaW",
+            "name": "業火燃盾",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.25,
+                11.5,
+                10.75,
+                10
+            ],
+            "costText": "無消耗",
+            "range": [
+                350
+            ],
+            "summary": "希瓦娜獲得護盾與跑速，短暫延遲後，她周圍的區域將產生爆炸。處於聖龍型態時，若爆炸命中敵方英雄，將為她回復生命。",
+            "description": "希瓦娜將自己包覆在烈焰中，持續2.5秒，獲得60/80/100/120/140 (+12% 額外生命)護盾，附近每有一名敵方英雄則額外增加18/24/30/36/42 (+3.6% 額外生命)護盾，並獲得25%跑速，朝敵方英雄移動時提升至43.75%跑速。\n效果結束、護盾被打破，或重施技能時，她周圍的區域會爆炸，造成80/100/120/140/160 (+65% 魔法攻擊)魔法傷害。\n聖龍型態：若爆炸命中敵方英雄，則希瓦娜回復60–100 (等級 1–18) + 4–8% (等級 1–18)已損失生命。",
+            "markup": "希瓦娜將自己包覆在烈焰中，持續<number of=\"Duration\">2.5</number>秒，獲得<shield><number of=\"Calc_Shield\">60/80/100/120/140 (+12% 額外生命)</number>護盾</shield>，附近每有一名敵方英雄則額外增加<shield><number of=\"Calc_Shield_Per_Nearby_Champion\">18/24/30/36/42 (+3.6% 額外生命)</number>護盾</shield>，並獲得<speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">25%</number>跑速</speed>，朝敵方英雄移動時提升至<speed><number of=\"MoveSpeedTowardsEnemies\" times=\"100\" unit=\"%\">43.75%</number>跑速</speed>。<br><br>效果結束、<shield>護盾</shield>被打破，或<recast>重施技能</recast>時，她周圍的區域會爆炸，造成<magicDamage><number of=\"Damage\">80/100/120/140/160 (+65% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br><keywordMajor>聖龍型態：</keywordMajor>若爆炸命中敵方英雄，則希瓦娜回復<healing><number of=\"Calc_Base_Heal\">60–100 (等級 1–18)</number> + <number of=\"Calc_Missing_Health_Heal\" times=\"100\" unit=\"%\">4–8% (等級 1–18)</number>已損失生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "13/12.25/11.5/10.75/10"
+                },
+                {
+                    "name": "護盾值",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "傷害",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ],
+                "BaseMoveSpeed": [
+                    0.25
+                ],
+                "Duration": [
+                    2.5
+                ],
+                "MissingHealthHealMultiplier": [
+                    2
+                ],
+                "MoveSpeedAmpTowardsEnemies": [
+                    1.75
+                ],
+                "Radius": [
+                    350
+                ],
+                "Shield": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "ShieldMaxHealth": [
+                    0.12
+                ],
+                "Shield_Radius": [
+                    600
+                ]
+            },
+            "formulas": {
+                "Calc_Base_Heal": {
+                    "text": "60–100 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                62.3529,
+                                64.7059,
+                                67.0588,
+                                69.4118,
+                                71.7647,
+                                74.1176,
+                                76.4706,
+                                78.8235,
+                                81.1765,
+                                83.5294,
+                                85.8824,
+                                88.2353,
+                                90.5882,
+                                92.9412,
+                                95.2941,
+                                97.6471,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Heal_Max": {
+                    "text": "150–400 (等級 1–18) (+10% 魔法攻擊) (+20% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                164.706,
+                                179.412,
+                                194.118,
+                                208.824,
+                                223.529,
+                                238.235,
+                                252.941,
+                                267.647,
+                                282.353,
+                                297.059,
+                                311.765,
+                                326.471,
+                                341.176,
+                                355.882,
+                                370.588,
+                                385.294,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 額外物理攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Heal_Min": {
+                    "text": "75–200 (等級 1–18) (+5% 魔法攻擊) (+10% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                82.3529,
+                                89.7059,
+                                97.0588,
+                                104.412,
+                                111.765,
+                                119.118,
+                                126.471,
+                                133.824,
+                                141.176,
+                                148.529,
+                                155.882,
+                                163.235,
+                                170.588,
+                                177.941,
+                                185.294,
+                                192.647,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔法攻擊",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% 額外物理攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Missing_Health_Heal": {
+                    "text": "4–8% (等級 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.0423529,
+                                0.0447059,
+                                0.0470588,
+                                0.0494118,
+                                0.0517647,
+                                0.0541176,
+                                0.0564706,
+                                0.0588235,
+                                0.0611765,
+                                0.0635294,
+                                0.0658824,
+                                0.0682353,
+                                0.0705882,
+                                0.0729412,
+                                0.0752941,
+                                0.0776471,
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield": {
+                    "text": "60/80/100/120/140 (+12% 額外生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "12% 額外生命",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield_Per_Nearby_Champion": {
+                    "text": "18/24/30/36/42 (+3.6% 額外生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                18,
+                                24,
+                                30,
+                                36,
+                                42
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3.6% 額外生命",
+                            "values": [
+                                0.036
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "80/100/120/140/160 (+65% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 魔法攻擊",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeed": {
+                    "text": "25%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedTowardsEnemies": {
+                    "text": "43.75%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4375
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "ShyvanaE",
+            "name": "融焰爆裂",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "無消耗",
+            "range": [
+                800
+            ],
+            "summary": "希瓦娜發射一顆火球，命中大型目標時會爆炸並使其緩速。處於聖龍型態時，此技能會穿透並在命中大型敵軍時爆炸，留下一條火痕。",
+            "description": "希瓦娜朝目標發射火球，造成50/65/80/95/110 (+60/65/70/75/80% 魔法攻擊) + 5%最大生命魔法傷害與30%緩速，持續2秒。火球在命中敵軍或抵達終點時會爆炸。\n聖龍型態：希瓦娜的火球變大，且能貫穿敵軍。命中英雄、大型野怪或抵達終點時，會觸發一道火焰脈衝，造成62.5/81.25/100/118.75/137.5 (+75/81.25/87.5/93.75/100% 魔法攻擊) + 6.25%最大生命魔法傷害並減速30%，持續2秒。火球會在2秒內留下一條火痕，每秒造成15/20/25 (等級 1/11/16) (+5% 魔法攻擊)魔法傷害。",
+            "details": "重疊的聖龍型態爆炸效果會造成40%傷害。",
+            "markup": "希瓦娜朝目標發射火球，造成<magicDamage><number of=\"Damage\">50/65/80/95/110 (+60/65/70/75/80% 魔法攻擊)</number> + <number of=\"Calc_Max_Health_Damage\" times=\"100\" unit=\"%\">5%</number>最大生命魔法傷害</magicDamage>與<status><number of=\"Calc_Slow\" times=\"100\" unit=\"%\">30%</number>緩速，持續<number of=\"SlowDuration\">2</number>秒</status>。火球在命中敵軍或抵達終點時會爆炸。<br><br><keywordMajor>聖龍型態：</keywordMajor>希瓦娜的火球變大，且能貫穿敵軍。命中英雄、大型野怪或抵達終點時，會觸發一道火焰脈衝，造成<magicDamage><number of=\"Calc_Dragon_Damage\">62.5/81.25/100/118.75/137.5 (+75/81.25/87.5/93.75/100% 魔法攻擊)</number> + <number of=\"Calc_Max_Health_Dragon_Damage\" times=\"100\" unit=\"%\">6.25%</number>最大生命魔法傷害</magicDamage>並<status>減速<number of=\"Calc_Slow_Dragon\" times=\"100\" unit=\"%\">30%</number>，持續<number of=\"SlowDuration\">2</number>秒</status>。火球會在<number of=\"GroundLingerDuration\">2</number>秒內留下一條火痕，每秒造成<magicDamage><number of=\"DamagePerSecond\">15/20/25 (等級 1/11/16) (+5% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "傷害",
+                    "text": "50/65/80/95/110"
+                },
+                {
+                    "name": "總魔法攻擊係數",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "BaseDamagePerSecond": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "DamageAPRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageDragonMod": [
+                    1.25
+                ],
+                "DragonCastRangeScale": [
+                    0.4
+                ],
+                "DragonGroundRadius": [
+                    300
+                ],
+                "DragonTrailRadius": [
+                    100
+                ],
+                "GroundLingerDuration": [
+                    2
+                ],
+                "GroundRadius": [
+                    150
+                ],
+                "MaxHealthDamage": [
+                    0.05
+                ],
+                "RepeatExplosionDelay": [
+                    0.25
+                ],
+                "SlowAmount": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "TrailRadius": [
+                    75
+                ]
+            },
+            "formulas": {
+                "Calc_Dragon_Damage": {
+                    "text": "62.5/81.25/100/118.75/137.5 (+75/81.25/87.5/93.75/100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                62.5,
+                                81.25,
+                                100,
+                                118.75,
+                                137.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75/81.25/87.5/93.75/100% 魔法攻擊",
+                            "values": [
+                                0.75,
+                                0.8125,
+                                0.875,
+                                0.9375,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Damage": {
+                    "text": "5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Dragon_Damage": {
+                    "text": "6.25%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.0625
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Monster_Maximum": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Monster_Minimum": {
+                    "text": "0",
+                    "parts": []
+                },
+                "Calc_Multihit_Efficacy": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow_Dragon": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "50/65/80/95/110 (+60/65/70/75/80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60/65/70/75/80% 魔法攻擊",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "15/20/25 (等級 1/11/16) (+5% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                25,
+                                25,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔法攻擊",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "ShyvanaE",
+                    "speed": 1500,
+                    "width": 75,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ShyvanaEDragon",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ShyvanaR",
+            "name": "真龍轉生",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_r.png",
+            "ranks": 3,
+            "costText": "需要100龍族怒氣",
+            "range": [
+                1050
+            ],
+            "summary": "希瓦娜化身為飛龍並向前躍進，恐懼沿途的敵軍。處於聖龍型態時，她會變得更巨大，且基礎技能將獲得強化。",
+            "description": "被動：希瓦娜透過普攻和技能攻擊敵軍生成1.25龍族怒氣，在聖龍型態下生成量加200%，對非英雄目標進行範圍攻擊時生成量減75%。\n主動：希瓦娜變身為聖龍型態，進入無人能擋狀態，飛向指定位置，朝下方敵軍噴吐火焰，造成150/250/350 (+100% 魔法攻擊)魔法傷害並使其逃跑0.75秒。\n變身時，希瓦娜的基礎技能會升級，獲得150/250/350額外生命，並增加體型和攻擊距離。希瓦娜會逐漸失去龍族怒氣，耗盡龍族怒氣時，變身就會結束。",
+            "details": "希瓦娜每有1點大絕加速，從所有來源獲得的怒氣提升1%。希瓦娜陣亡時獲得的大絕加速，必須等到復活後才會生效。",
+            "markup": "<spellPassive>被動</spellPassive>：希瓦娜透過普攻和技能攻擊敵軍生成<keywordMajor><number of=\"Fury_Generation\">1.25</number>龍族怒氣</keywordMajor>，在<keywordMajor>聖龍型態</keywordMajor>下生成量加<number of=\"TT_Fury_Mult\" times=\"100\" unit=\"%\">200%</number>，對非英雄目標進行範圍攻擊時生成量減<number of=\"TT_Fury_AoE_Penalty\" times=\"100\" unit=\"%\">75%</number>。<br><br><spellActive>主動</spellActive>：希瓦娜變身為<keywordMajor>聖龍型態</keywordMajor>，進入<attention>無人能擋</attention>狀態，飛向指定位置，朝下方敵軍噴吐火焰，造成<magicDamage><number of=\"Damage\">150/250/350 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>並使其<status>逃跑<number of=\"FearDuration\">0.75</number>秒</status>。<br><br>變身時，希瓦娜的基礎技能會升級，獲得<scaleHealth><number of=\"Calc_Bonus_Health\">150/250/350</number>額外生命</scaleHealth>，並增加體型和攻擊距離。希瓦娜會逐漸失去<keywordMajor>龍族怒氣</keywordMajor>，耗盡<keywordMajor>龍族怒氣</keywordMajor>時，變身就會結束。",
+            "levelUp": [
+                {
+                    "name": "每秒生成龍族怒氣",
+                    "text": "0.5/0.75/1"
+                },
+                {
+                    "name": "傷害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "額外生命",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "技能大小",
+                    "text": "5/12.5/20%"
+                },
+                {
+                    "name": "攻擊距離",
+                    "text": "25/50/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "BonusAttackRange": [
+                    25,
+                    50,
+                    75
+                ],
+                "BonusHealth": [
+                    150,
+                    250,
+                    350
+                ],
+                "FearDuration": [
+                    0.75
+                ],
+                "FuryDragonFormMult": [
+                    3
+                ],
+                "FuryDrainPerSecond": [
+                    6.66666
+                ],
+                "FuryGain": [
+                    0.5,
+                    0.75,
+                    1
+                ],
+                "FuryGainPerUltHaste": [
+                    0.01
+                ],
+                "Fury_AoE_Efficacy": [
+                    0.25
+                ],
+                "Fury_Generation": [
+                    1.25
+                ],
+                "JumpDampening": [
+                    70
+                ],
+                "JumpDelay": [
+                    0.15
+                ],
+                "JumpForwardMultiplier": [
+                    100
+                ],
+                "JumpGravity": [
+                    25
+                ],
+                "MinCastRange": [
+                    400
+                ],
+                "SizeScaling": [
+                    0.05,
+                    0.125,
+                    0.2
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Calc_Bonus_Health": {
+                    "text": "150/250/350",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "150/250/350 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TT_Fury_AoE_Penalty": {
+                    "text": "75%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TT_Fury_Mult": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "1050",
+                    "parts": [
+                        {
+                            "values": [
+                                1050
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "FuryDragonFormMult": [
+                            2
+                        ],
+                        "FuryGain": [
+                            5
+                        ],
+                        "Fury_Generation": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "TT_Fury_Mult": {
+                            "text": "100%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：希瓦娜透過普攻和技能攻擊敵軍生成2龍族怒氣，在聖龍型態下生成量加100%，對非英雄目標進行範圍攻擊時生成量減75%。\n主動：希瓦娜變身為聖龍型態，進入無人能擋狀態，飛向指定位置，朝下方敵軍噴吐火焰，造成150/250/350 (+100% 魔法攻擊)魔法傷害並使其逃跑0.75秒。\n變身時，希瓦娜的基礎技能會升級，獲得150/250/350額外生命，並增加體型和攻擊距離。希瓦娜會逐漸失去龍族怒氣，耗盡龍族怒氣時，變身就會結束。",
+                    "markup": "<spellPassive>被動</spellPassive>：希瓦娜透過普攻和技能攻擊敵軍生成<keywordMajor><number of=\"Fury_Generation\">2</number>龍族怒氣</keywordMajor>，在<keywordMajor>聖龍型態</keywordMajor>下生成量加<number of=\"TT_Fury_Mult\" times=\"100\" unit=\"%\">100%</number>，對非英雄目標進行範圍攻擊時生成量減<number of=\"TT_Fury_AoE_Penalty\" times=\"100\" unit=\"%\">75%</number>。<br><br><spellActive>主動</spellActive>：希瓦娜變身為<keywordMajor>聖龍型態</keywordMajor>，進入<attention>無人能擋</attention>狀態，飛向指定位置，朝下方敵軍噴吐火焰，造成<magicDamage><number of=\"Damage\">150/250/350 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>並使其<status>逃跑<number of=\"FearDuration\">0.75</number>秒</status>。<br><br>變身時，希瓦娜的基礎技能會升級，獲得<scaleHealth><number of=\"Calc_Bonus_Health\">150/250/350</number>額外生命</scaleHealth>，並增加體型和攻擊距離。希瓦娜會逐漸失去<keywordMajor>龍族怒氣</keywordMajor>，耗盡<keywordMajor>龍族怒氣</keywordMajor>時，變身就會結束。"
+                },
+                "KIWI": {
+                    "values": {
+                        "Fury_Generation": [
+                            2.5
+                        ]
+                    },
+                    "description": "被動：希瓦娜透過普攻和技能攻擊敵軍生成2.5龍族怒氣，在聖龍型態下生成量加200%，對非英雄目標進行範圍攻擊時生成量減75%。\n主動：希瓦娜變身為聖龍型態，進入無人能擋狀態，飛向指定位置，朝下方敵軍噴吐火焰，造成150/250/350 (+100% 魔法攻擊)魔法傷害並使其逃跑0.75秒。\n變身時，希瓦娜的基礎技能會升級，獲得150/250/350額外生命，並增加體型和攻擊距離。希瓦娜會逐漸失去龍族怒氣，耗盡龍族怒氣時，變身就會結束。",
+                    "markup": "<spellPassive>被動</spellPassive>：希瓦娜透過普攻和技能攻擊敵軍生成<keywordMajor><number of=\"Fury_Generation\">2.5</number>龍族怒氣</keywordMajor>，在<keywordMajor>聖龍型態</keywordMajor>下生成量加<number of=\"TT_Fury_Mult\" times=\"100\" unit=\"%\">200%</number>，對非英雄目標進行範圍攻擊時生成量減<number of=\"TT_Fury_AoE_Penalty\" times=\"100\" unit=\"%\">75%</number>。<br><br><spellActive>主動</spellActive>：希瓦娜變身為<keywordMajor>聖龍型態</keywordMajor>，進入<attention>無人能擋</attention>狀態，飛向指定位置，朝下方敵軍噴吐火焰，造成<magicDamage><number of=\"Damage\">150/250/350 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>並使其<status>逃跑<number of=\"FearDuration\">0.75</number>秒</status>。<br><br>變身時，希瓦娜的基礎技能會升級，獲得<scaleHealth><number of=\"Calc_Bonus_Health\">150/250/350</number>額外生命</scaleHealth>，並增加體型和攻擊距離。希瓦娜會逐漸失去<keywordMajor>龍族怒氣</keywordMajor>，耗盡<keywordMajor>龍族怒氣</keywordMajor>時，變身就會結束。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1050
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01898
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ShyvanaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "ShyvanaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "ShyvanaDragonCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaDragonBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaDragonBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttackDragon",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttackDragon2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttackDragon3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

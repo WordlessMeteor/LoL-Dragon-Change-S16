@@ -1,0 +1,865 @@
+{
+    "id": 223,
+    "alias": "TahmKench",
+    "name": "Tahm Kench",
+    "title": "Nehrin Kralı",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/223.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 4.7,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 103,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 325,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TahmKenchPassive",
+            "name": "Tadımlık",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchp.png",
+            "ranks": 1,
+            "summary": "Tahm Kench saldırılarını devasa cüssesiyle destekleyerek toplam can miktarına bağlı olarak fazladan hasar elde eder. Rakip şampiyonlara hasar vermek Tadımlık yükü biriktirir. Yük sayısı üçe ulaştığında bir rakip şampiyon üzerinde Ham Yap yeteneğini kullanabilir.",
+            "description": "Saldırılar 5–95 (Seviye 1–18) (+4% ilave can) (+0.0125% YG × ilave can) İlave Büyü Hasarı verir. Şampiyonlara yönelik saldırılar 5 saniyeliğine 1 Tadımlık yükü biriktirir (en fazla 3 yük).\n3 yüke ulaşıldığında Dil Yarası ve Ham Yap yetenekleri bu şampiyona karşı güçlenir.",
+            "details": "oranı 100 İlave başına %1.25 değerine eşittir.",
+            "markup": "Saldırılar <magicDamage><number of=\"TotalDamage\">5–95 (Seviye 1–18) (+4% ilave can) (+0.0125% YG × ilave can)</number> İlave Büyü Hasarı</magicDamage> verir. Şampiyonlara yönelik saldırılar <number of=\"Duration\">5</number> saniyeliğine 1 <spellName>Tadımlık</spellName> yükü biriktirir (en fazla <number of=\"MaxStacks\">3</number> yük).<br><br><number of=\"MaxStacks\">3</number> yüke ulaşıldığında <spellName>Dil Yarası</spellName> ve <font color='#0bf7de'>Ham Yap</font> yetenekleri bu şampiyona karşı güçlenir.",
+            "values": {
+                "APRatioPer100BonusHP": [
+                    0.0125
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "PerStackDecayTimer": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "5–95 (Seviye 1–18) (+4% ilave can) (+0.0125% YG × ilave can)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% YG × ilave can",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% ilave can",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TahmKenchQ",
+            "name": "Dil Yarası",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                50,
+                46,
+                42,
+                38,
+                34
+            ],
+            "costText": "50/46/42/38/34 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Tahm Kench'in diliyle yaptığı ani saldırı isabet ettiği ilk birime hasar verir ve onu yavaşlatır. Saldırı bir şampiyona isabet ederse kendisini iyileştirir.\nRakip şampiyonlara 1 Tadımlık yükü uygular. Üstünde 3 Tadımlık yükü olan şampiyonlar sersemler ve tüm yükler tüketilir.",
+            "description": "İsabet alan ilk rakibe 75/120/165/210/255 (+100% YG) Büyü Hasarı verir ve onu 2 saniyeliğine %50 yavaşlatır.\nTahm Kench bu yeteneği bir şampiyona isabet ettirirse 10/20/30/40/50 + eksik canının %5/5.5/6/6.5/7 kadarına eşdeğer miktarda iyileşir ve bir Tadımlık yükü uygulayarak fazladan 5–95 (Seviye 1–18) (+4% ilave can) (+0.0125% YG × ilave can) Büyü Hasarı verir. Üstünde 3 Tadımlık yükü olan şampiyonlar 1.5 saniyeliğine sersemler ve tüm yükler tüketilir.\nTahm Kench'in dili havadayken Ham Yap yeteneğini 3 Tadımlık yüküne sahip bir rakip şampiyonun üstünde kullanmak, dil isabet ettiğinde Tahm Kench'in onu uzaktan yutmasını sağlar.",
+            "details": "Dil Yarası yeteneğinin menzili Tahm Kench'in boyutuna bağlı olarak artar.",
+            "markup": "İsabet alan ilk rakibe <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+100% YG)</number> Büyü Hasarı</magicDamage> verir ve onu <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"SlowAmount\" times=\"100\">50</number> <status>yavaşlatır</status>. <br><br>Tahm Kench bu yeteneği bir şampiyona isabet ettirirse <healing><number of=\"BaseHeal\">10/20/30/40/50</number> + eksik canının %<number of=\"PercentHealthHealing\" times=\"100\">5/5.5/6/6.5/7</number> kadarına eşdeğer miktarda</healing> iyileşir ve bir <spellName>Tadımlık</spellName> yükü uygulayarak fazladan <magicDamage><number of=\"TahmKenchPassive:TotalDamage\">5–95 (Seviye 1–18) (+4% ilave can) (+0.0125% YG × ilave can)</number> Büyü Hasarı</magicDamage> verir. Üstünde 3 <spellName>Tadımlık</spellName> yükü olan şampiyonlar <number of=\"StunDuration\">1.5</number> saniyeliğine <status>sersemler</status> ve tüm yükler tüketilir.<br><br>Tahm Kench'in dili havadayken <font color='#0bf7de'>Ham Yap</font> yeteneğini 3 <spellName>Tadımlık</spellName> yüküne sahip bir rakip şampiyonun üstünde kullanmak, dil isabet ettiğinde Tahm Kench'in onu uzaktan yutmasını sağlar.",
+            "levelUp": [
+                {
+                    "name": "Taban Hasar",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "İyileştirme",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Eksik Yüzdelik Can İyileşmesi",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/46/42/38/34"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "BaseHeal": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "PercentHealthHealing": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TahmKenchPassive:TotalDamage": {
+                    "text": "5–95 (Seviye 1–18) (+4% ilave can) (+0.0125% YG × ilave can)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% YG × ilave can",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% ilave can",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TahmKenchQ",
+                    "speed": 2800,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TahmKenchW",
+            "name": "Lezzet Yolculuğu",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchw.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Mana",
+            "range": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "summary": "Suya dalıp hedef konumda yeniden ortaya çıkarak bölgedeki tüm rakiplere hasar verir ve onları havaya savurur.",
+            "description": "Suya dalıp hedef konumda yeniden ortaya çıkarak bölgedeki tüm rakiplere 100/135/170/205/240 (+150% YG) Büyü Hasarı verir ve onları 1 saniyeliğine havaya savurur. Yeteneği en az bir rakibe isabet ettirmek mana bedelinin ve bekleme süresinin %40/42.5/45/47.5/50 kadarını iade eder.\nHam yapılan takım arkadaşları yolculuğa katılabilir ve isterlerse erkenden yolculuktan çıkabilir.",
+            "details": "Rakipler yoğunlaşma başladıktan 0.75 saniye geçene kadar nereye gideceğini göremez.\n''Evlat, dünya bir nehir, ben de onun kralıyım... Gitmediğim, görmediğim, tekrar ziyaret edemeyeceğim yer yok...''",
+            "markup": "Suya dalıp hedef konumda yeniden ortaya çıkarak bölgedeki tüm rakiplere <magicDamage><number of=\"TotalDamage\">100/135/170/205/240 (+150% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"KnockUpDuration\">1</number> saniyeliğine <status>havaya savurur</status>. Yeteneği en az bir rakibe isabet ettirmek <scaleMana>mana</scaleMana> bedelinin ve bekleme süresinin %<number of=\"ChampRefund\" times=\"100\">40/42.5/45/47.5/50</number> kadarını iade eder. <br><br><font color='#0bf7de'>Ham yapılan</font> takım arkadaşları yolculuğa katılabilir ve isterlerse erkenden yolculuktan çıkabilir.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "Menzil",
+                    "text": "1000/1050/1100/1150/1200"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/75/90/105/120"
+                },
+                {
+                    "name": "Bekleme Süresi İadesi",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "AoEDelayFromChannelStart": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "ChampRefund": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "ChannelTime": [
+                    1.35
+                ],
+                "EnemyWarningDelayFromChannelStart": [
+                    0.75
+                ],
+                "KnockUpDuration": [
+                    1
+                ],
+                "TotalTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+150% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% YG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.35
+            ],
+            "castRange": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TahmKenchE",
+            "name": "Kayış Gibi",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenche.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                2400
+            ],
+            "summary": "Pasif: Tahm Kench aldığı hasarın yüzdelik bir bölümünü biriktirir ve çatışma dışındayken buna bağlı olarak iyileşir.\nAktif: Biriktirilen tüm hasar geçici bir kalkana dönüştürülür.",
+            "description": "Pasif: Tahm Kench'in aldığı hasarın %15/23/31/39/47 kadarı Kayış Gibi yeteneğiyle biriktirilir. Tahm Kench'in yakınında en az 2 rakip şampiyon varsa bu miktar artarak %42/44/46/48/50 olur. Tahm Kench son 4 saniye içinde hasar almamışsa, Kayış Gibi'yle biriktirilen hasar hızla tüketilerek onu bu hasarın 60–100% (Seviye 1–18) kadarına eşdeğer miktarda iyileştirir.\nAktif: Kayış Gibi'yle biriktirilen hasarın tümü 2.5 saniye boyunca varlığını koruyan bir kalkana dönüştürülür.",
+            "details": "Gri can en fazla 300% azami can olabilir.",
+            "markup": "<passive>Pasif:</passive> Tahm Kench'in aldığı hasarın %<number of=\"GreyHealthRatio\" times=\"100\">15/23/31/39/47</number> kadarı <spellName>Kayış Gibi</spellName> yeteneğiyle biriktirilir. Tahm Kench'in yakınında en az <number of=\"EnhancedThreshold\">2</number> rakip şampiyon varsa bu miktar artarak %<number of=\"GreyHealthRatioEnhanced\" times=\"100\">42/44/46/48/50</number> olur. Tahm Kench son <number of=\"OOCTimer\">4</number> saniye içinde hasar almamışsa, <spellName>Kayış Gibi</spellName>'yle biriktirilen hasar hızla tüketilerek onu bu hasarın <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (Seviye 1–18)</number> kadarına eşdeğer miktarda iyileştirir.<br><br><active>Aktif:</active> <spellName>Kayış Gibi</spellName>'yle biriktirilen hasarın tümü <number of=\"ShieldDuration\">2.5</number> saniye boyunca varlığını koruyan bir <shield>kalkana</shield> dönüştürülür.",
+            "levelUp": [
+                {
+                    "name": "Kayış Gibi'ye Verilen Yüzdelik Hasar",
+                    "text": "15/23/31/39/47%"
+                },
+                {
+                    "name": "Gelişmiş Kayış Gibi'ye Verilen Yüzdelik Hasar",
+                    "text": "42/44/46/48/50%"
+                }
+            ],
+            "values": {
+                "EnhancedThreshold": [
+                    2
+                ],
+                "GreyHealthRatio": [
+                    0.15,
+                    0.23,
+                    0.31,
+                    0.39,
+                    0.47
+                ],
+                "GreyHealthRatioEnhanced": [
+                    0.42,
+                    0.44,
+                    0.46,
+                    0.48,
+                    0.5
+                ],
+                "MaxHPHealRatio": [
+                    0.1
+                ],
+                "OOCTimer": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ThresholdRadius": [
+                    2400
+                ]
+            },
+            "formulas": {
+                "GreyHealthHealingRatio": {
+                    "text": "60–100% (Seviye 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.6,
+                                0.623529,
+                                0.647059,
+                                0.670588,
+                                0.694118,
+                                0.717647,
+                                0.741176,
+                                0.764706,
+                                0.788235,
+                                0.811765,
+                                0.835294,
+                                0.858824,
+                                0.882353,
+                                0.905882,
+                                0.929412,
+                                0.952941,
+                                0.976471,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "GreyHealthMaximum": {
+                    "text": "300% azami can",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "300% azami can",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GreyHealthRatio": [
+                            0.23,
+                            0.29,
+                            0.35,
+                            0.41,
+                            0.47
+                        ],
+                        "OOCTimer": [
+                            2
+                        ]
+                    },
+                    "description": "Pasif: Tahm Kench'in aldığı hasarın %23/29/35/41/47 kadarı Kayış Gibi yeteneğiyle biriktirilir. Tahm Kench'in yakınında en az 2 rakip şampiyon varsa bu miktar artarak %42/44/46/48/50 olur. Tahm Kench son 2 saniye içinde hasar almamışsa, Kayış Gibi'yle biriktirilen hasar hızla tüketilerek onu bu hasarın 60–100% (Seviye 1–18) kadarına eşdeğer miktarda iyileştirir.\nAktif: Kayış Gibi'yle biriktirilen hasarın tümü 2.5 saniye boyunca varlığını koruyan bir kalkana dönüştürülür.",
+                    "markup": "<passive>Pasif:</passive> Tahm Kench'in aldığı hasarın %<number of=\"GreyHealthRatio\" times=\"100\">23/29/35/41/47</number> kadarı <spellName>Kayış Gibi</spellName> yeteneğiyle biriktirilir. Tahm Kench'in yakınında en az <number of=\"EnhancedThreshold\">2</number> rakip şampiyon varsa bu miktar artarak %<number of=\"GreyHealthRatioEnhanced\" times=\"100\">42/44/46/48/50</number> olur. Tahm Kench son <number of=\"OOCTimer\">2</number> saniye içinde hasar almamışsa, <spellName>Kayış Gibi</spellName>'yle biriktirilen hasar hızla tüketilerek onu bu hasarın <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (Seviye 1–18)</number> kadarına eşdeğer miktarda iyileştirir.<br><br><active>Aktif:</active> <spellName>Kayış Gibi</spellName>'yle biriktirilen hasarın tümü <number of=\"ShieldDuration\">2.5</number> saniye boyunca varlığını koruyan bir <shield>kalkana</shield> dönüştürülür."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                2400
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TahmKenchRWrapper",
+            "name": "Ham Yap",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchrwrapper.png",
+            "ranks": 3,
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Tahm Kench bir şampiyonu birkaç saniyeliğine yutar. Bu şampiyon bir rakipse ona büyü hasarı verir, bir takım arkadaşıysa onu korur.",
+            "description": "Tahm Kench bir şampiyonu birkaç saniyeliğine yutar. Yeteneği yeniden kullanarak onu tükürebilir.\nRakip Şampiyonlar: 3 Tadımlık yükü gerektirir. En fazla 3 saniyeliğine ham yapılabilir ve 100/250/400 (+ azami canının 15% (+7% / 100 YG) kadarına eşdeğer miktarda) Büyü Hasarı alır. Tahm Kench bu esnada %40 yavaşlar ve yere saplanır.\nTakım Arkadaşları: En fazla 3 saniyeliğine ham yapılabilir ve tükürüldükten sonra azalarak kaybolacak şekilde 650/800/950 (+100% YG) Kalkan kazanır. Takım arkadaşları istediklerinde Tahm Kench'in midesinden erken çıkabilir. Tahm Kench bu etki sırasında yere saplanır ama Lezzet Yolculuğu yeteneğini kullanabilir ve 3 saniyeliğine %60 Hareket Hızı kazanır.",
+            "details": "Takım arkadaşları bu yeteneğin ne zaman kullanılabileceğini can göstergenin yanında görebilir (rakipler göremez).\nKalkan her saniye 200 azalarak kaybolur.",
+            "markup": "Tahm Kench bir şampiyonu birkaç saniyeliğine yutar. Yeteneği <recast>yeniden kullanarak</recast> onu tükürebilir.<br><br><specialRules>Rakip Şampiyonlar:</specialRules> 3 <spellName>Tadımlık</spellName> yükü gerektirir. En fazla <number of=\"EnemyDuration\">3</number> saniyeliğine ham yapılabilir ve <magicDamage><number of=\"BaseDamage\">100/250/400</number> (+ azami canının <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">15% (+7% / 100 YG)</number> kadarına eşdeğer miktarda) Büyü Hasarı</magicDamage> alır. Tahm Kench bu esnada %<number of=\"SlowAmount\" times=\"100\">40</number> <status>yavaşlar</status> ve <keywordName>yere saplanır</keywordName>.<br><br><specialRules>Takım Arkadaşları:</specialRules> En fazla <number of=\"AllyDuration\">3</number> saniyeliğine ham yapılabilir ve tükürüldükten sonra azalarak kaybolacak şekilde <shield><number of=\"TotalShield\">650/800/950 (+100% YG)</number> Kalkan</shield> kazanır. Takım arkadaşları istediklerinde Tahm Kench'in midesinden erken çıkabilir. Tahm Kench bu etki sırasında <status>yere saplanır</status> ama <keywordName>Lezzet Yolculuğu</keywordName> yeteneğini kullanabilir ve <number of=\"AllyDuration\">3</number> saniyeliğine <speed>%<number of=\"AllySpeedAmount\" times=\"100\">60</number> Hareket Hızı</speed> kazanır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "650/800/950"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AllyDuration": [
+                    3
+                ],
+                "AllySpeedAmount": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    100,
+                    250,
+                    400
+                ],
+                "BasePercentHPDamage": [
+                    0.15
+                ],
+                "BaseShield": [
+                    650,
+                    800,
+                    950
+                ],
+                "CastTime": [
+                    0.25
+                ],
+                "DataCooldown": [
+                    120,
+                    100,
+                    80
+                ],
+                "DataManaCost": [
+                    100
+                ],
+                "EnemyDuration": [
+                    3
+                ],
+                "MinimumAllyDuration": [
+                    1
+                ],
+                "ShieldDecayPerSecond": [
+                    200
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SpitOutRangeAlly": [
+                    300
+                ],
+                "SpitOutRangeEnemy": [
+                    300
+                ]
+            },
+            "formulas": {
+                "CDCalc": {
+                    "text": "120/100/80",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                100,
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "15% (+7% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% / 100 YG",
+                            "values": [
+                                0.0007
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "650/800/950 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                650,
+                                800,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "TahmKenchR2",
+                    "name": "Tükür",
+                    "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchr2.png",
+                    "ranks": 3,
+                    "range": [
+                        300
+                    ],
+                    "summary": "Tahm Kench ham yaptığı hedefi tükürür.",
+                    "description": "Tahm Kench ham yaptığı hedefi tükürür.",
+                    "castTime": 0,
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Kitle Kontrolü",
+        "Takım Arkadaşı Koruma"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01248
+        },
+        {
+            "position": "TOP",
+            "share": 0.01023
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TahmKenchBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.38,
+            "totalTime": 1.519
+        },
+        {
+            "kind": "critical",
+            "spell": "TahmKenchCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

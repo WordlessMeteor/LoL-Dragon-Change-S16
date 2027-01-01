@@ -1,0 +1,712 @@
+{
+    "id": 60043,
+    "alias": "Jade_Karma",
+    "name": "卡瑪",
+    "title": "魂之啟者",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60043.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 425,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 496,
+        "healthPerLevel": 86,
+        "healthRegen": 1.05,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KarmaPassive",
+            "name": "輪迴怒火",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmainnerflame_jade34.png",
+            "ranks": 1,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                300
+            ],
+            "summary": "卡瑪根據已損失生命獲得魔攻。",
+            "description": "卡瑪根據已損失生命獲得最多30/50/70/90/110/130 (等級 1/3/6/9/12/15)魔攻。",
+            "markup": "卡瑪根據已損失生命獲得最多<scaleAP><number of=\"APMultiplier\">30/50/70/90/110/130 (等級 1/3/6/9/12/15)</number>魔攻</scaleAP>。",
+            "formulas": {
+                "APMultiplier": {
+                    "text": "30/50/70/90/110/130 (等級 1/3/6/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                50,
+                                50,
+                                50,
+                                70,
+                                70,
+                                70,
+                                90,
+                                90,
+                                90,
+                                110,
+                                110,
+                                110,
+                                130,
+                                130,
+                                130,
+                                130
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KarmaQ",
+            "name": "天界漣漪",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmaheavenlywave_jade34.png",
+            "ranks": 6,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90,
+                95
+            ],
+            "costText": "70/75/80/85/90/95 魔力",
+            "range": [
+                400
+            ],
+            "summary": "卡瑪射出隱藏在扇子裡的小刀，對扇形範圍內的敵軍造成傷害。\n真言符印：天界漣漪還會依據扇形範圍內友軍已損失生命，為其回復生命。",
+            "description": "卡瑪射出隱藏在扇子裡的小刀，對扇形範圍內的敵軍造成85/125/165/205/245/285 (+60% 魔法攻擊)魔法傷害。\n真言符印：天界漣漪還會治療扇形範圍內的友軍，回復量為50/70/90/110/130/150加上其已損失生命的5% (+2% / 100 魔法攻擊)。",
+            "markup": "卡瑪射出隱藏在扇子裡的小刀，對扇形範圍內的敵軍造成<magicDamage><number of=\"TotalDamage\">85/125/165/205/245/285 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br><keywordMajor>真言符印：</keywordMajor><spellName>天界漣漪</spellName>還會<healing>治療</healing>扇形範圍內的友軍，回復量為<healing><number of=\"BaseHealth\">50/70/90/110/130/150</number>加上其<scaleHealth>已損失生命</scaleHealth>的<number of=\"{79bb037f}\" times=\"100\" unit=\"%\">5% (+2% / 100 魔法攻擊)</number></healing>。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "85/125/165/205/245/285"
+                },
+                {
+                    "name": "治療",
+                    "text": "50/70/90/110/130/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245,
+                    285
+                ],
+                "BaseHealingPercent": [
+                    5
+                ],
+                "BaseHealth": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130,
+                    150
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "HealingAPRatio": [
+                    0.02
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/125/165/205/245/285 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{79bb037f}": {
+                    "text": "5% (+2% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 魔法攻擊",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KarmaQMissileTemp",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_KarmaQSoundMissile",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KarmaW",
+            "name": "因果鏈結",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmaspiritbond_jade34.png",
+            "ranks": 6,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                65,
+                75,
+                85,
+                95,
+                105,
+                115
+            ],
+            "costText": "65/75/85/95/105/115 魔力",
+            "range": [
+                800
+            ],
+            "summary": "卡瑪放出一條光繩，連結自己與另一個單位。被連結的友軍提升跑速，敵軍則遭到緩速。光繩會對敵軍造成傷害，並對通過光繩的所有英雄造成相同的加速/緩速效果。\n真言符印：卡瑪強化連結，造成的加速/緩速效果提升。",
+            "description": "卡瑪施放一道光繩，連結自己與另一個單位，最多持續5秒。被連結的友軍(包括卡瑪自己)獲得15/16/17/18/19/20%跑速。被連結的敵軍緩速15/16/17/18/19/20%。\n光繩會對所有接觸到的敵軍造成100/140/180/220/260/300 (+70% 魔法攻擊)魔法傷害。通過光繩的友方及敵方英雄會受到與被連結單位相同的加速/緩速效果。\n真言符印：卡瑪強化連結，造成的加速/緩速效果提升至30/32/34/36/38/40%。",
+            "details": "若連結的目標進入潛行狀態，光繩會斷裂。",
+            "markup": "卡瑪施放一道光繩，連結自己與另一個單位，最多持續<number of=\"Duration\">5</number>秒。被連結的友軍(包括卡瑪自己)獲得<speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">15/16/17/18/19/20%</number>跑速</speed>。被連結的敵軍<status>緩速</status><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">15/16/17/18/19/20%</number>。<br><br>光繩會對所有接觸到的敵軍造成<magicDamage><number of=\"TotalDamage\">100/140/180/220/260/300 (+70% 魔法攻擊)</number>魔法傷害</magicDamage>。通過光繩的友方及敵方英雄會受到與被連結單位相同的加速/緩速效果。<br><br><keywordMajor>真言符印：</keywordMajor>卡瑪強化連結，造成的加速/緩速效果提升至<number of=\"{6c9d3064}\" times=\"100\" unit=\"%\">30/32/34/36/38/40%</number>。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "100/140/180/220/260/300"
+                },
+                {
+                    "name": "跑速",
+                    "text": "15/16/17/18/19/20%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "15/14/13/12/11/10"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "65/75/85/95/105/115"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    100,
+                    140,
+                    180,
+                    220,
+                    260,
+                    300
+                ],
+                "CooldownToRestore": [
+                    7.5,
+                    7,
+                    6.5,
+                    6,
+                    5.5,
+                    5
+                ],
+                "Duration": [
+                    5
+                ],
+                "LineDuration": [
+                    3
+                ],
+                "ManaToRestore": [
+                    35,
+                    37.5,
+                    40,
+                    42.5,
+                    45,
+                    47.5
+                ],
+                "MantraMultiplier": [
+                    2
+                ],
+                "MoveSpeedMod": [
+                    0.15,
+                    0.16,
+                    0.17,
+                    0.18,
+                    0.19,
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/140/180/220/260/300 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180,
+                                220,
+                                260,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{6c9d3064}": {
+                    "text": "30/32/34/36/38/40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.32,
+                                0.34,
+                                0.36,
+                                0.38,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KarmaE",
+            "name": "靈魂之盾",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmasoulshield_jade34.png",
+            "ranks": 6,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "70/80/90/100/110/120 魔力",
+            "range": [
+                625
+            ],
+            "summary": "卡瑪為一名友軍召喚一道可吸收傷害的護盾。\n真言符印：除了施放護盾外，護盾還會釋放能量，對目標周圍的敵軍造成傷害。",
+            "description": "卡瑪召喚一道護盾，在5秒內吸收80/120/160/200/240/280 (+80% 魔法攻擊)傷害。\n真言符印：護盾會釋放能量，對目標周圍的敵軍單位造成80/120/160/200/240/280 (+80% 魔法攻擊)魔法傷害。",
+            "markup": "卡瑪召喚一道<shield>護盾</shield>，在<number of=\"Duration\">5</number>秒內吸收<shield><number of=\"TotalShield\">80/120/160/200/240/280 (+80% 魔法攻擊)</number>傷害</shield>。<br><br><keywordMajor>真言符印：</keywordMajor>護盾會釋放能量，對目標周圍的敵軍單位造成<magicDamage><number of=\"TotalShield\">80/120/160/200/240/280 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "護盾值",
+                    "text": "80/120/160/200/240/280"
+                },
+                {
+                    "name": "基礎傷害",
+                    "text": "80/120/160/200/240/280"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    500
+                ],
+                "BaseShield": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240,
+                    280
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "80/120/160/200/240/280 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KarmaR",
+            "name": "真言符印",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmamantra_jade34.png",
+            "ranks": 3,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "無消耗",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                30,
+                25,
+                20
+            ],
+            "range": [
+                1100
+            ],
+            "summary": "卡瑪強化下一個技能，賦予額外效果。「真言符印」從英雄等級1時就可開始使用，且不需升級。",
+            "description": "卡瑪強化下一個技能，賦予額外效果。卡瑪每30/25/20 (等級 1/7/13)秒獲得一個充能，最多2個。\n冷卻時間減免會縮短重置速度。",
+            "markup": "卡瑪強化下一個技能，賦予額外效果。卡瑪每<attention><number of=\"{3a1c6d59}\">30/25/20 (等級 1/7/13)</number></attention>秒獲得一個充能，最多2個。<br><br>冷卻時間減免會縮短重置速度。",
+            "levelUp": [
+                {
+                    "name": "充能時間",
+                    "text": "30/25/20"
+                }
+            ],
+            "formulas": {
+                "{3a1c6d59}": {
+                    "text": "30/25/20 (等級 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KarmaR",
+                    "speed": 1300,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "團隊守護",
+        "範圍"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.25833333,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KarmaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KarmaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KarmaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

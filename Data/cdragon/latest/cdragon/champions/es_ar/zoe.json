@@ -1,0 +1,1473 @@
+{
+    "id": 142,
+    "alias": "Zoe",
+    "name": "Zoe",
+    "title": "el Aspecto del Crepúsculo",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/142.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 21,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 630,
+        "healthPerLevel": 106,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 425,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 340,
+        "selectionHeight": 145,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZoePassive",
+            "name": "¡Más Chispas!",
+            "icon": "game/assets/characters/zoe/hud/icons2d/zoe_p.png",
+            "ranks": 1,
+            "description": "Después de usar una habilidad, el siguiente ataque de Zoe inflige 16–130 (Nivel 1–18) (+20% PH) de daño mágico adicional.",
+            "details": "El ataque potenciado inflige daño al instante.",
+            "markup": "Después de usar una habilidad, el siguiente ataque de Zoe inflige <magicDamage><number of=\"PassiveDamage\">16–130 (Nivel 1–18) (+20% PH)</number> de daño mágico</magicDamage> adicional.",
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "WPickupDurationChampion": [
+                    40
+                ],
+                "WPickupDurationMinion": [
+                    20
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "16–130 (Nivel 1–18) (+20% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                42,
+                                48,
+                                54,
+                                60,
+                                66,
+                                74,
+                                82,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveDamage": {
+                            "text": "16–130 (Nivel 1–18) (+40% PH)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        16,
+                                        20,
+                                        24,
+                                        28,
+                                        32,
+                                        36,
+                                        42,
+                                        48,
+                                        54,
+                                        60,
+                                        66,
+                                        74,
+                                        82,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Después de usar una habilidad, el siguiente ataque de Zoe inflige 16–130 (Nivel 1–18) (+40% PH) de daño mágico adicional.",
+                    "markup": "Después de usar una habilidad, el siguiente ataque de Zoe inflige <magicDamage><number of=\"PassiveDamage\">16–130 (Nivel 1–18) (+40% PH)</number> de daño mágico</magicDamage> adicional."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "ZoeQ",
+            "name": "¡Estrella Saltarina!",
+            "icon": "game/assets/characters/zoe/hud/icons2d/zoe_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8.5,
+                8,
+                7.5,
+                7,
+                6.5
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Maná",
+            "range": [
+                800
+            ],
+            "summary": "Zoe dispara un misil que puede redirigir mientras este vuela. Inflige más daño entre más tiempo vuele en línea recta.",
+            "description": "Zoe lanza una estrella que hace más daño mientras más lejos viaje. Al alcanzar a un oponente, le inflige a este y a los enemigos a su alrededor entre 52–100/82–130/112–160/142–190/172–220 (Nivel 1–18) (+60% PH) y 130–250/205–325/280–400/355–475/430–550 (Nivel 1–18) (+150% PH) de daño mágico según la distancia que haya recorrido antes de impactar al objetivo.\nZoe puede volver a lanzar esta habilidad para cambiar la dirección del proyectil hacia una nueva ubicación cerca de ella.",
+            "markup": "Zoe lanza una estrella que hace más daño mientras más lejos viaje. Al alcanzar a un oponente, le inflige a este y a los enemigos a su alrededor entre <magicDamage><number of=\"TotalDamageTooltip\">52–100/82–130/112–160/142–190/172–220 (Nivel 1–18) (+60% PH)</number> y <number of=\"MaxDamageTooltip\">130–250/205–325/280–400/355–475/430–550 (Nivel 1–18) (+150% PH)</number> de daño mágico</magicDamage> según la distancia que haya recorrido antes de impactar al objetivo.<br><br>Zoe puede <recast>volver a lanzar</recast> esta habilidad para cambiar la dirección del proyectil hacia una nueva ubicación cerca de ella.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "8.5/8/7.5/7/6.5"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "MinionDamageMod": [
+                    1
+                ],
+                "UnnamedEffectAmount1": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "130–250/205–325/280–400/355–475/430–550 (Nivel 1–18) (+150% PH)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    130,
+                                    135,
+                                    140,
+                                    145,
+                                    150,
+                                    155,
+                                    160,
+                                    165,
+                                    170,
+                                    177.5,
+                                    185,
+                                    192.5,
+                                    200,
+                                    210,
+                                    220,
+                                    230,
+                                    240,
+                                    250
+                                ],
+                                [
+                                    205,
+                                    210,
+                                    215,
+                                    220,
+                                    225,
+                                    230,
+                                    235,
+                                    240,
+                                    245,
+                                    252.5,
+                                    260,
+                                    267.5,
+                                    275,
+                                    285,
+                                    295,
+                                    305,
+                                    315,
+                                    325
+                                ],
+                                [
+                                    280,
+                                    285,
+                                    290,
+                                    295,
+                                    300,
+                                    305,
+                                    310,
+                                    315,
+                                    320,
+                                    327.5,
+                                    335,
+                                    342.5,
+                                    350,
+                                    360,
+                                    370,
+                                    380,
+                                    390,
+                                    400
+                                ],
+                                [
+                                    355,
+                                    360,
+                                    365,
+                                    370,
+                                    375,
+                                    380,
+                                    385,
+                                    390,
+                                    395,
+                                    402.5,
+                                    410,
+                                    417.5,
+                                    425,
+                                    435,
+                                    445,
+                                    455,
+                                    465,
+                                    475
+                                ],
+                                [
+                                    430,
+                                    435,
+                                    440,
+                                    445,
+                                    450,
+                                    455,
+                                    460,
+                                    465,
+                                    470,
+                                    477.5,
+                                    485,
+                                    492.5,
+                                    500,
+                                    510,
+                                    520,
+                                    530,
+                                    540,
+                                    550
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% PH",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "52–100/82–130/112–160/142–190/172–220 (Nivel 1–18) (+60% PH)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    52,
+                                    54,
+                                    56,
+                                    58,
+                                    60,
+                                    62,
+                                    64,
+                                    66,
+                                    68,
+                                    71,
+                                    74,
+                                    77,
+                                    80,
+                                    84,
+                                    88,
+                                    92,
+                                    96,
+                                    100
+                                ],
+                                [
+                                    82,
+                                    84,
+                                    86,
+                                    88,
+                                    90,
+                                    92,
+                                    94,
+                                    96,
+                                    98,
+                                    101,
+                                    104,
+                                    107,
+                                    110,
+                                    114,
+                                    118,
+                                    122,
+                                    126,
+                                    130
+                                ],
+                                [
+                                    112,
+                                    114,
+                                    116,
+                                    118,
+                                    120,
+                                    122,
+                                    124,
+                                    126,
+                                    128,
+                                    131,
+                                    134,
+                                    137,
+                                    140,
+                                    144,
+                                    148,
+                                    152,
+                                    156,
+                                    160
+                                ],
+                                [
+                                    142,
+                                    144,
+                                    146,
+                                    148,
+                                    150,
+                                    152,
+                                    154,
+                                    156,
+                                    158,
+                                    161,
+                                    164,
+                                    167,
+                                    170,
+                                    174,
+                                    178,
+                                    182,
+                                    186,
+                                    190
+                                ],
+                                [
+                                    172,
+                                    174,
+                                    176,
+                                    178,
+                                    180,
+                                    182,
+                                    184,
+                                    186,
+                                    188,
+                                    191,
+                                    194,
+                                    197,
+                                    200,
+                                    204,
+                                    208,
+                                    212,
+                                    216,
+                                    220
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageTooltip": {
+                            "text": "130–250/205–325/280–400/355–475/430–550 (Nivel 1–18) (+175% PH)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            130,
+                                            135,
+                                            140,
+                                            145,
+                                            150,
+                                            155,
+                                            160,
+                                            165,
+                                            170,
+                                            177.5,
+                                            185,
+                                            192.5,
+                                            200,
+                                            210,
+                                            220,
+                                            230,
+                                            240,
+                                            250
+                                        ],
+                                        [
+                                            205,
+                                            210,
+                                            215,
+                                            220,
+                                            225,
+                                            230,
+                                            235,
+                                            240,
+                                            245,
+                                            252.5,
+                                            260,
+                                            267.5,
+                                            275,
+                                            285,
+                                            295,
+                                            305,
+                                            315,
+                                            325
+                                        ],
+                                        [
+                                            280,
+                                            285,
+                                            290,
+                                            295,
+                                            300,
+                                            305,
+                                            310,
+                                            315,
+                                            320,
+                                            327.5,
+                                            335,
+                                            342.5,
+                                            350,
+                                            360,
+                                            370,
+                                            380,
+                                            390,
+                                            400
+                                        ],
+                                        [
+                                            355,
+                                            360,
+                                            365,
+                                            370,
+                                            375,
+                                            380,
+                                            385,
+                                            390,
+                                            395,
+                                            402.5,
+                                            410,
+                                            417.5,
+                                            425,
+                                            435,
+                                            445,
+                                            455,
+                                            465,
+                                            475
+                                        ],
+                                        [
+                                            430,
+                                            435,
+                                            440,
+                                            445,
+                                            450,
+                                            455,
+                                            460,
+                                            465,
+                                            470,
+                                            477.5,
+                                            485,
+                                            492.5,
+                                            500,
+                                            510,
+                                            520,
+                                            530,
+                                            540,
+                                            550
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "175% PH",
+                                    "values": [
+                                        1.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTooltip": {
+                            "text": "52–100/82–130/112–160/142–190/172–220 (Nivel 1–18) (+70% PH)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            52,
+                                            54,
+                                            56,
+                                            58,
+                                            60,
+                                            62,
+                                            64,
+                                            66,
+                                            68,
+                                            71,
+                                            74,
+                                            77,
+                                            80,
+                                            84,
+                                            88,
+                                            92,
+                                            96,
+                                            100
+                                        ],
+                                        [
+                                            82,
+                                            84,
+                                            86,
+                                            88,
+                                            90,
+                                            92,
+                                            94,
+                                            96,
+                                            98,
+                                            101,
+                                            104,
+                                            107,
+                                            110,
+                                            114,
+                                            118,
+                                            122,
+                                            126,
+                                            130
+                                        ],
+                                        [
+                                            112,
+                                            114,
+                                            116,
+                                            118,
+                                            120,
+                                            122,
+                                            124,
+                                            126,
+                                            128,
+                                            131,
+                                            134,
+                                            137,
+                                            140,
+                                            144,
+                                            148,
+                                            152,
+                                            156,
+                                            160
+                                        ],
+                                        [
+                                            142,
+                                            144,
+                                            146,
+                                            148,
+                                            150,
+                                            152,
+                                            154,
+                                            156,
+                                            158,
+                                            161,
+                                            164,
+                                            167,
+                                            170,
+                                            174,
+                                            178,
+                                            182,
+                                            186,
+                                            190
+                                        ],
+                                        [
+                                            172,
+                                            174,
+                                            176,
+                                            178,
+                                            180,
+                                            182,
+                                            184,
+                                            186,
+                                            188,
+                                            191,
+                                            194,
+                                            197,
+                                            200,
+                                            204,
+                                            208,
+                                            212,
+                                            216,
+                                            220
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zoe lanza una estrella que hace más daño mientras más lejos viaje. Al alcanzar a un oponente, le inflige a este y a los enemigos a su alrededor entre 52–100/82–130/112–160/142–190/172–220 (Nivel 1–18) (+70% PH) y 130–250/205–325/280–400/355–475/430–550 (Nivel 1–18) (+175% PH) de daño mágico según la distancia que haya recorrido antes de impactar al objetivo.\nZoe puede volver a lanzar esta habilidad para cambiar la dirección del proyectil hacia una nueva ubicación cerca de ella.",
+                    "markup": "Zoe lanza una estrella que hace más daño mientras más lejos viaje. Al alcanzar a un oponente, le inflige a este y a los enemigos a su alrededor entre <magicDamage><number of=\"TotalDamageTooltip\">52–100/82–130/112–160/142–190/172–220 (Nivel 1–18) (+70% PH)</number> y <number of=\"MaxDamageTooltip\">130–250/205–325/280–400/355–475/430–550 (Nivel 1–18) (+175% PH)</number> de daño mágico</magicDamage> según la distancia que haya recorrido antes de impactar al objetivo.<br><br>Zoe puede <recast>volver a lanzar</recast> esta habilidad para cambiar la dirección del proyectil hacia una nueva ubicación cerca de ella."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ZoeQInterstitial",
+                    "speed": 1,
+                    "width": 50,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeQMis2",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 70,
+                    "minSpeed": 2500,
+                    "maxSpeed": 2500,
+                    "acceleration": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeQMis2SleepCombo",
+                    "movement": "accelerating",
+                    "speed": 2800,
+                    "width": 70,
+                    "minSpeed": 2800,
+                    "maxSpeed": 2800,
+                    "acceleration": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeQMis2Warning",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 60,
+                    "minSpeed": 2500,
+                    "maxSpeed": 2500,
+                    "acceleration": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeQMis2Warning2",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 60,
+                    "minSpeed": 2500,
+                    "maxSpeed": 2500,
+                    "acceleration": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeQMis2WarningSleepCombo",
+                    "movement": "accelerating",
+                    "speed": 2800,
+                    "width": 60,
+                    "minSpeed": 2800,
+                    "maxSpeed": 2800,
+                    "acceleration": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeQMissile",
+                    "speed": 1200,
+                    "width": 50,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZoeW",
+            "name": "Ladrona de Hechizos",
+            "icon": "game/assets/characters/zoe/hud/icons2d/zoe_w.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "Sin costo",
+            "range": [
+                3000,
+                4500,
+                6000,
+                3000,
+                3000
+            ],
+            "summary": "Zoe puede recoger los restos de hechizos de invocador y los lanzamientos de activas de objetos y lanzarlos una vez. Cada que lance un hechizo de invocador, obtiene 3 misiles que se dispararán al objetivo más cercano.",
+            "description": "Pasiva: Los enemigos sueltan fragmentos de hechizo al lanzar un hechizo de invocador o usar un objeto activo. Ciertos súbditos también sueltan un fragmento de hechizo cuando Zoe o un aliado cercano los derriba. Zoe puede recoger el fragmento para lanzar la habilidad correspondiente una vez.\nPasiva: Cuando Zoe lanza esta habilidad o cualquier hechizo de invocador, obtiene un 30/40/50/60/70% de Velocidad de Movimiento durante 2/2.25/2.5/2.75/3 seg y dispara 3 proyectiles al último objetivo que atacó. Cada proyectil inflige 15/25/35/45/55 (+10% PH) de daño mágico.\nActiva: Zoe lanza la habilidad de un fragmento de hechizo que recogió.",
+            "details": "Los fragmentos de hechizo permanecen en el suelo durante 40 seg.\nCada misil puede aplicar ¡Más chispas!",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Los enemigos sueltan fragmentos de hechizo al lanzar un hechizo de invocador o usar un objeto activo. Ciertos súbditos también sueltan un fragmento de hechizo cuando Zoe o un aliado cercano los derriba. Zoe puede recoger el fragmento para lanzar la habilidad correspondiente una vez.<br><br><spellPassive>Pasiva:</spellPassive> Cuando Zoe lanza esta habilidad o cualquier hechizo de invocador, obtiene un <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> de Velocidad de Movimiento</speed> durante <number of=\"MSDuration\">2/2.25/2.5/2.75/3</number> seg y dispara 3 proyectiles al último objetivo que atacó. Cada proyectil inflige <magicDamage><number of=\"MissileDamageTooltip\">15/25/35/45/55 (+10% PH)</number> de daño mágico</magicDamage>.<br><br><spellActive>Activa:</spellActive> Zoe lanza la habilidad de un fragmento de hechizo que recogió.",
+            "levelUp": [
+                {
+                    "name": "Total de daño",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "30/40/50/60/70%"
+                },
+                {
+                    "name": "Duración de Velocidad",
+                    "text": "2/2.25/2.5/2.75/3"
+                }
+            ],
+            "values": {
+                "DurationOfSummonerCanCast": [
+                    60
+                ],
+                "MSDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "MoveSpeedDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "MoveSpeedMod": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MovementSpeed": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "TotalAPRatio": [
+                    0.1
+                ],
+                "TotalBaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "MissileDamageTooltip": {
+                    "text": "15/25/35/45/55 (+10% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TotalBaseDamage": [
+                            20,
+                            35,
+                            50,
+                            65,
+                            80
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamageTooltip": {
+                            "text": "20/35/50/65/80 (+10% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% PH",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Los enemigos sueltan fragmentos de hechizo al lanzar un hechizo de invocador o usar un objeto activo. Ciertos súbditos también sueltan un fragmento de hechizo cuando Zoe o un aliado cercano los derriba. Zoe puede recoger el fragmento para lanzar la habilidad correspondiente una vez.\nPasiva: Cuando Zoe lanza esta habilidad o cualquier hechizo de invocador, obtiene un 30/40/50/60/70% de Velocidad de Movimiento durante 2/2.25/2.5/2.75/3 seg y dispara 3 proyectiles al último objetivo que atacó. Cada proyectil inflige 20/35/50/65/80 (+10% PH) de daño mágico.\nActiva: Zoe lanza la habilidad de un fragmento de hechizo que recogió.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> Los enemigos sueltan fragmentos de hechizo al lanzar un hechizo de invocador o usar un objeto activo. Ciertos súbditos también sueltan un fragmento de hechizo cuando Zoe o un aliado cercano los derriba. Zoe puede recoger el fragmento para lanzar la habilidad correspondiente una vez.<br><br><spellPassive>Pasiva:</spellPassive> Cuando Zoe lanza esta habilidad o cualquier hechizo de invocador, obtiene un <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> de Velocidad de Movimiento</speed> durante <number of=\"MSDuration\">2/2.25/2.5/2.75/3</number> seg y dispara 3 proyectiles al último objetivo que atacó. Cada proyectil inflige <magicDamage><number of=\"MissileDamageTooltip\">20/35/50/65/80 (+10% PH)</number> de daño mágico</magicDamage>.<br><br><spellActive>Activa:</spellActive> Zoe lanza la habilidad de un fragmento de hechizo que recogió."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "ZoeWPassiveMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                },
+                {
+                    "spell": "ZoeWPassiveMissileTwo",
+                    "speed": 1400,
+                    "castRange": [
+                        725
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3000,
+                4500,
+                6000,
+                3000,
+                3000
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZoeE",
+            "name": "Burbuja Dormilona",
+            "icon": "game/assets/characters/zoe/hud/icons2d/zoe_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Maná",
+            "range": [
+                800
+            ],
+            "summary": "Hace que el objetivo quede aletargado y después se duerma. Mientras dure el efecto, se reduce la resistencia mágica del objetivo. La primera fuente de daño que lo despierte se duplica hasta un límite.",
+            "description": "Zoe patea una burbuja que inflige 70/110/150/190/230 (+45% PH) de daño mágico. Si no impacta nada, la burbuja se queda en el suelo como una trampa. El alcance de la burbuja se extiende cuando vuela sobre terreno.\nSi la burbuja o la trampa impactan a un campeón enemigo, Zoe recupera un 16/19.5/23/26.5/30% de su enfriamiento.\nDespués de unos momentos, la víctima caerá Dormida y su Resistencia Mágica se reduce en un 30% durante 2 seg. Los ataques e impactos de habilidades la despertarán e infligirán el doble de daño, hasta un 70/110/150/190/230 (+45% PH) de daño verdadero.",
+            "details": "Antes de que el objetivo se duerma, queda aletargado y se vuelve cada vez más lento (hasta un 10/15/20/25/30%).",
+            "markup": "Zoe patea una burbuja que inflige <magicDamage><number of=\"TotalDamageTooltip\">70/110/150/190/230 (+45% PH)</number> de daño mágico</magicDamage>. Si no impacta nada, la burbuja se queda en el suelo como una trampa. El alcance de la burbuja se extiende cuando vuela sobre terreno.<br><br>Si la burbuja o la trampa impactan a un campeón enemigo, Zoe recupera un <number of=\"CooldownRefresh\" times=\"100\" unit=\"%\">16/19.5/23/26.5/30%</number> de su enfriamiento.<br><br>Después de unos momentos, la víctima caerá <status>Dormida</status> y su <scaleMR>Resistencia Mágica</scaleMR> se reduce en un <number of=\"PercentPen\" times=\"100\" unit=\"%\">30%</number> durante 2 seg. Los ataques e impactos de habilidades la despertarán e infligirán el doble de daño, hasta un <trueDamage><number of=\"BreakDamageTooltip\">70/110/150/190/230 (+45% PH)</number> de daño verdadero</trueDamage>.<br><br>",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Límite de daño adicional",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Restablecimiento de enfriamiento",
+                    "text": "16/19.5/23/26.5/30%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BrittleLinger": [
+                    1
+                ],
+                "CooldownRefresh": [
+                    0.16,
+                    0.195,
+                    0.23,
+                    0.265,
+                    0.3
+                ],
+                "DrowsyDuration": [
+                    1.4
+                ],
+                "DrowsySlow": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "PercentPen": [
+                    0.3
+                ],
+                "SleepDuration": [
+                    2.25
+                ],
+                "TrapLife": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BreakDamageTooltip": {
+                    "text": "70/110/150/190/230 (+45% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "70/110/150/190/230 (+45% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            85,
+                            125,
+                            165,
+                            205,
+                            245
+                        ]
+                    },
+                    "formulas": {
+                        "BreakDamageTooltip": {
+                            "text": "85/125/165/205/245 (+45% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        125,
+                                        165,
+                                        205,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% PH",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTooltip": {
+                            "text": "85/125/165/205/245 (+45% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        125,
+                                        165,
+                                        205,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% PH",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zoe patea una burbuja que inflige 85/125/165/205/245 (+45% PH) de daño mágico. Si no impacta nada, la burbuja se queda en el suelo como una trampa. El alcance de la burbuja se extiende cuando vuela sobre terreno.\nSi la burbuja o la trampa impactan a un campeón enemigo, Zoe recupera un 16/19.5/23/26.5/30% de su enfriamiento.\nDespués de unos momentos, la víctima caerá Dormida y su Resistencia Mágica se reduce en un 30% durante 2 seg. Los ataques e impactos de habilidades la despertarán e infligirán el doble de daño, hasta un 85/125/165/205/245 (+45% PH) de daño verdadero.",
+                    "markup": "Zoe patea una burbuja que inflige <magicDamage><number of=\"TotalDamageTooltip\">85/125/165/205/245 (+45% PH)</number> de daño mágico</magicDamage>. Si no impacta nada, la burbuja se queda en el suelo como una trampa. El alcance de la burbuja se extiende cuando vuela sobre terreno.<br><br>Si la burbuja o la trampa impactan a un campeón enemigo, Zoe recupera un <number of=\"CooldownRefresh\" times=\"100\" unit=\"%\">16/19.5/23/26.5/30%</number> de su enfriamiento.<br><br>Después de unos momentos, la víctima caerá <status>Dormida</status> y su <scaleMR>Resistencia Mágica</scaleMR> se reduce en un <number of=\"PercentPen\" times=\"100\" unit=\"%\">30%</number> durante 2 seg. Los ataques e impactos de habilidades la despertarán e infligirán el doble de daño, hasta un <trueDamage><number of=\"BreakDamageTooltip\">85/125/165/205/245 (+45% PH)</number> de daño verdadero</trueDamage>.<br><br>"
+                }
+            },
+            "castTime": 0.3,
+            "missiles": [
+                {
+                    "spell": "ZoeE",
+                    "speed": 1850,
+                    "width": 40,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ZoeEDistanceSolver",
+                    "speed": 99999,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ZoeEDistanceSolver2",
+                    "speed": 99999,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ZoeEDistanceSolver3",
+                    "speed": 99999,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ZoeEDistanceSolver4",
+                    "speed": 99999,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ZoeEMis",
+                    "speed": 1850,
+                    "width": 50,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeEMisAudio",
+                    "speed": 1850,
+                    "width": 1,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeEb",
+                    "speed": 1850,
+                    "width": 70,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ZoeEb2",
+                    "speed": 1700,
+                    "width": 80,
+                    "castRange": [
+                        2875
+                    ]
+                },
+                {
+                    "spell": "ZoeEb3",
+                    "speed": 1700,
+                    "width": 80,
+                    "castRange": [
+                        2875
+                    ]
+                },
+                {
+                    "spell": "ZoeEb4",
+                    "speed": 1700,
+                    "width": 80,
+                    "castRange": [
+                        2875
+                    ]
+                },
+                {
+                    "spell": "ZoeEb5",
+                    "speed": 1700,
+                    "width": 80,
+                    "castRange": [
+                        2875
+                    ]
+                },
+                {
+                    "spell": "ZoeEc",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.8,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ZoeR",
+            "name": "Salto de Portal",
+            "icon": "game/assets/characters/zoe/hud/icons2d/zoe_r.png",
+            "ranks": 3,
+            "cooldown": [
+                11,
+                8,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "range": [
+                575
+            ],
+            "summary": "Te transportas a una posición cercana por 1 seg. Luego, regresas.",
+            "description": "Zoe se teletransporta a una posición cercana por 1 seg. Después, se teletransporta de regreso. Zoe podrá lanzar habilidades y atacar, pero no moverse durante este tiempo.",
+            "details": "Zoe también podrá ver sobre los muros durante la teletransportación.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "11/8/5"
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                575
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Ráfaga",
+        "Gran alcance"
+    ],
+    "since": "7.23",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01621
+        }
+    ],
+    "attack": {
+        "castTime": 0.2453774,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZoeBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "ZoeCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "extra",
+            "spell": "ZoeBasicAttackPassive",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "ZoeBasicAttack2",
+            "spellSpeed": 1900,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "extra",
+            "spell": "ZoeBasicAttack3",
+            "spellSpeed": 1900,
+            "missileSpeed": 1900
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

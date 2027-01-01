@@ -1,0 +1,608 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "Garen",
+    "title": "The Might of Demacia",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "Perseverance",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "Jika Garen tidak terkena damage atau ability musuh selama beberapa saat, ia akan memulihkan sejumlah persentase Health total miliknya tiap detik.",
+            "description": "Jika Garen belum terkena damage atau ability musuh selama 9 detik terakhir, Garen meregenerasi 0.5% health maksimum tiap detik. Damage dari minion tidak menghentikan Perserverance.",
+            "markup": "Jika Garen belum terkena damage atau ability musuh selama <number of=\"DamageTimer\">9</number> detik terakhir, Garen <healing>meregenerasi <number of=\"{ee20c691}\">0.5% health maksimum</number></healing> tiap detik. Damage dari minion tidak menghentikan <spellName>Perserverance</spellName>.",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% health maksimum",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% health maksimum",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "Decisive Strike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                300
+            ],
+            "summary": "Garen mendapatkan burst Move Speed sehingga semua efek slow pada dirinya akan dihilangkan. Serangan berikutnya akan menghantam bagian vital musuh, menghasilkan damage bonus dan menerapkan efek silence pada musuh.",
+            "description": "Garen membebaskan diri dari semua slow yang memengaruhinya dan mendapatkan 35% Movement Speed selama 1.5/2.25/3/3.75/4.5 detik.\nBasic attack berikutnya memberikan 30/55/80/105/130 (+140% AD) physical damage dan silence pada target selama 1.5/1.75/2/2.25/2.5 detik.",
+            "markup": "Garen membebaskan diri dari semua slow yang memengaruhinya dan mendapatkan <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> Movement Speed</speed> selama <number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number> detik.<br><br>Basic attack berikutnya memberikan <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% AD)</number> physical damage</physicalDamage> dan <status>silence</status> pada target selama <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Durasi Move Speed",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "Durasi Silence",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% AD",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "Courage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "Tanpa Biaya",
+            "summary": "Garen mendapatkan nilai tambahan secara pasif dari Armor dan Magic Resist bonus.\nAktif: Garen untuk sementara mengurangi damage yang diterima dan mendapatkan Tenacity.",
+            "description": "Pasif: Garen mendapatkan tambahan 30% dari Armor dan Magic Resist bonus.\nAktif: Garen mendapatkan shield defensif selama 2/3/4/5/6 detik, mengurangi damage yang masuk sebesar 30% dan memberikan 30% Crowd Control Reduction.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Garen mendapatkan tambahan <number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number> dari <scaleArmor>Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR> bonus.<br><br><spellActive>Aktif: </spellActive>Garen mendapatkan shield defensif selama <number of=\"BuffDuration\">2/3/4/5/6</number> detik, mengurangi damage yang masuk sebesar <number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number> dan memberikan <number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number> Crowd Control Reduction.",
+            "levelUp": [
+                {
+                    "name": "Durasi",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "Judgment",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                325
+            ],
+            "summary": "Garen memutar pedang dengan cepat di sekeliling tubuhnya, menghasilkan physical damage pada musuh di sekitar.",
+            "description": "Garen memutar pedang dengan cepat di sekeliling tubuhnya selama 3, memberikan 20/45/70/95/120 (+80/90/100/110/120% AD) physical damage pada musuh di sekitar tiap detik. (Damage maksimum: 60/135/210/285/360 (+240/270/300/330/360% AD))",
+            "details": "Garen bisa bergerak menembus unit saat berputar, tetapi bergerak 20% lebih lambat saat melakukannya.\nJudgment bisa critical strike dengan 40/45/50/55/60% AD (+80/90/100/110/120% AD × critical strike damage bonus) damage bonus per detik.\nJudgment menghasilkan 75% damage ke minion dan monster.",
+            "markup": "Garen memutar pedang dengan cepat di sekeliling tubuhnya selama <number of=\"Duration\">3</number>, memberikan <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% AD)</number> physical damage</physicalDamage> pada musuh di sekitar tiap detik. (Damage maksimum: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% AD)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "Damage Dasar per Detik",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Rasio Total Attack Damage",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% AD",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% AD",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% AD (+80/90/100/110/120% AD × critical strike damage bonus)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% AD",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% AD × critical strike damage bonus",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "Cancel Judgment",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "No Cost",
+                    "description": "Garen berhenti menggunakan Ability ini.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "Demacian Justice",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "Tanpa Biaya",
+            "summary": "Garen memanggil the Might of Demacia demi mengeksekusi champion musuh.",
+            "description": "Garen memanggil the Might of Demacia untuk menghabisi champion musuh, memberikan 175/350/525 magic damage ditambah 1 damage untuk tiap 3.5/3/2.5 health target yang hilang.",
+            "markup": "Garen memanggil the Might of Demacia untuk menghabisi champion musuh, memberikan <magicDamage><number of=\"BaseDamage\">175/350/525</number> magic damage</magicDamage> ditambah 1 damage untuk tiap <number of=\"ExecuteDamage\">3.5/3/2.5</number> health target yang hilang.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Damage Health yang Hilang",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Tangguh",
+        "Sustained Damage"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

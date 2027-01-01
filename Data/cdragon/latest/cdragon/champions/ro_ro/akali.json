@@ -1,0 +1,1762 @@
+{
+    "id": 84,
+    "alias": "Akali",
+    "name": "Akali",
+    "title": "asasina nevăzută",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/84.png",
+    "resource": "Energie",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 119,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 37,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AkaliP",
+            "name": "Însemnul asasinului",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_p.png",
+            "ranks": 1,
+            "summary": "Când îi provoacă daune prin vrăji unui campion, creează un cerc de energie în jurul acestuia. Dacă Akali iese din acel cerc, următorul ei atac este îmbunătățit, primind rază și daune bonus.",
+            "description": "Când Akali lovește un campion inamic cu o abilitate, creează un cerc în jurul acestuia timp de 4 secunde și primește 30/40/50/60% (Nivel 1/6/11/16) viteză de mișcare când se îndreaptă spre cerc. Dacă intră în cerc, următorul atac al lui Akali are rază dublă și provoacă încă 35–182 (Nivel 1–18) (+55% AP) (+60% AD bonus) daune magice.",
+            "details": "După ce Akali intră în cerc, primește un bonus la viteza de mișcare dacă se îndreaptă spre inamici.",
+            "markup": "Când Akali lovește un campion inamic cu o abilitate, creează un cerc în jurul acestuia timp de 4 secunde și primește <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (Nivel 1/6/11/16)</number> viteză de mișcare</speed> când se îndreaptă spre cerc. Dacă intră în cerc, următorul atac al lui Akali are rază dublă și provoacă încă <magicDamage><number of=\"Damage\">35–182 (Nivel 1–18) (+55% AP) (+60% AD bonus)</number> daune magice</magicDamage>.",
+            "values": {
+                "Level1MS": [
+                    0.3
+                ],
+                "MSAdditionalBonusAtThreshold": [
+                    0.1
+                ],
+                "MSBonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "PassiveAPRatio": [
+                    0.55
+                ],
+                "PassiveBADRatio": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "35–182 (Nivel 1–18) (+55% AP) (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38,
+                                41,
+                                44,
+                                47,
+                                50,
+                                53,
+                                62,
+                                71,
+                                80,
+                                89,
+                                98,
+                                107,
+                                122,
+                                137,
+                                152,
+                                167,
+                                182
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "EnergyRestore": {
+                    "text": "0",
+                    "parts": []
+                },
+                "PassiveSpeedBonus": {
+                    "text": "30/40/50/60% (Nivel 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (Nivel 1–18) (+65% AP) (+60% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% AD bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Când Akali lovește un campion inamic cu o abilitate, creează un cerc în jurul acestuia timp de 4 secunde și primește 30/40/50/60% (Nivel 1/6/11/16) viteză de mișcare când se îndreaptă spre cerc. Dacă intră în cerc, următorul atac al lui Akali are rază dublă și provoacă încă 35–182 (Nivel 1–18) (+65% AP) (+60% AD bonus) daune magice.",
+                    "markup": "Când Akali lovește un campion inamic cu o abilitate, creează un cerc în jurul acestuia timp de 4 secunde și primește <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (Nivel 1/6/11/16)</number> viteză de mișcare</speed> când se îndreaptă spre cerc. Dacă intră în cerc, următorul atac al lui Akali are rază dublă și provoacă încă <magicDamage><number of=\"Damage\">35–182 (Nivel 1–18) (+65% AP) (+60% AD bonus)</number> daune magice</magicDamage>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "Level1MS": [
+                            0.4
+                        ],
+                        "MSAdditionalBonusAtThreshold": [
+                            0.15
+                        ],
+                        "PassiveAPRatio": [
+                            0.65
+                        ],
+                        "PassiveBADRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (Nivel 1–18) (+65% AP) (+70% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% AD bonus",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveSpeedBonus": {
+                            "text": "40/55/70/85% (Nivel 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.85,
+                                        0.85,
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Când Akali lovește un campion inamic cu o abilitate, creează un cerc în jurul acestuia timp de 4 secunde și primește 40/55/70/85% (Nivel 1/6/11/16) viteză de mișcare când se îndreaptă spre cerc. Dacă intră în cerc, următorul atac al lui Akali are rază dublă și provoacă încă 35–182 (Nivel 1–18) (+65% AP) (+70% AD bonus) daune magice.",
+                    "markup": "Când Akali lovește un campion inamic cu o abilitate, creează un cerc în jurul acestuia timp de 4 secunde și primește <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">40/55/70/85% (Nivel 1/6/11/16)</number> viteză de mișcare</speed> când se îndreaptă spre cerc. Dacă intră în cerc, următorul atac al lui Akali are rază dublă și provoacă încă <magicDamage><number of=\"Damage\">35–182 (Nivel 1–18) (+65% AP) (+70% AD bonus)</number> daune magice</magicDamage>."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (Nivel 1–18) (+65% AP) (+60% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% AD bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Când Akali lovește un campion inamic cu o abilitate, creează un cerc în jurul acestuia timp de 4 secunde și primește 30/40/50/60% (Nivel 1/6/11/16) viteză de mișcare când se îndreaptă spre cerc. Dacă intră în cerc, următorul atac al lui Akali are rază dublă și provoacă încă 35–182 (Nivel 1–18) (+65% AP) (+60% AD bonus) daune magice.",
+                    "markup": "Când Akali lovește un campion inamic cu o abilitate, creează un cerc în jurul acestuia timp de 4 secunde și primește <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (Nivel 1/6/11/16)</number> viteză de mișcare</speed> când se îndreaptă spre cerc. Dacă intră în cerc, următorul atac al lui Akali are rază dublă și provoacă încă <magicDamage><number of=\"Damage\">35–182 (Nivel 1–18) (+65% AP) (+60% AD bonus)</number> daune magice</magicDamage>."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "AkaliQ",
+            "name": "Lovitură în cinci puncte",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_q.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                110,
+                100,
+                90,
+                80,
+                70
+            ],
+            "costText": "110/100/90/80/70 Energie",
+            "range": [
+                550
+            ],
+            "summary": "Akali aruncă cinci pumnale kunai, care încetinesc inamicii și le provoacă daune în funcție de bonusurile de daune din atac și de puterea abilităților.",
+            "description": "Akali aruncă pumnale kunai într-o zonă în formă de arc de cerc, provocând 45/70/95/120/145 (+65% AD) (+60% AP) daune magice și încetinind inamicii aflați la raza maximă cu 50% timp de 0.5 secunde.",
+            "markup": "Akali aruncă pumnale kunai într-o zonă în formă de arc de cerc, provocând <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% AD) (+60% AP)</number> daune magice</magicDamage> și <status>încetinind</status> inamicii aflați la raza maximă cu <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number> timp de <number of=\"SlowDuration\">0.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Cost de Energie",
+                    "text": "110/100/90/80/70"
+                },
+                {
+                    "name": "Daune",
+                    "text": "45/70/95/120/145"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamageNamed": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BonusDamageToMinions": [
+                    1
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercentage": [
+                    0.5
+                ],
+                "tADRatio": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+65% AD) (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% AD",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "45/70/95/120/145 (+65% AD) (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% AD",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "45/70/95/120/145 (+65% AD) (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% AD",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "45/70/95/120/145 (+65% AD) (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% AD",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali aruncă pumnale kunai într-o zonă în formă de arc de cerc, provocând 45/70/95/120/145 (+65% AD) (+70% AP) daune magice și încetinind inamicii aflați la raza maximă cu 50% timp de 0.5 secunde.",
+                    "markup": "Akali aruncă pumnale kunai într-o zonă în formă de arc de cerc, provocând <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% AD) (+70% AP)</number> daune magice</magicDamage> și <status>încetinind</status> inamicii aflați la raza maximă cu <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number> timp de <number of=\"SlowDuration\">0.5</number> secunde."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamageNamed": [
+                            70,
+                            100,
+                            130,
+                            160,
+                            190
+                        ],
+                        "tAD Ratio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/100/130/160/190 (+65% AD) (+75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% AD",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "70/100/130/160/190 (+65% AD) (+75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% AD",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali aruncă pumnale kunai într-o zonă în formă de arc de cerc, provocând 70/100/130/160/190 (+65% AD) (+75% AP) daune magice și încetinind inamicii aflați la raza maximă cu 50% timp de 0.5 secunde.",
+                    "markup": "Akali aruncă pumnale kunai într-o zonă în formă de arc de cerc, provocând <magicDamage><number of=\"Damage\">70/100/130/160/190 (+65% AD) (+75% AP)</number> daune magice</magicDamage> și <status>încetinind</status> inamicii aflați la raza maximă cu <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number> timp de <number of=\"SlowDuration\">0.5</number> secunde."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "45/70/95/120/145 (+65% AD) (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% AD",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "45/70/95/120/145 (+65% AD) (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% AD",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali aruncă pumnale kunai într-o zonă în formă de arc de cerc, provocând 45/70/95/120/145 (+65% AD) (+70% AP) daune magice și încetinind inamicii aflați la raza maximă cu 50% timp de 0.5 secunde.",
+                    "markup": "Akali aruncă pumnale kunai într-o zonă în formă de arc de cerc, provocând <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% AD) (+70% AP)</number> daune magice</magicDamage> și <status>încetinind</status> inamicii aflați la raza maximă cu <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number> timp de <number of=\"SlowDuration\">0.5</number> secunde."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "AkaliQSpellPassive",
+                    "name": "Însemnul asasinului",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "Când îi provoacă daune prin vrăji unui campion, creează un cerc de energie în jurul acestuia. Dacă Akali iese din acel cerc, următorul ei atac este îmbunătățit, primind rază și daune bonus.",
+                    "description": "Când Akali lovește un campion inamic cu o abilitate, creează un cerc în jurul acestuia timp de 4 secunde și primește 40/50/60/70% (Nivel 1/6/11/16) viteză de mișcare când se îndreaptă spre cerc. Dacă intră în cerc, următorul atac al lui Akali are rază dublă și provoacă încă 39–180 (Nivel 1–18) (+50% AP) (+60% AD bonus) daune magice.",
+                    "details": "După ce Akali intră în cerc, primește un bonus la viteza de mișcare dacă se îndreaptă spre inamici.",
+                    "markup": "Când Akali lovește un campion inamic cu o abilitate, creează un cerc în jurul acestuia timp de 4 secunde și primește <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">40/50/60/70% (Nivel 1/6/11/16)</number> viteză de mișcare</speed> când se îndreaptă spre cerc. Dacă intră în cerc, următorul atac al lui Akali are rază dublă și provoacă încă <magicDamage><number of=\"Damage\">39–180 (Nivel 1–18) (+50% AP) (+60% AD bonus)</number> daune magice</magicDamage>.",
+                    "formulas": {
+                        "Damage": {
+                            "text": "39–180 (Nivel 1–18) (+50% AP) (+60% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        39,
+                                        42,
+                                        45,
+                                        48,
+                                        51,
+                                        54,
+                                        57,
+                                        60,
+                                        69,
+                                        78,
+                                        87,
+                                        96,
+                                        105,
+                                        120,
+                                        135,
+                                        150,
+                                        165,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% AD bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "EnergyRestore": {
+                            "text": "10/15/20 (Nivel 1/8/13)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        15,
+                                        15,
+                                        15,
+                                        15,
+                                        15,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveSpeedBonus": {
+                            "text": "40/50/60/70% (Nivel 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.7,
+                                        0.7,
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "missiles": [
+                        {
+                            "spell": "AkaliQMis",
+                            "speed": 99999,
+                            "width": 10,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis0",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis1",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis2",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis3",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis4",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis5",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        }
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliQMis",
+                    "speed": 99999,
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis0",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis1",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis2",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis3",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis4",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis5",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AkaliW",
+            "name": "Mantie crepusculară",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "costText": "Reface 100 energie",
+            "range": [
+                350
+            ],
+            "summary": "Akali aruncă o bombă fumigenă și primește un bonus scurt la viteza de mișcare. Cât timp se află în fum, e invizibilă și nu poate fi țintită de vrăjile și atacurile inamice. Dacă atacă sau își folosește abilitățile, redevine vizibilă pentru scurt timp.",
+            "description": "Akali aruncă o bombă fumigenă, creând o mantie de fum care se extinde și rezistă timp de 5/5.5/6/6.5/7 secunde și primind 30/35/40/45/50% viteză de mișcare, valoare ce scade de-a lungul a 2 secunde.\nAkali își crește energia maximă cu 100 cât timp mantia este activă.\nCât timp se află în fum, Akali este invizibilă.",
+            "details": "Unitățile invizibile nu pot fi dezvăluite decât de turnuri sau prin ''viziune supranaturală''.",
+            "markup": "Akali aruncă o bombă fumigenă, creând o mantie de fum care se extinde și rezistă timp de <number of=\"BaseDuration\">5/5.5/6/6.5/7</number> secunde și primind <speed><number of=\"MovementSpeed\" unit=\"%\">30/35/40/45/50%</number> viteză de mișcare</speed>, valoare ce scade de-a lungul a <number of=\"MovementSpeedDuration\">2</number> secunde.<br><br>Akali își crește energia maximă cu <number of=\"EnergyRestore\">100</number> cât timp mantia este activă. <br><br>Cât timp se află în fum, Akali este <keywordStealth>invizibilă</keywordStealth>.",
+            "levelUp": [
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Durată",
+                    "text": "5/5.5/6/6.5/7"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "BaseDuration": [
+                    5,
+                    5.5,
+                    6,
+                    6.5,
+                    7
+                ],
+                "CherryBonusHaste": [
+                    30
+                ],
+                "CloudRadius": [
+                    140
+                ],
+                "EnergyRestore": [
+                    100
+                ],
+                "MaxDuration": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "MovementSpeed": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "{955fbaa3}": {
+                    "text": "1/0.9/0.825/0.725/0.625 (Nivel 1/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.825,
+                                0.825,
+                                0.825,
+                                0.725,
+                                0.725,
+                                0.725,
+                                0.625,
+                                0.625,
+                                0.625
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EnergyRestore": [
+                            200
+                        ],
+                        "MovementSpeed": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "Akali aruncă o bombă fumigenă, creând o mantie de fum care se extinde și rezistă timp de 5/5.5/6/6.5/7 secunde și primind 40/45/50/55/60% viteză de mișcare, valoare ce scade de-a lungul a 2 secunde.\nAkali își crește energia maximă cu 200 cât timp mantia este activă.\nCât timp se află în fum, Akali este invizibilă.",
+                    "markup": "Akali aruncă o bombă fumigenă, creând o mantie de fum care se extinde și rezistă timp de <number of=\"BaseDuration\">5/5.5/6/6.5/7</number> secunde și primind <speed><number of=\"MovementSpeed\" unit=\"%\">40/45/50/55/60%</number> viteză de mișcare</speed>, valoare ce scade de-a lungul a <number of=\"MovementSpeedDuration\">2</number> secunde.<br><br>Akali își crește energia maximă cu <number of=\"EnergyRestore\">200</number> cât timp mantia este activă. <br><br>Cât timp se află în fum, Akali este <keywordStealth>invizibilă</keywordStealth>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliWSmokeMissile",
+                    "movement": "physics",
+                    "speed": 150,
+                    "width": 205,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeMissileRiver",
+                    "movement": "physics",
+                    "speed": 150,
+                    "width": 205,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeParentRiver",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AkaliE",
+            "name": "Salt shuriken",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Energie",
+            "range": [
+                825
+            ],
+            "summary": "Akali sare în spate și aruncă un shuriken înainte, provocând daune magice. Primul inamic sau nor de fum lovit este însemnat. La reactivare, se năpustește către ținta însemnată, provocându-i daune suplimentare.",
+            "description": "Akali sare în spate și aruncă un shuriken, provocând 21/42/63/84/105 (+30% AD) (+33% AP) daune magice și însemnând primul inamic sau nor de fum lovit. Akali poate reactiva o dată abilitatea pentru a se năpusti către ținta însemnată, provocându-i 49/98/147/196/245 (+70% AD) (+77% AP) daune magice.",
+            "markup": "Akali sare în spate și aruncă un shuriken, provocând <magicDamage><number of=\"E1Damage\">21/42/63/84/105 (+30% AD) (+33% AP)</number> daune magice</magicDamage> și însemnând primul inamic sau nor de fum lovit. Akali poate <recast>reactiva</recast> o dată abilitatea pentru a se năpusti către ținta însemnată, provocându-i <magicDamage><number of=\"E2DamageCalc\">49/98/147/196/245 (+70% AD) (+77% AP)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "16/14.5/13/11.5/10"
+                },
+                {
+                    "name": "Daune de bază",
+                    "text": "70/140/210/280/350"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    140,
+                    210,
+                    280,
+                    350
+                ],
+                "E1PercentageOfTotal": [
+                    0.3
+                ],
+                "E2PercentageOfTotal": [
+                    0.7
+                ],
+                "SelfKnockbackRange": [
+                    400
+                ],
+                "TotalADRatio": [
+                    1
+                ],
+                "TotalAPRatio": [
+                    1.1
+                ]
+            },
+            "formulas": {
+                "E1Damage": {
+                    "text": "21/42/63/84/105 (+30% AD) (+33% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                21,
+                                42,
+                                63,
+                                84,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% AD",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33% AP",
+                            "values": [
+                                0.33
+                            ]
+                        }
+                    ]
+                },
+                "E2DamageCalc": {
+                    "text": "49/98/147/196/245 (+70% AD) (+77% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                49,
+                                98,
+                                147,
+                                196,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% AD",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "77% AP",
+                            "values": [
+                                0.77
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliEMis",
+                    "speed": 1900,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AkaliR",
+            "name": "Execuție perfectă",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "costText": "Fără cost",
+            "range": [
+                675
+            ],
+            "summary": "Akali sare într-o direcție, provocându-le daune inamicilor loviți. Reactivare: Akali se năpustește într-o direcție, executând toți inamicii loviți.",
+            "description": "Akali sare peste un campion inamic, provocându-le 110/220/330 (+30% AP) (+50% AD bonus) daune magice tuturor inamicilor din calea sa.\nAkali poate refolosi abilitatea după 2.5 secunde, pentru a-și executa inamicii, năpustindu-se și provocându-le între 70/140/210 (+30% AP) și 210/420/630 (+90% AP) daune magice în funcție de viața lipsă.",
+            "details": "Provoacă daune maxime împotriva țintelor care au sub 30% viață.",
+            "markup": "Akali sare peste un campion inamic, provocându-le <magicDamage><number of=\"Cast1Damage\">110/220/330 (+30% AP) (+50% AD bonus)</number> daune magice</magicDamage> tuturor inamicilor din calea sa. <br><br>Akali poate <recast>refolosi</recast> abilitatea după <number of=\"CooldownBetweenCasts\">2.5</number> secunde, pentru a-și executa inamicii, năpustindu-se și provocându-le între <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+30% AP)</number></magicDamage> și <magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+90% AP)</number> daune magice</magicDamage> în funcție de viața lipsă.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Daune inițiale",
+                    "text": "110/220/330"
+                },
+                {
+                    "name": "Daune minime",
+                    "text": "70/140/210"
+                },
+                {
+                    "name": "Daune maxime",
+                    "text": "210/420/630"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    110,
+                    220,
+                    330
+                ],
+                "CooldownBetweenCasts": [
+                    2.5
+                ],
+                "DashDistance": [
+                    715
+                ],
+                "MaxExecuteThreshold": [
+                    0.3
+                ],
+                "R1ADRatio": [
+                    0.5
+                ],
+                "R1APRatio": [
+                    0.3
+                ],
+                "R2APRatio": [
+                    0.3
+                ],
+                "R2BaseDamage": [
+                    70,
+                    140,
+                    210
+                ]
+            },
+            "formulas": {
+                "Cast1Damage": {
+                    "text": "110/220/330 (+30% AP) (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                220,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Cast2DamageMax": {
+                    "text": "210/420/630 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                210,
+                                420,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Cast2DamageMin": {
+                    "text": "70/140/210 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                140,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% AP) (+50% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% AD bonus",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% AP",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali sare peste un campion inamic, provocându-le 110/220/330 (+40% AP) (+50% AD bonus) daune magice tuturor inamicilor din calea sa.\nAkali poate refolosi abilitatea după 2.5 secunde, pentru a-și executa inamicii, năpustindu-se și provocându-le între 70/140/210 (+40% AP) și 210/420/630 (+120% AP) daune magice în funcție de viața lipsă.",
+                    "markup": "Akali sare peste un campion inamic, provocându-le <magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% AP) (+50% AD bonus)</number> daune magice</magicDamage> tuturor inamicilor din calea sa. <br><br>Akali poate <recast>refolosi</recast> abilitatea după <number of=\"CooldownBetweenCasts\">2.5</number> secunde, pentru a-și executa inamicii, năpustindu-se și provocându-le între <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% AP)</number></magicDamage> și <magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% AP)</number> daune magice</magicDamage> în funcție de viața lipsă."
+                },
+                "CHERRY": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% AP) (+50% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% AD bonus",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% AP",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali sare peste un campion inamic, provocându-le 110/220/330 (+40% AP) (+50% AD bonus) daune magice tuturor inamicilor din calea sa.\nAkali poate refolosi abilitatea după 2.5 secunde, pentru a-și executa inamicii, năpustindu-se și provocându-le între 70/140/210 (+40% AP) și 210/420/630 (+120% AP) daune magice în funcție de viața lipsă.",
+                    "markup": "Akali sare peste un campion inamic, provocându-le <magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% AP) (+50% AD bonus)</number> daune magice</magicDamage> tuturor inamicilor din calea sa. <br><br>Akali poate <recast>refolosi</recast> abilitatea după <number of=\"CooldownBetweenCasts\">2.5</number> secunde, pentru a-și executa inamicii, năpustindu-se și provocându-le între <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% AP)</number></magicDamage> și <magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% AP)</number> daune magice</magicDamage> în funcție de viața lipsă."
+                },
+                "KIWI": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% AP) (+50% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% AD bonus",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% AP",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali sare peste un campion inamic, provocându-le 110/220/330 (+40% AP) (+50% AD bonus) daune magice tuturor inamicilor din calea sa.\nAkali poate refolosi abilitatea după 2.5 secunde, pentru a-și executa inamicii, năpustindu-se și provocându-le între 70/140/210 (+40% AP) și 210/420/630 (+120% AP) daune magice în funcție de viața lipsă.",
+                    "markup": "Akali sare peste un campion inamic, provocându-le <magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% AP) (+50% AD bonus)</number> daune magice</magicDamage> tuturor inamicilor din calea sa. <br><br>Akali poate <recast>refolosi</recast> abilitatea după <number of=\"CooldownBetweenCasts\">2.5</number> secunde, pentru a-și executa inamicii, năpustindu-se și provocându-le între <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% AP)</number></magicDamage> și <magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% AP)</number> daune magice</magicDamage> în funcție de viața lipsă."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                675
+            ],
+            "displayRange": [
+                675
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Daune pe termen scurt"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0389
+        },
+        {
+            "position": "TOP",
+            "share": 0.01808
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AkaliBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "AkaliCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AkaliBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

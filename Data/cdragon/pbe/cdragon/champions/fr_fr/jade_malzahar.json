@@ -1,0 +1,712 @@
+{
+    "id": 60090,
+    "alias": "Jade_Malzahar",
+    "name": "Malzahar",
+    "title": "Prophète du Néant",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60090.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.66,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 80,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MalzaharPassive",
+            "name": "Être du Néant",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_summonvoidling.png",
+            "ranks": 1,
+            "summary": "Après un certain nombre de compétences, Malzahar invoque un être du Néant incontrôlable pour attaquer ses ennemis. Les êtres du Néant grandissent avec le temps, gagnant de l'armure, des dégâts et de la vitesse d'attaque.",
+            "description": "Après avoir lancé 4 compétences, Malzahar invoque un être du Néant incontrôlable qui attaque les unités ennemies pendant 21 sec. Les êtres du Néant ont 250–1100 (Niveau 1–18) PV et infligent 25–110 (Niveau 1–18) (+100% dégâts d'attaque supplémentaires) pts de dégâts physiques.\nLes êtres du Néant grandissent après 7 sec, gagnant 50% de dégâts/d'armure. Ils grandissent à nouveau après 14 sec, gagnant 100% de vitesse d'attaque.",
+            "markup": "Après avoir lancé <number of=\"SpellsNeeded\">4</number> compétences, Malzahar invoque un être du Néant incontrôlable qui attaque les unités ennemies pendant <number of=\"Duration\">21</number> sec. Les êtres du Néant ont <healing><number of=\"{759d6d61}\">250–1100 (Niveau 1–18)</number> PV</healing> et infligent <physicalDamage><number of=\"{00443cd6}\">25–110 (Niveau 1–18) (+100% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>.<br><br>Les êtres du Néant grandissent après <number of=\"FirstEvolveTime\">7</number> sec, gagnant <physicalDamage><number of=\"FirstEvolveBonus\" unit=\"%\">50%</number> de dégâts/d'armure</physicalDamage>. Ils grandissent à nouveau après <number of=\"SecondEvolveTime\">14</number> sec, gagnant <attackSpeed><number of=\"SecondEvolveBonus\" unit=\"%\">100%</number> de vitesse d'attaque</attackSpeed>.",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Duration": [
+                    21
+                ],
+                "FirstEvolveBonus": [
+                    50
+                ],
+                "FirstEvolveTime": [
+                    7
+                ],
+                "LeashRange": [
+                    2000
+                ],
+                "SecondEvolveBonus": [
+                    100
+                ],
+                "SecondEvolveTime": [
+                    14
+                ],
+                "SoftReturnRange": [
+                    900
+                ],
+                "SpellsNeeded": [
+                    4
+                ],
+                "VoidlingArmor": [
+                    30
+                ],
+                "VoidlingMR": [
+                    50
+                ]
+            },
+            "formulas": {
+                "{00443cd6}": {
+                    "text": "25–110 (Niveau 1–18) (+100% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{759d6d61}": {
+                    "text": "250–1100 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                300,
+                                350,
+                                400,
+                                450,
+                                500,
+                                550,
+                                600,
+                                650,
+                                700,
+                                750,
+                                800,
+                                850,
+                                900,
+                                950,
+                                1000,
+                                1050,
+                                1100
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MalzaharQ",
+            "name": "Appel du Néant",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_callofthevoid.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Malzahar ouvre deux portails vers le Néant. Après un court délai, ils tirent des projectiles qui infligent des dégâts magiques et réduisent les champions ennemis au silence.",
+            "description": "Malzahar ouvre deux portails vers le Néant. Après un court délai, ces portails tirent des projectiles qui infligent 80/135/190/245/300 (+70% AP) pts de dégâts magiques et réduisent les champions ennemis au silence pendant 1.4/1.8/2.2/2.6/3 sec.",
+            "markup": "Malzahar ouvre deux portails vers le Néant. Après un court délai, ces portails tirent des projectiles qui infligent <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+70% AP)</number> pts de dégâts magiques</magicDamage> et <status>réduisent les champions ennemis au silence</status> pendant <number of=\"SilenceDuration\">1.4/1.8/2.2/2.6/3</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Durée du silence",
+                    "text": "1.4/1.8/2.2/2.6/3"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DelayPostCast": [
+                    0.6
+                ],
+                "SilenceDuration": [
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6,
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MalzaharQMissile",
+                    "speed": 1600,
+                    "width": 85,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MalzaharW",
+            "name": "Vide absolu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_nullzone.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Malzahar crée une zone d'énergie négative qui blesse les ennemis proches chaque seconde.",
+            "description": "Malzahar crée une zone d'énergie négative pendant 5 sec. Cette zone blesse les ennemis proches en infligeant des dégâts magiques équivalents à 4/5/6/7/8% (+1% / 100 AP) de leurs PV max chaque seconde.",
+            "details": "Contre les monstres, les dégâts par seconde sont limités à 120.",
+            "markup": "Malzahar crée une zone d'énergie négative pendant <number of=\"ZoneDuration\">5</number> sec. Cette zone blesse les ennemis proches en infligeant des <magicDamage>dégâts magiques</magicDamage> équivalents à <number of=\"TotalDamage\" times=\"100\" unit=\"%\">4/5/6/7/8% (+1% / 100 AP)</number> de leurs PV max chaque seconde.",
+            "levelUp": [
+                {
+                    "name": "% des PV max",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "MonsterDamageCap": [
+                    120
+                ],
+                "ZoneDamageTicks": [
+                    5
+                ],
+                "ZoneDuration": [
+                    5
+                ],
+                "ZoneRadius": [
+                    280
+                ]
+            },
+            "formulas": {
+                "DamagePerTick": {
+                    "text": "2/2.5/3/3.5/4% (+0.5% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% / 100 AP",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "4/5/6/7/8% (+1% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 AP",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MalzaharE",
+            "name": "Visions maléfiques",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_maleficvisions.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                13,
+                11,
+                9,
+                7
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Malzahar infecte l'esprit de sa cible, lui infligeant des dégâts sur la durée. Si la cible meurt en étant affectée par cet effet, les visions sont transmises à un ennemi proche et Malzahar gagne du mana.",
+            "description": "Malzahar infecte l'esprit de sa cible, lui infligeant 80/140/200/260/320 (+80% AP) pts de dégâts magiques pendant 4 sec. Si la cible meurt en étant affectée par cet effet, les visions sont transmises à un ennemi proche et Malzahar gagne 10/14/18/22/26 pts de mana.\nLes êtres du Néant de Malzahar sont attirés par les cibles ainsi affectées.",
+            "markup": "Malzahar infecte l'esprit de sa cible, lui infligeant <magicDamage><number of=\"TotalDamage\">80/140/200/260/320 (+80% AP)</number> pts de dégâts magiques</magicDamage> pendant <number of=\"Duration\">4</number> sec. Si la cible meurt en étant affectée par cet effet, les visions sont transmises à un ennemi proche et Malzahar gagne <scaleMana><number of=\"ManaRestore\">10/14/18/22/26</number> pts de mana</scaleMana>.<br><br>Les êtres du Néant de Malzahar sont attirés par les cibles ainsi affectées.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "15/13/11/9/7"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "60/75/90/105/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "BounceRadius": [
+                    500
+                ],
+                "Duration": [
+                    4
+                ],
+                "ManaRestore": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "SecondsPerTick": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/140/200/260/320 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MalzaharR",
+            "name": "Poigne du Néant",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_nethergrasp.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Malzahar canalise l'essence du Néant pour neutraliser le champion ciblé et lui infliger des dégâts magiques sur la durée.",
+            "description": "Malzahar canalise l'essence du Néant pour neutraliser le champion ciblé et lui infliger 250/400/550 (+130% AP) pts de dégâts magiques en 2.5 sec.",
+            "details": "Cette compétence cloue au sol les ennemis.",
+            "markup": "Malzahar canalise l'essence du Néant pour <status>neutraliser</status> le champion ciblé et lui infliger <magicDamage><number of=\"TotalDamage\">250/400/550 (+130% AP)</number> pts de dégâts magiques</magicDamage> en <number of=\"SuppressDuration\">2.5</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts de Poigne du Néant",
+                    "text": "250/400/550"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BeamAPRatio": [
+                    1.3
+                ],
+                "BeamDamage": [
+                    250,
+                    400,
+                    550
+                ],
+                "BeamDamageTicks": [
+                    5
+                ],
+                "BeamTetherRange": [
+                    1250
+                ],
+                "SuppressDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "250/400/550 (+130% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                400,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% AP",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Dégâts sur la durée",
+        "Invocation"
+    ],
+    "attack": {
+        "castTime": 0.304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MalzaharBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MalzaharCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MalzaharBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

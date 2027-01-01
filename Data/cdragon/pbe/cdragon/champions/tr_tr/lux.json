@@ -1,0 +1,862 @@
+{
+    "id": 99,
+    "alias": "Lux",
+    "name": "Lux",
+    "title": "Işık Leydisi",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/99.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.2,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 99,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 440,
+        "manaPerLevel": 23.5,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LuxIlluminationPassive",
+            "name": "Aydınlanma",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxilluminatingfraulein.png",
+            "ranks": 1,
+            "summary": "Lux'ın hasar veren yetenekleri birkaç saniyeliğine hedefi enerjiyle yükler. Lux'ın bir sonraki saldırısı enerjiyi ateşler ve (Lux'ın seviyesine bağlı olarak) ilave büyü hasarı verir.",
+            "description": "Lux'ın hasar veren yetenekleri rakipleri 6 saniyeliğine işaretler. Lux'ın saldırıları işareti tüketerek rakibe 30–200 (Seviye 1–18) (+35% YG) Büyü Hasarı verir.\nSon Parıltı isabet ettiği rakiplerin üstündeki işaretleri tüketir ve yeniler.",
+            "markup": "Lux'ın hasar veren yetenekleri rakipleri <number of=\"DebuffDuration\">6</number> saniyeliğine işaretler. Lux'ın saldırıları işareti tüketerek rakibe <magicDamage><number of=\"TotalDamage\">30–200 (Seviye 1–18) (+35% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br><spellName>Son Parıltı</spellName> isabet ettiği rakiplerin üstündeki işaretleri tüketir ve yeniler.",
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "DebuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–200 (Seviye 1–18) (+35% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% YG",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "30–200 (Seviye 1–18) (+50% YG)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% YG",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux'ın hasar veren yetenekleri rakipleri 6 saniyeliğine işaretler. Lux'ın saldırıları işareti tüketerek rakibe 30–200 (Seviye 1–18) (+50% YG) Büyü Hasarı verir.\nSon Parıltı isabet ettiği rakiplerin üstündeki işaretleri tüketir ve yeniler.",
+                    "markup": "Lux'ın hasar veren yetenekleri rakipleri <number of=\"DebuffDuration\">6</number> saniyeliğine işaretler. Lux'ın saldırıları işareti tüketerek rakibe <magicDamage><number of=\"TotalDamage\">30–200 (Seviye 1–18) (+50% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br><spellName>Son Parıltı</spellName> isabet ettiği rakiplerin üstündeki işaretleri tüketir ve yeniler."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LuxLightBinding",
+            "name": "Işık Bağı",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxcrashingblitz2.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1175
+            ],
+            "summary": "Lux en fazla iki rakip birimini bağlayan ve onlara hasar veren bir ışık küresi gönderir.",
+            "description": "Lux'ın fırlattığı ışık topu, isabet ettiği ilk iki rakibi 2 saniyeliğine sabitler ve her birine 80/120/160/200/240 (+75% YG) Büyü Hasarı verir.",
+            "markup": "Lux'ın fırlattığı ışık topu, isabet ettiği ilk iki rakibi <number of=\"RootDuration\">2</number> saniyeliğine <status>sabitler</status> ve her birine <magicDamage><number of=\"TotalDamageTT\">80/120/160/200/240 (+75% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RootDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "80/120/160/200/240 (+75% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% YG",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "BaseDamage": [
+                            110,
+                            150,
+                            190,
+                            230,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTT": {
+                            "text": "110/150/190/230/270 (+65% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        150,
+                                        190,
+                                        230,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% YG",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux'ın fırlattığı ışık topu, isabet ettiği ilk iki rakibi 2 saniyeliğine sabitler ve her birine 110/150/190/230/270 (+65% YG) Büyü Hasarı verir.",
+                    "markup": "Lux'ın fırlattığı ışık topu, isabet ettiği ilk iki rakibi <number of=\"RootDuration\">2</number> saniyeliğine <status>sabitler</status> ve her birine <magicDamage><number of=\"TotalDamageTT\">110/150/190/230/270 (+65% YG)</number> Büyü Hasarı</magicDamage> verir."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxLightBindingDummy",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "LuxLightBindingMis",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LuxPrismaticWave",
+            "name": "Prizmatik Bariyer",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxprismawrap.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Lux değneğini fırlatır ve dokunduğu bütün dost hedeflerin etrafındaki ışığı bükerek, onların rakip hasarından korunmalarını sağlar.",
+            "description": "Lux'ın fırlattığı değnek, üstünden geçtiği takım arkadaşlarına 2.5 saniyeliğine 40/55/70/85/100 (+40% YG) Kalkan verir. Daha sonra geri dönerek aynı kalkanı yeniden uygular.",
+            "details": "Bu kalkanlar birikebilir.",
+            "markup": "Lux'ın fırlattığı değnek, üstünden geçtiği takım arkadaşlarına <number of=\"ShieldDuration\">2.5</number> saniyeliğine <shield><number of=\"TotalShieldTT\">40/55/70/85/100 (+40% YG)</number> Kalkan</shield> verir. Daha sonra geri dönerek aynı <shield>kalkanı</shield> yeniden uygular.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseShieldAmount": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalShieldTT": {
+                    "text": "40/55/70/85/100 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.45
+                        ],
+                        "BaseShieldAmount": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShieldTT": {
+                            "text": "60/90/120/150/180 (+45% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% YG",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux'ın fırlattığı değnek, üstünden geçtiği takım arkadaşlarına 2.5 saniyeliğine 60/90/120/150/180 (+45% YG) Kalkan verir. Daha sonra geri dönerek aynı kalkanı yeniden uygular.",
+                    "markup": "Lux'ın fırlattığı değnek, üstünden geçtiği takım arkadaşlarına <number of=\"ShieldDuration\">2.5</number> saniyeliğine <shield><number of=\"TotalShieldTT\">60/90/120/150/180 (+45% YG)</number> Kalkan</shield> verir. Daha sonra geri dönerek aynı <shield>kalkanı</shield> yeniden uygular."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxPrismaticWaveMissile",
+                    "movement": "accelerating",
+                    "speed": 2200,
+                    "width": 110,
+                    "minSpeed": 500,
+                    "maxSpeed": 2200,
+                    "acceleration": -2300,
+                    "castRange": [
+                        1175
+                    ]
+                },
+                {
+                    "spell": "LuxPrismaticWaveReturn",
+                    "movement": "accelerating",
+                    "speed": 50,
+                    "width": 110,
+                    "minSpeed": 50,
+                    "maxSpeed": 2400,
+                    "acceleration": 1800,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LuxPrismaticWaveReturnDead",
+                    "movement": "accelerating",
+                    "speed": 50,
+                    "width": 110,
+                    "minSpeed": 50,
+                    "maxSpeed": 2400,
+                    "acceleration": 1800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LuxLightStrikeKugel",
+            "name": "Işık Patlaması",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxlightstrikekugel.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Belli bir bölgeye, yakındaki rakipleri yavaşlatan tuhaf bir ışık gönderir. Lux ışığın patlamasını sağlayarak etki alanındaki rakiplere hasar verebilir.",
+            "description": "Lux rakipleri %25/30/35/40/45 yavaşlatan ve bölgeyi açığa çıkaran bir ışık alanı oluşturur. Alan 5 saniye sonra veya yetenek yeniden kullanıldığında infilak ederek rakiplere 65/115/165/215/265 (+80% YG) Büyü Hasarı verir ve onları fazladan 1 saniyeliğine yavaşlatır.",
+            "markup": "Lux rakipleri %<number of=\"SlowPercent\">25/30/35/40/45</number> <status>yavaşlatan</status> ve bölgeyi açığa çıkaran bir ışık alanı oluşturur. Alan <number of=\"SlowZoneDuration\">5</number> saniye sonra veya yetenek <recast>yeniden kullanıldığında</recast> infilak ederek rakiplere <magicDamage><number of=\"TotalDamageTT\">65/115/165/215/265 (+80% YG)</number> Büyü Hasarı</magicDamage> verir ve onları fazladan <number of=\"SlowLingerDuration\">1</number> saniyeliğine <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "65/115/165/215/265"
+                },
+                {
+                    "name": "Hareket Yavaşlatma",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    115,
+                    165,
+                    215,
+                    265
+                ],
+                "SlowLingerDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "SlowZoneDuration": [
+                    5
+                ],
+                "VisionRadius": [
+                    650
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "65/115/165/215/265 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                115,
+                                165,
+                                215,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{ee9714e4}": {
+                    "text": "-0.25/-0.3/-0.35/-0.4/-0.45",
+                    "parts": [
+                        {
+                            "values": [
+                                -0.25,
+                                -0.3,
+                                -0.35,
+                                -0.4,
+                                -0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowPercent": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ]
+                    },
+                    "formulas": {
+                        "{ee9714e4}": {
+                            "text": "-0.35/-0.4/-0.45/-0.5/-0.55",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -0.35,
+                                        -0.4,
+                                        -0.45,
+                                        -0.5,
+                                        -0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux rakipleri %35/40/45/50/55 yavaşlatan ve bölgeyi açığa çıkaran bir ışık alanı oluşturur. Alan 5 saniye sonra veya yetenek yeniden kullanıldığında infilak ederek rakiplere 65/115/165/215/265 (+80% YG) Büyü Hasarı verir ve onları fazladan 1 saniyeliğine yavaşlatır.",
+                    "markup": "Lux rakipleri %<number of=\"SlowPercent\">35/40/45/50/55</number> <status>yavaşlatan</status> ve bölgeyi açığa çıkaran bir ışık alanı oluşturur. Alan <number of=\"SlowZoneDuration\">5</number> saniye sonra veya yetenek <recast>yeniden kullanıldığında</recast> infilak ederek rakiplere <magicDamage><number of=\"TotalDamageTT\">65/115/165/215/265 (+80% YG)</number> Büyü Hasarı</magicDamage> verir ve onları fazladan <number of=\"SlowLingerDuration\">1</number> saniyeliğine <status>yavaşlatır</status>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxLightStrikeKugel",
+                    "speed": 1200,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LuxR",
+            "name": "Son Parıltı",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxfinalefunkeln.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3340
+            ],
+            "summary": "Lux enerji topladıktan sonra, etki alanında yakalanan bütün rakiplere hasar veren bir ışık huzmesi yollar. Bu, ayrıca Lux'ın pasif yeteneğini de tetikleyerek Aydınlanma dezavantajının süresini de yeniler.",
+            "description": "Lux göz kamaştıran bir ışık huzmesi saçarak bir hat üstündeki tüm rakiplere 300/400/500 (+120% YG) Büyü Hasarı verir.",
+            "markup": "Lux göz kamaştıran bir ışık huzmesi saçarak bir hat üstündeki tüm rakiplere <magicDamage> <number of=\"TotalDamage\">300/400/500 (+120% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "60/50/40"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    300,
+                    400,
+                    500
+                ],
+                "ResetAssistWindow": [
+                    1.75
+                ],
+                "ResetPercent": [
+                    0.3,
+                    0.4,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "300/400/500 (+120% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% YG",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3340
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Anlık Hasar",
+        "Uzun Menzilli"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03346
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01984
+        }
+    ],
+    "attack": {
+        "castTime": 0.23355755,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LuxBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "LuxCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "LuxBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

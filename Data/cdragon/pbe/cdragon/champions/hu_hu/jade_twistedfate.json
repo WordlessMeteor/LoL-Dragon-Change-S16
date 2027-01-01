@@ -1,0 +1,635 @@
+{
+    "id": 60004,
+    "alias": "Jade_TwistedFate",
+    "name": "Twisted Fate",
+    "title": "A hamiskártyás",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60004.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 18.4,
+        "armorPerLevel": 3.15,
+        "attackDamage": 49.71,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.22,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 466,
+        "healthPerLevel": 82,
+        "healthRegen": 1.02,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 38,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TwistedFateSecondSight",
+            "name": "Cinkelt kocka",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_sealfate.png",
+            "ranks": 1,
+            "summary": "Twisted Fate és a szövetségesei gyilkosságonként további aranyat kapnak.",
+            "description": "Twisted Fate és a szövetségesei gyilkosságonként további 2 aranyat kapnak.",
+            "markup": "Twisted Fate és a szövetségesei gyilkosságonként további <gold><number of=\"GoldToGain\">2</number> aranyat</gold> kapnak.",
+            "values": {
+                "GoldToGain": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TwistedFateWildCards",
+            "name": "Ütőkártyák",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                10000
+            ],
+            "summary": "Twisted Fate eldob három kártyát, amelyek sebzést okoznak minden útjukba kerülő ellenséges egységnek.",
+            "description": "Elhajít három kártyát, amelyek 60/110/160/210/260 (+65% varázserő) varázssebzést okoznak minden ellenfélnek, akin áthaladnak.",
+            "markup": "<mainText>Elhajít három kártyát, amelyek <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+65% varázserő)</number> varázssebzést</magicDamage> okoznak minden ellenfélnek, akin áthaladnak.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+65% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% varázserő",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TwistedFatePickACard",
+            "name": "Húzz egy lapot",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                40,
+                55,
+                70,
+                85,
+                100
+            ],
+            "costText": "40/55/70/85/100 Mana",
+            "range": [
+                200
+            ],
+            "summary": "Twisted Fate kiválaszt egy varázskártyát a paklijából, amelynek használata a következő támadásnál bónusz hatásokat vált ki.",
+            "description": "Twisted Fate elkezdi keverni a pakliját, ami lehetővé teszi neki az újraaktiválást a három kártya egyikének véglegesítéséhez, valamint a következő támadásának felerősítéséhez.\nA Kék kártya 40/60/80/100/120 (+100% sebzés) (+40% varázserő) varázssebzést okoz, és visszatölt 50/75/100/125/150 manát.\nA Piros kártya 30/45/60/75/90 (+100% sebzés) (+40% varázserő) varázssebzést okoz a célpont közelében lévő egységeknek, és 2.5 másodpercre 30/35/40/45/50%-kal lelassítja őket.\nAz Arany kártya 15/22.5/30/37.5/45 (+100% sebzés) (+40% varázserő) varázssebzést okoz, és 1/1.25/1.5/1.75/2 másodpercre elkábítja a célpontot.",
+            "markup": "Twisted Fate elkezdi keverni a pakliját, ami lehetővé teszi neki az <recast>újraaktiválást</recast> a három kártya egyikének véglegesítéséhez, valamint a következő támadásának felerősítéséhez.<br><br>A <font color='#0000FF'>Kék kártya</font> <magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% sebzés) (+40% varázserő)</number> varázssebzést</magicDamage> okoz, és visszatölt <scaleMana><number of=\"ManaRestore\">50/75/100/125/150</number> manát</scaleMana>.<br><br><font color='#FF0000'>A Piros kártya</font> <magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% sebzés) (+40% varázserő)</number> varázssebzést</magicDamage> okoz a célpont közelében lévő egységeknek, és <number of=\"SlowDuration\">2.5</number> másodpercre <number of=\"Slow\" unit=\"%\">30/35/40/45/50%</number>-kal <status>lelassítja</status> őket.<br><br>Az <font color='#FFD700'>Arany kártya</font> <magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% sebzés) (+40% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"Stun\">1/1.25/1.5/1.75/2</number> másodpercre <status>elkábítja</status> a célpontot.",
+            "levelUp": [
+                {
+                    "name": "Kék kártya sebzése",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Kék kártya manavisszatöltése",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Piros kártya sebzése",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Piros kártya lassítása (%)",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Arany kártya sebzése",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Arany kártya kábításának időtartama",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "40/55/70/85/100"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "ManaRestore": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "Slow": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "Stun": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% sebzés) (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% sebzés) (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% sebzés) (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TwistedFateE",
+            "name": "Kapu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_premonition.png",
+            "ranks": 5,
+            "cooldown": [
+                135,
+                120,
+                105,
+                90,
+                75
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                20000
+            ],
+            "summary": "Rövid varázslás után Twisted Fate a célhelyre teleportál.",
+            "description": "3 másodperces varázslást követően Twisted Fate a célhelyre teleportál.",
+            "markup": "<number of=\"ChannelDuration\">3</number> másodperces varázslást követően Twisted Fate a célhelyre teleportál.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "135/120/105/90/75"
+                }
+            ],
+            "values": {
+                "ChannelDuration": [
+                    3
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_TwistedFateEMarker",
+                    "name": "Kapu",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_premonition.png",
+                    "ranks": 5,
+                    "range": [
+                        20000
+                    ],
+                    "description": "Twisted Fate-et 1,5 másodperc alatt a kijelölt helyre teleportálja.",
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                20000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TwistedFateDestiny",
+            "name": "Végzet",
+            "icon": "game/assets/ux/jade/s3icons/samesized/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                150,
+                125,
+                100
+            ],
+            "costText": "150/125/100 Mana",
+            "range": [
+                20000
+            ],
+            "summary": "Twisted Fate megjósolja ellenfelei sorsát, amivel felfedi az összes ellenséges hős tartózkodási helyét, és le is lassítja őket. Ezalatt a Kapu varázslási ideje is csökken.",
+            "description": "Twisted Fate felfedi az összes ellenséges hős tartózkodási helyét, és 4/5/6 másodpercre 30%-kal lelassítja őket. Amíg a képesség aktív, a Kapu varázslási ideje 1.5 másodpercre csökken.",
+            "markup": "Twisted Fate <keywordStealth>felfedi</keywordStealth> az összes ellenséges hős tartózkodási helyét, és <number of=\"DebuffDuration\">4/5/6</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30%</number>-kal <status>lelassítja</status> őket. Amíg a képesség aktív, a <spellName>Kapu</spellName> varázslási ideje <number of=\"ReducedChannelTime\">1.5</number> másodpercre csökken.",
+            "levelUp": [
+                {
+                    "name": "Időtartam",
+                    "text": "4/5/6"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "180/150/120"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "150/125/100"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    4,
+                    5,
+                    6
+                ],
+                "ReducedChannelTime": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Hirtelen sebzés",
+        "Alaptámadás"
+    ],
+    "attack": {
+        "castTime": 0.30721965,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack3",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack4",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

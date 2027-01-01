@@ -1,0 +1,944 @@
+{
+    "id": 498,
+    "alias": "Xayah",
+    "name": "Xayah",
+    "title": "the Rebel",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/498.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.9,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 107,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 340,
+        "manaPerLevel": 40,
+        "manaRegen": 1.65,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "XayahPassive",
+            "name": "Clean Cuts",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahpassive.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "After using an ability, Xayah's next basic attacks will hit all targets along their path and leave a Feather.",
+            "description": "After using an Ability, Xayah's next @f14@ Attacks will deal @f16*100@% damage to all other targets along their path and leave a Feather for @f12@ seconds.\nLover's Leap: Xayah and Rakan can recall together.",
+            "details": "Primary target of empowered Attacks take full damage and On-Hit effects as normal.",
+            "markup": "After using an Ability, Xayah's next @f14@ Attacks will deal @f16*100@% damage to all other targets along their path and leave a <keywordMajor>Feather</keywordMajor> for @f12@ seconds.<br><br><spellName>Lover's Leap:</spellName> Xayah and Rakan can recall together.",
+            "values": {
+                "PDamageFalloffMax": [
+                    0.55
+                ],
+                "PDamageFalloffMid": [
+                    0.45
+                ],
+                "PDamageFalloffMin": [
+                    0.35
+                ],
+                "PEmpoweredDuration": [
+                    8
+                ],
+                "PFeatherDuration": [
+                    6
+                ],
+                "PFeatherSpacingMax": [
+                    40
+                ],
+                "PFeatherSpacingMin": [
+                    25
+                ],
+                "PStackMax": [
+                    5
+                ],
+                "PStacksPerCast": [
+                    3
+                ]
+            },
+            "live": [
+                "f14",
+                "f16",
+                "f12"
+            ],
+            "castRange": [
+                1000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "XayahQ",
+            "name": "Double Daggers",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Xayah throws two damaging daggers that also drop Feathers she can recall.",
+            "description": "Xayah throws two daggers, dealing 45/60/75/90/105 (+50% bonus AD) physical damage each and leaving two Feathers. Targets hit after the first take 22.5/30/37.5/45/52.5 (+25% bonus AD) damage from each dagger.",
+            "markup": "Xayah throws two daggers, dealing <physicalDamage><number of=\"TotalDamage\">45/60/75/90/105 (+50% bonus AD)</number> physical damage</physicalDamage> each and leaving two <keywordMajor>Feathers</keywordMajor>. Targets hit after the first take <physicalDamage><number of=\"MultiHitDamage\">22.5/30/37.5/45/52.5 (+25% bonus AD)</number> damage</physicalDamage> from each dagger.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "ASpeedCastTimeScalarPerHundrethSecond": [
+                    0.07
+                ],
+                "BaseDamage": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "MinCastTime": [
+                    0.1
+                ],
+                "Missile1DelaySpeed": [
+                    3500
+                ],
+                "Missile1DelayTime": [
+                    0.334
+                ],
+                "Missile2DelaySpeed": [
+                    3500
+                ],
+                "Missile2DelayTime": [
+                    0.584
+                ],
+                "MultiHitRatio": [
+                    0.5
+                ],
+                "StartingCastTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "MultiHitDamage": {
+                    "text": "22.5/30/37.5/45/52.5 (+25% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                22.5,
+                                30,
+                                37.5,
+                                45,
+                                52.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% bonus AD",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "45/60/75/90/105 (+50% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonus AD",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "XayahQMissile1",
+                    "speed": 400,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "XayahQMissile2",
+                    "speed": 400,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "XayahW",
+            "name": "Deadly Plumage",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahw.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Xayah creates a storm of blades that increase her Attack Speed and damage while also granting her Move Speed if she attacks a champion.",
+            "description": "Xayah creates a storm of blades for 4 seconds that grants her 35/40/45/50/55% Attack Speed and cause her Attacks to fire a secondary blade that deals 25% damage.\nWhen the secondary blade hits a champion, she grants herself 30% Move Speed for 1.5 seconds.\nIf Rakan is nearby he will also gain the effects of this Ability, except he gains Move Speed when Xayah strikes a target.",
+            "markup": "Xayah creates a storm of blades for <number of=\"WAttackSpeedDuration\">4</number> seconds that grants her <attackSpeed><number of=\"WAttackSpeedAmount\" unit=\"%\">35/40/45/50/55%</number> Attack Speed</attackSpeed> and cause her Attacks to fire a secondary blade that deals <number of=\"BonusDamagePercent\" unit=\"%\">25%</number> damage.<br><br>When the secondary blade hits a champion, she grants herself <speed><number of=\"WMoveSpeedAmount\" unit=\"%\">30%</number> Move Speed</speed> for <number of=\"WMoveSpeedDuration\">1.5</number> seconds.<br><br>If Rakan is nearby he will also gain the effects of this Ability, except he gains <speed>Move Speed</speed> when <i>Xayah</i> strikes a target.",
+            "levelUp": [
+                {
+                    "name": "Attack Speed",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/55/50/45/40"
+                }
+            ],
+            "values": {
+                "BonusDamagePercent": [
+                    25
+                ],
+                "WAttackSpeedAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "WAttackSpeedDuration": [
+                    4
+                ],
+                "WMoveSpeedAmount": [
+                    30
+                ],
+                "WMoveSpeedDuration": [
+                    1.5
+                ],
+                "WRakanSeekDistance": [
+                    1000
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "XayahWMissile1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "XayahWMissile2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "XayahWRakanMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "XayahE",
+            "name": "Bladecaller",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahe.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                2000
+            ],
+            "summary": "Xayah calls back all her dropped Feathers dealing damage and rooting enemies.",
+            "description": "Xayah calls all Feathers back to her, dealing 50/65/80/95/110 (+40% bonus AD) (+25/32.5/40/47.5/55 × crit chance) (+20% bonus AD × crit chance) physical damage each. If 3 or more Feathers hit an enemy, they are Rooted for 1.25 seconds.",
+            "details": "Damage scales with Critical Strike Chance and Critical Strike Damage at 50% effectiveness.\nMinions take 50% damage from this Ability.\nEnemies take 5% less damage per feather hit, to a minimum of 10% damage.",
+            "markup": "Xayah calls all <keywordMajor>Feathers</keywordMajor> back to her, dealing <physicalDamage><number of=\"FeatherDamage\">50/65/80/95/110 (+40% bonus AD) (+25/32.5/40/47.5/55 × crit chance) (+20% bonus AD × crit chance)</number> physical damage</physicalDamage> each. If <number of=\"FeatherThreshold\">3</number> or more <keywordMajor>Feathers</keywordMajor> hit an enemy, they are <status>Rooted</status> for <number of=\"RootDuration\">1.25</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "50/65/80/95/110"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "CritRatio": [
+                    0.5
+                ],
+                "FeatherFalloff": [
+                    0.05
+                ],
+                "FeatherReturnDelay": [
+                    0.25
+                ],
+                "FeatherThreshold": [
+                    3
+                ],
+                "MinionMultiplier": [
+                    0.5
+                ],
+                "RootDuration": [
+                    1.25
+                ],
+                "bADRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "FeatherDamage": {
+                    "text": "50/65/80/95/110 (+40% bonus AD) (+25/32.5/40/47.5/55 × crit chance) (+20% bonus AD × crit chance)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% bonus AD",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-20% bonus AD × crit chance",
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "40% bonus AD × crit chance",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-25/-32.5/-40/-47.5/-55 × crit chance",
+                            "values": [
+                                -25,
+                                -32.5,
+                                -40,
+                                -47.5,
+                                -55
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "50/65/80/95/110 × crit chance",
+                            "values": [
+                                25,
+                                32.5,
+                                40,
+                                47.5,
+                                55
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "25/32.5/40/47.5/55 (+20% bonus AD) (+12.5/16.25/20/23.75/27.5 × crit chance) (+10% bonus AD × crit chance)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                32.5,
+                                40,
+                                47.5,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bonus AD",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-10% bonus AD × crit chance",
+                            "values": [
+                                -0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "20% bonus AD × crit chance",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-12.5/-16.25/-20/-23.75/-27.5 × crit chance",
+                            "values": [
+                                -12.5,
+                                -16.25,
+                                -20,
+                                -23.75,
+                                -27.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "25/32.5/40/47.5/55 × crit chance",
+                            "values": [
+                                12.5,
+                                16.25,
+                                20,
+                                23.75,
+                                27.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ],
+                        "bADRatio": [
+                            0.55
+                        ]
+                    },
+                    "formulas": {
+                        "FeatherDamage": {
+                            "text": "40/50/60/70/80 (+55% bonus AD) (+20/25/30/35/40 × crit chance) (+27.5% bonus AD × crit chance)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% bonus AD",
+                                    "values": [
+                                        0.55
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-27.5% bonus AD × crit chance",
+                                    "values": [
+                                        -0.275
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "55% bonus AD × crit chance",
+                                    "values": [
+                                        0.275
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-20/-25/-30/-35/-40 × crit chance",
+                                    "values": [
+                                        -20,
+                                        -25,
+                                        -30,
+                                        -35,
+                                        -40
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "40/50/60/70/80 × crit chance",
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "20/25/30/35/40 (+27.5% bonus AD) (+10/12.5/15/17.5/20 × crit chance) (+13.75% bonus AD × crit chance)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "27.5% bonus AD",
+                                    "values": [
+                                        0.275
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-13.75% bonus AD × crit chance",
+                                    "values": [
+                                        -0.1375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "27.5% bonus AD × crit chance",
+                                    "values": [
+                                        0.1375
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-10/-12.5/-15/-17.5/-20 × crit chance",
+                                    "values": [
+                                        -10,
+                                        -12.5,
+                                        -15,
+                                        -17.5,
+                                        -20
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "20/25/30/35/40 × crit chance",
+                                    "values": [
+                                        10,
+                                        12.5,
+                                        15,
+                                        17.5,
+                                        20
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Xayah calls all Feathers back to her, dealing 40/50/60/70/80 (+55% bonus AD) (+20/25/30/35/40 × crit chance) (+27.5% bonus AD × crit chance) physical damage each. If 3 or more Feathers hit an enemy, they are Rooted for 1.25 seconds.",
+                    "markup": "Xayah calls all <keywordMajor>Feathers</keywordMajor> back to her, dealing <physicalDamage><number of=\"FeatherDamage\">40/50/60/70/80 (+55% bonus AD) (+20/25/30/35/40 × crit chance) (+27.5% bonus AD × crit chance)</number> physical damage</physicalDamage> each. If <number of=\"FeatherThreshold\">3</number> or more <keywordMajor>Feathers</keywordMajor> hit an enemy, they are <status>Rooted</status> for <number of=\"RootDuration\">1.25</number> seconds."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "XayahEMissile",
+                    "speed": 4000,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "XayahEMissileSFX",
+                    "speed": 1,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "R",
+            "spell": "XayahR",
+            "name": "Featherstorm",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahr.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Xayah leaps into the air becoming untargetable and throwing out a fan of daggers, dropping Feathers she can recall.",
+            "description": "Xayah leaps into the air becoming Untargetable and Ghosted for 1.5 seconds before raining down daggers that deal 200/300/400 (+100% bonus AD) physical damage and leave behind a line of Feathers.",
+            "details": "Untargetable units won't be affected by enemy Attacks or Abilities unless they've already been affected by them.\nGhosted units ignore collision with other units.\nXayah can move while in the air.",
+            "markup": "Xayah leaps into the air becoming Untargetable and Ghosted for 1.5 seconds before raining down daggers that deal <physicalDamage><number of=\"Damage\">200/300/400 (+100% bonus AD)</number> physical damage</physicalDamage> and leave behind a line of <keywordMajor>Feathers</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "RAttackDelay": [
+                    1
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RMovementSlow": [
+                    0
+                ],
+                "RUntargetable": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/300/400 (+100% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonus AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "XayahRMissile",
+                    "speed": 4000,
+                    "width": 20,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "AoE",
+        "Auto-attack"
+    ],
+    "since": "7.8",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.04427
+        }
+    ],
+    "attack": {
+        "castTime": 0.268807,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "XayahBasicAttack",
+            "probability": 1,
+            "castTime": 0.283,
+            "totalTime": 1.6,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "XayahCritAttack",
+            "castTime": 0.283,
+            "totalTime": 1.6,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra"
+        },
+        {
+            "kind": "extra"
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

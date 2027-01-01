@@ -1,0 +1,722 @@
+{
+    "id": 60021,
+    "alias": "Jade_MissFortune",
+    "name": "Miss Fortune",
+    "title": "La Cazarrecompensas",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60021.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 22,
+        "armorPerLevel": 3,
+        "attackDamage": 49.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3.01,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 250,
+        "manaPerLevel": 38,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MissFortunePassive",
+            "name": "Alarde",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_strut.png",
+            "ranks": 1,
+            "summary": "Miss Fortune aumenta su velocidad de movimiento hasta que reciba daño.",
+            "description": "Si pasan 5 s sin que la ataquen, Miss Fortune obtiene 25 de velocidad de movimiento adicional. Cada segundo que pasa, esta bonificación aumenta hasta una bonificación máxima de 70.",
+            "markup": "Si pasan <number of=\"DurationMin\">5</number> s sin que la ataquen, Miss Fortune obtiene <speed><number of=\"MinimumSpeed\">25</number> de velocidad de movimiento</speed> adicional. Cada segundo que pasa, esta bonificación aumenta hasta una bonificación máxima de <number of=\"MaximumSpeed\">70</number>.",
+            "values": {
+                "DurationMin": [
+                    5
+                ],
+                "MaximumSpeed": [
+                    70
+                ],
+                "MinimumSpeed": [
+                    25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MissFortuneRicochetShot",
+            "name": "Redoble",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_doubleup.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Maná",
+            "range": [
+                650
+            ],
+            "summary": "Miss Fortune dispara una bala a un enemigo que daña a este y a un objetivo que esté detrás.",
+            "description": "Miss Fortune dispara a un objetivo enemigo, lo que inflige 35/70/105/140/175 (+75% DA) de daño físico y 42/84/126/168/210 (+90% DA) de daño físico a otro objetivo enemigo que se encuentre detrás del primero. Aplica efectos de impacto.",
+            "markup": "Miss Fortune dispara a un objetivo enemigo, lo que inflige <physicalDamage><number of=\"TotalDamage\">35/70/105/140/175 (+75% DA)</number> de daño físico</physicalDamage> y <physicalDamage><number of=\"{ce5e078d}\">42/84/126/168/210 (+90% DA)</number> de daño físico</physicalDamage> a otro objetivo enemigo que se encuentre detrás del primero. Aplica efectos de impacto.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Daño",
+                    "text": "35/70/105/140/175"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.75
+                ],
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    35,
+                    70,
+                    105,
+                    140,
+                    175
+                ],
+                "BounceRange": [
+                    500
+                ],
+                "RicochetBonus": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/70/105/140/175 (+75% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% DA",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{ce5e078d}": {
+                    "text": "42/84/126/168/210 (+90% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                84,
+                                126,
+                                168,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% DA",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_MissFortuneRShotExtra",
+                    "speed": 1400,
+                    "castRange": [
+                        575
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneRicochetShot",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneRicochetShotDud",
+                    "speed": 400,
+                    "width": 60,
+                    "castRange": [
+                        176
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MissFortuneViciousStrikes",
+            "name": "Disparos impuros",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_impureshots.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "range": [
+                600
+            ],
+            "summary": "El daño que Miss Fortune inflige con cada golpe a un mismo objetivo aumenta de forma pasiva. Esta habilidad puede activarse para aumentar la velocidad de ataque de Miss Fortune y provocar que sus ataques reduzcan la curación que reciba el objetivo.",
+            "description": "Pasiva: Miss Fortune inflige 6/8/10/12/14 (+5% PH) de daño mágico a su objetivo con cada ataque, que se acumula hasta 4 veces en el mismo objetivo.\nDaño adicional máximo: 24/32/40/48/56 (+20% PH).\nActiva: La velocidad de ataque de Miss Fortune aumenta un 30/35/40/45/50% durante 6 s, y sus ataques aplican un 50% de heridas graves durante 3 s.",
+            "details": "Heridas graves: Reduce la efectividad de los efectos de curación y regeneración.",
+            "markup": "<font color='#FF9900'>Pasiva:</font> Miss Fortune inflige <magicDamage><number of=\"{7a5be266}\">6/8/10/12/14 (+5% PH)</number> de daño mágico</magicDamage> a su objetivo con cada ataque, que se acumula hasta <number of=\"MaxStacks\">4</number> veces en el mismo objetivo.<br><magicDamage>Daño adicional máximo: <number of=\"{9926de8a}\">24/32/40/48/56 (+20% PH)</number></magicDamage>.<br><br><font color='#FF9900'>Activa:</font> La <attackSpeed>velocidad de ataque</attackSpeed> de Miss Fortune aumenta un <attackSpeed><number of=\"ASMod\" unit=\"%\">30/35/40/45/50%</number></attackSpeed> durante <number of=\"ActiveDuration\">6</number> s, y sus ataques aplican un <keyword>50% de heridas graves</keyword> durante 3 s.",
+            "levelUp": [
+                {
+                    "name": "Daño por acumulación",
+                    "text": "6/8/10/12/14"
+                },
+                {
+                    "name": "Daño adicional máximo",
+                    "text": "24/32/40/48/56"
+                },
+                {
+                    "name": "% de velocidad de ataque",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ASMod": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "ActiveDuration": [
+                    6
+                ],
+                "DamageOnHItPerStack": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ],
+                "DamageOnHitPerStackAPRatio": [
+                    0.05
+                ],
+                "GrievousAmount": [
+                    0.5
+                ],
+                "GrievousDuration": [
+                    3
+                ],
+                "MaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{7a5be266}": {
+                    "text": "6/8/10/12/14 (+5% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                8,
+                                10,
+                                12,
+                                14
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% PH",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "{9926de8a}": {
+                    "text": "24/32/40/48/56 (+20% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                32,
+                                40,
+                                48,
+                                56
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MissFortuneScattershot",
+            "name": "Que llueva",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_makeitrain.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Maná",
+            "range": [
+                800
+            ],
+            "summary": "Miss Fortune desata una lluvia de balas en un lugar, lo que inflige oleadas de daño a los oponentes y los ralentiza.",
+            "description": "Miss Fortune dispara una lluvia de balas al aire, lo que inflige 95/155/215/275/335 (+80% PH) de daño mágico durante 2 s y ralentiza un 20/28/36/44/52% a los enemigos.",
+            "markup": "Miss Fortune dispara una lluvia de balas al aire, lo que inflige <magicDamage><number of=\"TotalDamage\">95/155/215/275/335 (+80% PH)</number> de daño mágico</magicDamage> durante <number of=\"Duration\">2</number> s y <status>ralentiza</status> un <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/28/36/44/52%</number> a los enemigos.",
+            "levelUp": [
+                {
+                    "name": "Daño por segundo",
+                    "text": "95/155/215/275/335"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    95,
+                    155,
+                    215,
+                    275,
+                    335
+                ],
+                "Duration": [
+                    2
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.28,
+                    -0.36,
+                    -0.44,
+                    -0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TicksPerSecond": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "95/155/215/275/335 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                95,
+                                155,
+                                215,
+                                275,
+                                335
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MissFortuneBulletTime",
+            "name": "Lluvia de balas",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_bullettime.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                25000
+            ],
+            "summary": "Miss Fortune canaliza una lluvia de balas en un cono frente a ella, lo que inflige una gran cantidad de daño a los enemigos.",
+            "description": "Miss Fortune canaliza una descarga de balas en un cono frente a ella durante 2 s, lo que inflige 65/95/125 (+30% PH) (+45% DA adicional) de daño físico por bala (daño total: 520/760/1000 (+240% PH) (+360% DA adicional)).",
+            "markup": "Miss Fortune canaliza una descarga de balas en un cono frente a ella durante <number of=\"ChannelDuration\">2</number> s, lo que inflige <physicalDamage><number of=\"PhysicalDamagePerWave\">65/95/125 (+30% PH) (+45% DA adicional)</number> de daño físico</physicalDamage> por bala (<physicalDamage>daño total: <number of=\"TotalDamage\">520/760/1000 (+240% PH) (+360% DA adicional)</number></physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "65/95/125"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.45
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamagePerWave": [
+                    65,
+                    95,
+                    125
+                ],
+                "ChannelDuration": [
+                    2
+                ],
+                "TotalWaves": [
+                    8
+                ]
+            },
+            "formulas": {
+                "PhysicalDamagePerWave": {
+                    "text": "65/95/125 (+30% PH) (+45% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% DA adicional",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "520/760/1000 (+240% PH) (+360% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                520,
+                                760,
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "240% PH",
+                            "values": [
+                                2.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "360% DA adicional",
+                            "values": [
+                                3.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.001,
+            "missiles": [
+                {
+                    "spell": "Jade_MissFortuneBulletEMPTY",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneBullets",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Área de efecto",
+        "Daño explosivo"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.22561988,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MissFortuneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MissFortuneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MissFortuneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

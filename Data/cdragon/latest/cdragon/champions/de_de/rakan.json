@@ -1,0 +1,826 @@
+{
+    "id": 497,
+    "alias": "Rakan",
+    "name": "Rakan",
+    "title": "der Publikumsliebling",
+    "roles": [
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/497.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 30,
+        "armorPerLevel": 4.9,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 300,
+        "attackSpeed": 0.635,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.635,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 99,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 315,
+        "manaPerLevel": 50,
+        "manaRegen": 1.75,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RakanPassive",
+            "name": "Aufgeplustert",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_p.png",
+            "ranks": 1,
+            "summary": "Rakan erhält in regelmäßigen Abständen einen Schild.",
+            "description": "Rakan erhält alle 40–14.5 (Stufe 1–18) Sekunden einen Schild in Höhe von 30–225 (Stufe 1–18) (+95% AP). Rakans Angriffe und Fähigkeiten gegen gegnerische Champions verringern diese Abklingzeit um 1 Sekunden.\nInnige Verbindung – Xayah und Rakan können gemeinsam einen Rückruf ausführen.",
+            "markup": "Rakan erhält alle <number of=\"ShieldCooldown\">40–14.5 (Stufe 1–18)</number> Sekunden einen <shield>Schild</shield> in Höhe von <number of=\"TotalShield\">30–225 (Stufe 1–18) (+95% AP)</number>. Rakans Angriffe und Fähigkeiten gegen gegnerische Champions verringern diese Abklingzeit um <number of=\"HitCooldown\">1</number> Sekunden.<br><br><keywordMajor>Innige Verbindung</keywordMajor> – Xayah und Rakan können gemeinsam einen Rückruf ausführen.",
+            "values": {
+                "HitCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "40–14.5 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                38.5,
+                                37,
+                                35.5,
+                                34,
+                                32.5,
+                                31,
+                                29.5,
+                                28,
+                                26.5,
+                                25,
+                                23.5,
+                                22,
+                                20.5,
+                                19,
+                                17.5,
+                                16,
+                                14.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "30–225 (Stufe 1–18) (+95% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                41.4706,
+                                52.9412,
+                                64.4118,
+                                75.8824,
+                                87.3529,
+                                98.8235,
+                                110.294,
+                                121.765,
+                                133.235,
+                                144.706,
+                                156.176,
+                                167.647,
+                                179.118,
+                                190.588,
+                                202.059,
+                                213.529,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% AP",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HitCooldown": [
+                            2
+                        ]
+                    },
+                    "description": "Rakan erhält alle 40–14.5 (Stufe 1–18) Sekunden einen Schild in Höhe von 30–225 (Stufe 1–18) (+95% AP). Rakans Angriffe und Fähigkeiten gegen gegnerische Champions verringern diese Abklingzeit um 2 Sekunden.\nInnige Verbindung – Xayah und Rakan können gemeinsam einen Rückruf ausführen.",
+                    "markup": "Rakan erhält alle <number of=\"ShieldCooldown\">40–14.5 (Stufe 1–18)</number> Sekunden einen <shield>Schild</shield> in Höhe von <number of=\"TotalShield\">30–225 (Stufe 1–18) (+95% AP)</number>. Rakans Angriffe und Fähigkeiten gegen gegnerische Champions verringern diese Abklingzeit um <number of=\"HitCooldown\">2</number> Sekunden.<br><br><keywordMajor>Innige Verbindung</keywordMajor> – Xayah und Rakan können gemeinsam einen Rückruf ausführen."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "RakanQ",
+            "name": "Phönixfeder",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Schleudert eine magische Feder, die magischen Schaden verursacht. Wenn ein Champion oder ein episches Monster getroffen wird, erhält Rakan die Möglichkeit, seine Verbündeten zu heilen.",
+            "description": "Rakan schleudert eine magische Feder, die am ersten getroffenen Gegner 70/115/160/205/250 (+70% AP) magischen Schaden verursacht.\nWenn die Feder einen Champion oder ein episches Dschungelmonster trifft, stellt Rakan nach 3 Sekunden, oder sobald er einen Verbündeten berührt, 40–210 (Stufe 1–18) (+55% AP) Leben bei sich selbst und Verbündeten in der Nähe wieder her.",
+            "markup": "Rakan schleudert eine magische Feder, die am ersten getroffenen Gegner <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+70% AP)</number> magischen Schaden</magicDamage> verursacht.<br><br>Wenn die Feder einen Champion oder ein episches Dschungelmonster trifft, stellt Rakan nach <number of=\"HealDelay\">3</number> Sekunden, oder sobald er einen Verbündeten berührt, <healing><number of=\"TotalHeal\">40–210 (Stufe 1–18) (+55% AP)</number> Leben</healing> bei sich selbst und Verbündeten in der Nähe wieder her.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseCDActual": [
+                    11,
+                    10,
+                    9,
+                    8,
+                    7
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "DamageAPRatio": [
+                    0.7
+                ],
+                "HealAPRatio": [
+                    0.55
+                ],
+                "HealDelay": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "40–210 (Stufe 1–18) (+55% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{b88e1204}": {
+                    "text": "11/10/9/8/7",
+                    "parts": [
+                        {
+                            "values": [
+                                11,
+                                10,
+                                9,
+                                8,
+                                7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            95,
+                            140,
+                            185,
+                            230,
+                            275
+                        ],
+                        "DamageAPRatio": [
+                            0.8
+                        ],
+                        "HealAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "95/140/185/230/275 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        95,
+                                        140,
+                                        185,
+                                        230,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHeal": {
+                            "text": "40–210 (Stufe 1–18) (+60% AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rakan schleudert eine magische Feder, die am ersten getroffenen Gegner 95/140/185/230/275 (+80% AP) magischen Schaden verursacht.\nWenn die Feder einen Champion oder ein episches Dschungelmonster trifft, stellt Rakan nach 3 Sekunden, oder sobald er einen Verbündeten berührt, 40–210 (Stufe 1–18) (+60% AP) Leben bei sich selbst und Verbündeten in der Nähe wieder her.",
+                    "markup": "Rakan schleudert eine magische Feder, die am ersten getroffenen Gegner <magicDamage><number of=\"TotalDamage\">95/140/185/230/275 (+80% AP)</number> magischen Schaden</magicDamage> verursacht.<br><br>Wenn die Feder einen Champion oder ein episches Dschungelmonster trifft, stellt Rakan nach <number of=\"HealDelay\">3</number> Sekunden, oder sobald er einen Verbündeten berührt, <healing><number of=\"TotalHeal\">40–210 (Stufe 1–18) (+60% AP)</number> Leben</healing> bei sich selbst und Verbündeten in der Nähe wieder her."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RakanQMis",
+                    "speed": 1850,
+                    "width": 65,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "RakanQReturnMis",
+                    "speed": 1850,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RakanW",
+            "name": "Gelungener Auftritt",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Springt an einen Ort und schleudert dort alle Gegner in der Nähe in die Luft.",
+            "description": "Rakan springt und wirbelt dann in die Luft, wodurch er Gegner 1 Sekunde lang hochschleudert und ihnen 70/120/170/220/270 (+80% AP) magischen Schaden zufügt.",
+            "markup": "Rakan springt und wirbelt dann in die Luft, wodurch er Gegner <number of=\"KnockupDuration\">1</number> Sekunde lang <status>hochschleudert</status> und ihnen <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+80% AP)</number> magischen Schaden</magicDamage> zufügt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "BaseDashSpeed": [
+                    1700
+                ],
+                "BasicBootsSpeedBonus": [
+                    0
+                ],
+                "CompletedBootsSpeedBonus": [
+                    0
+                ],
+                "KnockupDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "E",
+            "spell": "RakanE",
+            "name": "Kriegstänzer",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_e.png",
+            "ranks": 5,
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "recharge": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "range": [
+                650
+            ],
+            "summary": "Fliegt zu einem verbündeten Champion und gewährt ihm einen Schild. Kann für kurze Zeit ohne Kosten erneut gewirkt werden.",
+            "description": "Rakan springt zu einem verbündeten Champion und gewährt ihm 3 Sekunden lang einen Schild in Höhe von 50/75/100/125/150 (+70% AP).\nRakan kann diese Fähigkeit innerhalb von 5 Sekunden einmal reaktivieren.",
+            "details": "Die Wirkungsreichweite wird erhöht, wenn er mit der Fähigkeit Xayah anvisiert.",
+            "markup": "Rakan springt zu einem verbündeten Champion und gewährt ihm <number of=\"Duration\">3</number> Sekunden lang einen <shield>Schild in Höhe von <number of=\"TotalShield\">50/75/100/125/150 (+70% AP)</number></shield>.<br><br>Rakan kann diese Fähigkeit innerhalb von <number of=\"RecastWindow\">5</number> Sekunden einmal <recast>reaktivieren</recast>.",
+            "levelUp": [
+                {
+                    "name": "Schildstärke",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "0"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BonusDashSpeed": [
+                    1150
+                ],
+                "Cooldown": [
+                    20,
+                    18,
+                    16,
+                    14,
+                    12
+                ],
+                "Duration": [
+                    3
+                ],
+                "RecastWindow": [
+                    5
+                ],
+                "XayahBonusDashSpeed": [
+                    1250
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "50/75/100/125/150 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RakanR",
+            "name": "Stepp dir den Weg frei!",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                150
+            ],
+            "summary": "Erhöht das Lauftempo, bezaubert berührte Gegner und fügt ihnen magischen Schaden zu.",
+            "description": "Rakan erhält 4 Sekunden lang 75% Lauftempo. Rakan verursacht 1/1.25/1.5 Sekunde(n) lang 100/200/300 (+50% AP) magischen Schaden und bezaubert Gegner, die er zum ersten Mal berührt. Der erste berührte Champion gewährt Rakan 150% Lauftempo, das langsam wieder abfällt.",
+            "markup": "Rakan erhält <number of=\"Duration\">4</number> Sekunden lang <speed><number of=\"InitialCastSpeed\" unit=\"%\">75%</number> Lauftempo</speed>. Rakan verursacht <number of=\"CharmDuration\">1/1.25/1.5</number> Sekunde(n) lang <magicDamage><number of=\"TotalDamageTooltip\">100/200/300 (+50% AP)</number> magischen Schaden</magicDamage> und <status>bezaubert</status> Gegner, die er zum ersten Mal berührt. Der erste berührte Champion gewährt Rakan <speed><number of=\"TouchSpeed\" unit=\"%\">150%</number> Lauftempo</speed>, das langsam wieder abfällt.",
+            "levelUp": [
+                {
+                    "name": "Dauer von Bezaubern",
+                    "text": "1/1.25/1.5"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "100/200/300"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "130/110/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "BuffExtensionDuration": [
+                    0.25
+                ],
+                "CharmDuration": [
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "Duration": [
+                    4
+                ],
+                "InitialCastSpeed": [
+                    75
+                ],
+                "TouchRadius": [
+                    150
+                ],
+                "TouchSpeed": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "100/200/300 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                150
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 3
+    },
+    "tags": [
+        "Mobil",
+        "Massenkontrolle"
+    ],
+    "since": "7.8",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02343
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RakanBasicAttack",
+            "probability": 1,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "RakanCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "RakanBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

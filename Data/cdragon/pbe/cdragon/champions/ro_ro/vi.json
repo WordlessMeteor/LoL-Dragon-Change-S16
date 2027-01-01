@@ -1,0 +1,905 @@
+{
+    "id": 254,
+    "alias": "Vi",
+    "name": "Vi",
+    "title": "agentul din Piltover",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/254.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 30,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 105,
+        "healthRegen": 2,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 295,
+        "manaPerLevel": 65,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViPassive",
+            "name": "Scut exploziv",
+            "icon": "game/assets/characters/vi/hud/icons2d/vipassive.png",
+            "ranks": 1,
+            "summary": "Vi încarcă un scut în timp. Scutul poate fi activat lovind un inamic cu o abilitate.",
+            "description": "Vi primește un scut în valoare de 10% viață maximă timp de 3 secunde după ce lovește un inamic sau o structură cu o abilitate activată.",
+            "details": "Timpul de reactivare al acestei abilități este de 16–7.5 (Nivel 1–18) sec., redus cu 4 secunde când Vi declanșează ''Lovituri de șoc''.",
+            "markup": "Vi primește un <shield>scut în valoare de <number of=\"TotalShield\">10% viață maximă</number></shield> timp de <number of=\"ShieldDuration\">3</number> secunde după ce lovește un inamic sau o structură cu o abilitate activată.",
+            "values": {
+                "CDReductionOn3Hit": [
+                    4
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "16–7.5 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                15.5,
+                                15,
+                                14.5,
+                                14,
+                                13.5,
+                                13,
+                                12.5,
+                                12,
+                                11.5,
+                                11,
+                                10.5,
+                                10,
+                                9.5,
+                                9,
+                                8.5,
+                                8,
+                                7.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "10% viață maximă",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% viață maximă",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViQ",
+            "name": "Spărgătorul seifului",
+            "icon": "game/assets/characters/vi/hud/icons2d/viq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mană",
+            "range": [
+                250
+            ],
+            "summary": "Vi își încarcă mănușile și dezlănțuie o lovitură devastatoare, care o propulsează înainte. Inamicii loviți de ea sunt împinși în spate și primesc un cumul de ''Lovituri de șoc''.",
+            "description": "Începutul încărcării: Vi se pregătește să lovească puternic cu pumnul, încetinindu-se cu 15%.\nEliberare: Vi se năpustește în față, provocând între 40/60/80/100/120 (+60% AD bonus) și 100/150/200/250/300 (+150% AD bonus) daune fizice, în funcție de timpul de încărcare, și aplicându-le ''Lovituri de șoc'' tuturor inamicilor loviți. Vi se oprește în momentul în care se lovește de un campion inamic, aruncându-l în spate.",
+            "details": "Non-campionii loviți sunt trași spre Vi.\nDacă încărcarea este întreruptă, această abilitate intră într-o perioadă de reactivare de 3 secunde.",
+            "markup": "<charge>Începutul încărcării:</charge> Vi se pregătește să lovească puternic cu pumnul, <status>încetinindu-se</status> cu <number of=\"SelfSlow\" unit=\"%\">15%</number>.<br><br><release>Eliberare:</release> Vi se năpustește în față, provocând între <physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+60% AD bonus)</number> și <number of=\"MaxDamageTooltip\">100/150/200/250/300 (+150% AD bonus)</number> daune fizice</physicalDamage>, în funcție de timpul de încărcare, și aplicându-le <spellName>''Lovituri de șoc''</spellName> tuturor inamicilor loviți. Vi se oprește în momentul în care se lovește de un campion inamic, <status>aruncându-l</status> <status>în spate</status>.",
+            "levelUp": [
+                {
+                    "name": "Daune minime",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Daune maxime",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "CanceledRefundTime": [
+                    3
+                ],
+                "ChargeDuration": [
+                    6
+                ],
+                "DashWallCheating": [
+                    50
+                ],
+                "ExtraDashRangeAtMaxCharge": [
+                    475
+                ],
+                "KnockbackDuration": [
+                    0.75
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MaxDamageMult": [
+                    2.5
+                ],
+                "MinDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "MinDashRange": [
+                    250
+                ],
+                "MinionDamageMult": [
+                    1
+                ],
+                "SelfSlow": [
+                    15
+                ],
+                "VFXChargeDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "100/150/200/250/300 (+150% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% AD bonus",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageTooltip": {
+                            "text": "100/150/200/250/300 (+175% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "175% AD bonus",
+                                    "values": [
+                                        1.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "40/60/80/100/120 (+70% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% AD bonus",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Începutul încărcării: Vi se pregătește să lovească puternic cu pumnul, încetinindu-se cu 15%.\nEliberare: Vi se năpustește în față, provocând între 40/60/80/100/120 (+70% AD bonus) și 100/150/200/250/300 (+175% AD bonus) daune fizice, în funcție de timpul de încărcare, și aplicându-le ''Lovituri de șoc'' tuturor inamicilor loviți. Vi se oprește în momentul în care se lovește de un campion inamic, aruncându-l în spate.",
+                    "markup": "<charge>Începutul încărcării:</charge> Vi se pregătește să lovească puternic cu pumnul, <status>încetinindu-se</status> cu <number of=\"SelfSlow\" unit=\"%\">15%</number>.<br><br><release>Eliberare:</release> Vi se năpustește în față, provocând între <physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+70% AD bonus)</number> și <number of=\"MaxDamageTooltip\">100/150/200/250/300 (+175% AD bonus)</number> daune fizice</physicalDamage>, în funcție de timpul de încărcare, și aplicându-le <spellName>''Lovituri de șoc''</spellName> tuturor inamicilor loviți. Vi se oprește în momentul în care se lovește de un campion inamic, <status>aruncându-l</status> <status>în spate</status>."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViW",
+            "name": "Lovituri de șoc",
+            "icon": "game/assets/characters/vi/hud/icons2d/viw.png",
+            "ranks": 5,
+            "costText": "Pasivă",
+            "range": [
+                750
+            ],
+            "summary": "Pumnii lui Vi distrug armura adversarului ei, provocând daune bonus și oferindu-i viteză de atac.",
+            "description": "Pasivă: fiecare al 3-lea atac asupra aceleiași ținte provoacă suplimentar daune fizice în valoare de 4/5/6/7/8% (+3.5% / 100 AD bonus) din viața maximă, reduce armura țintei cu 20% și îi oferă lui Vi 30/35/40/45/50% viteză de atac timp de 4 secunde. În plus, reduce și timpul de reactivare rămas al ''Scutului exploziv'' cu 4 secunde.",
+            "details": "Provoacă maximum 300 daune împotriva monștrilor din junglă.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> fiecare al 3-lea atac asupra aceleiași ținte provoacă suplimentar <physicalDamage>daune fizice în valoare de <number of=\"TotalDamageTooltip\" times=\"100\" unit=\"%\">4/5/6/7/8% (+3.5% / 100 AD bonus)</number> din viața maximă</physicalDamage>, reduce armura țintei cu <scaleArmor><number of=\"ShredAmount\" unit=\"%\">20%</number></scaleArmor> și îi oferă lui Vi <attackSpeed><number of=\"AttackSpeed\" unit=\"%\">30/35/40/45/50%</number> viteză de atac</attackSpeed> timp de <number of=\"SharedBuffsDuration\">4</number> secunde. În plus, reduce și timpul de reactivare rămas al <spellName>''Scutului exploziv''</spellName> cu <number of=\"ViPassive:CDReductionOn3Hit\">4</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune din viața maximă",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "Viteză de atac",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADCoefficient": [
+                    0.035
+                ],
+                "AttackSpeed": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MarkerBuffDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "SharedBuffsDuration": [
+                    4
+                ],
+                "ShredAmount": [
+                    20
+                ],
+                "StacksBeforeEffect": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "4/5/6/7/8% (+3.5% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 AD bonus",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "ViPassive:CDReductionOn3Hit": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViE",
+            "name": "Forță necruțătoare",
+            "icon": "game/assets/characters/vi/hud/icons2d/vie.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                26,
+                32,
+                38,
+                44,
+                50
+            ],
+            "costText": "26/32/38/44/50 Mană",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "summary": "Următorul atac al lui Vi trece prin ținta sa, provocând daune inamicilor din spatele ei.",
+            "description": "Următorul atac al lui Vi le provoacă 10/35/60/85/110 (+110% AD) (+100% AP) daune fizice țintei și inamicilor din spatele ei.\nAceastă abilitate are 2 cumuluri (timp de reîncărcare: 12/11/10/9/8 sec.).",
+            "markup": "Următorul atac al lui Vi le provoacă <physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+110% AD) (+100% AP)</number> daune fizice</physicalDamage> țintei și inamicilor din spatele ei.<br><br>Această abilitate are 2 cumuluri (timp de reîncărcare: 12/11/10/9/8 sec.).",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "10/35/60/85/110"
+                },
+                {
+                    "name": "Timp de încărcare",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.1
+                ],
+                "AttackBuffDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    10,
+                    35,
+                    60,
+                    85,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "StaticCooldown": [
+                    1
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "10/35/60/85/110 (+110% AD) (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                35,
+                                60,
+                                85,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% AD",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                -1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "10/35/60/85/110 (+100% AD) (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        35,
+                                        60,
+                                        85,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% AD",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Următorul atac al lui Vi le provoacă 10/35/60/85/110 (+100% AD) (+100% AP) daune fizice țintei și inamicilor din spatele ei.\nAceastă abilitate are 2 cumuluri (timp de reîncărcare: 12/11/10/9/8 sec.).",
+                    "markup": "Următorul atac al lui Vi le provoacă <physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+100% AD) (+100% AP)</number> daune fizice</physicalDamage> țintei și inamicilor din spatele ei.<br><br>Această abilitate are 2 cumuluri (timp de reîncărcare: 12/11/10/9/8 sec.)."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViR",
+            "name": "Oprește-te!",
+            "icon": "game/assets/characters/vi/hud/icons2d/vir.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                800
+            ],
+            "summary": "Vi doboară un inamic, lovind pe oricine îi stă în cale. Când își ajunge ținta, o aruncă în sus, sare după ea și o lovește apoi de pământ.",
+            "description": "Vi țintește un inamic, dezvăluindu-l și năpustindu-se spre el, neputând fi oprită. Când ajunge la el, Vi îl aruncă în sus timp de 1.3 secunde și îi provoacă 150/250/350 (+90% AD bonus) daune fizice.\nToți ceilalți inamici pe care îi lovește Vi suferă daune, sunt aruncați în lateral și sunt amețiți timp de 0.75 secunde.",
+            "markup": "Vi țintește un inamic, dezvăluindu-l și năpustindu-se spre el, neputând fi oprită. Când ajunge la el, Vi îl <status>aruncă</status> <status>în sus</status> timp de <number of=\"RStunDuration\">1.3</number> secunde și îi provoacă <physicalDamage><number of=\"Damage\">150/250/350 (+90% AD bonus)</number> daune fizice</physicalDamage>.<br><br>Toți ceilalți inamici pe care îi lovește Vi suferă daune, sunt aruncați în lateral și sunt <status>amețiți</status> timp de <number of=\"SecondaryTargetStunDuration\">0.75</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "RBaseSpeed": [
+                    800
+                ],
+                "RBonusADRatio": [
+                    0.9
+                ],
+                "RStunDuration": [
+                    1.3
+                ],
+                "SecondaryTargetDamageMultiplier": [
+                    1
+                ],
+                "SecondaryTargetKnockbackDistance": [
+                    350
+                ],
+                "SecondaryTargetKnockbackDuration": [
+                    0.25
+                ],
+                "SecondaryTargetStunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+90% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% AD bonus",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "150/250/350 (+90% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% AD bonus",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            150,
+                            200,
+                            250
+                        ],
+                        "RBonusADRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "150/200/250 (+60% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% AD bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryTargetDamage": {
+                            "text": "150/200/250 (+60% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% AD bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vi țintește un inamic, dezvăluindu-l și năpustindu-se spre el, neputând fi oprită. Când ajunge la el, Vi îl aruncă în sus timp de 1.3 secunde și îi provoacă 150/200/250 (+60% AD bonus) daune fizice.\nToți ceilalți inamici pe care îi lovește Vi suferă daune, sunt aruncați în lateral și sunt amețiți timp de 0.75 secunde.",
+                    "markup": "Vi țintește un inamic, dezvăluindu-l și năpustindu-se spre el, neputând fi oprită. Când ajunge la el, Vi îl <status>aruncă</status> <status>în sus</status> timp de <number of=\"RStunDuration\">1.3</number> secunde și îi provoacă <physicalDamage><number of=\"Damage\">150/200/250 (+60% AD bonus)</number> daune fizice</physicalDamage>.<br><br>Toți ceilalți inamici pe care îi lovește Vi suferă daune, sunt aruncați în lateral și sunt <status>amețiți</status> timp de <number of=\"SecondaryTargetStunDuration\">0.75</number> secunde."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Înaintare",
+        "Atacuri automate"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02637
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.36,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical"
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

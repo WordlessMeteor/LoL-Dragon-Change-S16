@@ -1,0 +1,859 @@
+{
+    "id": 113,
+    "alias": "Sejuani",
+    "name": "Sejuani",
+    "title": "Gniew Północy",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/113.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 34,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SejuaniPassive",
+            "name": "Gniew Północy",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_passive.png",
+            "ranks": 1,
+            "summary": "Jeżeli Sejuani znajdzie się poza walką, zyska Mroźny Pancerz, który daje pancerz, odporność na magię oraz niewrażliwość na spowolnienia. Mroźny Pancerz utrzymuje się przez krótką chwilę po otrzymaniu przez Sejuani obrażeń. Sejuani może zadać obrażenia ogłuszonemu wrogowi, aby go rozbić, zadając wysokie obrażenia magiczne.",
+            "description": "Sejuani stanie się niewrażliwa na spowolnienia oraz zyska 10 (+75% dodatkowego pancerza) pkt. pancerza i 10 (+75% dodatkowej odporności na magię) pkt. odporności na magię, jeśli przez 12–6 (Poziom 1–18) sek. nie otrzyma obrażeń od bohaterów ani dużych potworów z dżungli.\nPierwszy atak przeciwko wrogowi, którego ogłuszyła, zadaje dodatkowe obrażenia magiczne w wysokości 10% jego maksymalnego zdrowia.",
+            "details": "Obrażenia od procentu zdrowia przeciwko potężnym potworom z dżungli wynoszą maksymalnie 250 pkt.\nEfekt defensywny utrzymuje się przez 3 sek. po otrzymaniu obrażeń od bohaterów lub dużych potworów z dżungli.",
+            "markup": "Sejuani stanie się niewrażliwa na <status>spowolnienia</status> oraz zyska <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% dodatkowego pancerza)</number> pkt. pancerza</scaleArmor> i <scaleMR><number of=\"TotalMRTooltip\">10 (+75% dodatkowej odporności na magię)</number> pkt. odporności na magię</scaleMR>, jeśli przez <number of=\"FrostArmorOOC\">12–6 (Poziom 1–18)</number> sek. nie otrzyma obrażeń od bohaterów ani dużych potworów z dżungli.<br><br>Pierwszy atak przeciwko wrogowi, którego <status>ogłuszyła</status>, zadaje dodatkowe <magicDamage>obrażenia magiczne w wysokości <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">10%</number> jego maksymalnego zdrowia</magicDamage>.",
+            "values": {
+                "BonusArmorBase": [
+                    10
+                ],
+                "BonusArmorRatio": [
+                    0.75
+                ],
+                "BonusMRBase": [
+                    10
+                ],
+                "BonusMRRatio": [
+                    0.75
+                ],
+                "EpicMonsterCap": [
+                    250
+                ],
+                "FrostArmorDuration": [
+                    3
+                ],
+                "PercentHPDamageBase": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "FrostArmorOOC": {
+                    "text": "12–6 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                11.6471,
+                                11.2941,
+                                10.9412,
+                                10.5882,
+                                10.2353,
+                                9.88235,
+                                9.52941,
+                                9.17647,
+                                8.82353,
+                                8.47059,
+                                8.11765,
+                                7.76471,
+                                7.41176,
+                                7.05882,
+                                6.70588,
+                                6.35294,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalArmorTooltip": {
+                    "text": "10 (+75% dodatkowego pancerza)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "75% dodatkowego pancerza",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalMRTooltip": {
+                    "text": "10 (+75% dodatkowej odporności na magię)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "75% dodatkowej odporności na magię",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHPDamageBase": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHPDamage": {
+                            "text": "12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sejuani stanie się niewrażliwa na spowolnienia oraz zyska 10 (+75% dodatkowego pancerza) pkt. pancerza i 10 (+75% dodatkowej odporności na magię) pkt. odporności na magię, jeśli przez 12–6 (Poziom 1–18) sek. nie otrzyma obrażeń od bohaterów ani dużych potworów z dżungli.\nPierwszy atak przeciwko wrogowi, którego ogłuszyła, zadaje dodatkowe obrażenia magiczne w wysokości 12% jego maksymalnego zdrowia.",
+                    "markup": "Sejuani stanie się niewrażliwa na <status>spowolnienia</status> oraz zyska <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% dodatkowego pancerza)</number> pkt. pancerza</scaleArmor> i <scaleMR><number of=\"TotalMRTooltip\">10 (+75% dodatkowej odporności na magię)</number> pkt. odporności na magię</scaleMR>, jeśli przez <number of=\"FrostArmorOOC\">12–6 (Poziom 1–18)</number> sek. nie otrzyma obrażeń od bohaterów ani dużych potworów z dżungli.<br><br>Pierwszy atak przeciwko wrogowi, którego <status>ogłuszyła</status>, zadaje dodatkowe <magicDamage>obrażenia magiczne w wysokości <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">12%</number> jego maksymalnego zdrowia</magicDamage>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SejuaniQ",
+            "name": "Arktyczne Natarcie",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_q.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Sejuani szarżuje do przodu, wyrzucając przeciwników w powietrze. Szarża zostaje zatrzymana po uderzeniu we wrogiego bohatera.",
+            "description": "Sejuani szarżuje, zadając 90/140/190/240/290 (+75% mocy umiejętności) pkt. obrażeń magicznych trafionym wrogom i podrzucając ich na 0.5 sek. Szarża kończy się po trafieniu we wrogiego bohatera.",
+            "markup": "Sejuani szarżuje, zadając <magicDamage><number of=\"TotalDamageTooltip\">90/140/190/240/290 (+75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> trafionym wrogom i <status>podrzucając</status> ich na <number of=\"KnockupDurationTOOLTIPONLY\">0.5</number> sek. Szarża kończy się po trafieniu we wrogiego bohatera.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "90/140/190/240/290"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    140,
+                    190,
+                    240,
+                    290
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "KnockupDurationTOOLTIPONLY": [
+                    0.5
+                ],
+                "MaxTravelDistance": [
+                    625
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "90/140/190/240/290 (+75% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                140,
+                                190,
+                                240,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% mocy umiejętności",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            110,
+                            170,
+                            230,
+                            290,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "110/170/230/290/350 (+110% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        170,
+                                        230,
+                                        290,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% mocy umiejętności",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sejuani szarżuje, zadając 110/170/230/290/350 (+110% mocy umiejętności) pkt. obrażeń magicznych trafionym wrogom i podrzucając ich na 0.5 sek. Szarża kończy się po trafieniu we wrogiego bohatera.",
+                    "markup": "Sejuani szarżuje, zadając <magicDamage><number of=\"TotalDamageTooltip\">110/170/230/290/350 (+110% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> trafionym wrogom i <status>podrzucając</status> ich na <number of=\"KnockupDurationTOOLTIPONLY\">0.5</number> sek. Szarża kończy się po trafieniu we wrogiego bohatera."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SejuaniW",
+            "name": "Furia Zimy",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Sejuani uderza maczugą dwa razy, zadając obrażenia, spowalniając wrogów i nakładając ładunki Zamrożenia.",
+            "description": "Sejuani wymachuje swoim korbaczem, zadając 5/15/25/35/45 (+30% mocy umiejętności) (+4% maksymalnego zdrowia) pkt. obrażeń fizycznych i odrzucając stwory oraz potwory z dżungli. Następnie uderza korbaczem, zadając 5/25/45/65/85 (+60% mocy umiejętności) (+8% maksymalnego zdrowia) pkt. obrażeń fizycznych i na krótko spowalniając trafione cele.\nObydwa uderzenia nakładają ładunki Wiecznego Zamrożenia.",
+            "details": "Sejuani wymachuje swoim korbaczem, zadając 5/15/25/35/45 (+30% mocy umiejętności) (+4% maksymalnego zdrowia) pkt. obrażeń fizycznych i odrzucając stwory oraz potwory z dżungli. Następnie uderza korbaczem, zadając 5/25/45/65/85 (+60% mocy umiejętności) (+8% maksymalnego zdrowia) pkt. obrażeń fizycznych i spowalniając wrogów o 75% na 0.25 sek.\nObydwa uderzenia nakładają ładunki Wiecznego Zamrożenia.",
+            "markup": "Sejuani wymachuje swoim korbaczem, zadając <physicalDamage><number of=\"FirstHitDamageTooltip\">5/15/25/35/45 (+30% mocy umiejętności) (+4% maksymalnego zdrowia)</number> pkt. obrażeń fizycznych</physicalDamage> i <status>odrzucając</status> stwory oraz potwory z dżungli. Następnie uderza korbaczem, zadając <physicalDamage><number of=\"SecondHitDamageTooltip\">5/25/45/65/85 (+60% mocy umiejętności) (+8% maksymalnego zdrowia)</number> pkt. obrażeń fizycznych</physicalDamage> i na krótko <status>spowalniając</status> trafione cele.<br><br>Obydwa uderzenia nakładają ładunki <spellName>Wiecznego Zamrożenia</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia pierwszego uderzenia",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Obrażenia drugiego uderzenia",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatioOne": [
+                    0.3
+                ],
+                "APRatioTwo": [
+                    0.6
+                ],
+                "BaseDamageOne": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BaseDamageTwo": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "HPRatioOne": [
+                    0.04
+                ],
+                "HPRatioTwo": [
+                    0.08
+                ],
+                "SlowAmount": [
+                    0.75
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "FirstHitDamageTooltip": {
+                    "text": "5/15/25/35/45 (+30% mocy umiejętności) (+4% maksymalnego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% maksymalnego zdrowia",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamageTooltip": {
+                    "text": "5/25/45/65/85 (+60% mocy umiejętności) (+8% maksymalnego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8% maksymalnego zdrowia",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SejuaniE",
+            "name": "Wieczne Zamrożenie",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_e.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                560
+            ],
+            "summary": "Sejuani zamraża i ogłusza wrogiego bohatera, który ma maksymalnie skumulowane Zamrożenie.",
+            "description": "Biernie: Ataki pobliskich sojuszniczych bohaterów walczących w zwarciu nakładają ładunek na bohaterów i potwory z dżungli.\nUżycie: Sejuani zadaje 55/105/155/205/255 (+70% mocy umiejętności) pkt. obrażeń magicznych wrogowi z 4 ładunkami i ogłusza go na 1 sek.",
+            "details": "Ogłuszeni przez Sejuani bohaterowie nie mogą otrzymywać ładunków przez 8 sek.\nWrogowie ogłuszeni tą umiejętnością zostają nieco odrzuceni.\nŁadunki Wiecznego Zamrożenia zostaną nałożone na wroga znajdującego się najbliżej twojego kursora (priorytetowo traktując bohaterów).\nTa umiejętność powala wrogów.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Ataki pobliskich sojuszniczych bohaterów walczących w zwarciu nakładają ładunek na bohaterów i potwory z dżungli.<br><br><spellPassive>Użycie:</spellPassive> Sejuani zadaje <magicDamage><number of=\"TotalDamage\">55/105/155/205/255 (+70% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wrogowi z 4 ładunkami i <status>ogłusza</status> go na <number of=\"CCDuration\">1</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "55/105/155/205/255"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AuraRange": [
+                    1100
+                ],
+                "BaseDamage": [
+                    55,
+                    105,
+                    155,
+                    205,
+                    255
+                ],
+                "CCDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerChampionCD": [
+                    8
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/105/155/205/255 (+70% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                105,
+                                155,
+                                205,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% mocy umiejętności",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerChampionCD": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SejuaniE2",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SejuaniEPassiveMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                560
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SejuaniR",
+            "name": "Lodowcowe Więzienie",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Sejuani rzuca bolą, która zamraża i ogłusza pierwszego trafionego wrogiego bohatera i tworzy burzę lodową, która spowalnia innych wrogów.",
+            "description": "Sejuani rzuca swoją bolą z Prawdziwego Lodu, ogłuszając i odkrywając pierwszego trafionego wrogiego bohatera na 1 sek., a także zadając 125/150/175 (+40% mocy umiejętności) pkt. obrażeń magicznych.\nJeśli bola pokona co najmniej 25% swojego zasięgu, ogłuszy i odkryje na 1.5 sek. Wtedy również tworzy lodową burzę, która spowalnia pobliskich wrogów o 80% na 2 sek. Wszyscy trafieni wrogowie otrzymują 200/300/400 (+80% mocy umiejętności) pkt. obrażeń magicznych.",
+            "details": "Ogłuszeni wrogowie natychmiastowo otrzymują obrażenia, natomiast wrogowie w środku burzy otrzymują obrażenia po jej zakończeniu. Wrogowie w burzy są również spowolnieni o sekundę dłużej.",
+            "markup": "Sejuani rzuca swoją bolą z Prawdziwego Lodu, <status>ogłuszając</status> i odkrywając pierwszego trafionego wrogiego bohatera na <number of=\"BaseStunDuration\">1</number> sek., a także zadając <magicDamage><number of=\"MinorDamageTooltip\">125/150/175 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Jeśli bola pokona co najmniej 25% swojego zasięgu, <status>ogłuszy</status> i odkryje na <number of=\"EmpoweredStunDuration\">1.5</number> sek. Wtedy również tworzy lodową burzę, która <status>spowalnia</status> pobliskich wrogów o <number of=\"ExplosionSlowAmount\" unit=\"%\">80%</number> na <number of=\"ZoneDuration\">2</number> sek. Wszyscy trafieni wrogowie otrzymują <magicDamage><number of=\"TotalDamageTooltip\">200/300/400 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Minimalne obrażenia",
+                    "text": "125/150/175"
+                },
+                {
+                    "name": "Maksymalne obrażenia",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    150,
+                    175
+                ],
+                "BaseStunDuration": [
+                    1
+                ],
+                "EmpoweredBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "EmpoweredStunDuration": [
+                    1.5
+                ],
+                "ExplosionSlowAmount": [
+                    80
+                ],
+                "ExplosionSlowDuration": [
+                    1
+                ],
+                "ZoneDuration": [
+                    2
+                ],
+                "ZoneSlowAmount": [
+                    30
+                ]
+            },
+            "formulas": {
+                "MinorDamageTooltip": {
+                    "text": "125/150/175 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                150,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "200/300/400 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SejuaniRMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Kontrola tłumu",
+        "Inicjator"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01108
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SejuaniBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "SejuaniCritAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

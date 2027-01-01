@@ -1,0 +1,738 @@
+{
+    "id": 122,
+    "alias": "Darius",
+    "name": "達瑞斯",
+    "title": "諾克薩斯之力",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/122.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 37,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "health": 652,
+        "healthPerLevel": 114,
+        "healthRegen": 2,
+        "healthRegenPerLevel": 0.19,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 263,
+        "manaPerLevel": 58,
+        "manaRegen": 1.32,
+        "manaRegenPerLevel": 0.07,
+        "moveSpeed": 340,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DariusHemoMarker",
+            "name": "絞喉",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_hemorrhage.png",
+            "ranks": 1,
+            "summary": "達瑞斯的普攻和傷害性技能會導致敵人流血，在 5 秒內持續造成物理傷害，最多累加 5 次。在他的目標達到最大層數後，達瑞斯會被激怒並獲得大量物理攻擊。",
+            "description": "達瑞斯的普攻與傷害性技能使目標流血，在 5 秒內持續造成共 13–30 (等級 1–18) (+25% 額外物理攻擊) 物理傷害，最多累加 5 層。\n當一名敵人到達滿層或被諾克薩斯斷頭台擊殺時，達瑞斯就會獲得額外 30–230 (等級 1–18) 物理攻擊並且所有攻擊或傷害性技能都會附加 5 層絞喉，持續 5 秒。",
+            "details": "絞喉 對野怪造成 250% 傷害。",
+            "markup": "達瑞斯的普攻與傷害性技能使目標<keywordMajor>流血</keywordMajor>，在 <number of=\"BleedDuration\">5</number> 秒內持續造成共 <physicalDamage><number of=\"BleedDamagePerStack\">13–30 (等級 1–18) (+25% 額外物理攻擊)</number> 物理傷害</physicalDamage>，最多累加 <number of=\"MaxStacks\">5</number> 層。<br><br>當一名敵人到達滿層或被<spellName>諾克薩斯斷頭台</spellName>擊殺時，達瑞斯就會獲得額外 <scaleAD><number of=\"NoxianMightBonusAD\">30–230 (等級 1–18)</number> 物理攻擊</scaleAD>並且所有攻擊或傷害性技能都會附加 <number of=\"MaxStacks\">5</number> 層<keywordMajor>絞喉</keywordMajor>，持續 <number of=\"BleedDuration\">5</number> 秒。",
+            "values": {
+                "BleedDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "MonsterMod": [
+                    2.5
+                ],
+                "SecondsPerTick": [
+                    1.26
+                ]
+            },
+            "formulas": {
+                "BleedDamagePerStack": {
+                    "text": "13–30 (等級 1–18) (+25% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25,
+                                26,
+                                27,
+                                28,
+                                29,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% 額外物理攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "NoxianMightBonusAD": {
+                    "text": "30–230 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                85,
+                                95,
+                                105,
+                                130,
+                                155,
+                                180,
+                                205,
+                                230
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "DariusCleave",
+            "name": "毀滅風暴",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_decimate.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                7.75,
+                6.5,
+                5.25,
+                4
+            ],
+            "cost": [
+                25,
+                30,
+                35,
+                40,
+                45
+            ],
+            "costText": "25/30/35/40/45 魔力",
+            "range": [
+                1
+            ],
+            "summary": "達瑞斯揮舞他的斧頭造成致命旋風。受到斧刃攻擊的敵人將會比被斧柄攻擊受到更多的傷害。達瑞斯可透過斧刃命中英雄與大型野怪獲得治療效果。",
+            "description": "達瑞斯舉起他的斧頭並揮舞一圈，斧刃造成50/80/110/140/170 (+100/110/120/130/140% 物理攻擊)物理傷害，斧柄則造成17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% 物理攻擊)傷害。被斧柄命中的敵軍不會被附加絞喉堆層。\n達瑞斯每用斧刃命中一位敵方英雄或大型野怪就會回復17%已損失生命，最多回復51%。",
+            "markup": "達瑞斯舉起他的斧頭並揮舞一圈，斧刃造成<physicalDamage><number of=\"BladeDamage\">50/80/110/140/170 (+100/110/120/130/140% 物理攻擊)</number>物理傷害</physicalDamage>，斧柄則造成<physicalDamage><number of=\"HandleDamage\">17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% 物理攻擊)</number>傷害</physicalDamage>。被斧柄命中的敵軍不會被附加<keywordMajor>絞喉</keywordMajor>堆層。<br><br>達瑞斯每用斧刃命中一位敵方英雄或大型野怪就會回復<healing><number of=\"MissingHealthHeal\" unit=\"%\">17%</number>已損失生命</healing>，最多回復<healing><number of=\"MissingHealPercent\" unit=\"%\">51%</number></healing>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "總物理攻擊係數",
+                    "text": "100/110/120/130/140%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "9/7.75/6.5/5.25/4"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "25/30/35/40/45"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "InnerCircleDamagePercent": [
+                    35
+                ],
+                "MissingHealPercent": [
+                    51
+                ],
+                "MissingHealthHeal": [
+                    17
+                ],
+                "TotalADRatio": [
+                    100,
+                    110,
+                    120,
+                    130,
+                    140
+                ]
+            },
+            "formulas": {
+                "BladeDamage": {
+                    "text": "50/80/110/140/170 (+100/110/120/130/140% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100/110/120/130/140% 物理攻擊",
+                            "values": [
+                                1,
+                                1.1,
+                                1.2,
+                                1.3,
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "HandleDamage": {
+                    "text": "17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                28,
+                                38.5,
+                                49,
+                                59.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "35/38.5/42/45.5/49% 物理攻擊",
+                            "values": [
+                                0.35,
+                                0.385,
+                                0.42,
+                                0.455,
+                                0.49
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MissingHealthHeal": [
+                            10
+                        ],
+                        "TotalADRatio": [
+                            80,
+                            90,
+                            100,
+                            110,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "BladeDamage": {
+                            "text": "50/80/110/140/170 (+80/90/100/110/120% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "80/90/100/110/120% 物理攻擊",
+                                    "values": [
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "HandleDamage": {
+                            "text": "17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        17.5,
+                                        28,
+                                        38.5,
+                                        49,
+                                        59.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "28/31.5/35/38.5/42% 物理攻擊",
+                                    "values": [
+                                        0.28,
+                                        0.315,
+                                        0.35,
+                                        0.385,
+                                        0.42
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "達瑞斯舉起他的斧頭並揮舞一圈，斧刃造成50/80/110/140/170 (+80/90/100/110/120% 物理攻擊)物理傷害，斧柄則造成17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% 物理攻擊)傷害。被斧柄命中的敵軍不會被附加絞喉堆層。\n達瑞斯每用斧刃命中一位敵方英雄或大型野怪就會回復10%已損失生命，最多回復51%。",
+                    "markup": "達瑞斯舉起他的斧頭並揮舞一圈，斧刃造成<physicalDamage><number of=\"BladeDamage\">50/80/110/140/170 (+80/90/100/110/120% 物理攻擊)</number>物理傷害</physicalDamage>，斧柄則造成<physicalDamage><number of=\"HandleDamage\">17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% 物理攻擊)</number>傷害</physicalDamage>。被斧柄命中的敵軍不會被附加<keywordMajor>絞喉</keywordMajor>堆層。<br><br>達瑞斯每用斧刃命中一位敵方英雄或大型野怪就會回復<healing><number of=\"MissingHealthHeal\" unit=\"%\">10%</number>已損失生命</healing>，最多回復<healing><number of=\"MissingHealPercent\" unit=\"%\">51%</number></healing>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                270
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DariusNoxianTacticsONH",
+            "name": "殘廢打擊",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_hamstring.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                300
+            ],
+            "summary": "達瑞斯的下一次攻擊直接命中要害。當血流不止時，他們的跑速會變慢。",
+            "description": "達瑞斯的下一次普攻會造成140/145/150/155/160% 物理攻擊物理傷害並緩速90%，持續1秒。\n如果此技能擊殺目標，會返還其魔力消耗並減少50%冷卻時間。\n此技能會在造成傷害時觸發技能效果。",
+            "markup": "達瑞斯的下一次普攻會造成<physicalDamage><number of=\"EmpoweredAttackDamage\">140/145/150/155/160% 物理攻擊</number>物理傷害</physicalDamage>並<status>緩速</status><number of=\"SlowPercent\" unit=\"%\">90%</number>，持續<number of=\"SlowDuration\">1</number>秒。<br><br>如果此技能擊殺目標，會返還其魔力消耗並減少<number of=\"PercentCDRefund\" unit=\"%\">50%</number>冷卻時間。<br><br><rules>此技能會在造成傷害時觸發技能效果。</rules>",
+            "levelUp": [
+                {
+                    "name": "總物理攻擊係數",
+                    "text": "140/145/150/155/160"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.4,
+                    1.45,
+                    1.5,
+                    1.55,
+                    1.6
+                ],
+                "PercentCDRefund": [
+                    50
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    90
+                ]
+            },
+            "formulas": {
+                "EmpoweredAttackDamage": {
+                    "text": "140/145/150/155/160% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "140/145/150/155/160% 物理攻擊",
+                            "values": [
+                                1.4,
+                                1.45,
+                                1.5,
+                                1.55,
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "DariusAxeGrabCone",
+            "name": "索魂奪命",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_axe_grab.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23.5,
+                21,
+                18.5,
+                16
+            ],
+            "cost": [
+                70,
+                60,
+                50,
+                40,
+                30
+            ],
+            "costText": "70/60/50/40/30 魔力",
+            "range": [
+                535
+            ],
+            "summary": "達瑞斯打磨他的斧頭，造成的物理傷害可以無視目標比例的物理防禦。主動使用技能時，達瑞斯用斧頭將敵人拉到他的身邊。",
+            "description": "被動：達瑞斯增加20/25/30/35/40%物理穿透。\n主動：達瑞斯用他的斧頭鉤拉敵軍，造成拉拽、擊飛和持續1秒的40%緩速。",
+            "markup": "<spellPassive>被動：</spellPassive>達瑞斯增加<number of=\"PassivePercentArmorPen\" unit=\"%\">20/25/30/35/40%</number>物理穿透。<br><br><spellActive>主動：</spellActive>達瑞斯用他的斧頭鉤拉敵軍，造成<status>拉拽</status>、<status>擊飛</status>和持續<number of=\"SlowDuration\">1</number>秒的<number of=\"SlowPercent\" unit=\"%\">40%</number><status>緩速</status>。",
+            "levelUp": [
+                {
+                    "name": "百分比物理穿透",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/60/50/40/30"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "26/23.5/21/18.5/16"
+                }
+            ],
+            "values": {
+                "PassivePercentArmorPen": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    40
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                535
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DariusExecute",
+            "name": "諾克薩斯斷頭台",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_sudden_death.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100,
+                100,
+                0
+            ],
+            "costText": "100/100/0 魔力",
+            "range": [
+                460
+            ],
+            "summary": "跳躍至敵方英雄的身上，給予目標致命的一擊，直接造成真實傷害。目標身上每累加一層絞喉效果，可以再造成額外的傷害。如果目標遭到諾克薩斯斷頭台擊殺的話，暫時返還所有冷卻時間。",
+            "description": "達瑞斯跳向一名敵人並給予目標致命一擊，造成 125/250/375 (+75% 額外物理攻擊) 真實傷害。目標身上每有一層 絞喉，這個技能便會造成額外 20% 傷害，最大 250/500/750 (+150% 額外物理攻擊) 傷害。\n如果這個技能擊殺目標，達瑞斯可以在 20 秒內重新施放這個技能。這個技能在技能等級達到 3 時，即可不需消耗魔力並在擊殺時完全刷新技能的冷卻時間。",
+            "markup": "達瑞斯跳向一名敵人並給予目標致命一擊，造成 <trueDamage><number of=\"Damage\">125/250/375 (+75% 額外物理攻擊)</number> 真實傷害</trueDamage>。目標身上每有一層 <keywordMajor>絞喉</keywordMajor>，這個技能便會造成額外 <number of=\"RDamagePercentPerHemoStack\" times=\"100\" unit=\"%\">20%</number> 傷害，最大 <trueDamage><number of=\"MaximumDamage\">250/500/750 (+150% 額外物理攻擊)</number> 傷害</trueDamage>。<br><br>如果這個技能擊殺目標，達瑞斯可以在 <number of=\"RRecastDuration\">20</number> 秒內<recast>重新施放</recast>這個技能。這個技能在技能等級達到 3 時，即可不需消耗魔力並在擊殺時完全刷新技能的冷卻時間。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "125/250/375"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    125,
+                    250,
+                    375
+                ],
+                "RDamagePercentPerHemoStack": [
+                    0.2
+                ],
+                "RRecastDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "125/250/375 (+75% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                250,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 額外物理攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MaximumDamage": {
+                    "text": "250/500/750 (+150% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                500,
+                                750
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 額外物理攻擊",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3667,
+            "castRange": [
+                475
+            ],
+            "displayRange": [
+                460
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "決鬥者",
+        "自我治療"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03744
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DariusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "DariusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DariusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

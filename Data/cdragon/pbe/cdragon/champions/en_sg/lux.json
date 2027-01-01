@@ -1,0 +1,862 @@
+{
+    "id": 99,
+    "alias": "Lux",
+    "name": "Lux",
+    "title": "the Lady of Luminosity",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/99.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.2,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 99,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 440,
+        "manaPerLevel": 23.5,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LuxIlluminationPassive",
+            "name": "Illumination",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxilluminatingfraulein.png",
+            "ranks": 1,
+            "summary": "Lux's damaging spells charge the target with energy for a few seconds. Lux's next attack ignites the energy, dealing bonus magic damage (depending on Lux's level) to the target.",
+            "description": "Lux's damaging Abilities mark enemies for 6 seconds. Lux's Attacks consume the mark, dealing 30–200 (level 1–18) (+35% AP) magic damage.\nFinal Spark will consume marks on enemies it hits and refresh them.",
+            "markup": "Lux's damaging Abilities mark enemies for <number of=\"DebuffDuration\">6</number> seconds. Lux's Attacks consume the mark, dealing <magicDamage><number of=\"TotalDamage\">30–200 (level 1–18) (+35% AP)</number> magic damage</magicDamage>.<br><br><spellName>Final Spark</spellName> will consume marks on enemies it hits and refresh them.",
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "DebuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–200 (level 1–18) (+35% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "30–200 (level 1–18) (+50% AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux's damaging Abilities mark enemies for 6 seconds. Lux's Attacks consume the mark, dealing 30–200 (level 1–18) (+50% AP) magic damage.\nFinal Spark will consume marks on enemies it hits and refresh them.",
+                    "markup": "Lux's damaging Abilities mark enemies for <number of=\"DebuffDuration\">6</number> seconds. Lux's Attacks consume the mark, dealing <magicDamage><number of=\"TotalDamage\">30–200 (level 1–18) (+50% AP)</number> magic damage</magicDamage>.<br><br><spellName>Final Spark</spellName> will consume marks on enemies it hits and refresh them."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LuxLightBinding",
+            "name": "Light Binding",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxcrashingblitz2.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1175
+            ],
+            "summary": "Lux releases a sphere of light that binds and deals damage to up to two enemy units.",
+            "description": "Lux fires a ball of light, Rooting the first two enemies for 2 seconds and dealing 80/120/160/200/240 (+75% AP) magic damage to each.",
+            "markup": "Lux fires a ball of light, <status>Rooting</status> the first two enemies for <number of=\"RootDuration\">2</number> seconds and dealing <magicDamage><number of=\"TotalDamageTT\">80/120/160/200/240 (+75% AP)</number> magic damage</magicDamage> to each.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RootDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "80/120/160/200/240 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "BaseDamage": [
+                            110,
+                            150,
+                            190,
+                            230,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTT": {
+                            "text": "110/150/190/230/270 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        150,
+                                        190,
+                                        230,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux fires a ball of light, Rooting the first two enemies for 2 seconds and dealing 110/150/190/230/270 (+65% AP) magic damage to each.",
+                    "markup": "Lux fires a ball of light, <status>Rooting</status> the first two enemies for <number of=\"RootDuration\">2</number> seconds and dealing <magicDamage><number of=\"TotalDamageTT\">110/150/190/230/270 (+65% AP)</number> magic damage</magicDamage> to each."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxLightBindingDummy",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "LuxLightBindingMis",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LuxPrismaticWave",
+            "name": "Prismatic Barrier",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxprismawrap.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Lux throws her wand and bends the light around any friendly target it touches, protecting them from enemy damage.",
+            "description": "Lux throws her wand, granting 40/55/70/85/100 (+40% AP) Shield for 2.5 seconds to allies it passes through. Then it returns, granting the same Shield on its return.",
+            "details": "Both instances of Shield can stack.",
+            "markup": "Lux throws her wand, granting <shield><number of=\"TotalShieldTT\">40/55/70/85/100 (+40% AP)</number> Shield</shield> for <number of=\"ShieldDuration\">2.5</number> seconds to allies it passes through. Then it returns, granting the same <shield>Shield</shield> on its return.",
+            "levelUp": [
+                {
+                    "name": "Shield Amount",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseShieldAmount": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalShieldTT": {
+                    "text": "40/55/70/85/100 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.45
+                        ],
+                        "BaseShieldAmount": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShieldTT": {
+                            "text": "60/90/120/150/180 (+45% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% AP",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux throws her wand, granting 60/90/120/150/180 (+45% AP) Shield for 2.5 seconds to allies it passes through. Then it returns, granting the same Shield on its return.",
+                    "markup": "Lux throws her wand, granting <shield><number of=\"TotalShieldTT\">60/90/120/150/180 (+45% AP)</number> Shield</shield> for <number of=\"ShieldDuration\">2.5</number> seconds to allies it passes through. Then it returns, granting the same <shield>Shield</shield> on its return."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxPrismaticWaveMissile",
+                    "movement": "accelerating",
+                    "speed": 2200,
+                    "width": 110,
+                    "minSpeed": 500,
+                    "maxSpeed": 2200,
+                    "acceleration": -2300,
+                    "castRange": [
+                        1175
+                    ]
+                },
+                {
+                    "spell": "LuxPrismaticWaveReturn",
+                    "movement": "accelerating",
+                    "speed": 50,
+                    "width": 110,
+                    "minSpeed": 50,
+                    "maxSpeed": 2400,
+                    "acceleration": 1800,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LuxPrismaticWaveReturnDead",
+                    "movement": "accelerating",
+                    "speed": 50,
+                    "width": 110,
+                    "minSpeed": 50,
+                    "maxSpeed": 2400,
+                    "acceleration": 1800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LuxLightStrikeKugel",
+            "name": "Lucent Singularity",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxlightstrikekugel.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Fires an anomaly of twisted light to an area, which slows nearby enemies. Lux can detonate it to damage enemies in the area of effect.",
+            "description": "Lux creates a light zone that Slows by 25/30/35/40/45% and reveals the area. After 5 seconds or on Recasting this Ability, it detonates, dealing 65/115/165/215/265 (+80% AP) magic damage and Slowing for an additional 1 second.",
+            "markup": "Lux creates a light zone that <status>Slows</status> by <number of=\"SlowPercent\" unit=\"%\">25/30/35/40/45%</number> and reveals the area. After <number of=\"SlowZoneDuration\">5</number> seconds or on <recast>Recasting</recast> this Ability, it detonates, dealing <magicDamage><number of=\"TotalDamageTT\">65/115/165/215/265 (+80% AP)</number> magic damage</magicDamage> and <status>Slowing</status> for an additional <number of=\"SlowLingerDuration\">1</number> second.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "65/115/165/215/265"
+                },
+                {
+                    "name": "Movement Slow",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    115,
+                    165,
+                    215,
+                    265
+                ],
+                "SlowLingerDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "SlowZoneDuration": [
+                    5
+                ],
+                "VisionRadius": [
+                    650
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "65/115/165/215/265 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                115,
+                                165,
+                                215,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{ee9714e4}": {
+                    "text": "-0.25/-0.3/-0.35/-0.4/-0.45",
+                    "parts": [
+                        {
+                            "values": [
+                                -0.25,
+                                -0.3,
+                                -0.35,
+                                -0.4,
+                                -0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowPercent": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ]
+                    },
+                    "formulas": {
+                        "{ee9714e4}": {
+                            "text": "-0.35/-0.4/-0.45/-0.5/-0.55",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -0.35,
+                                        -0.4,
+                                        -0.45,
+                                        -0.5,
+                                        -0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux creates a light zone that Slows by 35/40/45/50/55% and reveals the area. After 5 seconds or on Recasting this Ability, it detonates, dealing 65/115/165/215/265 (+80% AP) magic damage and Slowing for an additional 1 second.",
+                    "markup": "Lux creates a light zone that <status>Slows</status> by <number of=\"SlowPercent\" unit=\"%\">35/40/45/50/55%</number> and reveals the area. After <number of=\"SlowZoneDuration\">5</number> seconds or on <recast>Recasting</recast> this Ability, it detonates, dealing <magicDamage><number of=\"TotalDamageTT\">65/115/165/215/265 (+80% AP)</number> magic damage</magicDamage> and <status>Slowing</status> for an additional <number of=\"SlowLingerDuration\">1</number> second."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxLightStrikeKugel",
+                    "speed": 1200,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LuxR",
+            "name": "Final Spark",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxfinalefunkeln.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3340
+            ],
+            "summary": "After gathering energy, Lux fires a beam of light that deals damage to all targets in the area. In addition, triggers Lux's passive ability and refreshes the Illumination debuff duration.",
+            "description": "Lux fires a dazzling ray of light, dealing 300/400/500 (+120% AP) magic damage to all enemies in a line.",
+            "markup": "Lux fires a dazzling ray of light, dealing <magicDamage><number of=\"TotalDamage\">300/400/500 (+120% AP)</number> magic damage</magicDamage> to all enemies in a line.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "60/50/40"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    300,
+                    400,
+                    500
+                ],
+                "ResetAssistWindow": [
+                    1.75
+                ],
+                "ResetPercent": [
+                    0.3,
+                    0.4,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "300/400/500 (+120% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% AP",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3340
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Burst",
+        "Long Range"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03346
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01984
+        }
+    ],
+    "attack": {
+        "castTime": 0.23355755,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LuxBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "LuxCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "LuxBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

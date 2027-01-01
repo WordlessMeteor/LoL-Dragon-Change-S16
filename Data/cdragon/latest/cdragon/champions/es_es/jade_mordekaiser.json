@@ -1,0 +1,792 @@
+{
+    "id": 60082,
+    "alias": "Jade_Mordekaiser",
+    "name": "Mordekaiser",
+    "title": "El Maestro del Metal",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60082.png",
+    "resource": "Escudo",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 501,
+        "healthPerLevel": 80,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 120,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MordekaiserPassive",
+            "name": "Hombre de hierro",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_ironman.png",
+            "ranks": 1,
+            "summary": "Un porcentaje del daño infligido con las habilidades se convierte en un escudo temporal que absorbe el daño recibido.",
+            "description": "Mordekaiser convierte un 35% del daño infligido con habilidades en un escudo temporal (máximo: 120–630 (Nivel 1–18)). El escudo disminuye en 3.6–18.9 (Nivel 1–18) por segundo.",
+            "details": "Solo tiene un 17.5% de efectividad contra súbditos.",
+            "markup": "Mordekaiser convierte un <number of=\"SiphonValue\" times=\"100\" unit=\"%\">35%</number> del daño infligido con habilidades en un <shield>escudo temporal (máximo: <number of=\"MaxShield\">120–630 (Nivel 1–18)</number>)</shield>. El escudo disminuye en <number of=\"{d4885602}\">3.6–18.9 (Nivel 1–18)</number> por segundo.",
+            "values": {
+                "Decay": [
+                    0.03
+                ],
+                "MinionSiphon": [
+                    0.175
+                ],
+                "SiphonValue": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "MaxShield": {
+                    "text": "120–630 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                150,
+                                180,
+                                210,
+                                240,
+                                270,
+                                300,
+                                330,
+                                360,
+                                390,
+                                420,
+                                450,
+                                480,
+                                510,
+                                540,
+                                570,
+                                600,
+                                630
+                            ]
+                        }
+                    ]
+                },
+                "{d4885602}": {
+                    "text": "3.6–18.9 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3.6,
+                                4.5,
+                                5.4,
+                                6.3,
+                                7.2,
+                                8.1,
+                                9,
+                                9.9,
+                                10.8,
+                                11.7,
+                                12.6,
+                                13.5,
+                                14.4,
+                                15.3,
+                                16.2,
+                                17.1,
+                                18,
+                                18.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MordekaiserQ",
+            "name": "Maza de picas",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisermaceofspades.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "25/32/39/46/53 de vida.",
+            "range": [
+                25000
+            ],
+            "summary": "El siguiente ataque de Mordekaiser es tan poderoso que golpea a hasta 3 objetivos cercanos más, lo que inflige daño y daño adicional. Si el objetivo está solo, el ataque inflige daño adicional.",
+            "description": "El siguiente ataque de Mordekaiser es tan poderoso que golpea a hasta 3 objetivos cercanos más, lo que inflige 80/110/140/170/200 (+100% DA adicional) (+40% PH adicional) de daño mágico.\nSi el objetivo está solo, inflige 132/181.5/231/280.5/330 (+165% DA adicional) (+66% PH adicional) de daño mágico.",
+            "markup": "El siguiente ataque de Mordekaiser es tan poderoso que golpea a hasta 3 objetivos cercanos más, lo que inflige <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+100% DA adicional) (+40% PH adicional)</number> de daño mágico</magicDamage>.<br><br>Si el objetivo está solo, inflige <magicDamage><number of=\"{a650e555}\">132/181.5/231/280.5/330 (+165% DA adicional) (+66% PH adicional)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Coste de vida",
+                    "text": "25/32/39/46/53"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "HealthCost": [
+                    25,
+                    32,
+                    39,
+                    46,
+                    53
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+100% DA adicional) (+40% PH adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "40% PH adicional",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{a650e555}": {
+                    "text": "132/181.5/231/280.5/330 (+165% DA adicional) (+66% PH adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                132,
+                                181.5,
+                                231,
+                                280.5,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% DA adicional",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "66% PH adicional",
+                            "values": [
+                                0.66
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserQ_Charge",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MordekaiserW",
+            "name": "Muerte sigilosa",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisercreepingdeath.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "costText": "26/32/38/44/50 de vida.",
+            "range": [
+                750
+            ],
+            "summary": "Desata una nube protectora de fragmentos metálicos para rodear a un aliado, lo que aumenta su armadura y resistencia mágica e inflige daño por segundo a los enemigos que se encuentran en la nube.",
+            "description": "Desata una nube protectora de fragmentos metálicos para rodear a un aliado durante 6 s, lo que otorga 10/15/20/25/30 de armadura y 10/15/20/25/30 de resistencia mágica e inflige 144/228/312/396/480 (+120% PH) de daño mágico durante el efecto a los enemigos cercanos.",
+            "markup": "Desata una nube protectora de fragmentos metálicos para rodear a un aliado durante <number of=\"Duration\">6</number> s, lo que otorga <scaleArmor><number of=\"DefenseStats\">10/15/20/25/30</number> de armadura</scaleArmor> y <scaleMR><number of=\"DefenseStats\">10/15/20/25/30</number> de resistencia mágica</scaleMR> e inflige <magicDamage><number of=\"TotalDamage\">144/228/312/396/480 (+120% PH)</number> de daño mágico</magicDamage> durante el efecto a los enemigos cercanos.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "144/228/312/396/480"
+                },
+                {
+                    "name": "Armadura y resistencia mágica",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Coste de vida",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    144,
+                    228,
+                    312,
+                    396,
+                    480
+                ],
+                "DefenseStats": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    6
+                ],
+                "HealthCost": [
+                    26,
+                    32,
+                    38,
+                    44,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "144/228/312/396/480 (+120% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                144,
+                                228,
+                                312,
+                                396,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% PH",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserW",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_MordekaiserWCast",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MordekaiserE",
+            "name": "Sifón de destrucción",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisersiphonofdestruction.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "costText": "24/36/48/60/72 de vida.",
+            "range": [
+                700
+            ],
+            "summary": "Mordekaiser inflige daño a los enemigos en un cono frente a él.",
+            "description": "Mordekaiser inflige daño a los enemigos en un cono frente a él, lo que inflige 70/115/160/205/250 (+60% PH) de daño mágico.",
+            "markup": "Mordekaiser inflige daño a los enemigos en un cono frente a él, lo que inflige <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Coste de vida",
+                    "text": "24/36/48/60/72"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "HealthCost": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.32,
+            "castRange": [
+                700
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MordekaiserR",
+            "name": "Hijos de la tumba",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "costText": "Sin coste",
+            "range": [
+                850
+            ],
+            "summary": "Mordekaiser maldice a un enemigo, al que roba un porcentaje de vida inicialmente y cada segundo. Si el objetivo muere mientras la habilidad sigue activa, esclaviza su alma, y esta sigue a Mordekaiser como un fantasma durante 30 s.",
+            "description": "Mordekaiser roba un 24/29/34% (+4% / 100 PH) de vida máxima como daño mágico.\nSi el objetivo muere mientras está maldito, esclaviza su alma, que seguirá a Mordekaiser como un fantasma durante 30 s. Mordekaiser obtiene un 20% de su poder de habilidad y daño de ataque, y las estadísticas del fantasma se ven mejoradas.",
+            "details": "El daño se divide en un 50% inicial y un 50% que se inflige a lo largo de 10 s.\nEl fantasma puede controlarse manteniendo pulsada la tecla Alt y usando el botón derecho del ratón o reactivando esta habilidad.",
+            "markup": "Mordekaiser roba un <magicDamage><number of=\"TotalDamage\" unit=\"%\">24/29/34% (+4% / 100 PH)</number> de vida máxima como daño mágico</magicDamage>.<br><br>Si el objetivo muere mientras está maldito, esclaviza su alma, que seguirá a Mordekaiser como un fantasma durante <number of=\"GhostDuration\">30</number> s. Mordekaiser obtiene un 20% de su <magicDamage>poder de habilidad</magicDamage> y <physicalDamage>daño de ataque</physicalDamage>, y las estadísticas del fantasma se ven mejoradas.",
+            "levelUp": [
+                {
+                    "name": "Vida robada",
+                    "text": "24/29/34%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "AdditionalArmor": [
+                    4
+                ],
+                "CloneADRatio": [
+                    0.75
+                ],
+                "CloneAPRatio": [
+                    0.75
+                ],
+                "DOTPercent": [
+                    0.5
+                ],
+                "DamageBasePercent": [
+                    24,
+                    29,
+                    34
+                ],
+                "GhostDuration": [
+                    30
+                ],
+                "InhibitorMultiplier": [
+                    1.75
+                ],
+                "InitialPercent": [
+                    0.5
+                ],
+                "StatMultiplier": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TickDamage": {
+                    "text": "1.2/1.45/1.7 (+0.2% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2,
+                                1.45,
+                                1.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.2% PH",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "24/29/34 (+4% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                29,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% PH",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "{034055fb}": {
+                    "text": "12/14.5/17 (+2% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% PH",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{8eed1af7}": {
+                    "text": "12/14.5/17 (+2% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% PH",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{d80a3bd9}": {
+                    "text": "1200/1450/1700% vida máxima del objetivo (+2% PH × vida máxima del objetivo)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "2% PH × vida máxima del objetivo",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1200/1450/1700% vida máxima del objetivo",
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_MordekaiserR_Guide",
+                    "name": "Orden: Hijos de la tumba",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg_r.png",
+                    "ranks": 3,
+                    "range": [
+                        20000
+                    ],
+                    "summary": "Mordekaiser maldice a un enemigo, al que roba un porcentaje de vida inicialmente y cada segundo. Si el objetivo muere mientras la habilidad sigue activa, esclaviza su alma, y esta sigue a Mordekaiser como un fantasma durante 30 s.",
+                    "description": "Ordena al fantasma que se mueva a la ubicación objetivo o que ataque al enemigo objetivo.\nEl fantasma seguirá a Mordekaiser durante 30 s, y Mordekaiser obtiene un 20% de su poder de habilidad y daño de ataque.\nEl fantasma puede controlarse manteniendo pulsada la tecla Alt y usando el botón derecho del ratón.",
+                    "markup": "<mainText>Ordena al fantasma que se mueva a la ubicación objetivo o que ataque al enemigo objetivo.<br><br>El fantasma seguirá a Mordekaiser durante 30 s, y Mordekaiser obtiene un 20% de su poder de habilidad y daño de ataque.<br><br><font color='#99FF99'>El fantasma puede controlarse manteniendo pulsada la tecla Alt y usando el botón derecho del ratón.</font></mainText>",
+                    "levelUp": [
+                        {
+                            "name": "Enfriamiento",
+                            "text": "0"
+                        }
+                    ],
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                850
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Duelista",
+        "Daño continuo"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MordekaiserBasicAttack",
+            "probability": 1.2,
+            "castTime": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MordekaiserBasicAttack2",
+            "castTime": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

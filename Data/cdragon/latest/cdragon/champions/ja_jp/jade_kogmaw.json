@@ -1,0 +1,747 @@
+{
+    "id": 60096,
+    "alias": "Jade_KogMaw",
+    "name": "コグ＝マウ",
+    "title": "深淵のアギト",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60096.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 17.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.65,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 524,
+        "healthPerLevel": 84,
+        "healthRegen": 1.11,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KogMawPassive",
+            "name": "イカシアの自爆",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_icathiansurprise.png",
+            "ranks": 1,
+            "summary": "体力がゼロになると体内で連鎖反応が起こり、数秒後に体が破裂して周囲の敵にダメージを与える。",
+            "description": "倒されてから4秒間は動き続けることが可能で、ゴースト化し、効果時間中に徐々に移動速度が37.5%増加する。効果時間の最後に爆発して周囲の敵に125–550 (レベル 1–18)の確定ダメージを与える。",
+            "details": "ゴースト化したユニットは他のユニットをすり抜けて移動できる。",
+            "markup": "倒されてから<number of=\"passiveDuration\">4</number>秒間は動き続けることが可能で、ゴースト化し、効果時間中に徐々に<speed>移動速度</speed>が<number of=\"TooltipMS\" times=\"100\" unit=\"%\">37.5%</number>増加する。効果時間の最後に爆発して周囲の敵に<trueDamage><number of=\"PassiveDamage\">125–550 (レベル 1–18)</number>の確定ダメージ</trueDamage>を与える。",
+            "values": {
+                "TooltipMS": [
+                    0.375
+                ],
+                "passiveDuration": [
+                    4
+                ],
+                "scalingMS": [
+                    0.025
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "125–550 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                150,
+                                175,
+                                200,
+                                225,
+                                250,
+                                275,
+                                300,
+                                325,
+                                350,
+                                375,
+                                400,
+                                425,
+                                450,
+                                475,
+                                500,
+                                525,
+                                550
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawPassiveBuff",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KogMawQ",
+            "name": "腐食粘液",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_causticspittle.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 マナ",
+            "range": [
+                625
+            ],
+            "summary": "苛性の粘液を飛ばし、対象にダメージを与えて、物理防御と魔法防御を低下させる。",
+            "description": "自動効果: 攻撃速度が10/15/20/25/30%増加する。\n発動効果: 苛性の粘液を飛ばし、最初に命中した敵に60/110/160/210/260 (+70% 魔力)の魔法ダメージを与え、4秒間、物理防御と魔法防御を5/10/15/20/25低下させる。",
+            "markup": "<spellPassive>自動効果:</spellPassive> <attackSpeed>攻撃速度が<number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></attackSpeed>増加する。<br><br><spellActive>発動効果:</spellActive> 苛性の粘液を飛ばし、最初に命中した敵に<magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"DebuffDuration\">4</number>秒間、<scaleArmor>物理防御</scaleArmor>と<scaleMR>魔法防御</scaleMR>を<number of=\"ArmorShred\">5/10/15/20/25</number>低下させる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "攻撃速度%",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "物理防御と魔法防御の反映率",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "ArmorShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MagicShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "PassiveAttackSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawQ",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KogMawW",
+            "name": "有機性魔力砲",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_bioarcanebarrage.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                530
+            ],
+            "summary": "通常攻撃の射程距離が増加し、対象の最大体力に比例した魔法ダメージを与える。",
+            "description": "8秒間、射程距離が130/150/170/190/210増加して、通常攻撃が最大体力に応じて2/3/4/5/6% (+1% / 100 魔力)の魔法ダメージ通常攻撃時効果を追加で与える。",
+            "details": "モンスターに対しては最大で100の魔法ダメージを与える。",
+            "markup": "<number of=\"Duration\">8</number>秒間、射程距離が<number of=\"Range\">130/150/170/190/210</number>増加して、通常攻撃が<magicDamage>最大体力に応じて<number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2/3/4/5/6% (+1% / 100 魔力)</number>の魔法ダメージ</magicDamage><OnHit>通常攻撃時効果</OnHit>を追加で与える。",
+            "levelUp": [
+                {
+                    "name": "射程",
+                    "text": "130/150/170/190/210"
+                },
+                {
+                    "name": "最大体力ダメージ",
+                    "text": "2/3/4/5/6%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "Duration": [
+                    8
+                ],
+                "MaxHealthDamage": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "MonsterDamageCap": [
+                    100
+                ],
+                "Range": [
+                    130,
+                    150,
+                    170,
+                    190,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "2/3/4/5/6% (+1% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 魔力",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawWAttack",
+                    "speed": 1800,
+                    "width": 100,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                530
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KogMawE",
+            "name": "ヴォイド分泌液",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_voidooze.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 マナ",
+            "range": [
+                1200
+            ],
+            "summary": "敵を貫通する謎の粘液を発射し、命中した敵ユニットにダメージを与える。粘液は通過したエリアにしばらく残り、踏んだ敵にスロウ効果を付与する。",
+            "description": "胆液を吐き出して60/110/160/210/260 (+70% 魔力)の魔法ダメージを与え、その跡に3秒間、粘液を残す。粘液内の敵は20/28/36/44/52%のスロウ効果を受ける。",
+            "markup": "胆液を吐き出して<magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与え、その跡に<number of=\"TrailDuration\">3</number>秒間、粘液を残す。粘液内の敵は<number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/28/36/44/52%</number>の<status>スロウ効果</status>を受ける。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "LingeringSlowDuration": [
+                    0.25
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TrailDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawEMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1280
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KogMawR",
+            "name": "生体空撃砲",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_livingartillery.png",
+            "ranks": 3,
+            "cooldown": [
+                2,
+                1.5,
+                1
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                1400,
+                1700,
+                2000
+            ],
+            "summary": "射程の長い砲弾を発射してダメージを与えるとともに、対象を可視状態にする。ただし、このスキルを短時間に連発すると、消費マナが増加する。",
+            "description": "遠距離から酸を発射し、爆発した範囲内の敵に80/120/160 (+30% 魔力) (+50% 増加攻撃力)魔法ダメージを与える。チャンピオンに対してはダメージが180/270/360 (+30% 魔力) (+50% 増加攻撃力)に増加する。命中した対象を4秒間可視化する。\n6秒以内に続けてこのスキルを使用すると、マナコストが追加で40増加する(最大: 400マナ)。",
+            "markup": "遠距離から酸を発射し、爆発した範囲内の敵に<magicDamage><number of=\"TotalDamage\">80/120/160 (+30% 魔力) (+50% 増加攻撃力)</number>魔法ダメージ</magicDamage>を与える。チャンピオンに対してはダメージが<magicDamage><number of=\"{5d79b569}\">180/270/360 (+30% 魔力) (+50% 増加攻撃力)</number></magicDamage>に増加する。命中した対象を<number of=\"VisionDebuffDuration\">4</number>秒間可視化する。<br><br><number of=\"ManaCostDuration\">6</number>秒以内に続けてこのスキルを使用すると、<scaleMana>マナコストが追加で<number of=\"BaseCost\">40</number></scaleMana>増加する(最大: <scaleMana><number of=\"ManaCostCap\">400</number>マナ</scaleMana>)。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "射程",
+                    "text": "1400/1700/2000"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "2/1.5/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AOERadius": [
+                    240
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseCost": [
+                    40
+                ],
+                "ChampionDamageMultiplier": [
+                    2.25
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160
+                ],
+                "ManaCostCap": [
+                    400
+                ],
+                "ManaCostDuration": [
+                    6
+                ],
+                "MaxExtraCost": [
+                    360
+                ],
+                "Range": [
+                    130,
+                    155,
+                    180
+                ],
+                "VisionDebuffDuration": [
+                    4
+                ],
+                "VisionRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160 (+30% 魔力) (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{3196f833}": {
+                    "text": "180/270/360",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        }
+                    ]
+                },
+                "{5d79b569}": {
+                    "text": "180/270/360 (+30% 魔力) (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1400,
+                1700,
+                2000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ハイパーキャリー",
+        "通常攻撃"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.24996002,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KogMawBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KogMawCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KogMawBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

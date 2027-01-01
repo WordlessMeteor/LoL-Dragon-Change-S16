@@ -1,0 +1,750 @@
+{
+    "id": 60105,
+    "alias": "Jade_Fizz",
+    "name": "飞斯",
+    "title": "深海顽童",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60105.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 20.1,
+        "armorPerLevel": 3.4,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 86,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.3100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FizzPassive",
+            "name": "灵巧海族",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpassive.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                600
+            ],
+            "summary": "飞斯灵敏的动作让他可以不受阻碍地在目标间自由移动，同时会降低受到的普攻伤害。",
+            "description": "飞斯灵敏的动作让他可以不受阻碍地在目标间自由移动，同时会使受到的普攻伤害降低4/6/8/10/12/14 (等级 1/4/7/10/13/16)。",
+            "markup": "飞斯灵敏的动作让他可以不受阻碍地在目标间自由移动，同时会使受到的普攻伤害降低<number of=\"DamageReductionCalc\">4/6/8/10/12/14 (等级 1/4/7/10/13/16)</number>。",
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4/6/8/10/12/14 (等级 1/4/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                12,
+                                12,
+                                12,
+                                14,
+                                14,
+                                14
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FizzQ",
+            "name": "现捞海胆",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpiercingstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                550
+            ],
+            "summary": "飞斯突袭目标并穿过其身体，造成魔法伤害并触发命中效果。",
+            "description": "飞斯冲刺穿过目标，造成普攻伤害并额外造成10/40/70/100/130 (+40% 法术强度) 魔法伤害。此技能可触发命中效果。",
+            "markup": "飞斯冲刺穿过目标，造成普攻伤害并额外造成<magicDamage><number of=\"QDamage\">10/40/70/100/130 (+40% 法术强度)</number> 魔法伤害</magicDamage>。此技能可触发命中效果。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "DashDistance": [
+                    600
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/40/70/100/130 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FizzW",
+            "name": "海神三叉戟",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzseastonepassive.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                600
+            ],
+            "summary": "飞斯的三叉戟会撕裂敌人，造成基于目标已损失生命值的魔法伤害。",
+            "description": "被动： 菲兹的攻击会撕裂敌人，在 3 秒内造成 30/40/50/60/70 (+35% 法术强度) 加上 4/5/6/7/8% 目标已损失生命值的 魔法伤害 。（对小兵的最大 300 ）。\n主动： 在 5 秒内，菲兹的攻击会额外造成 10/15/20/25/30 (+20% 法术强度) 魔法伤害 ，并对目标施加 重创 ，使其受到的治疗效果降低 50%。",
+            "details": "重创：降低治疗和回复效果的效能。",
+            "markup": "<spellPassive>被动：</spellPassive> 菲兹的攻击会撕裂敌人，在 <number of=\"PassiveDoTDuration\">3</number> 秒内造成 <magicDamage><number of=\"DoTDamage\">30/40/50/60/70 (+35% 法术强度)</number> 加上 <number of=\"MaxHealthScaling\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></magicDamage> 目标已损失生命值的 <magicDamage>魔法伤害</magicDamage> 。（对小兵的最大 <number of=\"MaxMonsterDamage\">300</number> ）。<br><br><spellActive>主动：</spellActive> 在 <number of=\"ActiveDuration\">5</number> 秒内，菲兹的攻击会额外造成 <magicDamage><number of=\"ActiveDamage\">10/15/20/25/30 (+20% 法术强度)</number> 魔法伤害</magicDamage> ，并对目标施加 <status>重创</status> ，使其受到的治疗效果降低 <number of=\"GrievousWounds\" times=\"100\" unit=\"%\">50%</number>。",
+            "levelUp": [
+                {
+                    "name": "被动伤害",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "已损失生命伤害",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "主动伤害",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ActiveDuration": [
+                    5
+                ],
+                "ActiveRatio": [
+                    0.2
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "DoTRatio": [
+                    0.35
+                ],
+                "DotRate": [
+                    0.5
+                ],
+                "GrievousWounds": [
+                    0.5
+                ],
+                "MaxHealthScaling": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxMonsterDamage": [
+                    300
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "WoundsDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "10/15/20/25/30 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/40/50/60/70 (+35% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 法术强度",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FizzE",
+            "name": "爱玩小飞/调皮小飞",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzjump.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 魔力",
+            "range": [
+                400
+            ],
+            "summary": "飞斯跳到空中，利用三叉戟优雅降落并进入不可选定状态。飞斯跳到空中，利用三叉戟优雅降落并进入不可选定状态。处于这一状态时，飞斯可以选择猛击地面，或再次跳跃并打击落地。",
+            "description": "飞斯朝你的鼠标方向跃起，跳到他的三叉戟上，期间无法被选中，随后猛击地面，对附近敌人造成 70/120/170/220/270 (+75% 法术强度) 魔法伤害 并使他们减速 ，减速幅度为40/45/50/55/60%，持续2秒。\n当飞斯站在长矛上时再次释放该技能，会让飞斯再次朝你的鼠标方向跳跃，并在较小范围内对附近敌人造成 70/120/170/220/270 (+75% 法术强度)魔法伤害，而不是猛击地面。",
+            "markup": "飞斯朝你的鼠标方向跃起，跳到他的三叉戟上，期间无法被选中，随后猛击地面，对附近敌人造成 <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% 法术强度)</number> 魔法伤害</magicDamage> 并使他们减速 ，<status>减速</status>幅度为<number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number>，持续<number of=\"SlowDuration\">2</number>秒。<br><br>当飞斯站在长矛上时再次释放该技能，会让飞斯再次朝你的鼠标方向跳跃，并在较小范围内对附近敌人造成 <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% 法术强度)</number>魔法伤害</magicDamage>，而不是猛击地面。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "缓速",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "70/120/170/220/270 (+75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "飞斯朝你的鼠标方向跃起，跳到他的三叉戟上，期间无法被选中，随后猛击地面，对附近敌人造成 70/120/170/220/270 (+75% 法术强度) 魔法伤害 并使他们减速 ，减速幅度为50/55/60/65/70%，持续2秒。\n当飞斯站在长矛上时再次释放该技能，会让飞斯再次朝你的鼠标方向跳跃，并在较小范围内对附近敌人造成 70/120/170/220/270 (+75% 法术强度)魔法伤害，而不是猛击地面。",
+                    "markup": "飞斯朝你的鼠标方向跃起，跳到他的三叉戟上，期间无法被选中，随后猛击地面，对附近敌人造成 <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% 法术强度)</number> 魔法伤害</magicDamage> 并使他们减速 ，<status>减速</status>幅度为<number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number>，持续<number of=\"SlowDuration\">2</number>秒。<br><br>当飞斯站在长矛上时再次释放该技能，会让飞斯再次朝你的鼠标方向跳跃，并在较小范围内对附近敌人造成 <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% 法术强度)</number>魔法伤害</magicDamage>，而不是猛击地面。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FizzR",
+            "name": "海之霸主",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzmarinerdoom.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1275
+            ],
+            "summary": "飞斯放出一条魔法小鱼。小鱼会附着在敌人身上，或停留在地面上；附着在英雄身上时会使其减速。短暂延迟后，一条鲨鱼会从地下冲出，对小鱼周围的敌人造成伤害并将其击退。",
+            "description": "飞斯朝目标位置放出一条魔法小鱼，小鱼可以附着在敌方英雄身上，使其减速50/60/70%，持续1.5秒。如果小鱼没有命中敌方英雄，则会在地面上停留一小段时间，并附着到任何踩到它的敌方英雄身上。\n1.5秒后，一条鲨鱼会从地下冲出，在大范围内造成200/325/450 (+100% 法术强度)魔法伤害，击飞被小鱼附着的目标，击退 其他敌人，并使所有被击中的敌人减速50/60/70%，持续1.5秒。",
+            "markup": "飞斯朝目标位置放出一条魔法小鱼，小鱼可以附着在敌方英雄身上，使其<status>减速</status><number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number>，持续<number of=\"SlowDuration\">1.5</number>秒。如果小鱼没有命中敌方英雄，则会在地面上停留一小段时间，并附着到任何踩到它的敌方英雄身上。<br><br><number of=\"DetonationTime\">1.5</number>秒后，一条鲨鱼会从地下冲出，在大范围内造成<magicDamage><number of=\"TotalDamage\">200/325/450 (+100% 法术强度)</number>魔法伤害</magicDamage>，<status>击飞</status>被小鱼附着的目标，<status>击退</status> 其他敌人，并使所有被击中的敌人<status>减速</status><number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number>，持续<number of=\"SlowDuration\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "缓速",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "AOESize": [
+                    350
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DetonationTime": [
+                    1.5
+                ],
+                "KnockDistance": [
+                    150
+                ],
+                "KnockModifier": [
+                    150
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SnagDistance": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_FizzRMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1275
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "爆发型",
+        "机动型"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzWBasicAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,792 @@
+{
+    "id": 60106,
+    "alias": "Jade_Volibear",
+    "name": "Volibear",
+    "title": "Das Donnergrollen",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60106.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.65789473,
+        "attackSpeedPerLevel": 2.67,
+        "attackSpeedRatio": 0.65789473,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 526,
+        "healthPerLevel": 86,
+        "healthRegen": 1.53,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 30,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VolibearP",
+            "name": "Auserwählter des Sturms",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearpassive.png",
+            "ranks": 1,
+            "summary": "Regeneriert Leben, nachdem er mit niedrigem Leben Schaden erlitten hat.",
+            "description": "Wenn Volibear unter 30% Leben fällt, regeneriert er über 6 Sekunden 30% maximales Leben Leben. Dieser Effekt hat eine Abklingzeit von 120 Sekunden.",
+            "markup": "Wenn Volibear unter <healing><number of=\"HealthThreshold\" times=\"100\" unit=\"%\">30%</number> Leben</healing> fällt, regeneriert er über <number of=\"Duration\">6</number> Sekunden <healing><number of=\"TotalHeal\">30% maximales Leben</number> Leben</healing>. Dieser Effekt hat eine Abklingzeit von <number of=\"Cooldown\">120</number> Sekunden.",
+            "values": {
+                "Cooldown": [
+                    120
+                ],
+                "Duration": [
+                    6
+                ],
+                "HatredDamageMultiplier": [
+                    1.01
+                ],
+                "HatredKillGold": [
+                    11
+                ],
+                "HealthThreshold": [
+                    0.3
+                ],
+                "MaxHealthHealRatio": [
+                    0.3
+                ],
+                "RivalScanRange": [
+                    25000
+                ],
+                "ZileanKillGold": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "30% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "30% maximales Leben",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{ee20c691}": {
+                    "text": "5% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% maximales Leben",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VolibearQ",
+            "name": "Donnerrollen",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Du erhältst Lauftempo und wirfst mit deinem nächsten Angriff einen Gegner durch die Luft.",
+            "description": "Volibear läuft auf allen Vieren weiter, um seine Gegner zu jagen, und erhält 4 Sekunden lang 15% Lauftempo. Dieser Bonus wird auf 30/35/40/45/50% Lauftempo erhöht, wenn er sich auf gegnerische Champions zubewegt.\nVolibears nächster Angriff während dieser Zeit verursacht 30/60/90/120/150 (+100% AD) normalen Schaden und schleudert das Ziel hinter ihn.",
+            "markup": "Volibear läuft auf allen Vieren weiter, um seine Gegner zu jagen, und erhält <number of=\"Duration\">4</number> Sekunden lang <speed><number of=\"BaseMoveSpeed\" times=\"100\" unit=\"%\">15%</number> Lauftempo</speed>. Dieser Bonus wird auf <speed><number of=\"ChaseMoveSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> Lauftempo</speed> erhöht, wenn er sich auf gegnerische Champions zubewegt.<br><br>Volibears nächster Angriff während dieser Zeit verursacht <physicalDamage><number of=\"TotalAttackDamage\">30/60/90/120/150 (+100% AD)</number> normalen Schaden</physicalDamage> und schleudert das Ziel hinter ihn.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Lauftempo beim Verfolgen",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "AssistDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseMoveSpeed": [
+                    0.15
+                ],
+                "ChaseMemoryDuration": [
+                    1.5
+                ],
+                "ChaseMoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "ChaseRange": [
+                    2000
+                ],
+                "CooldownAfterBuff": [
+                    12,
+                    11,
+                    10,
+                    9,
+                    8
+                ],
+                "Duration": [
+                    4
+                ],
+                "FlipArcDistance": [
+                    70
+                ],
+                "FlipDistance": [
+                    400
+                ],
+                "FlipDuration": [
+                    0.5
+                ],
+                "FlipGravity": [
+                    60
+                ],
+                "FlipSpeed": [
+                    150
+                ],
+                "PreAttackLockDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritMultiplier": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackDamage": {
+                    "text": "30/60/90/120/150 (+100% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/60/90/120/150",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{a53a3886}": {
+                    "text": "12/11/10/9/8",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                11,
+                                10,
+                                9,
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VolibearW",
+            "name": "Blutrausch",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearw.png",
+            "ranks": 5,
+            "cooldown": [
+                18
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Angriffe gewähren Angriffstempo. Bei maximalen Steigerungen beißt du einen Gegner und fügst ihm Schaden zu, der sich erhöht, je niedriger sein Leben ist.",
+            "description": "Passiv: Volibear erhält mit jedem Angriff 8/11/14/17/20% Angriffstempo. Dieser Bonus ist bis zu 3-mal steigerbar (insgesamt 24/33/42/51/60% Angriffstempo).\nAktiv: Wenn Volibear 3 Steigerungen von Blutrausch hat, kann er einen Gegner beißen, um ihm 80/125/170/215/260 (+15% zusätzliches Leben) normalen Schaden zuzufügen, der mit dem fehlenden Leben des Ziels skaliert und bis zu 160/250/340/430/520 (+30% zusätzliches Leben) normalen Schaden verursacht.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Volibear erhält mit jedem Angriff <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> Angriffstempo</attackSpeed>. Dieser Bonus ist bis zu <number of=\"MaxStacks\">3</number>-mal steigerbar (insgesamt <attackSpeed><number of=\"{ce39a9a4}\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> Angriffstempo</attackSpeed>).<br><br><spellActive>Aktiv:</spellActive> Wenn Volibear <number of=\"MaxStacks\">3</number> Steigerungen von <spellName>Blutrausch</spellName> hat, kann er einen Gegner beißen, um ihm <physicalDamage><number of=\"{f9940c9e}\">80/125/170/215/260 (+15% zusätzliches Leben)</number> normalen Schaden</physicalDamage> zuzufügen, der mit dem fehlenden Leben des Ziels skaliert und bis zu <physicalDamage><number of=\"MaximumDamage\">160/250/340/430/520 (+30% zusätzliches Leben)</number> normalen Schaden</physicalDamage> verursacht.",
+            "levelUp": [
+                {
+                    "name": "Angriffstempo pro Steigerung",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BonusHealthRatio": [
+                    0.15
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "StackDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "MaximumDamage": {
+                    "text": "160/250/340/430/520 (+30% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                160,
+                                250,
+                                340,
+                                430,
+                                520
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "30% zusätzliches Leben",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+15% zusätzliches Leben) (+80/125/170/215/260 × fehlendes Leben des Ziels (%)) (+15% zusätzliches Leben × fehlendes Leben des Ziels (%))",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% zusätzliches Leben",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus health*target's missing health share",
+                            "text": "15% zusätzliches Leben × fehlendes Leben des Ziels (%)",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "target's missing health share",
+                            "text": "80/125/170/215/260 × fehlendes Leben des Ziels (%)",
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        }
+                    ]
+                },
+                "{ce39a9a4}": {
+                    "text": "24/33/42/51/60%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.33,
+                                0.42,
+                                0.51,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f9940c9e}": {
+                    "text": "80/125/170/215/260 (+15% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% zusätzliches Leben",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VolibearE",
+            "name": "Majestätisches Gebrüll",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibeare.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                425
+            ],
+            "summary": "Füge Gegnern in der Nähe Schaden zu und verlangsame sie und versetze Vasallen und Monster in Furcht.",
+            "description": "Volibear brüllt, fügt Gegnern in der Nähe 60/105/150/195/240 (+60% AP) magischen Schaden zu und verlangsamt sie 3 Sekunden lang um 30/35/40/45/50%. Vasallen und Monster werden zudem in Furcht versetzt.",
+            "markup": "Volibear brüllt, fügt Gegnern in der Nähe <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+60% AP)</number> magischen Schaden</magicDamage> zu und <status>verlangsamt</status> sie <number of=\"SlowDuration\">3</number> Sekunden lang um <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>. Vasallen und Monster werden zudem in <status>Furcht</status> versetzt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "FearDuration": [
+                    3
+                ],
+                "NonChampionExtraSlow": [
+                    0.49
+                ],
+                "Radius": [
+                    425
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VolibearR",
+            "name": "Donnerpranken",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Normale Angriffe verursachen Kettenblitzschaden.",
+            "description": "Volibear kanalisiert den Sturm für 12 Sekunden, wodurch seine normalen Angriffe zusätzlich 75/115/155 (+30% AP) magischen Schaden verursachen und auf 4 Gegner in der Nähe überspringen.",
+            "markup": "Volibear kanalisiert den Sturm für <number of=\"Duration\">12</number> Sekunden, wodurch seine normalen Angriffe zusätzlich <magicDamage><number of=\"TotalDamage\">75/115/155 (+30% AP)</number> magischen Schaden</magicDamage> verursachen und auf <number of=\"ChainTargets\">4</number> Gegner in der Nähe überspringen.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "75/115/155"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155
+                ],
+                "BounceRevealRadius": [
+                    10
+                ],
+                "CasterRevealRadius": [
+                    250
+                ],
+                "ChainMarkerDuration": [
+                    0.25
+                ],
+                "ChainRange": [
+                    500
+                ],
+                "ChainTargets": [
+                    4
+                ],
+                "Duration": [
+                    12
+                ],
+                "RevealDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duellant",
+        "Zäh"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VolibearBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VolibearCritAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VolibearBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

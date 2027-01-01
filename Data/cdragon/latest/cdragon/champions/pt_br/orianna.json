@@ -1,0 +1,809 @@
+{
+    "id": 61,
+    "alias": "Orianna",
+    "name": "Orianna",
+    "title": "a Donzela Mecânica",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/61.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 20,
+        "armorPerLevel": 4.2,
+        "attackDamage": 44,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 565,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 26,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OriannaP",
+            "name": "Dando Corda",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannap.png",
+            "ranks": 1,
+            "summary": "Os Ataques de Orianna causam Dano Mágico adicional. O dano aumenta a cada vez que ela Ataca o mesmo alvo.",
+            "description": "As Habilidades de Orianna são originadas em sua Esfera. A Esfera de Orianna retorna automaticamente caso fique muito distante dela.\nOs Ataques de Orianna causam 10–50 (Nível 1–18) (+15% PdH) de Dano Mágico adicional. Ataques subsequentes contra o mesmo alvo dentro de 4s causam 1.5–7.5 (Nível 1–18) (+2.25% PdH) de Dano Mágico adicional (máximo de 3–15 (Nível 1–18) (+4.5% PdH) de dano).",
+            "markup": "As Habilidades de Orianna são originadas em sua <keywordMajor>Esfera</keywordMajor>. A <keywordMajor>Esfera</keywordMajor> de Orianna retorna automaticamente caso fique muito distante dela.<br><br>Os Ataques de Orianna causam <magicDamage><number of=\"TotalDamage\">10–50 (Nível 1–18) (+15% PdH)</number> de Dano Mágico</magicDamage> adicional. Ataques subsequentes contra o mesmo alvo dentro de <number of=\"StackDuration\">4</number>s causam <magicDamage><number of=\"StackDamage\">1.5–7.5 (Nível 1–18) (+2.25% PdH)</number> de Dano Mágico</magicDamage> adicional (máximo de <magicDamage><number of=\"StackDamageMax\">3–15 (Nível 1–18) (+4.5% PdH)</number> de dano</magicDamage>).",
+            "values": {
+                "APRatio": [
+                    0.15
+                ],
+                "StackCount": [
+                    2
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackMult": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "StackDamage": {
+                    "text": "1.5–7.5 (Nível 1–18) (+2.25% PdH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.85294,
+                                2.20588,
+                                2.55882,
+                                2.91176,
+                                3.26471,
+                                3.61765,
+                                3.97059,
+                                4.32353,
+                                4.67647,
+                                5.02941,
+                                5.38235,
+                                5.73529,
+                                6.08824,
+                                6.44118,
+                                6.79412,
+                                7.14706,
+                                7.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.25% PdH",
+                            "values": [
+                                0.0225
+                            ]
+                        }
+                    ]
+                },
+                "StackDamageMax": {
+                    "text": "3–15 (Nível 1–18) (+4.5% PdH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.70588,
+                                4.41176,
+                                5.11765,
+                                5.82353,
+                                6.52941,
+                                7.23529,
+                                7.94118,
+                                8.64706,
+                                9.35294,
+                                10.0588,
+                                10.7647,
+                                11.4706,
+                                12.1765,
+                                12.8824,
+                                13.5882,
+                                14.2941,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.5% PdH",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "10–50 (Nível 1–18) (+15% PdH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PdH",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "OrianaIzunaCommand",
+            "name": "Comando: Atacar",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                815
+            ],
+            "summary": "Orianna comanda sua Esfera para avançar no local-alvo, causando Dano Mágico ao longo do caminho (causa menos dano a alvos subsequentes). A Esfera permanece no mesmo lugar após o comando.",
+            "description": "Orianna comanda que sua Esfera se mova para uma área, causando 60/90/120/150/180 (+60% PdH) de Dano Mágico aos inimigos que ela atravessar em seu trajeto e aos inimigos próximos ao destino.\nO dano é reduzido para 42/63/84/105/126 (+42% PdH) de Dano Mágico para inimigos após o primeiro acerto.",
+            "markup": "Orianna comanda que sua <keywordMajor>Esfera</keywordMajor> se mova para uma área, causando <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+60% PdH)</number> de Dano Mágico</magicDamage> aos inimigos que ela atravessar em seu trajeto e aos inimigos próximos ao destino.<br><br>O dano é reduzido para <magicDamage><number of=\"ReducedDamage\">42/63/84/105/126 (+42% PdH)</number> de Dano Mágico</magicDamage> para inimigos após o primeiro acerto.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ReducedDamagePercent": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "42/63/84/105/126 (+42% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                63,
+                                84,
+                                105,
+                                126
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42% PdH",
+                            "values": [
+                                0.42
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaIzuna",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "displayRange": [
+                815
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OrianaDissonanceCommand",
+            "name": "Comando: Dissonância",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                225
+            ],
+            "summary": "Orianna comanda que sua Esfera desfira um pulso de energia, causando Dano Mágico ao seu redor. Isso deixa para trás um campo que aumenta a Velocidade de Movimento de aliados e causa Lentidão aos inimigos.",
+            "description": "Orianna ordena que sua Esfera lance um pulso elétrico, causando 70/110/150/190/230 (+85% PdH) de Dano Mágico a inimigos próximos.\nO pulso deixa para trás um campo de energia por 3s, causando 20/25/30/35/40% de Lentidão a inimigos e concedendo 20/25/30/35/40% de Velocidade de Movimento adicional a aliados, que decai ao longo de 2s.",
+            "markup": "Orianna ordena que sua <keywordMajor>Esfera</keywordMajor> lance um pulso elétrico, causando <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+85% PdH)</number> de Dano Mágico</magicDamage> a inimigos próximos.<br><br>O pulso deixa para trás um campo de energia por <number of=\"FieldDuration\">3</number>s, causando <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> de <status>Lentidão</status> a inimigos e concedendo <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> de Velocidade de Movimento</speed> adicional a aliados, que decai ao longo de <number of=\"SlowAndHasteDuration\">2</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Velocidade de Movimento",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "FieldDuration": [
+                    3
+                ],
+                "HasteAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAndHasteDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+85% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% PdH",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+60% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PdH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Orianna ordena que sua Esfera lance um pulso elétrico, causando 70/110/150/190/230 (+60% PdH) de Dano Mágico a inimigos próximos.\nO pulso deixa para trás um campo de energia por 3s, causando 20/25/30/35/40% de Lentidão a inimigos e concedendo 20/25/30/35/40% de Velocidade de Movimento adicional a aliados, que decai ao longo de 2s.",
+                    "markup": "Orianna ordena que sua <keywordMajor>Esfera</keywordMajor> lance um pulso elétrico, causando <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% PdH)</number> de Dano Mágico</magicDamage> a inimigos próximos.<br><br>O pulso deixa para trás um campo de energia por <number of=\"FieldDuration\">3</number>s, causando <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> de <status>Lentidão</status> a inimigos e concedendo <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> de Velocidade de Movimento</speed> adicional a aliados, que decai ao longo de <number of=\"SlowAndHasteDuration\">2</number>s."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OrianaRedactCommand",
+            "name": "Comando: Proteger",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannae.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1095
+            ],
+            "summary": "Orianna comanda que sua Esfera se prenda a um Campeão aliado, concedendo a ele um Escudo e causando Dano Mágico a qualquer inimigo que ela atravessar em seu trajeto. Além disso, a Esfera concede Armadura e Resistência Mágica adicionais ao Campeão ao qual estiver presa.",
+            "description": "Passivo: a Esfera adiciona 6/12/18/24/30 de Armadura e 6/12/18/24/30 de Resistência Mágica ao Campeão aliado a que estiver conectada.\nAtivo: Orianna comanda que sua Esfera se prenda a um Campeão aliado, concedendo 55/90/125/160/195 (+45% PdH) de Escudo por 2.5s. Os inimigos atingidos pela Esfera sofrem 60/90/120/150/180 (+30% PdH) de Dano Mágico.",
+            "markup": "<spellPassive>Passivo: </spellPassive>a <keywordMajor>Esfera</keywordMajor> adiciona <scaleArmor><number of=\"DefenseBonus\">6/12/18/24/30</number> de Armadura</scaleArmor> e <scaleMR><number of=\"DefenseBonus\">6/12/18/24/30</number> de Resistência Mágica</scaleMR> ao Campeão aliado a que estiver conectada.<br><br><spellActive>Ativo: </spellActive>Orianna comanda que sua <keywordMajor>Esfera</keywordMajor> se prenda a um Campeão aliado, concedendo <shield><number of=\"TotalShieldTooltip\">55/90/125/160/195 (+45% PdH)</number> de Escudo</shield> por <number of=\"ShieldDuration\">2.5</number>s. Os inimigos atingidos pela <keywordMajor>Esfera</keywordMajor> sofrem <magicDamage><number of=\"TotalDamageTooltip\">60/90/120/150/180 (+30% PdH)</number> de Dano Mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Armadura adicional",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Resistência Mágica adicional",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Quantidade do escudo",
+                    "text": "55/90/125/160/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DefenseBonus": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "ShieldAmount": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/90/120/150/180 (+30% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PdH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldTooltip": {
+                    "text": "55/90/125/160/195 (+45% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PdH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaRedact",
+                    "speed": 1850,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1120
+            ],
+            "displayRange": [
+                1095
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OrianaDetonateCommand",
+            "name": "Comando: Onda de Choque",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannar.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                410
+            ],
+            "summary": "Orianna comanda sua Esfera para desferir uma onda de choque, causando Dano Mágico e deslocando inimigos próximos em direção à Esfera após um curto intervalo.",
+            "description": "Orianna comanda que sua Esfera desfira uma onda de choque, causando 225/350/475 (+110% PdH) de Dano Mágico a inimigos próximos e Arremessando-os ao ar na direção da Esfera.",
+            "markup": "Orianna comanda que sua <keywordMajor>Esfera</keywordMajor> desfira uma onda de choque, causando <magicDamage><number of=\"TotalDamage\">225/350/475 (+110% PdH)</number> de Dano Mágico</magicDamage> a inimigos próximos e <status>Arremessando</status>-os ao ar na direção da <keywordMajor>Esfera</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "225/350/475"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    415
+                ],
+                "Damage": [
+                    225,
+                    350,
+                    475
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "225/350/475 (+110% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                350,
+                                475
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% PdH",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                410
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Área de ação",
+        "Longo alcance"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02247
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OriannaBasicAttack",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "OriannaCritAttack",
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

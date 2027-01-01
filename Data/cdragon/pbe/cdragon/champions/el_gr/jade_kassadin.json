@@ -1,0 +1,633 @@
+{
+    "id": 60038,
+    "alias": "Jade_Kassadin",
+    "name": "Κάσαντιν",
+    "title": "Ο Ταξιδευτής στο Κενό",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60038.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 21.2,
+        "armorPerLevel": 3.2,
+        "attackDamage": 56.2,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 125,
+        "attackSpeed": 0.64,
+        "attackSpeedPerLevel": 3.7,
+        "attackSpeedRatio": 0.64,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 511,
+        "healthPerLevel": 78,
+        "healthRegen": 1.49,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KassadinPassive",
+            "name": "Πέτρα του Κενού",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_netherburn.png",
+            "ranks": 1,
+            "summary": "Ο Κάσαντιν δέχεται μειωμένη Μαγική Ζημιά και μετατρέπει την εισερχόμενη Μαγική Ζημιά σε μπόνους Ταχύτητα Επίθεσης.",
+            "description": "Ο Κάσαντιν δέχεται 15% μειωμένη Μαγική Ζημιά και μετατρέπει το 15% της εισερχόμενης Μαγικής Ζημιάς σε Ταχύτητα Επίθεσης για 4 δευτερόλεπτα.",
+            "markup": "Ο Κάσαντιν δέχεται <number of=\"MagicDamageReduction\" unit=\"%\">15%</number> μειωμένη <magicDamage>Μαγική Ζημιά</magicDamage> και μετατρέπει το <number of=\"AttackSpeedConversion\" unit=\"%\">15%</number> της εισερχόμενης Μαγικής Ζημιάς σε <speed>Ταχύτητα Επίθεσης</speed> για <number of=\"AttackSpeedBuffDuration\">4</number> δευτερόλεπτα.",
+            "values": {
+                "AttackSpeedBuffDuration": [
+                    4
+                ],
+                "AttackSpeedConversion": [
+                    15
+                ],
+                "MagicDamageReduction": [
+                    15
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KassadinQ",
+            "name": "Σφαίρα του Μηδενός",
+            "icon": "game/assets/ux/jade/s3icons/samesized/averdrian_astralbeam.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Μάνα",
+            "range": [
+                650
+            ],
+            "summary": "Ο Κάσαντιν εκτοξεύει ένα αιθέριο βέλος ενέργειας του Κενού, προκαλώντας ζημιά και Σίγαση στον στόχο για ένα χρονικό διάστημα.",
+            "description": "Ο Κάσαντιν εκτοξεύει ένα βέλος από ενέργεια του Κενού, προκαλώντας 80/130/180/230/280 (+70% Ισχύος Ικανότητας) Μαγική Ζημιά και Σίγαση στον στόχο για 1/1.4/1.8/2.2/2.6 δευτ.",
+            "markup": "Ο Κάσαντιν εκτοξεύει ένα βέλος από ενέργεια του Κενού, προκαλώντας <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+70% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>Σίγαση</status> στον στόχο για <number of=\"SilenceDuration\">1/1.4/1.8/2.2/2.6</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Διάρκεια Σιωπής",
+                    "text": "1/1.4/1.8/2.2/2.6"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SilenceDuration": [
+                    1,
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+70% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% Ισχύος Ικανότητας",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KassadinQ",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KassadinW",
+            "name": "Απόκοσμη Λεπίδα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_nullblade.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Μάνα",
+            "range": [
+                1
+            ],
+            "summary": "Παθητική: Οι βασικές επιθέσεις του Κάσαντιν αναπληρώνουν Μάνα. Ενεργή: Οι βασικές επιθέσεις του Κάσαντιν προκαλούν επιπλέον Μαγική Ζημιά.",
+            "description": "Παθητική: Οι βασικές επιθέσεις του Κάσαντιν αντλούν ενέργεια από το Κενό, αναπληρώνοντας 8/11/14/17/20 Μάνα με κάθε χτύπημα. Αναπληρώνει 24/33/42/51/60 Μάνα ενάντια σε Ήρωες.\nΕνεργή: Ο Κάσαντιν φορτίζει την απόκοσμη λεπίδα του για 5 δευτερόλεπτα, προκαλώντας επιπλέον 30/45/60/75/90 (+30% Ισχύος Ικανότητας) Μαγική Ζημιά με τις βασικές επιθέσεις του.",
+            "markup": "<spellPassive>Παθητική: </spellPassive>Οι βασικές επιθέσεις του Κάσαντιν αντλούν ενέργεια από το Κενό, αναπληρώνοντας <scaleMana><number of=\"ManaGainAmount\">8/11/14/17/20</number> Μάνα</scaleMana> με κάθε χτύπημα. Αναπληρώνει <scaleMana><number of=\"{d2436d75}\">24/33/42/51/60</number> Μάνα</scaleMana> ενάντια σε Ήρωες.<br><br><spellActive>Ενεργή: </spellActive>Ο Κάσαντιν φορτίζει την απόκοσμη λεπίδα του για <number of=\"BuffDuration\">5</number> δευτερόλεπτα, προκαλώντας επιπλέον <magicDamage><number of=\"TotalDamage\">30/45/60/75/90 (+30% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> με τις βασικές επιθέσεις του.",
+            "levelUp": [
+                {
+                    "name": "Βασική Αναπλήρωση Μάνα",
+                    "text": "8/11/14/17/20"
+                },
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "ChampionManaMod": [
+                    3
+                ],
+                "ManaGainAmount": [
+                    8,
+                    11,
+                    14,
+                    17,
+                    20
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/45/60/75/90 (+30% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{d2436d75}": {
+                    "text": "24/33/42/51/60",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                33,
+                                42,
+                                51,
+                                60
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KassadinE",
+            "name": "Παλμός Ενέργειας",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_forcepulse.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Μάνα",
+            "summary": "Ο Κάσαντιν αντλεί ενέργεια από τις ικανότητες που χρησιμοποιούνται στη γύρω περιοχή. Μόλις φορτίσει, ο Κάσαντιν μπορεί να χρησιμοποιήσει τον Παλμό Ενέργειας για να προκαλέσει ζημιά και να επιβραδύνει τους εχθρούς που βρίσκονται σε μια κωνική περιοχή μπροστά του.",
+            "description": "Ο Κάσαντιν αντλεί ενέργεια από τις ικανότητες που χρησιμοποιούνται στη γύρω περιοχή και αποκτά μία φόρτιση κάθε φορά που χρησιμοποιείται μια ικανότητα κοντά του.\nΌταν φτάσει τις 6 φορτίσεις, ο Κάσαντιν μπορεί να χρησιμοποιήσει τον Παλμό Ενέργειας για να προκαλέσει 80/130/180/230/280 (+70% Ισχύος Ικανότητας) Μαγική Ζημιά και να Επιβραδύνει τους εχθρούς κατά 30/35/40/45/50% για 3 δευτερόλεπτα σε μια κωνική περιοχή μπροστά του.",
+            "details": "Οι ικανότητες που χρησιμοποιούνται εντός 1800 μονάδων θα φορτίζουν τον Παλμό Ενέργειας.",
+            "markup": "Ο Κάσαντιν αντλεί ενέργεια από τις ικανότητες που χρησιμοποιούνται στη γύρω περιοχή και αποκτά μία φόρτιση κάθε φορά που χρησιμοποιείται μια ικανότητα κοντά του.<br><br>Όταν φτάσει τις <number of=\"RequiredChargesTooltip\">6</number> φορτίσεις, ο Κάσαντιν μπορεί να χρησιμοποιήσει τον <spellName>Παλμό Ενέργειας</spellName> για να προκαλέσει <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+70% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και να <status>Επιβραδύνει</status> τους εχθρούς κατά <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> για <number of=\"SlowDuration\">3</number> δευτερόλεπτα σε μια κωνική περιοχή μπροστά του.",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "ChargeRange": [
+                    1800
+                ],
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "MoveSpeedMod": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "RequiredChargesTooltip": [
+                    6
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+70% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% Ισχύος Ικανότητας",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KassadinR",
+            "name": "Μονοπάτι του Κενού",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_riftwalk.png",
+            "ranks": 3,
+            "cooldown": [
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                700
+            ],
+            "summary": "Ο Κάσαντιν τηλεμεταφέρεται σε μια κοντινή τοποθεσία και προκαλεί ζημιά στις κοντινές αντίπαλες μονάδες. Επιπλέον, η χρήση πολλών Μονοπατιών του Κενού σε σύντομο χρονικό διάστημα αυξάνει το κόστος Μάνα και προκαλεί επιπλέον ζημιά.",
+            "description": "Ο Κάσαντιν τηλεμεταφέρεται σε μια κοντινή τοποθεσία και προκαλεί 60/70/80 (+80% Ισχύος Ικανότητας) Μαγική Ζημιά στις εχθρικές μονάδες γύρω του. Επιπλέον, κάθε επόμενο Μονοπάτι του Κενού μέσα στα επόμενα 8 δευτερόλεπτα κοστίζει 100 επιπλέον Μάνα και προκαλεί 60/70/80 επιπλέον ζημιά.",
+            "details": "Το Μονοπάτι του Κενού συσσωρεύεται έως και 10 φορές.",
+            "markup": "Ο Κάσαντιν τηλεμεταφέρεται σε μια κοντινή τοποθεσία και προκαλεί <magicDamage><number of=\"TotalDamage\">60/70/80 (+80% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> στις εχθρικές μονάδες γύρω του. Επιπλέον, κάθε επόμενο <spellName>Μονοπάτι του Κενού</spellName> μέσα στα επόμενα <number of=\"BuffDuration\">8</number> δευτερόλεπτα κοστίζει <scaleMana><number of=\"AdditionalManaPerCast\">100</number> επιπλέον Μάνα</scaleMana> και προκαλεί <magicDamage><number of=\"Damage\">60/70/80</number> επιπλέον ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AdditionalManaPerCast": [
+                    100
+                ],
+                "BuffDuration": [
+                    8
+                ],
+                "Damage": [
+                    60,
+                    70,
+                    80
+                ],
+                "MaxDistance": [
+                    700
+                ],
+                "MaxStacks": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/70/80 (+80% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% Ισχύος Ικανότητας",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{40d36ab1}": {
+                    "text": "60/70/80 (+80% Ισχύος Ικανότητας) (+60/70/80 ανά στοίβα)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% Ισχύος Ικανότητας",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "60/70/80 ανά στοίβα",
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "{50a3f8e1}": {
+                    "text": "60/70/80 ανά στοίβα",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "60/70/80 ανά στοίβα",
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Σούπερ Carry",
+        "Κινητικότητα"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KassadinBasicAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KassadinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KassadinBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KassadinBasicAttack3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

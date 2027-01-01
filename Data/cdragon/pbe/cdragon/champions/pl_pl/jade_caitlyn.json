@@ -1,0 +1,719 @@
+{
+    "id": 60051,
+    "alias": "Jade_Caitlyn",
+    "name": "Caitlyn",
+    "title": "Szeryf Piltover",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60051.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 16.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 650,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 35,
+        "manaRegen": 1.41,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_CaitlynPassive",
+            "name": "W Głowę",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_headshot.png",
+            "ranks": 1,
+            "summary": "Co kilka ataków podstawowych Caitlyn trafi przeciwnika w głowę, zadając dodatkowe obrażenia.",
+            "description": "Co 8/7/6 (Poziom 1/7/13). atak (ataki z zarośli liczą się podwójnie) Caitlyn trafia przeciwnika W Głowę, zadając 150% obrażeń od ataku pkt. obrażeń fizycznych bohaterowi lub 250% obrażeń od ataku pkt. obrażeń fizycznych innym wrogom.",
+            "markup": "Co <number of=\"{369702ce}\">8/7/6 (Poziom 1/7/13)</number>. atak (ataki z zarośli liczą się podwójnie) Caitlyn trafia przeciwnika <keywordMajor>W Głowę</keywordMajor>, zadając <physicalDamage><number of=\"{bf146a92}\">150% obrażeń od ataku</number> pkt. obrażeń fizycznych</physicalDamage> bohaterowi lub <physicalDamage><number of=\"{3598dd78}\">250% obrażeń od ataku</number> pkt. obrażeń fizycznych</physicalDamage> innym wrogom.",
+            "values": {
+                "BrushStackBonus": [
+                    1
+                ],
+                "CritChanceMultiplier": [
+                    1.25
+                ],
+                "HeadshotChampCritTimes": [
+                    1.25
+                ],
+                "HeadshotChampNoCritTimes": [
+                    1.5
+                ],
+                "HeadshotNonChampCritTimes": [
+                    1.75
+                ],
+                "HeadshotNonChampNoCritTimes": [
+                    2.5
+                ],
+                "TowerCap": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "BrushAttackTotal": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{3598dd78}": {
+                    "text": "250% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "250% obrażeń od ataku",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{369702ce}": {
+                    "text": "8/7/6 (Poziom 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "{bf146a92}": {
+                    "text": "150% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "150% obrażeń od ataku",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynHeadshotMissile",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_CaitlynQ",
+            "name": "Rozjemca z Piltover",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_piltoverpeacemaker.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Caitlyn wystrzeliwuje pocisk penetrujący, który zadaje obrażenia wszystkim wrogom w linii.",
+            "description": "Caitlyn wystrzeliwuje przebijający pocisk, który zadaje 20/60/100/140/180 (+130% obrażeń od ataku) pkt. obrażeń fizycznych, zmniejszonych o 10% za każdego kolejnego trafionego wroga (do min. 10/30/50/70/90 (+65% obrażeń od ataku)).",
+            "markup": "Caitlyn wystrzeliwuje przebijający pocisk, który zadaje <physicalDamage><number of=\"InitialDamage\">20/60/100/140/180 (+130% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>, zmniejszonych o <number of=\"ExtraHitPercentReduction\" times=\"100\" unit=\"%\">10%</number> za każdego kolejnego trafionego wroga (do min. <physicalDamage><number of=\"{c529f643}\">10/30/50/70/90 (+65% obrażeń od ataku)</number></physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "20/60/100/140/180"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.3
+                ],
+                "BaseDamage": [
+                    20,
+                    60,
+                    100,
+                    140,
+                    180
+                ],
+                "CastTime": [
+                    1
+                ],
+                "ExtraHitPercentReduction": [
+                    0.1
+                ],
+                "MinimumDamagePercent": [
+                    0.5
+                ],
+                "SecondaryMult": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "20/60/100/140/180 (+130% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                60,
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "130% obrażeń od ataku",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "{c529f643}": {
+                    "text": "10/30/50/70/90 (+65% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                30,
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% obrażeń od ataku",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.625,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynQ",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_CaitlynW",
+            "name": "Pułapka na Yordla",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_yordlesnaptrap.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                17,
+                14,
+                11,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Caitlyn zastawia pułapkę na Yordle. Gdy pułapka zostanie aktywowana przez bohatera, unieruchamia go, ujawnia i przez chwilę zadaje mu obrażenia.",
+            "description": "Caitlyn zastawia pułapkę aktywną przez 4 min, która aktywuje się po wejściu na nią wrogiego bohatera, unieruchamiając go i zadając 80/130/180/230/280 (+60% mocy umiejętności) pkt. obrażeń magicznych w ciągu 1.5 sek. oraz ujawniając go na 8 sek.\nJednocześnie można zastawić następującą liczbę pułapek: 3.",
+            "markup": "Caitlyn zastawia pułapkę aktywną przez <number of=\"Duration\">4</number> min, która aktywuje się po wejściu na nią wrogiego bohatera, <status>unieruchamiając</status> go i zadając <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> w ciągu <number of=\"RootDuration\">1.5</number> sek. oraz ujawniając go na <number of=\"VisibilityDuration\">8</number> sek.<br><br>Jednocześnie można zastawić następującą liczbę pułapek: <number of=\"MaxTraps\">3</number>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "20/17/14/11/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "DOTTime": [
+                    1.5
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxTraps": [
+                    3
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "VisibilityDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_CaitlynE",
+            "name": "Wystrzel Sieć",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_90calibernet.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Caitlyn wystrzeliwuje ciężką sieć, która spowalnia cel. Wystrzelenie sieci odrzuca Caitlyn.",
+            "description": "Caitlyn odskakuje do tyłu, wystrzeliwując sieć, która zadaje 80/130/180/230/280 (+80% mocy umiejętności) pkt. obrażeń magicznych i spowalnia pierwszego trafionego wroga o 50% na 1/1.25/1.5/1.75/2 sek.",
+            "markup": "Caitlyn odskakuje do tyłu, wystrzeliwując sieć, która zadaje <magicDamage><number of=\"NetDamage\">80/130/180/230/280 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalnia</status> pierwszego trafionego wroga o <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">50%</number> na <number of=\"SlowDuration\">1/1.25/1.5/1.75/2</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Czas działania spowolnienia",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "NetDamage": {
+                    "text": "80/130/180/230/280 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynEMissile",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_CaitlynR",
+            "name": "Strzał w Dziesiątkę",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_aceinthehole.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "Caitlyn ustawia się do idealnego strzału, który zada ogromne obrażenia wrogiemu bohaterowi z bardzo dużej odległości. Pozostali wrodzy bohaterowie mogą przeciąć tor lotu pocisku i przyjąć go na siebie, ratując swojego sojusznika.",
+            "description": "Caitlyn przygotowuje się, po czym strzela do wrogiego bohatera, zadając 250/475/700 (+200% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych z odległości 2000/2500/3000 jedn. Inni wrodzy bohaterowie mogą przyjąć ten pocisk na siebie.",
+            "markup": "Caitlyn przygotowuje się, po czym strzela do wrogiego bohatera, zadając <physicalDamage><number of=\"RTotalDamage\">250/475/700 (+200% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> z odległości 2000/2500/3000 jedn. Inni wrodzy bohaterowie mogą przyjąć ten pocisk na siebie.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "250/475/700"
+                },
+                {
+                    "name": "Zasięg",
+                    "text": "2000/2500/3000"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "RADRatio": [
+                    2
+                ],
+                "RBaseDamage": [
+                    250,
+                    475,
+                    700
+                ]
+            },
+            "formulas": {
+                "RTotalDamage": {
+                    "text": "250/475/700 (+200% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                475,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% dodatkowych obrażeń od ataku",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynRMissile",
+                    "speed": 3200,
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Atak podstawowy",
+        "Obrażenia eksplozywne"
+    ],
+    "attack": {
+        "castTime": 0.28333333,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_CaitlynBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_CaitlynCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

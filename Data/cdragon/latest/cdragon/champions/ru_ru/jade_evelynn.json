@@ -1,0 +1,664 @@
+{
+    "id": 60028,
+    "alias": "Jade_Evelynn",
+    "name": "Эвелинн",
+    "title": "Объятия агонии",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60028.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 20,
+        "armorPerLevel": 4,
+        "attackDamage": 51.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 90,
+        "healthRegen": 1.89,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 45,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_EvelynnPassive",
+            "name": "Уход в тень",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_shadowwalk.png",
+            "ranks": 1,
+            "summary": "Находясь вне боя, Эвелинн получает маскировку и может быть обнаружена только вражескими чемпионами поблизости или с помощью истинного видения. Эвелинн быстро восстанавливает ману, пока невидима.",
+            "description": "Эвелинн скрывается в тени, получая маскировку и восстанавливая 0.8% макс. маны ед. маны раз в секунду.\nПрименение умений, получение и нанесение урона снимает маскировку на 6 сек.",
+            "details": "Замаскированных бойцов можно увидеть, только если в радиус их обнаружения входит вражеский чемпион.",
+            "markup": "Эвелинн скрывается в тени, получая <keywordStealth>маскировку</keywordStealth> и восстанавливая <scaleMana><number of=\"{1200d33e}\">0.8% макс. маны</number> ед. маны</scaleMana> раз в секунду.<br><br>Применение умений, получение и нанесение урона снимает <keywordStealth>маскировку</keywordStealth> на <number of=\"StealthLockoutTimer\">6</number> сек.",
+            "values": {
+                "ManaRegenRatio": [
+                    0.8
+                ],
+                "StealthLockoutTimer": [
+                    6
+                ]
+            },
+            "formulas": {
+                "{1200d33e}": {
+                    "text": "0.8% макс. маны",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "0.8% макс. маны",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EvelynnQ",
+            "name": "Всплеск ненависти",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_onlyhelltopay.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                16,
+                22,
+                28,
+                34,
+                40
+            ],
+            "costText": "16/22/28/34/40 Мана",
+            "range": [
+                525
+            ],
+            "summary": "Эвелинн выпускает в сторону врага цепь шипов, наносящую урон всем врагам на пути.",
+            "description": "Эвелинн выпускает в сторону ближайшего врага цепь шипов, наносящую 40/60/80/100/120 (+45% силы умений) (+50% доп. силы атаки) ед. маг. урона всем врагам на пути.\nВсплеск ненависти отдает предпочтение врагу, недавно атакованному Эвелинн.",
+            "markup": "Эвелинн выпускает в сторону ближайшего врага цепь шипов, наносящую <magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+45% силы умений) (+50% доп. силы атаки)</number> ед. маг. урона</magicDamage> всем врагам на пути.<br><br><spellName>Всплеск ненависти</spellName> отдает предпочтение врагу, недавно атакованному Эвелинн.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+45% силы умений) (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% силы умений",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_EvelynnQMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 2000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                525
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EvelynnW",
+            "name": "Темное неистовство",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_readytobetray.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "summary": "Скорость передвижения Эвелинн пассивно растет, когда она поражает врагов умениями. При активации умения Эвелинн снимает все эффекты замедления и ненадолго получает значимый бонус к скорости передвижения.",
+            "description": "Пассивно: поражая чемпионов умениями, Эвелинн получает 4/8/12/16/20 скорости передвижения на 3 сек. (суммируется до 4 р.).\nАктивно: Эвелинн снимает все эффекты замедления и получает 30/40/50/60/70% скорости передвижения на 3 сек.\nПри участии в убийстве перезарядка Темного неистовства сбрасывается.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> поражая чемпионов умениями, Эвелинн получает <speed><number of=\"PassiveMS\">4/8/12/16/20</number> скорости передвижения</speed> на <number of=\"PassiveDuration\">3</number> сек. (суммируется до <number of=\"MaxPassiveStacks\">4</number> р.).<br><br><spellActive>Активно:</spellActive> Эвелинн снимает все эффекты замедления и получает <speed><number of=\"ActiveMS\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> скорости передвижения</speed> на <number of=\"ActiveDuration\">3</number> сек.<br><br>При участии в убийстве перезарядка <spellName>Темного неистовства</spellName> сбрасывается.",
+            "levelUp": [
+                {
+                    "name": "Скорость передвижения от пассивного эффекта",
+                    "text": "4/8/12/16/20"
+                },
+                {
+                    "name": "Скорость передвижения от активного эффекта",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    3
+                ],
+                "ActiveMS": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxPassiveStacks": [
+                    4
+                ],
+                "PassiveDuration": [
+                    3
+                ],
+                "PassiveMS": [
+                    4,
+                    8,
+                    12,
+                    16,
+                    20
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EvelynnE",
+            "name": "Опустошение",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_ravage.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                225
+            ],
+            "summary": "Эвелинн дважды бьет цель, после чего ее скорость атаки ненадолго увеличивается.",
+            "description": "Эвелинн бьет цель 2 р., нанося в общей сложности 70/110/150/190/230 (+100% силы умений) (+100% доп. силы атаки) ед. маг. урона, и получает 60/75/90/105/120% скорости атаки на 3 сек.",
+            "markup": "Эвелинн бьет цель <number of=\"NumberOfStrikes\">2</number> р., нанося в общей сложности <magicDamage><number of=\"TotalDamageTooltip\">70/110/150/190/230 (+100% силы умений) (+100% доп. силы атаки)</number> ед. маг. урона</magicDamage>, и получает <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">60/75/90/105/120%</number> скорости атаки</attackSpeed> на <number of=\"AttackSpeedDuration\">3</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон за удар",
+                    "text": "35/55/75/95/115"
+                },
+                {
+                    "name": "Скорость атаки",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "DamagePerStrike": [
+                    35,
+                    55,
+                    75,
+                    95,
+                    115
+                ],
+                "NumberOfStrikes": [
+                    2
+                ],
+                "TooltipADRatio": [
+                    1
+                ],
+                "TooltipAPRatio": [
+                    1
+                ],
+                "TooltipDamageMax": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "70/110/150/190/230 (+100% силы умений) (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{bc63ae25}": {
+                    "text": "35/55/75/95/115 (+50% силы умений) (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                55,
+                                75,
+                                95,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                225
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EvelynnR",
+            "name": "Объятья агонии",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_agonysembrace.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                120,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                650
+            ],
+            "summary": "Эвелинн призывает шипы, наносящие урон врагам в области и замедляющие их. Затем она получает щит, прочность которого зависит от числа пораженных вражеских чемпионов.",
+            "description": "Эвелинн призывает шипы, пронзающие всех врагов в области, нанося им маг. урон в размере 15/20/25% (+1% / 100 силы умений) от их текущ. здоровья и замедляя их на 30/50/70% на 2 сек.\nЭвелинн насыщается болью врагов, на 6 сек. получая щит прочностью 150/225/300 за каждого пораженного вражеского чемпиона.",
+            "markup": "Эвелинн призывает шипы, пронзающие всех врагов в области, нанося им <magicDamage>маг. урон в размере <number of=\"TotalDamage\" unit=\"%\">15/20/25% (+1% / 100 силы умений)</number> от их текущ. здоровья</magicDamage> и <status>замедляя</status> их на <number of=\"Slow\" times=\"100\" unit=\"%\">30/50/70%</number> на <number of=\"SlowDuration\">2</number> сек.<br><br>Эвелинн насыщается болью врагов, на <number of=\"ShieldDuration\">6</number> сек. получая щит прочностью <shield><number of=\"ShieldAmount\">150/225/300</number></shield> за каждого пораженного вражеского чемпиона.",
+            "levelUp": [
+                {
+                    "name": "Урон от текущего здоровья (%)",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "30/50/70%"
+                },
+                {
+                    "name": "Прочность щита",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "150/120/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    15,
+                    20,
+                    25
+                ],
+                "ShieldAmount": [
+                    150,
+                    225,
+                    300
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "Slow": [
+                    0.3,
+                    0.5,
+                    0.7
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/20/25 (+1% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% силы умений",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnRShield_FakeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        9999
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Невидимость",
+        "Взрывной"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

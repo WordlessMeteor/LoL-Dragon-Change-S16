@@ -1,0 +1,811 @@
+{
+    "id": 104,
+    "alias": "Graves",
+    "name": "Graves",
+    "title": "proscrisul",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/104.png",
+    "resource": "Mană",
+    "stats": {
+        "armor": 33,
+        "armorPerLevel": 4.6,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 425,
+        "attackSpeed": 0.475,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.49,
+        "collisionRadius": 10,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 106,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 325,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GravesPassive",
+            "name": "Un nou Destin",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesp.png",
+            "ranks": 1,
+            "summary": "Pușca lui Graves are niște proprietăți unice. Trebuie să reîncarce atunci când rămâne fără gloanțe. Atacurile lansează 4 gloanțe care nu pot trece prin unități. Non-campionii loviți de mai multe gloanțe sunt proiectați în spate.",
+            "description": "Atacurile lui Graves au proprietăți unice:\n• Poate trage doar două cartușe, apoi fiind obligat să reîncarce. Bonusul la viteza de atac reduce cu puțin timpul de reîncărcare al puștii, dar reduce semnificativ perioada dintre atacuri.\n• Fiecare atac lansează 4 gloanțe. Primul glonț care lovește o țintă îi provoacă 70–100% (Nivel 1–18) AD daune fizice, iar gloanțele ulterioare îi provoacă 23.31–33.3% (Nivel 1–18) AD daune fiecare. În locul efectelor critice normale, loviturile critice lansează 6 gloanțe și provoacă daune cu 50% mai mari. Structurile suferă daune reduse cu 25%.\n• Gloanțele se opresc la prima unitate lovită. Non-campionii loviți de mai multe gloanțe sunt proiectați în spate.",
+            "markup": "Atacurile lui Graves au proprietăți unice:<br><li>Poate trage doar două <keywordMajor>cartușe</keywordMajor>, apoi fiind obligat să reîncarce. Bonusul la <attackSpeed>viteza de atac</attackSpeed> reduce cu puțin timpul de reîncărcare al puștii, dar reduce semnificativ perioada dintre atacuri.<li>Fiecare atac lansează 4 gloanțe. Primul glonț care lovește o țintă îi provoacă <physicalDamage><number of=\"SingleBulletDamage\">70–100% (Nivel 1–18) AD</number> daune fizice</physicalDamage>, iar gloanțele ulterioare îi provoacă <physicalDamage><number of=\"MultiBulletDamage\">23.31–33.3% (Nivel 1–18) AD</number></physicalDamage> daune fiecare. În locul efectelor critice normale, loviturile critice lansează 6 gloanțe și provoacă daune cu <number of=\"CritDamageMult\" times=\"100\" unit=\"%\">50%</number> mai mari. Structurile suferă daune reduse cu <number of=\"StructureDamageReduction\" times=\"100\" unit=\"%\">25%</number>.<li>Gloanțele se opresc la prima unitate lovită. Non-campionii loviți de mai multe gloanțe sunt <status>proiectați în spate</status>.",
+            "values": {
+                "CritDamageRatio": [
+                    0.5
+                ],
+                "StructureDamageReduction": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritDamageMult": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "100%",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MultiBulletDamage": {
+                    "text": "23.31–33.3% (Nivel 1–18) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "23.31–33.3% (Nivel 1–18) AD",
+                            "levels": [
+                                0.233101,
+                                0.236862,
+                                0.240888,
+                                0.245179,
+                                0.249734,
+                                0.254553,
+                                0.259637,
+                                0.264986,
+                                0.270599,
+                                0.276476,
+                                0.282618,
+                                0.289025,
+                                0.295695,
+                                0.302631,
+                                0.309831,
+                                0.317295,
+                                0.325024,
+                                0.333017
+                            ]
+                        }
+                    ]
+                },
+                "SingleBulletDamage": {
+                    "text": "70–100% (Nivel 1–18) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "70–100% (Nivel 1–18) AD",
+                            "levels": [
+                                0.700002,
+                                0.711298,
+                                0.723388,
+                                0.736272,
+                                0.749951,
+                                0.764424,
+                                0.779691,
+                                0.795753,
+                                0.812609,
+                                0.830259,
+                                0.848703,
+                                0.867942,
+                                0.887974,
+                                0.908801,
+                                0.930423,
+                                0.952838,
+                                0.976048,
+                                1.00005
+                            ]
+                        }
+                    ]
+                },
+                "{549cda4d}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GravesQLineSpell",
+            "name": "Capăt de linie",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mană",
+            "range": [
+                925
+            ],
+            "summary": "Graves lansează un proiectil exploziv care este detonat după 1 secunde sau după ce lovește terenul.",
+            "description": "Graves lansează un proiectil care provoacă 50/75/100/125/150 (+55% AD bonus) daune fizice. Proiectilul explodează după 1 secundă sau după ce lovește terenul, provocându-le din nou 80/125/170/215/260 (+45/60/75/90/105% AD bonus) daune fizice inamicilor din calea sa și celor din apropierea exploziei.",
+            "markup": "Graves lansează un proiectil care provoacă <physicalDamage><number of=\"TotalDamage\">50/75/100/125/150 (+55% AD bonus)</number> daune fizice</physicalDamage>. Proiectilul explodează după 1 secundă sau după ce lovește terenul, provocându-le din nou <physicalDamage><number of=\"TotalDetonationDamage\">80/125/170/215/260 (+45/60/75/90/105% AD bonus)</number> daune fizice</physicalDamage> inamicilor din calea sa și celor din apropierea exploziei.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Daune detonare",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Raport daune din atac detonare",
+                    "text": "45/60/75/90/105%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BaseDetonationDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "FirstADRatio": [
+                    0.55
+                ],
+                "TerrainCollisionDelay": [
+                    0.2
+                ],
+                "bADDetonationRatio": [
+                    0.45,
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+55% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% AD bonus",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDetonationDamage": {
+                    "text": "80/125/170/215/260 (+45/60/75/90/105% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45/60/75/90/105% AD bonus",
+                            "values": [
+                                0.45,
+                                0.6,
+                                0.75,
+                                0.9,
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesQLineMis",
+                    "speed": 3000,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GravesQReturn",
+                    "speed": 1600,
+                    "width": 100,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GravesQZoneMis",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 40,
+                    "minSpeed": 500,
+                    "maxSpeed": 2800,
+                    "acceleration": -2500,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GravesSmokeGrenade",
+            "name": "Ecran de fum",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesw.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                24,
+                22,
+                20,
+                18
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mană",
+            "range": [
+                950
+            ],
+            "summary": "Graves lansează o canistră spre zona țintă, creând un nor de fum care reduce raza viziunii campionilor. Inamicii afectați de impactul inițial suferă daune magice, iar viteza de mișcare le este redusă pentru scurt timp.",
+            "description": "Graves creează un nor de fum negru timp de 4 secunde, încetinind inamicii din interior cu 50% și blocându-le viziunea în afara zonei. Impactul inițial provoacă 60/110/160/210/260 (+60% AP) daune magice.",
+            "markup": "Graves creează un nor de fum negru timp de 4 secunde, <status>încetinind</status> inamicii din interior cu <number of=\"SlowAmount\" unit=\"%\">50%</number> și blocându-le viziunea în afara zonei. Impactul inițial provoacă <magicDamage><number of=\"ImpactDamage\">60/110/160/210/260 (+60% AP)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "SlowAmount": [
+                    50
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SmokeDuration": [
+                    4
+                ],
+                "SmokeRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "ImpactDamage": {
+                    "text": "60/110/160/210/260 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesSmokeGrenadeBoom",
+                    "speed": 1500,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GravesMove",
+            "name": "Tir rapid",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravese.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "range": [
+                425
+            ],
+            "summary": "Graves se năpustește înainte și primește un bonus de armură și rezistență la magie timp de câteva secunde. Dacă se năpustește spre un campion inamic, primește în schimb două cumuluri de ''Adevăratul curaj''. Când lovește inamicii cu atacuri de bază, reduce timpul de reactivare al acestei abilități și reînnoiește bonusul de rezistență.",
+            "description": "Graves se năpustește și încarcă un cartuș în pușcă. Primește și un cumul timp de 4 secunde (până la maximum 8 cumuluri) sau două cumuluri dacă se năpustește spre un campion inamic. Cumulurile îi oferă 7/10/13/16/19 armură și 3.5/5/6.5/8/9.5 rezistență la magie. Cumulurile se reîmprospătează când îi provoacă daune unui non-minion.\nFiecare glonț din atacurile lui Graves reduse timpul de reactivare al acestei abilități cu 0.5 secunde.",
+            "markup": "Graves se năpustește și încarcă un <keywordMajor>cartuș</keywordMajor> în pușcă. Primește și un cumul timp de <number of=\"BuffDuration\">4</number> secunde (până la maximum <number of=\"MaxStacks\">8</number> cumuluri) sau două cumuluri dacă se năpustește spre un campion inamic. Cumulurile îi oferă <scaleArmor><number of=\"ArmorPerStack\">7/10/13/16/19</number> armură</scaleArmor> și <scaleMR><number of=\"MRGrant\">3.5/5/6.5/8/9.5</number> rezistență la magie</scaleMR>. Cumulurile se reîmprospătează când îi provoacă daune unui non-minion.<br><br>Fiecare glonț din atacurile lui Graves reduse timpul de reactivare al acestei abilități cu <number of=\"CooldownPerHit\">0.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Armură",
+                    "text": "7/10/13/16/19"
+                },
+                {
+                    "name": "Rezistență la magie",
+                    "text": "3.5/5/6.5/8/9.5"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "ArmorPerStack": [
+                    7,
+                    10,
+                    13,
+                    16,
+                    19
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CooldownPerHit": [
+                    0.5
+                ],
+                "DashAngle": [
+                    60
+                ],
+                "DashMaxDistance": [
+                    375
+                ],
+                "DashMinDistance": [
+                    275
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "MRGrantPercent": [
+                    0.5
+                ],
+                "MaxStacks": [
+                    8
+                ]
+            },
+            "formulas": {
+                "MRGrant": {
+                    "text": "3.5/5/6.5/8/9.5",
+                    "parts": [
+                        {
+                            "values": [
+                                3.5,
+                                5,
+                                6.5,
+                                8,
+                                9.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GravesChargeShot",
+            "name": "Victime colaterale",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                1000
+            ],
+            "summary": "Graves lansează un obuz exploziv, provocând daune masive primului campion lovit. După ce lovește un campion sau când ajunge la capătul razei de acțiune, obuzul explodează, provocând daune într-o zonă de con ce pornește de la el.",
+            "description": "Graves lansează un cartuș exploziv, care îl propulsează în spate. Cartușul îi provoacă 275/425/575 (+150% AD bonus) daune fizice primului inamic lovit. După ce lovește un campion inamic sau ajunge la capătul traseului, cartușul explodează spre exterior și provoacă 200/320/440 (+120% AD bonus) daune fizice.",
+            "markup": "Graves lansează un cartuș exploziv, care îl propulsează în spate. Cartușul îi provoacă <physicalDamage><number of=\"Damage\">275/425/575 (+150% AD bonus)</number> daune fizice</physicalDamage> primului inamic lovit. După ce lovește un campion inamic sau ajunge la capătul traseului, cartușul explodează spre exterior și provoacă <physicalDamage><number of=\"FalloffDamage\">200/320/440 (+120% AD bonus)</number> daune fizice</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune primare",
+                    "text": "275/425/575"
+                },
+                {
+                    "name": "Daune în zona de con",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    275,
+                    425,
+                    575
+                ],
+                "RFalloffDamage": [
+                    200,
+                    320,
+                    440
+                ],
+                "RKnockbackDistance": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "275/425/575 (+150% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                275,
+                                425,
+                                575
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% AD bonus",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "FalloffDamage": {
+                    "text": "200/320/440 (+120% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% AD bonus",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesChargeShotFxMissile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "GravesChargeShotFxMissile2",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "GravesChargeShotShot",
+                    "speed": 2100,
+                    "width": 100,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Daune pe termen scurt",
+        "Atacuri automate"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03589
+        }
+    ],
+    "attack": {
+        "castTime": 0.010526316,
+        "missileSpeed": 3000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GravesBasicAttack",
+            "probability": 1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "GravesCritAttack",
+            "spellSpeed": 3400,
+            "missileSpeed": 3400
+        },
+        {
+            "kind": "extra",
+            "spell": "GravesBasicAttackSpread",
+            "spellSpeed": 3800,
+            "missileSpeed": 3800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,842 @@
+{
+    "id": 36,
+    "alias": "DrMundo",
+    "name": "Dr. Mundo",
+    "title": "Dément de Zaun",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/36.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 103,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 29,
+        "magicResistPerLevel": 2.3,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DrMundoP",
+            "name": "Il va où il veut",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_p.png",
+            "ranks": 1,
+            "summary": "Dr. Mundo résiste au premier effet immobilisant qui l'affecte. En revanche, il perd des PV et laisse tomber une bonbonne chimique. Dr. Mundo peut la ramasser en marchant dessus, ce qui lui rend des PV et réduit le délai de récupération de cette compétence.\nDr. Mundo dispose aussi d'une régénération de PV considérablement accrue.",
+            "description": "Dr. Mundo résiste au premier effet immobilisant qui l'affecte. En revanche, il perd 4% de ses PV actuels et laisse tomber une bonbonne chimique qui reste pendant 7 sec. Passer sur la bonbonne réduit de 15 sec le délai de récupération de cette compétence et restaure 4% des PV max. Les champions ennemis qui passent sur la bonbonne la détruisent.\nDr. Mundo régénère 0.4–2.3% (Niveau 1–18) de ses PV max toutes les 5 sec.",
+            "markup": "Dr. Mundo résiste au premier effet <status>immobilisant</status> qui l'affecte. En revanche, il perd <healing><number of=\"CurrentHealthLoss\" times=\"100\" unit=\"%\">4%</number> de ses PV actuels</healing> et laisse tomber une bonbonne chimique qui reste pendant <number of=\"CannisterGroundDuration\">7</number> sec. Passer sur la bonbonne réduit de <number of=\"PassiveCooldownRefund\">15</number> sec le délai de récupération de cette compétence et restaure <healing><number of=\"MaxHealthGain\" times=\"100\" unit=\"%\">4%</number> des PV max</healing>. Les champions ennemis qui passent sur la bonbonne la détruisent.<br><br>Dr. Mundo régénère <healing><number of=\"MaxHealthRegen\" times=\"100\" unit=\"%\">0.4–2.3% (Niveau 1–18)</number> de ses PV max</healing> toutes les 5 sec.",
+            "values": {
+                "CannisterDistanceAway": [
+                    525
+                ],
+                "CannisterGroundDuration": [
+                    7
+                ],
+                "CannisterMaxAngle": [
+                    70
+                ],
+                "CannisterPickupRadius": [
+                    115
+                ],
+                "CurrentHealthLoss": [
+                    0.04
+                ],
+                "MaxHealthGain": [
+                    0.04
+                ],
+                "PassiveCooldownRefund": [
+                    15
+                ],
+                "VFXLineIndicatorRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "MaxHealthRegen": {
+                    "text": "0.4–2.3% (Niveau 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.004,
+                                0.0045,
+                                0.005,
+                                0.0055,
+                                0.006,
+                                0.0065,
+                                0.0075,
+                                0.0085,
+                                0.0095,
+                                0.0105,
+                                0.0115,
+                                0.0125,
+                                0.014,
+                                0.0155,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "60/51/42/33/24/15 (Niveau 1/3/6/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                60,
+                                51,
+                                51,
+                                51,
+                                42,
+                                42,
+                                42,
+                                33,
+                                33,
+                                33,
+                                24,
+                                24,
+                                24,
+                                15,
+                                15,
+                                15,
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "DrMundoPObjectMissile",
+                    "speed": 400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "DrMundoQ",
+            "name": "Scie souillée",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "50/60/70/80/90 PV",
+            "range": [
+                975
+            ],
+            "summary": "Dr. Mundo lance une scie à os souillée, ralentissant le premier ennemi touché et lui infligeant des dégâts selon ses PV actuels.",
+            "description": "Dr. Mundo lance sa scie, infligeant 20/22.5/25/27.5/30% des PV actuels en dégâts magiques au premier ennemi touché et le ralentissant de 40% pendant 2 sec.\nSi la scie touche un champion ou un monstre, Dr. Mundo récupère 50/60/70/80/90 PV. Si elle touche une cible autre qu'un champion ou un monstre, Dr. Mundo récupère 25/30/35/40/45 PV.",
+            "details": "Inflige un minimum de 80/130/180/230/280 pts de dégâts magiques, et un maximum de 250/325/400/475/550 pts de dégâts magiques aux monstres de la jungle.",
+            "markup": "Dr. Mundo lance sa scie, infligeant <magicDamage><number of=\"CurrentHealthDamage\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> des PV actuels en dégâts magiques</magicDamage> au premier ennemi touché et le <status>ralentissant</status> de <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> pendant <number of=\"SlowDuration\">2</number> sec.<br><br>Si la scie touche un champion ou un monstre, Dr. Mundo récupère <healing><number of=\"HealthRestoreOnHitChampionMonster\">50/60/70/80/90</number> PV</healing>. Si elle touche une cible autre qu'un champion ou un monstre, Dr. Mundo récupère <healing><number of=\"HealthRestoreOnHitMinion\">25/30/35/40/45</number> PV</healing>.",
+            "levelUp": [
+                {
+                    "name": "Pourcentage des PV actuels en dégâts",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Dégâts minimum",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Dégâts max aux monstres",
+                    "text": "250/325/400/475/550"
+                },
+                {
+                    "name": "Coût en PV",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "CurrentHealthDamage": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "HealthCost": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "HealthRefundOnHitChampionMonsterPercent": [
+                    1
+                ],
+                "HealthRefundOnHitMinionPercent": [
+                    0.5
+                ],
+                "MaximumMonsterDamage": [
+                    250,
+                    325,
+                    400,
+                    475,
+                    550
+                ],
+                "MinimumDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthRestoreOnHitChampionMonster": {
+                    "text": "50/60/70/80/90",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "HealthRestoreOnHitMinion": {
+                    "text": "25/30/35/40/45",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "DrMundoQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DrMundoW",
+            "name": "Défibrillateur",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "costText": "8% des PV actuels",
+            "range": [
+                325
+            ],
+            "summary": "Dr. Mundo s'électrocute, infligeant des dégâts continus aux ennemis proches et stockant une partie des dégâts subis. À la fin de la durée ou à la réactivation, Dr. Mundo inflige une vague de dégâts aux ennemis proches. Si la vague touche un ennemi, Dr. Mundo récupère des PV équivalents à un pourcentage des dégâts stockés.",
+            "description": "Dr. Mundo charge un défibrillateur, infligeant 20/35/50/65/80 pts de dégâts magiques aux ennemis proches chaque seconde pendant un maximum de 3 sec. De plus, il stocke des PV gris équivalents à 80–95% (Niveau 1–18) des dégâts subis pendant les 0.75 premières secondes, puis 25% pendant la durée restante, et il peut réactiver la compétence.\nRéactivation : le défibrillateur explose, infligeant 20/35/50/65/80 (+7% PV supplémentaires) pts de dégâts magiques aux ennemis proches. Si l'explosion touche au moins un champion, Dr. Mundo récupère 100% de ses PV gris ; sinon, il récupère 50% de ses PV gris.",
+            "markup": "Dr. Mundo charge un défibrillateur, infligeant <magicDamage><number of=\"DamagePerTick\" times=\"4\">20/35/50/65/80</number> pts de dégâts magiques</magicDamage> aux ennemis proches chaque seconde pendant un maximum de <number of=\"Duration\">3</number> sec. De plus, il stocke des PV gris équivalents à <number of=\"GrayHealthStorageInitial\" times=\"100\" unit=\"%\">80–95% (Niveau 1–18)</number> des dégâts subis pendant les <number of=\"GrayHealthInitialDuration\">0.75</number> premières secondes, puis <number of=\"GrayHealthStorage\" times=\"100\" unit=\"%\">25%</number> pendant la durée restante, et il peut <recast>réactiver</recast> la compétence.<br><br><recast>Réactivation :</recast> le défibrillateur explose, infligeant <magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+7% PV supplémentaires)</number> pts de dégâts magiques</magicDamage> aux ennemis proches. Si l'explosion touche au moins un champion, Dr. Mundo récupère <healing><number of=\"GrayHealthBigMod\" times=\"100\" unit=\"%\">100%</number> de ses PV gris</healing> ; sinon, il récupère <healing><number of=\"GrayHealthSmallMod\" times=\"100\" unit=\"%\">50%</number> de ses PV gris</healing>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts par tic",
+                    "text": "5/8.75/12.5/16.25/20"
+                },
+                {
+                    "name": "Dégâts à la réactivation",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "CurrentHealthCost": [
+                    0.08
+                ],
+                "DamagePerTick": [
+                    5,
+                    8.75,
+                    12.5,
+                    16.25,
+                    20
+                ],
+                "Duration": [
+                    3
+                ],
+                "GrayHealthBigMod": [
+                    1
+                ],
+                "GrayHealthInitialDuration": [
+                    0.75
+                ],
+                "GrayHealthSmallMod": [
+                    0.5
+                ],
+                "GrayHealthStorage": [
+                    0.25
+                ],
+                "RecastBaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "SecondCastLockout": [
+                    0.5
+                ],
+                "SecondCastRange": [
+                    325
+                ]
+            },
+            "formulas": {
+                "GrayHealthStorageInitial": {
+                    "text": "80–95% (Niveau 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.808824,
+                                0.817647,
+                                0.826471,
+                                0.835294,
+                                0.844118,
+                                0.852941,
+                                0.861765,
+                                0.870588,
+                                0.879412,
+                                0.888235,
+                                0.897059,
+                                0.905882,
+                                0.914706,
+                                0.923529,
+                                0.932353,
+                                0.941176,
+                                0.95
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+7% PV supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "7% PV supplémentaires",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "DrMundoE",
+            "name": "Contusion",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "10/25/40/55/70 PV",
+            "summary": "Passive - Dr. Mundo gagne des dégâts d'attaque bonus selon ses PV max.\nActive - Dr. Mundo donne un violent coup avec sa sacoche « médicale », infligeant des dégâts supplémentaires selon ses PV manquants. Si la cible meurt sur le coup, elle est repoussée et elle inflige des dégâts aux ennemis qu'elle traverse.",
+            "description": "Passive : Dr. Mundo gagne +2/2.3/2.6/2.9/3.2% PV max dégâts d'attaque.\nActive : Dr. Mundo donne un violent coup avec sa sacoche « médicale » et son attaque suivante inflige jusqu'à 5/15/25/35/45 (+5% PV supplémentaires) pts de dégâts physiques supplémentaires, augmentés d'un maximum de 40% selon ses PV manquants. Si la cible meurt sur le coup, elle est repoussée et elle inflige 5/15/25/35/45 (+5% PV supplémentaires) pts de dégâts physiques aux ennemis qu'elle traverse.",
+            "details": "Le bonus de la propriété passive atteint son maximum à 70% de PV manquants.\nInflige 140% de dégâts aux sbires. Inflige 140% de dégâts aux monstres de la jungle.",
+            "markup": "<spellPassive>Passive :</spellPassive> Dr. Mundo gagne <physicalDamage>+<number of=\"PassiveBonusAD\">2/2.3/2.6/2.9/3.2% PV max</number> dégâts d'attaque</physicalDamage>.<br><br><spellActive>Active :</spellActive> Dr. Mundo donne un violent coup avec sa sacoche « médicale » et son attaque suivante inflige jusqu'à <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% PV supplémentaires)</number> pts de dégâts physiques</physicalDamage> supplémentaires, augmentés d'un maximum de <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number> selon ses PV manquants. Si la cible meurt sur le coup, elle est repoussée et elle inflige <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% PV supplémentaires)</number> pts de dégâts physiques</physicalDamage> aux ennemis qu'elle traverse.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "9/8.25/7.5/6.75/6"
+                },
+                {
+                    "name": "Dégâts de base",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Coût en PV",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "PV en dégâts d'attaque",
+                    "text": "2/2.3/2.6/2.9/3.2%"
+                }
+            ],
+            "values": {
+                "AttackOverrideDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BonusHealthRatio": [
+                    0.05
+                ],
+                "FlatHealthCost": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "HealthToADRatio": [
+                    2,
+                    2.3,
+                    2.6,
+                    2.9,
+                    3.2
+                ],
+                "MaxDamageAmp": [
+                    1.4
+                ],
+                "MaxMissingHealthThreshold": [
+                    0.7
+                ],
+                "MinionMod": [
+                    1.4
+                ],
+                "MissileDistance": [
+                    800
+                ],
+                "MonsterMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "5/15/25/35/45 (+5% PV supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% PV supplémentaires",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageAmpTooltip": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusAD": {
+                    "text": "2/2.3/2.6/2.9/3.2% PV max",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "2/2.3/2.6/2.9/3.2% PV max",
+                            "values": [
+                                0.02,
+                                0.023,
+                                0.026,
+                                0.029,
+                                0.032
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusHealthRatio": [
+                            0.04
+                        ],
+                        "HealthToADRatio": [
+                            1.5,
+                            1.8,
+                            2.1,
+                            2.4,
+                            2.7
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalDamage": {
+                            "text": "5/15/25/35/45 (+4% PV supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        15,
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "4% PV supplémentaires",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveBonusAD": {
+                            "text": "1.5/1.8/2.1/2.4/2.7% PV max",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "1.5/1.8/2.1/2.4/2.7% PV max",
+                                    "values": [
+                                        0.015,
+                                        0.018,
+                                        0.021,
+                                        0.024,
+                                        0.027
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive : Dr. Mundo gagne +1.5/1.8/2.1/2.4/2.7% PV max dégâts d'attaque.\nActive : Dr. Mundo donne un violent coup avec sa sacoche « médicale » et son attaque suivante inflige jusqu'à 5/15/25/35/45 (+4% PV supplémentaires) pts de dégâts physiques supplémentaires, augmentés d'un maximum de 40% selon ses PV manquants. Si la cible meurt sur le coup, elle est repoussée et elle inflige 5/15/25/35/45 (+4% PV supplémentaires) pts de dégâts physiques aux ennemis qu'elle traverse.",
+                    "markup": "<spellPassive>Passive :</spellPassive> Dr. Mundo gagne <physicalDamage>+<number of=\"PassiveBonusAD\">1.5/1.8/2.1/2.4/2.7% PV max</number> dégâts d'attaque</physicalDamage>.<br><br><spellActive>Active :</spellActive> Dr. Mundo donne un violent coup avec sa sacoche « médicale » et son attaque suivante inflige jusqu'à <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% PV supplémentaires)</number> pts de dégâts physiques</physicalDamage> supplémentaires, augmentés d'un maximum de <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number> selon ses PV manquants. Si la cible meurt sur le coup, elle est repoussée et elle inflige <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% PV supplémentaires)</number> pts de dégâts physiques</physicalDamage> aux ennemis qu'elle traverse."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DrMundoR",
+            "name": "Dosage maximal",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                20
+            ],
+            "summary": "Dr. Mundo s'injecte des produits chimiques et récupère instantanément un pourcentage de ses PV manquants. Il gagne ensuite de la vitesse de déplacement et régénère une partie de ses PV max sur une longue durée.",
+            "description": "Dr. Mundo s'injecte des produits chimiques, gagnant 15/20/25% de ses PV manquants en PV max et +15/25/35% de vitesse de déplacement, et récupérant 20/40/60% de ses PV max en 10 sec.\nAu rang 3, les deux effets de soins sont augmentés de 5% par champion ennemi proche.",
+            "markup": "Dr. Mundo s'injecte des produits chimiques, gagnant <healing><number of=\"MissingHealthHeal\" times=\"100\" unit=\"%\">15/20/25%</number> de ses PV manquants en PV max</healing> et <speed>+<number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">15/25/35%</number> de vitesse de déplacement</speed>, et récupérant <healing><number of=\"MaxHealthHoT\" times=\"100\" unit=\"%\">20/40/60%</number> de ses PV max</healing> en <number of=\"Duration\">10</number> sec.<br><br>Au rang 3, les deux effets de soins sont augmentés de <number of=\"BonusPerNearbyChampion\" times=\"100\" unit=\"%\">5%</number> par champion ennemi proche.",
+            "levelUp": [
+                {
+                    "name": "PV supplémentaires",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Vitesse de déplacement",
+                    "text": "15/25/35%"
+                },
+                {
+                    "name": "% des PV max",
+                    "text": "20/40/60%"
+                }
+            ],
+            "values": {
+                "BonusPerNearbyChampion": [
+                    0.05
+                ],
+                "Duration": [
+                    10
+                ],
+                "MaxHealthHoT": [
+                    0.2,
+                    0.4,
+                    0.6
+                ],
+                "MissingHealthHeal": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "SpeedBoostAmount": [
+                    0.15,
+                    0.25,
+                    0.35
+                ],
+                "TakedownDurationExtension": [
+                    2
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Durable",
+        "Soins personnels"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01702
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DrMundoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "DrMundoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack3",
+            "probability": 0.34,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttackTower",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

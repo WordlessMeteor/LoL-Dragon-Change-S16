@@ -1,0 +1,523 @@
+{
+    "id": 60023,
+    "alias": "Jade_Tryndamere",
+    "name": "Tryndamere",
+    "title": "El Rey Bárbaro",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60023.png",
+    "resource": "Furia",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 3.1,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 559,
+        "healthPerLevel": 95,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 8,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TryndamerePassive",
+            "name": "Furia de batalla",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_fury.png",
+            "ranks": 1,
+            "summary": "Tryndamere obtiene probabilidad de impacto crítico adicional, que aumenta en función de la vida que le falte.",
+            "description": "Tryndamere obtiene entre un 10% y un 30% de probabilidad de impacto crítico, que aumenta en función de la vida que le falte.",
+            "markup": "Tryndamere obtiene entre un <number of=\"MinimumCrit\" unit=\"%\">10%</number> y un <number of=\"MaximumCrit\" unit=\"%\">30%</number> de probabilidad de impacto crítico, que aumenta en función de la vida que le falte.",
+            "values": {
+                "HealthPctForMaxCrit": [
+                    0.05
+                ],
+                "MaximumCrit": [
+                    30
+                ],
+                "MinimumCrit": [
+                    10
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TryndamereQ",
+            "name": "Sed de sangre",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_bloodlust.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "summary": "A Tryndamere le encanta la emoción del combate, por lo que obtiene furia que aumenta su daño de ataque y su daño de impacto crítico conforme mata a enemigos y les asesta impactos críticos. Puede lanzar Sed de sangre para consumir su furia y curarse.",
+            "description": "Pasiva: Tryndamere ansía derramar sangre, por lo que obtiene furia cada vez que mata a un enemigo o que asesta un impacto crítico. Esto le otorga 3 de daño de ataque y un 1.5/2.25/3/3.75/4.5% de daño de impacto crítico por cada punto de furia.\nActiva: Tryndamere consume su furia y recupera 150% PH + 10/20/30/40/50 de vida por cada punto de furia consumida. (Curación máxima: 150% PH (+1000/2000/3000/4000/5000% maná máximo)).",
+            "details": "Tryndamere obtiene el doble de furia si no tiene nada en ese momento.",
+            "markup": "<spellPassive>Pasiva</spellPassive>: Tryndamere ansía derramar sangre, por lo que obtiene <keywordMajor>furia</keywordMajor> cada vez que mata a un enemigo o que asesta un impacto crítico. Esto le otorga <physicalDamage><number of=\"ADPerStack\">3</number> de daño de ataque</physicalDamage> y un <number of=\"CritDamagePerStack\" times=\"100\" unit=\"%\">1.5/2.25/3/3.75/4.5%</number> de daño de impacto crítico por cada punto de <keywordMajor>furia</keywordMajor>.<br><br><spellActive>Activa</spellActive>: Tryndamere consume su <keywordMajor>furia</keywordMajor> y recupera <healing><number of=\"InitialHeal\">150% PH</number> + <number of=\"HealPerFury\">10/20/30/40/50</number> de vida</healing> por cada punto de <keywordMajor>furia</keywordMajor> consumida. (Curación máxima: <healing><number of=\"{3aa920de}\">150% PH (+1000/2000/3000/4000/5000% maná máximo)</number></healing>).",
+            "levelUp": [
+                {
+                    "name": "Daño de impacto crítico",
+                    "text": "1.5/2.25/3/3.75/4.5%"
+                },
+                {
+                    "name": "Curación por furia",
+                    "text": "10/20/30/40/50"
+                }
+            ],
+            "values": {
+                "ADPerStack": [
+                    3
+                ],
+                "APRatio": [
+                    1.5
+                ],
+                "CritDamagePerStack": [
+                    0.015,
+                    0.0225,
+                    0.03,
+                    0.0375,
+                    0.045
+                ],
+                "HealPerFury": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "OutOfCombatTimer": [
+                    15
+                ]
+            },
+            "formulas": {
+                "InitialHeal": {
+                    "text": "150% PH",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "150% PH",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "{3aa920de}": {
+                    "text": "150% PH (+1000/2000/3000/4000/5000% maná máximo)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "150% PH",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1000/2000/3000/4000/5000% maná máximo",
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TryndamereW",
+            "name": "Grito de mofa",
+            "icon": "game/assets/ux/jade/s3icons/samesized/48thslave_pacify.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Cuesta 25 de vida",
+            "range": [
+                800
+            ],
+            "summary": "Tryndamere se burla de la cobardía de los campeones cercanos, lo que reduce su daño de ataque. Además, los enemigos de espaldas a Tryndamere ven reducida su velocidad de movimiento.",
+            "description": "Tryndamere se burla de la cobardía de los campeones cercanos, lo que reduce en 20/40/60/80/100 su daño de ataque durante 4 s. Además, ralentiza un 30/37.5/45/52.5/60% a los enemigos que estén de espaldas a Tryndamere.",
+            "markup": "Tryndamere se burla de la cobardía de los campeones cercanos, lo que reduce en <number of=\"ADReduction\" times=\"-1\">20/40/60/80/100</number> su <physicalDamage>daño de ataque</physicalDamage> durante <number of=\"DebuffDuration\">4</number> s. Además, <status>ralentiza</status> un <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/37.5/45/52.5/60%</number> a los enemigos que estén de espaldas a Tryndamere.",
+            "levelUp": [
+                {
+                    "name": "Reducción de daño físico",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "30/37.5/45/52.5/60%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -40,
+                    -60,
+                    -80,
+                    -100
+                ],
+                "BaseHealthCost": [
+                    25
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.375,
+                    -0.45,
+                    -0.525,
+                    -0.6
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                800
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TryndamereE",
+            "name": "Cuchillada giratoria",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_slash.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "costText": "Cuesta 40/50/60/70/80 de vida",
+            "range": [
+                650
+            ],
+            "summary": "Tryndamere se abre paso hacia una unidad e inflige daño a todos los enemigos en su camino.",
+            "description": "Tryndamere se abre paso girando a través de sus enemigos e inflige 40/90/140/190/240 (+50% DA) (+100% PH) de daño mágico a los que se cruzan en su camino.\nSe reduce el enfriamiento de Cuchillada giratoria en 2 s cada vez que Tryndamere asesta un impacto crítico.",
+            "markup": "Tryndamere se abre paso girando a través de sus enemigos e inflige <magicDamage><number of=\"TotalDamage\">40/90/140/190/240 (+50% DA) (+100% PH)</number> de daño mágico</magicDamage> a los que se cruzan en su camino.<br><br>Se reduce el enfriamiento de <spellName>Cuchillada giratoria</spellName> en <number of=\"CooldownRefund\">2</number> s cada vez que Tryndamere asesta un impacto crítico.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "40/90/140/190/240"
+                },
+                {
+                    "name": "Coste de vida",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    40,
+                    90,
+                    140,
+                    190,
+                    240
+                ],
+                "BaseHealthCost": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "CooldownRefund": [
+                    2
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "DashSpeed": [
+                    900
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/90/140/190/240 (+50% DA) (+100% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                90,
+                                140,
+                                190,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% DA",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TryndamereUndyingRage",
+            "name": "Furia inmortal",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_endlessrage.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "summary": "La sed de combate de Tryndamere aumenta en tal medida que no puede morir, no importa las heridas que sufra.",
+            "description": "El ansia de batalla de Tryndamere es tal que se vuelve inmune a la muerte durante 5 s y obtiene 4/6/8 de furia.",
+            "markup": "El ansia de batalla de Tryndamere es tal que se vuelve inmune a la muerte durante <number of=\"Duration\">5</number> s y obtiene <number of=\"FuryGained\">4/6/8</number> de <keywordMajor>furia</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Furia ganada",
+                    "text": "4/6/8"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "FuryGained": [
+                    4,
+                    6,
+                    8
+                ],
+                "HealAtEnd": [
+                    0.05
+                ],
+                "MinimumHealth": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duelista",
+        "Autoataque"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

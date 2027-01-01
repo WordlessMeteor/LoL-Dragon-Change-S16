@@ -1,0 +1,1039 @@
+{
+    "id": 4,
+    "alias": "TwistedFate",
+    "name": "Twisted Fate",
+    "title": "the Card Master",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/4.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4.35,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 604,
+        "healthPerLevel": 108,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 333,
+        "manaPerLevel": 39,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SecondSight",
+            "name": "Loaded Dice",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_sealfate.png",
+            "ranks": 1,
+            "summary": "Setelah membunuh sebuah unit, Twisted Fate mengocok dadu \"keberuntungan\" untuk menerima 1 hingga 6 gold bonus.",
+            "description": "Setelah membunuh sebuah unit, Twisted Fate mengocok dadu \"keberuntungan\" untuk menerima 1 hingga 6 gold bonus.",
+            "details": "Total Gold Didapatkan: @f1@\nTotal Gold Didapatkan Lewat Critical: @f2@\nAbility ini bisa menghasilkan critical strike.",
+            "values": {
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldRatioMaxCherry": [
+                    0.08
+                ],
+                "GoldRatioMinCherry": [
+                    0.02
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Twisted Fate menerima gold bonus saat menghasilkan damage pada champion musuh, setara dengan jumlah random antara 2% hingga 8% dari damage yang dihasilkan.",
+                    "markup": "Twisted Fate menerima gold bonus saat menghasilkan damage pada champion musuh, setara dengan jumlah random antara <number of=\"GoldRatioMinCherry\" times=\"100\" unit=\"%\">2%</number> hingga <number of=\"GoldRatioMaxCherry\" times=\"100\" unit=\"%\">8%</number> dari damage yang dihasilkan."
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "WildCards",
+            "name": "Wild Cards",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.75,
+                5.5,
+                5.25,
+                5
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                10000
+            ],
+            "summary": "Twisted Fate melempar tiga kartu, menghasilkan damage ke tiap unit musuh yang dilewatinya.",
+            "description": "Twisted Fate melemparkan tiga kartu yang masing-masing menghasilkan 60/105/150/195/240 (+85% AP) (+50% AD bonus) magic damage.",
+            "details": "Musuh hanya bisa terkena damage oleh salah satu kartu.",
+            "markup": "Twisted Fate melemparkan tiga kartu yang masing-masing menghasilkan <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+85% AP) (+50% AD bonus)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "6/5.75/5.5/5.25/5"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+85% AP) (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% AP",
+                            "values": [
+                                0.85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "BaseDamage": [
+                            70,
+                            120,
+                            170,
+                            220,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/120/170/220/270 (+100% AP) (+50% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        120,
+                                        170,
+                                        220,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% AD bonus",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Twisted Fate melemparkan tiga kartu yang masing-masing menghasilkan 70/120/170/220/270 (+100% AP) (+50% AD bonus) magic damage.",
+                    "markup": "Twisted Fate melemparkan tiga kartu yang masing-masing menghasilkan <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% AP) (+50% AD bonus)</number> magic damage</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PickACard",
+            "name": "Pick a Card",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                200
+            ],
+            "summary": "Twisted Fate memilih sebuah kartu magis dari deknya, menggunakannya dalam serangan berikutnya, dan memberikan efek bonus.",
+            "description": "Twisted Fate mulai mengocok deknya, yang membuatnya bisa Recast untuk mengunci satu dari tiga kartu dan meningkatkan Serangan berikutnya.\n• Blue Card menghasilkan 40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × critical strike chance) (+57.5% AD × critical strike chance) (+57.5% AP × critical strike chance) magic damage dan memulihkan 70/90/110/130/150 Mana.\n• Red Card memberikan 30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × critical strike chance) (+35% AD × critical strike chance) (+24.5% AP × critical strike chance) ke musuh di sekitar dan efek Slow sebesar 30/35/40/45/50% selama 2,5 detik.\n• Gold Card menghasilkan 15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × critical strike chance) (+25% AD × critical strike chance) (+12.5% AP × critical strike chance) dan efek Stun selama 1/1.25/1.5/1.75/2 detik.",
+            "details": "Twisted Fate mulai mengocok deknya, yang membuatnya bisa Recast untuk mengunci satu dari tiga kartu dan meningkatkan Serangan berikutnya.\n• Blue Card menghasilkan 40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × critical strike chance) (+57.5% AD × critical strike chance) (+57.5% AP × critical strike chance) = (40/60/80/100/120 +100% +100%) meningkat sebesar hingga 57.5% magic damage dan memulihkan 70/90/110/130/150 Mana.\n• Red Card menghasilkan 30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × critical strike chance) (+35% AD × critical strike chance) (+24.5% AP × critical strike chance) = (30/45/60/75/90 +100% +70%) meningkat sebesar hingga 35% magic damage pada musuh di sekitar dan menerapkan efek Slow sebesar 30/35/40/45/50% selama 2,5 detik.\n• Gold Card menghasilkan 15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × critical strike chance) (+25% AD × critical strike chance) (+12.5% AP × critical strike chance) = (15/22.5/30/37.5/45 +100% +50%) meningkat sebesar hingga 25% magic damage dan menerapkan efek Stun selama 1/1.25/1.5/1.75/2 detik.",
+            "markup": "Twisted Fate mulai mengocok deknya, yang membuatnya bisa <recast>Recast</recast> untuk mengunci satu dari tiga kartu dan meningkatkan Serangan berikutnya.<br><li>Blue Card menghasilkan <magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × critical strike chance) (+57.5% AD × critical strike chance) (+57.5% AP × critical strike chance)</number> magic damage</magicDamage> dan memulihkan <scaleMana>70/90/110/130/150 Mana</scaleMana>.<li>Red Card memberikan <magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × critical strike chance) (+35% AD × critical strike chance) (+24.5% AP × critical strike chance)</number></magicDamage> ke musuh di sekitar dan efek <status>Slow</status> sebesar 30/35/40/45/50% selama 2,5 detik.<li>Gold Card menghasilkan <magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × critical strike chance) (+25% AD × critical strike chance) (+12.5% AP × critical strike chance)</number></magicDamage> dan efek <status>Stun</status> selama 1/1.25/1.5/1.75/2 detik.",
+            "levelUp": [
+                {
+                    "name": "Damage Blue Card",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Pemulihan Mana Blue Card",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Damage Red Card",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "% Slow Red Card",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Damage Gold Card",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Durasi Stun Gold Card",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BlueCritMultiplier": [
+                    0.575
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "GoldCritMultiplier": [
+                    0.25
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "RedCritMultiplier": [
+                    0.35
+                ],
+                "ttAD": [
+                    1
+                ],
+                "ttBlueAP": [
+                    1
+                ],
+                "ttGoldAP": [
+                    0.5
+                ],
+                "ttRedAP": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × critical strike chance) (+57.5% AD × critical strike chance) (+57.5% AP × critical strike chance)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% AD × critical strike chance",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% AP × critical strike chance",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × critical strike chance",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × critical strike chance) (+25% AD × critical strike chance) (+12.5% AP × critical strike chance)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% AD × critical strike chance",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% AP × critical strike chance",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × critical strike chance",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × critical strike chance) (+35% AD × critical strike chance) (+24.5% AP × critical strike chance)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% AD × critical strike chance",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% AP × critical strike chance",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × critical strike chance",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                },
+                "ttBlueDamage": {
+                    "text": "40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × critical strike chance) (+57.5% AD × critical strike chance) (+57.5% AP × critical strike chance)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% AD × critical strike chance",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% AP × critical strike chance",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × critical strike chance",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "ttGoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × critical strike chance) (+25% AD × critical strike chance) (+12.5% AP × critical strike chance)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% AD × critical strike chance",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% AP × critical strike chance",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × critical strike chance",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "ttRedDamage": {
+                    "text": "30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × critical strike chance) (+35% AD × critical strike chance) (+24.5% AP × critical strike chance)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% AD × critical strike chance",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% AP × critical strike chance",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × critical strike chance",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CardmasterStack",
+            "name": "Stacked Deck",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_rapidtoss.png",
+            "ranks": 5,
+            "costText": "Pasif",
+            "summary": "Tiap 4 serangan, Twisted Fate menghasilkan damage bonus. Selain itu, Attack Speed-nya meningkat.",
+            "description": "Pasif: Twisted Fate mendapatkan 15/25/35/45/55% Attack Speed dan tiap serangan ke-4 menghasilkan tambahan 65/90/115/140/165 (+40% AP) (+20% AD bonus) magic damage.",
+            "details": "50% efektif terhadap bangunan.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Twisted Fate mendapatkan <attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> Attack Speed</attackSpeed> dan tiap serangan ke-4 menghasilkan tambahan <magicDamage><number of=\"BonusDamage\">65/90/115/140/165 (+40% AP) (+20% AD bonus)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage Bonus",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Attack Speed",
+                    "text": "15/25/35/45/55%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedBonus": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "BonusADRatio": [
+                    0.2
+                ],
+                "Damage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "TowerEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "65/90/115/140/165 (+40% AP) (+20% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "Damage": [
+                            65,
+                            115,
+                            165,
+                            215,
+                            265
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "65/115/165/215/265 (+40% AP) (+20% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        115,
+                                        165,
+                                        215,
+                                        265
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% AD bonus",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Twisted Fate mendapatkan 15/25/35/45/55% Attack Speed dan tiap serangan ke-4 menghasilkan tambahan 65/115/165/215/265 (+40% AP) (+20% AD bonus) magic damage.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Twisted Fate mendapatkan <attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> Attack Speed</attackSpeed> dan tiap serangan ke-4 menghasilkan tambahan <magicDamage><number of=\"BonusDamage\">65/115/165/215/265 (+40% AP) (+20% AD bonus)</number> magic damage</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Destiny",
+            "name": "Destiny",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                140,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Twisted Fate memprediksi keberuntungan musuhnya, mengungkap semua champion musuh dan memungkinkan penggunaan Gate yang memindahkan Twisted Fate ke lokasi target mana pun dalam 1,5 detik.",
+            "description": "Twisted Fate fokus pada kartunya, memberikan True Sight atas semua champion musuh di map selama 6/8/10 detik dan memungkinkannya untuk Recast.\nRecast: Twisted Fate berteleportasi hingga jarak 5500 unit.",
+            "details": "Efek Disable akan menginterupsi teleportasi.",
+            "markup": "Twisted Fate fokus pada kartunya, memberikan <keywordStealth>True Sight</keywordStealth> atas semua champion musuh di map selama 6/8/10 detik dan memungkinkannya untuk <recast>Recast</recast>.<br><br><recast>Recast</recast>: Twisted Fate berteleportasi hingga jarak 5500 unit.",
+            "levelUp": [
+                {
+                    "name": "Durasi",
+                    "text": "6/8/10"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "170/140/110"
+                }
+            ],
+            "values": {
+                "RecastDuration": [
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RecastDuration": [
+                            3,
+                            4,
+                            5
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Gate",
+                    "name": "Gate",
+                    "icon": "game/assets/spells/icons2d/cardmaster_premonition.png",
+                    "ranks": 3,
+                    "range": [
+                        5500
+                    ],
+                    "description": "Teleport Twisted Fate ke lokasi target dalam 1,5 detik.",
+                    "castTime": 0,
+                    "castRange": [
+                        5500
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                5500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Burst",
+        "Auto-attack"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0318
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

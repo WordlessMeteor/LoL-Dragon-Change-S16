@@ -1,0 +1,925 @@
+{
+    "id": 236,
+    "alias": "Lucian",
+    "name": "Lucian",
+    "title": "İnfazcı",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/236.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 28,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 641,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 43,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LucianPassive",
+            "name": "Işık Silahşoru",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_passive.png",
+            "ranks": 1,
+            "summary": "Lucian bir yetenek kullandığında, sonraki saldırısı çift vuruş olur. Bir takım arkadaşından kalkan veya iyileştirme edindiğinde ya da yakınındaki bir rakip şampiyon hareketsiz bırakıldığında sonraki 2 normal saldırısıyla ilave büyü hasarı verir.",
+            "description": "Lucian'ın bir yetenek kullandıktan sonraki 3.5 saniye içinde gerçekleştireceği saldırısı iki atış yapar. İkinci atış hedefe 50/55/60% (Seviye 1/7/13) SG Fiziksel Hasar, minyonlara 100% SG Fiziksel Hasar verir.\nTetikte: Bir takım arkadaşından doğrudan iyileştirme veya kalkan edindiğinde ya da yakınındaki bir rakip şampiyon hareketsiz bırakıldığında Lucian'ın tabancaları enerjiyle aşırı yüklenerek sonraki 2 normal saldırısının fazladan 5 (+15% SG) Büyü Hasarı vermesini sağlar.",
+            "details": "Tetikte, en fazla 4 güçlendirilmiş normal saldırı biriktirebilir.",
+            "markup": "Lucian'ın bir yetenek kullandıktan sonraki <number of=\"PassiveDuration\">3.5</number> saniye içinde gerçekleştireceği saldırısı iki atış yapar. İkinci atış hedefe <physicalDamage><number of=\"TotalDamage\">50/55/60% (Seviye 1/7/13) SG</number> Fiziksel Hasar</physicalDamage>, minyonlara <physicalDamage><number of=\"MinionDamage\">100% SG</number> Fiziksel Hasar</physicalDamage> verir.<br><br><attention>Tetikte: </attention>Bir takım arkadaşından doğrudan iyileştirme veya kalkan edindiğinde ya da yakınındaki bir rakip şampiyon <status>hareketsiz bırakıldığında</status> Lucian'ın tabancaları enerjiyle <keywordMajor>aşırı yüklenerek</keywordMajor> sonraki <number of=\"NumAuto\">2</number> normal saldırısının fazladan <magicDamage><number of=\"PassiveTotalDamage\">5 (+15% SG)</number> Büyü Hasarı</magicDamage> vermesini sağlar.",
+            "values": {
+                "CCRange": [
+                    1000
+                ],
+                "MaxAutos": [
+                    4
+                ],
+                "NumAuto": [
+                    2
+                ],
+                "OnhitPassiveDuration": [
+                    6
+                ],
+                "PassiveDamageBase": [
+                    5
+                ],
+                "PassiveDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "87.5/96.25/105% (Seviye 1/7/13) SG (+50/55/60% (Seviye 1/7/13) SG × ilave Kritik Vuruş Hasarı)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "87.5/96.25/105% (Seviye 1/7/13) SG",
+                            "levels": [
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "50/55/60% (Seviye 1/7/13) SG × ilave Kritik Vuruş Hasarı",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinionCritDamage": {
+                    "text": "175% SG (+100% SG × ilave Kritik Vuruş Hasarı)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "175% SG",
+                            "values": [
+                                1.75
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% SG × ilave Kritik Vuruş Hasarı",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "100% SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveTotalDamage": {
+                    "text": "5 (+15% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% SG",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/55/60% (Seviye 1/7/13) SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/55/60% (Seviye 1/7/13) SG",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LucianPAttributionMissile",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPAttributionMissile2",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveAttack",
+                    "speed": 2800,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShot",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShotDummy",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LucianQ",
+            "name": "Işık Atışı",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                48,
+                56,
+                64,
+                72,
+                80
+            ],
+            "costText": "48/56/64/72/80 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Lucian, hedefini delip geçen bir ışık huzmesi fırlatır.",
+            "description": "Lucian hedefini delip geçen ve 90/130/170/210/250 (+100% ilave SG) Fiziksel Hasar veren bir ışık huzmesi ateşler.",
+            "details": "Bu yeteneğin kullanım süresi Lucian'ın seviyesi arttıkça azalır.",
+            "markup": "Lucian hedefini delip geçen ve <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+100% ilave SG)</number> Fiziksel Hasar</physicalDamage> veren bir ışık huzmesi ateşler.<br>",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "48/56/64/72/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "Range": [
+                    1000
+                ],
+                "Width": [
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+100% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LucianW",
+            "name": "İntikam Ateşi",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Lucian'ın yaptığı atış, yıldız şeklinde bir patlama yaratarak rakipleri işaretler ve kısa süreliğine açığa çıkarır. Lucian işaretli rakiplere saldırdığında hareket hızı kazanır.",
+            "description": "Lucian'ın yaptığı atış menzilinin sonuna ulaştığında veya bir rakibe isabet ettiğinde patlayarak 75/110/145/180/215 (+90% YG) Büyü Hasarı verir, rakipleri kısa süreliğine açığa çıkarır ve 6 saniyeliğine işaretler.\nLucian veya bir takım arkadaşı işaretli bir rakibe hasar verdiğinde Lucian 1 saniyeliğine 60/65/70/75/80 Hareket Hızı kazanır. Ayrıca bu etkiyi tetikleyen takım arkadaşları Lucian'a Tetikte etkisi sağlar.",
+            "markup": "Lucian'ın yaptığı atış menzilinin sonuna ulaştığında veya bir rakibe isabet ettiğinde patlayarak <magicDamage><number of=\"TotalDamage\">75/110/145/180/215 (+90% YG)</number> Büyü Hasarı</magicDamage> verir, rakipleri kısa süreliğine açığa çıkarır ve 6 saniyeliğine işaretler.<br><br>Lucian veya bir takım arkadaşı işaretli bir rakibe hasar verdiğinde Lucian 1 saniyeliğine <speed><number of=\"MoveSpeedAmount\">60/65/70/75/80</number> Hareket Hızı</speed> kazanır. Ayrıca bu etkiyi tetikleyen takım arkadaşları Lucian'a <attention>Tetikte</attention> etkisi sağlar.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "Hareket Hızı",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "BuffDuration": [
+                    1
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "DebuffMarkerDuration": [
+                    1
+                ],
+                "ImpactRangeCheck": [
+                    700
+                ],
+                "MoveSpeedAmount": [
+                    60,
+                    65,
+                    70,
+                    75,
+                    80
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/110/145/180/215 (+90% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% YG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LucianWMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LucianE",
+            "name": "Amansız Takip",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15.5,
+                15,
+                14.5,
+                14
+            ],
+            "cost": [
+                32,
+                24,
+                16,
+                8,
+                0
+            ],
+            "costText": "32/24/16/8/0 Mana",
+            "range": [
+                445
+            ],
+            "summary": "Lucian hızlıca atılarak kısa bir mesafeyi geçer. Işık Silahşoru saldırıları, Amansız Takip'in bekleme süresini azaltır.",
+            "description": "Lucian ileri atılır.\nLucian, Işık Silahşoru yeteneğini bir rakibe isabet ettirdiğinde yeteneğin bekleme süresi 1 saniye azalır (şampiyonlar için 2 saniye).",
+            "details": "Lucian atılırken diğer yeteneklerini de kullanabilir.",
+            "markup": "Lucian ileri atılır.<br><br>Lucian, <spellName>Işık Silahşoru</spellName> yeteneğini bir rakibe isabet ettirdiğinde yeteneğin bekleme süresi <number of=\"CDRefundBase\">1</number> saniye azalır (şampiyonlar için <number of=\"CDRefundChampion\">2</number> saniye).",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "16/15.5/15/14.5/14"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "32/24/16/8/0"
+                }
+            ],
+            "values": {
+                "CDRefundBase": [
+                    1
+                ],
+                "CDRefundChampion": [
+                    2
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxDistance": [
+                    425
+                ],
+                "MinDistance": [
+                    200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                445
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LucianR",
+            "name": "İnfaz",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1400
+            ],
+            "summary": "Lucian, silahlarıyla bir saldırı yağmuru gerçekleştirir.",
+            "description": "Lucian 3 saniye boyunca veya yeteneği yeniden kullanana dek belli bir yöne doğru art arda 22 (+22 × Kritik Vuruş İhtimali) kez ateş eder. Her bir atış isabet alan ilk rakibe 15/30/45 (+25% SG) (+15% YG) Fiziksel Hasar verir.\nLucian ateş ederken Amansız Takip yeteneğini kullanabilir.\nToplam Hasar: 330/660/990 (+550% SG) (+330% YG) (+330/660/990 × Kritik Vuruş İhtimali) (+550% SG × Kritik Vuruş İhtimali) (+330% YG × Kritik Vuruş İhtimali) Fiziksel Hasar",
+            "details": "Atış sayısı Lucian'ın kritik vuruş ihtimali ve kritik vuruş hasarına bağlı olarak %100 verimlilikle artar.\nMinyonlara %200 Hasar verir.",
+            "markup": "Lucian <number of=\"Duration\">3</number> saniye boyunca veya yeteneği <recast>yeniden kullanana</recast> dek belli bir yöne doğru art arda <keywordMajor><number of=\"TotalNumShots\">22 (+22 × Kritik Vuruş İhtimali)</number></keywordMajor> kez ateş eder. Her bir atış isabet alan ilk rakibe <physicalDamage><number of=\"DamagePerBullet\">15/30/45 (+25% SG) (+15% YG)</number> Fiziksel Hasar</physicalDamage> verir.<br><br>Lucian ateş ederken <spellName>Amansız Takip</spellName> yeteneğini kullanabilir.<br><br>Toplam Hasar: <physicalDamage><number of=\"TotalDamage\">330/660/990 (+550% SG) (+330% YG) (+330/660/990 × Kritik Vuruş İhtimali) (+550% SG × Kritik Vuruş İhtimali) (+330% YG × Kritik Vuruş İhtimali)</number> Fiziksel Hasar</physicalDamage><br>",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    15,
+                    30,
+                    45
+                ],
+                "CritValueMod": [
+                    1
+                ],
+                "DamageADRatio": [
+                    0.25
+                ],
+                "DamageAPRatio": [
+                    0.15
+                ],
+                "Duration": [
+                    3
+                ],
+                "NumShots": [
+                    22
+                ],
+                "PercentDamageAmpToMinions": [
+                    200
+                ],
+                "RangeCheck": [
+                    1050
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleRadius": [
+                    100
+                ]
+            },
+            "formulas": {
+                "DamagePerBullet": {
+                    "text": "15/30/45 (+25% SG) (+15% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% SG",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% YG",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "330/660/990 (+550% SG) (+330% YG) (+330/660/990 × Kritik Vuruş İhtimali) (+550% SG × Kritik Vuruş İhtimali) (+330% YG × Kritik Vuruş İhtimali)",
+                    "parts": [
+                        {
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "550% SG",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-550% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                -5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "1100% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "330% YG",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-330% YG × Kritik Vuruş İhtimali",
+                            "values": [
+                                -3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "660% YG × Kritik Vuruş İhtimali",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-330/-660/-990 × Kritik Vuruş İhtimali",
+                            "values": [
+                                -330,
+                                -660,
+                                -990
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "660/1320/1980 × Kritik Vuruş İhtimali",
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumShots": {
+                    "text": "22 (+22 × Kritik Vuruş İhtimali)",
+                    "parts": [
+                        {
+                            "values": [
+                                22
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22 × Kritik Vuruş İhtimali",
+                            "values": [
+                                -22
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44 × Kritik Vuruş İhtimali",
+                            "values": [
+                                22
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LucianRMissile",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "LucianRMissileOffhand",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1400
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hareketli",
+        "Anlık Hasar"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.04029
+        }
+    ],
+    "attack": {
+        "castTime": 0.23510972,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LucianBasicAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack2",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "LucianBasicAttack2",
+            "probability": 1,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

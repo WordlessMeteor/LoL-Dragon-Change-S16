@@ -1,0 +1,583 @@
+{
+    "id": 60014,
+    "alias": "Jade_Sion",
+    "name": "Sion",
+    "title": "La Abominación No Muerta",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60014.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 58.7075,
+        "attackDamagePerLevel": 3.1875,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.63,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 507,
+        "healthPerLevel": 104,
+        "healthRegen": 1.77,
+        "healthRegenPerLevel": 0.19,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SionPassive",
+            "name": "No hay dolor",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_feelnopain.png",
+            "ranks": 1,
+            "summary": "Sion tiene una probabilidad de ignorar algo de daño cada vez que recibe un ataque.",
+            "description": "Sion tiene un 40% de probabilidad de reducir el daño de ataque recibido en 30/40/50 (Nivel 1/7/13).",
+            "markup": "Sion tiene un <number of=\"PassiveBlockChance\" unit=\"%\">40%</number> de probabilidad de reducir el <physicalDamage>daño de ataque</physicalDamage> recibido en <number of=\"{6c3efacf}\">30/40/50 (Nivel 1/7/13)</number>.",
+            "values": {
+                "PassiveBlockChance": [
+                    40
+                ]
+            },
+            "formulas": {
+                "{6c3efacf}": {
+                    "text": "30/40/50 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SionQ",
+            "name": "Mirada críptica",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_crypticgaze.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                550
+            ],
+            "summary": "La mirada de Sion aterra a un enemigo, lo que le inflige daño y lo aturde.",
+            "description": "Sion golpea a un enemigo, lo que le inflige 70/125/180/240/300 (+90% PH) de daño mágico y lo aturde durante 1.5 s.",
+            "markup": "Sion golpea a un enemigo, lo que le inflige <magicDamage><number of=\"TotalDamage\">70/125/180/240/300 (+90% PH)</number> de daño mágico</magicDamage> y lo <status>aturde</status> durante <number of=\"StunDuration\">1.5</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "70/125/180/240/300"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    125,
+                    180,
+                    240,
+                    300
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/125/180/240/300 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                125,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SionQ",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SionW",
+            "name": "Caricia de la muerte",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_deathscaress.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Maná",
+            "range": [
+                100
+            ],
+            "summary": "Sion se rodea con un escudo que absorbe daño. Si el escudo no se destruye, explota e inflige daño a los enemigos cercanos. Sion puede reactivar la habilidad para detonar el escudo antes de tiempo.",
+            "description": "Sion se rodea con un escudo que absorbe 100/150/200/250/300 (+90% PH) de daño. Si el escudo no es destruido en 10 s, explotará e infligirá 100/150/200/250/300 (+90% PH) de daño mágico a los enemigos circundantes.\nSe puede reactivar tras 4 s para hacerlo estallar manualmente.",
+            "markup": "Sion se rodea con un escudo que absorbe <shield><number of=\"TotalShield\">100/150/200/250/300 (+90% PH)</number> de daño</shield>. Si el escudo no es destruido en <number of=\"ShieldDuration\">10</number> s, explotará e infligirá <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% PH)</number> de daño mágico</magicDamage> a los enemigos circundantes.<br><br>Se puede <recast>reactivar</recast> tras <number of=\"RecastDelay\">4</number> s para hacerlo estallar manualmente.",
+            "levelUp": [
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Coste de maná",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Damage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "RecastDelay": [
+                    4
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "100/150/200/250/300 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SionE",
+            "name": "Enfurecimiento",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_spiritrage.png",
+            "ranks": 5,
+            "costText": "Cuesta 6/8/10/12/14 de vida por ataque",
+            "summary": "Mientras está activa, Sion obtiene daño de ataque a cambio de vida con cada ataque básico. Además, aumenta su vida máxima de forma permanente cada vez que mata a una unidad.",
+            "description": "Activación: El daño de ataque de Sion aumenta en 25/35/45/55/65 y obtiene 1/1.5/2/2.5/3 de vida máxima por asesinato de forma permanente. Esta bonificación se duplica contra campeones, súbditos grandes y monstruos gigantes.\nVida total conseguida: +@f1@",
+            "markup": "<toggle>Activación:</toggle> El <physicalDamage>daño de ataque</physicalDamage> de Sion aumenta en <number of=\"BonusDamage\">25/35/45/55/65</number> y obtiene <scaleHealth><number of=\"HPGainReduced\">1/1.5/2/2.5/3</number> de vida máxima</scaleHealth> por asesinato de forma permanente. Esta bonificación se duplica contra campeones, súbditos grandes y monstruos gigantes.<br><br><scaleHealth>Vida total conseguida: +@f1@</scaleHealth>",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "Vida por asesinato",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Coste de vida",
+                    "text": "6/8/10/12/14"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "HPGainBase": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "HPGainReduced": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "HealthCost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ]
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SionR",
+            "name": "Canibalismo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_cannibalism.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                100
+            ],
+            "summary": "Sion consume parte de la fuerza vital de sus enemigos con cada ataque, lo que drena vida para sí mismo y sus aliados cercanos. Además, el olor de la carne también renueva su fervor, lo que aumenta su velocidad de ataque.",
+            "description": "Sion obtiene un 50/75/100% de robo de vida y un 50% de velocidad de ataque durante 20 s. Además, los ataques básicos de Sion curan un 25/37.5/50% del daño infligido a los aliados circundantes.",
+            "markup": "Sion obtiene un <lifeSteal><number of=\"LifestealPercent\" times=\"100\" unit=\"%\">50/75/100%</number> de robo de vida</lifeSteal> y un <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">50%</number> de velocidad de ataque</attackSpeed> durante <number of=\"BuffDuration\">20</number> s. Además, los ataques básicos de Sion <healing>curan</healing> un <number of=\"HealPercent\" times=\"100\" unit=\"%\">25/37.5/50%</number> del daño infligido a los aliados circundantes.",
+            "levelUp": [
+                {
+                    "name": "Curación aliada",
+                    "text": "25/37.5/50%"
+                },
+                {
+                    "name": "Robo de vida",
+                    "text": "50/75/100%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    20
+                ],
+                "HealPercent": [
+                    0.25,
+                    0.375,
+                    0.5
+                ],
+                "LifestealPercent": [
+                    0.5,
+                    0.75,
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Durabilidad",
+        "Control de adversario"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SionBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SionCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower2",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

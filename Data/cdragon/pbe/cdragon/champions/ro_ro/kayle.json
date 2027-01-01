@@ -1,0 +1,1086 @@
+{
+    "id": 10,
+    "alias": "Kayle",
+    "name": "Kayle",
+    "title": "aripile justiției",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/10.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 92,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 22,
+        "magicResistPerLevel": 1.3,
+        "mana": 330,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 240,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaylePassive",
+            "name": "Ascensiune divină",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_p.png",
+            "ranks": 1,
+            "summary": "Atacurile lui Kayle sunt îmbunătățite prin har divin pe măsură ce crește în nivel și folosește puncte de abilitate. Aripile sale iau foc și Kayle primește în mod progresiv viteză de atac, viteză de mișcare, un bonus la raza de atac și valuri de foc pentru atacuri.",
+            "description": "Atacurile lui Kayle devin mai puternice pe măsură ce crește în nivel și folosește puncte de abilitate.\n• Nivelul 1 – Zeloasă: atacurile oferă 6% viteză de atac timp de 5 secunde (maximum 5 cumuluri). La numărul maxim de cumuluri, Kayle devine ''Exaltată'', primind 10% viteză de mișcare.\n• Nivelul 6 – Înălțată: raza de atac crește la 525.\n• Nivelul 11 – Înflăcărată: atacurile ''Exaltate'' lansează valuri de foc care provoacă 20–41 (Nivel 1–18) (+25% AP) (+10% AD bonus) daune magice.\n• Nivelul 16 – Transcendentală: devine ''Exaltată'' permanent. Raza de atac se mărește la 625.",
+            "details": "Valurile de foc aplică efecte magice și pot lovi critic.",
+            "markup": "Atacurile lui Kayle devin mai puternice pe măsură ce crește în nivel și folosește puncte de abilitate.<br><br><ul><li><scaleLevel>Nivelul <number of=\"LevelForPassiveRank0\">1</number> – Zeloasă:</scaleLevel> atacurile oferă <attackSpeed><number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number> viteză de atac</attackSpeed> timp de <number of=\"EnrageDuration\">5</number> secunde (maximum 5 cumuluri). La numărul maxim de cumuluri, Kayle devine ''Exaltată'', primind <speed><number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number> viteză de mișcare</speed>.<br></li><li><scaleLevel>Nivelul <number of=\"LevelForPassiveRank1\">6</number> – Înălțată: </scaleLevel>raza de atac crește la <number of=\"UpgradedAttackRange\">525</number>.<br></li><li><scaleLevel>Nivelul <number of=\"LevelForPassiveRank2\">11</number> – Înflăcărată:</scaleLevel> atacurile ''Exaltate'' lansează valuri de foc care provoacă <magicDamage><number of=\"PassiveWaveDamage\">20–41 (Nivel 1–18) (+25% AP) (+10% AD bonus)</number> daune magice</magicDamage>.<br></li><li><scaleLevel>Nivelul <number of=\"LevelForPassiveRank3\">16</number> – Transcendentală:</scaleLevel> devine ''Exaltată'' permanent. Raza de atac se mărește la <number of=\"FinalAttackRange\">625</number>.</li></ul>",
+            "values": {
+                "EnrageASPerStack": [
+                    6
+                ],
+                "EnrageDuration": [
+                    5
+                ],
+                "EnrageMaxStacks": [
+                    5
+                ],
+                "FinalAttackRange": [
+                    625
+                ],
+                "LevelForPassiveRank0": [
+                    1
+                ],
+                "LevelForPassiveRank1": [
+                    6
+                ],
+                "LevelForPassiveRank2": [
+                    11
+                ],
+                "LevelForPassiveRank3": [
+                    16
+                ],
+                "MSTowardsEnemy": [
+                    0.1
+                ],
+                "MSTowardsEnemyRadius": [
+                    2000
+                ],
+                "PassiveWaveAPRatio": [
+                    0.25
+                ],
+                "PassiveWaveBonusADRatio": [
+                    0.1
+                ],
+                "UpgradedAttackRange": [
+                    525
+                ]
+            },
+            "formulas": {
+                "EnrageTotalASPerStack": {
+                    "text": "6",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PassiveWaveDamage": {
+                    "text": "20–41 (Nivel 1–18) (+25% AP) (+10% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                41
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% AD bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveWaveAPRatio": [
+                            0.17
+                        ],
+                        "PassiveWaveBonusADRatio": [
+                            0.07
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveWaveDamage": {
+                            "text": "20–41 (Nivel 1–18) (+17% AP) (+7% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        23,
+                                        26,
+                                        29,
+                                        32,
+                                        35,
+                                        38,
+                                        41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "17% AP",
+                                    "values": [
+                                        0.17
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% AD bonus",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Atacurile lui Kayle devin mai puternice pe măsură ce crește în nivel și folosește puncte de abilitate.\n• Nivelul 1 – Zeloasă: atacurile oferă 6% viteză de atac timp de 5 secunde (maximum 5 cumuluri). La numărul maxim de cumuluri, Kayle devine ''Exaltată'', primind 10% viteză de mișcare.\n• Nivelul 6 – Înălțată: raza de atac crește la 525.\n• Nivelul 11 – Înflăcărată: atacurile ''Exaltate'' lansează valuri de foc care provoacă 20–41 (Nivel 1–18) (+17% AP) (+7% AD bonus) daune magice.\n• Nivelul 16 – Transcendentală: devine ''Exaltată'' permanent. Raza de atac se mărește la 625.",
+                    "markup": "Atacurile lui Kayle devin mai puternice pe măsură ce crește în nivel și folosește puncte de abilitate.<br><br><ul><li><scaleLevel>Nivelul <number of=\"LevelForPassiveRank0\">1</number> – Zeloasă:</scaleLevel> atacurile oferă <attackSpeed><number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number> viteză de atac</attackSpeed> timp de <number of=\"EnrageDuration\">5</number> secunde (maximum 5 cumuluri). La numărul maxim de cumuluri, Kayle devine ''Exaltată'', primind <speed><number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number> viteză de mișcare</speed>.<br></li><li><scaleLevel>Nivelul <number of=\"LevelForPassiveRank1\">6</number> – Înălțată: </scaleLevel>raza de atac crește la <number of=\"UpgradedAttackRange\">525</number>.<br></li><li><scaleLevel>Nivelul <number of=\"LevelForPassiveRank2\">11</number> – Înflăcărată:</scaleLevel> atacurile ''Exaltate'' lansează valuri de foc care provoacă <magicDamage><number of=\"PassiveWaveDamage\">20–41 (Nivel 1–18) (+17% AP) (+7% AD bonus)</number> daune magice</magicDamage>.<br></li><li><scaleLevel>Nivelul <number of=\"LevelForPassiveRank3\">16</number> – Transcendentală:</scaleLevel> devine ''Exaltată'' permanent. Raza de atac se mărește la <number of=\"FinalAttackRange\">625</number>.</li></ul>"
+                }
+            },
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "KayleQ",
+            "name": "Pedeapsă capitală",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mană",
+            "range": [
+                900
+            ],
+            "summary": "Kayle creează un portal, invocând o sabie cerească ce străpunge inamicii loviți, îi încetinește, le provoacă daune și le reduce rezistențele.",
+            "description": "Kayle aruncă o sabie celestă care se oprește în primul inamic lovit, provocându-i țintei și inamicilor din spatele acesteia 60/90/120/150/180 (+50% AP) (+60% AD bonus) daune magice, încetinindu-i cu 25/30/35/40/45% timp de 2 secunde și reducându-le cu 15% armura și rezistența la magie timp de 4 secunde.",
+            "markup": "Kayle aruncă o sabie celestă care se oprește în primul inamic lovit, provocându-i țintei și inamicilor din spatele acesteia <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+50% AP) (+60% AD bonus)</number> daune magice</magicDamage>, <status>încetinindu-i</status> cu <number of=\"SlowPercent\" unit=\"%\">25/30/35/40/45%</number> timp de <number of=\"SlowDuration\">2</number> secunde și reducându-le cu <scaleArmor><number of=\"ShredPercent\" unit=\"%\">15%</number> armura</scaleArmor> și <scaleMR>rezistența la magie</scaleMR> timp de <number of=\"ShredDuration\">4</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "CastDelay": [
+                    0.25
+                ],
+                "Damage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ExplosionBackwardDist": [
+                    100
+                ],
+                "ExplosionCenterAoERadius": [
+                    100
+                ],
+                "ExplosionForwardBackWidth": [
+                    90
+                ],
+                "ExplosionForwardDist": [
+                    400
+                ],
+                "ExplosionForwardOffset": [
+                    100
+                ],
+                "ExplosionLeftRightDist": [
+                    150
+                ],
+                "ExplosionLeftRightWidth": [
+                    125
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MissileSpawnOffset": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "ShredPercent": [
+                    15
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+50% AP) (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Damage": [
+                            60,
+                            95,
+                            130,
+                            165,
+                            200
+                        ],
+                        "SlowPercent": [
+                            25,
+                            29,
+                            33,
+                            37,
+                            41
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/95/130/165/200 (+50% AP) (+60% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% AD bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle aruncă o sabie celestă care se oprește în primul inamic lovit, provocându-i țintei și inamicilor din spatele acesteia 60/95/130/165/200 (+50% AP) (+60% AD bonus) daune magice, încetinindu-i cu 25/29/33/37/41% timp de 2 secunde și reducându-le cu 15% armura și rezistența la magie timp de 4 secunde.",
+                    "markup": "Kayle aruncă o sabie celestă care se oprește în primul inamic lovit, provocându-i țintei și inamicilor din spatele acesteia <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% AP) (+60% AD bonus)</number> daune magice</magicDamage>, <status>încetinindu-i</status> cu <number of=\"SlowPercent\" unit=\"%\">25/29/33/37/41%</number> timp de <number of=\"SlowDuration\">2</number> secunde și reducându-le cu <scaleArmor><number of=\"ShredPercent\" unit=\"%\">15%</number> armura</scaleArmor> și <scaleMR>rezistența la magie</scaleMR> timp de <number of=\"ShredDuration\">4</number> secunde."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KayleQMis",
+                    "speed": 1600,
+                    "width": 75,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KayleW",
+            "name": "Binecuvântarea stelelor",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mană",
+            "range": [
+                900
+            ],
+            "summary": "Binecuvântată de divinitate, Kayle se vindecă pe sine și pe cel mai apropiat aliat, ambii primind și un bonus la viteza de mișcare.",
+            "description": "Kayle și un campion aliat se infuzează cu lumină, refăcându-și 55/80/105/130/155 (+25% AP) viață și primind 24/28/32/36/40% (+8% / 100 AP) viteză de mișcare timp de 2 secunde.",
+            "details": "Dacă o folosește fără o țintă, abilitatea va vindeca aliatul rănit cel mai grav din raza de acțiune.",
+            "markup": "Kayle și un campion aliat se infuzează cu lumină, refăcându-și <healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% AP)</number> viață</healing> și primind <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/28/32/36/40% (+8% / 100 AP)</number> viteză de mișcare</speed> timp de <number of=\"HasteDuration\">2</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Vindecare",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Haste": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "Heal": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "TotalHaste": {
+                    "text": "24/28/32/36/40% (+8% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% / 100 AP",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "55/80/105/130/155 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Haste": [
+                            0.24,
+                            0.26,
+                            0.28,
+                            0.3,
+                            0.32
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHaste": {
+                            "text": "24/26/28/30/32% (+8% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.24,
+                                        0.26,
+                                        0.28,
+                                        0.3,
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 AP",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle și un campion aliat se infuzează cu lumină, refăcându-și 55/80/105/130/155 (+25% AP) viață și primind 24/26/28/30/32% (+8% / 100 AP) viteză de mișcare timp de 2 secunde.",
+                    "markup": "Kayle și un campion aliat se infuzează cu lumină, refăcându-și <healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% AP)</number> viață</healing> și primind <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/26/28/30/32% (+8% / 100 AP)</number> viteză de mișcare</speed> timp de <number of=\"HasteDuration\">2</number> secunde."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "targetOrLocation",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KayleE",
+            "name": "Sabia cerească",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_e.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "costText": "Fără cost",
+            "range": [
+                550
+            ],
+            "summary": "Pasivă: sabia cerească a lui Kayle, Virtute, le provoacă daune magice bonus inamicilor loviți.\nActivă: următorul atac al lui Kayle lovește ținta cu foc ceresc, provocându-i daune bonus în funcție de viața lipsă a acesteia.",
+            "description": "Pasivă: atacurile provoacă încă 15/20/25/30/35 (+20% AP) (+10% AD bonus) daune magice.\nActivă: următorul atac al lui Kayle lovește la distanță, provocând daune magice suplimentare în valoare de 8/8.5/9/9.5/10% (+1.5% / 100 AP) din viața lipsă. Acest atac se îmbunătățește când Kayle ajunge la nivelul 11, explodând când lovește ținta și provocându-le daune inamicilor din apropiere.",
+            "details": "Această abilitate aplică efecte la impact și efecte magice. Maximum 400 daune bonus împotriva monștrilor din junglă.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> atacurile provoacă încă <magicDamage><number of=\"EPassiveTotalDamage\">15/20/25/30/35 (+20% AP) (+10% AD bonus)</number> daune magice</magicDamage>.<br><br><spellActive>Activă:</spellActive> următorul atac al lui Kayle lovește la distanță, provocând <magicDamage>daune magice suplimentare în valoare de <number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">8/8.5/9/9.5/10% (+1.5% / 100 AP)</number> din viața lipsă</magicDamage>. Acest atac se îmbunătățește când Kayle ajunge la <scaleLevel>nivelul <number of=\"KaylePassive:LevelForPassiveRank2\">11</number></scaleLevel>, explodând când lovește ținta și provocându-le daune inamicilor din apropiere.",
+            "levelUp": [
+                {
+                    "name": "Daune pasive",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Daune din viața lipsă",
+                    "text": "8/8.5/9/9.5/10%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "ActiveExecutePercent": [
+                    8,
+                    8.5,
+                    9,
+                    9.5,
+                    10
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "ExplosionRadius": [
+                    350
+                ],
+                "MaxExecuteVsMonsters": [
+                    400
+                ],
+                "PassiveAPRatio": [
+                    0.2
+                ],
+                "PassiveBonusADRatio": [
+                    0.1
+                ],
+                "PassiveDamage": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "formulas": {
+                "ActiveTotalExecuteDamage": {
+                    "text": "8/8.5/9/9.5/10% (+1.5% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.095,
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 AP",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "EPassiveTotalDamage": {
+                    "text": "15/20/25/30/35 (+20% AP) (+10% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% AD bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "KaylePassive:LevelForPassiveRank2": {
+                    "text": "11",
+                    "parts": [
+                        {
+                            "values": [
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "{266027bf}": {
+                    "text": "100% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveExecutePercent": [
+                            6.5,
+                            7,
+                            7.5,
+                            8,
+                            8.5
+                        ],
+                        "PassiveAPRatio": [
+                            0.14
+                        ],
+                        "PassiveBonusADRatio": [
+                            0.07
+                        ],
+                        "PassiveDamage": [
+                            5,
+                            10,
+                            15,
+                            20,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveTotalExecuteDamage": {
+                            "text": "6.5/7/7.5/8/8.5% (+1.5% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.065,
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 AP",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "EPassiveTotalDamage": {
+                            "text": "5/10/15/20/25 (+14% AP) (+7% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        10,
+                                        15,
+                                        20,
+                                        25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "14% AP",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% AD bonus",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: atacurile provoacă încă 5/10/15/20/25 (+14% AP) (+7% AD bonus) daune magice.\nActivă: următorul atac al lui Kayle lovește la distanță, provocând daune magice suplimentare în valoare de 6.5/7/7.5/8/8.5% (+1.5% / 100 AP) din viața lipsă. Acest atac se îmbunătățește când Kayle ajunge la nivelul 11, explodând când lovește ținta și provocându-le daune inamicilor din apropiere.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> atacurile provoacă încă <magicDamage><number of=\"EPassiveTotalDamage\">5/10/15/20/25 (+14% AP) (+7% AD bonus)</number> daune magice</magicDamage>.<br><br><spellActive>Activă:</spellActive> următorul atac al lui Kayle lovește la distanță, provocând <magicDamage>daune magice suplimentare în valoare de <number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">6.5/7/7.5/8/8.5% (+1.5% / 100 AP)</number> din viața lipsă</magicDamage>. Acest atac se îmbunătățește când Kayle ajunge la <scaleLevel>nivelul <number of=\"KaylePassive:LevelForPassiveRank2\">11</number></scaleLevel>, explodând când lovește ținta și provocându-le daune inamicilor din apropiere."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KayleR",
+            "name": "Judecată divină",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100,
+                50,
+                0
+            ],
+            "costText": "100/50/0 Mană",
+            "range": [
+                900
+            ],
+            "summary": "Kayle face invulnerabil un aliat, iar apoi cheamă în ajutor fostele Aspecte ale Justiției, care purifică zona din jurul țintei cu o ploaie sfântă de săbii.",
+            "description": "Kayle îi oferă unui campion aliat invulnerabilitate timp de 2.5 secunde și apoi purifică zona din jurul acestuia, provocându-le 200/300/400 (+70% AP) (+100% AD bonus) daune magice inamicilor din apropiere.",
+            "markup": "Kayle îi oferă unui campion aliat invulnerabilitate timp de <number of=\"InvulnDuration\">2.5</number> secunde și apoi purifică zona din jurul acestuia, provocându-le <magicDamage><number of=\"TotalDamage\">200/300/400 (+70% AP) (+100% AD bonus)</number> daune magice</magicDamage> inamicilor din apropiere.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Dimensiunea zonei",
+                    "text": "675/675/775"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "140/110/80"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "100/50/0"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    675,
+                    675,
+                    775
+                ],
+                "Damage": [
+                    200,
+                    300,
+                    400
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+70% AP) (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            150,
+                            225,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/225/300 (+70% AP) (+100% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle îi oferă unui campion aliat invulnerabilitate timp de 2.5 secunde și apoi purifică zona din jurul acestuia, provocându-le 150/225/300 (+70% AP) (+100% AD bonus) daune magice inamicilor din apropiere.",
+                    "markup": "Kayle îi oferă unui campion aliat invulnerabilitate timp de <number of=\"InvulnDuration\">2.5</number> secunde și apoi purifică zona din jurul acestuia, provocându-le <magicDamage><number of=\"TotalDamage\">150/225/300 (+70% AP) (+100% AD bonus)</number> daune magice</magicDamage> inamicilor din apropiere."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                900
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Hypercarry",
+        "Atacuri automate"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0127
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KayleBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KayleCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

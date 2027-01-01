@@ -1,0 +1,652 @@
+{
+    "id": 60059,
+    "alias": "Jade_JarvanIV",
+    "name": "Jarvan IV",
+    "title": "O Exemplo de Demacia",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60059.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21.6,
+        "armorPerLevel": 3,
+        "attackDamage": 53.4,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 510,
+        "healthPerLevel": 90,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JarvanIVMartialCadence",
+            "name": "Cadência Marcial",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_martialcadence.png",
+            "ranks": 1,
+            "summary": "O primeiro ataque básico de Jarvan a um inimigo causa Dano Físico adicional com base na Vida atual dele. Este efeito não ocorrerá no mesmo inimigo novamente por alguns segundos.",
+            "description": "O primeiro Ataque básico a um inimigo causa 6/8/10% (Nível 1/7/13) da Vida atual dele como Dano Físico adicional (dano máx. de 400). Esse efeito não pode ocorrer novamente no mesmo inimigo por 6s.",
+            "markup": "O primeiro Ataque básico a um inimigo causa <number of=\"{35fa703b}\" unit=\"%\">6/8/10% (Nível 1/7/13)</number> da Vida atual dele como <physicalDamage>Dano Físico adicional</physicalDamage> (dano máx. de <number of=\"MaximumCadenceDamage\">400</number>). Esse efeito não pode ocorrer novamente no mesmo inimigo por <number of=\"Cooldown\">6</number>s.",
+            "values": {
+                "Cooldown": [
+                    6
+                ],
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ]
+            },
+            "formulas": {
+                "CurrentHealthDamage": {
+                    "text": "0.06/0.08/0.1 (Nível 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{35fa703b}": {
+                    "text": "6/8/10 (Nível 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JarvanIVDragonStrike",
+            "name": "Ataque do Dragão",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_dragonstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                770
+            ],
+            "summary": "Jarvan IV golpeia à frente com a lança, causando Dano Físico e reduzindo a Armadura de todos os inimigos pelo caminho. Jarvan também é puxado para o Estandarte Demaciano, Arremessando ao ar os inimigos no caminho.",
+            "description": "Jarvan IV golpeia à frente com a lança, causando 70/115/160/205/250 (+120% DdA adicional) de Dano Físico e reduzindo a Armadura de todos os inimigos atingidos em 10/14/18/22/26% por 3s.\nSe a lança entrar em contato com o Estandarte Demaciano, Jarvan IV será puxado até ele, Arremessando ao ar os inimigos no caminho.",
+            "markup": "Jarvan IV golpeia à frente com a lança, causando <physicalDamage><number of=\"TotalDamage\">70/115/160/205/250 (+120% DdA adicional)</number> de Dano Físico</physicalDamage> e reduzindo a Armadura de todos os inimigos atingidos em <number of=\"ArmorShredPercent\" unit=\"%\">10/14/18/22/26%</number> por <number of=\"ArmorShredDuration\">3</number>s.<br><br>Se a lança entrar em contato com o <spellName>Estandarte Demaciano</spellName>, Jarvan IV será puxado até ele, <status>Arremessando ao ar</status> os inimigos no caminho.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Redução de Armadura",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ArmorShredDuration": [
+                    3
+                ],
+                "ArmorShredPercent": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+120% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% DdA adicional",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JarvanIVGoldenAegis",
+            "name": "Égide de Ouro",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_goldenaegis.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Jarvan IV invoca os antigos reis de Demacia para protegê-lo do perigo e causar Lentidão a inimigos próximos.",
+            "description": "Ganha temporariamente Escudo que absorve até 50/90/130/170/210 (+20/25/30/35/40 de dano para cada Campeão inimigo próximo) de dano por 5s e causa 15/20/25/30/35% de Lentidão a inimigos próximos por 2s.",
+            "markup": "Ganha temporariamente <shield>Escudo</shield> que absorve até <number of=\"ShieldAmount\">50/90/130/170/210</number> (+<number of=\"ShieldBonus\">20/25/30/35/40</number> de dano para cada Campeão inimigo próximo) de dano por <number of=\"ShieldDuration\">5</number>s e causa <number of=\"SlowAmount\" unit=\"%\">15/20/25/30/35%</number> de <status>Lentidão</status> a inimigos próximos por <number of=\"SlowDuration\">2</number>s.",
+            "levelUp": [
+                {
+                    "name": "Quantidade do escudo",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Escudo adicional",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ShieldAmount": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "ShieldBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ShieldDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JarvanIVDemacianStandard",
+            "name": "Estandarte Demaciano",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_demacianstandard.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                860
+            ],
+            "summary": "Jarvan IV carrega o orgulho de Demacia, recebendo Velocidade de Ataque e Armadura adicionais passivamente. Ativar o Estandarte Demaciano permite que Jarvan IV posicione uma bandeira demaciana que causa Dano Mágico e concede Velocidade de Ataque a Campeões aliados próximos.",
+            "description": "Passivo: recebe 10/13/16/19/22% de Velocidade de Ataque e 10/13/16/19/22 de Armadura.\nAtivo: arremessa um Estandarte Demaciano em uma área próxima, causando 60/105/150/195/240 (+80% PdH) de Dano Mágico a inimigos. O Estandarte dura 8s e concede 10/13/16/19/22% de Velocidade de Ataque a Campeões aliados próximos.",
+            "markup": "<spellPassive>Passivo:</spellPassive> recebe <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/13/16/19/22%</number> de Velocidade de Ataque</attackSpeed> e <scaleArmor><number of=\"PassiveArmor\">10/13/16/19/22</number> de Armadura</scaleArmor>.<br><br><spellActive>Ativo:</spellActive> arremessa um <spellName>Estandarte Demaciano</spellName> em uma área próxima, causando <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% PdH)</number> de Dano Mágico</magicDamage> a inimigos. O <spellName>Estandarte</spellName> dura 8s e concede <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/13/16/19/22%</number> de Velocidade de Ataque</attackSpeed> a Campeões aliados próximos.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Velocidade de Ataque",
+                    "text": "10/13/16/19/22%"
+                },
+                {
+                    "name": "Armadura",
+                    "text": "10/13/16/19/22"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "PassiveArmor": [
+                    10,
+                    13,
+                    16,
+                    19,
+                    22
+                ],
+                "PassiveAttackSpeed": [
+                    0.1,
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JarvanIVCataclysm",
+            "name": "Cataclisma",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_cataclysm.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Jarvan IV salta heroicamente em direção ao alvo com força suficiente para deformar o terreno, criando uma arena ao seu redor.",
+            "description": "Salta heroicamente em um Campeão inimigo, causando 200/325/450 (+150% DdA adicional) de Dano Físico e criando uma arena de terreno intransponível ao redor do alvo por 3.5s.\nReconjure para derrubar o terreno.",
+            "markup": "Salta heroicamente em um Campeão inimigo, causando <physicalDamage><number of=\"DamageCalc\">200/325/450 (+150% DdA adicional)</number> de Dano Físico</physicalDamage> e criando uma arena de terreno intransponível ao redor do alvo por <number of=\"WallDuration\">3.5</number>s.<br><br><recast>Reconjure</recast> para derrubar o terreno.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/105/90"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+150% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% DdA adicional",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Investida",
+        "Controle de Grupo"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

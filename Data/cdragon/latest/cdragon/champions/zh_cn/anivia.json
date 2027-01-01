@@ -1,0 +1,759 @@
+{
+    "id": 34,
+    "alias": "Anivia",
+    "name": "艾尼维亚",
+    "title": "冰晶凤凰",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/34.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19,
+        "armorPerLevel": 4.1,
+        "attackDamage": 51,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 600,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.68,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 92,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 495,
+        "manaPerLevel": 45,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RebirthMarker",
+            "name": "寒霜涅槃",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_p.png",
+            "ranks": 1,
+            "summary": "在受到致命伤害后，艾尼维亚将化身为凤凰蛋，然后满血复活。",
+            "description": "艾尼维亚受到致命伤害后化身为凤凰蛋，回复满血并获得-40/-25/-10/5/20 (等级 1/5/8/12/15)护甲和魔法抗性。如果她能存活6秒，则获得重生。",
+            "markup": "艾尼维亚受到致命伤害后化身为凤凰蛋，回复满血并获得<Level><number of=\"BonusResists\">-40/-25/-10/5/20 (等级 1/5/8/12/15)</number></Level><scaleArmor>护甲</scaleArmor>和<scaleMR>魔法抗性</scaleMR>。如果她能存活6秒，则获得重生。",
+            "values": {
+                "Cooldown": [
+                    240
+                ]
+            },
+            "formulas": {
+                "BonusResists": {
+                    "text": "-40/-25/-10/5/20 (等级 1/5/8/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                -40,
+                                -40,
+                                -40,
+                                -40,
+                                -25,
+                                -25,
+                                -25,
+                                -10,
+                                -10,
+                                -10,
+                                -10,
+                                5,
+                                5,
+                                5,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "BonusResistsTooltip": {
+                    "text": "40/25/10/-5/-20 (等级 1/5/8/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                25,
+                                25,
+                                25,
+                                10,
+                                10,
+                                10,
+                                10,
+                                -5,
+                                -5,
+                                -5,
+                                -20,
+                                -20,
+                                -20,
+                                -20
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "Cooldown": [
+                            60
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "FlashFrost",
+            "name": "寒冰闪耀",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 法力",
+            "range": [
+                1075
+            ],
+            "summary": "艾尼维亚挥动翅膀聚集空气，制造一枚冰晶向目标区域施放，冰冻并伤害路径上的所有敌人。当冰晶爆裂时，它会晕眩并伤害一定范围内的所有敌人。",
+            "description": "艾尼维亚发射出一个巨型冰块，造成50/70/90/110/130 (+25% 法术强度)魔法伤害并冰冻敌人3秒，使其减速20/30/40%。在到达距离终点时，冰块会爆炸，晕眩敌人1.1/1.2/1.3/1.4/1.5秒并造成60/95/130/165/200 (+45% 法术强度)魔法伤害。\n艾尼维亚可以在冰块飞行途中再次施放这个技能来将其提前引爆。",
+            "markup": "艾尼维亚发射出一个巨型冰块，造成<magicDamage><number of=\"TotalPassthroughDamage\">50/70/90/110/130 (+25% 法术强度)</number>魔法伤害</magicDamage>并<keywordMajor>冰冻</keywordMajor>敌人<number of=\"SlowDuration\">3</number>秒，使其<status>减速</status><number of=\"GlacialStorm:SlowAmount\" unit=\"%\">20/30/40%</number>。在到达距离终点时，冰块会爆炸，<status>晕眩</status>敌人<number of=\"StunDuration\">1.1/1.2/1.3/1.4/1.5</number>秒并造成<magicDamage><number of=\"TotalExplosionDamage\">60/95/130/165/200 (+45% 法术强度)</number>魔法伤害</magicDamage>。<br><br>艾尼维亚可以在冰块飞行途中<recast>再次施放</recast>这个技能来将其提前引爆。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "爆炸伤害",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "晕眩时长：",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ExplosionBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "PassthroughBaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ]
+            },
+            "formulas": {
+                "GlacialStorm:SlowAmount": {
+                    "text": "20/30/40",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "TotalExplosionDamage": {
+                    "text": "60/95/130/165/200 (+45% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalPassthroughDamage": {
+                    "text": "50/70/90/110/130 (+25% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 法术强度",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "FlashFrostSpell",
+                    "speed": 950,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Crystallize",
+            "name": "寒冰屏障",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 法力",
+            "range": [
+                1000
+            ],
+            "summary": "艾尼维亚利用空气中的湿气，召唤出一道不可穿越的冰之墙来阻挡所有移动。该墙持续很短一段时间后就会融化。",
+            "description": "艾尼维亚召唤出一道宽400/500/600/700/800码的无法通过的冰墙。冰墙会在融化前持续5秒。",
+            "markup": "艾尼维亚召唤出一道宽<number of=\"WallWidth\">400/500/600/700/800</number>码的无法通过的冰墙。冰墙会在融化前持续<number of=\"WallDuration\">5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "宽度",
+                    "text": "400/500/600/700/800"
+                }
+            ],
+            "values": {
+                "ChampPushDistance": [
+                    120
+                ],
+                "NonChampPushDistance": [
+                    250
+                ],
+                "WallChunks": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "WallDuration": [
+                    5
+                ],
+                "WallWidth": [
+                    400,
+                    500,
+                    600,
+                    700,
+                    800
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Frostbite",
+            "name": "霜寒刺骨",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_e.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 法力",
+            "range": [
+                650
+            ],
+            "summary": "艾尼维亚扇动双翅，朝她的目标喷射出一股刺骨的强风，造成伤害。如果目标近期已被【Q寒冰闪耀】所命中或被一个完全形成的【R冰川风暴】所伤害，那么将会受到该技能双倍的伤害。",
+            "description": "艾尼维亚用一阵刺骨的寒风冲击一名敌人，造成55/80/105/130/155 (+55% 法术强度)魔法伤害。如果目标身上带有冰冻效果，则艾尼维亚会转而造成110/160/210/260/310 (+110% 法术强度)魔法伤害。",
+            "markup": "艾尼维亚用一阵刺骨的寒风冲击一名敌人，造成<magicDamage><number of=\"TotalDamage\">55/80/105/130/155 (+55% 法术强度)</number>魔法伤害</magicDamage>。如果目标身上带有<keywordMajor>冰冻</keywordMajor>效果，则艾尼维亚会转而造成<magicDamage><number of=\"EmpoweredDamage\">110/160/210/260/310 (+110% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "55/80/105/130/155"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "110/160/210/260/310 (+110% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 法术强度",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/80/105/130/155 (+55% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 法术强度",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Frostbite",
+                    "speed": 1600,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GlacialStorm",
+            "name": "冰川风暴",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_r.png",
+            "ranks": 3,
+            "cooldown": [
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60+35/45/55法力/秒",
+            "range": [
+                750
+            ],
+            "summary": "艾尼维亚召唤出一朵夹杂着冰块和冰雹的雨云，对敌人造成伤害，并使其减速。",
+            "description": "激活：艾尼维亚在目标区域召唤出一阵夹杂着冰与雹的强雨，来使敌人减速20/30/40%并每秒造成30/45/60 (+12.5% 法术强度)魔法伤害。风暴会在1.5秒里持续提升规模。\n当风暴完全形成后，它会施加冰冻效果，使敌人减速30/45/60%，并且每秒造成90/135/180 (+37.5% 法术强度)魔法伤害。",
+            "details": "如果艾尼维亚过于远离风暴，那么风暴会结束。",
+            "markup": "<toggle>激活：</toggle>艾尼维亚在目标区域召唤出一阵夹杂着冰与雹的强雨，来使敌人<status>减速</status><number of=\"SlowAmount\" unit=\"%\">20/30/40%</number>并每秒造成<magicDamage><number of=\"TotalDamagePerSecond\">30/45/60 (+12.5% 法术强度)</number>魔法伤害</magicDamage>。风暴会在<number of=\"GrowthTime\">1.5</number>秒里持续提升规模。<br><br>当风暴完全形成后，它会施加<keywordMajor>冰冻</keywordMajor>效果，使敌人<status>减速</status><number of=\"SlowPercentEmpoweredTT\" unit=\"%\">30/45/60%</number>，并且每秒造成<magicDamage><number of=\"EmpoweredDamagePerSecondTooltipOnly\">90/135/180 (+37.5% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "每秒伤害",
+                    "text": "30/45/60"
+                },
+                {
+                    "name": "减速",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "冰冻减速数额",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "每秒法力消耗",
+                    "text": "35/45/55"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "4/3/2"
+                }
+            ],
+            "values": {
+                "AdditionalSlowPercentAtMax": [
+                    0.5
+                ],
+                "BonusMultiplier": [
+                    300
+                ],
+                "ChillDuration": [
+                    1
+                ],
+                "DamagePerSecond": [
+                    30,
+                    45,
+                    60
+                ],
+                "GrowthTime": [
+                    1.5
+                ],
+                "LeashBreak": [
+                    1000
+                ],
+                "LeashWarning": [
+                    1000
+                ],
+                "ManaCostPerSecond": [
+                    35,
+                    45,
+                    55
+                ],
+                "MinCooldown": [
+                    1
+                ],
+                "SlowAmount": [
+                    20,
+                    30,
+                    40
+                ],
+                "SlowDurationAtMaxMultiplier": [
+                    1.5
+                ],
+                "SlowPercentEmpoweredTT": [
+                    30,
+                    45,
+                    60
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamagePerSecondTooltipOnly": {
+                    "text": "90/135/180 (+37.5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "37.5% 法术强度",
+                            "values": [
+                                0.375
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedSlow": {
+                    "text": "30/45/60",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePerSecond": {
+                    "text": "30/45/60 (+12.5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12.5% 法术强度",
+                            "values": [
+                                0.125
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                750
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "群体效果",
+        "控制"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00987
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AniviaBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "AniviaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "AniviaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1500,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

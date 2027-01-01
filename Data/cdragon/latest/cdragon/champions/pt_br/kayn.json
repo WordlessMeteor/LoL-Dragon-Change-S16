@@ -1,0 +1,1181 @@
+{
+    "id": 141,
+    "alias": "Kayn",
+    "name": "Kayn",
+    "title": "o Ceifador das Sombras",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/141.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.669,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 103,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaynPassive",
+            "name": "A Foice Darkin",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_passive_primary.png",
+            "ranks": 1,
+            "summary": "Kayn empunha uma arma ancestral, lutando contra Rhaast, o darkin que vive dentro dela, pelo controle. Ou o Darkin triunfará ou Kayn dominará Rhaast para se tornar o Assassino das Sombras.\nDarkin: Cura uma porcentagem do dano de habilidades causado a Campeões.\nAssassino das Sombras: Causa dano adicional nos primeiros segundos em combate com Campeões inimigos.",
+            "description": "Kayn, o Assassino das Sombras, luta contra Rhaast, o Darkin, pelo controle. Um vencerá, o outro morrerá.\nCausar dano a Campeões de ataque à distância carrega o Assassino das Sombras, e causar dano a Campeões de ataque corpo a corpo carrega o Darkin. Com o máximo de carregamento, Kayn pode ir à fonte para se transformar permanentemente\nAssassino das Sombras: depois de entrar em combate, os Ataques e Habilidades de Kayn causam 20–40% (Nível 1–18) de Dano Mágico adicional a cada 3s. Esse efeito ocorrerá apenas se Kayn estiver fora de combate pelos últimos 8s ou se tiver usado Transgressão do Umbral.\nDarkin: Kayn cura-se em 25% (+0.5% / 100 Vida adicional) do Dano Físico causado a Campeões.",
+            "details": "4min depois de carregar completamente qualquer uma das formas, Kayn pode se transformar na forma que desejar, mesmo que não esteja completamente carregada. O temporizador é reduzido em 5s ao receber carga quando não estiver transformado.\nKayn recebe Guarda Territorial depois de se transformar.",
+            "markup": "Kayn, o <keywordMajor>Assassino das Sombras</keywordMajor>, luta contra Rhaast, o <keywordMajor>Darkin</keywordMajor>, pelo controle. Um vencerá, o outro morrerá.<br><br>Causar dano a Campeões de ataque à distância carrega o <keywordMajor>Assassino das Sombras</keywordMajor>, e causar dano a Campeões de ataque corpo a corpo carrega o <keywordMajor>Darkin</keywordMajor>. Com o máximo de carregamento, Kayn pode ir à fonte para se transformar permanentemente<br><br><keywordMajor>Assassino das Sombras:</keywordMajor> depois de entrar em combate, os Ataques e Habilidades de Kayn causam <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">20–40% (Nível 1–18)</number> de Dano Mágico adicional</magicDamage> a cada <number of=\"PAmpDurationAss\">3</number>s. Esse efeito ocorrerá apenas se Kayn estiver fora de combate pelos últimos <number of=\"PAmpCooldownAss\">8</number>s ou se tiver usado <spellName>Transgressão do Umbral</spellName>.<br><br><keywordMajor>Darkin:</keywordMajor> Kayn cura-se em <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 Vida adicional)</number> do Dano Físico causado a Campeões.",
+            "values": {
+                "BonusHealRatio": [
+                    5e-05
+                ],
+                "KaynAssMaxValue": [
+                    0.4
+                ],
+                "KaynAssMinValue": [
+                    0.2
+                ],
+                "PAmpCooldownAss": [
+                    8
+                ],
+                "PAmpDurationAss": [
+                    3
+                ],
+                "PAmpPercentBaseAss": [
+                    18.823
+                ],
+                "PAmpPercentPerLvlAss": [
+                    1.1777
+                ],
+                "PassiveSecondFormDelayTooltip": [
+                    4
+                ],
+                "SlayerHealing": [
+                    0.25
+                ],
+                "TransformationVariable": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "KaynAssBonusDamage": {
+                    "text": "20–40% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.211765,
+                                0.223529,
+                                0.235294,
+                                0.247059,
+                                0.258824,
+                                0.270588,
+                                0.282353,
+                                0.294118,
+                                0.305882,
+                                0.317647,
+                                0.329412,
+                                0.341176,
+                                0.352941,
+                                0.364706,
+                                0.376471,
+                                0.388235,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "KaynSlayerHealing": {
+                    "text": "25% (+0.5% / 100 Vida adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 Vida adicional",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (Nível 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn, o Assassino das Sombras, luta contra Rhaast, o Darkin, pelo controle. Um vencerá, o outro morrerá.\nCausar dano a Campeões de ataque à distância carrega o Assassino das Sombras, e causar dano a Campeões de ataque corpo a corpo carrega o Darkin. Com o máximo de carregamento, Kayn pode ir à fonte para se transformar permanentemente\nAssassino das Sombras: depois de entrar em combate, os Ataques e Habilidades de Kayn causam 35–55% (Nível 1–18) de Dano Mágico adicional a cada 4s. Esse efeito ocorrerá apenas se Kayn estiver fora de combate pelos últimos 4s ou se tiver usado Transgressão do Umbral.\nDarkin: Kayn cura-se em 25% (+0.5% / 100 Vida adicional) do Dano Físico causado a Campeões.",
+                    "markup": "Kayn, o <keywordMajor>Assassino das Sombras</keywordMajor>, luta contra Rhaast, o <keywordMajor>Darkin</keywordMajor>, pelo controle. Um vencerá, o outro morrerá.<br><br>Causar dano a Campeões de ataque à distância carrega o <keywordMajor>Assassino das Sombras</keywordMajor>, e causar dano a Campeões de ataque corpo a corpo carrega o <keywordMajor>Darkin</keywordMajor>. Com o máximo de carregamento, Kayn pode ir à fonte para se transformar permanentemente<br><br><keywordMajor>Assassino das Sombras:</keywordMajor> depois de entrar em combate, os Ataques e Habilidades de Kayn causam <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (Nível 1–18)</number> de Dano Mágico adicional</magicDamage> a cada <number of=\"PAmpDurationAss\">4</number>s. Esse efeito ocorrerá apenas se Kayn estiver fora de combate pelos últimos <number of=\"PAmpCooldownAss\">4</number>s ou se tiver usado <spellName>Transgressão do Umbral</spellName>.<br><br><keywordMajor>Darkin:</keywordMajor> Kayn cura-se em <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 Vida adicional)</number> do Dano Físico causado a Campeões."
+                },
+                "CHERRY": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PAmpPercentBaseAss": [
+                            28.2353
+                        ],
+                        "SlayerHealing": [
+                            0.15
+                        ],
+                        "TransformationVariable": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (Nível 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "KaynSlayerHealing": {
+                            "text": "15% (+0.5% / 100 Vida adicional)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.5% / 100 Vida adicional",
+                                    "values": [
+                                        5e-05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn, o Assassino das Sombras, luta contra Rhaast, o Darkin, pelo controle. Um vencerá, o outro morrerá.\nCausar dano a Campeões de ataque à distância carrega o Assassino das Sombras, e causar dano a Campeões de ataque corpo a corpo carrega o Darkin. Com o máximo de carregamento, Kayn pode ir à fonte para se transformar permanentemente\nAssassino das Sombras: depois de entrar em combate, os Ataques e Habilidades de Kayn causam 35–55% (Nível 1–18) de Dano Mágico adicional a cada 4s. Esse efeito ocorrerá apenas se Kayn estiver fora de combate pelos últimos 4s ou se tiver usado Transgressão do Umbral.\nDarkin: Kayn cura-se em 15% (+0.5% / 100 Vida adicional) do Dano Físico causado a Campeões.",
+                    "markup": "Kayn, o <keywordMajor>Assassino das Sombras</keywordMajor>, luta contra Rhaast, o <keywordMajor>Darkin</keywordMajor>, pelo controle. Um vencerá, o outro morrerá.<br><br>Causar dano a Campeões de ataque à distância carrega o <keywordMajor>Assassino das Sombras</keywordMajor>, e causar dano a Campeões de ataque corpo a corpo carrega o <keywordMajor>Darkin</keywordMajor>. Com o máximo de carregamento, Kayn pode ir à fonte para se transformar permanentemente<br><br><keywordMajor>Assassino das Sombras:</keywordMajor> depois de entrar em combate, os Ataques e Habilidades de Kayn causam <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (Nível 1–18)</number> de Dano Mágico adicional</magicDamage> a cada <number of=\"PAmpDurationAss\">4</number>s. Esse efeito ocorrerá apenas se Kayn estiver fora de combate pelos últimos <number of=\"PAmpCooldownAss\">4</number>s ou se tiver usado <spellName>Transgressão do Umbral</spellName>.<br><br><keywordMajor>Darkin:</keywordMajor> Kayn cura-se em <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">15% (+0.5% / 100 Vida adicional)</number> do Dano Físico causado a Campeões."
+                },
+                "KIWI": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (Nível 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn, o Assassino das Sombras, luta contra Rhaast, o Darkin, pelo controle. Um vencerá, o outro morrerá.\nCausar dano a Campeões de ataque à distância carrega o Assassino das Sombras, e causar dano a Campeões de ataque corpo a corpo carrega o Darkin. Com o máximo de carregamento, Kayn pode ir à fonte para se transformar permanentemente\nAssassino das Sombras: depois de entrar em combate, os Ataques e Habilidades de Kayn causam 35–55% (Nível 1–18) de Dano Mágico adicional a cada 4s. Esse efeito ocorrerá apenas se Kayn estiver fora de combate pelos últimos 4s ou se tiver usado Transgressão do Umbral.\nDarkin: Kayn cura-se em 25% (+0.5% / 100 Vida adicional) do Dano Físico causado a Campeões.",
+                    "markup": "Kayn, o <keywordMajor>Assassino das Sombras</keywordMajor>, luta contra Rhaast, o <keywordMajor>Darkin</keywordMajor>, pelo controle. Um vencerá, o outro morrerá.<br><br>Causar dano a Campeões de ataque à distância carrega o <keywordMajor>Assassino das Sombras</keywordMajor>, e causar dano a Campeões de ataque corpo a corpo carrega o <keywordMajor>Darkin</keywordMajor>. Com o máximo de carregamento, Kayn pode ir à fonte para se transformar permanentemente<br><br><keywordMajor>Assassino das Sombras:</keywordMajor> depois de entrar em combate, os Ataques e Habilidades de Kayn causam <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (Nível 1–18)</number> de Dano Mágico adicional</magicDamage> a cada <number of=\"PAmpDurationAss\">4</number>s. Esse efeito ocorrerá apenas se Kayn estiver fora de combate pelos últimos <number of=\"PAmpCooldownAss\">4</number>s ou se tiver usado <spellName>Transgressão do Umbral</spellName>.<br><br><keywordMajor>Darkin:</keywordMajor> Kayn cura-se em <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 Vida adicional)</number> do Dano Físico causado a Campeões."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "KaynQ",
+            "name": "Corte Ceifador",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_q_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Kayn avança, depois ataca. Ambos dão dano.",
+            "description": "Kayn avança e gira sua foice, causando 75/105/135/165/195 (+85% DdA adicional) de Dano Físico aos inimigos atravessados e, depois, aos inimigos próximos.\nDarkin: causa 65% DdA mais 6% (+3.5% / 100 DdA adicional) da Vida máxima como Dano Físico.",
+            "details": "Causa 40 a mais de Dano Físico a tropas e monstros da selva (máximo de 200/250/300/350/400).",
+            "markup": "Kayn avança e gira sua foice, causando <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% DdA adicional)</number> de Dano Físico</physicalDamage> aos inimigos atravessados e, depois, aos inimigos próximos.<br><br><keywordMajor>Darkin:</keywordMajor> causa <physicalDamage><number of=\"DarkinFlatDamage\">65% DdA</number> mais <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 DdA adicional)</number> da Vida máxima como Dano Físico</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Dano base",
+                    "text": "75/105/135/165/195"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    75,
+                    105,
+                    135,
+                    165,
+                    195
+                ],
+                "BonusADRatio": [
+                    0.85
+                ],
+                "FlatBonusDmgToMonsters": [
+                    40
+                ],
+                "MaxDmgToMonsters": [
+                    200,
+                    250,
+                    300,
+                    350,
+                    400
+                ],
+                "SlayTADRatio": [
+                    0.65
+                ],
+                "SlayerBaseMaxHPDamage": [
+                    6
+                ],
+                "SlayerMaxHPPer100BAD": [
+                    3.5
+                ],
+                "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                    0.035
+                ]
+            },
+            "formulas": {
+                "DarkinFlatDamage": {
+                    "text": "65% DdA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "65% DdA",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "DarkinPercentDamage": {
+                    "text": "6% (+3.5% / 100 DdA adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 DdA adicional",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/105/135/165/195 (+85% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% DdA adicional",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% DdA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% DdA adicional",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn avança e gira sua foice, causando 75/105/135/165/195 (+95% DdA adicional) de Dano Físico aos inimigos atravessados e, depois, aos inimigos próximos.\nDarkin: causa 65% DdA mais 6% (+3.5% / 100 DdA adicional) da Vida máxima como Dano Físico.",
+                    "markup": "Kayn avança e gira sua foice, causando <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% DdA adicional)</number> de Dano Físico</physicalDamage> aos inimigos atravessados e, depois, aos inimigos próximos.<br><br><keywordMajor>Darkin:</keywordMajor> causa <physicalDamage><number of=\"DarkinFlatDamage\">65% DdA</number> mais <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 DdA adicional)</number> da Vida máxima como Dano Físico</physicalDamage>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "SlayerBaseMaxHPDamage": [
+                            3
+                        ],
+                        "SlayerMaxHPPer100BAD": [
+                            1.5
+                        ],
+                        "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "DarkinPercentDamage": {
+                            "text": "3% (+1.5% / 100 DdA adicional)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 DdA adicional",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn avança e gira sua foice, causando 75/105/135/165/195 (+85% DdA adicional) de Dano Físico aos inimigos atravessados e, depois, aos inimigos próximos.\nDarkin: causa 65% DdA mais 3% (+1.5% / 100 DdA adicional) da Vida máxima como Dano Físico.",
+                    "markup": "Kayn avança e gira sua foice, causando <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% DdA adicional)</number> de Dano Físico</physicalDamage> aos inimigos atravessados e, depois, aos inimigos próximos.<br><br><keywordMajor>Darkin:</keywordMajor> causa <physicalDamage><number of=\"DarkinFlatDamage\">65% DdA</number> mais <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">3% (+1.5% / 100 DdA adicional)</number> da Vida máxima como Dano Físico</physicalDamage>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% DdA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% DdA adicional",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn avança e gira sua foice, causando 75/105/135/165/195 (+95% DdA adicional) de Dano Físico aos inimigos atravessados e, depois, aos inimigos próximos.\nDarkin: causa 65% DdA mais 6% (+3.5% / 100 DdA adicional) da Vida máxima como Dano Físico.",
+                    "markup": "Kayn avança e gira sua foice, causando <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% DdA adicional)</number> de Dano Físico</physicalDamage> aos inimigos atravessados e, depois, aos inimigos próximos.<br><br><keywordMajor>Darkin:</keywordMajor> causa <physicalDamage><number of=\"DarkinFlatDamage\">65% DdA</number> mais <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 DdA adicional)</number> da Vida máxima como Dano Físico</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KaynW",
+            "name": "Alcance da Lâmina",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_w_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Kayn causa dano e reduz a velocidade dos alvos na linha de fogo.",
+            "description": "Kayn ataca com a foice para cima, causando 85/130/175/220/265 (+110% DdA adicional) de Dano Físico e 90% de Lentidão aos inimigos atingidos, decaindo ao longo de 1.5s.\nAssassino das Sombras: o alcance da Habilidade é aumentado e Kayn pode se mover enquanto a utiliza.\nDarkin: a Habilidade também Arremessa ao ar os inimigos atingidos por 1s.",
+            "markup": "Kayn ataca com a foice para cima, causando <physicalDamage><number of=\"TotalDamage\">85/130/175/220/265 (+110% DdA adicional)</number> de Dano Físico</physicalDamage> e 90% de <status>Lentidão</status> aos inimigos atingidos, decaindo ao longo de 1.5s.<br><br><keywordMajor>Assassino das Sombras:</keywordMajor> o alcance da Habilidade é aumentado e Kayn pode se mover enquanto a utiliza.<br><br><keywordMajor>Darkin:</keywordMajor> a Habilidade também <status>Arremessa ao ar</status> os inimigos atingidos por 1s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "85/130/175/220/265"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "AssRange": [
+                    900
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    220,
+                    265
+                ],
+                "BoxWidth": [
+                    160
+                ],
+                "KnockupDuration": [
+                    1
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowIntensity": [
+                    -0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/220/265 (+110% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                220,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% DdA adicional",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.55,
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KaynE",
+            "name": "Passo das Sombras",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_e_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                19,
+                17,
+                15,
+                13
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "summary": "Kayn pode atravessar terrenos.",
+            "description": "Kayn recebe 40% de Velocidade de Movimento, efeito Fantasma e pode se mover através de terrenos por 7/7.5/8/8.5/9s. Ao entrar em um terreno pela primeira vez, ele restaura 90/100/110/120/130 (+45% DdA adicional) de Vida.\nSer Imobilizado ou passar mais de 1.5s consecutivos fora de um terreno encerra a Habilidade antecipadamente.\nAssassino das Sombras: recebe 70% de Velocidade de Movimento, imunidade a Lentidão e reduz o Tempo de Recarga em 10s.",
+            "details": "Unidades com efeito Fantasma podem atravessar outras unidades.\nA duração máxima em combate com Campeões inimigos é de 1.5s.",
+            "markup": "Kayn recebe <speed>40% de Velocidade de Movimento</speed>, efeito Fantasma e pode se mover através de terrenos por 7/7.5/8/8.5/9s. Ao entrar em um terreno pela primeira vez, ele restaura <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% DdA adicional)</number> de Vida</healing>.<br><br>Ser <status>Imobilizado</status> ou passar mais de 1.5s consecutivos fora de um terreno encerra a Habilidade antecipadamente.<br><br><keywordMajor>Assassino das Sombras:</keywordMajor> recebe <speed>70% de Velocidade de Movimento</speed>, imunidade a <status>Lentidão</status> e reduz o Tempo de Recarga em <number of=\"AssassinCDReduction\">10</number>s.",
+            "levelUp": [
+                {
+                    "name": "Duração",
+                    "text": "7/7.5/8/8.5/9"
+                },
+                {
+                    "name": "Cura",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "AssMS": [
+                    70
+                ],
+                "AssassinCDReduction": [
+                    10
+                ],
+                "HealAmount": [
+                    90,
+                    100,
+                    110,
+                    120,
+                    130
+                ],
+                "HealBADRatio": [
+                    0.45
+                ],
+                "LingerTime": [
+                    1.5
+                ],
+                "MS": [
+                    40
+                ],
+                "MaxInCombatTime": [
+                    1.5
+                ],
+                "WallWalkDuration": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "WarningParticleRange": [
+                    1250
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/100/110/120/130 (+45% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% DdA adicional",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn recebe 40% de Velocidade de Movimento, efeito Fantasma e pode se mover através de terrenos por 7/7.5/8/8.5/9s. Ao entrar em um terreno pela primeira vez, ele restaura 90/100/110/120/130 (+45% DdA adicional) de Vida.\nSer Imobilizado ou passar mais de 1.5s consecutivos fora de um terreno encerra a Habilidade antecipadamente.\nAssassino das Sombras: recebe 70% de Velocidade de Movimento, imunidade a Lentidão e reduz o Tempo de Recarga em 7s.",
+                    "markup": "Kayn recebe <speed>40% de Velocidade de Movimento</speed>, efeito Fantasma e pode se mover através de terrenos por 7/7.5/8/8.5/9s. Ao entrar em um terreno pela primeira vez, ele restaura <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% DdA adicional)</number> de Vida</healing>.<br><br>Ser <status>Imobilizado</status> ou passar mais de 1.5s consecutivos fora de um terreno encerra a Habilidade antecipadamente.<br><br><keywordMajor>Assassino das Sombras:</keywordMajor> recebe <speed>70% de Velocidade de Movimento</speed>, imunidade a <status>Lentidão</status> e reduz o Tempo de Recarga em <number of=\"AssassinCDReduction\">7</number>s."
+                },
+                "CHERRY": {
+                    "values": {
+                        "AssMS": [
+                            100
+                        ],
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn recebe 40% de Velocidade de Movimento, efeito Fantasma e pode se mover através de terrenos por 7/7.5/8/8.5/9s. Ao entrar em um terreno pela primeira vez, ele restaura 90/100/110/120/130 (+45% DdA adicional) de Vida.\nSer Imobilizado ou passar mais de 1.5s consecutivos fora de um terreno encerra a Habilidade antecipadamente.\nAssassino das Sombras: recebe 70% de Velocidade de Movimento, imunidade a Lentidão e reduz o Tempo de Recarga em 7s.",
+                    "markup": "Kayn recebe <speed>40% de Velocidade de Movimento</speed>, efeito Fantasma e pode se mover através de terrenos por 7/7.5/8/8.5/9s. Ao entrar em um terreno pela primeira vez, ele restaura <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% DdA adicional)</number> de Vida</healing>.<br><br>Ser <status>Imobilizado</status> ou passar mais de 1.5s consecutivos fora de um terreno encerra a Habilidade antecipadamente.<br><br><keywordMajor>Assassino das Sombras:</keywordMajor> recebe <speed>70% de Velocidade de Movimento</speed>, imunidade a <status>Lentidão</status> e reduz o Tempo de Recarga em <number of=\"AssassinCDReduction\">7</number>s."
+                },
+                "KIWI": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn recebe 40% de Velocidade de Movimento, efeito Fantasma e pode se mover através de terrenos por 7/7.5/8/8.5/9s. Ao entrar em um terreno pela primeira vez, ele restaura 90/100/110/120/130 (+45% DdA adicional) de Vida.\nSer Imobilizado ou passar mais de 1.5s consecutivos fora de um terreno encerra a Habilidade antecipadamente.\nAssassino das Sombras: recebe 70% de Velocidade de Movimento, imunidade a Lentidão e reduz o Tempo de Recarga em 7s.",
+                    "markup": "Kayn recebe <speed>40% de Velocidade de Movimento</speed>, efeito Fantasma e pode se mover através de terrenos por 7/7.5/8/8.5/9s. Ao entrar em um terreno pela primeira vez, ele restaura <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% DdA adicional)</number> de Vida</healing>.<br><br>Ser <status>Imobilizado</status> ou passar mais de 1.5s consecutivos fora de um terreno encerra a Habilidade antecipadamente.<br><br><keywordMajor>Assassino das Sombras:</keywordMajor> recebe <speed>70% de Velocidade de Movimento</speed>, imunidade a <status>Lentidão</status> e reduz o Tempo de Recarga em <number of=\"AssassinCDReduction\">7</number>s."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KaynR",
+            "name": "Transgressão do Umbral",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r1_primary.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "recharge": [
+                12,
+                11,
+                10
+            ],
+            "range": [
+                550
+            ],
+            "summary": "Kayn se esconde no corpo de um inimigo e causa bastante dano quando rasga sua saída.",
+            "description": "Passivo: Campeões que sofreram dano de Kayn são marcados por 3,15s.\nKayn infesta um Campeão marcado, tornando-se Inalvejável. Depois de 2.5s ou de Reconjurar, Kayn irrompe, causando 150/250/350 (+150% DdA adicional) de Dano Físico ao inimigo.\nAssassino das Sombras: aumenta o alcance da Habilidade, a distância que Kayn percorre ao sair e redefine o Tempo de Recarga de A Foice Darkin.\nDarkin: causa 15% (+10% / 100 DdA adicional) da Vida máxima como Dano Físico e restaura 11.25% (+7.5% / 100 DdA adicional) de Vida (75% da quantidade de dano).",
+            "details": "Unidades Inalvejáveis não podem ser atingidas por Ataques ou Habilidades inimigas, a não ser que já tenham sido atingidas antes de entrar nesse estado.",
+            "markup": "<spellPassive>Passivo:</spellPassive> Campeões que sofreram dano de Kayn são marcados por 3,15s.<br><br>Kayn infesta um Campeão marcado, tornando-se Inalvejável. Depois de <number of=\"InfestDuration\">2.5</number>s ou de <recast>Reconjurar</recast>, Kayn irrompe, causando <physicalDamage><number of=\"Damage\">150/250/350 (+150% DdA adicional)</number> de Dano Físico</physicalDamage> ao inimigo.<br><br><keywordMajor>Assassino das Sombras:</keywordMajor> aumenta o alcance da Habilidade, a distância que Kayn percorre ao sair e redefine o Tempo de Recarga de <spellName>A Foice Darkin</spellName>.<br><br><keywordMajor>Darkin:</keywordMajor> causa <physicalDamage><number of=\"SlayerDamage\" times=\"100\" unit=\"%\">15% (+10% / 100 DdA adicional)</number> da Vida máxima como Dano Físico</physicalDamage> e restaura <healing><number of=\"HealValue\" times=\"100\" unit=\"%\">11.25% (+7.5% / 100 DdA adicional)</number> de Vida</healing> (<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">75%</number> da quantidade de dano).",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AssCastRange": [
+                    750
+                ],
+                "AssassinCastRange": [
+                    750
+                ],
+                "AssassinJumpOutDistance": [
+                    500
+                ],
+                "BaseCastRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "InfestDuration": [
+                    2.5
+                ],
+                "JumpOutDistance": [
+                    300
+                ],
+                "MinimumInfestTime": [
+                    0.5
+                ],
+                "SlayerHealPercent": [
+                    0.75
+                ],
+                "SlayerMaxHPBaseDamage": [
+                    0.15
+                ],
+                "SlayerMaxHPDamagerPer100AD": [
+                    0.001
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+150% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% DdA adicional",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "HealValue": {
+                    "text": "11.25% (+7.5% / 100 DdA adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1125
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% / 100 DdA adicional",
+                            "values": [
+                                0.00075
+                            ]
+                        }
+                    ]
+                },
+                "SlayerDamage": {
+                    "text": "15% (+10% / 100 DdA adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% / 100 DdA adicional",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AssassinCastRange": [
+                            950
+                        ],
+                        "AssassinJumpOutDistance": [
+                            700
+                        ],
+                        "SlayerHealPercent": [
+                            0.5
+                        ],
+                        "SlayerMaxHPBaseDamage": [
+                            0.07
+                        ],
+                        "SlayerMaxHPDamagerPer100AD": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "HealValue": {
+                            "text": "3.5% (+2.5% / 100 DdA adicional)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.035
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2.5% / 100 DdA adicional",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        },
+                        "SlayerDamage": {
+                            "text": "7% (+5% / 100 DdA adicional)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "5% / 100 DdA adicional",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passivo: Campeões que sofreram dano de Kayn são marcados por 3,15s.\nKayn infesta um Campeão marcado, tornando-se Inalvejável. Depois de 2.5s ou de Reconjurar, Kayn irrompe, causando 150/250/350 (+150% DdA adicional) de Dano Físico ao inimigo.\nAssassino das Sombras: aumenta o alcance da Habilidade, a distância que Kayn percorre ao sair e redefine o Tempo de Recarga de A Foice Darkin.\nDarkin: causa 7% (+5% / 100 DdA adicional) da Vida máxima como Dano Físico e restaura 3.5% (+2.5% / 100 DdA adicional) de Vida (50% da quantidade de dano).",
+                    "markup": "<spellPassive>Passivo:</spellPassive> Campeões que sofreram dano de Kayn são marcados por 3,15s.<br><br>Kayn infesta um Campeão marcado, tornando-se Inalvejável. Depois de <number of=\"InfestDuration\">2.5</number>s ou de <recast>Reconjurar</recast>, Kayn irrompe, causando <physicalDamage><number of=\"Damage\">150/250/350 (+150% DdA adicional)</number> de Dano Físico</physicalDamage> ao inimigo.<br><br><keywordMajor>Assassino das Sombras:</keywordMajor> aumenta o alcance da Habilidade, a distância que Kayn percorre ao sair e redefine o Tempo de Recarga de <spellName>A Foice Darkin</spellName>.<br><br><keywordMajor>Darkin:</keywordMajor> causa <physicalDamage><number of=\"SlayerDamage\" times=\"100\" unit=\"%\">7% (+5% / 100 DdA adicional)</number> da Vida máxima como Dano Físico</physicalDamage> e restaura <healing><number of=\"HealValue\" times=\"100\" unit=\"%\">3.5% (+2.5% / 100 DdA adicional)</number> de Vida</healing> (<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">50%</number> da quantidade de dano)."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KaynRJumpOut",
+                    "name": "Transgressão do Umbral",
+                    "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r2_primary.png",
+                    "ranks": 3,
+                    "range": [
+                        500
+                    ],
+                    "description": "Finaliza a Habilidade antecipadamente.",
+                    "castTime": 0,
+                    "channel": [
+                        2
+                    ],
+                    "castRange": [
+                        450
+                    ],
+                    "displayRange": [
+                        500
+                    ],
+                    "targeting": "clampedLocation",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilidade",
+        "Investida"
+    ],
+    "since": "7.14",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03243
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KaynBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.495,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "KaynCritAttack",
+            "castTime": 0.28,
+            "totalTime": 1.8,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

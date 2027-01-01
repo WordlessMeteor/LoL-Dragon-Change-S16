@@ -1,0 +1,1127 @@
+{
+    "id": 50,
+    "alias": "Swain",
+    "name": "斯维因",
+    "title": "诺克萨斯统领",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/50.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 99,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 34,
+        "magicResistPerLevel": 1.55,
+        "mana": 400,
+        "manaPerLevel": 29,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SwainPassive",
+            "name": "狂食鸦群",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_p.png",
+            "ranks": 1,
+            "range": [
+                1150
+            ],
+            "description": "斯维因可从帝国视界、永不复行和敌方英雄的阵亡之中收集魂屑。魂屑回复6%最大生命值并且为斯维因永久提供15最大生命值。\n已收集的魂屑数量：@f1@\n已获得的生命值总和：15/层",
+            "markup": "斯维因可从<spellName>帝国视界</spellName>、<spellName>永不复行</spellName>和敌方英雄的阵亡之中收集<font color='#FF3F3F' size='18'>魂屑</font>。<font color='#FF3F3F' size='18'>魂屑</font>回复<healing><number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number>最大生命值</healing>并且为斯维因永久提供<healing><number of=\"HealthIncrement\">15</number>最大生命值</healing>。<br><br>已收集的魂屑数量：@f1@<br>已获得的生命值总和：<scaleHealth><number of=\"MaxHealthGained\">15/层</number></scaleHealth>",
+            "values": {
+                "HealthIncrement": [
+                    15
+                ],
+                "SoulCollectionRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "MaxHealthGained": {
+                    "text": "15/层",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "15/层",
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealCalculated": {
+                    "text": "600% / 100 最大生命值",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "600% / 100 最大生命值",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealPercent": {
+                    "text": "6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealthIncrement": [
+                            12
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthGained": {
+                            "text": "12/层",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "12/层",
+                                    "values": [
+                                        12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "斯维因可从帝国视界、永不复行和敌方英雄的阵亡之中收集魂屑。魂屑回复6%最大生命值并且为斯维因永久提供12最大生命值。\n已收集的魂屑数量：@f1@\n已获得的生命值总和：12/层",
+                    "markup": "斯维因可从<spellName>帝国视界</spellName>、<spellName>永不复行</spellName>和敌方英雄的阵亡之中收集<font color='#FF3F3F' size='18'>魂屑</font>。<font color='#FF3F3F' size='18'>魂屑</font>回复<healing><number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number>最大生命值</healing>并且为斯维因永久提供<healing><number of=\"HealthIncrement\">12</number>最大生命值</healing>。<br><br>已收集的魂屑数量：@f1@<br>已获得的生命值总和：<scaleHealth><number of=\"MaxHealthGained\">12/层</number></scaleHealth>"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castRange": [
+                1150
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SwainQ",
+            "name": "解脱之触",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 法力",
+            "range": [
+                750
+            ],
+            "summary": "斯维因释放多道恶魔之力，这种力量可以穿透命中的目标。被一道以上的恶魔之力所命中的敌人，会受到基于恶魔之力数量的更多伤害。",
+            "description": "斯维因释放5道恶魔之力，造成60/90/120/150/180 (+45% 法术强度)魔法伤害，第一道之后的每道恶魔之力造成15/22.5/30/37.5/45 (+11.25% 法术强度)魔法伤害(最大伤害为120/180/240/300/360 (+90% 法术强度)魔法伤害)。",
+            "markup": "斯维因释放5道恶魔之力，造成<magicDamage><number of=\"InitialDamage\">60/90/120/150/180 (+45% 法术强度)</number>魔法伤害</magicDamage>，第一道之后的每道恶魔之力造成<magicDamage><number of=\"ExtraBoltDamage\">15/22.5/30/37.5/45 (+11.25% 法术强度)</number>魔法伤害</magicDamage>(最大伤害为<magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+90% 法术强度)</number>魔法伤害</magicDamage>)。",
+            "levelUp": [
+                {
+                    "name": "恶魔之力伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BoundaryCheckRange": [
+                    725
+                ],
+                "ExtraBoltRatio": [
+                    0.25
+                ],
+                "FirstBoltAPRatio": [
+                    0.45
+                ],
+                "MaxDamageMultiTOOLTIP": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExtraBoltDamage": {
+                    "text": "15/22.5/30/37.5/45 (+11.25% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "11.25% 法术强度",
+                            "values": [
+                                0.1125
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+45% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SwainW",
+            "name": "帝国视界",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 法力",
+            "range": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "summary": "斯维因睁开恶魔之眼来对敌人造成伤害和减速效果。在命中敌方英雄时会使该英雄显形，并为斯维因提供一片魂屑。",
+            "description": "斯维因睁开一只恶魔之眼，来使一个位置显形1.5秒，然后造成70/115/160/205/250 (+60% 法术强度)魔法伤害和持续1.5秒的50%减速。\n被命中的英雄会为斯维因提供一片魂屑并显形6秒。",
+            "details": "对小兵转而造成35/57.5/80/102.5/125 (+30% 法术强度)伤害。",
+            "markup": "斯维因睁开一只恶魔之眼，来使一个位置显形1.5秒，然后造成<magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% 法术强度)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDuration\">1.5</number>秒的<number of=\"Slow\" times=\"-100\" unit=\"%\">50%</number><status>减速</status>。<br><br>被命中的英雄会为斯维因提供一片<font color='#FF3F3F' size='18'>魂屑</font>并显形<number of=\"RevealDuration\">6</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "距离",
+                    "text": "5500/6000/6500/7000/7500"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "EffectRadius": [
+                    325
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RevealDuration": [
+                    6
+                ],
+                "Slow": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    420
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "35/57.5/80/102.5/125 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                57.5,
+                                80,
+                                102.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "displayRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SwainE",
+            "name": "永不复行",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                850
+            ],
+            "summary": "斯维因释放一道恶魔之手向前击出。手臂随后会返回至斯维因处，并禁锢它命中的敌人。斯维因之后可以选择将所有被禁锢的英雄们拉拽得更靠近他。这个技能在【恶魔升华】期间会有一个更短的冷却时间。",
+            "description": "斯维因发射一道会折返的恶魔能量波，在命中的第一个敌人身上引爆，对一个区域内的敌人造成90/130/170/210/250 (+70% 法术强度)魔法伤害和1.5秒禁锢。\n用这个技能禁锢一名英雄后，可使斯维因再次施放这个技能来拉拽所有被永不复行禁锢的英雄们，并且每个被他拉拽的英雄将为他提供一个魂屑。",
+            "details": "永不复行会暂时提供被禁锢英雄们的视野。",
+            "markup": "斯维因发射一道会折返的恶魔能量波，在命中的第一个敌人身上引爆，对一个区域内的敌人造成<magicDamage><number of=\"SecondaryDamage\">90/130/170/210/250 (+70% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"RootDuration\">1.5</number>秒<status>禁锢</status>。<br><br>用这个技能<status>禁锢</status>一名英雄后，可使斯维因再次施放这个技能来拉拽所有被<spellName>永不复行</spellName><status>禁锢</status>的英雄们，并且每个被他拉拽的英雄将为他提供一个<font color='#FF3F3F' size='18'>魂屑</font>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "CooldownRefund": [
+                    0.2
+                ],
+                "E2Damage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "E2Ratio": [
+                    0.7
+                ],
+                "ExplosionRadius": [
+                    205
+                ],
+                "PullDistance": [
+                    290
+                ],
+                "RootDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "SecondaryDamage": {
+                    "text": "90/130/170/210/250 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SwainE2",
+                    "name": "永不复行",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_e2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "range": [
+                        1150
+                    ],
+                    "description": "将被永不复行禁锢的所有英雄们拉拽向他，并且每个被他拉拽的英雄将为他提供一个魂屑。",
+                    "markup": "将被<spellName>永不复行</spellName><status>禁锢</status>的所有英雄们拉拽向他，并且每个被他拉拽的英雄将为他提供一个<font color='#FF3F3F' size='18'>魂屑</font>。",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SwainE",
+                            "movement": "accelerating",
+                            "speed": 1125,
+                            "width": 85,
+                            "minSpeed": 1125,
+                            "maxSpeed": 1800,
+                            "acceleration": 1125,
+                            "castRange": [
+                                850
+                            ]
+                        },
+                        {
+                            "spell": "SwainEReturnMissile",
+                            "movement": "accelerating",
+                            "speed": 2000,
+                            "width": 90,
+                            "minSpeed": 2000,
+                            "maxSpeed": 2800,
+                            "acceleration": 2000,
+                            "castRange": [
+                                1600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1150
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SwainE",
+                    "movement": "accelerating",
+                    "speed": 1125,
+                    "width": 85,
+                    "minSpeed": 1125,
+                    "maxSpeed": 1800,
+                    "acceleration": 1125,
+                    "castRange": [
+                        850
+                    ]
+                },
+                {
+                    "spell": "SwainEReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 2000,
+                    "maxSpeed": 2800,
+                    "acceleration": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SwainR",
+            "name": "恶魔升华",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                650
+            ],
+            "summary": "斯维因变身为恶魔并从附近的敌方英雄、小兵和中立野怪身上汲取生命值。斯维因能施放【恶魔耀光】来用一道魂焰新星残害并减速附近的敌人们。这个形态可以在斯维因汲取敌方英雄时无限持续。",
+            "description": "斯维因使体内的恶魔解脱，每秒造成15/25/35 (+4% 法术强度)魔法伤害并从附近的敌人们身上汲取15/30/45 (+5% 法术强度) (+1.5% 额外生命值)生命值。他的恶魔能量会持续消耗，但可通过汲取敌方英雄来无限期地充能并且会在参与击杀英雄后完全回复。\n在2秒后以及之后的每8秒，斯维因能够在变身状态下施放恶魔耀光来对敌人们造成150/250/350 (+40% 法术强度)魔法伤害和在1.5秒里持续衰减的50%减速。",
+            "details": "对非英雄单位的治疗效果降低至10%。\n每秒消耗10恶魔能量。在5秒后，每秒消耗的恶魔能量提升至15。\n在汲取英雄时，每秒回复20恶魔能量。",
+            "markup": "斯维因使体内的恶魔解脱，每秒造成<magicDamage><number of=\"DamageCalc\">15/25/35 (+4% 法术强度)</number>魔法伤害</magicDamage>并从附近的敌人们身上汲取<healing><number of=\"HealingCalc\">15/30/45 (+5% 法术强度) (+1.5% 额外生命值)</number>生命值</healing>。他的恶魔能量会持续消耗，但可通过汲取敌方英雄来无限期地充能并且会在参与击杀英雄后完全回复。<br><br>在<number of=\"DemonflareCastDelay\">2</number>秒后以及之后的每<number of=\"DemonflareCooldownTooltip\">8</number>秒，斯维因能够在变身状态下施放<spellName>恶魔耀光</spellName>来对敌人们造成<magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% 法术强度)</number>魔法伤害</magicDamage>和在<number of=\"DemonflareSlowDuration\">1.5</number>秒里持续衰减的<number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number><status>减速</status>。",
+            "levelUp": [
+                {
+                    "name": "吸取的伤害",
+                    "text": "15/25/35"
+                },
+                {
+                    "name": "吸取的治疗效果",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "恶魔耀光 伤害",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "AmpTime": [
+                    5
+                ],
+                "BasePercentHealthSteal": [
+                    0
+                ],
+                "DamageAPRatio": [
+                    0.04
+                ],
+                "DamagePerSecond": [
+                    15,
+                    25,
+                    35
+                ],
+                "DegenAmpAmount": [
+                    15
+                ],
+                "DemonPowerDegen": [
+                    10
+                ],
+                "DemonPowerMax": [
+                    50
+                ],
+                "DemonPowerRegen": [
+                    20
+                ],
+                "DemonflareCastDelay": [
+                    2
+                ],
+                "DemonflareCooldownTooltip": [
+                    8
+                ],
+                "DemonflareDamageBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "DemonflareDamageRatio": [
+                    0.4
+                ],
+                "DemonflareSlowAmount": [
+                    0.5
+                ],
+                "DemonflareSlowDuration": [
+                    1.5
+                ],
+                "DotDuration": [
+                    0
+                ],
+                "HealAPRatio": [
+                    0.05
+                ],
+                "HealHPRatio": [
+                    0.015
+                ],
+                "HealPerSecond": [
+                    15,
+                    30,
+                    45
+                ],
+                "MaxDemonflareCast": [
+                    100
+                ],
+                "MinDamage": [
+                    0
+                ],
+                "MinionMonsterHealReduction": [
+                    0.1
+                ],
+                "TicksPerSecond": [
+                    0
+                ],
+                "TimeBetweenTicks": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "15/25/35 (+4% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 法术强度",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "DemonflareDamageTotal": {
+                    "text": "150/250/350 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "HealingCalc": {
+                    "text": "15/30/45 (+5% 法术强度) (+1.5% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 法术强度",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.5% 额外生命值",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "MinionMonsterHeal": {
+                    "text": "1.5/3/4.5 (+0.5% 法术强度) (+0.15% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5,
+                                3,
+                                4.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% 法术强度",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.15% 额外生命值",
+                            "values": [
+                                0.0015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DegenAmpAmount": [
+                            20
+                        ],
+                        "DemonPowerDegen": [
+                            15
+                        ],
+                        "DemonPowerRegen": [
+                            25
+                        ],
+                        "HealHPRatio": [
+                            0.01
+                        ],
+                        "HealPerSecond": [
+                            10,
+                            15,
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingCalc": {
+                            "text": "10/15/20 (+5% 法术强度) (+1% 额外生命值)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% 法术强度",
+                                    "values": [
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "1% 额外生命值",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionMonsterHeal": {
+                            "text": "1/1.5/2 (+0.5% 法术强度) (+0.1% 额外生命值)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.5% 法术强度",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.1% 额外生命值",
+                                    "values": [
+                                        0.001
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "斯维因使体内的恶魔解脱，每秒造成15/25/35 (+4% 法术强度)魔法伤害并从附近的敌人们身上汲取10/15/20 (+5% 法术强度) (+1% 额外生命值)生命值。他的恶魔能量会持续消耗，但可通过汲取敌方英雄来无限期地充能并且会在参与击杀英雄后完全回复。\n在2秒后以及之后的每8秒，斯维因能够在变身状态下施放恶魔耀光来对敌人们造成150/250/350 (+40% 法术强度)魔法伤害和在1.5秒里持续衰减的50%减速。",
+                    "markup": "斯维因使体内的恶魔解脱，每秒造成<magicDamage><number of=\"DamageCalc\">15/25/35 (+4% 法术强度)</number>魔法伤害</magicDamage>并从附近的敌人们身上汲取<healing><number of=\"HealingCalc\">10/15/20 (+5% 法术强度) (+1% 额外生命值)</number>生命值</healing>。他的恶魔能量会持续消耗，但可通过汲取敌方英雄来无限期地充能并且会在参与击杀英雄后完全回复。<br><br>在<number of=\"DemonflareCastDelay\">2</number>秒后以及之后的每<number of=\"DemonflareCooldownTooltip\">8</number>秒，斯维因能够在变身状态下施放<spellName>恶魔耀光</spellName>来对敌人们造成<magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% 法术强度)</number>魔法伤害</magicDamage>和在<number of=\"DemonflareSlowDuration\">1.5</number>秒里持续衰减的<number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number><status>减速</status>。"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "SwainRSoulFlare",
+                    "name": "恶魔耀光",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        8
+                    ],
+                    "costText": "无消耗",
+                    "range": [
+                        700
+                    ],
+                    "description": "斯维因释放一道魂焰新星，造成150/250/350 (+40% 法术强度)魔法伤害和在1.5秒里持续衰减的50%减速。",
+                    "markup": "斯维因释放一道魂焰新星，造成<magicDamage><number of=\"SwainR:DemonflareDamageTotal\">150/250/350 (+40% 法术强度)</number>魔法伤害</magicDamage>和在<number of=\"SwainR:DemonflareSlowDuration\">1.5</number>秒里持续衰减的<number of=\"SwainR:DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number><status>减速</status>。",
+                    "formulas": {
+                        "SwainR:DemonflareDamageTotal": {
+                            "text": "150/250/350 (+40% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowAmount": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowDuration": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        1100
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "战斗法师",
+        "自我治疗"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01639
+        }
+    ],
+    "attack": {
+        "castTime": 0.224,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SwainBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

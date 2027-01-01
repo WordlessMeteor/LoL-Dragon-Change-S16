@@ -1,0 +1,1177 @@
+{
+    "id": 21,
+    "alias": "MissFortune",
+    "name": "Miss Fortune",
+    "title": "Ödül Avcısı",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/21.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.4,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MissFortunePassive",
+            "name": "Şıpsevdi",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_w.png",
+            "ranks": 1,
+            "summary": "Miss Fortune her yeni rakibe normal saldırı yaptığında ilave fiziksel hasar verir.",
+            "description": "Miss Fortune'un saldırıları, yeni bir hedefe isabet ettiğinde fazladan 50/60/70/80/90/100% (Seviye 1/4/7/9/11/13) SG Fiziksel Hasar verir.\nŞıpsevdi yeteneğini tetiklemek Caka yeteneğinin bekleme süresini 2 saniye azaltır.",
+            "details": "Minyonlara 25/30/35/40/45/50% (Seviye 1/4/7/9/11/13) SG Hasar verir.",
+            "markup": "Miss Fortune'un saldırıları, yeni bir hedefe isabet ettiğinde fazladan <physicalDamage><number of=\"TotalDamage\">50/60/70/80/90/100% (Seviye 1/4/7/9/11/13) SG</number> Fiziksel Hasar</physicalDamage> verir. <br><br><spellName>Şıpsevdi</spellName> yeteneğini tetiklemek <spellName>Caka</spellName> yeteneğinin bekleme süresini <number of=\"MissFortuneViciousStrikes:LoveTapRefund\">2</number> saniye azaltır.",
+            "formulas": {
+                "MinionDamage": {
+                    "text": "25/30/35/40/45/50% (Seviye 1/4/7/9/11/13) SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "25/30/35/40/45/50% (Seviye 1/4/7/9/11/13) SG",
+                            "levels": [
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.35,
+                                0.35,
+                                0.4,
+                                0.4,
+                                0.45,
+                                0.45,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MissFortuneViciousStrikes:LoveTapRefund": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/60/70/80/90/100% (Seviye 1/4/7/9/11/13) SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/60/70/80/90/100% (Seviye 1/4/7/9/11/13) SG",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.9,
+                                0.9,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MissFortunePassiveAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        554.1
+                    ]
+                },
+                {
+                    "spell": "MissFortunePassiveAttack2",
+                    "speed": 2000,
+                    "castRange": [
+                        554.1
+                    ]
+                },
+                {
+                    "spell": "MissFortunePassiveAttackCrit",
+                    "speed": 2000,
+                    "castRange": [
+                        554.1
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MissFortuneRicochetShot",
+            "name": "Çifte Vuruş",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Miss Fortune'un rakibine yaptığı atış hem rakibe, hem de rakibin arkasındaki bir hedefe hasar verir. İki isabet de Şıpsevdi etkisi ortaya çıkarabilir.",
+            "description": "Miss Fortune'un yaptığı seken atış hedefe ve onun arkasındaki bir rakibe 20/45/70/95/120 (+100% SG) (+35% YG) Fiziksel Hasar verir.\nİkinci atış kritik vuruş yaparak 30/67.5/105/142.5/180 (+150% SG) (+52.5% YG) Fiziksel Hasar verebilir. İlk atış hedefini katlederse her zaman kritik vuruş gerçekleştirir.",
+            "details": "Her iki vuruş da isabet etkilerini uygular.",
+            "markup": "Miss Fortune'un yaptığı seken atış hedefe ve onun arkasındaki bir rakibe <physicalDamage><number of=\"TotalDamageTooltip\">20/45/70/95/120 (+100% SG) (+35% YG)</number> Fiziksel Hasar</physicalDamage> verir.<br><br>İkinci atış kritik vuruş yaparak <physicalDamage><number of=\"TotalDamageCrit\">30/67.5/105/142.5/180 (+150% SG) (+52.5% YG)</number> Fiziksel Hasar</physicalDamage> verebilir. İlk atış hedefini katlederse her zaman kritik vuruş gerçekleştirir.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "BounceCriticalMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageCrit": {
+                    "text": "30/67.5/105/142.5/180 (+150% SG) (+52.5% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                22.5,
+                                35,
+                                47.5,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% SG",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% SG",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "17.5% YG",
+                            "values": [
+                                0.175
+                            ]
+                        },
+                        {
+                            "by": "ap*crit damage",
+                            "text": "35% YG",
+                            "values": [
+                                0.175
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/45/70/95/120",
+                            "values": [
+                                10,
+                                22.5,
+                                35,
+                                47.5,
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "20/45/70/95/120 (+100% SG) (+35% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% YG",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{5a1fd353}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageCrit": {
+                            "text": "30/67.5/105/142.5/180 (+150% SG) (+105% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        22.5,
+                                        35,
+                                        47.5,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% SG",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "100% SG",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% YG",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit damage",
+                                    "text": "70% YG",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "20/45/70/95/120",
+                                    "values": [
+                                        10,
+                                        22.5,
+                                        35,
+                                        47.5,
+                                        60
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTooltip": {
+                            "text": "20/45/70/95/120 (+100% SG) (+70% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% SG",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% YG",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Miss Fortune'un yaptığı seken atış hedefe ve onun arkasındaki bir rakibe 20/45/70/95/120 (+100% SG) (+70% YG) Fiziksel Hasar verir.\nİkinci atış kritik vuruş yaparak 30/67.5/105/142.5/180 (+150% SG) (+105% YG) Fiziksel Hasar verebilir. İlk atış hedefini katlederse her zaman kritik vuruş gerçekleştirir.",
+                    "markup": "Miss Fortune'un yaptığı seken atış hedefe ve onun arkasındaki bir rakibe <physicalDamage><number of=\"TotalDamageTooltip\">20/45/70/95/120 (+100% SG) (+70% YG)</number> Fiziksel Hasar</physicalDamage> verir.<br><br>İkinci atış kritik vuruş yaparak <physicalDamage><number of=\"TotalDamageCrit\">30/67.5/105/142.5/180 (+150% SG) (+105% YG)</number> Fiziksel Hasar</physicalDamage> verebilir. İlk atış hedefini katlederse her zaman kritik vuruş gerçekleştirir."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MissFortuneRShotExtra",
+                    "speed": 1400,
+                    "castRange": [
+                        575
+                    ]
+                },
+                {
+                    "spell": "MissFortuneRicochetShot",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "MissFortuneRicochetShotDud",
+                    "speed": 400,
+                    "width": 60,
+                    "castRange": [
+                        176
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MissFortuneViciousStrikes",
+            "name": "Caka",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_passive.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Miss Fortune saldırıya uğramadığı sürece pasif olarak hareket hızı kazanır. Bu yetenek etkinleştirildiğinde kısa süreliğine ilave saldırı hızı sağlar. Bekleme süresindeyken yapılan Şıpsevdi kullanımları, Caka'nın kalan bekleme süresini azaltır.",
+            "description": "Pasif: Miss Fortune 4 saniye boyunca hasar almazsa 30/35/40/45/50 Hareket Hızı kazanır. Bu ilave aradan 3 saniye daha geçerse artarak 60/70/80/90/100 olur.\nAktif: Pasifin etkisinin hareket hızı ilavesinin tamamını etkinleştirir ve 4 saniyeliğine %40/55/70/85/100 Saldırı Hızı kazandırır.\nHer Şıpsevdi bu yeteneğin bekleme süresini 2 saniye azaltır.",
+            "markup": "<passive>Pasif:</passive> Miss Fortune <number of=\"PassiveBaseMSOOC\">4</number> saniye boyunca hasar almazsa <speed><number of=\"PassiveBaseMS\">30/35/40/45/50</number> Hareket Hızı</speed> kazanır. Bu ilave aradan <number of=\"PassiveMaxMSExtraOOC\">3</number> saniye daha geçerse artarak <speed><number of=\"PassiveMaxMS\">60/70/80/90/100</number></speed> olur.<br><br><active>Aktif:</active> Pasifin etkisinin <speed>hareket hızı</speed> ilavesinin tamamını etkinleştirir ve <number of=\"ActiveDuration\">4</number> saniyeliğine <attackSpeed>%<number of=\"ActiveAS\" times=\"100\">40/55/70/85/100</number> Saldırı Hızı</attackSpeed> kazandırır.<br><br>Her <spellName>Şıpsevdi</spellName> bu yeteneğin bekleme süresini <number of=\"LoveTapRefund\">2</number> saniye azaltır.",
+            "levelUp": [
+                {
+                    "name": "Saldırı Hızı",
+                    "text": "40/55/70/85/100%"
+                },
+                {
+                    "name": "Hareket Hızı",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Azami Hareket Hızı",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "ActiveAS": [
+                    0.4,
+                    0.55,
+                    0.7,
+                    0.85,
+                    1
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "LoveTapBaseRefund": [
+                    2
+                ],
+                "PassiveBaseMS": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "PassiveBaseMSOOC": [
+                    4
+                ],
+                "PassiveMaxMS": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "PassiveMaxMSExtraOOC": [
+                    3
+                ]
+            },
+            "formulas": {
+                "LoveTapRefund": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MissFortuneScattershot",
+            "name": "Kurşun Yağmuru",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Miss Fortune kurşun yağdırdığı belli bir alanı açığa çıkarır, rakiplerine dalga dalga hasar verir ve onları yavaşlatır.",
+            "description": "Miss Fortune'un havaya ateşlediği yüzlerce mermi yağdıkları alanı açığa çıkarır, 2 saniyeliğine rakipleri 40% (+6% / 100 YG) yavaşlatır ve onlara bu süre boyunca her saniye 45/60/75/90/105 (+60% YG) Büyü Hasarı verir (toplam 90/120/150/180/210 (+120% YG) Büyü Hasarı).",
+            "markup": "Miss Fortune'un havaya ateşlediği yüzlerce mermi yağdıkları alanı açığa çıkarır, <number of=\"BaseDuration\">2</number> saniyeliğine rakipleri <number of=\"TotalSlowAmount\" times=\"100\" unit=\"%\">40% (+6% / 100 YG)</number> <status>yavaşlatır</status> ve onlara bu süre boyunca her saniye <magicDamage><number of=\"TotalDamagePerSecond\">45/60/75/90/105 (+60% YG)</number> Büyü Hasarı</magicDamage> verir (toplam <magicDamage><number of=\"TotalDamage\">90/120/150/180/210 (+120% YG)</number> Büyü Hasarı</magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Saniye Başına Hasar",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.6
+                ],
+                "BaseDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "BaseDuration": [
+                    2
+                ],
+                "BaseSlowAmount": [
+                    0.4
+                ],
+                "CastDelay": [
+                    0.25
+                ],
+                "SlowPer100AP": [
+                    0.0006
+                ],
+                "TicksPerSecond": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/120/150/180/210 (+120% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                120,
+                                150,
+                                180,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% YG",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePerSecond": {
+                    "text": "45/60/75/90/105 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "40% (+6% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 YG",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "90/120/150/180/210 (+180% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        120,
+                                        150,
+                                        180,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "180% YG",
+                                    "values": [
+                                        1.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePerSecond": {
+                            "text": "45/60/75/90/105 (+90% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% YG",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Miss Fortune'un havaya ateşlediği yüzlerce mermi yağdıkları alanı açığa çıkarır, 2 saniyeliğine rakipleri 40% (+6% / 100 YG) yavaşlatır ve onlara bu süre boyunca her saniye 45/60/75/90/105 (+90% YG) Büyü Hasarı verir (toplam 90/120/150/180/210 (+180% YG) Büyü Hasarı).",
+                    "markup": "Miss Fortune'un havaya ateşlediği yüzlerce mermi yağdıkları alanı açığa çıkarır, <number of=\"BaseDuration\">2</number> saniyeliğine rakipleri <number of=\"TotalSlowAmount\" times=\"100\" unit=\"%\">40% (+6% / 100 YG)</number> <status>yavaşlatır</status> ve onlara bu süre boyunca her saniye <magicDamage><number of=\"TotalDamagePerSecond\">45/60/75/90/105 (+90% YG)</number> Büyü Hasarı</magicDamage> verir (toplam <magicDamage><number of=\"TotalDamage\">90/120/150/180/210 (+180% YG)</number> Büyü Hasarı</magicDamage>)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MissFortuneBulletTime",
+            "name": "Mermi Manyağı",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Miss Fortune, ilerledikçe genişleyen bir yaylım ateşine başlar ve rakiplerine büyük miktarda hasar verir. Her Mermi Manyağı dalgası kritik vuruş yapabilir.",
+            "description": "Miss Fortune mermi salvosu yollayarak 3 saniye boyunca 14/16/18 dalga gönderir. Dalga başına 20/30/40 (+60% SG) (+25% YG) Fiziksel Hasar (toplam 280/480/720 (+840/960/1080% SG) (+350/400/450% YG) Fiziksel Hasar) verir.\nHer dalga kritik vuruş yaparak 29/43.5/58 (+87% SG) (+36.25% YG) Fiziksel Hasar verebilir.",
+            "markup": "Miss Fortune mermi salvosu yollayarak <number of=\"BaseChannelDuration\">3</number> saniye boyunca <number of=\"BaseWaves\">14/16/18</number> dalga gönderir. Dalga başına <physicalDamage><number of=\"PhysicalDamagePerWave\">20/30/40 (+60% SG) (+25% YG)</number> Fiziksel Hasar</physicalDamage> (toplam <physicalDamage><number of=\"TotalPhysicalDamage\">280/480/720 (+840/960/1080% SG) (+350/400/450% YG)</number> Fiziksel Hasar</physicalDamage>) verir.<br><br>Her dalga kritik vuruş yaparak  <physicalDamage><number of=\"CritDamagePerWave\">29/43.5/58 (+87% SG) (+36.25% YG)</number> Fiziksel Hasar</physicalDamage> verebilir.",
+            "levelUp": [
+                {
+                    "name": "Mermi Yağmurları",
+                    "text": "14/16/18"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "BaseChannelDuration": [
+                    3
+                ],
+                "BaseDamage": [
+                    20,
+                    30,
+                    40
+                ],
+                "BaseWaves": [
+                    14,
+                    16,
+                    18
+                ],
+                "CritDamageMultiplier": [
+                    0.45
+                ],
+                "tADRatio": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "CritDamagePerWave": {
+                    "text": "29/43.5/58 (+87% SG) (+36.25% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                11,
+                                16.5,
+                                22
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "33% SG",
+                            "values": [
+                                0.33
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "54% SG",
+                            "values": [
+                                0.27
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "13.75% YG",
+                            "values": [
+                                0.1375
+                            ]
+                        },
+                        {
+                            "by": "ap*crit damage",
+                            "text": "22.5% YG",
+                            "values": [
+                                0.1125
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "18/27/36",
+                            "values": [
+                                9,
+                                13.5,
+                                18
+                            ]
+                        }
+                    ]
+                },
+                "PhysicalDamagePerWave": {
+                    "text": "20/30/40 (+60% SG) (+25% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% SG",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% YG",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalPhysicalDamage": {
+                    "text": "280/480/720 (+840/960/1080% SG) (+350/400/450% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                280,
+                                480,
+                                720
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "840/960/1080% SG",
+                            "values": [
+                                8.4,
+                                9.6,
+                                10.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "350/400/450% YG",
+                            "values": [
+                                3.5,
+                                4,
+                                4.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "CritDamagePerWave": {
+                            "text": "29/43.5/58 (+87% SG) (+58% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        11,
+                                        16.5,
+                                        22
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "33% SG",
+                                    "values": [
+                                        0.33
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "54% SG",
+                                    "values": [
+                                        0.27
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "22% YG",
+                                    "values": [
+                                        0.22
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit damage",
+                                    "text": "36% YG",
+                                    "values": [
+                                        0.18
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "18/27/36",
+                                    "values": [
+                                        9,
+                                        13.5,
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "PhysicalDamagePerWave": {
+                            "text": "20/30/40 (+60% SG) (+40% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "60% SG",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% YG",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalPhysicalDamage": {
+                            "text": "280/480/720 (+840/960/1080% SG) (+560/640/720% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        280,
+                                        480,
+                                        720
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "840/960/1080% SG",
+                                    "values": [
+                                        8.4,
+                                        9.6,
+                                        10.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "560/640/720% YG",
+                                    "values": [
+                                        5.6,
+                                        6.4,
+                                        7.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Miss Fortune mermi salvosu yollayarak 3 saniye boyunca 14/16/18 dalga gönderir. Dalga başına 20/30/40 (+60% SG) (+40% YG) Fiziksel Hasar (toplam 280/480/720 (+840/960/1080% SG) (+560/640/720% YG) Fiziksel Hasar) verir.\nHer dalga kritik vuruş yaparak 29/43.5/58 (+87% SG) (+58% YG) Fiziksel Hasar verebilir.",
+                    "markup": "Miss Fortune mermi salvosu yollayarak <number of=\"BaseChannelDuration\">3</number> saniye boyunca <number of=\"BaseWaves\">14/16/18</number> dalga gönderir. Dalga başına <physicalDamage><number of=\"PhysicalDamagePerWave\">20/30/40 (+60% SG) (+40% YG)</number> Fiziksel Hasar</physicalDamage> (toplam <physicalDamage><number of=\"TotalPhysicalDamage\">280/480/720 (+840/960/1080% SG) (+560/640/720% YG)</number> Fiziksel Hasar</physicalDamage>) verir.<br><br>Her dalga kritik vuruş yaparak  <physicalDamage><number of=\"CritDamagePerWave\">29/43.5/58 (+87% SG) (+58% YG)</number> Fiziksel Hasar</physicalDamage> verebilir."
+                }
+            },
+            "castTime": 0.001,
+            "missiles": [
+                {
+                    "spell": "MissFortuneBulletEMPTY",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "MissFortuneBullets",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Alan Etkili",
+        "Anlık Hasar"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.03895
+        }
+    ],
+    "attack": {
+        "castTime": 0.22561988,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MissFortuneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "MissFortuneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "MissFortuneBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,845 @@
+{
+    "id": 267,
+    "alias": "Nami",
+    "name": "Nami",
+    "title": "die Gezeitenruferin",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/267.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 29,
+        "armorPerLevel": 5.2,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.61,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 560,
+        "healthPerLevel": 88,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 365,
+        "manaPerLevel": 43,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NamiPassive",
+            "name": "Wogende Gezeiten",
+            "icon": "game/assets/characters/nami/hud/icons2d/namipassive.png",
+            "ranks": 1,
+            "summary": "Treffen Namis Fähigkeiten verbündete Champions, erhalten diese kurzzeitig zusätzliches Lauftempo.",
+            "description": "Treffen Namis Fähigkeiten verbündete Champions, erhalten diese 100 (+25% AP) zusätzliches Lauftempo, das über 1.5 Sekunden hinweg abfällt.",
+            "markup": "Treffen Namis Fähigkeiten verbündete Champions, erhalten diese <speed><number of=\"TotalMSBonus\">100 (+25% AP)</number> zusätzliches Lauftempo</speed>, das über <number of=\"BuffDuration\">1.5</number> Sekunden hinweg abfällt.",
+            "values": {
+                "BuffDuration": [
+                    1.5
+                ],
+                "FlatMS": [
+                    100
+                ],
+                "UltMult": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalMSBonus": {
+                    "text": "100 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NamiQ",
+            "name": "Wassergefängnis",
+            "icon": "game/assets/characters/nami/hud/icons2d/namiq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                875
+            ],
+            "summary": "Schickt eine Blase in ein gewähltes Gebiet, die beim Aufprall allen getroffenen Gegnern Schaden zufügt und diese betäubt.",
+            "description": "Nami schleudert eine Wasserblase, die Gegner 1.5 Sekunden lang betäubt und ihnen 90/145/200/255/310 (+50% AP) magischen Schaden zufügt.",
+            "markup": "Nami schleudert eine Wasserblase, die Gegner <number of=\"StunDuration\">1.5</number> Sekunden lang <status>betäubt</status> und ihnen <magicDamage><number of=\"TotalDamageTT\">90/145/200/255/310 (+50% AP)</number> magischen Schaden</magicDamage> zufügt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "90/145/200/255/310"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    255,
+                    310
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "90/145/200/255/310 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                255,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTT": {
+                            "text": "90/145/200/255/310 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        145,
+                                        200,
+                                        255,
+                                        310
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nami schleudert eine Wasserblase, die Gegner 1.5 Sekunden lang betäubt und ihnen 90/145/200/255/310 (+70% AP) magischen Schaden zufügt.",
+                    "markup": "Nami schleudert eine Wasserblase, die Gegner <number of=\"StunDuration\">1.5</number> Sekunden lang <status>betäubt</status> und ihnen <magicDamage><number of=\"TotalDamageTT\">90/145/200/255/310 (+70% AP)</number> magischen Schaden</magicDamage> zufügt."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NamiQDummyMissile",
+                    "speed": 100,
+                    "width": 5,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "NamiQMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.7,
+                    "castRange": [
+                        1625
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NamiW",
+            "name": "Ebbe und Flut",
+            "icon": "game/assets/characters/nami/hud/icons2d/namiw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Entfesselt einen reißenden Strom aus Wasser, der zwischen Verbündeten und Gegnern hin und her wogt, Verbündete dabei heilt und Gegnern Schaden zufügt.",
+            "description": "Nami entfesselt einen Wasserschwall, der zwischen verbündeten und gegnerischen Champions hin und her wogt. Dabei können bis zu 3 Ziele getroffen werden, jeder Champion jedoch nur einmal.\n• Stellt 55/80/105/130/155 (+40% AP) Leben bei Verbündeten wieder her und springt auf einen gegnerischen Champion in der Nähe über.\n• Fügt Gegnern 60/95/130/165/200 (+50% AP) magischen Schaden zu und springt auf einen verbündeten Champion in der Nähe über.\nDie Höhe des Schadens und der Heilung ändert sich bei jedem Sprung um -20% (+15% / 100 AP).",
+            "details": "Kann nur auf sichtbare Gegner springen.",
+            "markup": "Nami entfesselt einen Wasserschwall, der zwischen verbündeten und gegnerischen Champions hin und her wogt. Dabei können bis zu <number of=\"MaxTargets\">3</number> Ziele getroffen werden, jeder Champion jedoch nur einmal.<li>Stellt <healing><number of=\"TotalHeal\">55/80/105/130/155 (+40% AP)</number> Leben</healing> bei Verbündeten wieder her und springt auf einen gegnerischen Champion in der Nähe über. <li>Fügt Gegnern <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% AP)</number> magischen Schaden</magicDamage> zu und springt auf einen verbündeten Champion in der Nähe über.<br>Die Höhe des Schadens und der Heilung ändert sich bei jedem Sprung um <number of=\"BounceScaling\" times=\"100\" unit=\"%\">-20% (+15% / 100 AP)</number>.",
+            "levelUp": [
+                {
+                    "name": "Heilung",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "BaseHeal": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ],
+                "BounceRatio": [
+                    -20
+                ],
+                "BounceRatioScaling": [
+                    0.15
+                ],
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "HealAPRatio": [
+                    0.4
+                ],
+                "MaxTargets": [
+                    3
+                ]
+            },
+            "formulas": {
+                "BounceScaling": {
+                    "text": "-20% (+15% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% / 100 AP",
+                            "values": [
+                                0.0015
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "55/80/105/130/155 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "55/80/105/130/155 (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        80,
+                                        105,
+                                        130,
+                                        155
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nami entfesselt einen Wasserschwall, der zwischen verbündeten und gegnerischen Champions hin und her wogt. Dabei können bis zu 3 Ziele getroffen werden, jeder Champion jedoch nur einmal.\n• Stellt 55/80/105/130/155 (+30% AP) Leben bei Verbündeten wieder her und springt auf einen gegnerischen Champion in der Nähe über.\n• Fügt Gegnern 60/95/130/165/200 (+50% AP) magischen Schaden zu und springt auf einen verbündeten Champion in der Nähe über.\nDie Höhe des Schadens und der Heilung ändert sich bei jedem Sprung um -20% (+15% / 100 AP).",
+                    "markup": "Nami entfesselt einen Wasserschwall, der zwischen verbündeten und gegnerischen Champions hin und her wogt. Dabei können bis zu <number of=\"MaxTargets\">3</number> Ziele getroffen werden, jeder Champion jedoch nur einmal.<li>Stellt <healing><number of=\"TotalHeal\">55/80/105/130/155 (+30% AP)</number> Leben</healing> bei Verbündeten wieder her und springt auf einen gegnerischen Champion in der Nähe über. <li>Fügt Gegnern <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% AP)</number> magischen Schaden</magicDamage> zu und springt auf einen verbündeten Champion in der Nähe über.<br>Die Höhe des Schadens und der Heilung ändert sich bei jedem Sprung um <number of=\"BounceScaling\" times=\"100\" unit=\"%\">-20% (+15% / 100 AP)</number>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NamiWAlly",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "NamiWEnemy",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "NamiWMissileAlly",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "NamiWMissileEnemy",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NamiE",
+            "name": "Segen der Gezeitenruferin",
+            "icon": "game/assets/characters/nami/hud/icons2d/namie.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Verstärkt einen verbündeten Champion für kurze Zeit. Seine normalen Angriffe und Fähigkeiten verursachen zusätzlichen magischen Schaden und verlangsamen das Ziel.",
+            "description": "Nami verstärkt 6 Sekunden lang die nächsten 3 Angriffe und Fähigkeiten eines verbündeten Champions , wodurch getroffene Gegner 1 Sekunden lang um 15/20/25/30/35% (+5% / 100 AP) verlangsamt werden und sie zusätzlich 20/35/50/65/80 (+20% AP) magischen Schaden erleiden.",
+            "details": "Bei verstärkten Fähigkeiten mit Flächenwirkung erleiden Einheiten, die keine Champions sind, 33–66% (Stufe 1–18) Schaden.",
+            "markup": "Nami verstärkt <number of=\"BuffDuration\">6</number> Sekunden lang die nächsten <number of=\"HitCount\">3</number> Angriffe und Fähigkeiten eines verbündeten Champions , wodurch getroffene Gegner <number of=\"SlowDuration\">1</number> Sekunden lang um <number of=\"TotalSlow\" times=\"100\" unit=\"%\">15/20/25/30/35% (+5% / 100 AP)</number> <status>verlangsamt</status> werden und sie zusätzlich <magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+20% AP)</number> magischen Schaden</magicDamage> erleiden.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BaseSlow": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "DamageRatio": [
+                    0.2
+                ],
+                "HitCount": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowRatio": [
+                    0.05
+                ]
+            },
+            "formulas": {
+                "AoeMod": {
+                    "text": "33–66% (Stufe 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.33,
+                                0.349412,
+                                0.368824,
+                                0.388235,
+                                0.407647,
+                                0.427059,
+                                0.446471,
+                                0.465882,
+                                0.485294,
+                                0.504706,
+                                0.524118,
+                                0.543529,
+                                0.562941,
+                                0.582353,
+                                0.601765,
+                                0.621176,
+                                0.640588,
+                                0.66
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "15/20/25/30/35% (+5% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 AP",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NamiR",
+            "name": "Flutwelle",
+            "icon": "game/assets/characters/nami/hud/icons2d/namir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2550
+            ],
+            "summary": "Beschwört eine riesige Flutwelle, die Gegner in die Luft schleudert, verlangsamt und ihnen Schaden zufügt. Von der Welle getroffene Verbündete erhalten die doppelte Wirkung von „Wogende Gezeiten“.",
+            "description": "Nami beschwört eine Flutwelle, die getroffene Gegner 0.5 Sekunden lang hochschleudert, sie danach um 70% verlangsamt und ihnen 150/250/350 (+60% AP) magischen Schaden zufügt. Die Dauer der Verlangsamung erhöht sich abhängig von der zurückgelegten Entfernung auf bis zu 4 Sekunden.\nVon der Welle getroffene Verbündete erhalten die doppelte Wirkung von Wogende Gezeiten.",
+            "details": "Die Mindestdauer der Verlangsamung beträgt 2 Sekunden.",
+            "markup": "Nami beschwört eine Flutwelle, die getroffene Gegner 0.5 Sekunden lang <status>hochschleudert</status>, sie danach um <number of=\"SlowAmount\" unit=\"%\">70%</number> <status>verlangsamt</status> und ihnen <magicDamage><number of=\"TotalDamage\">150/250/350 (+60% AP)</number> magischen Schaden</magicDamage> zufügt. Die Dauer der <status>Verlangsamung</status> erhöht sich abhängig von der zurückgelegten Entfernung auf bis zu <number of=\"MaxSlowDuration\">4</number> Sekunden.<br><br>Von der Welle getroffene Verbündete erhalten die doppelte Wirkung von <spellName>Wogende Gezeiten</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DistToSlowRatio": [
+                    0.002
+                ],
+                "KnockupDuration": [
+                    0.5
+                ],
+                "MaxSlowDuration": [
+                    4
+                ],
+                "MinSlowDuration": [
+                    2
+                ],
+                "PassiveUpdateAreaLength": [
+                    200
+                ],
+                "SlowAmount": [
+                    70
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "NamiRMissile",
+                    "speed": 850,
+                    "width": 250,
+                    "castRange": [
+                        2750
+                    ]
+                }
+            ],
+            "castRange": [
+                2200
+            ],
+            "displayRange": [
+                2550
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Schutz von Verbündeten",
+        "Massenkontrolle"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.04646
+        }
+    ],
+    "attack": {
+        "castTime": 0.2795031,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NamiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "NamiCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "NamiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,595 @@
+{
+    "id": 60030,
+    "alias": "Jade_Karthus",
+    "name": "Κάρθους",
+    "title": "Ο Υμνωδός του Θανάτου",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60030.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 450,
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 45.45,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 465,
+        "healthPerLevel": 75,
+        "healthRegen": 1.21,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 331,
+        "manaPerLevel": 61,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KarthusDeathDefied",
+            "name": "Αψήφηση Θανάτου",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_defied.png",
+            "ranks": 1,
+            "summary": "Όταν πεθάνει, ο Κάρθους αποκτά τη μορφή ενός πνεύματος και συνεχίζει να χρησιμοποιεί ικανότητες όσο είναι νεκρός, για σύντομο χρονικό διάστημα.",
+            "description": "Όταν δεχτεί θανάσιμη ζημιά, ο Κάρθους αψηφά τον θάνατο και μπορεί να χρησιμοποιεί τις ικανότητές του χωρίς κόστος για 7 δευτ. αφού πεθάνει.",
+            "markup": "Όταν δεχτεί θανάσιμη ζημιά, ο Κάρθους αψηφά τον θάνατο και μπορεί να χρησιμοποιεί τις ικανότητές του χωρίς κόστος για <number of=\"PassiveDuration\">7</number> δευτ. αφού πεθάνει.",
+            "values": {
+                "PassiveDuration": [
+                    7
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KarthusLayWaste",
+            "name": "Καμένη Γη",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_laywaste.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20,
+                26,
+                32,
+                38,
+                44
+            ],
+            "costText": "20/26/32/38/44 Μάνα",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                1
+            ],
+            "range": [
+                875
+            ],
+            "summary": "Μετά από μια μικρή καθυστέρηση, ο Κάρθους προκαλεί έκρηξη σε μια περιοχή, η οποία κάνει ζημιά στους γύρω εχθρούς.",
+            "description": "Μετά από 0,5 δευτ., προκαλεί μια έκρηξη η οποία κάνει 40/60/80/100/120 (+30% Ισχύος Ικανότητας) Μαγική Ζημιά σε όλους τους κοντινούς εχθρούς. Αν χτυπήσει μόνο μία μονάδα, προκαλεί διπλάσια ζημιά.",
+            "markup": "Μετά από 0,5 δευτ., προκαλεί μια έκρηξη η οποία κάνει <magicDamage><number of=\"QDamage\">40/60/80/100/120 (+30% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε όλους τους κοντινούς εχθρούς. Αν χτυπήσει μόνο μία μονάδα, προκαλεί διπλάσια ζημιά.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "20/26/32/38/44"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "40/60/80/100/120 (+30% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "QSingleTargetDamage": {
+                    "text": "80/120/160/200/240 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                875
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KarthusWallOfPain",
+            "name": "Τοίχος Πόνου",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_wallofpain.png",
+            "ranks": 5,
+            "cooldown": [
+                18
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                1000
+            ],
+            "summary": "Ο Κάρθους δημιουργεί ένα διαπερατό παραπέτασμα που απορροφά ενέργεια. Οι εχθρικές μονάδες που περνούν μέσα από το προπέτασμα έχουν μειωμένη Ταχύτητα Κίνησης και Αντίσταση Μαγείας για ένα χρονικό διάστημα.",
+            "description": "Δημιουργεί έναν τοίχο στη στοχευμένη τοποθεσία που διαρκεί για 5 δευτερόλεπτα. Οι εχθροί που περνούν μέσα από τον τοίχο χάνουν 15% Αντίσταση Μαγείας και Επιβραδύνονται κατά 40/50/60/70/80% για 5 δευτ. (η Ταχύτητα Κίνησης επανέρχεται σταδιακά κατά τη διάρκεια της επίδρασης).",
+            "markup": "Δημιουργεί έναν τοίχο στη στοχευμένη τοποθεσία που διαρκεί για <number of=\"Duration\">5</number> δευτερόλεπτα. Οι εχθροί που περνούν μέσα από τον τοίχο χάνουν <number of=\"MagicReduction\" times=\"-100\" unit=\"%\">15%</number> Αντίσταση Μαγείας και <status>Επιβραδύνονται</status> κατά <number of=\"Slow\" times=\"-100\" unit=\"%\">40/50/60/70/80%</number> για <number of=\"Duration\">5</number> δευτ. (η Ταχύτητα Κίνησης επανέρχεται σταδιακά κατά τη διάρκεια της επίδρασης).",
+            "levelUp": [
+                {
+                    "name": "Εύρος Τοίχου",
+                    "text": "800/900/1000/1100/1200"
+                },
+                {
+                    "name": "Μείωση Ταχύτητας Κίνησης",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "Iterations": [
+                    17,
+                    19,
+                    21,
+                    23,
+                    25
+                ],
+                "MagicReduction": [
+                    -0.15
+                ],
+                "Slow": [
+                    -0.4,
+                    -0.5,
+                    -0.6,
+                    -0.7,
+                    -0.8
+                ],
+                "WallWidth": [
+                    800,
+                    900,
+                    1000,
+                    1100,
+                    1200
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KarthusDefile",
+            "name": "Βεβήλωση",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_defile.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                30,
+                42,
+                54,
+                66,
+                78
+            ],
+            "costText": "30/42/54/66/78 Μάνα ανά δευτερόλεπτο",
+            "range": [
+                550
+            ],
+            "summary": "Ο Κάρθους κλέβει παθητικά ενέργεια από τα θύματά του, αποκτώντας Μάνα με κάθε εκτέλεση. Εναλλακτικά, ο Κάρθους μπορεί να περιβάλλει τον εαυτό του με τις ψυχές των θυμάτων του, προκαλώντας ζημιά στους κοντινούς εχθρούς, αλλά εξαντλώντας γρήγορα το δικό του Μάνα.",
+            "description": "Απενεργοποίηση: Όταν ο Κάρθους σκοτώνει μια μονάδα, αναπληρώνει 20/27/34/41/48 Μάνα.\nΕνεργοποίηση: Προκαλείτε 30/50/70/90/110 (+20% Ισχύος Ικανότητας) Μαγική Ζημιά σε κοντινούς εχθρούς κάθε δευτερόλεπτο.",
+            "markup": "<toggle>Απενεργοποίηση: </toggle>Όταν ο Κάρθους σκοτώνει μια μονάδα, αναπληρώνει <scaleMana><number of=\"ManaRestoreOnKill\">20/27/34/41/48</number> Μάνα</scaleMana>.<br><br><toggle>Ενεργοποίηση: </toggle>Προκαλείτε <magicDamage><number of=\"TotalDPS\">30/50/70/90/110 (+20% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε κοντινούς εχθρούς κάθε δευτερόλεπτο.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά ανά δευτερόλεπτο",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "30/42/54/66/78"
+                },
+                {
+                    "name": "Αναπλήρωση Μάνα",
+                    "text": "20/27/34/41/48"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.2
+                ],
+                "DamagePerSecond": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "ManaRestoreOnKill": [
+                    20,
+                    27,
+                    34,
+                    41,
+                    48
+                ]
+            },
+            "formulas": {
+                "TotalDPS": {
+                    "text": "30/50/70/90/110 (+20% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% Ισχύος Ικανότητας",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{57456bbc}": {
+                    "text": "7.5/12.5/17.5/22.5/27.5 (+5% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                12.5,
+                                17.5,
+                                22.5,
+                                27.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% Ισχύος Ικανότητας",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KarthusFallenOne",
+            "name": "Μνημόσυνο",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_deathray.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "cost": [
+                150,
+                175,
+                200
+            ],
+            "costText": "150/175/200 Μάνα",
+            "range": [
+                10000
+            ],
+            "summary": "Αφού διοχετεύσει ενέργεια, ο Κάρθους προκαλεί ζημιά σε όλους τους αντίπαλους Ήρωες.",
+            "description": "Μετά από διοχέτευση 3 δευτερολέπτων, ο Κάρθους προκαλεί 250/400/550 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά σε όλους τους αντίπαλους Ήρωες.",
+            "markup": "Μετά από διοχέτευση <number of=\"ChannelDuration\">3</number> δευτερολέπτων, ο Κάρθους προκαλεί <magicDamage><number of=\"TotalDamage\">250/400/550 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε όλους τους αντίπαλους Ήρωες.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "250/400/550"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "200/180/160"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "150/175/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    250,
+                    400,
+                    550
+                ],
+                "ChannelDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "250/400/550 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                400,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Πεδίο Επιρροής",
+        "Παρατεταμένη Ζημιά"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KarthusBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KarthusCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KarthusBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,625 @@
+{
+    "id": 60003,
+    "alias": "Jade_Galio",
+    "name": "Galio",
+    "title": "The Colossus",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60003.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 1.2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.64,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "mana": 285,
+        "manaPerLevel": 50,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GalioPassive",
+            "name": "Runic Skin",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_runicskin.png",
+            "ranks": 1,
+            "summary": "Galio mengonversi Magic Resistance menjadi Ability Power.",
+            "description": "Galio mengonversi Magic Resist menjadi 50% magic resist Ability Power.",
+            "markup": "Galio mengonversi <scaleMR>Magic Resist</scaleMR> menjadi <magicDamage><number of=\"{80ed5c28}\">50% magic resist</number> Ability Power</magicDamage>.",
+            "values": {
+                "ConversionRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{80ed5c28}": {
+                    "text": "50% magic resist",
+                    "parts": [
+                        {
+                            "by": "magic resist",
+                            "text": "50% magic resist",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GalioQ",
+            "name": "Resolute Smite",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_resolutesmite.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Galio menembakkan ledakan yang menimbulkan efek concuss dari matanya, menerapkan slow dan menghasilkan damage pada musuh yang terkena di dekat titik ledakan.",
+            "description": "Galio menembakkan ledakan yang menimbulkan efek concuss dari matanya, menghasilkan 80/135/190/245/300 (+60% AP) magic damage pada musuh di dekat lokasi ledakan, dan menerapkan Slow pada mereka sebesar 24/28/32/36/40% selama 2.5 detik.",
+            "markup": "Galio menembakkan ledakan yang menimbulkan efek concuss dari matanya, menghasilkan <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+60% AP)</number> magic damage</magicDamage> pada musuh di dekat lokasi ledakan, dan menerapkan <status>Slow</status> pada mereka sebesar <number of=\"SlowPercent\" unit=\"%\">24/28/32/36/40%</number> selama <number of=\"SlowDuration\">2.5</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage Dasar",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Slow",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "Coefficient": [
+                    0.6
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SlowPercent": [
+                    24,
+                    28,
+                    32,
+                    36,
+                    40
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioQ",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GalioW",
+            "name": "Bulwark",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_bulwark.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Galio memberi shield ke Champion sekutu, meningkatkan Armor dan Magic Resistance mereka, serta memulihkan health Galio setiap kali Champion tersebut menerima damage.",
+            "description": "Galio memperkuat champion sekutu atau dirinya sendiri, memberi mereka 30/45/60/75/90 Armor dan 30/45/60/75/90 Magic Resistance selama 4 detik. Galio akan mendapatkan heal sebesar 25/40/55/70/85 (+30% AP) setiap kali dia menerima damage.",
+            "details": "Heal akan berkurang sebesar 20% untuk setiap serangan berturut-turut.",
+            "markup": "Galio memperkuat champion sekutu atau dirinya sendiri, memberi mereka <scaleArmor><number of=\"BonusDefense\">30/45/60/75/90</number> Armor</scaleArmor> dan <scaleMR><number of=\"BonusDefense\">30/45/60/75/90</number> Magic Resistance</scaleMR> selama <number of=\"BuffDuration\">4</number> detik. Galio akan mendapatkan heal sebesar <healing><number of=\"TotalHeal\">25/40/55/70/85 (+30% AP)</number></healing> setiap kali dia menerima damage.",
+            "levelUp": [
+                {
+                    "name": "Armor dan Magic Resist",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Heal Dasar",
+                    "text": "25/40/55/70/85"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BonusDefense": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "ConsecutiveHealReduction": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "25/40/55/70/85 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GalioE",
+            "name": "Righteous Gust",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_righteousgust.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                1125
+            ],
+            "summary": "Galio mengepakkan sayapnya, mengembuskan angin kencang yang menghasilkan damage pada musuh dan meninggalkan arus angin searah yang meningkatkan movement speed sekutu.",
+            "description": "Galio melepaskan embusan angin dahsyat yang menghasilkan 60/105/150/195/240 (+50% AP) magic damage ke semua musuh di jalurnya. Aliran udara terarah bertahan selama 5 detik, sekutu mendapatkan 20/28/36/44/52% Movement Speed saat bergerak searah dengan aliran udara itu.",
+            "markup": "Galio melepaskan embusan angin dahsyat yang menghasilkan <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+50% AP)</number> magic damage</magicDamage> ke semua musuh di jalurnya. Aliran udara terarah bertahan selama <number of=\"DraftDuration\">5</number> detik, sekutu mendapatkan <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20/28/36/44/52%</number> Movement Speed</speed> saat bergerak searah dengan aliran udara itu.",
+            "levelUp": [
+                {
+                    "name": "Damage Dasar",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Move Speed Maksimum",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DraftDuration": [
+                    5
+                ],
+                "MoveSpeedMod": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioE_Missile",
+                    "speed": 1300,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1175
+            ],
+            "displayRange": [
+                1125
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GalioR",
+            "name": "Idol of Durand",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_idolofdurand.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Galio berubah menjadi patung, melakukan taunt pada musuh di sekitar dan menyimpan energi ledakan saat mereka menyerangnya. Galio lalu keluar dari cangkang patungnya, melepaskan energi yang tersimpan untuk menghasilkan damage pada musuh di sekitar.",
+            "description": "Galio melakukan channeling selama 2 detik, taunt musuh di sekitarnya dan menerima 50% pengurangan damage.\nSetelah channeling, Galio menghasilkan 220/330/440 (+60% AP) magic damage ke musuh di sekitarnya, ditambah 5% damage tambahan untuk setiap serangan yang dia terima saat channeling.",
+            "details": "Damage maksimum: 308/462/616 (+84% AP).",
+            "markup": "Galio melakukan channeling selama <number of=\"ChannelDuration\">2</number> detik, taunt musuh di sekitarnya dan menerima <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number> pengurangan damage.<br><br>Setelah channeling, Galio menghasilkan <magicDamage><number of=\"TotalDamage\">220/330/440 (+60% AP)</number> magic damage</magicDamage> ke musuh di sekitarnya, ditambah <number of=\"PercentPerHitIncrease\" times=\"100\" unit=\"%\">5%</number> damage tambahan untuk setiap serangan yang dia terima saat channeling.",
+            "levelUp": [
+                {
+                    "name": "Damage Dasar",
+                    "text": "220/330/440"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    220,
+                    330,
+                    440
+                ],
+                "ChannelDuration": [
+                    2
+                ],
+                "MaxNumberOfHits": [
+                    8
+                ],
+                "PercentPerHitIncrease": [
+                    0.05
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "220/330/440 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                220,
+                                330,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "308/462/616 (+84% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                308,
+                                462,
+                                616
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "84% AP",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Battlecaster",
+        "Crowd Control"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

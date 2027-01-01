@@ -1,0 +1,623 @@
+{
+    "id": 60018,
+    "alias": "Jade_Tristana",
+    "name": "Tristana",
+    "title": "Canonnière de Megling",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60018.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 22,
+        "armorPerLevel": 3,
+        "attackDamage": 49.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 497,
+        "healthPerLevel": 82,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 225,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 325,
+        "selectionHeight": 110,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TristanaPassive",
+            "name": "Tir de précision",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_drawabead.png",
+            "ranks": 1,
+            "summary": "Augmente la portée d'attaque de Tristana quand elle gagne un niveau.",
+            "description": "Augmente de façon permanente la portée d'attaque de Tristana et la portée d'incantation de Charge explosive de 0–153 (Niveau 1–18).",
+            "markup": "<mainText>Augmente de façon permanente la portée d'attaque de Tristana et la portée d'incantation de <spellName>Charge explosive</spellName> de <number of=\"BonusPassiveRange\">0–153 (Niveau 1–18)</number>.</mainText>",
+            "formulas": {
+                "BonusPassiveRange": {
+                    "text": "0–153 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                9,
+                                18,
+                                27,
+                                36,
+                                45,
+                                54,
+                                63,
+                                72,
+                                81,
+                                90,
+                                99,
+                                108,
+                                117,
+                                126,
+                                135,
+                                144,
+                                153
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TristanaQ",
+            "name": "Tir rapide",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_headshot.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Tristana tire rapidement avec son arme, augmentant sa vitesse d'attaque pendant un court instant.",
+            "description": "Tristana gagne 30/45/60/75/90% de vitesse d'attaque pendant 7 sec.",
+            "markup": "Tristana gagne <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/45/60/75/90%</number> de vitesse d'attaque</attackSpeed> pendant <number of=\"BuffDuration\">7</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Vitesse d'attaque",
+                    "text": "30/45/60/75/90%"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.45,
+                    0.6,
+                    0.75,
+                    0.9
+                ],
+                "BuffDuration": [
+                    7
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TristanaW",
+            "name": "Saut roquette",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_rendingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Tristana tire sur le sol pour se propulser vers un endroit éloigné, infligeant des dégâts et ralentissant les ennemis à l'endroit où elle atterrit.",
+            "description": "Tristana pointe son arme vers le sol et tire pour se propulser jusqu'à l'emplacement ciblé, infligeant 70/115/160/205/250 (+80% AP) pts de dégâts magiques et ralentissant les ennemis de 60% pendant 2.5 sec à l'atterrissage. Lors d'une élimination ou d'une assistance contre un champion, le délai de récupération de Saut roquette est réinitialisé.",
+            "markup": "Tristana pointe son arme vers le sol et tire pour se propulser jusqu'à l'emplacement ciblé, infligeant <magicDamage><number of=\"LandingDamage\">70/115/160/205/250 (+80% AP)</number> pts de dégâts magiques</magicDamage> et <status>ralentissant</status> les ennemis de <number of=\"Slow\" unit=\"%\">60%</number> pendant <number of=\"SlowDuration\">2.5</number> sec à l'atterrissage. Lors d'une élimination ou d'une assistance contre un champion, le délai de récupération de Saut roquette est réinitialisé.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "Slow": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "LandingDamage": {
+                    "text": "70/115/160/205/250 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TristanaE",
+            "name": "Charge explosive",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_explosiveshot.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Lorsque Tristana élimine une unité, ses projectiles explosent et infligent des dégâts aux ennemis proches. Peut être activé pour placer sur une cible ennemie pour lui infliger des dégâts sur la durée et réduire les soins qu'elle reçoit.",
+            "description": "Passif : les ennemis explosent lorsqu'ils sont éliminés par les attaques de base de Tristana, infligeant 50/75/100/125/150 (+25% AP) pts de dégâts magiques aux ennemis proches.\nActif : blesse la cible ennemie, lui appliquant 50% d'Hémorragie et lui infligeant 110/150/190/230/270 (+100% AP) pts de dégâts magiques en 5 sec.",
+            "details": "Hémorragie : réduit l'efficacité des effets de soins et de régénération.",
+            "markup": "<spellPassive>Passif : </spellPassive>les ennemis explosent lorsqu'ils sont éliminés par les attaques de base de Tristana, infligeant <magicDamage><number of=\"PassiveDamage\">50/75/100/125/150 (+25% AP)</number> pts de dégâts magiques</magicDamage> aux ennemis proches.<br><br><spellActive>Actif : </spellActive>blesse la cible ennemie, lui appliquant <keyword>50% d'Hémorragie</keyword> et lui infligeant <magicDamage><number of=\"{8b3077db}\">110/150/190/230/270 (+100% AP)</number> pts de dégâts magiques</magicDamage> en <number of=\"GrievousDuration\">5</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts de l'explosion passive",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Dégâts sur la durée",
+                    "text": "110/150/190/230/270"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveDot": [
+                    110,
+                    150,
+                    190,
+                    230,
+                    270
+                ],
+                "GrievousAmount": [
+                    0.5
+                ],
+                "GrievousDuration": [
+                    5
+                ],
+                "PassiveAPRatio": [
+                    0.25
+                ],
+                "PassiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "50/75/100/125/150 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{5948c87d}": {
+                    "text": "22/30/38/46/54 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                30,
+                                38,
+                                46,
+                                54
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{8b3077db}": {
+                    "text": "110/150/190/230/270 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_TristanaE",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TristanaR",
+            "name": "Tir à impact",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_bustershot.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Tristana charge un énorme boulet de canon dans son arme et tire sur un ennemi. Le boulet inflige des dégâts magiques et repousse la cible.",
+            "description": "Tristana tire un énorme boulet de canon sur une unité ennemie, lui infligeant 300/400/500 (+150% AP) pts de dégâts magiques et repoussant les unités proches sur une distance de 600/800/1000.",
+            "markup": "<mainText>Tristana tire un énorme boulet de canon sur une unité ennemie, lui infligeant <magicDamage><number of=\"DamageCalc\">300/400/500 (+150% AP)</number> pts de dégâts magiques</magicDamage> et <status>repoussant</status> les unités proches sur une distance de <number of=\"KnockbackDistance\">600/800/1000</number>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "Distance de projection",
+                    "text": "600/800/1000"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    300,
+                    400,
+                    500
+                ],
+                "KnockbackDistance": [
+                    600,
+                    800,
+                    1000
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "300/400/500 (+150% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TristanaR",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobile",
+        "Attaque auto"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.22560975,
+        "missileSpeed": 2250
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TristanaBasicAttack",
+            "probability": 0.85,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TristanaCritAttack",
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TristanaBasicAttack2",
+            "probability": 0.15,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

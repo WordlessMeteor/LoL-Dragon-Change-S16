@@ -1,0 +1,808 @@
+{
+    "id": 2,
+    "alias": "Olaf",
+    "name": "Olaf",
+    "title": "นักรบคลั่ง",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/2.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.7,
+        "attackRange": 125,
+        "attackSpeed": 0.72,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 119,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 316,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OlafBerzerkerRage",
+            "name": "Berserker Rage",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafp.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "Olaf ได้รับความเร็วโจมตีและการดูดเลือดตามพลังชีวิตที่หายไปของเขา",
+            "description": "Olaf ได้รับความเร็วโจมตี 50–100% (เลเวล 1–18) และดูดเลือด 8–25% (เลเวล 1–18) ตามพลังชีวิตที่หายไปของเขา",
+            "details": "สูงสุดที่ 30% ของพลังชีวิต",
+            "markup": "Olaf ได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"MaxAttackSpeed\" times=\"100\" unit=\"%\">50–100% (เลเวล 1–18)</number></attackSpeed> และดูดเลือด <number of=\"MaxLifeSteal\" times=\"100\" unit=\"%\">8–25% (เลเวล 1–18)</number> ตามพลังชีวิตที่หายไปของเขา",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.009
+                ],
+                "MaxStatsThreshold": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxAttackSpeed": {
+                    "text": "50–100% (เลเวล 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.521176,
+                                0.543382,
+                                0.566618,
+                                0.590882,
+                                0.616176,
+                                0.6425,
+                                0.669853,
+                                0.698235,
+                                0.727647,
+                                0.758088,
+                                0.789559,
+                                0.822059,
+                                0.855588,
+                                0.890147,
+                                0.925735,
+                                0.962353,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaxLifeSteal": {
+                    "text": "8–25% (เลเวล 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.0872,
+                                0.09475,
+                                0.10265,
+                                0.1109,
+                                0.1195,
+                                0.12845,
+                                0.13775,
+                                0.1474,
+                                0.1574,
+                                0.16775,
+                                0.17845,
+                                0.1895,
+                                0.2009,
+                                0.21265,
+                                0.22475,
+                                0.2372,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "OlafAxeThrowCast",
+            "name": "Undertow",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafq.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "Olaf ปาขวานไปยังพื้นที่เป้าหมาย สร้างความเสียหายให้กับศัตรูที่โดนขวานลอยผ่าน พร้อมทั้งลดเกราะและความเร็วเคลื่อนที่พวกเขา หาก Olaf ไปหยิบขวาน คูลดาวน์สกิลนี้จะถูกรีเซ็ต",
+            "description": "Olaf ปาขวานออกไป สร้างความเสียหายกายภาพ 70/120/170/220/270 (+100% โบนัสพลังโจมตี) หน่วย และสโลว์ศัตรู 30/35/40/45/50% เป็นเวลาสูงสุด 3 วินาที (ตามระยะทางของขวาน) แชมเปี้ยนที่โดนขวานจะสูญเสียเกราะ 20% เป็นเวลา 4 วินาที\nหาก Olaf หยิบขวานได้ คูลดาวน์สกิลนี้จะลดลงเหลือ 2.5 วินาที หรือรีเฟรชคูลดาวน์เต็มจำนวนหากเวลาผ่านไป 2.5 วินาที",
+            "details": "สร้างโบนัสความเสียหาย 20/45/70/95/120 หน่วยต่อมอนสเตอร์",
+            "markup": "Olaf ปาขวานออกไป สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">70/120/170/220/270 (+100% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และ<status>สโลว์</status>ศัตรู <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> เป็นเวลาสูงสุด <number of=\"MaxSlowDuration\">3</number> วินาที (ตามระยะทางของขวาน) แชมเปี้ยนที่โดนขวานจะสูญเสีย<scaleArmor>เกราะ <number of=\"ShredAmount\" times=\"100\" unit=\"%\">20%</number></scaleArmor> เป็นเวลา <number of=\"DebuffDuration\">4</number> วินาที<br><br>หาก Olaf หยิบขวานได้ คูลดาวน์สกิลนี้จะลดลงเหลือ <number of=\"TooltipCDRefund\">2.5</number> วินาที หรือรีเฟรชคูลดาวน์เต็มจำนวนหากเวลาผ่านไป <number of=\"TooltipCDRefund\">2.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "ความเสียหายกับสัตว์ป่า",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxSlowDistance": [
+                    800
+                ],
+                "MaxSlowDuration": [
+                    3
+                ],
+                "MinSlowDistance": [
+                    400
+                ],
+                "MinSlowDuration": [
+                    1
+                ],
+                "MinimumCooldown": [
+                    2.5
+                ],
+                "MinimumRange": [
+                    425
+                ],
+                "MonsterDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "ShredAmount": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TooltipCDRefund": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "OlafAxeThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "OlafAxeThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OlafFrenziedStrikes",
+            "name": "Tough It Out",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafw.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                700
+            ],
+            "summary": "ความเร็วโจมตีของ Olaf เพิ่มขึ้นและได้รับโล่ป้องกัน",
+            "description": "Olaf ได้รับความเร็วโจมตี 40/50/60/70/80% เป็นเวลา 5 วินาที และโล่ป้องกัน 10/40/70/100/130 หน่วย รวมกับอีก 17.5% ตามพลังชีวิตที่หายไป (สูงสุด 10/40/70/100/130 (+12.25% พลังชีวิตสูงสุด) หน่วยที่พลังชีวิตต่ำกว่า 30%) เป็นเวลา 2.5 วินาที",
+            "markup": "Olaf ได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"Attackspeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number></attackSpeed> เป็นเวลา <number of=\"Duration\">5</number> วินาที และ<shield>โล่ป้องกัน <number of=\"BaseShield\">10/40/70/100/130</number> หน่วย รวมกับอีก <number of=\"ShieldPercMissingHP\" times=\"100\" unit=\"%\">17.5%</number> ตามพลังชีวิตที่หายไป (สูงสุด <number of=\"MaxShieldCalc\">10/40/70/100/130 (+12.25% พลังชีวิตสูงสุด)</number> หน่วยที่พลังชีวิตต่ำกว่า <number of=\"ThresholdForMax\" times=\"100\" unit=\"%\">30%</number>)</shield> เป็นเวลา <number of=\"ShieldDuration\">2.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเร็วโจมตี",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "โล่ป้องกันพื้นฐาน",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "Attackspeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "BaseShield": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "Duration": [
+                    5
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldPercMissingHP": [
+                    0.175
+                ],
+                "ThresholdForMax": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxShieldCalc": {
+                    "text": "10/40/70/100/130 (+12.25% พลังชีวิตสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.25% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.1225
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "10/40/70/100/130 (+17.5% พลังชีวิตที่หายไป)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "missing health",
+                            "text": "17.5% พลังชีวิตที่หายไป",
+                            "values": [
+                                0.175
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OlafRecklessStrike",
+            "name": "Reckless Swing",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafe.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "ใช้พลังชีวิต 28/46/64/82/100 (+20% พลังโจมตี) หน่วย",
+            "range": [
+                325
+            ],
+            "summary": "Olaf โจมตีอย่างรุนแรง สร้างความเสียหายจริงใส่เป้าหมายและตัวเขาเอง เขาจะได้พลังชีวิตฟื้นคืนด้วยหากเขาสามารถทำลายเป้าหมายได้สำเร็จ",
+            "description": "Olaf ใช้ขวานฟาดใส่เป้าหมายอย่างรุนแรง สร้างความเสียหายจริง 70/115/160/205/250 (+50% พลังโจมตี) หน่วย หากสกิลนี้สังหารเป้าหมายได้จะได้รับมานากลับคืนมา\nการโจมตีจะลดคูลดาวน์สกิลนี้ลง 1 วินาที เพิ่มเป็น 2 วินาทีเมื่อโจมตีมอนสเตอร์",
+            "details": "ระยะเวลาร่ายขึ้นอยู่กับโบนัสความเร็วโจมตี",
+            "markup": "Olaf ใช้ขวานฟาดใส่เป้าหมายอย่างรุนแรง สร้าง<trueDamage>ความเสียหายจริง <number of=\"TotalDamage\">70/115/160/205/250 (+50% พลังโจมตี)</number> หน่วย</trueDamage> หากสกิลนี้สังหารเป้าหมายได้จะได้รับมานากลับคืนมา<br><br>การโจมตีจะลดคูลดาวน์สกิลนี้ลง 1 วินาที เพิ่มเป็น 2 วินาทีเมื่อโจมตีมอนสเตอร์",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseHealthCost": [
+                    28,
+                    46,
+                    64,
+                    82,
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    125
+                ],
+                "Cast_Time_Base": [
+                    0.25
+                ],
+                "Cast_Time_Min": [
+                    0.175
+                ],
+                "ChampionRefresh": [
+                    1
+                ],
+                "HealthCostADRatio": [
+                    0.2
+                ],
+                "HealthCostPercent": [
+                    0.4
+                ],
+                "MonsterRefresh": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthCostCalc": {
+                    "text": "28/46/64/82/100 (+20% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% พลังโจมตี",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+50% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% พลังโจมตี",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{fcf1daee}": {
+                    "text": "28/46/64/82/100 (+20% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% พลังโจมตี",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OlafRagnarok",
+            "name": "Ragnarok",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "summary": "Olaf ได้รับเกราะและต้านเวทเพิ่มขึ้นแบบติดตัว เขาสามารถกดใช้สกิลนี้เพื่อไม่รับผล CC ตราบเท่าที่เขายังโจมตีอยู่เรื่อย ๆ",
+            "description": "ติดตัว: Olaf ได้รับเกราะ 10/15/20 หน่วย และค่าต้านทานเวท 10/15/20 หน่วย\nกดใช้: Olaf ลบล้างเอฟเฟกต์หยุดการเคลื่อนที่และเอฟเฟกต์ถูกจับทั้งหมดบนตัวเขา รวมถึงได้รับการป้องกันจากเอฟเฟกต์เหล่านั้นเป็นเวลา 3 วินาที ขณะกดใช้ Olaf จะได้รับพลังโจมตี 10/20/30 (+25% พลังโจมตี) หน่วย การโจมตีแชมเปี้ยนด้วยการโจมตีปกติหรือ Reckless Swing จะเพิ่มระยะเวลาใช้งานอีก 2.5 วินาที\nนอกจากนี้ Olaf ยังได้รับความเร็วเคลื่อนที่เมื่อเคลื่อนที่เข้าหาแชมเปี้ยนศัตรู 20/45/70% เป็นเวลา 1 วินาที",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> Olaf ได้รับ<scaleArmor>เกราะ <number of=\"Resists\">10/15/20</number> หน่วย</scaleArmor> และ<scaleMR>ค่าต้านทานเวท <number of=\"Resists\">10/15/20</number> หน่วย</scaleMR><br><br><spellActive>กดใช้: </spellActive>Olaf ลบล้างเอฟเฟกต์<status>หยุดการเคลื่อนที่</status>และเอฟเฟกต์<status>ถูกจับ</status>ทั้งหมดบนตัวเขา รวมถึงได้รับการป้องกันจากเอฟเฟกต์เหล่านั้นเป็นเวลา <number of=\"Duration\">3</number> วินาที ขณะกดใช้ Olaf จะได้รับ<scaleAD>พลังโจมตี <number of=\"AD\">10/20/30 (+25% พลังโจมตี)</number> หน่วย</scaleAD> การโจมตีแชมเปี้ยนด้วยการโจมตีปกติหรือ <spellName>Reckless Swing</spellName> จะเพิ่มระยะเวลาใช้งานอีก <number of=\"DurationExtension\">2.5</number> วินาที<br><br>นอกจากนี้ Olaf ยังได้รับ<speed>ความเร็วเคลื่อนที่เมื่อเคลื่อนที่เข้าหาแชมเปี้ยนศัตรู <number of=\"Haste\" times=\"100\" unit=\"%\">20/45/70%</number></speed> เป็นเวลา <number of=\"HasteDuration\">1</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "เกราะและต้านทานเวท",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "พลังโจมตี",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่",
+                    "text": "20/45/70"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "DurationExtension": [
+                    2.5
+                ],
+                "FlatAD": [
+                    10,
+                    20,
+                    30
+                ],
+                "Haste": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "PercentTotalADAmp": [
+                    0.25
+                ],
+                "Resists": [
+                    10,
+                    15,
+                    20
+                ]
+            },
+            "formulas": {
+                "AD": {
+                    "text": "10/20/30 (+25% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% พลังโจมตี",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OlafRagnarokPassiveBuff",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "นักดวล",
+        "ฟื้นฟูตนเอง"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

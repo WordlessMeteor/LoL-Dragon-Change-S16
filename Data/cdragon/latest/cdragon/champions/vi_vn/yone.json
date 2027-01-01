@@ -1,0 +1,971 @@
+{
+    "id": 777,
+    "alias": "Yone",
+    "name": "Yone",
+    "title": "Kẻ Về Từ Cõi Chết",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/777.png",
+    "resource": "Nhịp",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.6,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 500,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YonePassive",
+            "name": "Đạo Của Kẻ Săn",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonepassive.png",
+            "ranks": 1,
+            "summary": "Yone gây sát thương phép ở mỗi đòn Tấn công thứ hai. Bên cạnh đó, tỉ lệ chí mạng cũng được tăng.",
+            "description": "Thiết Tâm: Yone sử dụng 2 thanh kiếm, khiến mỗi Đòn Đánh thứ hai gây 50% sát thương phép.\nÝ Niệm: Tỉ Lệ Chí Mạng của Yone được tăng 100% nhưng Sát Thương Chí Mạng bị giảm xuống còn 200%. Nhận 0.5 SMCK Cộng Thêm cho mỗi 1% Tỉ Lệ Chí Mạng vượt quá 100%.",
+            "details": "Ý Niệm sẽ được tính vào sau các hiệu ứng điều chỉnh Tỉ Lệ Chí Mạng khác.\nCộng thêm hiện tại: @f2@% Tỉ Lệ Chí Mạng, @f3@ SMCK Cộng Thêm.",
+            "markup": "<spellPassive>Thiết Tâm:</spellPassive> Yone sử dụng 2 thanh kiếm, khiến mỗi Đòn Đánh thứ hai gây <magicDamage><number of=\"MagicDamageSplit\" times=\"100\" unit=\"%\">50%</number> sát thương phép</magicDamage>.<br><br><spellPassive>Ý Niệm:</spellPassive> Tỉ Lệ Chí Mạng của Yone được tăng <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number> nhưng Sát Thương Chí Mạng bị giảm xuống còn <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Nhận <physicalDamage><number of=\"YoneCritToAD\" times=\"0.01\">0.5</number> SMCK Cộng Thêm</physicalDamage> cho mỗi 1% Tỉ Lệ Chí Mạng vượt quá 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "MagicDamageSplit": [
+                    0.5
+                ],
+                "YoneCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YoneQ",
+            "name": "Tử Kiếm",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoneq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                450
+            ],
+            "summary": "Đâm tới, gây sát thương lên tất cả kẻ địch trên một đường thẳng.\nKhi đánh trúng, tăng 1 điểm cộng dồn Tụ Bão trong vài giây. Khi đạt 2 cộng dồn, lần sử dụng Tử Kiếm tiếp theo sẽ giúp Yone lướt về phía trước cùng một cơn gió, Hất Tung kẻ địch.",
+            "description": "Yone đâm kiếm về phía trước, gây 25/50/75/100/125 (+105% SMCK) sát thương vật lý.\nKhi trúng, cho một cộng dồn trong 6 giây. Ở 2 cộng dồn, kỹ năng này giúp Yone lướt về phía trước cùng một cơn gió, Hất Tung kẻ địch trong 0.75 giây và gây 25/50/75/100/125 (+105% SMCK) sát thương vật lý.",
+            "details": "Kỹ năng này được xem như một Đòn đánh: nó có thể chí mạng để gây 25/50/75/100/125 (+210% SMCK) sát thương vật lý, nó áp dụng hiệu ứng Đòn đánh và hút máu lên mục tiêu đầu tiên trúng chiêu, có thể bị gián đoạn bởi khống chế, đồng thời hồi chiêu và tốc độ tung đòn được giảm với Tốc độ Đánh.",
+            "markup": "Yone đâm kiếm về phía trước, gây <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% SMCK)</number> sát thương vật lý</physicalDamage>.<br><br>Khi trúng, cho một cộng dồn trong <number of=\"BuffDuration\">6</number> giây. Ở 2 cộng dồn, kỹ năng này giúp Yone lướt về phía trước cùng một cơn gió, <status>Hất Tung</status> kẻ địch trong <number of=\"Q3KnockupDuration\">0.75</number> giây và gây <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% SMCK)</number> sát thương vật lý</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Q3AoESize": [
+                    100
+                ],
+                "Q3DashSpeed": [
+                    1500
+                ],
+                "Q3KnockupDuration": [
+                    0.75
+                ],
+                "Q3KnockupHeight": [
+                    0.5
+                ],
+                "Q3MaxDistance": [
+                    450
+                ],
+                "Q3MinDistance": [
+                    450
+                ],
+                "QAttackSpeedCDMax": [
+                    0.66667
+                ],
+                "QAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "QBaseCastTime": [
+                    0.35
+                ],
+                "Width": [
+                    80
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "25/50/75/100/125 (+105% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% SMCK",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "25/50/75/100/125 (+210% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% SMCK",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "YoneQ3Missile",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YoneW",
+            "name": "Trảm Hồn",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonew.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                700
+            ],
+            "summary": "Chém về phía trước, gây sát thương lên tất cả kẻ địch theo hình nón. Tạo một lớp lá chắn cho Yone và giá trị của lớp lá chắn này sẽ tăng lên dựa trên số tướng địch trúng chiêu.\nThời gian hồi và thời gian thi triển của Trảm Hồn sẽ tỉ lệ với tốc độ đánh.",
+            "description": "Yone chém về phía trước, gây sát thương vật lý bằng 5/10/15/20/25 + 4/4.5/5/5.5/6% Máu tối đa và sát thương phép bằng 5/10/15/20/25 + 4/4.5/5/5.5/6% Máu tối đa của mục tiêu.\nKhi sử dụng chính xác, Yone sẽ nhận 40–90 (Cấp độ 1–18) (+65% SMCK cộng thêm) Lá Chắn trong 1.5 giây. Giá trị của Lá Chắn sẽ tăng thêm với mỗi tướng trúng chiêu.",
+            "details": "Lá Chắn tăng thêm 100% với tướng đầu tiên và 50% với các tướng tiếp theo.\nThời gian hồi và thi triển của kỹ năng được giảm tỉ lệ theo Tốc Độ Đánh.\nTối thiểu 30–400 (Cấp độ 1–18) tổng sát thương lên lính.",
+            "markup": "Yone chém về phía trước, gây <physicalDamage>sát thương vật lý bằng <number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> Máu tối đa</physicalDamage> và <magicDamage>sát thương phép bằng <number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> Máu tối đa</magicDamage> của mục tiêu.<br><br>Khi sử dụng chính xác, Yone sẽ nhận <shield><number of=\"WShield\">40–90 (Cấp độ 1–18) (+65% SMCK cộng thêm)</number> Lá Chắn</shield> trong <number of=\"ShieldDuration\">1.5</number> giây. Giá trị của <shield>Lá Chắn</shield> sẽ tăng thêm với mỗi tướng trúng chiêu.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Tổng Sát Thương Theo Máu Tối Đa",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealing": [
+                    0
+                ],
+                "BaseShield": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "ConeWidth": [
+                    40
+                ],
+                "FirstChampShieldMultiplier": [
+                    1
+                ],
+                "HealthStealMultiplier": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ],
+                "MinionMod": [
+                    0.25
+                ],
+                "SecondChampShieldMultiplier": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldbADRatio": [
+                    0.65
+                ],
+                "WAttackSpeedCDMax": [
+                    0.57142
+                ],
+                "WAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "WAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "WAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "WBaseCastTime": [
+                    0.5
+                ],
+                "WCritMultiplier": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinimumDamageMinions": {
+                    "text": "30–400 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                240,
+                                280,
+                                320,
+                                360,
+                                400
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150–320 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270,
+                                280,
+                                290,
+                                300,
+                                310,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "WDamage": {
+                    "text": "10/20/30/40/50 (+100% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "WShield": {
+                    "text": "40–90 (Cấp độ 1–18) (+65% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                42.9412,
+                                45.8824,
+                                48.8235,
+                                51.7647,
+                                54.7059,
+                                57.6471,
+                                60.5882,
+                                63.5294,
+                                66.4706,
+                                69.4118,
+                                72.3529,
+                                75.2941,
+                                78.2353,
+                                81.1765,
+                                84.1176,
+                                87.0588,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% SMCK cộng thêm",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "{8dfeb810}": {
+                    "text": "20–100% (Cấp độ 1–18) SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20–100% (Cấp độ 1–18) SMCK",
+                            "levels": [
+                                0.2,
+                                0.247059,
+                                0.294118,
+                                0.341176,
+                                0.388235,
+                                0.435294,
+                                0.482353,
+                                0.529412,
+                                0.576471,
+                                0.623529,
+                                0.670588,
+                                0.717647,
+                                0.764706,
+                                0.811765,
+                                0.858824,
+                                0.905882,
+                                0.952941,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldbADRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "WShield": {
+                            "text": "40–90 (Cấp độ 1–18) (+75% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        42.9412,
+                                        45.8824,
+                                        48.8235,
+                                        51.7647,
+                                        54.7059,
+                                        57.6471,
+                                        60.5882,
+                                        63.5294,
+                                        66.4706,
+                                        69.4118,
+                                        72.3529,
+                                        75.2941,
+                                        78.2353,
+                                        81.1765,
+                                        84.1176,
+                                        87.0588,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% SMCK cộng thêm",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yone chém về phía trước, gây sát thương vật lý bằng 5/10/15/20/25 + 4/4.5/5/5.5/6% Máu tối đa và sát thương phép bằng 5/10/15/20/25 + 4/4.5/5/5.5/6% Máu tối đa của mục tiêu.\nKhi sử dụng chính xác, Yone sẽ nhận 40–90 (Cấp độ 1–18) (+75% SMCK cộng thêm) Lá Chắn trong 1.5 giây. Giá trị của Lá Chắn sẽ tăng thêm với mỗi tướng trúng chiêu.",
+                    "markup": "Yone chém về phía trước, gây <physicalDamage>sát thương vật lý bằng <number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> Máu tối đa</physicalDamage> và <magicDamage>sát thương phép bằng <number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> Máu tối đa</magicDamage> của mục tiêu.<br><br>Khi sử dụng chính xác, Yone sẽ nhận <shield><number of=\"WShield\">40–90 (Cấp độ 1–18) (+75% SMCK cộng thêm)</number> Lá Chắn</shield> trong <number of=\"ShieldDuration\">1.5</number> giây. Giá trị của <shield>Lá Chắn</shield> sẽ tăng thêm với mỗi tướng trúng chiêu."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YoneE",
+            "name": "Xuất Hồn",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonee.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                25000
+            ],
+            "summary": "Linh hồn của Yone rời khỏi thể xác phía sau và tăng Tốc Độ Di Chuyển. Khi kỹ năng kết thúc, linh hồn của Yone sẽ buộc phải quay trở lại và gây một lượng sát thương dựa trên lượng đã gây ra ở dạng linh hồn.",
+            "description": "Yone vào trạng thái linh hồn trong 5 giây, để lại thể xác phía sau suốt thời gian hiệu lực và nhận 10% - 30% Tốc Độ Di Chuyển tăng dần.\nKhi kết thúc dạng linh hồn, Yone quay trở lại thể xác và gây thêm sát thương tương đương 25/27.5/30/32.5/35% tổng sát thương Đòn Đánh và Kỹ Năng gây lên tướng trong thời gian này. Bạn có thể Tái Kích Hoạt kỹ năng khi ở dạng linh hồn.\nTái Kích Hoạt: Kết thúc sớm dạng linh hồn.",
+            "details": "Yone không thể quay về sớm khi đang dính không chế cứng.",
+            "markup": "Yone vào trạng thái linh hồn trong <number of=\"ReturnTimer\">5</number> giây, để lại thể xác phía sau suốt thời gian hiệu lực và nhận <speed><number of=\"StartingMS\" times=\"100\" unit=\"%\">10%</number></speed> - <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30%</number> Tốc Độ Di Chuyển tăng dần</speed>. <br><br>Khi kết thúc dạng linh hồn, Yone quay trở lại thể xác và gây thêm sát thương tương đương <number of=\"DeathmarkPercent\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35%</number> tổng sát thương Đòn Đánh và Kỹ Năng gây lên tướng trong thời gian này. Bạn có thể <recast>Tái Kích Hoạt</recast> kỹ năng khi ở dạng linh hồn.<br><br><recast>Tái Kích Hoạt: </recast>Kết thúc sớm dạng linh hồn.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Khi Kết Thúc",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "DeathmarkBase": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "DeathmarkPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "EDashRange": [
+                    300
+                ],
+                "EDashSpeed": [
+                    1200
+                ],
+                "MissingHealthPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "MovementSpeed": [
+                    0.3
+                ],
+                "OnHitIncrease": [
+                    0.25
+                ],
+                "RecastLockout": [
+                    0.5
+                ],
+                "ReturnTimer": [
+                    5
+                ],
+                "StartingMS": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{df232269}": {
+                    "text": "20/35/50/65/80 (+25% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% SMCK",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "YoneR",
+            "name": "Đoạt Mệnh",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoner.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                1000
+            ],
+            "summary": "Yone dịch chuyển ra phía sau kẻ địch cuối cùng trên đường thẳng với một cú chém đoạt mệnh, đồng thời, kéo chúng về phía mình.",
+            "description": "Yone tung ra cú chém đoạt mệnh lên tất cả kẻ địch nằm trên đường thẳng, và gây 100/200/300 (+40% SMCK cộng thêm) sát thương vật lý + 100/200/300 (+40% SMCK cộng thêm) sát thương phép, dịch chuyển ra phía sau kẻ địch cuối cùng trúng chiêu và Hất Tung mục tiêu về phía mình.",
+            "details": "Nếu không có tướng địch trúng kỹ năng, Yone sẽ dịch chuyển tới khoảng cách tối đa.",
+            "markup": "Yone tung ra cú chém đoạt mệnh lên tất cả kẻ địch nằm trên đường thẳng, và gây <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+40% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> + <magicDamage><number of=\"TooltipDamage\">100/200/300 (+40% SMCK cộng thêm)</number> sát thương phép</magicDamage>, dịch chuyển ra phía sau kẻ địch cuối cùng trúng chiêu và <status>Hất Tung</status> mục tiêu về phía mình.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "BlinkDistanceBehindTarget": [
+                    200
+                ],
+                "RKnockTowardsDampener": [
+                    0.8
+                ],
+                "RKnockTowardsSpeed": [
+                    3000
+                ],
+                "RKnockupDuration": [
+                    0.75
+                ],
+                "RKnockupHeight": [
+                    0.5
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+80% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% SMCK cộng thêm",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TooltipDamage": {
+                    "text": "100/200/300 (+40% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% SMCK cộng thêm",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "200/400/600 (+100% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% SMCK cộng thêm",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipDamage": {
+                            "text": "100/200/300 (+50% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% SMCK cộng thêm",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yone tung ra cú chém đoạt mệnh lên tất cả kẻ địch nằm trên đường thẳng, và gây 100/200/300 (+50% SMCK cộng thêm) sát thương vật lý + 100/200/300 (+50% SMCK cộng thêm) sát thương phép, dịch chuyển ra phía sau kẻ địch cuối cùng trúng chiêu và Hất Tung mục tiêu về phía mình.",
+                    "markup": "Yone tung ra cú chém đoạt mệnh lên tất cả kẻ địch nằm trên đường thẳng, và gây <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+50% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> + <magicDamage><number of=\"TooltipDamage\">100/200/300 (+50% SMCK cộng thêm)</number> sát thương phép</magicDamage>, dịch chuyển ra phía sau kẻ địch cuối cùng trúng chiêu và <status>Hất Tung</status> mục tiêu về phía mình."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Cơ Động",
+        "Song Đấu"
+    ],
+    "since": "10.16",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03627
+        },
+        {
+            "position": "TOP",
+            "share": 0.03587
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YoneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

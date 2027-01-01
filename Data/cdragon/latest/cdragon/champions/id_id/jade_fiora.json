@@ -1,0 +1,617 @@
+{
+    "id": 60114,
+    "alias": "Jade_Fiora",
+    "name": "Fiora",
+    "title": "The Grand Duelist",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60114.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.7,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.672,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.672,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 535,
+        "healthPerLevel": 85,
+        "healthRegen": 1.26,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FioraPassive",
+            "name": "Duelist",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_duelist.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "Fiora memulihkan Health seiring waktu saat dia menghasilkan damage. Menyerang champion akan membuat efek ini menambah stack beberapa kali.",
+            "description": "Fiora memulihkan 8–25 (Level 1–18) Health selama 6 detik setiap kali dia menghasilkan physical damage.\nMenyerang champion akan membuat efek ini menambah stack hingga 4 kali.",
+            "markup": "Fiora memulihkan <healing><number of=\"PassiveHealAmount\">8–25 (Level 1–18)</number> Health</healing> selama <number of=\"HealDuration\">6</number> detik setiap kali dia menghasilkan <physicalDamage>physical damage</physicalDamage>.<br><br>Menyerang champion akan membuat efek ini menambah stack hingga <number of=\"MaxHealStacks\">4</number> kali.",
+            "values": {
+                "HealDuration": [
+                    6
+                ],
+                "MaxHealStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PassiveHealAmount": {
+                    "text": "8–25 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FioraQ",
+            "name": "Lunge",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_lunge.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Fiora dash ke depan untuk menyerang target, menghasilkan physical damage. Fiora bisa dash untuk kedua kalinya dalam beberapa detik tanpa biaya Mana.",
+            "description": "Fiora dash ke depan untuk menyerang targetnya, menghasilkan 40/65/90/115/140 (+60% AD bonus) physical damage.\nFiora bisa Recast Ability ini untuk dash dalam 4 detik tanpa Mana.",
+            "markup": "Fiora dash ke depan untuk menyerang targetnya, menghasilkan <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+60% AD bonus)</number> physical damage</physicalDamage>.<br><br>Fiora bisa <recast>Recast</recast> Ability ini untuk dash dalam <number of=\"RecastWindow\">4</number> detik tanpa <scaleMana>Mana</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DashMovespeedBonus": [
+                    1200
+                ],
+                "MSBonus": [
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13,
+                    0.15
+                ],
+                "RecastWindow": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FioraW",
+            "name": "Riposte",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_parry.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Attack Damage Fiora meningkat. Saat diaktifkan, Fiora menepis basic attack berikutnya dan memantulkan magic damage kembali ke penyerang. Hal itu berlaku jika melawan champion, monster, dan minion besar.",
+            "description": "Pasif: Attack Damage Fiora meningkat sebesar 10/15/20/25/30.\nAktif: Fiora menangkis Serangan berikutnya dalam 1.5 detik dan memantulkan 60/110/160/210/260 (+100% AP) magic damage kembali ke penyerang. Berlaku untuk champion, monster, dan minion besar.",
+            "markup": "<spellPassive>Pasif: </spellPassive><physicalDamage>Attack Damage</physicalDamage> Fiora meningkat sebesar <physicalDamage><number of=\"BonusAD\">10/15/20/25/30</number></physicalDamage>.<br><br><spellActive>Aktif: </spellActive>Fiora menangkis Serangan berikutnya dalam <number of=\"ParryDuration\">1.5</number> detik dan memantulkan <magicDamage><number of=\"{ec09df95}\">60/110/160/210/260 (+100% AP)</number> magic damage</magicDamage> kembali ke penyerang. Berlaku untuk champion, monster, dan minion besar.",
+            "levelUp": [
+                {
+                    "name": "Attack Damage Bonus",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Damage",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "BonusAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ParryDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{ec09df95}": {
+                    "text": "60/110/160/210/260 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_FioraW_Missile",
+                    "speed": 1400,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FioraE",
+            "name": "Burst of Speed",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_burstofspeed.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Fiora mendapatkan Attack Speed tambahan sementara. Setiap serangan atau Lunge yang berhasil mengenai musuh selama durasi ini akan meningkatkan Movement Speed-nya. Kill champion akan mereset cooldown ability ini.",
+            "description": "Fiora mendapatkan 60/75/90/105/120% Attack Speed selama 3 detik. Setiap Serangan atau Lunge yang mengenai musuh selama durasi ini akan memberi Fiora 7/9/11/13/15% Move Speed selama 3 detik, bisa stack hingga 3 kali.\nMembunuh champion akan me-refresh Cooldown Ability ini. (Assist mengurangi Cooldown sebesar 7.5/7/6.5/6/5.5 detik)",
+            "markup": "Fiora mendapatkan <attackSpeed><number of=\"ASBonus\" times=\"100\" unit=\"%\">60/75/90/105/120%</number> Attack Speed</attackSpeed> selama <number of=\"BuffDuration\">3</number> detik. Setiap Serangan atau <spellName>Lunge</spellName> yang mengenai musuh selama durasi ini akan memberi Fiora <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">7/9/11/13/15%</number> Move Speed</speed> selama <number of=\"BuffDuration\">3</number> detik, bisa stack hingga <number of=\"MaxStacks\">3</number> kali.<br><br>Membunuh champion akan me-refresh Cooldown Ability ini. (Assist mengurangi Cooldown sebesar <number of=\"HalfCooldown\">7.5/7/6.5/6/5.5</number> detik)",
+            "levelUp": [
+                {
+                    "name": "Attack Speed",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "7/9/11/13/15%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "HalfCooldown": [
+                    7.5,
+                    7,
+                    6.5,
+                    6,
+                    5.5
+                ],
+                "MSBonus": [
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13,
+                    0.15
+                ],
+                "MaxStacks": [
+                    3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FioraR",
+            "name": "Blade Waltz",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_danceofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Fiora dash ke sekitar battlefield untuk menghasilkan physical damage pada champion musuh. Serangan berturut-turut ke target yang sama akan menghasilkan damage lebih sedikit.",
+            "description": "Fiora dash ke sekitar battlefield, menyerang champion random 5 kali dan menghasilkan 125/255/385 (+85% AD bonus) physical damage. Serangan berturut-turut ke target yang sama jadi menghasilkan 50/102/154 (+34% AD bonus) physical damage.\nSerangan pertama dan terakhir akan menyasar target yang sama. Setiap Serangan menerapkan efek On-Hit.",
+            "markup": "Fiora dash ke sekitar battlefield, menyerang champion random 5 kali dan menghasilkan <physicalDamage><number of=\"TotalDamage\">125/255/385 (+85% AD bonus)</number> physical damage</physicalDamage>. Serangan berturut-turut ke target yang sama jadi menghasilkan <physicalDamage><number of=\"{819bcbb6}\">50/102/154 (+34% AD bonus)</number> physical damage</physicalDamage>.<br><br>Serangan pertama dan terakhir akan menyasar target yang sama. Setiap Serangan menerapkan efek On-Hit.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "125/255/385"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "150/130/110"
+                }
+            ],
+            "values": {
+                "AttackRadius": [
+                    600
+                ],
+                "Damage": [
+                    125,
+                    255,
+                    385
+                ],
+                "ExtraHitDmgAmount": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "125/255/385 (+85% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                255,
+                                385
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% AD bonus",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "{819bcbb6}": {
+                    "text": "50/102/154 (+34% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                102,
+                                154
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "34% AD bonus",
+                            "values": [
+                                0.34
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FioraR_Strike"
+                }
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Duelist",
+        "Mobile"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

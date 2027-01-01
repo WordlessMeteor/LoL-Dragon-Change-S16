@@ -1,0 +1,647 @@
+{
+    "id": 60059,
+    "alias": "Jade_JarvanIV",
+    "name": "Τζάρβαν ο Δ'",
+    "title": "Το Υπόδειγμα της Ντεμάσια",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60059.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21.6,
+        "armorPerLevel": 3,
+        "attackDamage": 53.4,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 510,
+        "healthPerLevel": 90,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JarvanIVMartialCadence",
+            "name": "Πολεμικός Ρυθμός",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_martialcadence.png",
+            "ranks": 1,
+            "summary": "Η πρώτη βασική επίθεση του Τζάρβαν σε έναν εχθρό προκαλεί επιπλέον Σωματική Ζημιά με βάση την τρέχουσα Ζωή του στόχου. Αυτή η επίδραση δεν μπορεί να εφαρμοστεί ξανά στον ίδιο εχθρό για λίγα δευτερόλεπτα.",
+            "description": "Η πρώτη βασική επίθεση σε έναν εχθρό προκαλεί επιπλέον Σωματική Ζημιά ίση με το 6/8/10% (Επίπεδο 1/7/13) της τρέχουσας Ζωής του στόχου (έως 400 ζημιά). Αυτή η επίδραση δεν μπορεί να εφαρμοστεί ξανά στον ίδιο εχθρό για 6 δευτ.",
+            "markup": "Η πρώτη βασική επίθεση σε έναν εχθρό προκαλεί επιπλέον <physicalDamage>Σωματική Ζημιά</physicalDamage> ίση με το <number of=\"{35fa703b}\" unit=\"%\">6/8/10% (Επίπεδο 1/7/13)</number> της τρέχουσας Ζωής του στόχου (έως <number of=\"MaximumCadenceDamage\">400</number> ζημιά). Αυτή η επίδραση δεν μπορεί να εφαρμοστεί ξανά στον ίδιο εχθρό για <number of=\"Cooldown\">6</number> δευτ.",
+            "values": {
+                "Cooldown": [
+                    6
+                ],
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ]
+            },
+            "formulas": {
+                "CurrentHealthDamage": {
+                    "text": "0.06/0.08/0.1 (Επίπεδο 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{35fa703b}": {
+                    "text": "6/8/10 (Επίπεδο 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JarvanIVDragonStrike",
+            "name": "Χτύπημα Δράκου",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_dragonstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Μάνα",
+            "range": [
+                770
+            ],
+            "summary": "Ο Τζάρβαν ο Δ' εκτείνει τη λόγχη του και προκαλεί Σωματική Ζημιά, ενώ παράλληλα μειώνει τη Θωράκιση όλων των εχθρών που συναντάει στην πορεία της. Επιπλέον, αυτή η ενέργεια θα μεταφέρει τον Τζάρβαν στο Ντεμασιανό Λάβαρο, εκτοξεύοντας στον αέρα τους εχθρούς που θα συναντήσει στην πορεία του.",
+            "description": "Επεκτείνει τη λόγχη του Τζάρβαν του Δ', προκαλώντας 70/115/160/205/250 (+120% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά και μειώνοντας τη Θωράκιση όλων των εχθρών που χτυπά κατά 10/14/18/22/26% για 3 δευτ.\nΑν η λόγχη έρθει σε επαφή με το Ντεμασιανό Λάβαρο, ο Τζάρβαν ο Δ' θα μεταφερθεί στην τοποθεσία του, εκτοξεύοντας στον αέρα τους εχθρούς που θα συναντήσει στην πορεία του.",
+            "markup": "Επεκτείνει τη λόγχη του Τζάρβαν του Δ', προκαλώντας <physicalDamage><number of=\"TotalDamage\">70/115/160/205/250 (+120% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> και μειώνοντας τη Θωράκιση όλων των εχθρών που χτυπά κατά <number of=\"ArmorShredPercent\" unit=\"%\">10/14/18/22/26%</number> για <number of=\"ArmorShredDuration\">3</number> δευτ.<br><br>Αν η λόγχη έρθει σε επαφή με το <spellName>Ντεμασιανό Λάβαρο</spellName>, ο Τζάρβαν ο Δ' θα μεταφερθεί στην τοποθεσία του, <status>εκτοξεύοντας στον αέρα</status> τους εχθρούς που θα συναντήσει στην πορεία του.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Μείωση Θωράκισης",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ArmorShredDuration": [
+                    3
+                ],
+                "ArmorShredPercent": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+120% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JarvanIVGoldenAegis",
+            "name": "Χρυσή Αιγίδα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_goldenaegis.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Μάνα",
+            "range": [
+                500
+            ],
+            "summary": "Ο Τζάρβαν ο Δ' καλεί τους αρχαίους ηγεμόνες της Ντεμάσια για να τον προστατεύσουν και να επιβραδύνουν τους γύρω εχθρούς.",
+            "description": "Αποκτά προσωρινά μια Ασπίδα που απορροφά έως 50/90/130/170/210 (+20/25/30/35/40 ζημιά για κάθε κοντινό αντίπαλο Ήρωα) ζημιά για 5 δευτ. και Επιβραδύνει τους γύρω εχθρούς κατά 15/20/25/30/35% για 2 δευτ.",
+            "markup": "Αποκτά προσωρινά μια <shield>Ασπίδα</shield> που απορροφά έως <number of=\"ShieldAmount\">50/90/130/170/210</number> (+<number of=\"ShieldBonus\">20/25/30/35/40</number> ζημιά για κάθε κοντινό αντίπαλο Ήρωα) ζημιά για <number of=\"ShieldDuration\">5</number> δευτ. και <status>Επιβραδύνει</status> τους γύρω εχθρούς κατά <number of=\"SlowAmount\" unit=\"%\">15/20/25/30/35%</number> για <number of=\"SlowDuration\">2</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Αντοχή Ασπίδας",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Μπόνους Ασπίδα",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ShieldAmount": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "ShieldBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ShieldDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JarvanIVDemacianStandard",
+            "name": "Ντεμασιανό Λάβαρο",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_demacianstandard.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Μάνα",
+            "range": [
+                860
+            ],
+            "summary": "Ο Τζάρβαν ο Δ' φέρει την υπερηφάνεια της Ντεμάσια που του δίνει ένα παθητικό μπόνους Ταχύτητας Επίθεσης και Θωράκισης. Η ενεργοποίηση του Ντεμασιανού Λαβάρου επιτρέπει στον Τζάρβαν τον Δ' να τοποθετήσει μια σημαία της Ντεμάσια, η οποία προκαλεί Μαγική Ζημιά όταν χτυπάει και αυξάνει την Ταχύτητα Επίθεσης των κοντινών σύμμαχων Ηρώων.",
+            "description": "Παθητική: Αποκτά 10/13/16/19/22% Ταχύτητα Επίθεσης και 10/13/16/19/22 Θωράκιση.\nΕνεργή: Πετάει ένα Ντεμασιανό Λάβαρο σε μια κοντινή περιοχή προκαλώντας 60/105/150/195/240 (+80% Ισχύος Ικανότητας) Μαγική Ζημιά στους εχθρούς. Το Λάβαρο διαρκεί για 8 δευτ. και δίνει στους κοντινούς σύμμαχους Ήρωες 10/13/16/19/22% Ταχύτητα Επίθεσης.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Αποκτά <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/13/16/19/22%</number> Ταχύτητα Επίθεσης</attackSpeed> και <scaleArmor><number of=\"PassiveArmor\">10/13/16/19/22</number> Θωράκιση</scaleArmor>.<br><br><spellActive>Ενεργή:</spellActive> Πετάει ένα <spellName>Ντεμασιανό Λάβαρο</spellName> σε μια κοντινή περιοχή προκαλώντας <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> στους εχθρούς. Το <spellName>Λάβαρο</spellName> διαρκεί για 8 δευτ. και δίνει στους κοντινούς σύμμαχους Ήρωες <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/13/16/19/22%</number> Ταχύτητα Επίθεσης</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Ταχύτητα Επίθεσης",
+                    "text": "10/13/16/19/22%"
+                },
+                {
+                    "name": "Θωράκιση",
+                    "text": "10/13/16/19/22"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "PassiveArmor": [
+                    10,
+                    13,
+                    16,
+                    19,
+                    22
+                ],
+                "PassiveAttackSpeed": [
+                    0.1,
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% Ισχύος Ικανότητας",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JarvanIVCataclysm",
+            "name": "Κατακλυσμός",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_cataclysm.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Μάνα",
+            "range": [
+                650
+            ],
+            "summary": "Ο Τζάρβαν ο Δ' μπαίνει στη μάχη και πηδά πάνω σε ένα στόχο με τόσο δύναμη, που μεταβάλλει τη γύρω περιοχή, δημιουργώντας μια αρένα γύρω τους.",
+            "description": "Ορμά με ηρωισμό πάνω σε έναν αντίπαλο Ήρωα, προκαλώντας 200/325/450 (+150% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά, ενώ δημιουργεί μια αρένα αδιάβατου εδάφους γύρω του για 3.5 δευτ.\nΕνεργοποιήστε ξανά για να γκρεμίσετε την αρένα.",
+            "markup": "Ορμά με ηρωισμό πάνω σε έναν αντίπαλο Ήρωα, προκαλώντας <physicalDamage><number of=\"DamageCalc\">200/325/450 (+150% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage>, ενώ δημιουργεί μια αρένα αδιάβατου εδάφους γύρω του για <number of=\"WallDuration\">3.5</number> δευτ.<br><br><recast>Ενεργοποιήστε</recast> ξανά για να γκρεμίσετε την αρένα.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "120/105/90"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+150% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Κατάδυση",
+        "Καταστολή Πλήθους"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

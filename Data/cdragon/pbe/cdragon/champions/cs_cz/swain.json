@@ -1,0 +1,1127 @@
+{
+    "id": 50,
+    "alias": "Swain",
+    "name": "Swain",
+    "title": "Noxijský velegenerál",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/50.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 99,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 34,
+        "magicResistPerLevel": 1.55,
+        "mana": 400,
+        "manaPerLevel": 29,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SwainPassive",
+            "name": "Hladové hejno",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_p.png",
+            "ranks": 1,
+            "range": [
+                1150
+            ],
+            "description": "Swain sbírá úlomky duše používáním schopností Pohled impéria a Nikdy víc a z padlých nepřátelských šampionů. Úlomky duše obnovují Swainovi 6% maximálního zdraví a trvale mu přidávají +15 k maximálnímu zdraví.\nNasbírané úlomky duše: @f1@\nZískané celkové zdraví: 15 za stupeň",
+            "markup": "Swain sbírá <font color='#FF3F3F' size='18'>úlomky duše</font> používáním schopností <spellName>Pohled impéria</spellName> a <spellName>Nikdy víc</spellName> a z padlých nepřátelských šampionů. <font color='#FF3F3F' size='18'>Úlomky duše</font> obnovují Swainovi <healing><number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number> maximálního zdraví</healing> a trvale mu přidávají <healing>+<number of=\"HealthIncrement\">15</number> k maximálnímu zdraví</healing>.<br><br>Nasbírané úlomky duše: @f1@<br>Získané celkové zdraví: <scaleHealth><number of=\"MaxHealthGained\">15 za stupeň</number></scaleHealth>",
+            "values": {
+                "HealthIncrement": [
+                    15
+                ],
+                "SoulCollectionRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "MaxHealthGained": {
+                    "text": "15 za stupeň",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "15 za stupeň",
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealCalculated": {
+                    "text": "600% / 100 maximálního zdraví",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "600% / 100 maximálního zdraví",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealPercent": {
+                    "text": "6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealthIncrement": [
+                            12
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthGained": {
+                            "text": "12 za stupeň",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "12 za stupeň",
+                                    "values": [
+                                        12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Swain sbírá úlomky duše používáním schopností Pohled impéria a Nikdy víc a z padlých nepřátelských šampionů. Úlomky duše obnovují Swainovi 6% maximálního zdraví a trvale mu přidávají +12 k maximálnímu zdraví.\nNasbírané úlomky duše: @f1@\nZískané celkové zdraví: 12 za stupeň",
+                    "markup": "Swain sbírá <font color='#FF3F3F' size='18'>úlomky duše</font> používáním schopností <spellName>Pohled impéria</spellName> a <spellName>Nikdy víc</spellName> a z padlých nepřátelských šampionů. <font color='#FF3F3F' size='18'>Úlomky duše</font> obnovují Swainovi <healing><number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number> maximálního zdraví</healing> a trvale mu přidávají <healing>+<number of=\"HealthIncrement\">12</number> k maximálnímu zdraví</healing>.<br><br>Nasbírané úlomky duše: @f1@<br>Získané celkové zdraví: <scaleHealth><number of=\"MaxHealthGained\">12 za stupeň</number></scaleHealth>"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castRange": [
+                1150
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SwainQ",
+            "name": "Ruka smrti",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Swain vystřelí několik výbojů mystické síly, které proletí skrz nepřátele. Každý výboj, který zasáhne téhož protivníka, zvýší jeho utrpěné poškození.",
+            "description": "Swain vystřelí 5 výbojů mystické síly, které způsobí 60/90/120/150/180 (+45% SS) bodů magického poškození plus 15/22.5/30/37.5/45 (+11.25% SS) bodů magického poškození za každý další výboj, který zasáhne tentýž cíl (maximálně 120/180/240/300/360 (+90% SS) bodů magického poškození).",
+            "markup": "Swain vystřelí 5 výbojů mystické síly, které způsobí <magicDamage><number of=\"InitialDamage\">60/90/120/150/180 (+45% SS)</number> bodů magického poškození</magicDamage> plus <magicDamage><number of=\"ExtraBoltDamage\">15/22.5/30/37.5/45 (+11.25% SS)</number> bodů magického poškození</magicDamage> za každý další výboj, který zasáhne tentýž cíl (maximálně <magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+90% SS)</number> bodů magického poškození</magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Poškození výbojem",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BoundaryCheckRange": [
+                    725
+                ],
+                "ExtraBoltRatio": [
+                    0.25
+                ],
+                "FirstBoltAPRatio": [
+                    0.45
+                ],
+                "MaxDamageMultiTOOLTIP": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExtraBoltDamage": {
+                    "text": "15/22.5/30/37.5/45 (+11.25% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "11.25% SS",
+                            "values": [
+                                0.1125
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+45% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SS",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+90% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SS",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SwainW",
+            "name": "Pohled impéria",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "summary": "Swain otevře démonické oko, které způsobí nepřátelům poškození a zároveň je zpomalí. Zasažení šampioni budou odhaleni a navíc z nich Swain získá úlomek duše.",
+            "description": "Swain otevře démonické oko a na 1,5 sek. odhalí zvolenou lokaci, načež způsobí 70/115/160/205/250 (+60% SS) bodů magického poškození a na 1.5 sek. zpomalí nepřátele o 50%.\nZasažení šampiona udělí Swainovi úlomek duše a daná jednotka bude na 6 sek. odhalena.",
+            "details": "Poskokům je místo této hodnoty způsobováno 35/57.5/80/102.5/125 (+30% SS) bodů poškození.",
+            "markup": "Swain otevře démonické oko a na 1,5 sek. odhalí zvolenou lokaci, načež způsobí <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">1.5</number> sek. <status>zpomalí</status> nepřátele o <number of=\"Slow\" times=\"-100\" unit=\"%\">50%</number>.<br><br>Zasažení šampiona udělí Swainovi <font color='#FF3F3F' size='18'>úlomek duše</font> a daná jednotka bude na <number of=\"RevealDuration\">6</number> sek. odhalena.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Dosah",
+                    "text": "5500/6000/6500/7000/7500"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "EffectRadius": [
+                    325
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RevealDuration": [
+                    6
+                ],
+                "Slow": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    420
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "35/57.5/80/102.5/125 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                57.5,
+                                80,
+                                102.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "displayRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SwainE",
+            "name": "Nikdy víc",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Swain vyšle kupředu vlnu démonické energie. Ta se k němu následně vrátí a znehybní zasažené nepřátele. Pokud Swain chce, může si pak přitáhnout blíž všechny znehybněné šampiony. Během působení Probuzení démona má tato schopnost kratší přebíjecí dobu.",
+            "description": "Swain vyšle vlnu démonické energie, která se k němu vrátí a při zasažení prvního nepřítele vybuchne, čímž způsobí 90/130/170/210/250 (+70% SS) bodů magického poškození a všechny protivníky v oblasti na 1.5 sek. znehybní.\nZnehybněním šampiona může Swain aktivovat tuto schopnost ještě jednou a přitáhnout si tak všechny šampiony znehybněné schopností Nikdy víc, čímž z každého z nich získá po jednom úlomku duše.",
+            "details": "Schopnost Nikdy víc dočasně poskytuje výhled na znehybněné šampiony.",
+            "markup": "Swain vyšle vlnu démonické energie, která se k němu vrátí a při zasažení prvního nepřítele vybuchne, čímž způsobí <magicDamage><number of=\"SecondaryDamage\">90/130/170/210/250 (+70% SS)</number> bodů magického poškození</magicDamage> a všechny protivníky v oblasti na <number of=\"RootDuration\">1.5</number> sek. <status>znehybní</status>.<br><br><status>Znehybněním</status> šampiona může Swain aktivovat tuto schopnost ještě jednou a přitáhnout si tak všechny šampiony <status>znehybněné</status> schopností <spellName>Nikdy víc</spellName>, čímž z každého z nich získá po jednom <font color='#FF3F3F' size='18'>úlomku duše</font>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "CooldownRefund": [
+                    0.2
+                ],
+                "E2Damage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "E2Ratio": [
+                    0.7
+                ],
+                "ExplosionRadius": [
+                    205
+                ],
+                "PullDistance": [
+                    290
+                ],
+                "RootDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "SecondaryDamage": {
+                    "text": "90/130/170/210/250 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SwainE2",
+                    "name": "Nikdy víc",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_e2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "range": [
+                        1150
+                    ],
+                    "description": "Přitáhne si všechny šampiony znehybněné schopností Nikdy víc a z každého získá po jednom úlomku duše.",
+                    "markup": "Přitáhne si všechny šampiony <status>znehybněné</status> schopností <spellName>Nikdy víc</spellName> a z každého získá po jednom <font color='#FF3F3F' size='18'>úlomku duše</font>.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SwainE",
+                            "movement": "accelerating",
+                            "speed": 1125,
+                            "width": 85,
+                            "minSpeed": 1125,
+                            "maxSpeed": 1800,
+                            "acceleration": 1125,
+                            "castRange": [
+                                850
+                            ]
+                        },
+                        {
+                            "spell": "SwainEReturnMissile",
+                            "movement": "accelerating",
+                            "speed": 2000,
+                            "width": 90,
+                            "minSpeed": 2000,
+                            "maxSpeed": 2800,
+                            "acceleration": 2000,
+                            "castRange": [
+                                1600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1150
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SwainE",
+                    "movement": "accelerating",
+                    "speed": 1125,
+                    "width": 85,
+                    "minSpeed": 1125,
+                    "maxSpeed": 1800,
+                    "acceleration": 1125,
+                    "castRange": [
+                        850
+                    ]
+                },
+                {
+                    "spell": "SwainEReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 2000,
+                    "maxSpeed": 2800,
+                    "acceleration": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SwainR",
+            "name": "Probuzení démona",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Swain se přemění na démona a vysává zdraví z okolních nepřátelských šampionů, poskoků a neutrálních příšer. Sesláním Démonického ohně zasáhne Swain okolní protivníky ničivým výbuchem duchovního ohně a zpomalí je. Dokud Swain vysává nepřátelské šampiony, působí tato forma neomezeně dlouho.",
+            "description": "Swain vypustí svého vnitřního démona, okolním nepřátelům tak způsobí 15/25/35 (+4% SS) bodů magického poškození a vysává z nich 15/30/45 (+5% SS) (+1.5% bonusového zdraví) zdraví za sekundu. Jeho démonická energie se postupně vyčerpává, lze ji však neomezeně dlouho doplňovat vysáváním nepřátelských šampionů, likvidací šampionů se navíc plně obnoví.\nPo uplynutí 2 sek. a následně v intervalu 8 sek. může Swain seslat Démonický oheň, který způsobí nepřátelům 150/250/350 (+40% SS) bodů magického poškození a zpomalí je o 50%, tento efekt během 1.5 sek. postupně odeznívá.",
+            "details": "Při použití proti jiným jednotkám než šampionům je účinnost léčení snížena na 10%.\nDémonická energie se spotřebovává rychlostí 10 jednotek za sekundu. Po uplynutí 5 sek. se tato hodnota zvýší na 15.\nVysávání šampionů obnovuje 20 jednotek démonické energie za sekundu.",
+            "markup": "Swain vypustí svého vnitřního démona, okolním nepřátelům tak způsobí <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% SS)</number> bodů magického poškození</magicDamage> a vysává z nich <healing><number of=\"HealingCalc\">15/30/45 (+5% SS) (+1.5% bonusového zdraví)</number> zdraví</healing> za sekundu. Jeho démonická energie se postupně vyčerpává, lze ji však neomezeně dlouho doplňovat vysáváním nepřátelských šampionů, likvidací šampionů se navíc plně obnoví.<br><br>Po uplynutí <number of=\"DemonflareCastDelay\">2</number> sek. a následně v intervalu <number of=\"DemonflareCooldownTooltip\">8</number> sek. může Swain seslat <spellName>Démonický oheň</spellName>, který způsobí nepřátelům <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% SS)</number> bodů magického poškození</magicDamage> a <status>zpomalí</status> je o <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number>, tento efekt během <number of=\"DemonflareSlowDuration\">1.5</number> sek. postupně odeznívá.",
+            "levelUp": [
+                {
+                    "name": "Poškození vysátím",
+                    "text": "15/25/35"
+                },
+                {
+                    "name": "Léčení vysátím",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "Poškození Démonickým ohněm",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "AmpTime": [
+                    5
+                ],
+                "BasePercentHealthSteal": [
+                    0
+                ],
+                "DamageAPRatio": [
+                    0.04
+                ],
+                "DamagePerSecond": [
+                    15,
+                    25,
+                    35
+                ],
+                "DegenAmpAmount": [
+                    15
+                ],
+                "DemonPowerDegen": [
+                    10
+                ],
+                "DemonPowerMax": [
+                    50
+                ],
+                "DemonPowerRegen": [
+                    20
+                ],
+                "DemonflareCastDelay": [
+                    2
+                ],
+                "DemonflareCooldownTooltip": [
+                    8
+                ],
+                "DemonflareDamageBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "DemonflareDamageRatio": [
+                    0.4
+                ],
+                "DemonflareSlowAmount": [
+                    0.5
+                ],
+                "DemonflareSlowDuration": [
+                    1.5
+                ],
+                "DotDuration": [
+                    0
+                ],
+                "HealAPRatio": [
+                    0.05
+                ],
+                "HealHPRatio": [
+                    0.015
+                ],
+                "HealPerSecond": [
+                    15,
+                    30,
+                    45
+                ],
+                "MaxDemonflareCast": [
+                    100
+                ],
+                "MinDamage": [
+                    0
+                ],
+                "MinionMonsterHealReduction": [
+                    0.1
+                ],
+                "TicksPerSecond": [
+                    0
+                ],
+                "TimeBetweenTicks": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "15/25/35 (+4% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% SS",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "DemonflareDamageTotal": {
+                    "text": "150/250/350 (+40% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "HealingCalc": {
+                    "text": "15/30/45 (+5% SS) (+1.5% bonusového zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% SS",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.5% bonusového zdraví",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "MinionMonsterHeal": {
+                    "text": "1.5/3/4.5 (+0.5% SS) (+0.15% bonusového zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5,
+                                3,
+                                4.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% SS",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.15% bonusového zdraví",
+                            "values": [
+                                0.0015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DegenAmpAmount": [
+                            20
+                        ],
+                        "DemonPowerDegen": [
+                            15
+                        ],
+                        "DemonPowerRegen": [
+                            25
+                        ],
+                        "HealHPRatio": [
+                            0.01
+                        ],
+                        "HealPerSecond": [
+                            10,
+                            15,
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingCalc": {
+                            "text": "10/15/20 (+5% SS) (+1% bonusového zdraví)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% SS",
+                                    "values": [
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "1% bonusového zdraví",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionMonsterHeal": {
+                            "text": "1/1.5/2 (+0.5% SS) (+0.1% bonusového zdraví)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.5% SS",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.1% bonusového zdraví",
+                                    "values": [
+                                        0.001
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Swain vypustí svého vnitřního démona, okolním nepřátelům tak způsobí 15/25/35 (+4% SS) bodů magického poškození a vysává z nich 10/15/20 (+5% SS) (+1% bonusového zdraví) zdraví za sekundu. Jeho démonická energie se postupně vyčerpává, lze ji však neomezeně dlouho doplňovat vysáváním nepřátelských šampionů, likvidací šampionů se navíc plně obnoví.\nPo uplynutí 2 sek. a následně v intervalu 8 sek. může Swain seslat Démonický oheň, který způsobí nepřátelům 150/250/350 (+40% SS) bodů magického poškození a zpomalí je o 50%, tento efekt během 1.5 sek. postupně odeznívá.",
+                    "markup": "Swain vypustí svého vnitřního démona, okolním nepřátelům tak způsobí <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% SS)</number> bodů magického poškození</magicDamage> a vysává z nich <healing><number of=\"HealingCalc\">10/15/20 (+5% SS) (+1% bonusového zdraví)</number> zdraví</healing> za sekundu. Jeho démonická energie se postupně vyčerpává, lze ji však neomezeně dlouho doplňovat vysáváním nepřátelských šampionů, likvidací šampionů se navíc plně obnoví.<br><br>Po uplynutí <number of=\"DemonflareCastDelay\">2</number> sek. a následně v intervalu <number of=\"DemonflareCooldownTooltip\">8</number> sek. může Swain seslat <spellName>Démonický oheň</spellName>, který způsobí nepřátelům <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% SS)</number> bodů magického poškození</magicDamage> a <status>zpomalí</status> je o <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number>, tento efekt během <number of=\"DemonflareSlowDuration\">1.5</number> sek. postupně odeznívá."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "SwainRSoulFlare",
+                    "name": "Démonický oheň",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        8
+                    ],
+                    "costText": "Bez ceny pro seslání",
+                    "range": [
+                        700
+                    ],
+                    "description": "Swain vyvolá výbuch duchovního ohně, který způsobí 150/250/350 (+40% SS) bodů magického poškození a zpomalí nepřátele o 50%, tento efekt během 1.5 sek. postupně odeznívá.",
+                    "markup": "Swain vyvolá výbuch duchovního ohně, který způsobí <magicDamage><number of=\"SwainR:DemonflareDamageTotal\">150/250/350 (+40% SS)</number> bodů magického poškození</magicDamage> a <status>zpomalí</status> nepřátele o <number of=\"SwainR:DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number>, tento efekt během <number of=\"SwainR:DemonflareSlowDuration\">1.5</number> sek. postupně odeznívá.",
+                    "formulas": {
+                        "SwainR:DemonflareDamageTotal": {
+                            "text": "150/250/350 (+40% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% SS",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowAmount": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowDuration": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        1100
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Bojový sesilatel",
+        "Léčení sebe"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01639
+        }
+    ],
+    "attack": {
+        "castTime": 0.224,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SwainBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

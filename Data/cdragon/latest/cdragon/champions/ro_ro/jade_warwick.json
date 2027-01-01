@@ -1,0 +1,656 @@
+{
+    "id": 60019,
+    "alias": "Jade_Warwick",
+    "name": "Warwick",
+    "title": "vânătorul de sânge",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60019.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 60.135,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.88,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 526,
+        "healthPerLevel": 98,
+        "healthRegen": 1.5699999,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 220,
+        "manaPerLevel": 30,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 345,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_WarwickPassive",
+            "name": "Sete eternă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_innerhunger.png",
+            "ranks": 1,
+            "summary": "Warwick se va vindeca la fiecare atac realizat. Fiecare atac succesiv contra aceleiași ținte va fura tot mai multă viață.",
+            "description": "Atacurile de bază ale lui Warwick provoacă 3–16 (Nivel 1–18) daune magice bonus și îl vindecă cu aceeași valoare. Acest efect se cumulează cu fiecare lovitură consecutivă, de până la 3 ori.",
+            "markup": "Atacurile de bază ale lui Warwick provoacă <magicDamage><number of=\"OnHitDamage\">3–16 (Nivel 1–18)</number> daune magice bonus</magicDamage> și îl <healing>vindecă</healing> cu aceeași valoare. Acest efect se cumulează cu fiecare lovitură consecutivă, de până la 3 ori.",
+            "values": {
+                "Jade_WarwickPassiveStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "3–16 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.5,
+                                4,
+                                4.5,
+                                5,
+                                5.5,
+                                6,
+                                6.5,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_WarwickQ",
+            "name": "Lovitură înfometată",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_severarmor.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mană",
+            "summary": "Mușcă dintr-o unitate inamică și îl vindecă pe Warwick.",
+            "description": "Lovește un inamic, provocând daune magice egale cu valoarea mai mare dintre 75/125/175/225/275 (+100% AP) și 100% AP + 8/10/12/14/16% din viața maximă a țintei (monștrilor le provoacă doar daune fixe) și îl vindecă pe Warwick cu 80% din daunele provocate.",
+            "markup": "Lovește un inamic, provocând <magicDamage>daune magice</magicDamage> egale cu valoarea mai mare dintre <magicDamage><number of=\"TotalFlatDamage\">75/125/175/225/275 (+100% AP)</number></magicDamage> și <magicDamage><number of=\"APDamage\">100% AP</number> + <number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">8/10/12/14/16%</number></magicDamage> din viața maximă a țintei (monștrilor le provoacă doar daune fixe) și îl <healing>vindecă</healing> pe Warwick cu <number of=\"HealingRatio\" times=\"100\" unit=\"%\">80%</number> din daunele provocate.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "% viață maximă",
+                    "text": "8/10/12/14/16%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "HealingRatio": [
+                    0.8
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16
+                ]
+            },
+            "formulas": {
+                "APDamage": {
+                    "text": "100% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalFlatDamage": {
+                    "text": "75/125/175/225/275 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_WarwickW",
+            "name": "Chemarea vânătorului",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_frenziedstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                27,
+                24,
+                21,
+                18
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mană",
+            "recharge": [
+                3
+            ],
+            "range": [
+                1250
+            ],
+            "summary": "Warwick scoate un urlet, mărind pentru scurt timp viteza de atac a tuturor campionilor aliați.",
+            "description": "Warwick scoate un urlet care îi însuflețește pe toți campionii aliați, crescând viteza de atac a lui Warwick cu 40/50/60/70/80% și viteza de atac a tuturor campionilor aliați cu 20/25/30/35/40% timp de 10 secunde.",
+            "markup": "Warwick scoate un urlet care îi însuflețește pe toți campionii aliați, crescând <attackSpeed>viteza de atac a lui Warwick cu <number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">40/50/60/70/80%</number></attackSpeed> și <attackSpeed>viteza de atac a tuturor campionilor aliați cu <number of=\"AllyAttackSpeedMod\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></attackSpeed> timp de <number of=\"AttackSpeedDuration\">10</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "30/27/24/21/18"
+                },
+                {
+                    "name": "Viteză de atac",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "AllyAttackSpeedMod": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    10
+                ],
+                "AttackSpeedMod": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "Range": [
+                    1200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "aroundSelf"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_WarwickE",
+            "name": "Miros de sânge",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_bloodscent.png",
+            "ranks": 5,
+            "costText": "Pasivă",
+            "range": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "summary": "Warwick simte în mod pasiv campionii inamici slăbiți din jur. Mirosul sângelui îl face să fiarbă de furie și începe să se miște cu viteze incredibile.",
+            "description": "Pasivă: Warwick simte campionii inamici a căror viață a scăzut sub 50% de la o distanță de 1500/2300/3100/3900/4700 unități de el. Când detectează un inamic cu viață scăzută, primește 20/25/30/35/40% viteză de mișcare.",
+            "markup": "<spellPassive>Pasivă: </spellPassive>Warwick simte campionii inamici a căror viață a scăzut sub 50% de la o distanță de <number of=\"Range\">1500/2300/3100/3900/4700</number> unități de el. Când detectează un inamic cu viață scăzută, primește <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> viteză de mișcare</speed>.",
+            "levelUp": [
+                {
+                    "name": "Distanță depistare",
+                    "text": "1500/2300/3100/3900/4700"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "MSBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "Range": [
+                    1500,
+                    2300,
+                    3100,
+                    3900,
+                    4700
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1500,
+                        2300,
+                        3100,
+                        3900,
+                        4700
+                    ]
+                }
+            ],
+            "castRange": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "displayRange": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_WarwickR",
+            "name": "Amenințare nesfârșită",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_infiniteduress.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                80,
+                70
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Mană",
+            "range": [
+                625
+            ],
+            "summary": "Warwick țâșnește spre campionul inamic, își suprimă ținta și provoacă daune magice timp de câteva secunde.",
+            "description": "Warwick se aruncă asupra unui campion inamic și îl suprimă timp de 1.8 secunde. În acest timp, Warwick își atacă victima de 5 ori, provocând un total de 180/300/420 (+200% AD bonus) daune magice (declanșează efecte la impact de 5 ori).\nWarwick primește 30% furt de viață pe durata efectului.",
+            "markup": "Warwick se aruncă asupra unui campion inamic și îl <status>suprimă</status> timp de <number of=\"RDuration\">1.8</number> secunde. În acest timp, Warwick își atacă victima de <number of=\"NumberOfHits\">5</number> ori, provocând un total de <magicDamage><number of=\"TotalDamage\">180/300/420 (+200% AD bonus)</number> daune magice</magicDamage> (declanșează efecte la impact de <number of=\"NumberOfHits\">5</number> ori).<br><br>Warwick primește <number of=\"BonusLifesteal\" times=\"100\" unit=\"%\">30%</number> furt de viață pe durata efectului.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "180/300/420"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "90/80/70"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "ADScaling": [
+                    2
+                ],
+                "BonusLifesteal": [
+                    0.3
+                ],
+                "NumberOfHits": [
+                    5
+                ],
+                "RBaseDamage": [
+                    180,
+                    300,
+                    420
+                ],
+                "RDuration": [
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "180/300/420 (+200% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                300,
+                                420
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% AD bonus",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Auto-vindecare",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1010 @@
+{
+    "id": 412,
+    "alias": "Thresh",
+    "name": "Thresh",
+    "title": "the Chain Warden",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/412.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 33,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.2,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 36,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 120,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.55,
+        "mana": 274,
+        "manaPerLevel": 44,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ThreshPassiveSouls",
+            "name": "Damnation",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_passive.png",
+            "ranks": 1,
+            "summary": "Thresh bisa mengumpulkan jiwa-jiwa para musuh yang mati di dekatnya, memberinya Armor dan Ability Power secara permanen.",
+            "description": "Thresh mengumpulkan Soul musuh yang mati dengan berjalan di dekat mereka. Setiap Soul memberinya 1 Armor dan 1 Ability Power.",
+            "details": "Bonus Soul saat ini: 1 per stack Ability Power, 1 per stack Armor\nChampion dan minion besar selalu mengeluarkan Soul, sementara minion kecil dan monster jungle hanya sesekali saja. Monster jungle epic mengeluarkan dua Soul.",
+            "markup": "Thresh mengumpulkan <keywordMajor>Soul</keywordMajor> musuh yang mati dengan berjalan di dekat mereka. Setiap <keywordMajor>Soul</keywordMajor> memberinya <scaleArmor><number of=\"StatValuePerSoul\">1</number> Armor</scaleArmor> dan <scaleAP><number of=\"StatValuePerSoul\">1</number> Ability Power</scaleAP>.",
+            "values": {
+                "SoulsToGainOnPickUp": [
+                    1
+                ],
+                "StatValuePerSoul": [
+                    1
+                ]
+            },
+            "formulas": {
+                "CurrentSoulBonus": {
+                    "text": "1 per stack",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 per stack",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "BRAWL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "NEXUSBLITZ": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ONEFORALL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ULTBOOK": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ThreshQ",
+            "name": "Death Sentence",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q.png",
+            "ranks": 5,
+            "cooldown": [
+                19,
+                16.5,
+                14,
+                11.5,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Thresh mengikat musuh dengan rantai dan menarik mereka ke arahnya. Mengaktifkan ability ini untuk kedua kalinya juga akan menarik Thresh ke musuh.",
+            "description": "Thresh melempar sabitnya, menerapkan Stun pada unit pertama yang terkena dan Pull mereka ke Thresh selama 1.5 detik. Sabit ini menghasilkan 100/150/200/250/300 (+90% AP) magic damage dan juga memberikan True Sight selama durasi efek.\nThresh bisa Recast Ability ini untuk menarik dirinya ke musuh.\nJika Ability mengenai sasaran, Cooldown-nya berkurang sebanyak 2 detik.",
+            "markup": "Thresh melempar sabitnya, menerapkan <status>Stun</status> pada unit pertama yang terkena dan <status>Pull</status> mereka ke Thresh selama <number of=\"TauntLength\">1.5</number> detik. Sabit ini menghasilkan <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% AP)</number> magic damage</magicDamage> dan juga memberikan <keywordStealth>True Sight</keywordStealth> selama durasi efek.<br><br>Thresh bisa <recast>Recast</recast> Ability ini untuk menarik dirinya ke musuh.<br><br>Jika Ability mengenai sasaran, Cooldown-nya berkurang sebanyak <number of=\"HitBonusCooldown\">2</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "19/16.5/14/11.5/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "HitBonusCooldown": [
+                    2
+                ],
+                "SlowPercent": [
+                    75
+                ],
+                "TauntLength": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/150/200/250/300 (+130% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% AP",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Thresh melempar sabitnya, menerapkan Stun pada unit pertama yang terkena dan Pull mereka ke Thresh selama 1.5 detik. Sabit ini menghasilkan 100/150/200/250/300 (+130% AP) magic damage dan juga memberikan True Sight selama durasi efek.\nThresh bisa Recast Ability ini untuk menarik dirinya ke musuh.\nJika Ability mengenai sasaran, Cooldown-nya berkurang sebanyak 2 detik.",
+                    "markup": "Thresh melempar sabitnya, menerapkan <status>Stun</status> pada unit pertama yang terkena dan <status>Pull</status> mereka ke Thresh selama <number of=\"TauntLength\">1.5</number> detik. Sabit ini menghasilkan <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+130% AP)</number> magic damage</magicDamage> dan juga memberikan <keywordStealth>True Sight</keywordStealth> selama durasi efek.<br><br>Thresh bisa <recast>Recast</recast> Ability ini untuk menarik dirinya ke musuh.<br><br>Jika Ability mengenai sasaran, Cooldown-nya berkurang sebanyak <number of=\"HitBonusCooldown\">2</number> detik."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "ThreshQLeap",
+                    "name": "Deathly Leap",
+                    "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q3.png",
+                    "ranks": 5,
+                    "range": [
+                        975
+                    ],
+                    "description": "Thresh menarik dirinya ke jiwa yang malang.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "ThreshQMissile",
+                            "speed": 1900,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "ThreshQPullMissile",
+                            "speed": 1000,
+                            "width": 85,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        975
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "ThreshQMissile",
+                    "speed": 1900,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "ThreshQPullMissile",
+                    "speed": 1000,
+                    "width": 85,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ThreshW",
+            "name": "Dark Passage",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_w.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Thresh melempar lentera yang memberi shield pada Champion sekutu di sekitar dari damage. Sekutu bisa mengklik lentera ini untuk melakukan dash ke Thresh.",
+            "description": "Thresh melempar lentera, memungkinkan sekutu mengkliknya untuk melakukan dash ke Thresh.\nLentera juga memberikan 50/70/90/110/130 (+2 per stack) Shield selama 4 detik pada Thresh dan champion sekutu pertama yang mendekati dan bersentuhan dengannya.",
+            "details": "Shield meningkat seiring dengan jumlah Soul yang dikumpulkan. Thresh bisa menggunakan lenteranya untuk mengambil Soul.",
+            "markup": "Thresh melempar lentera, memungkinkan sekutu mengkliknya untuk melakukan dash ke Thresh.<br><br>Lentera juga memberikan <shield><number of=\"TotalShield\">50/70/90/110/130 (+2 per stack)</number> Shield</shield> selama <number of=\"ShieldDuration\">4</number> detik pada Thresh dan champion sekutu pertama yang mendekati dan bersentuhan dengannya.",
+            "levelUp": [
+                {
+                    "name": "Jumlah Shield",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseShieldValue": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "LanternDuration": [
+                    6
+                ],
+                "ShieldDuration": [
+                    4
+                ],
+                "ShieldPerSoul": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "50/70/90/110/130 (+2 per stack)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "2 per stack",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ThreshWLanternOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "ThreshWLanternReturn",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.85,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ThreshE",
+            "name": "Flay",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.25,
+                11.5,
+                10.75,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Serangan Thresh disiapkan. Makin lama menunggu antara serangan, damage yang dihasilkan makin banyak. Saat diaktifkan, Thresh melibas rantainya, menghantam semua musuh yang terkena di arah libasan.",
+            "description": "Pasif: Serangan Thresh menghasilkan damage tambahan berdasarkan lama waktu sejak terakhir kali dia melancarkan Serangan. Serangan menghasilkan antara 1.7 per stack hingga 90/120/150/180/210% AD (+1.7 per stack) magic damage.\nAktif: Thresh melecutkan rantai, melakukan Pull atau Push pada musuh di arah lecutan. Musuh yang terkena lecutan juga akan terkena Slow sebesar 20/25/30/35/40% selama 1 detik dan menerima 65/110/155/200/245 (+60% AP) magic damage.",
+            "details": "Damage pasif meningkat seiring dengan jumlah Soul yang dikumpulkan.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Serangan Thresh menghasilkan damage tambahan berdasarkan lama waktu sejak terakhir kali dia melancarkan Serangan. Serangan menghasilkan antara <magicDamage><number of=\"PAttackDamageMin\">1.7 per stack</number></magicDamage> hingga <magicDamage><number of=\"PAttackDamageMax\">90/120/150/180/210% AD (+1.7 per stack)</number> magic damage</magicDamage>.<br><br><spellActive>Aktif:</spellActive> Thresh melecutkan rantai, melakukan <status>Pull</status> atau <status>Push</status> pada musuh di arah lecutan. Musuh yang terkena lecutan juga akan terkena <status>Slow</status> sebesar <number of=\"ActiveSlowPercentage\" unit=\"%\">20/25/30/35/40%</number> selama <number of=\"SlowDuration\">1</number> detik dan menerima <magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+60% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage Pasif",
+                    "text": "90/120/150/180/210%"
+                },
+                {
+                    "name": "Damage Aktif",
+                    "text": "65/110/155/200/245"
+                },
+                {
+                    "name": "Slow",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12.25/11.5/10.75/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "ActiveBaseDamage": [
+                    65,
+                    110,
+                    155,
+                    200,
+                    245
+                ],
+                "ActiveSlowPercentage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "DmgPerSoul": [
+                    1.7
+                ],
+                "FullChargeDuration": [
+                    10
+                ],
+                "Icon1ThresholdPercentage": [
+                    0.3
+                ],
+                "Icon2ThresholdPercentage": [
+                    0.6
+                ],
+                "Icon3ThresholdPercentage": [
+                    0.975
+                ],
+                "PassiveADRatio": [
+                    90,
+                    120,
+                    150,
+                    180,
+                    210
+                ],
+                "PassiveADRatioTT": [
+                    0.9,
+                    1.2,
+                    1.5,
+                    1.8,
+                    2.1
+                ],
+                "PassiveDmgPerSoul": [
+                    1.5
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "PAttackDamageMax": {
+                    "text": "90/120/150/180/210% AD (+1.7 per stack)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "90/120/150/180/210% AD",
+                            "values": [
+                                0.9,
+                                1.2,
+                                1.5,
+                                1.8,
+                                2.1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1.7 per stack",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "PAttackDamageMin": {
+                    "text": "1.7 per stack",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1.7 per stack",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/110/155/200/245 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                110,
+                                155,
+                                200,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ],
+                        "FullChargeDuration": [
+                            5
+                        ],
+                        "PassiveADRatio": [
+                            100,
+                            150,
+                            200,
+                            250,
+                            300
+                        ],
+                        "PassiveADRatioTT": [
+                            1,
+                            1.5,
+                            2,
+                            2.5,
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "PAttackDamageMax": {
+                            "text": "100/150/200/250/300% AD (+1.7 per stack)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "100/150/200/250/300% AD",
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2,
+                                        2.5,
+                                        3
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "1.7 per stack",
+                                    "values": [
+                                        1.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "65/110/155/200/245 (+90% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        110,
+                                        155,
+                                        200,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Serangan Thresh menghasilkan damage tambahan berdasarkan lama waktu sejak terakhir kali dia melancarkan Serangan. Serangan menghasilkan antara 1.7 per stack hingga 100/150/200/250/300% AD (+1.7 per stack) magic damage.\nAktif: Thresh melecutkan rantai, melakukan Pull atau Push pada musuh di arah lecutan. Musuh yang terkena lecutan juga akan terkena Slow sebesar 20/25/30/35/40% selama 1 detik dan menerima 65/110/155/200/245 (+90% AP) magic damage.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Serangan Thresh menghasilkan damage tambahan berdasarkan lama waktu sejak terakhir kali dia melancarkan Serangan. Serangan menghasilkan antara <magicDamage><number of=\"PAttackDamageMin\">1.7 per stack</number></magicDamage> hingga <magicDamage><number of=\"PAttackDamageMax\">100/150/200/250/300% AD (+1.7 per stack)</number> magic damage</magicDamage>.<br><br><spellActive>Aktif:</spellActive> Thresh melecutkan rantai, melakukan <status>Pull</status> atau <status>Push</status> pada musuh di arah lecutan. Musuh yang terkena lecutan juga akan terkena <status>Slow</status> sebesar <number of=\"ActiveSlowPercentage\" unit=\"%\">20/25/30/35/40%</number> selama <number of=\"SlowDuration\">1</number> detik dan menerima <magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+90% AP)</number> magic damage</magicDamage>."
+                }
+            },
+            "castTime": 0.3889,
+            "missiles": [
+                {
+                    "spell": "ThreshEMissile1",
+                    "speed": 2000,
+                    "width": 110,
+                    "castRange": [
+                        1075
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ThreshRPenta",
+            "name": "The Box",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Kurungan dinding yang jika hancur akan memberi efek slow dan menghasilkan damage.",
+            "description": "Thresh membuat penjara berdinding spektral, yang menerapkan Slow pada champion sebesar 99% selama 2 detik dan menghasilkan 200/350/500 (+100% AP) magic damage. Dinding hancur setelah satu tubrukan, dan saat satu sudah hancur, dinding lainnya tidak menghasilkan damage dan Slow selama setengah durasi.",
+            "markup": "Thresh membuat penjara berdinding spektral, yang menerapkan <status>Slow</status> pada champion sebesar <number of=\"SlowAmount\" unit=\"%\">99%</number> selama <number of=\"SlowDuration\">2</number> detik dan menghasilkan <magicDamage><number of=\"TotalDamage\">200/350/500 (+100% AP)</number> magic damage</magicDamage>. Dinding hancur setelah satu tubrukan, dan saat satu sudah hancur, dinding lainnya tidak menghasilkan damage dan <status>Slow</status> selama setengah durasi.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    200,
+                    350,
+                    500
+                ],
+                "SlowAmount": [
+                    99
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "ThreshRCageRadius": [
+                    400
+                ],
+                "ThreshRWallLength": [
+                    470.228
+                ],
+                "ThreshRWallThickness": [
+                    30
+                ],
+                "WallDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/350/500 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ],
+                        "Damage": [
+                            350,
+                            500,
+                            650
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "350/500/650 (+130% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        500,
+                                        650
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% AP",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Thresh membuat penjara berdinding spektral, yang menerapkan Slow pada champion sebesar 99% selama 2 detik dan menghasilkan 350/500/650 (+130% AP) magic damage. Dinding hancur setelah satu tubrukan, dan saat satu sudah hancur, dinding lainnya tidak menghasilkan damage dan Slow selama setengah durasi.",
+                    "markup": "Thresh membuat penjara berdinding spektral, yang menerapkan <status>Slow</status> pada champion sebesar <number of=\"SlowAmount\" unit=\"%\">99%</number> selama <number of=\"SlowDuration\">2</number> detik dan menghasilkan <magicDamage><number of=\"TotalDamage\">350/500/650 (+130% AP)</number> magic damage</magicDamage>. Dinding hancur setelah satu tubrukan, dan saat satu sudah hancur, dinding lainnya tidak menghasilkan damage dan <status>Slow</status> selama setengah durasi."
+                }
+            },
+            "castTime": 0.45,
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Initiator",
+        "Ally Protection"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.06745
+        }
+    ],
+    "attack": {
+        "castTime": 0.38333333
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ThreshBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "ThreshBasicAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1M",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1S",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1SFast"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2M",
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

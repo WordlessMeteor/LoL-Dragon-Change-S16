@@ -1,0 +1,1114 @@
+{
+    "id": 83,
+    "alias": "Yorick",
+    "name": "Yorick",
+    "title": "Shepherd of Souls",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/83.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 5.1,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 119,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YorickPassive",
+            "name": "Shepherd of Souls",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_p.png",
+            "ranks": 1,
+            "summary": "The Cursed Horde: Yorick dapat memanggil Mist Walker untuk menyerbu dan menyerang musuh di sekitar.",
+            "description": "Yorick membangkitkan satu kuburan untuk setiap 8–2 (Level 1–18) musuh yang mati di dekatnya. Champion dan monster besar selalu meninggalkan kuburan.\nKuburan dapat digunakan untuk Awaken Mist Walker dengan 100–300 (Level 1–18) (+15% health bonus) Health dan 15–100 (Level 1–18) (+20% AD bonus) Attack Damage, hingga 4 dalam satu area.",
+            "details": "Mist Walker\nMenghasilkan 50% damage ke bangunan.\nMenghasilkan 60% damage ke monster jungle.\nMenerima 200% damage dari Serangan Champion melee.\nMenerima 66–32% (Level 1–18) damage dari damage AoE.\nMenerima 60% damage dari Minion lane.\nMenerima 100% damage dari Monster jungle.",
+            "markup": "Yorick membangkitkan satu kuburan untuk setiap <number of=\"YorickPassiveSpawnThreshold\">8–2 (Level 1–18)</number> musuh yang mati di dekatnya. Champion dan monster besar selalu meninggalkan kuburan.<br><br>Kuburan dapat digunakan untuk <spellName>Awaken</spellName> <keywordMajor>Mist Walker</keywordMajor> dengan <healing><number of=\"YorickPassiveGhoulHealth\">100–300 (Level 1–18) (+15% health bonus)</number> Health</healing> dan <physicalDamage><number of=\"YorickPassiveGhoulDamage\">15–100 (Level 1–18) (+20% AD bonus)</number> Attack Damage</physicalDamage>, hingga <number of=\"YorickPassiveGhoulMax\">4</number> dalam satu area.",
+            "values": {
+                "ARAMPassiveSpawnThreshold": [
+                    5
+                ],
+                "CherryGhoulHPMod": [
+                    0.8
+                ],
+                "GhoulADRatio": [
+                    0.2
+                ],
+                "GhoulHealthRatio": [
+                    0.15
+                ],
+                "GhoulMonsterDamageMod": [
+                    0.6
+                ],
+                "GraveDuration": [
+                    300
+                ],
+                "MeleeAttackDamageModifier": [
+                    2
+                ],
+                "MinionDamageTakenMod": [
+                    0.6
+                ],
+                "MinionMoveBonus": [
+                    40
+                ],
+                "MonsterDamageTakenMod": [
+                    1
+                ],
+                "ProcDamageModifier": [
+                    0.5
+                ],
+                "YorickGhoulDamageReductionVsTowers": [
+                    0.5
+                ],
+                "YorickGhoulLeashRange": [
+                    1600
+                ],
+                "YorickGhoulSpawnDelay": [
+                    1
+                ],
+                "YorickPassiveGhoulMax": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AOEDamageModifier": {
+                    "text": "66–32% (Level 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.66,
+                                0.64,
+                                0.62,
+                                0.6,
+                                0.58,
+                                0.56,
+                                0.54,
+                                0.52,
+                                0.5,
+                                0.48,
+                                0.46,
+                                0.44,
+                                0.42,
+                                0.4,
+                                0.38,
+                                0.36,
+                                0.34,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "BonusAttackSpeed": {
+                    "text": "0.08–0.8 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.110494,
+                                0.142471,
+                                0.175929,
+                                0.210871,
+                                0.247294,
+                                0.2852,
+                                0.324588,
+                                0.365459,
+                                0.407812,
+                                0.451647,
+                                0.496965,
+                                0.543765,
+                                0.592047,
+                                0.641812,
+                                0.693059,
+                                0.745788,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulDamage": {
+                    "text": "15–100 (Level 1–18) (+20% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                18.6,
+                                22.375,
+                                26.325,
+                                30.45,
+                                34.75,
+                                39.225,
+                                43.875,
+                                48.7,
+                                53.7,
+                                58.875,
+                                64.225,
+                                69.75,
+                                75.45,
+                                81.325,
+                                87.375,
+                                93.6,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulHealth": {
+                    "text": "100–300 (Level 1–18) (+15% health bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                108.471,
+                                117.353,
+                                126.647,
+                                136.353,
+                                146.471,
+                                157,
+                                167.941,
+                                179.294,
+                                191.059,
+                                203.235,
+                                215.824,
+                                228.824,
+                                242.235,
+                                256.059,
+                                270.294,
+                                284.941,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% health bonus",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveSpawnThreshold": {
+                    "text": "8–2 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                7,
+                                7,
+                                6,
+                                6,
+                                5,
+                                5,
+                                4,
+                                4,
+                                3,
+                                3,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "YorickGhoulDamageReductionVsTowers": [
+                            0.3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YorickQ",
+            "name": "Last Rites",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "summary": "Yorick menghasilkan damage bonus pada serangan berikutnya dan heal diri sendiri. Jika targetnya adalah champion atau monster besar, atau jika targetnya mati, sebuah kuburan akan tergali.",
+            "description": "Serangan Yorick berikutnya menghasilkan 30/50/70/90/110 (+50% AD) physical damage tambahan dan memulihkan 10–68 (Level 1–18) ditambah 6/7/8/9/10% Health-nya yang hilang, berkurang sebesar 50% melawan non-Champion. Jika Serangan ini mengenai Champion atau Monster besar atau membunuh target, kuburan akan terbentuk.\nJika terdapat 3 kuburan atau lebih di sekitar dan Ability ini telah digunakan, Yorick dapat melakukan Recast untuk membangkitkan Mist Walker dari semua kuburan di sekitar.",
+            "details": "Ability ini memicu efek spell saat menghasilkan damage.",
+            "markup": "Serangan Yorick berikutnya menghasilkan <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+50% AD)</number> physical damage</physicalDamage> tambahan dan memulihkan <healing><number of=\"QHeal\">10–68 (Level 1–18)</number> ditambah <number of=\"MissingHealthRatio\" unit=\"%\">6/7/8/9/10%</number> Health-nya yang hilang</healing>, berkurang sebesar <number of=\"HealReduction\" unit=\"%\">50%</number> melawan non-Champion. Jika Serangan ini mengenai Champion atau Monster besar atau membunuh target, kuburan akan terbentuk.<br><br>Jika terdapat 3 kuburan atau lebih di sekitar dan Ability ini telah digunakan, Yorick dapat melakukan <recast>Recast</recast> untuk membangkitkan <keywordMajor>Mist Walker</keywordMajor> dari semua kuburan di sekitar.",
+            "levelUp": [
+                {
+                    "name": "Damage Bonus",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Heal",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusDamageAD": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CherryGhoulPassiveSpawnRate": [
+                    8
+                ],
+                "HealReduction": [
+                    50
+                ],
+                "MissingHealthRatio": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30/50/70/90/110 (+50% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% AD",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "QHeal": {
+                    "text": "10–68 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                43,
+                                48,
+                                53,
+                                58,
+                                63,
+                                68
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% AD",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Serangan Yorick berikutnya menghasilkan 30/50/70/90/110 (+30% AD) physical damage tambahan dan memulihkan 10–68 (Level 1–18) ditambah 4/5/6/7/8% Health-nya yang hilang, berkurang sebesar 50% melawan non-Champion. Jika Serangan ini mengenai Champion atau Monster besar atau membunuh target, kuburan akan terbentuk.\nJika terdapat 3 kuburan atau lebih di sekitar dan Ability ini telah digunakan, Yorick dapat melakukan Recast untuk membangkitkan Mist Walker dari semua kuburan di sekitar.",
+                    "markup": "Serangan Yorick berikutnya menghasilkan <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% AD)</number> physical damage</physicalDamage> tambahan dan memulihkan <healing><number of=\"QHeal\">10–68 (Level 1–18)</number> ditambah <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> Health-nya yang hilang</healing>, berkurang sebesar <number of=\"HealReduction\" unit=\"%\">50%</number> melawan non-Champion. Jika Serangan ini mengenai Champion atau Monster besar atau membunuh target, kuburan akan terbentuk.<br><br>Jika terdapat 3 kuburan atau lebih di sekitar dan Ability ini telah digunakan, Yorick dapat melakukan <recast>Recast</recast> untuk membangkitkan <keywordMajor>Mist Walker</keywordMajor> dari semua kuburan di sekitar."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% AD",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Serangan Yorick berikutnya menghasilkan 30/50/70/90/110 (+30% AD) physical damage tambahan dan memulihkan 10–68 (Level 1–18) ditambah 4/5/6/7/8% Health-nya yang hilang, berkurang sebesar 50% melawan non-Champion. Jika Serangan ini mengenai Champion atau Monster besar atau membunuh target, kuburan akan terbentuk.\nJika terdapat 3 kuburan atau lebih di sekitar dan Ability ini telah digunakan, Yorick dapat melakukan Recast untuk membangkitkan Mist Walker dari semua kuburan di sekitar.",
+                    "markup": "Serangan Yorick berikutnya menghasilkan <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% AD)</number> physical damage</physicalDamage> tambahan dan memulihkan <healing><number of=\"QHeal\">10–68 (Level 1–18)</number> ditambah <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> Health-nya yang hilang</healing>, berkurang sebesar <number of=\"HealReduction\" unit=\"%\">50%</number> melawan non-Champion. Jika Serangan ini mengenai Champion atau Monster besar atau membunuh target, kuburan akan terbentuk.<br><br>Jika terdapat 3 kuburan atau lebih di sekitar dan Ability ini telah digunakan, Yorick dapat melakukan <recast>Recast</recast> untuk membangkitkan <keywordMajor>Mist Walker</keywordMajor> dari semua kuburan di sekitar."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YorickQ2",
+                    "name": "Awakening",
+                    "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "costText": "Tanpa Biaya",
+                    "range": [
+                        1000
+                    ],
+                    "description": "Yorick membangkitkan Mist Walker dari kuburan di sekitar.",
+                    "markup": "Yorick membangkitkan <keywordMajor>Mist Walker</keywordMajor> dari kuburan di sekitar.",
+                    "castTime": 0,
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YorickW",
+            "name": "Dark Procession",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Yorick memanggil dinding yang bisa hancur di lokasi target yang akan menahan pergerakan musuh.",
+            "description": "Yorick memanggil dinding jiwa yang menahan jalur musuh, tetapi tidak menahan jalur sekutu. Dinding ini memiliki 2/2/3/3/4 Health dan menghilang setelah 4 detik.",
+            "markup": "Yorick memanggil dinding jiwa yang menahan jalur musuh, tetapi tidak menahan jalur sekutu. Dinding ini memiliki <healing><number of=\"WallHealthTooltip\">2/2/3/3/4</number> Health</healing> dan menghilang setelah <number of=\"CircleDuration\">4</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Health",
+                    "text": "2/2/3/3/4"
+                }
+            ],
+            "values": {
+                "CircleDuration": [
+                    4
+                ],
+                "Delay": [
+                    0.75
+                ],
+                "GhoulNumber": [
+                    18
+                ],
+                "HPBonus": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    2
+                ],
+                "WallHealthTooltip": [
+                    2,
+                    2,
+                    3,
+                    3,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YorickE",
+            "name": "Mourning Mist",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Yorick melemparkan percikan Black Mist yang mengurangi armor, memberikan damage, menerapkan slow, dan menandai musuh. Unit yang dipanggil mendapatkan move speed saat bergerak ke arah target yang ditandai.",
+            "description": "Yorick melemparkan percikan Black Mist yang menghasilkan 6/6.5/7/7.5/8% (+3% / 100 AP) magic damage Health maksimum, menyebabkan Slow sebesar 30% selama 1.5 detik, serta menandai champion dan monster selama 4 detik. Musuh yang ditandai akan terus Awaken di sekitar kuburan (tetapi tidak melebihi jumlah maksimum 4) dan menerima 13/16/19/22/25% pengurangan Armor.\nYorick dan unit yang dipanggilnya mendapatkan 18/21/24/27/30% Move Speed saat bergerak menuju tanda. Mist Walker akan melompat sekali ke musuh bertanda yang menjauh dari mereka.",
+            "details": "Menghasilkan minimum 70/105/140/175/210 (+100% AP) magic damage ke Minion lane.\nMenghasilkan maksimum 50/75/100/125/150 (+100% AP) magic damage ke Monster jungle.",
+            "markup": "Yorick melemparkan percikan Black Mist yang menghasilkan <magicDamage><number of=\"Calc_HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+3% / 100 AP)</number> magic damage Health maksimum</magicDamage>, menyebabkan <status>Slow</status> sebesar <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">30%</number> selama <number of=\"SlowDuration\">1.5</number> detik, serta menandai champion dan monster selama <number of=\"MarkDuration\">4</number> detik. Musuh yang ditandai akan terus <spellName>Awaken</spellName> di sekitar kuburan (tetapi tidak melebihi jumlah maksimum <number of=\"YorickPassive:YorickPassiveGhoulMax\">4</number>) dan menerima <scaleArmor><number of=\"ArmorShred\" times=\"100\" unit=\"%\">13/16/19/22/25%</number> pengurangan Armor</scaleArmor>.<br><br>Yorick dan unit yang dipanggilnya mendapatkan <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">18/21/24/27/30%</number> Move Speed</speed> saat bergerak menuju tanda. <keywordMajor>Mist Walker</keywordMajor> akan melompat sekali ke musuh bertanda yang menjauh dari mereka.",
+            "levelUp": [
+                {
+                    "name": "% Pengurangan Armor",
+                    "text": "13/16/19/22/25%"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "18/21/24/27/30%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Damage Health Maksimum",
+                    "text": "6/6.5/7/7.5/8%"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22,
+                    0.25
+                ],
+                "HasteAmount": [
+                    0.18,
+                    0.21,
+                    0.24,
+                    0.27,
+                    0.3
+                ],
+                "HealthAPRatio": [
+                    0.03
+                ],
+                "HealthDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MarkRange": [
+                    1500
+                ],
+                "MinimumMinionDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MonsterMaxDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "SlowAmount": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_HealthDamage": {
+                    "text": "6/6.5/7/7.5/8% (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MinimumDamage": {
+                    "text": "70/105/140/175/210 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MonsterCapDamage": {
+                    "text": "50/75/100/125/150 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassive:YorickPassiveGhoulMax": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "GhoulBonusDamage": [
+                            0.15
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "YorickEMissile",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YorickR",
+            "name": "Eulogy of the Isles",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Yorick memanggil Maiden of the Mist yang menyebabkan serangan Yorick yang ditujukan ke target Maiden menghasilkan damage bonus. Maiden juga akan secara otomatis membangkitkan Walker dari musuh yang mati.",
+            "description": "Yorick memanggil Maiden of the Mist dengan 1050–3200 (Level 1–18) (+60% health bonus) Health dan 50/75/100 (+30% AD bonus) Magic Attack Damage serta 2/3/4 Mist Walker. Maiden otomatis membangkitkan Mist Walker dari musuh di sekitar yang mati dan menandai Champion musuh dengan serangannya. Jika Yorick menghasilkan damage ke target Maiden, dia akan menghasilkan 2/2.5/3% magic damage Health maksimum.\nSetelah 10 detik, Yorick dapat melakukan Recast Ability ini untuk membebaskan Maiden, mengirimnya ke lane terdekat.",
+            "details": "Maiden of the Mist\n30–90 (Level 1–18) Armor\n30–90 (Level 1–18) Magic Resist\nMenerima 30% damage dari minion lane",
+            "markup": "Yorick memanggil <keywordMajor>Maiden of the Mist</keywordMajor> dengan <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Level 1–18) (+60% health bonus)</number> Health</healing> dan <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% AD bonus)</number> Magic Attack Damage</magicDamage> serta <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>Mist Walker</keywordMajor>. <keywordMajor>Maiden</keywordMajor> otomatis membangkitkan <keywordMajor>Mist Walker</keywordMajor> dari musuh di sekitar yang mati dan menandai Champion musuh dengan serangannya. Jika Yorick menghasilkan damage ke target <keywordMajor>Maiden</keywordMajor>, dia akan menghasilkan <magicDamage><number of=\"RMarkDamagePercent\" unit=\"%\">2/2.5/3%</number> magic damage Health maksimum</magicDamage>.<br><br>Setelah 10 detik, Yorick dapat melakukan <recast>Recast</recast> Ability ini untuk membebaskan <keywordMajor>Maiden</keywordMajor>, mengirimnya ke lane terdekat.",
+            "levelUp": [
+                {
+                    "name": "Attack Damage",
+                    "text": "50/75/100"
+                },
+                {
+                    "name": "Mark Damage",
+                    "text": "2/2.5/3%"
+                },
+                {
+                    "name": "Mist Walkers",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "MaidenADRatio": [
+                    0.3
+                ],
+                "MaidenHealthRatio": [
+                    0.6
+                ],
+                "MinionDamageTakenModifier": [
+                    0.3
+                ],
+                "RBigGhoulBonusAD": [
+                    50,
+                    75,
+                    100
+                ],
+                "RControlTime": [
+                    25000
+                ],
+                "RGhoulNumbers": [
+                    2,
+                    3,
+                    4
+                ],
+                "RMarkDamagePercent": [
+                    2,
+                    2.5,
+                    3
+                ],
+                "RMarkMaxDamage": [
+                    30
+                ],
+                "RRadius": [
+                    700
+                ],
+                "RSummonDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "YorickBigGhoulDamage": {
+                    "text": "50/75/100 (+30% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% AD bonus",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickBigGhoulHealth": {
+                    "text": "1050–3200 (Level 1–18) (+60% health bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1150,
+                                1250,
+                                1350,
+                                1450,
+                                1650,
+                                1850,
+                                2050,
+                                2250,
+                                2450,
+                                2700,
+                                2950,
+                                3200
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "60% health bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "YorickMaidenResists": {
+                    "text": "30–90 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "RMarkDamagePercent": [
+                            1.5,
+                            1.75,
+                            2
+                        ]
+                    },
+                    "description": "Yorick memanggil Maiden of the Mist dengan 1050–3200 (Level 1–18) (+60% health bonus) Health dan 50/75/100 (+30% AD bonus) Magic Attack Damage serta 2/3/4 Mist Walker. Maiden otomatis membangkitkan Mist Walker dari musuh di sekitar yang mati dan menandai Champion musuh dengan serangannya. Jika Yorick menghasilkan damage ke target Maiden, dia akan menghasilkan 1.5/1.75/2% magic damage Health maksimum.\nSetelah 10 detik, Yorick dapat melakukan Recast Ability ini untuk membebaskan Maiden, mengirimnya ke lane terdekat.",
+                    "markup": "Yorick memanggil <keywordMajor>Maiden of the Mist</keywordMajor> dengan <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Level 1–18) (+60% health bonus)</number> Health</healing> dan <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% AD bonus)</number> Magic Attack Damage</magicDamage> serta <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>Mist Walker</keywordMajor>. <keywordMajor>Maiden</keywordMajor> otomatis membangkitkan <keywordMajor>Mist Walker</keywordMajor> dari musuh di sekitar yang mati dan menandai Champion musuh dengan serangannya. Jika Yorick menghasilkan damage ke target <keywordMajor>Maiden</keywordMajor>, dia akan menghasilkan <magicDamage><number of=\"RMarkDamagePercent\" unit=\"%\">1.5/1.75/2%</number> magic damage Health maksimum</magicDamage>.<br><br>Setelah 10 detik, Yorick dapat melakukan <recast>Recast</recast> Ability ini untuk membebaskan <keywordMajor>Maiden</keywordMajor>, mengirimnya ke lane terdekat."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Summon",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01544
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

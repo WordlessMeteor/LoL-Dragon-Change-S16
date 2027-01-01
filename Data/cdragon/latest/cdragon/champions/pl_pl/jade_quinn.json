@@ -1,0 +1,730 @@
+{
+    "id": 60133,
+    "alias": "Jade_Quinn",
+    "name": "Quinn",
+    "title": "Skrzydła Demacii",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60133.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 85,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 245,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_QuinnPassive",
+            "name": "Gonitwa",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_passive.png",
+            "ranks": 1,
+            "summary": "Valor co jakiś czas oznacza wrogów jako wrażliwych. Quinn może ich zaatakować, by zadać dodatkowe obrażenia.",
+            "description": "Valor okresowo oznacza pobliskiego wroga jako wrażliwego na 4.5 sek. Ataki Quinn przeciwko wrażliwym celom zadają 25–215 (Poziom 1–18) (+50% dodatkowych obrażeń od ataku) pkt. dodatkowych obrażeń fizycznych.",
+            "details": "Czas odnowienia wynosi 10 sek., ale skraca się do 7.5–4.5 (Poziom 1–18) sek., jeśli Quinn zużyje oznaczenie.",
+            "markup": "Valor okresowo oznacza pobliskiego wroga jako <keywordMajor>wrażliwego</keywordMajor> na <number of=\"MarkDuration\">4.5</number> sek. Ataki Quinn przeciwko <keywordMajor>wrażliwym</keywordMajor> celom zadają <physicalDamage><number of=\"BonusDamage\">25–215 (Poziom 1–18) (+50% dodatkowych obrażeń od ataku)</number> pkt. dodatkowych obrażeń fizycznych</physicalDamage>.",
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "MarkCooldownPassive": [
+                    10
+                ],
+                "MarkCooldownRandomAdd": [
+                    2
+                ],
+                "MarkDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "25–215 (Poziom 1–18) (+50% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{66b382eb}": {
+                    "text": "7.5–4.5 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7.5,
+                                7.32353,
+                                7.14706,
+                                6.97059,
+                                6.79412,
+                                6.61765,
+                                6.44118,
+                                6.26471,
+                                6.08824,
+                                5.91176,
+                                5.73529,
+                                5.55882,
+                                5.38235,
+                                5.20588,
+                                5.02941,
+                                4.85294,
+                                4.67647,
+                                4.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_QuinnQ",
+            "name": "Oślepiający Nalot",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1025
+            ],
+            "summary": "Valor wylatuje i uderza pierwszego wroga na swojej drodze, zadając obrażenia i oślepiając wszystkich pobliskich wrogów.",
+            "description": "Jako Quinn: Valor wylatuje i uderza pierwszego wroga na swojej drodze. Następnie atakuje wszystkich pobliskich wrogów, zadając 70/110/150/190/230 (+50% mocy umiejętności) (+65% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i oślepiając ich na 1.5 sek.\nJako Valor: Atakuje wszystkich pobliskich wrogów, zadając 70/110/150/190/230 (+50% mocy umiejętności) (+65% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i oślepiając ich na 1.5 sek.",
+            "markup": "<keywordMajor>Jako Quinn</keywordMajor>: Valor wylatuje i uderza pierwszego wroga na swojej drodze. Następnie atakuje wszystkich pobliskich wrogów, zadając <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% mocy umiejętności) (+65% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <status>oślepiając</status> ich na <number of=\"BlindDuration\">1.5</number> sek.<br><br><keywordMajor>Jako Valor</keywordMajor>: Atakuje wszystkich pobliskich wrogów, zadając <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% mocy umiejętności) (+65% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <status>oślepiając</status> ich na <number of=\"BlindDuration\">1.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.65
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BlindDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% mocy umiejętności) (+65% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnQ",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        1050
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnQMelee",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        275
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_QuinnW",
+            "name": "Wyostrzone Zmysły",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "Darmowa",
+            "range": [
+                2100
+            ],
+            "summary": "Biernie jako Quinn: Zyskaj prędkość ataku i prędkość ruchu na kilka sekund po aktywacji Gonitwy.\nBiernie jako Valor: Zyskujesz prędkość ataku.\nUżycie: Ujawnij znaczny obszar dookoła Quinn i Valora.",
+            "description": "Biernie jako Quinn: Atakowanie wrażliwego celu zapewnia Quinn 20/25/30/35/40% prędkości ataku i 20/30/40/50/60 jedn. prędkości ruchu na 3 sek.\nBiernie jako Valor: Zyskujesz 40/50/60/70/80% prędkości ataku.\nUżycie: Valor ujawnia znaczny obszar w pobliżu na 2 sek.",
+            "markup": "<keywordMajor>Biernie jako Quinn</keywordMajor>: Atakowanie <keywordMajor>wrażliwego</keywordMajor> celu zapewnia Quinn <speed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> prędkości ataku</speed> i <speed><number of=\"MovespeedAmount\">20/30/40/50/60</number> jedn. prędkości ruchu</speed> na <number of=\"BuffDuration\">3</number> sek.<br><br><keywordMajor>Biernie jako Valor</keywordMajor>: Zyskujesz <speed><number of=\"ValorAttackSpeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> prędkości ataku</speed>.<br><br><keywordMajor>Użycie:</keywordMajor> Valor ujawnia znaczny obszar w pobliżu na <number of=\"VisionDuration\">2</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Prędkość ataku",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Prędkość ataku",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "AttackSpeedBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "MovespeedAmount": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ValorAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "VisionDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    1950
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnWEnhanced",
+                    "speed": 2000,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnWTimingMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        150
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                2100
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_QuinnE",
+            "name": "Doskok",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Quinn lub Valor doskakują do wroga, zadając mu obrażenia, odrzucając go i spowalniając. Jeśli umiejętność zostanie użyta jako Quinn, bohaterka odbije się od celu, zachowując dystans, a Valor naznaczy go Gonitwą.",
+            "description": "Jako Quinn lub Valor: Doskakuje do wroga, zadając 40/70/100/130/160 (+20% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych, odrzucając go i spowalniając prędkość ruchu celu o 50%. Efekt ten stopniowo zanika w ciągu 2 sek.\nJako Quinn: Dodatkowo wykonuje skok od celu, a Valor oznacza go jako wrażliwego.",
+            "details": "Quinn odskakuje dalej, jeśli na początku była blisko swojego celu.",
+            "markup": "<keywordMajor>Jako Quinn lub Valor</keywordMajor>: Doskakuje do wroga, zadając <physicalDamage><number of=\"TotalDamage\">40/70/100/130/160 (+20% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>, <status>odrzucając</status> go i <status>spowalniając</status> prędkość ruchu celu o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>. Efekt ten stopniowo zanika w ciągu <number of=\"SlowDecayTime\">2</number> sek.<br><br><keywordMajor>Jako Quinn</keywordMajor>: Dodatkowo wykonuje skok od celu, a Valor oznacza go jako <keywordMajor>wrażliwego</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDecayTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/70/100/130/160 (+20% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                725
+            ],
+            "displayRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_QuinnR",
+            "name": "Wspólne Działanie",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Valor zastępuje Quinn na polu bitwy jako mobilny, walczący w zwarciu napastnik, zyskując prędkość ruchu i zastępując jej umiejętności. Użyj ponownie, by wykonać Powietrzne Uderzenie, zadając obrażenia wszystkim pobliskim wrogom.",
+            "description": "Jako Quinn: Valor zastępuje Quinn na polu bitwy jako mobilny, walczący w zwarciu napastnik na 20 sek. Valor zyskuje przenikanie i 80/90/100% premii do prędkości ruchu, która stopniowo spada do 20/30/40% podczas walki. Valor może wtedy użyć Powietrznego Uderzenia.\nJako Valor: Powietrzne Uderzenie: Quinn powraca, zadając 100/150/200 (+50% dodatkowych obrażeń od ataku)-200/300/400 (+100% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych wszystkim wrogom na dużym obszarze w zależności od tego, ile brakuje im zdrowia.",
+            "details": "Jeśli Powietrzne Uderzenie nie zostanie rzucone, zanim ta umiejętność się zakończy, zostanie rzucone automatycznie.\nMaksymalne obrażenia są zadawane przy 25% bieżącego zdrowia.",
+            "markup": "<keywordMajor>Jako Quinn</keywordMajor>: Valor zastępuje Quinn na polu bitwy jako mobilny, walczący w zwarciu napastnik na <number of=\"TransformDuration\">20</number> sek. Valor zyskuje <status>przenikanie</status> i <speed><number of=\"OoCMoveSpeed\" times=\"100\" unit=\"%\">80/90/100%</number> premii do prędkości ruchu</speed>, która stopniowo spada do <number of=\"CombatMoveSpeed\" times=\"100\" unit=\"%\">20/30/40%</number> podczas walki. Valor może wtedy użyć <keywordMajor>Powietrznego Uderzenia</keywordMajor>.<br><br><keywordMajor>Jako Valor: Powietrzne Uderzenie</keywordMajor>: Quinn powraca, zadając <physicalDamage><number of=\"TotalDamage\">100/150/200 (+50% dodatkowych obrażeń od ataku)</number>-<number of=\"{ea331176}\">200/300/400 (+100% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> wszystkim wrogom na dużym obszarze w zależności od tego, ile brakuje im zdrowia.",
+            "levelUp": [
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "80/90/100%"
+                },
+                {
+                    "name": "Min. prędkość ruchu",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Minimalne obrażenia",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "BonusAttackRange": [
+                    -400
+                ],
+                "CombatMoveSpeed": [
+                    0.2,
+                    0.3,
+                    0.4
+                ],
+                "MSLossPerSecond": [
+                    0.5
+                ],
+                "MaximumDamageMod": [
+                    2
+                ],
+                "OoCMoveSpeed": [
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "OoCTimer": [
+                    4
+                ],
+                "TargetHPforMaxDamage": [
+                    0.25
+                ],
+                "TransformDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+50% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{ea331176}": {
+                    "text": "200/300/400 (+100% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilny",
+        "Pojedynkowicz"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attack": {
+        "castTime": 0.26263264,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_QuinnBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_QuinnCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

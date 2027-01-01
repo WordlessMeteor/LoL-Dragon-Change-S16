@@ -1,0 +1,800 @@
+{
+    "id": 60037,
+    "alias": "Jade_Sona",
+    "name": "Sona",
+    "title": "Đại Cầm Nữ",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60037.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 15.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 450,
+        "healthPerLevel": 70,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 310,
+        "manaPerLevel": 45,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SonaPassive",
+            "name": "Sức Mạnh Hợp Âm",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_powerchordcharged.png",
+            "ranks": 1,
+            "summary": "Cứ sau vài kỹ năng, đòn đánh tiếp theo của Sona gây thêm sát thương phép và khiến mục tiêu gây ít sát thương hơn trong vài giây.",
+            "description": "Sau khi tung 3 kỹ năng, đòn đánh thường tiếp theo gây 36–240 (Cấp độ 1–18) sát thương phép cộng thêm và khiến mục tiêu gây ít đi 30% sát thương trong 3 giây.\nHào Quang duy trì trong 2 giây sau khi tắt.",
+            "markup": "Sau khi tung <number of=\"PowerChordPassiveCountMax\">3</number> kỹ năng, đòn đánh thường tiếp theo gây <magicDamage><number of=\"PowerChordDamage\">36–240 (Cấp độ 1–18)</number> sát thương phép cộng thêm</magicDamage> và khiến mục tiêu gây ít đi <number of=\"DamageDebuff\" unit=\"%\">30%</number> sát thương trong <number of=\"DebuffDuration\">3</number> giây.<br><br><keywordMajor>Hào Quang</keywordMajor> duy trì trong <number of=\"AuraPersistDuration\">2</number> giây sau khi tắt.",
+            "values": {
+                "AuraPersistDuration": [
+                    2
+                ],
+                "DamageDebuff": [
+                    30
+                ],
+                "DebuffDuration": [
+                    3
+                ],
+                "GlobalCooldown": [
+                    2
+                ],
+                "PowerChordPassiveCountMax": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PowerChordDamage": {
+                    "text": "36–240 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                36,
+                                48,
+                                60,
+                                72,
+                                84,
+                                96,
+                                108,
+                                120,
+                                132,
+                                144,
+                                156,
+                                168,
+                                180,
+                                192,
+                                204,
+                                216,
+                                228,
+                                240
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_SonaPassive_Missile",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SonaQ",
+            "name": "Anh Hùng Ca",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_hymnofvalor.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Năng Lượng",
+            "range": [
+                825
+            ],
+            "summary": "Sona chơi Anh Hùng Ca, tăng Sát Thương và Sức Mạnh Phép Thuật cho các tướng đồng minh lân cận. Ngoài ra, sử dụng kỹ năng này sẽ phóng ra các tia âm thanh, gây sát thương phép lên 2 tướng địch hoặc quái gần nhất.",
+            "description": "Hào Quang Bền Bỉ: Tăng cho các Tướng đồng minh ở gần 6/8/10/12/14 Sức Mạnh Công Kích và Sức Mạnh Phép Thuật.\nKích Hoạt: Gây 60/110/160/210/260 (+50% SMPT) sát thương phép lên 2 kẻ địch gần nhất, ưu tiên Tướng.",
+            "markup": "<keywordMajor>Hào Quang Bền Bỉ:</keywordMajor> Tăng cho các Tướng đồng minh ở gần <number of=\"APADBoost\">6/8/10/12/14</number> <physicalDamage>Sức Mạnh Công Kích</physicalDamage> và <magicDamage>Sức Mạnh Phép Thuật</magicDamage>.<br><br><spellActive>Kích Hoạt:</spellActive> Gây <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+50% SMPT)</number> sát thương phép</magicDamage> lên <number of=\"EnemiesToHit\">2</number> kẻ địch gần nhất, ưu tiên Tướng.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương / Sức Mạnh Phép Thuật từ Hào Quang",
+                    "text": "6/8/10/12/14"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APADBoost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "DamageMissile": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "EnemiesToHit": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaQ_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaQ_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaQ_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SonaW",
+            "name": "Giai Điệu Khích Lệ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_ariaofperseverance.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Năng Lượng",
+            "range": [
+                1000
+            ],
+            "summary": "Sona chơi Giai Điệu Khích Lệ, tăng thêm Giáp và Kháng Phép cho các tướng đồng minh ở gần. Ngoài ra, sử dụng kỹ năng này sẽ phát ra những giai điệu hồi phục, hồi máu cho Sona và 1 đồng minh bị thương gần đó.",
+            "description": "Hào Quang Bền Bỉ: Tăng cho các Tướng đồng minh ở gần thêm 8/12/16/20/24 Giáp và Kháng Phép.\nKích Hoạt: Hồi cho Sona và Tướng đồng minh gần đó đang bị thương nặng nhất 30/55/80/105/130 (+50% SMPT) Máu.",
+            "markup": "<keywordMajor>Hào Quang Bền Bỉ:</keywordMajor> Tăng cho các Tướng đồng minh ở gần thêm <number of=\"ARMRBoost\">8/12/16/20/24</number> <scaleArmor>Giáp</scaleArmor> và <scaleMR>Kháng Phép</scaleMR>.<br><br><spellActive>Kích Hoạt:</spellActive> Hồi cho Sona và Tướng đồng minh gần đó đang bị thương nặng nhất <healing><number of=\"Healing\">30/55/80/105/130 (+50% SMPT)</number> Máu</healing>.",
+            "levelUp": [
+                {
+                    "name": "Chống Chịu từ Hào Quang",
+                    "text": "8/12/16/20/24"
+                },
+                {
+                    "name": "Hồi máu",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "ARMRBoost": [
+                    8,
+                    12,
+                    16,
+                    20,
+                    24
+                ],
+                "Heal": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ]
+            },
+            "formulas": {
+                "Healing": {
+                    "text": "30/55/80/105/130 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_SonaW_Aura",
+                    "name": "Giai Điệu Khích Lệ",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/sona_ariaofperseverancegold.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        7
+                    ],
+                    "cost": [
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "60/65/70/75/80 Năng Lượng",
+                    "range": [
+                        1000
+                    ],
+                    "summary": "Sona chơi Giai Điệu Khích Lệ, tăng thêm Giáp và Kháng Phép cho các tướng đồng minh ở gần. Ngoài ra, sử dụng kỹ năng này sẽ phát ra những giai điệu hồi phục, hồi máu cho Sona và 1 đồng minh bị thương gần đó.",
+                    "description": "Hào Quang Bền Bỉ: Tăng cho các Tướng đồng minh ở gần thêm 3/6/9/12/15 Giáp và Kháng Phép.\nKích Hoạt: Hồi cho Sona và Tướng đồng minh gần đó đang bị thương nặng nhất 40/60/80/100/120 (+25% SMPT) Máu.",
+                    "markup": "<keywordMajor>Hào Quang Bền Bỉ:</keywordMajor> Tăng cho các Tướng đồng minh ở gần thêm <number of=\"ARMRBoost\">3/6/9/12/15</number> <scaleArmor>Giáp</scaleArmor> và <scaleMR>Kháng Phép</scaleMR>.<br><br><spellActive>Kích Hoạt:</spellActive> Hồi cho Sona và Tướng đồng minh gần đó đang bị thương nặng nhất <healing><number of=\"Healing\">40/60/80/100/120 (+25% SMPT)</number> Máu</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "Chống Chịu từ Hào Quang",
+                            "text": "3/6/9/12/15"
+                        },
+                        {
+                            "name": "Giáp và Kháng Phép",
+                            "text": "3/6/9/12/15"
+                        },
+                        {
+                            "name": "Hồi máu",
+                            "text": "40/60/80/100/120"
+                        },
+                        {
+                            "name": "Tiêu hao Năng Lượng",
+                            "text": "60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ARMRBoost": [
+                            3,
+                            6,
+                            9,
+                            12,
+                            15
+                        ],
+                        "Heal": [
+                            40,
+                            60,
+                            80,
+                            100,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "Healing": {
+                            "text": "40/60/80/100/120 (+25% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% SMPT",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "Jade_SonaW_Attack",
+                            "speed": 1500,
+                            "castRange": [
+                                550
+                            ]
+                        },
+                        {
+                            "spell": "Jade_SonaW_AttackUpgrade",
+                            "speed": 1500,
+                            "castRange": [
+                                550
+                            ]
+                        },
+                        {
+                            "spell": "Jade_SonaW_Missile",
+                            "speed": 1300,
+                            "castRange": [
+                                10000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaW_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaW_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaW_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SonaE",
+            "name": "Bản Nhạc Tốc Độ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_songofdiscord.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Năng Lượng",
+            "range": [
+                1000
+            ],
+            "summary": "Sona tấu lên Bản Nhạc Tốc Độ, tăng Tốc độ Di chuyển cho đồng minh xung quanh. Ngoài ra, sử dụng kỹ năng này sẽ tiếp thêm năng lượng cho đồng minh xung quanh để tăng tốc cho họ.",
+            "description": "Hào Quang Bền Bỉ: Tăng 8/11/14/17/20 Tốc Độ Di Chuyển cho đồng minh ở gần.\nKích Hoạt: Tăng 6/8/10/12/14% Tốc Độ Di Chuyển cho đồng minh ở gần trong 1.5 giây.",
+            "markup": "<keywordMajor>Hào Quang Bền Bỉ:</keywordMajor> Tăng <speed><number of=\"MSBoost\">8/11/14/17/20</number> Tốc Độ Di Chuyển</speed> cho đồng minh ở gần.<br><br><spellActive>Kích Hoạt:</spellActive> Tăng <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">6/8/10/12/14%</number> Tốc Độ Di Chuyển</speed> cho đồng minh ở gần trong <number of=\"ActiveSpeedDuration\">1.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Hào Quang Tốc Độ Di Chuyển",
+                    "text": "8/11/14/17/20"
+                },
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "6/8/10/12/14%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "ActiveSpeedDuration": [
+                    1.5
+                ],
+                "MSBoost": [
+                    8,
+                    11,
+                    14,
+                    17,
+                    20
+                ],
+                "MoveSpeedMod": [
+                    0.06,
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaE_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaE_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaE_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SonaR",
+            "name": "Khúc Cao Trào",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_crescendo.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                150,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                900
+            ],
+            "summary": "Sona tấu lên bản nhạc tối hậu, buộc các tướng địch phải nhảy múa trong tuyệt vọng và chịu sát thương phép.",
+            "description": "Tấu lên một giai điệu không thể cưỡng lại, gây 150/250/350 (+70% SMPT) sát thương phép và buộc Tướng địch phải nhảy múa trong 1.5 giây.",
+            "markup": "Tấu lên một giai điệu không thể cưỡng lại, gây <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% SMPT)</number> sát thương phép</magicDamage> và buộc Tướng địch phải <status>nhảy múa</status> trong <number of=\"StunDuration\">1.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "170/150/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaR",
+                    "speed": 2400,
+                    "width": 170,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaRDamage",
+                    "speed": 2400,
+                    "width": 170,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Bảo Hộ Đồng Đội",
+        "Khống Chế"
+    ],
+    "attack": {
+        "castTime": 0.26680326,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SonaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

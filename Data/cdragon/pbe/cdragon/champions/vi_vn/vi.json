@@ -1,0 +1,905 @@
+{
+    "id": 254,
+    "alias": "Vi",
+    "name": "Vi",
+    "title": "Cảnh Binh Piltover ",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/254.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 30,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 105,
+        "healthRegen": 2,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 295,
+        "manaPerLevel": 65,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViPassive",
+            "name": "Giáp Chống Chất Nổ",
+            "icon": "game/assets/characters/vi/hud/icons2d/vipassive.png",
+            "ranks": 1,
+            "summary": "Lá chắn của Vi được tích tụ theo thời gian. Nó sẽ được kích hoạt khi Vi tấn công kẻ địch với một kỹ năng của mình.",
+            "description": "Vi nhận 10% Máu tối đa Lá Chắn trong 3 giây sau khi đánh trúng kẻ địch hoặc công trình với một Kỹ năng kích hoạt.",
+            "details": "Thời gian Hồi chiêu của Kỹ năng này là 16–7.5 (Cấp độ 1–18) giây, giảm đi 4 giây mỗi khi Vi kích hoạt Cú Đấm Phá Giáp.",
+            "markup": "Vi nhận <shield><number of=\"TotalShield\">10% Máu tối đa</number> Lá Chắn</shield> trong <number of=\"ShieldDuration\">3</number> giây sau khi đánh trúng kẻ địch hoặc công trình với một Kỹ năng kích hoạt.",
+            "values": {
+                "CDReductionOn3Hit": [
+                    4
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "16–7.5 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                15.5,
+                                15,
+                                14.5,
+                                14,
+                                13.5,
+                                13,
+                                12.5,
+                                12,
+                                11.5,
+                                11,
+                                10.5,
+                                10,
+                                9.5,
+                                9,
+                                8.5,
+                                8,
+                                7.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "10% Máu tối đa",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% Máu tối đa",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViQ",
+            "name": "Cú Đấm Bùng Nổ",
+            "icon": "game/assets/characters/vi/hud/icons2d/viq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Năng Lượng",
+            "range": [
+                250
+            ],
+            "summary": "Vi vận sức mạnh rồi tung một cú đấm bùng nổ đẩy cô về phía trước. Các kẻ địch trúng chiêu sẽ bị hất văng đi và chịu thêm một cộng dồn Cú Đấm Phá Giáp.",
+            "description": "Bắt Đầu Tụ Lực: Vi bắt đầu tụ lực cho một cú đấm bùng nổ, Làm Chậm bản thân đi 15%.\nThả: Vi lướt về phía trước, gây từ 40/60/80/100/120 (+60% SMCK cộng thêm) đến 100/150/200/250/300 (+150% SMCK cộng thêm) sát thương vật lý dựa trên thời gian tụ lực và áp dụng Cú Đấm Phá Giáp lên tất cả kẻ địch trúng phải. Vi dừng lại khi đụng phải một tướng địch, và Đẩy Lùi chúng.",
+            "details": "Đơn vị không phải tướng khi trúng kỹ năng sẽ bị kéo theo Vi.\nNếu quá trình tụ lực bị gián đoạn, Kỹ năng này sẽ có Hồi chiêu là 3 giây.",
+            "markup": "<charge>Bắt Đầu Tụ Lực:</charge> Vi bắt đầu tụ lực cho một cú đấm bùng nổ, <status>Làm Chậm</status> bản thân đi <number of=\"SelfSlow\" unit=\"%\">15%</number>.<br><br><release>Thả:</release> Vi lướt về phía trước, gây từ <physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+60% SMCK cộng thêm)</number> đến <number of=\"MaxDamageTooltip\">100/150/200/250/300 (+150% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> dựa trên thời gian tụ lực và áp dụng <spellName>Cú Đấm Phá Giáp</spellName> lên tất cả kẻ địch trúng phải. Vi dừng lại khi đụng phải một tướng địch, và <status>Đẩy Lùi</status> chúng.",
+            "levelUp": [
+                {
+                    "name": "Sát thương tối thiểu",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Sát thương tối đa",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "CanceledRefundTime": [
+                    3
+                ],
+                "ChargeDuration": [
+                    6
+                ],
+                "DashWallCheating": [
+                    50
+                ],
+                "ExtraDashRangeAtMaxCharge": [
+                    475
+                ],
+                "KnockbackDuration": [
+                    0.75
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MaxDamageMult": [
+                    2.5
+                ],
+                "MinDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "MinDashRange": [
+                    250
+                ],
+                "MinionDamageMult": [
+                    1
+                ],
+                "SelfSlow": [
+                    15
+                ],
+                "VFXChargeDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "100/150/200/250/300 (+150% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% SMCK cộng thêm",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+60% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% SMCK cộng thêm",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageTooltip": {
+                            "text": "100/150/200/250/300 (+175% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "175% SMCK cộng thêm",
+                                    "values": [
+                                        1.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "40/60/80/100/120 (+70% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% SMCK cộng thêm",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bắt Đầu Tụ Lực: Vi bắt đầu tụ lực cho một cú đấm bùng nổ, Làm Chậm bản thân đi 15%.\nThả: Vi lướt về phía trước, gây từ 40/60/80/100/120 (+70% SMCK cộng thêm) đến 100/150/200/250/300 (+175% SMCK cộng thêm) sát thương vật lý dựa trên thời gian tụ lực và áp dụng Cú Đấm Phá Giáp lên tất cả kẻ địch trúng phải. Vi dừng lại khi đụng phải một tướng địch, và Đẩy Lùi chúng.",
+                    "markup": "<charge>Bắt Đầu Tụ Lực:</charge> Vi bắt đầu tụ lực cho một cú đấm bùng nổ, <status>Làm Chậm</status> bản thân đi <number of=\"SelfSlow\" unit=\"%\">15%</number>.<br><br><release>Thả:</release> Vi lướt về phía trước, gây từ <physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+70% SMCK cộng thêm)</number> đến <number of=\"MaxDamageTooltip\">100/150/200/250/300 (+175% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> dựa trên thời gian tụ lực và áp dụng <spellName>Cú Đấm Phá Giáp</spellName> lên tất cả kẻ địch trúng phải. Vi dừng lại khi đụng phải một tướng địch, và <status>Đẩy Lùi</status> chúng."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViW",
+            "name": "Cú Đấm Phá Giáp",
+            "icon": "game/assets/characters/vi/hud/icons2d/viw.png",
+            "ranks": 5,
+            "costText": "Nội tại",
+            "range": [
+                750
+            ],
+            "summary": "Cú đấm của Vi phá Giáp của mục tiêu, gây thêm sát thương đồng thời tăng cho cô thêm Tốc độ Đánh.",
+            "description": "Nội Tại: Mỗi Đòn Đánh thứ ba trên cùng mục tiêu gây thêm sát thương vật lý tương đương 4/5/6/7/8% (+3.5% / 100 SMCK cộng thêm) Máu tối đa, giảm 20% Giáp của mục tiêu và tăng cho Vi 30/35/40/45/50% Tốc Độ Đánh trong 4 giây. Đồng thời giảm Hồi Chiêu còn lại của Giáp Chống Chất Nổ đi 4 giây.",
+            "details": "Gây tối đa 300 sát thương lên quái rừng.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Mỗi Đòn Đánh thứ ba trên cùng mục tiêu gây thêm <physicalDamage>sát thương vật lý tương đương <number of=\"TotalDamageTooltip\" times=\"100\" unit=\"%\">4/5/6/7/8% (+3.5% / 100 SMCK cộng thêm)</number> Máu tối đa</physicalDamage>, giảm <scaleArmor><number of=\"ShredAmount\" unit=\"%\">20%</number> Giáp</scaleArmor> của mục tiêu và tăng cho Vi <attackSpeed><number of=\"AttackSpeed\" unit=\"%\">30/35/40/45/50%</number> Tốc Độ Đánh</attackSpeed> trong <number of=\"SharedBuffsDuration\">4</number> giây. Đồng thời giảm Hồi Chiêu còn lại của <spellName>Giáp Chống Chất Nổ</spellName> đi <number of=\"ViPassive:CDReductionOn3Hit\">4</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương máu tối đa",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADCoefficient": [
+                    0.035
+                ],
+                "AttackSpeed": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MarkerBuffDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "SharedBuffsDuration": [
+                    4
+                ],
+                "ShredAmount": [
+                    20
+                ],
+                "StacksBeforeEffect": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "4/5/6/7/8% (+3.5% / 100 SMCK cộng thêm)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 SMCK cộng thêm",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "ViPassive:CDReductionOn3Hit": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViE",
+            "name": "Cú Đấm Xuyên Thấu",
+            "icon": "game/assets/characters/vi/hud/icons2d/vie.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                26,
+                32,
+                38,
+                44,
+                50
+            ],
+            "costText": "26/32/38/44/50 Năng Lượng",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "summary": "Đòn đánh kế tiếp của Vi xuyên thấu qua mục tiêu, gây sát thương lên cả những đơn vị sau nạn nhân chính.",
+            "description": "Đòn đánh kế của Vi gây 10/35/60/85/110 (+110% SMCK) (+100% SMPT) sát thương vật lý lên mục tiêu và những kẻ địch phía sau chúng.\nKỹ năng này có 2 lần sử dụng (hồi lại điểm mỗi 12/11/10/9/8 giây).",
+            "markup": "Đòn đánh kế của Vi gây <physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+110% SMCK) (+100% SMPT)</number> sát thương vật lý</physicalDamage> lên mục tiêu và những kẻ địch phía sau chúng.<br><br>Kỹ năng này có 2 lần sử dụng (hồi lại điểm mỗi 12/11/10/9/8 giây).",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "10/35/60/85/110"
+                },
+                {
+                    "name": "Thời gian tích trữ",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.1
+                ],
+                "AttackBuffDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    10,
+                    35,
+                    60,
+                    85,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "StaticCooldown": [
+                    1
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "10/35/60/85/110 (+110% SMCK) (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                35,
+                                60,
+                                85,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% SMCK",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                -1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "10/35/60/85/110 (+100% SMCK) (+100% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        35,
+                                        60,
+                                        85,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% SMCK",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% SMPT",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Đòn đánh kế của Vi gây 10/35/60/85/110 (+100% SMCK) (+100% SMPT) sát thương vật lý lên mục tiêu và những kẻ địch phía sau chúng.\nKỹ năng này có 2 lần sử dụng (hồi lại điểm mỗi 12/11/10/9/8 giây).",
+                    "markup": "Đòn đánh kế của Vi gây <physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+100% SMCK) (+100% SMPT)</number> sát thương vật lý</physicalDamage> lên mục tiêu và những kẻ địch phía sau chúng.<br><br>Kỹ năng này có 2 lần sử dụng (hồi lại điểm mỗi 12/11/10/9/8 giây)."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViR",
+            "name": "Tả Xung Hữu Đột",
+            "icon": "game/assets/characters/vi/hud/icons2d/vir.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                800
+            ],
+            "summary": "Vi lao đến một kẻ địch, hất văng những kẻ cản đường sang hai bên. Khi đến bên kẻ địch cô hất văng mục tiêu lên không rồi nhảy bật lên nện nạn nhân xuống mặt đất.",
+            "description": "Vi chọn một tướng địch, làm lộ chúng và lao tới mà không ai có thể ngăn cản. Khi đuổi kịp mục tiêu, Vi Hất Tung chúng trong 1.3 giây và gây 150/250/350 (+90% SMCK cộng thêm) sát thương vật lý.\nBất cứ kẻ địch nào mà Vi chạm phải sẽ chịu sát thương, bị hất văng sang hai bên, và Làm Choáng trong 0.75 giây.",
+            "markup": "Vi chọn một tướng địch, làm lộ chúng và lao tới mà không ai có thể ngăn cản. Khi đuổi kịp mục tiêu, Vi <status>Hất </status> <status>Tung</status> chúng trong <number of=\"RStunDuration\">1.3</number> giây và gây <physicalDamage><number of=\"Damage\">150/250/350 (+90% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>.<br><br>Bất cứ kẻ địch nào mà Vi chạm phải sẽ chịu sát thương, bị hất văng sang hai bên, và <status>Làm Choáng</status> trong <number of=\"SecondaryTargetStunDuration\">0.75</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "RBaseSpeed": [
+                    800
+                ],
+                "RBonusADRatio": [
+                    0.9
+                ],
+                "RStunDuration": [
+                    1.3
+                ],
+                "SecondaryTargetDamageMultiplier": [
+                    1
+                ],
+                "SecondaryTargetKnockbackDistance": [
+                    350
+                ],
+                "SecondaryTargetKnockbackDuration": [
+                    0.25
+                ],
+                "SecondaryTargetStunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+90% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% SMCK cộng thêm",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "150/250/350 (+90% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% SMCK cộng thêm",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            150,
+                            200,
+                            250
+                        ],
+                        "RBonusADRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "150/200/250 (+60% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% SMCK cộng thêm",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryTargetDamage": {
+                            "text": "150/200/250 (+60% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% SMCK cộng thêm",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vi chọn một tướng địch, làm lộ chúng và lao tới mà không ai có thể ngăn cản. Khi đuổi kịp mục tiêu, Vi Hất Tung chúng trong 1.3 giây và gây 150/200/250 (+60% SMCK cộng thêm) sát thương vật lý.\nBất cứ kẻ địch nào mà Vi chạm phải sẽ chịu sát thương, bị hất văng sang hai bên, và Làm Choáng trong 0.75 giây.",
+                    "markup": "Vi chọn một tướng địch, làm lộ chúng và lao tới mà không ai có thể ngăn cản. Khi đuổi kịp mục tiêu, Vi <status>Hất </status> <status>Tung</status> chúng trong <number of=\"RStunDuration\">1.3</number> giây và gây <physicalDamage><number of=\"Damage\">150/200/250 (+60% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>.<br><br>Bất cứ kẻ địch nào mà Vi chạm phải sẽ chịu sát thương, bị hất văng sang hai bên, và <status>Làm Choáng</status> trong <number of=\"SecondaryTargetStunDuration\">0.75</number> giây."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Băng Vào",
+        "Dùng Đòn Đánh Thường"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02637
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.36,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical"
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

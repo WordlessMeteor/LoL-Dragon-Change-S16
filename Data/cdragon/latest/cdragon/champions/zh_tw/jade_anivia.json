@@ -1,0 +1,727 @@
+{
+    "id": 60034,
+    "alias": "Jade_Anivia",
+    "name": "艾妮維亞",
+    "title": "冰晶鳳凰",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60034.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18.5,
+        "armorPerLevel": 4,
+        "attackDamage": 51.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 600,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.68,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "health": 420,
+        "healthPerLevel": 70,
+        "healthRegen": 1.04,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 310,
+        "manaPerLevel": 53,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AniviaRebirthMarker",
+            "name": "寒霜涅槃",
+            "icon": "game/assets/ux/jade/s3icons/samesized/anivia_rebirth.png",
+            "ranks": 1,
+            "summary": "艾妮維亞死亡時會變成鳳凰蛋，若蛋未被打破，艾妮維亞就會閃耀重生。",
+            "description": "艾妮維亞受到致命傷害後會化為蛋的形態，生命回復至全滿，並獲得-40/-25/-10/5/20 (等級 1/5/8/12/15)物防與魔防，若存活6秒，則會重生。",
+            "markup": "艾妮維亞受到致命傷害後會化為蛋的形態，生命<healing>回復</healing>至全滿，並獲得<scaleArmor><number of=\"BonusResists\">-40/-25/-10/5/20 (等級 1/5/8/12/15)</number>物防</scaleArmor>與<scaleMR>魔防</scaleMR>，若存活<number of=\"EggDuration\">6</number>秒，則會重生。",
+            "values": {
+                "Cooldown": [
+                    240
+                ],
+                "EggDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BonusResists": {
+                    "text": "-40/-25/-10/5/20 (等級 1/5/8/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                -40,
+                                -40,
+                                -40,
+                                -40,
+                                -25,
+                                -25,
+                                -25,
+                                -10,
+                                -10,
+                                -10,
+                                -10,
+                                5,
+                                5,
+                                5,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "BonusResistsTooltip": {
+                    "text": "40/25/10/-5/-20 (等級 1/5/8/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                25,
+                                25,
+                                25,
+                                10,
+                                10,
+                                10,
+                                10,
+                                -5,
+                                -5,
+                                -5,
+                                -20,
+                                -20,
+                                -20,
+                                -20
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AniviaFlashFrost",
+            "name": "寒冰閃耀",
+            "icon": "game/assets/ux/jade/s3icons/samesized/anivia_frigidorb.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                80,
+                100,
+                120,
+                140,
+                160
+            ],
+            "costText": "80/100/120/140/160 魔力",
+            "range": [
+                1075
+            ],
+            "summary": "艾妮維亞拍動翅膀，召喚一枚冰晶射向對手，傷害路徑上所有敵軍並施加凍骨，冰晶爆炸時，在一定範圍內造成中等傷害，並暈眩該區域內所有敵軍。",
+            "description": "一大塊冰晶飛向目標位置，對目標造成60/90/120/150/180 (+50% 魔法攻擊)魔法傷害並施加凍骨，使其緩速20%，持續3秒。\n冰晶抵達終點，或是艾妮維亞重施技能時，冰晶會爆炸，在小範圍內造成60/90/120/150/180 (+50% 魔法攻擊)魔法傷害，並暈眩敵軍1秒。",
+            "markup": "一大塊冰晶飛向目標位置，對目標造成<magicDamage><number of=\"TotalPassthroughDamage\">60/90/120/150/180 (+50% 魔法攻擊)</number>魔法傷害</magicDamage>並施加凍骨，使其<status>緩速</status><number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">20%</number>，持續<number of=\"SlowDuration\">3</number>秒。<br><br>冰晶抵達終點，或是艾妮維亞<recast>重施</recast>技能時，冰晶會爆炸，在小範圍內造成<magicDamage><number of=\"TotalExplosionDamage\">60/90/120/150/180 (+50% 魔法攻擊)</number>魔法傷害</magicDamage>，並<status>暈眩</status>敵軍<number of=\"StunDuration\">1</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "ExplosionBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ManualStunDuration": [
+                    0.75
+                ],
+                "MovementSpeedMod": [
+                    -0.2
+                ],
+                "PassthroughBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalExplosionDamage": {
+                    "text": "60/90/120/150/180 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalPassthroughDamage": {
+                    "text": "60/90/120/150/180 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_AniviaFlashFrostSpell",
+                    "speed": 850,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AniviaCrystallize",
+            "name": "寒冰屏障",
+            "icon": "game/assets/ux/jade/s3icons/samesized/anivia_crystallize.png",
+            "ranks": 5,
+            "cooldown": [
+                25
+            ],
+            "cost": [
+                70,
+                90,
+                110,
+                130,
+                150
+            ],
+            "costText": "70/90/110/130/150 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "艾妮維亞將空氣中的水氣凝結成一道無法穿越的冰牆，用來阻擋敵軍。該牆存在時間稍短，很快就會融化。",
+            "description": "艾妮維亞召喚一道寬達400/500/600/700/800距離單位，無法穿越的冰牆，用來阻擋敵軍。該牆會存在5秒，接著融化消失。",
+            "markup": "艾妮維亞召喚一道寬達<number of=\"WallWidth\">400/500/600/700/800</number>距離單位，無法穿越的冰牆，用來阻擋敵軍。該牆會存在<number of=\"WallDuration\">5</number>秒，接著融化消失。",
+            "levelUp": [
+                {
+                    "name": "寬度",
+                    "text": "400/500/600/700/800"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/90/110/130/150"
+                }
+            ],
+            "values": {
+                "ChampPushDistance": [
+                    120
+                ],
+                "NonChampPushDistance": [
+                    250
+                ],
+                "WallChunks": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "WallDuration": [
+                    5
+                ],
+                "WallWidth": [
+                    400,
+                    500,
+                    600,
+                    700,
+                    800
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AniviaFrostbite",
+            "name": "霜寒刺骨",
+            "icon": "game/assets/ux/jade/s3icons/samesized/anivia_deepfreeze.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 魔力",
+            "range": [
+                650
+            ],
+            "summary": "艾妮維亞拍動雙翅，搧起凍骨強風颳向目標，造成中等傷害。如果目標受到冰霜效果緩速，則受到加倍傷害。",
+            "description": "艾妮維亞搧起凍骨寒風颳向目標，造成55/85/115/145/175 (+50% 魔法攻擊)魔法傷害。如果目標處於凍骨狀態，會受到110/170/230/290/350 (+100% 魔法攻擊)魔法傷害。",
+            "markup": "艾妮維亞搧起凍骨寒風颳向目標，造成<magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% 魔法攻擊)</number>魔法傷害</magicDamage>。如果目標處於凍骨狀態，會受到<magicDamage><number of=\"EmpoweredDamage\">110/170/230/290/350 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "110/170/230/290/350 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                170,
+                                230,
+                                290,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AniviaFrostbite",
+                    "speed": 1200,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AniviaGlacialStorm",
+            "name": "冰川風暴",
+            "icon": "game/assets/ux/jade/s3icons/samesized/anivia_glacialstorm.png",
+            "ranks": 3,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75魔力+每秒40/50/60魔力",
+            "range": [
+                625
+            ],
+            "summary": "艾妮維亞召喚一陣夾雜冰雹的猛烈冰雨，對敵軍造成傷害，並使其緩速。",
+            "description": "切換：艾妮維亞召喚一陣夾雜冰雹的猛烈冰雨，每秒對目標造成80/120/160 (+25% 魔法攻擊)魔法傷害並施加凍骨，同時使其攻速與跑速減緩20%。",
+            "markup": "<toggle>切換：</toggle>艾妮維亞召喚一陣夾雜冰雹的猛烈冰雨，每秒對目標造成<magicDamage><number of=\"TotalDamagePerSecond\">80/120/160 (+25% 魔法攻擊)</number>魔法傷害</magicDamage>並施加凍骨，同時使其攻速與跑速<status>減緩</status><number of=\"SlowAmount\" unit=\"%\">20%</number>。",
+            "levelUp": [
+                {
+                    "name": "每秒造成傷害",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "每秒消耗魔力",
+                    "text": "40/50/60"
+                }
+            ],
+            "values": {
+                "AdditionalSlowPercentAtMax": [
+                    0.5
+                ],
+                "ChillDuration": [
+                    1
+                ],
+                "DamagePerSecond": [
+                    80,
+                    120,
+                    160
+                ],
+                "GrowthTime": [
+                    1.5
+                ],
+                "LeashBreak": [
+                    1200
+                ],
+                "LeashWarning": [
+                    1000
+                ],
+                "ManaCostPerSecond": [
+                    40,
+                    50,
+                    60
+                ],
+                "MinCooldown": [
+                    1
+                ],
+                "SlowAmount": [
+                    20
+                ],
+                "SlowDurationAtMaxMultiplier": [
+                    1.5
+                ],
+                "SlowPercentEmpoweredTT": [
+                    30,
+                    45,
+                    60
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamagePerSecondTooltipOnly": {
+                    "text": "240/360/480 (+75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                360,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔法攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedSlow": {
+                    "text": "30",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePerSecond": {
+                    "text": "80/120/160 (+25% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔法攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "範圍",
+        "控場"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.4672,
+        "missileSpeed": 1100
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AniviaBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1100
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AniviaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1100
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AniviaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1500,
+            "missileSpeed": 1100
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

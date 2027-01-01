@@ -1,0 +1,1060 @@
+{
+    "id": 60120,
+    "alias": "Jade_Hecarim",
+    "name": "Hecarim",
+    "title": "A háború árnyéka",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60120.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 535,
+        "healthPerLevel": 95,
+        "healthRegen": 1.75,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 40,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_HecarimPassive",
+            "name": "Hadiösvény",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_passive.png",
+            "ranks": 1,
+            "summary": "Hecarim a bónusz mozgási sebességével arányos mértékű sebzést nyer.",
+            "description": "Hecarim anyagtalanná válik, és 10–25% (Szint 1–18) bónusz mozgási sebesség sebzésre tesz szert.",
+            "details": "Az anyagtalanná vált egységek áthaladhatnak más egységeken.",
+            "markup": "Hecarim <status>anyagtalanná válik</status>, és <physicalDamage><number of=\"BonusAD\">10–25% (Szint 1–18) bónusz mozgási sebesség</number> sebzésre</physicalDamage> tesz szert.",
+            "formulas": {
+                "ADPercent": {
+                    "text": "10–25% (Szint 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.125,
+                                0.125,
+                                0.125,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.175,
+                                0.175,
+                                0.175,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.225,
+                                0.225,
+                                0.225,
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "BonusAD": {
+                    "text": "10–25% (Szint 1–18) bónusz mozgási sebesség",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "10–25% (Szint 1–18) bónusz mozgási sebesség",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.125,
+                                0.125,
+                                0.125,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.175,
+                                0.175,
+                                0.175,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.225,
+                                0.225,
+                                0.225,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_HecarimQ",
+            "name": "Tombolás",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_rampage.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                24,
+                28,
+                32,
+                36,
+                40
+            ],
+            "costText": "24/28/32/36/40 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Hecarim végighasít a közelben tartózkodó ellenfelein, és fizikai sebzést okoz.",
+            "description": "Hecarim végighasít a közelben tartózkodó ellenfelein, és 60/95/130/165/200 (+60% bónusz sebzés) fizikai sebzést okoz.\nHa Hecarim legalább egy ellenfelet megsebez ezzel a támadással, akkor egy Tombolás-jelzőre tesz szert, ezzel pedig egy rövid időre 1 másodperccel csökkenti a képesség alap töltési idejét. Ez a hatás legfeljebb 2 alkalommal halmozható.",
+            "details": "66%-os sebzést okoz a minionoknak és a szörnyeknek.",
+            "markup": "Hecarim végighasít a közelben tartózkodó ellenfelein, és <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz.<br><br>Ha Hecarim legalább egy ellenfelet megsebez ezzel a támadással, akkor egy <spellName>Tombolás</spellName>-jelzőre tesz szert, ezzel pedig egy rövid időre <number of=\"RampageCooldownReduction\">1</number> másodperccel csökkenti a képesség alap töltési idejét. Ez a hatás legfeljebb <attention><number of=\"MaxStacks\">2</number></attention> alkalommal halmozható.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "24/28/32/36/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "BaseDamageBonusAD": [
+                    0.6
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "MaxStacks": [
+                    2
+                ],
+                "MinionDamageRatio": [
+                    0.66
+                ],
+                "RampageBonusRatio": [
+                    0
+                ],
+                "RampageCooldownReduction": [
+                    1
+                ],
+                "RampageDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "39.6/62.7/85.8/108.9/132 (+39.6% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                39.6,
+                                62.7,
+                                85.8,
+                                108.9,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "39.6% bónusz sebzés",
+                            "values": [
+                                0.396
+                            ]
+                        }
+                    ]
+                },
+                "RampageBonusDamagePerc": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+60% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bónusz sebzés",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            95,
+                            120,
+                            145,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "MinionDamage": {
+                            "text": "46.2/62.7/79.2/95.7/112.2 (+39.6% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        46.2,
+                                        62.7,
+                                        79.2,
+                                        95.7,
+                                        112.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "39.6% bónusz sebzés",
+                                    "values": [
+                                        0.396
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% bónusz sebzés",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim végighasít a közelben tartózkodó ellenfelein, és 70/95/120/145/170 (+60% bónusz sebzés) fizikai sebzést okoz.\nHa Hecarim legalább egy ellenfelet megsebez ezzel a támadással, akkor egy Tombolás-jelzőre tesz szert, ezzel pedig egy rövid időre 1 másodperccel csökkenti a képesség alap töltési idejét. Ez a hatás legfeljebb 2 alkalommal halmozható.",
+                    "markup": "Hecarim végighasít a közelben tartózkodó ellenfelein, és <physicalDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz.<br><br>Ha Hecarim legalább egy ellenfelet megsebez ezzel a támadással, akkor egy <spellName>Tombolás</spellName>-jelzőre tesz szert, ezzel pedig egy rövid időre <number of=\"RampageCooldownReduction\">1</number> másodperccel csökkenti a képesség alap töltési idejét. Ez a hatás legfeljebb <attention><number of=\"MaxStacks\">2</number></attention> alkalommal halmozható."
+                },
+                "URF": {
+                    "values": {
+                        "RampageCooldownReduction": [
+                            0
+                        ]
+                    },
+                    "description": "Hecarim végighasít a közelben tartózkodó ellenfelein, és 60/95/130/165/200 (+60% bónusz sebzés) fizikai sebzést okoz.\nHa Hecarim legalább egy ellenfelet megsebez ezzel a támadással, akkor egy Tombolás-jelzőre tesz szert, ezzel pedig egy rövid időre 0 másodperccel csökkenti a képesség alap töltési idejét. Ez a hatás legfeljebb 2 alkalommal halmozható.",
+                    "markup": "Hecarim végighasít a közelben tartózkodó ellenfelein, és <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz.<br><br>Ha Hecarim legalább egy ellenfelet megsebez ezzel a támadással, akkor egy <spellName>Tombolás</spellName>-jelzőre tesz szert, ezzel pedig egy rövid időre <number of=\"RampageCooldownReduction\">0</number> másodperccel csökkenti a képesség alap töltési idejét. Ez a hatás legfeljebb <attention><number of=\"MaxStacks\">2</number></attention> alkalommal halmozható."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_HecarimW",
+            "name": "A rettegés szelleme",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_spiritofdread.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Hecarim egy rövid ideig varázssebzést okoz a közelben tartózkodó ellenfeleknek. Hecarim az ellenfelek által elszenvedett sebzés egy bizonyos százalékának megfelelő életerőt nyer vissza.",
+            "description": "Hecarim 4 másodperc alatt minden közelben lévő ellenfélnek 80/120/160/200/240 (+80% varázserő) varázssebzést okoz. Bármilyen forrásból is kapják ezek az ellenfelek a sebzéseket, azok 10/15/20/25/30%-a Hecarimot gyógyítja.",
+            "details": "Hecarim a minionoktól és szörnyektől nem szerezhet 60/90/120/150/180 életerőnél több gyógyítást.",
+            "markup": "Hecarim <number of=\"BuffDuration\">4</number> másodperc alatt minden közelben lévő ellenfélnek <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% varázserő)</number> varázssebzést</magicDamage> okoz. Bármilyen forrásból is kapják ezek az ellenfelek a sebzéseket, azok <attention><number of=\"DamageLeechPerc\" unit=\"%\">10/15/20/25/30%</number>-a</attention> Hecarimot <healing>gyógyítja</healing>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Gyógyítás felső határa",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageLeechPerc": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "HealBonusADRatio": [
+                    0
+                ],
+                "MinionHealCap": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "NonSelfLeechRatio": [
+                    1
+                ],
+                "ResistAmount": [
+                    0
+                ],
+                "TickTime": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AllyTooltipLeachValue": {
+                    "text": "10/15/20/25/30",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "LeechAmount": {
+                    "text": "10/15/20/25/30",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "DamageLeechPerc": [
+                            35
+                        ],
+                        "HealBonusADRatio": [
+                            0.03
+                        ]
+                    },
+                    "formulas": {
+                        "AllyTooltipLeachValue": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeechAmount": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+120% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% varázserő",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim 4 másodperc alatt minden közelben lévő ellenfélnek 80/120/160/200/240 (+120% varázserő) varázssebzést okoz. Bármilyen forrásból is kapják ezek az ellenfelek a sebzéseket, azok 35%-a Hecarimot gyógyítja.",
+                    "markup": "Hecarim <number of=\"BuffDuration\">4</number> másodperc alatt minden közelben lévő ellenfélnek <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+120% varázserő)</number> varázssebzést</magicDamage> okoz. Bármilyen forrásból is kapják ezek az ellenfelek a sebzéseket, azok <attention><number of=\"DamageLeechPerc\" unit=\"%\">35%</number>-a</attention> Hecarimot <healing>gyógyítja</healing>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_HecarimE",
+            "name": "Elsöprő roham",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_devastingcharge.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Hecarim mozgási sebessége egy rövid ideig fokozatosan nő. A következő támadása hátralöki a célpontot, és bónusz fizikai sebzést okoz, amelynek mértéke attól függ, hogy Hecarim mekkora utat tett meg a képesség aktiválása óta.",
+            "description": "Hecarim mozgási sebessége 4 másodpercig fokozatosan 25–75%-kal nő. A következő támadása hátralöki a célpontot, miközben 40/75/110/145/180 (+50% bónusz sebzés)–80/150/220/290/360 (+100% bónusz sebzés) fizikai sebzést okoz, attól függően, hogy milyen messzire jutott Hecarim az Elsöprő roham során.",
+            "markup": "Hecarim <speed>mozgási sebessége</speed> <number of=\"Duration\">4</number> másodpercig fokozatosan <number of=\"MinMoveSpeed\" times=\"100\">25</number>–<number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">75%</number>-kal nő. A következő támadása <status>hátralöki</status> a célpontot, miközben <physicalDamage><number of=\"MinDamage\">40/75/110/145/180 (+50% bónusz sebzés)</number>–<number of=\"MaxDamage\">80/150/220/290/360 (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, attól függően, hogy milyen messzire jutott Hecarim az <spellName>Elsöprő roham</spellName> során.",
+            "levelUp": [
+                {
+                    "name": "Minimális sebzés",
+                    "text": "40/75/110/145/180"
+                },
+                {
+                    "name": "Maximális sebzés",
+                    "text": "80/150/220/290/360"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "DistanceToMaxDamage": [
+                    1200
+                ],
+                "Duration": [
+                    4
+                ],
+                "Knockback": [
+                    300
+                ],
+                "MaxBaseDamage": [
+                    80,
+                    150,
+                    220,
+                    290,
+                    360
+                ],
+                "MaxMoveSpeed": [
+                    0.75
+                ],
+                "MinBaseDamage": [
+                    40,
+                    75,
+                    110,
+                    145,
+                    180
+                ],
+                "MinMoveSpeed": [
+                    0.25
+                ],
+                "TimeToMaxMoveSpeed": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "80/150/220/290/360 (+100% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                150,
+                                220,
+                                290,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "40/75/110/145/180 (+50% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                75,
+                                110,
+                                145,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bónusz sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.6
+                        ],
+                        "MaxBaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ],
+                        "MinBaseDamage": [
+                            50,
+                            65,
+                            80,
+                            95,
+                            110
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "100/130/160/190/220 (+120% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% bónusz sebzés",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "50/65/80/95/110 (+60% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% bónusz sebzés",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim mozgási sebessége 4 másodpercig fokozatosan 25–75%-kal nő. A következő támadása hátralöki a célpontot, miközben 50/65/80/95/110 (+60% bónusz sebzés)–100/130/160/190/220 (+120% bónusz sebzés) fizikai sebzést okoz, attól függően, hogy milyen messzire jutott Hecarim az Elsöprő roham során.",
+                    "markup": "Hecarim <speed>mozgási sebessége</speed> <number of=\"Duration\">4</number> másodpercig fokozatosan <number of=\"MinMoveSpeed\" times=\"100\">25</number>–<number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">75%</number>-kal nő. A következő támadása <status>hátralöki</status> a célpontot, miközben <physicalDamage><number of=\"MinDamage\">50/65/80/95/110 (+60% bónusz sebzés)</number>–<number of=\"MaxDamage\">100/130/160/190/220 (+120% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, attól függően, hogy milyen messzire jutott Hecarim az <spellName>Elsöprő roham</spellName> során."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_HecarimR",
+            "name": "Árnysereg",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_onslaughtofshadows.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                50000
+            ],
+            "summary": "Hecarim szellemlovasokat idéz meg, akik vele együtt előrerohamoznak, egy vonalban varázssebzést okozva az ellenfeleknek. Hecarim a roham befejeztekor lökéshullámot kelt, amitől a közelben tartózkodó ellenfelek fejvesztett menekülésre kényszerülnek.",
+            "description": "Hecarim szellemlovasokat idéz meg, akik vele együtt előrerohamoznak, és az eltalált egységeknek 150/250/350 (+100% varázserő) varázssebzést okoznak.\nHecarim a roham befejeztekor lökéshullámot kelt, amitől a közelben tartózkodó ellenfelek 1 másodpercre megrémülnek.",
+            "details": "Hecarim csak a célterületig rohamoz. A lovasok mindig megteszik a teljes távolságot.",
+            "markup": "Hecarim szellemlovasokat idéz meg, akik vele együtt előrerohamoznak, és az eltalált egységeknek <magicDamage><number of=\"TotalDamage\">150/250/350 (+100% varázserő)</number> varázssebzést</magicDamage> okoznak. <br><br>Hecarim a roham befejeztekor lökéshullámot kelt, amitől a közelben tartózkodó ellenfelek <number of=\"FearDuration\">1</number> másodpercre <status>megrémülnek</status>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DashSpeed": [
+                    1100
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "MaxDashRange": [
+                    1000
+                ],
+                "RangeForMaxFearDuration": [
+                    950
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/250/350 (+130% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% varázserő",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim szellemlovasokat idéz meg, akik vele együtt előrerohamoznak, és az eltalált egységeknek 150/250/350 (+130% varázserő) varázssebzést okoznak.\nHecarim a roham befejeztekor lökéshullámot kelt, amitől a közelben tartózkodó ellenfelek 1 másodpercre megrémülnek.",
+                    "markup": "Hecarim szellemlovasokat idéz meg, akik vele együtt előrerohamoznak, és az eltalált egységeknek <magicDamage><number of=\"TotalDamage\">150/250/350 (+130% varázserő)</number> varázssebzést</magicDamage> okoznak. <br><br>Hecarim a roham befejeztekor lökéshullámot kelt, amitől a közelben tartózkodó ellenfelek <number of=\"FearDuration\">1</number> másodpercre <status>megrémülnek</status>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_HecarimRMissile",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileGrab",
+                    "speed": 1200,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileGrabEmpty",
+                    "speed": 1200,
+                    "width": 180,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4Audio",
+                    "speed": 1100,
+                    "width": 280,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4C",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4L1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4L2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4R1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4R2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                50000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Lerohanó"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_HecarimBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_HecarimCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_HecarimBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

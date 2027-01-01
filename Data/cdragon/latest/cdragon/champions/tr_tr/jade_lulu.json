@@ -1,0 +1,749 @@
+{
+    "id": 60117,
+    "alias": "Jade_Lulu",
+    "name": "Lulu",
+    "title": "Peri Sihirbaz",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60117.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16.7,
+        "armorPerLevel": 3.7,
+        "attackDamage": 46.6,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 497,
+        "healthPerLevel": 82,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 255,
+        "manaPerLevel": 55,
+        "manaRegen": 1.1,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LuluPassive",
+            "name": "Peri Yoldaş, Pix",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_pixfaeriecompanion.png",
+            "ranks": 1,
+            "summary": "Takip ettiği şampiyon bir rakip birime her saldırdığında Pix de enerji yüklü büyülü oklar atar. Bu oklar güdümlüdür ama başka birimler okların önüne geçebilir.",
+            "description": "Peri Pix, Lulu'ya yardım eder. Lulu bir hedefe saldırdığında Pix ona 3 sihirli ok göndererek isabet alan ilk rakibe 9–105 (Seviye 1–18) Büyü Hasarı verir.",
+            "markup": "Peri Pix, Lulu'ya yardım eder. Lulu bir hedefe saldırdığında Pix ona 3 sihirli ok göndererek isabet alan ilk rakibe <magicDamage><number of=\"TotalDamageCalc\">9–105 (Seviye 1–18)</number> Büyü Hasarı</magicDamage> verir.",
+            "formulas": {
+                "TotalDamageCalc": {
+                    "text": "9–105 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                9,
+                                9,
+                                21,
+                                21,
+                                33,
+                                33,
+                                45,
+                                45,
+                                57,
+                                57,
+                                69,
+                                69,
+                                81,
+                                81,
+                                93,
+                                93,
+                                105,
+                                105
+                            ]
+                        }
+                    ]
+                },
+                "{7816c04b}": {
+                    "text": "3–35 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3,
+                                7,
+                                7,
+                                11,
+                                11,
+                                15,
+                                15,
+                                19,
+                                19,
+                                23,
+                                23,
+                                27,
+                                27,
+                                31,
+                                31,
+                                35,
+                                35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_LuluPassiveMissile",
+                    "movement": "accelerating",
+                    "speed": 900,
+                    "width": 30,
+                    "minSpeed": 900,
+                    "maxSpeed": 2600,
+                    "acceleration": 5200,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_LuluPassiveMissileController",
+                    "speed": 1000,
+                    "width": 1,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LuluQ",
+            "name": "Işıltılı Ok",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_glitterbolt.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Pix ve Lulu isabet ettiği bütün rakipleri büyük ölçüde yavaşlatan, büyü enerjisi yüklü birer ok gönderir. Bir rakip yalnızca tek bir oktan hasar alabilir.",
+            "description": "Lulu ve Pix her biri 80/125/170/215/260 (+50% YG) Büyü Hasarı veren ve isabet alan rakipleri 1/1.25/1.5/1.75/2 saniye içinde azalarak kaybolacak şekilde %80 yavaşlatan iki deşen ok fırlatır.\nBir rakip yalnızca tek bir oktan hasar alabilir.",
+            "markup": "Lulu ve Pix her biri <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+50% YG)</number> Büyü Hasarı</magicDamage> veren ve isabet alan rakipleri <number of=\"SlowDuration\">1/1.25/1.5/1.75/2</number> saniye içinde azalarak kaybolacak şekilde %<number of=\"SlowAmount\" times=\"-100\">80</number> <status>yavaşlatan</status> iki deşen ok fırlatır.<br><br>Bir rakip yalnızca tek bir oktan hasar alabilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Yavaşlatma Süresi",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "SlowAmount": [
+                    -0.8
+                ],
+                "SlowDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuluQMissile",
+                    "speed": 1450,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_LuluQMissileTwo",
+                    "speed": 1450,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LuluW",
+            "name": "Kapris",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_whimsy.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Bir takım arkadaşı hedef seçilirse ona kısa süreliğine hareket hızı ve yetenek gücü kazandırır. Bir rakip hedef seçilirse onu saldıramayan ya da yetenek ve büyü kullanamayan sevimli bir yaratığa çevirir.",
+            "description": "Hedef Takım Arkadaşıysa: Hedef takım arkadaşı 5 saniyeliğine %35 Hareket Hızı ve 20/30/40/50/60 Yetenek Gücü kazanır.\nHedef Rakipse: Rakip şampiyonu 1.5/1.75/2/2.25/2.5 saniyeliğine sevimli bir yaratığa dönüştürerek saldırmasının ya da yetenek kullanmasının önüne geçer ve onu 60 yavaşlatır.",
+            "details": "Dönüştürülen hedefler susturulur, silahsız bırakılır ve @Effect4Amount*-1@ yavaşlatılır.",
+            "markup": "<mainText>Hedef Takım Arkadaşıysa: Hedef takım arkadaşı <number of=\"BuffDuration\">5</number> saniyeliğine <speed>%<number of=\"MSBoost\" times=\"100\">35</number> Hareket Hızı</speed> ve <magicDamage><number of=\"APBoost\">20/30/40/50/60</number> Yetenek Gücü</magicDamage> kazanır.<br><br>Hedef Rakipse: Rakip şampiyonu <number of=\"PolymorphDuration\">1.5/1.75/2/2.25/2.5</number> saniyeliğine sevimli bir yaratığa <status>dönüştürerek</status> saldırmasının ya da yetenek kullanmasının önüne geçer ve onu 60 <status>yavaşlatır</status>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "İlave Yetenek Gücü",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Dönüştürme Süresi",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APBoost": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "MSBoost": [
+                    0.35
+                ],
+                "PolymorphDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "{62954ee2}": {
+                    "text": "0.35 (+0.1% ilave YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "0.1% ilave YG",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "Effect4Amount"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_LuluWDebuff",
+                    "speed": 2250,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LuluWTwo",
+                    "speed": 2250,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LuluE",
+            "name": "Yetiş, Pix!",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_commandpix.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Bir takım arkadaşı üzerinde kullanılırsa Pix'e bu takım arkadaşının üstüne atlayarak ona kalkan vermesini emreder. Ardından Pix bu takım arkadaşını takip ederek saldırılarına destek olur. Bir rakip üzerinde kullanılırsa da Pix'e bu rakibin üstüne atlayarak ona hasar vermesini emreder. Ardından Pix bu rakibi takip ederek ona yönelik görüş sağlar.",
+            "description": "Hedef Takım Arkadaşıysa: Pix'e hedef takım arkadaşının üstüne sıçrayarak 6 saniye boyunca Lulu yerine hedefin saldırılarına destek olmasını emreder. Pix ulaştığında 6 saniyeliğine 60/105/150/195/240 (+40% YG) Hasar soğuran bir kalkan sağlar.\nHedef Rakipse: Pix hedef rakip birime 80/130/180/230/280 (+60% YG) Büyü Hasarı verir. Ardından Pix bu rakibi takip ederek 6 saniyeliğine ona yönelik görüş sağlar.",
+            "markup": "Hedef Takım Arkadaşıysa: Pix'e hedef takım arkadaşının üstüne sıçrayarak <number of=\"AllyFollowDuration\">6</number> saniye boyunca Lulu yerine hedefin saldırılarına destek olmasını emreder. Pix ulaştığında <number of=\"ShieldDuration\">6</number> saniyeliğine <shield><number of=\"TotalShield\">60/105/150/195/240 (+40% YG)</number> Hasar soğuran bir kalkan</shield> sağlar.<br><br>Hedef Rakipse: Pix hedef rakip birime <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+60% YG)</number> Büyü Hasarı</magicDamage> verir. Ardından Pix bu rakibi takip ederek <number of=\"EnemyFollowDuration\">6</number> saniyeliğine ona yönelik görüş sağlar.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "AllyFollowDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "BaseShield": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "EnemyFollowDuration": [
+                    6
+                ],
+                "ShieldAPRatio": [
+                    0.4
+                ],
+                "ShieldDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "60/105/150/195/240 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LuluR",
+            "name": "Vahşi Büyüme",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_giantgrowth.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Lulu, bir takım arkadaşını büyüterek büyük miktarda ilave can kazanmasına ve yakınındaki rakiplerin havaya savrulmalarına yol açar. Sonraki birkaç saniye boyunca Lulu'nun takım arkadaşı yakındaki rakipleri yavaşlatan bir hareye sahip olur.",
+            "description": "Lulu takım arkadaşını büyüterek onun yakınındaki rakipleri havaya savurmasını sağlar. Takım arkadaşı 7 saniyeliğine 300/450/600 (+50% YG) İlave Can kazanır ve yakınındaki rakipler %30/45/60 yavaşlar.",
+            "markup": "Lulu takım arkadaşını büyüterek onun yakınındaki rakipleri <status>havaya savurmasını</status> sağlar. Takım arkadaşı <number of=\"BuffDuration\">7</number> saniyeliğine <scaleHealth><number of=\"TotalBonusHealth\">300/450/600 (+50% YG)</number> İlave Can</scaleHealth> kazanır ve yakınındaki rakipler %<number of=\"SlowPercent\">30/45/60</number> <status>yavaşlar</status>.",
+            "levelUp": [
+                {
+                    "name": "İlave Can",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    400
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "KnockbackDistance": [
+                    275
+                ],
+                "KnockbackDuration": [
+                    1
+                ],
+                "MSMod": [
+                    -0.3,
+                    -0.45,
+                    -0.6
+                ],
+                "SlowPercent": [
+                    30,
+                    45,
+                    60
+                ]
+            },
+            "formulas": {
+                "TotalBonusHealth": {
+                    "text": "300/450/600 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Takım Arkadaşı Koruma",
+        "Kitle Kontrolü"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1450
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LuluBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1450,
+            "missileSpeed": 1450
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LuluCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LuluBasicAttack2",
+            "spellSpeed": 1450,
+            "missileSpeed": 1450
+        },
+        {
+            "kind": "extra",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

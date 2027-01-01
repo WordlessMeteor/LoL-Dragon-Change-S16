@@ -1,0 +1,635 @@
+{
+    "id": 60006,
+    "alias": "Jade_Urgot",
+    "name": "烏爾加特",
+    "title": "劊子手之傲",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60006.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 22.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 51.6,
+        "attackDamagePerLevel": 3.6,
+        "attackRange": 425,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 526,
+        "healthPerLevel": 89,
+        "healthRegen": 1.22,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 275,
+        "manaPerLevel": 55,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 155.5556,
+        "selectionRadius": 136.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_UrgotPassive",
+            "name": "佐恩螺旋增壓器",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgot_passive.png",
+            "ranks": 1,
+            "summary": "烏爾加特的普攻和「酸蝕獵手」會短暫降低目標的殺傷力。",
+            "description": "烏爾加特的普攻和酸蝕獵手會使目標的殺傷力降低15%，持續2.5秒。",
+            "markup": "烏爾加特的普攻和<spellName>酸蝕獵手</spellName>會使目標的殺傷力降低<number of=\"DamageReduction\" times=\"100\" unit=\"%\">15%</number>，持續<number of=\"Duration\">2.5</number>秒。",
+            "values": {
+                "DamageReduction": [
+                    0.15
+                ],
+                "Duration": [
+                    2.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_UrgotQ",
+            "name": "酸蝕獵手",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotacidhunter.png",
+            "ranks": 5,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "烏爾加特發射一枚酸蝕獵手飛彈，對命中的第一個敵軍造成傷害。「酸蝕獵手」會鎖定受到「諾克薩斯酸性彈」影響的敵軍。",
+            "description": "烏爾加特發射一枚飛彈，造成10/40/70/100/130 (+85% 物理攻擊)物理傷害。\n瞄準受到諾克薩斯酸性彈影響的目標時，飛彈會自動鎖定。",
+            "markup": "烏爾加特發射一枚飛彈，造成<physicalDamage><number of=\"TotalDamage\">10/40/70/100/130 (+85% 物理攻擊)</number>物理傷害</physicalDamage>。<br><br>瞄準受到<spellName>諾克薩斯酸性彈</spellName>影響的目標時，飛彈會自動鎖定。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "10/40/70/100/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/40/70/100/130 (+85% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "85% 物理攻擊",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotQ_Home",
+                    "speed": 1800,
+                    "width": 10,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotQ_Line",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_UrgotW",
+            "name": "恐怖電容",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotterrorcapacitor.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 魔力",
+            "range": [
+                490
+            ],
+            "summary": "烏爾加特啟動電容器，獲得護盾。護盾啟動時，烏爾加特的普攻和「酸蝕獵手」會造成緩速效果。",
+            "description": "烏爾加特獲得60/100/140/180/220 (+80% 魔法攻擊) (+8% 最大魔力)護盾，持續7秒。護盾持續期間，烏爾加特的普攻和酸蝕獵手會使目標緩速20/25/30/35/40%，持續1.5秒。",
+            "markup": "烏爾加特獲得<shield><number of=\"TotalShield\">60/100/140/180/220 (+80% 魔法攻擊) (+8% 最大魔力)</number>護盾</shield>，持續<number of=\"Duration\">7</number>秒。護盾持續期間，烏爾加特的普攻和<spellName>酸蝕獵手</spellName>會使目標<status>緩速</status><number of=\"MoveSpeedModifier\" unit=\"%\">20/25/30/35/40%</number>，持續<number of=\"SlowDuration\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "護盾值",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "緩速",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    7
+                ],
+                "ManaRatio": [
+                    0.08
+                ],
+                "MoveSpeedModifier": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ShieldAmount": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "60/100/140/180/220 (+80% 魔法攻擊) (+8% 最大魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "8% 最大魔力",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "displayRange": [
+                490
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_UrgotE",
+            "name": "諾克薩斯酸性彈",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotcorrosivecharge.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "烏爾加特發射一枚酸性榴彈，對範圍內的敵軍造成傷害並降低其物防。",
+            "description": "烏爾加特發射一枚酸性榴彈，使敵軍的物防降低12/14/16/18/20%，並在5秒內造成75/130/185/240/295 (+60% 額外物理攻擊)物理傷害。",
+            "markup": "烏爾加特發射一枚酸性榴彈，使敵軍的物防降低<number of=\"ArmourReduction\" times=\"-100\" unit=\"%\">12/14/16/18/20%</number>，並在<number of=\"Duration\">5</number>秒內造成<physicalDamage><number of=\"TotalDamage\">75/130/185/240/295 (+60% 額外物理攻擊)</number>物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "75/130/185/240/295"
+                },
+                {
+                    "name": "物理防禦降低 %",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -0.12,
+                    -0.14,
+                    -0.16,
+                    -0.18,
+                    -0.2
+                ],
+                "BaseDamage": [
+                    75,
+                    130,
+                    185,
+                    240,
+                    295
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/130/185/240/295 (+60% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                130,
+                                185,
+                                240,
+                                295
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 額外物理攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotCorrosiveDebuff",
+                    "speed": 1750,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotE_Boom",
+                    "speed": 1500,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_UrgotR",
+            "name": "超時空傳送器",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotpositionreverser.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                550,
+                700,
+                850
+            ],
+            "summary": "烏爾加特為「超時空傳送器」充能，準備與目標互換位置。充能期間，目標會被壓制。他交換位置後會獲得額外雙防。",
+            "description": "烏爾加特壓制一名敵方英雄並充能1秒，成功時會與目標互換位置，並使其緩速40%，持續3秒。\n充能開始時，烏爾加特獲得60/90/120物防和魔防，持續5秒。",
+            "markup": "烏爾加特<status>壓制</status>一名敵方英雄並充能<number of=\"ChannelDuration\">1</number>秒，成功時會與目標互換位置，並使其<status>緩速</status><number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>，持續<number of=\"SlowDuration\">3</number>秒。<br><br>充能開始時，烏爾加特獲得<scaleArmor><number of=\"DefenseIncrease\">60/90/120</number>物防</scaleArmor>和<scaleMR>魔防</scaleMR>，持續<number of=\"DefenseDuration\">5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "距離",
+                    "text": "550/700/850"
+                },
+                {
+                    "name": "物理防禦和魔法防禦",
+                    "text": "60/90/120"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ChannelDuration": [
+                    1
+                ],
+                "DefenseDuration": [
+                    5
+                ],
+                "DefenseIncrease": [
+                    60,
+                    90,
+                    120
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotR_Missile",
+                    "speed": 1000,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotR_Missile2",
+                    "speed": 1000,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                550,
+                700,
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "決鬥者",
+        "持續輸出"
+    ],
+    "attack": {
+        "castTime": 0.20010245,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_UrgotBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_UrgotCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UrgotBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UrgotBasicAttack3_JAde",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

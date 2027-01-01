@@ -1,0 +1,737 @@
+{
+    "id": 26,
+    "alias": "Zilean",
+    "name": "Zilean",
+    "title": "paznicul timpului",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/26.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 24,
+        "armorPerLevel": 5,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 574,
+        "healthPerLevel": 96,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 452,
+        "manaPerLevel": 50,
+        "manaRegen": 2.27,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 185,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeightenedLearning",
+            "name": "Clepsidră",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_passive.png",
+            "ranks": 1,
+            "range": [
+                825
+            ],
+            "summary": "Zilean înmagazinează timp sub formă de experiență pe care o poate oferi aliaților. După ce strânge suficientă experiență pentru a ajuta un aliat să treacă la nivelul următor, poate da clic dreapta pe acesta pentru a i-o oferi. Zilean primește și el cantitatea de experiență pe care le-o oferă celorlalți.",
+            "description": "Zilean înmagazinează timp, transformându-l în 2/3.5/5/6 (Nivel 1/6/11/16) experiență la fiecare 5 secunde. Le poate oferi această experiență aliaților când are suficientă pentru a-i ajuta să crească în nivel, dând clic dreapta pe ei. În urma transferului, Zilean primește și el aceeași cantitate de experiență. Efectul are un timp de reactivare de 120 sec.",
+            "details": "Experiență oferită în total: 1 per cumul.\nExperiența nu poate fi oferită în timpul luptelor.",
+            "markup": "Zilean înmagazinează timp, transformându-l în <number of=\"XPPer5\">2/3.5/5/6 (Nivel 1/6/11/16)</number> experiență la fiecare 5 secunde. Le poate oferi această experiență aliaților când are suficientă pentru a-i ajuta să crească în nivel, dând clic dreapta pe ei. În urma transferului, Zilean primește și el aceeași cantitate de experiență. Efectul are un timp de reactivare de <number of=\"PassiveCooldown\">120</number> sec.",
+            "values": {
+                "GamemodeInteger": [
+                    1
+                ],
+                "PassiveCooldown": [
+                    120
+                ]
+            },
+            "formulas": {
+                "TotalXP": {
+                    "text": "1 per cumul",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 per cumul",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "XPPer5": {
+                    "text": "2/3.5/5/6 (Nivel 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "{e359ec0d}": {
+                    "text": "0.8/1.4/2/2.4 (Nivel 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2.4,
+                                2.4,
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveCooldown": [
+                            90
+                        ]
+                    },
+                    "description": "Zilean înmagazinează timp, transformându-l în 2/3.5/5/6 (Nivel 1/6/11/16) experiență la fiecare 5 secunde. Le poate oferi această experiență aliaților când are suficientă pentru a-i ajuta să crească în nivel, dând clic dreapta pe ei. În urma transferului, Zilean primește și el aceeași cantitate de experiență. Efectul are un timp de reactivare de 90 sec.",
+                    "markup": "Zilean înmagazinează timp, transformându-l în <number of=\"XPPer5\">2/3.5/5/6 (Nivel 1/6/11/16)</number> experiență la fiecare 5 secunde. Le poate oferi această experiență aliaților când are suficientă pentru a-i ajuta să crească în nivel, dând clic dreapta pe ei. În urma transferului, Zilean primește și el aceeași cantitate de experiență. Efectul are un timp de reactivare de <number of=\"PassiveCooldown\">90</number> sec."
+                },
+                "CHERRY": {
+                    "values": {
+                        "GainLevelsEveryXRounds": [
+                            3
+                        ],
+                        "GamemodeInteger": [
+                            2
+                        ],
+                        "PassiveCooldown": [
+                            90
+                        ]
+                    },
+                    "description": "Zilean înmagazinează timp, transformându-l în 2/3.5/5/6 (Nivel 1/6/11/16) experiență la fiecare 5 secunde și primește echivalentul unui nivel la fiecare 3 runde. Le poate oferi această experiență aliaților când are suficientă pentru a-i ajuta să crească în nivel, dând clic dreapta pe ei. În urma transferului, Zilean primește și el aceeași cantitate de experiență. Efectul are un timp de reactivare de 90 sec.",
+                    "markup": "Zilean înmagazinează timp, transformându-l în <number of=\"XPPer5\">2/3.5/5/6 (Nivel 1/6/11/16)</number> experiență la fiecare 5 secunde și primește echivalentul unui nivel la fiecare <number of=\"GainLevelsEveryXRounds\">3</number> runde. Le poate oferi această experiență aliaților când are suficientă pentru a-i ajuta să crească în nivel, dând clic dreapta pe ei. În urma transferului, Zilean primește și el aceeași cantitate de experiență. Efectul are un timp de reactivare de <number of=\"PassiveCooldown\">90</number> sec."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveCooldown": [
+                            90
+                        ]
+                    },
+                    "description": "Zilean înmagazinează timp, transformându-l în 2/3.5/5/6 (Nivel 1/6/11/16) experiență la fiecare 5 secunde. Le poate oferi această experiență aliaților când are suficientă pentru a-i ajuta să crească în nivel, dând clic dreapta pe ei. În urma transferului, Zilean primește și el aceeași cantitate de experiență. Efectul are un timp de reactivare de 90 sec.",
+                    "markup": "Zilean înmagazinează timp, transformându-l în <number of=\"XPPer5\">2/3.5/5/6 (Nivel 1/6/11/16)</number> experiență la fiecare 5 secunde. Le poate oferi această experiență aliaților când are suficientă pentru a-i ajuta să crească în nivel, dând clic dreapta pe ei. În urma transferului, Zilean primește și el aceeași cantitate de experiență. Efectul are un timp de reactivare de <number of=\"PassiveCooldown\">90</number> sec."
+                }
+            },
+            "castRange": [
+                825
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "ZileanQ",
+            "name": "Bombă cu ceas",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mană",
+            "range": [
+                900
+            ],
+            "summary": "Aruncă o bombă într-o anumită zonă, care apoi se atașează de orice unitate care se apropie de ea (primii afectați sunt campionii). Bomba explodează după 3 secunde, provocând daune AoE. Dacă o ''Bombă cu ceas'' este detonată prematur de o altă ''Bombă cu ceas'', aceasta amețește de asemenea inamicii.",
+            "description": "Zilean aruncă o bombă cu ceas care se atașează de prima unitate care se apropie la distanță mică. După 3 secunde, bomba se detonează, provocând 75/115/165/230/300 (+90% AP) daune magice.\nDacă o bombă se atașează de o unitate care are deja una, prima bombă se detonează imediat și amețește inamicii din zonă timp de 1.1/1.2/1.3/1.4/1.5 secunde.",
+            "details": "Bomba se va atașa cu prioritate de campioni și de unitățile care au deja o bombă.",
+            "markup": "Zilean aruncă o bombă cu ceas care se atașează de prima unitate care se apropie la distanță mică. După <number of=\"FuseDuration\">3</number> secunde, bomba se detonează, provocând <magicDamage><number of=\"TotalDamage\">75/115/165/230/300 (+90% AP)</number> daune magice</magicDamage>.<br><br>Dacă o bombă se atașează de o unitate care are deja una, prima bombă se detonează imediat și <status>amețește</status> inamicii din zonă timp de <number of=\"StunDuration\">1.1/1.2/1.3/1.4/1.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Daune",
+                    "text": "75/115/165/230/300"
+                },
+                {
+                    "name": "Durată amețire",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BombBaseDamage": [
+                    75,
+                    115,
+                    165,
+                    230,
+                    300
+                ],
+                "FuseDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/165/230/300 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                165,
+                                230,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "ZileanQAttachMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQAttachMissileMinion",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQAttachMissileShort",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQAttachMissileTall",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.45,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZileanW",
+            "name": "Întoarcere în timp",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 mană",
+            "range": [
+                600
+            ],
+            "summary": "Zilean se pregătește pentru confruntările viitoare și reduce timpii de reactivare pentru celelalte abilități de bază.",
+            "description": "Zilean întoarce timpul, reducând timpii de reactivare ai celorlalte abilități de bază cu 10 secunde.",
+            "markup": "Zilean întoarce timpul, reducând timpii de reactivare ai celorlalte abilități de bază cu <number of=\"CooldownReduction\">10</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "CooldownReduction": [
+                    10
+                ],
+                "ManaCost": [
+                    35
+                ],
+                "UNUSED": [
+                    0
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TimeWarp",
+            "name": "Deformarea timpului",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_e.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                550
+            ],
+            "summary": "Zilean distorsionează timpul în jurul oricărei unități, reducând viteza de mișcare a inamicilor sau mărind viteza de mișcare a aliaților pentru scurt timp.",
+            "description": "Zilean încetinește un campion inamic cu 40/55/70/85/99% sau îi oferă unui campion aliat 40/55/70/85/99% viteză de mișcare timp de 2.5 secunde.",
+            "markup": "Zilean <status>încetinește</status> un campion inamic cu <number of=\"SpeedAmount\" unit=\"%\">40/55/70/85/99%</number> sau îi oferă unui campion aliat <speed><number of=\"SpeedAmount\" unit=\"%\">40/55/70/85/99%</number> viteză de mișcare</speed> timp de <number of=\"Duration\">2.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Încetinire",
+                    "text": "40/55/70/85/99%"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "40/55/70/85/99%"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5
+                ],
+                "SpeedAmount": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    99
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ChronoShift",
+            "name": "Transfer în timp",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                125,
+                150,
+                175
+            ],
+            "costText": "125/150/175 Mană",
+            "range": [
+                900
+            ],
+            "summary": "Zilean apără campionul aliat cu o rună temporală de protecție, teleportând campionul înapoi în timp dacă a suferit daune letale.",
+            "description": "Zilean îi oferă unui campion aliat o rună temporală protectoare timp de 5 secunde. Dacă ținta suferă daune letale, runa dă înapoi timpul, plasând-o într-o stază timp de 3 secunde, apoi reînviind-o și refăcându-i 600/850/1100 (+200% AP) viață.",
+            "details": "Unitățile aflate în stază nu se pot mișca și nu pot acționa, sunt invulnerabile și imposibil de țintit.",
+            "markup": "Zilean îi oferă unui campion aliat o rună temporală protectoare timp de <number of=\"RDuration\">5</number> secunde. Dacă ținta suferă daune letale, runa dă înapoi timpul, plasând-o într-o stază timp de <number of=\"ReviveStateDuration\">3</number> secunde, apoi reînviind-o și refăcându-i <healing><number of=\"RTotalHeal\">600/850/1100 (+200% AP)</number> viață</healing>.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "125/150/175"
+                },
+                {
+                    "name": "Vindecare",
+                    "text": "600/850/1100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "RBaseHeal": [
+                    600,
+                    850,
+                    1100
+                ],
+                "RDuration": [
+                    5
+                ],
+                "ReviveStateDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "RTotalHeal": {
+                    "text": "600/850/1100 (+200% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                600,
+                                850,
+                                1100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% AP",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "RTotalHeal": {
+                            "text": "600/850/1100 (+250% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        600,
+                                        850,
+                                        1100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "250% AP",
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zilean îi oferă unui campion aliat o rună temporală protectoare timp de 5 secunde. Dacă ținta suferă daune letale, runa dă înapoi timpul, plasând-o într-o stază timp de 3 secunde, apoi reînviind-o și refăcându-i 600/850/1100 (+250% AP) viață.",
+                    "markup": "Zilean îi oferă unui campion aliat o rună temporală protectoare timp de <number of=\"RDuration\">5</number> secunde. Dacă ținta suferă daune letale, runa dă înapoi timpul, plasând-o într-o stază timp de <number of=\"ReviveStateDuration\">3</number> secunde, apoi reînviind-o și refăcându-i <healing><number of=\"RTotalHeal\">600/850/1100 (+250% AP)</number> viață</healing>."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "RTotalHeal": {
+                            "text": "600/850/1100 (+250% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        600,
+                                        850,
+                                        1100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "250% AP",
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zilean îi oferă unui campion aliat o rună temporală protectoare timp de 5 secunde. Dacă ținta suferă daune letale, runa dă înapoi timpul, plasând-o într-o stază timp de 3 secunde, apoi reînviind-o și refăcându-i 600/850/1100 (+250% AP) viață.",
+                    "markup": "Zilean îi oferă unui campion aliat o rună temporală protectoare timp de <number of=\"RDuration\">5</number> secunde. Dacă ținta suferă daune letale, runa dă înapoi timpul, plasând-o într-o stază timp de <number of=\"ReviveStateDuration\">3</number> secunde, apoi reînviind-o și refăcându-i <healing><number of=\"RTotalHeal\">600/850/1100 (+250% AP)</number> viață</healing>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Controlul maselor",
+        "Protecție aliați"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01423
+        }
+    ],
+    "attack": {
+        "castTime": 0.27355623,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZileanBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "ZileanCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "ZileanBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

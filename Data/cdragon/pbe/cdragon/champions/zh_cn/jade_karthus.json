@@ -1,0 +1,590 @@
+{
+    "id": 60030,
+    "alias": "Jade_Karthus",
+    "name": "卡尔萨斯",
+    "title": "死亡颂唱者",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60030.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 450,
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 45.45,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 465,
+        "healthPerLevel": 75,
+        "healthRegen": 1.21,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 331,
+        "manaPerLevel": 61,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KarthusDeathDefied",
+            "name": "死亡契约",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_defied.png",
+            "ranks": 1,
+            "summary": "在死亡时，卡尔萨斯会化为一个灵体，能够在死亡状态下继续施放技能，持续一小段时间。",
+            "description": "在死亡时，卡尔萨斯会化为一个灵体，让他能够免费地施放技能，持续7秒。",
+            "markup": "在死亡时，卡尔萨斯会化为一个灵体，让他能够免费地施放技能，持续<number of=\"PassiveDuration\">7</number>秒。",
+            "values": {
+                "PassiveDuration": [
+                    7
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KarthusLayWaste",
+            "name": "荒芜",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_laywaste.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20,
+                26,
+                32,
+                38,
+                44
+            ],
+            "costText": "20/26/32/38/44 法力",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                1
+            ],
+            "range": [
+                875
+            ],
+            "summary": "卡尔萨斯在目标区域释放一次有延迟的爆炸魔法，对区域内的所有敌人造成伤害。",
+            "description": "制造一次有延迟的爆裂，对附近的每个敌人造成40/60/80/100/120 (+30% 法术强度)魔法伤害，如果范围内只有1个敌人，那么此技能会造成双倍伤害。",
+            "markup": "制造一次有延迟的爆裂，对附近的每个敌人造成<magicDamage><number of=\"QDamage\">40/60/80/100/120 (+30% 法术强度)</number>魔法伤害</magicDamage>，如果范围内只有1个敌人，那么此技能会造成双倍伤害。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "20/26/32/38/44"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "40/60/80/100/120 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "QSingleTargetDamage": {
+                    "text": "80/120/160/200/240 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                875
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KarthusWallOfPain",
+            "name": "痛苦之墙",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_wallofpain.png",
+            "ranks": 5,
+            "cooldown": [
+                18
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                1000
+            ],
+            "summary": "卡尔萨斯创造一道可通过的魔能之墙。所有穿过墙体的敌方单位都会被暂时降低移动速度和魔法抗性。",
+            "description": "在目标位置创造一道持续5秒的墙体。穿过墙体的敌人会被减少15%魔法抗性，并被减速40/50/60/70/80%，持续5秒(但减速效果会随时间持续衰减)。",
+            "markup": "在目标位置创造一道持续<number of=\"Duration\">5</number>秒的墙体。穿过墙体的敌人会被减少<number of=\"MagicReduction\" times=\"-100\" unit=\"%\">15%</number>魔法抗性，并被<status>减速</status><number of=\"Slow\" times=\"-100\" unit=\"%\">40/50/60/70/80%</number>，持续<number of=\"Duration\">5</number>秒(但减速效果会随时间持续衰减)。",
+            "levelUp": [
+                {
+                    "name": "墙体宽度",
+                    "text": "800/900/1000/1100/1200"
+                },
+                {
+                    "name": "移动减速",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "Iterations": [
+                    17,
+                    19,
+                    21,
+                    23,
+                    25
+                ],
+                "MagicReduction": [
+                    -0.15
+                ],
+                "Slow": [
+                    -0.4,
+                    -0.5,
+                    -0.6,
+                    -0.7,
+                    -0.8
+                ],
+                "WallWidth": [
+                    800,
+                    900,
+                    1000,
+                    1100,
+                    1200
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KarthusDefile",
+            "name": "亵渎",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_defile.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                30,
+                42,
+                54,
+                66,
+                78
+            ],
+            "costText": "每秒30/42/54/66/78法力",
+            "range": [
+                550
+            ],
+            "summary": "卡尔萨斯被动地从他的猎物那里窃取法力，每杀死一个敌人就会获得法力。卡尔萨斯也可以转化这种力量，用猎物的灵魂环绕自身，对附近的敌人造成伤害，但会急速消耗他自己的法力。",
+            "description": "关闭：当卡尔萨斯击杀一个单位时，会回复20/27/34/41/48法力值。\n开启：每秒对附近的敌人造成30/50/70/90/110 (+20% 法术强度)魔法伤害。",
+            "markup": "<toggle>关闭：</toggle>当卡尔萨斯击杀一个单位时，会回复<scaleMana><number of=\"ManaRestoreOnKill\">20/27/34/41/48</number>法力值</scaleMana>。<br><br><toggle>开启：</toggle>每秒对附近的敌人造成<magicDamage><number of=\"TotalDPS\">30/50/70/90/110 (+20% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "每秒伤害",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "30/42/54/66/78"
+                },
+                {
+                    "name": "法力回复",
+                    "text": "20/27/34/41/48"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.2
+                ],
+                "DamagePerSecond": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "ManaRestoreOnKill": [
+                    20,
+                    27,
+                    34,
+                    41,
+                    48
+                ]
+            },
+            "formulas": {
+                "TotalDPS": {
+                    "text": "30/50/70/90/110 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{57456bbc}": {
+                    "text": "7.5/12.5/17.5/22.5/27.5 (+5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                12.5,
+                                17.5,
+                                22.5,
+                                27.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 法术强度",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KarthusFallenOne",
+            "name": "挽歌",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_deathray.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "cost": [
+                150,
+                175,
+                200
+            ],
+            "costText": "150/175/200 法力",
+            "range": [
+                10000
+            ],
+            "summary": "在引导之后，卡尔萨斯就会对所有敌方英雄造成伤害。",
+            "description": "在引导3秒后，卡尔萨斯就会对所有敌方英雄造成250/400/550 (+60% 法术强度)魔法伤害。",
+            "markup": "在引导<number of=\"ChannelDuration\">3</number>秒后，卡尔萨斯就会对所有敌方英雄造成<magicDamage><number of=\"TotalDamage\">250/400/550 (+60% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "250/400/550"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "200/180/160"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "150/175/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    250,
+                    400,
+                    550
+                ],
+                "ChannelDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "250/400/550 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                400,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "群体效果",
+        "持续伤害"
+    ],
+    "attack": {
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KarthusBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KarthusCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KarthusBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

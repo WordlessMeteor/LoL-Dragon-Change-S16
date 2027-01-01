@@ -1,0 +1,971 @@
+{
+    "id": 777,
+    "alias": "Yone",
+    "name": "ヨネ",
+    "title": "忘られざる者",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/777.png",
+    "resource": "つむじ風",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.9,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 500,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YonePassive",
+            "name": "狩鬼道",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonepassive.png",
+            "ranks": 1,
+            "summary": "通常攻撃2回ごとに魔法ダメージを与える。さらに、クリティカル率が増加する。",
+            "description": "鋼と霊: 2本の刀を使い、通常攻撃2回ごとに50%の魔法ダメージを与える。\n不屈の心: クリティカル率が100%増加するが、クリティカルダメージが200%に減少する。クリティカル率が100%を超えた分は1%あたり0.5の増加攻撃力に変換される。",
+            "details": "「不屈の心」は先に他のクリティカル率の増減を適用してから計算される。\n現在のボーナス: クリティカル率@f2@%、増加攻撃力@f3@",
+            "markup": "<spellPassive>鋼と霊:</spellPassive> 2本の刀を使い、通常攻撃2回ごとに<magicDamage><number of=\"MagicDamageSplit\" times=\"100\" unit=\"%\">50%</number>の魔法ダメージ</magicDamage>を与える。<br><br><spellPassive>不屈の心:</spellPassive> クリティカル率が<number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>増加するが、クリティカルダメージが<number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>に減少する。クリティカル率が100%を超えた分は1%あたり<physicalDamage><number of=\"YoneCritToAD\" times=\"0.01\">0.5</number>の増加攻撃力</physicalDamage>に変換される。",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "MagicDamageSplit": [
+                    0.5
+                ],
+                "YoneCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YoneQ",
+            "name": "斬命刀",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoneq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "コスト無し",
+            "range": [
+                450
+            ],
+            "summary": "前方に突きを放ち、直線上の敵すべてにダメージを与える。\nこのスキルが命中すると「つむじ風」のスタックを数秒間得る。2スタックになると、「斬命刀」を使用した際、一陣の風をまとって前方にダッシュし、敵をノックアップさせる。",
+            "description": "前方に突きを放ち、25/50/75/100/125 (+105% 攻撃力)の物理ダメージを与える。\n命中時に6秒間スタックを獲得する。2スタック時にこのスキルを使用すると一陣の風をまとって前方にダッシュし、0.75秒間ノックアップさせて25/50/75/100/125 (+105% 攻撃力)の物理ダメージを与える。",
+            "details": "このスキルは通常攻撃のように機能し、クリティカル時には25/50/75/100/125 (+210% 攻撃力)の物理ダメージを与え、最初に命中した敵に 通常攻撃時効果とライフスティールを適用する。行動妨害効果を受けると、このスキルは中断される。クールダウンと詠唱時間は攻撃速度に応じて短縮される。",
+            "markup": "前方に突きを放ち、<physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<br><br>命中時に<number of=\"BuffDuration\">6</number>秒間スタックを獲得する。2スタック時にこのスキルを使用すると一陣の風をまとって前方にダッシュし、<number of=\"Q3KnockupDuration\">0.75</number>秒間<status>ノックアップ</status>させて<physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Q3AoESize": [
+                    100
+                ],
+                "Q3DashSpeed": [
+                    1500
+                ],
+                "Q3KnockupDuration": [
+                    0.75
+                ],
+                "Q3KnockupHeight": [
+                    0.5
+                ],
+                "Q3MaxDistance": [
+                    450
+                ],
+                "Q3MinDistance": [
+                    450
+                ],
+                "QAttackSpeedCDMax": [
+                    0.66667
+                ],
+                "QAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "QBaseCastTime": [
+                    0.35
+                ],
+                "Width": [
+                    80
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "25/50/75/100/125 (+105% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% 攻撃力",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "25/50/75/100/125 (+210% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% 攻撃力",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "YoneQ3Missile",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YoneW",
+            "name": "霊断刀",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonew.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "コスト無し",
+            "range": [
+                700
+            ],
+            "summary": "前方をなぎ払い、扇状の範囲内にいるすべての敵にダメージを与え、シールドを獲得する。シールド量はなぎ払いが命中したチャンピオンの数に応じて増加する。\n攻撃速度が増加すると「霊断刀」のクールダウンと詠唱時間が短縮される。",
+            "description": "前方をなぎ払い、5/10/15/20/25(+最大体力の4/4.5/5/5.5/6%)の物理ダメージと5/10/15/20/25(+最大体力の4/4.5/5/5.5/6%)の魔法ダメージを与える。\nこの攻撃が敵に命中すると、1.5秒間耐久値40–90 (レベル 1–18) (+65% 増加攻撃力)のシールドを獲得する。シールド量は命中したチャンピオンの数に応じて増加する。",
+            "details": "シールド量はチャンピオン1体に命中すると100%増加し、2体目以降は1体ごとに50%増加する。\nこのスキルのクールダウンと詠唱時間は攻撃速度に応じて短縮される。\nミニオンに対する合計ダメージは最低でも30–400 (レベル 1–18)になる。",
+            "markup": "前方をなぎ払い、<physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number>(+最大体力の<number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number>)の物理ダメージ</physicalDamage>と<magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number>(+最大体力の<number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number>)の魔法ダメージ</magicDamage>を与える。<br><br>この攻撃が敵に命中すると、<number of=\"ShieldDuration\">1.5</number>秒間<shield>耐久値<number of=\"WShield\">40–90 (レベル 1–18) (+65% 増加攻撃力)</number>のシールド</shield>を獲得する。<shield>シールド</shield>量は命中したチャンピオンの数に応じて増加する。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "最大体力に対する合計ダメージ率",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealing": [
+                    0
+                ],
+                "BaseShield": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "ConeWidth": [
+                    40
+                ],
+                "FirstChampShieldMultiplier": [
+                    1
+                ],
+                "HealthStealMultiplier": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ],
+                "MinionMod": [
+                    0.25
+                ],
+                "SecondChampShieldMultiplier": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldbADRatio": [
+                    0.65
+                ],
+                "WAttackSpeedCDMax": [
+                    0.57142
+                ],
+                "WAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "WAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "WAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "WBaseCastTime": [
+                    0.5
+                ],
+                "WCritMultiplier": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinimumDamageMinions": {
+                    "text": "30–400 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                240,
+                                280,
+                                320,
+                                360,
+                                400
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150–320 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270,
+                                280,
+                                290,
+                                300,
+                                310,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "WDamage": {
+                    "text": "10/20/30/40/50 (+100% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "WShield": {
+                    "text": "40–90 (レベル 1–18) (+65% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                42.9412,
+                                45.8824,
+                                48.8235,
+                                51.7647,
+                                54.7059,
+                                57.6471,
+                                60.5882,
+                                63.5294,
+                                66.4706,
+                                69.4118,
+                                72.3529,
+                                75.2941,
+                                78.2353,
+                                81.1765,
+                                84.1176,
+                                87.0588,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% 増加攻撃力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "{8dfeb810}": {
+                    "text": "20–100% (レベル 1–18) 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20–100% (レベル 1–18) 攻撃力",
+                            "levels": [
+                                0.2,
+                                0.247059,
+                                0.294118,
+                                0.341176,
+                                0.388235,
+                                0.435294,
+                                0.482353,
+                                0.529412,
+                                0.576471,
+                                0.623529,
+                                0.670588,
+                                0.717647,
+                                0.764706,
+                                0.811765,
+                                0.858824,
+                                0.905882,
+                                0.952941,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldbADRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "WShield": {
+                            "text": "40–90 (レベル 1–18) (+75% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        42.9412,
+                                        45.8824,
+                                        48.8235,
+                                        51.7647,
+                                        54.7059,
+                                        57.6471,
+                                        60.5882,
+                                        63.5294,
+                                        66.4706,
+                                        69.4118,
+                                        72.3529,
+                                        75.2941,
+                                        78.2353,
+                                        81.1765,
+                                        84.1176,
+                                        87.0588,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% 増加攻撃力",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "前方をなぎ払い、5/10/15/20/25(+最大体力の4/4.5/5/5.5/6%)の物理ダメージと5/10/15/20/25(+最大体力の4/4.5/5/5.5/6%)の魔法ダメージを与える。\nこの攻撃が敵に命中すると、1.5秒間耐久値40–90 (レベル 1–18) (+75% 増加攻撃力)のシールドを獲得する。シールド量は命中したチャンピオンの数に応じて増加する。",
+                    "markup": "前方をなぎ払い、<physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number>(+最大体力の<number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number>)の物理ダメージ</physicalDamage>と<magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number>(+最大体力の<number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number>)の魔法ダメージ</magicDamage>を与える。<br><br>この攻撃が敵に命中すると、<number of=\"ShieldDuration\">1.5</number>秒間<shield>耐久値<number of=\"WShield\">40–90 (レベル 1–18) (+75% 増加攻撃力)</number>のシールド</shield>を獲得する。<shield>シールド</shield>量は命中したチャンピオンの数に応じて増加する。"
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YoneE",
+            "name": "縛魂の解放",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonee.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "costText": "コスト無し",
+            "range": [
+                25000
+            ],
+            "summary": "自身の霊魂が肉体を離れ、移動速度が増加する。スキル終了時にこの霊魂は肉体に強制的に戻り、霊魂として与えたダメージの一部をもう一度与える。",
+            "description": "5秒間霊魂形態となり、効果時間中は肉体をその場に残して、移動速度が10%から30%まで徐々に増加する。\n霊魂形態が終了すると肉体に戻され、効果時間中にチャンピオンに通常攻撃またはスキルで与えた全ダメージの25/27.5/30/32.5/35%をもう一度与える。霊魂形態中にこのスキルを再発動できる。\n再発動: 霊魂形態が早めに終了する。",
+            "details": "強力な行動妨害を受けている最中は肉体に戻ることができない。",
+            "markup": "<number of=\"ReturnTimer\">5</number>秒間霊魂形態となり、効果時間中は肉体をその場に残して、<speed>移動速度が<number of=\"StartingMS\" times=\"100\" unit=\"%\">10%</number></speed>から<speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30%</number>まで徐々に増加</speed>する。<br><br>霊魂形態が終了すると肉体に戻され、効果時間中にチャンピオンに通常攻撃またはスキルで与えた全ダメージの<number of=\"DeathmarkPercent\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35%</number>をもう一度与える。霊魂形態中にこのスキルを<recast>再発動</recast>できる。<br><br><recast>再発動: </recast>霊魂形態が早めに終了する。",
+            "levelUp": [
+                {
+                    "name": "繰り返しダメージ",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "DeathmarkBase": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "DeathmarkPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "EDashRange": [
+                    300
+                ],
+                "EDashSpeed": [
+                    1200
+                ],
+                "MissingHealthPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "MovementSpeed": [
+                    0.3
+                ],
+                "OnHitIncrease": [
+                    0.25
+                ],
+                "RecastLockout": [
+                    0.5
+                ],
+                "ReturnTimer": [
+                    5
+                ],
+                "StartingMS": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{df232269}": {
+                    "text": "20/35/50/65/80 (+25% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% 攻撃力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "YoneR",
+            "name": "冥封一閃",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoner.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "コスト無し",
+            "range": [
+                1000
+            ],
+            "summary": "直線上の最後にいるチャンピオンの背後に強力な斬撃を与えてブリンクし、当たった敵すべてを自身の方向に引き寄せる。",
+            "description": "通り道にいた敵すべてに100/200/300 (+40% 増加攻撃力)の物理ダメージと100/200/300 (+40% 増加攻撃力)の魔法ダメージを与え、攻撃が当たった最後のチャンピオンの背後に瞬間移動して、命中した敵すべてを自身の方向にノックアップさせる。",
+            "details": "敵チャンピオンに攻撃が当たらなかった場合は最大距離までブリンクする。",
+            "markup": "通り道にいた敵すべてに<physicalDamage><number of=\"TooltipDamage\">100/200/300 (+40% 増加攻撃力)</number>の物理ダメージ</physicalDamage>と<magicDamage><number of=\"TooltipDamage\">100/200/300 (+40% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与え、攻撃が当たった最後のチャンピオンの背後に瞬間移動して、命中した敵すべてを自身の方向に<status>ノックアップ</status>させる。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "BlinkDistanceBehindTarget": [
+                    200
+                ],
+                "RKnockTowardsDampener": [
+                    0.8
+                ],
+                "RKnockTowardsSpeed": [
+                    3000
+                ],
+                "RKnockupDuration": [
+                    0.75
+                ],
+                "RKnockupHeight": [
+                    0.5
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+80% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 増加攻撃力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TooltipDamage": {
+                    "text": "100/200/300 (+40% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 増加攻撃力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "200/400/600 (+100% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 増加攻撃力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipDamage": {
+                            "text": "100/200/300 (+50% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 増加攻撃力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "通り道にいた敵すべてに100/200/300 (+50% 増加攻撃力)の物理ダメージと100/200/300 (+50% 増加攻撃力)の魔法ダメージを与え、攻撃が当たった最後のチャンピオンの背後に瞬間移動して、命中した敵すべてを自身の方向にノックアップさせる。",
+                    "markup": "通り道にいた敵すべてに<physicalDamage><number of=\"TooltipDamage\">100/200/300 (+50% 増加攻撃力)</number>の物理ダメージ</physicalDamage>と<magicDamage><number of=\"TooltipDamage\">100/200/300 (+50% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与え、攻撃が当たった最後のチャンピオンの背後に瞬間移動して、命中した敵すべてを自身の方向に<status>ノックアップ</status>させる。"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "機動性",
+        "デュエリスト"
+    ],
+    "since": "10.16",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03713
+        },
+        {
+            "position": "TOP",
+            "share": 0.03513
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YoneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

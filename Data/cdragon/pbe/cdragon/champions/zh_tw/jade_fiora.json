@@ -1,0 +1,612 @@
+{
+    "id": 60114,
+    "alias": "Jade_Fiora",
+    "name": "菲歐拉",
+    "title": "孤高劍客",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60114.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.7,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.672,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.672,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 535,
+        "healthPerLevel": 85,
+        "healthRegen": 1.26,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FioraPassive",
+            "name": "決鬥者",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_duelist.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "菲歐拉在造成傷害時會逐漸回復生命。攻擊英雄可累加此效果。",
+            "description": "菲歐拉每次造成物理傷害時，會在6秒內回復8–25 (等級 1–18)生命。\n攻擊英雄可累加此效果，最多4層。",
+            "markup": "菲歐拉每次造成<physicalDamage>物理傷害</physicalDamage>時，會在<number of=\"HealDuration\">6</number>秒內回復<healing><number of=\"PassiveHealAmount\">8–25 (等級 1–18)</number>生命</healing>。<br><br>攻擊英雄可累加此效果，最多<number of=\"MaxHealStacks\">4</number>層。",
+            "values": {
+                "HealDuration": [
+                    6
+                ],
+                "MaxHealStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PassiveHealAmount": {
+                    "text": "8–25 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FioraQ",
+            "name": "移形之體",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_lunge.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                600
+            ],
+            "summary": "菲歐拉向前衝刺攻擊目標，造成物理傷害。菲歐拉可在幾秒內再次衝刺，且不會消耗魔力。",
+            "description": "菲歐拉向前衝刺攻擊目標，造成40/65/90/115/140 (+60% 額外物理攻擊)物理傷害。\n菲歐拉可於4秒內重施此技能進行衝刺，且不消耗魔力。",
+            "markup": "菲歐拉向前衝刺攻擊目標，造成<physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+60% 額外物理攻擊)</number>物理傷害</physicalDamage>。<br><br>菲歐拉可於<number of=\"RecastWindow\">4</number>秒內<recast>重施</recast>此技能進行衝刺，且不消耗<scaleMana>魔力</scaleMana>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DashMovespeedBonus": [
+                    1200
+                ],
+                "MSBonus": [
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13,
+                    0.15
+                ],
+                "RecastWindow": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+60% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 額外物理攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FioraW",
+            "name": "斗轉之力",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_parry.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 魔力",
+            "range": [
+                750
+            ],
+            "summary": "菲歐拉提升物攻。發動時，菲歐拉會招架下一次普攻，並以魔法傷害反擊攻擊者。對英雄、野怪和大型士兵有效。",
+            "description": "被動：菲歐拉的物攻提升10/15/20/25/30。\n主動：菲歐拉在1.5秒內格擋下一次普攻，並向攻擊者反彈60/110/160/210/260 (+100% 魔法攻擊)魔法傷害。對英雄、野怪和大型士兵有效。",
+            "markup": "<spellPassive>被動：</spellPassive>菲歐拉的<physicalDamage>物攻</physicalDamage>提升<physicalDamage><number of=\"BonusAD\">10/15/20/25/30</number></physicalDamage>。<br><br><spellActive>主動：</spellActive>菲歐拉在<number of=\"ParryDuration\">1.5</number>秒內格擋下一次普攻，並向攻擊者反彈<magicDamage><number of=\"{ec09df95}\">60/110/160/210/260 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>。對英雄、野怪和大型士兵有效。",
+            "levelUp": [
+                {
+                    "name": "額外物攻",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "傷害",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "BonusAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ParryDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{ec09df95}": {
+                    "text": "60/110/160/210/260 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_FioraW_Missile",
+                    "speed": 1400,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FioraE",
+            "name": "迅雷之技",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_burstofspeed.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 魔力",
+            "range": [
+                500
+            ],
+            "summary": "菲歐拉暫時獲得額外攻速。在此期間，她每次普攻或「移形之體」命中，都會使跑速提升。擊殺英雄會重置此技能的冷卻時間。",
+            "description": "菲歐拉獲得60/75/90/105/120%攻速，持續3秒。在此期間，菲歐拉每次普攻或「移形之體」命中目標時，都會獲得7/9/11/13/15%跑速，持續3秒，最多疊加3層。\n擊殺英雄會重置此技能的冷卻時間(助攻可使冷卻時間縮短7.5/7/6.5/6/5.5秒)。",
+            "markup": "菲歐拉獲得<attackSpeed><number of=\"ASBonus\" times=\"100\" unit=\"%\">60/75/90/105/120%</number>攻速</attackSpeed>，持續<number of=\"BuffDuration\">3</number>秒。在此期間，菲歐拉每次普攻或「<spellName>移形之體</spellName>」命中目標時，都會獲得<speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">7/9/11/13/15%</number>跑速</speed>，持續<number of=\"BuffDuration\">3</number>秒，最多疊加<number of=\"MaxStacks\">3</number>層。<br><br>擊殺英雄會重置此技能的冷卻時間(助攻可使冷卻時間縮短<number of=\"HalfCooldown\">7.5/7/6.5/6/5.5</number>秒)。",
+            "levelUp": [
+                {
+                    "name": "攻擊速度",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "跑速",
+                    "text": "7/9/11/13/15%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "HalfCooldown": [
+                    7.5,
+                    7,
+                    6.5,
+                    6,
+                    5.5
+                ],
+                "MSBonus": [
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13,
+                    0.15
+                ],
+                "MaxStacks": [
+                    3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FioraR",
+            "name": "劍舞之心",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_danceofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "summary": "菲歐拉在戰場上迅速衝刺，對敵方英雄造成物理傷害。若連續攻擊相同目標，其後續傷害將降低。",
+            "description": "菲歐拉在戰場上迅速衝刺，隨機攻擊敵方英雄5次，造成125/255/385 (+85% 額外物理攻擊)物理傷害。若連續攻擊相同目標，改為造成50/102/154 (+34% 額外物理攻擊)物理傷害。\n第一次和最後一次攻擊都會針對同一目標。每下攻擊都會附加命中效果。",
+            "markup": "菲歐拉在戰場上迅速衝刺，隨機攻擊敵方英雄5次，造成<physicalDamage><number of=\"TotalDamage\">125/255/385 (+85% 額外物理攻擊)</number>物理傷害</physicalDamage>。若連續攻擊相同目標，改為造成<physicalDamage><number of=\"{819bcbb6}\">50/102/154 (+34% 額外物理攻擊)</number>物理傷害</physicalDamage>。<br><br>第一次和最後一次攻擊都會針對同一目標。每下攻擊都會附加命中效果。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "125/255/385"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "150/130/110"
+                }
+            ],
+            "values": {
+                "AttackRadius": [
+                    600
+                ],
+                "Damage": [
+                    125,
+                    255,
+                    385
+                ],
+                "ExtraHitDmgAmount": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "125/255/385 (+85% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                255,
+                                385
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% 額外物理攻擊",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "{819bcbb6}": {
+                    "text": "50/102/154 (+34% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                102,
+                                154
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "34% 額外物理攻擊",
+                            "values": [
+                                0.34
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FioraR_Strike"
+                }
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "決鬥者",
+        "高機動性"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

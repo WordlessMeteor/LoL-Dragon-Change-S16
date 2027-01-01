@@ -1,0 +1,733 @@
+{
+    "id": 27,
+    "alias": "Singed",
+    "name": "Singed",
+    "title": "az őrült vegyész",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/27.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 300,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.7,
+        "attackSpeedPerLevel": 1.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 96,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SingedP",
+            "name": "Viharos hátszél",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_passive.png",
+            "ranks": 1,
+            "range": [
+                225
+            ],
+            "summary": "Singed lendületet vesz a közeli ellenfeleken, így amikor elhalad mellettük, a mozgási sebessége megnő.",
+            "description": "Singed lendületet vesz a közeli szövetséges vagy ellenséges hősökön, és a mozgási sebessége 2 másodpercre 25%-kal megnő. A hatásnak hősönként 8 másodperces töltési ideje van.",
+            "markup": "Singed lendületet vesz a közeli szövetséges vagy ellenséges hősökön, és a <speed>mozgási sebessége <number of=\"MSDuration\">2</number> másodpercre <number of=\"MSPercent\" times=\"100\" unit=\"%\">25%</number>-kal megnő</speed>. A hatásnak hősönként <number of=\"PerTargetCD\">8</number> másodperces töltési ideje van.",
+            "values": {
+                "MSDuration": [
+                    2
+                ],
+                "MSPercent": [
+                    0.25
+                ],
+                "PerTargetCD": [
+                    8
+                ],
+                "TriggerArea": [
+                    225
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "Singed lendületet vesz a közeli szövetséges vagy ellenséges hősökön, és a mozgási sebessége 2 másodpercre 20%-kal megnő. A hatásnak hősönként 10 másodperces töltési ideje van.",
+                    "markup": "Singed lendületet vesz a közeli szövetséges vagy ellenséges hősökön, és a <speed>mozgási sebessége <number of=\"MSDuration\">2</number> másodpercre <number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number>-kal megnő</speed>. A hatásnak hősönként <number of=\"PerTargetCD\">10</number> másodperces töltési ideje van."
+                },
+                "KIWI": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "Singed lendületet vesz a közeli szövetséges vagy ellenséges hősökön, és a mozgási sebessége 2 másodpercre 20%-kal megnő. A hatásnak hősönként 10 másodperces töltési ideje van.",
+                    "markup": "Singed lendületet vesz a közeli szövetséges vagy ellenséges hősökön, és a <speed>mozgási sebessége <number of=\"MSDuration\">2</number> másodpercre <number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number>-kal megnő</speed>. A hatásnak hősönként <number of=\"PerTargetCD\">10</number> másodperces töltési ideje van."
+                }
+            },
+            "castRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PoisonTrail",
+            "name": "Méregcsík",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_q.png",
+            "ranks": 5,
+            "cost": [
+                13
+            ],
+            "costText": "13 mana másodpercenként",
+            "range": [
+                20
+            ],
+            "summary": "Singed mérgező gőzfelhőt hagy maga után, ami sebzést okoz a benne tartózkodó ellenségeknek.",
+            "description": "Kapcsoló: Singed egy mérgező nyomvonalat hagy maga után, amely másodpercenként 20/30/40/50/60 (+42.5% varázserő) varázssebzést okoz.",
+            "details": "Felhő időtartama: 3.25 mp.\nMéreg időtartama: 2 mp.\nBecsült teljes sebzés: 95/142.5/190/237.5/285 (+201.88% varázserő) varázssebzés.\nHa egy Méregcsík hatása alatt álló miniont miniontól származó sebzés ölne meg, Singednek lesz jóváírva a gyilkosság.",
+            "markup": "<toggle>Kapcsoló:</toggle> Singed egy mérgező nyomvonalat hagy maga után, amely másodpercenként <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+42.5% varázserő)</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.425
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "CloudDuration": [
+                    3.25
+                ],
+                "DamagePerTick": [
+                    0
+                ],
+                "MaxLingerTicks": [
+                    8
+                ],
+                "PoisonDuration": [
+                    2
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "ToggleCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ApproximateTotalDamageTooltip": {
+                    "text": "95/142.5/190/237.5/285 (+201.88% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                95,
+                                142.5,
+                                190,
+                                237.5,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "201.88% varázserő",
+                            "values": [
+                                2.01875
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "20/30/40/50/60 (+42.5% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42.5% varázserő",
+                            "values": [
+                                0.425
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.325
+                        ],
+                        "BaseDamagePerSecond": [
+                            15,
+                            22.5,
+                            30,
+                            37.5,
+                            45
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "71.25/106.88/142.5/178.13/213.75 (+154.38% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.25,
+                                        106.875,
+                                        142.5,
+                                        178.125,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "154.38% varázserő",
+                                    "values": [
+                                        1.54375
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "15/22.5/30/37.5/45 (+32.5% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        22.5,
+                                        30,
+                                        37.5,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "32.5% varázserő",
+                                    "values": [
+                                        0.325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kapcsoló: Singed egy mérgező nyomvonalat hagy maga után, amely másodpercenként 15/22.5/30/37.5/45 (+32.5% varázserő) varázssebzést okoz.",
+                    "markup": "<toggle>Kapcsoló:</toggle> Singed egy mérgező nyomvonalat hagy maga után, amely másodpercenként <magicDamage><number of=\"DamagePerSecond\">15/22.5/30/37.5/45 (+32.5% varázserő)</number> varázssebzést</magicDamage> okoz."
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.375
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "95/142.5/190/237.5/285 (+178.13% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        95,
+                                        142.5,
+                                        190,
+                                        237.5,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "178.13% varázserő",
+                                    "values": [
+                                        1.78125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "20/30/40/50/60 (+37.5% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "37.5% varázserő",
+                                    "values": [
+                                        0.375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kapcsoló: Singed egy mérgező nyomvonalat hagy maga után, amely másodpercenként 20/30/40/50/60 (+37.5% varázserő) varázssebzést okoz.",
+                    "markup": "<toggle>Kapcsoló:</toggle> Singed egy mérgező nyomvonalat hagy maga után, amely másodpercenként <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+37.5% varázserő)</number> varázssebzést</magicDamage> okoz."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MegaAdhesive",
+            "name": "Mega ragacs",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Singed egy üveg szupererős ragasztót locsol a földre, ami lelassítja és röghöz köti a rálépő ellenfeleket.",
+            "description": "Singed elhajít egy hordónyi ragadós folyadékot, amely 3 másodpercre röghöz köti és 50/55/60/65/70%-kal lassítja a területen található ellenfeleket.",
+            "markup": "Singed elhajít egy hordónyi ragadós folyadékot, amely <number of=\"WDuration\">3</number> másodpercre <status>röghöz köti</status> és <number of=\"SlowPercent\" unit=\"%\">50/55/60/65/70%</number>-kal <status>lassítja</status> a területen található ellenfeleket.",
+            "levelUp": [
+                {
+                    "name": "Lassítás",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "17/16/15/14/13"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DelayExecute": [
+                    0.375
+                ],
+                "Radius": [
+                    0
+                ],
+                "SlowPercent": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "WDuration": [
+                    3
+                ],
+                "WRadius": [
+                    265
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Fling",
+            "name": "Átdobás",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                125
+            ],
+            "summary": "Megsebzi a célpontot, és a levegőbe, Singed háta mögé löki. Ha az áthajított egység Singed Mega ragacsában ér földet, egy ideig nem tud mozdulni.",
+            "description": "Singed átdob egy ellenfelet a válla felett, ezzel 50/60/70/80/90 (+55% varázserő) plusz a maximális életerő 6/6.5/7/7.5/8%-ával egyező varázssebzést okoz.\nHa az áthajított egység Singed Mega ragacs képessége területén ér földet, 1/1.25/1.5/1.75/2 másodpercig földbe gyökerezik.",
+            "details": "A maximális életerővel arányos sebzés minionok és dzsungelszörnyek ellen legfeljebb 300 lehet.",
+            "markup": "Singed átdob egy ellenfelet a válla felett, ezzel <magicDamage><number of=\"BaseDamage\">50/60/70/80/90 (+55% varázserő)</number> plusz a maximális életerő <number of=\"MaxHPDamage\" unit=\"%\">6/6.5/7/7.5/8%</number>-ával egyező varázssebzést</magicDamage> okoz.<br><br>Ha az áthajított egység Singed <spellName>Mega ragacs</spellName> képessége területén ér földet, <number of=\"RootDuration\">1/1.25/1.5/1.75/2</number> másodpercig <status>földbe gyökerezik</status>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Max. életerővel arányos sebzés",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "Mozgásképtelenség időtartama",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "FlingDistance": [
+                    420
+                ],
+                "MaxHPDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "NonChampionDamageCap": [
+                    300
+                ],
+                "RootDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "50/60/70/80/90 (+55% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% varázserő",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                125
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "InsanityPotion",
+            "name": "Őrületes főzet",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Singed elfogyaszt egy hatékony vegyi főzetet, ezzel megnöveli a harci statisztikáit, és a Méregcsíkja Súlyos seb hatást okoz.",
+            "description": "Singed egy erős főzetet iszik meg, amely 25 másodpercre 25/55/85 varázserőt, páncélt, varázsellenállást, mozgási sebességet, életerő-regent és mana-regent biztosít. A hatás ideje alatt Singed Méregcsíkja 1 másodpercre 40%-os Súlyos seb hatást is okoz.",
+            "markup": "Singed egy erős főzetet iszik meg, amely <number of=\"Duration\">25</number> másodpercre <number of=\"StatAmount\">25/55/85</number> <scaleAP>varázserőt</scaleAP>, <scaleArmor>páncélt</scaleArmor>, <scaleMR>varázsellenállást</scaleMR>, <speed>mozgási sebességet</speed>, <healing>életerő-regent</healing> és <scaleMana>mana-regent</scaleMana> biztosít. A hatás ideje alatt Singed <spellName>Méregcsíkja</spellName> <number of=\"GrievousDuration\">1</number> másodpercre <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>-os Súlyos seb hatást is okoz.",
+            "levelUp": [
+                {
+                    "name": "Bónusz értékek",
+                    "text": "25/55/85"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    25
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    1
+                ],
+                "StatAmount": [
+                    25,
+                    55,
+                    85
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StatAmount": [
+                            30,
+                            55,
+                            80
+                        ]
+                    },
+                    "description": "Singed egy erős főzetet iszik meg, amely 25 másodpercre 30/55/80 varázserőt, páncélt, varázsellenállást, mozgási sebességet, életerő-regent és mana-regent biztosít. A hatás ideje alatt Singed Méregcsíkja 1 másodpercre 40%-os Súlyos seb hatást is okoz.",
+                    "markup": "Singed egy erős főzetet iszik meg, amely <number of=\"Duration\">25</number> másodpercre <number of=\"StatAmount\">30/55/80</number> <scaleAP>varázserőt</scaleAP>, <scaleArmor>páncélt</scaleArmor>, <scaleMR>varázsellenállást</scaleMR>, <speed>mozgási sebességet</speed>, <healing>életerő-regent</healing> és <scaleMana>mana-regent</scaleMana> biztosít. A hatás ideje alatt Singed <spellName>Méregcsíkja</spellName> <number of=\"GrievousDuration\">1</number> másodpercre <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>-os Súlyos seb hatást is okoz."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Harci mágus",
+        "Folyamatos sebzés"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01042
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SingedBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 700
+        },
+        {
+            "kind": "critical",
+            "spell": "SingedCritAttack",
+            "spellSpeed": 700
+        },
+        {
+            "kind": "extra",
+            "spell": "SingedBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

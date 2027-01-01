@@ -1,0 +1,1084 @@
+{
+    "id": 3,
+    "alias": "Galio",
+    "name": "加里歐",
+    "title": "禦國巨像",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/3.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 4.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 126,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 40,
+        "manaRegen": 1.9,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GalioPassive",
+            "name": "護國意志",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_passive.png",
+            "ranks": 1,
+            "summary": "每過幾秒加里歐下一次的普攻即可對範圍內敵人造成魔法傷害。",
+            "description": "加里歐的普攻攻速提高，且對周圍敵軍造成15–115 (等級 1–18) (+100% 物理攻擊) (+40% 魔法攻擊) (+60% 額外魔法防禦)魔法傷害。\n加里歐每次用技能命中敵方英雄或史詩級野怪時可縮短此效果冷卻時間3秒，每次施放只計一次。",
+            "markup": "加里歐的普攻攻速提高，且對周圍敵軍造成<magicDamage><number of=\"TotalDamage\">15–115 (等級 1–18) (+100% 物理攻擊) (+40% 魔法攻擊) (+60% 額外魔法防禦)</number>魔法傷害</magicDamage>。<br><br>加里歐每次用技能命中敵方英雄或史詩級野怪時可縮短此效果冷卻時間<number of=\"ChargeRatePerHit\">3</number>秒，每次施放只計一次。",
+            "values": {
+                "ChargeRatePerHit": [
+                    3
+                ],
+                "PassiveCooldown": [
+                    5
+                ]
+            },
+            "formulas": {
+                "PassiveCooldownModified": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "15–115 (等級 1–18) (+100% 物理攻擊) (+40% 魔法攻擊) (+60% 額外魔法防禦)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                20.8824,
+                                26.7647,
+                                32.6471,
+                                38.5294,
+                                44.4118,
+                                50.2941,
+                                56.1765,
+                                62.0588,
+                                67.9412,
+                                73.8235,
+                                79.7059,
+                                85.5882,
+                                91.4706,
+                                97.3529,
+                                103.235,
+                                109.118,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "60% 額外魔法防禦",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GalioQ",
+            "name": "征戰風暴",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                825
+            ],
+            "summary": "加里歐釋放兩道氣流，氣流匯聚之後形成一股隨著時間過去而造成傷害的旋風。",
+            "description": "加里歐釋放兩道氣流，每道氣流造成 70/105/140/175/210 (+70% 魔法攻擊) 魔法傷害。氣流匯聚之後會形成一股旋風，在 2 秒內造成相當於敵方 8% (+4% / 100 魔法攻擊) 最大生命的魔法傷害。",
+            "details": "對野怪的百分比生命傷害的上限為 200。",
+            "markup": "加里歐釋放兩道氣流，每道氣流造成 <magicDamage><number of=\"QMissileDamage\">70/105/140/175/210 (+70% 魔法攻擊)</number> 魔法傷害</magicDamage>。氣流匯聚之後會形成一股旋風，在 <number of=\"SuperQDuration\">2</number> 秒內造成相當於敵方 <magicDamage><number of=\"PercentSuperQDamageTT\" unit=\"%\">8% (+4% / 100 魔法攻擊)</number> 最大生命的魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "氣流傷害",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "SuperQBasePercentage": [
+                    2
+                ],
+                "SuperQDuration": [
+                    2
+                ],
+                "SuperQMonsterMaxDamage": [
+                    50
+                ],
+                "TornadoTicks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PercentSuperQDamageTT": {
+                    "text": "8 (+4% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 魔法攻擊",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "QMissileDamage": {
+                    "text": "70/105/140/175/210 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "SuperQMonsterMaxDamageTotal": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "{85f4c0e9}": {
+                    "text": "2 (+1% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% 魔法攻擊",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GalioQMissile",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQMissileR",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQSuper",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 2.1,
+                    "castRange": [
+                        120
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GalioW",
+            "name": "杜蘭德之盾",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                275
+            ],
+            "summary": "加里歐進入防禦狀態並降低跑速，解除後嘲諷並傷害周圍所有敵人。",
+            "description": "被動：若加里歐在12/11/8 (等級 1/6/11)秒內未受到傷害，獲得8/11/14/17/20% 最大生命魔法護盾。\n開始蓄力：加里歐所受魔法傷害降低25/30/35/40/45% (+4% / 100 魔法攻擊) (+1% / 100 額外生命) (+8% / 100 額外魔法防禦)，所受物理傷害降低12.5/15/17.5/20/22.5% (+2% / 100 魔法攻擊) (+0.5% / 100 額外生命) (+4% / 100 額外魔法防禦)，並使自己緩速15%。\n施放：加里歐嘲諷敵方英雄，持續0.5到1.5秒，造成20/30/40/50/60 (+30% 魔法攻擊)到60/90/120/150/180 (+90% 魔法攻擊)魔法傷害，並刷新傷害減免效果，持續2秒。嘲諷持續時間、傷害和範圍會隨著蓄力時間提升。",
+            "markup": "<spellPassive>被動：</spellPassive>若加里歐在<number of=\"PassiveShieldOOCTimer\">12/11/8 (等級 1/6/11)</number>秒內未受到傷害，獲得<shield><number of=\"TotalPassiveShield\">8/11/14/17/20% 最大生命</number>魔法護盾</shield>。<br><br><charge>開始蓄力：</charge>加里歐所受魔法傷害降低<number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 魔法攻擊) (+1% / 100 額外生命) (+8% / 100 額外魔法防禦)</number>，所受物理傷害降低<number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 魔法攻擊) (+0.5% / 100 額外生命) (+4% / 100 額外魔法防禦)</number>，並使自己<status>緩速</status><number of=\"SelfSlowPercent\" unit=\"%\">15%</number>。<br><br><release>施放：</release>加里歐<status>嘲諷</status>敵方英雄，持續<number of=\"CCDurationMin\">0.5</number>到<number of=\"CCDurationMax\">1.5</number>秒，造成<magicDamage><number of=\"MinTotalDamage\">20/30/40/50/60 (+30% 魔法攻擊)</number></magicDamage>到<magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% 魔法攻擊)</number>魔法傷害</magicDamage>，並刷新傷害減免效果，持續<number of=\"DRLingerDuration\">2</number>秒。嘲諷持續時間、傷害和範圍會隨著蓄力時間提升。",
+            "levelUp": [
+                {
+                    "name": "護盾係數",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "魔法傷害減免",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "物理傷害減免",
+                    "text": "12.5/15/17.5/20/22.5%"
+                },
+                {
+                    "name": "最大傷害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "ApRatio": [
+                    0.0004
+                ],
+                "CCDurationMax": [
+                    1.5
+                ],
+                "CCDurationMin": [
+                    0.5
+                ],
+                "DRLingerDuration": [
+                    2
+                ],
+                "DamageReductionBase": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "HpRatio": [
+                    0.0001
+                ],
+                "MRRatio": [
+                    0.0008
+                ],
+                "MaxChargeDuration": [
+                    2
+                ],
+                "MaximumWBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MinimumWBaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "PassiveShieldHealthRatio": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "PhysicalDRPercent": [
+                    0.5
+                ],
+                "SelfSlowPercent": [
+                    15
+                ]
+            },
+            "formulas": {
+                "MagicDamageReduction": {
+                    "text": "25/30/35/40/45% (+4% / 100 魔法攻擊) (+1% / 100 額外生命) (+8% / 100 額外魔法防禦)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 魔法攻擊",
+                            "values": [
+                                0.0004
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% / 100 額外生命",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "8% / 100 額外魔法防禦",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "MaxTotalDamage": {
+                    "text": "60/90/120/150/180 (+90% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔法攻擊",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MinTotalDamage": {
+                    "text": "20/30/40/50/60 (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveShieldOOCTimer": {
+                    "text": "12/11/8 (等級 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "PhysicalDamageReduction": {
+                    "text": "12.5/15/17.5/20/22.5% (+2% / 100 魔法攻擊) (+0.5% / 100 額外生命) (+4% / 100 額外魔法防禦)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2,
+                                0.225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 魔法攻擊",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 額外生命",
+                            "values": [
+                                5e-05
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "4% / 100 額外魔法防禦",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalPassiveShield": {
+                    "text": "8/11/14/17/20% 最大生命",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8/11/14/17/20% 最大生命",
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{7a7521c1}": {
+                    "text": "2500/3000/3500/4000/4500% (+400% / 100 魔法攻擊) (+100% / 100 額外生命) (+800% / 100 額外魔法防禦)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "400% / 100 魔法攻擊",
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "100% / 100 額外生命",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "800% / 100 額外魔法防禦",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{c9a870dd}": {
+                    "text": "1250/1500/1750/2000/2250% (+200% / 100 魔法攻擊) (+50% / 100 額外生命) (+400% / 100 額外魔法防禦)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                12.5,
+                                15,
+                                17.5,
+                                20,
+                                22.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% / 100 魔法攻擊",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "50% / 100 額外生命",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "400% / 100 額外魔法防禦",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDurationMax": [
+                            1
+                        ],
+                        "PassiveShieldHealthRatio": [
+                            0.06,
+                            0.07,
+                            0.08,
+                            0.09,
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalPassiveShield": {
+                            "text": "6/7/8/9/10% 最大生命",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "6/7/8/9/10% 最大生命",
+                                    "values": [
+                                        0.06,
+                                        0.07,
+                                        0.08,
+                                        0.09,
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：若加里歐在12/11/8 (等級 1/6/11)秒內未受到傷害，獲得6/7/8/9/10% 最大生命魔法護盾。\n開始蓄力：加里歐所受魔法傷害降低25/30/35/40/45% (+4% / 100 魔法攻擊) (+1% / 100 額外生命) (+8% / 100 額外魔法防禦)，所受物理傷害降低12.5/15/17.5/20/22.5% (+2% / 100 魔法攻擊) (+0.5% / 100 額外生命) (+4% / 100 額外魔法防禦)，並使自己緩速15%。\n施放：加里歐嘲諷敵方英雄，持續0.5到1秒，造成20/30/40/50/60 (+30% 魔法攻擊)到60/90/120/150/180 (+90% 魔法攻擊)魔法傷害，並刷新傷害減免效果，持續2秒。嘲諷持續時間、傷害和範圍會隨著蓄力時間提升。",
+                    "markup": "<spellPassive>被動：</spellPassive>若加里歐在<number of=\"PassiveShieldOOCTimer\">12/11/8 (等級 1/6/11)</number>秒內未受到傷害，獲得<shield><number of=\"TotalPassiveShield\">6/7/8/9/10% 最大生命</number>魔法護盾</shield>。<br><br><charge>開始蓄力：</charge>加里歐所受魔法傷害降低<number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 魔法攻擊) (+1% / 100 額外生命) (+8% / 100 額外魔法防禦)</number>，所受物理傷害降低<number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 魔法攻擊) (+0.5% / 100 額外生命) (+4% / 100 額外魔法防禦)</number>，並使自己<status>緩速</status><number of=\"SelfSlowPercent\" unit=\"%\">15%</number>。<br><br><release>施放：</release>加里歐<status>嘲諷</status>敵方英雄，持續<number of=\"CCDurationMin\">0.5</number>到<number of=\"CCDurationMax\">1</number>秒，造成<magicDamage><number of=\"MinTotalDamage\">20/30/40/50/60 (+30% 魔法攻擊)</number></magicDamage>到<magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% 魔法攻擊)</number>魔法傷害</magicDamage>，並刷新傷害減免效果，持續<number of=\"DRLingerDuration\">2</number>秒。嘲諷持續時間、傷害和範圍會隨著蓄力時間提升。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                275
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GalioE",
+            "name": "光榮制裁",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                650
+            ],
+            "summary": "加里歐向後退並蓄力接下來的攻擊，接著向前衝刺並擊飛第一個撞到的敵方英雄。",
+            "description": "加里歐朝前方猛烈衝刺，對首位命中的敵方英雄造成 0.75 秒的擊飛效果與 100/135/170/205/240 (+100% 魔法攻擊) 魔法傷害。路徑上的其他敵人則會受到 80/108/136/164/192 (+80% 魔法攻擊) 魔法傷害。\n加里歐在撞到一名敵方英雄或是地形物後即停止衝刺。",
+            "markup": "加里歐朝前方猛烈衝刺，對首位命中的敵方英雄造成 <number of=\"KnockupDuration\">0.75</number>  秒的<status>擊飛</status>效果與 <magicDamage><number of=\"TotalDamage\">100/135/170/205/240 (+100% 魔法攻擊)</number> 魔法傷害</magicDamage>。路徑上的其他敵人則會受到 <magicDamage><number of=\"PVEDamage\">80/108/136/164/192 (+80% 魔法攻擊)</number> 魔法傷害</magicDamage>。<br><br>加里歐在撞到一名敵方英雄或是地形物後即停止衝刺。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "MinRange": [
+                    250
+                ]
+            },
+            "formulas": {
+                "PVEDamage": {
+                    "text": "80/108/136/164/192 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                108,
+                                136,
+                                164,
+                                192
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GalioR",
+            "name": "英靈之門",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                4000,
+                4750,
+                5500
+            ],
+            "summary": "加里歐指定一名友軍的位置為他的著陸點，並給予範圍內所有隊友一個魔法護盾。短暫延遲一段時間之後加里歐會降落至友軍原先的位置，擊飛範圍內所有敵人。",
+            "description": "加里歐指定一名友軍的所在位置作為降落地點，給予所有範圍內的友方英雄杜蘭德之盾的被動護盾，持續 5 秒。加里歐接著飛向他的落地點。\n加里歐落地時會造成 0.75 秒擊飛效果和 150/250/350 (+70% 魔法攻擊) (+100% 額外魔法防禦) 魔法傷害。",
+            "markup": "加里歐指定一名友軍的所在位置作為降落地點，給予所有範圍內的友方英雄<spellName>杜蘭德之盾</spellName>的被動<shield>護盾</shield>，持續 <number of=\"TemporaryWShieldDuration\">5</number> 秒。加里歐接著飛向他的落地點。<br><br>加里歐落地時會造成 <number of=\"StunDurationOuter\">0.75</number> 秒<status>擊飛</status>效果和 <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% 魔法攻擊) (+100% 額外魔法防禦)</number> 魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "距離",
+                    "text": "4000/4750/5500"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "180/160/140"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDurationOuter": [
+                    0.75
+                ],
+                "TemporaryWShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% 魔法攻擊) (+100% 額外魔法防禦)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "100% 額外魔法防禦",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            150,
+                            300,
+                            450
+                        ],
+                        "StunDurationOuter": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/300/450 (+70% 魔法攻擊) (+100% 額外魔法防禦)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        300,
+                                        450
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 魔法攻擊",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "100% 額外魔法防禦",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "加里歐指定一名友軍的所在位置作為降落地點，給予所有範圍內的友方英雄杜蘭德之盾的被動護盾，持續 5 秒。加里歐接著飛向他的落地點。\n加里歐落地時會造成 1 秒擊飛效果和 150/300/450 (+70% 魔法攻擊) (+100% 額外魔法防禦) 魔法傷害。",
+                    "markup": "加里歐指定一名友軍的所在位置作為降落地點，給予所有範圍內的友方英雄<spellName>杜蘭德之盾</spellName>的被動<shield>護盾</shield>，持續 <number of=\"TemporaryWShieldDuration\">5</number> 秒。加里歐接著飛向他的落地點。<br><br>加里歐落地時會造成 <number of=\"StunDurationOuter\">1</number> 秒<status>擊飛</status>效果和 <magicDamage><number of=\"TotalDamage\">150/300/450 (+70% 魔法攻擊) (+100% 額外魔法防禦)</number> 魔法傷害</magicDamage>。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.75
+            ],
+            "castRange": [
+                4000,
+                4750,
+                5500
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "戰鬥法師",
+        "控場"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02274
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

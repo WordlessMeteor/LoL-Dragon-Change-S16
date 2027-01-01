@@ -1,0 +1,693 @@
+{
+    "id": 75,
+    "alias": "Nasus",
+    "name": "Nasus",
+    "title": "Nhà Thông Thái Sa Mạc",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/75.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 34,
+        "armorPerLevel": 4.7,
+        "attackDamage": 67,
+        "attackDamagePerLevel": 4.1,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.48,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 109,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 326,
+        "manaPerLevel": 62,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NasusPassive",
+            "name": "Kẻ Nuốt Chửng Linh Hồn",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_passive.png",
+            "ranks": 1,
+            "summary": "Nasus hút năng lượng tinh thần của đối thủ, cho ông thêm Hút Máu.",
+            "description": "Nasus có thêm 10/15/20% (Cấp độ 1/7/13) Hút Máu.",
+            "markup": "Nasus có thêm <number of=\"LifestealTooltip\" unit=\"%\">10/15/20% (Cấp độ 1/7/13)</number> Hút Máu.",
+            "formulas": {
+                "LifestealTooltip": {
+                    "text": "10/15/20 (Cấp độ 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NasusQ",
+            "name": "Quyền Trượng Linh Hồn",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7.5,
+                6.5,
+                5.5,
+                4.5,
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Năng Lượng",
+            "range": [
+                255
+            ],
+            "summary": "Nasus tấn công kẻ địch, gây sát thương và cường hóa sức mạnh của các cú Quyền Trượng Linh Hồn về sau nếu ông hạ gục được mục tiêu.",
+            "description": "Đòn đánh tiếp theo của Nasus gây 30/50/70/90/110 (+100% SMCK) (+1 mỗi cộng dồn) sát thương vật lý. Hạ gục một kẻ địch với Đòn Đánh này sẽ tăng vĩnh viễn 4 sát thương cho nó, lượng tăng thêm là 10 với tướng, lính và quái to.",
+            "details": "Kỹ năng này kích hoạt hiệu ứng kỹ năng khi gây sát thương\nKỹ Năng này có thể chí mạng gây 60/100/140/180/220 (+200% SMCK) (+1 mỗi cộng dồn) sát thương vật lý.",
+            "markup": "Đòn đánh tiếp theo của Nasus gây <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% SMCK) (+1 mỗi cộng dồn)</number> sát thương vật lý</physicalDamage>. Hạ gục một kẻ địch với Đòn Đánh này sẽ tăng vĩnh viễn <number of=\"BasicStacks\">4</number> sát thương cho nó, lượng tăng thêm là <number of=\"BigStacks\">10</number> với tướng, lính và quái to.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "7.5/6.5/5.5/4.5/3.5"
+                }
+            ],
+            "values": {
+                "BasicStacks": [
+                    4
+                ],
+                "BigStacks": [
+                    10
+                ],
+                "BonusDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "BuffDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "60/100/140/180/220 (+200% SMCK) (+1 mỗi cộng dồn)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "60/100/140/180/220",
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 mỗi cộng dồn",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70/90/110 (+100% SMCK) (+1 mỗi cộng dồn)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 mỗi cộng dồn",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "Đòn đánh tiếp theo của Nasus gây 30/50/70/90/110 (+100% SMCK) (+1 mỗi cộng dồn) sát thương vật lý. Hạ gục một kẻ địch với Đòn Đánh này sẽ tăng vĩnh viễn 6 sát thương cho nó, lượng tăng thêm là 24 với tướng, lính và quái to.",
+                    "markup": "Đòn đánh tiếp theo của Nasus gây <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% SMCK) (+1 mỗi cộng dồn)</number> sát thương vật lý</physicalDamage>. Hạ gục một kẻ địch với Đòn Đánh này sẽ tăng vĩnh viễn <number of=\"BasicStacks\">6</number> sát thương cho nó, lượng tăng thêm là <number of=\"BigStacks\">24</number> với tướng, lính và quái to."
+                },
+                "KIWI": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "Đòn đánh tiếp theo của Nasus gây 30/50/70/90/110 (+100% SMCK) (+1 mỗi cộng dồn) sát thương vật lý. Hạ gục một kẻ địch với Đòn Đánh này sẽ tăng vĩnh viễn 6 sát thương cho nó, lượng tăng thêm là 24 với tướng, lính và quái to.",
+                    "markup": "Đòn đánh tiếp theo của Nasus gây <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% SMCK) (+1 mỗi cộng dồn)</number> sát thương vật lý</physicalDamage>. Hạ gục một kẻ địch với Đòn Đánh này sẽ tăng vĩnh viễn <number of=\"BasicStacks\">6</number> sát thương cho nó, lượng tăng thêm là <number of=\"BigStacks\">24</number> với tướng, lính và quái to."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                255
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NasusW",
+            "name": "Lão Hóa",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Năng Lượng",
+            "range": [
+                700
+            ],
+            "summary": "Nasus làm lão hóa mục tiêu, khiến nạn nhân bị giảm Tốc độ Di chuyển và Tốc độ Đánh theo thời gian.",
+            "description": "Nasus lão hóa tướng, Làm Chậm chúng đi 35%, tăng lên 47/59/71/83/95% trong 5 giây. Tốc độ Đánh của chúng cũng bị giảm đi 75% lượng Làm Chậm trên.",
+            "markup": "Nasus lão hóa tướng, <status>Làm Chậm</status> chúng đi <number of=\"SlowBase\" unit=\"%\">35%</number>, tăng lên <number of=\"MaxSlowTooltipOnly\" unit=\"%\">47/59/71/83/95%</number> trong <number of=\"Duration\">5</number> giây. <attackSpeed>Tốc độ Đánh</attackSpeed> của chúng cũng bị giảm đi <number of=\"AttackSpeedSlowMult\" times=\"100\" unit=\"%\">75%</number> lượng <status>Làm Chậm</status> trên.",
+            "levelUp": [
+                {
+                    "name": "Làm Chậm Tối Đa",
+                    "text": "47/59/71/83/95%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "AttackSpeedSlowMult": [
+                    0.75
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxSlowTooltipOnly": [
+                    47,
+                    59,
+                    71,
+                    83,
+                    95
+                ],
+                "SlowBase": [
+                    35
+                ],
+                "SlowPerTick": [
+                    3,
+                    6,
+                    9,
+                    12,
+                    15
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NasusE",
+            "name": "Lửa Tâm Linh",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Năng Lượng",
+            "range": [
+                650
+            ],
+            "summary": "Nasus tạo ra một ngọn lửa tâm linh tại vị trí đã chọn, gây sát thương và làm giảm Giáp của những kẻ địch đứng trên đó.",
+            "description": "Nasus tạo ra một ngọn lửa tâm linh, gây 50/80/110/140/170 (+60% SMPT) sát thương phép. Kẻ địch trong khu vực mất 30/35/40/45/50% Giáp và chịu 50/80/110/140/170 (+60% SMPT) sát thương phép trong 5 giây.",
+            "markup": "Nasus tạo ra một ngọn lửa tâm linh, gây <magicDamage><number of=\"InitialDamage\">50/80/110/140/170 (+60% SMPT)</number> sát thương phép</magicDamage>. Kẻ địch trong khu vực mất <scaleArmor><number of=\"ArmorShredPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> Giáp</scaleArmor> và chịu <magicDamage><number of=\"TotalDotDamage\">50/80/110/140/170 (+60% SMPT)</number> sát thương phép</magicDamage> trong <number of=\"Duration\">5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Khởi Đầu",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Sát thương mỗi giây",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "% Giáp giảm đi",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "ArmorShredPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "DamagePerTick": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "Duration": [
+                    5
+                ],
+                "InitialHitDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "50/80/110/140/170 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NasusR",
+            "name": "Cơn Thịnh Nộ Sa Mạc",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "summary": "Nasus giải phóng sức mạnh tối thượng từ bão cát, liên tục sát thương kẻ địch ở gần. Trong thời gian hiệu lực, ông nhận thêm Máu, Tầm Đánh, gây sát thương lên kẻ địch ở gần, và hồi chiêu của Quyền Trượng Linh Hồn được giảm, cũng như được nhận thêm Giáp và Kháng Phép.",
+            "description": "Nasus được cường hóa bởi bão cát trong 15 giây, tăng thêm 300/450/600 Máu tối đa cùng Giáp và Kháng Phép lên 40/55/70.\nTrong thời gian cơn bão hoạt động, kẻ địch xung quanh chịu sát thương phép tương đương 3/4/5% (+1% / 100 SMPT) Máu tối đa của chúng mỗi giây và Hồi chiêu của Quyền Trượng Linh Hồn được giảm đi 50%.",
+            "details": "Bão cát gây tối đa 240 sát thương mỗi giây.",
+            "markup": "Nasus được cường hóa bởi bão cát trong 15 giây, tăng <healing>thêm <number of=\"BonusHealth\">300/450/600</number> Máu tối đa</healing> cùng <scaleArmor>Giáp</scaleArmor> và <scaleMR>Kháng Phép</scaleMR> lên <number of=\"InitialResistGain\">40/55/70</number>.<br><br>Trong thời gian cơn bão hoạt động, kẻ địch xung quanh chịu <magicDamage>sát thương phép tương đương <number of=\"DamageCalc\" times=\"100\" unit=\"%\">3/4/5% (+1% / 100 SMPT)</number> Máu tối đa của chúng</magicDamage> mỗi giây và Hồi chiêu của <spellName>Quyền Trượng Linh Hồn</spellName> được giảm đi <number of=\"QCDR\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Máu Cộng Thêm",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "% Máu Tối Đa",
+                    "text": "3/4/5%"
+                },
+                {
+                    "name": "Giáp và Kháng Phép Cộng thêm",
+                    "text": "40/55/70"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AOEDamagePercent": [
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseAoERadius": [
+                    376
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "Duration": [
+                    15
+                ],
+                "InitialResistGain": [
+                    40,
+                    55,
+                    70
+                ],
+                "MaxDamageCap": [
+                    240
+                ],
+                "MinAoERadius": [
+                    400
+                ],
+                "QCDR": [
+                    0.5
+                ],
+                "SizeIncreasePercent": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "3/4/5% (+1% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 SMPT",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Chống Chịu",
+        "Chủ Lực Gánh Đội"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01618
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NasusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "NasusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NasusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

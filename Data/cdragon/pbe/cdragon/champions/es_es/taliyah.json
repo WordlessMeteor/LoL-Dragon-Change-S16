@@ -1,0 +1,923 @@
+{
+    "id": 163,
+    "alias": "Taliyah",
+    "name": "Taliyah",
+    "title": "La Tejedora de Piedra",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/163.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 18,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 470,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaliyahPassive",
+            "name": "Surfista de rocas",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_passive.png",
+            "ranks": 1,
+            "summary": "Taliyah obtiene velocidad de movimiento cerca de las paredes.",
+            "description": "Taliyah obtiene un 10/15/25/40% (Nivel 1/9/12/15) de velocidad de movimiento cuando no está en combate y ha estado cerca de un muro en los últimos 3 s.",
+            "markup": "Taliyah obtiene un <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10/15/25/40% (Nivel 1/9/12/15)</number> de velocidad de movimiento</speed> cuando no está en combate y ha estado cerca de un muro en los últimos <number of=\"FallOffTime\">3</number> s.",
+            "values": {
+                "FallOffTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalMS": {
+                    "text": "10/15/25/40% (Nivel 1/9/12/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaliyahQ",
+            "name": "Lanzarrocas",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Maná",
+            "range": [
+                1000
+            ],
+            "summary": "Taliyah lanza una ráfaga de rocas en la dirección objetivo. Durante el lanzamiento, se puede mover libremente. Esto crea una zona de tierra árida a sus pies. Si Taliyah activa Lanzarrocas en tierra árida, la consume para lanzar un pedrusco de mayor tamaño que ralentiza a los enemigos.",
+            "description": "Taliyah lanza 5 rocas, cada una de las cuales inflige 55/72.5/90/107.5/125 (+50% PH) de daño mágico en un área alrededor del primer enemigo golpeado y crea tierra árida en esa zona. Los golpes consecutivos contra un mismo enemigo infligen un 60% menos de daño.\nEl lanzamiento de la habilidad en tierra árida cuesta 10 de maná, tiene un 50% menos de enfriamiento y consume la tierra árida. Además, lanza una roca que ralentiza a los enemigos alcanzados un 20/25/30/35/40% durante 1.5 s e inflige 99/130.5/162/193.5/225 (+90% PH) de daño mágico al objetivo principal. Los monstruos golpeados por la roca quedan aturdidos durante 3 s.",
+            "details": "Taliyah puede moverse y utilizar otras habilidades mientras lanza rocas.\nAl lanzar esta habilidad en tierra árida, el enfriamiento no se puede reducir a menos de 0.75 s.\nDaño total a un único objetivo: 143/188.5/234/279.5/325 (+130% PH).\nCada roca inflige 20/25/30/35/40 de daño adicional a los monstruos.",
+            "markup": "Taliyah lanza 5 rocas, cada una de las cuales inflige <magicDamage><number of=\"RockDamage\">55/72.5/90/107.5/125 (+50% PH)</number> de daño mágico</magicDamage> en un área alrededor del primer enemigo golpeado y crea tierra árida en esa zona. Los golpes consecutivos contra un mismo enemigo infligen un <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number> menos de daño.<br><br>El lanzamiento de la habilidad en tierra árida cuesta <number of=\"BigRockManaCost\">10</number> de maná, tiene un <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number> menos de enfriamiento y consume la tierra árida. Además, lanza una roca que <status>ralentiza</status> a los enemigos alcanzados un <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> durante <number of=\"SlowDuration\">1.5</number> s e inflige <magicDamage><number of=\"BigRockDamage\">99/130.5/162/193.5/225 (+90% PH)</number> de daño mágico</magicDamage> al objetivo principal. Los monstruos golpeados por la roca quedan <status>aturdidos</status> durante <number of=\"MonsterStunDuration\">3</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "55/72.5/90/107.5/125"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Daño a monstruos",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AoERadius": [
+                    175
+                ],
+                "AoERadiusBig": [
+                    225
+                ],
+                "BaseDamage": [
+                    55,
+                    72.5,
+                    90,
+                    107.5,
+                    125
+                ],
+                "BigRockDamageMult": [
+                    1.8
+                ],
+                "BigRockManaCost": [
+                    10
+                ],
+                "ExtraMissileReducedDamagePercent": [
+                    60
+                ],
+                "GroundExhaustDuration": [
+                    30
+                ],
+                "GroundExhaustRadius": [
+                    400
+                ],
+                "MinimumWorkedGroundCD": [
+                    0.75
+                ],
+                "MinionExecuteThreshold": [
+                    0
+                ],
+                "MonsterBonusFlatDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "MonsterStunDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercent": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WorkedGroundCDR": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BigRockDamage": {
+                    "text": "99/130.5/162/193.5/225 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                99,
+                                130.5,
+                                162,
+                                193.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTooltip": {
+                    "text": "143/188.5/234/279.5/325 (+130% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                143,
+                                188.5,
+                                234,
+                                279.5,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% PH",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "RockDamage": {
+                    "text": "55/72.5/90/107.5/125 (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                72.5,
+                                90,
+                                107.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusFlatMonsterDamage": {
+                    "text": "20/25/30/35/40",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "{c363b92e}": {
+                    "text": "36/45/54/63/72",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                45,
+                                54,
+                                63,
+                                72
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "BigRockDamage": {
+                            "text": "126/162/198/234/270 (+108% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        126,
+                                        162,
+                                        198,
+                                        234,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108% PH",
+                                    "values": [
+                                        1.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTooltip": {
+                            "text": "182/234/286/338/390 (+156% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        182,
+                                        234,
+                                        286,
+                                        338,
+                                        390
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "156% PH",
+                                    "values": [
+                                        1.56
+                                    ]
+                                }
+                            ]
+                        },
+                        "RockDamage": {
+                            "text": "70/90/110/130/150 (+60% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Taliyah lanza 5 rocas, cada una de las cuales inflige 70/90/110/130/150 (+60% PH) de daño mágico en un área alrededor del primer enemigo golpeado y crea tierra árida en esa zona. Los golpes consecutivos contra un mismo enemigo infligen un 60% menos de daño.\nEl lanzamiento de la habilidad en tierra árida cuesta 10 de maná, tiene un 50% menos de enfriamiento y consume la tierra árida. Además, lanza una roca que ralentiza a los enemigos alcanzados un 20/25/30/35/40% durante 1.5 s e inflige 126/162/198/234/270 (+108% PH) de daño mágico al objetivo principal. Los monstruos golpeados por la roca quedan aturdidos durante 3 s.",
+                    "markup": "Taliyah lanza 5 rocas, cada una de las cuales inflige <magicDamage><number of=\"RockDamage\">70/90/110/130/150 (+60% PH)</number> de daño mágico</magicDamage> en un área alrededor del primer enemigo golpeado y crea tierra árida en esa zona. Los golpes consecutivos contra un mismo enemigo infligen un <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number> menos de daño.<br><br>El lanzamiento de la habilidad en tierra árida cuesta <number of=\"BigRockManaCost\">10</number> de maná, tiene un <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number> menos de enfriamiento y consume la tierra árida. Además, lanza una roca que <status>ralentiza</status> a los enemigos alcanzados un <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> durante <number of=\"SlowDuration\">1.5</number> s e inflige <magicDamage><number of=\"BigRockDamage\">126/162/198/234/270 (+108% PH)</number> de daño mágico</magicDamage> al objetivo principal. Los monstruos golpeados por la roca quedan <status>aturdidos</status> durante <number of=\"MonsterStunDuration\">3</number> s."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahQMis",
+                    "movement": "accelerating",
+                    "speed": 3600,
+                    "width": 100,
+                    "minSpeed": 1500,
+                    "maxSpeed": 3600,
+                    "acceleration": -5000,
+                    "castRange": [
+                        4000
+                    ]
+                },
+                {
+                    "spell": "TaliyahQMisBig",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaliyahWVC",
+            "name": "Empujón sísmico",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 Maná",
+            "range": [
+                900
+            ],
+            "summary": "Taliyah provoca que una zona de tierra entre en erupción y lance a los enemigos en la dirección que ella elija.",
+            "description": "Taliyah hace temblar la tierra y empuja a los enemigos en una zona en la dirección elegida.",
+            "markup": "Taliyah hace temblar la tierra y <status>empuja</status> a los enemigos en una zona en la dirección elegida.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "14/12.5/11/9.5/8"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "40/30/20/10/0"
+                }
+            ],
+            "values": {
+                "KnockupDelay": [
+                    0.5
+                ],
+                "ThrowDistance": [
+                    400
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaliyahE",
+            "name": "Tierra comprometida",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Maná",
+            "range": [
+                950
+            ],
+            "summary": "Taliyah crea un campo de minas que ralentiza y explota si los enemigos se deslizan o son empujados sobre él, lo que los aturde.",
+            "description": "Taliyah desperdiga piedras sueltas en un área, lo que ralentiza a los enemigos un 20% y les inflige 70/115/160/205/250 (+70% PH) de daño mágico. Las piedras detonan cuando los enemigos se deslizan o se ven empujados a través de ellas, lo que aturde durante la duración del movimiento restante + 0.75 s e inflige 30/45/60/75/90 (+30% PH) de daño mágico.",
+            "details": "La duración del aturdimiento no puede ser superior a 2 s. Cada enemigo solo se puede aturdir una vez por lanzamiento. Los monstruos siempre quedan aturdidos la duración máxima.\nLas piedras después de la primera infligen un 25% menos de daño.\nDaño de detonación máxima: 75/112.5/150/187.5/225 (+75% PH)\nEsta habilidad inflige un 225% de daño a monstruos.",
+            "markup": "Taliyah desperdiga piedras sueltas en un área, lo que <status>ralentiza</status> a los enemigos un <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20%</number> y les inflige <magicDamage><number of=\"ScatterDamage\">70/115/160/205/250 (+70% PH)</number> de daño mágico</magicDamage>. Las piedras detonan cuando los enemigos se deslizan o se ven <status>empujados</status> a través de ellas, lo que <status>aturde</status> durante la duración del movimiento restante + <number of=\"StunDuration\">0.75</number> s e inflige <magicDamage><number of=\"DetonationDamage\">30/45/60/75/90 (+30% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Daño de la explosión",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseDetonationDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "DelayBetweenRows": [
+                    0.17
+                ],
+                "MaxStunDuration": [
+                    2
+                ],
+                "MineDamageFalloff": [
+                    0.25
+                ],
+                "MineLifetime": [
+                    4
+                ],
+                "MineRadius": [
+                    85
+                ],
+                "MonsterModPercent": [
+                    2.25
+                ],
+                "SlowPercent": [
+                    0.2
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "DetonationDamage": {
+                    "text": "30/45/60/75/90 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxDetonationDamageTooltip": {
+                    "text": "75/112.5/150/187.5/225 (+75% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ScatterDamage": {
+                    "text": "70/115/160/205/250 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahESoundBlowupMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "TaliyahESoundMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaliyahR",
+            "name": "Muro de la Tejedora",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                2500,
+                4500,
+                6500
+            ],
+            "summary": "Taliyah crea un muro muy largo y surfea sobre él.",
+            "description": "Taliyah crea un enorme muro de tierra que dura 4 s. Si reactiva la habilidad de inmediato, se subirá al muro mientras se genera. Moverse o sufrir una inmovilización cancelará el desplazamiento.\nNo se puede lanzar esta habilidad si Taliyah ha recibido daño de campeones o estructuras hace 3 s.",
+            "details": "Cuando el muro está completamente formado, Taliyah puede volver a lanzar la habilidad para destruirlo antes de tiempo.",
+            "markup": "Taliyah crea un enorme muro de tierra que dura <number of=\"WallDuration\">4</number> s. Si <recast>reactiva</recast> la habilidad de inmediato, se subirá al muro mientras se genera. Moverse o sufrir una inmovilización cancelará el desplazamiento.<br><br>No se puede lanzar esta habilidad si Taliyah ha recibido daño de campeones o estructuras hace <number of=\"DamageLockoutTime\">3</number> s.",
+            "levelUp": [
+                {
+                    "name": "Longitud del muro",
+                    "text": "2500/4500/6500"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "DCapPassive": [
+                    0.1
+                ],
+                "DamageLockoutTime": [
+                    3
+                ],
+                "ManaCost": [
+                    100
+                ],
+                "MaxJumpRange": [
+                    700
+                ],
+                "MaxJumpRangeOverWalls": [
+                    1000
+                ],
+                "MinJumpRange": [
+                    150
+                ],
+                "MissileSpeed": [
+                    2000
+                ],
+                "WallDuration": [
+                    4
+                ],
+                "WallLength": [
+                    2500,
+                    4500,
+                    6500
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageLockoutTime": [
+                            1
+                        ]
+                    },
+                    "description": "Taliyah crea un enorme muro de tierra que dura 4 s. Si reactiva la habilidad de inmediato, se subirá al muro mientras se genera. Moverse o sufrir una inmovilización cancelará el desplazamiento.\nNo se puede lanzar esta habilidad si Taliyah ha recibido daño de campeones o estructuras hace 1 s.",
+                    "markup": "Taliyah crea un enorme muro de tierra que dura <number of=\"WallDuration\">4</number> s. Si <recast>reactiva</recast> la habilidad de inmediato, se subirá al muro mientras se genera. Moverse o sufrir una inmovilización cancelará el desplazamiento.<br><br>No se puede lanzar esta habilidad si Taliyah ha recibido daño de campeones o estructuras hace <number of=\"DamageLockoutTime\">1</number> s."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "TaliyahRBlowUpSoundMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRNoClick",
+                    "speed": 2000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRPreMis",
+                    "speed": 1400,
+                    "width": 115,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                2500,
+                4500,
+                6500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Control de adversario",
+        "Área de efecto"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.012
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01072
+        }
+    ],
+    "attack": {
+        "castTime": 0.2453774,
+        "missileSpeed": 2100
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaliyahBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2100,
+            "missileSpeed": 2100
+        },
+        {
+            "kind": "critical",
+            "spell": "TaliyahCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

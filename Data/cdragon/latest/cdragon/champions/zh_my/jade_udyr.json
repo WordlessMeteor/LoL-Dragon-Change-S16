@@ -1,0 +1,690 @@
+{
+    "id": 60077,
+    "alias": "Jade_Udyr",
+    "name": "乌迪尔",
+    "title": "兽之灵",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60077.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 18.75,
+        "armorPerLevel": 4,
+        "attackDamage": 56.11,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.67,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 526,
+        "healthPerLevel": 99,
+        "healthRegen": 1.64,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 30,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_UdyrPassive",
+            "name": "灵猴敏捷",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_p.png",
+            "ranks": 1,
+            "summary": "进入该姿态后，会短暂获得可叠加的攻击速度和移动速度加成。",
+            "description": "切换姿态时，乌迪尔获得 10%攻击速度 和 5移动速度 ，持续5秒。该效果最多可叠加3层。",
+            "markup": "切换姿态时，乌迪尔获得 <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">10%</number>攻击速度</attackSpeed> 和 <speed><number of=\"MoveSpeedPerStack\">5</number>移动速度</speed> ，持续<number of=\"StackDuration\">5</number>秒。该效果最多可叠加<number of=\"MaxStacks\">3</number>层。",
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.1
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "MoveSpeedPerStack": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_UdyrQ",
+            "name": "猛虎姿态",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 魔力",
+            "range": [
+                600
+            ],
+            "summary": "乌迪尔获得攻速。在猛虎形态下，他的攻击会造成额外伤害，首次攻击还会造成创伤。",
+            "description": "姿态：乌迪尔的攻击会造成115% 攻击力物理伤害。首次普攻改为造成额外30/80/130/180/230 (+120/130/140/150/160% 攻击力)物理伤害，持续2秒。\n激活： 乌迪尔获得30/40/50/60/70%攻击速度，持续5秒。",
+            "markup": "<spellPassive>姿态：</spellPassive>乌迪尔的攻击会造成<physicalDamage><number of=\"TotalAttackDamage\">115% 攻击力</number>物理伤害</physicalDamage>。首次普攻改为造成额外<physicalDamage><number of=\"TotalDamage\">30/80/130/180/230 (+120/130/140/150/160% 攻击力)</number>物理伤害</physicalDamage>，持续<number of=\"DotDuration\">2</number>秒。<br><br><spellActive>激活：</spellActive> 乌迪尔获得<attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/40/50/60/70%</number>攻击速度</attackSpeed>，持续<number of=\"AttackSpeedDuration\">5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "30/80/130/180/230"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "30/40/50/60/70%"
+                },
+                {
+                    "name": "物理攻击成长",
+                    "text": "120/130/140/150/160%"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "47/44/41/38/35"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5,
+                    1.6
+                ],
+                "AttackSpeed": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "BaseDamage": [
+                    30,
+                    80,
+                    130,
+                    180,
+                    230
+                ],
+                "BonusHitADRatio": [
+                    0.15
+                ],
+                "DotDuration": [
+                    2
+                ],
+                "GlobalCooldown": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BonusHitDamage": {
+                    "text": "15% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "15% 攻击力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackDamage": {
+                    "text": "115% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "115% 攻击力",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/80/130/180/230 (+120/130/140/150/160% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                80,
+                                130,
+                                180,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120/130/140/150/160% 攻击力",
+                            "values": [
+                                1.2,
+                                1.3,
+                                1.4,
+                                1.5,
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_UdyrW",
+            "name": "灵龟姿态",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_w.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 魔力",
+            "range": [
+                600
+            ],
+            "summary": "乌迪尔获得一道护盾。在灵龟姿态下，他获得普攻吸血。",
+            "description": "姿态：乌迪尔获得10/12/14/16/18%普攻吸血。\n激活：乌迪尔获得60/100/140/180/220 (+50% 法术强度)护盾，持续5秒。",
+            "markup": "<spellPassive>姿态：</spellPassive>乌迪尔获得<healing><number of=\"LifeSteal\" times=\"100\" unit=\"%\">10/12/14/16/18%</number>普攻吸血</healing>。<br><br><spellActive>激活：</spellActive>乌迪尔获得<shield><number of=\"TotalShield\">60/100/140/180/220 (+50% 法术强度)</number>护盾</shield>，持续<number of=\"ShieldDuration\">5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "消耗魔力",
+                    "text": "47/44/41/38/35"
+                },
+                {
+                    "name": "护盾值",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "普攻吸血",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseShield": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "GlobalCooldown": [
+                    1.5
+                ],
+                "LifeSteal": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "60/100/140/180/220 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_UdyrE",
+            "name": "巨熊姿态",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_e.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 魔力",
+            "range": [
+                600
+            ],
+            "summary": "乌迪尔获得移动速度并无视单位碰撞。在巨熊型态下，他的普攻会眩晕敌人。",
+            "description": "姿态：乌迪尔的普攻会造成晕眩 ，持续1秒。敌人每5秒只能被晕眩一次。\n激活：乌迪尔获得 15/20/25/30/35%移动速度，并进入鬼步状态，持续2/2.25/2.5/2.75/3秒。",
+            "details": "无视单位碰撞的单位会忽视与其他单位的碰撞。",
+            "markup": "<spellPassive>姿态：</spellPassive>乌迪尔的普攻会造成<status>晕眩</status> ，持续<number of=\"StunDuration\">1</number>秒。敌人每<number of=\"StunLockout\">5</number>秒只能被<status>晕眩</status>一次。<br><br><spellActive>激活：</spellActive>乌迪尔获得 <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number>移动速度</speed>，并进入<status>鬼步</status>状态，持续<number of=\"MoveSpeedDuration\">2/2.25/2.5/2.75/3</number>秒。",
+            "levelUp": [
+                {
+                    "name": "移动速度",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "持续时间",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "47/44/41/38/35"
+                }
+            ],
+            "values": {
+                "GlobalCooldown": [
+                    1.5
+                ],
+                "LungeSpeedMultiplier": [
+                    1.5
+                ],
+                "MoveSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MoveSpeedDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "StunDuration": [
+                    1
+                ],
+                "StunLockout": [
+                    5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_UdyrR",
+            "name": "火凤姿态",
+            "icon": "game/assets/characters/jade_udyr/hud/icons2d/jade_udyr_r.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                47,
+                44,
+                41,
+                38,
+                35
+            ],
+            "costText": "47/44/41/38/35 魔力",
+            "range": [
+                600
+            ],
+            "summary": "乌迪尔灼烧附近的敌人。在火凤型态下，他的首次攻击和连续攻击会喷吐火焰。",
+            "description": "姿态： 乌迪尔的首次攻击及每隔3次攻击会灼烧他面前的敌人，造成40/80/120/160/200 (+45% 法术强度)魔法伤害。\n激活：乌迪尔灼烧附近敌人，每1秒造成15/25/35/45/55 (+25% 法术强度)魔法伤害，持续5秒（最大：75/125/175/225/275 (+125% 法术强度)伤害）。",
+            "markup": "<spellPassive>姿态：</spellPassive> 乌迪尔的首次攻击及每隔<number of=\"AttacksPerCone\">3</number>次攻击会灼烧他面前的敌人，造成<magicDamage><number of=\"ConeDamage\">40/80/120/160/200 (+45% 法术强度)</number>魔法伤害</magicDamage>。<br><br><spellActive>激活：</spellActive>乌迪尔灼烧附近敌人，每<number of=\"AuraTickInterval\">1</number>秒造成<magicDamage><number of=\"DamagePerTick\">15/25/35/45/55 (+25% 法术强度)</number>魔法伤害</magicDamage>，持续<number of=\"AuraDuration\">5</number>秒（最大：<magicDamage><number of=\"{977dbd13}\">75/125/175/225/275 (+125% 法术强度)</number>伤害</magicDamage>）。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "每秒造成伤害",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "47/44/41/38/35"
+                }
+            ],
+            "values": {
+                "AttacksPerCone": [
+                    3
+                ],
+                "AuraAPRatio": [
+                    1.25
+                ],
+                "AuraDuration": [
+                    5
+                ],
+                "AuraRadius": [
+                    325
+                ],
+                "AuraTickInterval": [
+                    1
+                ],
+                "BaseAuraDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "BaseConeDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "ConeAPRatio": [
+                    0.45
+                ],
+                "ConeAngle": [
+                    24.76
+                ],
+                "ConeRange": [
+                    625
+                ],
+                "GlobalCooldown": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "ConeDamage": {
+                    "text": "40/80/120/160/200 (+45% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTick": {
+                    "text": "15/25/35/45/55 (+25% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 法术强度",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{977dbd13}": {
+                    "text": "75/125/175/225/275 (+125% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% 法术强度",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "自动普攻",
+        "耐战型"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_UdyrBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_UdyrBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UdyrBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,572 @@
+{
+    "id": 60011,
+    "alias": "Jade_MasterYi",
+    "name": "Мастер Йи",
+    "title": "Мечник вуджу",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60011.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.98,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 530,
+        "healthPerLevel": 86,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 36,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MasterYiPassive",
+            "name": "Двойной удар",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_doublestrike.png",
+            "ranks": 1,
+            "summary": "Мастер Йи иногда бьет дважды.",
+            "description": "Мастер Йи с 15% шансом бьет дважды.",
+            "markup": "Мастер Йи с <number of=\"DoubleStrikeChance\" unit=\"%\">15%</number> шансом бьет дважды.",
+            "values": {
+                "DoubleStrikeChance": [
+                    15
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MasterYiAlphaStrike",
+            "name": "Первый удар",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_leapstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Мана",
+            "range": [
+                600
+            ],
+            "summary": "Мастер Йи стремительно перемещается по полю боя, нанося физ. урон нескольким бойцам на своем пути. Первый удар может нанести критический урон и наносит доп. физ. урон миньонам и монстрам. Автоатаки сокращают время перезарядки умения.",
+            "description": "Мастер Йи стремительно перемещается по полю боя, нанося 100/150/200/250/300 (+100% силы умений) ед. маг. урона нескольким (до 4) бойцам на своем пути. С 50% шансом Первый удар может дополнительно нанести 260/320/380/440/500 ед. маг. урона миньонам и монстрам.",
+            "markup": "Мастер Йи стремительно перемещается по полю боя, нанося <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% силы умений)</number> ед. маг. урона</magicDamage> нескольким (до 4) бойцам на своем пути. С <number of=\"MonsterDamageProcChance\" times=\"100\" unit=\"%\">50%</number> шансом Первый удар может дополнительно нанести <magicDamage><number of=\"TotalMonsterDamage\">260/320/380/440/500</number> ед. маг. урона</magicDamage> миньонам и монстрам.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Дополнительный урон монстрам",
+                    "text": "260/320/380/440/500"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "MonsterDamageProcChance": [
+                    0.5
+                ],
+                "TotalMonsterDamage": [
+                    260,
+                    320,
+                    380,
+                    440,
+                    500
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCalc": {
+                    "text": "360/470/580/690/800 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                360,
+                                470,
+                                580,
+                                690,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "missiles": [
+                {
+                    "spell": "Jade_MasterYiAlphaStrike",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_MasterYiAlphaStrikeBounce",
+                    "speed": 2000,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MasterYiMeditate",
+            "name": "Медитация",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus.png",
+            "ranks": 5,
+            "cooldown": [
+                35
+            ],
+            "cost": [
+                50,
+                65,
+                80,
+                95,
+                110
+            ],
+            "costText": "50/65/80/95/110 Мана",
+            "range": [
+                20
+            ],
+            "summary": "Мастер Йи обновляет свое тело силой разума, восстанавливая здоровье и получая меньше урона в течение короткого времени.",
+            "description": "Мастер Йи концентрируется, восстанавливая 200/350/500/650/800 (+200% силы умений) здоровья в течение 5 сек. Во время действия умения Мастер Йи получает 100/150/200/250/300 брони и сопр. магии.",
+            "markup": "Мастер Йи концентрируется, восстанавливая <healing><number of=\"TotalHeal\">200/350/500/650/800 (+200% силы умений)</number> здоровья</healing> в течение <number of=\"Duration\">5</number> сек. Во время действия умения Мастер Йи получает <scaleArmor><number of=\"DefenseStat\">100/150/200/250/300</number> брони</scaleArmor> и <scaleMR>сопр. магии</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Восстановление здоровья",
+                    "text": "200/350/500/650/800"
+                },
+                {
+                    "name": "Броня и сопротивление магии",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "BaseHeal": [
+                    200,
+                    350,
+                    500,
+                    650,
+                    800
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DefenseStat": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    5
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "200/350/500/650/800 (+200% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500,
+                                650,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% силы умений",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MasterYiWujuStyle",
+            "name": "Стиль вуджу",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_sunderingstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                20
+            ],
+            "summary": "Мастер Йи в совершенстве овладевает искусством вуджу, благодаря чему его сила атаки пассивно растет. При активации умения Мастер Йи начинает наносить доп. чистый урон, но пассивный эффект пропадает до конца перезарядки.",
+            "description": "Пассивно: Мастер Йи получает 15/20/25/30/35 силы атаки.\nАктивно: Мастер Йи получает 30/40/50/60/70 силы атаки на 10 сек., но теряет пассивный бонус до конца перезарядки.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> Мастер Йи получает <physicalDamage><number of=\"PassiveAD\">15/20/25/30/35</number> силы атаки</physicalDamage>.<br><br><spellActive>Активно:</spellActive> Мастер Йи получает <physicalDamage><number of=\"PassiveAD\" times=\"2\">30/40/50/60/70</number> силы атаки</physicalDamage> на <number of=\"Duration\">10</number> сек., но теряет пассивный бонус до конца перезарядки.",
+            "levelUp": [
+                {
+                    "name": "Сила атаки",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    10
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ],
+                "PassiveAD": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MasterYiHighlander",
+            "name": "Горец",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus2.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                1
+            ],
+            "summary": "Мастер Йи обретает невероятную быстроту движений, временно повышая скорость передвижения и скорость атаки и получая невосприимчивость к любым замедляющим эффектам. Убийство или участие в убийстве вражеского чемпиона продлевает действие умения. Убийство или участие в убийстве вражеского чемпиона сокращает перезарядку остальных умений Мастера Йи.",
+            "description": "Повышает скорость передвижения Мастера Йи на 40% и скорость атаки на 40/60/80%. Он получает невосприимчивость к эффектам замедления на 8/10/12 сек.\nВо время действия умения убийство чемпиона сбрасывает перезарядку всех умений Мастера Йи (участие в убийстве сокращает перезарядку на половину от базовой).",
+            "markup": "Повышает <speed>скорость передвижения</speed> Мастера Йи на <number of=\"RMSBonus\" times=\"100\" unit=\"%\">40%</number> и <attackSpeed>скорость атаки</attackSpeed> на <number of=\"RASBonus\" times=\"100\" unit=\"%\">40/60/80%</number>. Он получает невосприимчивость к эффектам замедления на <number of=\"RDuration\">8/10/12</number> сек. <br><br>Во время действия умения убийство чемпиона сбрасывает перезарядку всех умений Мастера Йи (участие в убийстве сокращает перезарядку на половину от базовой).",
+            "levelUp": [
+                {
+                    "name": "Скорость атаки",
+                    "text": "40/60/80%"
+                },
+                {
+                    "name": "Продолжительность",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "RDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "RMSBonus": [
+                    0.4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Автоатаки",
+        "Гиперкэрри"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

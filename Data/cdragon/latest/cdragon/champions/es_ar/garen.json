@@ -1,0 +1,783 @@
+{
+    "id": 86,
+    "alias": "Garen",
+    "name": "Garen",
+    "title": "el Poder de Demacia",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/86.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.65,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 690,
+        "healthPerLevel": 98,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "moveSpeed": 340,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GarenPassive",
+            "name": "Perseverancia",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_passive.png",
+            "ranks": 1,
+            "summary": "Si Garen no ha recibido ataques de ningún tipo recientemente, se regenerará un porcentaje de su vida máxima cada segundo.",
+            "description": "Garen regenera 1.5–10.1% (Nivel 1–18) de Vida Máxima cada 5 seg si no ha recibido daño o impactos de habilidades de enemigos en los últimos 8 seg.",
+            "details": "El daño de súbditos y monstruos de la jungla no épicos no detiene la regeneración.",
+            "markup": "Garen regenera <healing><number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (Nivel 1–18)</number> de Vida Máxima</healing> cada 5 seg si no ha recibido daño o impactos de habilidades de enemigos en los últimos <number of=\"DamageTimer\">8</number> seg.",
+            "values": {
+                "DamageTimer": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RegenCalc": {
+                    "text": "1.5–10.1% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023,
+                                0.025,
+                                0.033,
+                                0.041,
+                                0.049,
+                                0.057,
+                                0.065,
+                                0.073,
+                                0.081,
+                                0.085,
+                                0.089,
+                                0.093,
+                                0.097,
+                                0.101
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageTimer": [
+                            4
+                        ]
+                    },
+                    "description": "Garen regenera 1.5–10.1% (Nivel 1–18) de Vida Máxima cada 5 seg si no ha recibido daño o impactos de habilidades de enemigos en los últimos 4 seg.",
+                    "markup": "Garen regenera <healing><number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (Nivel 1–18)</number> de Vida Máxima</healing> cada 5 seg si no ha recibido daño o impactos de habilidades de enemigos en los últimos <number of=\"DamageTimer\">4</number> seg."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GarenQ",
+            "name": "Golpe Decisivo",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Sin costo",
+            "range": [
+                300
+            ],
+            "summary": "Garen obtiene un aumento de velocidad de movimiento y se libera de todas las ralentizaciones que lo afectan. Su siguiente ataque impactará un área vital de su enemigo, le infligirá daño adicional y lo silenciará.",
+            "description": "Garen elimina todos los efectos de ralentización y obtiene un 35% de Velocidad de Movimiento durante 1.4/1.95/2.5/3.05/3.6 seg.\nSu próximo ataque silencia durante 1.5 seg e inflige30/60/90/120/150 (+150% DA) de daño físico.",
+            "details": "El ataque potenciado expira tras 4.5 seg.\nEsta habilidad activa efectos de hechizo al infligir daño.",
+            "markup": "Garen elimina todos los efectos de <status>ralentización</status> y obtiene un <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> de Velocidad de Movimiento</speed> durante <number of=\"MovementSpeedDuration\">1.4/1.95/2.5/3.05/3.6</number> seg.<br><br>Su próximo ataque <status>silencia</status> durante <number of=\"SilenceDuration\">1.5</number> seg e inflige<physicalDamage><number of=\"TotalDamage\">30/60/90/120/150 (+150% DA)</number> de daño físico</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Duración de velocidad de movimiento",
+                    "text": "1.4/1.95/2.5/3.05/3.6"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.4,
+                    1.95,
+                    2.5,
+                    3.05,
+                    3.6
+                ],
+                "SilenceDuration": [
+                    1.5
+                ],
+                "tADRatio": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+150% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% DA",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GarenW",
+            "name": "Coraje",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19.5,
+                17,
+                14.5,
+                12
+            ],
+            "costText": "Sin costo",
+            "summary": "Al matar enemigos, Garen aumenta su armadura y su resistencia mágica de forma pasiva. Además, puede activar esta habilidad para obtener un escudo y algo de tenacidad durante unos segundos, seguido de una reducción de daño menor durante un periodo de tiempo más prolongado.",
+            "description": "Pasiva: Garen tiene 0.2 por acumulación de Armadura y 0.2 por acumulación de Resistencia Mágica adicionales. Matar unidades otorga 0.2 resistencias permanentemente, hasta un máximo de 30.\nActiva: Garen demuestra su coraje durante 4 seg y reduce el daño recibido en un 25/29/33/37/41%. Además, obtiene 65/85/105/125/145 (+18% vida adicional) de Escudo y 60% de Tenacidad durante 0.75 segundos.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Garen tiene <scaleArmor><number of=\"ResistsForTooltip\">0.2 por acumulación</number> de Armadura</scaleArmor> y <scaleMR><number of=\"ResistsForTooltip\">0.2 por acumulación</number> de Resistencia Mágica adicionales</scaleMR>. Matar unidades otorga <attention><number of=\"ResistGainOnKillTooltip\">0.2</number> resistencias</attention> permanentemente, hasta un máximo de <attention><number of=\"ResistMax\">30</number></attention>.<br><br><spellActive>Activa:</spellActive> Garen demuestra su coraje durante <number of=\"DRDuration\">4</number> seg y reduce el daño recibido en un <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Además, obtiene <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% vida adicional)</number> de Escudo</shield> y <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> de Tenacidad</slow> durante <number of=\"UpfrontDuration\">0.75</number> segundos.",
+            "levelUp": [
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "Reducción de daño",
+                    "text": "25/29/33/37/41%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "22/19.5/17/14.5/12"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "BuffCounterPerKill": [
+                    1
+                ],
+                "DRDuration": [
+                    4
+                ],
+                "DRPercent": [
+                    0.25,
+                    0.29,
+                    0.33,
+                    0.37,
+                    0.41
+                ],
+                "EpicMonsterStacks": [
+                    1
+                ],
+                "LargeMonsterStacks": [
+                    1
+                ],
+                "NormalResistKillValue": [
+                    0
+                ],
+                "ResistGainOnKill": [
+                    0.2
+                ],
+                "ResistGainOnKillTooltip": [
+                    0.2
+                ],
+                "ResistMax": [
+                    30
+                ],
+                "ShieldHealthRatio": [
+                    0.18
+                ],
+                "UpfrontDuration": [
+                    0.75
+                ],
+                "UpfrontTenacity": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "ResistsForTooltip": {
+                    "text": "0.2 por acumulación",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.2 por acumulación",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "65/85/105/125/145 (+18% vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "18% vida adicional",
+                            "values": [
+                                0.18
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.4
+                        ]
+                    },
+                    "description": "Pasiva: Garen tiene 0.2 por acumulación de Armadura y 0.2 por acumulación de Resistencia Mágica adicionales. Matar unidades otorga 0.4 resistencias permanentemente, hasta un máximo de 30.\nActiva: Garen demuestra su coraje durante 4 seg y reduce el daño recibido en un 25/29/33/37/41%. Además, obtiene 65/85/105/125/145 (+18% vida adicional) de Escudo y 60% de Tenacidad durante 0.75 segundos.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> Garen tiene <scaleArmor><number of=\"ResistsForTooltip\">0.2 por acumulación</number> de Armadura</scaleArmor> y <scaleMR><number of=\"ResistsForTooltip\">0.2 por acumulación</number> de Resistencia Mágica adicionales</scaleMR>. Matar unidades otorga <attention><number of=\"ResistGainOnKillTooltip\">0.4</number> resistencias</attention> permanentemente, hasta un máximo de <attention><number of=\"ResistMax\">30</number></attention>.<br><br><spellActive>Activa:</spellActive> Garen demuestra su coraje durante <number of=\"DRDuration\">4</number> seg y reduce el daño recibido en un <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Además, obtiene <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% vida adicional)</number> de Escudo</shield> y <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> de Tenacidad</slow> durante <number of=\"UpfrontDuration\">0.75</number> segundos."
+                },
+                "CHERRY": {
+                    "values": {
+                        "ResistGainOnKill": [
+                            0.5
+                        ],
+                        "ResistGainOnKillTooltip": [
+                            0.5
+                        ],
+                        "ResistMax": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "ResistsForTooltip": {
+                            "text": "0.5 por acumulación",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5 por acumulación",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Garen tiene 0.5 por acumulación de Armadura y 0.5 por acumulación de Resistencia Mágica adicionales. Matar unidades otorga 0.5 resistencias permanentemente, hasta un máximo de 60.\nActiva: Garen demuestra su coraje durante 4 seg y reduce el daño recibido en un 25/29/33/37/41%. Además, obtiene 65/85/105/125/145 (+18% vida adicional) de Escudo y 60% de Tenacidad durante 0.75 segundos.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> Garen tiene <scaleArmor><number of=\"ResistsForTooltip\">0.5 por acumulación</number> de Armadura</scaleArmor> y <scaleMR><number of=\"ResistsForTooltip\">0.5 por acumulación</number> de Resistencia Mágica adicionales</scaleMR>. Matar unidades otorga <attention><number of=\"ResistGainOnKillTooltip\">0.5</number> resistencias</attention> permanentemente, hasta un máximo de <attention><number of=\"ResistMax\">60</number></attention>.<br><br><spellActive>Activa:</spellActive> Garen demuestra su coraje durante <number of=\"DRDuration\">4</number> seg y reduce el daño recibido en un <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Además, obtiene <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% vida adicional)</number> de Escudo</shield> y <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> de Tenacidad</slow> durante <number of=\"UpfrontDuration\">0.75</number> segundos."
+                },
+                "KIWI": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.75
+                        ],
+                        "ShieldHealthRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "65/85/105/125/145 (+20% vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "20% vida adicional",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Garen tiene 0.2 por acumulación de Armadura y 0.2 por acumulación de Resistencia Mágica adicionales. Matar unidades otorga 0.75 resistencias permanentemente, hasta un máximo de 30.\nActiva: Garen demuestra su coraje durante 4 seg y reduce el daño recibido en un 25/29/33/37/41%. Además, obtiene 65/85/105/125/145 (+20% vida adicional) de Escudo y 60% de Tenacidad durante 0.75 segundos.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> Garen tiene <scaleArmor><number of=\"ResistsForTooltip\">0.2 por acumulación</number> de Armadura</scaleArmor> y <scaleMR><number of=\"ResistsForTooltip\">0.2 por acumulación</number> de Resistencia Mágica adicionales</scaleMR>. Matar unidades otorga <attention><number of=\"ResistGainOnKillTooltip\">0.75</number> resistencias</attention> permanentemente, hasta un máximo de <attention><number of=\"ResistMax\">30</number></attention>.<br><br><spellActive>Activa:</spellActive> Garen demuestra su coraje durante <number of=\"DRDuration\">4</number> seg y reduce el daño recibido en un <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Además, obtiene <shield><number of=\"TotalShield\">65/85/105/125/145 (+20% vida adicional)</number> de Escudo</shield> y <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> de Tenacidad</slow> durante <number of=\"UpfrontDuration\">0.75</number> segundos."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GarenE",
+            "name": "Juicio",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "Sin costo",
+            "range": [
+                325
+            ],
+            "summary": "Garen gira rápidamente su espada alrededor de él, lo que inflige daño físico a los enemigos cercanos.",
+            "description": "Garen hace girar su espada rápidamente durante 3 seg, lo que inflige 4/7/10/13/16 (+40/43/46/49/52% DA) de daño físico @f1@ veces a lo largo de la duración de la habilidad. El enemigo más cercano recibe un 25% de daño aumentado. Los campeones alcanzados con 6 impactos pierden un 25% de Armadura durante 6 seg.\nRelanzamiento: Garen termina esta habilidad antes.",
+            "details": "Obtienes un golpe cada un 25% de Velocidad de Ataque que te otorguen los objetos y los niveles.\nEse golpe puede asestar un golpe crítico que inflige 5.2/9.1/13/16.9/20.8 (+52/55.9/59.8/63.7/67.6% DA) de daño físico.",
+            "markup": "Garen hace girar su espada rápidamente durante <number of=\"Duration\">3</number> seg, lo que inflige <physicalDamage><number of=\"TotalDamage\">4/7/10/13/16 (+40/43/46/49/52% DA)</number> de daño físico</physicalDamage> @f1@ veces a lo largo de la duración de la habilidad. El enemigo más cercano recibe un <physicalDamage><number of=\"NearestEnemyBonus\" times=\"100\" unit=\"%\">25%</number> de daño aumentado</physicalDamage>. Los campeones alcanzados con <number of=\"StacksToShred\">6</number> impactos pierden un <scaleArmor><number of=\"ShredAmount\" times=\"100\" unit=\"%\">25%</number> de Armadura</scaleArmor> durante <number of=\"ShredDuration\">6</number> seg.<br><br><recast>Relanzamiento</recast>: Garen termina esta habilidad antes.",
+            "levelUp": [
+                {
+                    "name": "Daño base por giro",
+                    "text": "4/7/10/13/16"
+                },
+                {
+                    "name": "Aumento de daño de ataque por giro",
+                    "text": "40/43/46/49/52%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "9/8.25/7.5/6.75/6"
+                }
+            ],
+            "values": {
+                "ADRatioPerTick": [
+                    0.4,
+                    0.43,
+                    0.46,
+                    0.49,
+                    0.52
+                ],
+                "ASPerTick": [
+                    0.25
+                ],
+                "BaseDamagePerTick": [
+                    4,
+                    7,
+                    10,
+                    13,
+                    16
+                ],
+                "CritMod": [
+                    0.3
+                ],
+                "Duration": [
+                    3
+                ],
+                "NearestEnemyBonus": [
+                    0.25
+                ],
+                "NumTicks": [
+                    7
+                ],
+                "ShredAmount": [
+                    0.25
+                ],
+                "ShredDuration": [
+                    6
+                ],
+                "StacksToShred": [
+                    6
+                ]
+            },
+            "formulas": {
+                "CriticalDamage": {
+                    "text": "5.2/9.1/13/16.9/20.8 (+52/55.9/59.8/63.7/67.6% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                2.8,
+                                4.9,
+                                7,
+                                9.1,
+                                11.2
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "28/30.1/32.2/34.3/36.4% DA",
+                            "values": [
+                                0.28,
+                                0.301,
+                                0.322,
+                                0.343,
+                                0.364
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "24/25.8/27.6/29.4/31.2% DA",
+                            "values": [
+                                0.12,
+                                0.129,
+                                0.138,
+                                0.147,
+                                0.156
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.4/4.2/6/7.8/9.6",
+                            "values": [
+                                1.2,
+                                2.1,
+                                3,
+                                3.9,
+                                4.8
+                            ]
+                        }
+                    ]
+                },
+                "NumberOfStrikes": {
+                    "text": "7",
+                    "parts": [
+                        {
+                            "values": [
+                                7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "4/7/10/13/16 (+40/43/46/49/52% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10,
+                                13,
+                                16
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40/43/46/49/52% DA",
+                            "values": [
+                                0.4,
+                                0.43,
+                                0.46,
+                                0.49,
+                                0.52
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "GarenECancel",
+                    "name": "Cancelar Juicio",
+                    "icon": "game/assets/characters/garen/hud/icons2d/garen_e2.png",
+                    "ranks": 5,
+                    "costText": "Sin costo",
+                    "description": "Garen deja de ejecutar esta habilidad.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GarenR",
+            "name": "Justicia Demaciana",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Sin costo",
+            "summary": "Garen invoca todo el poder de Demacia para ejecutar a un campeón enemigo.",
+            "description": "Garen invoca todo el poder de Demacia para ejecutar a su enemigo, lo que inflige 125/200/275 más un 25/30/35% de la Vida faltante como daño verdadero.",
+            "markup": "Garen invoca todo el poder de Demacia para ejecutar a su enemigo, lo que inflige <trueDamage><number of=\"BaseDamage\">125/200/275</number> más un <number of=\"ExecuteDamage\" times=\"100\" unit=\"%\">25/30/35%</number> de la Vida faltante como daño verdadero</trueDamage>.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Daño",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Porcentaje de Daño por Vida perdida",
+                    "text": "25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "ExecuteDamage": [
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Resistente",
+        "Daño sostenido"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

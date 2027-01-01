@@ -1,0 +1,773 @@
+{
+    "id": 44,
+    "alias": "Taric",
+    "name": "Taric",
+    "title": "lo scudo di Valoran",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/44.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 40,
+        "armorPerLevel": 4.3,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 99,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaricPassive",
+            "name": "Spavalderia",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_passive.png",
+            "ranks": 1,
+            "summary": "I lanci delle abilità potenziano i prossimi 2 attacchi base di Taric consentendogli di infliggere danni magici bonus, ridurre la ricarica delle abilità base e attaccare in rapida successione.",
+            "description": "Dopo aver usato un'abilità, i successivi 2 attacchi base di Taric sferrati entro 5 secondi guadagnano il 100% di velocità d'attacco, infliggono 25–93 (Livello 1–18) (+15% armatura bonus) danni magici aggiuntivi e riducono la ricarica delle sue abilità di base di 1 secondo.",
+            "markup": "Dopo aver usato un'abilità, i successivi 2 attacchi base di Taric sferrati entro <number of=\"Duration\">5</number> secondi guadagnano il <attackSpeed>100% di velocità d'attacco</attackSpeed>, infliggono <magicDamage><number of=\"TotalDamage\">25–93 (Livello 1–18) (+15% armatura bonus)</number> danni magici</magicDamage> aggiuntivi e riducono la ricarica delle sue abilità di base di <number of=\"CDR\">1</number> secondo.",
+            "values": {
+                "ArmorDamageValue": [
+                    0.15
+                ],
+                "BaseDamageMultiplierForModesBalance": [
+                    1
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "CDR": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25–93 (Livello 1–18) (+15% armatura bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                29,
+                                33,
+                                37,
+                                41,
+                                45,
+                                49,
+                                53,
+                                57,
+                                61,
+                                65,
+                                69,
+                                73,
+                                77,
+                                81,
+                                85,
+                                89,
+                                93
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "15% armatura bonus",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaricQ",
+            "name": "Tocco delle stelle",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 mana, tutte le cariche",
+            "recharge": [
+                15
+            ],
+            "range": [
+                325
+            ],
+            "summary": "Cura gli alleati vicini in base al numero di cariche accumulate. Gli attacchi potenziati da Spavalderia conferiscono una carica di Tocco delle stelle.",
+            "description": "Passiva: guadagna una carica (massimo 1/2/3/4/5) ogni 15 secondi e quando mette a segno un attacco base con Spavalderia.\nAttiva: consuma tutte le cariche per ripristinare 25 (+15% potere magico) (+1% salute massima) salute per carica ai campioni alleati vicini (25/50/75/100/125 (+15/30/45/60/75% potere magico) (+1/2/3/4/5% salute massima) a 1/2/3/4/5 carica).",
+            "markup": "<spellPassive>Passiva:</spellPassive> guadagna una carica (massimo <number of=\"MaxCharges\">1/2/3/4/5</number>) ogni <number of=\"StackCooldown\">15</number> secondi e quando mette a segno un attacco base con <spellName>Spavalderia</spellName>.<br><br><spellActive>Attiva:</spellActive> consuma tutte le cariche per ripristinare <healing><number of=\"HealingPerStack\">25 (+15% potere magico) (+1% salute massima)</number> salute</healing> per carica ai campioni alleati vicini (<healing><number of=\"MaxStackHealing\">25/50/75/100/125 (+15/30/45/60/75% potere magico) (+1/2/3/4/5% salute massima)</number></healing> a <number of=\"MaxCharges\">1/2/3/4/5</number> carica).",
+            "levelUp": [
+                {
+                    "name": "Cariche massime",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "Guarigione massima",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "BaseHealMax": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "HealingAPRatio": [
+                    0.15
+                ],
+                "HealingHPRatio": [
+                    0.01
+                ],
+                "HealingPerStackBase": [
+                    25
+                ],
+                "MaxCharges": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "Recharge": [
+                    15
+                ]
+            },
+            "formulas": {
+                "HealingPerStack": {
+                    "text": "25 (+15% potere magico) (+1% salute massima)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% potere magico",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% salute massima",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MaxStackHealing": {
+                    "text": "25/50/75/100/125 (+15/30/45/60/75% potere magico) (+1/2/3/4/5% salute massima)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15/30/45/60/75% potere magico",
+                            "values": [
+                                0.15,
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1/2/3/4/5% salute massima",
+                            "values": [
+                                0.01,
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StackCooldown": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealingAPRatio": [
+                            0.07
+                        ],
+                        "HealingHPRatio": [
+                            0.005
+                        ],
+                        "HealingPerStackBase": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingPerStack": {
+                            "text": "20 (+7% potere magico) (+0.5% salute massima)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7% potere magico",
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5% salute massima",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxStackHealing": {
+                            "text": "20/40/60/80/100 (+7/14/21/28/35% potere magico) (+0.5/1/1.5/2/2.5% salute massima)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7/14/21/28/35% potere magico",
+                                    "values": [
+                                        0.07,
+                                        0.14,
+                                        0.21,
+                                        0.28,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5/1/1.5/2/2.5% salute massima",
+                                    "values": [
+                                        0.005,
+                                        0.01,
+                                        0.015,
+                                        0.02,
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: guadagna una carica (massimo 1/2/3/4/5) ogni 15 secondi e quando mette a segno un attacco base con Spavalderia.\nAttiva: consuma tutte le cariche per ripristinare 20 (+7% potere magico) (+0.5% salute massima) salute per carica ai campioni alleati vicini (20/40/60/80/100 (+7/14/21/28/35% potere magico) (+0.5/1/1.5/2/2.5% salute massima) a 1/2/3/4/5 carica).",
+                    "markup": "<spellPassive>Passiva:</spellPassive> guadagna una carica (massimo <number of=\"MaxCharges\">1/2/3/4/5</number>) ogni <number of=\"StackCooldown\">15</number> secondi e quando mette a segno un attacco base con <spellName>Spavalderia</spellName>.<br><br><spellActive>Attiva:</spellActive> consuma tutte le cariche per ripristinare <healing><number of=\"HealingPerStack\">20 (+7% potere magico) (+0.5% salute massima)</number> salute</healing> per carica ai campioni alleati vicini (<healing><number of=\"MaxStackHealing\">20/40/60/80/100 (+7/14/21/28/35% potere magico) (+0.5/1/1.5/2/2.5% salute massima)</number></healing> a <number of=\"MaxCharges\">1/2/3/4/5</number> carica)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaricW",
+            "name": "Bastione",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "La passiva di Bastione aumenta l'armatura di Taric e dei campioni alleati.\nL'attiva protegge un alleato e crea con esso un legame che durerà fino a quando non si allontana da Taric. Le abilità di Taric vengono lanciate anche dal compagno di Bastione.",
+            "description": "Passiva: Taric ottiene 6/7/8/9/10% armatura armatura e crea un legame tra se stesso e l'alleato vincolato da questa abilità. Finché sono vicini tra loro, Taric lancia tutte le sue abilità anche dall'alleato collegato, che inoltre ottiene 6/7/8/9/10% armatura armatura.\nAttiva: Taric si lega a un campione alleato, conferendogli uno scudo per un 7/8/9/10/11% della salute massima per 2.5 secondi.",
+            "details": "Gli effetti delle abilità copiate non si cumulano.\nQuesta abilità può legare solo un alleato alla volta.",
+            "markup": "<spellPassive>Passiva:</spellPassive> Taric ottiene <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% armatura</number> armatura</scaleArmor> e crea un legame tra se stesso e l'alleato vincolato da questa abilità. Finché sono vicini tra loro, Taric lancia tutte le sue abilità anche dall'alleato collegato, che inoltre ottiene <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% armatura</number> armatura</scaleArmor>.<br><br><spellPassive>Attiva: </spellPassive>Taric si lega a un campione alleato, conferendogli uno scudo per un <shield><number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> della salute massima</shield> per <number of=\"ShieldDuration\">2.5</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Armatura passiva",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Rapporto scudo",
+                    "text": "7/8/9/10/11%"
+                }
+            ],
+            "values": {
+                "ArmorBonusPercentage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "LeashBreakActualRange": [
+                    1300
+                ],
+                "LeashBreakWarningRange": [
+                    1000
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldHPRatio": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "6/7/8/9/10% armatura",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "6/7/8/9/10% armatura",
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorBonusPercentage": [
+                            0.045,
+                            0.05,
+                            0.055,
+                            0.06,
+                            0.065
+                        ]
+                    },
+                    "formulas": {
+                        "BonusArmor": {
+                            "text": "4.5/5/5.5/6/6.5% armatura",
+                            "parts": [
+                                {
+                                    "by": "armor",
+                                    "text": "4.5/5/5.5/6/6.5% armatura",
+                                    "values": [
+                                        0.045,
+                                        0.05,
+                                        0.055,
+                                        0.06,
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: Taric ottiene 4.5/5/5.5/6/6.5% armatura armatura e crea un legame tra se stesso e l'alleato vincolato da questa abilità. Finché sono vicini tra loro, Taric lancia tutte le sue abilità anche dall'alleato collegato, che inoltre ottiene 4.5/5/5.5/6/6.5% armatura armatura.\nAttiva: Taric si lega a un campione alleato, conferendogli uno scudo per un 7/8/9/10/11% della salute massima per 2.5 secondi.",
+                    "markup": "<spellPassive>Passiva:</spellPassive> Taric ottiene <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% armatura</number> armatura</scaleArmor> e crea un legame tra se stesso e l'alleato vincolato da questa abilità. Finché sono vicini tra loro, Taric lancia tutte le sue abilità anche dall'alleato collegato, che inoltre ottiene <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% armatura</number> armatura</scaleArmor>.<br><br><spellPassive>Attiva: </spellPassive>Taric si lega a un campione alleato, conferendogli uno scudo per un <shield><number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> della salute massima</shield> per <number of=\"ShieldDuration\">2.5</number> secondi."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaricWAllyBuffMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaricE",
+            "name": "Luce abbagliante",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                610
+            ],
+            "summary": "Taric prepara un fascio di luce stellare che, dopo un breve ritardo, infligge danni magici e stordisce i nemici.",
+            "description": "Taric proietta un fascio di luce stellare che esplode dopo 1 secondo infliggendo 90/130/170/210/250 (+50% potere magico) (+50% armatura bonus) danni magici e stordendo i nemici per 1.5 secondi.",
+            "details": "Questa abilità non può essere lanciata dagli alleati che scompaiono usando le loro abilità.",
+            "markup": "Taric proietta un fascio di luce stellare che esplode dopo <number of=\"ChargeDuration\">1</number> secondo infliggendo <magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+50% potere magico) (+50% armatura bonus)</number> danni magici</magicDamage> e <status>stordendo</status> i nemici per <number of=\"StunDuration\">1.5</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ChargeDuration": [
+                    1
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+50% potere magico) (+50% armatura bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "50% armatura bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaricR",
+            "name": "Splendore cosmico",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Dopo un ritardo, rilascia energia cosmica sui campioni alleati vicini, rendendoli invulnerabili per un breve periodo di tempo.",
+            "description": "Taric invoca la protezione celeste. Dopo 2.5 secondi, i campioni alleati vicini diventano invulnerabili per 2.5 secondi.",
+            "markup": "Taric invoca la protezione celeste. Dopo <number of=\"InitialDelay\">2.5</number> secondi, i campioni alleati vicini diventano invulnerabili per <number of=\"InvulnDuration\">2.5</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "InitialDelay": [
+                    2.5
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InvulnDuration": [
+                            2
+                        ]
+                    },
+                    "description": "Taric invoca la protezione celeste. Dopo 2.5 secondi, i campioni alleati vicini diventano invulnerabili per 2 secondi.",
+                    "markup": "Taric invoca la protezione celeste. Dopo <number of=\"InitialDelay\">2.5</number> secondi, i campioni alleati vicini diventano invulnerabili per <number of=\"InvulnDuration\">2</number> secondi."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Resistente",
+        "Protezione alleato"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaricBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

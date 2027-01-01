@@ -1,0 +1,693 @@
+{
+    "id": 75,
+    "alias": "Nasus",
+    "name": "Nasus",
+    "title": "the Curator of the Sands",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/75.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 34,
+        "armorPerLevel": 4.7,
+        "attackDamage": 67,
+        "attackDamagePerLevel": 4.1,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.48,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 109,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 326,
+        "manaPerLevel": 62,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NasusPassive",
+            "name": "Soul Eater",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_passive.png",
+            "ranks": 1,
+            "summary": "Nasus menguras energi spiritual musuhnya, memberinya Life Steal bonus.",
+            "description": "Nasus memiliki tambahan 10/15/20% (Level 1/7/13) Life Steal",
+            "markup": "Nasus memiliki tambahan <number of=\"LifestealTooltip\" unit=\"%\">10/15/20% (Level 1/7/13)</number> Life Steal",
+            "formulas": {
+                "LifestealTooltip": {
+                    "text": "10/15/20 (Level 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NasusQ",
+            "name": "Siphoning Strike",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7.5,
+                6.5,
+                5.5,
+                4.5,
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                255
+            ],
+            "summary": "Nasus menyerang musuhnya, menghasilkan damage, dan meningkatkan kekuatan Siphoning Strike selanjutnya jika targetnya terbunuh.",
+            "description": "Serangan Nasus berikutnya memberikan 30/50/70/90/110 (+100% AD) (+1 per stack) physical damage. Membunuh musuh dengan Serangan ini secara permanen meningkatkan damage-nya sebesar 4, naik menjadi 10 melawan champion, minion besar, dan monster jungle besar.",
+            "details": "Ability ini memicu efek spell saat menghasilkan damage.\nAbility ini bisa memberikan critical strike sebesar 60/100/140/180/220 (+200% AD) (+1 per stack) physical damage.",
+            "markup": "Serangan Nasus berikutnya memberikan <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% AD) (+1 per stack)</number> physical damage</physicalDamage>. Membunuh musuh dengan Serangan ini secara permanen meningkatkan damage-nya sebesar <number of=\"BasicStacks\">4</number>, naik menjadi <number of=\"BigStacks\">10</number> melawan champion, minion besar, dan monster jungle besar.",
+            "levelUp": [
+                {
+                    "name": "Damage Dasar",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "7.5/6.5/5.5/4.5/3.5"
+                }
+            ],
+            "values": {
+                "BasicStacks": [
+                    4
+                ],
+                "BigStacks": [
+                    10
+                ],
+                "BonusDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "BuffDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "60/100/140/180/220 (+200% AD) (+1 per stack)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "60/100/140/180/220",
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 per stack",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70/90/110 (+100% AD) (+1 per stack)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 per stack",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "Serangan Nasus berikutnya memberikan 30/50/70/90/110 (+100% AD) (+1 per stack) physical damage. Membunuh musuh dengan Serangan ini secara permanen meningkatkan damage-nya sebesar 6, naik menjadi 24 melawan champion, minion besar, dan monster jungle besar.",
+                    "markup": "Serangan Nasus berikutnya memberikan <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% AD) (+1 per stack)</number> physical damage</physicalDamage>. Membunuh musuh dengan Serangan ini secara permanen meningkatkan damage-nya sebesar <number of=\"BasicStacks\">6</number>, naik menjadi <number of=\"BigStacks\">24</number> melawan champion, minion besar, dan monster jungle besar."
+                },
+                "KIWI": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "Serangan Nasus berikutnya memberikan 30/50/70/90/110 (+100% AD) (+1 per stack) physical damage. Membunuh musuh dengan Serangan ini secara permanen meningkatkan damage-nya sebesar 6, naik menjadi 24 melawan champion, minion besar, dan monster jungle besar.",
+                    "markup": "Serangan Nasus berikutnya memberikan <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% AD) (+1 per stack)</number> physical damage</physicalDamage>. Membunuh musuh dengan Serangan ini secara permanen meningkatkan damage-nya sebesar <number of=\"BasicStacks\">6</number>, naik menjadi <number of=\"BigStacks\">24</number> melawan champion, minion besar, dan monster jungle besar."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                255
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NasusW",
+            "name": "Wither",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Nasus membuat champion musuh menua, menurunkan Move Speed dan Attack Speed champion itu seiring waktu.",
+            "description": "Nasus membuat champion menua, menerapkan efek Slow sebesar 35%, yang meningkat jadi 47/59/71/83/95% selama 5 detik. Attack Speed mereka juga berkurang sebesar 75% dari efek Slow.",
+            "markup": "Nasus membuat champion menua, menerapkan efek <status>Slow</status> sebesar <number of=\"SlowBase\" unit=\"%\">35%</number>, yang meningkat jadi <number of=\"MaxSlowTooltipOnly\" unit=\"%\">47/59/71/83/95%</number> selama <number of=\"Duration\">5</number> detik. <attackSpeed>Attack Speed</attackSpeed> mereka juga berkurang sebesar <number of=\"AttackSpeedSlowMult\" times=\"100\" unit=\"%\">75%</number> dari efek <status>Slow</status>.",
+            "levelUp": [
+                {
+                    "name": "Slow Maksimum",
+                    "text": "47/59/71/83/95%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "AttackSpeedSlowMult": [
+                    0.75
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxSlowTooltipOnly": [
+                    47,
+                    59,
+                    71,
+                    83,
+                    95
+                ],
+                "SlowBase": [
+                    35
+                ],
+                "SlowPerTick": [
+                    3,
+                    6,
+                    9,
+                    12,
+                    15
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NasusE",
+            "name": "Spirit Fire",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Nasus melepaskan api roh di suatu lokasi, menghasilkan damage dan mengurangi Armor musuh yang berdiri di atasnya.",
+            "description": "Nasus menyalakan api roh, menghasilkan 50/80/110/140/170 (+60% AP) magic damage. Musuh di dalam area kehilangan 30/35/40/45/50% Armor dan menerima 50/80/110/140/170 (+60% AP) magic damage selama 5 detik.",
+            "markup": "Nasus menyalakan api roh, menghasilkan <magicDamage><number of=\"InitialDamage\">50/80/110/140/170 (+60% AP)</number> magic damage</magicDamage>. Musuh di dalam area kehilangan <scaleArmor><number of=\"ArmorShredPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> Armor</scaleArmor> dan menerima <magicDamage><number of=\"TotalDotDamage\">50/80/110/140/170 (+60% AP)</number> magic damage</magicDamage> selama <number of=\"Duration\">5</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage Awal",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Damage Per Detik",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "% Pengurangan Armor",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "ArmorShredPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "DamagePerTick": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "Duration": [
+                    5
+                ],
+                "InitialHitDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "50/80/110/140/170 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NasusR",
+            "name": "Fury of the Sands",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Nasus mengeluarkan badai pasir besar yang menggempur musuh di sekitar. Saat badai berlangsung, dia mendapatkan peningkatan Health dan Attack Range, menghasilkan damage ke musuh di sekitar, mengurangi cooldown Siphoning Strike, serta mendapatkan bonus Armor dan Magic Resistance.",
+            "description": "Nasus menjadi diperkuat dalam badai pasir selama 15 detik, meningkatkan Health maksimumnya sebesar 300/450/600 serta Armor dan Magic Resistance sebesar 40/55/70.\nSaat badai mengamuk, musuh di sekitar menerima 3/4/5% (+1% / 100 AP) dari Health maksimum mereka sebagai magic damage setiap detik dan Siphoning Strike memiliki 50% pengurangan Cooldown.",
+            "details": "Badai menghasilkan maksimum 240 damage per detik.",
+            "markup": "Nasus menjadi diperkuat dalam badai pasir selama 15 detik, meningkatkan <healing>Health maksimumnya sebesar <number of=\"BonusHealth\">300/450/600</number></healing> serta <scaleArmor>Armor</scaleArmor> dan <scaleMR>Magic Resistance</scaleMR> sebesar <number of=\"InitialResistGain\">40/55/70</number>.<br><br>Saat badai mengamuk, musuh di sekitar menerima <magicDamage><number of=\"DamageCalc\" times=\"100\" unit=\"%\">3/4/5% (+1% / 100 AP)</number> dari Health maksimum mereka sebagai magic damage</magicDamage> setiap detik dan <spellName>Siphoning Strike</spellName> memiliki <number of=\"QCDR\" times=\"100\" unit=\"%\">50%</number> pengurangan Cooldown.",
+            "levelUp": [
+                {
+                    "name": "Health Bonus",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "% Health Maksimum",
+                    "text": "3/4/5%"
+                },
+                {
+                    "name": "Bonus Armor dan Magic Resistance",
+                    "text": "40/55/70"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AOEDamagePercent": [
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseAoERadius": [
+                    376
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "Duration": [
+                    15
+                ],
+                "InitialResistGain": [
+                    40,
+                    55,
+                    70
+                ],
+                "MaxDamageCap": [
+                    240
+                ],
+                "MinAoERadius": [
+                    400
+                ],
+                "QCDR": [
+                    0.5
+                ],
+                "SizeIncreasePercent": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "3/4/5% (+1% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 AP",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Tangguh",
+        "Hypercarry"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01618
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NasusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "NasusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NasusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

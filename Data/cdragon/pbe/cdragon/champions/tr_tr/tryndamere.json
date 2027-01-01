@@ -1,0 +1,712 @@
+{
+    "id": 23,
+    "alias": "Tryndamere",
+    "name": "Tryndamere",
+    "title": "Barbar Kral",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+    "resource": "Öfke",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 5.1,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.725,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 696,
+        "healthPerLevel": 108,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TryndamerePassive",
+            "name": "Savaş Gazabı",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_passive.png",
+            "ranks": 1,
+            "description": "Tryndamere bir birime saldırdığında 5 Öfke, kritik vuruş yaptığında 10 Öfke ve bir birimi katlettiğinde 10 Öfke kazanır. 8 saniye boyunca çatışma dışında kaldıktan sonra, Tryndamere her saniye 5 Öfke kaybeder.\nHer Öfke puanı %0.5 Kritik Vuruş İhtimali verir.",
+            "markup": "Tryndamere bir birime saldırdığında <keywordMajor>5 Öfke</keywordMajor>, kritik vuruş yaptığında <keywordMajor>10 Öfke</keywordMajor> ve bir birimi katlettiğinde <keywordMajor>10 Öfke</keywordMajor> kazanır. 8 saniye boyunca çatışma dışında kaldıktan sonra, Tryndamere her saniye <keywordMajor>5 Öfke</keywordMajor> kaybeder.<br><br>Her <keywordMajor>Öfke</keywordMajor> puanı %<number of=\"PassiveCritConversionTooltip\">0.5</number> Kritik Vuruş İhtimali verir.",
+            "values": {
+                "CherryFuryModifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveCritConversionTooltip": {
+                    "text": "0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{dc63b617}": {
+                    "text": "0.005",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TryndamereQ",
+            "name": "Kan Hırsı",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "Bedelsiz",
+            "summary": "Tryndamere savaş ateşiyle coşar ve yaraları arttıkça sahip olduğu saldırı gücü de artar. Kan Hırsı yeteneğini kullanarak Öfke tüketip kendini iyileştirebilir.",
+            "description": "Pasif: Kana susayan Tryndamere eksik canına bağlı olarak en fazla 20/35/50/65/80 Saldırı Gücü kazanır.\nAktif: Tryndamere Öfke yüklerini tüketerek öfke başına 30/40/50/60/70 (+30% YG) artı 0.5/0.95/1.4/1.85/2.3 (+1.2% YG) Can (en fazla 30/40/50/60/70 (+30% YG) (+50/95/140/185/230% azami mana) (+1.2% YG × azami mana)) yeniler.",
+            "details": "Kalan canı %10 değerine ulaştığında azami saldırı gücü ilavesini kazanır.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Kana susayan Tryndamere eksik canına bağlı olarak en fazla <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> Saldırı Gücü</scaleAD> kazanır.<br><br><spellActive>Aktif:</spellActive> Tryndamere <keywordMajor>Öfke</keywordMajor> yüklerini tüketerek öfke başına <healing><number of=\"BaseHeal\">30/40/50/60/70 (+30% YG)</number> artı <number of=\"HealPerFury\">0.5/0.95/1.4/1.85/2.3 (+1.2% YG)</number> Can (en fazla <number of=\"MaximumHeal\">30/40/50/60/70 (+30% YG) (+50/95/140/185/230% azami mana) (+1.2% YG × azami mana)</number>) yeniler</healing>.",
+            "levelUp": [
+                {
+                    "name": "En Fazla Hasar",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "İyileştirme",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Öfke Başına İyileşme",
+                    "text": "0.5/0.95/1.4/1.85/2.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "APRatioPerFury": [
+                    0.012
+                ],
+                "BaseHealing": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BonusHealPerFury": [
+                    0.5,
+                    0.95,
+                    1.4,
+                    1.85,
+                    2.3
+                ],
+                "MaximumBonusAD": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "RemainingHealthThreshold": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "BaseHeal": {
+                    "text": "30/40/50/60/70 (+30% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HealPerFury": {
+                    "text": "0.5/0.95/1.4/1.85/2.3 (+1.2% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.2% YG",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "MaximumHeal": {
+                    "text": "30/40/50/60/70 (+30% YG) (+50/95/140/185/230% azami mana) (+1.2% YG × azami mana)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap*mana",
+                            "text": "1.2% YG × azami mana",
+                            "values": [
+                                0.012
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "50/95/140/185/230% azami mana",
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "APRatioPerFury": [
+                            0.02
+                        ],
+                        "BaseHealing": [
+                            60,
+                            80,
+                            100,
+                            120,
+                            140
+                        ],
+                        "BonusHealPerFury": [
+                            1,
+                            1.75,
+                            2.5,
+                            3.25,
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHeal": {
+                            "text": "60/80/100/120/140 (+50% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% YG",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealPerFury": {
+                            "text": "1/1.75/2.5/3.25/4 (+2% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% YG",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaximumHeal": {
+                            "text": "60/80/100/120/140 (+50% YG) (+100/175/250/325/400% azami mana) (+2% YG × azami mana)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% YG",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*mana",
+                                    "text": "2% YG × azami mana",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "100/175/250/325/400% azami mana",
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Kana susayan Tryndamere eksik canına bağlı olarak en fazla 20/35/50/65/80 Saldırı Gücü kazanır.\nAktif: Tryndamere Öfke yüklerini tüketerek öfke başına 60/80/100/120/140 (+50% YG) artı 1/1.75/2.5/3.25/4 (+2% YG) Can (en fazla 60/80/100/120/140 (+50% YG) (+100/175/250/325/400% azami mana) (+2% YG × azami mana)) yeniler.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Kana susayan Tryndamere eksik canına bağlı olarak en fazla <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> Saldırı Gücü</scaleAD> kazanır.<br><br><spellActive>Aktif:</spellActive> Tryndamere <keywordMajor>Öfke</keywordMajor> yüklerini tüketerek öfke başına <healing><number of=\"BaseHeal\">60/80/100/120/140 (+50% YG)</number> artı <number of=\"HealPerFury\">1/1.75/2.5/3.25/4 (+2% YG)</number> Can (en fazla <number of=\"MaximumHeal\">60/80/100/120/140 (+50% YG) (+100/175/250/325/400% azami mana) (+2% YG × azami mana)</number>) yeniler</healing>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TryndamereW",
+            "name": "Alaycı Nara",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                850
+            ],
+            "summary": "Tryndamere, küçümseyen bir nara savurarak çevresindeki rakiplerin saldırı gücünü azaltır. Arkası Tryndamere'e dönük rakiplerin hareket hızı da azalır.",
+            "description": "Tryndamere hakaretler savurarak şampiyonların saldırı gücünü 4 saniyeliğine 20/35/50/65/80 azaltır ve ondan korkup kaçan rakipleri 3.25 saniyeliğine %30/35/40/45/50 yavaşlatır.",
+            "markup": "Tryndamere hakaretler savurarak şampiyonların saldırı gücünü <number of=\"ReductionDuration\">4</number> saniyeliğine <number of=\"ADReduction\" times=\"-1\">20/35/50/65/80</number> azaltır ve ondan korkup kaçan rakipleri <number of=\"SlowDuration\">3.25</number> saniyeliğine %<number of=\"SlowPotency\" times=\"-100\">30/35/40/45/50</number> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Fiziksel Hasar Azaltma",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -35,
+                    -50,
+                    -65,
+                    -80
+                ],
+                "ReductionDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    3.25
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                850
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TryndamereE",
+            "name": "Biçerdöner",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                650
+            ],
+            "summary": "Tryndamere hedef birime doğru ilerlerken, önüne çıkan rakipleri biçerek onlara hasar verir.",
+            "description": "Tryndamere dönerek rakiplerini biçer ve onlara 80/120/160/200/240 (+80% YG) (+100% ilave SG) Fiziksel Hasar verir. Ayrıca isabet alan rakip başına 2, rakip şampiyon başına 5 Öfke yükü üretir.\nBu yeteneğin bekleme süresi Tryndamere kritik vuruş gerçekleştirdiğinde 0.75 saniye, bir şampiyona yönelik kritik vuruş gerçekleştirdiğinde 1.5 saniye azalır.",
+            "markup": "Tryndamere dönerek rakiplerini biçer ve onlara <physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% YG) (+100% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir. Ayrıca isabet alan rakip başına <keywordMajor><number of=\"NonChampFuryGain\">2</number></keywordMajor>, rakip şampiyon başına <keywordMajor><number of=\"ChampFuryGain\">5</number> Öfke</keywordMajor> yükü üretir.<br><br>Bu yeteneğin bekleme süresi Tryndamere kritik vuruş gerçekleştirdiğinde <number of=\"NonChampCDRefund\">0.75</number> saniye, bir şampiyona yönelik kritik vuruş gerçekleştirdiğinde <number of=\"ChampCDRefund\">1.5</number> saniye azalır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "ChampCDRefund": [
+                    1.5
+                ],
+                "ChampFuryGain": [
+                    5
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "NonChampCDRefund": [
+                    0.75
+                ],
+                "NonChampFuryGain": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% YG) (+100% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UndyingRage",
+            "name": "Ölümsüz Hiddet",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Bedelsiz",
+            "summary": "Tryndamere'in savaş hırsı öylesine güçlenir ki ne kadar yara alırsa alsın katledilemez.",
+            "description": "Tryndamere 5 saniyeliğine ölümsüz olur ve 30/50/70 Canın altına inmeyi reddederek anında 50/75/100 Öfke kazanır.",
+            "details": "Bu yetenek, engellenmişken kullanılabilir.",
+            "markup": "Tryndamere <number of=\"TryndRDuration\">5</number> saniyeliğine ölümsüz olur ve <number of=\"TryndRMinHealth\">30/50/70</number> Canın altına inmeyi reddederek anında <keywordMajor><number of=\"TryndRFuryGain\">50/75/100</number> Öfke</keywordMajor> kazanır.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Asgari Can",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Kazanılan Öfke",
+                    "text": "50/75/100"
+                }
+            ],
+            "values": {
+                "TryndRDuration": [
+                    5
+                ],
+                "TryndRFuryGain": [
+                    50,
+                    75,
+                    100
+                ],
+                "TryndRMinHealth": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Düellocu",
+        "Normal Saldırı"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01379
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

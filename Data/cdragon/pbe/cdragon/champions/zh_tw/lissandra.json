@@ -1,0 +1,770 @@
+{
+    "id": 127,
+    "alias": "Lissandra",
+    "name": "麗珊卓",
+    "title": "傲雪巫女",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/127.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.2,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 250,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LissandraPassive",
+            "name": "寒霜霸權",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_passive.png",
+            "ranks": 1,
+            "summary": "一名敵方英雄在麗珊卓周圍死亡時，其將重生為霜之奴僕。霜之奴僕會緩速附近敵人並在延遲後碎裂，對周圍目標造成魔法傷害。",
+            "description": "當一名敵方英雄在麗珊卓附近陣亡時，該英雄會變成一個冰霜殭屍來搜索尚生還的敵人。這些喪屍附近的敵人會被緩速 25%。在 4 秒後，冰霜殭屍會爆炸，造成 120–520 (等級 1–18) (+50% 魔法攻擊) 魔法傷害。",
+            "markup": "當一名敵方英雄在麗珊卓附近陣亡時，該英雄會變成一個冰霜殭屍來搜索尚生還的敵人。這些喪屍附近的敵人會被<status>緩速</status> <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">25%</number>。在 <number of=\"ExplosionDelay\">4</number> 秒後，冰霜殭屍會爆炸，造成 <magicDamage><number of=\"TotalDamage\">120–520 (等級 1–18) (+50% 魔法攻擊)</number> 魔法傷害</magicDamage>。",
+            "values": {
+                "ExplosionDelay": [
+                    4
+                ],
+                "MoveSpeedMod": [
+                    -0.25
+                ],
+                "Radius": [
+                    450
+                ],
+                "Range": [
+                    1350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120–520 (等級 1–18) (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                220,
+                                240,
+                                260,
+                                280,
+                                300,
+                                320,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LissandraPassiveAttack",
+                    "speed": 3500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LissandraQ",
+            "name": "幽影碎冰",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 魔力",
+            "range": [
+                725
+            ],
+            "summary": "麗珊卓投射出冰晶，當命中敵人時立即爆裂化為碎片，造成魔法傷害和降低目標的跑速。擊中第一個目標之後，部分的碎晶會穿透過去，對範圍內的其他敵人造成相同傷害。",
+            "description": "麗珊卓射出一束冰晶，命中第一位敵軍時立刻爆裂為碎片，造成80/115/150/185/220 (+75% 魔法攻擊)魔法傷害，使對方緩速20/24/28/32/36%，持續1.5秒，並會對目標後方的敵軍造成傷害和緩速。",
+            "markup": "麗珊卓射出一束冰晶，命中第一位敵軍時立刻爆裂為碎片，造成<magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% 魔法攻擊)</number>魔法傷害</magicDamage>，使對方<status>緩速</status><number of=\"slowPercentage\" times=\"-100\" unit=\"%\">20/24/28/32/36%</number>，持續<number of=\"slowDuration\">1.5</number>秒，並會對目標後方的敵軍造成傷害和緩速。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "緩速",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ],
+                "damage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "slowDuration": [
+                    1.5
+                ],
+                "slowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/115/150/185/220 (+75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔法攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LissandraQMissile",
+                    "speed": 2200,
+                    "width": 75,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LissandraQShards",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LissandraW",
+            "name": "暴雪結界",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                450
+            ],
+            "summary": "凍結四周的敵人，對範圍內的敵人造成魔法傷害和定身效果。",
+            "description": "麗珊卓生成一個冰霜領域，定身鄰近敵軍1.25/1.35/1.45/1.55/1.65秒並造成70/105/140/175/210 (+70% 魔法攻擊)魔法傷害。",
+            "markup": "麗珊卓生成一個冰霜領域，<status>定身</status>鄰近敵軍<number of=\"SnareDuration\">1.25/1.35/1.45/1.55/1.65</number>秒並造成<magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+70% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "束縛持續時間",
+                    "text": "1.25/1.35/1.45/1.55/1.65"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "FreeCastCD": [
+                    8
+                ],
+                "SnareDuration": [
+                    1.25,
+                    1.35,
+                    1.45,
+                    1.55,
+                    1.65
+                ],
+                "TargetsToHit": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraWFrozen",
+                    "speed": 2300,
+                    "width": 250,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LissandraE",
+            "name": "急速冰刺",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 魔力",
+            "range": [
+                1050
+            ],
+            "summary": "麗珊卓創造一波冰刺造成魔法傷害，再次使用該技能時可以讓麗珊卓瞬間傳送到冰刺當下的位置。",
+            "description": "麗珊卓釋放一波冰刺，造成 70/105/140/175/210 (+60% 魔法攻擊) 魔法傷害。麗珊卓可以在冰刺飛行時重新施放來傳送到它所在的位置。",
+            "markup": "麗珊卓釋放一波冰刺，造成 <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+60% 魔法攻擊)</number> 魔法傷害</magicDamage>。麗珊卓可以在冰刺飛行時<recast>重新施放</recast>來傳送到它所在的位置。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "24/21/18/15/12"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraEDamage",
+                    "speed": 850,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "LissandraEMissile",
+                    "speed": 1200,
+                    "width": 125,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LissandraR",
+            "name": "永凍墳地",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                550
+            ],
+            "summary": "如果施放的對象是敵方英雄，目標會遭到凍結並無法動彈。如果對象是麗珊卓本人，她會被黑暗冰晶包圍，這段期間麗珊卓會回復自身生命，此外，她將處於無敵狀態並無法被指定為攻擊目標。接著黑暗冰晶會向四周射出，對範圍內敵人造成魔法傷害和緩速效果。",
+            "description": "麗珊卓將她自己或一名敵方英雄冰封於寒冰之中。敵人會被暈眩 1.5 秒。對自己施放時，麗珊卓進入凝滯狀態 2.5 秒並回復 100/150/200 (+55% 魔法攻擊) 生命，每 1% 已損失生命會使回復量提升 1%。\n之後，黑冰會從目標處開始蔓延，造成150/250/350 (+75% 魔法攻擊)魔法傷害。寒冰存在 3 秒，會使敵人緩速 45/60/75%。",
+            "details": "凝滯的單位無法移動或行動，並且免疫傷害和無法被指定。\n此技能會 擊倒 敵人。",
+            "markup": "麗珊卓將她自己或一名敵方英雄冰封於寒冰之中。敵人會被<status>暈眩</status> <number of=\"EnemyCastDuration\">1.5</number> 秒。對自己施放時，麗珊卓進入凝滯狀態 <number of=\"SelfCastDuration\">2.5</number> 秒並回復 <healing><number of=\"HealAmount\">100/150/200 (+55% 魔法攻擊)</number> 生命</healing>，每 <number of=\"SelfCastMissingHPPerAbove\" unit=\"%\">1%</number> 已損失生命會使回復量提升 <number of=\"SelfCastMissingHPRatio\" unit=\"%\">1%</number>。<br><br>之後，黑冰會從目標處開始蔓延，造成<magicDamage><number of=\"CalculatedDamage\">150/250/350 (+75% 魔法攻擊)</number>魔法傷害</magicDamage>。寒冰存在 <number of=\"SlowDuration\">3</number> 秒，會使敵人<status>緩速</status> <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">45/60/75%</number>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "緩速",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "治療",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "EnemyCastDuration": [
+                    1.5
+                ],
+                "PercentMissingHPRatio": [
+                    0.55
+                ],
+                "SelfCastDuration": [
+                    2.5
+                ],
+                "SelfCastFlatHeal": [
+                    100,
+                    150,
+                    200
+                ],
+                "SelfCastMissingHPPerAbove": [
+                    1
+                ],
+                "SelfCastMissingHPRatio": [
+                    1
+                ],
+                "SlowAmount": [
+                    -0.45,
+                    -0.6,
+                    -0.75
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StartingAoESize": [
+                    292
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "150/250/350 (+75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔法攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "100/150/200 (+55% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔法攻擊",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraREnemy2",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "LissandraRSlow",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "LissandraRSpellShieldCheck",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "控場",
+        "爆發"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02367
+        }
+    ],
+    "attack": {
+        "castTime": 0.28582317,
+        "missileSpeed": 2200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LissandraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "critical",
+            "spell": "LissandraCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "LissandraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

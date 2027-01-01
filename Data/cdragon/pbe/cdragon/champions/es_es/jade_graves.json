@@ -1,0 +1,689 @@
+{
+    "id": 60104,
+    "alias": "Jade_Graves",
+    "name": "Graves",
+    "title": "El Forajido",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60104.png",
+    "resource": "Maná",
+    "stats": {
+        "armor": 22.2,
+        "armorPerLevel": 3.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 494,
+        "healthPerLevel": 84,
+        "healthRegen": 1.24,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GravesPassive",
+            "name": "Auténtico valor",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravestruegrit.png",
+            "ranks": 1,
+            "summary": "Cuanto más tiempo permanece Graves en combate, más armadura y resistencia mágica obtiene.",
+            "description": "Graves obtiene 1/2/3 (Nivel 1/7/13) de armadura y resistencia mágica adicionales por cada segundo que permanece en combate (se acumula hasta 10 veces).\nSe considerará que Graves está en combate si ha infligido o recibido daño en los últimos 3 s.",
+            "markup": "Graves obtiene <number of=\"{90aa99bc}\">1/2/3 (Nivel 1/7/13)</number> de <scaleArmor>armadura</scaleArmor> y <scaleMR>resistencia mágica</scaleMR> adicionales por cada segundo que permanece en combate (se acumula hasta <number of=\"PassiveMaxStacks\">10</number> veces).<br><br>Se considerará que Graves está en combate si ha infligido o recibido daño en los últimos <number of=\"BuffDuration\">3</number> s.",
+            "values": {
+                "BuffDuration": [
+                    3
+                ],
+                "PassiveMaxStacks": [
+                    10
+                ]
+            },
+            "formulas": {
+                "{90aa99bc}": {
+                    "text": "1/2/3 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GravesQ",
+            "name": "Tiro de plomo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravesbuckshot.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                925
+            ],
+            "summary": "Graves dispara tres balas en un cono delante de él, lo que inflige daño a todos los enemigos que estén en su camino.",
+            "description": "Dispara tres balas en un cono. Cada una inflige 60/95/130/165/200 (+80% DA adicional) de daño físico a todos los enemigos situados en su trayectoria. Los enemigos golpeados por varias balas reciben un 21/33.25/45.5/57.75/70 (+28% DA adicional) de daño por cada bala adicional.",
+            "details": "''¡Tan! ¡Tan! ¡Tan! ¡BAM!''.",
+            "markup": "Dispara tres balas en un cono. Cada una inflige <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+80% DA adicional)</number> de daño físico</physicalDamage> a todos los enemigos situados en su trayectoria. Los enemigos golpeados por varias balas reciben un <physicalDamage><number of=\"ReducedDamage\">21/33.25/45.5/57.75/70 (+28% DA adicional)</number> de daño</physicalDamage> por cada bala adicional.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "FirstADRatio": [
+                    0.8
+                ],
+                "MultiHitPenalty": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "21/33.25/45.5/57.75/70 (+28% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                21,
+                                33.25,
+                                45.5,
+                                57.75,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "28% DA adicional",
+                            "values": [
+                                0.28
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+80% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% DA adicional",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesQ_Attack",
+                    "speed": 2000,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesQ_SoundMissile",
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GravesW",
+            "name": "Pantalla de humo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravessmokegrenade.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Maná",
+            "range": [
+                950
+            ],
+            "summary": "Graves dispara una bomba al área seleccionada y crea una nube de humo. Los enemigos que están dentro del humo ven reducida su visión y su velocidad de movimiento.",
+            "description": "Inflige 60/110/160/210/260 (+60% PH) de daño mágico al impactar y crea una nube de humo en la zona que dura 4 s. Ralentiza un 15/20/25/30/35% a los enemigos situados dentro de la nube y reduce su radio de visión.",
+            "markup": "Inflige <magicDamage><number of=\"ImpactDamage\">60/110/160/210/260 (+60% PH)</number> de daño mágico</magicDamage> al impactar y crea una nube de humo en la zona que dura <number of=\"SmokeDuration\">4</number> s. <status>Ralentiza</status> un <number of=\"MovementSpeedMod\" times=\"-1\" unit=\"%\">15/20/25/30/35%</number> a los enemigos situados dentro de la nube y reduce su radio de visión.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Cantidad de ralentización",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "MovementSpeedMod": [
+                    -15,
+                    -20,
+                    -25,
+                    -30,
+                    -35
+                ],
+                "SmokeBombSlowTime": [
+                    0.5
+                ],
+                "SmokeDuration": [
+                    4
+                ],
+                "SmokeRadius": [
+                    300
+                ]
+            },
+            "formulas": {
+                "ImpactDamage": {
+                    "text": "60/110/160/210/260 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesW_Boom",
+                    "speed": 1500,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GravesE",
+            "name": "Disparo veloz",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravesquickdraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "range": [
+                425
+            ],
+            "summary": "Graves se desliza hacia delante y obtiene velocidad de ataque durante varios segundos. Golpear a los enemigos con ataques básicos reduce el enfriamiento de esta habilidad.",
+            "description": "Se desliza hacia delante y obtiene un 30/40/50/60/70% de velocidad de ataque adicional durante 4 s. Los ataques básicos reducen el enfriamiento de Disparo veloz 1 s.",
+            "markup": "Se desliza hacia delante y obtiene un <attackSpeed><number of=\"ASIncrease\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> de velocidad de ataque adicional</attackSpeed> durante <number of=\"BuffDuration\">4</number> s. Los ataques básicos reducen el enfriamiento de <spellName>Disparo veloz</spellName> <number of=\"CooldownPerHit\">1</number> s.",
+            "levelUp": [
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "30/40/50/60/70%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "ASIncrease": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CooldownPerHit": [
+                    1
+                ],
+                "DashMovespeed": [
+                    850
+                ],
+                "MaxDistance": [
+                    425
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GravesR",
+            "name": "Daño colateral",
+            "icon": "game/assets/ux/jade/s3icons/samesized/graveshighnoon.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1000
+            ],
+            "summary": "Graves dispara un proyectil explosivo que inflige mucho daño a las unidades contra las que impacte o atraviese. El proyectil explota tras golpear a un campeón enemigo o llegar al límite de su alcance, lo que inflige daño en un cono.",
+            "description": "Dispara un proyectil explosivo que inflige 250/350/450 (+140% DA adicional) de daño físico a las unidades contra las que impacte o atraviese. El proyectil explota tras golpear a un campeón enemigo o llegar al límite de su alcance, lo que inflige 140/230/320 (+100% DA adicional) de daño físico en un cono.",
+            "markup": "Dispara un proyectil explosivo que inflige <physicalDamage><number of=\"Damage\">250/350/450 (+140% DA adicional)</number> de daño físico</physicalDamage> a las unidades contra las que impacte o atraviese. El proyectil explota tras golpear a un campeón enemigo o llegar al límite de su alcance, lo que inflige <physicalDamage><number of=\"FalloffDamage\">140/230/320 (+100% DA adicional)</number> de daño físico</physicalDamage> en un cono.",
+            "levelUp": [
+                {
+                    "name": "Daño principal",
+                    "text": "250/350/450"
+                },
+                {
+                    "name": "Daño de arco",
+                    "text": "140/230/320"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "BulletADRatio": [
+                    1.4
+                ],
+                "ConeADRatio": [
+                    1
+                ],
+                "RBaseDamage": [
+                    250,
+                    350,
+                    450
+                ],
+                "RFalloffDamage": [
+                    140,
+                    230,
+                    320
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "250/350/450 (+140% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                350,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% DA adicional",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "FalloffDamage": {
+                    "text": "140/230/320 (+100% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                230,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesR_FxMissile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesR_FxMissile2",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesR_Shot",
+                    "speed": 2100,
+                    "width": 100,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Daño explosivo",
+        "Autoataque"
+    ],
+    "attack": {
+        "castTime": 0.2,
+        "missileSpeed": 3000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GravesBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GravesCritAttack",
+            "spellSpeed": 3400,
+            "missileSpeed": 3400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GravesBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

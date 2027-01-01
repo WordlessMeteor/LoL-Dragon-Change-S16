@@ -1,0 +1,1557 @@
+{
+    "id": 166,
+    "alias": "Akshan",
+    "name": "Akshan",
+    "title": "la Sentinella ribelle",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/166.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 26,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.4,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 107,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AkshanPassive",
+            "name": "Combattimento sporco",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_p.png",
+            "ranks": 1,
+            "summary": "Ogni tre colpi con attacchi base e abilità, Akshan infligge danni e guadagna uno scudo se il bersaglio era un campione.\nQuando Akshan attacca, spara un attacco aggiuntivo che infligge danni ridotti. Se interrompe l'attacco aggiuntivo, ottiene invece velocità di movimento.",
+            "description": "Dopo aver sferrato un attacco, Akshan spara un colpo aggiuntivo che infligge 50% attacco fisico danni fisici. Può interrompere questo colpo per guadagnare invece 20–75 (Livello 1–18) (+20–75 (Livello 1–18) × velocità d'attacco bonus) velocità di movimento che decresce nell'arco di 1 secondo.\nOgni tre colpi con attacchi base e abilità, Akshan infligge 15/40/80/150 (Livello 1/6/11/16) (+60% potere magico) danni magici aggiuntivi. Contro i campioni, Akshan ottiene inoltre uno scudo da 40–280 (Livello 1–18) (+35% attacco fisico bonus) per 2 secondi (16/12/8/4 (Livello 1/6/11/16) secondi di ricarica).",
+            "details": "Il secondo attacco può infliggere colpi critici con un'efficacia di un 100%.\nIl secondo attacco infligge il 100% dei danni totali ai minion.\nLa velocità di movimento ottenuta con il primo attacco cresce con il 100% della velocità d'attacco.",
+            "markup": "Dopo aver sferrato un attacco, Akshan spara un colpo aggiuntivo che infligge <physicalDamage><number of=\"SecondAutoDamage\">50% attacco fisico</number> danni fisici</physicalDamage>. Può interrompere questo colpo per guadagnare invece <speed><number of=\"ASModdedMS\">20–75 (Livello 1–18) (+20–75 (Livello 1–18) × velocità d'attacco bonus)</number> velocità di movimento</speed> che decresce nell'arco di <number of=\"HasteDuration\">1</number> secondo.<br><br>Ogni tre colpi con attacchi base e abilità, Akshan infligge <magicDamage><number of=\"PassiveProcDamage\">15/40/80/150 (Livello 1/6/11/16) (+60% potere magico)</number> danni magici</magicDamage> aggiuntivi. Contro i campioni, Akshan ottiene inoltre uno <shield>scudo da <number of=\"TotalShieldAmount\">40–280 (Livello 1–18) (+35% attacco fisico bonus)</number></shield> per <number of=\"ShieldDuration\">2</number> secondi (<number of=\"PassiveCooldown\">16/12/8/4 (Livello 1/6/11/16)</number> secondi di ricarica).<br><br>",
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "DebuffDuration": [
+                    4.5
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "SecondAutoADRatio": [
+                    0.5
+                ],
+                "SecondAutoCritRatio": [
+                    1
+                ],
+                "SecondAutoFlexedAttackRange": [
+                    200
+                ],
+                "ShieldBADRatio": [
+                    0.35
+                ],
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ASModdedMS": {
+                    "text": "20–75 (Livello 1–18) (+20–75 (Livello 1–18) × velocità d'attacco bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "20–75 (Livello 1–18) × velocità d'attacco bonus",
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "MS": {
+                    "text": "20–75 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "16/12/8/4 (Livello 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                4,
+                                4,
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveProcDamage": {
+                    "text": "15/40/80/150 (Livello 1/6/11/16) (+60% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                80,
+                                80,
+                                80,
+                                80,
+                                80,
+                                150,
+                                150,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SecondAutoDamage": {
+                    "text": "50% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% attacco fisico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldAmount": {
+                    "text": "40–280 (Livello 1–18) (+35% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                50.1647,
+                                60.8235,
+                                71.9765,
+                                83.6235,
+                                95.7647,
+                                108.4,
+                                121.529,
+                                135.153,
+                                149.271,
+                                163.882,
+                                178.988,
+                                194.588,
+                                210.682,
+                                227.271,
+                                244.353,
+                                261.929,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% attacco fisico bonus",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{82593567}": {
+                    "text": "100% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AkshanPassiveAttack",
+                    "speed": 5000,
+                    "width": 60,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AkshanQ",
+            "name": "Vendettarang",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Akshan scaglia un boomerang che infligge danni all'andata e al ritorno, aumentando la sua gittata ogni volta che colpisce un nemico.",
+            "description": "Akshan scaglia un boomerang che infligge 45/75/105/135/165 (+70% attacco fisico bonus) danni fisici, aumentando la sua gittata ogni volta che colpisce un nemico.\nI colpi ai campioni forniscono ad Akshan 20% (+5% / 100 potere magico) velocità di movimento che decresce nell'arco di 1 secondo.",
+            "details": "Infligge 40/50/60/70/80% danni ai non campioni. I nemici colpiti sono rivelati per un breve periodo.",
+            "markup": "Akshan scaglia un boomerang che infligge <physicalDamage><number of=\"FinalDamage\">45/75/105/135/165 (+70% attacco fisico bonus)</number> danni fisici</physicalDamage>, aumentando la sua gittata ogni volta che colpisce un nemico.<br><br>I colpi ai campioni forniscono ad Akshan <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">20% (+5% / 100 potere magico)</number> velocità di movimento</speed> che decresce nell'arco di <number of=\"HasteDuration\">1</number> secondo.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Danni minion %",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ],
+                "ExtensionDistance": [
+                    500
+                ],
+                "HasteAPRatio": [
+                    0.0005
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "HasteValue": [
+                    0.2
+                ],
+                "RevealDuration": [
+                    1
+                ],
+                "SecondaryTargetDamage": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "45/75/105/135/165 (+70% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% attacco fisico bonus",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHaste": {
+                    "text": "20% (+5% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 potere magico",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.9
+                        ],
+                        "BaseDamage": [
+                            55,
+                            95,
+                            135,
+                            175,
+                            215
+                        ],
+                        "HasteValue": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalDamage": {
+                            "text": "55/95/135/175/215 (+90% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        95,
+                                        135,
+                                        175,
+                                        215
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% attacco fisico bonus",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHaste": {
+                            "text": "40% (+5% / 100 potere magico)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 potere magico",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akshan scaglia un boomerang che infligge 55/95/135/175/215 (+90% attacco fisico bonus) danni fisici, aumentando la sua gittata ogni volta che colpisce un nemico.\nI colpi ai campioni forniscono ad Akshan 40% (+5% / 100 potere magico) velocità di movimento che decresce nell'arco di 1 secondo.",
+                    "markup": "Akshan scaglia un boomerang che infligge <physicalDamage><number of=\"FinalDamage\">55/95/135/175/215 (+90% attacco fisico bonus)</number> danni fisici</physicalDamage>, aumentando la sua gittata ogni volta che colpisce un nemico.<br><br>I colpi ai campioni forniscono ad Akshan <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">40% (+5% / 100 potere magico)</number> velocità di movimento</speed> che decresce nell'arco di <number of=\"HasteDuration\">1</number> secondo."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkshanQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanQMissileReturn",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AkshanW",
+            "name": "Spirito ribelle",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                14,
+                10,
+                6,
+                2
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Akshan marchia passivamente i campioni nemici come Canaglie quando uccidono i campioni alleati. Quando Akshan uccide una Canaglia, resuscita gli alleati uccisi, ottiene oro bonus e rimuove tutti i marchi.\nQuando questa abilità viene attivata, Akshan entra in mimesi e ottiene velocità di movimento e rigenerazione Mana mentre si muove verso le Canaglie. Akshan perde rapidamente la mimesi mentre non è nell'erba alta o vicino ai muri.",
+            "description": "Passiva: i campioni nemici che uccidono gli alleati di Akshan diventano Canaglie per 60 secondi. Se una Canaglia muore entro 3 secondi dopo essere stata danneggiata da Akshan, lui guadagna 100 oro, riporta in vita gli alleati uccisi e rimuove tutti gli altri marchi Canaglia.\nAttiva: Akshan entra in Mimesi per 2 secondi o a tempo indeterminato finché si trova accanto a un muro o nell'erba alta. Mentre è mimetizzato in questo modo, Akshan guadagna inoltre 80/90/100/110/120 velocità di movimento e 12% rigenerazione mana mancante mentre si muove verso le Canaglie.",
+            "details": "Le unità mimetizzate non possono essere viste a meno che un campione nemico non sia all'interno del loro raggio di individuazione.\nQuando è attivo, Akshan vede anche delle scie che portano alle Canaglie.\nAkshan può rivendicare le Canaglie solo quando è in vita.\nOro totale ottenuto: @f2@",
+            "markup": "<spellPassive>Passiva</spellPassive>: i campioni nemici che uccidono gli alleati di Akshan diventano <keywordMajor>Canaglie</keywordMajor> per <number of=\"VengeanceDuration\">60</number> secondi. Se una <keywordMajor>Canaglia</keywordMajor> muore entro <number of=\"RecentlyDamagedWindow\">3</number> secondi dopo essere stata danneggiata da Akshan, lui guadagna <number of=\"GoldReward\">100</number> oro, riporta in vita gli alleati uccisi e rimuove tutti gli altri marchi <keywordMajor>Canaglia</keywordMajor>.<br><br><spellActive>Attiva</spellActive>: Akshan entra in <keywordStealth>Mimesi</keywordStealth> per <number of=\"WallGracePeriod\">2</number> secondi o a tempo indeterminato finché si trova accanto a un muro o nell'erba alta. Mentre è <keywordStealth>mimetizzato</keywordStealth> in questo modo, Akshan guadagna inoltre <speed><number of=\"MSValue\">80/90/100/110/120</number> velocità di movimento</speed> e <scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> rigenerazione mana mancante</scaleMana> mentre si muove verso le <keywordMajor>Canaglie</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "18/14/10/6/2"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "40/30/20/10/0"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "DeathTimer": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldReward": [
+                    100
+                ],
+                "MSValue": [
+                    80,
+                    90,
+                    100,
+                    110,
+                    120
+                ],
+                "MissingManaRegen": [
+                    0.12
+                ],
+                "PassiveSecondAutoRatio": [
+                    0.46,
+                    0.52,
+                    0.58,
+                    0.64,
+                    0.7
+                ],
+                "PassiveWallRange": [
+                    175
+                ],
+                "RecentlyDamagedWindow": [
+                    3
+                ],
+                "ReviveHealthPercent": [
+                    1
+                ],
+                "ShredValue": [
+                    15,
+                    17.5,
+                    20,
+                    22.5,
+                    25
+                ],
+                "StealthDetectionRange": [
+                    800
+                ],
+                "VFXTrailSpeed": [
+                    3
+                ],
+                "VengeanceDuration": [
+                    60
+                ],
+                "WallGracePeriod": [
+                    2
+                ]
+            },
+            "formulas": {
+                "SecondAutoDamage": {
+                    "text": "46/52/58/64/70% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "46/52/58/64/70% attacco fisico",
+                            "values": [
+                                0.46,
+                                0.52,
+                                0.58,
+                                0.64,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "Passiva: i campioni nemici che uccidono gli alleati di Akshan diventano Canaglie per 10 secondi. Se una Canaglia muore entro 3 secondi dopo essere stata danneggiata da Akshan, lui guadagna 100 oro, riporta in vita gli alleati uccisi e rimuove tutti gli altri marchi Canaglia.\nAttiva: Akshan entra in Mimesi per 2 secondi o a tempo indeterminato finché si trova accanto a un muro o nell'erba alta. Mentre è mimetizzato in questo modo, Akshan guadagna inoltre 80/90/100/110/120 velocità di movimento e 12% rigenerazione mana mancante mentre si muove verso le Canaglie.",
+                    "markup": "<spellPassive>Passiva</spellPassive>: i campioni nemici che uccidono gli alleati di Akshan diventano <keywordMajor>Canaglie</keywordMajor> per <number of=\"VengeanceDuration\">10</number> secondi. Se una <keywordMajor>Canaglia</keywordMajor> muore entro <number of=\"RecentlyDamagedWindow\">3</number> secondi dopo essere stata danneggiata da Akshan, lui guadagna <number of=\"GoldReward\">100</number> oro, riporta in vita gli alleati uccisi e rimuove tutti gli altri marchi <keywordMajor>Canaglia</keywordMajor>.<br><br><spellActive>Attiva</spellActive>: Akshan entra in <keywordStealth>Mimesi</keywordStealth> per <number of=\"WallGracePeriod\">2</number> secondi o a tempo indeterminato finché si trova accanto a un muro o nell'erba alta. Mentre è <keywordStealth>mimetizzato</keywordStealth> in questo modo, Akshan guadagna inoltre <speed><number of=\"MSValue\">80/90/100/110/120</number> velocità di movimento</speed> e <scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> rigenerazione mana mancante</scaleMana> mentre si muove verso le <keywordMajor>Canaglie</keywordMajor>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ],
+                        "GoldReward": [
+                            200
+                        ],
+                        "ReviveHealthPercent": [
+                            0.6
+                        ],
+                        "StealthDetectionRange": [
+                            600
+                        ]
+                    },
+                    "description": "Passiva: i campioni nemici che uccidono gli alleati di Akshan diventano Canaglie per 60 secondi. Se una Canaglia muore entro 3 secondi dopo essere stata danneggiata da Akshan, lui e il suo partner guadagnano 200 oro e vengono rimossi tutti gli altri marchi Canaglia.\nAttiva: Akshan entra in Mimesi per 2 secondi o a tempo indeterminato finché si trova accanto a un muro o nell'erba alta. Mentre è mimetizzato in questo modo, Akshan guadagna inoltre 80/90/100/110/120 velocità di movimento e 12% rigenerazione mana mancante mentre si muove verso le Canaglie.",
+                    "markup": "<spellPassive>Passiva</spellPassive>: i campioni nemici che uccidono gli alleati di Akshan diventano <keywordMajor>Canaglie</keywordMajor> per <number of=\"VengeanceDuration\">60</number> secondi. Se una <keywordMajor>Canaglia</keywordMajor> muore entro <number of=\"RecentlyDamagedWindow\">3</number> secondi dopo essere stata danneggiata da Akshan, lui e il suo partner guadagnano <number of=\"GoldReward\">200</number> oro e vengono rimossi tutti gli altri marchi <keywordMajor>Canaglia</keywordMajor>.<br><br><spellActive>Attiva</spellActive>: Akshan entra in <keywordStealth>Mimesi</keywordStealth> per <number of=\"WallGracePeriod\">2</number> secondi o a tempo indeterminato finché si trova accanto a un muro o nell'erba alta. Mentre è <keywordStealth>mimetizzato</keywordStealth> in questo modo, Akshan guadagna inoltre <speed><number of=\"MSValue\">80/90/100/110/120</number> velocità di movimento</speed> e <scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> rigenerazione mana mancante</scaleMana> mentre si muove verso le <keywordMajor>Canaglie</keywordMajor>."
+                },
+                "KIWI": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "Passiva: i campioni nemici che uccidono gli alleati di Akshan diventano Canaglie per 10 secondi. Se una Canaglia muore entro 3 secondi dopo essere stata danneggiata da Akshan, lui guadagna 100 oro, riporta in vita gli alleati uccisi e rimuove tutti gli altri marchi Canaglia.\nAttiva: Akshan entra in Mimesi per 2 secondi o a tempo indeterminato finché si trova accanto a un muro o nell'erba alta. Mentre è mimetizzato in questo modo, Akshan guadagna inoltre 80/90/100/110/120 velocità di movimento e 12% rigenerazione mana mancante mentre si muove verso le Canaglie.",
+                    "markup": "<spellPassive>Passiva</spellPassive>: i campioni nemici che uccidono gli alleati di Akshan diventano <keywordMajor>Canaglie</keywordMajor> per <number of=\"VengeanceDuration\">10</number> secondi. Se una <keywordMajor>Canaglia</keywordMajor> muore entro <number of=\"RecentlyDamagedWindow\">3</number> secondi dopo essere stata danneggiata da Akshan, lui guadagna <number of=\"GoldReward\">100</number> oro, riporta in vita gli alleati uccisi e rimuove tutti gli altri marchi <keywordMajor>Canaglia</keywordMajor>.<br><br><spellActive>Attiva</spellActive>: Akshan entra in <keywordStealth>Mimesi</keywordStealth> per <number of=\"WallGracePeriod\">2</number> secondi o a tempo indeterminato finché si trova accanto a un muro o nell'erba alta. Mentre è <keywordStealth>mimetizzato</keywordStealth> in questo modo, Akshan guadagna inoltre <speed><number of=\"MSValue\">80/90/100/110/120</number> velocità di movimento</speed> e <scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> rigenerazione mana mancante</scaleMana> mentre si muove verso le <keywordMajor>Canaglie</keywordMajor>."
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.5,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5500
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AkshanE",
+            "name": "Intervento eroico",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Akshan scaglia un rampino sul terreno, poi volteggia attorno ad esso mentre spara ripetutamente al nemico più vicino. La rotazione può essere fermata in anticipo, e si interrompe automaticamente se Akshan colpisce un campione o il terreno.",
+            "description": "Primo lancio: Akshan spara un rampino che si incastra nel primo elemento del terreno colpito.\nSecondo lancio: Akshan rotea attorno al terreno attaccando ripetutamente il nemico più vicino, infliggendogli 12/21/30/39/48 (+25% attacco fisico) (+3.6/6.3/9/11.7/14.4 × velocità d'attacco bonus) (+7.5% attacco fisico × velocità d'attacco bonus) danni fisici per colpo.\nTerzo lancio: Akshan salta via dalla corda, sparando un ultimo colpo.\nSe colpisce un campione nemico o un elemento del terreno, la rotazione si interrompe in anticipo.\nL'eliminazione di campioni riduce la ricarica dell'abilità.",
+            "details": "I colpi di Akshan danno la priorità ai campioni marchiati da Combattimento sporco.\nI danni aumentano di un 30% della velocità d'attacco bonus.\nGli attacchi applicano effetti sul colpo e all'attacco a un 30% di efficacia.\nGli attacchi possono infliggere colpi critici per 18/31.5/45/58.5/72 (+37.5% attacco fisico) (+5.4/9.45/13.5/17.55/21.6 × velocità d'attacco bonus) (+11.25% attacco fisico × velocità d'attacco bonus) danni fisici.",
+            "markup": "<spellActive>Primo lancio:</spellActive> Akshan spara un rampino che si incastra nel primo elemento del terreno colpito.<br><br><spellActive>Secondo lancio:</spellActive> Akshan rotea attorno al terreno attaccando ripetutamente il nemico più vicino, infliggendogli <physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+25% attacco fisico) (+3.6/6.3/9/11.7/14.4 × velocità d'attacco bonus) (+7.5% attacco fisico × velocità d'attacco bonus)</number> danni fisici</physicalDamage> per colpo.<br><br><spellActive>Terzo lancio:</spellActive> Akshan salta via dalla corda, sparando un ultimo colpo.<br><br>Se colpisce un campione nemico o un elemento del terreno, la rotazione si interrompe in anticipo.<br><br>L'eliminazione di campioni riduce la ricarica dell'abilità.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Danni",
+                    "text": "12/21/30/39/48"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.25
+                ],
+                "AnchorLifetime": [
+                    3
+                ],
+                "AttackFrequency": [
+                    0.2
+                ],
+                "AttackSpeedCoefficient": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    12,
+                    21,
+                    30,
+                    39,
+                    48
+                ],
+                "CritDamageMod": [
+                    0.5
+                ],
+                "DistanceShiftTowardsWall": [
+                    175
+                ],
+                "E3LockoutDuration": [
+                    0.5
+                ],
+                "EdgeToEdgeCollisionRadius": [
+                    50
+                ],
+                "MinJumpbackDistance": [
+                    250
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "ResetCooldownToSet": [
+                    0.5
+                ],
+                "SpinDuration": [
+                    25000
+                ],
+                "TimeToCastE2": [
+                    2
+                ]
+            },
+            "formulas": {
+                "CriticalCalc": {
+                    "text": "18/31.5/45/58.5/72 (+37.5% attacco fisico) (+5.4/9.45/13.5/17.55/21.6 × velocità d'attacco bonus) (+11.25% attacco fisico × velocità d'attacco bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12.5% attacco fisico",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "3.75% attacco fisico × velocità d'attacco bonus",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed*crit damage",
+                            "text": "7.5% attacco fisico × velocità d'attacco bonus",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "25% attacco fisico",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.8/3.15/4.5/5.85/7.2 × velocità d'attacco bonus",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed*crit damage",
+                            "text": "3.6/6.3/9/11.7/14.4 × velocità d'attacco bonus",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "12/21/30/39/48",
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        }
+                    ]
+                },
+                "DamageToDeal": {
+                    "text": "12/21/30/39/48 (+25% attacco fisico) (+3.6/6.3/9/11.7/14.4 × velocità d'attacco bonus) (+7.5% attacco fisico × velocità d'attacco bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                21,
+                                30,
+                                39,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% attacco fisico",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "7.5% attacco fisico × velocità d'attacco bonus",
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "3.6/6.3/9/11.7/14.4 × velocità d'attacco bonus",
+                            "values": [
+                                3.6,
+                                6.3,
+                                9,
+                                11.7,
+                                14.4
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.225
+                        ],
+                        "EdgeToEdgeCollisionRadius": [
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalCalc": {
+                            "text": "18/31.5/45/58.5/72 (+33.75% attacco fisico) (+5.4/9.45/13.5/17.55/21.6 × velocità d'attacco bonus) (+10.13% attacco fisico × velocità d'attacco bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "11.25% attacco fisico",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "3.38% attacco fisico × velocità d'attacco bonus",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed*crit damage",
+                                    "text": "6.75% attacco fisico × velocità d'attacco bonus",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "22.5% attacco fisico",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "1.8/3.15/4.5/5.85/7.2 × velocità d'attacco bonus",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed*crit damage",
+                                    "text": "3.6/6.3/9/11.7/14.4 × velocità d'attacco bonus",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "12/21/30/39/48",
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamageToDeal": {
+                            "text": "12/21/30/39/48 (+22.5% attacco fisico) (+3.6/6.3/9/11.7/14.4 × velocità d'attacco bonus) (+6.75% attacco fisico × velocità d'attacco bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        21,
+                                        30,
+                                        39,
+                                        48
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "22.5% attacco fisico",
+                                    "values": [
+                                        0.225
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "6.75% attacco fisico × velocità d'attacco bonus",
+                                    "values": [
+                                        0.0675
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "3.6/6.3/9/11.7/14.4 × velocità d'attacco bonus",
+                                    "values": [
+                                        3.6,
+                                        6.3,
+                                        9,
+                                        11.7,
+                                        14.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Primo lancio: Akshan spara un rampino che si incastra nel primo elemento del terreno colpito.\nSecondo lancio: Akshan rotea attorno al terreno attaccando ripetutamente il nemico più vicino, infliggendogli 12/21/30/39/48 (+22.5% attacco fisico) (+3.6/6.3/9/11.7/14.4 × velocità d'attacco bonus) (+6.75% attacco fisico × velocità d'attacco bonus) danni fisici per colpo.\nTerzo lancio: Akshan salta via dalla corda, sparando un ultimo colpo.\nSe colpisce un campione nemico o un elemento del terreno, la rotazione si interrompe in anticipo.\nL'eliminazione di campioni riduce la ricarica dell'abilità.",
+                    "markup": "<spellActive>Primo lancio:</spellActive> Akshan spara un rampino che si incastra nel primo elemento del terreno colpito.<br><br><spellActive>Secondo lancio:</spellActive> Akshan rotea attorno al terreno attaccando ripetutamente il nemico più vicino, infliggendogli <physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+22.5% attacco fisico) (+3.6/6.3/9/11.7/14.4 × velocità d'attacco bonus) (+6.75% attacco fisico × velocità d'attacco bonus)</number> danni fisici</physicalDamage> per colpo.<br><br><spellActive>Terzo lancio:</spellActive> Akshan salta via dalla corda, sparando un ultimo colpo.<br><br>Se colpisce un campione nemico o un elemento del terreno, la rotazione si interrompe in anticipo.<br><br>L'eliminazione di campioni riduce la ricarica dell'abilità."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AkshanEAttack",
+                    "speed": 3000,
+                    "width": 60,
+                    "castRange": [
+                        300
+                    ]
+                },
+                {
+                    "spell": "AkshanEMissile",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalCounterClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "R",
+            "spell": "AkshanR",
+            "name": "Condanna inesorabile",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2500
+            ],
+            "summary": "Akshan aggancia un campione nemico e inizia ad accumulare proiettili. Quando rilascia, spara tutti i proiettili accumulati, infliggendo danni in base alla salute mancante al primo campione, minion o struttura che colpisce.",
+            "description": "Akshan aggancia un campione e inizia a sovraccaricare la sua arma per 2.5 secondi, accumulando fino a 5/6/7 proiettili.\nRilancio: Akshan spara tutti i proiettili accumulati, ciascuno dei quali infligge almeno 25/35/45 (+15% attacco fisico) (+7.5/10.5/13.5 × probabilità di colpo critico) (+4.5% attacco fisico × probabilità di colpo critico)danni fisici al primo nemico o alla prima struttura colpiti, aumentati a 75/105/135 (+45% attacco fisico) (+22.5/31.5/40.5 × probabilità di colpo critico) (+13.5% attacco fisico × probabilità di colpo critico) danni fisici in base alla loro salute mancante.",
+            "details": "I proiettili giustiziano i minion e applicano effetti sul colpo e all'attacco a un 30% dei danni, oltre a rubavita a efficacia completa.\nI danni dei proiettili aumentano con la probabilità di colpo critico e i danni critici, con un'efficacia di un 30%.",
+            "markup": "Akshan aggancia un campione e inizia a sovraccaricare la sua arma per <number of=\"ChannelDuration\">2.5</number> secondi, accumulando fino a <number of=\"NumberOfBullets\">5/6/7</number> proiettili.<br><br><recast>Rilancio:</recast> Akshan spara tutti i proiettili accumulati, ciascuno dei quali infligge almeno <physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+15% attacco fisico) (+7.5/10.5/13.5 × probabilità di colpo critico) (+4.5% attacco fisico × probabilità di colpo critico)</number>danni fisici</physicalDamage> al primo nemico o alla prima struttura colpiti, aumentati a <physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+45% attacco fisico) (+22.5/31.5/40.5 × probabilità di colpo critico) (+13.5% attacco fisico × probabilità di colpo critico)</number> danni fisici</physicalDamage> in base alla loro salute mancante.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Proiettili massimi",
+                    "text": "5/6/7"
+                },
+                {
+                    "name": "Danni",
+                    "text": "25/35/45"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "BonusDamage": [
+                    25,
+                    35,
+                    45
+                ],
+                "CastTimePerBullet": [
+                    0.15
+                ],
+                "ChannelDuration": [
+                    2.5
+                ],
+                "CritDamageMod": [
+                    0.3
+                ],
+                "GraceCooldown": [
+                    5
+                ],
+                "MaxIncrease": [
+                    3
+                ],
+                "MinimumChannelDuration": [
+                    0.5
+                ],
+                "NumberOfBullets": [
+                    5,
+                    6,
+                    7
+                ],
+                "OnHitRatio": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "DamagePerBulletWithCrit": {
+                    "text": "25/35/45 (+15% attacco fisico) (+7.5/10.5/13.5 × probabilità di colpo critico) (+4.5% attacco fisico × probabilità di colpo critico)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% attacco fisico",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-4.5% attacco fisico × probabilità di colpo critico",
+                            "values": [
+                                -0.045
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "9% attacco fisico × probabilità di colpo critico",
+                            "values": [
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-7.5/-10.5/-13.5 × probabilità di colpo critico",
+                            "values": [
+                                -7.5,
+                                -10.5,
+                                -13.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "15/21/27 × probabilità di colpo critico",
+                            "values": [
+                                7.5,
+                                10.5,
+                                13.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerBullet": {
+                    "text": "75/105/135 (+45% attacco fisico) (+22.5/31.5/40.5 × probabilità di colpo critico) (+13.5% attacco fisico × probabilità di colpo critico)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "45% attacco fisico",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-13.5% attacco fisico × probabilità di colpo critico",
+                            "values": [
+                                -0.135
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "27% attacco fisico × probabilità di colpo critico",
+                            "values": [
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22.5/-31.5/-40.5 × probabilità di colpo critico",
+                            "values": [
+                                -22.5,
+                                -31.5,
+                                -40.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "45/63/81 × probabilità di colpo critico",
+                            "values": [
+                                22.5,
+                                31.5,
+                                40.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerBulletWithCrit": {
+                            "text": "25/35/45 (+20% attacco fisico) (+7.5/10.5/13.5 × probabilità di colpo critico) (+6% attacco fisico × probabilità di colpo critico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "20% attacco fisico",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-6% attacco fisico × probabilità di colpo critico",
+                                    "values": [
+                                        -0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "12% attacco fisico × probabilità di colpo critico",
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-7.5/-10.5/-13.5 × probabilità di colpo critico",
+                                    "values": [
+                                        -7.5,
+                                        -10.5,
+                                        -13.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "15/21/27 × probabilità di colpo critico",
+                                    "values": [
+                                        7.5,
+                                        10.5,
+                                        13.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamagePerBullet": {
+                            "text": "75/105/135 (+60% attacco fisico) (+22.5/31.5/40.5 × probabilità di colpo critico) (+18% attacco fisico × probabilità di colpo critico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "60% attacco fisico",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-18% attacco fisico × probabilità di colpo critico",
+                                    "values": [
+                                        -0.18
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "36% attacco fisico × probabilità di colpo critico",
+                                    "values": [
+                                        0.18
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22.5/-31.5/-40.5 × probabilità di colpo critico",
+                                    "values": [
+                                        -22.5,
+                                        -31.5,
+                                        -40.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "45/63/81 × probabilità di colpo critico",
+                                    "values": [
+                                        22.5,
+                                        31.5,
+                                        40.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akshan aggancia un campione e inizia a sovraccaricare la sua arma per 2.5 secondi, accumulando fino a 5/6/7 proiettili.\nRilancio: Akshan spara tutti i proiettili accumulati, ciascuno dei quali infligge almeno 25/35/45 (+20% attacco fisico) (+7.5/10.5/13.5 × probabilità di colpo critico) (+6% attacco fisico × probabilità di colpo critico)danni fisici al primo nemico o alla prima struttura colpiti, aumentati a 75/105/135 (+60% attacco fisico) (+22.5/31.5/40.5 × probabilità di colpo critico) (+18% attacco fisico × probabilità di colpo critico) danni fisici in base alla loro salute mancante.",
+                    "markup": "Akshan aggancia un campione e inizia a sovraccaricare la sua arma per <number of=\"ChannelDuration\">2.5</number> secondi, accumulando fino a <number of=\"NumberOfBullets\">5/6/7</number> proiettili.<br><br><recast>Rilancio:</recast> Akshan spara tutti i proiettili accumulati, ciascuno dei quali infligge almeno <physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+20% attacco fisico) (+7.5/10.5/13.5 × probabilità di colpo critico) (+6% attacco fisico × probabilità di colpo critico)</number>danni fisici</physicalDamage> al primo nemico o alla prima struttura colpiti, aumentati a <physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+60% attacco fisico) (+22.5/31.5/40.5 × probabilità di colpo critico) (+18% attacco fisico × probabilità di colpo critico)</number> danni fisici</physicalDamage> in base alla loro salute mancante."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.5
+            ],
+            "missiles": [
+                {
+                    "spell": "AkshanRAmmo",
+                    "movement": "circle",
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanRMissile",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Mobilità",
+        "Furtività"
+    ],
+    "since": "11.15",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01639
+        }
+    ],
+    "attack": {
+        "castTime": 0.20898642,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AkshanBasicAttack",
+            "castTime": 0.2,
+            "totalTime": 1.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "AkshanCritAttack",
+            "spellSpeed": 20,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack2",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack3",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

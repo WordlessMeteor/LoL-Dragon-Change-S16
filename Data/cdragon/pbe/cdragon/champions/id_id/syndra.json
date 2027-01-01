@@ -1,0 +1,1125 @@
+{
+    "id": 134,
+    "alias": "Syndra",
+    "name": "Syndra",
+    "title": "the Dark Sovereign",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/134.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 25,
+        "armorPerLevel": 4,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 583,
+        "healthPerLevel": 100,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 480,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SyndraPassive",
+            "name": "Transcendent",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_p1.png",
+            "ranks": 1,
+            "summary": "Syndra mengumpulkan Splinters of Wrath saat naik level dan memberikan damage ke musuh yang akan upgrade ability-nya.\nDark Sphere: Syndra bisa menyimpan tambahan charge\nForce of Will: Bonus True damage.\nScatter the Weak: Meningkatkan lebar dan slow semua target\nUnleashed Power: Langsung membunuh target dengan health sedikit",
+            "description": "Syndra bisa mengumpulkan sampai 120 Splinters of Wrath. Meningkatkan Ability Syndra dan memulihkan 20–199 (Level 1–18) Mana setiap kali dia mengumpulkan satu dari musuh.\nSyndra mengumpulkan Splinters of Wrath dari sumber berikut:\n• 1/2/3 (Level 1/11/18) Splinter ketika memberikan damage ke champion musuh dengan dua Ability dalam 4 detik (Cooldown 8 dtk)\n• 5 Splinter ketika memakai poin Ability\n• 1 Splinter ketika membunuh minion besar\nPada 120 Splinters of Wrath, Syndra meningkatkan Ability Power sebesar 15%.",
+            "markup": "Syndra bisa mengumpulkan sampai <number of=\"MaxStackAmount\">120</number> <evolve>Splinters of Wrath</evolve>. Meningkatkan Ability Syndra dan memulihkan <scaleMana><number of=\"ManaPerProc\">20–199 (Level 1–18)</number> Mana</scaleMana> setiap kali dia mengumpulkan satu dari musuh. <br><br>Syndra mengumpulkan <evolve>Splinters of Wrath</evolve> dari sumber berikut:<li><evolve><number of=\"StacksPerProc\">1/2/3 (Level 1/11/18)</number> Splinter</evolve> ketika memberikan damage ke champion musuh dengan dua Ability dalam <number of=\"MarkDuration\">4</number> detik (Cooldown <number of=\"PassiveMarkCooldown\">8</number> dtk)<li><evolve><number of=\"PassiveStacksPerLevel\">5</number> Splinter</evolve> ketika memakai poin Ability<li><evolve><number of=\"StackPerSiege\">1</number> Splinter</evolve> ketika membunuh minion besar<br><br>Pada <number of=\"MaxStackAmount\">120</number> <evolve>Splinters of Wrath</evolve>, Syndra meningkatkan <scaleAP>Ability Power sebesar <number of=\"CapstoneAPPerc\" times=\"100\" unit=\"%\">15%</number></scaleAP>.<br>",
+            "values": {
+                "CapstoneAPPerc": [
+                    0.15
+                ],
+                "EUpgradeThreshold": [
+                    80
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxStackAmount": [
+                    120
+                ],
+                "PassiveMarkCooldown": [
+                    8
+                ],
+                "PassiveStacksPerLevel": [
+                    5
+                ],
+                "Q1UpgradeThreshold": [
+                    40
+                ],
+                "RUpgradeThreshold": [
+                    100
+                ],
+                "StackPerSiege": [
+                    1
+                ],
+                "WUpgradeThreshold": [
+                    60
+                ]
+            },
+            "formulas": {
+                "ManaPerProc": {
+                    "text": "20–199 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                46,
+                                52,
+                                58,
+                                64,
+                                79,
+                                94,
+                                109,
+                                124,
+                                139,
+                                159,
+                                179,
+                                199
+                            ]
+                        }
+                    ]
+                },
+                "StacksPerProc": {
+                    "text": "1/2/3 (Level 1/11/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SyndraPassiveMissile",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SyndraQ",
+            "name": "Dark Sphere",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Syndra mengeluarkan Dark Sphere yang menghasilkan magic damage. Sphere bertahan dan bisa dimanipulasi oleh kekuatannya yang lain.",
+            "description": "Syndra mengeluarkan Dark Sphere, menghasilkan 90/125/160/195/230 (+70% AP) magic damage. Dark Sphere bertahan selama 6 detik dan bisa dimanipulasi oleh Ability Syndra yang lain.\n40 Splinters of Wrath: Syndra bisa menyimpan 2 charge Dark Sphere.",
+            "details": "Ability ini bisa digunakan sambil bergerak.",
+            "markup": "Syndra mengeluarkan <keywordMajor>Dark Sphere</keywordMajor>, menghasilkan <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% AP)</number> magic damage</magicDamage>. <keywordMajor>Dark Sphere</keywordMajor> bertahan selama <number of=\"SphereDuration\">6</number> detik dan bisa dimanipulasi oleh Ability Syndra yang lain.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> Splinters of Wrath</evolve>: Syndra bisa menyimpan <number of=\"Upgrade1MaxAmmo\">2</number> charge <keywordMajor>Dark Sphere</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Mana Cost",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Damage",
+                    "text": "90/125/160/195/230"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    125,
+                    160,
+                    195,
+                    230
+                ],
+                "SphereDuration": [
+                    6
+                ],
+                "Upgrade1MaxAmmo": [
+                    2
+                ],
+                "Upgrade2MaxAmmo": [
+                    3
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:Q1UpgradeThreshold": {
+                    "text": "40",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/125/160/195/230 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                125,
+                                160,
+                                195,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Syndra mengeluarkan Dark Sphere, menghasilkan 100/145/190/235/280 (+70% AP) magic damage. Dark Sphere bertahan selama 6 detik dan bisa dimanipulasi oleh Ability Syndra yang lain.\n40 Splinters of Wrath: Syndra bisa menyimpan 2 charge Dark Sphere.",
+                    "markup": "Syndra mengeluarkan <keywordMajor>Dark Sphere</keywordMajor>, menghasilkan <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% AP)</number> magic damage</magicDamage>. <keywordMajor>Dark Sphere</keywordMajor> bertahan selama <number of=\"SphereDuration\">6</number> detik dan bisa dimanipulasi oleh Ability Syndra yang lain.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> Splinters of Wrath</evolve>: Syndra bisa menyimpan <number of=\"Upgrade1MaxAmmo\">2</number> charge <keywordMajor>Dark Sphere</keywordMajor>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Syndra mengeluarkan Dark Sphere, menghasilkan 100/145/190/235/280 (+70% AP) magic damage. Dark Sphere bertahan selama 6 detik dan bisa dimanipulasi oleh Ability Syndra yang lain.\n40 Splinters of Wrath: Syndra bisa menyimpan 2 charge Dark Sphere.",
+                    "markup": "Syndra mengeluarkan <keywordMajor>Dark Sphere</keywordMajor>, menghasilkan <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% AP)</number> magic damage</magicDamage>. <keywordMajor>Dark Sphere</keywordMajor> bertahan selama <number of=\"SphereDuration\">6</number> detik dan bisa dimanipulasi oleh Ability Syndra yang lain.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> Splinters of Wrath</evolve>: Syndra bisa menyimpan <number of=\"Upgrade1MaxAmmo\">2</number> charge <keywordMajor>Dark Sphere</keywordMajor>."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "SyndraQUpgrade",
+                    "name": "Dark Sphere",
+                    "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        1.25
+                    ],
+                    "cost": [
+                        40,
+                        45,
+                        50,
+                        55,
+                        60
+                    ],
+                    "costText": "40/45/50/55/60 Mana",
+                    "charges": [
+                        2
+                    ],
+                    "recharge": [
+                        7
+                    ],
+                    "range": [
+                        800
+                    ],
+                    "summary": "Syndra mengeluarkan Dark Sphere yang menghasilkan magic damage. Sphere bertahan dan bisa dimanipulasi oleh kekuatannya yang lain.",
+                    "description": "Syndra mengeluarkan Dark Sphere, menghasilkan 90/125/160/195/230 (+70% AP) magic damage. Sphere bertahan selama 6 detik dan bisa dimanipulasi oleh Ability Syndra yang lain.\n40 Splinters of Wrath: Syndra bisa menyimpan 2 charge Dark Sphere.\nSyndra menghasilkan satu charge Dark Sphere setiap 7 detik (dikurangi sesuai Ability Haste).",
+                    "details": "Ability ini bisa digunakan sambil bergerak.",
+                    "markup": "Syndra mengeluarkan <keywordMajor>Dark Sphere</keywordMajor>, menghasilkan <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% AP)</number> magic damage</magicDamage>. <keywordMajor>Sphere</keywordMajor> bertahan selama <number of=\"SyndraQ:SphereDuration\">6</number> detik dan bisa dimanipulasi oleh Ability Syndra yang lain.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> Splinters of Wrath</evolve>: Syndra bisa menyimpan <number of=\"Upgrade1MaxAmmo\">2</number> charge <keywordMajor>Dark Sphere</keywordMajor>.<br><br><rules>Syndra menghasilkan satu charge <keywordMajor>Dark Sphere</keywordMajor> setiap 7 detik (dikurangi sesuai Ability Haste).</rules>",
+                    "levelUp": [
+                        {
+                            "name": "Mana Cost",
+                            "text": "40/45/50/55/60"
+                        },
+                        {
+                            "name": "Damage",
+                            "text": "90/125/160/195/230"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "Upgrade1MaxAmmo": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "SyndraPassive:Q1UpgradeThreshold": {
+                            "text": "40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "SyndraQ:SphereDuration": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SyndraQSpell",
+                            "movement": "time",
+                            "width": 10,
+                            "travelTime": 0.6,
+                            "castRange": [
+                                1100
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "displayRange": [
+                        800
+                    ],
+                    "targeting": "clampedArea",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraQSpell",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 0.6,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SyndraW",
+            "name": "Force of Will",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Syndra mengambil dan melemparkan satu Dark Sphere atau minion musuh yang menghasilkan magic damage dan memperlambat Move Speed musuh.",
+            "description": "Syndra mengambil Dark Sphere, minion musuh, atau monster non-epik. Dia menyeretnya dan bisa Recast selama 5 detik.\nRecast: Syndra melemparkan objek, menghasilkan 70/100/130/160/190 (+65% AP) magic damage dan Slow sebesar 25% selama @f2@ detik.\n60 Splinters of Wrath: Ability ini menghasilkan tambahan 12% (+2% / 100 AP) true damage.",
+            "details": "Jika tidak ada target yang dipilih, akan mengambil Dark Sphere terdekat.\nAbility ini bisa di-cast sambil bergerak.",
+            "markup": "Syndra mengambil <keywordMajor>Dark Sphere</keywordMajor>, minion musuh, atau monster non-epik. Dia menyeretnya dan bisa <recast>Recast</recast> selama 5 detik.<br><br><recast>Recast</recast>: Syndra melemparkan objek, menghasilkan <magicDamage><number of=\"ThrowDamage\">70/100/130/160/190 (+65% AP)</number> magic damage</magicDamage> dan <status>Slow</status> sebesar <number of=\"TotalSlowAmount\" unit=\"%\">25%</number> selama @f2@ detik.<br><br><evolve><number of=\"SyndraPassive:WUpgradeThreshold\">60</number> Splinters of Wrath</evolve>: Ability ini menghasilkan tambahan <trueDamage><number of=\"TOOLTIPONLYPassiveBonusPercent\" times=\"100\" unit=\"%\">12% (+2% / 100 AP)</number> true damage</trueDamage>.<br>",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Damage",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "BaseSlow": [
+                    25
+                ],
+                "ExtraSpherePickupRadius": [
+                    450
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveBonusDamage": {
+                    "text": "8.4/12/15.6/19.2/22.8 (+9.2/9.8/10.4/11/11.6% AP) (+0.013% AP × AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                8.4,
+                                12,
+                                15.6,
+                                19.2,
+                                22.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9.2/9.8/10.4/11/11.6% AP",
+                            "values": [
+                                0.092,
+                                0.098,
+                                0.104,
+                                0.11,
+                                0.116
+                            ]
+                        },
+                        {
+                            "by": "ap*ap",
+                            "text": "0.013% AP × AP",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:WUpgradeThreshold": {
+                    "text": "60",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TOOLTIPONLYPassiveBonusPercent": {
+                    "text": "12% (+2% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 AP",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "ThrowDamage": {
+                    "text": "70/100/130/160/190 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraWCDTimer",
+                    "speed": 100,
+                    "width": 120,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "SyndraWCast",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "SyndraWDebuff",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SyndraE",
+            "name": "Scatter the Weak",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Syndra knock back musuh dan Dark Sphere menghasilkan magic damage. Musuh yang kena Dark Sphere terkena stun.",
+            "description": "Syndra melontarkan gelombang kekuatan, Knock Back musuh dan Dark Sphere lalu menghasilkan 60/95/130/165/200 (+60% AP) magic damage.\nDark Sphere yang didorong menerapkan Stun ke musuh selama 1.25 detik dan menghasilkan 60/95/130/165/200 (+60% AP) magic damage.\n80 Splinters of Wrath: Luas Ability ini meningkat dan memberikan Slow ke musuh sebesar 70% selama 1.25 detik.",
+            "details": "Musuh menerima damage dan Knock Back dari Ability ini hanya satu kali per cast.",
+            "markup": "Syndra melontarkan gelombang kekuatan, <status>Knock Back</status> musuh dan <keywordMajor>Dark Sphere</keywordMajor> lalu menghasilkan <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% AP)</number> magic damage</magicDamage>.<br><br><keywordMajor>Dark Sphere</keywordMajor> yang didorong menerapkan <status>Stun</status> ke musuh selama <number of=\"StunDuration\">1.25</number> detik dan menghasilkan <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% AP)</number> magic damage</magicDamage>.<br><br><evolve><number of=\"SyndraPassive:EUpgradeThreshold\">80</number> Splinters of Wrath</evolve>: Luas Ability ini meningkat dan memberikan <status>Slow</status> ke musuh sebesar <status><number of=\"UpgradedSlowAmount\" times=\"100\" unit=\"%\">70%</number></status> selama <number of=\"UpgradedSlowDuration\">1.25</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "ConeAngle": [
+                    56
+                ],
+                "StunDuration": [
+                    1.25
+                ],
+                "UpgradedConeAngle": [
+                    84
+                ],
+                "UpgradedSlowAmount": [
+                    0.7
+                ],
+                "UpgradedSlowDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:EUpgradeThreshold": {
+                    "text": "80",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SyndraE5Sound",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEDebuff",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile2",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile3",
+                    "speed": 1100,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraESound",
+                    "speed": 1500,
+                    "width": 300,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraESphereMissile",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SyndraR",
+            "name": "Unleashed Power",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                675
+            ],
+            "summary": "Syndra membombardir champion musuh menggunakan semua Dark Sphere.",
+            "description": "Pasif: Dark Sphere mendapatkan tambahan 10 Ability Haste untuk setiap rank Unleashed Power.\nSyndra menggunakan kekuatan cataclysm penuhnya, meluncurkan 3 Dark Sphere yang berputar di sekitarnya plus sampai 4 lagi di sekitar champion musuh. Setiap Dark Sphere menghasilkan 80/120/160 (+20% AP) magic damage (maksimum 560/840/1120 (+140% AP) magic damage).\n100 Splinters of Wrath: Ability ini mengeksekusi musuh dengan Health di bawah 15%.",
+            "markup": "<spellPassive>Pasif</spellPassive>: <spellName>Dark Sphere</spellName> mendapatkan tambahan <number of=\"QHastePerRank\">10</number> Ability Haste untuk setiap rank <spellName>Unleashed Power</spellName>.<br><br>Syndra menggunakan kekuatan cataclysm penuhnya, meluncurkan 3 <keywordMajor>Dark Sphere</keywordMajor> yang berputar di sekitarnya plus sampai 4 lagi di sekitar champion musuh. Setiap <keywordMajor>Dark Sphere</keywordMajor> menghasilkan <magicDamage><number of=\"DamageCalc\">80/120/160 (+20% AP)</number> magic damage</magicDamage> (maksimum <magicDamage><number of=\"MaxDamageCalc\">560/840/1120 (+140% AP)</number> magic damage</magicDamage>).<br><br><evolve><number of=\"SyndraPassive:RUpgradeThreshold\">100</number> Splinters of Wrath</evolve>: Ability ini <danger>mengeksekusi</danger> musuh dengan Health di bawah <number of=\"UpgradeExecuteThreshold\" times=\"100\" unit=\"%\">15%</number>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Ability Haste Dark Sphere",
+                    "text": "10/20/30"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "DamagePerSphere": [
+                    80,
+                    120,
+                    160
+                ],
+                "MaxSpheresToUse": [
+                    7
+                ],
+                "MinSpheresToUse": [
+                    3
+                ],
+                "QHastePerRank": [
+                    10
+                ],
+                "TOOLTIPONLYTotalQHaste": [
+                    10,
+                    20,
+                    30
+                ],
+                "UpgradeExecuteThreshold": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "560/840/1120 (+140% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                560,
+                                840,
+                                1120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "140% AP",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageCalc": {
+                    "text": "240/360/480 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                360,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:RUpgradeThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraRSpell",
+                    "movement": "accelerating",
+                    "speed": 1,
+                    "minSpeed": 1,
+                    "maxSpeed": 10000,
+                    "acceleration": 7500,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Burst",
+        "Long Range"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03112
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SyndraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SyndraCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "SyndraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

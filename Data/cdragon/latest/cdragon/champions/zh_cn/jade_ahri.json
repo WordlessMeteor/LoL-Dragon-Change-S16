@@ -1,0 +1,688 @@
+{
+    "id": 60103,
+    "alias": "Jade_Ahri",
+    "name": "阿狸",
+    "title": "九尾妖狐",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60103.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 440,
+        "healthPerLevel": 80,
+        "healthRegen": 0.9,
+        "healthRegenPerLevel": 0.09,
+        "magicResist": 30,
+        "mana": 280,
+        "manaPerLevel": 50,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AhriPassive",
+            "name": "摄魂夺魄",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_souleater.png",
+            "ranks": 1,
+            "summary": "每当用技能命中敌人时获得一层摄魂夺魄的充能。达到9层充能后，下一个技能会回复阿狸的生命值。",
+            "description": "在用技能命中敌人后，阿狸会获得一层摄魂夺魄的充能（一个技能最多可获得3层充能）。达到9层充能后，她的下一个技能会消耗这些充能，从而在每命中一个敌人时回复3–20 (等级 1–18) (+9% 法术强度)生命值。",
+            "markup": "在用技能命中敌人后，阿狸会获得一层<spellName>摄魂夺魄</spellName>的充能（一个技能最多可获得3层充能）。达到<number of=\"MaxStacks\">9</number>层充能后，她的下一个技能会消耗这些充能，从而在每命中一个敌人时回复<healing><number of=\"{29c2c1eb}\">3–20 (等级 1–18) (+9% 法术强度)</number>生命值</healing>。",
+            "values": {
+                "HealAPRatio": [
+                    0.09
+                ],
+                "MaxStacks": [
+                    9
+                ]
+            },
+            "formulas": {
+                "{29c2c1eb}": {
+                    "text": "3–20 (等级 1–18) (+9% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% 法术强度",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AhriQ",
+            "name": "欺诈宝珠",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_orbofdeception.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 法力",
+            "range": [
+                970
+            ],
+            "summary": "阿狸放出并收回她的宝珠，在放出时会沿途对敌人造成魔法伤害，在收回时则会沿途对敌人造成真实伤害。",
+            "description": "阿狸放出然后收回宝珠，往程时造成40/65/90/115/140 (+32.5% 法术强度)魔法伤害并且返程时造成40/65/90/115/140 (+32.5% 法术强度)真实伤害。",
+            "markup": "阿狸放出然后收回宝珠，往程时造成<magicDamage><number of=\"TotalDamage\">40/65/90/115/140 (+32.5% 法术强度)</number>魔法伤害</magicDamage>并且返程时造成<trueDamage><number of=\"TotalDamage\">40/65/90/115/140 (+32.5% 法术强度)</number>真实伤害</trueDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+32.5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "32.5% 法术强度",
+                            "values": [
+                                0.325
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriQ_Missile",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 100,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_AhriQ_Return",
+                    "movement": "accelerating",
+                    "speed": 60,
+                    "width": 100,
+                    "minSpeed": 60,
+                    "maxSpeed": 2600,
+                    "acceleration": 1900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AhriW",
+            "name": "妖异狐火",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_foxfire.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 法力",
+            "range": [
+                700
+            ],
+            "summary": "阿狸放出三团狐火，锁定附近的敌人进行攻击。",
+            "description": "阿狸释放三团狐火锁定附近的敌人（英雄优先），并造成40/65/90/115/140 (+40% 法术强度)魔法伤害，命中同一目标的每个后续狐火会造成12/19.5/27/34.5/42 (+12% 法术强度)魔法伤害。",
+            "markup": "阿狸释放三团狐火锁定附近的敌人（英雄优先），并造成<magicDamage><number of=\"TotalDamage\">40/65/90/115/140 (+40% 法术强度)</number>魔法伤害</magicDamage>，命中同一目标的每个后续狐火会造成<magicDamage><number of=\"HalfDamage\">12/19.5/27/34.5/42 (+12% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "SecondaryHitMod": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "HalfDamage": {
+                    "text": "12/19.5/27/34.5/42 (+12% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                19.5,
+                                27,
+                                34.5,
+                                42
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% 法术强度",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriW_Missile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                },
+                {
+                    "spell": "Jade_AhriW_MissileTwo",
+                    "movement": "variable",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AhriE",
+            "name": "魅惑妖术",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_charm.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                65,
+                80,
+                95,
+                110
+            ],
+            "costText": "50/65/80/95/110 法力",
+            "range": [
+                975
+            ],
+            "summary": "阿狸献出红唇热吻，对命中的第一个敌人造成伤害和魅惑效果。该敌人所受的来自阿狸技能的伤害也会提升。",
+            "description": "阿狸献出红唇热吻，对命中的第一个敌人造成60/90/120/150/180 (+35% 法术强度)魔法伤害和1/1.25/1.5/1.75/2秒魅惑效果。该敌人所受的来自阿狸技能的伤害也会提升20%，持续6秒。",
+            "markup": "阿狸献出红唇热吻，对命中的第一个敌人造成<magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+35% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"CharmDuration\">1/1.25/1.5/1.75/2</number>秒<status>魅惑</status>效果。该敌人所受的来自阿狸技能的伤害也会提升<number of=\"DamageAmp\" unit=\"%\">20%</number>，持续<number of=\"DamageAmpDuration\">6</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "持续时间",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CharmDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ],
+                "DamageAmp": [
+                    20
+                ],
+                "DamageAmpDuration": [
+                    6
+                ],
+                "SlowPercent": [
+                    -0.65
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+35% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 法术强度",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriE_Missile",
+                    "speed": 1550,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AhriR",
+            "name": "灵魄突袭",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_spiritrush.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                450
+            ],
+            "summary": "阿狸向前猛冲，并放出元气弹，对周围的3个敌人（英雄优先）造成伤害。灵魄突袭在进入冷却以前最多可被施放三次。",
+            "description": "阿狸灵巧妖媚地向前冲锋，向周围的敌人（英雄优先）发射3枚元气弹。这些元气弹每枚造成70/110/150 (+30% 法术强度)魔法伤害。灵魄突袭在10秒内可再次施放至多2次。",
+            "markup": "阿狸灵巧妖媚地向前冲锋，向周围的敌人（英雄优先）发射3枚元气弹。这些元气弹每枚造成<magicDamage><number of=\"TotalDamage\">70/110/150 (+30% 法术强度)</number>魔法伤害</magicDamage>。<spellName>灵魄突袭</spellName>在<number of=\"RecastDuration\">10</number>秒内可<recast>再次施放</recast>至多2次。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/110/150"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150
+                ],
+                "RecastDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriR_Missile",
+                    "speed": 1400,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "机动",
+        "爆发"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2994012,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AhriBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AhriCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AhriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

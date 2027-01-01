@@ -1,0 +1,518 @@
+{
+    "id": 60023,
+    "alias": "Jade_Tryndamere",
+    "name": "Tryndamere",
+    "title": "The Barbarian King",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60023.png",
+    "resource": "Fury",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 3.1,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 559,
+        "healthPerLevel": 95,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 8,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TryndamerePassive",
+            "name": "Battle Fury",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_fury.png",
+            "ranks": 1,
+            "summary": "Tryndamere gains bonus critical strike chance, increased by his missing Health.",
+            "description": "Tryndamere gains 10% - 30% Critical Strike chance, scaling with his missing Health.",
+            "markup": "Tryndamere gains <number of=\"MinimumCrit\" unit=\"%\">10%</number> - <number of=\"MaximumCrit\" unit=\"%\">30%</number> Critical Strike chance, scaling with his missing Health.",
+            "values": {
+                "HealthPctForMaxCrit": [
+                    0.05
+                ],
+                "MaximumCrit": [
+                    30
+                ],
+                "MinimumCrit": [
+                    10
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TryndamereQ",
+            "name": "Bloodlust",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_bloodlust.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "summary": "Tryndamere thrives on the thrills of combat, gaining Fury that increasing his Attack and Critical Strike Damage as he kills enemies and deals critical strikes. He can cast Bloodlust to consume his Fury and heal himself.",
+            "description": "Passive: Tryndamere thirsts for blood, gaining Fury every time he kills an enemy or deals a critical strike, giving him 3 Attack Damage and 1.5/2.25/3/3.75/4.5% Critical Strike Damage per Fury.\nActive: Tryndamere consumes his Fury, restoring 150% AP, plus 10/20/30/40/50 Health per Fury consumed. (Max heal: 150% AP (+1000/2000/3000/4000/5000% max mana))",
+            "details": "Tryndamere gains double Fury if he currently has none.",
+            "markup": "<spellPassive>Passive</spellPassive>: Tryndamere thirsts for blood, gaining <keywordMajor>Fury</keywordMajor> every time he kills an enemy or deals a critical strike, giving him <physicalDamage><number of=\"ADPerStack\">3</number> Attack Damage</physicalDamage> and <number of=\"CritDamagePerStack\" times=\"100\" unit=\"%\">1.5/2.25/3/3.75/4.5%</number> Critical Strike Damage per <keywordMajor>Fury</keywordMajor>.<br><br><spellActive>Active</spellActive>: Tryndamere consumes his <keywordMajor>Fury</keywordMajor>, restoring <healing><number of=\"InitialHeal\">150% AP</number>, plus <number of=\"HealPerFury\">10/20/30/40/50</number> Health</healing> per <keywordMajor>Fury</keywordMajor> consumed. (Max heal: <healing><number of=\"{3aa920de}\">150% AP (+1000/2000/3000/4000/5000% max mana)</number></healing>)",
+            "levelUp": [
+                {
+                    "name": "Critical Strike Damage",
+                    "text": "1.5/2.25/3/3.75/4.5%"
+                },
+                {
+                    "name": "Heal Per Fury",
+                    "text": "10/20/30/40/50"
+                }
+            ],
+            "values": {
+                "ADPerStack": [
+                    3
+                ],
+                "APRatio": [
+                    1.5
+                ],
+                "CritDamagePerStack": [
+                    0.015,
+                    0.0225,
+                    0.03,
+                    0.0375,
+                    0.045
+                ],
+                "HealPerFury": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "OutOfCombatTimer": [
+                    15
+                ]
+            },
+            "formulas": {
+                "InitialHeal": {
+                    "text": "150% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "{3aa920de}": {
+                    "text": "150% AP (+1000/2000/3000/4000/5000% max mana)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1000/2000/3000/4000/5000% max mana",
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TryndamereW",
+            "name": "Mocking Shout",
+            "icon": "game/assets/ux/jade/s3icons/samesized/48thslave_pacify.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Costs 25 Health",
+            "range": [
+                800
+            ],
+            "summary": "Tryndamere mocks nearby champions for their cowardice, reducing their Attack Damage. Enemies with their backs turned to Tryndamere also have their Movement Speed reduced.",
+            "description": "Tryndamere mocks nearby champions for their cowardice, reducing their Attack Damage by 20/40/60/80/100 for 4 seconds. Enemies with their backs turned are also Slowed by 30/37.5/45/52.5/60%.",
+            "markup": "Tryndamere mocks nearby champions for their cowardice, reducing their <physicalDamage>Attack Damage</physicalDamage> by <number of=\"ADReduction\" times=\"-1\">20/40/60/80/100</number> for <number of=\"DebuffDuration\">4</number> seconds. Enemies with their backs turned are also <status>Slowed</status> by <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/37.5/45/52.5/60%</number>.",
+            "levelUp": [
+                {
+                    "name": "Physical Damage Reduction",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Slow",
+                    "text": "30/37.5/45/52.5/60%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -40,
+                    -60,
+                    -80,
+                    -100
+                ],
+                "BaseHealthCost": [
+                    25
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.375,
+                    -0.45,
+                    -0.525,
+                    -0.6
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                800
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TryndamereE",
+            "name": "Spinning Slash",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_slash.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "costText": "Costs 40/50/60/70/80 Health",
+            "range": [
+                650
+            ],
+            "summary": "Tryndamere slices toward a target unit, dealing damage to enemies in his path.",
+            "description": "Tryndamere spins through his enemies, dealing 40/90/140/190/240 (+50% AD) (+100% AP) magic damage to enemies in his path.\nSpinning Slash's cooldown is reduced by 2 seconds whenever Tryndamere critically strikes.",
+            "markup": "Tryndamere spins through his enemies, dealing <magicDamage><number of=\"TotalDamage\">40/90/140/190/240 (+50% AD) (+100% AP)</number> magic damage</magicDamage> to enemies in his path.<br><br><spellName>Spinning Slash's</spellName> cooldown is reduced by <number of=\"CooldownRefund\">2</number> seconds whenever Tryndamere critically strikes.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "40/90/140/190/240"
+                },
+                {
+                    "name": "Health Cost",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    40,
+                    90,
+                    140,
+                    190,
+                    240
+                ],
+                "BaseHealthCost": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "CooldownRefund": [
+                    2
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "DashSpeed": [
+                    900
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/90/140/190/240 (+50% AD) (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                90,
+                                140,
+                                190,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% AD",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TryndamereUndyingRage",
+            "name": "Undying Rage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_endlessrage.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "summary": "Tryndamere's lust for battle becomes so strong that he is unable to die, no matter how wounded he becomes.",
+            "description": "Tryndamere's lust for battle becomes so strong that he becomes immune to death for 5 seconds and gains 4/6/8 Fury.",
+            "markup": "Tryndamere's lust for battle becomes so strong that he becomes immune to death for <number of=\"Duration\">5</number> seconds and gains <number of=\"FuryGained\">4/6/8</number> <keywordMajor>Fury</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Fury Gained",
+                    "text": "4/6/8"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "FuryGained": [
+                    4,
+                    6,
+                    8
+                ],
+                "HealAtEnd": [
+                    0.05
+                ],
+                "MinimumHealth": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duelist",
+        "Auto-attack"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

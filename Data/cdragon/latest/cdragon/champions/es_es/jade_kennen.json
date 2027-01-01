@@ -1,0 +1,714 @@
+{
+    "id": 60085,
+    "alias": "Jade_Kennen",
+    "name": "Kennen",
+    "title": "El Corazón de la Tempestad",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60085.png",
+    "resource": "Energía",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 17.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 482,
+        "healthPerLevel": 79,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KennenPassive",
+            "name": "Marca de la tormenta",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_markofstorm.png",
+            "ranks": 1,
+            "summary": "Kennen marca a los enemigos al golpearlos con sus habilidades. Con tres marcas, el objetivo queda aturdido.",
+            "description": "Las habilidades de Kennen aplican Marca de la tormenta a los oponentes durante 6.25 s. Al recibir 3 acumulaciones de Marca de la tormenta, el oponente queda aturdido durante 1.25 s y Kennen obtiene 25 de energía.\nSi el mismo objetivo queda aturdido de nuevo por Marca de la tormenta en un plazo de 6 s, quedará aturdido durante 0.5 s.",
+            "markup": "Las habilidades de Kennen aplican <spellName>Marca de la tormenta</spellName> a los oponentes durante <number of=\"MarkDuration\">6.25</number> s. Al recibir 3 acumulaciones de <spellName>Marca de la tormenta</spellName>, el oponente queda <status>aturdido</status> durante <number of=\"StunDuration\">1.25</number> s y Kennen obtiene <keywordMajor><number of=\"EnergyRestore\">25</number> de energía</keywordMajor>.<br><br>Si el mismo objetivo queda <status>aturdido</status> de nuevo por <spellName>Marca de la tormenta</spellName> en un plazo de <number of=\"DiminishingReturnDuration\">6</number> s, quedará <status>aturdido</status> durante <number of=\"ReducedStunDuration\">0.5</number> s.",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6.25
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KennenQ",
+            "name": "Shuriken atronador",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_thunderingshuriken.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                65,
+                60,
+                55,
+                50,
+                45
+            ],
+            "costText": "65/60/55/50/45 Energía",
+            "range": [
+                1000
+            ],
+            "summary": "Kennen arroja hacia un lugar un veloz shuriken, lo que inflige daño y añade una Marca de la tormenta a todos los rivales a los que golpea.",
+            "description": "Kennen lanza un shuriken que inflige 75/115/155/195/235 (+75% PH) de daño mágico al primer enemigo alcanzado.",
+            "markup": "Kennen lanza un shuriken que inflige <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+75% PH)</number> de daño mágico</magicDamage> al primer enemigo alcanzado.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "Coste de Energía",
+                    "text": "65/60/55/50/45"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+75% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenQ",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KennenW",
+            "name": "Tensión eléctrica",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_electricalsurge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Energía",
+            "range": [
+                725
+            ],
+            "summary": "Kennen inflige daño adicional de forma pasiva y añade a su objetivo una Marca de la tormenta cada varios ataques. Puede activar esta habilidad para infligir daño y añadir otra Marca de la tormenta a los objetivos que ya están marcados.",
+            "description": "Pasiva: Cada 5 ataques, Kennen inflige 25/40/55/70/85 (+100% DA adicional) de daño mágico y añade a su objetivo una Marca de la tormenta.\nActiva: Lanza una descarga eléctrica a todos los objetivos cercanos afectados por Marca de la tormenta, lo que inflige 65/95/125/155/185 (+55% PH) de daño mágico.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Cada <number of=\"PassiveHitsRequired\">5</number> ataques, Kennen inflige <magicDamage><number of=\"TotalDamagePassive\">25/40/55/70/85 (+100% DA adicional)</number> de daño mágico</magicDamage> y añade a su objetivo una <spellName>Marca de la tormenta</spellName>.<br><br><spellActive>Activa:</spellActive> Lanza una descarga eléctrica a todos los objetivos cercanos afectados por <spellName>Marca de la tormenta</spellName>, lo que inflige <magicDamage><number of=\"TotalDamageActive\">65/95/125/155/185 (+55% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño de la pasiva",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Daño",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.55
+                ],
+                "BaseDamageActive": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamagePassive": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "PassiveHitsRequired": [
+                    5
+                ],
+                "PassiveOnHitADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "65/95/125/155/185 (+55% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "25/40/55/70/85 (+100% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenWPassiveProc",
+                    "speed": 1700,
+                    "castRange": [
+                        200
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KennenE",
+            "name": "Ataque del rayo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lightningrush.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                100,
+                95,
+                90,
+                85,
+                80
+            ],
+            "costText": "100/95/90/85/80 Energía",
+            "range": [
+                170
+            ],
+            "summary": "Kennen adopta la forma de un rayo, lo que le permite atravesar a las unidades. Las unidades enemigas a las que atraviese reciben daño y una Marca de la tormenta.",
+            "description": "Kennen se convierte en una bola de rayos, obtiene un 100% de velocidad de movimiento, inflige 85/125/165/205/245 (+60% PH) de daño mágico a los enemigos a los que atraviesa y se vuelve fantasmal durante 2.2 s. Además, obtiene 10/20/30/40/50 de armadura y 10/20/30/40/50 de resistencia mágica durante 4 s.\nKennen recupera 40 de energía si atraviesa a un enemigo, pero solo puede obtener este efecto una vez. Esta habilidad inflige la mitad de daño a los súbditos (42.5/62.5/82.5/102.5/122.5 (+30% PH)).",
+            "details": "Las unidades con Fantasmal ignoran la colisión con otras unidades.",
+            "markup": "Kennen se convierte en una bola de rayos, obtiene un <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number> de velocidad de movimiento</speed>, inflige <magicDamage><number of=\"TotalDamage\">85/125/165/205/245 (+60% PH)</number> de daño mágico</magicDamage> a los enemigos a los que atraviesa y se vuelve fantasmal durante <number of=\"DurationAsBall\">2.2</number> s. Además, obtiene <scaleArmor><number of=\"Resists\">10/20/30/40/50</number> de armadura</scaleArmor> y <scaleMR><number of=\"Resists\">10/20/30/40/50</number> de resistencia mágica</scaleMR> durante <number of=\"ResistancesDuration\">4</number> s.<br><br>Kennen recupera <keywordMajor><number of=\"EnergyRefund\">40</number> de energía</keywordMajor> si atraviesa a un enemigo, pero solo puede obtener este efecto una vez. Esta habilidad inflige la mitad de daño a los súbditos (<magicDamage><number of=\"{341aec2a}\">42.5/62.5/82.5/102.5/122.5 (+30% PH)</number></magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "85/125/165/205/245"
+                },
+                {
+                    "name": "Bonificación defensiva",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Coste de Energía",
+                    "text": "100/95/90/85/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.5
+                ],
+                "DurationAsBall": [
+                    2.2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "ResistancesDuration": [
+                    4
+                ],
+                "Resists": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/125/165/205/245 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{341aec2a}": {
+                    "text": "42.5/62.5/82.5/102.5/122.5 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                42.5,
+                                62.5,
+                                82.5,
+                                102.5,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_KennenECancel",
+                    "name": "Cancelar Ataque del rayo",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lrcancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "Cancelar Ataque del rayo",
+                    "markup": "Cancelar <spellName>Ataque del rayo</spellName>",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KennenR",
+            "name": "Tempestad cercenante",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_slicingmaelstrom.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "range": [
+                550
+            ],
+            "summary": "Kennen invoca una tormenta que golpea de forma aleatoria a los campeones enemigos cercanos y les inflige daño mágico.",
+            "description": "Invoca una tormenta mágica que dura 3 s e inflige 80/145/210 (+40% PH) de daño mágico cada 0.5/0.4/0.3 s a un campeón enemigo aleatorio cercano a Kennen. Esta tormenta no puede golpear a un mismo objetivo más de 3 veces.",
+            "markup": "Invoca una tormenta mágica que dura <number of=\"Jade_KennenRDuration\">3</number> s e inflige <magicDamage><number of=\"PerTickDamageCalculated\">80/145/210 (+40% PH)</number> de daño mágico</magicDamage> cada <number of=\"Jade_KennenRTickRate\">0.5/0.4/0.3</number> s a un campeón enemigo aleatorio cercano a Kennen. Esta tormenta no puede golpear a un mismo objetivo más de <number of=\"MaximumHitsPerCast\">3</number> veces.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/145/210"
+                },
+                {
+                    "name": "Tiempo entre activaciones",
+                    "text": "0.5/0.4/0.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    80,
+                    145,
+                    210
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "Jade_KennenRDefenses": [
+                    20,
+                    40,
+                    60
+                ],
+                "Jade_KennenRDuration": [
+                    3
+                ],
+                "Jade_KennenRTickRate": [
+                    0.5,
+                    0.4,
+                    0.3
+                ],
+                "MaximumHitsPerCast": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "80/145/210 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                145,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Daño explosivo",
+        "Área de efecto"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

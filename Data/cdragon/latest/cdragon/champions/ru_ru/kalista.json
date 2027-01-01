@@ -1,0 +1,829 @@
+{
+    "id": 429,
+    "alias": "Kalista",
+    "name": "Калиста",
+    "title": "Копье возмездия",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/429.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 5.2,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4.75,
+        "attackRange": 525,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 4.5,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 560,
+        "healthPerLevel": 114,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 45,
+        "manaRegen": 1.26,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KalistaPassiveBuff",
+            "name": "Боевая готовность",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_passive.png",
+            "ranks": 1,
+            "summary": "Если во время автоатаки или при использовании Пронзающего копья Калиста решает сдвинуться с места, она прыгает в указанном курсором направлении после броска копья.",
+            "description": "Если Калиста получает команду передвижения во время подготовки к автоатаке, после броска копья она совершает рывок в этом направлении.\nКроме того, Калиста начинает игру с Черным копьем, которое позволяет ей навсегда связать себя с одним из союзников с помощью Клятвы верности.",
+            "details": "Автоатаки Калисты нельзя отменить.\nДальность рывка зависит от ранга обуви.",
+            "markup": "Если Калиста получает команду передвижения во время подготовки к автоатаке, после броска копья она совершает рывок в этом направлении.<br><br>Кроме того, Калиста начинает игру с Черным копьем, которое позволяет ей навсегда связать себя с одним из союзников с помощью <keywordMajor>Клятвы верности</keywordMajor>.",
+            "values": {
+                "DashSpeedDivisor": [
+                    1.5
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "ModesASCap": [
+                    6
+                ],
+                "ModesAStoADRatio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "MoveSpeedMultiplier": {
+                    "text": "0.28 (+0.2% скорости передвижения)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "0.2% скорости передвижения",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "{091295b4}": {
+                    "text": "1 × скорость атаки",
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "1 × скорость атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{5728f7e1}": {
+                    "text": "-420% (+70% × скорость атаки)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -4.2
+                            ]
+                        },
+                        {
+                            "by": "attack speed",
+                            "text": "70% × скорость атаки",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{c3169619}": {
+                    "text": "1.5 (+1.5 × доп. скорость атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.5 × доп. скорость атаки",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Если Калиста получает команду передвижения во время подготовки к автоатаке, после броска копья она совершает рывок в этом направлении.\nКроме того, Калиста начинает игру с Черным копьем, которое позволяет ей навсегда связать себя с одним из союзников с помощью Клятвы верности.\nСкорость атаки Калисты не может превышать 6. Прибавки к скорости атаки превращаются в дополнительную силу атаки (текущ.: @f1.0@).",
+                    "markup": "Если Калиста получает команду передвижения во время подготовки к автоатаке, после броска копья она совершает рывок в этом направлении.<br><br>Кроме того, Калиста начинает игру с Черным копьем, которое позволяет ей навсегда связать себя с одним из союзников с помощью <keywordMajor>Клятвы верности</keywordMajor>.<br><br><buffedStat><attackSpeed>Скорость атаки</attackSpeed> Калисты не может превышать <number of=\"ModesASCap\">6</number>. Прибавки к <attackSpeed>скорости атаки</attackSpeed> превращаются в дополнительную <physicalDamage>силу атаки</physicalDamage> (текущ.: <physicalDamage>@f1.0@</physicalDamage>).</buffedStat>"
+                },
+                "URF": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Если Калиста получает команду передвижения во время подготовки к автоатаке, после броска копья она совершает рывок в этом направлении.\nКроме того, Калиста начинает игру с Черным копьем, которое позволяет ей навсегда связать себя с одним из союзников с помощью Клятвы верности.\nСкорость атаки Калисты не может превышать 6. Прибавки к скорости атаки превращаются в дополнительную силу атаки (текущ.: @f1.0@).",
+                    "markup": "Если Калиста получает команду передвижения во время подготовки к автоатаке, после броска копья она совершает рывок в этом направлении.<br><br>Кроме того, Калиста начинает игру с Черным копьем, которое позволяет ей навсегда связать себя с одним из союзников с помощью <keywordMajor>Клятвы верности</keywordMajor>.<br><br><buffedStat><attackSpeed>Скорость атаки</attackSpeed> Калисты не может превышать <number of=\"ModesASCap\">6</number>. Прибавки к <attackSpeed>скорости атаки</attackSpeed> превращаются в дополнительную <physicalDamage>силу атаки</physicalDamage> (текущ.: <physicalDamage>@f1.0@</physicalDamage>).</buffedStat>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KalistaAltarOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPAltarBuff",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPInvocation",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaPassiveDashTargeter",
+                    "width": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KalistaMysticShot",
+            "name": "Пронзающее копье",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Мана",
+            "range": [
+                1150
+            ],
+            "summary": "Калиста мечет тонкое быстролетящее копье, которое пробивает убитых им врагов насквозь, продолжая свой путь.",
+            "description": "Калиста швыряет копье, нанося 10/75/140/205/270 (+105% силы атаки) физического урона первой пораженной цели. Если копье убивает цель, оно летит дальше, перенося все заряды умения Раздирание на следующего пораженного врага.\nКалиста может совершить рывок после этого умения с помощью умения Боевая готовность.",
+            "markup": "Калиста швыряет копье, нанося <physicalDamage><number of=\"TotalDamage\">10/75/140/205/270 (+105% силы атаки)</number> физического урона</physicalDamage> первой пораженной цели. Если копье убивает цель, оно летит дальше, перенося все заряды умения <spellName>Раздирание</spellName> на следующего пораженного врага.<br><br>Калиста может совершить рывок после этого умения с помощью умения <spellName>Боевая готовность</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Урон",
+                    "text": "10/75/140/205/270"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    75,
+                    140,
+                    205,
+                    270
+                ],
+                "TotalADRatio": [
+                    1.05
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/75/140/205/270 (+105% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                75,
+                                140,
+                                205,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% силы атаки",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KalistaMysticShotMisTrue",
+                    "speed": 2400,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaMysticShotMissile",
+                    "speed": 3000,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KalistaW",
+            "name": "Дух-хранитель",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30
+            ],
+            "costText": "Без стоимости",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "range": [
+                5000
+            ],
+            "summary": "Когда Калиста и чемпион, принесший ей Клятву верности, атакуют одну и ту же цель, та получает дополнительный урон.\nПри активации умения Калиста посылает на разведку духа, который раскрывает область перед собой.",
+            "description": "Пассивно: когда Калиста и союзник, связанный с ней Клятвой верности, применяют автоатаки к одному и тому же врагу, она наносит ему магический урон в размере 10/12/14/16/18% от максимального запаса здоровья. Перезарядка эффекта для каждой цели – 10 сек. Он наносит не более 100/125/150/175/200 урона целям, не являющимся чемпионами.\nАктивно: Калиста выпускает призрака, который делает три круга по указанной области. Замеченные им чемпионы раскрываются на 4 сек. У этого умения может быть до 2 зарядов (новый заряд дается раз в 90/80/70/60/50 сек.).",
+            "markup": "<spellPassive>Пассивно:</spellPassive> когда Калиста и союзник, связанный с ней <keywordMajor>Клятвой верности</keywordMajor>, применяют автоатаки к одному и тому же врагу, она наносит ему <magicDamage>магический урон в размере <number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">10/12/14/16/18%</number> от максимального запаса здоровья</magicDamage>. Перезарядка эффекта для каждой цели – <number of=\"PerTargetCooldown\">10</number> сек. Он наносит не более <number of=\"MaximumMonsterDamage\">100/125/150/175/200</number> урона целям, не являющимся чемпионами.<br><br><spellPassive>Активно:</spellPassive> Калиста выпускает призрака, который делает три круга по указанной области. Замеченные им чемпионы раскрываются на 4 сек. У этого умения может быть до 2 зарядов (новый заряд дается раз в <number of=\"AmmoRechargeTooltip\">90/80/70/60/50</number> сек.).",
+            "levelUp": [
+                {
+                    "name": "Коэффициент урона от макс. запаса здоровья",
+                    "text": "10/12/14/16/18%"
+                },
+                {
+                    "name": "Периодичность получения зарядов",
+                    "text": "90/80/70/60/50"
+                },
+                {
+                    "name": "Максимальный урон монстрам",
+                    "text": "100/125/150/175/200"
+                }
+            ],
+            "values": {
+                "AmmoRechargeTooltip": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "MaximumMonsterDamage": [
+                    100,
+                    125,
+                    150,
+                    175,
+                    200
+                ],
+                "PerTargetCooldown": [
+                    10
+                ],
+                "ProcDamage": [
+                    0
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "KalistaWAllyPassive",
+                    "speed": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KalistaExpungeWrapper",
+            "name": "Раздирание",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_e.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Копья Калисты застревают в атакуемых ею целях. При активации умения Калиста вырывает копья из находящихся неподалеку врагов, нанося им увеличивающийся в зависимости от числа копий физический урон и замедляя их.",
+            "description": "Пассивно: копья Калисты застревают в пораженных целях на 4 сек. (количество копий в каждой цели не ограничено).\nАктивно: Калиста вырывает копья из врагов поблизости, нанося им 5/15/25/35/45 (+70% силы атаки) (+65% силы умений) физического урона плюс еще 7/14/21/28/35 (+20/27.5/35/42.5/50% силы атаки) (+50% силы умений) физического урона за каждое копье после первого, а также замедляя их на 10/18/26/34/42% (+5% / 100 силы умений) на 2 сек.\nЕсли это умение убивает хотя бы одну цель, его перезарядка сбрасывается, а Калиста восстанавливает себе 10/15/20/25/30 маны.",
+            "details": "Это умение наносит 50% урона эпическим лесным монстрам.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> копья Калисты застревают в пораженных целях на 4 сек. (количество копий в каждой цели не ограничено).<br><br><spellActive>Активно:</spellActive> Калиста вырывает копья из врагов поблизости, нанося им <physicalDamage><number of=\"NormalDamage\">5/15/25/35/45 (+70% силы атаки) (+65% силы умений)</number> физического урона</physicalDamage> плюс еще <physicalDamage><number of=\"AdditionalDamage\">7/14/21/28/35 (+20/27.5/35/42.5/50% силы атаки) (+50% силы умений)</number> физического урона</physicalDamage> за каждое копье после первого, а также <status>замедляя</status> их на <attention><number of=\"TotalSlowAmount\" times=\"100\" unit=\"%\">10/18/26/34/42% (+5% / 100 силы умений)</number></attention> на <number of=\"SlowDuration\">2</number> сек.<br><br>Если это умение убивает хотя бы одну цель, его перезарядка сбрасывается, а Калиста восстанавливает себе <scaleMana><number of=\"ManaRefund\">10/15/20/25/30</number> маны</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Урон за заряд",
+                    "text": "7/14/21/28/35"
+                },
+                {
+                    "name": "Урон от силы атаки за заряд",
+                    "text": "20/27.5/35/42.5/50%"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "10/18/26/34/42%"
+                },
+                {
+                    "name": "Восстановление маны",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "AdditionalADRatio": [
+                    0.2,
+                    0.275,
+                    0.35,
+                    0.425,
+                    0.5
+                ],
+                "AdditionalAPRatio": [
+                    0.5
+                ],
+                "AdditionalBaseDamage": [
+                    7,
+                    14,
+                    21,
+                    28,
+                    35
+                ],
+                "BaseADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "EpicMonsterDamageMod": [
+                    0.5
+                ],
+                "FakedCooldown": [
+                    10,
+                    9.5,
+                    9,
+                    8.5,
+                    8
+                ],
+                "ManaRefund": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MaxSpears": [
+                    254
+                ],
+                "SlowAPRatio": [
+                    0.0005
+                ],
+                "SlowAmount": [
+                    0.1,
+                    0.18,
+                    0.26,
+                    0.34,
+                    0.42
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "7/14/21/28/35 (+20/27.5/35/42.5/50% силы атаки) (+50% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                14,
+                                21,
+                                28,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/27.5/35/42.5/50% силы атаки",
+                            "values": [
+                                0.2,
+                                0.275,
+                                0.35,
+                                0.425,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "NormalDamage": {
+                    "text": "5/15/25/35/45 (+70% силы атаки) (+65% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% силы атаки",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% силы умений",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "10/18/26/34/42% (+5% / 100 силы умений)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.18,
+                                0.26,
+                                0.34,
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 силы умений",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaExpungeParticle",
+                    "speed": 3000,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KalistaRx",
+            "name": "Зов судьбы",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Калиста телепортирует к себе давшего ей Клятву верности союзника, который по прибытии может совершить полет в указанном направлении, разбрасывая вражеских чемпионов.",
+            "description": "Калиста помещает союзника, связанного с ней Клятвой верности, в стазис на время до 4 сек. После этого союзник может щелкнуть по карте, чтобы запустить себя в выбранное место. При столкновении с чемпионом он останавливается и отбрасывает всех врагов поблизости, а также перемещается от цели на расстояние атаки.",
+            "markup": "Калиста помещает союзника, связанного с ней <keywordMajor>Клятвой верности</keywordMajor>, в стазис на время до 4 сек. После этого союзник может щелкнуть по карте, чтобы запустить себя в выбранное место. При столкновении с чемпионом он останавливается и <status>отбрасывает</status> всех врагов поблизости, а также перемещается от цели на расстояние атаки.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "160/140/120"
+                },
+                {
+                    "name": "Продолжительность подбрасывания",
+                    "text": "1/1.5/2"
+                }
+            ],
+            "values": {
+                "KnockupDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaRAlly",
+                    "speed": 700,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KalistaRMis",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Подвижность",
+        "Автоатаки"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01925
+        }
+    ],
+    "attack": {
+        "castTime": 0.518732,
+        "missileSpeed": 2600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KalistaBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "KalistaCritAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "KalistaBasicAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

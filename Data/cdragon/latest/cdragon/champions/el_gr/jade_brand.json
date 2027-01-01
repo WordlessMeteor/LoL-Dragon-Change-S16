@@ -1,0 +1,626 @@
+{
+    "id": 60063,
+    "alias": "Jade_Brand",
+    "name": "Μπραντ",
+    "title": "Η Φλεγόμενη Εκδίκηση",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60063.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 456,
+        "healthPerLevel": 76,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_BrandPassive",
+            "name": "Φλόγα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandblaze.png",
+            "ranks": 1,
+            "summary": "Οι ικανότητες του Μπραντ καίνε τους στόχους του, προκαλώντας Μαγική Ζημιά ίση με ένα μέρος της Μέγιστης Ζωής τους.",
+            "description": "Οι ικανότητες του Μπραντ κάνουν τους στόχους του να Φλέγονται, προκαλώντας Μαγική Ζημιά ίση με το 8% της μέγιστης Ζωής μέσα σε 4 δευτερόλεπτα.",
+            "details": "(ανώτατο όριο: 80 ζημιά ανά δευτερόλεπτο σε τέρατα).",
+            "markup": "Οι ικανότητες του Μπραντ κάνουν τους στόχους του να <keywordMajor>Φλέγονται</keywordMajor>, προκαλώντας <magicDamage>Μαγική Ζημιά ίση με το <number of=\"PercentHealthDamage\" times=\"4\" unit=\"%\">8%</number> της μέγιστης Ζωής</magicDamage> μέσα σε <number of=\"Duration\">4</number> δευτερόλεπτα.",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "MaxDamageVsMonsters": [
+                    80
+                ],
+                "PercentHealthDamage": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_BrandQ",
+            "name": "Κάψιμο",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandsear.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Μάνα",
+            "range": [
+                1050
+            ],
+            "summary": "Ο Μπραντ εξαπολύει προς τα εμπρός μια πύρινη σφαίρα που προκαλεί Μαγική Ζημιά. Αν ο στόχος φλέγεται, το Κάψιμο θα τον ακινητοποιήσει.",
+            "description": "Ο Μπραντ εξαπολύει προς τα εμπρός μια πύρινη σφαίρα που προκαλεί 80/120/160/200/240 (+65% Ισχύος Ικανότητας) Μαγική Ζημιά.\nΦλόγα: Αν ο στόχος Φλέγεται, το Κάψιμο θα τον Ακινητοποιήσει για 2 δευτερόλεπτα.",
+            "markup": "Ο Μπραντ εξαπολύει προς τα εμπρός μια πύρινη σφαίρα που προκαλεί <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+65% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.<br><br><spellPassive>Φλόγα:</spellPassive> Αν ο στόχος <keywordMajor>Φλέγεται</keywordMajor>, το <spellName>Κάψιμο</spellName> θα τον <status>Ακινητοποιήσει</status> για <number of=\"StunDuration\">2</number> δευτερόλεπτα.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "StunDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+65% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% Ισχύος Ικανότητας",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandQMissile",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_BrandW",
+            "name": "Κολόνα Φωτιάς",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpillarofflame.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Μάνα",
+            "range": [
+                900
+            ],
+            "summary": "Μετά από μικρή καθυστέρηση, ο Μπραντ δημιουργεί μια Κολόνα Φωτιάς σε μια στοχευμένη περιοχή, η οποία προκαλεί Μαγική Ζημιά στις εχθρικές μονάδες που βρίσκονται εντός της περιοχής. Οι μονάδες που φλέγονται δέχονται περισσότερη ζημιά",
+            "description": "Μετά από μικρή καθυστέρηση, ο Μπραντ δημιουργεί μια Κολόνα Φωτιάς σε μια στοχευμένη περιοχή, η οποία προκαλεί 75/120/165/210/255 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά σε εχθρικές μονάδες που βρίσκονται εντός της περιοχής.\nΦλόγα: Η Κολόνα Φωτιάς προκαλεί 93.75/150/206.25/262.5/318.75 (+75% Ισχύος Ικανότητας) Μαγική Ζημιά σε μονάδες που Φλέγονται .",
+            "markup": "Μετά από μικρή καθυστέρηση, ο Μπραντ δημιουργεί μια Κολόνα Φωτιάς σε μια στοχευμένη περιοχή, η οποία προκαλεί <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε εχθρικές μονάδες που βρίσκονται εντός της περιοχής.<br><br><spellPassive>Φλόγα:</spellPassive> Η <spellName>Κολόνα Φωτιάς</spellName> προκαλεί <magicDamage><number of=\"EmpoweredDamage\">93.75/150/206.25/262.5/318.75 (+75% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε μονάδες που <keywordMajor>Φλέγονται</keywordMajor> .",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EmpoweredScaling": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "93.75/150/206.25/262.5/318.75 (+75% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                93.75,
+                                150,
+                                206.25,
+                                262.5,
+                                318.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% Ισχύος Ικανότητας",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_BrandE",
+            "name": "Απανθράκωση",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandconflagration.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Μάνα",
+            "range": [
+                625
+            ],
+            "summary": "Ο Μπραντ χτυπά με δύναμη το στόχο του, προκαλώντας του Μαγική Ζημιά. Αν ο στόχος έχει πάρει φωτιά, η Απανθράκωση εξαπλώνεται στους κοντινούς εχθρούς.",
+            "description": "Ο Μπραντ προκαλεί μια ισχυρή έκρηξη στη θέση του στόχου του, προκαλώντας του 70/105/140/175/210 (+55% Ισχύος Ικανότητας) Μαγική Ζημιά.\nΦλόγα: Αν ο στόχος Φλέγεται, η Απανθράκωση εξαπλώνεται στους κοντινούς εχθρούς.",
+            "markup": "<mainText>Ο Μπραντ προκαλεί μια ισχυρή έκρηξη στη θέση του στόχου του, προκαλώντας του <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+55% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>. <br><br><spellPassive>Φλόγα:</spellPassive> Αν ο στόχος <keywordMajor>Φλέγεται</keywordMajor>, η <spellName>Απανθράκωση</spellName> εξαπλώνεται στους κοντινούς εχθρούς.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.55
+                ],
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+55% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% Ισχύος Ικανότητας",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandEMissile",
+                    "speed": 900,
+                    "castRange": [
+                        675
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_BrandR",
+            "name": "Παρανάλωμα Πυρός",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpyroclasm.png",
+            "ranks": 3,
+            "cooldown": [
+                105,
+                90,
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                750
+            ],
+            "summary": "Ο Μπραντ εξαπολύει έναν καταστροφικό χείμαρρο φωτιάς, ο οποίος προκαλεί Μαγική Ζημιά κάθε φορά που αναπηδά. Αν ένας στόχος φλέγεται, το Παρανάλωμα Πυρός θα δώσει προτεραιότητα σε Ήρωες για την επόμενη αναπήδηση.",
+            "description": "Ο Μπραντ εξαπολύει έναν καταστροφικό χείμαρρο φωτιάς, ο οποίος προκαλεί 150/250/350 (+50% Ισχύος Ικανότητας) Μαγική Ζημιά κάθε φορά που αναπηδά, με μέγιστο όριο τις 5 αναπηδήσεις.\nΦλόγα: Αν ένας στόχος Φλέγεται, το Παρανάλωμα Πυρός θα δώσει προτεραιότητα σε Ήρωες για την επόμενη αναπήδηση.",
+            "markup": "<mainText>Ο Μπραντ εξαπολύει έναν καταστροφικό χείμαρρο φωτιάς, ο οποίος προκαλεί <magicDamage><number of=\"TotalDamage\">150/250/350 (+50% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> κάθε φορά που αναπηδά, με μέγιστο όριο τις <number of=\"Bounces\">5</number> αναπηδήσεις.<br><br><spellPassive>Φλόγα:</spellPassive> Αν ένας στόχος <keywordMajor>Φλέγεται</keywordMajor>, το <spellName>Παρανάλωμα Πυρός</spellName> θα δώσει προτεραιότητα σε Ήρωες για την επόμενη αναπήδηση.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Ζημιά ανά αναπήδηση",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "105/90/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Bounces": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandR",
+                    "movement": "accelerating",
+                    "speed": 1000,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 1000,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_BrandRMissile",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Ζημιά σε Βάθος Χρόνου",
+        "Πεδίο Επιρροής"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_BrandBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_BrandCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_BrandBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

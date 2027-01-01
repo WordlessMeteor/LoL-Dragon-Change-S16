@@ -1,0 +1,1267 @@
+{
+    "id": 203,
+    "alias": "Kindred",
+    "name": "キンドレッド",
+    "title": "永遠なる狩人",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/203.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 4.7,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 104,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KindredPassiveManager",
+            "name": "キンドレッドの刻印",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_passive.png",
+            "ranks": 1,
+            "summary": "獲物とする対象に印を付ける。印をつけた獲物を狩ることで、通常スキルを恒常的に強化する。獲物を4体狩るごとに、通常攻撃の射程も強化される。",
+            "description": "アイテム欄の上にあるチャンピオンのアイコンをクリックすることで、チャンピオンを獲物として指定できる。また、自動的に特定のジャングルモンスターを獲物として指定し、ミニマップにアイコンが表示される。\n獲物となっている対象からキルまたはアシストを奪うと、「刻印」を獲得して自身が強化される。「刻印」を4個獲得すると射程距離が75増加する。4個獲得後は「刻印」3個ごとに射程距離がさらに25増加する。\n「刻印」は自身の通常スキルを強化する:\n• 「矢の輪舞」による攻撃速度が5%/スタック増加する。\n• 「狼の激昂」が追加で現在体力の1%/スタックにあたるダメージを与える。\n• 「忍び寄る恐怖」が追加で減少体力の0.5%/スタックにあたるダメージを与える。",
+            "details": "現在は射程距離が@f1@増加している。\n「刻印」を獲得するたびに、獲物のジャングルモンスターが敵ジャングルの奥にいるモンスターへと変更され、最終的にエピックモンスターになる。",
+            "markup": "アイテム欄の上にあるチャンピオンのアイコンをクリックすることで、チャンピオンを獲物として指定できる。また、自動的に特定のジャングルモンスターを獲物として指定し、ミニマップにアイコンが表示される。<br><br>獲物となっている対象からキルまたはアシストを奪うと、<keywordMajor>「刻印」</keywordMajor>を獲得して自身が強化される。<keywordMajor>「刻印」</keywordMajor>を<number of=\"InitialMarkThreshold\">4</number>個獲得すると射程距離が<number of=\"{d34fc902}\">75</number>増加する。4個獲得後は<keywordMajor>「刻印」</keywordMajor><number of=\"AdditionalMarkThreshold\">3</number>個ごとに射程距離がさらに<number of=\"RangeIncrease\">25</number>増加する。<br><br><keywordMajor>「刻印」</keywordMajor>は自身の通常スキルを強化する:<li><spellName>「矢の輪舞」</spellName>による<attackSpeed>攻撃速度が<number of=\"QMarkBonus\" times=\"100\" unit=\"%\">5%/スタック</number></attackSpeed>増加する。<li><spellName>「狼の激昂」</spellName>が追加で<magicDamage>現在体力の<number of=\"WMarkBonus\" times=\"100\" unit=\"%\">1%/スタック</number></magicDamage>にあたるダメージを与える。<li><spellName>「忍び寄る恐怖」</spellName>が追加で<physicalDamage>減少体力の<number of=\"EMarkBonus\" times=\"100\" unit=\"%\">0.5%/スタック</number>にあたるダメージ</physicalDamage>を与える。",
+            "values": {
+                "ASPerMark": [
+                    0.05
+                ],
+                "AdditionalMarkThreshold": [
+                    3
+                ],
+                "BaseHealAmount": [
+                    45
+                ],
+                "EDamagePerMark": [
+                    0.5
+                ],
+                "FirstTierMultiplier": [
+                    3
+                ],
+                "HealAmountPerLevel": [
+                    2
+                ],
+                "InitialMarkThreshold": [
+                    4
+                ],
+                "RangeIncrease": [
+                    25
+                ]
+            },
+            "formulas": {
+                "EMarkBonus": {
+                    "text": "0.5%/スタック",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.5%/スタック",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "QMarkBonus": {
+                    "text": "5%/スタック",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "5%/スタック",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "WMarkBonus": {
+                    "text": "1%/スタック",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1%/スタック",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{d34fc902}": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KindredMonsterBountyLockout",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KindredQ",
+            "name": "矢の輪舞",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 マナ",
+            "range": [
+                340
+            ],
+            "summary": "素早く移動し、周囲の対象に最大3本の矢を放つ。",
+            "description": "跳躍して最大3体の敵に矢を放ち、40/65/90/115/140 (+75% 増加攻撃力)の物理ダメージを与えて、4秒間攻撃速度が35% (+5%/スタック)増加する。\n「狼の激昂」の効果範囲内にいた場合、このスキルのクールダウンが4/3.5/3/2.5/2秒に短縮される。",
+            "details": "攻撃速度は獲得した「刻印」に応じて増加する。",
+            "markup": "跳躍して最大3体の敵に矢を放ち、<physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えて、<number of=\"BaseASDuration\">4</number>秒間<attackSpeed>攻撃速度が<number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5%/スタック)</number></attackSpeed>増加する。<br><br><spellName>「狼の激昂」</spellName>の効果範囲内にいた場合、このスキルのクールダウンが<number of=\"CDNewValue\">4/3.5/3/2.5/2</number>秒に短縮される。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "「狼の激昂」内でのクールダウン",
+                    "text": "4/3.5/3/2.5/2"
+                }
+            ],
+            "values": {
+                "BaseASDuration": [
+                    4
+                ],
+                "BaseBonusAS": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "CDNewValue": [
+                    4,
+                    3.5,
+                    3,
+                    2.5,
+                    2
+                ],
+                "DashSpeed": [
+                    500
+                ],
+                "DashSpeedScaling": [
+                    12
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+75% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 増加攻撃力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalQAttackSpeed": {
+                    "text": "35% (+5%/スタック)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "5%/スタック",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "CDNewValue": [
+                            1.5,
+                            1.25,
+                            1,
+                            0.75,
+                            0.5
+                        ]
+                    },
+                    "description": "跳躍して最大3体の敵に矢を放ち、40/65/90/115/140 (+75% 増加攻撃力)の物理ダメージを与えて、4秒間攻撃速度が35% (+5%/スタック)増加する。\n「狼の激昂」の効果範囲内にいた場合、このスキルのクールダウンが1.5/1.25/1/0.75/0.5秒に短縮される。",
+                    "markup": "跳躍して最大3体の敵に矢を放ち、<physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えて、<number of=\"BaseASDuration\">4</number>秒間<attackSpeed>攻撃速度が<number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5%/スタック)</number></attackSpeed>増加する。<br><br><spellName>「狼の激昂」</spellName>の効果範囲内にいた場合、このスキルのクールダウンが<number of=\"CDNewValue\">1.5/1.25/1/0.75/0.5</number>秒に短縮される。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredQMissile",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQMissileMinor",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                340
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KindredW",
+            "name": "狼の激昂",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                560
+            ],
+            "summary": "狼が猛り、周囲の敵に攻撃を繰り出す。子羊は自動効果により移動と通常攻撃でスタックを獲得する。チャージが完了すると子羊の次の攻撃で体力が回復する。",
+            "description": "自動効果: 移動と通常攻撃でスタックを獲得する。100スタックになると、次の通常攻撃で自身の減少体力に応じて最大47–81 (レベル 1–18)の体力を回復する。\n発動効果: 縄張りを定め、子羊が最後に通常攻撃を行った敵に噛みつくよう狼に命令する。狼の噛みつきは25/30/35/40/45 (+20% 魔力) (+20% 増加攻撃力)(+現在体力の1.5% (+1%/スタック))の魔法ダメージを与える。",
+            "details": "狼の攻撃する速さは、キンドレッドの攻撃速度に応じて増加する。ジャングルモンスターに対して、狼の与えるダメージは65%増加し、2秒間50%のスロウ効果を付与する。",
+            "markup": "<spellPassive>自動効果:</spellPassive> 移動と通常攻撃でスタックを獲得する。100スタックになると、次の通常攻撃で自身の減少体力に応じて最大<healing><number of=\"AttackHeal\">47–81 (レベル 1–18)</number>の体力</healing>を回復する。<br><br><spellActive>発動効果:</spellActive> 縄張りを定め、子羊が最後に通常攻撃を行った敵に噛みつくよう狼に命令する。狼の噛みつきは<magicDamage><number of=\"BaseWolfDamage\">25/30/35/40/45 (+20% 魔力) (+20% 増加攻撃力)</number></magicDamage><magicDamage>(+現在体力の<number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1.5% (+1%/スタック)</number>)の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseCurrentHealthDamage": [
+                    1.5
+                ],
+                "CloneADRatio": [
+                    0.2
+                ],
+                "CloneBasePercentDamage": [
+                    0.015
+                ],
+                "CloneDamageFlat": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "ClonePercentDamagePerBounty": [
+                    0.01
+                ],
+                "LambToWolfAttackSpeedConversionPercent": [
+                    0.25
+                ],
+                "MonsterBonusDmg": [
+                    0.65
+                ],
+                "MonsterSlowAmount": [
+                    0.5
+                ],
+                "RingRange": [
+                    800
+                ],
+                "ZoneDuration": [
+                    8.5
+                ]
+            },
+            "formulas": {
+                "AttackHeal": {
+                    "text": "47–81 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                47,
+                                49,
+                                51,
+                                53,
+                                55,
+                                57,
+                                59,
+                                61,
+                                63,
+                                65,
+                                67,
+                                69,
+                                71,
+                                73,
+                                75,
+                                77,
+                                79,
+                                81
+                            ]
+                        }
+                    ]
+                },
+                "BaseWolfDamage": {
+                    "text": "25/30/35/40/45 (+20% 魔力) (+20% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 増加攻撃力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentWolfDamage": {
+                    "text": "1.5% (+1%/スタック)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.015
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1%/スタック",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{fe248f68}": {
+                    "text": "150% / 100 対象の現在体力 (+100% / 100 対象の現在体力/スタック)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks*target's current health",
+                            "text": "100% / 100 対象の現在体力/スタック",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "150% / 100 対象の現在体力",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CloneADRatio": [
+                            0.1
+                        ],
+                        "CloneBasePercentDamage": [
+                            0.01
+                        ],
+                        "CloneDamageFlat": [
+                            10,
+                            15,
+                            20,
+                            25,
+                            30
+                        ],
+                        "ClonePercentDamagePerBounty": [
+                            0.005
+                        ]
+                    },
+                    "formulas": {
+                        "BaseWolfDamage": {
+                            "text": "10/15/20/25/30 (+20% 魔力) (+10% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 魔力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% 増加攻撃力",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentWolfDamage": {
+                            "text": "1% (+0.5%/スタック)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5%/スタック",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "{fe248f68}": {
+                            "text": "100% / 100 対象の現在体力 (+50% / 100 対象の現在体力/スタック)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "stacks*target's current health",
+                                    "text": "50% / 100 対象の現在体力/スタック",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "target's current health",
+                                    "text": "100% / 100 対象の現在体力",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 移動と通常攻撃でスタックを獲得する。100スタックになると、次の通常攻撃で自身の減少体力に応じて最大47–81 (レベル 1–18)の体力を回復する。\n発動効果: 縄張りを定め、子羊が最後に通常攻撃を行った敵に噛みつくよう狼に命令する。狼の噛みつきは10/15/20/25/30 (+20% 魔力) (+10% 増加攻撃力)(+現在体力の1% (+0.5%/スタック))の魔法ダメージを与える。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> 移動と通常攻撃でスタックを獲得する。100スタックになると、次の通常攻撃で自身の減少体力に応じて最大<healing><number of=\"AttackHeal\">47–81 (レベル 1–18)</number>の体力</healing>を回復する。<br><br><spellActive>発動効果:</spellActive> 縄張りを定め、子羊が最後に通常攻撃を行った敵に噛みつくよう狼に命令する。狼の噛みつきは<magicDamage><number of=\"BaseWolfDamage\">10/15/20/25/30 (+20% 魔力) (+10% 増加攻撃力)</number></magicDamage><magicDamage>(+現在体力の<number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1% (+0.5%/スタック)</number>)の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredWPassiveHealMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                560
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KindredEWrapper",
+            "name": "忍び寄る恐怖",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                500
+            ],
+            "summary": "子羊が対象に狙いを定めて攻撃し、スロウ効果を与える。子羊が同じ対象をさらに2回攻撃すると、その次の攻撃で狼が代わりに襲撃して大ダメージを与える。",
+            "description": "敵を衰弱させて、1.5秒間30% (+5% / 100 魔力)のスロウ効果を与える。\n同じ対象に間隔4秒以内に通常攻撃を連続で行うと、3回目の通常攻撃で狼にその敵を襲撃させて、80/110/140/170/200 (+100% 増加攻撃力) (+40/55/70/85/100 × クリティカル率) (+50% 増加攻撃力 × クリティカル率) + 対象の減少体力の5% (+2.5% × クリティカル率) (+0.5%/スタック) (+0.25% × クリティカル率/スタック)の物理ダメージを追加で与える。",
+            "details": "ダメージはクリティカル率およびクリティカルダメージの50%分だけ増加する。\n対象がジャングルモンスターの場合、減少体力に応じたダメージ上限は200となる。",
+            "markup": "敵を衰弱させて、<number of=\"SlowDuration\">1.5</number>秒間<number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 魔力)</number>の<status>スロウ効果</status>を与える。<br><br>同じ対象に間隔<number of=\"TotalDuration\">4</number>秒以内に通常攻撃を連続で行うと、3回目の通常攻撃で狼にその敵を襲撃させて、<physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% 増加攻撃力) (+40/55/70/85/100 × クリティカル率) (+50% 増加攻撃力 × クリティカル率)</number></physicalDamage> + <physicalDamage>対象の減少体力の<number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">5% (+2.5% × クリティカル率) (+0.5%/スタック) (+0.25% × クリティカル率/スタック)</number>の物理ダメージ</physicalDamage>を追加で与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "14/12.5/11/9.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BasePercentDamage": [
+                    0.05
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "CritMod": [
+                    0.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "SlowAPRatio": [
+                    0.05
+                ],
+                "SlowAmount": [
+                    30
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "StacksToProc": [
+                    4
+                ],
+                "TotalDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "80/110/140/170/200 (+100% 増加攻撃力) (+40/55/70/85/100 × クリティカル率) (+50% 増加攻撃力 × クリティカル率)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-50% 増加攻撃力 × クリティカル率",
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "100% 増加攻撃力 × クリティカル率",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-40/-55/-70/-85/-100 × クリティカル率",
+                            "values": [
+                                -40,
+                                -55,
+                                -70,
+                                -85,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "80/110/140/170/200 × クリティカル率",
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "CritDamage": {
+                    "text": "7.5% (+5% × 増加クリティカルダメージ) (+3.75% × クリティカル率) (+0.75%/スタック) (+2.5% × 増加クリティカルダメージ × クリティカル率) (+0.5% × 増加クリティカルダメージ/スタック) (+0.375% × クリティカル率/スタック) (+0.25% × 増加クリティカルダメージ × クリティカル率/スタック)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "5% × 増加クリティカルダメージ",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "-2.5% × 増加クリティカルダメージ × クリティカル率",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage",
+                            "text": "5% × 増加クリティカルダメージ × クリティカル率",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage*stacks",
+                            "text": "0.5% × 増加クリティカルダメージ × クリティカル率/スタック",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*stacks",
+                            "text": "-0.25% × 増加クリティカルダメージ × クリティカル率/スタック",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*stacks",
+                            "text": "0.5% × 増加クリティカルダメージ/スタック",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-3.75% × クリティカル率",
+                            "values": [
+                                -0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "7.5% × クリティカル率",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.75% × クリティカル率/スタック",
+                            "values": [
+                                0.00375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.375% × クリティカル率/スタック",
+                            "values": [
+                                -0.00375
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.75%/スタック",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PercentBiteDamage": {
+                    "text": "5% (+2.5% × クリティカル率) (+0.5%/スタック) (+0.25% × クリティカル率/スタック)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-2.5% × クリティカル率",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "5% × クリティカル率",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.5% × クリティカル率/スタック",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.25% × クリティカル率/スタック",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5%/スタック",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "30 (+5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentDamage": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "CritDamage": {
+                            "text": "3% (+2% × 増加クリティカルダメージ) (+1.5% × クリティカル率) (+0.75%/スタック) (+1% × 増加クリティカルダメージ × クリティカル率) (+0.5% × 増加クリティカルダメージ/スタック) (+0.375% × クリティカル率/スタック) (+0.25% × 増加クリティカルダメージ × クリティカル率/スタック)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "2% × 増加クリティカルダメージ",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance",
+                                    "text": "-1% × 増加クリティカルダメージ × クリティカル率",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage",
+                                    "text": "2% × 増加クリティカルダメージ × クリティカル率",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage*stacks",
+                                    "text": "0.5% × 増加クリティカルダメージ × クリティカル率/スタック",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*stacks",
+                                    "text": "-0.25% × 増加クリティカルダメージ × クリティカル率/スタック",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*stacks",
+                                    "text": "0.5% × 増加クリティカルダメージ/スタック",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1.5% × クリティカル率",
+                                    "values": [
+                                        -0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "3% × クリティカル率",
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.75% × クリティカル率/スタック",
+                                    "values": [
+                                        0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.375% × クリティカル率/スタック",
+                                    "values": [
+                                        -0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.75%/スタック",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentBiteDamage": {
+                            "text": "2% (+1% × クリティカル率) (+0.5%/スタック) (+0.25% × クリティカル率/スタック)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1% × クリティカル率",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "2% × クリティカル率",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.5% × クリティカル率/スタック",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.25% × クリティカル率/スタック",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5%/スタック",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "敵を衰弱させて、1.5秒間30% (+5% / 100 魔力)のスロウ効果を与える。\n同じ対象に間隔4秒以内に通常攻撃を連続で行うと、3回目の通常攻撃で狼にその敵を襲撃させて、80/110/140/170/200 (+100% 増加攻撃力) (+40/55/70/85/100 × クリティカル率) (+50% 増加攻撃力 × クリティカル率) + 対象の減少体力の2% (+1% × クリティカル率) (+0.5%/スタック) (+0.25% × クリティカル率/スタック)の物理ダメージを追加で与える。",
+                    "markup": "敵を衰弱させて、<number of=\"SlowDuration\">1.5</number>秒間<number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 魔力)</number>の<status>スロウ効果</status>を与える。<br><br>同じ対象に間隔<number of=\"TotalDuration\">4</number>秒以内に通常攻撃を連続で行うと、3回目の通常攻撃で狼にその敵を襲撃させて、<physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% 増加攻撃力) (+40/55/70/85/100 × クリティカル率) (+50% 増加攻撃力 × クリティカル率)</number></physicalDamage> + <physicalDamage>対象の減少体力の<number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">2% (+1% × クリティカル率) (+0.5%/スタック) (+0.25% × クリティカル率/スタック)</number>の物理ダメージ</physicalDamage>を追加で与える。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredE",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredESpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredEWolfMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KindredR",
+            "name": "羊の執行猶予",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                500
+            ],
+            "summary": "子羊が展開した効果範囲内にいるすべての生命は死から免れる。効果時間中は誰も倒されることはない。効果時間終了時に全ユニットの体力が一定数回復する。",
+            "description": "4秒間、地面に祝福を与えて、その中にいる味方、敵、中立のあらゆるユニットが死を免れる。残り体力が10%になったユニットは、範囲内にいる間はダメージも回復効果も受けなくなる。\n祝福が終了すると、範囲内にいる全ユニットの体力が225/300/375回復する。",
+            "markup": "<number of=\"BuffDuration\">4</number>秒間、地面に祝福を与えて、その中にいる味方、敵、中立のあらゆるユニットが死を免れる。残り体力が10%になったユニットは、範囲内にいる間はダメージも回復効果も受けなくなる。<br><br>祝福が終了すると、範囲内にいる全ユニットの<healing>体力が<number of=\"HealFlat\">225/300/375</number></healing>回復する。",
+            "levelUp": [
+                {
+                    "name": "体力回復量",
+                    "text": "225/300/375"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    530
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "HealFlat": [
+                    225,
+                    300,
+                    375
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredRSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "通常攻撃",
+        "機動性"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01399
+        }
+    ],
+    "attack": {
+        "castTime": 0.28070176,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KindredBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KindredCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

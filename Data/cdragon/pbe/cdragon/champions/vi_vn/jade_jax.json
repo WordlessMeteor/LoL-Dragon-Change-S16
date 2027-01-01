@@ -1,0 +1,636 @@
+{
+    "id": 60024,
+    "alias": "Jade_Jax",
+    "name": "Jax",
+    "title": "Bậc Thầy Vũ Khí",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60024.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.5,
+        "armorPerLevel": 3.2,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 83,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 265,
+        "manaPerLevel": 35,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 350,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JaxPassive",
+            "name": "Bậc Thầy Trang Bị",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_masterofarms.png",
+            "ranks": 1,
+            "summary": "Jax nhận thêm Máu dựa trên Sức Mạnh Công Kích và Sức Mạnh Phép Thuật cộng thêm từ trang bị.",
+            "description": "Jax nhận thêm 3 Máu tối đa với mỗi Sức Mạnh Công Kích cộng thêm và 2 Máu tối đa với mỗi Sức Mạnh Phép Thuật cộng thêm từ Trang Bị.\nThưởng hiện tại: @f1.0@ Máu tối đa.",
+            "markup": "Jax nhận thêm <healing><number of=\"HealthPerAD\">3</number> Máu tối đa</healing> với mỗi Sức Mạnh Công Kích cộng thêm và <healing><number of=\"HealthPerAP\">2</number> Máu tối đa</healing> với mỗi Sức Mạnh Phép Thuật cộng thêm từ Trang Bị.<br><br>Thưởng hiện tại: <healing>@f1.0@ Máu tối đa</healing>.",
+            "values": {
+                "HealthPerAD": [
+                    3
+                ],
+                "HealthPerAP": [
+                    2
+                ]
+            },
+            "live": [
+                "f1.0"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JaxQ",
+            "name": "Nhảy Và Nện",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_relentlessassault.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                14,
+                11,
+                8,
+                5
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Năng Lượng",
+            "range": [
+                700
+            ],
+            "summary": "Jax nhảy lên và nện xuống.",
+            "description": "Jax nhảy bổ vào một đơn vị, gây 50/75/100/125/150 (+80% SMPT) (+100% SMCK cộng thêm) sát thương phép nếu đó là kẻ địch.",
+            "markup": "Jax nhảy bổ vào một đơn vị, gây <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+80% SMPT) (+100% SMCK cộng thêm)</number> sát thương phép</magicDamage> nếu đó là kẻ địch.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "17/14/11/8/5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+80% SMPT) (+100% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JaxW",
+            "name": "Vận Sức",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_empower.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Năng Lượng",
+            "range": [
+                300
+            ],
+            "summary": "Đòn đánh tiếp theo hoặc Nhảy Và Nện của Jax gây thêm sát thương và gây sát thương lên kẻ địch ở gần.",
+            "description": "Jax tích tụ năng lượng vào vũ khí của hắn, khiến đòn đánh hoặc kĩ năng Nhảy Và Nện kế tiếp gây thêm 40/60/80/100/120 (+20% SMPT) (+20% SMCK cộng thêm) sát thương phép lên mục tiêu của hắn và các kẻ địch xung quanh.",
+            "markup": "Jax tích tụ năng lượng vào vũ khí của hắn, khiến đòn đánh hoặc kĩ năng Nhảy Và Nện kế tiếp gây thêm <magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+20% SMPT) (+20% SMCK cộng thêm)</number> sát thương phép</magicDamage> lên mục tiêu của hắn và các kẻ địch xung quanh.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.2
+                ],
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "40/60/80/100/120 (+20% SMPT) (+20% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% SMCK cộng thêm",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+20% SMPT) (+20% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% SMCK cộng thêm",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JaxE",
+            "name": "Phản Công",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_disarm.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Năng Lượng",
+            "range": [
+                300
+            ],
+            "summary": "Jax tiến vào thế thủ, né tránh tất cả các đòn đánh thường và giảm sát thương nhận vào từ các kỹ năng diện rộng. Sau đó, hắn làm choáng kẻ địch xung quanh và gây sát thương lên chúng.",
+            "description": "Jax tiến vào thế thủ trong 2 giây, né tránh tất cả các Đòn Đánh và giảm 25% sát thương nhận vào từ Kỹ Năng diện rộng. Kỹ năng này sẽ tự động Tái Kích Hoạt khi hết thời gian hiệu lực.\nTái Kích Hoạt: Jax gây 50/75/100/125/150 (+50% SMCK cộng thêm) sát thương vật lý và Làm Choáng kẻ địch xung quanh trong 1 giây.\nSát thương được tăng thêm 20 với mỗi Đòn Đánh đã né được, tăng tối đa 100/150/200/250/300 (+100% SMCK cộng thêm).",
+            "markup": "Jax tiến vào thế thủ trong <number of=\"DodgeDuration\">2</number> giây, né tránh tất cả các Đòn Đánh và giảm <number of=\"AoEDamageReduction\" unit=\"%\">25%</number> sát thương nhận vào từ Kỹ Năng diện rộng. Kỹ năng này sẽ tự động <recast>Tái Kích Hoạt</recast> khi hết thời gian hiệu lực.<br><br><recast>Tái Kích Hoạt</recast>: Jax gây <physicalDamage><number of=\"TotalDamage\">50/75/100/125/150 (+50% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và <status>Làm Choáng</status> kẻ địch xung quanh trong <number of=\"StunDuration\">1</number> giây. <br><br>Sát thương được tăng thêm <number of=\"PercentIncreasedPerDodge\" times=\"100\">20</number> với mỗi Đòn Đánh đã né được, tăng tối đa <physicalDamage><number of=\"MaxDamage\">100/150/200/250/300 (+100% SMCK cộng thêm)</number></physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AoEDamageReduction": [
+                    25
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "DamageRadius": [
+                    375
+                ],
+                "DodgeDuration": [
+                    2
+                ],
+                "MaxDodgesForDamageIncrease": [
+                    5
+                ],
+                "PercentIncreasedPerDodge": [
+                    0.2
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "100/150/200/250/300 (+100% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+50% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% SMCK cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JaxR",
+            "name": "Không Khoan Nhượng",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_coupdegrace.png",
+            "ranks": 3,
+            "costText": "Nội tại",
+            "summary": "Jax nhận thêm tốc độ đánh khi tấn công. Mỗi đòn đánh liên tiếp thứ ba gây thêm sát thương.",
+            "description": "Nội tại: Jax nhận thêm 6/10/14% tốc độ đánh mỗi đòn đánh, cộng dồn tối đa 10 lần. Mỗi đòn đánh thứ ba liên tiếp gây thêm 140/170/200 (+70% SMPT) sát thương phép.",
+            "markup": "<spellPassive>Nội tại</spellPassive>: Jax nhận thêm <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">6/10/14%</number> tốc độ đánh</attackSpeed> mỗi đòn đánh, cộng dồn tối đa <number of=\"MaxStacks\">10</number> lần. Mỗi đòn đánh thứ ba liên tiếp gây thêm <magicDamage><number of=\"OnHitDamage\">140/170/200 (+70% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "6/10/14%"
+                },
+                {
+                    "name": "Sát thương nội tại",
+                    "text": "140/170/200"
+                }
+            ],
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.06,
+                    0.1,
+                    0.14
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveAPRatio": [
+                    0.7
+                ],
+                "PassiveBaseDamage": [
+                    140,
+                    170,
+                    200
+                ],
+                "PassiveFallOffTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "140/170/200 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Song Đấu",
+        "Dùng Đòn Đánh Thường"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JaxBasicAttack",
+            "probability": 1,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JaxCritAttack",
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower2",
+            "spellSpeed": 400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

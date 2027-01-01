@@ -1,0 +1,696 @@
+{
+    "id": 60083,
+    "alias": "Jade_Yorick",
+    "name": "Yorick",
+    "title": "El Sepulturero",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60083.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 506,
+        "healthPerLevel": 85,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 35,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_YorickPassive",
+            "name": "Pacto impío",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickunholycovenant.png",
+            "ranks": 1,
+            "summary": "Yorick recibe daño reducido y sus ataques básicos infligen daño adicional por cada invocación activa. Por su parte, los necrófagos de Yorick progresan con el daño de ataque y la vida de Yorick.",
+            "description": "Las habilidades básicas de Yorick invocan necrófagos con 35% DA de daño de ataque, 35% vida máxima de vida y 0/40/90/150 (Nivel 1/6/9/12) de velocidad de movimiento adicional.\nYorick recibe un 5% de daño reducido y sus ataques básicos infligen un 5% de daño adicional por cada necrófago activo.",
+            "details": "Los necrófagos pierden un 20% de su vida máxima por segundo.\nLos necrófagos reciben un 50% del daño de las habilidades de área de efecto.\nLos necrófagos son inmunes a las ralentizaciones.",
+            "markup": "Las habilidades básicas de Yorick invocan <keywordMajor>necrófagos</keywordMajor> con <physicalDamage><number of=\"{6a50b248}\">35% DA</number> de daño de ataque</physicalDamage>, <scaleHealth><number of=\"{1b1dbaeb}\">35% vida máxima</number> de vida</scaleHealth> y <speed><number of=\"{72c6b852}\">0/40/90/150 (Nivel 1/6/9/12)</number> de velocidad de movimiento</speed> adicional.<br><br>Yorick recibe un <number of=\"PassiveDamageReductionPerGhoul\" times=\"100\" unit=\"%\">5%</number> de daño reducido y sus ataques básicos infligen un <number of=\"PassiveDamageAmpPerGhoul\" times=\"100\" unit=\"%\">5%</number> de daño adicional por cada <keywordMajor>necrófago</keywordMajor> activo.",
+            "values": {
+                "GhoulAoEDamageTaken": [
+                    0.5
+                ],
+                "MaxHealthLossPerSec": [
+                    0.2
+                ],
+                "PassiveDamageAmpPerGhoul": [
+                    0.05
+                ],
+                "PassiveDamageReductionPerGhoul": [
+                    0.05
+                ],
+                "PassiveGhouHPScaling": [
+                    0.35
+                ],
+                "PassiveGhoulADScaling": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{1b1dbaeb}": {
+                    "text": "35% vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "35% vida máxima",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{6a50b248}": {
+                    "text": "35% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "35% DA",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{72c6b852}": {
+                    "text": "0/40/90/150 (Nivel 1/6/9/12)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40,
+                                40,
+                                40,
+                                90,
+                                90,
+                                90,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_YorickQ",
+            "name": "Presagio de guerra",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofwar.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "summary": "El siguiente ataque de Yorick inflige daño adicional e invoca un necrófago espectral que inflige daño adicional y se mueve más rápido que los demás. Mientras el necrófago espectral siga vivo, Yorick también se mueve más rápido.",
+            "description": "El siguiente ataque de Yorick inflige 30/60/90/120/150 (+120% DA) de daño físico e invoca un necrófago espectral durante un máximo de 5 s.\nLos necrófagos espectrales obtienen 8/16/24/32/40 de daño de ataque adicional y un 15/20/25/30/35% de velocidad de movimiento adicional. Mientras el necrófago siga activo, Yorick también obtiene un 15/20/25/30/35% de velocidad de movimiento.",
+            "details": "30/60/90/120/150 (+240% DA) de daño físico infligido con un impacto crítico.",
+            "markup": "El siguiente ataque de Yorick inflige <scaleAD><number of=\"TotalDamageTooltip\">30/60/90/120/150 (+120% DA)</number> de daño físico</scaleAD> e invoca un <keywordMajor>necrófago espectral</keywordMajor> durante un máximo de <number of=\"GhoulTime\">5</number> s.<br><br><keywordMajor>Los necrófagos espectrales</keywordMajor> obtienen <scaleAD><number of=\"BaseSpectralAD\">8/16/24/32/40</number> de daño de ataque</scaleAD> adicional y un <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> de velocidad de movimiento</speed> adicional. Mientras el necrófago siga activo, Yorick también obtiene un <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> de velocidad de movimiento</speed>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Daño de ataque espectral",
+                    "text": "8/16/24/32/40"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ADCritRatio": [
+                    2.4
+                ],
+                "ADRatio": [
+                    1.2
+                ],
+                "AttackBuffDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseSpectralAD": [
+                    8,
+                    16,
+                    24,
+                    32,
+                    40
+                ],
+                "GhoulArmorMRPerLevelQ": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedBuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "30/60/90/120/150 (+120% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% DA",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{1108d49a}": {
+                    "text": "120% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% DA",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{c5cc5337}": {
+                    "text": "30/60/90/120/150 (+240% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240% DA",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                },
+                "{cc480f56}": {
+                    "text": "240% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "240% DA",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_YorickW",
+            "name": "Presagio de pestilencia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofpestilence.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Maná",
+            "range": [
+                550
+            ],
+            "summary": "Yorick invoca un necrófago descompuesto que llega con una violenta explosión que inflige daño y ralentiza a los enemigos cercanos. El necrófago descompuesto ralentiza a los enemigos cercanos.",
+            "description": "Yorick provoca una explosión violenta que inflige 60/95/130/165/200 (+100% PH) de daño mágico y ralentiza un 20/25/30/35/40% a los enemigos en la zona durante 1.5 s. Además, invoca un necrófago descompuesto durante 5 s.\nLos necrófagos descompuestos ralentizan un 10/12.5/15/17.5/20% a los enemigos cercanos.",
+            "markup": "Yorick provoca una explosión violenta que inflige <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"ActiveSlow\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> a los enemigos en la zona durante <number of=\"ActiveSlowDuration\">1.5</number> s. Además, invoca un <keywordMajor>necrófago descompuesto</keywordMajor> durante <number of=\"GhoulTime\">5</number> s.<br><br><keywordMajor>Los necrófagos descompuestos</keywordMajor> <status>ralentizan</status> un <number of=\"PersistentSlow\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number> a los enemigos cercanos.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Ralentización inicial",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Ralentización persistente",
+                    "text": "10/12.5/15/17.5/20%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ActiveSlow": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ActiveSlowDuration": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "DamageRadius": [
+                    250
+                ],
+                "GhoulArmorMRPerLevelW": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "PersistentSlow": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "PersistentSlowDuration": [
+                    1
+                ],
+                "PersistentSlowRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_YorickE",
+            "name": "Presagio de hambre",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenoffamine.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Maná",
+            "range": [
+                550
+            ],
+            "summary": "Yorick roba vida a su objetivo e invoca un necrófago voraz que cura a Yorick la misma cantidad del daño que inflige.",
+            "description": "Yorick inflige 55/85/115/145/175 (+100% DA adicional) de daño mágico y recupera hasta un 40% del daño infligido. Invoca un necrófago voraz detrás de su objetivo durante un máximo de 5 s.\nLos necrófagos voraces curan a Yorick un 40% del daño que infligen. La curación tiene un 50% de efectividad contra súbditos.",
+            "markup": "Yorick inflige <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+100% DA adicional)</number> de daño mágico</magicDamage> y <healing>recupera</healing> hasta un <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> del daño infligido. Invoca un <keywordMajor>necrófago voraz</keywordMajor> detrás de su objetivo durante un máximo de <number of=\"GhoulTime\">5</number> s.<br><br><keywordMajor>Los necrófagos voraces</keywordMajor> curan a Yorick un <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> del daño que infligen. La curación tiene un <number of=\"MinionHealEffectiveness\" times=\"100\" unit=\"%\">50%</number> de efectividad contra súbditos.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "HealingPercentage": [
+                    0.4
+                ],
+                "MinionHealEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+100% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_YorickR",
+            "name": "Presagio de muerte",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                850
+            ],
+            "summary": "Yorick invoca un renacido con la imagen de uno de sus aliados. Si el aliado muere mientras el renacido sigue vivo, este se sacrifica para resucitarlo y dejar que se cobre venganza.",
+            "description": "Yorick invoca a un renacido con la imagen de un campeón aliado, que inflige un 45/60/75% del daño de ataque del aliado objetivo y dura 10 s. Si el aliado muere mientras el renacido sigue vivo, este se sacrifica para resucitarlo durante un máximo de 10 s.\nEl renacido puede controlarse manteniendo pulsada la tecla Alt y usando el botón derecho del ratón, o reactivando esta habilidad.",
+            "markup": "Yorick invoca a un renacido con la imagen de un campeón aliado, que inflige un <scaleAD><number of=\"DamagePercent\" times=\"100\" unit=\"%\">45/60/75%</number> del daño de ataque</scaleAD> del aliado objetivo y dura <number of=\"CloneDuration\">10</number> s. Si el aliado muere mientras el renacido sigue vivo, este se sacrifica para resucitarlo durante un máximo de <number of=\"ReviveDuration\">10</number> s.<br><br>El renacido puede controlarse manteniendo pulsada la tecla Alt y usando el botón derecho del ratón, o reactivando esta habilidad.",
+            "levelUp": [
+                {
+                    "name": "Porcentaje de daño",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "CloneDuration": [
+                    10
+                ],
+                "DamagePercent": [
+                    0.45,
+                    0.6,
+                    0.75
+                ],
+                "ReviveDuration": [
+                    10
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Invocación",
+        "Duelista"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,888 @@
+{
+    "id": 105,
+    "alias": "Fizz",
+    "name": "Fizz",
+    "title": "จอมป่วนแห่งเกลียวคลื่น",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/105.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 640,
+        "healthPerLevel": 106,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 317,
+        "manaPerLevel": 52,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FizzPassive",
+            "name": "Nimble Fighter",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_p.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "range": [
+                600
+            ],
+            "summary": "Fizz สามารถเคลื่อนที่ทะลุยูนิตและได้รับความเสียหายลดลงเป็นจำนวนหนึ่งจากทุกอย่าง",
+            "description": "Fizz สามารถวิ่งผ่านทะลุยูนิตอื่นได้ และได้รับความเสียหายน้อยลงจากทุกสิ่ง 4 (+1% พลังเวท) หน่วย",
+            "details": "ยูนิตที่มีสถานะ Ghost จะสามารถวิ่งทะลุผ่านยูนิตอื่นได้\nการลดความเสียหายจะถูกปรับเป็น 14 (+1% พลังเวท) หน่วย เมื่อเป้าหมายเป็นมอนสเตอร์ป่า ไม่สามารถลดความเสียหายได้เกิน 50%",
+            "markup": "Fizz สามารถวิ่งผ่านทะลุยูนิตอื่นได้ และได้รับความเสียหายน้อยลงจากทุกสิ่ง <number of=\"DamageReductionCalc\">4 (+1% พลังเวท)</number> หน่วย",
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "DamageReduction": [
+                    4
+                ],
+                "DamageReductionMax": [
+                    0.5
+                ],
+                "MonsterDamageReduction": [
+                    14
+                ]
+            },
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4 (+1% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% พลังเวท",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageReductionCalc": {
+                    "text": "14 (+1% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                14
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% พลังเวท",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "FizzQ",
+            "name": "Urchin Strike",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                550
+            ],
+            "summary": "Fizz พุ่งผ่านเป้าหมายของเขา สร้างความเสียหายเวทและส่งผลพิเศษของการโจมตี",
+            "description": "Fizz พุ่งผ่านเป้าหมายศัตรู สร้างความเสียหายกายภาพ 100% พลังโจมตี หน่วย บวกด้วย ความเสียหายเวท 10/25/40/55/70 (+55% พลังเวท) หน่วย",
+            "details": "สกิลนี้จะติดเอฟเฟกต์ On-Hit ด้วย",
+            "markup": "Fizz พุ่งผ่านเป้าหมายศัตรู สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">100% พลังโจมตี</number> หน่วย</physicalDamage> บวกด้วย <magicDamage>ความเสียหายเวท <number of=\"QDamage\">10/25/40/55/70 (+55% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+55% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% พลังเวท",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% พลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FizzW",
+            "name": "Seastone Trident",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                30,
+                40,
+                50,
+                60,
+                70
+            ],
+            "costText": "30/40/50/60/70 มานา",
+            "range": [
+                600
+            ],
+            "summary": "การโจมตีของ Fizz จะทำให้ศัตรูเลือดไหล สร้างความเสียหายเวทตลอดช่วงเวลาหนึ่ง Fizz สามารถเสริมพลังให้กับการโจมตีครั้งถัดไปของเขา เพื่อสร้างโบนัสความเสียหายและเสริมพลังให้กับการโจมตีครั้งต่อ ๆ ของเขาได้เป็นช่วงเวลาหนึ่ง",
+            "description": "ติดตัว: การโจมตีของ Fizz จะทำให้ศัตรูเลือดออก สร้างความเสียหายเวท 30/45/60/75/90 (+25% พลังเวท) หน่วย ในช่วงเวลา 3 วินาที\nกดใช้: การโจมตีครั้งถัดไปของ Fizz จะสร้างความเสียหายเวทเพิ่มเติม 50/75/100/125/150 (+45% พลังเวท) หน่วย หากการโจมตีนี้สังหารเป้าหมายได้ Fizz จะได้รับมานากลับคืน 30/40/50/60/70 หน่วย และลดคูลดาวน์ของสกิลนี้ลงเหลือ 1 วินาที หากมันไม่สามารถสังหารเป้าหมายได้ การโจมตีของ Fizz จะสร้างความเสียหายเวทเพิ่มเติม 20/25/30/35/40 (+30% พลังเวท) หน่วย เป็นเวลา 5 วินาที",
+            "details": "การโจมตีสร้างโบนัสความเสียหาย 90 หน่วยเมื่อเป้าหมายเป็นมอนสเตอร์ป่า\nการโจมตีสร้างความเสียหาย 50% ให้กับสิ่งปลูกสร้าง",
+            "markup": "<spellPassive>ติดตัว</spellPassive>: การโจมตีของ Fizz จะทำให้ศัตรูเลือดออก สร้าง<magicDamage>ความเสียหายเวท <number of=\"DoTDamage\">30/45/60/75/90 (+25% พลังเวท)</number> หน่วย</magicDamage> ในช่วงเวลา <number of=\"BleedDuration\">3</number> วินาที<br><br><spellActive>กดใช้</spellActive>: การโจมตีครั้งถัดไปของ Fizz จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"ActiveDamage\">50/75/100/125/150 (+45% พลังเวท)</number> หน่วย</magicDamage> หากการโจมตีนี้สังหารเป้าหมายได้ Fizz จะได้รับมานากลับคืน <scaleMana><number of=\"OnKillManaRefund\">30/40/50/60/70</number> หน่วย</scaleMana> และลดคูลดาวน์ของสกิลนี้ลงเหลือ <number of=\"OnKillNewCooldown\">1</number> วินาที หากมันไม่สามารถสังหารเป้าหมายได้ การโจมตีของ Fizz จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"OnHitBuffDamage\">20/25/30/35/40 (+30% พลังเวท)</number> หน่วย</magicDamage> เป็นเวลา <number of=\"OnHitBuffDuration\">5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายจากเอฟเฟกต์ติดตัว",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "ความเสียหายจากการกดใช้งาน",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "ความเสียหายเมื่อโจมตี",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "ฟื้นฟูมานากลับมา",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "ActiveRatio": [
+                    0.45
+                ],
+                "BleedDuration": [
+                    3
+                ],
+                "BonusMonsterDamage": [
+                    90
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "DoTRatio": [
+                    0.25
+                ],
+                "DoTTicksPerSecond": [
+                    2
+                ],
+                "OnHitBuffBaseDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "OnHitBuffDuration": [
+                    5
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "OnKillManaRefund": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "OnKillNewCooldown": [
+                    1
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "TurretMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+45% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% พลังเวท",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/45/60/75/90 (+25% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% พลังเวท",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "OnHitBuffDamage": {
+                    "text": "20/25/30/35/40 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "70/90/110/130/150 (+45% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% พลังเวท",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: การโจมตีของ Fizz จะทำให้ศัตรูเลือดออก สร้างความเสียหายเวท 30/45/60/75/90 (+25% พลังเวท) หน่วย ในช่วงเวลา 3 วินาที\nกดใช้: การโจมตีครั้งถัดไปของ Fizz จะสร้างความเสียหายเวทเพิ่มเติม 70/90/110/130/150 (+45% พลังเวท) หน่วย หากการโจมตีนี้สังหารเป้าหมายได้ Fizz จะได้รับมานากลับคืน 30/40/50/60/70 หน่วย และลดคูลดาวน์ของสกิลนี้ลงเหลือ 1 วินาที หากมันไม่สามารถสังหารเป้าหมายได้ การโจมตีของ Fizz จะสร้างความเสียหายเวทเพิ่มเติม 20/25/30/35/40 (+30% พลังเวท) หน่วย เป็นเวลา 5 วินาที",
+                    "markup": "<spellPassive>ติดตัว</spellPassive>: การโจมตีของ Fizz จะทำให้ศัตรูเลือดออก สร้าง<magicDamage>ความเสียหายเวท <number of=\"DoTDamage\">30/45/60/75/90 (+25% พลังเวท)</number> หน่วย</magicDamage> ในช่วงเวลา <number of=\"BleedDuration\">3</number> วินาที<br><br><spellActive>กดใช้</spellActive>: การโจมตีครั้งถัดไปของ Fizz จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"ActiveDamage\">70/90/110/130/150 (+45% พลังเวท)</number> หน่วย</magicDamage> หากการโจมตีนี้สังหารเป้าหมายได้ Fizz จะได้รับมานากลับคืน <scaleMana><number of=\"OnKillManaRefund\">30/40/50/60/70</number> หน่วย</scaleMana> และลดคูลดาวน์ของสกิลนี้ลงเหลือ <number of=\"OnKillNewCooldown\">1</number> วินาที หากมันไม่สามารถสังหารเป้าหมายได้ การโจมตีของ Fizz จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"OnHitBuffDamage\">20/25/30/35/40 (+30% พลังเวท)</number> หน่วย</magicDamage> เป็นเวลา <number of=\"OnHitBuffDuration\">5</number> วินาที"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FizzE",
+            "name": "Playful / Trickster",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                75,
+                80,
+                85,
+                90,
+                95
+            ],
+            "costText": "75/80/85/90/95 มานา",
+            "range": [
+                400
+            ],
+            "summary": "Fizz กระโดดขึ้นไปบนอากาศ ตีลังกาอย่างสง่าอยู่บนหอกของเขาและจะไม่ตกเป็นเป้าหมายใด ๆ จากตำแหน่งนี้ Fizz สามารถทุบตัวลงบนพื้นหรือเลือกที่จะกระโดดอีกครั้งก่อนที่จะพลิกตัวลงมาได้",
+            "description": "Fizz กระโดดขึ้นไปที่ตรีศูล ทำให้เขาไม่ตกเป็นเป้าหมายเป็นเวลา 0.75 วินาที หลังจากนั้นเขาจะสร้างความเสียหายเวท 80/130/180/230/280 (+95% พลังเวท) หน่วยให้กับศัตรูใกล้เคียง และสโลว์พวกเขา 40/45/50/55/60% เป็นเวลา 2 วินาที\nFizz สามารถกดใช้ซ้ำสกิลนี้ได้ระหว่างที่เขาไม่ตกเป็นเป้าหมายเพื่อพุ่งอีกครั้ง ซึ่งจะทำให้เอฟเฟกต์สิ้นสุดลงก่อนกำหนด สร้างความเสียหายเป็นพื้นที่ที่เล็กลง และจะไม่สโลว์",
+            "markup": "Fizz กระโดดขึ้นไปที่ตรีศูล ทำให้เขาไม่ตกเป็นเป้าหมายเป็นเวลา 0.75 วินาที หลังจากนั้นเขาจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"EDamage\">80/130/180/230/280 (+95% พลังเวท)</number> หน่วย</magicDamage>ให้กับศัตรูใกล้เคียง และ<status>สโลว์</status>พวกเขา <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> เป็นเวลา <number of=\"SlowDuration\">2</number> วินาที <br><br>Fizz สามารถ<recast>กดใช้ซ้ำ</recast>สกิลนี้ได้ระหว่างที่เขาไม่ตกเป็นเป้าหมายเพื่อพุ่งอีกครั้ง ซึ่งจะทำให้เอฟเฟกต์สิ้นสุดลงก่อนกำหนด สร้างความเสียหายเป็นพื้นที่ที่เล็กลง และจะไม่<status>สโลว์</status>",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "75/80/85/90/95"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "80/130/180/230/280 (+95% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% พลังเวท",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "Fizz กระโดดขึ้นไปที่ตรีศูล ทำให้เขาไม่ตกเป็นเป้าหมายเป็นเวลา 0.75 วินาที หลังจากนั้นเขาจะสร้างความเสียหายเวท 80/130/180/230/280 (+95% พลังเวท) หน่วยให้กับศัตรูใกล้เคียง และสโลว์พวกเขา 50/55/60/65/70% เป็นเวลา 2 วินาที\nFizz สามารถกดใช้ซ้ำสกิลนี้ได้ระหว่างที่เขาไม่ตกเป็นเป้าหมายเพื่อพุ่งอีกครั้ง ซึ่งจะทำให้เอฟเฟกต์สิ้นสุดลงก่อนกำหนด สร้างความเสียหายเป็นพื้นที่ที่เล็กลง และจะไม่สโลว์",
+                    "markup": "Fizz กระโดดขึ้นไปที่ตรีศูล ทำให้เขาไม่ตกเป็นเป้าหมายเป็นเวลา 0.75 วินาที หลังจากนั้นเขาจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"EDamage\">80/130/180/230/280 (+95% พลังเวท)</number> หน่วย</magicDamage>ให้กับศัตรูใกล้เคียง และ<status>สโลว์</status>พวกเขา <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number> เป็นเวลา <number of=\"SlowDuration\">2</number> วินาที <br><br>Fizz สามารถ<recast>กดใช้ซ้ำ</recast>สกิลนี้ได้ระหว่างที่เขาไม่ตกเป็นเป้าหมายเพื่อพุ่งอีกครั้ง ซึ่งจะทำให้เอฟเฟกต์สิ้นสุดลงก่อนกำหนด สร้างความเสียหายเป็นพื้นที่ที่เล็กลง และจะไม่<status>สโลว์</status>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FizzR",
+            "name": "Chum the Waters",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                1300
+            ],
+            "summary": "Fizz โยนปลาไปยังทิศทางที่กำหนด มันจะติดกับแชมเปี้ยนที่โดนและสโลว์เป้าหมาย หลังจากเวลาผ่านไปชั่วครู่ ฉลามจะพุ่งขึ้นมาจากพื้นดิน กระแทกให้เป้าหมายลอยบนอากาศและกระแทกศัตรูในบริเวณรอบข้างออกไป ศัตรูทุกตัวที่โดนจะได้รับความเสียหายเวทและถูกสโลว์",
+            "description": "Fizz ปล่อยปลาออกไปที่จะติดกับแชมเปี้ยนตัวแรกที่โดน เหยื่อจะได้รับผล True Sight และถูกสโลว์ 40% ถึง 80% ตามระยะทางที่ปลาเดินทางก่อนที่มันจะติดกับเหยื่อ\nหลังจากนั้น 2 วินาที ฉลามจะจู่โจมเป้าหมาย กระแทกเป้าหมายให้ลอยขึ้นเป็นเวลา 1 วินาทีกับเป้าหมายที่ติดกับปลา และกระแทกเป้าหมายทุกอย่างไปข้างหลัง พร้อมทั้งสร้างความเสียหายเวท 180/300/420 (+60% พลังเวท) ถึง 270/450/630 (+90% พลังเวท) หน่วย ตามระยะทางที่ปลาเดินทางได้ก่อนจะติด",
+            "markup": "Fizz ปล่อยปลาออกไปที่จะติดกับแชมเปี้ยนตัวแรกที่โดน เหยื่อจะได้รับผล <keywordStealth>True Sight</keywordStealth> และถูก<status>สโลว์</status> 40% ถึง 80% ตามระยะทางที่ปลาเดินทางก่อนที่มันจะติดกับเหยื่อ<br><br>หลังจากนั้น <number of=\"DetonationTime\">2</number> วินาที ฉลามจะจู่โจมเป้าหมาย <status>กระแทกเป้าหมายให้ลอยขึ้น</status>เป็นเวลา 1 วินาทีกับเป้าหมายที่ติดกับปลา และ<status>กระแทกเป้าหมายทุกอย่างไปข้างหลัง</status> พร้อมทั้งสร้าง<magicDamage>ความเสียหายเวท <number of=\"SmallSharkDamage\">180/300/420 (+60% พลังเวท)</number> ถึง <number of=\"BigSharkDamage\">270/450/630 (+90% พลังเวท)</number> หน่วย</magicDamage> ตามระยะทางที่ปลาเดินทางได้ก่อนจะติด",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "ความเสียหายของฉลามขนาดเล็ก",
+                    "text": "180/300/420"
+                },
+                {
+                    "name": "ความเสียหายของฉลามขนาดกลาง",
+                    "text": "225/375/525"
+                },
+                {
+                    "name": "ความเสียหายของฉลามขนาดใหญ่",
+                    "text": "270/450/630"
+                }
+            ],
+            "values": {
+                "BigFishSize": [
+                    450
+                ],
+                "DetonationTime": [
+                    2
+                ],
+                "LargeDamageMulti": [
+                    1.5
+                ],
+                "MaxDistance": [
+                    1300
+                ],
+                "MidDamageMulti": [
+                    1.25
+                ],
+                "MidFishSize": [
+                    325
+                ],
+                "MissileWidthTiers": [
+                    80,
+                    120,
+                    160
+                ],
+                "SlowAmount": [
+                    60
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAPRatio": [
+                    0.6
+                ],
+                "SmallDamage": [
+                    180,
+                    300,
+                    420
+                ],
+                "SmallFishSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "BigSharkDamage": {
+                    "text": "270/450/630 (+90% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                270,
+                                450,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% พลังเวท",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "SmallSharkDamage": {
+                    "text": "180/300/420 (+60% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                300,
+                                420
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{262c3c02}": {
+                    "text": "225/375/525 (+75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% พลังเวท",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "FizzRMissile",
+                    "speed": 1300,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "ความเสียหายฉับพลัน",
+        "คล่องตัวสูง"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02287
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "FizzWBasicAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

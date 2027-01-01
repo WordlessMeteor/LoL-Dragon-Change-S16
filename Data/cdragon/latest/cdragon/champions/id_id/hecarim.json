@@ -1,0 +1,1046 @@
+{
+    "id": 120,
+    "alias": "Hecarim",
+    "name": "Hecarim",
+    "title": "the Shadow of War",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/120.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 32,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.7,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 625,
+        "healthPerLevel": 106,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HecarimPassive",
+            "name": "Warpath",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_passive.png",
+            "ranks": 1,
+            "summary": "Hecarim mendapatkan Attack Damage setara dengan persentase Move Speed bonus miliknya.",
+            "description": "Hecarim mendapatkan 12–24% (Level 1–18) move speed bonus Attack Damage, meningkat berdasarkan level.",
+            "details": "Attack Damage meningkat sesuai Move Speed bonus.",
+            "markup": "Hecarim mendapatkan <scaleAD><number of=\"BonusAD\">12–24% (Level 1–18) move speed bonus</number> Attack Damage</scaleAD>, meningkat berdasarkan level.",
+            "formulas": {
+                "BonusAD": {
+                    "text": "12–24% (Level 1–18) move speed bonus",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "12–24% (Level 1–18) move speed bonus",
+                            "levels": [
+                                0.12,
+                                0.12,
+                                0.14,
+                                0.14,
+                                0.14,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.18,
+                                0.18,
+                                0.18,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.22,
+                                0.22,
+                                0.22,
+                                0.24
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HecarimRapidSlash",
+            "name": "Rampage",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_rampage.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                28,
+                26,
+                24,
+                22,
+                20
+            ],
+            "costText": "28/26/24/22/20 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Hecarim menebas musuh di sekitar dan menghasilkan physical damage. Jika Hecarim menghasilkan damage pada minimal 1 musuh, dia akan meningkatkan damage dan mengurangi cooldown Rampage berikutnya.",
+            "description": "Hecarim menebas musuh di sekitar dan menghasilkan 60/90/120/150/180 (+90% AD bonus) physical damage. Jika Ability ini mengenai musuh, dia akan mendapatkan stack yang mengurangi Cooldown selama 0.75 detik dan meningkatkan damage sebesar 3% (+3% / 100 AD bonus) selama 8 detik. Dapat di-stack hingga 3 kali.",
+            "details": "Menghasilkan 36/54/72/90/108 (+54% AD bonus) damage dasar ke minion.",
+            "markup": "Hecarim menebas musuh di sekitar dan menghasilkan <physicalDamage><number of=\"Damage\">60/90/120/150/180 (+90% AD bonus)</number> physical damage</physicalDamage>. Jika Ability ini mengenai musuh, dia akan mendapatkan stack yang mengurangi Cooldown selama <number of=\"RampageCooldownReduction\">0.75</number> detik dan meningkatkan damage sebesar <number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 AD bonus)</number> selama <number of=\"BuffDuration\">8</number> detik. Dapat di-stack hingga <number of=\"MaxStacks\">3</number> kali.<br>",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Biaya Mana",
+                    "text": "28/26/24/22/20"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BaseDamageBonusAD": [
+                    0.9
+                ],
+                "BuffDuration": [
+                    8
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "MinionDamageRatio": [
+                    0.6
+                ],
+                "RampageBonusRatio": [
+                    3
+                ],
+                "RampageCooldownReduction": [
+                    0.75
+                ],
+                "RampageDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/90/120/150/180 (+90% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% AD bonus",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "36/54/72/90/108 (+54% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                54,
+                                72,
+                                90,
+                                108
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "54% AD bonus",
+                            "values": [
+                                0.54
+                            ]
+                        }
+                    ]
+                },
+                "RampageBonusDamagePerc": {
+                    "text": "3 (+3% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% AD bonus",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            95,
+                            120,
+                            145,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/95/120/145/170 (+90% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% AD bonus",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "42/57/72/87/102 (+54% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        42,
+                                        57,
+                                        72,
+                                        87,
+                                        102
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "54% AD bonus",
+                                    "values": [
+                                        0.54
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim menebas musuh di sekitar dan menghasilkan 70/95/120/145/170 (+90% AD bonus) physical damage. Jika Ability ini mengenai musuh, dia akan mendapatkan stack yang mengurangi Cooldown selama 0.75 detik dan meningkatkan damage sebesar 3% (+3% / 100 AD bonus) selama 8 detik. Dapat di-stack hingga 3 kali.",
+                    "markup": "Hecarim menebas musuh di sekitar dan menghasilkan <physicalDamage><number of=\"Damage\">70/95/120/145/170 (+90% AD bonus)</number> physical damage</physicalDamage>. Jika Ability ini mengenai musuh, dia akan mendapatkan stack yang mengurangi Cooldown selama <number of=\"RampageCooldownReduction\">0.75</number> detik dan meningkatkan damage sebesar <number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 AD bonus)</number> selama <number of=\"BuffDuration\">8</number> detik. Dapat di-stack hingga <number of=\"MaxStacks\">3</number> kali.<br>"
+                },
+                "URF": {
+                    "values": {
+                        "RampageCooldownReduction": [
+                            0
+                        ]
+                    },
+                    "description": "Hecarim menebas musuh di sekitar dan menghasilkan 60/90/120/150/180 (+90% AD bonus) physical damage. Jika Ability ini mengenai musuh, dia akan mendapatkan stack yang mengurangi Cooldown selama 0 detik dan meningkatkan damage sebesar 3% (+3% / 100 AD bonus) selama 8 detik. Dapat di-stack hingga 3 kali.",
+                    "markup": "Hecarim menebas musuh di sekitar dan menghasilkan <physicalDamage><number of=\"Damage\">60/90/120/150/180 (+90% AD bonus)</number> physical damage</physicalDamage>. Jika Ability ini mengenai musuh, dia akan mendapatkan stack yang mengurangi Cooldown selama <number of=\"RampageCooldownReduction\">0</number> detik dan meningkatkan damage sebesar <number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 AD bonus)</number> selama <number of=\"BuffDuration\">8</number> detik. Dapat di-stack hingga <number of=\"MaxStacks\">3</number> kali.<br>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HecarimW",
+            "name": "Spirit of Dread",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_spiritofdread.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Hecarim mendapatkan Armor dan Magic Resist. Hecarim menghasilkan magic damage pada musuh di sekitar dan memperoleh Health setara dengan persentase damage yang diterima musuh.",
+            "description": "Hecarim menghasilkan 80/120/160/200/240 (+80% AP) magic damage selama 4 detik ke musuh di sekitar.\nHecarim mendapatkan 5/10/15/20/25 Armor dan Magic Resist, sekaligus heal sebesar 25% dari damage diterima oleh musuh di sekitar dari Hecarim dan 12.5% damage diterima dari sekutunya.",
+            "details": "Hecarim tidak bisa mendapatkan heal lebih dari 120/150/180/210/240 Health dari minion atau monster jungle.",
+            "markup": "Hecarim menghasilkan <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% AP)</number> magic damage</magicDamage> selama <number of=\"BuffDuration\">4</number> detik ke musuh di sekitar. <br><br>Hecarim mendapatkan <passive><number of=\"ResistAmount\">5/10/15/20/25</number></passive> <scaleArmor>Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR>, sekaligus heal sebesar <healing><number of=\"LeechAmount\" unit=\"%\">25%</number> dari damage</healing> diterima oleh musuh di sekitar dari Hecarim dan <healing><number of=\"AllyTooltipLeachValue\" unit=\"%\">12.5%</number> damage</healing> diterima dari sekutunya.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Resistance Bonus",
+                    "text": "5/10/15/20/25"
+                },
+                {
+                    "name": "Batas Healing",
+                    "text": "120/150/180/210/240"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageLeechPerc": [
+                    25
+                ],
+                "HealBonusADRatio": [
+                    0.02
+                ],
+                "MinionHealCap": [
+                    120,
+                    150,
+                    180,
+                    210,
+                    240
+                ],
+                "NonSelfLeechRatio": [
+                    0.5
+                ],
+                "ResistAmount": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "TickTime": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AllyTooltipLeachValue": {
+                    "text": "12.5",
+                    "parts": [
+                        {
+                            "values": [
+                                12.5
+                            ]
+                        }
+                    ]
+                },
+                "LeechAmount": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "DamageLeechPerc": [
+                            35
+                        ],
+                        "HealBonusADRatio": [
+                            0.03
+                        ]
+                    },
+                    "formulas": {
+                        "AllyTooltipLeachValue": {
+                            "text": "17.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        17.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeechAmount": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+120% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% AP",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim menghasilkan 80/120/160/200/240 (+120% AP) magic damage selama 4 detik ke musuh di sekitar.\nHecarim mendapatkan 5/10/15/20/25 Armor dan Magic Resist, sekaligus heal sebesar 35% dari damage diterima oleh musuh di sekitar dari Hecarim dan 17.5% damage diterima dari sekutunya.",
+                    "markup": "Hecarim menghasilkan <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+120% AP)</number> magic damage</magicDamage> selama <number of=\"BuffDuration\">4</number> detik ke musuh di sekitar. <br><br>Hecarim mendapatkan <passive><number of=\"ResistAmount\">5/10/15/20/25</number></passive> <scaleArmor>Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR>, sekaligus heal sebesar <healing><number of=\"LeechAmount\" unit=\"%\">35%</number> dari damage</healing> diterima oleh musuh di sekitar dari Hecarim dan <healing><number of=\"AllyTooltipLeachValue\" unit=\"%\">17.5%</number> damage</healing> diterima dari sekutunya."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HecarimRamp",
+            "name": "Devastating Charge",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_devastingcharge.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Hecarim memperoleh peningkatan Move Speed dan bisa berpindah antarunit dalam durasi singkat. Serangan berikutnya menerapkan knock back ke target dan menghasilkan physical damage tambahan berdasarkan jarak tempuh sejak mengaktifkan ability ini.",
+            "description": "Hecarim menjadi Ghost dan mendapatkan 25% Move Speed, meningkat menjadi 65% selama 4 detik. Serangan berikutnya akan menerapkan Knock Back dan menghasilkan antara 30/45/60/75/90 (+50% AD bonus) dan 60/90/120/150/180 (+100% AD bonus) physical damage. Jarak dan damage Knock Back meningkat sesuai jarak tempuh saat menggunakan Ability ini.",
+            "details": "Unit yang terkena Ghost mengabaikan tabrakan dengan unit lainnya.\nSisa durasi ability ini diberhentikan sementara selama Onslaught of Shadows.\nAbility ini memicu efek spell saat menghasilkan damage.",
+            "markup": "Hecarim menjadi Ghost dan mendapatkan <speed><number of=\"MinMoveSpeed\" times=\"100\" unit=\"%\">25%</number> Move Speed</speed>, meningkat menjadi <speed><number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">65%</number></speed> selama <number of=\"Duration\">4</number> detik. Serangan berikutnya akan menerapkan <status>Knock Back</status> dan menghasilkan antara <physicalDamage><number of=\"MinDamage\">30/45/60/75/90 (+50% AD bonus)</number></physicalDamage> dan <physicalDamage><number of=\"MaxDamage\">60/90/120/150/180 (+100% AD bonus)</number> physical damage</physicalDamage>. Jarak dan damage <status>Knock Back</status> meningkat sesuai jarak tempuh saat menggunakan Ability ini.",
+            "levelUp": [
+                {
+                    "name": "Damage Minimum",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Damage Maksimum",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "DistanceToMaxDamage": [
+                    1200
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MaxKnockback": [
+                    350
+                ],
+                "MaxMoveSpeed": [
+                    0.65
+                ],
+                "MinBaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "MinKnockback": [
+                    150
+                ],
+                "MinMoveSpeed": [
+                    0.25
+                ],
+                "TimeToMaxMoveSpeed": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "60/90/120/150/180 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "30/45/60/75/90 (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.6
+                        ],
+                        "MaxBaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ],
+                        "MinBaseDamage": [
+                            50,
+                            65,
+                            80,
+                            95,
+                            110
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "100/130/160/190/220 (+120% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% AD bonus",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "50/65/80/95/110 (+60% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% AD bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim menjadi Ghost dan mendapatkan 25% Move Speed, meningkat menjadi 65% selama 4 detik. Serangan berikutnya akan menerapkan Knock Back dan menghasilkan antara 50/65/80/95/110 (+60% AD bonus) dan 100/130/160/190/220 (+120% AD bonus) physical damage. Jarak dan damage Knock Back meningkat sesuai jarak tempuh saat menggunakan Ability ini.",
+                    "markup": "Hecarim menjadi Ghost dan mendapatkan <speed><number of=\"MinMoveSpeed\" times=\"100\" unit=\"%\">25%</number> Move Speed</speed>, meningkat menjadi <speed><number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">65%</number></speed> selama <number of=\"Duration\">4</number> detik. Serangan berikutnya akan menerapkan <status>Knock Back</status> dan menghasilkan antara <physicalDamage><number of=\"MinDamage\">50/65/80/95/110 (+60% AD bonus)</number></physicalDamage> dan <physicalDamage><number of=\"MaxDamage\">100/130/160/190/220 (+120% AD bonus)</number> physical damage</physicalDamage>. Jarak dan damage <status>Knock Back</status> meningkat sesuai jarak tempuh saat menggunakan Ability ini."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HecarimUlt",
+            "name": "Onslaught of Shadows",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_onslaughtofshadows.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                50000
+            ],
+            "summary": "Hecarim memanggil spectral rider dan charge ke depan, menghasilkan magic damage di satu garis. Hecarim menciptakan shockwave ketika menyelesaikan charge, menyebabkan musuh di sekitar lari tunggang-langgang.",
+            "description": "Hecarim memanggil spectral rider dan charge ke depan, menghasilkan 150/250/350 (+100% AP) magic damage. Hecarim melepaskan shockwave di akhir charge yang menerapkan Fear selama antara 0.75 hingga 1.5 detik, meningkat berdasarkan jarak charge.",
+            "details": "Hecarim akan bergerak ke lokasi target, tetapi para rider akan selalu bergerak dalam jarak penuh.",
+            "markup": "Hecarim memanggil spectral rider dan charge ke depan, menghasilkan <magicDamage><number of=\"DamageDone\">150/250/350 (+100% AP)</number> magic damage</magicDamage>. Hecarim melepaskan shockwave di akhir charge yang menerapkan <status>Fear</status> selama antara <number of=\"FearDurationMin\">0.75</number> hingga <number of=\"FearDurationMax\">1.5</number> detik, meningkat berdasarkan jarak charge.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DashSpeed": [
+                    1100
+                ],
+                "FearDurationMax": [
+                    1.5
+                ],
+                "FearDurationMin": [
+                    0.75
+                ],
+                "MaxDashRange": [
+                    1000
+                ],
+                "RangeForMaxFearDuration": [
+                    950
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "150/250/350 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "DamageDone": {
+                            "text": "150/250/350 (+130% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% AP",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim memanggil spectral rider dan charge ke depan, menghasilkan 150/250/350 (+130% AP) magic damage. Hecarim melepaskan shockwave di akhir charge yang menerapkan Fear selama antara 0.75 hingga 1.5 detik, meningkat berdasarkan jarak charge.",
+                    "markup": "Hecarim memanggil spectral rider dan charge ke depan, menghasilkan <magicDamage><number of=\"DamageDone\">150/250/350 (+130% AP)</number> magic damage</magicDamage>. Hecarim melepaskan shockwave di akhir charge yang menerapkan <status>Fear</status> selama antara <number of=\"FearDurationMin\">0.75</number> hingga <number of=\"FearDurationMax\">1.5</number> detik, meningkat berdasarkan jarak charge."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "HecarimUltMissile",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileGrab",
+                    "speed": 1200,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileGrabEmpty",
+                    "speed": 1200,
+                    "width": 180,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4Audio",
+                    "speed": 1100,
+                    "width": 280,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4C",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4L1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4L2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4R1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4R2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                50000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobile",
+        "Dive"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02258
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HecarimBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "HecarimCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "HecarimBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

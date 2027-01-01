@@ -1,0 +1,604 @@
+{
+    "id": 60001,
+    "alias": "Jade_Annie",
+    "name": "Annie",
+    "title": "La bambina oscura",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60001.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16.5,
+        "armorPerLevel": 4,
+        "attackDamage": 50.625,
+        "attackDamagePerLevel": 2.625,
+        "attackRange": 625,
+        "attackSpeed": 0.579,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.579,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 76,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AnniePassive",
+            "name": "Piromania",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_passive.png",
+            "ranks": 1,
+            "summary": "Le abilità offensive di Annie a volte stordiscono i suoi bersagli.",
+            "description": "Ogni 4 abilità lanciate, la successiva abilità offensiva di Annie stordisce i bersagli per 1.75 secondi.",
+            "markup": "Ogni <number of=\"MaxStacks\">4</number> abilità lanciate, la successiva abilità offensiva di Annie <status>stordisce</status> i bersagli per <number of=\"StunDuration\">1.75</number> secondi.",
+            "values": {
+                "MaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.75",
+                    "parts": [
+                        {
+                            "values": [
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AnnieQ",
+            "name": "Disintegrazione",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Annie scaglia una palla di fuoco intrisa di mana, infliggendo danni e rimborsando il costo in mana se distrugge il bersaglio.",
+            "description": "Annie lancia una palla di fuoco che infligge 90/130/170/210/250 (+75% potere magico) danni magici. Il costo in mana viene rimborsato se Disintegrazione uccide il bersaglio.",
+            "markup": "Annie lancia una palla di fuoco che infligge <magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+75% potere magico)</number> danni magici</magicDamage>. Il costo in mana viene rimborsato se <spellName>Disintegrazione</spellName> uccide il bersaglio.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+75% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% potere magico",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AnnieQ",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AnnieW",
+            "name": "Incenerimento",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Annie lancia un cono di fuoco rovente, infliggendo danni a tutti i nemici nell'area.",
+            "description": "Annie lancia un cono di fiamme che infligge 85/135/185/235/285 (+80% potere magico) danni magici a tutti i nemici nell'area.",
+            "markup": "Annie lancia un cono di fiamme che infligge <magicDamage><number of=\"TotalDamage\">85/135/185/235/285 (+80% potere magico)</number> danni magici</magicDamage> a tutti i nemici nell'area.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "85/135/185/235/285"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    85,
+                    135,
+                    185,
+                    235,
+                    285
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/135/185/235/285 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                135,
+                                185,
+                                235,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AnnieE",
+            "name": "Scudo pirico",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Aumenta l'armatura e la resistenza magica di Annie e danneggia i nemici che la colpiscono con attacchi base.",
+            "description": "Annie si circonda con una barriera di fiamme, aumentando la sua armatura e la sua resistenza magica di 20/30/40/50/60 per 5 secondo/i. I nemici che attaccano Annie subiscono 20/30/40/50/60 (+20% potere magico) danni magici.",
+            "markup": "Annie si circonda con una barriera di fiamme, aumentando la sua <scaleArmor>armatura </scaleArmor>e la sua <scaleMR>resistenza magica di <number of=\"Resistances\">20/30/40/50/60</number></scaleMR> per <number of=\"ShieldDuration\">5</number> secondo/i. I nemici che attaccano Annie subiscono <magicDamage><number of=\"DamageReturn\">20/30/40/50/60 (+20% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Bonus armatura",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Bonus resistenza magica",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "DamageReflection": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "Resistances": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "DamageReturn": {
+                    "text": "20/30/40/50/60 (+20% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AnnieR",
+            "name": "Evocazione: Tibbers",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Annie ordina al suo orso Tibbers di prendere vita, infliggendo danni a tutte le unità nell'area. Tibbers può attaccare, e inoltre brucia i nemici che sono vicini a lui.",
+            "description": "Tibbers appare in un'esplosione di fiamme, infliggendo 200/325/450 (+70% potere magico) danni magici ai nemici nell'area bersaglio.\nPer i prossimi 45 secondo/i, Tibbers insegue i nemici e infligge 35 (+20% potere magico) danni magici al secondo ai nemici vicini.",
+            "details": "Tibbers può essere controllato tenendo premuto il tasto Alt e usando il tasto destro del mouse o riattivando questa abilità.",
+            "markup": "Tibbers appare in un'esplosione di fiamme, infliggendo <magicDamage><number of=\"InitialBurstDamage\">200/325/450 (+70% potere magico)</number> danni magici</magicDamage> ai nemici nell'area bersaglio.<br><br>Per i prossimi <number of=\"TibbersLifetime\">45</number> secondo/i, Tibbers insegue i nemici e infligge <magicDamage><number of=\"TibbersAuraDamage\">35 (+20% potere magico)</number> danni magici</magicDamage> al secondo ai nemici vicini.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Salute di Tibbers",
+                    "text": "1200/2100/3000"
+                },
+                {
+                    "name": "Armatura e resistenza magica di Tibbers",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Attacco fisico di Tibbers",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "AuraDamage": [
+                    35
+                ],
+                "Health": [
+                    1200,
+                    2100,
+                    3000
+                ],
+                "InitialDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "TibbersAA": [
+                    80,
+                    105,
+                    130
+                ],
+                "TibbersAttackSpeedDecay": [
+                    -0.1
+                ],
+                "TibbersLifetime": [
+                    45
+                ],
+                "TibbersTotalResists": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "formulas": {
+                "InitialBurstDamage": {
+                    "text": "200/325/450 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TibbersAuraDamage": {
+                    "text": "35 (+20% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Evocazione",
+        "Raffica"
+    ],
+    "attack": {
+        "castTime": 0.33816022,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AnnieBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AnnieCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AnnieBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

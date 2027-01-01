@@ -1,0 +1,943 @@
+{
+    "id": 68,
+    "alias": "Rumble",
+    "name": "Rumble",
+    "title": "la Amenaza Mecánica",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/68.png",
+    "resource": "Calor",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.85,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.55,
+        "mana": 150,
+        "moveSpeed": 345,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RumbleHeatSystem",
+            "name": "Titán del Desguazadero",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_junkyardtitan1.png",
+            "ranks": 1,
+            "summary": "Rumble genera Calor cada vez que lanza un hechizo. Cuando alcanza el 50% de Calor, entra en la Zona de Riesgo, lo que le otorga efectos adicionales a todas sus habilidades básicas. Cuando alcanza el 100% de Calor, comienza a Sobrecalentarse, con lo que obtiene velocidad de ataque adicional y les otorga daño adicional a sus ataques básicos, pero le impide lanzar hechizos durante unos segundos.",
+            "description": "Las habilidades de Rumble generan Calor. Mientras está por encima de 50 de Calor, entra en la Zona de Riesgo, lo que hace que sus habilidades básicas reciban efectos adicionales. Al llegar a 150 de Calor, se sobrecalienta durante 4 seg.\nAl estar sobrecalentado, Rumble queda silenciado, pero obtiene 30–100% (Nivel 1–18) de Velocidad de Ataque y hace que sus ataques inflijan 5–40 (Nivel 1–18) (+25% PH) más un 4% de Vida Máxima como daño mágico adicional.\nEl porcentaje de daño se limita a 90–175 (Nivel 1–18) de daño contra monstruos.",
+            "markup": "Las habilidades de Rumble generan <keywordMajor>Calor</keywordMajor>. Mientras está por encima de <keywordMajor><number of=\"DangerZoneHeat\">50</number> de Calor</keywordMajor>, entra en la <keywordMajor>Zona de Riesgo</keywordMajor>, lo que hace que sus habilidades básicas reciban efectos adicionales. Al llegar a <keywordMajor><number of=\"OverheatingHeat\">150</number> de Calor</keywordMajor>, se sobrecalienta durante <number of=\"OverheatDuration\">4</number> seg. <br><br>Al estar sobrecalentado, Rumble queda <status>silenciado</status>, pero obtiene <attackSpeed><number of=\"OverheatAS\" times=\"100\" unit=\"%\">30–100% (Nivel 1–18)</number> de Velocidad de Ataque</attackSpeed> y hace que sus ataques inflijan <magicDamage><number of=\"TotalBaseDamage\">5–40 (Nivel 1–18) (+25% PH)</number> más un <number of=\"OverheatPercBonusDamage\" times=\"100\" unit=\"%\">4%</number> de Vida Máxima como daño mágico adicional</magicDamage>.<br><br><rules>El porcentaje de daño se limita a <number of=\"MonsterCapScaling\">90–175 (Nivel 1–18)</number> de daño contra monstruos. </rules>",
+            "values": {
+                "DangerZoneHeat": [
+                    50
+                ],
+                "HeatDecayPerS": [
+                    -10
+                ],
+                "MonsterCap": [
+                    80
+                ],
+                "OverheatDuration": [
+                    4
+                ],
+                "OverheatPercBonusDamage": [
+                    0.04
+                ],
+                "OverheatingHeat": [
+                    150
+                ]
+            },
+            "formulas": {
+                "MonsterCapScaling": {
+                    "text": "90–175 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                93.6,
+                                97.375,
+                                101.325,
+                                105.45,
+                                109.75,
+                                114.225,
+                                118.875,
+                                123.7,
+                                128.7,
+                                133.875,
+                                139.225,
+                                144.75,
+                                150.45,
+                                156.325,
+                                162.375,
+                                168.6,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "OverheatAS": {
+                    "text": "30–100% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.329647,
+                                0.360735,
+                                0.393265,
+                                0.427235,
+                                0.462647,
+                                0.4995,
+                                0.537794,
+                                0.577529,
+                                0.618706,
+                                0.661324,
+                                0.705382,
+                                0.750882,
+                                0.797824,
+                                0.846206,
+                                0.896029,
+                                0.947294,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalBaseDamage": {
+                    "text": "5–40 (Nivel 1–18) (+25% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.05882,
+                                9.11765,
+                                11.1765,
+                                13.2353,
+                                15.2941,
+                                17.3529,
+                                19.4118,
+                                21.4706,
+                                23.5294,
+                                25.5882,
+                                27.6471,
+                                29.7059,
+                                31.7647,
+                                33.8235,
+                                35.8824,
+                                37.9412,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RumbleFlameThrower",
+            "name": "Escupellamas",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_flamespitter.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 de Calor",
+            "range": [
+                600
+            ],
+            "summary": "Rumble incinera a los oponentes que estén ante él, infligiendo daño mágico en un cono durante 3 segundos. El daño aumenta dentro de la Zona de Riesgo.",
+            "description": "Rumble enciende su lanzallamas, lo que inflige 50/75/100/125/150 (+105% PH) más un 6/6.5/7/7.5/8% de Vida Máxima como daño mágico durante 3 seg, esta cantidad se reduce en un 70% contra súbditos.\nZona de Riesgo: El daño aumenta a 75/112.5/150/187.5/225 (+157.5% PH) más 9/9.75/10.5/11.25/12% de Vida Máxima.\nEl porcentaje de daño está limitado a 65–300 (Nivel 1–18) de daño contra monstruos.",
+            "markup": "Rumble enciende su lanzallamas, lo que inflige <magicDamage><number of=\"FlatDamage\">50/75/100/125/150 (+105% PH)</number> más un <number of=\"HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8%</number> de Vida Máxima como daño mágico</magicDamage> durante <number of=\"FlamespitterDuration\">3</number> seg, esta cantidad se reduce en un <attention><number of=\"MinionMod\" times=\"100\" unit=\"%\">70%</number></attention> contra súbditos.<br><br><keywordMajor>Zona de Riesgo:</keywordMajor> El daño aumenta a <magicDamage><number of=\"EmpoweredDamage\">75/112.5/150/187.5/225 (+157.5% PH)</number> más <number of=\"EmpoweredHealth\" times=\"100\" unit=\"%\">9/9.75/10.5/11.25/12%</number> de Vida Máxima</magicDamage>.<br><br><rules>El porcentaje de daño está limitado a <number of=\"MonsterCap\">65–300 (Nivel 1–18)</number> de daño contra monstruos. </rules>",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "% de Vida Máxima",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BurnDuration": [
+                    0.6
+                ],
+                "DebuffTicks": [
+                    3
+                ],
+                "FlamespitterDuration": [
+                    3
+                ],
+                "HealthDamage": [
+                    0.06,
+                    0.065,
+                    0.07,
+                    0.075,
+                    0.08
+                ],
+                "InitialHeatCost": [
+                    20
+                ],
+                "MinionMod": [
+                    0.7
+                ],
+                "OverheatMulti": [
+                    1.5
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TotalTicks": [
+                    12
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "75/112.5/150/187.5/225 (+157.5% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "157.5% PH",
+                            "values": [
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredHealth": {
+                    "text": "9/9.75/10.5/11.25/12%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09,
+                                0.0975,
+                                0.105,
+                                0.1125,
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamage": {
+                    "text": "50/75/100/125/150 (+105% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% PH",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "35/52.5/70/87.5/105 (+73.5% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                52.5,
+                                70,
+                                87.5,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "73.5% PH",
+                            "values": [
+                                0.735
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "65–300 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                74.9529,
+                                85.3897,
+                                96.3103,
+                                107.715,
+                                119.603,
+                                131.975,
+                                144.831,
+                                158.171,
+                                171.994,
+                                186.301,
+                                201.093,
+                                216.368,
+                                232.126,
+                                248.369,
+                                265.096,
+                                282.306,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RumbleShield",
+            "name": "Escudo de Chatarra",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_scrapshield.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 de Calor",
+            "range": [
+                20
+            ],
+            "summary": "Rumble activa un escudo que lo protege del Daño y le garantiza un estallido de velocidad. Dentro de la Zona de Riesgo, la fuerza del escudo y la bonificación de velocidad se incrementan.",
+            "description": "Rumble lanza una barrera, la cual otorga un Escudo de 25/55/85/115/145 (+30% PH) (+4% vida máxima) durante 1.5 seg y un 10/15/20/25/30% de Velocidad de Movimiento durante 1 seg.\nZona de Riesgo: La barrera otorga un Escudo de 37.5/82.5/127.5/172.5/217.5 (+45% PH) (+6% vida máxima) y 15/22.5/30/37.5/45% de Velocidad de Movimiento.",
+            "markup": "Rumble lanza una barrera, la cual otorga un Escudo de <shield><number of=\"TotalShield\">25/55/85/115/145 (+30% PH) (+4% vida máxima)</number></shield> durante <number of=\"ShieldDuration\">1.5</number> seg y un <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number> de Velocidad de Movimiento</speed> durante <number of=\"MoveSpeedDuration\">1</number> seg.<br><br><keywordMajor>Zona de Riesgo:</keywordMajor> La barrera otorga un Escudo de <shield><number of=\"EmpoweredShield\">37.5/82.5/127.5/172.5/217.5 (+45% PH) (+6% vida máxima)</number></shield> y <speed><number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">15/22.5/30/37.5/45%</number> de Velocidad de Movimiento</speed>.",
+            "levelUp": [
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "25/55/85/115/145"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "10/15/20/25/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseShield": [
+                    25,
+                    55,
+                    85,
+                    115,
+                    145
+                ],
+                "HealthShield": [
+                    0.04
+                ],
+                "HeatCost": [
+                    20
+                ],
+                "MoveSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "15/22.5/30/37.5/45%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.225,
+                                0.3,
+                                0.375,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredShield": {
+                    "text": "37.5/82.5/127.5/172.5/217.5 (+45% PH) (+6% vida máxima)",
+                    "parts": [
+                        {
+                            "values": [
+                                37.5,
+                                82.5,
+                                127.5,
+                                172.5,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% vida máxima",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "25/55/85/115/145 (+30% PH) (+4% vida máxima)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                55,
+                                85,
+                                115,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% vida máxima",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RumbleGrenade",
+            "name": "Arpón Eléctrico",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_electroharpoon.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 de Calor",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                6
+            ],
+            "range": [
+                850
+            ],
+            "summary": "Rumble lanza un arpón que electrocuta a su objetivo con daño mágico, ralentiza su velocidad de movimiento y reduce su resistencia mágica. Rumble puede cargar hasta 2 arpones a la vez. Mientras está en la Zona de Riesgo, el daño y porcentaje de ralentización aumentan.",
+            "description": "Rumble dispara un arpón electrificado, el cual inflige 55/80/105/130/155 (+50% PH) de daño mágico, lo que ralentiza en un 15/20/25/30/35% durante 2 seg y reduce la Resistencia Mágica del enemigo en un 10/12/14/16/18% durante 4 seg.\nGolpear a un enemigo que ya quedó ralentizado con esta habilidad aumenta la ralentización en un 30/40/50/60/70% y reduce la Resistencia Mágica del enemigo en un 20/24/28/32/36%.\nZona de Riesgo: El arpón inflige 82.5/120/157.5/195/232.5 (+75% PH) de daño mágico y la ralentización y la reducción de resistencia mágica aumentan en un 50%.",
+            "markup": "Rumble dispara un arpón electrificado, el cual inflige <magicDamage><number of=\"TotalDamage\">55/80/105/130/155 (+50% PH)</number> de daño mágico</magicDamage>, lo que <status>ralentiza</status> en un <number of=\"BaseSlowAmount\" unit=\"%\">15/20/25/30/35%</number> durante <number of=\"SlowDuration\">2</number> seg y reduce la <scaleMR>Resistencia Mágica</scaleMR> del enemigo en un <number of=\"PercMagicPen\" times=\"100\" unit=\"%\">10/12/14/16/18%</number> durante <number of=\"ShredDuration\">4</number> seg.<br><br>Golpear a un enemigo que ya quedó <status>ralentizado</status> con esta habilidad aumenta la <status>ralentización</status> en un <number of=\"EmpoweredSlowAmount\" unit=\"%\">30/40/50/60/70%</number> y reduce la <scaleMR>Resistencia Mágica</scaleMR> del enemigo en un <number of=\"EnhancedMagicPen\" times=\"100\" unit=\"%\">20/24/28/32/36%</number>.<br><br><keywordMajor>Zona de Riesgo:</keywordMajor> El arpón inflige <magicDamage><number of=\"EmpDamage\">82.5/120/157.5/195/232.5 (+75% PH)</number> de daño mágico</magicDamage> y la <status>ralentización</status> y la reducción de <scaleMR>resistencia mágica</scaleMR> aumentan en un 50%.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Resistencia mágica reducida",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ],
+                "BaseSlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "EmpoweredSlowAmount": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "EnhancedMagicPen": [
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36
+                ],
+                "FirstCastHeatCost": [
+                    20
+                ],
+                "PercMagicPen": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "SecondCastHeatCost": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "EmpDamage": {
+                    "text": "82.5/120/157.5/195/232.5 (+75% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                82.5,
+                                120,
+                                157.5,
+                                195,
+                                232.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/80/105/130/155 (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RumbleGrenadeMissile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "RumbleGrenadeMissileDangerZone",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RumbleCarpetBomb",
+            "name": "El Equilibrador",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                105,
+                80
+            ],
+            "costText": "Sin costo",
+            "range": [
+                1750
+            ],
+            "summary": "Rumble lanza un grupo de misiles, los cuales crean un muro de llamas que inflige daño y ralentiza a los enemigos.",
+            "description": "Rumble lanza una serie de cohetes que crean un rastro de fuego que dura 4.5 seg, ralentiza un 35% e inflige 120/200/280 (+48% PH) de daño mágico cada seg.\nRumble puede controlar la dirección del rastro al hacer clic y arrastrar mientras lanza esta habilidad.",
+            "markup": "Rumble lanza una serie de cohetes que crean un rastro de fuego que dura <number of=\"TrailDuration\">4.5</number> seg, <status>ralentiza</status> un <number of=\"SlowAmount\" unit=\"%\">35%</number> e inflige <magicDamage><number of=\"DamagePerSecond\">120/200/280 (+48% PH)</number> de daño mágico</magicDamage> cada seg.<br><br>Rumble puede controlar la dirección del rastro al hacer clic y arrastrar mientras lanza esta habilidad.",
+            "levelUp": [
+                {
+                    "name": "Daño por segundo",
+                    "text": "120/200/280"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "130/105/80"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    120,
+                    200,
+                    280
+                ],
+                "BurnLingerTime": [
+                    1
+                ],
+                "MaxBurnSeconds": [
+                    5
+                ],
+                "NumMissiles": [
+                    6
+                ],
+                "SlowAmount": [
+                    35
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "120/200/280 (+48% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% PH",
+                            "values": [
+                                0.48
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "540/900/1260 (+216% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                540,
+                                900,
+                                1260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "216% PH",
+                            "values": [
+                                2.16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RumbleCarpetBombMissile",
+                    "speed": 1600,
+                    "width": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1700
+            ],
+            "displayRange": [
+                1750
+            ],
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Daño prolongado",
+        "Mago de ataque"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0074
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RumbleBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RumbleCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RumbleBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

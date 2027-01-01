@@ -1,0 +1,1037 @@
+{
+    "id": 201,
+    "alias": "Braum",
+    "name": "브라움",
+    "title": "프렐요드의 심장",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/201.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 610,
+        "healthPerLevel": 112,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 311,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 122,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BraumPassive",
+            "name": "뇌진탕 펀치",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_passive.png",
+            "ranks": 1,
+            "summary": "브라움의 기본 공격은 뇌진탕 펀치를 적용시킵니다. 첫 번째 중첩이 적용된 후에는 아군의 기본 공격 역시 뇌진탕 펀치 중첩을 적용합니다.\n중첩이 4번 쌓이면 대상은 기절하며 마법 피해를 입습니다. 다음 몇 초 동안은 중첩이 새로 쌓이지 않는 대신 브라움의 공격으로부터 추가 마법 피해를 입습니다.",
+            "description": "브라움의 기본 공격은 4초 동안 뇌진탕 펀치를 적용시킵니다. 아군이 뇌진탕 펀치가 적용된 적을 기본 공격 시 추가 중첩이 쌓입니다.\n4회 중첩되면 대상은 1.25/1.5/1.75 (레벨 1/7/13)초 동안 기절하며 26–196 (레벨 1–18)의 마법 피해를 입습니다. 다음 8/6/4 (레벨 1/6/11)초 동안은 중첩이 새로 쌓이지 않는 대신 브라움의 기본 공격으로부터 10.4–78.4 (레벨 1–18)의 마법 피해를 추가로 입습니다.",
+            "markup": "브라움의 기본 공격은 <number of=\"StackDuration\">4</number>초 동안 <keywordMajor>뇌진탕 펀치</keywordMajor>를 적용시킵니다. 아군이 <keywordMajor>뇌진탕 펀치</keywordMajor>가 적용된 적을 기본 공격 시 추가 중첩이 쌓입니다.<br><br><number of=\"StackCap\">4</number>회 중첩되면 대상은 <number of=\"StunDuration\">1.25/1.5/1.75 (레벨 1/7/13)</number>초 동안 <status>기절</status>하며 <magicDamage><number of=\"TotalDamage\">26–196 (레벨 1–18)</number>의 마법 피해</magicDamage>를 입습니다. 다음 <number of=\"StunCD\">8/6/4 (레벨 1/6/11)</number>초 동안은 중첩이 새로 쌓이지 않는 대신 브라움의 기본 공격으로부터 <magicDamage><number of=\"OnHitDamage\">10.4–78.4 (레벨 1–18)</number>의 마법 피해</magicDamage>를 추가로 입습니다.",
+            "values": {
+                "AlreadyStunnedDamageAmp": [
+                    0.4
+                ],
+                "StackCap": [
+                    4
+                ],
+                "StackDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "10.4–78.4 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10.4,
+                                14.4,
+                                18.4,
+                                22.4,
+                                26.4,
+                                30.4,
+                                34.4,
+                                38.4,
+                                42.4,
+                                46.4,
+                                50.4,
+                                54.4,
+                                58.4,
+                                62.4,
+                                66.4,
+                                70.4,
+                                74.4,
+                                78.4
+                            ]
+                        }
+                    ]
+                },
+                "StunCD": {
+                    "text": "8/6/4 (레벨 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "StunDuration": {
+                    "text": "1.25/1.5/1.75 (레벨 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "26–196 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                26,
+                                36,
+                                46,
+                                56,
+                                66,
+                                76,
+                                86,
+                                96,
+                                106,
+                                116,
+                                126,
+                                136,
+                                146,
+                                156,
+                                166,
+                                176,
+                                186,
+                                196
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AlreadyStunnedDamageAmp": [
+                            0.25
+                        ]
+                    },
+                    "formulas": {
+                        "OnHitDamage": {
+                            "text": "6.5–49 (레벨 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        6.5,
+                                        9,
+                                        11.5,
+                                        14,
+                                        16.5,
+                                        19,
+                                        21.5,
+                                        24,
+                                        26.5,
+                                        29,
+                                        31.5,
+                                        34,
+                                        36.5,
+                                        39,
+                                        41.5,
+                                        44,
+                                        46.5,
+                                        49
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "브라움의 기본 공격은 4초 동안 뇌진탕 펀치를 적용시킵니다. 아군이 뇌진탕 펀치가 적용된 적을 기본 공격 시 추가 중첩이 쌓입니다.\n4회 중첩되면 대상은 1.25/1.5/1.75 (레벨 1/7/13)초 동안 기절하며 26–196 (레벨 1–18)의 마법 피해를 입습니다. 다음 8/6/4 (레벨 1/6/11)초 동안은 중첩이 새로 쌓이지 않는 대신 브라움의 기본 공격으로부터 6.5–49 (레벨 1–18)의 마법 피해를 추가로 입습니다.",
+                    "markup": "브라움의 기본 공격은 <number of=\"StackDuration\">4</number>초 동안 <keywordMajor>뇌진탕 펀치</keywordMajor>를 적용시킵니다. 아군이 <keywordMajor>뇌진탕 펀치</keywordMajor>가 적용된 적을 기본 공격 시 추가 중첩이 쌓입니다.<br><br><number of=\"StackCap\">4</number>회 중첩되면 대상은 <number of=\"StunDuration\">1.25/1.5/1.75 (레벨 1/7/13)</number>초 동안 <status>기절</status>하며 <magicDamage><number of=\"TotalDamage\">26–196 (레벨 1–18)</number>의 마법 피해</magicDamage>를 입습니다. 다음 <number of=\"StunCD\">8/6/4 (레벨 1/6/11)</number>초 동안은 중첩이 새로 쌓이지 않는 대신 브라움의 기본 공격으로부터 <magicDamage><number of=\"OnHitDamage\">6.5–49 (레벨 1–18)</number>의 마법 피해</magicDamage>를 추가로 입습니다."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BraumQ",
+            "name": "동상",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 마나",
+            "range": [
+                1000
+            ],
+            "summary": "브라움이 방패에서 빙결을 뿜어내 둔화를 적용하고 마법 피해를 입힙니다.\n뇌진탕 펀치 중첩이 1회 쌓입니다.",
+            "description": "브라움이 방패에서 빙결을 뿜어내어 75/120/165/210/255 (+2.5% 최대 체력)의 마법 피해를 처음 맞는 적에게 입히고, 대상 적에게 70%의 둔화를 겁니다. 둔화 효과는 2초간 점차 감소합니다.\n이 스킬로 뇌진탕 펀치 중첩이 1회 쌓입니다.",
+            "markup": "브라움이 방패에서 빙결을 뿜어내어 <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+2.5% 최대 체력)</number>의 마법 피해</magicDamage>를 처음 맞는 적에게 입히고, 대상 적에게 <number of=\"InitialSlow\" unit=\"%\">70%</number>의 <status>둔화</status>를 겁니다. 둔화 효과는 <number of=\"SlowDuration\">2</number>초간 점차 감소합니다.<br><br>이 스킬로 <keywordMajor>뇌진탕 펀치</keywordMajor> 중첩이 1회 쌓입니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "InitialSlow": [
+                    70
+                ],
+                "MaxHPDamageValue": [
+                    0.025
+                ],
+                "MinSlow": [
+                    30
+                ],
+                "MissileRange": [
+                    1050
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+2.5% 최대 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "2.5% 최대 체력",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPDamageValue": [
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/120/165/210/255 (+5% 최대 체력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        120,
+                                        165,
+                                        210,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "5% 최대 체력",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "브라움이 방패에서 빙결을 뿜어내어 75/120/165/210/255 (+5% 최대 체력)의 마법 피해를 처음 맞는 적에게 입히고, 대상 적에게 70%의 둔화를 겁니다. 둔화 효과는 2초간 점차 감소합니다.\n이 스킬로 뇌진탕 펀치 중첩이 1회 쌓입니다.",
+                    "markup": "브라움이 방패에서 빙결을 뿜어내어 <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+5% 최대 체력)</number>의 마법 피해</magicDamage>를 처음 맞는 적에게 입히고, 대상 적에게 <number of=\"InitialSlow\" unit=\"%\">70%</number>의 <status>둔화</status>를 겁니다. 둔화 효과는 <number of=\"SlowDuration\">2</number>초간 점차 감소합니다.<br><br>이 스킬로 <keywordMajor>뇌진탕 펀치</keywordMajor> 중첩이 1회 쌓입니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BraumQMissile",
+                    "speed": 1700,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                200000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BraumW",
+            "name": "내가 지킨다",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                650
+            ],
+            "summary": "브라움이 대상 아군 챔피언이나 미니언에게 도약합니다. 대상에게 다다르면 브라움과 아군은 몇 초 동안 방어력과 마법 저항력이 오릅니다.",
+            "description": "브라움이 아군 챔피언이나 미니언에게 도약합니다. 대상에게 다다르면 대상은 3초 동안 방어력이 20/25/30/35/40 (+12% 추가 방어력), 마법 저항력이 20/25/30/35/40 (+12% 추가 마법 저항력) 증가합니다. 브라움 역시 같은 시간 동안 방어력이 20/25/30/35/40 (+36% 추가 방어력), 마법 저항력이 20/25/30/35/40 (+36% 추가 마법 저항력) 증가합니다.",
+            "markup": "브라움이 아군 챔피언이나 미니언에게 도약합니다. 대상에게 다다르면 대상은 <number of=\"Duration\">3</number>초 동안 <scaleArmor>방어력이 <number of=\"GrantedAllyArmor\">20/25/30/35/40 (+12% 추가 방어력)</number></scaleArmor>, <scaleMR>마법 저항력이 <number of=\"GrantedAllyMR\">20/25/30/35/40 (+12% 추가 마법 저항력)</number></scaleMR> 증가합니다. 브라움 역시 같은 시간 동안 <scaleArmor>방어력이 <number of=\"GrantedBraumArmor\">20/25/30/35/40 (+36% 추가 방어력)</number></scaleArmor>, <scaleMR>마법 저항력이 <number of=\"GrantedBraumMR\">20/25/30/35/40 (+36% 추가 마법 저항력)</number></scaleMR> 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "기본 방어력/마법 저항력",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "AllyArmorPercent": [
+                    0.12
+                ],
+                "BaseResists": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "BonusDashSpeed": [
+                    750
+                ],
+                "BraumArmorPercent": [
+                    0.36
+                ],
+                "Duration": [
+                    3
+                ],
+                "RangedDamageThreshold": [
+                    400
+                ]
+            },
+            "formulas": {
+                "GrantedAllyArmor": {
+                    "text": "20/25/30/35/40 (+12% 추가 방어력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "12% 추가 방어력",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "GrantedAllyMR": {
+                    "text": "20/25/30/35/40 (+12% 추가 마법 저항력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "12% 추가 마법 저항력",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "GrantedBraumArmor": {
+                    "text": "20/25/30/35/40 (+36% 추가 방어력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "36% 추가 방어력",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "GrantedBraumMR": {
+                    "text": "20/25/30/35/40 (+36% 추가 마법 저항력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "36% 추가 마법 저항력",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AllyArmorPercent": [
+                            0.16
+                        ],
+                        "BaseResists": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "BraumArmorPercent": [
+                            0.45
+                        ]
+                    },
+                    "formulas": {
+                        "GrantedAllyArmor": {
+                            "text": "20/30/40/50/60 (+16% 추가 방어력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "16% 추가 방어력",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedAllyMR": {
+                            "text": "20/30/40/50/60 (+16% 추가 마법 저항력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "16% 추가 마법 저항력",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedBraumArmor": {
+                            "text": "20/30/40/50/60 (+45% 추가 방어력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "45% 추가 방어력",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedBraumMR": {
+                            "text": "20/30/40/50/60 (+45% 추가 마법 저항력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "45% 추가 마법 저항력",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "브라움이 아군 챔피언이나 미니언에게 도약합니다. 대상에게 다다르면 대상은 3초 동안 방어력이 20/30/40/50/60 (+16% 추가 방어력), 마법 저항력이 20/30/40/50/60 (+16% 추가 마법 저항력) 증가합니다. 브라움 역시 같은 시간 동안 방어력이 20/30/40/50/60 (+45% 추가 방어력), 마법 저항력이 20/30/40/50/60 (+45% 추가 마법 저항력) 증가합니다.",
+                    "markup": "브라움이 아군 챔피언이나 미니언에게 도약합니다. 대상에게 다다르면 대상은 <number of=\"Duration\">3</number>초 동안 <scaleArmor>방어력이 <number of=\"GrantedAllyArmor\">20/30/40/50/60 (+16% 추가 방어력)</number></scaleArmor>, <scaleMR>마법 저항력이 <number of=\"GrantedAllyMR\">20/30/40/50/60 (+16% 추가 마법 저항력)</number></scaleMR> 증가합니다. 브라움 역시 같은 시간 동안 <scaleArmor>방어력이 <number of=\"GrantedBraumArmor\">20/30/40/50/60 (+45% 추가 방어력)</number></scaleArmor>, <scaleMR>마법 저항력이 <number of=\"GrantedBraumMR\">20/30/40/50/60 (+45% 추가 마법 저항력)</number></scaleMR> 증가합니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BraumE",
+            "name": "불굴",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 마나",
+            "range": [
+                25000
+            ],
+            "summary": "브라움이 몇 초 동안 한 방향으로 방패를 들어 올려, 날아오는 투사체를 대신 맞고 파괴합니다. 첫 번째 공격은 아무 피해도 주지 않고, 이후 해당 방향에서 오는 공격은 피해량이 줄어듭니다.",
+            "description": "브라움이 3/3.25/3.5/3.75/4초 동안 방패를 들어 올려 선택한 방향에서 날아오는 적의 투사체를 가로막아 자신이 대신 맞고서 소멸시킵니다. 브라움이 막는 첫 번째 투사체는 피해를 입히지 않으며 이후 막는 투사체는 피해량이 35/40/45/50/55% 감소합니다.\n방패를 들어 올리는 동안 브라움의 이동 속도가 10% 증가합니다.",
+            "markup": "브라움이 <number of=\"ShieldHoldDuration\">3/3.25/3.5/3.75/4</number>초 동안 방패를 들어 올려 선택한 방향에서 날아오는 적의 투사체를 가로막아 자신이 대신 맞고서 소멸시킵니다. 브라움이 막는 첫 번째 투사체는 피해를 입히지 않으며 이후 막는 투사체는 피해량이 <number of=\"ShieldFacingDRAmount\" unit=\"%\">35/40/45/50/55%</number> 감소합니다.<br><br>방패를 들어 올리는 동안 브라움의 <speed>이동 속도가 <number of=\"MoveSpeedPercent\" unit=\"%\">10%</number></speed> 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "지속시간",
+                    "text": "3/3.25/3.5/3.75/4"
+                },
+                {
+                    "name": "피해량 감소",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "MoveSpeedPercent": [
+                    10
+                ],
+                "RangedReflect": [
+                    0.15
+                ],
+                "ShieldFacingDRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "ShieldHoldDuration": [
+                    3,
+                    3.25,
+                    3.5,
+                    3.75,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BraumRWrapper",
+            "name": "빙하 균열",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                1250
+            ],
+            "summary": "브라움이 지면을 내리쳐 부근과 전방 직선상의 적들을 띄워올립니다. 이 직선을 따라 균열이 가며 적들을 둔화시킵니다.",
+            "description": "브라움이 지면을 내리쳐 전방에 균열을 내며 균열에 있는 적과 브라움 근처에 있는 적을 공중으로 띄워 올리고 150/250/350 (+60% 주문력)의 마법 피해를 입힙니다. 첫 번째로 맞은 대상은 브라움과의 거리에 비례하여 0.6~1/1.5/2초 동안 공중으로 띄워 올리고 다른 적들은 0.6초 동안 공중으로 띄워 올립니다.\n균열은 4초 동안 40/50/60%만큼 둔화시키는 구역을 생성합니다.",
+            "markup": "브라움이 지면을 내리쳐 전방에 균열을 내며 균열에 있는 적과 브라움 근처에 있는 적을 <status>공중으로 띄워 올리고</status> <magicDamage><number of=\"TotalDamage\">150/250/350 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 첫 번째로 맞은 대상은 브라움과의 거리에 비례하여 <number of=\"MinKnockup\">0.6</number>~<number of=\"MaxKnockup\">1/1.5/2</number>초 동안 <status>공중으로 띄워 올리고</status> 다른 적들은 <number of=\"MinKnockup\">0.6</number>초 동안 <status>공중으로 띄워 올립니다</status>.<br><br>균열은 <number of=\"SlowZoneDuration\">4</number>초 동안 <number of=\"MoveSpeedMod\" unit=\"%\">40/50/60%</number>만큼 <status>둔화</status>시키는 구역을 생성합니다.<br>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "띄워올리기 지속시간",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "둔화",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "FirstKnockupDuration": [
+                    1,
+                    1.5,
+                    2
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "MaxKnockup": [
+                    1,
+                    1.5,
+                    2
+                ],
+                "MaxKnockupRatio": [
+                    0.9
+                ],
+                "MinKnockup": [
+                    0.6
+                ],
+                "MoveSpeedMod": [
+                    40,
+                    50,
+                    60
+                ],
+                "SlowDebuffDuration": [
+                    0.25
+                ],
+                "SlowZoneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            200,
+                            400,
+                            600
+                        ],
+                        "MoveSpeedMod": [
+                            50,
+                            60,
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "200/400/600 (+60% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 주문력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "브라움이 지면을 내리쳐 전방에 균열을 내며 균열에 있는 적과 브라움 근처에 있는 적을 공중으로 띄워 올리고 200/400/600 (+60% 주문력)의 마법 피해를 입힙니다. 첫 번째로 맞은 대상은 브라움과의 거리에 비례하여 0.6~1/1.5/2초 동안 공중으로 띄워 올리고 다른 적들은 0.6초 동안 공중으로 띄워 올립니다.\n균열은 4초 동안 50/60/70%만큼 둔화시키는 구역을 생성합니다.",
+                    "markup": "브라움이 지면을 내리쳐 전방에 균열을 내며 균열에 있는 적과 브라움 근처에 있는 적을 <status>공중으로 띄워 올리고</status> <magicDamage><number of=\"TotalDamage\">200/400/600 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 첫 번째로 맞은 대상은 브라움과의 거리에 비례하여 <number of=\"MinKnockup\">0.6</number>~<number of=\"MaxKnockup\">1/1.5/2</number>초 동안 <status>공중으로 띄워 올리고</status> 다른 적들은 <number of=\"MinKnockup\">0.6</number>초 동안 <status>공중으로 띄워 올립니다</status>.<br><br>균열은 <number of=\"SlowZoneDuration\">4</number>초 동안 <number of=\"MoveSpeedMod\" unit=\"%\">50/60/70%</number>만큼 <status>둔화</status>시키는 구역을 생성합니다.<br>"
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BraumRMissile",
+                    "speed": 1400,
+                    "width": 115,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "내구성",
+        "군중 제어"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02383
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BraumBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical"
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackShieldOverride",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackPassiveOverride",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackTower",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

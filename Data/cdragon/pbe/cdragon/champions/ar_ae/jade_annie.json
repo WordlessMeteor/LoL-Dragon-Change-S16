@@ -1,0 +1,604 @@
+{
+    "id": 60001,
+    "alias": "Jade_Annie",
+    "name": "آني",
+    "title": "طفلة الظلام",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60001.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16.5,
+        "armorPerLevel": 4,
+        "attackDamage": 50.625,
+        "attackDamagePerLevel": 2.625,
+        "attackRange": 625,
+        "attackSpeed": 0.579,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.579,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 76,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AnniePassive",
+            "name": "هوس الحرائق",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_passive.png",
+            "ranks": 1,
+            "summary": "تقوم تعويذات آني الهجومية بصعق أهدافها من حينٍ لآخر.",
+            "description": "بعد إلقاء 4 من التعويذات، تقوم تعويذة آني الهجومية التالية بصعق الأهداف لمدة 1.75ث.",
+            "markup": "بعد إلقاء <number of=\"MaxStacks\">4</number> من التعويذات، تقوم تعويذة آني الهجومية التالية <status>بصعق</status> الأهداف لمدة <number of=\"StunDuration\">1.75</number>ث.",
+            "values": {
+                "MaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.75",
+                    "parts": [
+                        {
+                            "values": [
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AnnieQ",
+            "name": "الانهيار",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "range": [
+                625
+            ],
+            "summary": "تقذف آني كرة نارية مشبعة بالمانا، فتلحق الضرر وتسترد تكلفة المانا إذا دمرت الهدف.",
+            "description": "تقذف آني كرة نارية تلحق 90/130/170/210/250 (+75% قوة القدرة) ضرر سحر. تسترد تكلفة المانا إذا تسبب الانهيار في قتل الهدف.",
+            "markup": "تقذف آني كرة نارية تلحق <magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+75% قوة القدرة)</number> ضرر سحر</magicDamage>. تسترد تكلفة المانا إذا تسبب <spellName>الانهيار</spellName> في قتل الهدف.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+75% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% قوة القدرة",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AnnieQ",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AnnieW",
+            "name": "التفحيم",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 المانا",
+            "range": [
+                600
+            ],
+            "summary": "تلقي آني مخروطًا ناريًا ملتهبًا فتلحق الضرر بجميع الأعداء في المنطقة.",
+            "description": "تلقي آني مخروطًا ناريًا فتلحق 85/135/185/235/285 (+80% قوة القدرة) ضرر سحر بجميع الأعداء في المنطقة.",
+            "markup": "تلقي آني مخروطًا ناريًا فتلحق <magicDamage><number of=\"TotalDamage\">85/135/185/235/285 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> بجميع الأعداء في المنطقة.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "85/135/185/235/285"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    85,
+                    135,
+                    185,
+                    235,
+                    285
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/135/185/235/285 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                135,
+                                185,
+                                235,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AnnieE",
+            "name": "الدرع المنصهر",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 المانا",
+            "range": [
+                800
+            ],
+            "summary": "تزيد من الدروع ومقاومة السحر لدى آني وتلحق الضرر بالأعداء الذين يصيبون آني بهجمات أساسية.",
+            "description": "تحيط آني نفسها بحاجز من اللهب، فتزداد قيمة الدروع ومقاومة السحر لديها بمقدار 20/30/40/50/60 لمدة 5ث. ويتلقى الأعداء الذين يهاجمون آني 20/30/40/50/60 (+20% قوة القدرة) ضرر سحر.",
+            "markup": "تحيط آني نفسها بحاجز من اللهب، فتزداد قيمة <scaleArmor>الدروع</scaleArmor> و<scaleMR>مقاومة السحر لديها بمقدار <number of=\"Resistances\">20/30/40/50/60</number></scaleMR> لمدة <number of=\"ShieldDuration\">5</number>ث. ويتلقى الأعداء الذين يهاجمون آني <magicDamage><number of=\"DamageReturn\">20/30/40/50/60 (+20% قوة القدرة)</number> ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "مكافأة الدروع",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "مقاومة السحر الإضافية",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "DamageReflection": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "Resistances": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "DamageReturn": {
+                    "text": "20/30/40/50/60 (+20% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% قوة القدرة",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AnnieR",
+            "name": "استدعاء: تيبرز",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                600
+            ],
+            "summary": "تبث آني الحياة في دمية دبها تيبرز، مما يلحق الضرر بالوحدات الموجودة في المنطقة. ويستطيع تيبرز أن يهاجم وأن يحرق الأعداء بالقرب منه.",
+            "description": "يظهر تيبرز وسط دفقة من اللهب، فيلحق 200/325/450 (+70% قوة القدرة) ضرر سحر بالأعداء داخل المنطقة المستهدفة.\nخلال الـ 45ث التالية، يطارد تيبرز الأعداء ويلحق 35 (+20% قوة القدرة) ضرر سحر كل ثانية بالأعداء في الجوار.",
+            "details": "يمكن التحكم بتيبرز عبر الضغط باستمرار على مفتاح Alt واستخدام زر الفأرة الأيمن أو عبر إعادة تفعيل هذه القدرة.",
+            "markup": "يظهر تيبرز وسط دفقة من اللهب، فيلحق <magicDamage><number of=\"InitialBurstDamage\">200/325/450 (+70% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء داخل المنطقة المستهدفة.<br><br>خلال الـ <number of=\"TibbersLifetime\">45</number>ث التالية، يطارد تيبرز الأعداء ويلحق <magicDamage><number of=\"TibbersAuraDamage\">35 (+20% قوة القدرة)</number> ضرر سحر</magicDamage> كل ثانية بالأعداء في الجوار.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "صحة تيبرز",
+                    "text": "1200/2100/3000"
+                },
+                {
+                    "name": "الدروع ومقاومة السحر لدى تيبرز",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "ضرر هجوم تيبرز",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "AuraDamage": [
+                    35
+                ],
+                "Health": [
+                    1200,
+                    2100,
+                    3000
+                ],
+                "InitialDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "TibbersAA": [
+                    80,
+                    105,
+                    130
+                ],
+                "TibbersAttackSpeedDecay": [
+                    -0.1
+                ],
+                "TibbersLifetime": [
+                    45
+                ],
+                "TibbersTotalResists": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "formulas": {
+                "InitialBurstDamage": {
+                    "text": "200/325/450 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TibbersAuraDamage": {
+                    "text": "35 (+20% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% قوة القدرة",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "استدعاء",
+        "دفقات ضرر"
+    ],
+    "attack": {
+        "castTime": 0.33816022,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AnnieBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AnnieCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AnnieBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1255 @@
+{
+    "id": 91,
+    "alias": "Talon",
+    "name": "泰隆",
+    "title": "刀锋之影",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/91.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4.7,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 658,
+        "healthPerLevel": 109,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 36,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 37,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TalonPassive",
+            "name": "刀锋之末",
+            "icon": "game/assets/characters/talon/hud/icons2d/talonp.png",
+            "ranks": 1,
+            "summary": "泰隆的技能会创伤英雄和大型野怪，可叠加3层。当泰隆用普攻攻击一个带有3层创伤效果的目标时，目标会流血，受到重度的持续伤害。",
+            "description": "泰隆的技能会对英雄和大型野怪施加一层效果，持续6秒(至多可叠3层)。\n当泰隆攻击一个带有3层效果的目标时，他会在2秒里持续造成共80–280 (等级 1–18) (+210% 额外攻击力)额外物理伤害。",
+            "details": "持续伤害效果对野怪造成100%伤害。",
+            "markup": "泰隆的技能会对英雄和大型野怪施加一层效果，持续<number of=\"StackDuration\">6</number>秒(至多可叠3层)。<br><br>当泰隆攻击一个带有3层效果的目标时，他会在<number of=\"BleedDuration\">2</number>秒里持续造成共<physicalDamage><number of=\"BleedDamage\">80–280 (等级 1–18) (+210% 额外攻击力)</number>额外物理伤害</physicalDamage>。",
+            "values": {
+                "BleedDuration": [
+                    2
+                ],
+                "BonusADRatio": [
+                    2.1
+                ],
+                "MonsterMod": [
+                    1
+                ],
+                "StackDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BleedDamage": {
+                    "text": "80–280 (等级 1–18) (+210% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                80,
+                                91.7647,
+                                103.529,
+                                115.294,
+                                127.059,
+                                138.824,
+                                150.588,
+                                162.353,
+                                174.118,
+                                185.882,
+                                197.647,
+                                209.412,
+                                221.176,
+                                232.941,
+                                244.706,
+                                256.471,
+                                268.235,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "210% 额外攻击力",
+                            "values": [
+                                2.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            2.6
+                        ]
+                    },
+                    "formulas": {
+                        "BleedDamage": {
+                            "text": "80–280 (等级 1–18) (+260% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        80,
+                                        91.7647,
+                                        103.529,
+                                        115.294,
+                                        127.059,
+                                        138.824,
+                                        150.588,
+                                        162.353,
+                                        174.118,
+                                        185.882,
+                                        197.647,
+                                        209.412,
+                                        221.176,
+                                        232.941,
+                                        244.706,
+                                        256.471,
+                                        268.235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "260% 额外攻击力",
+                                    "values": [
+                                        2.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "泰隆的技能会对英雄和大型野怪施加一层效果，持续6秒(至多可叠3层)。\n当泰隆攻击一个带有3层效果的目标时，他会在2秒里持续造成共80–280 (等级 1–18) (+260% 额外攻击力)额外物理伤害。",
+                    "markup": "泰隆的技能会对英雄和大型野怪施加一层效果，持续<number of=\"StackDuration\">6</number>秒(至多可叠3层)。<br><br>当泰隆攻击一个带有3层效果的目标时，他会在<number of=\"BleedDuration\">2</number>秒里持续造成共<physicalDamage><number of=\"BleedDamage\">80–280 (等级 1–18) (+260% 额外攻击力)</number>额外物理伤害</physicalDamage>。"
+                }
+            },
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "TalonQ",
+            "name": "诺克萨斯式外交",
+            "icon": "game/assets/characters/talon/hud/icons2d/talonq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                575
+            ],
+            "summary": "泰隆戳刺目标单位。如果目标在近战距离之内，那么这次攻击会造成致命伤害。如果目标在近战距离之外，那么泰隆将会跃向他的目标然后戳刺目标。如果这个技能击杀了泰隆的目标，那么就会返还给泰隆一些生命值和冷却时间。",
+            "description": "泰隆跃向一个目标并造成65/85/105/125/145 (+100% 额外攻击力)物理伤害。如果在近战距离内使用，那么这个技能会转而进行暴击，造成97.5/127.5/157.5/187.5/217.5 (+150% 额外攻击力) (+65/85/105/125/145 × 额外暴击伤害) (+100% 额外攻击力 × 额外暴击伤害)物理伤害。\n如果这个技能击杀了目标，那么泰隆会回复9–55 (等级 1–18)生命值并返还50%冷却时间。",
+            "details": "近战距离的伤害可受益于暴击伤害的提升。",
+            "markup": "泰隆跃向一个目标并造成<physicalDamage><number of=\"LeapDamage\">65/85/105/125/145 (+100% 额外攻击力)</number>物理伤害</physicalDamage>。如果在近战距离内使用，那么这个技能会转而进行暴击，造成<physicalDamage><number of=\"CriticalDamage\">97.5/127.5/157.5/187.5/217.5 (+150% 额外攻击力) (+65/85/105/125/145 × 额外暴击伤害) (+100% 额外攻击力 × 额外暴击伤害)</number>物理伤害</physicalDamage>。<br><br>如果这个技能击杀了目标，那么泰隆会回复<healing><number of=\"TotalHealing\">9–55 (等级 1–18)</number>生命值</healing>并返还<number of=\"CooldownRefund\" times=\"100\" unit=\"%\">50%</number>冷却时间。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "CooldownRefund": [
+                    0.5
+                ],
+                "EnhancedDamageMod": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "CriticalDamage": {
+                    "text": "97.5/127.5/157.5/187.5/217.5 (+150% 额外攻击力) (+65/85/105/125/145 × 额外暴击伤害) (+100% 额外攻击力 × 额外暴击伤害)",
+                    "parts": [
+                        {
+                            "values": [
+                                97.5,
+                                127.5,
+                                157.5,
+                                187.5,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 额外攻击力",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus crit damage",
+                            "text": "100% 额外攻击力 × 额外暴击伤害",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "65/85/105/125/145 × 额外暴击伤害",
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        }
+                    ]
+                },
+                "LeapDamage": {
+                    "text": "65/85/105/125/145 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "9–55 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                9,
+                                11.7059,
+                                14.4118,
+                                17.1176,
+                                19.8235,
+                                22.5294,
+                                25.2353,
+                                27.9412,
+                                30.6471,
+                                33.3529,
+                                36.0588,
+                                38.7647,
+                                41.4706,
+                                44.1765,
+                                46.8824,
+                                49.5882,
+                                52.2941,
+                                55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalDamage": {
+                            "text": "97.5/127.5/157.5/187.5/217.5 (+172.5% 额外攻击力) (+65/85/105/125/145 × 额外暴击伤害) (+115% 额外攻击力 × 额外暴击伤害)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        97.5,
+                                        127.5,
+                                        157.5,
+                                        187.5,
+                                        217.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "172.5% 额外攻击力",
+                                    "values": [
+                                        1.725
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "115% 额外攻击力 × 额外暴击伤害",
+                                    "values": [
+                                        1.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "65/85/105/125/145 × 额外暴击伤害",
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeapDamage": {
+                            "text": "65/85/105/125/145 (+115% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% 额外攻击力",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "泰隆跃向一个目标并造成65/85/105/125/145 (+115% 额外攻击力)物理伤害。如果在近战距离内使用，那么这个技能会转而进行暴击，造成97.5/127.5/157.5/187.5/217.5 (+172.5% 额外攻击力) (+65/85/105/125/145 × 额外暴击伤害) (+115% 额外攻击力 × 额外暴击伤害)物理伤害。\n如果这个技能击杀了目标，那么泰隆会回复9–55 (等级 1–18)生命值并返还50%冷却时间。",
+                    "markup": "泰隆跃向一个目标并造成<physicalDamage><number of=\"LeapDamage\">65/85/105/125/145 (+115% 额外攻击力)</number>物理伤害</physicalDamage>。如果在近战距离内使用，那么这个技能会转而进行暴击，造成<physicalDamage><number of=\"CriticalDamage\">97.5/127.5/157.5/187.5/217.5 (+172.5% 额外攻击力) (+65/85/105/125/145 × 额外暴击伤害) (+115% 额外攻击力 × 额外暴击伤害)</number>物理伤害</physicalDamage>。<br><br>如果这个技能击杀了目标，那么泰隆会回复<healing><number of=\"TotalHealing\">9–55 (等级 1–18)</number>生命值</healing>并返还<number of=\"CooldownRefund\" times=\"100\" unit=\"%\">50%</number>冷却时间。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalDamage": {
+                            "text": "97.5/127.5/157.5/187.5/217.5 (+172.5% 额外攻击力) (+65/85/105/125/145 × 额外暴击伤害) (+115% 额外攻击力 × 额外暴击伤害)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        97.5,
+                                        127.5,
+                                        157.5,
+                                        187.5,
+                                        217.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "172.5% 额外攻击力",
+                                    "values": [
+                                        1.725
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "115% 额外攻击力 × 额外暴击伤害",
+                                    "values": [
+                                        1.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "65/85/105/125/145 × 额外暴击伤害",
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeapDamage": {
+                            "text": "65/85/105/125/145 (+115% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% 额外攻击力",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "泰隆跃向一个目标并造成65/85/105/125/145 (+115% 额外攻击力)物理伤害。如果在近战距离内使用，那么这个技能会转而进行暴击，造成97.5/127.5/157.5/187.5/217.5 (+172.5% 额外攻击力) (+65/85/105/125/145 × 额外暴击伤害) (+115% 额外攻击力 × 额外暴击伤害)物理伤害。\n如果这个技能击杀了目标，那么泰隆会回复9–55 (等级 1–18)生命值并返还50%冷却时间。",
+                    "markup": "泰隆跃向一个目标并造成<physicalDamage><number of=\"LeapDamage\">65/85/105/125/145 (+115% 额外攻击力)</number>物理伤害</physicalDamage>。如果在近战距离内使用，那么这个技能会转而进行暴击，造成<physicalDamage><number of=\"CriticalDamage\">97.5/127.5/157.5/187.5/217.5 (+172.5% 额外攻击力) (+65/85/105/125/145 × 额外暴击伤害) (+115% 额外攻击力 × 额外暴击伤害)</number>物理伤害</physicalDamage>。<br><br>如果这个技能击杀了目标，那么泰隆会回复<healing><number of=\"TotalHealing\">9–55 (等级 1–18)</number>生命值</healing>并返还<number of=\"CooldownRefund\" times=\"100\" unit=\"%\">50%</number>冷却时间。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalDamage": {
+                            "text": "97.5/127.5/157.5/187.5/217.5 (+172.5% 额外攻击力) (+65/85/105/125/145 × 额外暴击伤害) (+115% 额外攻击力 × 额外暴击伤害)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        97.5,
+                                        127.5,
+                                        157.5,
+                                        187.5,
+                                        217.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "172.5% 额外攻击力",
+                                    "values": [
+                                        1.725
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "115% 额外攻击力 × 额外暴击伤害",
+                                    "values": [
+                                        1.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "65/85/105/125/145 × 额外暴击伤害",
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeapDamage": {
+                            "text": "65/85/105/125/145 (+115% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% 额外攻击力",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "泰隆跃向一个目标并造成65/85/105/125/145 (+115% 额外攻击力)物理伤害。如果在近战距离内使用，那么这个技能会转而进行暴击，造成97.5/127.5/157.5/187.5/217.5 (+172.5% 额外攻击力) (+65/85/105/125/145 × 额外暴击伤害) (+115% 额外攻击力 × 额外暴击伤害)物理伤害。\n如果这个技能击杀了目标，那么泰隆会回复9–55 (等级 1–18)生命值并返还50%冷却时间。",
+                    "markup": "泰隆跃向一个目标并造成<physicalDamage><number of=\"LeapDamage\">65/85/105/125/145 (+115% 额外攻击力)</number>物理伤害</physicalDamage>。如果在近战距离内使用，那么这个技能会转而进行暴击，造成<physicalDamage><number of=\"CriticalDamage\">97.5/127.5/157.5/187.5/217.5 (+172.5% 额外攻击力) (+65/85/105/125/145 × 额外暴击伤害) (+115% 额外攻击力 × 额外暴击伤害)</number>物理伤害</physicalDamage>。<br><br>如果这个技能击杀了目标，那么泰隆会回复<healing><number of=\"TotalHealing\">9–55 (等级 1–18)</number>生命值</healing>并返还<number of=\"CooldownRefund\" times=\"100\" unit=\"%\">50%</number>冷却时间。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "TalonQ",
+                    "speed": 2000,
+                    "castRange": [
+                        575
+                    ]
+                }
+            ],
+            "castRange": [
+                575
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "TalonW",
+            "name": "斩草除根",
+            "icon": "game/assets/characters/talon/hud/icons2d/talonw.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                650
+            ],
+            "summary": "泰隆放出一排匕首，随后匕首会返回泰隆处，匕首每次穿过敌人时都会造成物理伤害。返程的匕首会造成额外伤害并使被命中的目标减速。",
+            "description": "泰隆扔出一排刀刃，造成50/60/70/80/90 (+40% 额外攻击力)物理伤害。然后刀刃会折返，造成60/90/120/150/180 (+90% 额外攻击力)额外物理伤害和持续1秒的40/45/50/55/60%减速。",
+            "markup": "泰隆扔出一排刀刃，造成<physicalDamage><number of=\"TotalInitialDamage\">50/60/70/80/90 (+40% 额外攻击力)</number>物理伤害</physicalDamage>。然后刀刃会折返，造成<physicalDamage><number of=\"TotalReturnDamage\">60/90/120/150/180 (+90% 额外攻击力)</number>额外物理伤害</physicalDamage>和持续<number of=\"SlowDuration\">1</number>秒的<number of=\"MovespeedSlow\" times=\"100\" unit=\"%\">40/45/50/55/60%</number><status>减速</status>。",
+            "levelUp": [
+                {
+                    "name": "法力消耗",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "初始伤害",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "返程伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "减速",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "InitialBaseDamage": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "InitialBonusADRatio": [
+                    0.4
+                ],
+                "MonsterDamageMod": [
+                    1
+                ],
+                "MovespeedSlow": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "ReturnBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ReturnBonusADRatio": [
+                    0.9
+                ],
+                "ReturnDelay": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalInitialDamage": {
+                    "text": "50/60/70/80/90 (+40% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 额外攻击力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalReturnDamage": {
+                    "text": "60/90/120/150/180 (+90% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 额外攻击力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "InitialBonusADRatio": [
+                            0.5
+                        ],
+                        "ReturnBonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalInitialDamage": {
+                            "text": "50/60/70/80/90 (+50% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 额外攻击力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalReturnDamage": {
+                            "text": "60/90/120/150/180 (+100% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 额外攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "泰隆扔出一排刀刃，造成50/60/70/80/90 (+50% 额外攻击力)物理伤害。然后刀刃会折返，造成60/90/120/150/180 (+100% 额外攻击力)额外物理伤害和持续1秒的40/45/50/55/60%减速。",
+                    "markup": "泰隆扔出一排刀刃，造成<physicalDamage><number of=\"TotalInitialDamage\">50/60/70/80/90 (+50% 额外攻击力)</number>物理伤害</physicalDamage>。然后刀刃会折返，造成<physicalDamage><number of=\"TotalReturnDamage\">60/90/120/150/180 (+100% 额外攻击力)</number>额外物理伤害</physicalDamage>和持续<number of=\"SlowDuration\">1</number>秒的<number of=\"MovespeedSlow\" times=\"100\" unit=\"%\">40/45/50/55/60%</number><status>减速</status>。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "InitialBaseDamage": [
+                            60,
+                            75,
+                            90,
+                            105,
+                            120
+                        ],
+                        "MovespeedSlow": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ],
+                        "ReturnBaseDamage": [
+                            75,
+                            112.5,
+                            150,
+                            187.5,
+                            225
+                        ]
+                    },
+                    "formulas": {
+                        "TotalInitialDamage": {
+                            "text": "60/75/90/105/120 (+40% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        75,
+                                        90,
+                                        105,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% 额外攻击力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalReturnDamage": {
+                            "text": "75/112.5/150/187.5/225 (+90% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        112.5,
+                                        150,
+                                        187.5,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 额外攻击力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "泰隆扔出一排刀刃，造成60/75/90/105/120 (+40% 额外攻击力)物理伤害。然后刀刃会折返，造成75/112.5/150/187.5/225 (+90% 额外攻击力)额外物理伤害和持续1秒的50/55/60/65/70%减速。",
+                    "markup": "泰隆扔出一排刀刃，造成<physicalDamage><number of=\"TotalInitialDamage\">60/75/90/105/120 (+40% 额外攻击力)</number>物理伤害</physicalDamage>。然后刀刃会折返，造成<physicalDamage><number of=\"TotalReturnDamage\">75/112.5/150/187.5/225 (+90% 额外攻击力)</number>额外物理伤害</physicalDamage>和持续<number of=\"SlowDuration\">1</number>秒的<number of=\"MovespeedSlow\" times=\"100\" unit=\"%\">50/55/60/65/70%</number><status>减速</status>。"
+                },
+                "KIWI": {
+                    "values": {
+                        "InitialBonusADRatio": [
+                            0.5
+                        ],
+                        "ReturnBonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalInitialDamage": {
+                            "text": "50/60/70/80/90 (+50% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 额外攻击力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalReturnDamage": {
+                            "text": "60/90/120/150/180 (+100% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 额外攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "泰隆扔出一排刀刃，造成50/60/70/80/90 (+50% 额外攻击力)物理伤害。然后刀刃会折返，造成60/90/120/150/180 (+100% 额外攻击力)额外物理伤害和持续1秒的40/45/50/55/60%减速。",
+                    "markup": "泰隆扔出一排刀刃，造成<physicalDamage><number of=\"TotalInitialDamage\">50/60/70/80/90 (+50% 额外攻击力)</number>物理伤害</physicalDamage>。然后刀刃会折返，造成<physicalDamage><number of=\"TotalReturnDamage\">60/90/120/150/180 (+100% 额外攻击力)</number>额外物理伤害</physicalDamage>和持续<number of=\"SlowDuration\">1</number>秒的<number of=\"MovespeedSlow\" times=\"100\" unit=\"%\">40/45/50/55/60%</number><status>减速</status>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TalonWMissileOne",
+                    "movement": "time",
+                    "width": 75,
+                    "travelTime": 0.35,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "TalonWMissileTwo",
+                    "speed": 3000,
+                    "width": 75,
+                    "castRange": [
+                        5000,
+                        5000,
+                        5000,
+                        5000,
+                        20000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TalonE",
+            "name": "刺客之道",
+            "icon": "game/assets/characters/talon/hud/icons2d/talone.png",
+            "ranks": 5,
+            "costText": "无消耗",
+            "range": [
+                725
+            ],
+            "summary": "泰隆翻越任何地形或建筑物，有一个最大距离。这个技能的冷却时间很短，但是需要很长一段时间后才能再次翻越已经翻越过的地形。",
+            "description": "泰隆翻越相距最近的地形或建筑物。泰隆无法在160/135/110/85/60秒里重复翻越相同地区的地形。",
+            "markup": "泰隆翻越相距最近的地形或建筑物。泰隆无法在<number of=\"WallCD\">160/135/110/85/60</number>秒里重复翻越相同地区的地形。",
+            "levelUp": [
+                {
+                    "name": "地形冷却时间",
+                    "text": "160/135/110/85/60"
+                }
+            ],
+            "values": {
+                "DisplayCD": [
+                    2
+                ],
+                "WallCD": [
+                    160,
+                    135,
+                    110,
+                    85,
+                    60
+                ],
+                "WallJumpDistance": [
+                    625
+                ],
+                "WallLockoutWidth": [
+                    1250
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "WallCD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    },
+                    "description": "泰隆翻越相距最近的地形或建筑物。泰隆无法在10/9/8/7/6秒里重复翻越相同地区的地形。",
+                    "markup": "泰隆翻越相距最近的地形或建筑物。泰隆无法在<number of=\"WallCD\">10/9/8/7/6</number>秒里重复翻越相同地区的地形。"
+                },
+                "BRAWL": {
+                    "values": {
+                        "WallCD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    },
+                    "description": "泰隆翻越相距最近的地形或建筑物。泰隆无法在10/9/8/7/6秒里重复翻越相同地区的地形。",
+                    "markup": "泰隆翻越相距最近的地形或建筑物。泰隆无法在<number of=\"WallCD\">10/9/8/7/6</number>秒里重复翻越相同地区的地形。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "WallCD": [
+                            16,
+                            12,
+                            8,
+                            4,
+                            0
+                        ]
+                    },
+                    "description": "泰隆翻越相距最近的地形或建筑物。泰隆无法在16/12/8/4/0秒里重复翻越相同地区的地形。",
+                    "markup": "泰隆翻越相距最近的地形或建筑物。泰隆无法在<number of=\"WallCD\">16/12/8/4/0</number>秒里重复翻越相同地区的地形。"
+                },
+                "KIWI": {
+                    "values": {
+                        "WallCD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    },
+                    "description": "泰隆翻越相距最近的地形或建筑物。泰隆无法在10/9/8/7/6秒里重复翻越相同地区的地形。",
+                    "markup": "泰隆翻越相距最近的地形或建筑物。泰隆无法在<number of=\"WallCD\">10/9/8/7/6</number>秒里重复翻越相同地区的地形。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                6000
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TalonR",
+            "name": "暗影突袭",
+            "icon": "game/assets/characters/talon/hud/icons2d/talonr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                550
+            ],
+            "summary": "泰隆散出一圈刀刃并变为隐形状态，同时获得额外移动速度。当泰隆从隐形状态下现身时，刀刃会汇聚向泰隆处。刀刃的每段移动，都会让暗影突袭对被至少一枚刀刃命中的敌人造成物理伤害。",
+            "description": "泰隆散出一圈刀刃，造成90/135/180 (+100% 额外攻击力)物理伤害，获得40/55/70%移动速度，并且变为隐形状态，持续2.5秒。当隐形状态结束时，刀刃会折返至泰隆处，再次造成90/135/180 (+100% 额外攻击力)物理伤害。\n如果泰隆用一次攻击或诺克萨斯式外交取消掉隐形状态，那么刀刃会转而折返至目标处。",
+            "details": "隐形单位只会被【防御塔】或真实视野显形。",
+            "markup": "泰隆散出一圈刀刃，造成<physicalDamage><number of=\"Damage\">90/135/180 (+100% 额外攻击力)</number>物理伤害</physicalDamage>，获得<speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">40/55/70%</number>移动速度</speed>，并且变为<keywordStealth>隐形</keywordStealth>状态，持续<number of=\"Duration\">2.5</number>秒。当<keywordStealth>隐形</keywordStealth>状态结束时，刀刃会折返至泰隆处，再次造成<physicalDamage><number of=\"Damage\">90/135/180 (+100% 额外攻击力)</number>物理伤害</physicalDamage>。<br><br>如果泰隆用一次攻击或<spellName>诺克萨斯式外交</spellName>取消掉<keywordStealth>隐形</keywordStealth>状态，那么刀刃会转而折返至目标处。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "90/135/180"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "40/55/70%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    135,
+                    180
+                ],
+                "Duration": [
+                    2.5
+                ],
+                "MoveSpeed": [
+                    0.4,
+                    0.55,
+                    0.7
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "90/135/180 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MoveSpeed": [
+                            0.6,
+                            0.8,
+                            1
+                        ]
+                    },
+                    "description": "泰隆散出一圈刀刃，造成90/135/180 (+100% 额外攻击力)物理伤害，获得60/80/100%移动速度，并且变为隐形状态，持续2.5秒。当隐形状态结束时，刀刃会折返至泰隆处，再次造成90/135/180 (+100% 额外攻击力)物理伤害。\n如果泰隆用一次攻击或诺克萨斯式外交取消掉隐形状态，那么刀刃会转而折返至目标处。",
+                    "markup": "泰隆散出一圈刀刃，造成<physicalDamage><number of=\"Damage\">90/135/180 (+100% 额外攻击力)</number>物理伤害</physicalDamage>，获得<speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">60/80/100%</number>移动速度</speed>，并且变为<keywordStealth>隐形</keywordStealth>状态，持续<number of=\"Duration\">2.5</number>秒。当<keywordStealth>隐形</keywordStealth>状态结束时，刀刃会折返至泰隆处，再次造成<physicalDamage><number of=\"Damage\">90/135/180 (+100% 额外攻击力)</number>物理伤害</physicalDamage>。<br><br>如果泰隆用一次攻击或<spellName>诺克萨斯式外交</spellName>取消掉<keywordStealth>隐形</keywordStealth>状态，那么刀刃会转而折返至目标处。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "TalonRMisOne",
+                    "speed": 2400,
+                    "width": 140,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "TalonRMisTwo",
+                    "speed": 4000,
+                    "width": 140,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "机动",
+        "爆发"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02395
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TalonBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.198,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "TalonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TalonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,982 @@
+{
+    "id": 82,
+    "alias": "Mordekaiser",
+    "name": "Мордекайзер",
+    "title": "Железный призрак",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/82.png",
+    "resource": "Щит",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 4,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 645,
+        "healthPerLevel": 104,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MordekaiserPassive",
+            "name": "Восхождение тьмы",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserpassive.png",
+            "ranks": 1,
+            "summary": "Мордекайзер получает ауру, наносящую большой урон, и ускоряется после попадания 3 атаками или умениями по чемпионам или монстрам.",
+            "description": "Автоатаки Мордекайзера дополнительно наносят 40% силы умений магического урона.\nПрименив 3 базовых умения или автоатаки к чемпионам или лесным монстрам, Мордекайзер окутывает себя отрицательной энергией. Эта аура наносит магический урон в размере 5 (+30% силы умений) плюс 1–5% (Уровень 1–18) от максимального запаса здоровья в секунду и увеличивает скорость передвижения Мордекайзера на 3/6/9% (Уровень 1/6/11).",
+            "details": "Аура урона и ускорение действуют в течение 4 сек., и их продолжительность обновляется, когда Мордекайзер попадает умением или автоатакой по чемпиону или лесному монстру.\nЭто умение наносит монстрам не более 40–200 (Уровень 1–18) урона в секунду.",
+            "markup": "Автоатаки Мордекайзера дополнительно наносят <magicDamage><number of=\"BonusAPAuto\">40% силы умений</number> магического урона</magicDamage>.<br><br>Применив 3 базовых умения или автоатаки к чемпионам или лесным монстрам, Мордекайзер окутывает себя отрицательной энергией. Эта аура наносит <magicDamage>магический урон в размере <number of=\"AuraDamagePerStack\">5 (+30% силы умений)</number> плюс <number of=\"PercentHealthForAura\" unit=\"%\">1–5% (Уровень 1–18)</number> от максимального запаса здоровья в секунду</magicDamage> и увеличивает <speed>скорость передвижения</speed> Мордекайзера на <speed><number of=\"PassiveMovementSpeed\" times=\"100\" unit=\"%\">3/6/9% (Уровень 1/6/11)</number></speed>.",
+            "values": {
+                "CombatTrackingDuration": [
+                    4
+                ],
+                "DoTRadius": [
+                    375
+                ],
+                "FuryForAutoHit": [
+                    1
+                ],
+                "FuryForEHit": [
+                    1
+                ],
+                "FuryForQHit": [
+                    1
+                ],
+                "MaximumStacks": [
+                    3
+                ],
+                "MovementSpeed": [
+                    0.03
+                ],
+                "PercentAPAddedToAutos": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "AuraDamagePerStack": {
+                    "text": "5 (+30% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "BonusAPAuto": {
+                    "text": "40% силы умений",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxAuraMonsterDamage": {
+                    "text": "40–200 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                49.4118,
+                                58.8235,
+                                68.2353,
+                                77.6471,
+                                87.0588,
+                                96.4706,
+                                105.882,
+                                115.294,
+                                124.706,
+                                134.118,
+                                143.529,
+                                152.941,
+                                162.353,
+                                171.765,
+                                181.176,
+                                190.588,
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMovementSpeed": {
+                    "text": "3/6/9% (Уровень 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthForAura": {
+                    "text": "1–5 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.23529,
+                                1.47059,
+                                1.70588,
+                                1.94118,
+                                2.17647,
+                                2.41176,
+                                2.64706,
+                                2.88235,
+                                3.11765,
+                                3.35294,
+                                3.58824,
+                                3.82353,
+                                4.05882,
+                                4.29412,
+                                4.52941,
+                                4.76471,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "MordekaiserQ",
+            "name": "Уничтожение",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                675
+            ],
+            "summary": "Мордекайзер бьет по земле булавой, нанося урон каждому пораженному врагу. Если враг один, урон по нему увеличивается.",
+            "description": "Мордекайзер ударяет по земле Вечерней звездой, нанося 80–143/115–178/150–213/185–248/220–283 (Уровень 1–18) (+70% силы умений) (+120% доп. силы атаки) магического урона. Если враг один, урон увеличивается до 104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Уровень 1–18) (+91/94.5/98/101.5/105% силы умений) (+156/162/168/174/180% доп. силы атаки).",
+            "markup": "Мордекайзер ударяет по земле Вечерней звездой, нанося <magicDamage><number of=\"QDamage\">80–143/115–178/150–213/185–248/220–283 (Уровень 1–18) (+70% силы умений) (+120% доп. силы атаки)</number> магического урона</magicDamage>. Если враг один, урон увеличивается до <magicDamage><number of=\"EmpoweredDamageTooltip\">104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Уровень 1–18) (+91/94.5/98/101.5/105% силы умений) (+156/162/168/174/180% доп. силы атаки)</number></magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Урон изолированным целям",
+                    "text": "130/135/140/145/150%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    0.7
+                ],
+                "IsolationScalar": [
+                    1.3,
+                    1.35,
+                    1.4,
+                    1.45,
+                    1.5
+                ],
+                "IsolationTooltip": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "MaceLength": [
+                    625
+                ],
+                "MaceStartDistance": [
+                    400
+                ],
+                "QBaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "RectangleWidth": [
+                    160
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageTooltip": {
+                    "text": "104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Уровень 1–18) (+91/94.5/98/101.5/105% силы умений) (+156/162/168/174/180% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    113.1,
+                                    122.2,
+                                    131.3,
+                                    140.4,
+                                    149.5,
+                                    158.6,
+                                    167.7,
+                                    176.8,
+                                    185.9
+                                ],
+                                [
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    164.7,
+                                    174.15,
+                                    183.6,
+                                    193.05,
+                                    202.5,
+                                    211.95,
+                                    221.4,
+                                    230.85,
+                                    240.3
+                                ],
+                                [
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    219.8,
+                                    229.6,
+                                    239.4,
+                                    249.2,
+                                    259,
+                                    268.8,
+                                    278.6,
+                                    288.4,
+                                    298.2
+                                ],
+                                [
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    278.4,
+                                    288.55,
+                                    298.7,
+                                    308.85,
+                                    319,
+                                    329.15,
+                                    339.3,
+                                    349.45,
+                                    359.6
+                                ],
+                                [
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    340.5,
+                                    351,
+                                    361.5,
+                                    372,
+                                    382.5,
+                                    393,
+                                    403.5,
+                                    414,
+                                    424.5
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "91/94.5/98/101.5/105% силы умений",
+                            "values": [
+                                0.91,
+                                0.945,
+                                0.98,
+                                1.015,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "156/162/168/174/180% доп. силы атаки",
+                            "values": [
+                                1.56,
+                                1.62,
+                                1.68,
+                                1.74,
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "80–143/115–178/150–213/185–248/220–283 (Уровень 1–18) (+70% силы умений) (+120% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    87,
+                                    94,
+                                    101,
+                                    108,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143
+                                ],
+                                [
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178
+                                ],
+                                [
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213
+                                ],
+                                [
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248
+                                ],
+                                [
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248,
+                                    255,
+                                    262,
+                                    269,
+                                    276,
+                                    283
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% доп. силы атаки",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                675
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MordekaiserW",
+            "name": "Несокрушимый",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                25000
+            ],
+            "summary": "Мордекайзер накапливает нанесенный и полученный урон, а затем превращает его в щит. Он может поглотить щит, восстановив себе здоровье.",
+            "description": "Пассивно: Мордекайзер сохраняет 45% от наносимого урона и 7.5% от получаемого урона.\nАктивно: Мордекайзер превращает сохраненный урон в щит. Он может повторно применить это умение, чтобы восстановить здоровье в размере 35/37.5/40/42.5/45% от оставшейся прочности щита.\nМинимальная прочность щита: 5% макс. здоровья\nМаксимальная прочность щита: 30% макс. здоровья",
+            "details": "Прочность щита постепенно уменьшается.\nМордекайзер сохраняет на 75% меньше урона от нечемпионов.",
+            "markup": "<passive>Пассивно:</passive> Мордекайзер сохраняет <number of=\"DamageConversion\" times=\"100\" unit=\"%\">45%</number> от наносимого урона и <number of=\"DamageTakenConversion\" times=\"100\" unit=\"%\">7.5%</number> от получаемого урона.<br><br><active>Активно:</active> Мордекайзер превращает сохраненный урон в <shield>щит</shield>. Он может <recast>повторно применить</recast> это умение, чтобы восстановить <healing>здоровье в размере <number of=\"HealingPercent\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number> от оставшейся прочности щита</healing>.<br><br>Минимальная прочность щита: <shield><number of=\"MinHealthTooltip\">5% макс. здоровья</number></shield><br>Максимальная прочность щита: <shield><number of=\"MaxHealthTooltip\">30% макс. здоровья</number></shield>",
+            "levelUp": [
+                {
+                    "name": "Процент лечения",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    0.05
+                ],
+                "DamageConversion": [
+                    0.45
+                ],
+                "DamageTakenConversion": [
+                    0.075
+                ],
+                "DecayPerSecond": [
+                    0.005
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealingPercent": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MaxHealthCap": [
+                    0.3
+                ],
+                "MinionPenalty": [
+                    0.25
+                ],
+                "TimeBeforeDecay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "HealthDecay": {
+                    "text": "0.5% базового здоровья",
+                    "parts": [
+                        {
+                            "by": "base health",
+                            "text": "0.5% базового здоровья",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthTooltip": {
+                    "text": "30% макс. здоровья",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "30% макс. здоровья",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinHealthTooltip": {
+                    "text": "5% макс. здоровья",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% макс. здоровья",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MordekaiserE",
+            "name": "Смертельная хватка",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaisere.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                700
+            ],
+            "summary": "Мордекайзер подтягивает всех врагов в области поражения.",
+            "description": "Пассивно: Мордекайзер получает 5/7.5/10/12.5/15% маг. пробивания.\nАктивно: Мордекайзер подтягивает врагов к себе, нанося 60/80/100/120/140 (+45% силы умений) ед. маг. урона.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> Мордекайзер получает <magicPen><number of=\"MagicPen\" times=\"100\" unit=\"%\">5/7.5/10/12.5/15%</number> маг. пробивания</magicPen>.<br><br><spellActive>Активно:</spellActive> Мордекайзер подтягивает врагов к себе, нанося <magicDamage><number of=\"TotalDamage\">60/80/100/120/140 (+45% силы умений)</number> ед. маг. урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Магическое пробивание",
+                    "text": "5/7.5/10/12.5/15%"
+                },
+                {
+                    "name": "Урон",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "DelayBeforeMovement": [
+                    0.5
+                ],
+                "KnockTowardsDistance": [
+                    250
+                ],
+                "MagicPen": [
+                    0.05,
+                    0.075,
+                    0.1,
+                    0.125,
+                    0.15
+                ],
+                "MaxDistance": [
+                    550
+                ],
+                "StandAsideRange": [
+                    900
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/80/100/120/140 (+45% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% силы умений",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MordekaiserEMissile",
+                    "speed": 3000,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MordekaiserR",
+            "name": "Царство смерти",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                650
+            ],
+            "summary": "Мордекайзер переносит себя и жертву в другое измерение и похищает часть показателей цели. Если Мордекайзер убивает ее, он сохраняет показатели жертвы до ее возрождения.",
+            "description": "Мордекайзер отправляет чемпиона в царство смерти и переносится туда вместе с ним на 7 сек., похищая на это время 10% от его основных показателей.\nЕсли Мордекайзер убивает этого врага в царстве смерти, он поглощает его душу и сохраняет похищенные показатели до его возрождения.",
+            "details": "Основные показатели, которые можно похитить: сила умений, сила атаки, скорость атаки, броня, сопротивление магии и максимальный запас здоровья.",
+            "markup": "Мордекайзер отправляет чемпиона в царство смерти и переносится туда вместе с ним на <number of=\"SpiritRealmDuration\">7</number> сек., похищая на это время <number of=\"StatStealPercentScalar\" times=\"100\" unit=\"%\">10%</number> от его основных показателей.<br><br>Если Мордекайзер убивает этого врага в царстве смерти, он поглощает его душу и сохраняет похищенные показатели до его возрождения.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "GhostAPRatio": [
+                    0.6
+                ],
+                "SpiritRealmDuration": [
+                    7
+                ],
+                "StatStealPercentScalar": [
+                    0.1
+                ],
+                "ZoneRadius": [
+                    1200
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "MordekaiserRWispMis",
+                    "speed": 250000
+                },
+                {
+                    "spell": "MordekaiserSoulMissile",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Дуэлянт",
+        "Стаб. урон"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02592
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MordekaiserBasicAttack",
+            "probability": 1,
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MordekaiserBasicAttack2",
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

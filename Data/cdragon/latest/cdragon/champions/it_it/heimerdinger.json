@@ -1,0 +1,1318 @@
+{
+    "id": 74,
+    "alias": "Heimerdinger",
+    "name": "Heimerdinger",
+    "title": "il riverito inventore",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/74.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 558,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 385,
+        "manaPerLevel": 20,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeimerdingerPassive",
+            "name": "Affinità Hextech",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_passive.png",
+            "ranks": 1,
+            "description": "Heimerdinger guadagna il 20% di velocità di movimento vicino alle sue torrette e alle torri alleate.",
+            "markup": "Heimerdinger guadagna il <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">20%</number> di velocità di movimento</speed> vicino alle sue <keywordMajor>torrette</keywordMajor> e alle torri alleate.",
+            "values": {
+                "MovementSpeed": [
+                    0.2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HeimerdingerQ",
+            "name": "Torretta H-28G avanzata",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "1 kit torretta e 20 mana",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                350
+            ],
+            "summary": "Heimerdinger piazza una torretta con cannone rapido dotata di un raggio perforante (le torrette infliggono la metà dei danni alle torri).",
+            "description": "Heimerdinger costruisce una torretta che attacca i nemici nelle vicinanze. Heimerdinger può avere al massimo 3 torrette attive contemporaneamente. Le torrette si caricano lentamente. Quando sono cariche al massimo, lanciano un attacco più potente.\nSe Heimerdinger si allontana troppo dalle sue torrette, queste si disattivano dopo 8 secondi.\nQuesta abilità ha 3 cariche.",
+            "details": "Gli attacchi delle torrette danno priorità ai nemici danneggiati di recente da Heimerdinger e ai nemici che attaccano Heimerdinger.\nStatistiche torretta\n130–640 (Livello 1–18) (+5–45% (Livello 1–18) potere magico) salute\n7/11/15/19/23 (+35% potere magico) danni magici per colpo normale\n40/60/80/100/120 (+55% potere magico) danni magici per colpo caricato",
+            "markup": "Heimerdinger costruisce una <keywordMajor>torretta</keywordMajor> che attacca i nemici nelle vicinanze. Heimerdinger può avere al massimo <number of=\"MaxTurrets\">3</number> torrette attive contemporaneamente. Le <keywordMajor>torrette</keywordMajor> si caricano lentamente. Quando sono cariche al massimo, lanciano un attacco più potente.<br><br>Se Heimerdinger si allontana troppo dalle sue <keywordMajor>torrette</keywordMajor>, queste si disattivano dopo 8 secondi.<br><br>Questa abilità ha <number of=\"MaxKits\">3</number> cariche.",
+            "levelUp": [
+                {
+                    "name": "Danni cannone",
+                    "text": "7/11/15/19/23"
+                },
+                {
+                    "name": "Danni raggio",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    7,
+                    11,
+                    15,
+                    19,
+                    23
+                ],
+                "BaseDamageBeam": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BeamAPRatio": [
+                    0.55
+                ],
+                "DistanceToHeimer": [
+                    900
+                ],
+                "KitCost": [
+                    1
+                ],
+                "MaxKits": [
+                    3
+                ],
+                "MaxTurrets": [
+                    3
+                ],
+                "TurretAPRatio": [
+                    0.35
+                ],
+                "TurretHealthMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BeamCooldown": {
+                    "text": "90",
+                    "parts": [
+                        {
+                            "values": [
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "7/11/15/19/23 (+35% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% potere magico",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "DamageBeam": {
+                    "text": "40/60/80/100/120 (+55% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% potere magico",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "KitCooldown": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TurretHealth": {
+                    "text": "130–640 (Livello 1–18) (+5–45% (Livello 1–18) potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                130,
+                                160,
+                                190,
+                                220,
+                                250,
+                                280,
+                                310,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520,
+                                550,
+                                580,
+                                610,
+                                640
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5–45% (Livello 1–18) potere magico",
+                            "levels": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.13,
+                                0.17,
+                                0.21,
+                                0.25,
+                                0.29,
+                                0.33,
+                                0.37,
+                                0.41,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{8109ae7b}": {
+                    "text": "0–41 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                6,
+                                11,
+                                16,
+                                21,
+                                26,
+                                31,
+                                41
+                            ]
+                        }
+                    ]
+                },
+                "{f0517331}": {
+                    "text": "0–80 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                5,
+                                5,
+                                10,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TurretAPRatio": [
+                            0.25
+                        ],
+                        "TurretHealthMod": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "7/11/15/19/23 (+25% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7,
+                                        11,
+                                        15,
+                                        19,
+                                        23
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% potere magico",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "TurretHealth": {
+                            "text": "91–448 (Livello 1–18) (+3.5–31.5% (Livello 1–18) potere magico)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        91,
+                                        112,
+                                        133,
+                                        154,
+                                        175,
+                                        196,
+                                        217,
+                                        238,
+                                        259,
+                                        280,
+                                        301,
+                                        322,
+                                        343,
+                                        364,
+                                        385,
+                                        406,
+                                        427,
+                                        448
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3.5–31.5% (Livello 1–18) potere magico",
+                                    "levels": [
+                                        0.035,
+                                        0.0385,
+                                        0.042,
+                                        0.0455,
+                                        0.049,
+                                        0.0525,
+                                        0.056,
+                                        0.0595,
+                                        0.063,
+                                        0.091,
+                                        0.119,
+                                        0.147,
+                                        0.175,
+                                        0.203,
+                                        0.231,
+                                        0.259,
+                                        0.287,
+                                        0.315
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerQSpell1",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell2",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell3",
+                    "speed": 1600
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HeimerdingerW",
+            "name": "Micro-razzo hextech",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1325
+            ],
+            "summary": "Heimerdinger spara razzi a lunga gittata che convergono verso il puntatore.",
+            "description": "Heimerdinger spara una raffica di 5 missili che infligge 50/75/100/125/150 (+55% potere magico) danni magici al primo nemico colpito. I colpi dei razzi aggiuntivi infliggono danni ridotti.\nDanni massimi: 90/135/180/225/270 (+103% potere magico) danni magici.\nLe torrette vicine guadagnano il 20% di carica per ogni razzo che colpisce un campione.",
+            "details": "I nemici colpiti da più razzi subiscono 10/15/20/25/30 (+12% potere magico) danni magici dopo il primo. I minion subiscono invece 30/45/60/75/90 (+36% potere magico) danni magici dopo il primo razzo.",
+            "markup": "Heimerdinger spara una raffica di <number of=\"Rockets\">5</number> missili che infligge <magicDamage><number of=\"Damage\">50/75/100/125/150 (+55% potere magico)</number> danni magici</magicDamage> al primo nemico colpito. I colpi dei razzi aggiuntivi infliggono danni ridotti.<br><br>Danni massimi: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% potere magico)</number> danni magici</magicDamage>.<br><br>Le <keywordMajor>torrette</keywordMajor> vicine guadagnano il 20% di carica per ogni razzo che colpisce un campione.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Danni",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ExtraHitBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "InitialDamageAPRatio": [
+                    0.55
+                ],
+                "Rockets": [
+                    5
+                ],
+                "TotalBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/75/100/125/150 (+55% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% potere magico",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamage": {
+                    "text": "10/15/20/25/30 (+12% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% potere magico",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamageMinions": {
+                    "text": "30/45/60/75/90 (+36% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "36% potere magico",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/135/180/225/270 (+103% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "103% potere magico",
+                            "values": [
+                                1.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamageAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/75/100/125/150 (+65% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% potere magico",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger spara una raffica di 5 missili che infligge 50/75/100/125/150 (+65% potere magico) danni magici al primo nemico colpito. I colpi dei razzi aggiuntivi infliggono danni ridotti.\nDanni massimi: 90/135/180/225/270 (+103% potere magico) danni magici.\nLe torrette vicine guadagnano il 20% di carica per ogni razzo che colpisce un campione.",
+                    "markup": "Heimerdinger spara una raffica di <number of=\"Rockets\">5</number> missili che infligge <magicDamage><number of=\"Damage\">50/75/100/125/150 (+65% potere magico)</number> danni magici</magicDamage> al primo nemico colpito. I colpi dei razzi aggiuntivi infliggono danni ridotti.<br><br>Danni massimi: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% potere magico)</number> danni magici</magicDamage>.<br><br>Le <keywordMajor>torrette</keywordMajor> vicine guadagnano il 20% di carica per ogni razzo che colpisce un campione."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerWAttack2",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 40,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2_Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1325
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HeimerdingerE",
+            "name": "Granata electrotempesta CH-2",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                85
+            ],
+            "costText": "85 Mana",
+            "range": [
+                970
+            ],
+            "summary": "Heimerdinger lancia una granata sulla posizione bersaglio, infliggendo danni alle unità nemiche, stordendo chi viene colpito direttamente e rallentando le unità circostanti.",
+            "description": "Heimerdinger lancia una granata che infligge 60/100/140/180/220 (+60% potere magico) danni magici ai nemici in un'area e li rallenta del 35% per 2 secondi. I nemici al centro dell'esplosione vengono anche storditi per 1.5 secondi.\nColpire un campione carica completamente le torrette vicine.",
+            "markup": "Heimerdinger lancia una granata che infligge <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% potere magico)</number> danni magici</magicDamage> ai nemici in un'area e li <status>rallenta</status> del <number of=\"SlowPercent\" times=\"100\" unit=\"%\">35%</number> per <number of=\"SlowDuration\">2</number> secondi. I nemici al centro dell'esplosione vengono anche <status>storditi</status> per <number of=\"StunDuration\">1.5</number> secondi.<br><br>Colpire un campione carica completamente le <keywordMajor>torrette</keywordMajor> vicine.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.35
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerESpell",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult3",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HeimerdingerR",
+            "name": "POTENZIAMENTO!!!",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Heimerdinger inventa un potenziamento che aumenta gli effetti della prossima abilità.",
+            "description": "Heimerdinger potenzia la sua prossima abilità non suprema.\nTorretta H-28Q Apex: piazza una torretta potenziata che permane per 8 secondi, non conta ai fini del numero massimo di torrette di Heimerdinger e infligge 80/100/120 (+35% potere magico) danni magici per colpo e 100/140/180 (+70% potere magico) danni magici per colpo caricato. I suoi attacchi infliggono danni ad area e rallentano del 25% per 2 secondi. Inoltre, è immune agli effetti di controllo.\nSalva di razzi hextech: spara 4 ondate di razzi che infliggono 135/180/225 (+45% potere magico) danni magici ciascuno. I campioni e i mostri della giungla colpiti da più razzi subiscono danni ridotti, mentre i minion subiscono danni aumentati. Danni massimi: 503/697.5/892 (+183% potere magico) danni magici\nGranata stordente CH-3X: lancia una granata che rimbalza e rilascia tre scariche, infliggendo 100/200/300 (+60% potere magico) danni magici. Le aree dello stordimento e del rallentamento sono più grandi.\nRilancio: annulla questa abilità.",
+            "details": "L'abilità potenziata non ha costo.\nI razzi potenziati infliggono il 2000% dei danni ai minion.\nStatistiche Torretta Apex:\n725–1525 (Livello 1–18) (+50% potere magico) salute\n30–90 (Livello 1–18) armatura\n30–90 (Livello 1–18) resistenza magica\n80/100/120 (+35% potere magico) danni magici per colpo regolare\n100/140/180 (+70% potere magico) danni magici per colpo caricato",
+            "markup": "Heimerdinger potenzia la sua prossima abilità non suprema.<br><br><spellName>Torretta H-28Q Apex:</spellName> piazza una <keywordMajor>torretta</keywordMajor> potenziata che permane per 8 secondi, non conta ai fini del numero massimo di torrette di Heimerdinger e infligge <magicDamage><number of=\"QUltDamage\">80/100/120 (+35% potere magico)</number> danni magici</magicDamage> per colpo e <magicDamage><number of=\"QUltDamageBeam\">100/140/180 (+70% potere magico)</number> danni magici</magicDamage> per colpo caricato. I suoi attacchi infliggono danni ad area e <status>rallentano</status> del 25% per 2 secondi. Inoltre, è immune agli effetti di controllo.<br><br><spellName>Salva di razzi hextech:</spellName> spara 4 ondate di razzi che infliggono <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% potere magico)</number> danni magici</magicDamage> ciascuno. I campioni e i mostri della giungla colpiti da più razzi subiscono danni ridotti, mentre i minion subiscono danni aumentati. Danni massimi: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% potere magico)</number> danni magici</magicDamage> <br><br><spellName>Granata stordente CH-3X:</spellName> lancia una granata che rimbalza e rilascia tre scariche, infliggendo <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% potere magico)</number> danni magici</magicDamage>. Le aree dello <status>stordimento</status> e del <status>rallentamento</status> sono più grandi.<br><br><recast>Rilancio:</recast> annulla questa abilità.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Danni cannone torretta Apex",
+                    "text": "80/100/120"
+                },
+                {
+                    "name": "Danni raggio torretta",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "Danni Salva di razzi",
+                    "text": "135/180/225"
+                },
+                {
+                    "name": "Danni massimi Salva di razzi",
+                    "text": "503/697.5/892"
+                },
+                {
+                    "name": "Danni granata stordente",
+                    "text": "100/200/300"
+                }
+            ],
+            "values": {
+                "EUltBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "QUltBaseDamage": [
+                    80,
+                    100,
+                    120
+                ],
+                "QUltBaseDamageBeam": [
+                    100,
+                    140,
+                    180
+                ],
+                "WUltBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltExtraHitBaseDamage": [
+                    32,
+                    45,
+                    58
+                ],
+                "WUltPrimaryAPRatio": [
+                    0.45
+                ],
+                "WUltPrimaryBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltSecondaryAPRatio": [
+                    0.12
+                ],
+                "WUltSecondaryBaseDamage": [
+                    28,
+                    39,
+                    49
+                ],
+                "WUltTotalBaseDamage": [
+                    503,
+                    697.5,
+                    892
+                ]
+            },
+            "formulas": {
+                "EUltDamage": {
+                    "text": "100/200/300 (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamage": {
+                    "text": "80/100/120 (+35% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% potere magico",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamageBeam": {
+                    "text": "100/140/180 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "QUltTurretHealth": {
+                    "text": "725–1525 (Livello 1–18) (+50% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                750,
+                                775,
+                                800,
+                                825,
+                                875,
+                                925,
+                                975,
+                                1025,
+                                1075,
+                                1225,
+                                1375,
+                                1525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQTurretResists": {
+                    "text": "30–90 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "WUltDamage": {
+                    "text": "135/180/225 (+45% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                180,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% potere magico",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "WUltTotalDamage": {
+                    "text": "503/697.5/892 (+183% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                503,
+                                697.5,
+                                892
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "183% potere magico",
+                            "values": [
+                                1.83
+                            ]
+                        }
+                    ]
+                },
+                "{0df0e2e2}": {
+                    "text": "10060/13950/17840 (+3660% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10060,
+                                13950,
+                                17840
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3660% potere magico",
+                            "values": [
+                                36.6
+                            ]
+                        }
+                    ]
+                },
+                "{a8af07ef}": {
+                    "text": "32/45/58 (+12% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                32,
+                                45,
+                                58
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% potere magico",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "{f058914b}": {
+                    "text": "16/22.5/29 (+6% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                22.5,
+                                29
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% potere magico",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "QUltBaseDamage": [
+                            50,
+                            65,
+                            80
+                        ],
+                        "QUltBaseDamageBeam": [
+                            90,
+                            125,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "QUltDamage": {
+                            "text": "50/65/80 (+35% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% potere magico",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "QUltDamageBeam": {
+                            "text": "90/125/160 (+70% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% potere magico",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger potenzia la sua prossima abilità non suprema.\nTorretta H-28Q Apex: piazza una torretta potenziata che permane per 8 secondi, non conta ai fini del numero massimo di torrette di Heimerdinger e infligge 50/65/80 (+35% potere magico) danni magici per colpo e 90/125/160 (+70% potere magico) danni magici per colpo caricato. I suoi attacchi infliggono danni ad area e rallentano del 25% per 2 secondi. Inoltre, è immune agli effetti di controllo.\nSalva di razzi hextech: spara 4 ondate di razzi che infliggono 135/180/225 (+45% potere magico) danni magici ciascuno. I campioni e i mostri della giungla colpiti da più razzi subiscono danni ridotti, mentre i minion subiscono danni aumentati. Danni massimi: 503/697.5/892 (+183% potere magico) danni magici\nGranata stordente CH-3X: lancia una granata che rimbalza e rilascia tre scariche, infliggendo 100/200/300 (+60% potere magico) danni magici. Le aree dello stordimento e del rallentamento sono più grandi.\nRilancio: annulla questa abilità.",
+                    "markup": "Heimerdinger potenzia la sua prossima abilità non suprema.<br><br><spellName>Torretta H-28Q Apex:</spellName> piazza una <keywordMajor>torretta</keywordMajor> potenziata che permane per 8 secondi, non conta ai fini del numero massimo di torrette di Heimerdinger e infligge <magicDamage><number of=\"QUltDamage\">50/65/80 (+35% potere magico)</number> danni magici</magicDamage> per colpo e <magicDamage><number of=\"QUltDamageBeam\">90/125/160 (+70% potere magico)</number> danni magici</magicDamage> per colpo caricato. I suoi attacchi infliggono danni ad area e <status>rallentano</status> del 25% per 2 secondi. Inoltre, è immune agli effetti di controllo.<br><br><spellName>Salva di razzi hextech:</spellName> spara 4 ondate di razzi che infliggono <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% potere magico)</number> danni magici</magicDamage> ciascuno. I campioni e i mostri della giungla colpiti da più razzi subiscono danni ridotti, mentre i minion subiscono danni aumentati. Danni massimi: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% potere magico)</number> danni magici</magicDamage> <br><br><spellName>Granata stordente CH-3X:</spellName> lancia una granata che rimbalza e rilascia tre scariche, infliggendo <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% potere magico)</number> danni magici</magicDamage>. Le aree dello <status>stordimento</status> e del <status>rallentamento</status> sono più grandi.<br><br><recast>Rilancio:</recast> annulla questa abilità."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Evocazione",
+        "Danni sostenuti"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00646
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

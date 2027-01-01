@@ -1,0 +1,673 @@
+{
+    "id": 60022,
+    "alias": "Jade_Ashe",
+    "name": "آش",
+    "title": "رامية الصقيع",
+    "roles": [
+        "marksman",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60022.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18.9,
+        "armorPerLevel": 3.4,
+        "attackDamage": 49.15,
+        "attackDamagePerLevel": 2.85,
+        "attackRange": 600,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 474,
+        "healthPerLevel": 79,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AsheFocus",
+            "name": "التركيز",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_bullseye.png",
+            "ranks": 1,
+            "summary": "تكسب آش تكدسات من التركيز أثناء وجودها خارج القتال. عندما تمتلك آش 100 تكدس من التركيز، يتسبب هجومها التالي في ضربةٍ حرجة.",
+            "description": "تكسب آش تكدسات من التركيز أثناء وجودها خارج القتال. عندما تمتلك آش 100 تكدس من التركيز، يتسبب هجومها التالي في ضربةٍ حرجة.",
+            "markup": "تكسب آش تكدسات من <spellName>التركيز</spellName> أثناء وجودها خارج القتال. عندما تمتلك آش 100 تكدس من <spellName>التركيز</spellName>، يتسبب هجومها التالي في ضربةٍ حرجة.",
+            "values": {
+                "CritChance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "DamageBonus": {
+                    "text": "100% (+100% × فرصة الضربة الحرجة) (+100% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "100% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "100% × فرصة الضربة الحرجة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{5d2404d2}": {
+                    "text": "4/5/6/7/8 (المستوى 1/5/9/13/17)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5,
+                                5,
+                                5,
+                                6,
+                                6,
+                                6,
+                                6,
+                                7,
+                                7,
+                                7,
+                                7,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "{da9201cc}": {
+                    "text": "10000% / 100 ضرر الهجوم (+10000% / 100 ضرر الهجوم × فرصة الضربة الحرجة) (+10000% / 100 ضرر الهجوم × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10000% / 100 ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage*crit chance",
+                            "text": "10000% / 100 ضرر الهجوم × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "10000% / 100 ضرر الهجوم × فرصة الضربة الحرجة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AsheQ",
+            "name": "رمية الصقيع",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_icearrow.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "8 المانا",
+            "summary": "أثناء التفعيل، يتسبب كل هجوم من هجمات آش الأساسية في إبطاء أهدافها. يستنزف ذلك المانا مع كل هجوم.",
+            "description": "تفعيل/تعطيل: تتسبب الهجمات الأساسية في إبطاء الأعداء بنسبة 15/20/25/30/35% لمدة 2ث.",
+            "markup": "<mainText><toggle>تفعيل/تعطيل:</toggle> تتسبب الهجمات الأساسية في <status>إبطاء</status> الأعداء بنسبة <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">15/20/25/30/35%</number> لمدة <number of=\"SlowDuration\">2</number>ث.</mainText>",
+            "levelUp": [
+                {
+                    "name": "الإبطاء",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.15,
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AsheVolley",
+            "name": "الوابل",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_volley.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                13,
+                10,
+                7,
+                4
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                1250
+            ],
+            "summary": "تطلق آش 7 سهام ضمن مخروط، فتلحق ضررًا إضافيًا. كما يطبق الوابل المستوى الحالي من قدرة رمية الصقيع لدى آش.",
+            "description": "تطلق سهامًا ضمن مخروط، فتلحق 40/55/70/85/100 (+100% ضرر الهجوم) ضرر مادي. يطبق الوابل تأثير الإبطاء لقدرة رمية الصقيع.",
+            "details": "يتلقى الأعداء الذين تصيبهم عدة سهام الضرر من السهم الأول فقط.",
+            "markup": "<mainText>تطلق سهامًا ضمن مخروط، فتلحق <physicalDamage><number of=\"TotalDamage\">40/55/70/85/100 (+100% ضرر الهجوم)</number> ضرر مادي</physicalDamage>. يطبق <spellName>الوابل</spellName> تأثير <status>الإبطاء</status> لقدرة <spellName>رمية الصقيع</spellName>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "16/13/10/7/4"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/55/70/85/100 (+100% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheVolleyAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "Jade_AsheVolleyAttackWithSound",
+                    "speed": 1500,
+                    "width": 1,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AsheSpiritOfTheHawk",
+            "name": "رمية الصقر",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_hawkshot.png",
+            "ranks": 5,
+            "cooldown": [
+                60
+            ],
+            "charges": [
+                1
+            ],
+            "recharge": [
+                60
+            ],
+            "range": [
+                2500,
+                3250,
+                4000,
+                4750,
+                5500
+            ],
+            "summary": "في كل مرة تقتل فيها آش وحدة، تكسب بعض الذهب الإضافي. تستطيع آش تفعيل القدرة لإرسال روح الصقر في مهمة استكشافية.",
+            "description": "تأثير كامن: تكسب آش 1/2/3/4/5 ذهب إضافي كلما قتلت عدوًا.\nتأثير نشط: ترسل آش صقرًا يمنحها رؤية في منطقة لمدة5ث. كما يكشف عن المنطقة أثناء طيرانه.",
+            "details": "الإجمالي المحصّل: @f1@ ذهب.",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> تكسب آش <gold><number of=\"AdditionalGold\">1/2/3/4/5</number> ذهب إضافي</gold> كلما قتلت عدوًا.<br><br><spellActive>تأثير نشط:</spellActive> ترسل آش صقرًا يمنحها رؤية في منطقة لمدة<number of=\"RevealDuration\">5</number>ث. كما يكشف عن المنطقة أثناء طيرانه.",
+            "levelUp": [
+                {
+                    "name": "الذهب الإضافي",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "المدى",
+                    "text": "2500/3250/4000/4750/5500"
+                }
+            ],
+            "values": {
+                "AdditionalGold": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "BaseCooldown": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "RevealDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "ChargeCooldown": {
+                    "text": "90/80/70/60/50",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                80,
+                                70,
+                                60,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheSpiritOfTheHawk",
+                    "speed": 1400,
+                    "castRange": [
+                        2500,
+                        3250,
+                        4000,
+                        4750,
+                        5500
+                    ]
+                }
+            ],
+            "castRange": [
+                2500,
+                3250,
+                4000,
+                4750,
+                5500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AsheEnchantedCrystalArrow",
+            "name": "سهم الكريستال المسحور",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_enchantedarrow.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 المانا",
+            "range": [
+                25000
+            ],
+            "summary": "تطلق آش قذيفة جليدية في خط مستقيم. إذا اصطدم السهم ببطل معادٍ، يلحق الضرر بالبطل ويصعقه لمدة تصل إلى 3.5ث، بناءً على المسافة التي قطعها السهم. بالإضافة إلى ذلك، تتلقى وحدات العدو المحيطة الضرر ويتم إبطاؤها.",
+            "description": "تطلق آش سهم كريستال جليديًا في خط مستقيم فيصعق بطلًا معاديًا ويلحق 250/425/600 (+100% قوة القدرة) ضرر سحر. تزداد مدة الصعق بحسب المسافة المقطوعة، لحدٍ أقصاه 3.5ث. يتم إبطاء الأعداء المحيطين بنسبة 50% لمدة 3ث ويتلقون 125/212.5/300 (+50% قوة القدرة) ضرر سحر.",
+            "details": "تبلغ مدة الصعق الدنيا 1ث.",
+            "markup": "تطلق آش سهم كريستال جليديًا في خط مستقيم <status>فيصعق</status> بطلًا معاديًا ويلحق <magicDamage><number of=\"RMainDamage\">250/425/600 (+100% قوة القدرة)</number> ضرر سحر</magicDamage>. تزداد مدة <status>الصعق</status> بحسب المسافة المقطوعة، لحدٍ أقصاه <number of=\"MaxStunDuration\">3.5</number>ث. يتم <status>إبطاء</status> الأعداء المحيطين بنسبة <number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">50%</number> لمدة <number of=\"SlowDuration\">3</number>ث ويتلقون <magicDamage><number of=\"{6b932875}\">125/212.5/300 (+50% قوة القدرة)</number> ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "250/425/600"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "AreaDamageMod": [
+                    0.5
+                ],
+                "MaxStunDuration": [
+                    3.5
+                ],
+                "MinStunDuration": [
+                    1
+                ],
+                "MovementSpeedMod": [
+                    -0.5
+                ],
+                "RBaseDamage": [
+                    250,
+                    425,
+                    600
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowRadius": [
+                    400
+                ],
+                "StunDurationPerDistance": [
+                    0.00125
+                ]
+            },
+            "formulas": {
+                "RMainDamage": {
+                    "text": "250/425/600 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                425,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{6b932875}": {
+                    "text": "125/212.5/300 (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                212.5,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheEnchantedCrystalArrow",
+                    "movement": "accelerating",
+                    "speed": 1500,
+                    "width": 130,
+                    "minSpeed": 1500,
+                    "maxSpeed": 2100,
+                    "acceleration": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "هجوم تلقائي",
+        "إعاقة تحكم"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.33328003,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AsheBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AsheCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AsheBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

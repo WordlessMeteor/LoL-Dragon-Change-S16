@@ -1,0 +1,1144 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "Elise",
+    "title": "A Aranha Rainha",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "Aranha Rainha",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "Forma Humana: acertos de Habilidade armazenam Crias dormentes. Forma de Aranha: Ataques causam Dano Mágico adicional e suas Crias atacam junto com você.",
+            "description": "Forma Humana: acertos de Habilidade concedem Crias dormentes, até um máximo de 2/3/4/5.\nForma de Aranha: Ataques causam 10/20/30/40 (+30% PdH) de Dano Mágico adicional, e suas Crias atacam inimigos próximos, causando 10/20/30/40 (+10% PdH) de Dano Físico cada uma.",
+            "details": "As Crias têm 90–260 (Nível 1–18) de Vida, 30/50/70/90 de Armadura e 50/70/90/110 de Resistência Mágica , e sofrem apenas 75% de dano de área de ação.",
+            "markup": "<keywordMajor>Forma Humana</keywordMajor>: acertos de Habilidade concedem <keywordMajor>Crias</keywordMajor> dormentes, até um máximo de <scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus>.<br><br><keywordMajor>Forma de Aranha</keywordMajor>: Ataques causam <magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% PdH)</number> de Dano Mágico adicional</magicDamage>, e suas <keywordMajor>Crias</keywordMajor> atacam inimigos próximos, causando <physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% PdH)</number> de Dano Físico</physicalDamage> cada uma.",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PdH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PdH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "Neurotoxina / Mordida Venenosa",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Forma Humana: o dano aumenta com base na Vida atual do inimigo. Forma de Aranha: avança contra um inimigo, causando mais dano conforme a Vida dele diminui.",
+            "description": "Forma Humana: cospe neurotoxina, causando 40/80/120/160/200 mais 8% (+3% / 100 PdH) da Vida atual do alvo como Dano Mágico. O dano com base na Vida tem um limite de 60/120/180/240/300 contra monstros.",
+            "details": "Forma de Aranha: avança contra um inimigo, causando 60/110/160/210/260 mais 8% (+3% / 100 PdH) da Vida perdida do alvo como Dano Mágico. O dano com base na Vida tem um limite de 60/120/180/240/300 contra monstros.",
+            "markup": "<keywordMajor>Forma Humana</keywordMajor>: cospe neurotoxina, causando <magicDamage><number of=\"BaseDamage\">40/80/120/160/200</number> mais <number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 PdH)</number> da Vida atual do alvo como Dano Mágico</magicDamage>. O dano com base na Vida tem um limite de <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> contra monstros.",
+            "levelUp": [
+                {
+                    "name": "Dano de Neurotoxina",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Limite de dano da Neurotoxina contra monstros",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "Dano de Mordida Venenosa",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Limite de dano de Mordida Venenosa contra monstros",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 PdH",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% Vida atual do alvo) (+0.03% PdH × Vida atual do alvo)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% PdH × Vida atual do alvo",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% Vida atual do alvo",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "Mordida Venenosa / Neurotoxina",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "Avança contra um inimigo, causando mais dano conforme a Vida dele diminui.",
+                    "description": "Forma de Aranha: avança contra um inimigo, causando 60/110/160/210/260 mais 8% (+3% / 100 PdH) da Vida perdida do alvo como Dano Mágico. O dano com base na Vida tem um limite de 60/120/180/240/300 contra monstros.",
+                    "details": "Forma Humana: cospe neurotoxina, causando 40/80/120/160/200 mais 8% (+3% / 100 PdH) da Vida atual do alvo como Dano Mágico. O dano com base na Vida tem um limite de 60/120/180/240/300 contra monstros.",
+                    "markup": "<keywordMajor>Forma de Aranha</keywordMajor>: avança contra um inimigo, causando <magicDamage><number of=\"BaseDamage\">60/110/160/210/260</number> mais <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 PdH)</number> da Vida perdida do alvo como Dano Mágico</magicDamage>. O dano com base na Vida tem um limite de <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> contra monstros.",
+                    "levelUp": [
+                        {
+                            "name": "Dano de Neurotoxina",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "Limite de dano da Neurotoxina contra monstros",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "Custo de Mana",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "Dano de Mordida Venenosa",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "Limite de dano de Mordida Venenosa contra monstros",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 PdH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 PdH",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% Vida perdida do alvo) (+0.03% PdH × Vida perdida do alvo)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% PdH × Vida perdida do alvo",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% Vida perdida do alvo",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "Cria Volátil / Frenesi Aracnídeo",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Manda uma Cria explosiva perseguir inimigos próximos.",
+            "description": "Forma Humana: invoca uma Cria explosiva para perseguir inimigos próximos. Ela explode ao contato ou após 3s e causa 75/125/175/225/275 (+80% PdH) de Dano Mágico.",
+            "details": "Forma de Aranha Passivo: as Crias recebem 5/10/15/20/25% de Velocidade de Ataque.\nAtivo: concede a si e às Crias 60/80/100/120/140% de Velocidade de Ataque por 3s. Durante o frenesi, seus Ataques e os das Crias recuperam 4 (+4% PdH) de Vida para você.",
+            "markup": "<keywordMajor>Forma Humana</keywordMajor>: invoca uma Cria explosiva para perseguir inimigos próximos. Ela explode ao contato ou após <number of=\"TimeToExplode\">3</number>s e causa <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% PdH)</number> de Dano Mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano de Cria Volátil",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Custo de Mana de Cria Volátil",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Velocidade de Ataque passiva das Crias",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Velocidade de Ataque de Frenesi Aracnídeo",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "Frenesi Aracnídeo",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Suas Crias recebem Velocidade de Ataque passiva. Ative para aumentar a Velocidade de Ataque de Elise e suas Crias. Os seus Ataques e os das Crias curam Elise enquanto a Habilidade está ativa.",
+                    "description": "Forma de Aranha Passivo: as Crias recebem 5/10/15/20/25% de Velocidade de Ataque.\nAtivo: concede a si e às Crias 60/80/100/120/140% de Velocidade de Ataque por 3s. Durante o frenesi, seus Ataques e os das Crias recuperam 4 (+4% PdH) de Vida para você.",
+                    "details": "Forma Humana: invoca uma Cria explosiva para perseguir inimigos próximos. Ela explode ao contato ou após 3s e causa 75/125/175/225/275 (+80% PdH) de Dano Mágico.",
+                    "markup": "<keywordMajor>Forma de Aranha</keywordMajor> <spellPassive>Passivo:</spellPassive> as <keywordMajor>Crias</keywordMajor> recebem <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> de Velocidade de Ataque</attackSpeed>.<br><br><spellActive>Ativo:</spellActive> concede a si e às <keywordMajor>Crias</keywordMajor> <attackSpeed><number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number> de Velocidade de Ataque</attackSpeed> por <number of=\"SpiderWDuration\">3</number>s. Durante o frenesi, seus Ataques e os das Crias recuperam <healing><number of=\"TotalHealing\">4 (+4% PdH)</number> de Vida</healing> para você.",
+                    "levelUp": [
+                        {
+                            "name": "Dano de Cria Volátil",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "Custo de Mana de Cria Volátil",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "Velocidade de Ataque passiva das Crias",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "Velocidade de Ataque de Frenesi Aracnídeo",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% PdH",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "Casulo / Rapel",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Dispara um casulo que atordoa o primeiro inimigo atingido e o revela se não estiver invisível.",
+            "description": "Forma Humana: dispara um casulo que Revela e Atordoa o alvo por 1.5s.",
+            "details": "Casulo não revela unidades Invisíveis.",
+            "markup": "<keywordMajor>Forma Humana</keywordMajor>: dispara um casulo que <status>Revela</status> e <status>Atordoa</status> o alvo por <number of=\"HumanEDuration\">1.5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga de Casulo",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Tempo de Recarga de Rapel",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "Rapel / Casulo",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "Ascende com suas Crias, tornando-se inalvejável, e depois desce sobre um inimigo.",
+                    "description": "Forma de Aranha: ascende com suas Crias, tornando-se Inalvejável e revelando inimigos próximos. Reconjure em um inimigo para descer sobre ele.",
+                    "details": "Forma Humana: dispara um casulo que Revela e Atordoa o alvo por 1.5s.",
+                    "markup": "<keywordMajor>Forma de Aranha</keywordMajor>: ascende com suas <keywordMajor>Crias</keywordMajor>, tornando-se Inalvejável e revelando inimigos próximos. <recast>Reconjure</recast> em um inimigo para descer sobre ele.",
+                    "levelUp": [
+                        {
+                            "name": "Tempo de Recarga de Casulo",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "Tempo de Recarga de Rapel",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "Forma de Aranha",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Transforma-se em uma aranha, recebendo Ataques corpo a corpo, Velocidade de Movimento e novas Habilidades, além de invocar as Crias dormentes.",
+            "description": "Assume a Forma de Aranha, passando a realizar Ataques corpo a corpo, causando 10/20/30/40 (+30% PdH) de Dano Mágico adicional ao contato e invocando suas Crias dormentes. Elas atacam e causam 10/20/30/40 (+10% PdH) de Dano Físico cada uma.",
+            "details": "Retorna à Forma Humana. Suas Crias entram em estado de dormência.",
+            "markup": "Assume a <keywordMajor>Forma de Aranha</keywordMajor>, passando a realizar Ataques corpo a corpo, causando <magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% PdH)</number> de Dano Mágico adicional</magicDamage> ao contato e invocando suas <keywordMajor>Crias</keywordMajor> dormentes. Elas atacam e causam <physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% PdH)</number> de Dano Físico</physicalDamage> cada uma.",
+            "levelUp": [
+                {
+                    "name": "Dano de Ataque na Forma de Aranha",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Dano de Ataque das Crias",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Limite de Crias",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "Armadura das Crias",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "Resistência Mágica das Crias",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PdH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PdH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "Forma Humana",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "Volta para a Forma Humana e armazena as Crias para a próxima transformação.",
+                    "description": "Retorna à Forma Humana. Suas Crias entram em estado de dormência.",
+                    "details": "Assume a Forma de Aranha, passando a realizar Ataques corpo a corpo, causando 10/20/30/40 (+30% PdH) de Dano Mágico adicional ao contato e invocando suas Crias dormentes. Elas atacam e causam 10/20/30/40 (+10% PdH) de Dano Físico cada uma.",
+                    "markup": "Retorna à <keywordMajor>Forma Humana</keywordMajor>. Suas <keywordMajor>Crias</keywordMajor> entram em estado de dormência.",
+                    "levelUp": [
+                        {
+                            "name": "Dano de Ataque na Forma de Aranha",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Dano de Ataque das Crias",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Limite de Crias",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "Armadura das Crias",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "Resistência Mágica das Crias",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Metamorfo",
+        "Dano explosivo"
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

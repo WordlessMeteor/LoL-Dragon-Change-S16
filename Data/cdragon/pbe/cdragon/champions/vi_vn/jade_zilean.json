@@ -1,0 +1,479 @@
+{
+    "id": 60026,
+    "alias": "Jade_Zilean",
+    "name": "Zilean",
+    "title": "Giám Hộ Thời Gian",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60026.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 14.55,
+        "armorPerLevel": 3.8,
+        "attackDamage": 51.6,
+        "attackDamagePerLevel": 3,
+        "attackRange": 600,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 451,
+        "healthPerLevel": 71,
+        "healthRegen": 1.02,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "mana": 320,
+        "manaPerLevel": 60,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 185,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ZileanPassive",
+            "name": "Kiến Thức Uyên Bác",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_slow.png",
+            "ranks": 1,
+            "summary": "Zilean và các đồng minh của ông nhận thêm kinh nghiệm.",
+            "description": "Zilean và các đồng minh của ông nhận 8% kinh nghiệm cộng thêm.\nTổng kinh nghiệm cộng thêm mang lại cho đội của bạn: @f1@.",
+            "markup": "Zilean và các đồng minh của ông nhận <number of=\"BonusExperiencePercent\" unit=\"%\">8%</number> kinh nghiệm cộng thêm.<br><br>Tổng kinh nghiệm cộng thêm mang lại cho đội của bạn: <scaleArmor>@f1@</scaleArmor>.",
+            "values": {
+                "BonusExperiencePercent": [
+                    8
+                ]
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ZileanQ",
+            "name": "Bom Hẹn Giờ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_chronoblast.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 Năng Lượng",
+            "range": [
+                650
+            ],
+            "summary": "Zilean đặt một quả bom hẹn giờ lên mục tiêu, thứ sẽ gây sát thương cho kẻ địch xung quanh khi nó hết hạn.",
+            "description": "Zilean đặt một quả bom nổ chậm lên một mục tiêu. Sau 4 giây quả bom này sẽ phát nổ, gây 90/145/200/260/320 (+90% SMPT) sát thương phép lên tất cả kẻ địch xung quanh.\nĐặt quả Bom Hẹn Giờ thứ hai lên cùng mục tiêu sẽ kích nổ quả đầu tiên ngay lập tức.",
+            "markup": "Zilean đặt một quả bom nổ chậm lên một mục tiêu. Sau <number of=\"CountdownTimer\">4</number> giây quả bom này sẽ phát nổ, gây <magicDamage><number of=\"TotalDamage\">90/145/200/260/320 (+90% SMPT)</number> sát thương phép</magicDamage> lên tất cả kẻ địch xung quanh.<br><br>Đặt quả <spellName>Bom Hẹn Giờ</spellName> thứ hai lên cùng mục tiêu sẽ kích nổ quả đầu tiên ngay lập tức.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "90/145/200/260/320"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    260,
+                    320
+                ],
+                "CountdownTimer": [
+                    4
+                ],
+                "ExplosionRadius": [
+                    350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/145/200/260/320 (+90% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SMPT",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ZileanW",
+            "name": "Rút Ngắn Thời Gian",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_recall.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                15,
+                12,
+                9,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Năng Lượng",
+            "range": [
+                600
+            ],
+            "summary": "Zilean giảm hồi chiêu cho tất cả kỹ năng khác của ông.",
+            "description": "Zilean giảm hồi chiêu cho tất cả Kỹ Năng khác của ông đi 10 giây.",
+            "markup": "Zilean giảm hồi chiêu cho tất cả Kỹ Năng khác của ông đi <number of=\"CooldownRefund\">10</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "18/15/12/9/6"
+                }
+            ],
+            "values": {
+                "CooldownRefund": [
+                    10
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ZileanE",
+            "name": "Bẻ Cong Thời Gian",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_haste.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Năng Lượng",
+            "range": [
+                650
+            ],
+            "summary": "Zilean tăng tốc độ di chuyển của một tướng đồng minh hoặc làm chậm một tướng địch.",
+            "description": "Zilean tăng Tốc Độ Di Chuyển của một tướng đồng minh hoặc Làm Chậm một tướng địch đi 55% trong 2.5/3.25/4/4.75/5.5 giây.",
+            "markup": "Zilean tăng <speed>Tốc Độ Di Chuyển</speed> của một tướng đồng minh hoặc <status>Làm Chậm</status> một tướng địch đi <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">55%</number> trong <number of=\"Duration\">2.5/3.25/4/4.75/5.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "2.5/3.25/4/4.75/5.5"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5,
+                    3.25,
+                    4,
+                    4.75,
+                    5.5
+                ],
+                "MoveSpeedMod": [
+                    0.55
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ZileanR",
+            "name": "Đảo Ngược Thời Gian",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_timetwister.png",
+            "ranks": 3,
+            "cooldown": [
+                180
+            ],
+            "cost": [
+                125,
+                150,
+                175
+            ],
+            "costText": "125/150/175 Năng Lượng",
+            "range": [
+                900
+            ],
+            "summary": "Zilean đánh dấu bản thân hoặc một tướng đồng minh bằng một cổ ngữ thời gian. Nếu họ chịu sát thương đoạt mạng, thay vào đó họ sẽ du hành ngược thời gian và được hồi máu.",
+            "description": "Zilean đánh dấu bản thân hoặc một tướng đồng minh bằng một cổ ngữ thời gian trong 7 giây. Nếu họ chịu sát thương đoạt mạng, thay vào đó họ sẽ du hành ngược thời gian, phục hồi lại 600/850/1100 (+200% SMPT) Máu.",
+            "markup": "Zilean đánh dấu bản thân hoặc một tướng đồng minh bằng một cổ ngữ thời gian trong <number of=\"RDuration\">7</number> giây. Nếu họ chịu sát thương đoạt mạng, thay vào đó họ sẽ du hành ngược thời gian, phục hồi lại <healing><number of=\"RTotalHeal\">600/850/1100 (+200% SMPT)</number> Máu</healing>.",
+            "levelUp": [
+                {
+                    "name": "Hồi máu",
+                    "text": "600/850/1100"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "125/150/175"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "RBaseHeal": [
+                    600,
+                    850,
+                    1100
+                ],
+                "RDuration": [
+                    7
+                ],
+                "ReviveStateDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "RTotalHeal": {
+                    "text": "600/850/1100 (+200% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                600,
+                                850,
+                                1100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% SMPT",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Khống Chế",
+        "Bảo Hộ Đồng Đội"
+    ],
+    "attack": {
+        "castTime": 0.288,
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ZileanBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ZileanCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ZileanBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

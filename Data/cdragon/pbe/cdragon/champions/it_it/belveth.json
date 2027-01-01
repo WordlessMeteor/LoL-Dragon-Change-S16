@@ -1,0 +1,1146 @@
+{
+    "id": 200,
+    "alias": "Belveth",
+    "name": "Bel'Veth",
+    "title": "l'imperatrice del Vuoto",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/200.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 28,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 1.5,
+        "attackRange": 150,
+        "attackSpeed": 0.67,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 105,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BelvethPassive",
+            "name": "Morte indaco",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belveth_passive.png",
+            "ranks": 1,
+            "summary": "Bel'Veth ottiene cariche di velocità d'attacco permanente dopo aver abbattuto campioni, minion e mostri grandi. Ottiene anche velocità d'attacco bonus temporanea dopo aver usato un'abilità.",
+            "description": "Dopo aver usato un'abilità, Bel'Veth diventa spettrale e ottiene 20% velocità d'attacco per 3 secondo/i.\nBel'Veth ottiene 1 carica Indaco per le eliminazioni di minion e mostri grandi e 2 cariche Indaco per le eliminazioni di campioni e di mostri epici. Ogni carica conferisce permanentemente 0.1–2% (Livello 1–18) velocità d'attacco.\nVelocità d'attacco bonus totale: 0.1–2% (Livello 1–18) per carica",
+            "details": "Bel'Veth non ottiene velocità d'attacco quando sale di livello e non ha alcun limite massimo di velocità d'attacco.\nSpettralità permette di attraversare le altre unità.",
+            "markup": "Dopo aver usato un'abilità, Bel'Veth diventa spettrale e ottiene <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> velocità d'attacco</attackSpeed> per <number of=\"SheenDuration\">3</number> secondo/i.<br><br>Bel'Veth ottiene <keywordMajor><number of=\"MonsterStacks\">1</number> carica Indaco</keywordMajor> per le eliminazioni di minion e mostri grandi e <keywordMajor><number of=\"ChampionStacks\">2</number> cariche Indaco</keywordMajor> per le eliminazioni di campioni e di mostri epici. Ogni carica conferisce permanentemente <attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–2% (Livello 1–18)</number> velocità d'attacco</attackSpeed>.<br><br><attackSpeed>Velocità d'attacco</attackSpeed> bonus totale: <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–2% (Livello 1–18) per carica</number></attackSpeed>",
+            "values": {
+                "ARAMBonusStacks": [
+                    1
+                ],
+                "ASPerStackInitialBonusPerLevel": [
+                    0.05
+                ],
+                "ASPerStackLevel11BonusPerLevel": [
+                    0.15
+                ],
+                "ASPerStackLevel1Value": [
+                    0.1
+                ],
+                "ASPerStackLevel6BonusPerLevel": [
+                    0.1
+                ],
+                "AdditionalBonusAtThisLevel": [
+                    0
+                ],
+                "AttackADRatio": [
+                    1
+                ],
+                "BaronBuffDuration": [
+                    180
+                ],
+                "BrawlBonusStacks": [
+                    2
+                ],
+                "ChampionStacks": [
+                    2
+                ],
+                "MonsterStacks": [
+                    1
+                ],
+                "OnHitRatio": [
+                    1
+                ],
+                "SheenDuration": [
+                    3
+                ],
+                "SheenNumberOfAttacks": [
+                    2
+                ],
+                "TakedownDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AttackSpeedPerStack": {
+                    "text": "0.1–2 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "SheenSpeedPerStack": {
+                    "text": "20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackSpeedFromStacks": {
+                    "text": "0.1–2 (Livello 1–18) per carica",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.1–2 (Livello 1–18) per carica",
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ASPerStackLevel11BonusPerLevel": [
+                            0.1
+                        ],
+                        "ASPerStackLevel6BonusPerLevel": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "AttackSpeedPerStack": {
+                            "text": "0.1–1.5 (Livello 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalAttackSpeedFromStacks": {
+                            "text": "0.1–1.5 (Livello 1–18) per carica",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.1–1.5 (Livello 1–18) per carica",
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Dopo aver usato un'abilità, Bel'Veth diventa spettrale e ottiene 20% velocità d'attacco per 3 secondo/i.\nBel'Veth ottiene 1 carica Indaco per le eliminazioni di minion e mostri grandi e 2 cariche Indaco per le eliminazioni di campioni e di mostri epici. Ogni carica conferisce permanentemente 0.1–1.5% (Livello 1–18) velocità d'attacco.\nVelocità d'attacco bonus totale: 0.1–1.5% (Livello 1–18) per carica",
+                    "markup": "Dopo aver usato un'abilità, Bel'Veth diventa spettrale e ottiene <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> velocità d'attacco</attackSpeed> per <number of=\"SheenDuration\">3</number> secondo/i.<br><br>Bel'Veth ottiene <keywordMajor><number of=\"MonsterStacks\">1</number> carica Indaco</keywordMajor> per le eliminazioni di minion e mostri grandi e <keywordMajor><number of=\"ChampionStacks\">2</number> cariche Indaco</keywordMajor> per le eliminazioni di campioni e di mostri epici. Ogni carica conferisce permanentemente <attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–1.5% (Livello 1–18)</number> velocità d'attacco</attackSpeed>.<br><br><attackSpeed>Velocità d'attacco</attackSpeed> bonus totale: <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–1.5% (Livello 1–18) per carica</number></attackSpeed>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "BelvethPassiveMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "BelvethQ",
+            "name": "Impulso del Vuoto",
+            "icon": "game/assets/characters/belveth/hud/icons2d/bv_q_1.png",
+            "ranks": 5,
+            "cooldown": [
+                4,
+                3.25,
+                2.5,
+                1.75,
+                1
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                450
+            ],
+            "summary": "Bel'Veth scatta nella direzione scelta e danneggia tutti i nemici che attraversa.",
+            "description": "Bel'Veth scatta, infliggendo 12/14/16/18/20 (+105% attacco fisico) danni fisici ai nemici che attraversa.\nOgni direzione ha una ricarica unica di @f1@ secondi che decresce con la velocità d'attacco.",
+            "details": "Applica effetti sul colpo al primo bersaglio colpito.\nOgni 1% di velocità d'attacco è equivalente a 0.2 velocità abilità per la ricarica in base alla direzione di questa abilità.\nBel'Veth infligge ulteriori 70 danni fisici ai mostri.",
+            "markup": "Bel'Veth scatta, infliggendo <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+105% attacco fisico)</number> danni fisici</physicalDamage> ai nemici che attraversa.<br><br>Ogni direzione ha una ricarica unica di @f1@ secondi che decresce con la <attackSpeed>velocità d'attacco</attackSpeed>.<br>",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "Ricarica per direzione",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "4/3.25/2.5/1.75/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "AttackSpeed": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    2
+                ],
+                "BaseDashSpeed": [
+                    850
+                ],
+                "BaseHealthSteal": [
+                    0.01,
+                    0.02,
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "CDReduction": [
+                    0.5
+                ],
+                "Damage": [
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "DashDistance": [
+                    400
+                ],
+                "MaxDistanceOverWalls": [
+                    625
+                ],
+                "MinonMod": [
+                    1
+                ],
+                "MonsterMod": [
+                    70
+                ],
+                "NumberOfAttacks": [
+                    2
+                ],
+                "PerSideCDAttackSpeedMultiplier": [
+                    0.2
+                ],
+                "PerSideCooldown": [
+                    16,
+                    15,
+                    14,
+                    13,
+                    12
+                ],
+                "RiftDashSpeed": [
+                    1500
+                ],
+                "SpeedDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "12/14/16/18/20 (+105% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% attacco fisico",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{290ee56e}": {
+                    "text": "100% × velocità d'attacco",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "100% × velocità d'attacco",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "12/14/16/18/20 (+95% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        14,
+                                        16,
+                                        18,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "95% attacco fisico",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bel'Veth scatta, infliggendo 12/14/16/18/20 (+95% attacco fisico) danni fisici ai nemici che attraversa.\nOgni direzione ha una ricarica unica di @f1@ secondi che decresce con la velocità d'attacco.",
+                    "markup": "Bel'Veth scatta, infliggendo <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+95% attacco fisico)</number> danni fisici</physicalDamage> ai nemici che attraversa.<br><br>Ogni direzione ha una ricarica unica di @f1@ secondi che decresce con la <attackSpeed>velocità d'attacco</attackSpeed>.<br>"
+                },
+                "URF": {
+                    "values": {
+                        "PerSideCooldown": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation"
+        },
+        {
+            "slot": "W",
+            "spell": "BelvethW",
+            "name": "Disorientamento",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                715
+            ],
+            "summary": "Bel'Veth colpisce il terreno con la coda, danneggiando, lanciando in aria e rallentando i nemici.",
+            "description": "Bel'Veth colpisce il terreno con la coda, infliggendo 80/140/200/260/320 (+150% potere magico bonus) danni magici, lanciando in aria i nemici per 0.6/0.7/0.8/0.9/1 secondi e rallentandoli del 30% per 2 secondi. Se un campione viene colpito, ripristina la ricarica di Impulso del Vuoto in quella direzione.",
+            "markup": "Bel'Veth colpisce il terreno con la coda, infliggendo <magicDamage><number of=\"Damage\">80/140/200/260/320 (+150% potere magico bonus)</number> danni magici</magicDamage>, <status>lanciando in aria</status> i nemici per <number of=\"Duration\">0.6/0.7/0.8/0.9/1</number> secondi e <status>rallentandoli</status> del <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30%</number> per <number of=\"SlowDuration\">2</number> secondi. Se un campione viene colpito, ripristina la ricarica di <spellName>Impulso del Vuoto</spellName> in quella direzione.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Durata lancio",
+                    "text": "0.6/0.7/0.8/0.9/1"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "Duration": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+150% potere magico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "150% potere magico bonus",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BelvethW",
+                    "speed": 300000,
+                    "width": 100,
+                    "castRange": [
+                        715
+                    ]
+                }
+            ],
+            "castRange": [
+                715
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BelvethE",
+            "name": "Gorgo imperiale",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethe.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                500
+            ],
+            "summary": "Bel'Veth si ferma sul posto e crea attorno a sé un turbinio di fendenti che bersaglia il nemico con la salute più bassa e le conferisce rubavita e riduzione dei danni.",
+            "description": "Bel'Veth canalizza e colpisce attorno a sé e ottiene 20/30/40/50/60% riduzione dei danni, 20/25/30/35/40% di rubavita e attacca @f2.0@ volte nell'arco di 1.5 secondi con un numero di attacchi che aumenta con la velocità d'attacco. Ogni attacco colpisce il nemico con meno salute, infliggendo da 10/12/14/16/18 (+12% attacco fisico) a 20/24/28/32/36 (+24% attacco fisico) danni fisici in base alla salute mancante del bersaglio.\nUtilizzare un'altra abilità o lanciarla di nuovo termina l'abilità in anticipo.",
+            "details": "Gli attacchi da questa abilità infliggono 200% danni ai mostri e applicano effetti sul colpo a una percentuale da un 12% a un 24% dell'efficacia in base alla salute mancante del bersaglio.",
+            "markup": "Bel'Veth canalizza e colpisce attorno a sé e ottiene <number of=\"DRPercent\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> riduzione dei danni, <number of=\"TotalLifesteal\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> di rubavita e attacca @f2.0@ volte nell'arco di <number of=\"TotalDuration\">1.5</number> secondi con un numero di attacchi che aumenta con la <attackSpeed>velocità d'attacco</attackSpeed>. Ogni attacco colpisce il nemico con meno salute, infliggendo da <physicalDamage><number of=\"DamagePerStrike\">10/12/14/16/18 (+12% attacco fisico)</number></physicalDamage> a <physicalDamage><number of=\"MaxDamagePerStrikeTooltip\">20/24/28/32/36 (+24% attacco fisico)</number> danni fisici</physicalDamage> in base alla salute mancante del bersaglio.<br><br>Utilizzare un'altra abilità o <recast>lanciarla di nuovo</recast> termina l'abilità in anticipo.<br>",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "10/12/14/16/18"
+                },
+                {
+                    "name": "Riduzione danni",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Rubavita",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "24/21/18/15/12"
+                }
+            ],
+            "values": {
+                "AttackSpeedMult": [
+                    8
+                ],
+                "BonusLifeSteal": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "DRPercent": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "DamagePerHit": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18
+                ],
+                "MissingHealthMult": [
+                    1
+                ],
+                "MonsterMod": [
+                    2
+                ],
+                "NumberOfStrikes": [
+                    6
+                ],
+                "OnHitRatio": [
+                    0.12
+                ],
+                "TotalDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamagePerStrike": {
+                    "text": "10/12/14/16/18 (+12% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% attacco fisico",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerStrikeTooltip": {
+                    "text": "20/24/28/32/36 (+24% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "24% attacco fisico",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalLifesteal": {
+                    "text": "20/25/30/35/40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalStrikes": {
+                    "text": "6 (+2.4 × velocità d'attacco bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "2.4 × velocità d'attacco bonus",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitRatio": [
+                            0.08
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f2.0"
+            ],
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "self",
+            "isChannel": true
+        },
+        {
+            "slot": "R",
+            "spell": "BelvethR",
+            "name": "Banchetto infinito",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethr.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                450
+            ],
+            "summary": "Bel'Veth consuma i resti di corallo del Vuoto e assume la sua Vera forma, aumentando la salute massima, la gittata d'attacco e la velocità d'attacco. Consumare i resti di corallo del Vuoto di un mostro epico del Vuoto le conferisce il potere di evocare remore del Vuoto.",
+            "description": "Passiva: gli attacchi infliggono 2/4/6 (+3% attacco fisico bonus) danni puri aggiuntivi, cumulabili all'infinito. Le eliminazioni contro campioni e mostri epici lasciano cadere un pezzo di corallo del Vuoto.\nAttiva: Bel'Veth consuma un corallo del Vuoto, ottenendo 1 carica Indaco e attivando la sua Vera forma. Consumando corallo del Vuoto da mostri epici del Vuoto, Bel'Veth fa rinascere i minion che muoiono nelle sue vicinanze come remore del Vuoto. Quando lancia, Bel'Veth rallenta i nemici nelle vicinanze prima di esplodere, infliggendo 150/200/250 (+150% potere magico) + 20% danni puri in base alla salute mancante.\nNella sua Vera forma, Bel'Veth ottiene 100/250/400 (+150% potere magico) (+150% attacco fisico bonus) salute massima, 25/75/125 gittata d'attacco, 6/13/20% velocità d'attacco totale e Impulso del Vuoto può attraversare i muri.\nLa Vera forma dura 45 secondi, aumentati a 90 secondi a 40 cariche Indaco. A 80 cariche Indaco, la Vera forma dura fino alla morte.",
+            "details": "Le remore del Vuoto contano come minion in corsia con 20/45/70% salute e 110% attacco fisico.\nIl rallentamento applicato passa al 99% quando Bel'Veth consuma corallo del Vuoto.\nLa passiva infligge un massimo di 16/32/48 (+24% attacco fisico bonus) danni puri ai mostri epici.\nMentre è nella Vera forma, consumare coralli del Vuoto rinnova la durata della forma e ripristina 100/250/400 salute.",
+            "markup": "<spellPassive>Passiva:</spellPassive> gli attacchi infliggono <trueDamage><number of=\"FinalOnHitDamage\">2/4/6 (+3% attacco fisico bonus)</number> danni puri</trueDamage> aggiuntivi, cumulabili all'infinito. Le eliminazioni contro campioni e mostri epici lasciano cadere un pezzo di corallo del Vuoto.<br><br><spellActive>Attiva:</spellActive> Bel'Veth consuma un corallo del Vuoto, ottenendo <keywordMajor><number of=\"PassiveStacksOnDevour\">1</number> carica Indaco</keywordMajor> e attivando la sua Vera forma. Consumando corallo del Vuoto da mostri epici del Vuoto, Bel'Veth fa rinascere i minion che muoiono nelle sue vicinanze come remore del Vuoto. Quando lancia, Bel'Veth <status>rallenta</status> i nemici nelle vicinanze prima di esplodere, infliggendo <trueDamage><number of=\"TotalExplosionDamage\">150/200/250 (+150% potere magico)</number> + <number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">20%</number> danni puri in base alla salute mancante</trueDamage>.<br><br>Nella sua Vera forma, Bel'Veth ottiene <healing><number of=\"MaxHealthOnDevour\">100/250/400 (+150% potere magico) (+150% attacco fisico bonus)</number> salute massima</healing>, <number of=\"BonusAARange\">25/75/125</number> gittata d'attacco, <attackSpeed><number of=\"TotalASMod\" times=\"100\" unit=\"%\">6/13/20%</number> velocità d'attacco totale</attackSpeed> e <spellName>Impulso del Vuoto</spellName> può attraversare i muri.<br><br><rules>La Vera forma dura <number of=\"SteroidDuration\">45</number> secondi, aumentati a <number of=\"SteroidDurationUpgrade\">90</number> secondi a <keywordMajor><number of=\"StackThresholdForUpgrade\">40</number> cariche Indaco</keywordMajor>. A <keywordMajor><number of=\"StackThresholdForPermanent\">80</number> cariche Indaco</keywordMajor>, la Vera forma dura fino alla morte.</rules><br><br><br>",
+            "levelUp": [
+                {
+                    "name": "Danni sul colpo",
+                    "text": "2/4/6"
+                },
+                {
+                    "name": "Danni da esplosione",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "Salute bonus",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "Velocità d'attacco",
+                    "text": "6/13/20%"
+                },
+                {
+                    "name": "Gittata",
+                    "text": "25/75/125"
+                },
+                {
+                    "name": "Remore del Vuoto - Salute",
+                    "text": "20/45/70%"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    500
+                ],
+                "BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "BaseMaxHealth": [
+                    100,
+                    250,
+                    400
+                ],
+                "BonusAARange": [
+                    25,
+                    75,
+                    125
+                ],
+                "CorpseDuration": [
+                    15
+                ],
+                "MaxEpicMonsterStacks": [
+                    8
+                ],
+                "MaxExecuteVsMonsters": [
+                    1500
+                ],
+                "MeleeVoidlingSkinScaleMod": [
+                    0.15
+                ],
+                "MinionRadius": [
+                    1000
+                ],
+                "MissingHealthDamage": [
+                    0.2
+                ],
+                "OOCMS": [
+                    0
+                ],
+                "OnHitDamage": [
+                    2,
+                    4,
+                    6
+                ],
+                "PassiveStacksOnDevour": [
+                    1
+                ],
+                "RPassiveStackDuration": [
+                    5
+                ],
+                "SizeIncreasePercent": [
+                    0.05,
+                    0.13,
+                    0.21
+                ],
+                "StackThresholdForPermanent": [
+                    80
+                ],
+                "StackThresholdForUpgrade": [
+                    40
+                ],
+                "SteroidDuration": [
+                    45
+                ],
+                "SteroidDurationUpgrade": [
+                    90
+                ],
+                "TotalASMod": [
+                    0.06,
+                    0.13,
+                    0.2
+                ],
+                "VoidDuration": [
+                    180
+                ],
+                "VoidlingADScale": [
+                    1.1
+                ],
+                "VoidlingHPScale": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "VoidlingMovementSpeedMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "FinalOnHitDamage": {
+                    "text": "2/4/6 (+3% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                4,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% attacco fisico bonus",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthOnDevour": {
+                    "text": "100/250/400 (+150% potere magico) (+150% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                250,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% potere magico",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% attacco fisico bonus",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxMonsterOnHitTooltip": {
+                    "text": "16/32/48 (+24% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                32,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "24% attacco fisico bonus",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalExplosionDamage": {
+                    "text": "150/200/250 (+150% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% potere magico",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Auto-attacco",
+        "Mobilità"
+    ],
+    "since": "12.11",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01453
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BelvethBasicAttack",
+            "probability": 1,
+            "castTime": 0.22,
+            "totalTime": 1.493,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "BelvethBasicAttack2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

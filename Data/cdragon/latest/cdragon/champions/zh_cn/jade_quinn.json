@@ -1,0 +1,730 @@
+{
+    "id": 60133,
+    "alias": "Jade_Quinn",
+    "name": "奎因",
+    "title": "德玛西亚之翼",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60133.png",
+    "resource": "法力",
+    "stats": {
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 85,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 245,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_QuinnPassive",
+            "name": "侵扰",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_passive.png",
+            "ranks": 1,
+            "summary": "华洛周期性地标记敌人为易损状态，从而使奎因能够对其造成额外伤害。",
+            "description": "华洛周期性地给一个附近的敌人标记持续4.5秒的易损状态。奎因的攻击对易损敌人们造成25–215 (等级 1–18) (+50% 额外攻击力)额外物理伤害。",
+            "details": "冷却时间为10秒，如果奎因消耗了该标记则缩减至7.5–4.5 (等级 1–18)秒。",
+            "markup": "华洛周期性地给一个附近的敌人标记持续<number of=\"MarkDuration\">4.5</number>秒的<keywordMajor>易损</keywordMajor>状态。奎因的攻击对<keywordMajor>易损</keywordMajor>敌人们造成<physicalDamage><number of=\"BonusDamage\">25–215 (等级 1–18) (+50% 额外攻击力)</number>额外物理伤害</physicalDamage>。",
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "MarkCooldownPassive": [
+                    10
+                ],
+                "MarkCooldownRandomAdd": [
+                    2
+                ],
+                "MarkDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "25–215 (等级 1–18) (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{66b382eb}": {
+                    "text": "7.5–4.5 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7.5,
+                                7.32353,
+                                7.14706,
+                                6.97059,
+                                6.79412,
+                                6.61765,
+                                6.44118,
+                                6.26471,
+                                6.08824,
+                                5.91176,
+                                5.73529,
+                                5.55882,
+                                5.38235,
+                                5.20588,
+                                5.02941,
+                                4.85294,
+                                4.67647,
+                                4.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_QuinnQ",
+            "name": "炫目攻势",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                1025
+            ],
+            "summary": "华洛飞出去打击他途中的第一个敌人，从而对那个点附近的所有敌人造成伤害和致盲效果。",
+            "description": "作为奎因：华洛飞出去打击他途中的第一个敌人。他随后会攻击所有附近的敌人，造成70/110/150/190/230 (+50% 法术强度) (+65% 额外攻击力)物理伤害和持续1.5秒的致盲。\n作为华洛：攻击所有附近的敌人，造成70/110/150/190/230 (+50% 法术强度) (+65% 额外攻击力)物理伤害和持续1.5秒的致盲。",
+            "markup": "<keywordMajor>作为奎因</keywordMajor>：华洛飞出去打击他途中的第一个敌人。他随后会攻击所有附近的敌人，造成<physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% 法术强度) (+65% 额外攻击力)</number>物理伤害</physicalDamage>和持续<number of=\"BlindDuration\">1.5</number>秒的<status>致盲</status>。<br><br><keywordMajor>作为华洛</keywordMajor>：攻击所有附近的敌人，造成<physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% 法术强度) (+65% 额外攻击力)</number>物理伤害</physicalDamage>和持续<number of=\"BlindDuration\">1.5</number>秒的<status>致盲</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.65
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BlindDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% 法术强度) (+65% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% 额外攻击力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnQ",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        1050
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnQMelee",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        275
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_QuinnW",
+            "name": "敏锐感知",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "无消耗",
+            "range": [
+                2100
+            ],
+            "summary": "作为奎因的被动效果：在触发侵扰时获得持续若干秒的攻速和移速。\n作为华洛的被动效果：获得攻击速度。\n主动：显形奎因和华洛周围的一大片区域。",
+            "description": "作为奎因的被动效果：攻击一名易损目标会为奎因提供持续3秒的20/25/30/35/40%攻击速度和20/30/40/50/60移动速度。\n作为华洛的被动效果：获得40/50/60/70/80%攻击速度。\n主动：华洛显形附近的一大片区域，持续2秒。",
+            "markup": "<keywordMajor>作为奎因的被动效果</keywordMajor>：攻击一名<keywordMajor>易损</keywordMajor>目标会为奎因提供持续<number of=\"BuffDuration\">3</number>秒的<speed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>攻击速度</speed>和<speed><number of=\"MovespeedAmount\">20/30/40/50/60</number>移动速度</speed>。<br><br><keywordMajor>作为华洛的被动效果</keywordMajor>：获得<speed><number of=\"ValorAttackSpeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number>攻击速度</speed>。<br><br><keywordMajor>主动</keywordMajor>：华洛显形附近的一大片区域，持续<number of=\"VisionDuration\">2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "攻击速度",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "AttackSpeedBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "MovespeedAmount": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ValorAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "VisionDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    1950
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnWEnhanced",
+                    "speed": 2000,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnWTimingMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        150
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                2100
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_QuinnE",
+            "name": "旋翔掠杀",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 法力",
+            "range": [
+                700
+            ],
+            "summary": "奎因或华洛冲刺至一个敌人身旁，从而对目标造成伤害、击退和减速。如果作为奎因施放，则她会后跳远离该目标，从而保持她与目标相隔的距离并让华洛给其打上【侵扰】标记。",
+            "description": "作为奎因或华洛：对一个敌人进行冲刺，从而对该目标造成40/70/100/130/160 (+20% 额外攻击力)物理伤害、击退和在2秒里持续衰减的50%减速。\n作为奎因：除此之外，还会从她的目标处跳开，并且华洛会将其标记为易损。",
+            "details": "如果奎因起初与目标离得很近，则她会跳开得更远。",
+            "markup": "<keywordMajor>作为奎因或华洛</keywordMajor>：对一个敌人进行冲刺，从而对该目标造成<physicalDamage><number of=\"TotalDamage\">40/70/100/130/160 (+20% 额外攻击力)</number>物理伤害</physicalDamage>、<status>击退</status>和在<number of=\"SlowDecayTime\">2</number>秒里持续衰减的<number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number><status>减速</status>。<br><br><keywordMajor>作为奎因</keywordMajor>：除此之外，还会从她的目标处跳开，并且华洛会将其标记为<keywordMajor>易损</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDecayTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/70/100/130/160 (+20% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 额外攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                725
+            ],
+            "displayRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_QuinnR",
+            "name": "王牌搭档",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                700
+            ],
+            "summary": "华洛代替奎因出现在战场上，定位为一个高机动普攻型近战，从而获得移动速度并修改她的技能。再次施放可以进行【鹰翼天翔】，从而对附近的所有敌人造成伤害。",
+            "description": "作为奎因：华洛代替奎因出现在战场上，定位为一个高机动普攻型近战，持续20秒。华洛处于幽灵状态，并获得80/90/100%移动速度，在战斗状态下持续衰减至20/30/40%。华洛随后能够施放鹰翼天翔。\n作为华洛：奎因重返战场，从而对一个大范围内的所有敌人们造成100/150/200 (+50% 额外攻击力) - 200/300/400 (+100% 额外攻击力)物理伤害，基于他们各自的已损失生命值。",
+            "details": "如果【鹰翼天翔】在这个技能结束之前未被施放，那么它会自动施放。\n目标处于25%当前生命值时即可造成最大伤害。",
+            "markup": "<keywordMajor>作为奎因</keywordMajor>：华洛代替奎因出现在战场上，定位为一个高机动普攻型近战，持续<number of=\"TransformDuration\">20</number>秒。华洛处于<status>幽灵</status>状态，并获得<speed><number of=\"OoCMoveSpeed\" times=\"100\" unit=\"%\">80/90/100%</number>移动速度</speed>，在战斗状态下持续衰减至<number of=\"CombatMoveSpeed\" times=\"100\" unit=\"%\">20/30/40%</number>。华洛随后能够施放<keywordMajor>鹰翼天翔</keywordMajor>。<br><br><keywordMajor>作为华洛</keywordMajor>：奎因重返战场，从而对一个大范围内的所有敌人们造成<physicalDamage><number of=\"TotalDamage\">100/150/200 (+50% 额外攻击力)</number> - <number of=\"{ea331176}\">200/300/400 (+100% 额外攻击力)</number>物理伤害</physicalDamage>，基于他们各自的已损失生命值。",
+            "levelUp": [
+                {
+                    "name": "移动速度",
+                    "text": "80/90/100%"
+                },
+                {
+                    "name": "最小移动速度",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "最小伤害",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "BonusAttackRange": [
+                    -400
+                ],
+                "CombatMoveSpeed": [
+                    0.2,
+                    0.3,
+                    0.4
+                ],
+                "MSLossPerSecond": [
+                    0.5
+                ],
+                "MaximumDamageMod": [
+                    2
+                ],
+                "OoCMoveSpeed": [
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "OoCTimer": [
+                    4
+                ],
+                "TargetHPforMaxDamage": [
+                    0.25
+                ],
+                "TransformDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{ea331176}": {
+                    "text": "200/300/400 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "机动",
+        "单挑"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attack": {
+        "castTime": 0.26263264,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_QuinnBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_QuinnCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

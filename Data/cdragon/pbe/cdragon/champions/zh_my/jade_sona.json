@@ -1,0 +1,800 @@
+{
+    "id": 60037,
+    "alias": "Jade_Sona",
+    "name": "索娜",
+    "title": "琴仙",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60037.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 15.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 450,
+        "healthPerLevel": 70,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 310,
+        "manaPerLevel": 45,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SonaPassive",
+            "name": "力量和弦",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_powerchordcharged.png",
+            "ranks": 1,
+            "summary": "施放几次技能后，索娜的下一次普攻会造成额外魔法伤害，并使她的目标造成的伤害减少，持续数秒。",
+            "description": "施放3次技能后，下一次普攻会造成36–240 (等级 1–18)额外魔法伤害，并使她的目标造成的伤害减少30%，持续3秒。\n光环在停用后仍会持续2秒。",
+            "markup": "施放<number of=\"PowerChordPassiveCountMax\">3</number>次技能后，下一次普攻会造成<magicDamage><number of=\"PowerChordDamage\">36–240 (等级 1–18)</number>额外魔法伤害</magicDamage>，并使她的目标造成的伤害减少<number of=\"DamageDebuff\" unit=\"%\">30%</number>，持续<number of=\"DebuffDuration\">3</number>秒。<br><br><keywordMajor>光环</keywordMajor>在停用后仍会持续<number of=\"AuraPersistDuration\">2</number>秒。",
+            "values": {
+                "AuraPersistDuration": [
+                    2
+                ],
+                "DamageDebuff": [
+                    30
+                ],
+                "DebuffDuration": [
+                    3
+                ],
+                "GlobalCooldown": [
+                    2
+                ],
+                "PowerChordPassiveCountMax": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PowerChordDamage": {
+                    "text": "36–240 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                36,
+                                48,
+                                60,
+                                72,
+                                84,
+                                96,
+                                108,
+                                120,
+                                132,
+                                144,
+                                156,
+                                168,
+                                180,
+                                192,
+                                204,
+                                216,
+                                228,
+                                240
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_SonaPassive_Missile",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SonaQ",
+            "name": "英勇赞美诗",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_hymnofvalor.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 魔力",
+            "range": [
+                825
+            ],
+            "summary": "索娜演奏英勇赞美诗，为附近友方英雄提供额外伤害和魔法攻击。此外，施放此技能会发射音波，对距离最近的两名敌方英雄或野怪造成魔法伤害。",
+            "description": "持续光环：为附近的友方英雄提供6/8/10/12/14物理攻击和魔法攻击。\n主动：对距离最近的2名敌人造成60/110/160/210/260 (+50% 法术强度)魔法伤害（优先攻击英雄）。",
+            "markup": "<keywordMajor>持续光环：</keywordMajor>为附近的友方英雄提供<number of=\"APADBoost\">6/8/10/12/14</number><physicalDamage>物理攻击</physicalDamage>和<magicDamage>魔法攻击</magicDamage>。<br><br><spellActive>主动：</spellActive>对距离最近的<number of=\"EnemiesToHit\">2</number>名敌人造成<magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+50% 法术强度)</number>魔法伤害</magicDamage>（优先攻击英雄）。",
+            "levelUp": [
+                {
+                    "name": "光环伤害/魔法攻击",
+                    "text": "6/8/10/12/14"
+                },
+                {
+                    "name": "伤害",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APADBoost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "DamageMissile": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "EnemiesToHit": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaQ_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaQ_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaQ_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SonaW",
+            "name": "坚毅咏叹调",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_ariaofperseverance.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "索娜演奏坚毅咏叹调，为附近友方英雄提供额外物理防御和魔法防御。此外，施放此技能会奏响治愈旋律，为索娜和附近一名受伤的友军提供治疗。",
+            "description": "持续光环：为附近友方英雄提供8/12/16/20/24物理防御和魔法防御。\n主动：为索娜和附近生命值最低的友方英雄提供30/55/80/105/130 (+50% 法术强度)生命值的治疗。",
+            "markup": "<keywordMajor>持续光环：</keywordMajor>为附近友方英雄提供<number of=\"ARMRBoost\">8/12/16/20/24</number><scaleArmor>物理防御</scaleArmor>和<scaleMR>魔法防御</scaleMR>。<br><br><spellActive>主动：</spellActive>为索娜和附近生命值最低的友方英雄提供<healing><number of=\"Healing\">30/55/80/105/130 (+50% 法术强度)</number>生命值</healing>的治疗。",
+            "levelUp": [
+                {
+                    "name": "光环防御",
+                    "text": "8/12/16/20/24"
+                },
+                {
+                    "name": "治愈",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "ARMRBoost": [
+                    8,
+                    12,
+                    16,
+                    20,
+                    24
+                ],
+                "Heal": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ]
+            },
+            "formulas": {
+                "Healing": {
+                    "text": "30/55/80/105/130 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_SonaW_Aura",
+                    "name": "坚毅咏叹调",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/sona_ariaofperseverancegold.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        7
+                    ],
+                    "cost": [
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "60/65/70/75/80 魔力",
+                    "range": [
+                        1000
+                    ],
+                    "summary": "索娜演奏坚毅咏叹调，为附近友方英雄提供额外物理防御和魔法防御。此外，施放此技能会奏响治愈旋律，为索娜和附近一名受伤的友军提供治疗。",
+                    "description": "持续光环：为附近友方英雄提供3/6/9/12/15物理防御和魔法防御。\n主动：为索娜和附近生命值最低的友方英雄提供40/60/80/100/120 (+25% 法术强度)生命值的治疗。",
+                    "markup": "<keywordMajor>持续光环：</keywordMajor>为附近友方英雄提供<number of=\"ARMRBoost\">3/6/9/12/15</number><scaleArmor>物理防御</scaleArmor>和<scaleMR>魔法防御</scaleMR>。<br><br><spellActive>主动：</spellActive>为索娜和附近生命值最低的友方英雄提供<healing><number of=\"Healing\">40/60/80/100/120 (+25% 法术强度)</number>生命值</healing>的治疗。",
+                    "levelUp": [
+                        {
+                            "name": "光环防御",
+                            "text": "3/6/9/12/15"
+                        },
+                        {
+                            "name": "物理防御和魔法防御",
+                            "text": "3/6/9/12/15"
+                        },
+                        {
+                            "name": "治愈",
+                            "text": "40/60/80/100/120"
+                        },
+                        {
+                            "name": "魔力 消耗",
+                            "text": "60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ARMRBoost": [
+                            3,
+                            6,
+                            9,
+                            12,
+                            15
+                        ],
+                        "Heal": [
+                            40,
+                            60,
+                            80,
+                            100,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "Healing": {
+                            "text": "40/60/80/100/120 (+25% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% 法术强度",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "Jade_SonaW_Attack",
+                            "speed": 1500,
+                            "castRange": [
+                                550
+                            ]
+                        },
+                        {
+                            "spell": "Jade_SonaW_AttackUpgrade",
+                            "speed": 1500,
+                            "castRange": [
+                                550
+                            ]
+                        },
+                        {
+                            "spell": "Jade_SonaW_Missile",
+                            "speed": 1300,
+                            "castRange": [
+                                10000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaW_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaW_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaW_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SonaE",
+            "name": "迅捷奏鸣曲",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_songofdiscord.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "索娜演奏迅捷奏鸣曲，为附近友军提供额外移动速度。此外，施放此技能会激发附近友军的活力，使其短暂加速。",
+            "description": "灵能启示：为附近友军提供8/11/14/17/20移动速度。\n主动：为附近友军提供6/8/10/12/14%移动速度，持续1.5秒。",
+            "markup": "<keywordMajor>灵能启示：</keywordMajor>为附近友军提供<speed><number of=\"MSBoost\">8/11/14/17/20</number>移动速度</speed>。<br><br><spellActive>主动：</spellActive>为附近友军提供<speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">6/8/10/12/14%</number>移动速度</speed>，持续<number of=\"ActiveSpeedDuration\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "光环移动速度",
+                    "text": "8/11/14/17/20"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "6/8/10/12/14%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "ActiveSpeedDuration": [
+                    1.5
+                ],
+                "MSBoost": [
+                    8,
+                    11,
+                    14,
+                    17,
+                    20
+                ],
+                "MoveSpeedMod": [
+                    0.06,
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaE_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaE_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaE_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SonaR",
+            "name": "狂舞终乐章",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_crescendo.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                150,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                900
+            ],
+            "summary": "索娜弹奏出终极琴技，迫使敌方英雄起舞，对其造成魔法伤害。",
+            "description": "弹奏出无法抗拒的旋律，造成150/250/350 (+70% 法术强度)魔法伤害，并迫使敌方英雄跳舞1.5秒。",
+            "markup": "弹奏出无法抗拒的旋律，造成<magicDamage><number of=\"TotalDamage\">150/250/350 (+70% 法术强度)</number>魔法伤害</magicDamage>，并迫使敌方英雄<status>跳舞</status><number of=\"StunDuration\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "170/150/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaR",
+                    "speed": 2400,
+                    "width": 170,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaRDamage",
+                    "speed": 2400,
+                    "width": 170,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "友方英雄守护",
+        "控制型"
+    ],
+    "attack": {
+        "castTime": 0.26680326,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SonaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

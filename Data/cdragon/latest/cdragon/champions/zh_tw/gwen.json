@@ -1,0 +1,1195 @@
+{
+    "id": 887,
+    "alias": "Gwen",
+    "name": "關",
+    "title": "聖啟織偶",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/887.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 4.9,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 115,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 40,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GwenP",
+            "name": "千刀萬剮",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_passive.png",
+            "ranks": 1,
+            "summary": "關的攻擊會根據目標生命造成額外魔法傷害。她自身會獲得相當於此效果對英雄造成部分傷害的回復量。",
+            "description": "關的普攻命中時會額外造成1% (+0.6% / 100 魔法攻擊)最大生命的魔法傷害，並回復生命，回復量等同於67%此技能對英雄造成的傷害，回復上限為12–40 (等級 1–18) (+7% 魔法攻擊)。",
+            "details": "對野怪最大傷害：3 (+5% 魔法攻擊)。對低於 40% 生命的士兵造成 8–30 (等級 1–18) 額外傷害。",
+            "markup": "關的普攻命中時會額外造成<magicDamage><number of=\"PercentHealth1000Cuts\" times=\"100\" unit=\"%\">1% (+0.6% / 100 魔法攻擊)</number>最大生命的魔法傷害</magicDamage>，並回復生命，回復量等同於<healing><number of=\"HealingPercent\" times=\"100\" unit=\"%\">67%</number>此技能對英雄造成的傷害</healing>，回復上限為<healing><number of=\"HealCap\">12–40 (等級 1–18) (+7% 魔法攻擊)</number></healing>。<br>",
+            "values": {
+                "ExecuteThreshold": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "ExecuteDamage": {
+                    "text": "8–30 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                9.29412,
+                                10.5882,
+                                11.8824,
+                                13.1765,
+                                14.4706,
+                                15.7647,
+                                17.0588,
+                                18.3529,
+                                19.6471,
+                                20.9412,
+                                22.2353,
+                                23.5294,
+                                24.8235,
+                                26.1176,
+                                27.4118,
+                                28.7059,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "HealCap": {
+                    "text": "12–40 (等級 1–18) (+7% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                13.6471,
+                                15.2941,
+                                16.9412,
+                                18.5882,
+                                20.2353,
+                                21.8824,
+                                23.5294,
+                                25.1765,
+                                26.8235,
+                                28.4706,
+                                30.1176,
+                                31.7647,
+                                33.4118,
+                                35.0588,
+                                36.7059,
+                                38.3529,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% 魔法攻擊",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                },
+                "HealingPercent": {
+                    "text": "67%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.67
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "3 (+5% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔法攻擊",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxQTooltip": {
+                    "text": "6% (+3.6% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.6% / 100 魔法攻擊",
+                            "values": [
+                                0.00036
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxRTooltip": {
+                    "text": "9% (+5.4% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5.4% / 100 魔法攻擊",
+                            "values": [
+                                0.00054
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealth1000Cuts": {
+                    "text": "1% (+0.6% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.6% / 100 魔法攻擊",
+                            "values": [
+                                6e-05
+                            ]
+                        }
+                    ]
+                },
+                "{4097817a}": {
+                    "text": "5% (+3% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 魔法攻擊",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "{4197830d}": {
+                    "text": "3% (+1.8% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.8% / 100 魔法攻擊",
+                            "values": [
+                                0.00018
+                            ]
+                        }
+                    ]
+                },
+                "{540bce84}": {
+                    "text": "100% (+60% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% / 100 魔法攻擊",
+                            "values": [
+                                0.006
+                            ]
+                        }
+                    ]
+                },
+                "{5bade13c}": {
+                    "text": "1/層",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1/層",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GwenQ",
+            "name": "剪剪！",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6.5,
+                5.75,
+                5,
+                4.25,
+                3.5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                450
+            ],
+            "summary": "關在一個錐形範圍裁剪她的剪刀最多 6 次，造成魔法傷害。關的每次裁剪會對正中央的敵人造成真實傷害並對他們附加她的被動技能。",
+            "description": "被動：關的每次普攻在命中敵人時會獲得 1 層堆層（最多 4 層，持續 6 秒）。\n主動：消耗所有堆層。關進行一次裁剪，造成 10/14/18/22/26 (+5% 魔法攻擊) 魔法傷害，每消耗 1 層堆層便會多進行一次裁剪。接著會進行一次最終裁剪，造成 60/85/110/135/160 (+35% 魔法攻擊) 魔法傷害。\n每次裁剪的中央區域會將傷害的 50% 改為造成真實傷害，並對命中的敵人附加千刀萬剮。\n對士兵造成 80% 傷害。\n低於 20% 生命的士兵將改為受到 1000% 額外傷害，而不是減少傷害。",
+            "details": "最大傷害：110/155/200/245/290 (+60% 魔法攻擊)，再加上來自千刀萬剮的 6% (+3.6% / 100 魔法攻擊) 比例生命。",
+            "markup": "<spellPassive>被動</spellPassive>：關的每次普攻在命中敵人時會獲得 1 層堆層（最多 4 層，持續 <number of=\"BuffDuration\">6</number> 秒）。<br><br><spellActive>主動</spellActive>：消耗所有堆層。關進行一次裁剪，造成 <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% 魔法攻擊)</number> 魔法傷害</magicDamage>，每消耗 1 層堆層便會多進行一次裁剪。接著會進行一次最終裁剪，造成 <magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+35% 魔法攻擊)</number> 魔法傷害</magicDamage>。<br><br>每次裁剪的中央區域會將傷害的 <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number> 改為造成<trueDamage>真實傷害</trueDamage>，並對命中的敵人附加<spellName>千刀萬剮</spellName>。<br><rules><br>對士兵造成 <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> 傷害。<br>低於 <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> 生命的士兵將改為受到 <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> 額外傷害，而不是減少傷害。</rules>",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "6.5/5.75/5/4.25/3.5"
+                },
+                {
+                    "name": "起始傷害",
+                    "text": "10/14/18/22/26"
+                },
+                {
+                    "name": "最終剪裁的傷害",
+                    "text": "60/85/110/135/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "ExecuteBonus": [
+                    1000
+                ],
+                "ExecuteThreshold": [
+                    0.2
+                ],
+                "InitialArcLength": [
+                    475
+                ],
+                "MiniDamageRatio": [
+                    0.2
+                ],
+                "MiniSwipeAPRatio": [
+                    0.05
+                ],
+                "MiniSwipeBaseDamage": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "MinionMod": [
+                    0.8
+                ],
+                "SwipeDamageBase": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "TrueDamageConversion": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "FinalSwipeDamage": {
+                    "text": "60/85/110/135/160 (+35% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔法攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "110/155/200/245/290 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                155,
+                                200,
+                                245,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MiniSwipeDamage": {
+                    "text": "10/14/18/22/26 (+5% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                14,
+                                18,
+                                22,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔法攻擊",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "60/85/110/135/160 (+40% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 魔法攻擊",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "110/155/200/245/290 (+65% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        155,
+                                        200,
+                                        245,
+                                        290
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 魔法攻擊",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：關的每次普攻在命中敵人時會獲得 1 層堆層（最多 4 層，持續 6 秒）。\n主動：消耗所有堆層。關進行一次裁剪，造成 10/14/18/22/26 (+5% 魔法攻擊) 魔法傷害，每消耗 1 層堆層便會多進行一次裁剪。接著會進行一次最終裁剪，造成 60/85/110/135/160 (+40% 魔法攻擊) 魔法傷害。\n每次裁剪的中央區域會將傷害的 50% 改為造成真實傷害，並對命中的敵人附加千刀萬剮。\n對士兵造成 80% 傷害。\n低於 20% 生命的士兵將改為受到 1000% 額外傷害，而不是減少傷害。",
+                    "markup": "<spellPassive>被動</spellPassive>：關的每次普攻在命中敵人時會獲得 1 層堆層（最多 4 層，持續 <number of=\"BuffDuration\">6</number> 秒）。<br><br><spellActive>主動</spellActive>：消耗所有堆層。關進行一次裁剪，造成 <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% 魔法攻擊)</number> 魔法傷害</magicDamage>，每消耗 1 層堆層便會多進行一次裁剪。接著會進行一次最終裁剪，造成 <magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+40% 魔法攻擊)</number> 魔法傷害</magicDamage>。<br><br>每次裁剪的中央區域會將傷害的 <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number> 改為造成<trueDamage>真實傷害</trueDamage>，並對命中的敵人附加<spellName>千刀萬剮</spellName>。<br><rules><br>對士兵造成 <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> 傷害。<br>低於 <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> 生命的士兵將改為受到 <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> 額外傷害，而不是減少傷害。</rules>"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.25
+                        ],
+                        "SwipeDamageBase": [
+                            50,
+                            70,
+                            90,
+                            110,
+                            130
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "50/70/90/110/130 (+25% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% 魔法攻擊",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "100/140/180/220/260 (+50% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔法攻擊",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：關的每次普攻在命中敵人時會獲得 1 層堆層（最多 4 層，持續 6 秒）。\n主動：消耗所有堆層。關進行一次裁剪，造成 10/14/18/22/26 (+5% 魔法攻擊) 魔法傷害，每消耗 1 層堆層便會多進行一次裁剪。接著會進行一次最終裁剪，造成 50/70/90/110/130 (+25% 魔法攻擊) 魔法傷害。\n每次裁剪的中央區域會將傷害的 50% 改為造成真實傷害，並對命中的敵人附加千刀萬剮。\n對士兵造成 80% 傷害。\n低於 20% 生命的士兵將改為受到 1000% 額外傷害，而不是減少傷害。",
+                    "markup": "<spellPassive>被動</spellPassive>：關的每次普攻在命中敵人時會獲得 1 層堆層（最多 4 層，持續 <number of=\"BuffDuration\">6</number> 秒）。<br><br><spellActive>主動</spellActive>：消耗所有堆層。關進行一次裁剪，造成 <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% 魔法攻擊)</number> 魔法傷害</magicDamage>，每消耗 1 層堆層便會多進行一次裁剪。接著會進行一次最終裁剪，造成 <magicDamage><number of=\"FinalSwipeDamage\">50/70/90/110/130 (+25% 魔法攻擊)</number> 魔法傷害</magicDamage>。<br><br>每次裁剪的中央區域會將傷害的 <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number> 改為造成<trueDamage>真實傷害</trueDamage>，並對命中的敵人附加<spellName>千刀萬剮</spellName>。<br><rules><br>對士兵造成 <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> 傷害。<br>低於 <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> 生命的士兵將改為受到 <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> 額外傷害，而不是減少傷害。</rules>"
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "GwenQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                450
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GwenW",
+            "name": "聖霧絲縷",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "summary": "關召喚聖霧來保護自己免受聖霧外敵人的傷害。她只會被進入聖霧內的敵人選為目標。",
+            "description": "關召喚聖霧，使她在離開前對聖霧之外的所有敵人（防禦塔除外）來說處於無法被鎖定的狀態，持續 4 秒或直到她離開聖霧為止。在身處聖霧內時，關獲得 22/24/26/28/30 (+7% 魔法攻擊) 物理防禦和 魔法防禦。\n關可以再次施放此技能，來將聖霧召喚到她所在的位置，但只有一次機會。關在第一次嘗試離開聖霧時會自動再次施放。",
+            "markup": "關召喚聖霧，使她在離開前對聖霧之外的所有敵人（防禦塔除外）來說處於無法被鎖定的狀態，持續 <number of=\"ZoneDuration\">4</number> 秒或直到她離開聖霧為止。在身處聖霧內時，關獲得 <number of=\"TotalResists\">22/24/26/28/30 (+7% 魔法攻擊)</number> <scaleArmor>物理防禦</scaleArmor>和 <scaleMR>魔法防禦</scaleMR>。<br><br>關可以<recast>再次施放</recast>此技能，來將聖霧召喚到她所在的位置，但只有一次機會。關在第一次嘗試離開聖霧時會自動<recast>再次施放</recast>。",
+            "levelUp": [
+                {
+                    "name": "額外雙防",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "BaseResists": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "DashTargetForgiveness": [
+                    125
+                ],
+                "NewDashCooldown": [
+                    2
+                ],
+                "PullOffset": [
+                    75
+                ],
+                "RecastDelay": [
+                    0.5
+                ],
+                "ZONE_VARS": [
+                    0
+                ],
+                "ZoneDuration": [
+                    4
+                ],
+                "ZonePullSpeed": [
+                    2000
+                ],
+                "ZoneRadius": [
+                    370
+                ],
+                "ZoneWallOffset": [
+                    -100
+                ]
+            },
+            "formulas": {
+                "TotalResists": {
+                    "text": "22/24/26/28/30 (+7% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% 魔法攻擊",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GwenE",
+            "name": "剪步如飛",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 魔力",
+            "summary": "關短距離衝刺並強化她的攻擊距離、攻擊速度以及附加魔法傷害的命中效果，持續數秒。在持續時間內攻擊到一名敵人會返還此技能部分的冷卻時間。",
+            "description": "關衝刺並強化她的攻擊 4 秒。\n強化攻擊獲得 30/42.5/55/67.5/80% 攻擊速度、 15 (+20% 魔法攻擊) 魔法傷害附加 命中效果與 75 攻擊距離，並且首次攻擊在命中一名敵人時會返還此技能 25/35/45/55/65% 冷卻時間。",
+            "markup": "關衝刺並強化她的攻擊 <number of=\"BuffDuration\">4</number> 秒。<br><br>強化攻擊獲得 <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">30/42.5/55/67.5/80%</number> 攻擊速度</attackSpeed>、 <magicDamage><number of=\"OnHitDamage\">15 (+20% 魔法攻擊)</number> 魔法傷害</magicDamage>附加  <OnHit>命中效果</OnHit>與 <number of=\"BonusAttackRange\">75</number> 攻擊距離，並且首次攻擊在命中一名敵人時會返還此技能 <number of=\"CDRefund\" times=\"100\" unit=\"%\">25/35/45/55/65%</number> 冷卻時間。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "攻擊速度",
+                    "text": "30/42.5/55/67.5/80%"
+                },
+                {
+                    "name": "冷卻時間返還",
+                    "text": "0.25/0.35/0.45/0.55/0.65"
+                }
+            ],
+            "values": {
+                "BaseAttackSpeed": [
+                    30,
+                    42.5,
+                    55,
+                    67.5,
+                    80
+                ],
+                "BaseDamage": [
+                    15
+                ],
+                "BonusAttackRange": [
+                    75
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CDRefund": [
+                    0.25,
+                    0.35,
+                    0.45,
+                    0.55,
+                    0.65
+                ],
+                "DashRange": [
+                    350
+                ],
+                "DashSpeed": [
+                    800
+                ],
+                "WallCheatDistance": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "30/42.5/55/67.5/80%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.425,
+                                0.55,
+                                0.675,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "15 (+20% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔法攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GwenR",
+            "name": "飛針走線",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1200
+            ],
+            "summary": "關射出縫針，緩速命中的敵軍、造成魔法傷害並對命中的英雄觸發千刀萬剮被動效果。\n此技能可額外多施放2次，每次都會發射更多縫針，造成額外傷害。",
+            "description": "第一次施放：投擲出 1 根針，對命中的所有敵人造成 30/50/70 (+10% 魔法攻擊) 魔法傷害，持續 1.5 秒的 40/50/60%緩速，並附加千刀萬剮。關可以在 6 秒內再次施放此技能，最多再施放 2 次（每次施放之間有 1 秒的冷卻時間）。\n第二次施放：發射出 3 根針，造成 90/150/210 (+30% 魔法攻擊) 魔法傷害\n第三次施放：發射出 5 根針，造成 150/250/350 (+50% 魔法攻擊) 魔法傷害",
+            "details": "命中相同單位的後續飛針改為造成 15/20/25% 緩速效果。\n最大傷害：270/450/630 (+90% 魔法攻擊)，加上來自的千刀萬剮的 9% (+5.4% / 100 魔法攻擊) 最大生命傷害。",
+            "markup": "<spellActive>第一次施放：</spellActive>投擲出 1 根針，對命中的所有敵人造成 <magicDamage><number of=\"TotalDamage\">30/50/70 (+10% 魔法攻擊)</number> 魔法傷害</magicDamage>，持續 <number of=\"DebuffDuration\">1.5</number> 秒的 <number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number><status>緩速</status>，並附加<spellName>千刀萬剮</spellName>。關可以在 6 秒內<recast>再次施放</recast>此技能，最多再施放 2 次（每次施放之間有 <number of=\"LockoutTime\">1</number> 秒的冷卻時間）。<br><br><recast>第二次施放：</recast>發射出 3 根針，造成 <magicDamage><number of=\"TotalDamage3\">90/150/210 (+30% 魔法攻擊)</number> 魔法傷害</magicDamage><br><recast>第三次施放：</recast>發射出 5 根針，造成 <magicDamage><number of=\"TotalDamage5\">150/250/350 (+50% 魔法攻擊)</number> 魔法傷害</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "基礎傷害",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "緩速",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70
+                ],
+                "DebuffDuration": [
+                    1.5
+                ],
+                "InitialSlow": [
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "LockoutTime": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.15
+                ],
+                "SubsequentSlow": [
+                    -0.15,
+                    -0.2,
+                    -0.25
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "270/450/630 (+90% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                270,
+                                450,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔法攻擊",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70 (+10% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage3": {
+                    "text": "90/150/210 (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                150,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage5": {
+                    "text": "150/250/350 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            25,
+                            50,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "225/450/675 (+90% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        225,
+                                        450,
+                                        675
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 魔法攻擊",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "25/50/75 (+10% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% 魔法攻擊",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage3": {
+                            "text": "75/150/225 (+30% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        150,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔法攻擊",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage5": {
+                            "text": "125/250/375 (+50% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        250,
+                                        375
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔法攻擊",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "第一次施放：投擲出 1 根針，對命中的所有敵人造成 25/50/75 (+10% 魔法攻擊) 魔法傷害，持續 1.5 秒的 40/50/60%緩速，並附加千刀萬剮。關可以在 6 秒內再次施放此技能，最多再施放 2 次（每次施放之間有 1 秒的冷卻時間）。\n第二次施放：發射出 3 根針，造成 75/150/225 (+30% 魔法攻擊) 魔法傷害\n第三次施放：發射出 5 根針，造成 125/250/375 (+50% 魔法攻擊) 魔法傷害",
+                    "markup": "<spellActive>第一次施放：</spellActive>投擲出 1 根針，對命中的所有敵人造成 <magicDamage><number of=\"TotalDamage\">25/50/75 (+10% 魔法攻擊)</number> 魔法傷害</magicDamage>，持續 <number of=\"DebuffDuration\">1.5</number> 秒的 <number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number><status>緩速</status>，並附加<spellName>千刀萬剮</spellName>。關可以在 6 秒內<recast>再次施放</recast>此技能，最多再施放 2 次（每次施放之間有 <number of=\"LockoutTime\">1</number> 秒的冷卻時間）。<br><br><recast>第二次施放：</recast>發射出 3 根針，造成 <magicDamage><number of=\"TotalDamage3\">75/150/225 (+30% 魔法攻擊)</number> 魔法傷害</magicDamage><br><recast>第三次施放：</recast>發射出 5 根針，造成 <magicDamage><number of=\"TotalDamage5\">125/250/375 (+50% 魔法攻擊)</number> 魔法傷害</magicDamage>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GwenRMis",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "GwenRRecast",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "持續輸出",
+        "決鬥者"
+    ],
+    "since": "11.7",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01577
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GwenBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "GwenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

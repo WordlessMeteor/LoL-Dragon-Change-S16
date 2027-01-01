@@ -1,0 +1,635 @@
+{
+    "id": 60081,
+    "alias": "Jade_Ezreal",
+    "name": "إزريال",
+    "title": "المستكشف الضال",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60081.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 49.6,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.22,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 430,
+        "healthPerLevel": 80,
+        "healthRegen": 1.21,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 280,
+        "manaPerLevel": 45,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 330,
+        "selectionHeight": 170,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_EzrealPassive",
+            "name": "قوة التعويذة الصاعدة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ezreal_risingspellforce.png",
+            "ranks": 1,
+            "summary": "يكسب إزريال سرعة هجوم متزايدة في كل مرة تصيب إحدى تعويذاته هدفها بنجاح.",
+            "description": "تؤدي إصابة هدف بأي من قدرات إزريال إلى زيادة سرعة الهجوم بنسبة 10% لمدة 6ث، ويمكن تكدس هذا التأثير حتى 5 من المرات.",
+            "markup": "تؤدي إصابة هدف بأي من قدرات إزريال إلى زيادة <attackSpeed>سرعة الهجوم</attackSpeed> بنسبة <number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">10%</number> لمدة <number of=\"StackDuration\">6</number>ث، ويمكن تكدس هذا التأثير حتى <number of=\"MaxStacks\">5</number> من المرات.",
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.1
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "StackDuration": [
+                    6
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EzrealQ",
+            "name": "الرمية الغامضة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ezreal_mysticshot.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 المانا",
+            "range": [
+                1050
+            ],
+            "summary": "يطلق إزريال صاعقة طاقة تلحق الضرر وتقلص كل فترات تبريده بشكل طفيف إذا أصابت وحدة معادية.",
+            "description": "يطلق إزريال صاعقة طاقة تلحق 40/65/90/115/140 (+110% ضرر الهجوم) ضرر مادي (تطبق تأثيرات الإصابة).\nتتقلص كل فترات تبريد إزريال بمقدار 1ث إذا أصابت الرمية الغامضة هدفًا.",
+            "markup": "يطلق إزريال صاعقة طاقة تلحق <physicalDamage><number of=\"Damage\">40/65/90/115/140 (+110% ضرر الهجوم)</number> ضرر مادي</physicalDamage> (تطبق تأثيرات الإصابة). <br><br>تتقلص كل فترات تبريد إزريال بمقدار 1ث إذا أصابت <spellName>الرمية الغامضة</spellName> هدفًا.<br>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "6/5.5/5/4.5/4"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "BaseDamageADRatio": [
+                    1.1
+                ],
+                "CDRefund": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "40/65/90/115/140 (+110% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% ضرر الهجوم",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EzrealQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1050
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EzrealW",
+            "name": "دفقة الجوهر",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ezreal_essenceflux.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 المانا",
+            "range": [
+                1050
+            ],
+            "summary": "يطلق إزريال موجة متقلبة من الطاقة، فتخفض سرعة الهجوم وتلحق ضرر سحر بأبطال العدو، وتزيد سرعة هجوم الأبطال الحلفاء وتعالجهم.",
+            "description": "يطلق إزريال موجة من الطاقة تلحق الضرر بجميع الأبطال الذين تمر عبرهم بقيمة 80/130/180/230/280 (+80% قوة القدرة) ضرر سحر وتخفض سرعة الهجوم لديهم بنسبة 5/10/15/20/25% لمدة 5ث.\nيستعيد الأبطال الحلفاء الذين تصيبهم الموجة 56/91/126/161/196 (+56% قوة القدرة) صحة وتزداد سرعة الهجوم لديهم بنسبة 5/10/15/20/25% لمدة 5ث.",
+            "details": "يمكن أن تصيب دفقة الجوهر إزريال بالإضافة إلى حلفائه",
+            "markup": "يطلق إزريال موجة من الطاقة تلحق الضرر بجميع الأبطال الذين تمر عبرهم بقيمة <magicDamage><number of=\"Damage\">80/130/180/230/280 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> وتخفض <attackSpeed>سرعة الهجوم</attackSpeed> لديهم بنسبة <number of=\"AttackSpeed\" unit=\"%\">5/10/15/20/25%</number> لمدة <number of=\"Duration\">5</number>ث. <br><br>يستعيد الأبطال الحلفاء الذين تصيبهم الموجة <healing><number of=\"TotalHeal\">56/91/126/161/196 (+56% قوة القدرة)</number> صحة</healing> وتزداد <attackSpeed>سرعة الهجوم</attackSpeed> لديهم بنسبة <number of=\"AttackSpeed\" unit=\"%\">5/10/15/20/25%</number> لمدة <number of=\"Duration\">5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AttackSpeed": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/130/180/230/280 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "56/91/126/161/196 (+56% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                56,
+                                91,
+                                126,
+                                161,
+                                196
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "56% قوة القدرة",
+                            "values": [
+                                0.56
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EzrealW",
+                    "speed": 1600,
+                    "width": 100,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EzrealE",
+            "name": "الانزياح الخفي",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ezreal_arcaneshift.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                15,
+                13,
+                11,
+                9
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 المانا",
+            "range": [
+                475
+            ],
+            "summary": "ينتقل إزريال بسرعة إلى موقع مجاور ويطلق صاعقة موجهة تضرب أقرب وحدة معادية.",
+            "description": "ينتقل إزريال بسرعة إلى موقع مجاور ويطلق صاعقة موجهة تضرب أقرب وحدة معادية، فتلحق 75/125/175/225/275 (+80% قوة القدرة) ضرر سحر.",
+            "markup": "ينتقل إزريال بسرعة إلى موقع مجاور ويطلق صاعقة موجهة تضرب أقرب وحدة معادية، فتلحق <magicDamage><number of=\"Damage\">75/125/175/225/275 (+80% قوة القدرة)</number> ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "17/15/13/11/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "CherryBonusHaste": [
+                    15
+                ],
+                "EAPRatio": [
+                    0.8
+                ],
+                "MissileRange": [
+                    750
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "75/125/175/225/275 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EzrealEMissile",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        1400
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EzrealR",
+            "name": "وابل الرميات الحقيقية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ezreal_trueshotbarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 المانا",
+            "range": [
+                25000
+            ],
+            "summary": "يطلق إزريال وابلًا قويًا من قذائف الطاقة، تلحق ضررًا هائلًا بكل وحدة تمر عبرها.",
+            "description": "يطلق إزريال وابلًا من قذائف الطاقة، فيلحق 350/500/650 (+100% قوة القدرة) ضرر سحر بكل وحدة يمر عبرها. إلا أنه يلحق ضررًا أقل بنسبة 8% مقابل كل وحدة يصيبها (بحد أدنى 30%).",
+            "markup": "يطلق إزريال وابلًا من قذائف الطاقة، فيلحق <magicDamage><number of=\"Damage\">350/500/650 (+100% قوة القدرة)</number> ضرر سحر</magicDamage> بكل وحدة يمر عبرها. إلا أنه يلحق ضررًا أقل بنسبة <number of=\"DamageReductionPerHit\" times=\"100\" unit=\"%\">8%</number> مقابل كل وحدة يصيبها (بحد أدنى <number of=\"MinimumDamagePercent\" times=\"100\" unit=\"%\">30%</number>).",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "350/500/650"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    350,
+                    500,
+                    650
+                ],
+                "DamageReductionPerHit": [
+                    0.08
+                ],
+                "MinimumDamagePercent": [
+                    0.3
+                ],
+                "RAPRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "350/500/650 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                350,
+                                500,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "Jade_EzrealR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "بعيد المدى",
+        "حركة رشيقة"
+    ],
+    "attack": {
+        "castTime": 0.2857143,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EzrealBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EzrealCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EzrealBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

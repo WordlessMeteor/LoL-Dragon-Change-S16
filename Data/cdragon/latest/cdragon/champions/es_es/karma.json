@@ -1,0 +1,837 @@
+{
+    "id": 43,
+    "alias": "Karma",
+    "name": "Karma",
+    "title": "La Iluminada",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/43.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 28,
+        "armorPerLevel": 5,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 374,
+        "manaPerLevel": 40,
+        "manaRegen": 2.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KarmaPassive",
+            "name": "Fuego reunificador",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_passive.png",
+            "ranks": 1,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "range": [
+                300
+            ],
+            "summary": "Las habilidades de daño de Karma reducen el enfriamiento de Mantra.",
+            "description": "Karma comienza la partida con un punto en Mantra.\nReduce el enfriamiento de Mantra en 4 s cuando daña a un campeón con una habilidad.",
+            "markup": "Karma comienza la partida con un punto en <spellName>Mantra</spellName>.<br><br>Reduce el enfriamiento de <spellName>Mantra</spellName> en <number of=\"SpellMantraRefund\">4</number> s cuando daña a un campeón con una habilidad.",
+            "values": {
+                "BasicAttackMantraRefund": [
+                    0
+                ]
+            },
+            "formulas": {
+                "SpellMantraRefund": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "KarmaQ",
+            "name": "Llama interior",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Maná",
+            "range": [
+                950
+            ],
+            "summary": "Karma lanza una bola de energía espiritual que explota e inflige daño al golpear a una unidad enemiga.\nBonificación de Mantra: Además de la explosión, Mantra aumenta el poder destructivo de Llama interior, lo que crea una onda abrasiva que inflige daño tras unos instantes.",
+            "description": "Karma lanza un rayo de energía que inflige 60/110/160/210/260 (+70% PH) de daño mágico al primer objetivo golpeado y a los enemigos cercanos, y ralentiza un 40% durante 1.5 s.",
+            "details": "Mantra: Karma libera una explosión devastadora que inflige 40/100/160/220 (+30% PH) de daño mágico adicional al primer objetivo golpeado y a los enemigos cercanos. La explosión deja un campo durante 1.5 s que ralentiza un 50%, tras lo cual explota e inflige 40/130/220/310 (+50% PH) de daño mágico.",
+            "markup": "Karma lanza un rayo de energía que inflige <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% PH)</number> de daño mágico</magicDamage> al primer objetivo golpeado y a los enemigos cercanos, y <status>ralentiza</status> un <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">40%</number> durante <number of=\"SlowDuration\">1.5</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "SlowAmount": [
+                    -0.4
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "IsEmpowered": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{087bc3ca}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{5d5198eb}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KarmaQMissile",
+                    "speed": 1700,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "KarmaQMissileMantra",
+                    "speed": 1700,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KarmaSpiritBind",
+            "name": "Resolución concentrada",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "range": [
+                675
+            ],
+            "summary": "Karma crea un vínculo entre el objetivo enemigo y ella que inflige daño y lo revela. Si no se rompe el vínculo, el objetivo queda enraizado y vuelve a recibir daño.\nBonificación de Mantra: Karma fortalece el vínculo, lo que, además de curarla, amplía la duración del enraizamiento.",
+            "description": "Karma se vincula a un campeón o monstruo de la jungla, le inflige 40/65/90/115/140 (+45% PH) de daño mágico y lo revela durante 2 s. Si el vínculo permanece sin romperse, el objetivo recibe 40/65/90/115/140 (+45% PH) de daño mágico de nuevo y queda enraizado durante 1.6/1.7/1.8/1.9/2 s.",
+            "details": "Mantra: Karma crea un vínculo potenciado, recupera un 17% (+1% / 100 PH) de la vida que le falte, inflige 40/65/90/115/140 (+45% PH) de daño mágico y revela al objetivo durante 2 s. Si el vínculo permanece sin romperse, Karma recupera un 17% (+1% / 100 PH) de la vida que le falte de nuevo, enraiza durante 0.5/0.75/1/1.25 s adicionales e inflige otros 40/65/90/115/140 (+45% PH) de daño mágico.",
+            "markup": "Karma se vincula a un campeón o monstruo de la jungla, le inflige <magicDamage><number of=\"InitialDamage\">40/65/90/115/140 (+45% PH)</number> de daño mágico</magicDamage> y lo revela durante <number of=\"TetherDuration\">2</number> s. Si el vínculo permanece sin romperse, el objetivo recibe <magicDamage><number of=\"InitialDamage\">40/65/90/115/140 (+45% PH)</number> de daño mágico</magicDamage> de nuevo y queda <status>enraizado</status> durante <number of=\"RootDuration\">1.6/1.7/1.8/1.9/2</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Duración del enraizamiento",
+                    "text": "1.6/1.7/1.8/1.9/2"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "LeashBreakRange": [
+                    825
+                ],
+                "RootDuration": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "TetherDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "40/65/90/115/140 (+45% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KarmaSolKimShield",
+            "name": "Inspiración",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Maná",
+            "range": [
+                800
+            ],
+            "summary": "Karma invoca un escudo protector que absorbe el daño recibido y aumenta la velocidad de movimiento del aliado protegido.\nBonificación de Mantra: El objetivo irradia energía, lo que refuerza el escudo inicial y aplica Inspiración a los campeones aliados cercanos.",
+            "description": "Karma otorga a un campeón aliado un escudo de 80/130/180/230/280 (+60% PH) durante 2.5 s y un 40% de velocidad de movimiento durante 2 s.",
+            "details": "Mantra: Karma concentra su poder, lo que otorga a un campeón aliado un escudo de 45/85/125/165 (+45% PH) más. La habilidad afecta también a los campeones cercanos, que reciben un escudo de 45/85/125/165 (+45% PH) y un 15% de velocidad de movimiento.",
+            "markup": "Karma otorga a un campeón aliado un <shield>escudo de <number of=\"TotalShield\">80/130/180/230/280 (+60% PH)</number></shield> durante <number of=\"ShieldDuration\">2.5</number> s y un <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">40%</number> de velocidad de movimiento</speed> durante <number of=\"MoveSpeedDuration\">2</number> s.",
+            "levelUp": [
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "MoveSpeed": [
+                    0.4
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldRatio": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "80/130/180/230/280 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ScarmaAwesomeWaveSpeed",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KarmaMantra",
+            "name": "Mantra",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_r.png",
+            "ranks": 4,
+            "cooldown": [
+                40,
+                38,
+                36,
+                34
+            ],
+            "costText": "Sin coste",
+            "range": [
+                1100
+            ],
+            "summary": "Karma potencia su siguiente habilidad para conseguir un efecto adicional. Mantra está disponible al nivel 1 y no necesita puntos de habilidad.",
+            "description": "Karma potencia la siguiente habilidad que use en un margen de 8 s.\n• Llama interior: Inflige 40/100/160/220 (+30% PH) de daño mágico adicional y deja un círculo de fuego que ralentiza a los enemigos e inflige 40/130/220/310 (+50% PH) de daño mágico adicional.\n• Resolución concentrada: Karma restaura un 17% (+1% / 100 PH) de la vida que le falte al comienzo y al final del vínculo, y enraíza durante 0.5/0.75/1/1.25 s más.\n• Inspiración: Karma otorga 45/85/125/165 (+45% PH) más de escudo a su objetivo, además de 45/85/125/165 (+45% PH) más de escudo y un 15% de velocidad de movimiento a los aliados cercanos al objetivo.",
+            "markup": "Karma potencia la siguiente habilidad que use en un margen de 8 s.<br><li><spellName>Llama interior</spellName>: Inflige <magicDamage><number of=\"RQImpactDamage\">40/100/160/220 (+30% PH)</number> de daño mágico</magicDamage> adicional y deja un círculo de fuego que <status>ralentiza</status> a los enemigos e inflige <magicDamage><number of=\"RQFieldDamage\">40/130/220/310 (+50% PH)</number> de daño mágico adicional</magicDamage>.<li><spellName>Resolución concentrada</spellName>: Karma restaura un <healing><number of=\"RWHealAmount\" times=\"100\" unit=\"%\">17% (+1% / 100 PH)</number> de la vida que le falte</healing> al comienzo y al final del vínculo, y <status>enraíza</status> durante <number of=\"RWBonusRoot\">0.5/0.75/1/1.25</number> s más.<li><spellName>Inspiración</spellName>: Karma otorga <shield><number of=\"REBonusShield\">45/85/125/165 (+45% PH)</number> más de escudo</shield> a su objetivo, además de <shield><number of=\"REBonusShieldArea\">45/85/125/165 (+45% PH)</number> más de escudo</shield> y un <speed><number of=\"REMoveSpeed\" times=\"100\" unit=\"%\">15%</number> de velocidad de movimiento</speed> a los aliados cercanos al objetivo.",
+            "levelUp": [
+                {
+                    "name": "Impacto de Fulgor espiritual",
+                    "text": "40/100/160/220"
+                },
+                {
+                    "name": "Daño del círculo de Fulgor espiritual",
+                    "text": "40/130/220/310"
+                },
+                {
+                    "name": "Prolongación del enraizamiento de Renovación",
+                    "text": "0.5/0.75/1/1.25"
+                },
+                {
+                    "name": "Escudo de Desafío",
+                    "text": "45/85/125/165"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "40/38/36/34"
+                }
+            ],
+            "values": {
+                "EBonusShield": [
+                    45,
+                    85,
+                    125,
+                    165
+                ],
+                "EBonusShieldRatio": [
+                    0.45
+                ],
+                "QBonusAPRatio": [
+                    0.3
+                ],
+                "QBonusDamage": [
+                    40,
+                    100,
+                    160,
+                    220
+                ],
+                "QDetonationAPRatio": [
+                    0.5
+                ],
+                "QDetonationDamage": [
+                    40,
+                    130,
+                    220,
+                    310
+                ],
+                "REMoveSpeed": [
+                    0.15
+                ],
+                "RESharedRatio": [
+                    1
+                ],
+                "RQSlow": [
+                    -0.5
+                ],
+                "RQSlowDuration": [
+                    1.5
+                ],
+                "RWBaseHeal": [
+                    17
+                ],
+                "RWBonusRoot": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25
+                ],
+                "RWHealRatio": [
+                    0.01
+                ]
+            },
+            "formulas": {
+                "REBonusShield": {
+                    "text": "45/85/125/165 (+45% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                85,
+                                125,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "REBonusShieldArea": {
+                    "text": "45/85/125/165 (+45% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                85,
+                                125,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "RQFieldDamage": {
+                    "text": "40/130/220/310 (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                130,
+                                220,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQImpactDamage": {
+                    "text": "40/100/160/220 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                100,
+                                160,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RWHealAmount": {
+                    "text": "17% (+1% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 PH",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "QBonusDamage": [
+                            40,
+                            90,
+                            140,
+                            190
+                        ]
+                    },
+                    "formulas": {
+                        "RQImpactDamage": {
+                            "text": "40/90/140/190 (+30% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        90,
+                                        140,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% PH",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Karma potencia la siguiente habilidad que use en un margen de 8 s.\n• Llama interior: Inflige 40/90/140/190 (+30% PH) de daño mágico adicional y deja un círculo de fuego que ralentiza a los enemigos e inflige 40/130/220/310 (+50% PH) de daño mágico adicional.\n• Resolución concentrada: Karma restaura un 17% (+1% / 100 PH) de la vida que le falte al comienzo y al final del vínculo, y enraíza durante 0.5/0.75/1/1.25 s más.\n• Inspiración: Karma otorga 45/85/125/165 (+45% PH) más de escudo a su objetivo, además de 45/85/125/165 (+45% PH) más de escudo y un 15% de velocidad de movimiento a los aliados cercanos al objetivo.",
+                    "markup": "Karma potencia la siguiente habilidad que use en un margen de 8 s.<br><li><spellName>Llama interior</spellName>: Inflige <magicDamage><number of=\"RQImpactDamage\">40/90/140/190 (+30% PH)</number> de daño mágico</magicDamage> adicional y deja un círculo de fuego que <status>ralentiza</status> a los enemigos e inflige <magicDamage><number of=\"RQFieldDamage\">40/130/220/310 (+50% PH)</number> de daño mágico adicional</magicDamage>.<li><spellName>Resolución concentrada</spellName>: Karma restaura un <healing><number of=\"RWHealAmount\" times=\"100\" unit=\"%\">17% (+1% / 100 PH)</number> de la vida que le falte</healing> al comienzo y al final del vínculo, y <status>enraíza</status> durante <number of=\"RWBonusRoot\">0.5/0.75/1/1.25</number> s más.<li><spellName>Inspiración</spellName>: Karma otorga <shield><number of=\"REBonusShield\">45/85/125/165 (+45% PH)</number> más de escudo</shield> a su objetivo, además de <shield><number of=\"REBonusShieldArea\">45/85/125/165 (+45% PH)</number> más de escudo</shield> y un <speed><number of=\"REMoveSpeed\" times=\"100\" unit=\"%\">15%</number> de velocidad de movimiento</speed> a los aliados cercanos al objetivo."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KarmaMantra",
+                    "speed": 1300,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Protección aliada",
+        "Área de efecto"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03558
+        }
+    ],
+    "attack": {
+        "castTime": 0.25833333,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KarmaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "KarmaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "KarmaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

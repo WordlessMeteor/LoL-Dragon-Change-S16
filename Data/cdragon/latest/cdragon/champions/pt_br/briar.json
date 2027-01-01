@@ -1,0 +1,1223 @@
+{
+    "id": 233,
+    "alias": "Briar",
+    "name": "Briar",
+    "title": "a Fome Contida",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/233.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4.5,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.669,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 95,
+        "healthRegen": 0,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BriarP",
+            "name": "Maldição Carmesim",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarp.png",
+            "ranks": 1,
+            "summary": "Os Ataques e as Habilidades de Briar acumulam sangramento que cura Briar numa quantidade do dano causado. Constantemente faminta, ela ganha cura aumentada com base na Vida perdida, mas não tem Regeneração de Vida inata.",
+            "description": "Os Ataques e Habilidades de Briar aplicam um sangramento por 5s, acumulando até 5 vezes. O sangramento causa de 10–50 (Nível 1–18) (+50% DdA adicional) a 20–100 (Nível 1–18) (+100% DdA adicional) de Dano Físico com base nos acúmulos, além de curar Briar em 25% do dano pré-mitigação.\nBriar recebe até 40% (+2.5% / 100 Vida adicional) de cura aumentada com base na Vida perdida dela. Briar não tem Regeneração de Vida base, e as Habilidades dela custam 5% da Vida atual.",
+            "details": "Briar se cura em 125% do dano de sangramento restante quando um inimigo morre.",
+            "markup": "Os Ataques e Habilidades de Briar aplicam um sangramento por <number of=\"BleedDuration\">5</number>s, acumulando até <number of=\"MaxBleedStacks\">5</number> vezes. O sangramento causa de <physicalDamage><number of=\"BleedDamageOverDurationTooltip\">10–50 (Nível 1–18) (+50% DdA adicional)</number> a <number of=\"BleedMaxDamageOverDurationTooltip\">20–100 (Nível 1–18) (+100% DdA adicional)</number> de Dano Físico</physicalDamage> com base nos acúmulos, além de <healing>curar Briar em <number of=\"HealPercent\" times=\"100\" unit=\"%\">25%</number> do dano pré-mitigação</healing>.<br><br>Briar recebe até <health><number of=\"TotalHealPerMissingHPPercentTooltip\" unit=\"%\">40% (+2.5% / 100 Vida adicional)</number></health> de <healing>cura</healing> aumentada com base na Vida perdida dela. Briar não tem Regeneração de Vida base, e as Habilidades dela custam <font color='#CC3300'><number of=\"CurrentHealthPercentCost\" times=\"100\" unit=\"%\">5%</number> da Vida atual</font>.<br>",
+            "values": {
+                "BleedDuration": [
+                    5
+                ],
+                "BleedPercentAdd": [
+                    0.25
+                ],
+                "BleedTickRate": [
+                    0.5
+                ],
+                "CurrentHealthPercentCost": [
+                    0.05
+                ],
+                "HealPercent": [
+                    0.25
+                ],
+                "HealShieldPerMissingHPPercent": [
+                    0.4
+                ],
+                "MaxBleedStacks": [
+                    5
+                ],
+                "PercentOfBleedHealedOnKill": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "BleedDamageOverDurationTooltip": {
+                    "text": "10–50 (Nível 1–18) (+50% DdA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% DdA adicional",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BleedMaxDamageOverDurationTooltip": {
+                    "text": "20–100 (Nível 1–18) (+100% DdA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                24.7059,
+                                29.4118,
+                                34.1176,
+                                38.8235,
+                                43.5294,
+                                48.2353,
+                                52.9412,
+                                57.6471,
+                                62.3529,
+                                67.0588,
+                                71.7647,
+                                76.4706,
+                                81.1765,
+                                85.8824,
+                                90.5882,
+                                95.2941,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealPerMissingHPPercentTooltip": {
+                    "text": "40 (+2.5% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% Vida adicional",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "{15da76ad}": {
+                    "text": "2–10 (Nível 1–18) (+10% DdA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2.47059,
+                                2.94118,
+                                3.41176,
+                                3.88235,
+                                4.35294,
+                                4.82353,
+                                5.29412,
+                                5.76471,
+                                6.23529,
+                                6.70588,
+                                7.17647,
+                                7.64706,
+                                8.11765,
+                                8.58824,
+                                9.05882,
+                                9.52941,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% DdA adicional",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b38f3487}": {
+                    "text": "0.4 (+0.025% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.025% Vida adicional",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                },
+                "{f06e5a79}": {
+                    "text": "6–30 (Nível 1–18) (+30% DdA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                7.41176,
+                                8.82353,
+                                10.2353,
+                                11.6471,
+                                13.0588,
+                                14.4706,
+                                15.8824,
+                                17.2941,
+                                18.7059,
+                                20.1176,
+                                21.5294,
+                                22.9412,
+                                24.3529,
+                                25.7647,
+                                27.1765,
+                                28.5882,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% DdA adicional",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealShieldPerMissingHPPercent": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealPerMissingHPPercentTooltip": {
+                            "text": "35 (+2.5% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "2.5% Vida adicional",
+                                    "values": [
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b38f3487}": {
+                            "text": "0.35 (+0.025% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.025% Vida adicional",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Os Ataques e Habilidades de Briar aplicam um sangramento por 5s, acumulando até 5 vezes. O sangramento causa de 10–50 (Nível 1–18) (+50% DdA adicional) a 20–100 (Nível 1–18) (+100% DdA adicional) de Dano Físico com base nos acúmulos, além de curar Briar em 25% do dano pré-mitigação.\nBriar recebe até 35% (+2.5% / 100 Vida adicional) de cura aumentada com base na Vida perdida dela. Briar não tem Regeneração de Vida base, e as Habilidades dela custam 5% da Vida atual.",
+                    "markup": "Os Ataques e Habilidades de Briar aplicam um sangramento por <number of=\"BleedDuration\">5</number>s, acumulando até <number of=\"MaxBleedStacks\">5</number> vezes. O sangramento causa de <physicalDamage><number of=\"BleedDamageOverDurationTooltip\">10–50 (Nível 1–18) (+50% DdA adicional)</number> a <number of=\"BleedMaxDamageOverDurationTooltip\">20–100 (Nível 1–18) (+100% DdA adicional)</number> de Dano Físico</physicalDamage> com base nos acúmulos, além de <healing>curar Briar em <number of=\"HealPercent\" times=\"100\" unit=\"%\">25%</number> do dano pré-mitigação</healing>.<br><br>Briar recebe até <health><number of=\"TotalHealPerMissingHPPercentTooltip\" unit=\"%\">35% (+2.5% / 100 Vida adicional)</number></health> de <healing>cura</healing> aumentada com base na Vida perdida dela. Briar não tem Regeneração de Vida base, e as Habilidades dela custam <font color='#CC3300'><number of=\"CurrentHealthPercentCost\" times=\"100\" unit=\"%\">5%</number> da Vida atual</font>.<br>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BriarQ",
+            "name": "Vertigem",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Custa 5% da Vida atual",
+            "range": [
+                475
+            ],
+            "summary": "Briar salta até uma unidade e atinge inimigos com um golpe giratório, atordoando e fragmentando a Armadura de todos que atingir.",
+            "description": "Briar salta em direção a um alvo, Atordoando-o por 0.85s, causando 60/85/110/135/160 (+60% PdH) (+60% DdA adicional) de Dano Físico e reduzindo 10/12.5/15/17.5/20% da Armadura e da Resistência Mágica dele por 5s.\nBriar para de priorizar Campeões se utilizar esta Habilidade em uma tropa ou um monstro durante Frenesi Sanguinário.",
+            "details": "A Habilidade aplica efeitos ao contato.",
+            "markup": "Briar salta em direção a um alvo, <status>Atordoando-o</status> por <number of=\"StunDuration\">0.85</number>s, causando <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% PdH) (+60% DdA adicional)</number> de Dano Físico</physicalDamage> e reduzindo <number of=\"ShredPercent\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number> da <scaleArmor>Armadura</scaleArmor> e da <scaleMR>Resistência Mágica</scaleMR> dele por <number of=\"ShredDuration\">5</number>s.<br><br><rules>Briar para de priorizar Campeões se utilizar esta Habilidade em uma tropa ou um monstro durante <keywordMajor>Frenesi Sanguinário</keywordMajor>.</rules>",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Destruição de Armadura e de Resistência Mágica",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DashSpeedBase": [
+                    600
+                ],
+                "ExtraDashSpeedBasedOnDistance": [
+                    300
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "ShredPercent": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "StunDuration": [
+                    0.85
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% PdH) (+60% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% DdA adicional",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShredPercent": [
+                            0.08,
+                            0.1,
+                            0.12,
+                            0.14,
+                            0.16
+                        ],
+                        "StunDuration": [
+                            0.5
+                        ]
+                    },
+                    "description": "Briar salta em direção a um alvo, Atordoando-o por 0.5s, causando 60/85/110/135/160 (+60% PdH) (+60% DdA adicional) de Dano Físico e reduzindo 8/10/12/14/16% da Armadura e da Resistência Mágica dele por 5s.\nBriar para de priorizar Campeões se utilizar esta Habilidade em uma tropa ou um monstro durante Frenesi Sanguinário.",
+                    "markup": "Briar salta em direção a um alvo, <status>Atordoando-o</status> por <number of=\"StunDuration\">0.5</number>s, causando <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% PdH) (+60% DdA adicional)</number> de Dano Físico</physicalDamage> e reduzindo <number of=\"ShredPercent\" times=\"100\" unit=\"%\">8/10/12/14/16%</number> da <scaleArmor>Armadura</scaleArmor> e da <scaleMR>Resistência Mágica</scaleMR> dele por <number of=\"ShredDuration\">5</number>s.<br><br><rules>Briar para de priorizar Campeões se utilizar esta Habilidade em uma tropa ou um monstro durante <keywordMajor>Frenesi Sanguinário</keywordMajor>.</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BriarW",
+            "name": "Frenesi Sanguinário/Ataque Faminto",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "costText": "Custa 5% da Vida atual",
+            "range": [
+                350
+            ],
+            "summary": "Briar salta e quebra sua berlinda, entrando num Frenesi Sanguinário que faz com que ela persiga o inimigo mais próximo (priorizando Campeões). Enquanto estiver no Frenesi, ela ganha Velocidade de Ataque e Velocidade de Movimento aumentadas, e seus ataques causam dano em área perto do alvo.\nBriar pode reativar esta Habilidade enquanto estiver no Frenesi para dar uma MORDIDA no alvo no próximo ataque dela, causando dano adicional baseado na Vida perdida e cura com base no dano causado.",
+            "description": "Briar salta e ativa Frenesi Sanguinário, entrando em provocação contra o inimigo mais próximo por 5s, priorizando Campeões. Durante o Frenesi Sanguinário, ela ganha 55/65/75/85/95% de Velocidade de Ataque e 24/33/42/51/60% de Velocidade de Movimento, e seus Ataques causam 60/70/80/90/100% DdA de Dano Físico a inimigos ao redor do alvo principal.\nBriar pode Reconjurar esta Habilidade para fortalecer seu próximo Ataque. Ela causa 5/20/35/50/65 (+105% DdA) + 9% (+2.5% / 100 DdA adicional) de Dano Físico com base na Vida perdida e se cura em 5% Vida máxima + 24/28/32/36/40% do dano causado.",
+            "details": "A mordida causa 10% de dano aumentado a tropas e monstros (máximo de 400 da Vida perdida como dano).\nEsta habilidade não remove nem substitui o Frenesi Sanguinário fortalecido de Morte Certa.",
+            "markup": "Briar salta e ativa <keywordMajor>Frenesi Sanguinário</keywordMajor>, entrando em provocação contra o inimigo mais próximo por <number of=\"BerserkDuration\">5</number>s, priorizando Campeões. Durante o <keywordMajor>Frenesi Sanguinário</keywordMajor>, ela ganha <attackSpeed><number of=\"BerserkAS\" times=\"100\" unit=\"%\">55/65/75/85/95%</number> de Velocidade de Ataque</attackSpeed> e <speed><number of=\"BerserkMS\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> de Velocidade de Movimento</speed>, e seus Ataques causam <physicalDamage><number of=\"TotalAoEDamage\">60/70/80/90/100% DdA</number> de Dano Físico</physicalDamage> a inimigos ao redor do alvo principal.<br><br>Briar pode <recast>Reconjurar</recast> esta Habilidade para fortalecer seu próximo Ataque. Ela causa <physicalDamage><number of=\"TotalAttackBonusDamage\">5/20/35/50/65 (+105% DdA)</number> + <number of=\"TotalAttackPercentMissingHealth\" unit=\"%\">9% (+2.5% / 100 DdA adicional)</number> de Dano Físico com base na Vida perdida</physicalDamage> e <healing>se cura em <number of=\"AttackMaxHPHeal\">5% Vida máxima</number> + <number of=\"AttackHealPercent\" times=\"100\" unit=\"%\">24/28/32/36/40%</number> do dano causado</healing>.<br>",
+            "levelUp": [
+                {
+                    "name": "Velocidade de Ataque",
+                    "text": "55/65/75/85/95%"
+                },
+                {
+                    "name": "Velocidade de Movimento",
+                    "text": "24/33/42/51/60%"
+                },
+                {
+                    "name": "Multiplicador de DdA do dano em área",
+                    "text": "60/70/80/90/100%"
+                },
+                {
+                    "name": "Dano",
+                    "text": "5/20/35/50/65"
+                },
+                {
+                    "name": "Cura",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AoEAttackDamagePercent": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "AoEAttackRadius": [
+                    275
+                ],
+                "AttackBonusDamage": [
+                    5,
+                    20,
+                    35,
+                    50,
+                    65
+                ],
+                "AttackHealPercent": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ],
+                "AttackPercentMissingHealth": [
+                    9
+                ],
+                "BerserkAS": [
+                    0.55,
+                    0.65,
+                    0.75,
+                    0.85,
+                    0.95
+                ],
+                "BerserkDuration": [
+                    5
+                ],
+                "BerserkMS": [
+                    0.24,
+                    0.33,
+                    0.42,
+                    0.51,
+                    0.6
+                ],
+                "DashSpeed": [
+                    1200
+                ],
+                "MaxDashDistance": [
+                    300
+                ],
+                "MaxMonsterDamage": [
+                    400
+                ],
+                "MaxRangeOverWalls": [
+                    650
+                ],
+                "MinDashDistance": [
+                    75
+                ],
+                "MonsterAndMinionPercentMod": [
+                    0.1
+                ],
+                "TauntRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "AttackMaxHPHeal": {
+                    "text": "5% Vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% Vida máxima",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalAoEDamage": {
+                    "text": "60/70/80/90/100% DdA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/70/80/90/100% DdA",
+                            "values": [
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.9,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackBonusDamage": {
+                    "text": "5/20/35/50/65 (+105% DdA)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                20,
+                                35,
+                                50,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% DdA",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackPercentMissingHealth": {
+                    "text": "9 (+2.5% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% DdA adicional",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BerserkAS": [
+                            0.5,
+                            0.6,
+                            0.7,
+                            0.8,
+                            0.9
+                        ]
+                    },
+                    "description": "Briar salta e ativa Frenesi Sanguinário, entrando em provocação contra o inimigo mais próximo por 5s, priorizando Campeões. Durante o Frenesi Sanguinário, ela ganha 50/60/70/80/90% de Velocidade de Ataque e 24/33/42/51/60% de Velocidade de Movimento, e seus Ataques causam 60/70/80/90/100% DdA de Dano Físico a inimigos ao redor do alvo principal.\nBriar pode Reconjurar esta Habilidade para fortalecer seu próximo Ataque. Ela causa 5/20/35/50/65 (+105% DdA) + 9% (+2.5% / 100 DdA adicional) de Dano Físico com base na Vida perdida e se cura em 5% Vida máxima + 24/28/32/36/40% do dano causado.",
+                    "markup": "Briar salta e ativa <keywordMajor>Frenesi Sanguinário</keywordMajor>, entrando em provocação contra o inimigo mais próximo por <number of=\"BerserkDuration\">5</number>s, priorizando Campeões. Durante o <keywordMajor>Frenesi Sanguinário</keywordMajor>, ela ganha <attackSpeed><number of=\"BerserkAS\" times=\"100\" unit=\"%\">50/60/70/80/90%</number> de Velocidade de Ataque</attackSpeed> e <speed><number of=\"BerserkMS\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> de Velocidade de Movimento</speed>, e seus Ataques causam <physicalDamage><number of=\"TotalAoEDamage\">60/70/80/90/100% DdA</number> de Dano Físico</physicalDamage> a inimigos ao redor do alvo principal.<br><br>Briar pode <recast>Reconjurar</recast> esta Habilidade para fortalecer seu próximo Ataque. Ela causa <physicalDamage><number of=\"TotalAttackBonusDamage\">5/20/35/50/65 (+105% DdA)</number> + <number of=\"TotalAttackPercentMissingHealth\" unit=\"%\">9% (+2.5% / 100 DdA adicional)</number> de Dano Físico com base na Vida perdida</physicalDamage> e <healing>se cura em <number of=\"AttackMaxHPHeal\">5% Vida máxima</number> + <number of=\"AttackHealPercent\" times=\"100\" unit=\"%\">24/28/32/36/40%</number> do dano causado</healing>.<br>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BriarE",
+            "name": "Grito Arrepiante",
+            "icon": "game/assets/characters/briar/hud/icons2d/briare.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "costText": "Custa 5% da Vida atual",
+            "summary": "Briar se concentra novamente, removendo Frenesi Sanguinário e canalizando sua energia em um grito poderoso que causa dano e Lentidão a inimigos. Ao carregar, ela recebe dano reduzido e se cura em uma parte de sua Vida máxima. Um grito totalmente carregado empurra inimigos, causando dano adicional e atordoando os que atingirem uma parede.",
+            "description": "Início do carregamento: Briar remove Frenesi Sanguinário e reúne energia, recebendo 35% de redução de dano e restaurando 10/11.5/13/14.5/16% Vida máxima de Vida ao longo de 1s.\nLibertação: Briar dá um grito que causa até 80/115/150/185/220 (+100% PdH) (+100% DdA adicional) de Dano Mágico com base no tempo de carregamento, além de 80% de Lentidão por 0.5s. Quando o grito está totalmente carregado, ele Empurra inimigos, causando 120/185/250/315/380 (+240% PdH) (+200% DdA adicional) de Dano Mágico àqueles que atingirem uma parede e Atordoando-os por 1.5s.",
+            "markup": "<charge>Início do carregamento:</charge> Briar remove <keywordMajor>Frenesi Sanguinário</keywordMajor> e reúne energia, recebendo <number of=\"DRPercent\" unit=\"%\">35%</number> de redução de dano e restaurando <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% Vida máxima</number> de Vida</healing> ao longo de 1s.<br><br><release>Libertação:</release> Briar dá um grito que causa até <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% PdH) (+100% DdA adicional)</number> de Dano Mágico</magicDamage> com base no tempo de carregamento, além de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">0.5</number>s. Quando o grito está totalmente carregado, ele <status>Empurra</status> inimigos, causando <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% PdH) (+200% DdA adicional)</number> de Dano Mágico</magicDamage> àqueles que atingirem uma parede e <status>Atordoando-os</status> por <number of=\"WallStunDuration\">1.5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Dano adicional",
+                    "text": "120/185/250/315/380"
+                },
+                {
+                    "name": "Multiplicador de cura",
+                    "text": "10/11.5/13/14.5/16%"
+                }
+            ],
+            "values": {
+                "DRPercent": [
+                    35
+                ],
+                "HealHPPercent": [
+                    0.1,
+                    0.115,
+                    0.13,
+                    0.145,
+                    0.16
+                ],
+                "KnockbackDistance": [
+                    575
+                ],
+                "MaxBaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "MaxMissileRange": [
+                    600
+                ],
+                "MinMissileRange": [
+                    400
+                ],
+                "RKnockTowardsSpeed": [
+                    1800
+                ],
+                "RKnockupDuration": [
+                    0.5
+                ],
+                "RKnockupHeight": [
+                    2
+                ],
+                "RectangleDistanceBehindCaster": [
+                    100
+                ],
+                "RectangleDistanceInFrontOfCaster": [
+                    10
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ],
+                "WallHitBaseDamage": [
+                    120,
+                    185,
+                    250,
+                    315,
+                    380
+                ],
+                "WallStunDuration": [
+                    1.5
+                ],
+                "Width": [
+                    380
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/115/150/185/220 (+100% PdH) (+100% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PdH",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PercentMaxHPHeal": {
+                    "text": "10/11.5/13/14.5/16% Vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10/11.5/13/14.5/16% Vida máxima",
+                            "values": [
+                                0.1,
+                                0.115,
+                                0.13,
+                                0.145,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "WallHitDamage": {
+                    "text": "120/185/250/315/380 (+240% PdH) (+200% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                185,
+                                250,
+                                315,
+                                380
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "240% PdH",
+                            "values": [
+                                2.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% DdA adicional",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "DRPercent": [
+                            55
+                        ]
+                    },
+                    "description": "Início do carregamento: Briar remove Frenesi Sanguinário e reúne energia, recebendo 55% de redução de dano e restaurando 10/11.5/13/14.5/16% Vida máxima de Vida ao longo de 1s.\nLibertação: Briar dá um grito que causa até 80/115/150/185/220 (+100% PdH) (+100% DdA adicional) de Dano Mágico com base no tempo de carregamento, além de 80% de Lentidão por 0.5s. Quando o grito está totalmente carregado, ele Empurra inimigos, causando 120/185/250/315/380 (+240% PdH) (+200% DdA adicional) de Dano Mágico àqueles que atingirem uma parede e Atordoando-os por 1.5s.",
+                    "markup": "<charge>Início do carregamento:</charge> Briar remove <keywordMajor>Frenesi Sanguinário</keywordMajor> e reúne energia, recebendo <number of=\"DRPercent\" unit=\"%\">55%</number> de redução de dano e restaurando <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% Vida máxima</number> de Vida</healing> ao longo de 1s.<br><br><release>Libertação:</release> Briar dá um grito que causa até <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% PdH) (+100% DdA adicional)</number> de Dano Mágico</magicDamage> com base no tempo de carregamento, além de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">0.5</number>s. Quando o grito está totalmente carregado, ele <status>Empurra</status> inimigos, causando <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% PdH) (+200% DdA adicional)</number> de Dano Mágico</magicDamage> àqueles que atingirem uma parede e <status>Atordoando-os</status> por <number of=\"WallStunDuration\">1.5</number>s."
+                },
+                "KIWI": {
+                    "values": {
+                        "DRPercent": [
+                            55
+                        ]
+                    },
+                    "description": "Início do carregamento: Briar remove Frenesi Sanguinário e reúne energia, recebendo 55% de redução de dano e restaurando 10/11.5/13/14.5/16% Vida máxima de Vida ao longo de 1s.\nLibertação: Briar dá um grito que causa até 80/115/150/185/220 (+100% PdH) (+100% DdA adicional) de Dano Mágico com base no tempo de carregamento, além de 80% de Lentidão por 0.5s. Quando o grito está totalmente carregado, ele Empurra inimigos, causando 120/185/250/315/380 (+240% PdH) (+200% DdA adicional) de Dano Mágico àqueles que atingirem uma parede e Atordoando-os por 1.5s.",
+                    "markup": "<charge>Início do carregamento:</charge> Briar remove <keywordMajor>Frenesi Sanguinário</keywordMajor> e reúne energia, recebendo <number of=\"DRPercent\" unit=\"%\">55%</number> de redução de dano e restaurando <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% Vida máxima</number> de Vida</healing> ao longo de 1s.<br><br><release>Libertação:</release> Briar dá um grito que causa até <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% PdH) (+100% DdA adicional)</number> de Dano Mágico</magicDamage> com base no tempo de carregamento, além de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">0.5</number>s. Quando o grito está totalmente carregado, ele <status>Empurra</status> inimigos, causando <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% PdH) (+200% DdA adicional)</number> de Dano Mágico</magicDamage> àqueles que atingirem uma parede e <status>Atordoando-os</status> por <number of=\"WallStunDuration\">1.5</number>s."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "BriarEMis",
+                    "speed": 1900,
+                    "width": 190,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BriarEMisStrong",
+                    "speed": 1900,
+                    "width": 190,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BriarR",
+            "name": "Morte Certa",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Custa 5% da Vida atual",
+            "range": [
+                12000
+            ],
+            "summary": "Briar lança o hemólito da berlinda dela, marcando o primeiro Campeão atingido como sua presa. Depois, ela avança diretamente, causando temor a inimigos próximos ao chegar no alvo e entrando num estado de hemomania total. Ela persegue a presa até a morte, recebendo os benefícios de Frenesi Sanguinário, além de Armadura, Resistência Mágica, Roubo de Vida e Velocidade de Movimento adicionais.",
+            "description": "Briar lança o hemólito da berlinda dela e voa até o primeiro Campeão atingido, marcando-o como sua presa. Ao chegar, ela causa 150/250/350 (+130% PdH) de Dano Mágico a tudo ao seu redor e faz inimigos que não sejam sua presa Fugirem por 1.5s. Depois disso, ela entra num Frenesi Sanguinário fortalecido e persegue a presa até a morte. Nesse período, ela recebe 20% DdA de Armadura e Resistência Mágica, além de 10/15/20% de Roubo de Vida e 10/20/30% de Velocidade de Movimento adicional.",
+            "details": "O hemólito interrompe habilidades canalizadas ao atingir alguém. Briar tem Visão Mágica da presa.",
+            "markup": "Briar lança o hemólito da berlinda dela e voa até o primeiro Campeão atingido, marcando-o como sua presa. Ao chegar, ela causa <magicDamage><number of=\"Damage\">150/250/350 (+130% PdH)</number> de Dano Mágico</magicDamage> a tudo ao seu redor e faz inimigos que não sejam sua presa <status>Fugirem</status> por <number of=\"FearDuration\">1.5</number>s. Depois disso, ela entra num <keywordMajor>Frenesi Sanguinário</keywordMajor> fortalecido e persegue a presa até a morte. Nesse período, ela recebe <number of=\"TotalResists\">20% DdA</number> de <scaleArmor>Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR>, além de <number of=\"LifestealPercent\" times=\"100\" unit=\"%\">10/15/20%</number> de Roubo de Vida e <speed><number of=\"ExtraMoveSpeedPercent\" times=\"100\" unit=\"%\">10/20/30%</number> de Velocidade de Movimento adicional</speed>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Roubo de Vida",
+                    "text": "10/15/20%"
+                },
+                {
+                    "name": "Velocidade de Movimento",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    575
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "ExtraMoveSpeedPercent": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "FearDuration": [
+                    1.5
+                ],
+                "FleeSlowPercent": [
+                    0.35
+                ],
+                "HuntDuration": [
+                    25000
+                ],
+                "IdealDashTime": [
+                    0.5
+                ],
+                "LifestealPercent": [
+                    0.1,
+                    0.15,
+                    0.2
+                ],
+                "MaxDashSpeed": [
+                    5000
+                ],
+                "MinDashSpeed": [
+                    2500
+                ],
+                "ResistADRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+130% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% PdH",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalResists": {
+                    "text": "20% DdA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% DdA",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            150,
+                            275,
+                            400
+                        ],
+                        "ResistADRatio": [
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "150/275/400 (+130% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        275,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% PdH",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalResists": {
+                            "text": "10% DdA",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "10% DdA",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Briar lança o hemólito da berlinda dela e voa até o primeiro Campeão atingido, marcando-o como sua presa. Ao chegar, ela causa 150/275/400 (+130% PdH) de Dano Mágico a tudo ao seu redor e faz inimigos que não sejam sua presa Fugirem por 1.5s. Depois disso, ela entra num Frenesi Sanguinário fortalecido e persegue a presa até a morte. Nesse período, ela recebe 10% DdA de Armadura e Resistência Mágica, além de 10/15/20% de Roubo de Vida e 10/20/30% de Velocidade de Movimento adicional.",
+                    "markup": "Briar lança o hemólito da berlinda dela e voa até o primeiro Campeão atingido, marcando-o como sua presa. Ao chegar, ela causa <magicDamage><number of=\"Damage\">150/275/400 (+130% PdH)</number> de Dano Mágico</magicDamage> a tudo ao seu redor e faz inimigos que não sejam sua presa <status>Fugirem</status> por <number of=\"FearDuration\">1.5</number>s. Depois disso, ela entra num <keywordMajor>Frenesi Sanguinário</keywordMajor> fortalecido e persegue a presa até a morte. Nesse período, ela recebe <number of=\"TotalResists\">10% DdA</number> de <scaleArmor>Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR>, além de <number of=\"LifestealPercent\" times=\"100\" unit=\"%\">10/15/20%</number> de Roubo de Vida e <speed><number of=\"ExtraMoveSpeedPercent\" times=\"100\" unit=\"%\">10/20/30%</number> de Velocidade de Movimento adicional</speed>."
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "BriarR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        12000
+                    ]
+                }
+            ],
+            "castRange": [
+                12000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Autocura",
+        "Investida"
+    ],
+    "since": "13.18",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02104
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BriarBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.553,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "BriarCritAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "BriarCritAttackFrenzy",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack5",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack6",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

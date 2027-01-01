@@ -1,0 +1,663 @@
+{
+    "id": 60078,
+    "alias": "Jade_Poppy",
+    "name": "Poppy",
+    "title": "L'ambasciatrice di ferro",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60078.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 26,
+        "armorPerLevel": 4,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.35,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 504,
+        "healthPerLevel": 81,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 215,
+        "manaPerLevel": 30,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PoppyPassive",
+            "name": "Valoroso guerriero",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_valiantfighter.png",
+            "ranks": 1,
+            "summary": "I danni inflitti a Poppy che superano una parte della sua salute attuale vengono ridotti.",
+            "description": "Poppy non si arrenderà senza combattere. Tutti i danni a lei inflitti che superano un 10% della sua salute attuale vengono ridotti di un 50%. I danni inflitti dalle strutture non subiscono modifiche.",
+            "markup": "Poppy non si arrenderà senza combattere. Tutti i danni a lei inflitti che superano un <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">10%</number> della sua salute attuale vengono ridotti di un <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number>. I danni inflitti dalle strutture non subiscono modifiche.",
+            "values": {
+                "DamageReduction": [
+                    0.5
+                ],
+                "HealthThreshold": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PoppyQ",
+            "name": "Colpo della devastazione",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydevastatingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                430
+            ],
+            "summary": "Il prossimo attacco di Poppy schiaccia il suo avversario, infliggendo danni bonus in base alla salute massima del bersaglio.",
+            "description": "Il prossimo attacco di Poppy infligge 20/40/60/80/100 (+100% attacco fisico) (+60% potere magico) + 8% della salute massima come danni magici.",
+            "details": "Colpo della devastazione infligge al massimo 75/150/225/300/375 (+100% attacco fisico) (+60% potere magico) danni.\nI danni di Lama incantata vengono convertiti in danni magici.\nPuò infliggere un colpo critico per 20/40/60/80/100 (+200% attacco fisico) (+60% potere magico) danni (limite massimo: 75/150/225/300/375 (+200% attacco fisico) (+60% potere magico)).",
+            "markup": "Il prossimo attacco di Poppy infligge <magicDamage><number of=\"FlatDamageCalc\">20/40/60/80/100 (+100% attacco fisico) (+60% potere magico)</number> + <number of=\"HealthRatio\" times=\"100\" unit=\"%\">8%</number> della salute massima come danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni bonus",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Danni massimi",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "HealthDamageCap": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "HealthRatio": [
+                    0.08
+                ],
+                "TotalADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "20/40/60/80/100 (+100% attacco fisico) (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "8% salute massima del bersaglio",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "8% salute massima del bersaglio",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{4703f6f4}": {
+                    "text": "75/150/225/300/375 (+200% attacco fisico) (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{c8693ea4}": {
+                    "text": "75/150/225/300/375 (+100% attacco fisico) (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{dfd66c3f}": {
+                    "text": "20/40/60/80/100 (+200% attacco fisico) (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PoppyW",
+            "name": "Eroe di Demacia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydefenseofdemacia.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "summary": "Passiva: quando subisce danni o infligge danni con un attacco base, l'armatura e i danni di Poppy aumentano e possono accumularsi. Attiva: Poppy ottiene il massimo di cariche di Eroe di Demacia e velocità di movimento aumentata.",
+            "description": "Passiva: Poppy ottiene 1.5/2/2.5/3/3.5 armatura e attacco fisico per 5 secondo/i ogni volta che infligge o subisce danni da attacchi. Questo effetto è cumulabile fino a 10 volte.\nAttiva: Poppy ottiene il massimo delle cariche di Eroe di Demacia e la sua velocità di movimento aumenta di un 17/19/21/23/25% per 5 secondo/i.",
+            "markup": "<spellPassive>Passiva:</spellPassive> Poppy ottiene <number of=\"BonusStats\">1.5/2/2.5/3/3.5</number> <scaleArmor>armatura</scaleArmor> e <scaleAD>attacco fisico</scaleAD> per <number of=\"PassiveDuration\">5</number> secondo/i ogni volta che infligge o subisce danni da attacchi. Questo effetto è cumulabile fino a <number of=\"MaxStacks\">10</number> volte.<br><br><spellActive>Attiva:</spellActive> Poppy ottiene il massimo delle cariche di Eroe di Demacia e la sua velocità di movimento aumenta di un <number of=\"Speed\" times=\"100\" unit=\"%\">17/19/21/23/25%</number> per <number of=\"ActiveDuration\">5</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Armatura e attacco fisico",
+                    "text": "1.5/2/2.5/3/3.5"
+                },
+                {
+                    "name": "Velocità di movimento massima",
+                    "text": "17/19/21/23/25%"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    5
+                ],
+                "BonusStats": [
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveDuration": [
+                    5
+                ],
+                "Speed": [
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PoppyE",
+            "name": "Carica eroica",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_heroiccharge.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Poppy carica un nemico e lo trascina più lontano. L'impatto iniziale infligge una piccola quantità di danni e, se collide con un muro, il suo bersaglio subisce una grande quantità di danni e rimane stordito.",
+            "description": "Poppy carica un nemico, infliggendogli 50/75/100/125/150 (+40% potere magico) danni magici e trascinandolo per una breve distanza. Se collide con un muro, il suo bersaglio subisce 75/125/175/225/275 (+40% potere magico) danni magici aggiuntivi e viene stordito per 1.5 secondo/i.",
+            "markup": "Poppy carica un nemico, infliggendogli <magicDamage><number of=\"InitialDamageCalc\">50/75/100/125/150 (+40% potere magico)</number> danni magici</magicDamage> e trascinandolo per una breve distanza. Se collide con un muro, il suo bersaglio subisce <magicDamage><number of=\"{f846fa4d}\">75/125/175/225/275 (+40% potere magico)</number> danni magici</magicDamage> aggiuntivi e viene <status>stordito</status> per <number of=\"StunDuration\">1.5</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni iniziali",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Danni muro",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    1600
+                ],
+                "EnemyPushSpeed": [
+                    1400
+                ],
+                "InitialDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "WallDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "50/75/100/125/150 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{f846fa4d}": {
+                    "text": "75/125/175/225/275 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PoppyR",
+            "name": "Immunità diplomatica",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_diplomaticimmunity.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Poppy si concentra intensamente su un singolo campione nemico, infliggendogli danni aumentati. Poppy è immune a qualsiasi danno e alle abilità dei nemici, tranne che dal suo bersaglio.",
+            "description": "Poppy individua il suo nemico più importante. Per 6/7/8 secondo/i, Poppy gli infligge un 20/30/40% di danni aumentati ed è immune a tutti gli altri nemici.",
+            "markup": "Poppy individua il suo nemico più importante. Per <number of=\"Duration\">6/7/8</number> secondo/i, Poppy gli infligge un <number of=\"DamageMulti\" unit=\"%\">20/30/40%</number> di danni aumentati ed è <status>immune</status> a tutti gli altri nemici.",
+            "levelUp": [
+                {
+                    "name": "Durata",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "Danni bonus",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "DamageMulti": [
+                    20,
+                    30,
+                    40
+                ],
+                "Duration": [
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ]
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Resistente",
+        "Attacco sotto torre"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

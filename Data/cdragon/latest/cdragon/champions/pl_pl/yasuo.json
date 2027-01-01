@@ -1,0 +1,730 @@
+{
+    "id": 157,
+    "alias": "Yasuo",
+    "name": "Yasuo",
+    "title": "Pokutnik",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+    "resource": "Płynność",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.6,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YasuoPassive",
+            "name": "Droga Wędrowca",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
+            "ranks": 1,
+            "summary": "Szansa na trafienie krytyczne Yasuo jest zwiększona. Dodatkowo Yasuo tworzy tarczę, gdy się porusza. Tarcza aktywuje się, gdy otrzyma obrażenia od bohatera lub potwora.",
+            "description": "Determinacja: Poruszanie się daje Płynność, której poziom można śledzić na pasku zasobów Yasuo. Szybszy ruch zapewnia więcej Płynności. Przy maksymalnym poziomie Płynności obrażenia otrzymane od bohatera lub potwora przyznają Yasuo tymczasową tarczę, która pochłania 125–600 (Poziom 1–18) pkt. obrażeń.\nZamiar: Szansa na trafienie krytyczne Yasuo jest zwiększona o 100%, ale jego obrażenia trafienia krytycznego zostają zmniejszone do 200%. Zyskujesz 0.5 pkt. dodatkowych obrażeń od ataku za każdy 1% szansy na trafienie krytyczne powyżej 100%.",
+            "details": "Zamiar jest naliczany po innych efektach wpływających na szansę na trafienie krytyczne.\nAktualna premia: @f2@% szansy na trafienie krytyczne, @f3@ pkt. dodatkowych obrażeń od ataku.",
+            "markup": "<spellPassive>Determinacja:</spellPassive> Poruszanie się daje <keywordMajor>Płynność</keywordMajor>, której poziom można śledzić na pasku zasobów Yasuo. Szybszy ruch zapewnia więcej <keywordMajor>Płynności</keywordMajor>. Przy maksymalnym poziomie <keywordMajor>Płynności</keywordMajor> obrażenia otrzymane od bohatera lub potwora przyznają Yasuo tymczasową tarczę, która pochłania <shield><number of=\"ShieldValue\">125–600 (Poziom 1–18)</number> pkt. obrażeń</shield>.<br><br><spellPassive>Zamiar:</spellPassive> Szansa na trafienie krytyczne Yasuo jest zwiększona o <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>, ale jego obrażenia trafienia krytycznego zostają zmniejszone do <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Zyskujesz <physicalDamage><number of=\"YasuoCritToAD\" times=\"0.01\">0.5</number> pkt. dodatkowych obrażeń od ataku</physicalDamage> za każdy 1% szansy na trafienie krytyczne powyżej 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "YasuoCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "125–600 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                145.118,
+                                166.213,
+                                188.287,
+                                211.338,
+                                235.368,
+                                260.375,
+                                286.36,
+                                313.324,
+                                341.265,
+                                370.184,
+                                400.081,
+                                430.956,
+                                462.809,
+                                495.64,
+                                529.449,
+                                564.235,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{74ce5438}": {
+                    "text": "55/50/45 (Poziom 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "YasuoQ1Wrapper",
+            "name": "Nawałnica Stali",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Darmowa",
+            "range": [
+                475
+            ],
+            "summary": "Atakuje w przód, zadając obrażenia wszystkim wrogom w linii.\nPrzy trafieniu Nawałnica Stali na kilka sekund przyznaje ładunek Nadchodzącej Burzy. Przy 2 ładunkach Nawałnica Stali wystrzeli tornado, które wyrzuca w powietrze.\nNawałnica Stali jest traktowana jak podstawowy atak i skaluje się tak samo.",
+            "description": "Yasuo wykonuje pchnięcie mieczem, zadając 20/45/70/95/120 (+100% obrażeń od ataku) pkt. obrażeń fizycznych. Jeśli trafi wroga, zyska ładunek utrzymujący się przez 6 sek. Przy 2 ładunkach następne użycie tej umiejętności wystrzeliwuje trąbę powietrzną z dystansu, zadając takie same obrażenia i podrzucając cel na 1 sek.\nW przypadku użycia podczas doskoku ta umiejętność uderza w okręgu zamiast na wprost.",
+            "details": "Ta umiejętność jest traktowana jak atak: może trafić krytycznie, zadając 20/45/70/95/120 (+200% obrażeń od ataku) pkt. obrażeń fizycznych. Ponadto nakłada efekty przy trafieniu i kradzież zdrowia na pierwszego trafionego wroga, można ją przerwać za pomocą kontroli tłumu, a jej czas odnowienia i rzucenia są skracane przez prędkość ataku.",
+            "markup": "Yasuo wykonuje pchnięcie mieczem, zadając <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+100% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Jeśli trafi wroga, zyska ładunek utrzymujący się przez <number of=\"GatheringStormDuration\">6</number> sek. Przy 2 ładunkach następne użycie tej umiejętności wystrzeliwuje trąbę powietrzną z dystansu, zadając takie same obrażenia i <status>podrzucając</status> cel na <number of=\"KnockUpDurationTOOLTIPONLY\">1</number> sek.<br><br>W przypadku użycia podczas doskoku ta umiejętność uderza w okręgu zamiast na wprost.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "Cooldown": [
+                    4
+                ],
+                "GatheringStormDuration": [
+                    6
+                ],
+                "KnockUpDurationTOOLTIPONLY": [
+                    1
+                ],
+                "SpinWidth": [
+                    260
+                ],
+                "StabRange": [
+                    450
+                ],
+                "StabWidth": [
+                    80
+                ],
+                "TornadoRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+100% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "20/45/70/95/120 (+200% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YasuoQ3Mis",
+                    "speed": 1200,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "YasuoW",
+            "name": "Ściana Wichru",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "costText": "Darmowa",
+            "range": [
+                400
+            ],
+            "summary": "Tworzy ruchomą ścianę, która blokuje wszystkie wrogie pociski przez 4 sekundy.",
+            "description": "Yasuo tworzy unoszącą się ścianę wiatru, która blokuje wszystkie wrogie pociski przez 4 sek.",
+            "details": "Nie blokuje ataków wież ani wiązek świetlnych.",
+            "levelUp": [
+                {
+                    "name": "Szerokość",
+                    "text": "320/390/460/530/600"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "BubbleRadius": [
+                    300
+                ],
+                "Thickness": [
+                    100
+                ],
+                "TravelRange": [
+                    450
+                ],
+                "WallLife": [
+                    4
+                ],
+                "Width": [
+                    320,
+                    390,
+                    460,
+                    530,
+                    600
+                ]
+            },
+            "castTime": 0.013,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YasuoE",
+            "name": "Zamaszyste Cięcie",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5,
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "costText": "Darmowa",
+            "range": [
+                475
+            ],
+            "summary": "Doskakuje przez wybranego wroga, zadając obrażenia magiczne. Każde użycie zwiększa obrażenia następnego doskoku aż do wartości maksymalnej.\nNie może być użyte ponownie na tym samym wrogu przez kilka sekund.\nJeżeli Nawałnica Stali zostanie użyta w trakcie doskoku, uderzy w okręgu.",
+            "description": "Yasuo doskakuje przez wroga, zadając mu 70/85/100/115/130 (+60% mocy umiejętności) (+20% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych. Każde użycie tej umiejętności zapewnia 17.5/21.25/25/28.75/32.5 (+15% mocy umiejętności) (+5% dodatkowych obrażeń od ataku) pkt. dodatkowych obrażeń przy jej kolejnych użyciach w ciągu 5 sek. Efekt ten kumuluje się do 4 razy.\nUmiejętność odnawia się przez 10/9/8/7/6 sek. na każdym celu.",
+            "markup": "Yasuo doskakuje przez wroga, zadając mu <magicDamage><number of=\"TotalDamage\">70/85/100/115/130 (+60% mocy umiejętności) (+20% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage>. Każde użycie tej umiejętności zapewnia <magicDamage><number of=\"BonusDamagePerStack\">17.5/21.25/25/28.75/32.5 (+15% mocy umiejętności) (+5% dodatkowych obrażeń od ataku)</number></magicDamage> pkt. dodatkowych obrażeń przy jej kolejnych użyciach w ciągu <number of=\"StackDuration\">5</number> sek. Efekt ten kumuluje się do <number of=\"MaxStacks\">4</number> razy.<br><br>Umiejętność odnawia się przez <number of=\"PerTargetCooldown\">10/9/8/7/6</number> sek. na każdym celu.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/85/100/115/130"
+                },
+                {
+                    "name": "Osobny czas odnowienia dla każdej jednostki",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "0.5/0.4/0.3/0.2/0.1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    85,
+                    100,
+                    115,
+                    130
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerTargetCooldown": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BonusDamagePerStack": {
+                    "text": "17.5/21.25/25/28.75/32.5 (+15% mocy umiejętności) (+5% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                21.25,
+                                25,
+                                28.75,
+                                32.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% mocy umiejętności",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/85/100/115/130 (+60% mocy umiejętności) (+20% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                85,
+                                100,
+                                115,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YasuoR",
+            "name": "Ostatnie Tchnienie",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                50,
+                30
+            ],
+            "costText": "Darmowa",
+            "range": [
+                1400
+            ],
+            "summary": "Miga do znajdującego się w powietrzu wrogiego bohatera, zadając obrażenia fizyczne. Ponadto wydłuża czas, który spędzą w powietrzu wszyscy pobliscy wrogowie. Maksymalnie napełnia Płynność, ale usuwa wszystkie zgromadzone ładunki Nadciągającej Burzy.\nNastępnie na pewien czas krytyczne trafienia Yasuo zyskują znaczną ilość przebicia dodatkowego pancerza.",
+            "description": "Yasuo teleportuje się do znajdującego się w powietrzu wrogiego bohatera, zadając mu 200/350/500 (+150% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych. Ponadto o 1 sek. wydłuża czas, jaki spędzą w powietrzu wszyscy pobliscy wrogowie. Yasuo zyskuje również maks. Płynność, ale Nawałnica Stali traci wszystkie swoje ładunki.\nNastępnie trafienia krytyczne Yasuo ignorują 60% dodatkowego pancerza celu przez 15 sek.",
+            "markup": "Yasuo teleportuje się do znajdującego się <status>w powietrzu</status> wrogiego bohatera, zadając mu <physicalDamage><number of=\"Damage\">200/350/500 (+150% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Ponadto o <number of=\"RKnockupDuration\">1</number> sek. wydłuża czas, jaki spędzą <status>w powietrzu</status> wszyscy pobliscy wrogowie. Yasuo zyskuje również maks. <keywordMajor>Płynność</keywordMajor>, ale <spellName>Nawałnica Stali</spellName> traci wszystkie swoje ładunki.<br><br>Następnie trafienia krytyczne Yasuo ignorują <scaleArmor><number of=\"RPercentArmorPen\" unit=\"%\">60%</number> dodatkowego pancerza</scaleArmor> celu przez <number of=\"RBuffDuration\">15</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "70/50/30"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "RBuffDuration": [
+                    15
+                ],
+                "RCastSearchRadius": [
+                    1100
+                ],
+                "RKnockupDuration": [
+                    1
+                ],
+                "RPercentArmorPen": [
+                    60
+                ],
+                "RRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/350/500 (+150% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Pojedynkowicz",
+        "Mobilny"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.04021
+        },
+        {
+            "position": "TOP",
+            "share": 0.016
+        },
+        {
+            "position": "BOTTOM",
+            "share": 0.01316
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YasuoBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

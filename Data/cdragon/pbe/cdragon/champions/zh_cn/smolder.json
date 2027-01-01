@@ -1,0 +1,1173 @@
+{
+    "id": 901,
+    "alias": "Smolder",
+    "name": "斯莫德",
+    "title": "炽炎雏龙",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/901.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.3,
+        "attackRange": 550,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SmolderP",
+            "name": "龙之研习",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_passive.png",
+            "ranks": 1,
+            "summary": "用技能命中英雄和用超级灼热龙息 击杀敌人时会提供一层龙之研习。层数会提升斯莫德各基础技能的伤害。",
+            "description": "用技能命中英雄和用超级灼热龙息击杀敌人时会提供一层龙之研习，这些层数可强化斯莫德的各个基础技能。\n• 超级灼热龙息：造成额外的0.25/层 (+0.35 × 暴击几率/层)魔法伤害并在25层、125层和225层时获得新效果。\n• 阿嚏！：爆炸造成额外0.55/层魔法伤害。\n• 扑棱，扑棱，扑棱！：每次命中造成额外0.08/层 (+0.06 × 暴击几率/层)魔法伤害并且每100层获得一个额外弹体。\n斯莫德已获得龙之研习：@f1.0@。",
+            "details": "用技能命中英雄和用超级灼热龙息击杀敌人时会给斯莫德提供一层龙之研习。层数会提升斯莫德各基础技能的伤害。\n• 超级灼热龙息：造成额外的0.25/层 (+0.35 × 暴击几率/层) = (25%/层 * (1 + 140%/层))魔法伤害，并且在@Tier3_Breakpoint@层龙之研习时，他的灼烧将额外造成@Q_tier3_bonus_burn@最大生命值的真实伤害。\n• 阿嚏！：爆炸造成额外的0.55/层魔法伤害。\n• 扑棱，扑棱，扑棱！：每次命中造成额外的0.08/层 (+0.06 × 暴击几率/层)魔法伤害。\n斯莫德已获得的龙之研习：@f1.0@。",
+            "markup": "用技能命中英雄和用<spellName>超级灼热龙息</spellName>击杀敌人时会提供一层<spellName>龙之研习</spellName>，这些层数可强化斯莫德的各个基础技能。<br><li><spellName>超级灼热龙息</spellName>：造成额外的<magicDamage><number of=\"Passive_QDamageIncrease\">0.25/层 (+0.35 × 暴击几率/层)</number>魔法伤害</magicDamage>并在<number of=\"SmolderQ:StackTier1\">25</number>层、<number of=\"SmolderQ:StackTier2\">125</number>层和<number of=\"SmolderQ:StackTier3\">225</number>层时获得新效果。<li><spellName>阿嚏！</spellName>：爆炸造成额外<magicDamage><number of=\"Passive_WDamageIncrease\">0.55/层</number>魔法伤害</magicDamage>。<li><spellName>扑棱，扑棱，扑棱！</spellName>：每次命中造成额外<magicDamage><number of=\"EBonusDamage\">0.08/层 (+0.06 × 暴击几率/层)</number>魔法伤害</magicDamage>并且每<number of=\"EStacksPerAttackTooltip\">100</number>层获得一个额外弹体。<br><br><rules>斯莫德已获得<font color='#c93c3c'>龙之研习</font>：<font color='#c93c3c'>@f1.0@</font>。</rules>",
+            "values": {
+                "EDamagePerStack": [
+                    0.08
+                ],
+                "EStacksPerAttackTooltip": [
+                    100
+                ],
+                "QCritRatio": [
+                    1.4
+                ],
+                "QDamagePerStack": [
+                    0.25
+                ],
+                "WDamagePerStack": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "EBonusDamage": {
+                    "text": "0.08/层 (+0.06 × 暴击几率/层)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × 暴击几率/层",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × 暴击几率/层",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08/层",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Passive_QDamageIncrease": {
+                    "text": "0.25/层 (+0.35 × 暴击几率/层)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × 暴击几率/层",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × 暴击几率/层",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25/层",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Passive_WDamageIncrease": {
+                    "text": "0.55/层",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55/层",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier1": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier2": {
+                    "text": "125",
+                    "parts": [
+                        {
+                            "values": [
+                                125
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier3": {
+                    "text": "225",
+                    "parts": [
+                        {
+                            "values": [
+                                225
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QCritMultiplier": {
+                    "text": "140%/层",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "140%/层",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QStacks": {
+                    "text": "25%/层",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "25%/层",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1.0",
+                "Tier3_Breakpoint",
+                "Q_tier3_bonus_burn"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SmolderQ",
+            "name": "超级灼热龙息",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                5.5,
+                5,
+                4.5,
+                4,
+                3.5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 法力",
+            "range": [
+                550
+            ],
+            "summary": "斯莫德在一名敌人身上喷吐烈焰。随着他获得更多层数，这个技能会变得更加强力。",
+            "description": "斯莫德喷出烈焰，造成60/70/80/90/100 (+130% 额外攻击力) (+45/52.5/60/67.5/75 × 暴击几率) (+97.5% 额外攻击力 × 暴击几率)物理伤害 + 0.25/层 (+0.35 × 暴击几率/层)魔法伤害。如果目标阵亡，斯莫德会返还15法力值，这个效果在每次施放仅触发一次。\n基于龙之研习的层数，这个技能会不断进化，获得以下效果：\n• 25层：对目标周围的所有敌人造成伤害。\n• 125层：在目标后侧引发2 (+0.008/层)次爆炸，造成此技能50%的伤害。\n• 225层：灼烧目标，3秒内持续造成共2.5% / 100 额外攻击力 (+0.005%/层)最大生命值的真实伤害。 敌方英雄如果在灼烧期间总生命值降至6.5%以下，则会被立刻击杀。",
+            "details": "超级灼热龙息会被视为一次普攻，施加附带特效、并施加50%效能的生命偷取。\n伤害可通过暴击几率和暴击伤害来提升，效能为75%。\n这个技能在每次施放时仅会对每个目标造成一次伤害。",
+            "markup": "斯莫德喷出烈焰，造成<physicalDamage><number of=\"TotalDamage\">60/70/80/90/100 (+130% 额外攻击力) (+45/52.5/60/67.5/75 × 暴击几率) (+97.5% 额外攻击力 × 暴击几率)</number>物理伤害</physicalDamage> + <magicDamage><number of=\"SmolderP:Passive_QDamageIncrease\">0.25/层 (+0.35 × 暴击几率/层)</number>魔法伤害</magicDamage>。如果目标阵亡，斯莫德会返还<scaleMana><number of=\"ManaRestore\">15</number>法力值</scaleMana>，这个效果在每次施放仅触发一次。<br><br>基于<spellName>龙之研习</spellName>的层数，这个技能会不断进化，获得以下效果：<li><keywordMajor><number of=\"StackTier1\">25</number>层</keywordMajor>：对目标周围的所有敌人造成伤害。<li><keywordMajor><number of=\"StackTier2\">125</number>层</keywordMajor>：在目标后侧引发<spellName><number of=\"Tier2_NumberOfBlowback\">2 (+0.008/层)</number></spellName>次爆炸，造成此技能<number of=\"Tier2_BlowbackPercentageDamage\" unit=\"%\">50%</number>的伤害。<li><keywordMajor><number of=\"StackTier3\">225</number>层</keywordMajor>：灼烧目标，<number of=\"Tier3_DotLength\">3</number>秒内持续造成共<trueDamage><number of=\"Tier3_Burn\" times=\"100\" unit=\"%\">2.5% / 100 额外攻击力 (+0.005%/层)</number>最大生命值的真实伤害</trueDamage>。 敌方英雄如果在灼烧期间总生命值降至<trueDamage><number of=\"Tier3_ExecuteThreshold\" times=\"100\" unit=\"%\">6.5%</number></trueDamage>以下，则会被立刻击杀。",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "5.5/5/4.5/4/3.5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.3
+                ],
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "CritRatio": [
+                    0.75
+                ],
+                "LifestealMod": [
+                    0.5
+                ],
+                "ManaRestore": [
+                    15
+                ],
+                "StackTier1": [
+                    25
+                ],
+                "StackTier2": [
+                    125
+                ],
+                "StackTier3": [
+                    225
+                ],
+                "Tier1_ExplosionRadius": [
+                    285
+                ],
+                "Tier2_BlowbackAmountBase": [
+                    2
+                ],
+                "Tier2_BlowbackDistance": [
+                    500
+                ],
+                "Tier2_BlowbackExplosionRadius": [
+                    150
+                ],
+                "Tier2_BlowbackPercentageDamage": [
+                    50
+                ],
+                "Tier2_BlowbackSpreadAngle": [
+                    15
+                ],
+                "Tier3_Burn_Stack_Mult": [
+                    5e-05
+                ],
+                "Tier3_DotLength": [
+                    3
+                ],
+                "Tier3_ExecuteThresholdStart": [
+                    6.5
+                ],
+                "Tier3_MonsterCap": [
+                    300
+                ],
+                "Tier3_TrueDamagePercent": [
+                    0.01
+                ],
+                "minionmod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "SmolderP:Passive_QDamageIncrease": {
+                    "text": "0.25/层 (+0.35 × 暴击几率/层)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × 暴击几率/层",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × 暴击几率/层",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25/层",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Tier2_NumberOfBlowback": {
+                    "text": "2 (+0.008/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.008/层",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_Burn": {
+                    "text": "2.5% / 100 额外攻击力 (+0.005%/层)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 额外攻击力",
+                            "values": [
+                                0.00025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.005%/层",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_ExecuteThreshold": {
+                    "text": "6.5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.065
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/70/80/90/100 (+130% 额外攻击力) (+45/52.5/60/67.5/75 × 暴击几率) (+97.5% 额外攻击力 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "130% 额外攻击力",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-97.5% 额外攻击力 × 暴击几率",
+                            "values": [
+                                -0.975
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "195% 额外攻击力 × 暴击几率",
+                            "values": [
+                                0.975
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-45/-52.5/-60/-67.5/-75 × 暴击几率",
+                            "values": [
+                                -45,
+                                -52.5,
+                                -60,
+                                -67.5,
+                                -75
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "90/105/120/135/150 × 暴击几率",
+                            "values": [
+                                45,
+                                52.5,
+                                60,
+                                67.5,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SmolderQ",
+                    "speed": 1800,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileA",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileB",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.36,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileC",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.21,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SmolderW",
+            "name": "阿嚏！",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                1500
+            ],
+            "summary": "斯莫德发出一个萌萌的烈焰喷嚏，喷嚏会在命中敌人时爆炸。",
+            "description": "斯莫德发出一个萌萌的烈焰喷嚏，造成60/70/80/90/100 (+60% 额外攻击力)物理伤害和持续1.5秒的35%减速。\n命中英雄时会引发一次爆炸，造成25/50/75/100/125 (+80% 法术强度) (+50% 额外攻击力)物理 + 0.55/层魔法伤害。",
+            "details": "每次后续的爆炸造成75%伤害。\n斯莫德每命中一个英雄仅能获得一层龙之研习。",
+            "markup": "斯莫德发出一个萌萌的烈焰喷嚏，造成<physicalDamage><number of=\"InitialDamage\">60/70/80/90/100 (+60% 额外攻击力)</number>物理伤害</physicalDamage>和持续<number of=\"SlowDuration\">1.5</number>秒的<number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number><status>减速</status>。<br><br>命中英雄时会引发一次爆炸，造成<physicalDamage><number of=\"ExplosionDamage\">25/50/75/100/125 (+80% 法术强度) (+50% 额外攻击力)</number>物理</physicalDamage> + <magicDamage><number of=\"SmolderP:Passive_WDamageIncrease\">0.55/层</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "爆炸伤害",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "ExplosionBaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "ExplosionDamageMult": [
+                    1
+                ],
+                "ExplosionDamageMultihitPenalty": [
+                    0.75
+                ],
+                "ExplosionRadius": [
+                    385
+                ],
+                "HitADRatio": [
+                    0.6
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.35
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "25/50/75/100/125 (+80% 法术强度) (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/70/80/90/100 (+60% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 额外攻击力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:Passive_WDamageIncrease": {
+                    "text": "0.55/层",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55/层",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "SmolderW",
+                    "movement": "slowing",
+                    "speed": 2000,
+                    "width": 115,
+                    "minSpeed": 400,
+                    "maxSpeed": 2000,
+                    "acceleration": -1600,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                1500
+            ],
+            "displayRange": [
+                1500
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SmolderE",
+            "name": "扑棱，扑棱，扑棱！",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 法力",
+            "range": [
+                700
+            ],
+            "summary": "斯莫德展翅高飞，无视地形并轰击生命值最低的敌人。",
+            "description": "斯莫德展翅高飞，获得75%移动速度并无视地形，持续1.25秒。\n飞行时，斯莫德轰击生命值最低的敌方英雄5 (+0.01/层)次(向下取整)，每次命中造成10/15/20/25/30 (+30% 攻击力)物理伤害 + 0.08/层 (+0.06 × 暴击几率/层)魔法伤害。",
+            "details": "这个技能会优先以英雄为目标。\n飞行时，斯莫德的视野变广。",
+            "markup": "斯莫德展翅高飞，获得<speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">75%</number>移动速度</speed>并无视地形，持续<number of=\"Duration\">1.25</number>秒。<br><br>飞行时，斯莫德轰击生命值最低的敌方英雄<spellName><number of=\"TotalNumberOfAttacks\">5 (+0.01/层)</number></spellName>次(向下取整)，每次命中造成<physicalDamage><number of=\"DamagePerHit\">10/15/20/25/30 (+30% 攻击力)</number>物理伤害</physicalDamage> + <magicDamage><number of=\"SmolderP:EBonusDamage\">0.08/层 (+0.06 × 暴击几率/层)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "24/22/20/18/16"
+                },
+                {
+                    "name": "基础伤害",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    1.25
+                ],
+                "MoveSpeed": [
+                    0.75
+                ],
+                "NumAttackStackRatio": [
+                    0.01
+                ],
+                "NumOfAttacksBase": [
+                    5
+                ],
+                "Range": [
+                    700
+                ]
+            },
+            "formulas": {
+                "DamagePerHit": {
+                    "text": "10/15/20/25/30 (+30% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% 攻击力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:EBonusDamage": {
+                    "text": "0.08/层 (+0.06 × 暴击几率/层)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × 暴击几率/层",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × 暴击几率/层",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08/层",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumberOfAttacks": {
+                    "text": "5 (+0.01/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.01/层",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SmolderEAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SmolderR",
+            "name": "妈----！",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                4200
+            ],
+            "summary": "斯莫德召唤他的妈妈从天空喷吐烈焰，对她的烈焰中心的敌人们造成额外伤害和减速。",
+            "description": "斯莫德的妈妈从天空喷吐烈焰，造成150/250/350 (+100% 法术强度) (+100% 额外攻击力)物理伤害。中心的敌人们会转而受到225/375/525 (+150% 法术强度) (+150% 额外攻击力)物理伤害和持续2秒的40%减速。\n斯莫德的妈妈如果命中了她的儿子，则会为他治疗100/175/250 (+75% 法术强度) (+75% 额外攻击力)生命值。",
+            "details": "对小兵和野怪造成50%伤害。",
+            "markup": "斯莫德的妈妈从天空喷吐烈焰，造成<physicalDamage><number of=\"TotalDamage\">150/250/350 (+100% 法术强度) (+100% 额外攻击力)</number>物理伤害</physicalDamage>。中心的敌人们会转而受到<physicalDamage><number of=\"TooltipOnly_TotalSweetspotDamage\">225/375/525 (+150% 法术强度) (+150% 额外攻击力)</number></physicalDamage>物理伤害和持续<number of=\"SlowDuration\">2</number>秒的<number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number><status>减速</status>。<br><br>斯莫德的妈妈如果命中了她的儿子，则会为他治疗<healing><number of=\"MomHealCalc\">100/175/250 (+75% 法术强度) (+75% 额外攻击力)</number>生命值</healing>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "治疗",
+                    "text": "100/175/250"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "LingeringSimmerSoundAmount": [
+                    3
+                ],
+                "LingeringSimmerSoundDebug": [
+                    0
+                ],
+                "LingeringSimmerSoundDelay": [
+                    1
+                ],
+                "LingeringSimmerSoundOffset": [
+                    1500
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "MissileLandingSound": [
+                    500
+                ],
+                "MomDistBehindOffset": [
+                    600
+                ],
+                "MomHeal": [
+                    100,
+                    175,
+                    250
+                ],
+                "MomSpawnDelay": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SoundDistanceBehindSmolder": [
+                    100
+                ],
+                "SoundDistanceBehindSmolderSelfOnly": [
+                    1000
+                ],
+                "SweetspotPercentageIncrease": [
+                    1.5
+                ],
+                "VFXNorthAngleReplacement": [
+                    90
+                ]
+            },
+            "formulas": {
+                "MomHealCalc": {
+                    "text": "100/175/250 (+75% 法术强度) (+75% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                175,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 额外攻击力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_TotalSweetspotDamage": {
+                    "text": "225/375/525 (+150% 法术强度) (+150% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 法术强度",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 额外攻击力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% 法术强度) (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "SmolderRMomMissile",
+                    "speed": 1700,
+                    "width": 300,
+                    "castRange": [
+                        4250
+                    ]
+                },
+                {
+                    "spell": "SmolderRMomMissileSweetspot",
+                    "speed": 1700,
+                    "width": 125,
+                    "castRange": [
+                        4250
+                    ]
+                }
+            ],
+            "castRange": [
+                4200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "大后期",
+        "群体效果"
+    ],
+    "since": "14.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.03337
+        }
+    ],
+    "attack": {
+        "castTime": 0.2500635,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SmolderBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "SmolderCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "SmolderBasicAttack2",
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

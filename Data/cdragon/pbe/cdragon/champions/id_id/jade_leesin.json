@@ -1,0 +1,631 @@
+{
+    "id": 60064,
+    "alias": "Jade_LeeSin",
+    "name": "Lee Sin",
+    "title": "The Blind Monk",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60064.png",
+    "resource": "Energy",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.7,
+        "armorPerLevel": 3.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.39,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 350,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeeSinPassive",
+            "name": "Flurry",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leesinpassive.png",
+            "ranks": 1,
+            "summary": "Setelah Lee Sin menggunakan satu ability, basic attack berikutnya memperoleh Attack Speed dan mengembalikan Energy.",
+            "description": "Setelah Lee Sin menggunakan satu ability, 2 basic attack berikutnya memperoleh 40% Attack Speed dan masing-masing mengembalikan 15 Energy.",
+            "markup": "Setelah Lee Sin menggunakan satu ability, <number of=\"TotalHits\">2</number> basic attack berikutnya memperoleh <attackSpeed><number of=\"PassiveAS\" unit=\"%\">40%</number> Attack Speed</attackSpeed> dan masing-masing mengembalikan <number of=\"EnergyPerHit\">15</number> Energy.",
+            "values": {
+                "EnergyPerHit": [
+                    15
+                ],
+                "PassiveAS": [
+                    40
+                ],
+                "TotalHits": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeeSinQOne",
+            "name": "Sonic Wave/Resonating Strike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkqone.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energy",
+            "range": [
+                1100
+            ],
+            "summary": "Sonic Wave: Lee Sin memproyeksikan gelombang suara sumbang untuk menemukan musuh dan menghasilkan damage ke musuh pertama yang dihadapinya. Jika Sonic Wave mengenai musuh, Lee Sin bisa cast Resonating Strike.\nResonating Strike: Lee Sin dash ke musuh yang terkena Sonic Wave, menghasilkan lebih banyak damage plus sebagian Health mereka yang hilang.",
+            "description": "Sonic Wave: Lee Sin memproyeksikan gelombang suara sumbang untuk menemukan musuh dan menghasilkan 50/80/110/140/170 (+90% AD bonus) physical damage ke musuh pertama yang dihadapinya. Jika Sonic Wave mengenai musuh, Lee Sin bisa cast Resonating Strike untuk 3 detik berikutnya.\nResonating Strike: Lee Sin dash ke musuh yang terkena Sonic Wave, menghasilkan 50/80/110/140/170 (+90% AD bonus) physical damage plus 8% dari Health mereka yang hilang.",
+            "details": "Damage per Health yang hilang ke monster dibatasi pada 400.",
+            "markup": "<spellName>Sonic Wave: </spellName>Lee Sin memproyeksikan gelombang suara sumbang untuk menemukan musuh dan menghasilkan <physicalDamage><number of=\"InitialDamage\">50/80/110/140/170 (+90% AD bonus)</number> physical damage</physicalDamage> ke musuh pertama yang dihadapinya. Jika <spellName>Sonic Wave</spellName> mengenai musuh, Lee Sin bisa cast <spellName>Resonating Strike</spellName> untuk 3 detik berikutnya.<br><br><spellName>Resonating Strike: </spellName>Lee Sin dash ke musuh yang terkena Sonic Wave, menghasilkan <physicalDamage><number of=\"RecastDamage\">50/80/110/140/170 (+90% AD bonus)</number> physical damage</physicalDamage> plus <number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">8%</number> dari Health mereka yang hilang.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxMonsterHealthDamage": [
+                    400
+                ],
+                "MissingHealthDamage": [
+                    0.08
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+90% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% AD bonus",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "50/80/110/140/170 (+90% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% AD bonus",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                1150
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeeSinWOne",
+            "name": "Safeguard/Iron Will",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkwone.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energy",
+            "range": [
+                700
+            ],
+            "summary": "Safeguard: Lee Sin melesat ke arah sekutu target, memberikan shield pada mereka berdua dari damage. Setelah menggunakan Safeguard, Lee Sin bisa cast Iron Will.\nIron Will: Latihan intens Lee Sin membuatnya kuat dalam pertempuran, memberinya Life Steal, Spell Vamp, dan Armor.",
+            "description": "Safeguard: Lee Sin melesat ke arah sekutu target, memberikan shield pada mereka berdua sebesar 40/80/120/160/200 (+80% AP) damage selama 5 detik berikutnya. Setelah menggunakan Safeguard, Lee Sin bisa cast Iron Will selama 3 detik berikutnya.\nIron Will: Latihan intens Lee Sin membuatnya kuat dalam pertempuran. Selama 5 detik, Lee Sin mendapatkan 5/9/13/17/21% Life Steal, Spell Vamp, dan 10/15/20/25/30 Armor.",
+            "markup": "<spellName>Safeguard: </spellName>Lee Sin melesat ke arah sekutu target, <shield>memberikan shield</shield> pada mereka berdua sebesar <number of=\"ShieldAmount\">40/80/120/160/200 (+80% AP)</number> damage selama <number of=\"ShieldDuration\">5</number> detik berikutnya. Setelah menggunakan <spellName>Safeguard</spellName>, Lee Sin bisa cast <spellName>Iron Will</spellName> selama <number of=\"W1ReactivateTime\">3</number> detik berikutnya.<br><br><spellName>Iron Will: </spellName>Latihan intens Lee Sin membuatnya kuat dalam pertempuran. Selama <number of=\"LifestealAndSpellVampTime\">5</number> detik, Lee Sin mendapatkan <number of=\"LifestealAndSpellVamp\" unit=\"%\">5/9/13/17/21%</number> Life Steal, Spell Vamp, dan <scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number> Armor</scaleArmor>.",
+            "levelUp": [
+                {
+                    "name": "Penyerapan Shield Safeguard",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "% Lifesteal/Spell Vamp Iron Will",
+                    "text": "5/9/13/17/21%"
+                },
+                {
+                    "name": "Armor Iron Will",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmorBonus": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    5,
+                    9,
+                    13,
+                    17,
+                    21
+                ],
+                "LifestealAndSpellVampTime": [
+                    5
+                ],
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldValue": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "40/80/120/160/200 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeeSinEOne",
+            "name": "Tempest/Cripple",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkeone.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energy",
+            "range": [
+                425
+            ],
+            "summary": "Tempest: Lee Sin menghantam tanah, menciptakan shockwave yang menghasilkan magic damage, dan mengungkap unit musuh yang terkena. Jika Tempest menghantam musuh, Lee Sin bisa cast Cripple selama 3 detik berikutnya.\nCripple: Lee Sin melumpuhkan musuh di sekitar yang terungkap oleh Tempest, mengurangi Movement dan Attack Speed mereka selama 4 detik. Movement dan Attack Speed akan pulih secara bertahap selama durasi efek.",
+            "description": "Tempest: Lee Sin menghantam tanah, menciptakan shockwave yang menghasilkan 60/95/130/165/200 (+100% AD bonus) magic damage, dan mengungkap unit musuh yang terkena selama 4 detik. Jika Tempest mengenai musuh, Lee Sin bisa cast Cripple selama 3 detik berikutnya.\nCripple: Lee Sin melumpuhkan musuh di sekitar yang terungkap oleh Tempest selama 4 detik, memberi efek Slow pada Movement dan Attack Speed mereka sebesar 30/37.5/45/52.5/60%. Movement dan Attack Speed akan pulih secara bertahap selama durasi efek.",
+            "markup": "<spellName>Tempest: </spellName>Lee Sin menghantam tanah, menciptakan shockwave yang menghasilkan <magicDamage><number of=\"InitialDamage\">60/95/130/165/200 (+100% AD bonus)</number> magic damage</magicDamage>, dan mengungkap unit musuh yang terkena selama 4 detik. Jika <spellName>Tempest</spellName> mengenai musuh, Lee Sin bisa cast <spellName>Cripple</spellName> selama 3 detik berikutnya.<br><br><spellName>Cripple: </spellName>Lee Sin melumpuhkan musuh di sekitar yang terungkap oleh <spellName>Tempest</spellName> selama 4 detik, memberi efek <status>Slow</status> pada <speed>Movement</speed> dan <attackSpeed>Attack Speed</attackSpeed> mereka sebesar <number of=\"SlowAmount\" unit=\"%\">30/37.5/45/52.5/60%</number>. <speed>Movement</speed> dan <attackSpeed>Attack Speed</attackSpeed> akan pulih secara bertahap selama durasi efek.",
+            "levelUp": [
+                {
+                    "name": "Damage Tempest",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "% pengurangan Movement dan Attack Speed akibat Cripple",
+                    "text": "30/37.5/45/52.5/60%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "E2PercentReducion": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    30,
+                    37.5,
+                    45,
+                    52.5,
+                    60
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60/95/130/165/200 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinETwoMissile",
+                    "speed": 1600,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeeSinR",
+            "name": "Dragon's Rage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkr.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "range": [
+                375
+            ],
+            "summary": "Lee Sin melakukan tendangan berputar kuat untuk memukul mundur target serta menghasilkan physical damage ke target dan musuh yang bertabrakan dengannya. Musuh yang bertabrakan dengan target terlempar ke udara selama beberapa saat. Teknik ini diajarkan kepadanya oleh Jesse Perring, walau Lee Sin tidak menendang pemain ke luar map.",
+            "description": "Lee Sin melakukan tendangan berputar kuat, memberikan efek Knock Back pada musuh, serta menghasilkan 200/400/600 (+200% AD bonus) physical damage ke target dan musuh yang bertabrakan dengannya. Musuh yang bertabrakan dengan target terlempar ke udara selama beberapa saat.",
+            "details": "Menghajar lawan seolah-olah memang sudah takdirnya.",
+            "markup": "Lee Sin melakukan tendangan berputar kuat, memberikan efek <status>Knock Back</status> pada musuh, serta menghasilkan <physicalDamage><number of=\"Damage\">200/400/600 (+200% AD bonus)</number> physical damage</physicalDamage> ke target dan musuh yang bertabrakan dengannya. Musuh yang bertabrakan dengan target <status>terlempar</status> ke udara selama beberapa saat.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+200% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% AD bonus",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobile",
+        "Duelist"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

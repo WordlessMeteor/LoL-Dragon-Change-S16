@@ -1,0 +1,1039 @@
+{
+    "id": 4,
+    "alias": "TwistedFate",
+    "name": "崔斯特",
+    "title": "卡牌大师",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/4.png",
+    "resource": "法力",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4.35,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 604,
+        "healthPerLevel": 108,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 333,
+        "manaPerLevel": 39,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SecondSight",
+            "name": "灌铅骰子",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_sealfate.png",
+            "ranks": 1,
+            "summary": "在击杀了一名单位后，崔斯特会投掷他的“幸运”骰，随机获得1到6的额外赏金。",
+            "description": "在击杀了一名单位后，崔斯特会投掷他的“幸运”骰，随机获得1到6的额外赏金。",
+            "details": "已诈来的金币总和：@f1@\n已暴击诈来的金币总和：@f2@\n这个技能可以暴击。",
+            "values": {
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldRatioMaxCherry": [
+                    0.08
+                ],
+                "GoldRatioMinCherry": [
+                    0.02
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "崔斯特在对敌方英雄造成伤害时会获得额外金币，相当于2%到8%之间一个随机百分比的已造成伤害。",
+                    "markup": "崔斯特在对敌方英雄造成伤害时会获得额外金币，相当于<number of=\"GoldRatioMinCherry\" times=\"100\" unit=\"%\">2%</number>到<number of=\"GoldRatioMaxCherry\" times=\"100\" unit=\"%\">8%</number>之间一个随机百分比的已造成伤害。"
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "WildCards",
+            "name": "万能牌",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.75,
+                5.5,
+                5.25,
+                5
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 法力",
+            "range": [
+                10000
+            ],
+            "summary": "崔斯特扔出三张卡牌，卡牌会对沿途的每个敌方单位造成伤害。",
+            "description": "崔斯特掷出三张牌，各造成60/105/150/195/240 (+85% 法术强度) (+50% 额外攻击力)魔法伤害。",
+            "details": "敌人仅会受到其中一张牌的伤害。",
+            "markup": "崔斯特掷出三张牌，各造成<magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+85% 法术强度) (+50% 额外攻击力)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "6/5.75/5.5/5.25/5"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+85% 法术强度) (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% 法术强度",
+                            "values": [
+                                0.85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "BaseDamage": [
+                            70,
+                            120,
+                            170,
+                            220,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/120/170/220/270 (+100% 法术强度) (+50% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        120,
+                                        170,
+                                        220,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 法术强度",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 额外攻击力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "崔斯特掷出三张牌，各造成70/120/170/220/270 (+100% 法术强度) (+50% 额外攻击力)魔法伤害。",
+                    "markup": "崔斯特掷出三张牌，各造成<magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% 法术强度) (+50% 额外攻击力)</number>魔法伤害</magicDamage>。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PickACard",
+            "name": "选牌",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                200
+            ],
+            "summary": "崔斯特挑选魔法卡牌，用于下次攻击，并附加额外效果。",
+            "description": "崔斯特开始洗牌，允许他再次施放来从3张牌中锁定一张，并且强化他的下次攻击。\n• 蓝牌造成40/60/80/100/120 (+100% 攻击力) (+100% 法术强度) (+23/34.5/46/57.5/69 × 暴击几率) (+57.5% 攻击力 × 暴击几率) (+57.5% 法术强度 × 暴击几率)魔法伤害并回复70/90/110/130/150法力。\n• 红牌对附近的敌人造成30/45/60/75/90 (+100% 攻击力) (+70% 法术强度) (+10.5/15.75/21/26.25/31.5 × 暴击几率) (+35% 攻击力 × 暴击几率) (+24.5% 法术强度 × 暴击几率)魔法伤害和持续2.5秒的30/35/40/45/50%减速。\n• 金牌造成15/22.5/30/37.5/45 (+100% 攻击力) (+50% 法术强度) (+3.75/5.63/7.5/9.38/11.25 × 暴击几率) (+25% 攻击力 × 暴击几率) (+12.5% 法术强度 × 暴击几率)魔法伤害和1/1.25/1.5/1.75/2秒晕眩。",
+            "details": "崔斯特开始洗牌，允许他再次施放来从3张牌中锁定一张，并且强化他的下次攻击。\n• 蓝牌造成40/60/80/100/120 (+100% 攻击力) (+100% 法术强度) (+23/34.5/46/57.5/69 × 暴击几率) (+57.5% 攻击力 × 暴击几率) (+57.5% 法术强度 × 暴击几率) = (40/60/80/100/120 +100% +100%)(可通过至多提升至57.5%)魔法伤害并回复70/90/110/130/150法力。\n• 红牌对附近的敌人造成30/45/60/75/90 (+100% 攻击力) (+70% 法术强度) (+10.5/15.75/21/26.25/31.5 × 暴击几率) (+35% 攻击力 × 暴击几率) (+24.5% 法术强度 × 暴击几率) = (30/45/60/75/90 +100% +70%)(可通过至多提升至35%)魔法伤害和持续2.5秒的30/35/40/45/50%减速。\n• 金牌造成15/22.5/30/37.5/45 (+100% 攻击力) (+50% 法术强度) (+3.75/5.63/7.5/9.38/11.25 × 暴击几率) (+25% 攻击力 × 暴击几率) (+12.5% 法术强度 × 暴击几率) = (15/22.5/30/37.5/45 +100% +50%)(可通过至多提升至25%)魔法伤害和1/1.25/1.5/1.75/2秒晕眩。",
+            "markup": "崔斯特开始洗牌，允许他<recast>再次施放</recast>来从3张牌中锁定一张，并且强化他的下次攻击。<br><li>蓝牌造成<magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% 攻击力) (+100% 法术强度) (+23/34.5/46/57.5/69 × 暴击几率) (+57.5% 攻击力 × 暴击几率) (+57.5% 法术强度 × 暴击几率)</number>魔法伤害</magicDamage>并回复<scaleMana>70/90/110/130/150法力</scaleMana>。<li>红牌对附近的敌人造成<magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% 攻击力) (+70% 法术强度) (+10.5/15.75/21/26.25/31.5 × 暴击几率) (+35% 攻击力 × 暴击几率) (+24.5% 法术强度 × 暴击几率)</number>魔法伤害</magicDamage>和持续2.5秒的30/35/40/45/50%<status>减速</status>。<li>金牌造成<magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% 攻击力) (+50% 法术强度) (+3.75/5.63/7.5/9.38/11.25 × 暴击几率) (+25% 攻击力 × 暴击几率) (+12.5% 法术强度 × 暴击几率)</number>魔法伤害</magicDamage>和1/1.25/1.5/1.75/2秒<status>晕眩</status>。",
+            "levelUp": [
+                {
+                    "name": "蓝色卡牌 伤害",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "蓝色卡牌 法力回复",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "红色卡牌 伤害",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "红色卡牌 减速幅度",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "金色卡牌 伤害",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "金色卡牌 晕眩时长",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BlueCritMultiplier": [
+                    0.575
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "GoldCritMultiplier": [
+                    0.25
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "RedCritMultiplier": [
+                    0.35
+                ],
+                "ttAD": [
+                    1
+                ],
+                "ttBlueAP": [
+                    1
+                ],
+                "ttGoldAP": [
+                    0.5
+                ],
+                "ttRedAP": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% 攻击力) (+100% 法术强度) (+23/34.5/46/57.5/69 × 暴击几率) (+57.5% 攻击力 × 暴击几率) (+57.5% 法术强度 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% 攻击力 × 暴击几率",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% 法术强度 × 暴击几率",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × 暴击几率",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% 攻击力) (+50% 法术强度) (+3.75/5.63/7.5/9.38/11.25 × 暴击几率) (+25% 攻击力 × 暴击几率) (+12.5% 法术强度 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% 攻击力 × 暴击几率",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% 法术强度 × 暴击几率",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × 暴击几率",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% 攻击力) (+70% 法术强度) (+10.5/15.75/21/26.25/31.5 × 暴击几率) (+35% 攻击力 × 暴击几率) (+24.5% 法术强度 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% 攻击力 × 暴击几率",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% 法术强度 × 暴击几率",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × 暴击几率",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                },
+                "ttBlueDamage": {
+                    "text": "40/60/80/100/120 (+100% 攻击力) (+100% 法术强度) (+23/34.5/46/57.5/69 × 暴击几率) (+57.5% 攻击力 × 暴击几率) (+57.5% 法术强度 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% 攻击力 × 暴击几率",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% 法术强度 × 暴击几率",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × 暴击几率",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "ttGoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% 攻击力) (+50% 法术强度) (+3.75/5.63/7.5/9.38/11.25 × 暴击几率) (+25% 攻击力 × 暴击几率) (+12.5% 法术强度 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% 攻击力 × 暴击几率",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% 法术强度 × 暴击几率",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × 暴击几率",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "ttRedDamage": {
+                    "text": "30/45/60/75/90 (+100% 攻击力) (+70% 法术强度) (+10.5/15.75/21/26.25/31.5 × 暴击几率) (+35% 攻击力 × 暴击几率) (+24.5% 法术强度 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% 攻击力 × 暴击几率",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% 法术强度 × 暴击几率",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × 暴击几率",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CardmasterStack",
+            "name": "卡牌骗术",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_rapidtoss.png",
+            "ranks": 5,
+            "costText": "被动",
+            "summary": "崔斯特每四次攻击附加一次额外伤害。另外，崔斯特的攻击速度得到被动提升。",
+            "description": "被动：崔斯特获得15/25/35/45/55%攻击速度并且每第4次攻击造成额外的65/90/115/140/165 (+40% 法术强度) (+20% 额外攻击力)魔法伤害。",
+            "details": "对建筑物的效能为50%。",
+            "markup": "<spellPassive>被动：</spellPassive>崔斯特获得<attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number>攻击速度</attackSpeed>并且每第4次攻击造成额外的<magicDamage><number of=\"BonusDamage\">65/90/115/140/165 (+40% 法术强度) (+20% 额外攻击力)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "额外伤害",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "15/25/35/45/55%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedBonus": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "BonusADRatio": [
+                    0.2
+                ],
+                "Damage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "TowerEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "65/90/115/140/165 (+40% 法术强度) (+20% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 额外攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "Damage": [
+                            65,
+                            115,
+                            165,
+                            215,
+                            265
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "65/115/165/215/265 (+40% 法术强度) (+20% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        115,
+                                        165,
+                                        215,
+                                        265
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% 额外攻击力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：崔斯特获得15/25/35/45/55%攻击速度并且每第4次攻击造成额外的65/115/165/215/265 (+40% 法术强度) (+20% 额外攻击力)魔法伤害。",
+                    "markup": "<spellPassive>被动：</spellPassive>崔斯特获得<attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number>攻击速度</attackSpeed>并且每第4次攻击造成额外的<magicDamage><number of=\"BonusDamage\">65/115/165/215/265 (+40% 法术强度) (+20% 额外攻击力)</number>魔法伤害</magicDamage>。"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Destiny",
+            "name": "命运",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                140,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                5500
+            ],
+            "summary": "崔斯特为他的敌人算卜命运，短时间内显示所有敌方英雄的位置，并可使用传送，让他在引导1.5秒后传送至目标位置。",
+            "description": "崔斯特专注于他的卡牌，提供地图上所有敌方英雄的真实视野，持续6/8/10秒，并允许他再次施放。\n再次施放：崔斯特传送到5500码以内的任何地方。",
+            "details": "限制效果将打断该次传送。",
+            "markup": "崔斯特专注于他的卡牌，提供地图上所有敌方英雄的<keywordStealth>真实视野</keywordStealth>，持续6/8/10秒，并允许他<recast>再次施放</recast>。<br><br><recast>再次施放</recast>：崔斯特传送到5500码以内的任何地方。",
+            "levelUp": [
+                {
+                    "name": "持续时间",
+                    "text": "6/8/10"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "170/140/110"
+                }
+            ],
+            "values": {
+                "RecastDuration": [
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RecastDuration": [
+                            3,
+                            4,
+                            5
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Gate",
+                    "name": "传送之门",
+                    "icon": "game/assets/spells/icons2d/cardmaster_premonition.png",
+                    "ranks": 3,
+                    "range": [
+                        5500
+                    ],
+                    "description": "在引导1.5秒后将崔斯特传送到地图任意位置。",
+                    "castTime": 0,
+                    "castRange": [
+                        5500
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                5500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "爆发",
+        "普攻"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0318
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

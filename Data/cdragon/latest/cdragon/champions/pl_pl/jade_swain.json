@@ -1,0 +1,656 @@
+{
+    "id": 60050,
+    "alias": "Jade_Swain",
+    "name": "Swain",
+    "title": "Wielki Taktyk",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60050.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 16,
+        "armorPerLevel": 4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 463,
+        "healthPerLevel": 78,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SwainPassive",
+            "name": "Ożywcze Ścierwo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaincarrionrenewal.png",
+            "ranks": 1,
+            "summary": "Swain regeneruje manę za każdym razem, kiedy zabije jednostkę. Ilość przywróconej many wzrasta z poziomem.",
+            "description": "Swain odzyskuje 10–27 (Poziom 1–18) pkt. many za każdym razem, gdy zabije jednostkę.",
+            "markup": "Swain odzyskuje <scaleMana><number of=\"ManaRestore\">10–27 (Poziom 1–18)</number> pkt. many</scaleMana> za każdym razem, gdy zabije jednostkę.",
+            "formulas": {
+                "ManaRestore": {
+                    "text": "10–27 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25,
+                                26,
+                                27
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SwainQ",
+            "name": "Wyniszczenie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaindecrepify.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Swain wysyła kruka, by okaleczył wroga. Przez kilka następnych sekund cel otrzymuje obrażenia w czasie i jest spowolniony.",
+            "description": "Swain wysyła kruka, by okaleczył wroga. Przez następne 3 sek. cel otrzymuje 25/40/55/70/85 (+30% mocy umiejętności) pkt. obrażeń magicznych na sekundę (maks. 75/120/165/210/255 (+90% mocy umiejętności) pkt. obrażeń) i zostaje spowolniony o 20/25/30/35/40%.",
+            "markup": "<mainText>Swain wysyła kruka, by okaleczył wroga. Przez następne <number of=\"Duration\">3</number> sek. cel otrzymuje <magicDamage><number of=\"DamagePerSecond\">25/40/55/70/85 (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> na sekundę (maks. <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+90% mocy umiejętności)</number> pkt. obrażeń</magicDamage>) i zostaje <status>spowolniony</status> o <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "Duration": [
+                    3
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "25/40/55/70/85 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+90% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% mocy umiejętności",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SwainW",
+            "name": "Nigdyruch",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainnevermove.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Swain oznacza wybrany obszar. Po krótkiej chwili potężne szpony łapią wrogów, zadając im obrażenia i unieruchamiając ich.",
+            "description": "Swain oznacza wybrany obszar. Po krótkiej chwili wrogów chwytają szpony, które zadają im 80/120/160/200/240 (+70% mocy umiejętności) pkt. obrażeń magicznych oraz unieruchamiają ich na 2 sek.",
+            "markup": "<mainText>Swain oznacza wybrany obszar. Po krótkiej chwili wrogów chwytają szpony, które zadają im <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+70% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> oraz <status>unieruchamiają</status> ich na <number of=\"RootDuration\">2</number> sek.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RootDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+70% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% mocy umiejętności",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SwainE",
+            "name": "Udręka",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaintorment.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Swain zadręcza swój cel, zadając mu obrażenia w czasie i sprawiając, że otrzymuje zwiększone obrażenia od jego ataków.",
+            "description": "Swain zadręcza swój cel, zadając mu 75/115/155/195/235 (+80% mocy umiejętności) pkt. obrażeń magicznych w ciągu 4 sek. W tym czasie cel otrzymuje o 8/11/14/17/20% większe obrażenia od ataków Swaina.",
+            "markup": "<mainText>Swain zadręcza swój cel, zadając mu <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> w ciągu <number of=\"Duration\">4</number> sek. W tym czasie cel otrzymuje o <number of=\"TTAmp\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> większe obrażenia od ataków Swaina.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "Wzmocnienie obrażeń",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "DoTDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "Duration": [
+                    4
+                ],
+                "TTAmp": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainE",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SwainR",
+            "name": "Krwiożercze Stado",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainravenousflock.png",
+            "ranks": 3,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Swain sieje postrach wśród swoich wrogów, tymczasowo przeobrażając się w kruka. W tym czasie pobratymcze kruki atakują pobliskich wrogów. Każdy z nich zadaje obrażenia, przywracając Swainowi zdrowie zależne od zadanych obrażeń.",
+            "description": "Po włączeniu: Swain przybiera postać kruka. W tym czasie do 3 mniejszych kruków co 1 sek. atakuje pobliskich wrogów, priorytetowo traktując bohaterów. Każdy kruk zadaje 50/70/90 (+20% mocy umiejętności) pkt. obrażeń magicznych i leczy Swaina o 75% obrażeń zadanych bohaterom i 25% obrażeń zadanych stworom.\nKoszt podtrzymania Krwiożerczego Stada wzrasta o 5/6/7 pkt. many co 1 sek.",
+            "markup": "<mainText><toggle>Po włączeniu: </toggle>Swain przybiera postać kruka. W tym czasie do <number of=\"MaxRavens\">3</number> mniejszych kruków co <number of=\"TickInterval\">1</number> sek. atakuje pobliskich wrogów, priorytetowo traktując bohaterów. Każdy kruk zadaje <magicDamage><number of=\"TotalDamage\">50/70/90 (+20% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <healing>leczy</healing> Swaina o <healing><number of=\"ChampionHealPercent\" times=\"100\" unit=\"%\">75%</number></healing> obrażeń zadanych bohaterom i <healing><number of=\"MinionHealPercent\" times=\"100\" unit=\"%\">25%</number></healing> obrażeń zadanych stworom.<br><br>Koszt podtrzymania Krwiożerczego Stada wzrasta o <scaleMana><number of=\"ManaCostInc\">5/6/7</number> pkt. many</scaleMana> co <number of=\"TickInterval\">1</number> sek.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "50/70/90"
+                },
+                {
+                    "name": "Koszt many na sekundę",
+                    "text": "5/6/7"
+                }
+            ],
+            "values": {
+                "ChampionHealPercent": [
+                    0.75
+                ],
+                "Damage": [
+                    50,
+                    70,
+                    90
+                ],
+                "ManaCost": [
+                    30,
+                    32,
+                    34
+                ],
+                "ManaCostInc": [
+                    5,
+                    6,
+                    7
+                ],
+                "MaxRavens": [
+                    3
+                ],
+                "MinionHealPercent": [
+                    0.25
+                ],
+                "TickInterval": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/70/90 (+20% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% mocy umiejętności",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainR_HealTorment",
+                    "speed": 1000,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_SwainR_Nuke",
+                    "speed": 900,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                625
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Mag bitewny",
+        "Samoleczenie"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attack": {
+        "castTime": 0.20266667,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SwainCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

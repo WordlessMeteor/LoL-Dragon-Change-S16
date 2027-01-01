@@ -1,0 +1,730 @@
+{
+    "id": 157,
+    "alias": "Yasuo",
+    "name": "Ясуо",
+    "title": "Непрощенный",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+    "resource": "Поток",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.9,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YasuoPassive",
+            "name": "Путь скитальца",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
+            "ranks": 1,
+            "summary": "Шанс критического удара Ясуо увеличен. Кроме того, передвигаясь, Ясуо накапливает поток для создания щита. Щит срабатывает при получении урона от чемпиона или монстра.",
+            "description": "Решимость: передвигаясь, Ясуо накапливает поток (запас которого отображается на его шкале ресурсов) – тем быстрее, чем больше его скорость. Когда достигнут максимальный запас потока, при получении урона от чемпиона или монстра Ясуо ненадолго активирует щит прочностью 125–600 (Уровень 1–18).\nНамерение: шанс критического удара Ясуо увеличен на 100%, но наносимый критический урон уменьшен до 200%. Ясуо получает 0.5 дополнительной силы атаки за каждый 1% шанса критического удара свыше 100%.",
+            "details": "Намерение применяется после других модификаторов шанса критического удара.\nТекущие бонусы: @f2@% шанса критического удара, @f3@ дополнительной силы атаки.",
+            "markup": "<spellPassive>Решимость:</spellPassive> передвигаясь, Ясуо накапливает <keywordMajor>поток</keywordMajor> (запас которого отображается на его шкале ресурсов) – тем быстрее, чем больше его скорость. Когда достигнут максимальный запас <keywordMajor>потока</keywordMajor>, при получении урона от чемпиона или монстра Ясуо ненадолго активирует <shield>щит прочностью <number of=\"ShieldValue\">125–600 (Уровень 1–18)</number></shield>.<br><br><spellPassive>Намерение:</spellPassive> шанс критического удара Ясуо увеличен на <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>, но наносимый критический урон уменьшен до <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Ясуо получает <physicalDamage><number of=\"YasuoCritToAD\" times=\"0.01\">0.5</number> дополнительной силы атаки</physicalDamage> за каждый 1% шанса критического удара свыше 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "YasuoCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "125–600 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                145.118,
+                                166.213,
+                                188.287,
+                                211.338,
+                                235.368,
+                                260.375,
+                                286.36,
+                                313.324,
+                                341.265,
+                                370.184,
+                                400.081,
+                                430.956,
+                                462.809,
+                                495.64,
+                                529.449,
+                                564.235,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{74ce5438}": {
+                    "text": "55/50/45 (Уровень 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "YasuoQ1Wrapper",
+            "name": "Стальная буря",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                475
+            ],
+            "summary": "Ясуо делает выпад вперед, нанося урон всем врагам на прямой линии.\nПри попадании создает один заряд Надвигающегося шторма на несколько секунд. После создания 2 зарядов Стальная буря выпускает вихрь, который подбрасывает врагов.\nСтальная буря приравнивается к автоатаке и масштабируется так же, как и автоатака.",
+            "description": "Ясуо делает выпад, нанося 20/45/70/95/120 (+100% силы атаки) физического урона. Если Ясуо поражает врага, он получает заряд на 6 сек. Когда у Ясуо накапливается 2 заряда, при следующем применении этого умения он выпускает вихрь, который наносит такой же урон и подбрасывает врагов на 1 сек.\nПри применении во время рывка умение бьет по кругу, а не по прямой.",
+            "details": "Это умение приравнивается к автоатаке: его срабатывания могут быть критическими (при этом цели получают 20/45/70/95/120 (+200% силы атаки) физического урона) и оно накладывает эффекты при попадании на первого пораженного врага. Кроме того, на эту цель распространяется вампиризм. Перезарядка и время произнесения умения сокращаются по мере роста скорости атаки.",
+            "markup": "Ясуо делает выпад, нанося <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+100% силы атаки)</number> физического урона</physicalDamage>. Если Ясуо поражает врага, он получает заряд на <number of=\"GatheringStormDuration\">6</number> сек. Когда у Ясуо накапливается 2 заряда, при следующем применении этого умения он выпускает вихрь, который наносит такой же урон и <status>подбрасывает</status> врагов на <number of=\"KnockUpDurationTOOLTIPONLY\">1</number> сек.<br><br>При применении во время рывка умение бьет по кругу, а не по прямой.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "Cooldown": [
+                    4
+                ],
+                "GatheringStormDuration": [
+                    6
+                ],
+                "KnockUpDurationTOOLTIPONLY": [
+                    1
+                ],
+                "SpinWidth": [
+                    260
+                ],
+                "StabRange": [
+                    450
+                ],
+                "StabWidth": [
+                    80
+                ],
+                "TornadoRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+100% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "20/45/70/95/120 (+200% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YasuoQ3Mis",
+                    "speed": 1200,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "YasuoW",
+            "name": "Стена ветра",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                400
+            ],
+            "summary": "Ясуо создает движущуюся стену, которая блокирует все выстрелы врагов в течение 4 сек.",
+            "description": "Ясуо создает движущуюся стену ветра, которая блокирует все вражеские снаряды в течение 4 сек.",
+            "details": "Выстрелы и лучи башен не блокируются.",
+            "levelUp": [
+                {
+                    "name": "Ширина",
+                    "text": "320/390/460/530/600"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "BubbleRadius": [
+                    300
+                ],
+                "Thickness": [
+                    100
+                ],
+                "TravelRange": [
+                    450
+                ],
+                "WallLife": [
+                    4
+                ],
+                "Width": [
+                    320,
+                    390,
+                    460,
+                    530,
+                    600
+                ]
+            },
+            "castTime": 0.013,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YasuoE",
+            "name": "Стремительный клинок",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5,
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                475
+            ],
+            "summary": "Ясуо совершает рывок сквозь цель, нанося магический урон. Каждый рывок увеличивает урон следующего (но не более чем на максимальное значение).\nНельзя использовать против одного и того же врага в течение нескольких секунд.\nЕсли во время рывка использовать Стальную бурю, она ударит по кругу.",
+            "description": "Ясуо совершает рывок сквозь цель, нанося 70/85/100/115/130 (+60% силы умений) (+20% доп. силы атаки) ед. маг. урона. Каждое применение этого умения повышает урон следующих применений на 17.5/21.25/25/28.75/32.5 (+15% силы умений) (+5% доп. силы атаки) на 5 сек. (суммируется до 4 р.).\nПерезарядка для каждой цели – 10/9/8/7/6 сек.",
+            "markup": "Ясуо совершает рывок сквозь цель, нанося <magicDamage><number of=\"TotalDamage\">70/85/100/115/130 (+60% силы умений) (+20% доп. силы атаки)</number> ед. маг. урона</magicDamage>. Каждое применение этого умения повышает урон следующих применений на <magicDamage><number of=\"BonusDamagePerStack\">17.5/21.25/25/28.75/32.5 (+15% силы умений) (+5% доп. силы атаки)</number></magicDamage> на <number of=\"StackDuration\">5</number> сек. (суммируется до <number of=\"MaxStacks\">4</number> р.).<br><br>Перезарядка для каждой цели – <number of=\"PerTargetCooldown\">10/9/8/7/6</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/85/100/115/130"
+                },
+                {
+                    "name": "Перезарядка за бойца",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "0.5/0.4/0.3/0.2/0.1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    85,
+                    100,
+                    115,
+                    130
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerTargetCooldown": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BonusDamagePerStack": {
+                    "text": "17.5/21.25/25/28.75/32.5 (+15% силы умений) (+5% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                21.25,
+                                25,
+                                28.75,
+                                32.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% силы умений",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% доп. силы атаки",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/85/100/115/130 (+60% силы умений) (+20% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                85,
+                                100,
+                                115,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% доп. силы атаки",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YasuoR",
+            "name": "Последний вздох",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                50,
+                30
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                1400
+            ],
+            "summary": "Ясуо телепортируется к подброшенному вражескому чемпиону, нанося физический урон и удерживая в воздухе всех подброшенных рядом врагов. При этом его запас потока увеличивается до максимального, но все заряды Надвигающегося шторма обнуляются.\nКроме того, в течение некоторого времени после этого критические удары Ясуо игнорируют значительную часть дополнительной брони врага.",
+            "description": "Ясуо телепортируется к подброшенному вражескому чемпиону, нанося 200/350/500 (+150% доп. силы атаки) физического урона и удерживая в воздухе всех подброшенных рядом врагов еще 1 сек. При этом его запас потока увеличивается до максимального, но все заряды умения Стальная буря обнуляются.\nПосле этого критические удары Ясуо игнорируют 60% дополнительной брони в течение 15 сек.",
+            "markup": "Ясуо телепортируется к <status>подброшенному</status> вражескому чемпиону, нанося <physicalDamage><number of=\"Damage\">200/350/500 (+150% доп. силы атаки)</number> физического урона</physicalDamage> и удерживая в воздухе всех <status>подброшенных</status> рядом врагов еще <number of=\"RKnockupDuration\">1</number> сек. При этом его запас <keywordMajor>потока</keywordMajor> увеличивается до максимального, но все заряды умения <spellName>Стальная буря</spellName> обнуляются.<br><br>После этого критические удары Ясуо игнорируют <scaleArmor><number of=\"RPercentArmorPen\" unit=\"%\">60%</number> дополнительной брони</scaleArmor> в течение <number of=\"RBuffDuration\">15</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "70/50/30"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "RBuffDuration": [
+                    15
+                ],
+                "RCastSearchRadius": [
+                    1100
+                ],
+                "RKnockupDuration": [
+                    1
+                ],
+                "RPercentArmorPen": [
+                    60
+                ],
+                "RRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/350/500 (+150% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% доп. силы атаки",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Дуэлянт",
+        "Подвижность"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.04124
+        },
+        {
+            "position": "TOP",
+            "share": 0.01565
+        },
+        {
+            "position": "BOTTOM",
+            "share": 0.01434
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YasuoBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

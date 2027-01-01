@@ -1,0 +1,1557 @@
+{
+    "id": 166,
+    "alias": "Akshan",
+    "name": "Akshan",
+    "title": "a zsivány őrző",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/166.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 26,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.4,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 107,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AkshanPassive",
+            "name": "Piszkos trükkök",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_p.png",
+            "ranks": 1,
+            "summary": "Akshan minden harmadik támadása és képessége bónusz sebzést okoz, és ha a célpont egy hős volt, pajzsra tehet szert.\nAmikor Akshan támad, egy kisebb sebzésű további támadást is elsüt. Ha megszakítja a további támadást, mozgási sebességet nyer.",
+            "description": "A támadás indítása után Akshan másodszorra is lő, amellyel 50% sebzés fizika sebzést okoz. Vissza is vonhatja azonban a második támadást, és ezzel 20–75 (Szint 1–18) (+20–75 (Szint 1–18) × bónusz támadási sebesség) mozgási sebességre tesz szert, amely 1 másodperc alatt fokozatosan megszűnik.\nMinden harmadik támadása vagy képessége további 15/40/80/150 (Szint 1/6/11/16) (+60% varázserő) varázssebzést okoz. Amennyiben a sebzést hősök szenvedik el, Akshan 2 másodpercre 40–280 (Szint 1–18) (+35% bónusz sebzés) pajzsot is szerez (16/12/8/4 (Szint 1/6/11/16) másodperces töltési idővel).",
+            "details": "A második támadás 100%-os hatékonyságú kritikus csapást okozhat.\nA második támadás a teljes sebzés 100%-át okozza a minionoknak.\nAz első támadásból nyert mozgási sebesség a támadási sebesség 100%-ával nő.",
+            "markup": "A támadás indítása után Akshan másodszorra is lő, amellyel <physicalDamage><number of=\"SecondAutoDamage\">50% sebzés</number> fizika sebzést</physicalDamage> okoz. Vissza is vonhatja azonban a második támadást, és ezzel <speed><number of=\"ASModdedMS\">20–75 (Szint 1–18) (+20–75 (Szint 1–18) × bónusz támadási sebesség)</number> mozgási sebességre</speed> tesz szert, amely <number of=\"HasteDuration\">1</number> másodperc alatt fokozatosan megszűnik.<br><br>Minden harmadik támadása vagy képessége további <magicDamage><number of=\"PassiveProcDamage\">15/40/80/150 (Szint 1/6/11/16) (+60% varázserő)</number> varázssebzést</magicDamage> okoz. Amennyiben a sebzést hősök szenvedik el, Akshan <number of=\"ShieldDuration\">2</number> másodpercre <shield><number of=\"TotalShieldAmount\">40–280 (Szint 1–18) (+35% bónusz sebzés)</number> pajzsot</shield> is szerez (<number of=\"PassiveCooldown\">16/12/8/4 (Szint 1/6/11/16)</number> másodperces töltési idővel).<br><br>",
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "DebuffDuration": [
+                    4.5
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "SecondAutoADRatio": [
+                    0.5
+                ],
+                "SecondAutoCritRatio": [
+                    1
+                ],
+                "SecondAutoFlexedAttackRange": [
+                    200
+                ],
+                "ShieldBADRatio": [
+                    0.35
+                ],
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ASModdedMS": {
+                    "text": "20–75 (Szint 1–18) (+20–75 (Szint 1–18) × bónusz támadási sebesség)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "20–75 (Szint 1–18) × bónusz támadási sebesség",
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "MS": {
+                    "text": "20–75 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "16/12/8/4 (Szint 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                4,
+                                4,
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveProcDamage": {
+                    "text": "15/40/80/150 (Szint 1/6/11/16) (+60% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                80,
+                                80,
+                                80,
+                                80,
+                                80,
+                                150,
+                                150,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SecondAutoDamage": {
+                    "text": "50% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldAmount": {
+                    "text": "40–280 (Szint 1–18) (+35% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                50.1647,
+                                60.8235,
+                                71.9765,
+                                83.6235,
+                                95.7647,
+                                108.4,
+                                121.529,
+                                135.153,
+                                149.271,
+                                163.882,
+                                178.988,
+                                194.588,
+                                210.682,
+                                227.271,
+                                244.353,
+                                261.929,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% bónusz sebzés",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{82593567}": {
+                    "text": "100% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AkshanPassiveAttack",
+                    "speed": 5000,
+                    "width": 60,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AkshanQ",
+            "name": "Bosszúráng",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Akshan elhajít egy bumerángot, amely oda és vissza is sebzést okoz. Minden eltalált ellenfél megnöveli a hatótávolságát.",
+            "description": "Akshan elhajít egy bumerángot, amely 45/75/105/135/165 (+70% bónusz sebzés) fizikai sebzést okoz az eltalált ellenfeleknek. Minden eltalált ellenfél megnöveli a hatótávolságát.\nA hősök eltalálásával Akshan 20% (+5% / 100 varázserő) mozgási sebességre tesz szert, amely 1 másodperc alatt fokozatosan megszűnik.",
+            "details": "40/50/60/70/80% sebzést okoz a nem hős típusú egységeknek. Az eltalált ellenfeleket pedig rövid időre felfedi.",
+            "markup": "Akshan elhajít egy bumerángot, amely <physicalDamage><number of=\"FinalDamage\">45/75/105/135/165 (+70% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz az eltalált ellenfeleknek. Minden eltalált ellenfél megnöveli a hatótávolságát.<br><br>A hősök eltalálásával Akshan <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">20% (+5% / 100 varázserő)</number> mozgási sebességre</speed> tesz szert, amely <number of=\"HasteDuration\">1</number> másodperc alatt fokozatosan megszűnik.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Minionok elleni sebzés (%)",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ],
+                "ExtensionDistance": [
+                    500
+                ],
+                "HasteAPRatio": [
+                    0.0005
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "HasteValue": [
+                    0.2
+                ],
+                "RevealDuration": [
+                    1
+                ],
+                "SecondaryTargetDamage": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "45/75/105/135/165 (+70% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% bónusz sebzés",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHaste": {
+                    "text": "20% (+5% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 varázserő",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.9
+                        ],
+                        "BaseDamage": [
+                            55,
+                            95,
+                            135,
+                            175,
+                            215
+                        ],
+                        "HasteValue": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalDamage": {
+                            "text": "55/95/135/175/215 (+90% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        95,
+                                        135,
+                                        175,
+                                        215
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% bónusz sebzés",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHaste": {
+                            "text": "40% (+5% / 100 varázserő)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 varázserő",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akshan elhajít egy bumerángot, amely 55/95/135/175/215 (+90% bónusz sebzés) fizikai sebzést okoz az eltalált ellenfeleknek. Minden eltalált ellenfél megnöveli a hatótávolságát.\nA hősök eltalálásával Akshan 40% (+5% / 100 varázserő) mozgási sebességre tesz szert, amely 1 másodperc alatt fokozatosan megszűnik.",
+                    "markup": "Akshan elhajít egy bumerángot, amely <physicalDamage><number of=\"FinalDamage\">55/95/135/175/215 (+90% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz az eltalált ellenfeleknek. Minden eltalált ellenfél megnöveli a hatótávolságát.<br><br>A hősök eltalálásával Akshan <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">40% (+5% / 100 varázserő)</number> mozgási sebességre</speed> tesz szert, amely <number of=\"HasteDuration\">1</number> másodperc alatt fokozatosan megszűnik."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkshanQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanQMissileReturn",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AkshanW",
+            "name": "Zsiványság",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                14,
+                10,
+                6,
+                2
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Akshan passzívan Gazembernek jelöli meg azokat az ellenfeleket, akik megölik a szövetségeseit. Ha Akshan végez egy Gazemberrel, a Gazember által megölt szövetségesek feltámadnak, ő bónusz aranyat kap, és minden más ellenfélről eltűnik a Gazember jele.\nAktiválásakor Akshan álcázza magát, valamint mozgási sebességre és mana-regenre tesz szert, miközben a Gazemberek felé tart. Akshan hamar elveszti álcáját, ha éppen nincs bokorban vagy tereptárgy közelében.",
+            "description": "Passzív: az Akshan szövetségeseit megölő ellenséges hősök 60 másodpercre Gazemberekké válnak. Ha Akshan megsebez egy Gazembert, aki ellen 3 másodpercen belül kiiktatás történik, Akshan 100 aranyra tesz szert, feltámasztja a megölt szövetségeseit, és eltávolítja az összes többi Gazember hatást.\nAktív: Akshan álcázza magát 2 másodpercre, illetve határozatlan időre, ha egy fal közelében vagy egy bokorban tartózkodik. Amíg álcázva van, Akshan 80/90/100/110/120 mozgási sebességre és 12% hiányzómana-regenre is szert tesz, miközben Gazemberek felé halad.",
+            "details": "Az álcázott egységek csak akkor válnak láthatóvá, ha egy ellenséges hős az észlelési hatókörükön belül tartózkodik.\nMiközben aktív, Akshan látja a Gazemberekhez vezető útvonalakat.\nAkshan csak akkor kapja meg a Gazemberekért járó jutalmat, ha életben van.\nAz összes megszerzett arany: @f2@",
+            "markup": "<spellPassive>Passzív</spellPassive>: az Akshan szövetségeseit megölő ellenséges hősök <number of=\"VengeanceDuration\">60</number> másodpercre <keywordMajor>Gazemberekké</keywordMajor> válnak. Ha Akshan megsebez egy <keywordMajor>Gazembert</keywordMajor>, aki ellen <number of=\"RecentlyDamagedWindow\">3</number> másodpercen belül kiiktatás történik, Akshan <number of=\"GoldReward\">100</number> aranyra tesz szert, feltámasztja a megölt szövetségeseit, és eltávolítja az összes többi <keywordMajor>Gazember</keywordMajor> hatást.<br><br><spellActive>Aktív</spellActive>: Akshan <keywordStealth>álcázza</keywordStealth> magát <number of=\"WallGracePeriod\">2</number> másodpercre, illetve határozatlan időre, ha egy fal közelében vagy egy bokorban tartózkodik. Amíg <keywordStealth>álcázva</keywordStealth> van, Akshan <speed><number of=\"MSValue\">80/90/100/110/120</number> mozgási sebességre</speed> és <scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> hiányzómana-regenre</scaleMana> is szert tesz, miközben <keywordMajor>Gazemberek</keywordMajor> felé halad.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "18/14/10/6/2"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "40/30/20/10/0"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "DeathTimer": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldReward": [
+                    100
+                ],
+                "MSValue": [
+                    80,
+                    90,
+                    100,
+                    110,
+                    120
+                ],
+                "MissingManaRegen": [
+                    0.12
+                ],
+                "PassiveSecondAutoRatio": [
+                    0.46,
+                    0.52,
+                    0.58,
+                    0.64,
+                    0.7
+                ],
+                "PassiveWallRange": [
+                    175
+                ],
+                "RecentlyDamagedWindow": [
+                    3
+                ],
+                "ReviveHealthPercent": [
+                    1
+                ],
+                "ShredValue": [
+                    15,
+                    17.5,
+                    20,
+                    22.5,
+                    25
+                ],
+                "StealthDetectionRange": [
+                    800
+                ],
+                "VFXTrailSpeed": [
+                    3
+                ],
+                "VengeanceDuration": [
+                    60
+                ],
+                "WallGracePeriod": [
+                    2
+                ]
+            },
+            "formulas": {
+                "SecondAutoDamage": {
+                    "text": "46/52/58/64/70% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "46/52/58/64/70% sebzés",
+                            "values": [
+                                0.46,
+                                0.52,
+                                0.58,
+                                0.64,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "Passzív: az Akshan szövetségeseit megölő ellenséges hősök 10 másodpercre Gazemberekké válnak. Ha Akshan megsebez egy Gazembert, aki ellen 3 másodpercen belül kiiktatás történik, Akshan 100 aranyra tesz szert, feltámasztja a megölt szövetségeseit, és eltávolítja az összes többi Gazember hatást.\nAktív: Akshan álcázza magát 2 másodpercre, illetve határozatlan időre, ha egy fal közelében vagy egy bokorban tartózkodik. Amíg álcázva van, Akshan 80/90/100/110/120 mozgási sebességre és 12% hiányzómana-regenre is szert tesz, miközben Gazemberek felé halad.",
+                    "markup": "<spellPassive>Passzív</spellPassive>: az Akshan szövetségeseit megölő ellenséges hősök <number of=\"VengeanceDuration\">10</number> másodpercre <keywordMajor>Gazemberekké</keywordMajor> válnak. Ha Akshan megsebez egy <keywordMajor>Gazembert</keywordMajor>, aki ellen <number of=\"RecentlyDamagedWindow\">3</number> másodpercen belül kiiktatás történik, Akshan <number of=\"GoldReward\">100</number> aranyra tesz szert, feltámasztja a megölt szövetségeseit, és eltávolítja az összes többi <keywordMajor>Gazember</keywordMajor> hatást.<br><br><spellActive>Aktív</spellActive>: Akshan <keywordStealth>álcázza</keywordStealth> magát <number of=\"WallGracePeriod\">2</number> másodpercre, illetve határozatlan időre, ha egy fal közelében vagy egy bokorban tartózkodik. Amíg <keywordStealth>álcázva</keywordStealth> van, Akshan <speed><number of=\"MSValue\">80/90/100/110/120</number> mozgási sebességre</speed> és <scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> hiányzómana-regenre</scaleMana> is szert tesz, miközben <keywordMajor>Gazemberek</keywordMajor> felé halad."
+                },
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ],
+                        "GoldReward": [
+                            200
+                        ],
+                        "ReviveHealthPercent": [
+                            0.6
+                        ],
+                        "StealthDetectionRange": [
+                            600
+                        ]
+                    },
+                    "description": "Passzív: az Akshan szövetségeseit megölő ellenséges hősök 60 másodpercre Gazemberekké válnak. Ha Akshan megsebez egy Gazembert, aki ellen 3 másodpercen belül kiiktatás történik, Akshan partnerével együtt 200 aranyra tesz szert, és eltávolítja az összes többi Gazember hatást.\nAktív: Akshan álcázza magát 2 másodpercre, illetve határozatlan időre, ha egy fal közelében vagy egy bokorban tartózkodik. Amíg álcázva van, Akshan 80/90/100/110/120 mozgási sebességre és 12% hiányzómana-regenre is szert tesz, miközben Gazemberek felé halad.",
+                    "markup": "<spellPassive>Passzív</spellPassive>: az Akshan szövetségeseit megölő ellenséges hősök <number of=\"VengeanceDuration\">60</number> másodpercre <keywordMajor>Gazemberekké</keywordMajor> válnak. Ha Akshan megsebez egy <keywordMajor>Gazembert</keywordMajor>, aki ellen <number of=\"RecentlyDamagedWindow\">3</number> másodpercen belül kiiktatás történik, Akshan partnerével együtt <number of=\"GoldReward\">200</number> aranyra tesz szert, és eltávolítja az összes többi <keywordMajor>Gazember</keywordMajor> hatást.<br><br><spellActive>Aktív</spellActive>: Akshan <keywordStealth>álcázza</keywordStealth> magát <number of=\"WallGracePeriod\">2</number> másodpercre, illetve határozatlan időre, ha egy fal közelében vagy egy bokorban tartózkodik. Amíg <keywordStealth>álcázva</keywordStealth> van, Akshan <speed><number of=\"MSValue\">80/90/100/110/120</number> mozgási sebességre</speed> és <scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> hiányzómana-regenre</scaleMana> is szert tesz, miközben <keywordMajor>Gazemberek</keywordMajor> felé halad."
+                },
+                "KIWI": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "Passzív: az Akshan szövetségeseit megölő ellenséges hősök 10 másodpercre Gazemberekké válnak. Ha Akshan megsebez egy Gazembert, aki ellen 3 másodpercen belül kiiktatás történik, Akshan 100 aranyra tesz szert, feltámasztja a megölt szövetségeseit, és eltávolítja az összes többi Gazember hatást.\nAktív: Akshan álcázza magát 2 másodpercre, illetve határozatlan időre, ha egy fal közelében vagy egy bokorban tartózkodik. Amíg álcázva van, Akshan 80/90/100/110/120 mozgási sebességre és 12% hiányzómana-regenre is szert tesz, miközben Gazemberek felé halad.",
+                    "markup": "<spellPassive>Passzív</spellPassive>: az Akshan szövetségeseit megölő ellenséges hősök <number of=\"VengeanceDuration\">10</number> másodpercre <keywordMajor>Gazemberekké</keywordMajor> válnak. Ha Akshan megsebez egy <keywordMajor>Gazembert</keywordMajor>, aki ellen <number of=\"RecentlyDamagedWindow\">3</number> másodpercen belül kiiktatás történik, Akshan <number of=\"GoldReward\">100</number> aranyra tesz szert, feltámasztja a megölt szövetségeseit, és eltávolítja az összes többi <keywordMajor>Gazember</keywordMajor> hatást.<br><br><spellActive>Aktív</spellActive>: Akshan <keywordStealth>álcázza</keywordStealth> magát <number of=\"WallGracePeriod\">2</number> másodpercre, illetve határozatlan időre, ha egy fal közelében vagy egy bokorban tartózkodik. Amíg <keywordStealth>álcázva</keywordStealth> van, Akshan <speed><number of=\"MSValue\">80/90/100/110/120</number> mozgási sebességre</speed> és <scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> hiányzómana-regenre</scaleMana> is szert tesz, miközben <keywordMajor>Gazemberek</keywordMajor> felé halad."
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.5,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5500
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AkshanE",
+            "name": "Hősies akció",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Akshan kilő egy mászóhorgot, amely fennakad a tereptárgyon, majd Akshan körbelendül a tereptárgy körül, miközben folyamatosan tüzel a legközelebbi ellenségre. Bármikor leugorhat, de más hősökkel vagy tereptárggyal ütközve leesik.",
+            "description": "Első aktiválás: Akshan kilő egy mászóhorgot, amely fennakad az elsőként eltalált tereptárgyon.\nMásodik aktiválás: Akshan körbelendül a tereptárgy körül, miközben folyamatosan tüzelve lövésenként 12/21/30/39/48 (+25% sebzés) (+3.6/6.3/9/11.7/14.4 × bónusz támadási sebesség) (+7.5% sebzés × bónusz támadási sebesség) fizikai sebzést okoz a legközelebbi ellenfelének.\nHarmadik aktiválás: Akshan leugrik a kötélről, és lead egy utolsó lövést.\nHa ellenséges hősnek vagy tereptárgynak ütközik, idő előtt megszakad a körbelendülés.\nA hősök kiiktatása nullázza a képesség töltési idejét.",
+            "details": "Akshan előnyben részesíti a Piszkos trükkök képességgel megjelölt hősök megtámadását.\nA sebzés a bónusz támadási sebesség 30%-ával növekszik.\nA támadások 30%-os hatékonysággal alkalmazzák a találati és támadáskor érvényesülő hatásokat.\nA támadások kritikus csapást okozhatnak, 18/31.5/45/58.5/72 (+37.5% sebzés) (+5.4/9.45/13.5/17.55/21.6 × bónusz támadási sebesség) (+11.25% sebzés × bónusz támadási sebesség) fizikai sebzéssel.",
+            "markup": "<spellActive>Első aktiválás:</spellActive> Akshan kilő egy mászóhorgot, amely fennakad az elsőként eltalált tereptárgyon.<br><br><spellActive>Második aktiválás:</spellActive> Akshan körbelendül a tereptárgy körül, miközben folyamatosan tüzelve lövésenként <physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+25% sebzés) (+3.6/6.3/9/11.7/14.4 × bónusz támadási sebesség) (+7.5% sebzés × bónusz támadási sebesség)</number> fizikai sebzést</physicalDamage> okoz a legközelebbi ellenfelének.<br><br><spellActive>Harmadik aktiválás:</spellActive> Akshan leugrik a kötélről, és lead egy utolsó lövést.<br><br>Ha ellenséges hősnek vagy tereptárgynak ütközik, idő előtt megszakad a körbelendülés.<br><br>A hősök kiiktatása nullázza a képesség töltési idejét.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "12/21/30/39/48"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.25
+                ],
+                "AnchorLifetime": [
+                    3
+                ],
+                "AttackFrequency": [
+                    0.2
+                ],
+                "AttackSpeedCoefficient": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    12,
+                    21,
+                    30,
+                    39,
+                    48
+                ],
+                "CritDamageMod": [
+                    0.5
+                ],
+                "DistanceShiftTowardsWall": [
+                    175
+                ],
+                "E3LockoutDuration": [
+                    0.5
+                ],
+                "EdgeToEdgeCollisionRadius": [
+                    50
+                ],
+                "MinJumpbackDistance": [
+                    250
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "ResetCooldownToSet": [
+                    0.5
+                ],
+                "SpinDuration": [
+                    25000
+                ],
+                "TimeToCastE2": [
+                    2
+                ]
+            },
+            "formulas": {
+                "CriticalCalc": {
+                    "text": "18/31.5/45/58.5/72 (+37.5% sebzés) (+5.4/9.45/13.5/17.55/21.6 × bónusz támadási sebesség) (+11.25% sebzés × bónusz támadási sebesség)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12.5% sebzés",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "3.75% sebzés × bónusz támadási sebesség",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed*crit damage",
+                            "text": "7.5% sebzés × bónusz támadási sebesség",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "25% sebzés",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.8/3.15/4.5/5.85/7.2 × bónusz támadási sebesség",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed*crit damage",
+                            "text": "3.6/6.3/9/11.7/14.4 × bónusz támadási sebesség",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "12/21/30/39/48",
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        }
+                    ]
+                },
+                "DamageToDeal": {
+                    "text": "12/21/30/39/48 (+25% sebzés) (+3.6/6.3/9/11.7/14.4 × bónusz támadási sebesség) (+7.5% sebzés × bónusz támadási sebesség)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                21,
+                                30,
+                                39,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% sebzés",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "7.5% sebzés × bónusz támadási sebesség",
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "3.6/6.3/9/11.7/14.4 × bónusz támadási sebesség",
+                            "values": [
+                                3.6,
+                                6.3,
+                                9,
+                                11.7,
+                                14.4
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.225
+                        ],
+                        "EdgeToEdgeCollisionRadius": [
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalCalc": {
+                            "text": "18/31.5/45/58.5/72 (+33.75% sebzés) (+5.4/9.45/13.5/17.55/21.6 × bónusz támadási sebesség) (+10.13% sebzés × bónusz támadási sebesség)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "11.25% sebzés",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "3.38% sebzés × bónusz támadási sebesség",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed*crit damage",
+                                    "text": "6.75% sebzés × bónusz támadási sebesség",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "22.5% sebzés",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "1.8/3.15/4.5/5.85/7.2 × bónusz támadási sebesség",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed*crit damage",
+                                    "text": "3.6/6.3/9/11.7/14.4 × bónusz támadási sebesség",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "12/21/30/39/48",
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamageToDeal": {
+                            "text": "12/21/30/39/48 (+22.5% sebzés) (+3.6/6.3/9/11.7/14.4 × bónusz támadási sebesség) (+6.75% sebzés × bónusz támadási sebesség)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        21,
+                                        30,
+                                        39,
+                                        48
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "22.5% sebzés",
+                                    "values": [
+                                        0.225
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "6.75% sebzés × bónusz támadási sebesség",
+                                    "values": [
+                                        0.0675
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "3.6/6.3/9/11.7/14.4 × bónusz támadási sebesség",
+                                    "values": [
+                                        3.6,
+                                        6.3,
+                                        9,
+                                        11.7,
+                                        14.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Első aktiválás: Akshan kilő egy mászóhorgot, amely fennakad az elsőként eltalált tereptárgyon.\nMásodik aktiválás: Akshan körbelendül a tereptárgy körül, miközben folyamatosan tüzelve lövésenként 12/21/30/39/48 (+22.5% sebzés) (+3.6/6.3/9/11.7/14.4 × bónusz támadási sebesség) (+6.75% sebzés × bónusz támadási sebesség) fizikai sebzést okoz a legközelebbi ellenfelének.\nHarmadik aktiválás: Akshan leugrik a kötélről, és lead egy utolsó lövést.\nHa ellenséges hősnek vagy tereptárgynak ütközik, idő előtt megszakad a körbelendülés.\nA hősök kiiktatása nullázza a képesség töltési idejét.",
+                    "markup": "<spellActive>Első aktiválás:</spellActive> Akshan kilő egy mászóhorgot, amely fennakad az elsőként eltalált tereptárgyon.<br><br><spellActive>Második aktiválás:</spellActive> Akshan körbelendül a tereptárgy körül, miközben folyamatosan tüzelve lövésenként <physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+22.5% sebzés) (+3.6/6.3/9/11.7/14.4 × bónusz támadási sebesség) (+6.75% sebzés × bónusz támadási sebesség)</number> fizikai sebzést</physicalDamage> okoz a legközelebbi ellenfelének.<br><br><spellActive>Harmadik aktiválás:</spellActive> Akshan leugrik a kötélről, és lead egy utolsó lövést.<br><br>Ha ellenséges hősnek vagy tereptárgynak ütközik, idő előtt megszakad a körbelendülés.<br><br>A hősök kiiktatása nullázza a képesség töltési idejét."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AkshanEAttack",
+                    "speed": 3000,
+                    "width": 60,
+                    "castRange": [
+                        300
+                    ]
+                },
+                {
+                    "spell": "AkshanEMissile",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalCounterClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "R",
+            "spell": "AkshanR",
+            "name": "A gazember jussa",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2500
+            ],
+            "summary": "Akshan megcéloz egy ellenséges hőst, és elkezd lövedékeket gyűjteni. Amikor támad, kilövi a tárolt lövedékeket. Ezek mindegyike az első eltalált hős, minion vagy építmény hiányzó életerejével arányos sebzést okoz.",
+            "description": "Akshan megcéloz egy hőst, és legfeljebb 2.5 másodpercen át túltölti a pisztolyát, amivel 5/6/7 golyót halmoz fel.\nÚjraaktiválás: Akshan kilövi a tárolt lövedékeket. Ezek mindegyike legalább 25/35/45 (+15% sebzés) (+7.5/10.5/13.5 × kritikus csapási esély) (+4.5% sebzés × kritikus csapási esély) fizikai sebzést okoz az első eltalált ellenfélnek vagy építménynek. A hiányzó életerőtől függően ez akár 75/105/135 (+45% sebzés) (+22.5/31.5/40.5 × kritikus csapási esély) (+13.5% sebzés × kritikus csapási esély) fizikai sebzés is lehet.",
+            "details": "A lövedékek kivégzik a minionokat, és 30%-os sebzéssel alkalmazzák a találati és támadáskor érvényesülő hatásokat, valamint teljes hatékonysággal az életlopást.\nA lövedékek sebzése a kritikus csapási eséllyel és a kritikus csapás sebzésével arányosan nő, 30%-os hatékonyság mellett.",
+            "markup": "Akshan megcéloz egy hőst, és legfeljebb <number of=\"ChannelDuration\">2.5</number> másodpercen át túltölti a pisztolyát, amivel <number of=\"NumberOfBullets\">5/6/7</number> golyót halmoz fel.<br><br><recast>Újraaktiválás:</recast> Akshan kilövi a tárolt lövedékeket. Ezek mindegyike legalább <physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+15% sebzés) (+7.5/10.5/13.5 × kritikus csapási esély) (+4.5% sebzés × kritikus csapási esély)</number> fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek vagy építménynek. A hiányzó életerőtől függően ez akár <physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+45% sebzés) (+22.5/31.5/40.5 × kritikus csapási esély) (+13.5% sebzés × kritikus csapási esély)</number> fizikai sebzés</physicalDamage> is lehet.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Maximális golyó",
+                    "text": "5/6/7"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "25/35/45"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "BonusDamage": [
+                    25,
+                    35,
+                    45
+                ],
+                "CastTimePerBullet": [
+                    0.15
+                ],
+                "ChannelDuration": [
+                    2.5
+                ],
+                "CritDamageMod": [
+                    0.3
+                ],
+                "GraceCooldown": [
+                    5
+                ],
+                "MaxIncrease": [
+                    3
+                ],
+                "MinimumChannelDuration": [
+                    0.5
+                ],
+                "NumberOfBullets": [
+                    5,
+                    6,
+                    7
+                ],
+                "OnHitRatio": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "DamagePerBulletWithCrit": {
+                    "text": "25/35/45 (+15% sebzés) (+7.5/10.5/13.5 × kritikus csapási esély) (+4.5% sebzés × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% sebzés",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-4.5% sebzés × kritikus csapási esély",
+                            "values": [
+                                -0.045
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "9% sebzés × kritikus csapási esély",
+                            "values": [
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-7.5/-10.5/-13.5 × kritikus csapási esély",
+                            "values": [
+                                -7.5,
+                                -10.5,
+                                -13.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "15/21/27 × kritikus csapási esély",
+                            "values": [
+                                7.5,
+                                10.5,
+                                13.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerBullet": {
+                    "text": "75/105/135 (+45% sebzés) (+22.5/31.5/40.5 × kritikus csapási esély) (+13.5% sebzés × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "45% sebzés",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-13.5% sebzés × kritikus csapási esély",
+                            "values": [
+                                -0.135
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "27% sebzés × kritikus csapási esély",
+                            "values": [
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22.5/-31.5/-40.5 × kritikus csapási esély",
+                            "values": [
+                                -22.5,
+                                -31.5,
+                                -40.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "45/63/81 × kritikus csapási esély",
+                            "values": [
+                                22.5,
+                                31.5,
+                                40.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerBulletWithCrit": {
+                            "text": "25/35/45 (+20% sebzés) (+7.5/10.5/13.5 × kritikus csapási esély) (+6% sebzés × kritikus csapási esély)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "20% sebzés",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-6% sebzés × kritikus csapási esély",
+                                    "values": [
+                                        -0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "12% sebzés × kritikus csapási esély",
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-7.5/-10.5/-13.5 × kritikus csapási esély",
+                                    "values": [
+                                        -7.5,
+                                        -10.5,
+                                        -13.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "15/21/27 × kritikus csapási esély",
+                                    "values": [
+                                        7.5,
+                                        10.5,
+                                        13.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamagePerBullet": {
+                            "text": "75/105/135 (+60% sebzés) (+22.5/31.5/40.5 × kritikus csapási esély) (+18% sebzés × kritikus csapási esély)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "60% sebzés",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-18% sebzés × kritikus csapási esély",
+                                    "values": [
+                                        -0.18
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "36% sebzés × kritikus csapási esély",
+                                    "values": [
+                                        0.18
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22.5/-31.5/-40.5 × kritikus csapási esély",
+                                    "values": [
+                                        -22.5,
+                                        -31.5,
+                                        -40.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "45/63/81 × kritikus csapási esély",
+                                    "values": [
+                                        22.5,
+                                        31.5,
+                                        40.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akshan megcéloz egy hőst, és legfeljebb 2.5 másodpercen át túltölti a pisztolyát, amivel 5/6/7 golyót halmoz fel.\nÚjraaktiválás: Akshan kilövi a tárolt lövedékeket. Ezek mindegyike legalább 25/35/45 (+20% sebzés) (+7.5/10.5/13.5 × kritikus csapási esély) (+6% sebzés × kritikus csapási esély) fizikai sebzést okoz az első eltalált ellenfélnek vagy építménynek. A hiányzó életerőtől függően ez akár 75/105/135 (+60% sebzés) (+22.5/31.5/40.5 × kritikus csapási esély) (+18% sebzés × kritikus csapási esély) fizikai sebzés is lehet.",
+                    "markup": "Akshan megcéloz egy hőst, és legfeljebb <number of=\"ChannelDuration\">2.5</number> másodpercen át túltölti a pisztolyát, amivel <number of=\"NumberOfBullets\">5/6/7</number> golyót halmoz fel.<br><br><recast>Újraaktiválás:</recast> Akshan kilövi a tárolt lövedékeket. Ezek mindegyike legalább <physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+20% sebzés) (+7.5/10.5/13.5 × kritikus csapási esély) (+6% sebzés × kritikus csapási esély)</number> fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek vagy építménynek. A hiányzó életerőtől függően ez akár <physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+60% sebzés) (+22.5/31.5/40.5 × kritikus csapási esély) (+18% sebzés × kritikus csapási esély)</number> fizikai sebzés</physicalDamage> is lehet."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.5
+            ],
+            "missiles": [
+                {
+                    "spell": "AkshanRAmmo",
+                    "movement": "circle",
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanRMissile",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Mobil",
+        "Láthatatlanság"
+    ],
+    "since": "11.15",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01052
+        }
+    ],
+    "attack": {
+        "castTime": 0.20898642,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AkshanBasicAttack",
+            "castTime": 0.2,
+            "totalTime": 1.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "AkshanCritAttack",
+            "spellSpeed": 20,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack2",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack3",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

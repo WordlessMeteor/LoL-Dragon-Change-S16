@@ -1,0 +1,625 @@
+{
+    "id": 60013,
+    "alias": "Jade_Ryze",
+    "name": "雷茲",
+    "title": "流浪法師",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60013.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 18.9,
+        "armorPerLevel": 3.9,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.112,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 86,
+        "healthRegen": 0.98,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 55,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RyzePassive",
+            "name": "奧術專精",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_spellstrike.png",
+            "ranks": 1,
+            "summary": "雷茲的技能會縮短所有其他技能的冷卻時間。",
+            "description": "雷茲的技能會縮短所有其他技能的冷卻時間1秒。",
+            "markup": "雷茲的技能會縮短所有其他技能的冷卻時間<number of=\"CooldownPerSpell\">1</number>秒。",
+            "values": {
+                "CooldownPerSpell": [
+                    1
+                ]
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RyzeQ",
+            "name": "超負荷",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_overload.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                600
+            ],
+            "summary": "被動：雷茲永久獲得冷卻時間減免。\n主動：雷茲釋放一顆能量球，對目標造成魔法傷害。",
+            "description": "被動：雷茲永久獲得2/4/6/8/10%冷卻時間減免。\n主動：雷茲釋放一顆能量球，對目標造成60/85/110/135/160 (+40% 魔法攻擊) (+6.5% 最大魔力)魔法傷害。",
+            "markup": "<spellPassive>被動</spellPassive>：雷茲永久獲得<number of=\"PassiveCooldown\" times=\"100\" unit=\"%\">2/4/6/8/10%</number>冷卻時間減免。<br><br><spellActive>主動</spellActive>：雷茲釋放一顆能量球，對目標造成<magicDamage><number of=\"DamageCalc\">60/85/110/135/160 (+40% 魔法攻擊) (+6.5% 最大魔力)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "冷卻時間減免",
+                    "text": "2/4/6/8/10%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "PassiveCooldown": [
+                    0.02,
+                    0.04,
+                    0.06,
+                    0.08,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/85/110/135/160 (+40% 魔法攻擊) (+6.5% 最大魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "6.5% 最大魔力",
+                            "values": [
+                                0.065
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_RyzeQ",
+                    "speed": 1400,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RyzeW",
+            "name": "符文禁錮",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_poweroverwhelming.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                615
+            ],
+            "summary": "雷茲用魔法禁錮1名敵軍，使其定身並造成 魔法傷害。",
+            "description": "雷茲用魔法禁錮1名敵軍，使其定身0.75/1/1.25/1.5/1.75秒，並造成60/95/130/165/200 (+60% 魔法攻擊) (+4.5% 最大魔力)魔法傷害。",
+            "markup": "雷茲用魔法禁錮1名敵軍，使其<status>定身</status><number of=\"CCDuration\">0.75/1/1.25/1.5/1.75</number>秒，並造成<magicDamage><number of=\"DamageCalc\">60/95/130/165/200 (+60% 魔法攻擊) (+4.5% 最大魔力)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "束縛持續時間",
+                    "text": "0.75/1/1.25/1.5/1.75"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "CCDuration": [
+                    0.75,
+                    1,
+                    1.25,
+                    1.5,
+                    1.75
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/95/130/165/200 (+60% 魔法攻擊) (+4.5% 最大魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "4.5% 最大魔力",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RyzeE",
+            "name": "法術湧動",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_lightningflux.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                615
+            ],
+            "summary": "雷茲發射一枚會在敵軍間彈射的混沌魔法彈，造成魔法傷害並降低敵軍的魔防。",
+            "description": "雷茲發射一枚會在敵軍與自己之間彈射的混沌魔法彈，最多彈射5次，對敵軍造成50/70/90/110/130 (+35% 魔法攻擊) (+1% 最大魔力)魔法傷害並使其魔防減12/15/18/21/24。",
+            "markup": "雷茲發射一枚會在敵軍與自己之間彈射的混沌魔法彈，最多彈射<number of=\"MaximumHits\">5</number>次，對敵軍造成<magicDamage><number of=\"DamageCalc\">50/70/90/110/130 (+35% 魔法攻擊) (+1% 最大魔力)</number>魔法傷害</magicDamage>並使其<scaleMR>魔防</scaleMR>減<number of=\"ResistShred\">12/15/18/21/24</number>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "魔法防禦減免量",
+                    "text": "12/15/18/21/24"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "BounceRadius": [
+                    400
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaximumHits": [
+                    5
+                ],
+                "ResistShred": [
+                    12,
+                    15,
+                    18,
+                    21,
+                    24
+                ],
+                "UltDamageRadius": [
+                    375
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "50/70/90/110/130 (+35% 魔法攻擊) (+1% 最大魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔法攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% 最大魔力",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_RyzeE",
+                    "speed": 1000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_RyzeEMissile",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RyzeR",
+            "name": "絕望之力",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_desperatepower.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                60,
+                50
+            ],
+            "costText": "無消耗",
+            "range": [
+                3000
+            ],
+            "summary": "雷茲暫時釋放全部力量，所有技能都具有範圍傷害，於短時間內獲得技能吸血並增加跑速。",
+            "description": "雷茲暫時釋放全部力量，所有技能都具有50%範圍傷害，於短時間內獲得15/20/25技能吸血並增加60/70/80跑速，持續5/6/7秒。",
+            "markup": "雷茲暫時釋放全部力量，所有技能都具有<magicDamage><number of=\"AreaDamageMod\" times=\"100\" unit=\"%\">50%</number>範圍傷害</magicDamage>，於短時間內獲得<healing><number of=\"SpellVamp\" times=\"100\">15/20/25</number>技能吸血</healing>並增加<speed><number of=\"MovementSpeed\">60/70/80</number>跑速</speed>，持續<number of=\"Duration\">5/6/7</number>秒。",
+            "levelUp": [
+                {
+                    "name": "技能吸血",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "跑速",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "持續時間",
+                    "text": "5/6/7"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "70/60/50"
+                }
+            ],
+            "values": {
+                "AreaDamageMod": [
+                    0.5
+                ],
+                "DamageRadius": [
+                    300
+                ],
+                "Duration": [
+                    5,
+                    6,
+                    7
+                ],
+                "MovementSpeed": [
+                    60,
+                    70,
+                    80
+                ],
+                "SpellVamp": [
+                    0.15,
+                    0.2,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "self"
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "戰鬥法師",
+        "持續輸出"
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RyzeBasicAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack2",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack3",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack4",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,688 @@
+{
+    "id": 59,
+    "alias": "JarvanIV",
+    "name": "Jarvan IV",
+    "title": "the Exemplar of Demacia",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/59.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.6,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 104,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 55,
+        "manaRegen": 1.3,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JarvanIVMartialCadence",
+            "name": "Martial Cadence",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivp.png",
+            "ranks": 1,
+            "summary": "Basic attack pertama Jarvan pada musuh menghasilkan physical damage bonus berdasarkan Health terkini musuh. Efek ini tidak bisa diterapkan kembali kepada musuh yang sama selama beberapa detik.",
+            "description": "Serangan Jarvan menghasilkan tambahan 8% physical damage Health maksimum. Efek ini memiliki Cooldown 6/5/4/3 (Level 1/6/11/16) detik per target.",
+            "details": "Menghasilkan minimum 20 dan maksimum 400 damage pada non-champion.",
+            "markup": "Serangan Jarvan menghasilkan tambahan <physicalDamage><number of=\"TooltipCurrentHealthDamage\" times=\"100\" unit=\"%\">8%</number> physical damage Health maksimum</physicalDamage>. Efek ini memiliki Cooldown <number of=\"TooltipCooldown\">6/5/4/3 (Level 1/6/11/16)</number> detik per target.",
+            "values": {
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ],
+                "TooltipCurrentHealthDamage": [
+                    0.08
+                ]
+            },
+            "formulas": {
+                "TooltipCooldown": {
+                    "text": "6/5/4/3 (Level 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "JarvanIVDragonStrike",
+            "name": "Dragon Strike",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                770
+            ],
+            "summary": "Jarvan IV memanjangkan tombaknya, menghasilkan physical damage, dan menurunkan Armor musuh yang dilewatinya. Selain itu, ability ini akan menarik Jarvan ke arah Demacian Standard dan mengempaskan musuh yang dilewatinya.",
+            "description": "Jarvan mengayunkan tombaknya, menghasilkan 90/130/170/210/250 (+145% AD bonus) physical damage dan mengurangi 10/14/18/22/26% Armor selama 3 detik.\nJika tombaknya terhubung dengan Demacian Standard, Jarvan akan menarik diri ke arahnya, Knock Up semua yang dilewatinya selama 0,75 detik.",
+            "details": "Jarvan bisa menarik dirinya sendiri meskipun sedang terkena Immobilize.",
+            "markup": "Jarvan mengayunkan tombaknya, menghasilkan <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+145% AD bonus)</number> physical damage</physicalDamage> dan mengurangi <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> Armor</scaleArmor> selama 3 detik.<br><br>Jika tombaknya terhubung dengan <spellName>Demacian Standard</spellName>, Jarvan akan menarik diri ke arahnya, <status>Knock Up</status> semua yang dilewatinya selama 0,75 detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Pengurangan Armor",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseARShred": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+145% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "145% AD bonus",
+                            "values": [
+                                1.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+145% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "145% AD bonus",
+                                    "values": [
+                                        1.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jarvan mengayunkan tombaknya, menghasilkan 70/110/150/190/230 (+145% AD bonus) physical damage dan mengurangi 10/14/18/22/26% Armor selama 3 detik.\nJika tombaknya terhubung dengan Demacian Standard, Jarvan akan menarik diri ke arahnya, Knock Up semua yang dilewatinya selama 0,75 detik.",
+                    "markup": "Jarvan mengayunkan tombaknya, menghasilkan <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+145% AD bonus)</number> physical damage</physicalDamage> dan mengurangi <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> Armor</scaleArmor> selama 3 detik.<br><br>Jika tombaknya terhubung dengan <spellName>Demacian Standard</spellName>, Jarvan akan menarik diri ke arahnya, <status>Knock Up</status> semua yang dilewatinya selama 0,75 detik."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JarvanIVGoldenAegis",
+            "name": "Golden Aegis",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Jarvan IV memanggil raja-raja kuno Demacia untuk memberinya shield dan menerapkan slow pada musuh di sekitar.",
+            "description": "Jarvan men-summon aegis, menerapkan Slow pada musuh di sekitar sebesar 15/20/25/30/35% selama 2 detik dan memberinya 60/80/100/120/140 (+70% AD bonus) Shield, meningkat sebesar 1.3% health maksimum untuk setiap champion musuh yang terkena.",
+            "markup": "Jarvan men-summon aegis, menerapkan <status>Slow</status> pada musuh di sekitar sebesar <number of=\"BaseSlowAmount\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> selama 2 detik dan memberinya <shield><number of=\"TotalShield\">60/80/100/120/140 (+70% AD bonus)</number> Shield</shield>, meningkat sebesar <shield><number of=\"BonusShield\">1.3% health maksimum</number></shield> untuk setiap champion musuh yang terkena.",
+            "levelUp": [
+                {
+                    "name": "Jumlah Shield",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Slow",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseSlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "BonusShield": {
+                    "text": "1.3% health maksimum",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1.3% health maksimum",
+                            "values": [
+                                0.013
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "60/80/100/120/140 (+70% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% AD bonus",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JarvanIVDemacianStandard",
+            "name": "Demacian Standard",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                860
+            ],
+            "summary": "Jarvan IV membawa bendera kebanggaan Demacia yang secara pasif memberinya Attack Speed bonus. Dengan mengaktifkan Demacian Standard, Jarvan IV akan bisa menempatkan bendera Demacia yang menghasilkan magic damage saat menghantam dan memberikan Attack Speed pada champion sekutu di sekitar.",
+            "description": "Pasif: Jarvan mendapatkan 20/22.5/25/27.5/30% Attack Speed.\nAktif: Jarvan melemparkan Standard ke tanah, menghasilkan 80/120/160/200/240 (+80% AP) magic damage dan memberi 20/22.5/25/27.5/30% Attack Speed kepada sekutu yang berada di dekat Standard selama 8 detik.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Jarvan mendapatkan <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> Attack Speed</attackSpeed>.<br><br><spellActive>Aktif:</spellActive> Jarvan melemparkan Standard ke tanah, menghasilkan <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% AP)</number> magic damage</magicDamage> dan memberi <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> Attack Speed</attackSpeed> kepada sekutu yang berada di dekat Standard selama 8 detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Attack Speed Pasif",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Attack Speed Aktif",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseAuraAS": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "EBehindJarvanCheck": [
+                    400
+                ],
+                "EDashSpeed": [
+                    1400
+                ],
+                "EKnockUpAoE": [
+                    180
+                ],
+                "PermanentAttackSpeed": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+140% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% AP",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Jarvan mendapatkan 20/22.5/25/27.5/30% Attack Speed.\nAktif: Jarvan melemparkan Standard ke tanah, menghasilkan 80/120/160/200/240 (+140% AP) magic damage dan memberi 20/22.5/25/27.5/30% Attack Speed kepada sekutu yang berada di dekat Standard selama 8 detik.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Jarvan mendapatkan <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> Attack Speed</attackSpeed>.<br><br><spellActive>Aktif:</spellActive> Jarvan melemparkan Standard ke tanah, menghasilkan <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+140% AP)</number> magic damage</magicDamage> dan memberi <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> Attack Speed</attackSpeed> kepada sekutu yang berada di dekat Standard selama 8 detik."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JarvanIVCataclysm",
+            "name": "Cataclysm",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Jarvan IV dengan heroik melompat ke medan pertempuran ke arah target dengan kekuatan yang dahsyat hingga bisa mengubah area di sekelilingnya menjadi sebuah arena. Musuh di sekitar akan terkena damage saat terkena hantaman.",
+            "description": "Jarvan dengan heroik menerjang Champion musuh, menghasilkan 200/325/450 (+180% AD bonus) physical damage pada mereka dan musuh di sekitarnya, serta menciptakan medan arena yang tak bisa dilalui di sekitarnya selama 3.5 detik.\nJarvan bisa Recast untuk meruntuhkan medan.",
+            "markup": "Jarvan dengan heroik menerjang Champion musuh, menghasilkan <physicalDamage><number of=\"DamageCalc\">200/325/450 (+180% AD bonus)</number> physical damage</physicalDamage> pada mereka dan musuh di sekitarnya, serta menciptakan medan arena yang tak bisa dilalui di sekitarnya selama <number of=\"WallDuration\">3.5</number> detik.<br><br>Jarvan bisa <recast>Recast</recast> untuk meruntuhkan medan.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+180% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% AD bonus",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Dive",
+        "Crowd Control"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03683
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

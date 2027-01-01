@@ -1,0 +1,724 @@
+{
+    "id": 60051,
+    "alias": "Jade_Caitlyn",
+    "name": "Caitlyn",
+    "title": "La Sheriff de Piltóver",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60051.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 16.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 650,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 35,
+        "manaRegen": 1.41,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_CaitlynPassive",
+            "name": "Disparo a la Cabeza",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_headshot.png",
+            "ranks": 1,
+            "summary": "Cada ciertos ataques básicos, Caitlyn realiza un disparo a la cabeza que inflige daño adicional.",
+            "description": "Cada 8/7/6 (Nivel 1/7/13) ataques (los ataques desde la maleza cuentan como 2), Caitlyn realiza un Disparo a la Cabeza que inflige 150% DA de daño físico a campeones o 250% DA de daño físico a otros enemigos.",
+            "markup": "Cada <number of=\"{369702ce}\">8/7/6 (Nivel 1/7/13)</number> ataques (los ataques desde la maleza cuentan como 2), Caitlyn realiza un <keywordMajor>Disparo a la Cabeza</keywordMajor> que inflige <physicalDamage><number of=\"{bf146a92}\">150% DA</number> de daño físico</physicalDamage> a campeones o <physicalDamage><number of=\"{3598dd78}\">250% DA</number> de daño físico</physicalDamage> a otros enemigos.",
+            "values": {
+                "BrushStackBonus": [
+                    1
+                ],
+                "CritChanceMultiplier": [
+                    1.25
+                ],
+                "HeadshotChampCritTimes": [
+                    1.25
+                ],
+                "HeadshotChampNoCritTimes": [
+                    1.5
+                ],
+                "HeadshotNonChampCritTimes": [
+                    1.75
+                ],
+                "HeadshotNonChampNoCritTimes": [
+                    2.5
+                ],
+                "TowerCap": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "BrushAttackTotal": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{3598dd78}": {
+                    "text": "250% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "250% DA",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{369702ce}": {
+                    "text": "8/7/6 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "{bf146a92}": {
+                    "text": "150% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "150% DA",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynHeadshotMissile",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_CaitlynQ",
+            "name": "Pacificadora de Piltóver",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_piltoverpeacemaker.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Maná",
+            "range": [
+                1250
+            ],
+            "summary": "Caitlyn lanza un disparo penetrante que inflige daño a todos los enemigos en línea recta.",
+            "description": "Caitlyn realiza un disparo penetrante que inflige 20/60/100/140/180 (+130% DA) daño físico, el cual se reduce un 10% por cada enemigo posterior hasta un mínimo de 10/30/50/70/90 (+65% DA).",
+            "markup": "Caitlyn realiza un disparo penetrante que inflige <physicalDamage><number of=\"InitialDamage\">20/60/100/140/180 (+130% DA)</number> daño físico</physicalDamage>, el cual se reduce un <number of=\"ExtraHitPercentReduction\" times=\"100\" unit=\"%\">10%</number> por cada enemigo posterior hasta un mínimo de <physicalDamage><number of=\"{c529f643}\">10/30/50/70/90 (+65% DA)</number></physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "20/60/100/140/180"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.3
+                ],
+                "BaseDamage": [
+                    20,
+                    60,
+                    100,
+                    140,
+                    180
+                ],
+                "CastTime": [
+                    1
+                ],
+                "ExtraHitPercentReduction": [
+                    0.1
+                ],
+                "MinimumDamagePercent": [
+                    0.5
+                ],
+                "SecondaryMult": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "20/60/100/140/180 (+130% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                60,
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "130% DA",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "{c529f643}": {
+                    "text": "10/30/50/70/90 (+65% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                30,
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% DA",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.625,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynQ",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_CaitlynW",
+            "name": "Trampa para Yordles",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_yordlesnaptrap.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                17,
+                14,
+                11,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "range": [
+                800
+            ],
+            "summary": "Caitlyn coloca una trampa para encontrar a los yordles escurridizos. Cuando un campeón activa la trampa, esta lo inmoviliza, lo revela y le inflige daño durante un breve periodo.",
+            "description": "Caitlyn coloca una trampa durante 4 min que se activa con los campeones enemigos, los inmoviliza, les inflige 80/130/180/230/280 (+60% PH) de daño mágico durante 1.5 seg y los revela durante 8 seg.\nSolo puede haber 3 trampas activas a la vez.",
+            "markup": "Caitlyn coloca una trampa durante <number of=\"Duration\">4</number> min que se activa con los campeones enemigos, los <status>inmoviliza</status>, les inflige <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+60% PH)</number> de daño mágico</magicDamage> durante <number of=\"RootDuration\">1.5</number> seg y los revela durante <number of=\"VisibilityDuration\">8</number> seg.<br><br>Solo puede haber <number of=\"MaxTraps\">3</number> trampas activas a la vez.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "20/17/14/11/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "DOTTime": [
+                    1.5
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxTraps": [
+                    3
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "VisibilityDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_CaitlynE",
+            "name": "Red Calibre 90",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_90calibernet.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Maná",
+            "range": [
+                950
+            ],
+            "summary": "Caitlyn dispara una red pesada para ralentizar a su objetivo. El disparo lanza a Caitlyn hacia atrás.",
+            "description": "Caitlyn vuela hacia atrás mientras dispara una red que inflige 80/130/180/230/280 (+80% PH) daño mágico y ralentiza al primer enemigo alcanzado en un 50% durante 1/1.25/1.5/1.75/2 seg.",
+            "markup": "Caitlyn vuela hacia atrás mientras dispara una red que inflige <magicDamage><number of=\"NetDamage\">80/130/180/230/280 (+80% PH)</number> daño mágico</magicDamage> y <status>ralentiza</status> al primer enemigo alcanzado en un <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">50%</number> durante <number of=\"SlowDuration\">1/1.25/1.5/1.75/2</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Duración de la ralentización",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "NetDamage": {
+                    "text": "80/130/180/230/280 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynEMissile",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_CaitlynR",
+            "name": "As Bajo la Mira",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_aceinthehole.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "Caitlyn se toma un momento para alinear el disparo perfecto y así infligir mucho daño a un campeón enemigo a gran distancia. Los demás campeones enemigos pueden interceptar el proyectil para proteger a su aliado.",
+            "description": "Caitlyn tarda 1 seg en preparar el tiro perfecto contra un campeón enemigo, que inflige 250/475/700 (+200% DA adicional) de daño físico dentro de hasta 2000/2500/3000 de alcance. Los campeones enemigos pueden interponerse en la trayectoria del disparo y, con ello, recibir el impacto.",
+            "markup": "Caitlyn tarda 1 seg en preparar el tiro perfecto contra un campeón enemigo, que inflige <physicalDamage><number of=\"RTotalDamage\">250/475/700 (+200% DA adicional)</number> de daño físico</physicalDamage> dentro de hasta 2000/2500/3000 de alcance. Los campeones enemigos pueden interponerse en la trayectoria del disparo y, con ello, recibir el impacto.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "250/475/700"
+                },
+                {
+                    "name": "Alcance",
+                    "text": "2000/2500/3000"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "RADRatio": [
+                    2
+                ],
+                "RBaseDamage": [
+                    250,
+                    475,
+                    700
+                ]
+            },
+            "formulas": {
+                "RTotalDamage": {
+                    "text": "250/475/700 (+200% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                475,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% DA adicional",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynRMissile",
+                    "speed": 3200,
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Autoataque",
+        "Ráfaga"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28333333,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_CaitlynBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_CaitlynCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

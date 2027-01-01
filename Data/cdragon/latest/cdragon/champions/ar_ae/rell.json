@@ -1,0 +1,1001 @@
+{
+    "id": 526,
+    "alias": "Rell",
+    "name": "ريل",
+    "title": "العذراء الحديدية",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/526.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 104,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.8,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 315,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RellP",
+            "name": "اخرجوا عن المعهود",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellp.png",
+            "ranks": 1,
+            "range": [
+                1500
+            ],
+            "summary": "تلحق هجمات ريل وقدراتها ضرر سحر إضافيًا وتسرق الدروع و مقاومة السحر عند الإصابة.",
+            "description": "تسرق هجمات ريل وقدراتها 3% دروع و 3% مقاومة سحر لمدة 5ث. الحد الأقصى: 15% تلحق الهجمات الأساسية 5% الدروع (+5% مقاومة السحر) ضرر سحر عند الإصابة.",
+            "details": "تسرق دائمًا على الأقل 1.5–3 (المستوى 1–18). لا تسرق من الأتباع أو وحوش الأدغال الخارقة.",
+            "markup": "تسرق هجمات ريل وقدراتها <scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number> دروع</scaleArmor> و <scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number> مقاومة سحر</scaleMR> لمدة <number of=\"ShredDuration\">5</number>ث. الحد الأقصى: <number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number> تلحق الهجمات الأساسية <magicDamage><number of=\"OnHitDamage\">5% الدروع (+5% مقاومة السحر)</number> ضرر سحر</magicDamage> عند الإصابة.",
+            "values": {
+                "MaxPercentTooltipOnly": [
+                    15
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "RefreshDuration": [
+                    3.5
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "StealPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "5% الدروع (+5% مقاومة السحر)",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "5% الدروع",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "5% مقاومة السحر",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StealFloor": {
+                    "text": "1.5–3 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.58824,
+                                1.67647,
+                                1.76471,
+                                1.85294,
+                                1.94118,
+                                2.02941,
+                                2.11765,
+                                2.20588,
+                                2.29412,
+                                2.38235,
+                                2.47059,
+                                2.55882,
+                                2.64706,
+                                2.73529,
+                                2.82353,
+                                2.91176,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "تسرق هجمات ريل وقدراتها 2% دروع و 2% مقاومة سحر لمدة 5ث. الحد الأقصى: 15% تلحق الهجمات الأساسية 5% الدروع (+5% مقاومة السحر) ضرر سحر عند الإصابة.",
+                    "markup": "تسرق هجمات ريل وقدراتها <scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number> دروع</scaleArmor> و <scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number> مقاومة سحر</scaleMR> لمدة <number of=\"ShredDuration\">5</number>ث. الحد الأقصى: <number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number> تلحق الهجمات الأساسية <magicDamage><number of=\"OnHitDamage\">5% الدروع (+5% مقاومة السحر)</number> ضرر سحر</magicDamage> عند الإصابة."
+                }
+            },
+            "castRange": [
+                1500
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RellQ",
+            "name": "الضربة المحطِّمة",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellq.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                600
+            ],
+            "summary": "تلحق ريل ضرر سحر بالوحدات في خط مستقيم، فتحطم دروعهم وتصعقهم.",
+            "description": "تندفع ريل برمحها، فتصعق أهدافها لمدة 0.65 ثوان، وتدمر كافة دروعهم وتلحق 60/100/140/180/220 (+60% قوة القدرة) ضرر سحر.",
+            "details": "لا تحطم الدروع على الوحوش.",
+            "markup": "تندفع ريل برمحها، <status>فتصعق</status> أهدافها لمدة <number of=\"StunDuration\">0.65</number> ثوان، وتدمر كافة <shield>دروعهم</shield> وتلحق <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% قوة القدرة)</number> ضرر سحر.</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "11/10.5/10/9.5/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "StunDuration": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RellW_Dismount",
+            "name": "السحر المعدني: الهبوط المدمر",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                450
+            ],
+            "summary": "الامتطاء: تترجل ريل وتهبط بثقل دروعها لتطيح بالأعداء في الهواء مكتسبةً درعًا كبيرًا. حين تترجل، تكتسب دروعًا ومقاومة سحر وسرعة هجوم ومدى هجوم، لكنها تتعرض للإبطاء.\nالترجل: تشكل ريل دابتها، فتكسب دفقة من السرعة وتطيح بالعدو التالي الذي تهاجمه في الهواء.",
+            "description": "التأثير الكامن - همّة الخيّالة: تكسب ريل 20/25/30/35/40 سرعة حركة أثناء ركوبها.\nتأثير نشط - السحر المعدني: الهبوط المدمر: تثب ريل من على ظهر حصانها، فتطيح بالأعداء في الهواء وتلحق 60/90/120/150/180 (+60% قوة القدرة) ضرر سحر. تكسب ريل درعًا بقيمة 20/40/60/80/100 (+11% الصحة القصوى) يدوم إلى أن تمتطي حصانها ثانيةً.\nتدخل بعدها ريل في الهيئة المدرعة، فتكسب 15% زيادة في الدروع ومقاومة السحر و 20% سرعة هجوم و 75 مدى هجوم. في هذه الهيئة المدرعة، تستطيع استخدام السحر المعدني: امتطاء الفرس.",
+            "details": "تأثير نشط - السحر المعدني: امتطاء الفرس: تمتطي ريل حصانها وتكسب 30% سرعة حركة متلاشية لفترة وجيزة. يتكفل هجومها التالي خلال 3.5ث بالإطاحة بالأعداء في الهواء ويرمي بهم خلفها، فيلحق 10/25/40/55/70 (+40% قوة القدرة) ضرر سحر إضافي.",
+            "markup": "<spellPassive>التأثير الكامن - همّة الخيّالة:</spellPassive> تكسب ريل <speed><number of=\"MountedMoveSpeed\">20/25/30/35/40</number> سرعة حركة</speed> أثناء ركوبها.<br><br><spellActive>تأثير نشط - السحر المعدني: الهبوط المدمر:</spellActive> تثب ريل من على ظهر حصانها، <status>فتطيح بالأعداء في الهواء</status> وتلحق <magicDamage><number of=\"DismountDamage\">60/90/120/150/180 (+60% قوة القدرة)</number> ضرر سحر</magicDamage>. تكسب ريل <shield>درعًا بقيمة <number of=\"Shield\">20/40/60/80/100 (+11% الصحة القصوى)</number></shield> يدوم إلى أن تمتطي حصانها ثانيةً.<br><br>تدخل بعدها ريل في الهيئة المدرعة، فتكسب <scaleArmor><number of=\"ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number> زيادة في الدروع</scaleArmor> و<scaleMR>مقاومة السحر</scaleMR> و <attackSpeed><number of=\"DismountedASBoost\" times=\"100\" unit=\"%\">20%</number> سرعة هجوم</attackSpeed> و <number of=\"DismountedRangeBoost\">75</number> مدى هجوم. في هذه الهيئة المدرعة، تستطيع استخدام <spellName>السحر المعدني: امتطاء الفرس</spellName>.",
+            "levelUp": [
+                {
+                    "name": "ضرر التفكيك",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "مقدار الدرع",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "ضرر القلب",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "تأثير سرعة الحركة الكامن",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "CrashDownDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CrashDownKnockupDuration": [
+                    0.4
+                ],
+                "CrashDownStunDuration": [
+                    0.8
+                ],
+                "DismountedASBoost": [
+                    0.2
+                ],
+                "DismountedRangeBoost": [
+                    75
+                ],
+                "FlipBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "FlipKnockupDuration": [
+                    0.4
+                ],
+                "FlipStunDuration": [
+                    0.6
+                ],
+                "MountUpDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "MountUpSpeed": [
+                    0.3
+                ],
+                "MountUpSpeedDuration": [
+                    3.5
+                ],
+                "MountedMoveSpeed": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ResistanceIncrease": [
+                    0.15
+                ],
+                "ShieldBase": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "ShieldHealthRatio": [
+                    0.11
+                ],
+                "SlideDistance": [
+                    320
+                ]
+            },
+            "formulas": {
+                "DismountDamage": {
+                    "text": "60/90/120/150/180 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "FlipDamage": {
+                    "text": "10/25/40/55/70 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Shield": {
+                    "text": "20/40/60/80/100 (+11% الصحة القصوى)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "11% الصحة القصوى",
+                            "values": [
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "{a71a11d7}": {
+                    "text": "2 × الوقت المنقضي",
+                    "parts": [
+                        {
+                            "by": "elapsed",
+                            "text": "2 × الوقت المنقضي",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "RellW_MountUp",
+                    "name": "السحر المعدني: امتطاء الفرس",
+                    "icon": "game/assets/characters/rell/hud/icons2d/rellmount.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "الامتطاء: تترجل ريل وتهبط بثقل دروعها لتطيح بالأعداء في الهواء مكتسبةً درعًا كبيرًا. حين تترجل، تكتسب دروعًا ومقاومة سحر وسرعة هجوم ومدى هجوم، لكنها تتعرض للإبطاء.\nالترجل: تشكل ريل دابتها، فتكسب دفقة من السرعة وتطيح بالعدو التالي الذي تهاجمه في الهواء.",
+                    "description": "تأثير كامن - المقاومة عند الترجل: تكسب ريل 15% زيادة في الدروع ومقاومة السحر و 20% سرعة هجوم و 75 مدى هجوم أثناء ترجّلها.\nتأثير نشط - السحر المعدني: امتطاء الفرس: تمتطي ريل حصانها وتكسب 30% سرعة حركة متلاشية لفترة وجيزة. يتكفل هجومها التالي خلال 3.5ث بالإطاحة بالأعداء في الهواء ويرمي بهم خلفها، فيلحق 10/25/40/55/70 (+40% قوة القدرة) ضرر سحر إضافي.\nثم تدخل ريل في هيئة الركوب وتكسب 20/25/30/35/40 سرعة حركة. أثناء ركوبها، تستطيع ريل استخدام السحر المعدني: الهبوط المدمر.",
+                    "details": "تأثير نشط - السحر المعدني: الهبوط المدمر: تثب ريل من على ظهر حصانها، فتطيح بالأعداء في الهواء وتلحق 60/90/120/150/180 (+60% قوة القدرة) ضرر سحر. تكسب ريل درعًا بقيمة 20/40/60/80/100 (+11% الصحة القصوى) يدوم إلى أن تمتطي حصانها ثانيةً.",
+                    "markup": "<spellPassive>تأثير كامن - المقاومة عند الترجل:</spellPassive> تكسب ريل <scaleArmor><number of=\"RellW_Dismount:ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number> زيادة في الدروع</scaleArmor> و<scaleMR>مقاومة السحر</scaleMR> و <attackSpeed><number of=\"RellW_Dismount:DismountedASBoost\" times=\"100\" unit=\"%\">20%</number> سرعة هجوم</attackSpeed> و <number of=\"RellW_Dismount:DismountedRangeBoost\">75</number> مدى هجوم أثناء ترجّلها.<br><br><spellActive>تأثير نشط - السحر المعدني: امتطاء الفرس:</spellActive> تمتطي ريل حصانها وتكسب <speed><number of=\"RellW_Dismount:MountUpSpeed\" times=\"100\" unit=\"%\">30%</number> سرعة حركة متلاشية لفترة وجيزة</speed>. يتكفل هجومها التالي خلال <number of=\"RellW_Dismount:MountUpSpeedDuration\">3.5</number>ث <status>بالإطاحة بالأعداء في الهواء</status> ويرمي بهم خلفها، فيلحق <magicDamage><number of=\"RellW_Dismount:FlipDamage\">10/25/40/55/70 (+40% قوة القدرة)</number> ضرر سحر إضافي</magicDamage>.<br><br>ثم تدخل ريل في هيئة الركوب وتكسب <speed><number of=\"RellW_Dismount:MountedMoveSpeed\">20/25/30/35/40</number> سرعة حركة</speed>. أثناء ركوبها، تستطيع ريل استخدام <spellName>السحر المعدني: الهبوط المدمر</spellName>.",
+                    "levelUp": [
+                        {
+                            "name": "ضرر القلب",
+                            "text": "10/25/40/55/70"
+                        },
+                        {
+                            "name": "تأثير سرعة الحركة الكامن",
+                            "text": "20/25/30/35/40"
+                        },
+                        {
+                            "name": "ضرر التفكيك",
+                            "text": "60/90/120/150/180"
+                        },
+                        {
+                            "name": "مقدار الدرع",
+                            "text": "20/40/60/80/100"
+                        }
+                    ],
+                    "values": {
+                        "CrashDownTooltip": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ],
+                        "FlipAttackTooltip": [
+                            10,
+                            25,
+                            40,
+                            55,
+                            70
+                        ],
+                        "HasteTooltip": [
+                            0.3
+                        ],
+                        "MoveSpeedTooltip": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "ShieldBaseTooltip": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ]
+                    },
+                    "formulas": {
+                        "RellW_Dismount:DismountedASBoost": {
+                            "text": "0.2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:DismountedRangeBoost": {
+                            "text": "75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:FlipDamage": {
+                            "text": "10/25/40/55/70 (+40% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        25,
+                                        40,
+                                        55,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% قوة القدرة",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeed": {
+                            "text": "0.3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeedDuration": {
+                            "text": "3.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountedMoveSpeed": {
+                            "text": "20/25/30/35/40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:ResistanceIncrease": {
+                            "text": "0.15",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a71a11d7}": {
+                            "text": "2 × الوقت المنقضي",
+                            "parts": [
+                                {
+                                    "by": "elapsed",
+                                    "text": "2 × الوقت المنقضي",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "displayRange": [
+                450
+            ],
+            "targeting": "clampedArea"
+        },
+        {
+            "slot": "E",
+            "spell": "RellE",
+            "name": "السرعة القصوى",
+            "icon": "game/assets/characters/rell/hud/icons2d/relle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                1200
+            ],
+            "summary": "التأثير الكامن: تكسب ريل سرعة حركة خارج القتال.\nالتأثير النشط: تكتسب ريل وحليف لها سرعة حركة متراكمة، تتضاعف باتجاه الأعداء وباتجاه بعضهما البعض. ينفجر هجومها التالي ملحقًا ضرر سحر.",
+            "description": "تندفع ريل برفقة حليفٍ، فيكسبان 15% سرعة حركة، تزداد حتى 30% عند مواجهة أبطال العدو أو أحدهما الآخر لمدة 3ث. ينفجر هجوم ريل التالي أو الضربة المحطِّمة في منطقة معينة ملحقًا 5/5.5/6/6.5/7% (+3% / 100 قوة القدرة) من الصحة القصوى على شكل ضرر سحر.",
+            "details": "يبلغ سقف الضرر 150–300 (المستوى 1–18) ضد وحوش الأدغال والأبنية.",
+            "markup": "تندفع ريل برفقة حليفٍ، فيكسبان <speed><number of=\"MinMS\" times=\"100\" unit=\"%\">15%</number> سرعة حركة</speed>، تزداد حتى <speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">30%</number></speed> عند مواجهة أبطال العدو أو أحدهما الآخر لمدة <number of=\"Duration\">3</number>ث. ينفجر هجوم ريل التالي أو <spellName>الضربة المحطِّمة</spellName> في منطقة معينة ملحقًا <magicDamage><number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7% (+3% / 100 قوة القدرة)</number> من الصحة القصوى على شكل ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "EmpowermentBuffer": [
+                    2
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "MSModPhase1": [
+                    1
+                ],
+                "MaxMS": [
+                    0.3
+                ],
+                "MinMS": [
+                    0.15
+                ],
+                "PassiveMSCombatPenalty": [
+                    0.5
+                ],
+                "PercentHealthDamage": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "Phase2Start": [
+                    0
+                ],
+                "Phase3Start": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamageCalc": {
+                    "text": "5/5.5/6/6.5/7% (+3% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 قوة القدرة",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamageCap": {
+                    "text": "150–300 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                158.824,
+                                167.647,
+                                176.471,
+                                185.294,
+                                194.118,
+                                202.941,
+                                211.765,
+                                220.588,
+                                229.412,
+                                238.235,
+                                247.059,
+                                255.882,
+                                264.706,
+                                273.529,
+                                282.353,
+                                291.176,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RellE_Ready",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RellE_Target1",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RellR",
+            "name": "العاصفة المغناطيسية",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                200
+            ],
+            "summary": "تتسبب ريل بانفجار في العاصفة المغناطيسية، فتجذب إليها أعدائها القريبين بعنف. ثم تستمر ريل بسحب الأعداء القريبين إليها لفترة وجيزة ملحقةً ضرر السحر بمرور الوقت.",
+            "description": "تتسبب ريل بانفجار في العاصفة المغناطيسية، فتجذب إليها أعدائها القريبين بعنف. ثم تستمر ريل بسحب الأعداء القريبين إليها لفترة وجيزة ملحقةً 150/250/350 (+110% قوة القدرة) ضرر السحر على مدار 2 ثوان التالية.",
+            "markup": "تتسبب ريل بانفجار في العاصفة المغناطيسية، <status>فتجذب</status> إليها أعدائها القريبين بعنف. ثم تستمر ريل <status>بسحب</status> الأعداء القريبين إليها لفترة وجيزة ملحقةً <magicDamage><number of=\"TotalDamage\">150/250/350 (+110% قوة القدرة)</number> ضرر السحر</magicDamage> على مدار <number of=\"Duration\">2</number> ثوان التالية.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    75,
+                    125,
+                    175
+                ],
+                "Duration": [
+                    2
+                ],
+                "GravityForce": [
+                    300
+                ],
+                "GravityHorizon": [
+                    225
+                ],
+                "GravityRadius": [
+                    375
+                ],
+                "InitialRadius": [
+                    425
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "75/125/175 (+55% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% قوة القدرة",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+110% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% قوة القدرة",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "إعاقة تحكم",
+        "مبادر"
+    ],
+    "since": "10.25",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01792
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RellBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "RellCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "RellBasicAttack2",
+            "probability": 0,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

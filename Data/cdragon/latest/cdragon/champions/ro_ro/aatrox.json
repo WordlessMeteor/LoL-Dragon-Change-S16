@@ -1,0 +1,829 @@
+{
+    "id": 266,
+    "alias": "Aatrox",
+    "name": "Aatrox",
+    "title": "sabia darkin",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/266.png",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 38,
+        "armorPerLevel": 4.8,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 114,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AatroxPassive",
+            "name": "Ipostaza îngerului morții",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "Periodic, următorul atac al lui Aatrox provoacă daune magice bonus și îi reface lui Aatrox o parte din viață, ambele în funcție de viața maximă a țintei.",
+            "description": "Atacurile lui Aatrox provoacă daune magice suplimentare în valoare de 4–10% (Nivel 1–18) din viața maximă și îi refac viață egală cu 100% din daunele provocate, valoare redusă la 25% împotriva minionilor. Acest efect are un timp de reactivare de 22–10 (Nivel 1–18) sec.\nAtacurile și abilitățile care lovesc campioni și monștri mari din junglă reduc timpul de reactivare al acestui efect cu 2 secunde. Loviturile cu marginea ''Tăișului darkin'' îl reduc cu 4 secunde.",
+            "details": "Provoacă maximum 100–320 (Nivel 1–18) daune împotriva monștrilor.\nDacă lovește mai mulți campioni dintr-odată cu abilitățile, timpul de reactivare se reduce o singură dată.",
+            "markup": "Atacurile lui Aatrox provoacă <magicDamage>daune magice suplimentare în valoare de <number of=\"PDamage\" times=\"100\" unit=\"%\">4–10% (Nivel 1–18)</number> din viața maximă</magicDamage> și îi refac <healing>viață egală cu <number of=\"PHealingRatio\" times=\"100\" unit=\"%\">100%</number> din daunele provocate</healing>, valoare redusă la <number of=\"PHealingMinionMod\" times=\"100\" unit=\"%\">25%</number> împotriva minionilor. Acest efect are un timp de reactivare de <number of=\"PCooldown\">22–10 (Nivel 1–18)</number> sec.<br><br>Atacurile și abilitățile care lovesc campioni și monștri mari din junglă reduc timpul de reactivare al acestui efect cu 2 secunde. Loviturile cu marginea <spellName>''Tăișului darkin''</spellName> îl reduc cu 4 secunde.",
+            "values": {
+                "PBonusAARange": [
+                    50
+                ],
+                "PChargeRate": [
+                    2
+                ],
+                "PDamageTADBonusLevel1": [
+                    0.15
+                ],
+                "PDamageTADBonusLevel18": [
+                    0.25
+                ],
+                "PDebuffDuration": [
+                    3
+                ],
+                "PHealShieldReduction": [
+                    0.4
+                ],
+                "PHealingMinionMod": [
+                    0.25
+                ],
+                "PHealingRatio": [
+                    1
+                ],
+                "PStructureCap": [
+                    100
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCap": {
+                    "text": "100–320 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                112.941,
+                                125.882,
+                                138.824,
+                                151.765,
+                                164.706,
+                                177.647,
+                                190.588,
+                                203.529,
+                                216.471,
+                                229.412,
+                                242.353,
+                                255.294,
+                                268.235,
+                                281.176,
+                                294.118,
+                                307.059,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "PCooldown": {
+                    "text": "22–10 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                21.2941,
+                                20.5882,
+                                19.8824,
+                                19.1765,
+                                18.4706,
+                                17.7647,
+                                17.0588,
+                                16.3529,
+                                15.6471,
+                                14.9412,
+                                14.2353,
+                                13.5294,
+                                12.8235,
+                                12.1176,
+                                11.4118,
+                                10.7059,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "PDamage": {
+                    "text": "4–10% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.0435294,
+                                0.0470588,
+                                0.0505882,
+                                0.0541176,
+                                0.0576471,
+                                0.0611765,
+                                0.0647059,
+                                0.0682353,
+                                0.0717647,
+                                0.0752941,
+                                0.0788235,
+                                0.0823529,
+                                0.0858824,
+                                0.0894118,
+                                0.0929412,
+                                0.0964706,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AatroxQ",
+            "name": "Tăișul darkin",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Fără cost",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox izbește puternic cu sabia, provocând daune fizice. Poate lovi de trei ori, fiecare lovitură având o zonă AoE diferită.",
+            "description": "Aatrox izbește puternic cu sabia, provocând 10/25/40/55/70 (+60/67.5/75/82.5/90% AD) daune fizice. Dacă inamicii sunt loviți de margine, sunt aruncați în sus pentru scurt timp și suferă 17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% AD) daune. Această abilitate poate fi refolosită de două ori. După fiecare folosire, abilitatea își schimbă forma și provoacă cu 25% mai multe daune.",
+            "details": "Provoacă 55/60/65/70% (Nivel 1/6/11/16) daune împotriva minionilor.\nDurata aruncării în sus este dublată împotriva monștrilor și provoacă 25 daune bonus.",
+            "markup": "Aatrox izbește puternic cu sabia, provocând <physicalDamage><number of=\"QDamage\">10/25/40/55/70 (+60/67.5/75/82.5/90% AD)</number> daune fizice</physicalDamage>. Dacă inamicii sunt loviți de margine, sunt <status>aruncați în sus</status> pentru scurt timp și suferă <physicalDamage><number of=\"QEdgeDamage\">17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% AD)</number></physicalDamage> daune. Această abilitate poate fi <recast>refolosită</recast> de două ori. După fiecare folosire, abilitatea își schimbă forma și provoacă cu 25% mai multe daune.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "Daune",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Raport daune din atac totale",
+                    "text": "60/67.5/75/82.5/90%"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "QExtensionTime": [
+                    4
+                ],
+                "QKnockupDuration": [
+                    0.25
+                ],
+                "QMonsterBonus": [
+                    25
+                ],
+                "QRampBonus": [
+                    0.25
+                ],
+                "QSweetSpotBonus": [
+                    0.75
+                ],
+                "QTotalADRatio": [
+                    0.6,
+                    0.675,
+                    0.75,
+                    0.825,
+                    0.9
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+60/67.5/75/82.5/90% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60/67.5/75/82.5/90% AD",
+                            "values": [
+                                0.6,
+                                0.675,
+                                0.75,
+                                0.825,
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "QEdgeDamage": {
+                    "text": "17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                43.75,
+                                70,
+                                96.25,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105/118.13/131.25/144.38/157.5% AD",
+                            "values": [
+                                1.05,
+                                1.18125,
+                                1.3125,
+                                1.44375,
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "QMinionDamage": {
+                    "text": "55/60/65/70% (Nivel 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "W",
+            "spell": "AatroxW",
+            "name": "Chemarea infernului",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "costText": "Fără cost",
+            "range": [
+                825
+            ],
+            "summary": "Aatrox lovește pământul cu o forță enormă, provocându-i daune primului inamic lovit. Campionii și monștrii mari trebuie să părăsească rapid zona de impact. În caz contrar, vor fi trași înapoi în centru și vor suferi din nou daune.",
+            "description": "Aatrox aruncă un lanț, încetinind primul inamic lovit cu 25/27.5/30/32.5/35% timp de 1.5 secunde și provocându-i 30/40/50/60/70 (+40% AD) daune fizice. Campionii și monștrii mari din junglă au 1.5 secunde să părăsească zona de impact. În caz contrar, vor fi trași înapoi în centru și vor suferi din nou aceeași cantitate de daune.",
+            "details": "Provoacă daune duble împotriva minionilor.",
+            "markup": "Aatrox aruncă un lanț, <status>încetinind</status> primul inamic lovit cu <number of=\"WSlowPercentage\" times=\"-100\" unit=\"%\">25/27.5/30/32.5/35%</number> timp de <number of=\"WSlowDuration\">1.5</number> secunde și provocându-i <physicalDamage><number of=\"WDamage\">30/40/50/60/70 (+40% AD)</number> daune fizice</physicalDamage>. Campionii și monștrii mari din junglă au <number of=\"WSlowDuration\">1.5</number> secunde să părăsească zona de impact. În caz contrar, vor fi <status>trași</status> înapoi în centru și vor suferi din nou aceeași cantitate de daune.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Daune",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "25/27.5/30/32.5/35%"
+                }
+            ],
+            "values": {
+                "WBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "WBonusADRatio": [
+                    0.4
+                ],
+                "WSlowDuration": [
+                    1.5
+                ],
+                "WSlowPercentage": [
+                    -0.25,
+                    -0.275,
+                    -0.3,
+                    -0.325,
+                    -0.35
+                ],
+                "WTotalADRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "30/40/50/60/70 (+40% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% AD",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AatroxW",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AatroxE",
+            "name": "Năpustirea umbrei",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "costText": "Fără cost",
+            "range": [
+                25000
+            ],
+            "summary": "Pasiv, Aatrox se vindecă dacă le provoacă daune campionilor inamici. La activare, se năpustește în direcția-țintă.",
+            "description": "Pasivă: Aatrox se vindecă în valoare de 16% (+1.3% / 100 viață bonus) din daunele pe care le provoacă campionilor.\nActivă: Aatrox se năpustește. Poate folosi această abilitate în timp ce pregătește alte abilități.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> Aatrox se vindecă în valoare de <lifeSteal><number of=\"TotalEVamp\" times=\"100\" unit=\"%\">16% (+1.3% / 100 viață bonus)</number></lifeSteal> din daunele pe care le provoacă campionilor.<br><br><spellActive>Activă:</spellActive> Aatrox se năpustește. Poate folosi această abilitate în timp ce pregătește alte abilități.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "EBaseRechargeTime": [
+                    26,
+                    22,
+                    18,
+                    14,
+                    10
+                ],
+                "EBonusAD": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "EDashSpeed": [
+                    800
+                ],
+                "EDuration": [
+                    1.5
+                ],
+                "EMaxRange": [
+                    300
+                ],
+                "EMinRange": [
+                    75
+                ],
+                "EResistancePerAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ESpellVamp": [
+                    16
+                ],
+                "ESpellVampEmpowered": [
+                    16
+                ],
+                "EVampHPRatio": [
+                    0.013
+                ]
+            },
+            "formulas": {
+                "TotalEVamp": {
+                    "text": "16% (+1.3% / 100 viață bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.3% / 100 viață bonus",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EBaseRechargeTime": [
+                            22,
+                            19,
+                            16,
+                            13,
+                            10
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AatroxR",
+            "name": "Distrugătorul lumilor",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Fără cost",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox își dezlănțuie forma demonică, terifiază minionii inamici din apropiere, primește daune din atac și viteză de mișcare, iar vindecările sale sunt mai eficiente. Dacă obține o doborâre, efectul este extins.",
+            "description": "Aatrox își dezvăluie adevărata formă demonică, terifiind minionii din apropiere timp de 3 secunde și primind 60/80/100% viteză de mișcare, valoare ce scade de-a lungul a 10 secunde. Primește și 20/30/40% daune din atac și își crește vindecarea proprie cu 50/75/100% pe durata abilității.\nDoborârile de campioni extind durata efectului cu 5 secunde și reîmprospătează bonusul la viteza de mișcare.",
+            "details": "Durata nu poate fi mai mare de 10 secunde.",
+            "markup": "Aatrox își dezvăluie adevărata formă demonică, <status>terifiind</status> minionii din apropiere timp de <number of=\"RMinionFearDuration\">3</number> secunde și primind <speed><number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number> viteză de mișcare</speed>, valoare ce scade de-a lungul a <number of=\"RDuration\">10</number> secunde. Primește și <scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">20/30/40%</number> daune din atac</scaleAD> și își crește <healing>vindecarea proprie cu <number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number></healing> pe durata abilității.<br><br>Doborârile de campioni extind durata efectului cu <number of=\"RExtension\">5</number> secunde și reîmprospătează bonusul la <speed>viteza de mișcare</speed>.",
+            "levelUp": [
+                {
+                    "name": "Creștere totală a daunelor din atac",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Îmbunătățire vindecări",
+                    "text": "50/75/100%"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "60/80/100%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBonusADRange": [
+                    75
+                ],
+                "RChampionFearDuration": [
+                    1
+                ],
+                "RDuration": [
+                    10
+                ],
+                "RERechargeBonus": [
+                    0.5
+                ],
+                "RExtension": [
+                    5
+                ],
+                "RFXExtraDuration": [
+                    0.6
+                ],
+                "RFearRadius": [
+                    600
+                ],
+                "RHealingAmp": [
+                    0.5,
+                    0.75,
+                    1
+                ],
+                "RMinionFearDuration": [
+                    3
+                ],
+                "RMovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "RMovementSpeedBonus": [
+                    0.6,
+                    0.8,
+                    1
+                ],
+                "RPercentBloodWellToBoostToMax": [
+                    0.8
+                ],
+                "RSpeedMinDuration": [
+                    3
+                ],
+                "RTotalADAmp": [
+                    0.2,
+                    0.3,
+                    0.4
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RTotalADAmp": [
+                            0.3,
+                            0.425,
+                            0.55
+                        ]
+                    },
+                    "description": "Aatrox își dezvăluie adevărata formă demonică, terifiind minionii din apropiere timp de 3 secunde și primind 60/80/100% viteză de mișcare, valoare ce scade de-a lungul a 10 secunde. Primește și 30/42.5/55% daune din atac și își crește vindecarea proprie cu 50/75/100% pe durata abilității.\nDoborârile de campioni extind durata efectului cu 5 secunde și reîmprospătează bonusul la viteza de mișcare.",
+                    "markup": "Aatrox își dezvăluie adevărata formă demonică, <status>terifiind</status> minionii din apropiere timp de <number of=\"RMinionFearDuration\">3</number> secunde și primind <speed><number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number> viteză de mișcare</speed>, valoare ce scade de-a lungul a <number of=\"RDuration\">10</number> secunde. Primește și <scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">30/42.5/55%</number> daune din atac</scaleAD> și își crește <healing>vindecarea proprie cu <number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number></healing> pe durata abilității.<br><br>Doborârile de campioni extind durata efectului cu <number of=\"RExtension\">5</number> secunde și reîmprospătează bonusul la <speed>viteza de mișcare</speed>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Daune susținute",
+        "Auto-vindecare"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03074
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "AatroxCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxPassiveAttack",
+            "castTime": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

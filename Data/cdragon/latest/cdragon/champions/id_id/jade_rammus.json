@@ -1,0 +1,554 @@
+{
+    "id": 60033,
+    "alias": "Jade_Rammus",
+    "name": "Rammus",
+    "title": "The Armordillo",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60033.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.8,
+        "attackDamage": 53.5,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 86,
+        "healthRegen": 1.51,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 288,
+        "manaPerLevel": 33,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RammusPassive",
+            "name": "Spiked Shell",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scavengearmor.png",
+            "ranks": 1,
+            "summary": "Rammus mendapatkan tambahan damage saat cangkangnya diperkuat, mengubah sebagian Armor menjadi Attack Damage.",
+            "description": "Rammus mengubah 25% Armor-nya menjadi Attack Damage.\nAttack Damage Bonus: @f1@",
+            "markup": "Rammus mengubah <number of=\"ArmorRatio\" times=\"100\" unit=\"%\">25%</number> Armor-nya menjadi <physicalDamage>Attack Damage</physicalDamage>.<br><br><physicalDamage>Attack Damage Bonus: @f1@</physicalDamage>",
+            "values": {
+                "ArmorRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "DamageIncrease": {
+                    "text": "25% armor",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "25% armor",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RammusQ",
+            "name": "Powerball",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Rammus berakselerasi dalam bentuk bola ke arah musuh, menghasilkan damage dan slow ke target yang ditabrak.",
+            "description": "Rammus melesat cepat dalam bentuk bola selama 7 dtk ke arah musuh, menghasilkan 100/150/200/250/300 (+100% AP) magic damage ke musuh di sekitar yang tertabrak dan menyebabkan Slow kepadanya sebesar 20/25/30/35/40% selama 3 dtk.\nRecast untuk menghilangkan efek ini.",
+            "details": "ok",
+            "markup": "Rammus melesat cepat dalam bentuk bola selama <number of=\"Duration\">7</number> dtk ke arah musuh, menghasilkan <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% AP)</number> magic damage</magicDamage> ke musuh di sekitar yang tertabrak dan menyebabkan <status>Slow</status> kepadanya sebesar <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number> selama <number of=\"SlowDuration\">3</number> dtk.<br><br><recast>Recast</recast> untuk menghilangkan efek ini.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Slow",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AOEDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "MoveSpeedMod": [
+                    0.03
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                8
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RammusW",
+            "name": "Defensive Ball Curl",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Rammus beralih ke formasi bertahan, meningkatkan armor dan magic resistance-nya secara drastis serta mengembalikan damage serangan.",
+            "description": "Rammus beralih ke formasi bertahan selama 6 detik, meningkatkan Armor dan Magic Resist sebesar 40/60/80/100/120 dan mengembalikan 15/25/35/45/55 (+10% armor) magic damage ke penyerang.\nRecast untuk menghilangkan efek ini.",
+            "details": "ok",
+            "markup": "Rammus beralih ke formasi bertahan selama <number of=\"Duration\">6</number> detik, meningkatkan <scaleArmor>Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR> sebesar <number of=\"Armour\">40/60/80/100/120</number> dan mengembalikan <magicDamage><number of=\"TotalDamage\">15/25/35/45/55 (+10% armor)</number> magic damage</magicDamage> ke penyerang.<br><br><recast>Recast</recast> untuk menghilangkan efek ini.",
+            "levelUp": [
+                {
+                    "name": "Damage Kembali",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Bonus Armor",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Bonus Magic Resist",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "Armour": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "Duration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/25/35/45/55 (+10% armor)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% armor",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RammusE",
+            "name": "Puncturing Taunt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Rammus melakukan taunt ke champion musuh atau monster agar menyerang cangkang keras Rammus dengan ceroboh, mengurangi Armor untuk sementara.",
+            "description": "Rammus melakukan Taunt ke champion musuh atau monster, memancing mereka menyerang dengan ceroboh, mengurangi Armor mereka sebesar 10/15/20/25/30 dan memaksa mereka menyerang Rammus selama 1/1.5/2/2.5/3 detik.",
+            "details": "ok",
+            "markup": "<mainText>Rammus melakukan <status>Taunt</status> ke champion musuh atau monster, memancing mereka menyerang dengan ceroboh, mengurangi Armor mereka sebesar <number of=\"ArmourReduction\" times=\"-1\">10/15/20/25/30</number> dan memaksa mereka menyerang Rammus selama <number of=\"Duration\">1/1.5/2/2.5/3</number> detik.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Durasi",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Biaya Mana",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Pengurangan Armor",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "Duration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RammusR",
+            "name": "Tremors",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Rammus menciptakan gelombang kehancuran yang berdenyut di tanah, menghasilkan damage ke unit dan bangunan di sekitarnya.",
+            "description": "Rammus menggetarkan tanah yang diinjaknya, menghasilkan 65/130/195 (+30% AP) magic damage setiap detik ke unit dan bangunan di sekitar selama 8 detik.",
+            "details": "ok",
+            "markup": "Rammus menggetarkan tanah yang diinjaknya, menghasilkan <magicDamage><number of=\"TotalDamage\">65/130/195 (+30% AP)</number> magic damage</magicDamage> setiap detik ke unit dan bangunan di sekitar selama <number of=\"Duration\">8</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "65/130/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    130,
+                    195
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/130/195 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                130,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobile",
+        "Crowd Control"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

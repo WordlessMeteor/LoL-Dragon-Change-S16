@@ -1,0 +1,819 @@
+{
+    "id": 13,
+    "alias": "Ryze",
+    "name": "雷茲",
+    "title": "符文法師",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/13.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 124,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 300,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RyzePassive",
+            "name": "奧術專精",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_p.png",
+            "ranks": 1,
+            "range": [
+                625
+            ],
+            "description": "雷茲獲得 10% / 100 魔法攻擊 最大魔力。他的技能會根據他的額外魔力造成額外傷害。",
+            "markup": "雷茲獲得 <scaleMana><number of=\"PassiveManaCalcTooltip\" unit=\"%\">10% / 100 魔法攻擊</number> 最大魔力</scaleMana>。他的技能會根據他的<scaleMana>額外魔力</scaleMana>造成額外傷害。",
+            "values": {
+                "APAmount": [
+                    100
+                ],
+                "PercentManaIncrease": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PassiveManaCalcTooltip": {
+                    "text": "10% 魔法攻擊",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{92bc0080}": {
+                    "text": "5% 魔法攻擊",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "5% 魔法攻擊",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentManaIncrease": [
+                            6.5
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveManaCalcTooltip": {
+                            "text": "6.5% 魔法攻擊",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "6.5% 魔法攻擊",
+                                    "values": [
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷茲獲得 6.5% / 100 魔法攻擊 最大魔力。他的技能會根據他的額外魔力造成額外傷害。",
+                    "markup": "雷茲獲得 <scaleMana><number of=\"PassiveManaCalcTooltip\" unit=\"%\">6.5% / 100 魔法攻擊</number> 最大魔力</scaleMana>。他的技能會根據他的<scaleMana>額外魔力</scaleMana>造成額外傷害。"
+                }
+            },
+            "castRange": [
+                625
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "RyzeQWrapper",
+            "name": "超負荷",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                38,
+                36,
+                34,
+                32
+            ],
+            "costText": "40/38/36/34/32 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "被動：雷茲的其它基礎技能會重置【超負荷】的冷卻時間並且充能一層符文。當雷茲在有著 2 層符文的狀態下施放【超負荷】時，他會獲得短暫的爆發性跑速加成。\n施放時，雷茲會沿直線扔出一道純粹的能量，對命中的第一個敵人造成傷害。如果目標身上有【法術湧動】效果，那麼【超負荷】會造成額外傷害並彈射至附近帶有【法術湧動】效果的敵人身上。",
+            "description": "被動：符文禁錮和法術湧動會刷新這個技能的冷卻時間並充能一個符文，持續 4 秒（最多 2 個符文）。\n主動：雷茲釋放一次魔法爆裂，對命中的第一個敵人造成 75/95/115/135/155 (+60% 魔法攻擊) (+2% 額外魔力) 魔法傷害。如果目標帶有法術湧動，則它會將其消耗，使這個技能造成 40/70/100% 傷害提升並彈射至附近帶有法術湧動的敵人。\n如果 2 個符文已被充能，雷茲就會釋放所有符文的能量，來為雷茲提供持續 2 秒的 30/35/40/45/50% 跑速。",
+            "markup": "<spellPassive>被動：</spellPassive><spellName>符文禁錮</spellName>和<spellName>法術湧動</spellName>會刷新這個技能的冷卻時間並充能一個符文，持續 <number of=\"RuneDuration\">4</number> 秒（最多 <number of=\"MaximumRunes\">2</number> 個符文）。<br><br><spellActive>主動：</spellActive>雷茲釋放一次魔法爆裂，對命中的第一個敵人造成 <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% 魔法攻擊) (+2% 額外魔力)</number> 魔法傷害</magicDamage>。如果目標帶有<keywordMajor>法術湧動</keywordMajor>，則它會將其消耗，使這個技能造成 <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">40/70/100%</number> 傷害提升並彈射至附近帶有<keywordMajor>法術湧動</keywordMajor>的敵人。<br><br>如果 <number of=\"MaximumRunes\">2</number> 個符文已被充能，雷茲就會釋放所有符文的能量，來為雷茲提供持續 <number of=\"MovementSpeedDuration\">2</number> 秒的 <speed><number of=\"MovementSpeedAmount\" unit=\"%\">30/35/40/45/50%</number> 跑速</speed>。<br>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "跑速",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "40/38/36/34/32"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "DamageAmp": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "MaximumRunes": [
+                    2
+                ],
+                "MovementSpeedAmount": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "RuneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "75/95/115/135/155 (+60% 魔法攻擊) (+2% 額外魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                95,
+                                115,
+                                135,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% 額外魔力",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "RyzeR:OverloadDamageBonus": {
+                    "text": "40/70/100",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MovementSpeedAmount": [
+                            24,
+                            28,
+                            32,
+                            36,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RyzeR:OverloadDamageBonus": {
+                            "text": "30/50/70",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：符文禁錮和法術湧動會刷新這個技能的冷卻時間並充能一個符文，持續 4 秒（最多 2 個符文）。\n主動：雷茲釋放一次魔法爆裂，對命中的第一個敵人造成 75/95/115/135/155 (+60% 魔法攻擊) (+2% 額外魔力) 魔法傷害。如果目標帶有法術湧動，則它會將其消耗，使這個技能造成 30/50/70% 傷害提升並彈射至附近帶有法術湧動的敵人。\n如果 2 個符文已被充能，雷茲就會釋放所有符文的能量，來為雷茲提供持續 2 秒的 24/28/32/36/40% 跑速。",
+                    "markup": "<spellPassive>被動：</spellPassive><spellName>符文禁錮</spellName>和<spellName>法術湧動</spellName>會刷新這個技能的冷卻時間並充能一個符文，持續 <number of=\"RuneDuration\">4</number> 秒（最多 <number of=\"MaximumRunes\">2</number> 個符文）。<br><br><spellActive>主動：</spellActive>雷茲釋放一次魔法爆裂，對命中的第一個敵人造成 <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% 魔法攻擊) (+2% 額外魔力)</number> 魔法傷害</magicDamage>。如果目標帶有<keywordMajor>法術湧動</keywordMajor>，則它會將其消耗，使這個技能造成 <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">30/50/70%</number> 傷害提升並彈射至附近帶有<keywordMajor>法術湧動</keywordMajor>的敵人。<br><br>如果 <number of=\"MaximumRunes\">2</number> 個符文已被充能，雷茲就會釋放所有符文的能量，來為雷茲提供持續 <number of=\"MovementSpeedDuration\">2</number> 秒的 <speed><number of=\"MovementSpeedAmount\" unit=\"%\">24/28/32/36/40%</number> 跑速</speed>。<br>"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeQ",
+                    "speed": 1700,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "RyzeQMissile",
+                    "speed": 1500,
+                    "width": 55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RyzeW",
+            "name": "符文禁錮",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_w.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 魔力",
+            "range": [
+                615
+            ],
+            "summary": "雷茲使用符文將敵人禁錮，傷害並緩速他們。如果目標身上帶有【法術湧動】效果，那麼緩速效果會替換為定身效果。",
+            "description": "雷茲造成 60/90/120/150/180 (+70% 魔法攻擊) (+3% 額外魔力) 魔法傷害和持續 1.5 秒的 50% 緩速。如果目標帶有法術湧動，則它會將其消耗，使這個技能造成定身而非緩速。",
+            "markup": "雷茲造成 <magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% 魔法攻擊) (+3% 額外魔力)</number> 魔法傷害</magicDamage>和持續 <number of=\"CCDuration\">1.5</number> 秒的 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> <status>緩速</status>。如果目標帶有<keywordMajor>法術湧動</keywordMajor>，則它會將其消耗，使這個技能造成<status>定身</status>而非<status>緩速</status>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "WDamageCalc": {
+                    "text": "60/90/120/150/180 (+70% 魔法攻擊) (+3% 額外魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "3% 額外魔力",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDuration": [
+                            1.25
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "description": "雷茲造成 60/90/120/150/180 (+70% 魔法攻擊) (+3% 額外魔力) 魔法傷害和持續 1.25 秒的 40% 緩速。如果目標帶有法術湧動，則它會將其消耗，使這個技能造成定身而非緩速。",
+                    "markup": "雷茲造成 <magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% 魔法攻擊) (+3% 額外魔力)</number> 魔法傷害</magicDamage>和持續 <number of=\"CCDuration\">1.25</number> 秒的 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> <status>緩速</status>。如果目標帶有<keywordMajor>法術湧動</keywordMajor>，則它會將其消耗，使這個技能造成<status>定身</status>而非<status>緩速</status>。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RyzeE",
+            "name": "法術湧動",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_e.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5,
+                3.25,
+                3,
+                2.75,
+                2.5
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 魔力",
+            "range": [
+                615
+            ],
+            "summary": "雷茲釋放一顆精純魔法能量匯聚的光球，傷害一名敵人並對所有附近的敵人造成減益效果。雷茲的技能可以對帶有該減益效果的敵人造成額外效果。",
+            "description": "雷茲發射一顆魔法光球，造成 60/90/120/150/180 (+60% 魔法攻擊) (+2% 額外魔力) 魔法傷害並附加持續 4 秒的法術湧動給目標和附近的敵人。已被法術湧動影響的敵人們將使該效果進一步擴散。",
+            "markup": "雷茲發射一顆魔法光球，造成 <magicDamage><number of=\"EDamageCalc\">60/90/120/150/180 (+60% 魔法攻擊) (+2% 額外魔力)</number> 魔法傷害</magicDamage>並附加持續 <number of=\"DebuffDuration\">4</number> 秒的<keywordMajor>法術湧動</keywordMajor>給目標和附近的敵人。已被<keywordMajor>法術湧動</keywordMajor>影響的敵人們將使該效果進一步擴散。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "3.5/3.25/3/2.75/2.5"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BounceRadius": [
+                    350
+                ],
+                "BounceRadiusLargeUnit": [
+                    400
+                ],
+                "BounceRadiusQLargeUnit": [
+                    500
+                ],
+                "BounceRadiusQSmallUnit": [
+                    350
+                ],
+                "DamageAmp": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/90/120/150/180 (+60% 魔法攻擊) (+2% 額外魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% 額外魔力",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RyzeE",
+                    "speed": 4000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "RyzeEMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RyzeR",
+            "name": "扭轉之境",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                3000
+            ],
+            "summary": "被動：【超負荷】對帶有【法術湧動】效果的目標造成更多傷害。\n施放時，雷茲會創造一個傳送門來通往一個附近的位置。在數秒後，站在傳送門附近的友軍會被傳送至目標位置。",
+            "description": "被動： 超負荷對帶有法術湧動的目標的傷害加成提升至 40/70/100%。\n主動：雷茲開啟一個前往另一個位置的傳送門。在 2 秒後，傳送門附近的所有隊友都會被傳送到該位置。",
+            "details": "如果雷茲被硬控場或限制，那麼傳送門就會被取消。",
+            "markup": "<spellPassive>被動：</spellPassive> <spellName>超負荷</spellName>對帶有<keywordMajor>法術湧動</keywordMajor>的目標的傷害加成提升至 <number of=\"OverloadDamageBonus\" unit=\"%\">40/70/100%</number>。<br><br><spellActive>主動：</spellActive>雷茲開啟一個前往另一個位置的傳送門。在 <number of=\"ChargeTimeTooltip\">2</number> 秒後，傳送門附近的所有隊友都會被傳送到該位置。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "180/160/140"
+                },
+                {
+                    "name": "超負荷增加傷害",
+                    "text": "40/70/100%"
+                }
+            ],
+            "values": {
+                "AllyIndicatorBuffDuration": [
+                    0.75
+                ],
+                "ChargeTime": [
+                    2.1
+                ],
+                "ChargeTimeTooltip": [
+                    2
+                ],
+                "HealPercentMinionMod": [
+                    0.33
+                ],
+                "MinimumCastRange": [
+                    1000
+                ],
+                "OverloadDamageBonus": [
+                    40,
+                    70,
+                    100
+                ],
+                "OverloadHealPercent": [
+                    20,
+                    25,
+                    30
+                ],
+                "TeleportTime": [
+                    0.65
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OverloadDamageBonus": [
+                            30,
+                            50,
+                            70
+                        ]
+                    },
+                    "description": "被動： 超負荷對帶有法術湧動的目標的傷害加成提升至 30/50/70%。\n主動：雷茲開啟一個前往另一個位置的傳送門。在 2 秒後，傳送門附近的所有隊友都會被傳送到該位置。",
+                    "markup": "<spellPassive>被動：</spellPassive> <spellName>超負荷</spellName>對帶有<keywordMajor>法術湧動</keywordMajor>的目標的傷害加成提升至 <number of=\"OverloadDamageBonus\" unit=\"%\">30/50/70%</number>。<br><br><spellActive>主動：</spellActive>雷茲開啟一個前往另一個位置的傳送門。在 <number of=\"ChargeTimeTooltip\">2</number> 秒後，傳送門附近的所有隊友都會被傳送到該位置。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeR2",
+                    "speed": 4000,
+                    "width": 55,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "戰鬥法師",
+        "持續輸出"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00879
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RyzeBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack4",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

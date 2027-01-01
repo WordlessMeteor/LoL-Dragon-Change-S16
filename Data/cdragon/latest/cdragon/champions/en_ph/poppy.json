@@ -1,0 +1,831 @@
+{
+    "id": 78,
+    "alias": "Poppy",
+    "name": "Poppy",
+    "title": "Keeper of the Hammer",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/78.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 5,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 4,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 610,
+        "healthPerLevel": 110,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PoppyPassive",
+            "name": "Iron Ambassador",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_passive.png",
+            "ranks": 1,
+            "summary": "Poppy throws her buckler that bounces off the target. Poppy can pick it up to gain a temporary shield.",
+            "description": "Every 16/12/8 (level 1/7/13) seconds, Poppy's next Attack throws her buckler, gaining 350 range and dealing an additional 20–180 (level 1–18) magic damage. The buckler ricochets off the target, landing nearby. Poppy can pick it up to gain 11–20% (level 1–18) max health Shield, and enemies can step on it to destroy it.\nThe buckler automatically returns to Poppy if it kills the target.",
+            "markup": "Every <number of=\"ActualCooldown\">16/12/8 (level 1/7/13)</number> seconds, Poppy's next Attack throws her buckler, gaining <number of=\"BonusRange\">350</number> range and dealing an additional <magicDamage><number of=\"TotalDamage\">20–180 (level 1–18)</number> magic damage</magicDamage>. The buckler ricochets off the target, landing nearby. Poppy can pick it up to gain <shield><number of=\"ShieldValue\">11–20% (level 1–18) max health</number> Shield</shield>, and enemies can step on it to destroy it.<br><br>The buckler automatically returns to Poppy if it kills the target.",
+            "values": {
+                "BonusRange": [
+                    350
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldPickUpTime": [
+                    4
+                ]
+            },
+            "formulas": {
+                "ActualCooldown": {
+                    "text": "16/12/8 (level 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "11–20% (level 1–18) max health",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "11–20% (level 1–18) max health",
+                            "levels": [
+                                0.11,
+                                0.115294,
+                                0.120588,
+                                0.125882,
+                                0.131176,
+                                0.136471,
+                                0.141765,
+                                0.147059,
+                                0.152353,
+                                0.157647,
+                                0.162941,
+                                0.168235,
+                                0.173529,
+                                0.178824,
+                                0.184118,
+                                0.189412,
+                                0.194706,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20–180 (level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                29.4118,
+                                38.8235,
+                                48.2353,
+                                57.6471,
+                                67.0588,
+                                76.4706,
+                                85.8824,
+                                95.2941,
+                                104.706,
+                                114.118,
+                                123.529,
+                                132.941,
+                                142.353,
+                                151.765,
+                                161.176,
+                                170.588,
+                                180
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "PoppyPassiveAttack",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "PoppyPassiveBounce",
+                    "movement": "time",
+                    "travelTime": 1,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "PoppyPassiveKillBounce",
+                    "speed": 1600,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "PoppyQ",
+            "name": "Hammer Shock",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 Mana",
+            "range": [
+                430
+            ],
+            "summary": "Poppy swings her hammer, dealing damage and creating a zone that will slow enemies and explode after a delay.",
+            "description": "Poppy smashes the ground, dealing 30/55/80/105/130 (+75% bonus AD) plus 7/7.5/8/8.5/9% max Health physical damage and making the ground unstable.\nThe unstable area Slows enemies by 20/23/26/29/32% (+0.8% / 100 bonus health) and erupts after 1 second, dealing 30/55/80/105/130 (+75% bonus AD) plus 7/7.5/8/8.5/9% max Health physical damage again.",
+            "details": "Percent Health damage deals a max of 70/105/140/175/210 damage to minions and jungle monsters per hit.",
+            "markup": "Poppy smashes the ground, dealing <physicalDamage><number of=\"BaseDamage\">30/55/80/105/130 (+75% bonus AD)</number></physicalDamage> plus <physicalDamage><number of=\"HealthDamagePercent\" unit=\"%\">7/7.5/8/8.5/9%</number> max Health physical damage</physicalDamage> and making the ground unstable. <br><br>The unstable area <status>Slows</status> enemies by <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20/23/26/29/32% (+0.8% / 100 bonus health)</number> and erupts after <number of=\"DelayBetweenTwoHits\">1</number> second, dealing <physicalDamage><number of=\"BaseDamage\">30/55/80/105/130 (+75% bonus AD)</number></physicalDamage> plus <physicalDamage><number of=\"HealthDamagePercent\" unit=\"%\">7/7.5/8/8.5/9%</number> max Health physical damage</physicalDamage> again.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "% Max Health",
+                    "text": "7/7.5/8/8.5/9%"
+                },
+                {
+                    "name": "Slow",
+                    "text": "20/23/26/29/32%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "35/40/45/50/55"
+                },
+                {
+                    "name": "Monster Cap",
+                    "text": "70/105/140/175/210"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "BaseMoveSpeedMod": [
+                    0.2,
+                    0.23,
+                    0.26,
+                    0.29,
+                    0.32
+                ],
+                "DelayBetweenTwoHits": [
+                    1
+                ],
+                "HealthDamagePercent": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "MaxHealthDamageToNonHeroes": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "SlowDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "30/55/80/105/130 (+75% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% bonus AD",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedMod": {
+                    "text": "20/23/26/29/32% (+0.8% / 100 bonus health)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.23,
+                                0.26,
+                                0.29,
+                                0.32
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.8% / 100 bonus health",
+                            "values": [
+                                8e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PoppyW",
+            "name": "Steadfast Presence",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "summary": "Poppy passively gains Armor and Magic Resist. This bonus increases when she is low on Health. Poppy can activate Steadfast Presence to gain Move Speed and stop enemy dashes around her. If a dash is stopped, the enemy is slowed and grounded.",
+            "description": "Passive: Poppy gains 16% armor Armor and 16% magic resist Magic Resist. This bonus is doubled if Poppy is below 40% Health.\nActive: Poppy gains 40% Move Speed and projects a field around her for 2 seconds that stops enemy dashes. Enemies who are stopped by the field are Grounded and Slowed by 25% for 2 seconds and take 70/110/150/190/230 (+70% AP) magic damage.",
+            "markup": "<spellPassive>Passive:</spellPassive> Poppy gains <scaleArmor><number of=\"BonusArmor\">16% armor</number> Armor</scaleArmor> and <scaleMR><number of=\"BonusMR\">16% magic resist</number> Magic Resist</scaleMR>. This bonus is doubled if Poppy is below <number of=\"PassiveEmpoweredHealthPercent\" times=\"100\" unit=\"%\">40%</number> Health.<br><br><spellActive>Active:</spellActive> Poppy gains <speed><number of=\"Haste\" unit=\"%\">40%</number> Move Speed</speed> and projects a field around her for <number of=\"Duration\">2</number> seconds that stops enemy dashes. Enemies who are stopped by the field are <status>Grounded</status> and <status>Slowed</status> by <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">25%</number> for <number of=\"GroundingDuration\">2</number> seconds and take <magicDamage><number of=\"InterruptDamage\">70/110/150/190/230 (+70% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Damage",
+                    "text": "70/110/150/190/230"
+                }
+            ],
+            "values": {
+                "DamageValue": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Duration": [
+                    2
+                ],
+                "GroundingDuration": [
+                    2
+                ],
+                "Haste": [
+                    40
+                ],
+                "KnockupDuration": [
+                    0.5
+                ],
+                "PassiveEmpoweredHealthPercent": [
+                    0.4
+                ],
+                "PassiveResistPercent": [
+                    0.16
+                ],
+                "SlowAmount": [
+                    -0.25
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "16% armor",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "16% armor",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "BonusMR": {
+                    "text": "16% magic resist",
+                    "parts": [
+                        {
+                            "by": "magic resist",
+                            "text": "16% magic resist",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "InterruptDamage": {
+                    "text": "70/110/150/190/230 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PoppyE",
+            "name": "Heroic Charge",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                475
+            ],
+            "summary": "Poppy dashes to the target and pushes it back. If the target is pushed into a wall, it is stunned.",
+            "description": "Poppy tackles an enemy, dealing 40/60/80/100/120 (+60% bonus AD) physical damage and carrying them forward. If Poppy tackles them into terrain, the enemy is Stunned for 1.6/1.7/1.8/1.9/2 seconds and take an additional 40/60/80/100/120 (+60% bonus AD) physical damage.",
+            "markup": "Poppy tackles an enemy, dealing <physicalDamage><number of=\"TackleDamage\">40/60/80/100/120 (+60% bonus AD)</number> physical damage</physicalDamage> and carrying them forward. If Poppy tackles them into terrain, the enemy is <status>Stunned</status> for <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number> seconds and take an additional <physicalDamage><number of=\"TackleDamage\">40/60/80/100/120 (+60% bonus AD)</number> physical damage</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Initial Damage",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Wall Damage",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Stun Duration",
+                    "text": "1.6/1.7/1.8/1.9/2"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "MaxEnemyPushbackDistance": [
+                    400
+                ],
+                "StunDuration": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "WallDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ]
+            },
+            "formulas": {
+                "TackleDamage": {
+                    "text": "40/60/80/100/120 (+60% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bonus AD",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PoppyR",
+            "name": "Keeper's Verdict",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Poppy channels a hammer strike that knocks enemies very far away.",
+            "description": "Begin Casting: Poppy begins charging her hammer for up to 4 seconds, Slowing herself by 15%.\nRelease: Poppy smashes the ground, creating a shockwave that deals 200/300/400 (+90% bonus AD) physical damage to the first champion hit and surrounding enemies, Knocks them Back towards their Nexus, and makes them Untargetable while they fly. The range and Knock Back distance increase with charge duration.\nAn uncharged swing deals 100/150/200 (+45% bonus AD) physical damage and Knocks Up for 1 seconds.",
+            "details": "Untargetable units won't be affected by enemy Attacks or Abilities unless they've already been hit by them.",
+            "markup": "<charge>Begin Casting:</charge> Poppy begins charging her hammer for up to <number of=\"ChannelMaxDuration\">4</number> seconds, <status>Slowing</status> herself by <number of=\"SelfSlow\" unit=\"%\">15%</number>.<br><br><release>Release:</release> Poppy smashes the ground, creating a shockwave that deals <physicalDamage><number of=\"Damage\">200/300/400 (+90% bonus AD)</number> physical damage</physicalDamage> to the first champion hit and surrounding enemies, <status>Knocks</status> them <status>Back</status> towards their Nexus, and makes them Untargetable while they fly. The range and <status>Knock Back</status> distance increase with charge duration.<br><br>An uncharged swing deals <physicalDamage><number of=\"HalfDamage\">100/150/200 (+45% bonus AD)</number> physical damage</physicalDamage> and <status>Knocks Up</status> for <number of=\"KnockupDurationSnap\">1</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "CancelCDRefund": [
+                    30
+                ],
+                "ChannelDistanceUpdateTick": [
+                    0.25
+                ],
+                "ChannelMaxDuration": [
+                    4
+                ],
+                "DurationUntilFullyCharged": [
+                    1
+                ],
+                "KnockupDurationCharged": [
+                    2
+                ],
+                "KnockupDurationSnap": [
+                    1
+                ],
+                "MaxKnockbackDistance": [
+                    3400
+                ],
+                "SelfSlow": [
+                    15
+                ],
+                "SnapCastDamageRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/300/400 (+90% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bonus AD",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "HalfDamage": {
+                    "text": "100/150/200 (+45% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% bonus AD",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "CancelCDRefund": [
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "PoppyRMissile",
+                    "speed": 2500,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Durable",
+        "Dive"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0097
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

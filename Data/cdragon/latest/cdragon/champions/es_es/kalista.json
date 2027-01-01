@@ -1,0 +1,829 @@
+{
+    "id": 429,
+    "alias": "Kalista",
+    "name": "Kalista",
+    "title": "El Espíritu de la Venganza",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/429.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 5.2,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4.75,
+        "attackRange": 525,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 4.5,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 560,
+        "healthPerLevel": 114,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 45,
+        "manaRegen": 1.26,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KalistaPassiveBuff",
+            "name": "Aplomo marcial",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_passive.png",
+            "ranks": 1,
+            "summary": "Si Kalista da una orden de movimiento mientras prepara un ataque básico o Atravesar, al asestar el golpe recorrerá una corta distancia en la dirección indicada.",
+            "description": "Cuando Kalista prepara sus ataques, realizar una orden de movimiento hará que se deslice en esa dirección después de atacar.\nKalista también comienza la partida con la Lanza negra, lo que le permite convertir permanentemente en Juramentado a uno de sus aliados.",
+            "details": "Los ataques de Kalista no se pueden cancelar.\nLa distancia de los deslizamientos progresa con el nivel de las botas.",
+            "markup": "Cuando Kalista prepara sus ataques, realizar una orden de movimiento hará que se deslice en esa dirección después de atacar.<br><br>Kalista también comienza la partida con la Lanza negra, lo que le permite convertir permanentemente en <keywordMajor>Juramentado</keywordMajor> a uno de sus aliados.",
+            "values": {
+                "DashSpeedDivisor": [
+                    1.5
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "ModesASCap": [
+                    6
+                ],
+                "ModesAStoADRatio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "MoveSpeedMultiplier": {
+                    "text": "0.28 (+0.2% velocidad de movimiento)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "0.2% velocidad de movimiento",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "{091295b4}": {
+                    "text": "1 × velocidad de ataque",
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "1 × velocidad de ataque",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{5728f7e1}": {
+                    "text": "-420% (+70% × velocidad de ataque)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -4.2
+                            ]
+                        },
+                        {
+                            "by": "attack speed",
+                            "text": "70% × velocidad de ataque",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{c3169619}": {
+                    "text": "1.5 (+1.5 × velocidad de ataque adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.5 × velocidad de ataque adicional",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Cuando Kalista prepara sus ataques, realizar una orden de movimiento hará que se deslice en esa dirección después de atacar.\nKalista también comienza la partida con la Lanza negra, lo que le permite convertir permanentemente en Juramentado a uno de sus aliados.\nLa velocidad de ataque de Kalista está limitada a 6. Convierte la velocidad de ataque en daño de ataque adicional (actualmente: @f1.0@).",
+                    "markup": "Cuando Kalista prepara sus ataques, realizar una orden de movimiento hará que se deslice en esa dirección después de atacar.<br><br>Kalista también comienza la partida con la Lanza negra, lo que le permite convertir permanentemente en <keywordMajor>Juramentado</keywordMajor> a uno de sus aliados.<br><br><buffedStat>La <attackSpeed>velocidad de ataque</attackSpeed> de Kalista está limitada a <number of=\"ModesASCap\">6</number>. Convierte la <attackSpeed>velocidad de ataque</attackSpeed> en <physicalDamage>daño de ataque</physicalDamage> adicional (actualmente: <physicalDamage>@f1.0@</physicalDamage>).</buffedStat>"
+                },
+                "URF": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Cuando Kalista prepara sus ataques, realizar una orden de movimiento hará que se deslice en esa dirección después de atacar.\nKalista también comienza la partida con la Lanza negra, lo que le permite convertir permanentemente en Juramentado a uno de sus aliados.\nLa velocidad de ataque de Kalista está limitada a 6. Convierte la velocidad de ataque en daño de ataque adicional (actualmente: @f1.0@).",
+                    "markup": "Cuando Kalista prepara sus ataques, realizar una orden de movimiento hará que se deslice en esa dirección después de atacar.<br><br>Kalista también comienza la partida con la Lanza negra, lo que le permite convertir permanentemente en <keywordMajor>Juramentado</keywordMajor> a uno de sus aliados.<br><br><buffedStat>La <attackSpeed>velocidad de ataque</attackSpeed> de Kalista está limitada a <number of=\"ModesASCap\">6</number>. Convierte la <attackSpeed>velocidad de ataque</attackSpeed> en <physicalDamage>daño de ataque</physicalDamage> adicional (actualmente: <physicalDamage>@f1.0@</physicalDamage>).</buffedStat>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KalistaAltarOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPAltarBuff",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPInvocation",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaPassiveDashTargeter",
+                    "width": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KalistaMysticShot",
+            "name": "Atravesar",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Maná",
+            "range": [
+                1150
+            ],
+            "summary": "Arroja una veloz lanza que atraviesa a los enemigos que asesina.",
+            "description": "Kalista arroja una lanza que inflige 10/75/140/205/270 (+105% DA) de daño físico al primer objetivo golpeado. Si mata al objetivo, la lanza sigue adelante y lleva cualquier acumulación de Desgarrar al siguiente objetivo golpeado.\nKalista puede deslizarse tras usar esta habilidad usando Aplomo marcial.",
+            "markup": "Kalista arroja una lanza que inflige <physicalDamage><number of=\"TotalDamage\">10/75/140/205/270 (+105% DA)</number> de daño físico</physicalDamage> al primer objetivo golpeado. Si mata al objetivo, la lanza sigue adelante y lleva cualquier acumulación de <spellName>Desgarrar</spellName> al siguiente objetivo golpeado.<br><br>Kalista puede deslizarse tras usar esta habilidad usando <spellName>Aplomo marcial</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Coste de Maná",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Daño",
+                    "text": "10/75/140/205/270"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    75,
+                    140,
+                    205,
+                    270
+                ],
+                "TotalADRatio": [
+                    1.05
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/75/140/205/270 (+105% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                75,
+                                140,
+                                205,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% DA",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KalistaMysticShotMisTrue",
+                    "speed": 2400,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaMysticShotMissile",
+                    "speed": 3000,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KalistaW",
+            "name": "Centinela",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30
+            ],
+            "costText": "Sin coste",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "range": [
+                5000
+            ],
+            "summary": "Obtiene daño adicional cuando Kalista y su Juramentado golpean al mismo objetivo.\nActívala para enviar un alma a patrullar una zona. El alma revelará la zona que tiene delante.",
+            "description": "Pasiva: Cuando Kalista y su Juramentado atacan al mismo objetivo, ella inflige un 10/12/14/16/18% de daño mágico en función de su vida máxima. Este efecto tiene un enfriamiento de 10 s por objetivo y un límite de 100/125/150/175/200 a unidades que no son campeones.\nActiva: Kalista envía un fantasma que patrulla una zona durante tres vueltas. Esto revela a los campeones detectados durante 4 s. Esta habilidad tiene 2 cargas (90/80/70/60/50 s de recarga).",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Cuando Kalista y su <keywordMajor>Juramentado</keywordMajor> atacan al mismo objetivo, ella inflige un <magicDamage><number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">10/12/14/16/18%</number> de daño mágico en función de su vida máxima</magicDamage>. Este efecto tiene un enfriamiento de <number of=\"PerTargetCooldown\">10</number> s por objetivo y un límite de <number of=\"MaximumMonsterDamage\">100/125/150/175/200</number> a unidades que no son campeones.<br><br><spellPassive>Activa:</spellPassive> Kalista envía un fantasma que patrulla una zona durante tres vueltas. Esto revela a los campeones detectados durante 4 s. Esta habilidad tiene 2 cargas (<number of=\"AmmoRechargeTooltip\">90/80/70/60/50</number> s de recarga).",
+            "levelUp": [
+                {
+                    "name": "Daño por vida máxima",
+                    "text": "10/12/14/16/18%"
+                },
+                {
+                    "name": "Recarga de munición",
+                    "text": "90/80/70/60/50"
+                },
+                {
+                    "name": "Límite del daño a monstruos",
+                    "text": "100/125/150/175/200"
+                }
+            ],
+            "values": {
+                "AmmoRechargeTooltip": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "MaximumMonsterDamage": [
+                    100,
+                    125,
+                    150,
+                    175,
+                    200
+                ],
+                "PerTargetCooldown": [
+                    10
+                ],
+                "ProcDamage": [
+                    0
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "KalistaWAllyPassive",
+                    "speed": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KalistaExpungeWrapper",
+            "name": "Desgarrar",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_e.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 Maná",
+            "range": [
+                1000
+            ],
+            "summary": "Cuando ataca, atraviesa a sus enemigos con lanzas. Actívala para arrancarlas, lo que ralentiza a las víctimas y les causa daño en función del nivel.",
+            "description": "Pasiva: Las lanzas de Kalista permanecen en su objetivo durante 4 s y se acumulan indefinidamente.\nActiva: Kalista arranca las lanzas de los enemigos cercanos, lo que inflige 5/15/25/35/45 (+70% DA) (+65% PH) más 7/14/21/28/35 (+20/27.5/35/42.5/50% DA) (+50% PH) de daño físico por cada lanza a partir de la primera. Ralentiza a los enemigos golpeados un 10/18/26/34/42% (+5% / 100 PH) durante 2 s.\nSi esta habilidad mata al menos a un objetivo, su enfriamiento se reinicia y devuelve 10/15/20/25/30 de maná.",
+            "details": "Esta habilidad inflige un 50% del daño contra monstruos de la jungla épicos.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Las lanzas de Kalista permanecen en su objetivo durante 4 s y se acumulan indefinidamente.<br><br><spellActive>Activa:</spellActive> Kalista arranca las lanzas de los enemigos cercanos, lo que inflige <physicalDamage><number of=\"NormalDamage\">5/15/25/35/45 (+70% DA) (+65% PH)</number></physicalDamage> más <physicalDamage><number of=\"AdditionalDamage\">7/14/21/28/35 (+20/27.5/35/42.5/50% DA) (+50% PH)</number> de daño físico</physicalDamage> por cada lanza a partir de la primera. <status>Ralentiza</status> a los enemigos golpeados un <attention><number of=\"TotalSlowAmount\" times=\"100\" unit=\"%\">10/18/26/34/42% (+5% / 100 PH)</number></attention> durante <number of=\"SlowDuration\">2</number> s.<br><br>Si esta habilidad mata al menos a un objetivo, su enfriamiento se reinicia y devuelve <scaleMana><number of=\"ManaRefund\">10/15/20/25/30</number> de maná</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Daño por acumulación",
+                    "text": "7/14/21/28/35"
+                },
+                {
+                    "name": "Relación de DA por acumulación",
+                    "text": "20/27.5/35/42.5/50%"
+                },
+                {
+                    "name": "Ralentización de velocidad de movimiento",
+                    "text": "10/18/26/34/42%"
+                },
+                {
+                    "name": "Devolución de maná",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "AdditionalADRatio": [
+                    0.2,
+                    0.275,
+                    0.35,
+                    0.425,
+                    0.5
+                ],
+                "AdditionalAPRatio": [
+                    0.5
+                ],
+                "AdditionalBaseDamage": [
+                    7,
+                    14,
+                    21,
+                    28,
+                    35
+                ],
+                "BaseADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "EpicMonsterDamageMod": [
+                    0.5
+                ],
+                "FakedCooldown": [
+                    10,
+                    9.5,
+                    9,
+                    8.5,
+                    8
+                ],
+                "ManaRefund": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MaxSpears": [
+                    254
+                ],
+                "SlowAPRatio": [
+                    0.0005
+                ],
+                "SlowAmount": [
+                    0.1,
+                    0.18,
+                    0.26,
+                    0.34,
+                    0.42
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "7/14/21/28/35 (+20/27.5/35/42.5/50% DA) (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                14,
+                                21,
+                                28,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/27.5/35/42.5/50% DA",
+                            "values": [
+                                0.2,
+                                0.275,
+                                0.35,
+                                0.425,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "NormalDamage": {
+                    "text": "5/15/25/35/45 (+70% DA) (+65% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% DA",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% PH",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "10/18/26/34/42% (+5% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.18,
+                                0.26,
+                                0.34,
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 PH",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaExpungeParticle",
+                    "speed": 3000,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KalistaRx",
+            "name": "Llamada del destino",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1000
+            ],
+            "summary": "Kalista teleporta al Juramentado hasta sí. Este adquiere la capacidad de lanzarse hacia una posición y derribar a los campeones enemigos con los que se encuentra.",
+            "description": "Kalista pone a su Juramentado en estasis y lo atrae hacia sí misma durante hasta 4 s. El Juramentado puede hacer clic para lanzarse a sí mismo. Se detiene en el primer campeón golpeado y empuja a todos los enemigos cercanos. Si el Juramentado golpea a un campeón, se sitúa a su alcance de ataque máximo.",
+            "markup": "Kalista pone a su <keywordMajor>Juramentado</keywordMajor> en estasis y lo atrae hacia sí misma durante hasta 4 s. El <keywordMajor>Juramentado</keywordMajor> puede hacer clic para lanzarse a sí mismo. Se detiene en el primer campeón golpeado y <status>empuja</status> a todos los enemigos cercanos. Si el <keywordMajor>Juramentado</keywordMajor> golpea a un campeón, se sitúa a su alcance de ataque máximo.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "160/140/120"
+                },
+                {
+                    "name": "Tiempo en el aire",
+                    "text": "1/1.5/2"
+                }
+            ],
+            "values": {
+                "KnockupDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaRAlly",
+                    "speed": 700,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KalistaRMis",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Movilidad",
+        "Autoataque"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01925
+        }
+    ],
+    "attack": {
+        "castTime": 0.518732,
+        "missileSpeed": 2600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KalistaBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "KalistaCritAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "KalistaBasicAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,798 @@
+{
+    "id": 60266,
+    "alias": "Jade_Aatrox",
+    "name": "Aatrox",
+    "title": "A Espada Darkin",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60266.png",
+    "resource": "Poço de Sangue",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 17.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 150,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 480,
+        "healthPerLevel": 85,
+        "healthRegen": 1.25,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 75,
+        "manaPerLevel": 45,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AatroxPassive",
+            "name": "Poço de Sangue",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "Ao usar uma Habilidade que custa Vida, Aatrox armazena o dano autoinfligido no Poço de Sangue. Ao sofrer dano fatal, Aatrox extrai o sangue contido no poço e o recupera como Vida ao longo de um breve período. Além disso, Aatrox recebe 1% de Velocidade de Ataque a cada 2% de sangue armazenado no poço.",
+            "description": "Aatrox armazena o dano autoinfligido de suas Habilidades no Poço de Sangue, recebendo 1% de Velocidade de Ataque a cada 2% armazenado.\nAo sofrer dano letal, Aatrox esvazia o Poço de Sangue para evitar a morte, restaurando 35% Mana máximo - 135% Mana máximo de Vida ao longo de 3s. 225/200/175/150 (Nível 1/6/11/16)s de Tempo de Recarga.",
+            "details": "O Poço de Sangue de Aatrox decai em 2% Mana máximo por segundo fora de combate.",
+            "markup": "Aatrox armazena o dano autoinfligido de suas Habilidades no <keywordMajor>Poço de Sangue</keywordMajor>, recebendo <attackSpeed><number of=\"AttackSpeedGain\" unit=\"%\">1%</number> de Velocidade de Ataque</attackSpeed> a cada <number of=\"SpeedPerBloodWell\" unit=\"%\">2%</number> armazenado.<br><br>Ao sofrer dano letal, Aatrox esvazia o <keywordMajor>Poço de Sangue</keywordMajor> para evitar a morte, restaurando <healing><number of=\"{e8933305}\">35% Mana máximo</number> - <number of=\"{735c0acf}\">135% Mana máximo</number> de Vida</healing> ao longo de <number of=\"HealthGainDuration\">3</number>s. <number of=\"PassiveCooldown\">225/200/175/150 (Nível 1/6/11/16)</number>s de Tempo de Recarga.",
+            "values": {
+                "AttackSpeedGain": [
+                    1
+                ],
+                "DecayRate": [
+                    2
+                ],
+                "HealthGainDuration": [
+                    3
+                ],
+                "SpeedPerBloodWell": [
+                    2
+                ],
+                "TotalPoolPercentage": [
+                    35
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "225/200/175/150 (Nível 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                225,
+                                225,
+                                225,
+                                225,
+                                225,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                175,
+                                175,
+                                175,
+                                175,
+                                175,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{735c0acf}": {
+                    "text": "135% Mana máximo",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "135% Mana máximo",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                },
+                "{a95da23c}": {
+                    "text": "2% Mana máximo",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% Mana máximo",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{e8933305}": {
+                    "text": "35% Mana máximo",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% Mana máximo",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AatroxQ",
+            "name": "Voo Sombrio",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "costText": "Custa 10% da Vida atual (10% Vida atual).",
+            "range": [
+                650
+            ],
+            "summary": "Aatrox levanta voo e se joga em um local-alvo, causando dano e Arremessando ao ar inimigos no centro do impacto.",
+            "description": "Aatrox alça voo e se joga no chão, causando 70/115/160/205/250 (+60% DdA adicional) de Dano Físico a todos os inimigos próximos e Arremessando ao ar os alvos no centro do impacto por 1s.",
+            "markup": "Aatrox alça voo e se joga no chão, causando <physicalDamage><number of=\"QDamage\">70/115/160/205/250 (+60% DdA adicional)</number> de Dano Físico</physicalDamage> a todos os inimigos próximos e <status>Arremessando ao ar</status> os alvos no centro do impacto por <number of=\"QKnockupDuration\">1</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "QBonusADRatio": [
+                    0.6
+                ],
+                "QDamageRadius": [
+                    310
+                ],
+                "QHealthCostPercent": [
+                    0.1
+                ],
+                "QKnockupDuration": [
+                    1
+                ],
+                "QKnockupRadius": [
+                    190
+                ],
+                "QMaxLeapRange": [
+                    650
+                ]
+            },
+            "formulas": {
+                "HealthCost": {
+                    "text": "10% Vida atual",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "10% Vida atual",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "70/115/160/205/250 (+60% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% DdA adicional",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "area"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AatroxW",
+            "name": "Sede de Sangue/Preço em Sangue",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_w2.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "Sem custo",
+            "summary": "Enquanto a Habilidade está ativada, Aatrox causa dano adicional a cada terceiro ataque consecutivo em troca de parte da própria Vida. Enquanto a Habilidade está desativada, Aatrox restaura Vida a cada terceiro ataque consecutivo.",
+            "description": "Alternar: Aatrox alterna entre Sede de Sangue e Preço em Sangue, recebendo efeitos adicionais a cada terceiro Ataque.\nSede de Sangue: Aatrox restaura 20/25/30/35/40 (+25% DdA adicional) de Vida, valor que aumenta para 60/75/90/105/120 (+75% DdA adicional) quando está com menos de 50% de Vida.\nPreço em Sangue: Aatrox causa 60/95/130/165/200 (+100% DdA adicional) de Dano Físico adicional e perde 15/23.75/32.5/41.25/50 (+25% DdA adicional) de Vida.",
+            "markup": "<toggle>Alternar:</toggle> Aatrox alterna entre <keywordMajor>Sede de Sangue</keywordMajor> e <keywordMajor>Preço em Sangue</keywordMajor>, recebendo efeitos adicionais a cada <attention>terceiro</attention> Ataque.<br><br><keywordMajor>Sede de Sangue: </keywordMajor>Aatrox restaura <healing><number of=\"{fc3ca7f8}\">20/25/30/35/40 (+25% DdA adicional)</number> de Vida</healing>, valor que aumenta para <healing><number of=\"{049d8bc1}\">60/75/90/105/120 (+75% DdA adicional)</number></healing> quando está com menos de <scaleHealth><number of=\"LowHealthPercent\" unit=\"%\">50%</number> de Vida</scaleHealth>.<br><br><keywordMajor>Preço em Sangue: </keywordMajor>Aatrox causa <physicalDamage><number of=\"WDamage\">60/95/130/165/200 (+100% DdA adicional)</number> de Dano Físico adicional</physicalDamage> e <font color='#FF3300'>perde <number of=\"{10284fb6}\">15/23.75/32.5/41.25/50 (+25% DdA adicional)</number> de Vida</font>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Curar",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "LowHealthPercent": [
+                    50
+                ],
+                "WBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "WBaseHeal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WDamageADRatio": [
+                    1
+                ],
+                "WHealADRatio": [
+                    0.25
+                ],
+                "WLowHealthHealBonus": [
+                    3
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "60/95/130/165/200 (+100% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{049d8bc1}": {
+                    "text": "60/75/90/105/120 (+75% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% DdA adicional",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{10284fb6}": {
+                    "text": "15/23.75/32.5/41.25/50 (+25% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                23.75,
+                                32.5,
+                                41.25,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% DdA adicional",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{4e552c11}": {
+                    "text": "60/75/90/105/120 (+75% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% DdA adicional",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{fc3ca7f8}": {
+                    "text": "20/25/30/35/40 (+25% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% DdA adicional",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AatroxE",
+            "name": "Lâminas da Aflição",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Custa 5% da Vida atual (5% Vida atual).",
+            "range": [
+                1000
+            ],
+            "summary": "Aatrox desfere o poder de sua espada, causando dano e Lentidão a todos os inimigos atingidos.",
+            "description": "Aatrox desfere o poder de sua espada, causando 75/120/165/210/255 (+60% PdH) (+60% DdA adicional) de Dano Mágico e 40% de Lentidão por 1.75/2/2.25/2.5/2.75s a todos os inimigos atingidos.",
+            "markup": "Aatrox desfere o poder de sua espada, causando <magicDamage><number of=\"EDamage\">75/120/165/210/255 (+60% PdH) (+60% DdA adicional)</number> de Dano Mágico</magicDamage> e <number of=\"ESlowAmount\" unit=\"%\">40%</number> de <status>Lentidão</status> por <number of=\"ESlowDuration\">1.75/2/2.25/2.5/2.75</number>s a todos os inimigos atingidos.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Duração",
+                    "text": "1.75/2/2.25/2.5/2.75"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "EAPRatio": [
+                    0.6
+                ],
+                "EBaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EBonusADRatio": [
+                    0.6
+                ],
+                "EHealthCostPercent": [
+                    0.05
+                ],
+                "ESlowAmount": [
+                    40
+                ],
+                "ESlowDuration": [
+                    1.75,
+                    2,
+                    2.25,
+                    2.5,
+                    2.75
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "75/120/165/210/255 (+60% PdH) (+60% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% DdA adicional",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "HealthCost": {
+                    "text": "5% Vida atual",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "5% Vida atual",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxEConeMissile",
+                    "speed": 1250,
+                    "width": 40,
+                    "castRange": [
+                        1080
+                    ]
+                },
+                {
+                    "spell": "Jade_AatroxEConeMissile2",
+                    "speed": 1250,
+                    "width": 15,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AatroxR",
+            "name": "Massacre",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "costText": "Sem custo",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox colhe o sangue de suas vítimas, causando dano a todos os Campeões inimigos ao redor e recebendo aumento de Velocidade de Ataque e de Alcance de Ataque por um curto período.",
+            "description": "Aatrox colhe o sangue dos inimigos, causando 200/300/400 (+100% PdH) de Dano Mágico a todos os Campeões inimigos ao redor e recebendo aumentos de 40/50/60% na Velocidade de Ataque e 175 no Alcance de Ataque por 12s.",
+            "markup": "Aatrox colhe o sangue dos inimigos, causando <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% PdH)</number> de Dano Mágico</magicDamage> a todos os Campeões inimigos ao redor e recebendo aumentos de <attackSpeed><number of=\"RAttackSpeed\" times=\"100\" unit=\"%\">40/50/60%</number> na Velocidade de Ataque</attackSpeed> e <attention><number of=\"RBonusRange\">175</number> no Alcance de Ataque</attention> por <number of=\"RDuration\">12</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Velocidade de Ataque",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "RAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RBonusRange": [
+                    175
+                ],
+                "RDuration": [
+                    12
+                ],
+                "RRadius": [
+                    550
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PdH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxRHeal",
+                    "speed": 1500,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Dano de sustentação",
+        "Autocura"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack"
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack1"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

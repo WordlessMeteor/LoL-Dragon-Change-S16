@@ -1,0 +1,1804 @@
+{
+    "id": 107,
+    "alias": "Rengar",
+    "name": "렝가",
+    "title": "추적하는 사자",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/107.png",
+    "resource": "흉포",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 4,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RengarPassive",
+            "name": "보이지 않는 포식자",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_p.png",
+            "ranks": 1,
+            "summary": "수풀에서 기본 공격을 사용하면 대상에게 도약합니다.\n스킬을 사용하면 야성 중첩을 얻습니다. 야성이 최대로 중첩되면 다음 스킬 공격이 강화됩니다.\n적 챔피언을 처치하면 뼈이빨 목걸이에 걸 전리품이 늘어나며 추가 공격력을 얻습니다.",
+            "description": "수풀에서 기본 공격을 사용하면 대상에게 도약합니다.\n궁극기 이외의 스킬을 사용하면 1회의 야성 중첩을 얻습니다. 도약 시작 시 현재 도약으로 얻은 야성이 없을 경우 보이지 않는 포식자가 1회의 야성 중첩을 생성합니다.\n야성 4회 중첩 시 다음에 사용하는 궁극기 이외의 스킬이 강화되고, 강화된 스킬 사용 시 1.5초 동안 이동 속도가 30/40/50% (레벨 1/7/13) 증가합니다.\n뼈이빨 목걸이의 고유 처치로 렝가의 공격력이 증가합니다.",
+            "details": "10초 동안 전투에서 벗어나면 모든 야성 중첩을 잃습니다.\n카직스를 처치하면 추가 공격력을 얻습니다.",
+            "markup": "수풀에서 기본 공격을 사용하면 대상에게 도약합니다.<br><br>궁극기 이외의 스킬을 사용하면 <keywordMajor>1회의 야성</keywordMajor> 중첩을 얻습니다. 도약 시작 시 현재 도약으로 얻은 야성이 없을 경우 보이지 않는 포식자가 <keywordMajor>1회의 야성</keywordMajor> 중첩을 생성합니다.<br> <br><keywordMajor>야성 <number of=\"MaxFerocity\">4</number>회 중첩</keywordMajor> 시 다음에 사용하는 궁극기 이외의 스킬이 강화되고, 강화된 스킬 사용 시 <number of=\"EmpoweredMSDuration\">1.5</number>초 동안 <speed>이동 속도가 <number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">30/40/50% (레벨 1/7/13)</number></speed> 증가합니다.<br><br><keywordMajor>뼈이빨 목걸이</keywordMajor>의 고유 처치로 렝가의 <physicalDamage>공격력</physicalDamage>이 증가합니다.",
+            "values": {
+                "BonusLeapRange": [
+                    620
+                ],
+                "EmpoweredMSDuration": [
+                    1.5
+                ],
+                "InCombatTimer": [
+                    10
+                ],
+                "InCombatTimerVisual": [
+                    10
+                ],
+                "LeapFerocityGeneration": [
+                    1
+                ],
+                "MaxFerocity": [
+                    4
+                ],
+                "RengarPassiveRangeIncrease": [
+                    620
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "30/40/50% (레벨 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RengarQ",
+            "name": "포악함",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengarq.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "야성 1회 중첩",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "range": [
+                450
+            ],
+            "summary": "렝가의 다음 기본 공격이 적을 찌르며 추가 피해를 입힙니다.\n야성 효과: 피해량과 공격 속도가 증가합니다.",
+            "description": "다음 2회 기본 공격 시 렝가의 공격 속도가 40% 증가합니다. 첫 번째 공격은 20/55/90/125/160 (+105% 공격력)의 물리 피해를 입힙니다.\n최대 야성: 첫 번째 공격이 35–240 (레벨 1–18) (+120% 공격력)의 물리 피해를 입히고 5초 동안 렝가의 공격 속도가 50–101% (레벨 1–18) 증가합니다.",
+            "details": "대상이 구조물일 경우 이 스킬의 추가 피해량이 60%로 감소합니다.",
+            "markup": "다음 2회 기본 공격 시 렝가의 <attackSpeed>공격 속도가 <number of=\"ASBonus\" unit=\"%\">40%</number></attackSpeed> 증가합니다. 첫 번째 공격은 <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+105% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br><keywordMajor>최대 야성:</keywordMajor> 첫 번째 공격이 <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (레벨 1–18) (+120% 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"ASDuration\">5</number>초 동안 렝가의 <attackSpeed>공격 속도가 <number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (레벨 1–18)</number></attackSpeed> 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "20/55/90/125/160"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    40
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BaseADRatio": [
+                    0.05
+                ],
+                "BaseADRatioTooltip": [
+                    5
+                ],
+                "BaseDamage": [
+                    20,
+                    55,
+                    90,
+                    125,
+                    160
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "EmpoweredADRatio": [
+                    0.2
+                ],
+                "TowerMod": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "EmpoweredQAS": {
+                    "text": "50–101% (레벨 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.53,
+                                0.56,
+                                0.59,
+                                0.62,
+                                0.65,
+                                0.68,
+                                0.71,
+                                0.74,
+                                0.77,
+                                0.8,
+                                0.83,
+                                0.86,
+                                0.89,
+                                0.92,
+                                0.95,
+                                0.98,
+                                1.01
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredQTotalDamage": {
+                    "text": "35–240 (레벨 1–18) (+120% 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% 공격력",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "QBonusDamage": {
+                    "text": "20/55/90/125/160 (+5% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "5% 공격력",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QTotalDamage": {
+                    "text": "20/55/90/125/160 (+105% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% 공격력",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{95c7ca04}": {
+                    "text": "12/33/54/75/96 (+3% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                33,
+                                54,
+                                75,
+                                96
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "3% 공격력",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "{d4a43abe}": {
+                    "text": "35–240 (레벨 1–18) (+20% 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% 공격력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{f2ca2500}": {
+                    "text": "21–144 (레벨 1–18) (+12% 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                21,
+                                30,
+                                39,
+                                48,
+                                57,
+                                66,
+                                75,
+                                84,
+                                90,
+                                96,
+                                102,
+                                108,
+                                114,
+                                120,
+                                126,
+                                132,
+                                138,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% 공격력",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (레벨 1–18) (+140% 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% 공격력",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% 공격력",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% 공격력",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% 공격력",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (레벨 1–18) (+40% 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% 공격력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (레벨 1–18) (+24% 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% 공격력",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "다음 2회 기본 공격 시 렝가의 공격 속도가 40% 증가합니다. 첫 번째 공격은 20/55/90/125/160 (+110/113.75/117.5/121.25/125% 공격력)의 물리 피해를 입힙니다.\n최대 야성: 첫 번째 공격이 35–240 (레벨 1–18) (+140% 공격력)의 물리 피해를 입히고 5초 동안 렝가의 공격 속도가 50–101% (레벨 1–18) 증가합니다.",
+                    "markup": "다음 2회 기본 공격 시 렝가의 <attackSpeed>공격 속도가 <number of=\"ASBonus\" unit=\"%\">40%</number></attackSpeed> 증가합니다. 첫 번째 공격은 <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br><keywordMajor>최대 야성:</keywordMajor> 첫 번째 공격이 <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (레벨 1–18) (+140% 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"ASDuration\">5</number>초 동안 렝가의 <attackSpeed>공격 속도가 <number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (레벨 1–18)</number></attackSpeed> 증가합니다."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "BaseDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ],
+                        "EmpoweredADRatio": [
+                            0.55
+                        ],
+                        "TotalADRatio": [
+                            1.05,
+                            1.1,
+                            1.15,
+                            1.2,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.55
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (레벨 1–18) (+155% 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "155% 공격력",
+                                    "values": [
+                                        1.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "40/80/120/160/200 (+5/10/15/20/25% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "5/10/15/20/25% 공격력",
+                                    "values": [
+                                        0.05,
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "40/80/120/160/200 (+105/110/115/120/125% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "105/110/115/120/125% 공격력",
+                                    "values": [
+                                        1.05,
+                                        1.1,
+                                        1.15,
+                                        1.2,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "24/48/72/96/120 (+3/6/9/12/15% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        24,
+                                        48,
+                                        72,
+                                        96,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "3/6/9/12/15% 공격력",
+                                    "values": [
+                                        0.03,
+                                        0.06,
+                                        0.09,
+                                        0.12,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (레벨 1–18) (+55% 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "55% 공격력",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (레벨 1–18) (+33% 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "33% 공격력",
+                                    "values": [
+                                        0.33
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "다음 2회 기본 공격 시 렝가의 공격 속도가 40% 증가합니다. 첫 번째 공격은 40/80/120/160/200 (+105/110/115/120/125% 공격력)의 물리 피해를 입힙니다.\n최대 야성: 첫 번째 공격이 35–240 (레벨 1–18) (+155% 공격력)의 물리 피해를 입히고 5초 동안 렝가의 공격 속도가 50–101% (레벨 1–18) 증가합니다.",
+                    "markup": "다음 2회 기본 공격 시 렝가의 <attackSpeed>공격 속도가 <number of=\"ASBonus\" unit=\"%\">40%</number></attackSpeed> 증가합니다. 첫 번째 공격은 <physicalDamage><number of=\"QTotalDamage\">40/80/120/160/200 (+105/110/115/120/125% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br><keywordMajor>최대 야성:</keywordMajor> 첫 번째 공격이 <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (레벨 1–18) (+155% 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"ASDuration\">5</number>초 동안 렝가의 <attackSpeed>공격 속도가 <number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (레벨 1–18)</number></attackSpeed> 증가합니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            1.1,
+                            1.1375,
+                            1.175,
+                            1.2125,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (레벨 1–18) (+140% 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% 공격력",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% 공격력",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% 공격력",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% 공격력",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (레벨 1–18) (+40% 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% 공격력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (레벨 1–18) (+24% 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% 공격력",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "다음 2회 기본 공격 시 렝가의 공격 속도가 40% 증가합니다. 첫 번째 공격은 20/55/90/125/160 (+110/113.75/117.5/121.25/125% 공격력)의 물리 피해를 입힙니다.\n최대 야성: 첫 번째 공격이 35–240 (레벨 1–18) (+140% 공격력)의 물리 피해를 입히고 5초 동안 렝가의 공격 속도가 50–101% (레벨 1–18) 증가합니다.",
+                    "markup": "다음 2회 기본 공격 시 렝가의 <attackSpeed>공격 속도가 <number of=\"ASBonus\" unit=\"%\">40%</number></attackSpeed> 증가합니다. 첫 번째 공격은 <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br><keywordMajor>최대 야성:</keywordMajor> 첫 번째 공격이 <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (레벨 1–18) (+140% 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"ASDuration\">5</number>초 동안 렝가의 <attackSpeed>공격 속도가 <number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (레벨 1–18)</number></attackSpeed> 증가합니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RengarW",
+            "name": "전투의 포효",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "야성 1회 중첩",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "range": [
+                450
+            ],
+            "summary": "렝가가 전투의 포효를 내질러 적에게 피해를 입히고 지난 몇 초 동안 입은 피해의 일부를 회복합니다.\n야성 효과: 모든 군중 제어 효과를 없앱니다.",
+            "description": "렝가가 포효하여 근처 적에게 50/80/110/140/170 (+80% 주문력)의 마법 피해를 입히고 지난 1.5초 동안 입은 피해의 50%를 회복합니다.\n최대 야성: 50–220 (레벨 1–18) (+80% 주문력)의 마법 피해를 입히고 추가로 군중 제어 효과를 해제합니다.",
+            "details": "정글 몬스터에게는 65–130 (레벨 1–18)의 마법 피해를 추가로 입힙니다. 정글 몬스터에게 받은 피해량의 100%에 해당하는 체력을 회복합니다.",
+            "markup": "렝가가 포효하여 근처 적에게 <magicDamage><number of=\"TotalDamage\">50/80/110/140/170 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입히고 지난 <number of=\"HealingWindow\">1.5</number>초 동안 입은 피해의 <healing><number of=\"DamagePercentageHealed\" unit=\"%\">50%</number></healing>를 회복합니다.<br><br><keywordMajor>최대 야성:</keywordMajor> <magicDamage><number of=\"TotalDamageEmpowered\">50–220 (레벨 1–18) (+80% 주문력)</number>의 마법 피해</magicDamage>를 입히고 추가로 군중 제어 효과를 해제합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "CCImmuneDuration": [
+                    1.5
+                ],
+                "DamagePercentageHealed": [
+                    50
+                ],
+                "EmpoweredAPRatio": [
+                    0.8
+                ],
+                "HealingWindow": [
+                    1.5
+                ],
+                "MonsterHealingMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusMonsterDamage": {
+                    "text": "65–130 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                68.8235,
+                                72.6471,
+                                76.4706,
+                                80.2941,
+                                84.1176,
+                                87.9412,
+                                91.7647,
+                                95.5882,
+                                99.4118,
+                                103.235,
+                                107.059,
+                                110.882,
+                                114.706,
+                                118.529,
+                                122.353,
+                                126.176,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/80/110/140/170 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageEmpowered": {
+                    "text": "50–220 (레벨 1–18) (+80% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "BaseDamage": [
+                            60,
+                            100,
+                            140,
+                            180,
+                            220
+                        ],
+                        "DamagePercentageHealed": [
+                            60
+                        ],
+                        "EmpoweredAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/100/140/180/220 (+120% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        100,
+                                        140,
+                                        180,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 주문력",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageEmpowered": {
+                            "text": "50–220 (레벨 1–18) (+120% 주문력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 주문력",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "렝가가 포효하여 근처 적에게 60/100/140/180/220 (+120% 주문력)의 마법 피해를 입히고 지난 1.5초 동안 입은 피해의 60%를 회복합니다.\n최대 야성: 50–220 (레벨 1–18) (+120% 주문력)의 마법 피해를 입히고 추가로 군중 제어 효과를 해제합니다.",
+                    "markup": "렝가가 포효하여 근처 적에게 <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+120% 주문력)</number>의 마법 피해</magicDamage>를 입히고 지난 <number of=\"HealingWindow\">1.5</number>초 동안 입은 피해의 <healing><number of=\"DamagePercentageHealed\" unit=\"%\">60%</number></healing>를 회복합니다.<br><br><keywordMajor>최대 야성:</keywordMajor> <magicDamage><number of=\"TotalDamageEmpowered\">50–220 (레벨 1–18) (+120% 주문력)</number>의 마법 피해</magicDamage>를 입히고 추가로 군중 제어 효과를 해제합니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RengarE",
+            "name": "올가미 투척",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "야성 1회 중첩",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                10
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "렝가가 올가미를 투척하여, 처음 맞은 대상에게 짧은 시간 동안 둔화를 겁니다.\n야성 효과: 대상을 제자리에 묶습니다.",
+            "description": "렝가가 올가미를 던져 처음으로 맞힌 적의 위치를 드러낸 다음 55/100/145/190/235 (+80% 추가 공격력)의 물리 피해를 입히고 1.75초 동안 30/45/60/75/90% 둔화시킵니다.\n최대 야성: 50–305 (레벨 1–18) (+80% 추가 공격력)의 물리 피해를 입히고 1.75초 동안 속박합니다.",
+            "details": "2초간 적의 위치를 드러냅니다.\n올가미 투척은 도약 중 시전 시간이 없습니다.",
+            "markup": "렝가가 올가미를 던져 처음으로 맞힌 적의 위치를 드러낸 다음 <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+80% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"CCDuration\">1.75</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number> <status>둔화</status>시킵니다.<br><br><keywordMajor>최대 야성:</keywordMajor> <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (레벨 1–18) (+80% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"CCDuration\">1.75</number>초 동안 <status>속박</status>합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "55/100/145/190/235"
+                },
+                {
+                    "name": "둔화",
+                    "text": "30/45/60/75/90%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    100,
+                    145,
+                    190,
+                    235
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "CCDuration": [
+                    1.75
+                ],
+                "RevealDuration": [
+                    2
+                ],
+                "SlowAmount": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/100/145/190/235 (+80% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                100,
+                                145,
+                                190,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 추가 공격력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "50–305 (레벨 1–18) (+80% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215,
+                                230,
+                                245,
+                                260,
+                                275,
+                                290,
+                                305
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 추가 공격력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 추가 공격력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (레벨 1–18) (+100% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 추가 공격력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "렝가가 올가미를 던져 처음으로 맞힌 적의 위치를 드러낸 다음 55/100/145/190/235 (+100% 추가 공격력)의 물리 피해를 입히고 1.75초 동안 30/45/60/75/90% 둔화시킵니다.\n최대 야성: 50–305 (레벨 1–18) (+100% 추가 공격력)의 물리 피해를 입히고 1.75초 동안 속박합니다.",
+                    "markup": "렝가가 올가미를 던져 처음으로 맞힌 적의 위치를 드러낸 다음 <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"CCDuration\">1.75</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number> <status>둔화</status>시킵니다.<br><br><keywordMajor>최대 야성:</keywordMajor> <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (레벨 1–18) (+100% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"CCDuration\">1.75</number>초 동안 <status>속박</status>합니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 추가 공격력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (레벨 1–18) (+100% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 추가 공격력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "렝가가 올가미를 던져 처음으로 맞힌 적의 위치를 드러낸 다음 55/100/145/190/235 (+100% 추가 공격력)의 물리 피해를 입히고 1.75초 동안 30/45/60/75/90% 둔화시킵니다.\n최대 야성: 50–305 (레벨 1–18) (+100% 추가 공격력)의 물리 피해를 입히고 1.75초 동안 속박합니다.",
+                    "markup": "렝가가 올가미를 던져 처음으로 맞힌 적의 위치를 드러낸 다음 <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"CCDuration\">1.75</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number> <status>둔화</status>시킵니다.<br><br><keywordMajor>최대 야성:</keywordMajor> <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (레벨 1–18) (+100% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"CCDuration\">1.75</number>초 동안 <status>속박</status>합니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RengarEMis",
+                    "speed": 1500,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RengarR",
+            "name": "사냥의 전율",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                2500,
+                3000,
+                3500
+            ],
+            "summary": "렝가가 맹수의 본능을 발동해 위장 상태가 되고 일정 범위 내에서 가장 가까이에 있는 적을 드러내 확인할 수 있습니다. 사냥의 전율이 활성화된 동안에는 이동 속도가 빨라지고 수풀에 있지 않아도 확인한 적에게 도약할 수 있으며, 이때 대상의 방어력을 감소시킵니다.",
+            "description": "기본 지속 효과: 렝가가 위장 상태일 때 도약 공격을 합니다.\n사용 시: 12/16/20초 동안 렝가의 이동 속도가 40/50/60% 증가하며 가장 가까운 적 챔피언 주변에 절대 시야를 얻습니다.\n2초가 지나면 렝가는 위장 상태가 되어 수풀에 있지 않아도 도약할 수 있습니다. 가장 가까이 있는 적에게 도약 시 100% 공격력의 물리 피해를 추가로 입히며 4초 동안 대상의 방어력을 15/20/25만큼 감소시키고 이 스킬을 종료합니다.",
+            "details": "위장 상태일 때는 적 챔피언의 감지 범위 안에 들어가지 않는 한 시야에 보이지 않습니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 렝가가 <keywordStealth>위장</keywordStealth> 상태일 때 도약 공격을 합니다.<br><br><spellActive>사용 시:</spellActive> <number of=\"StealthDuration\">12/16/20</number>초 동안 렝가의 <speed>이동 속도가 <number of=\"StealthMS\" unit=\"%\">40/50/60%</number></speed> 증가하며 가장 가까운 적 챔피언 주변에 <keywordStealth>절대 시야</keywordStealth>를 얻습니다.<br><br><number of=\"FadeTime\">2</number>초가 지나면 렝가는 <keywordStealth>위장</keywordStealth> 상태가 되어 수풀에 있지 않아도 도약할 수 있습니다. 가장 가까이 있는 적에게 도약 시 <physicalDamage><number of=\"BonusDamage\">100% 공격력</number>의 물리 피해</physicalDamage>를 추가로 입히며 <number of=\"ArmorShredDuration\">4</number>초 동안 대상의 <scaleArmor>방어력을 <number of=\"ArmorShred\">15/20/25</number></scaleArmor>만큼 감소시키고 이 스킬을 종료합니다.",
+            "levelUp": [
+                {
+                    "name": "방어력 감소",
+                    "text": "15/20/25"
+                },
+                {
+                    "name": "지속시간",
+                    "text": "12/16/20"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "추적 사거리",
+                    "text": "2500/3000/3500"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    15,
+                    20,
+                    25
+                ],
+                "ArmorShredDuration": [
+                    4
+                ],
+                "EnemyDetectionRange": [
+                    1600
+                ],
+                "FadeTime": [
+                    2
+                ],
+                "LeapRange": [
+                    725
+                ],
+                "SelfRevealRange": [
+                    750
+                ],
+                "SelfVisionRange": [
+                    2500,
+                    3000,
+                    3500
+                ],
+                "StealthDuration": [
+                    12,
+                    16,
+                    20
+                ],
+                "StealthMS": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "100% 공격력",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealthMS": [
+                            50,
+                            70,
+                            90
+                        ]
+                    },
+                    "description": "기본 지속 효과: 렝가가 위장 상태일 때 도약 공격을 합니다.\n사용 시: 12/16/20초 동안 렝가의 이동 속도가 50/70/90% 증가하며 가장 가까운 적 챔피언 주변에 절대 시야를 얻습니다.\n2초가 지나면 렝가는 위장 상태가 되어 수풀에 있지 않아도 도약할 수 있습니다. 가장 가까이 있는 적에게 도약 시 100% 공격력의 물리 피해를 추가로 입히며 4초 동안 대상의 방어력을 15/20/25만큼 감소시키고 이 스킬을 종료합니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 렝가가 <keywordStealth>위장</keywordStealth> 상태일 때 도약 공격을 합니다.<br><br><spellActive>사용 시:</spellActive> <number of=\"StealthDuration\">12/16/20</number>초 동안 렝가의 <speed>이동 속도가 <number of=\"StealthMS\" unit=\"%\">50/70/90%</number></speed> 증가하며 가장 가까운 적 챔피언 주변에 <keywordStealth>절대 시야</keywordStealth>를 얻습니다.<br><br><number of=\"FadeTime\">2</number>초가 지나면 렝가는 <keywordStealth>위장</keywordStealth> 상태가 되어 수풀에 있지 않아도 도약할 수 있습니다. 가장 가까이 있는 적에게 도약 시 <physicalDamage><number of=\"BonusDamage\">100% 공격력</number>의 물리 피해</physicalDamage>를 추가로 입히며 <number of=\"ArmorShredDuration\">4</number>초 동안 대상의 <scaleArmor>방어력을 <number of=\"ArmorShred\">15/20/25</number></scaleArmor>만큼 감소시키고 이 스킬을 종료합니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                2500,
+                3000,
+                3500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "은신",
+        "폭발적 피해"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02211
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RengarBasicAttack",
+            "probability": 0.45,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RengarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "probability": 0.45
+        },
+        {
+            "kind": "extra",
+            "probability": 0.1
+        },
+        {
+            "kind": "extra",
+            "spell": "RengarPassiveAttack",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

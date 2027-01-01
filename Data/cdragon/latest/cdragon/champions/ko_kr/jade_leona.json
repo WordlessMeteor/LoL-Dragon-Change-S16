@@ -1,0 +1,638 @@
+{
+    "id": 60089,
+    "alias": "Jade_Leona",
+    "name": "레오나",
+    "title": "여명의 빛",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60089.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.1,
+        "armorPerLevel": 3.1,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 517,
+        "healthPerLevel": 87,
+        "healthRegen": 1.9699999,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 40,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeonaSunlightPassive",
+            "name": "햇빛",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasunlight.png",
+            "ranks": 1,
+            "summary": "공격 스킬에 맞은 적에게 햇빛을 적용합니다. 아군 챔피언이 대상에게 피해를 입히면 햇빛을 소모해 추가 피해를 입힙니다.",
+            "description": "공격 스킬에 맞은 적에게 3.5초 동안 햇빛을 적용합니다. 아군 챔피언이 대상에게 피해를 입히면 햇빛을 소모해 20–140 (레벨 1–18)의 마법 피해를 추가로 입힙니다.",
+            "markup": "공격 스킬에 맞은 적에게 <number of=\"MarkDuration\">3.5</number>초 동안 <spellName>햇빛</spellName>을 적용합니다. 아군 챔피언이 대상에게 피해를 입히면 <spellName>햇빛</spellName>을 소모해 <magicDamage><number of=\"TotalDamage\">20–140 (레벨 1–18)</number>의 마법 피해</magicDamage>를 추가로 입힙니다.",
+            "values": {
+                "MarkDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20–140 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                35,
+                                35,
+                                50,
+                                50,
+                                65,
+                                65,
+                                80,
+                                80,
+                                95,
+                                95,
+                                110,
+                                110,
+                                125,
+                                125,
+                                140,
+                                140
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeonaShieldOfDaybreak",
+            "name": "여명의 방패",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonashieldofdaybreak.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 마나",
+            "range": [
+                100
+            ],
+            "summary": "레오나가 다음 기본 공격 시 방패를 사용하여 대상에게 추가 마법 피해를 입히고 기절시킵니다.",
+            "description": "다음 기본 공격 시 40/70/100/130/160 (+30% 주문력)의 마법 피해를 추가로 입히고 적을 1초 동안 기절시킵니다.",
+            "markup": "다음 기본 공격 시 <magicDamage><number of=\"TotalDamageTooltip\">40/70/100/130/160 (+30% 주문력)</number>의 마법 피해</magicDamage>를 추가로 입히고 적을 <number of=\"StunDuration\">1</number>초 동안 <status>기절</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "40/70/100/130/160 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeonaSolarBarrier",
+            "name": "일식",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarbarrier.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 마나",
+            "range": [
+                450
+            ],
+            "summary": "레오나가 방패를 들어 방어력과 마법 저항력을 얻습니다. 지속시간이 종료될 때 근처에 적이 있으면 마법 피해를 입히고, 추가 능력치가 더 오랫동안 지속됩니다.",
+            "description": "레오나가 3초 동안 30/40/50/60/70의 방어력과 마법 저항력을 얻습니다. 지속시간이 종료될 때 근처의 적에게 폭발을 맞히면 60/110/160/210/260 (+40% 주문력)의 마법 피해를 입히고, 추가 방어력과 마법 저항력의 3초간 추가로 지속됩니다.",
+            "markup": "레오나가 <number of=\"BuffDuration\">3</number>초 동안 <scaleArmor><number of=\"BonusARMR\">30/40/50/60/70</number>의 방어력</scaleArmor>과 <scaleMR>마법 저항력</scaleMR>을 얻습니다. 지속시간이 종료될 때 근처의 적에게 폭발을 맞히면 <magicDamage><number of=\"TotalDamageTooltip\">60/110/160/210/260 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입히고, 추가 <scaleArmor>방어력</scaleArmor>과 <scaleMR>마법 저항력</scaleMR>의 <number of=\"BuffDuration\">3</number>초간 추가로 지속됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "방어력과 마법 저항력",
+                    "text": "30/40/50/60/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BonusARMR": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "Damage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/110/160/210/260 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeonaZenithBlade",
+            "name": "천공의 검",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonazenithblade.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 마나",
+            "range": [
+                875
+            ],
+            "summary": "레오나가 검으로 태양의 형상을 쏘아 일직선상의 모든 적에게 마법 피해를 입힙니다. 형상이 사라질 때 마지막으로 적중한 적 챔피언은 일시적으로 이동 불가 상태가 되고, 레오나가 그쪽으로 돌격합니다.",
+            "description": "일직선상의 모든 적에게 60/100/140/180/220 (+40% 주문력)의 마법 피해를 입힙니다. 마지막으로 맞은 적 챔피언은 잠시 속박 상태가 되고, 레오나가 그쪽으로 돌격합니다.",
+            "markup": "일직선상의 모든 적에게 <magicDamage><number of=\"TotalDamageTooltip\">60/100/140/180/220 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 마지막으로 맞은 적 챔피언은 잠시 <status>속박</status> 상태가 되고, 레오나가 그쪽으로 돌격합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/100/140/180/220 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeonaZenithBladeMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeonaSolarFlare",
+            "name": "흑점 폭발",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarflare.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 마나",
+            "range": [
+                1200
+            ],
+            "summary": "레오나가 태양 에너지를 소환하여 범위 내의 적에게 피해를 입힙니다. 이 범위의 한가운데 있는 적은 기절하고, 외곽에 있는 적은 둔화됩니다.",
+            "description": "태양 에너지를 소환하여, 눈부신 광선으로 적에게 150/250/350 (+80% 주문력)의 마법 피해를 입히고 1.5초 동안 80%의 둔화를 적용합니다. 폭발의 중앙에 있는 적은 기절합니다.",
+            "markup": "태양 에너지를 소환하여, 눈부신 광선으로 적에게 <magicDamage><number of=\"ExplosionCalculatedDamage\">150/250/350 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"CCDuration\">1.5</number>초 동안 <number of=\"SlowPercent\" unit=\"%\">80%</number>의 <status>둔화</status>를 적용합니다. 폭발의 중앙에 있는 적은 <status>기절</status>합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "90/75/60"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "100/150/200"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    100
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "ExplosionAPRatio": [
+                    0.8
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "OnHitAPRatio": [
+                    0.15
+                ],
+                "OnHitBaseDamage": [
+                    30,
+                    40,
+                    50
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitStacks": [
+                    3,
+                    4,
+                    5
+                ],
+                "SlowPercent": [
+                    80
+                ]
+            },
+            "formulas": {
+                "ExplosionCalculatedDamage": {
+                    "text": "150/250/350 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{f4c90e5c}": {
+                    "text": "30/40/50 (+15% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 주문력",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "전투 개시",
+        "군중 제어"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeonaCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

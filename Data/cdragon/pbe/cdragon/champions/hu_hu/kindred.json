@@ -1,0 +1,1267 @@
+{
+    "id": 203,
+    "alias": "Kindred",
+    "name": "Kindred",
+    "title": "az örökkévalóság vadászai",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/203.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 4.7,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 104,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KindredPassiveManager",
+            "name": "Kindred jele",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_passive.png",
+            "ranks": 1,
+            "summary": "Kindred kijelölheti, hogy kire fog Vadászni. A sikeres Vadászat tartósan felerősíti Kindred alapképességeit. Minden 4. sikeres vadászat egyben megnöveli Kindred alaptámadásának hatótávját.",
+            "description": "Kindred kiválaszthat egy hőst, akire vadászni akar – ehhez a hős képére kell kattintania a fegyvertár fölött. Dzsungelszörnyet is automatikusan megjelölhet a levadászáshoz a kistérképen szereplő ikon segítségével.\nHa Kindred egy levadászott célpont esetében kiiktatást szerez, egy jelet kap, és ezáltal erősebb lesz. 4 jel után Kindred 75 támadási hatótávot nyer. A negyedik után minden 3. jel további 25 támadási hatótávot biztosít.\nA jelek felerősítik Kindred alapképességeit:\n• Báránytánc – további 5% jelzőnként támadási sebességet biztosít.\n• Farkaséhség – további 1% jelzőnként aktuális életerőn alapuló sebzést biztosít.\n• Fokozódó rettenet – további 0.5% jelzőnként hiányzó életerőn alapuló sebzést biztosít.",
+            "details": "Jelenleg @f1@ támadási hatótávot biztosít.\nA levadászott dzsungelszörnyek változnak, ahogy Kindred egyre több jelet nyer, és mind mélyebbre hatol az ellenfél dzsungelében, míg végül már hatalmas szörnyekre vadászik.",
+            "markup": "Kindred kiválaszthat egy hőst, akire vadászni akar – ehhez a hős képére kell kattintania a fegyvertár fölött. Dzsungelszörnyet is automatikusan megjelölhet a levadászáshoz a kistérképen szereplő ikon segítségével.<br><br>Ha Kindred egy levadászott célpont esetében kiiktatást szerez, egy <keywordMajor>jelet</keywordMajor> kap, és ezáltal erősebb lesz. <number of=\"InitialMarkThreshold\">4</number> <keywordMajor>jel</keywordMajor> után Kindred <number of=\"{d34fc902}\">75</number> támadási hatótávot nyer. A negyedik után minden <number of=\"AdditionalMarkThreshold\">3</number>. <keywordMajor>jel</keywordMajor> további <number of=\"RangeIncrease\">25</number> támadási hatótávot biztosít.<br><br>A <keywordMajor>jelek</keywordMajor> felerősítik Kindred alapképességeit:<li><spellName>Báránytánc</spellName> – további <attackSpeed><number of=\"QMarkBonus\" times=\"100\" unit=\"%\">5% jelzőnként</number> támadási sebességet</attackSpeed> biztosít.<li><spellName>Farkaséhség</spellName> – további <magicDamage><number of=\"WMarkBonus\" times=\"100\" unit=\"%\">1% jelzőnként</number> aktuális életerőn alapuló sebzést</magicDamage> biztosít.<li><spellName>Fokozódó rettenet</spellName> – további <physicalDamage><number of=\"EMarkBonus\" times=\"100\" unit=\"%\">0.5% jelzőnként</number> hiányzó életerőn alapuló sebzést</physicalDamage> biztosít.",
+            "values": {
+                "ASPerMark": [
+                    0.05
+                ],
+                "AdditionalMarkThreshold": [
+                    3
+                ],
+                "BaseHealAmount": [
+                    45
+                ],
+                "EDamagePerMark": [
+                    0.5
+                ],
+                "FirstTierMultiplier": [
+                    3
+                ],
+                "HealAmountPerLevel": [
+                    2
+                ],
+                "InitialMarkThreshold": [
+                    4
+                ],
+                "RangeIncrease": [
+                    25
+                ]
+            },
+            "formulas": {
+                "EMarkBonus": {
+                    "text": "0.5% jelzőnként",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.5% jelzőnként",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "QMarkBonus": {
+                    "text": "5% jelzőnként",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "5% jelzőnként",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "WMarkBonus": {
+                    "text": "1% jelzőnként",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1% jelzőnként",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{d34fc902}": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KindredMonsterBountyLockout",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KindredQ",
+            "name": "Báránytánc",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                340
+            ],
+            "summary": "Kindred a kijelölt helyre ugrik, és legfeljebb három nyilat lő ki közeli ellenfelekre.",
+            "description": "Kindred a kijelölt helyre ugrik, nyilat lő ki legfeljebb 3 ellenfélre, amivel 40/65/90/115/140 (+75% bónusz sebzés) fizikai sebzést okoz, és 35% (+5% jelzőnként) támadási sebességet nyer 4 másodpercre.\nA Farkaséhség hatása alatt a képesség töltési ideje 4/3.5/3/2.5/2 másodpercre csökken.",
+            "details": "A támadási sebesség a jelek számával arányosan nő.",
+            "markup": "Kindred a kijelölt helyre ugrik, nyilat lő ki legfeljebb 3 ellenfélre, amivel <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% jelzőnként)</number> támadási sebességet</attackSpeed> nyer <number of=\"BaseASDuration\">4</number> másodpercre.<br><br>A <spellName>Farkaséhség</spellName> hatása alatt a képesség töltési ideje <number of=\"CDNewValue\">4/3.5/3/2.5/2</number> másodpercre csökken.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Töltési idő a Farkaséhségben",
+                    "text": "4/3.5/3/2.5/2"
+                }
+            ],
+            "values": {
+                "BaseASDuration": [
+                    4
+                ],
+                "BaseBonusAS": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "CDNewValue": [
+                    4,
+                    3.5,
+                    3,
+                    2.5,
+                    2
+                ],
+                "DashSpeed": [
+                    500
+                ],
+                "DashSpeedScaling": [
+                    12
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+75% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% bónusz sebzés",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalQAttackSpeed": {
+                    "text": "35% (+5% jelzőnként)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "5% jelzőnként",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "CDNewValue": [
+                            1.5,
+                            1.25,
+                            1,
+                            0.75,
+                            0.5
+                        ]
+                    },
+                    "description": "Kindred a kijelölt helyre ugrik, nyilat lő ki legfeljebb 3 ellenfélre, amivel 40/65/90/115/140 (+75% bónusz sebzés) fizikai sebzést okoz, és 35% (+5% jelzőnként) támadási sebességet nyer 4 másodpercre.\nA Farkaséhség hatása alatt a képesség töltési ideje 1.5/1.25/1/0.75/0.5 másodpercre csökken.",
+                    "markup": "Kindred a kijelölt helyre ugrik, nyilat lő ki legfeljebb 3 ellenfélre, amivel <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% jelzőnként)</number> támadási sebességet</attackSpeed> nyer <number of=\"BaseASDuration\">4</number> másodpercre.<br><br>A <spellName>Farkaséhség</spellName> hatása alatt a képesség töltési ideje <number of=\"CDNewValue\">1.5/1.25/1/0.75/0.5</number> másodpercre csökken."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredQMissile",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQMissileMinor",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                340
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KindredW",
+            "name": "Farkaséhség",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                560
+            ],
+            "summary": "Farkas feldühödik, és megtámadja maga körül az ellenfeleket. Bárány passzívan gyűjti a jelzőket, amíg mozog vagy támad. Ha teljesen feltöltődik, Bárány következő támadása életerőt tölt vissza.",
+            "description": "Passzív: Kindred mozgás és támadás közben jelzőket gyűjt. A 100. jelzőnél Kindred következő támadása visszatölt legfeljebb 47–81 (Szint 1–18) életerőt a hiányzó életerő alapján.\nAktív: Kindred a sajátjaként jelöl ki egy területet, és arra utasítja Farkast, hogy harapja meg a Bárány által legutoljára megtámadott ellenfelet. Farkas harapása 25/30/35/40/45 (+20% varázserő) (+20% bónusz sebzés) plusz 1.5% (+1% jelzőnként) jelenlegi életerővel arányos varázssebzést okoz.",
+            "details": "Kindred támadási sebességétől függően Farkas gyorsabban csap le. A dzsungelszörnyek ellen Farkas 65%-kal nagyobb sebzést okoz, és 2 másodpercre 50%-kal lassítja is az áldozatait.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Kindred mozgás és támadás közben jelzőket gyűjt. A 100. jelzőnél Kindred következő támadása visszatölt legfeljebb <healing><number of=\"AttackHeal\">47–81 (Szint 1–18)</number> életerőt</healing> a hiányzó életerő alapján.<br><br><spellActive>Aktív:</spellActive> Kindred a sajátjaként jelöl ki egy területet, és arra utasítja Farkast, hogy harapja meg a Bárány által legutoljára megtámadott ellenfelet. Farkas harapása <magicDamage><number of=\"BaseWolfDamage\">25/30/35/40/45 (+20% varázserő) (+20% bónusz sebzés)</number></magicDamage> plusz <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1.5% (+1% jelzőnként)</number> jelenlegi életerővel arányos varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseCurrentHealthDamage": [
+                    1.5
+                ],
+                "CloneADRatio": [
+                    0.2
+                ],
+                "CloneBasePercentDamage": [
+                    0.015
+                ],
+                "CloneDamageFlat": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "ClonePercentDamagePerBounty": [
+                    0.01
+                ],
+                "LambToWolfAttackSpeedConversionPercent": [
+                    0.25
+                ],
+                "MonsterBonusDmg": [
+                    0.65
+                ],
+                "MonsterSlowAmount": [
+                    0.5
+                ],
+                "RingRange": [
+                    800
+                ],
+                "ZoneDuration": [
+                    8.5
+                ]
+            },
+            "formulas": {
+                "AttackHeal": {
+                    "text": "47–81 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                47,
+                                49,
+                                51,
+                                53,
+                                55,
+                                57,
+                                59,
+                                61,
+                                63,
+                                65,
+                                67,
+                                69,
+                                71,
+                                73,
+                                75,
+                                77,
+                                79,
+                                81
+                            ]
+                        }
+                    ]
+                },
+                "BaseWolfDamage": {
+                    "text": "25/30/35/40/45 (+20% varázserő) (+20% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% varázserő",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bónusz sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentWolfDamage": {
+                    "text": "1.5% (+1% jelzőnként)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.015
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1% jelzőnként",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{fe248f68}": {
+                    "text": "150% / 100 célpont aktuális életereje (+100% / 100 célpont aktuális életereje jelzőnként)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks*target's current health",
+                            "text": "100% / 100 célpont aktuális életereje jelzőnként",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "150% / 100 célpont aktuális életereje",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CloneADRatio": [
+                            0.1
+                        ],
+                        "CloneBasePercentDamage": [
+                            0.01
+                        ],
+                        "CloneDamageFlat": [
+                            10,
+                            15,
+                            20,
+                            25,
+                            30
+                        ],
+                        "ClonePercentDamagePerBounty": [
+                            0.005
+                        ]
+                    },
+                    "formulas": {
+                        "BaseWolfDamage": {
+                            "text": "10/15/20/25/30 (+20% varázserő) (+10% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% varázserő",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% bónusz sebzés",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentWolfDamage": {
+                            "text": "1% (+0.5% jelzőnként)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% jelzőnként",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "{fe248f68}": {
+                            "text": "100% / 100 célpont aktuális életereje (+50% / 100 célpont aktuális életereje jelzőnként)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "stacks*target's current health",
+                                    "text": "50% / 100 célpont aktuális életereje jelzőnként",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "target's current health",
+                                    "text": "100% / 100 célpont aktuális életereje",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: Kindred mozgás és támadás közben jelzőket gyűjt. A 100. jelzőnél Kindred következő támadása visszatölt legfeljebb 47–81 (Szint 1–18) életerőt a hiányzó életerő alapján.\nAktív: Kindred a sajátjaként jelöl ki egy területet, és arra utasítja Farkast, hogy harapja meg a Bárány által legutoljára megtámadott ellenfelet. Farkas harapása 10/15/20/25/30 (+20% varázserő) (+10% bónusz sebzés) plusz 1% (+0.5% jelzőnként) jelenlegi életerővel arányos varázssebzést okoz.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> Kindred mozgás és támadás közben jelzőket gyűjt. A 100. jelzőnél Kindred következő támadása visszatölt legfeljebb <healing><number of=\"AttackHeal\">47–81 (Szint 1–18)</number> életerőt</healing> a hiányzó életerő alapján.<br><br><spellActive>Aktív:</spellActive> Kindred a sajátjaként jelöl ki egy területet, és arra utasítja Farkast, hogy harapja meg a Bárány által legutoljára megtámadott ellenfelet. Farkas harapása <magicDamage><number of=\"BaseWolfDamage\">10/15/20/25/30 (+20% varázserő) (+10% bónusz sebzés)</number></magicDamage> plusz <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1% (+0.5% jelzőnként)</number> jelenlegi életerővel arányos varázssebzést</magicDamage> okoz."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredWPassiveHealMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                560
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KindredEWrapper",
+            "name": "Fokozódó rettenet",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Bárány egy pontos lövéssel lelassítja a célpontot. Ha Bárány további két alkalommal eltalálja a célpontot, a harmadik támadás helyett Farkast küldi az ellenfélre, és ezzel jelentős sebzést okoz az áldozatnak.",
+            "description": "Kindred legyengít egy ellenfelet, és 1.5 másodpercre 30% (+5% / 100 varázserő)-kal lelassítja.\nKindred 4 másodpercen belüli harmadik támadása az adott célpont ellen uszítja Farkast, aki ráugrik az ellenfélre, további 80/110/140/170/200 (+100% bónusz sebzés) (+40/55/70/85/100 × kritikus csapási esély) (+50% bónusz sebzés × kritikus csapási esély) plusz a hiányzó életerő 5% (+2.5% × kritikus csapási esély) (+0.5% jelzőnként) (+0.25% × kritikus csapási esély jelzőnként)-ával egyenlő fizikai sebzést okozva.",
+            "details": "A sebzés a kritikus csapási eséllyel és sebzéssel arányosan nő, 50%-os hatékonyság mellett.\nA hiányzó életerővel arányos sebzés legfeljebb 200 lehet dzsungelszörnyek ellen.",
+            "markup": "Kindred legyengít egy ellenfelet, és <number of=\"SlowDuration\">1.5</number> másodpercre <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 varázserő)</number>-kal <status>lelassítja</status>.<br><br>Kindred <number of=\"TotalDuration\">4</number> másodpercen belüli harmadik támadása az adott célpont ellen uszítja Farkast, aki ráugrik az ellenfélre, további <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% bónusz sebzés) (+40/55/70/85/100 × kritikus csapási esély) (+50% bónusz sebzés × kritikus csapási esély)</number></physicalDamage> plusz a <physicalDamage>hiányzó életerő <number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">5% (+2.5% × kritikus csapási esély) (+0.5% jelzőnként) (+0.25% × kritikus csapási esély jelzőnként)</number>-ával egyenlő fizikai sebzést</physicalDamage> okozva.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "14/12.5/11/9.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BasePercentDamage": [
+                    0.05
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "CritMod": [
+                    0.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "SlowAPRatio": [
+                    0.05
+                ],
+                "SlowAmount": [
+                    30
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "StacksToProc": [
+                    4
+                ],
+                "TotalDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "80/110/140/170/200 (+100% bónusz sebzés) (+40/55/70/85/100 × kritikus csapási esély) (+50% bónusz sebzés × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-50% bónusz sebzés × kritikus csapási esély",
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "100% bónusz sebzés × kritikus csapási esély",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-40/-55/-70/-85/-100 × kritikus csapási esély",
+                            "values": [
+                                -40,
+                                -55,
+                                -70,
+                                -85,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "80/110/140/170/200 × kritikus csapási esély",
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "CritDamage": {
+                    "text": "7.5% (+5% × kritikus csapás bónusz sebzése) (+3.75% × kritikus csapási esély) (+0.75% jelzőnként) (+2.5% × kritikus csapás bónusz sebzése × kritikus csapási esély) (+0.5% × kritikus csapás bónusz sebzése jelzőnként) (+0.375% × kritikus csapási esély jelzőnként) (+0.25% × kritikus csapás bónusz sebzése × kritikus csapási esély jelzőnként)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "5% × kritikus csapás bónusz sebzése",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "-2.5% × kritikus csapás bónusz sebzése × kritikus csapási esély",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage",
+                            "text": "5% × kritikus csapás bónusz sebzése × kritikus csapási esély",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage*stacks",
+                            "text": "0.5% × kritikus csapás bónusz sebzése × kritikus csapási esély jelzőnként",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*stacks",
+                            "text": "-0.25% × kritikus csapás bónusz sebzése × kritikus csapási esély jelzőnként",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*stacks",
+                            "text": "0.5% × kritikus csapás bónusz sebzése jelzőnként",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-3.75% × kritikus csapási esély",
+                            "values": [
+                                -0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "7.5% × kritikus csapási esély",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.75% × kritikus csapási esély jelzőnként",
+                            "values": [
+                                0.00375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.375% × kritikus csapási esély jelzőnként",
+                            "values": [
+                                -0.00375
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.75% jelzőnként",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PercentBiteDamage": {
+                    "text": "5% (+2.5% × kritikus csapási esély) (+0.5% jelzőnként) (+0.25% × kritikus csapási esély jelzőnként)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-2.5% × kritikus csapási esély",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "5% × kritikus csapási esély",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.5% × kritikus csapási esély jelzőnként",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.25% × kritikus csapási esély jelzőnként",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5% jelzőnként",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "30 (+5% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% varázserő",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentDamage": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "CritDamage": {
+                            "text": "3% (+2% × kritikus csapás bónusz sebzése) (+1.5% × kritikus csapási esély) (+0.75% jelzőnként) (+1% × kritikus csapás bónusz sebzése × kritikus csapási esély) (+0.5% × kritikus csapás bónusz sebzése jelzőnként) (+0.375% × kritikus csapási esély jelzőnként) (+0.25% × kritikus csapás bónusz sebzése × kritikus csapási esély jelzőnként)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "2% × kritikus csapás bónusz sebzése",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance",
+                                    "text": "-1% × kritikus csapás bónusz sebzése × kritikus csapási esély",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage",
+                                    "text": "2% × kritikus csapás bónusz sebzése × kritikus csapási esély",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage*stacks",
+                                    "text": "0.5% × kritikus csapás bónusz sebzése × kritikus csapási esély jelzőnként",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*stacks",
+                                    "text": "-0.25% × kritikus csapás bónusz sebzése × kritikus csapási esély jelzőnként",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*stacks",
+                                    "text": "0.5% × kritikus csapás bónusz sebzése jelzőnként",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1.5% × kritikus csapási esély",
+                                    "values": [
+                                        -0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "3% × kritikus csapási esély",
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.75% × kritikus csapási esély jelzőnként",
+                                    "values": [
+                                        0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.375% × kritikus csapási esély jelzőnként",
+                                    "values": [
+                                        -0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.75% jelzőnként",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentBiteDamage": {
+                            "text": "2% (+1% × kritikus csapási esély) (+0.5% jelzőnként) (+0.25% × kritikus csapási esély jelzőnként)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1% × kritikus csapási esély",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "2% × kritikus csapási esély",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.5% × kritikus csapási esély jelzőnként",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.25% × kritikus csapási esély jelzőnként",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% jelzőnként",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kindred legyengít egy ellenfelet, és 1.5 másodpercre 30% (+5% / 100 varázserő)-kal lelassítja.\nKindred 4 másodpercen belüli harmadik támadása az adott célpont ellen uszítja Farkast, aki ráugrik az ellenfélre, további 80/110/140/170/200 (+100% bónusz sebzés) (+40/55/70/85/100 × kritikus csapási esély) (+50% bónusz sebzés × kritikus csapási esély) plusz a hiányzó életerő 2% (+1% × kritikus csapási esély) (+0.5% jelzőnként) (+0.25% × kritikus csapási esély jelzőnként)-ával egyenlő fizikai sebzést okozva.",
+                    "markup": "Kindred legyengít egy ellenfelet, és <number of=\"SlowDuration\">1.5</number> másodpercre <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 varázserő)</number>-kal <status>lelassítja</status>.<br><br>Kindred <number of=\"TotalDuration\">4</number> másodpercen belüli harmadik támadása az adott célpont ellen uszítja Farkast, aki ráugrik az ellenfélre, további <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% bónusz sebzés) (+40/55/70/85/100 × kritikus csapási esély) (+50% bónusz sebzés × kritikus csapási esély)</number></physicalDamage> plusz a <physicalDamage>hiányzó életerő <number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">2% (+1% × kritikus csapási esély) (+0.5% jelzőnként) (+0.25% × kritikus csapási esély jelzőnként)</number>-ával egyenlő fizikai sebzést</physicalDamage> okozva."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredE",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredESpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredEWolfMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KindredR",
+            "name": "A béke szigete",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Bárány a kijelölt területen belül minden élőlényt megóv a haláltól. A hatás időtartama alatt senki sem halhat meg. Az időtartam végén gyógyítja az egységeket.",
+            "description": "Kindred 4 másodpercre megáldja a földet, így ez idő alatt ezen a területen semmilyen szövetséges, ellenfél vagy semleges egység nem halhat meg. Ha az egységek életereje 10% alá csökken, semmilyen további sebzés vagy gyógyítás nem hat rájuk, amíg a zónában tartózkodnak.\nA hatóidő végén a területen belül tartózkodó összes egység 225/300/375 életerőt nyer vissza.",
+            "markup": "Kindred <number of=\"BuffDuration\">4</number> másodpercre megáldja a földet, így ez idő alatt ezen a területen semmilyen szövetséges, ellenfél vagy semleges egység nem halhat meg. Ha az egységek életereje 10% alá csökken, semmilyen további sebzés vagy gyógyítás nem hat rájuk, amíg a zónában tartózkodnak.<br><br>A hatóidő végén a területen belül tartózkodó összes egység <healing><number of=\"HealFlat\">225/300/375</number> életerőt</healing> nyer vissza.",
+            "levelUp": [
+                {
+                    "name": "Gyógyítás",
+                    "text": "225/300/375"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    530
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "HealFlat": [
+                    225,
+                    300,
+                    375
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredRSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Alaptámadás",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01399
+        }
+    ],
+    "attack": {
+        "castTime": 0.28070176,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KindredBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KindredCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

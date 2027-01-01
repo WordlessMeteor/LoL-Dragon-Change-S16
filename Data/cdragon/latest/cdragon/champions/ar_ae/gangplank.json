@@ -1,0 +1,852 @@
+{
+    "id": 41,
+    "alias": "Gangplank",
+    "name": "غانغ بلانك",
+    "title": "وباء المياه المالحة",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/41.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GangplankPassive",
+            "name": "الامتحان بالنار",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_passive.png",
+            "ranks": 1,
+            "summary": "كل بضع ثوان، يتسبب هجوم غانك بلانك القريب بإشعال النار في خصمه.",
+            "description": "تؤدي هجمات غانغ بلانك عند القتال القريب إلى إشعال الهدف، مما يلحق 50–250 (المستوى 1–18) (+100% ضرر الهجوم الإضافي) ضرر حقيقي إضافي خلال 2.5ث ويمنح غانغ بلانك 15–30% (المستوى 1–18) سرعة حركة لمدة 2ث.\nيجدد تدمير برميل البارود فترة التبريد ويمنح غانغ بلانك نفس المقدار من سرعة الحركة.",
+            "details": "تلحق ضررًا بنسبة 50% بأبراج الحماية.\nمفاوضة قتالية لا تطبّق هذه القدرة.",
+            "markup": "تؤدي هجمات غانغ بلانك عند القتال القريب إلى إشعال الهدف، مما يلحق <trueDamage><number of=\"TotalDamage\">50–250 (المستوى 1–18) (+100% ضرر الهجوم الإضافي)</number> ضرر حقيقي</trueDamage> إضافي خلال <number of=\"DoTDuration\">2.5</number>ث ويمنح غانغ بلانك <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15–30% (المستوى 1–18)</number> سرعة حركة</speed> لمدة <number of=\"MoveSpeedDuration\">2</number>ث.<br><br>يجدد تدمير <keywordMajor>برميل البارود</keywordMajor> فترة التبريد ويمنح غانغ بلانك نفس المقدار من <speed>سرعة الحركة</speed>.",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Cooldown": [
+                    15
+                ],
+                "DoTDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "TurretDamageMult": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "15–30% (المستوى 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.158824,
+                                0.167647,
+                                0.176471,
+                                0.185294,
+                                0.194118,
+                                0.202941,
+                                0.211765,
+                                0.220588,
+                                0.229412,
+                                0.238235,
+                                0.247059,
+                                0.255882,
+                                0.264706,
+                                0.273529,
+                                0.282353,
+                                0.291176,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–250 (المستوى 1–18) (+100% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                61.7647,
+                                73.5294,
+                                85.2941,
+                                97.0588,
+                                108.824,
+                                120.588,
+                                132.353,
+                                144.118,
+                                155.882,
+                                167.647,
+                                179.412,
+                                191.176,
+                                202.941,
+                                214.706,
+                                226.471,
+                                238.235,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            10
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GangplankQWrapper",
+            "name": "مفاوضة قتالية",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4.5
+            ],
+            "cost": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "50/45/40/35/30 المانا",
+            "range": [
+                625
+            ],
+            "summary": "تطلق النار على الهدف، ويتم نهب الذهب عن كل وحدة معادية مقتولة.",
+            "description": "يطلق غانغ بلانك رصاصة ملحقًا 10/40/70/100/130 (+100% ضرر الهجوم) ضرر مادي. إذا تسبب ذلك في قتل الهدف، فإن غانغ بلانك يكسب 3/4/5/6/7 ذهب إضافي و 4/5/6/7/8 ثعابين فضية إضافية.\nيستطيع غانغ بلانك إنفاق الثعابين الفضية في المتجر لترقية الوابل المدفعي.",
+            "details": "تطبق الطلقة تأثيرات الإصابة (باستثناء الامتحان بالنار) وبوسعها توجيه ضربة حرجة تلحق 20/80/140/200/260 (+200% ضرر الهجوم) ضرر مادي.",
+            "markup": "يطلق غانغ بلانك رصاصة ملحقًا <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% ضرر الهجوم)</number> ضرر مادي</physicalDamage>. إذا تسبب ذلك في قتل الهدف، فإن غانغ بلانك يكسب 3/4/5/6/7 ذهب إضافي و 4/5/6/7/8 ثعابين فضية إضافية.<br><br>يستطيع غانغ بلانك إنفاق الثعابين الفضية في المتجر لترقية <spellName>الوابل المدفعي</spellName>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "الذهب المنهوب",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "ثعابين الفضة المنهوبة",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "CherryRatio": [
+                    0.07
+                ],
+                "CritDamageMod": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldProc": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "ManaRefundPercent": [
+                    0
+                ],
+                "PlunderThreshold": [
+                    500
+                ],
+                "SSProc": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "SpellDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "ShotCrit": {
+                    "text": "20/80/140/200/260 (+200% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/80/140/200/260",
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "ShotDamage": {
+                    "text": "10/40/70/100/130 (+100% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "يطلق غانغ بلانك رصاصة ملحقًا 10/40/70/100/130 (+100% ضرر الهجوم) ضرر مادي. ضد الأبطال، يكسب غانغ بلانك 7% من الضرر الملحق كذهب وثعابين فضية. إذا تسبب ذلك في قتل الهدف، فإن غانغ بلانك يكسب 3/4/5/6/7 ذهب إضافي و 4/5/6/7/8 ثعابين فضية إضافية.\nيستطيع غانغ بلانك إنفاق الثعابين الفضية في المتجر لترقية الوابل المدفعي.",
+                    "markup": "يطلق غانغ بلانك رصاصة ملحقًا <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% ضرر الهجوم)</number> ضرر مادي</physicalDamage>. ضد الأبطال، يكسب غانغ بلانك <number of=\"CherryRatio\" times=\"100\" unit=\"%\">7%</number> من الضرر الملحق كذهب وثعابين فضية. إذا تسبب ذلك في قتل الهدف، فإن غانغ بلانك يكسب 3/4/5/6/7 ذهب إضافي و 4/5/6/7/8 ثعابين فضية إضافية.<br><br>يستطيع غانغ بلانك إنفاق الثعابين الفضية في المتجر لترقية <spellName>الوابل المدفعي</spellName>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "GangplankQProceed",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                },
+                {
+                    "spell": "GangplankQProceedCrit",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "GangplankW",
+            "name": "الليمون الشافي",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 المانا",
+            "summary": "تأكل الليمون للتعافي من تأثيرات إعاقة التحكم واستعادة الصحة.",
+            "description": "يستهلك غانغ بلانك كمية كبيرة من فاكهة الليمون، مما يزيل كل تأثيرات الإعاقة ويستعيد 45/70/95/120/145 (+90% قوة القدرة) بالإضافة إلى 13% من الصحة الناقصة.",
+            "markup": "يستهلك غانغ بلانك كمية كبيرة من فاكهة الليمون، مما يزيل كل تأثيرات <status>الإعاقة</status> ويستعيد <healing><number of=\"BaseHealth\">45/70/95/120/145 (+90% قوة القدرة)</number> بالإضافة إلى <number of=\"PercentHeal\" unit=\"%\">13%</number> من الصحة الناقصة</healing>.",
+            "levelUp": [
+                {
+                    "name": "العلاج",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BuffDuration_unused": [
+                    0.25
+                ],
+                "HasteAmount": [
+                    200
+                ],
+                "PercentHeal": [
+                    13
+                ],
+                "SteroidAmount_unused": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ]
+            },
+            "formulas": {
+                "BaseHealth": {
+                    "text": "45/70/95/120/145 (+90% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% قوة القدرة",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GangplankE",
+            "name": "برميل البارود",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_e.png",
+            "ranks": 5,
+            "costText": "بلا تكاليف",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "يكشف غانغ بلانك برميل بارود في الموقع المستهدف. إذا هاجمه، ينفجر، مما ينشر ضرر الهجوم إلى الأعداء في المنطقة، ويبطئهم.",
+            "description": "يضع غانغ بلانك برميل بارود يمكن مهاجمته من قبل غانغ بلانك والأبطال المعادين لمدة 25ث. عندما يدمر عدو البرميل، يزال فتيله. عندما يدمره غانغ بلانك، فإنه ينفجر مما يتسبب في أثر إبطاء بنسبة 40/50/60/70/80% لمدة 2ث وإلحاق ضرر هجوم، مع تجاهل نسبة 40% من الدروع. يتلقّى الأبطال 75/95/115/135/155 ضرر مادي إضافي.\nتتلاشى صحة البرميل تدريجيًا كل 2/1/0.5 (المستوى 1/7/13)ث. تتسبب انفجارات البراميل في تفجير البراميل الأخرى ويكون مدى انفجاراتها متداخلًا، لكنها لا تلحق الضرر ضد نفس الهدف أكثر من مرة. إن تفعيل انفجارات البراميل باستخدام مفاوضة قتالية يمنح ذهبًا إضافيًا عن الأهداف المقتولة.",
+            "details": "يزيد معدل تلاشي البرميل في المستويين 7 و 13.",
+            "markup": "يضع غانغ بلانك برميل بارود يمكن مهاجمته من قبل غانغ بلانك والأبطال المعادين لمدة <number of=\"BarrelDuration\">25</number>ث. عندما يدمر عدو البرميل، يزال فتيله. عندما يدمره غانغ بلانك، فإنه ينفجر مما يتسبب في أثر <status>إبطاء</status> بنسبة <number of=\"FinalSlowAmount\" unit=\"%\">40/50/60/70/80%</number> لمدة <number of=\"DebuffDuration\">2</number>ث وإلحاق <physicalDamage>ضرر هجوم</physicalDamage>، مع تجاهل نسبة <number of=\"BarrelArmorPenetration\" unit=\"%\">40%</number> من الدروع. يتلقّى الأبطال <physicalDamage><number of=\"BonusDamageToChampions\">75/95/115/135/155</number> ضرر مادي</physicalDamage> إضافي.<br><br>تتلاشى صحة البرميل تدريجيًا كل <number of=\"BarrelDecayTime\">2/1/0.5 (المستوى 1/7/13)</number>ث. تتسبب انفجارات البراميل في تفجير البراميل الأخرى ويكون مدى انفجاراتها متداخلًا، لكنها لا تلحق الضرر ضد نفس الهدف أكثر من مرة. إن تفعيل انفجارات البراميل باستخدام <spellName>مفاوضة قتالية</spellName> يمنح ذهبًا إضافيًا عن الأهداف المقتولة.",
+            "levelUp": [
+                {
+                    "name": "الضرر الإضافي ضد الأبطال",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "الشحنات القصوى",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "فترة إعادة الشحن",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "BarrelArmorPenetration": [
+                    40
+                ],
+                "BarrelBaseDecay": [
+                    2
+                ],
+                "BarrelDuration": [
+                    25
+                ],
+                "BarrelEnemyGoldBounty": [
+                    10
+                ],
+                "BarrelSlow": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "BonusDamageToChampions": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "CooldownBetweenBarrels": [
+                    0.5
+                ],
+                "DebuffDuration": [
+                    2
+                ],
+                "MaxBarrels": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MinionDamagePercentage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BarrelDecayTime": {
+                    "text": "2/1/0.5 (المستوى 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FinalSlowAmount": {
+                    "text": "40/50/60/70/80",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GangplankEBarrelFuseMissile",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GangplankR",
+            "name": "الوابل المدفعي",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                30000
+            ],
+            "summary": "يشير غانغ بلانك لسفينته كي تقصف منطقة معينة، مما يبطئ الأعداء ويلحق الضرر بهم.",
+            "description": "يشير غانغ بلانك لسفينته كي تطلق 12 موجة من قذائف المدافع على أي مكان في الخريطة على مدى 8ث. تسبب كل موجة الإبطاء بنسبة 30% لمدة 0.5ث، وتلحق 40/70/100 (+10% قوة القدرة) ضرر سحر. الضرر الأقصى: 480/840/1200 (+120% قوة القدرة)\nيمكن ترقية هذه القدرة في المتجر عبر مفاوضة قتالية.\nإطلاق النار مسموح: تطلق 6 موجات إضافية من قذائف المدفع.\nابنة الموت: تطلق قذيفة مدفع عملاقة تلحق 120/210/300 (+30% قوة القدرة) ضرر حقيقي وتتسبب في إبطاء بنسبة 75% لمدة 1ث.\nرفع المعنويات: يكسب الحلفاء داخل نطاق الوابل المدفعي 40% سرعة حركة لمدة 2ث.",
+            "markup": "يشير غانغ بلانك لسفينته كي تطلق <number of=\"TotalWavesTooltip\">12</number> موجة من قذائف المدافع على أي مكان في الخريطة على مدى <number of=\"ZoneDuration\">8</number>ث. تسبب كل موجة <status>الإبطاء</status> بنسبة <number of=\"SlowPercent\" unit=\"%\">30%</number> لمدة <number of=\"SlowDuration\">0.5</number>ث، وتلحق <magicDamage><number of=\"OneWaveDamage\">40/70/100 (+10% قوة القدرة)</number> ضرر سحر</magicDamage>. الضرر الأقصى: <number of=\"TotalDamageTooltip\">480/840/1200 (+120% قوة القدرة)</number><br><br>يمكن ترقية هذه القدرة في المتجر عبر <spellName>مفاوضة قتالية</spellName>.<br><br><spellName>إطلاق النار مسموح</spellName>: تطلق 6 موجات إضافية من قذائف المدفع.<br><spellName>ابنة الموت</spellName>: تطلق قذيفة مدفع عملاقة تلحق <trueDamage><number of=\"DeathsDaughterDamage\">120/210/300 (+30% قوة القدرة)</number> ضرر حقيقي</trueDamage> وتتسبب في <status>إبطاء</status> بنسبة <number of=\"DeathsDaughterSlow\" unit=\"%\">75%</number> لمدة <number of=\"DeathsDaughterSlowDuration\">1</number>ث.<br><spellName>رفع المعنويات</spellName>: يكسب الحلفاء داخل نطاق الوابل المدفعي <speed><number of=\"RaiseMoraleHaste\" unit=\"%\">40%</number> سرعة حركة</speed> لمدة <number of=\"RaiseMoraleHasteDuration\">2</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر لكل موجة",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "CannonDelay": [
+                    0.5
+                ],
+                "CannonInterval": [
+                    2
+                ],
+                "DamagePerWave": [
+                    40,
+                    70,
+                    100
+                ],
+                "DeathsDaughterBaseDamage": [
+                    120,
+                    210,
+                    300
+                ],
+                "DeathsDaughterSlow": [
+                    75
+                ],
+                "DeathsDaughterSlowDuration": [
+                    1
+                ],
+                "RaiseMoraleHaste": [
+                    40
+                ],
+                "RaiseMoraleHasteDuration": [
+                    2
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    30
+                ],
+                "TotalWavesTooltip": [
+                    12
+                ],
+                "ZoneDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DeathsDaughterDamage": {
+                    "text": "120/210/300 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "OneWaveDamage": {
+                    "text": "40/70/100 (+10% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% قوة القدرة",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "480/840/1200 (+120% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                480,
+                                840,
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% قوة القدرة",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                30000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "تأثير منطقة",
+        "دفقات ضرر"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02443
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

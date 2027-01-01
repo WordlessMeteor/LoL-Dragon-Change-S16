@@ -1,0 +1,819 @@
+{
+    "id": 13,
+    "alias": "Ryze",
+    "name": "Райз",
+    "title": "Рунный маг",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/13.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 124,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 300,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RyzePassive",
+            "name": "Тайное знание",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_p.png",
+            "ranks": 1,
+            "range": [
+                625
+            ],
+            "description": "Максимальный запас маны Райза увеличен на 10% / 100 силы умений. Его умения наносят дополнительный урон в зависимости от дополнительной маны.",
+            "markup": "<scaleMana>Максимальный запас маны</scaleMana> Райза увеличен на <scaleMana><number of=\"PassiveManaCalcTooltip\" unit=\"%\">10% / 100 силы умений</number></scaleMana>. Его умения наносят дополнительный урон в зависимости от <scaleMana>дополнительной маны</scaleMana>.",
+            "values": {
+                "APAmount": [
+                    100
+                ],
+                "PercentManaIncrease": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PassiveManaCalcTooltip": {
+                    "text": "10% силы умений",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "10% силы умений",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{92bc0080}": {
+                    "text": "5% силы умений",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "5% силы умений",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentManaIncrease": [
+                            6.5
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveManaCalcTooltip": {
+                            "text": "6.5% силы умений",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "6.5% силы умений",
+                                    "values": [
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Максимальный запас маны Райза увеличен на 6.5% / 100 силы умений. Его умения наносят дополнительный урон в зависимости от дополнительной маны.",
+                    "markup": "<scaleMana>Максимальный запас маны</scaleMana> Райза увеличен на <scaleMana><number of=\"PassiveManaCalcTooltip\" unit=\"%\">6.5% / 100 силы умений</number></scaleMana>. Его умения наносят дополнительный урон в зависимости от <scaleMana>дополнительной маны</scaleMana>."
+                }
+            },
+            "castRange": [
+                625
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "RyzeQWrapper",
+            "name": "Перегрузка",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                38,
+                36,
+                34,
+                32
+            ],
+            "costText": "40/38/36/34/32 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Пассивно: другие базовые умения Райза сбрасывают перезарядку Перегрузки и дают заряд руны. Если во время применения Перегрузки у Райза есть два заряда руны, он ненадолго ускоряется.\nАктивно: Райз выпускает в выбранном направлении сгусток чистой энергии, нанося урон первому пораженному врагу. Если цель поражена Потоком, Перегрузка наносит дополнительный урон и распространяется на ближайших врагов с Потоком.",
+            "description": "Пассивно: Руническая тюрьма и Волшебный поток сбрасывают перезарядку этого умения и дают заряд руны на 4 сек. (максимум зарядов - 2).\nАктивно: Райз выпускает сгусток энергии, который наносит 75/95/115/135/155 (+60% силы умений) (+2% доп. маны) магического урона первому пораженному врагу. Если цель поражена Потоком, он поглощается, а это умение наносит на 40/70/100% больше урона и распространяется на ближайших врагов с Потоком.\nЕсли во время применения у Райза 2 заряда рун, они поглощаются, а его скорость передвижения увеличивается на 30/35/40/45/50% на 2 сек.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> <spellName>Руническая тюрьма</spellName> и <spellName>Волшебный поток</spellName> сбрасывают перезарядку этого умения и дают заряд руны на <number of=\"RuneDuration\">4</number> сек. (максимум зарядов - <number of=\"MaximumRunes\">2</number>).<br><br><spellActive>Активно:</spellActive> Райз выпускает сгусток энергии, который наносит <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% силы умений) (+2% доп. маны)</number> магического урона</magicDamage> первому пораженному врагу. Если цель поражена <keywordMajor>Потоком</keywordMajor>, он поглощается, а это умение наносит на <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">40/70/100%</number> больше урона и распространяется на ближайших врагов с <keywordMajor>Потоком</keywordMajor>.<br><br>Если во время применения у Райза <number of=\"MaximumRunes\">2</number> заряда рун, они поглощаются, а его <speed>скорость передвижения</speed> увеличивается на <speed><number of=\"MovementSpeedAmount\" unit=\"%\">30/35/40/45/50%</number></speed> на <number of=\"MovementSpeedDuration\">2</number> сек.<br>",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Затраты маны",
+                    "text": "40/38/36/34/32"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "DamageAmp": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "MaximumRunes": [
+                    2
+                ],
+                "MovementSpeedAmount": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "RuneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "75/95/115/135/155 (+60% силы умений) (+2% доп. маны)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                95,
+                                115,
+                                135,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% доп. маны",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "RyzeR:OverloadDamageBonus": {
+                    "text": "40/70/100",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MovementSpeedAmount": [
+                            24,
+                            28,
+                            32,
+                            36,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RyzeR:OverloadDamageBonus": {
+                            "text": "30/50/70",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Пассивно: Руническая тюрьма и Волшебный поток сбрасывают перезарядку этого умения и дают заряд руны на 4 сек. (максимум зарядов - 2).\nАктивно: Райз выпускает сгусток энергии, который наносит 75/95/115/135/155 (+60% силы умений) (+2% доп. маны) магического урона первому пораженному врагу. Если цель поражена Потоком, он поглощается, а это умение наносит на 30/50/70% больше урона и распространяется на ближайших врагов с Потоком.\nЕсли во время применения у Райза 2 заряда рун, они поглощаются, а его скорость передвижения увеличивается на 24/28/32/36/40% на 2 сек.",
+                    "markup": "<spellPassive>Пассивно:</spellPassive> <spellName>Руническая тюрьма</spellName> и <spellName>Волшебный поток</spellName> сбрасывают перезарядку этого умения и дают заряд руны на <number of=\"RuneDuration\">4</number> сек. (максимум зарядов - <number of=\"MaximumRunes\">2</number>).<br><br><spellActive>Активно:</spellActive> Райз выпускает сгусток энергии, который наносит <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% силы умений) (+2% доп. маны)</number> магического урона</magicDamage> первому пораженному врагу. Если цель поражена <keywordMajor>Потоком</keywordMajor>, он поглощается, а это умение наносит на <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">30/50/70%</number> больше урона и распространяется на ближайших врагов с <keywordMajor>Потоком</keywordMajor>.<br><br>Если во время применения у Райза <number of=\"MaximumRunes\">2</number> заряда рун, они поглощаются, а его <speed>скорость передвижения</speed> увеличивается на <speed><number of=\"MovementSpeedAmount\" unit=\"%\">24/28/32/36/40%</number></speed> на <number of=\"MovementSpeedDuration\">2</number> сек.<br>"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeQ",
+                    "speed": 1700,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "RyzeQMissile",
+                    "speed": 1500,
+                    "width": 55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RyzeW",
+            "name": "Руническая тюрьма",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_w.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Мана",
+            "range": [
+                615
+            ],
+            "summary": "Райз заключает цель в клетку из рун, нанося ей урон и уменьшая скорость передвижения. Если цель поражена Потоком, она не замедляется, а обездвиживается.",
+            "description": "Райз наносит 60/90/120/150/180 (+70% силы умений) (+3% доп. маны) магического урона и замедляет цель на 50% на 1.5 сек. Если цель поражена Потоком, она не замедляется, а обездвиживается. Поток при этом поглощается.",
+            "markup": "Райз наносит <magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% силы умений) (+3% доп. маны)</number> магического урона</magicDamage> и <status>замедляет</status> цель на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> на <number of=\"CCDuration\">1.5</number> сек. Если цель поражена <keywordMajor>Потоком</keywordMajor>, она не <status>замедляется</status>, а <status>обездвиживается</status>. <keywordMajor>Поток</keywordMajor> при этом поглощается.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Затраты маны",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "WDamageCalc": {
+                    "text": "60/90/120/150/180 (+70% силы умений) (+3% доп. маны)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "3% доп. маны",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDuration": [
+                            1.25
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "description": "Райз наносит 60/90/120/150/180 (+70% силы умений) (+3% доп. маны) магического урона и замедляет цель на 40% на 1.25 сек. Если цель поражена Потоком, она не замедляется, а обездвиживается. Поток при этом поглощается.",
+                    "markup": "Райз наносит <magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% силы умений) (+3% доп. маны)</number> магического урона</magicDamage> и <status>замедляет</status> цель на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> на <number of=\"CCDuration\">1.25</number> сек. Если цель поражена <keywordMajor>Потоком</keywordMajor>, она не <status>замедляется</status>, а <status>обездвиживается</status>. <keywordMajor>Поток</keywordMajor> при этом поглощается."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RyzeE",
+            "name": "Волшебный поток",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_e.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5,
+                3.25,
+                3,
+                2.75,
+                2.5
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Мана",
+            "range": [
+                615
+            ],
+            "summary": "Райз выпускает сферу чистой магической энергии, которая наносит урон цели и ослабляет всех врагов поблизости. Умения Райза получают дополнительные эффекты против ослабленных врагов.",
+            "description": "Райз выпускает сферу, которая наносит 60/90/120/150/180 (+60% силы умений) (+2% доп. маны) магического урона, а также накладывает Поток на цель и врагов поблизости на 4 сек. Если на цель уже наложен Поток, дальность распространения увеличивается.",
+            "markup": "Райз выпускает сферу, которая наносит <magicDamage><number of=\"EDamageCalc\">60/90/120/150/180 (+60% силы умений) (+2% доп. маны)</number> магического урона</magicDamage>, а также накладывает <keywordMajor>Поток</keywordMajor> на цель и врагов поблизости на <number of=\"DebuffDuration\">4</number> сек. Если на цель уже наложен <keywordMajor>Поток</keywordMajor>, дальность распространения увеличивается.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "3.5/3.25/3/2.75/2.5"
+                },
+                {
+                    "name": "Затраты маны",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BounceRadius": [
+                    350
+                ],
+                "BounceRadiusLargeUnit": [
+                    400
+                ],
+                "BounceRadiusQLargeUnit": [
+                    500
+                ],
+                "BounceRadiusQSmallUnit": [
+                    350
+                ],
+                "DamageAmp": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/90/120/150/180 (+60% силы умений) (+2% доп. маны)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% доп. маны",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RyzeE",
+                    "speed": 4000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "RyzeEMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RyzeR",
+            "name": "Искривление пространства",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                3000
+            ],
+            "summary": "Пассивно: Перегрузка наносит больше урона целям, пораженным Потоком.\nАктивно: Райз открывает портал в место неподалеку. Спустя несколько секунд все союзники, находящиеся в зоне действия портала, переносятся в выбранное место.",
+            "description": "Пассивно: если цель поражена Потоком, Перегрузка наносит на 40/70/100% больше урона.\nАктивно: Райз открывает портал в указанную точку. Через 2 сек. все союзники, находящиеся в области действия портала, переносятся в выбранное место.",
+            "details": "Если на Райза накладывают эффекты обездвиживания или нейтрализации, создание портала прерывается.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> если цель поражена <keywordMajor>Потоком</keywordMajor>, <spellName>Перегрузка</spellName> наносит на <number of=\"OverloadDamageBonus\" unit=\"%\">40/70/100%</number> больше урона.<br><br><spellActive>Активно:</spellActive> Райз открывает портал в указанную точку. Через <number of=\"ChargeTimeTooltip\">2</number> сек. все союзники, находящиеся в области действия портала, переносятся в выбранное место.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "180/160/140"
+                },
+                {
+                    "name": "Увеличение урона от Перегрузки",
+                    "text": "40/70/100%"
+                }
+            ],
+            "values": {
+                "AllyIndicatorBuffDuration": [
+                    0.75
+                ],
+                "ChargeTime": [
+                    2.1
+                ],
+                "ChargeTimeTooltip": [
+                    2
+                ],
+                "HealPercentMinionMod": [
+                    0.33
+                ],
+                "MinimumCastRange": [
+                    1000
+                ],
+                "OverloadDamageBonus": [
+                    40,
+                    70,
+                    100
+                ],
+                "OverloadHealPercent": [
+                    20,
+                    25,
+                    30
+                ],
+                "TeleportTime": [
+                    0.65
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OverloadDamageBonus": [
+                            30,
+                            50,
+                            70
+                        ]
+                    },
+                    "description": "Пассивно: если цель поражена Потоком, Перегрузка наносит на 30/50/70% больше урона.\nАктивно: Райз открывает портал в указанную точку. Через 2 сек. все союзники, находящиеся в области действия портала, переносятся в выбранное место.",
+                    "markup": "<spellPassive>Пассивно:</spellPassive> если цель поражена <keywordMajor>Потоком</keywordMajor>, <spellName>Перегрузка</spellName> наносит на <number of=\"OverloadDamageBonus\" unit=\"%\">30/50/70%</number> больше урона.<br><br><spellActive>Активно:</spellActive> Райз открывает портал в указанную точку. Через <number of=\"ChargeTimeTooltip\">2</number> сек. все союзники, находящиеся в области действия портала, переносятся в выбранное место."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeR2",
+                    "speed": 4000,
+                    "width": 55,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Боевой маг",
+        "Стаб. урон"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01165
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RyzeBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack4",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

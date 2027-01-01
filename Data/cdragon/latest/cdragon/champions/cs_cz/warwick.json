@@ -1,0 +1,755 @@
+{
+    "id": 19,
+    "alias": "Warwick",
+    "name": "Warwick",
+    "title": "Běsnící hněv Zaunu",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.4,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 99,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "WarwickP",
+            "name": "Věčná žízeň",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickp.png",
+            "ranks": 1,
+            "summary": "Warwickovy základní útoky způsobují bonusové magické poškození. Pokud má Warwick méně než 50 % zdraví, vyléčí se ve výši způsobeného poškození. Pokud má Warwick méně než 25 % zdraví, účinnost tohoto léčení se ztrojnásobí.",
+            "description": "Warwickovy útoky způsobují při zásahu dodatečných 6–55 (Úroveň 1–18) (+10% SS) (+15% bonusového ÚP) bodů magického poškození.\nPokud má Warwick méně než 50% zdraví, vyléčí se zároveň ve výši 100% poškození způsobeného Věčnou žízní. Má-li Warwick méně než 25% zdraví, zvyšuje se účinnost léčení na 250% způsobeného poškození.",
+            "markup": "Warwickovy útoky způsobují při zásahu dodatečných <magicDamage><number of=\"OnHitDamage\">6–55 (Úroveň 1–18) (+10% SS) (+15% bonusového ÚP)</number> bodů magického poškození</magicDamage>.<br><br>Pokud má Warwick méně než <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> zdraví, vyléčí se zároveň ve výši <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> poškození způsobeného <keywordMajor>Věčnou žízní</keywordMajor></healing>. Má-li Warwick méně než <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> zdraví, zvyšuje se účinnost léčení na <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">250%</number> způsobeného poškození</healing>.",
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "APRatio": [
+                    0.1
+                ],
+                "EmpoweredHealingRatio": [
+                    2.5
+                ],
+                "EmpoweredHealingThreshold": [
+                    0.25
+                ],
+                "HealingRatio": [
+                    1
+                ],
+                "HealingThreshold": [
+                    0.5
+                ],
+                "HealthRestoreSlushTime": [
+                    1.55
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "6–55 (Úroveň 1–18) (+10% SS) (+15% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                8.88235,
+                                11.7647,
+                                14.6471,
+                                17.5294,
+                                20.4118,
+                                23.2941,
+                                26.1765,
+                                29.0588,
+                                31.9412,
+                                34.8235,
+                                37.7059,
+                                40.5882,
+                                43.4706,
+                                46.3529,
+                                49.2353,
+                                52.1176,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SS",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% bonusového ÚP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EmpoweredHealingRatio": [
+                            3
+                        ]
+                    },
+                    "description": "Warwickovy útoky způsobují při zásahu dodatečných 6–55 (Úroveň 1–18) (+10% SS) (+15% bonusového ÚP) bodů magického poškození.\nPokud má Warwick méně než 50% zdraví, vyléčí se zároveň ve výši 100% poškození způsobeného Věčnou žízní. Má-li Warwick méně než 25% zdraví, zvyšuje se účinnost léčení na 300% způsobeného poškození.",
+                    "markup": "Warwickovy útoky způsobují při zásahu dodatečných <magicDamage><number of=\"OnHitDamage\">6–55 (Úroveň 1–18) (+10% SS) (+15% bonusového ÚP)</number> bodů magického poškození</magicDamage>.<br><br>Pokud má Warwick méně než <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> zdraví, vyléčí se zároveň ve výši <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> poškození způsobeného <keywordMajor>Věčnou žízní</keywordMajor></healing>. Má-li Warwick méně než <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> zdraví, zvyšuje se účinnost léčení na <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">300%</number> způsobeného poškození</healing>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "WarwickQ",
+            "name": "Čelisti bestie",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                365
+            ],
+            "summary": "Warwick se vrhne kupředu a zahryzne se do svého cíle, čímž mu způsobí poškození podle maximálního zdraví cíle a stejnou měrou se vyléčí.",
+            "description": "Stisknutí: Warwick se vrhne kupředu a zahryzne se do cíle, čímž mu způsobí magické poškození ve výši 120% ÚP (+100% SS) bodů plus 6/7/8/9/10% maximálního zdraví a sám se vyléčí ve výši 25/37.5/50/62.5/75% tohoto poškození.\nPodržení: Warwick se vrhne kupředu, zakousne se pevně do cíle a skočí za něj. Dokud Warwick svůj cíl drží, následuje každý jeho pohyb. Po uvolnění sevření způsobí schopnost uvedené poškození a léčení.",
+            "details": "Tato schopnost aplikuje zásahové a útočné efekty a nemůže způsobit kritický zásah.\nDokud Warwick drží svůj cíl, je imunní vůči vynuceným přesunům.",
+            "markup": "<tap>Stisknutí:</tap> Warwick se vrhne kupředu a zahryzne se do cíle, čímž mu způsobí <magicDamage>magické poškození ve výši <number of=\"BaseBiteDamage\">120% ÚP (+100% SS)</number> bodů plus <number of=\"TargetPercentHPDamage\" unit=\"%\">6/7/8/9/10%</number> maximálního zdraví</magicDamage> a sám se <healing>vyléčí ve výši <number of=\"LifestealPercent\" unit=\"%\">25/37.5/50/62.5/75%</number> tohoto poškození</healing>.<br><br><hold>Podržení:</hold> Warwick se vrhne kupředu, zakousne se pevně do cíle a skočí za něj. Dokud Warwick svůj cíl drží, následuje každý jeho pohyb. Po uvolnění sevření způsobí schopnost uvedené poškození a léčení.",
+            "levelUp": [
+                {
+                    "name": "Léčení",
+                    "text": "25/37.5/50/62.5/75%"
+                },
+                {
+                    "name": "Poškození dle procenta zdraví",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BiteZoneLength": [
+                    450
+                ],
+                "CheatLength": [
+                    200
+                ],
+                "CheatLengthMoveBlock": [
+                    300
+                ],
+                "HPDamageCap": [
+                    150,
+                    165,
+                    180,
+                    195,
+                    210
+                ],
+                "LifestealPercent": [
+                    25,
+                    37.5,
+                    50,
+                    62.5,
+                    75
+                ],
+                "QCastRangeOverride": [
+                    425
+                ],
+                "TargetPercentHPDamage": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "120% ÚP (+100% SS)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% ÚP",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.5
+            ],
+            "castRange": [
+                365
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "WarwickW",
+            "name": "Krvavý lov",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickw.png",
+            "ranks": 5,
+            "cooldown": [
+                80,
+                70,
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                3
+            ],
+            "range": [
+                4000
+            ],
+            "summary": "Warwick vycítí nepřátele s méně než 50 % zdraví a získá vyšší rychlost pohybu, když se pohybuje směrem k nim, a také se mu proti nim zvýší rychlost útoků. Když jejich zdraví klesne pod 25 %, Warwick začne běsnit a tyto bonusy se ztrojnásobí.",
+            "description": "Pasivní efekt: Warwick dokáže vycítit šampiony, kteří mají méně než 50 % zdraví, a při přesunu směrem k nim získává 35/42.5/50/57.5/65% k rychlosti pohybu. Schopnosti a útoky používané proti nepřátelům s méně než 50 % zdraví mají 70/80/90/100/110% k rychlosti útoků. Vůči nepřátelům s méně než 25 % zdraví je síla těchto efektů o 200 % vyšší.\nAktivace: Warwick nakrátko vycítí všechny nepřátele a na 8 sekund získá pasivní efekt této schopnosti proti nejbližšímu šampionovi, a to bez ohledu na jeho zdraví. Nenajde-li žádné šampiony, zkrátí se přebíjecí doba této schopnosti o 30 %.",
+            "details": "Warwick může pasivně vycítit pouze nepřátele, jimž kleslo zdraví pod 50 % díky jeho spojencům.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Warwick dokáže vycítit šampiony, kteří mají méně než 50 % zdraví, a při přesunu směrem k nim získává <speed><number of=\"PassiveMSBonus\" unit=\"%\">35/42.5/50/57.5/65%</number> k rychlosti pohybu</speed>. Schopnosti a útoky používané proti nepřátelům s méně než 50 % zdraví mají <speed><number of=\"PassiveASBonus\" unit=\"%\">70/80/90/100/110%</number> k rychlosti útoků</speed>. Vůči nepřátelům s méně než 25 % zdraví je síla těchto efektů o 200 % vyšší. <br><br><spellActive>Aktivace:</spellActive> Warwick nakrátko vycítí všechny nepřátele a na 8 sekund získá pasivní efekt této schopnosti proti nejbližšímu šampionovi, a to bez ohledu na jeho zdraví. Nenajde-li žádné šampiony, zkrátí se přebíjecí doba této schopnosti o 30 %.",
+            "levelUp": [
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "35/42.5/50/57.5/65%"
+                },
+                {
+                    "name": "Rychlost útoků",
+                    "text": "70/80/90/100/110%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "80/70/60/50/40"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "Duration": [
+                    8
+                ],
+                "FirstHPThreshold": [
+                    0.5
+                ],
+                "MSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "MoveSpeedBonus": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "NoTargetCDReduction": [
+                    0.7
+                ],
+                "PassiveASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "PassiveASDuration": [
+                    1.25
+                ],
+                "PassiveMSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "SecondHPThreshold": [
+                    0.25
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                4000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WarwickE",
+            "name": "Divoké zavytí",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwicke.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                375
+            ],
+            "summary": "Warwickovi bude působeno nižší poškození po dobu 2,5 sekund. Poté (nebo při opětovné aktivaci) Warwick zavyje a přinutí tak okolní nepřátele dát se na útěk, který trvá 1 sekundu.",
+            "description": "Warwickovi bude po dobu 2.75 sek. způsobováno o 35/40/45/50/55% nižší poškození. Jakmile působení tohoto efektu skončí, Warwick zavyje a na 1 sek. zastraší okolní nepřátele. Opětovným sesláním může Warwick tuto schopnost ukončit předčasně.",
+            "markup": "Warwickovi bude po dobu <number of=\"DRDuration\">2.75</number> sek. způsobováno o <number of=\"DRAmount\" unit=\"%\">35/40/45/50/55%</number> nižší poškození. Jakmile působení tohoto efektu skončí, Warwick zavyje a na <number of=\"FearDuration\">1</number> sek. <status>zastraší</status> okolní nepřátele. <recast>Opětovným sesláním</recast> může Warwick tuto schopnost ukončit předčasně.",
+            "levelUp": [
+                {
+                    "name": "Snížení poškození",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "DRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "DRDuration": [
+                    2.75
+                ],
+                "DRDurationTooltipOnly": [
+                    2.5
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "RecastDelay": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DRAmount": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "Warwickovi bude po dobu 2.75 sek. způsobováno o 40/45/50/55/60% nižší poškození. Jakmile působení tohoto efektu skončí, Warwick zavyje a na 1 sek. zastraší okolní nepřátele. Opětovným sesláním může Warwick tuto schopnost ukončit předčasně.",
+                    "markup": "Warwickovi bude po dobu <number of=\"DRDuration\">2.75</number> sek. způsobováno o <number of=\"DRAmount\" unit=\"%\">40/45/50/55/60%</number> nižší poškození. Jakmile působení tohoto efektu skončí, Warwick zavyje a na <number of=\"FearDuration\">1</number> sek. <status>zastraší</status> okolní nepřátele. <recast>Opětovným sesláním</recast> může Warwick tuto schopnost ukončit předčasně."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                375
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "WarwickR",
+            "name": "Nekonečný nátlak",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Warwick skočí zvoleným směrem (dosah se zvyšuje s bonusovou rychlostí pohybu) a na 1,5 sekundy potlačí prvního šampiona, se kterým se srazí.",
+            "description": "Warwick provede dlouhý skok, tato vzdálenost se odvíjí od jeho rychlosti pohybu. Prvního šampiona, se kterým se srazí, potlačí a začne se na 1.5 sek. soustředit. Během této doby provede proti šampionovi 3 útoky, které způsobí 175/350/525 (+167% bonusového ÚP) bodů magického poškození. Warwick se vyléčí ve výši 100 % veškerého poškození, které během svého soustředění způsobí.",
+            "details": "Tato schopnost během svého trvání aplikuje celkem 3x zásahové a útočné efekty a nemůže způsobit kritický zásah.\nTato schopnost sráží nepřátele k zemi.",
+            "markup": "Warwick provede dlouhý skok, tato vzdálenost se odvíjí od jeho <speed>rychlosti pohybu</speed>. Prvního šampiona, se kterým se srazí, <status>potlačí</status> a začne se na <number of=\"RDuration\">1.5</number> sek. soustředit. Během této doby provede proti šampionovi 3 útoky, které způsobí <magicDamage><number of=\"DamageCumulative\">175/350/525 (+167% bonusového ÚP)</number> bodů magického poškození</magicDamage>. Warwick se <healing>vyléčí ve výši 100 % veškerého poškození</healing>, které během svého soustředění způsobí.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "110/90/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCumulative": {
+                    "text": "175/350/525 (+167% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "167% bonusového ÚP",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Léčení sebe",
+        "Duelista"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01529
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

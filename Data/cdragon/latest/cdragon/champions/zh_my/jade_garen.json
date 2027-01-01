@@ -1,0 +1,608 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "盖伦",
+    "title": "蒂玛西亚之力",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "坚韧",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "如果盖伦近期内未受到伤害或是被敌人的技能影响的话，每秒将会回复一定比例的总生命。",
+            "description": "若在过去9秒内，盖伦没有受到伤害或被敌方技能命中，则每秒回复0.5% 最大生命值。来自士兵的伤害不会中断坚毅效果。",
+            "markup": "若在过去<number of=\"DamageTimer\">9</number>秒内，盖伦没有受到伤害或被敌方技能命中，则每秒<healing>回复<number of=\"{ee20c691}\">0.5% 最大生命值</number></healing>。来自士兵的伤害不会中断<spellName>坚毅</spellName>效果。",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% 最大生命值",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% 最大生命值",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "致命打击",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "无消耗",
+            "range": [
+                300
+            ],
+            "summary": "盖伦的移动速度获得大量提升，并解除身上的所有缓速效果。他的下一次普攻会重伤敌人，造成额外伤害并将其沉默。",
+            "description": "盖伦移除身上的所有减速效果，并获得35%移动速度，持续1.5/2.25/3/3.75/4.5秒。\n他的下一次普攻会造成30/55/80/105/130 (+140% 攻击力)物理伤害，并使目标沉默1.5/1.75/2/2.25/2.5秒。",
+            "markup": "盖伦移除身上的所有减速效果，并获得<speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number>移动速度</speed>，持续<number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number>秒。<br><br>他的下一次普攻会造成<physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% 攻击力)</number>物理伤害</physicalDamage>，并使目标<status>沉默</status><number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "移动速度持续时间",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "沉默持续时间",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% 攻击力",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "勇气",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "无消耗",
+            "summary": "盖伦的额外物理防御和魔法防御会因被动效果而进一步提升。\n主动：盖伦暂时降低受到的伤害，并获得韧性。",
+            "description": "被动：盖伦从额外物理防御和魔法防御中获得的数值额外提升30%。\n主动：盖伦获得一道防御护盾，持续2/3/4/5/6秒，使即将受到的伤害降低30%，并获得30%的控制效果减免。",
+            "markup": "<spellPassive>被动：</spellPassive>盖伦从额外<scaleArmor>物理防御</scaleArmor>和<scaleMR>魔法防御</scaleMR>中获得的数值额外提升<number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number>。<br><br><spellActive>主动：</spellActive>盖伦获得一道防御护盾，持续<number of=\"BuffDuration\">2/3/4/5/6</number>秒，使即将受到的伤害降低<number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number>，并获得<number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number>的控制效果减免。",
+            "levelUp": [
+                {
+                    "name": "持续时间",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "审判",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "无消耗",
+            "range": [
+                325
+            ],
+            "summary": "盖伦在他的身边迅速旋转大剑，对附近敌人造成物理伤害。",
+            "description": "盖伦在他的身边迅速旋转大剑，每秒对附近敌人造成20/45/70/95/120 (+80/90/100/110/120% 攻击力)物理伤害，持续3秒。（最大伤害：60/135/210/285/360 (+240/270/300/330/360% 攻击力)）",
+            "details": "盖伦在旋转时可以穿越单位，盖伦在旋转时可以穿越单位，但在直接穿越单位时的移动速度会降低20%。\n审判可触发暴击，每秒造成额外40/45/50/55/60% 攻击力 (+80/90/100/110/120% 攻击力 × 额外暴击伤害)伤害。\n审判对士兵和野怪造成75%伤害。",
+            "markup": "盖伦在他的身边迅速旋转大剑，每秒对附近敌人造成<physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% 攻击力)</number>物理伤害</physicalDamage>，持续<number of=\"Duration\">3</number>秒。（最大伤害：<physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% 攻击力)</number></physicalDamage>）",
+            "levelUp": [
+                {
+                    "name": "每秒基础伤害",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "总物理攻击系数",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% 攻击力",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% 攻击力",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% 攻击力 (+80/90/100/110/120% 攻击力 × 额外暴击伤害)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% 攻击力",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% 攻击力 × 额外暴击伤害",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "取消审判",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "无消耗",
+                    "description": "盖伦停止施放这个技能。",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "蒂玛西亚制裁",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "无消耗",
+            "summary": "盖伦召唤蒂玛西亚之力，试图处决一名敌方英雄。",
+            "description": "盖伦召唤蒂玛西亚之力，试图处决一名敌方英雄。造成175/350/525魔法伤害，并基于目标每损失3.5/3/2.5生命值额外造成1伤害。",
+            "markup": "盖伦召唤蒂玛西亚之力，试图处决一名敌方英雄。造成<magicDamage><number of=\"BaseDamage\">175/350/525</number>魔法伤害</magicDamage>，并基于目标每损失<number of=\"ExecuteDamage\">3.5/3/2.5</number>生命值额外造成1伤害。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "已损失生命值伤害",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "耐战型",
+        "持续伤害"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

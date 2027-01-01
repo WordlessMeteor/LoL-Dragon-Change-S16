@@ -1,0 +1,680 @@
+{
+    "id": 60042,
+    "alias": "Jade_Corki",
+    "name": "코르키",
+    "title": "대담한 폭격수",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60042.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51.2,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 457,
+        "healthPerLevel": 82,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 280,
+        "manaPerLevel": 37,
+        "manaRegen": 1.41,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_CorkiPassive",
+            "name": "마법공학 유산탄",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_rapidreload.png",
+            "ranks": 1,
+            "summary": "코르키의 기본 공격이 미니언, 몬스터, 챔피언에게 추가 고정 피해를 입힙니다.",
+            "description": "코르키의 기본 공격이 추가로 10% 공격력의 고정 피해를 입힙니다. (구조물에는 적용되지 않습니다.)",
+            "markup": "코르키의 기본 공격이 추가로 <trueDamage><number of=\"Damage\">10% 공격력</number>의 고정 피해</trueDamage>를 입힙니다. (구조물에는 적용되지 않습니다.)",
+            "values": {
+                "AttackConversion": [
+                    0.2
+                ],
+                "BonusMS": [
+                    0.4
+                ],
+                "InitialCD": [
+                    10
+                ],
+                "PackageDuration": [
+                    45
+                ],
+                "SubsequentCD": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "10% 공격력",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10% 공격력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_CorkiQ",
+            "name": "인광탄",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_phosphorusbomb.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 마나",
+            "range": [
+                600
+            ],
+            "summary": "코르키가 폭탄을 던져, 폭발 지점 주변의 적에게 피해를 입히고 위치를 드러냅니다.",
+            "description": "코르키가 폭탄을 던져 80/130/180/230/280 (+50% 주문력)의 마법 피해를 입힙니다. 폭탄에 맞은 지점과 챔피언을 6초 동안 드러냅니다.",
+            "details": "대상을 드러내도 투명 효과는 사라지지 않습니다.",
+            "markup": "코르키가 폭탄을 던져 <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+50% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 폭탄에 맞은 지점과 챔피언을 <number of=\"RevealDuration\">6</number>초 동안 드러냅니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_CorkiW",
+            "name": "발키리",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_valkyrie.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23,
+                20,
+                17,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 마나",
+            "range": [
+                600
+            ],
+            "summary": "코르키가 대상 위치로 날아가며 폭탄을 투하해 파괴의 궤적을 남기고 그 안에 있는 상대를 불태웁니다.",
+            "description": "코르키가 대상 위치로 날아가며 폭격을 가해, 경로상에 있는 적에게 초당 60/90/120/150/180 (+20% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "<mainText>코르키가 대상 위치로 날아가며 폭격을 가해, 경로상에 있는 적에게 초당 <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+20% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.</mainText>",
+            "levelUp": [
+                {
+                    "name": "지속 피해",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "26/23/20/17/14"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MaxRange": [
+                    800
+                ],
+                "MaximumTicks": [
+                    5
+                ],
+                "MinRange": [
+                    300
+                ],
+                "TickAmount": [
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+20% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 주문력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_CorkiE",
+            "name": "개틀링 건",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_gatlinggun.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 마나",
+            "range": [
+                600
+            ],
+            "summary": "코르키가 정면에 원뿔 형태로 개틀링 건을 발사하여 적의 방어력을 낮추고 피해를 입힙니다.",
+            "description": "코르키가 정면의 원뿔 범위에 4초 동안 개틀링 건을 발사하여, 매초 20/32/44/56/68 (+40% 추가 공격력)의 물리 피해를 입히고 방어력을 2/4/6/8/10 감소시킵니다. 방어력 감소 효과는 중첩되며 2초 동안 지속됩니다. (최대 피해량: 80/128/176/224/272 (+160% 추가 공격력))",
+            "markup": "코르키가 정면의 원뿔 범위에 <number of=\"ActiveDuration\">4</number>초 동안 개틀링 건을 발사하여, 매초 <physicalDamage><number of=\"{5f73bdfe}\">20/32/44/56/68 (+40% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <status>방어력을 <number of=\"ArmorMod\" times=\"-1\">2/4/6/8/10</number></status> 감소시킵니다. 방어력 감소 효과는 중첩되며 <number of=\"ShredDuration\">2</number>초 동안 지속됩니다. (최대 피해량: <physicalDamage><number of=\"{442d07f7}\">80/128/176/224/272 (+160% 추가 공격력)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "20/32/44/56/68"
+                },
+                {
+                    "name": "방어력 감소",
+                    "text": "2/4/6/8/10"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADperSecond": [
+                    0.4
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "ArmorMod": [
+                    -2,
+                    -4,
+                    -6,
+                    -8,
+                    -10
+                ],
+                "BaseDPS": [
+                    20,
+                    32,
+                    44,
+                    56,
+                    68
+                ],
+                "ShredDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "{442d07f7}": {
+                    "text": "80/128/176/224/272 (+160% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                128,
+                                176,
+                                224,
+                                272
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% 추가 공격력",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "{5f73bdfe}": {
+                    "text": "20/32/44/56/68 (+40% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                32,
+                                44,
+                                56,
+                                68
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 추가 공격력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_CorkiR",
+            "name": "미사일 폭격",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_missilebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                1.2
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 마나",
+            "charges": [
+                7
+            ],
+            "recharge": [
+                12,
+                10,
+                8
+            ],
+            "range": [
+                1225
+            ],
+            "summary": "코르키가 지정한 위치로 충돌 시 폭발하는 미사일을 발사해, 범위 내의 적에게 피해를 입힙니다. 어떤 미사일은 '큰 놈'으로, 추가 피해를 입힙니다.",
+            "description": "코르키가 지정한 위치로 미사일을 발사합니다. 미사일은 처음 적중하는 적과 충돌합니다. 각 미사일은 해당 지역에 120/190/260 (+20% 공격력) (+30% 주문력)의 마법 피해를 입힙니다.\n이 스킬은 7회까지 충전됩니다. (12/10/8초마다 충전)\n세 번째로 사용할 때마다 거대한 미사일이 발사되어, 대신 180/285/390 (+30% 공격력) (+45% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "코르키가 지정한 위치로 미사일을 발사합니다. 미사일은 처음 적중하는 적과 충돌합니다. 각 미사일은 해당 지역에 <magicDamage><number of=\"TotalDamage\">120/190/260 (+20% 공격력) (+30% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>이 스킬은 <number of=\"MaxAmmoTooltip\">7</number>회까지 충전됩니다. (12/10/8초마다 충전)<br><br>세 번째로 사용할 때마다 거대한 미사일이 발사되어, 대신 <magicDamage><number of=\"{ee130656}\">180/285/390 (+30% 공격력) (+45% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "120/190/260"
+                },
+                {
+                    "name": "재충전 시간",
+                    "text": "12/10/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    120,
+                    190,
+                    260
+                ],
+                "MaxAmmoTooltip": [
+                    7
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/190/260 (+20% 공격력) (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                190,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% 공격력",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{ee130656}": {
+                    "text": "180/285/390 (+30% 공격력) (+45% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                285,
+                                390
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% 공격력",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 주문력",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_CorkiR_Missile",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1225
+                    ]
+                },
+                {
+                    "spell": "Jade_CorkiR_Missile2",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1225
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1225
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "기본 공격",
+        "광역"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.17614695,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_CorkiBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.18,
+            "totalTime": 1.553,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_CorkiCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_CorkiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,808 @@
+{
+    "id": 2,
+    "alias": "Olaf",
+    "name": "オラフ",
+    "title": "狂戦士",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/2.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.7,
+        "attackRange": 125,
+        "attackSpeed": 0.72,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 119,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 316,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OlafBerzerkerRage",
+            "name": "狂戦士の怒り",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafp.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "減少体力に応じて攻撃速度とライフスティールが増加する。",
+            "description": "減少体力に応じて、最大で攻撃速度が50–100% (レベル 1–18)、ライフスティールが8–25% (レベル 1–18)増加する。",
+            "details": "体力30%で最大になる。",
+            "markup": "減少体力に応じて、最大で<attackSpeed>攻撃速度が<number of=\"MaxAttackSpeed\" times=\"100\" unit=\"%\">50–100% (レベル 1–18)</number></attackSpeed>、ライフスティールが<number of=\"MaxLifeSteal\" times=\"100\" unit=\"%\">8–25% (レベル 1–18)</number>増加する。",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.009
+                ],
+                "MaxStatsThreshold": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxAttackSpeed": {
+                    "text": "50–100% (レベル 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.521176,
+                                0.543382,
+                                0.566618,
+                                0.590882,
+                                0.616176,
+                                0.6425,
+                                0.669853,
+                                0.698235,
+                                0.727647,
+                                0.758088,
+                                0.789559,
+                                0.822059,
+                                0.855588,
+                                0.890147,
+                                0.925735,
+                                0.962353,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaxLifeSteal": {
+                    "text": "8–25% (レベル 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.0872,
+                                0.09475,
+                                0.10265,
+                                0.1109,
+                                0.1195,
+                                0.12845,
+                                0.13775,
+                                0.1474,
+                                0.1574,
+                                0.16775,
+                                0.17845,
+                                0.1895,
+                                0.2009,
+                                0.21265,
+                                0.22475,
+                                0.2372,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "OlafAxeThrowCast",
+            "name": "斧投げ",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafq.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                1000
+            ],
+            "summary": "指定地点の地面をめがけて斧を投げ、命中した敵にダメージを与えて、物理防御と移動速度を低下させる。斧を拾うと、このスキルのクールダウンがリセットされる。",
+            "description": "オラフが斧を投げ、70/120/170/220/270 (+100% 増加攻撃力)の物理ダメージを与えて、斧の飛距離に応じて最大3秒間、30/35/40/45/50%のスロウ効果を付与する。攻撃を受けたチャンピオンは4秒間、物理防御が20%低下する。\nオラフが斧を拾うと、このスキルのクールダウンが2.5秒に短縮される。すでに2.5秒経過していた場合は、クールダウンが解消される。",
+            "details": "モンスターに対しては20/45/70/95/120の追加ダメージを与える。",
+            "markup": "オラフが斧を投げ、<physicalDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えて、斧の飛距離に応じて最大<number of=\"MaxSlowDuration\">3</number>秒間、<number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>の<status>スロウ効果</status>を付与する。攻撃を受けたチャンピオンは<number of=\"DebuffDuration\">4</number>秒間、<scaleArmor>物理防御が<number of=\"ShredAmount\" times=\"100\" unit=\"%\">20%</number></scaleArmor>低下する。<br><br>オラフが斧を拾うと、このスキルのクールダウンが<number of=\"TooltipCDRefund\">2.5</number>秒に短縮される。すでに<number of=\"TooltipCDRefund\">2.5</number>秒経過していた場合は、クールダウンが解消される。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "モンスターに対するダメージ",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxSlowDistance": [
+                    800
+                ],
+                "MaxSlowDuration": [
+                    3
+                ],
+                "MinSlowDistance": [
+                    400
+                ],
+                "MinSlowDuration": [
+                    1
+                ],
+                "MinimumCooldown": [
+                    2.5
+                ],
+                "MinimumRange": [
+                    425
+                ],
+                "MonsterDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "ShredAmount": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TooltipCDRefund": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+100% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "OlafAxeThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "OlafAxeThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OlafFrenziedStrikes",
+            "name": "根性比べ",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafw.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                700
+            ],
+            "summary": "攻撃速度が増加し、シールドを獲得する。",
+            "description": "5秒間、攻撃速度が40/50/60/70/80%増加し、2.5秒間、耐久値10/40/70/100/130(+減少体力の17.5%)のシールド(体力が30%未満で最大の耐久値10/40/70/100/130 (+12.25% 最大体力))を獲得する。",
+            "markup": "<number of=\"Duration\">5</number>秒間、<attackSpeed>攻撃速度が<number of=\"Attackspeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number></attackSpeed>増加し、<number of=\"ShieldDuration\">2.5</number>秒間、<shield>耐久値<number of=\"BaseShield\">10/40/70/100/130</number>(+減少体力の<number of=\"ShieldPercMissingHP\" times=\"100\" unit=\"%\">17.5%</number>)のシールド(体力が<number of=\"ThresholdForMax\" times=\"100\" unit=\"%\">30%</number>未満で最大の耐久値<number of=\"MaxShieldCalc\">10/40/70/100/130 (+12.25% 最大体力)</number>)</shield>を獲得する。",
+            "levelUp": [
+                {
+                    "name": "攻撃速度",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "基本シールド量",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "Attackspeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "BaseShield": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "Duration": [
+                    5
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldPercMissingHP": [
+                    0.175
+                ],
+                "ThresholdForMax": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxShieldCalc": {
+                    "text": "10/40/70/100/130 (+12.25% 最大体力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.25% 最大体力",
+                            "values": [
+                                0.1225
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "10/40/70/100/130 (+17.5% 減少体力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "missing health",
+                            "text": "17.5% 減少体力",
+                            "values": [
+                                0.175
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OlafRecklessStrike",
+            "name": "捨て身切り",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafe.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "28/46/64/82/100 (+20% 攻撃力)体力を消費",
+            "range": [
+                325
+            ],
+            "summary": "体力を消費して強烈な攻撃を繰り出し、対象に確定ダメージを与える。対象を倒した場合は消費した体力が回復する。",
+            "description": "激しく斧を振り下ろし、70/115/160/205/250 (+50% 攻撃力)の確定ダメージを与える。敵をキルすると、消費した体力コストが戻ってくる。\n通常攻撃を行うたびに、このスキルのクールダウンが1秒解消され、モンスターに通常攻撃を行うと2秒解消される。",
+            "details": "詠唱時間は増加攻撃速度に応じて短縮される。",
+            "markup": "激しく斧を振り下ろし、<trueDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% 攻撃力)</number>の確定ダメージ</trueDamage>を与える。敵をキルすると、消費した体力コストが戻ってくる。<br><br>通常攻撃を行うたびに、このスキルのクールダウンが1秒解消され、モンスターに通常攻撃を行うと2秒解消される。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseHealthCost": [
+                    28,
+                    46,
+                    64,
+                    82,
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    125
+                ],
+                "Cast_Time_Base": [
+                    0.25
+                ],
+                "Cast_Time_Min": [
+                    0.175
+                ],
+                "ChampionRefresh": [
+                    1
+                ],
+                "HealthCostADRatio": [
+                    0.2
+                ],
+                "HealthCostPercent": [
+                    0.4
+                ],
+                "MonsterRefresh": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthCostCalc": {
+                    "text": "28/46/64/82/100 (+20% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% 攻撃力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+50% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% 攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{fcf1daee}": {
+                    "text": "28/46/64/82/100 (+20% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% 攻撃力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OlafRagnarok",
+            "name": "ラグナロク",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "summary": "自動効果で物理防御と魔法防御が増加する。このスキルを発動すると、通常攻撃を続けている限りは行動妨害効果を受けなくなる。",
+            "description": "自動効果: 物理防御が10/15/20、魔法防御が10/15/20増加する。\n発動効果: 自身が受けている移動不能効果と行動妨害効果がすべて除去され、3秒間、それらの効果を受けなくなる。発動中は、攻撃力が10/20/30 (+25% 攻撃力)増加する。チャンピオンに通常攻撃または「捨て身切り」を命中させると、効果時間が2.5秒延長される。\nまた1秒間、敵チャンピオンに向かう際の移動速度が20/45/70%増加する。",
+            "markup": "<spellPassive>自動効果:</spellPassive> <scaleArmor>物理防御が<number of=\"Resists\">10/15/20</number></scaleArmor>、<scaleMR>魔法防御が<number of=\"Resists\">10/15/20</number></scaleMR>増加する。<br><br><spellActive>発動効果: </spellActive>自身が受けている<status>移動不能効果</status>と<status>行動妨害効果</status>がすべて除去され、<number of=\"Duration\">3</number>秒間、それらの効果を受けなくなる。発動中は、<scaleAD>攻撃力が<number of=\"AD\">10/20/30 (+25% 攻撃力)</number></scaleAD>増加する。チャンピオンに通常攻撃または<spellName>「捨て身切り」</spellName>を命中させると、効果時間が<number of=\"DurationExtension\">2.5</number>秒延長される。<br><br>また<number of=\"HasteDuration\">1</number>秒間、敵チャンピオンに向かう際の<speed>移動速度が<number of=\"Haste\" times=\"100\" unit=\"%\">20/45/70%</number></speed>増加する。",
+            "levelUp": [
+                {
+                    "name": "物理/魔法防御",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "攻撃力",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "20/45/70"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "DurationExtension": [
+                    2.5
+                ],
+                "FlatAD": [
+                    10,
+                    20,
+                    30
+                ],
+                "Haste": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "PercentTotalADAmp": [
+                    0.25
+                ],
+                "Resists": [
+                    10,
+                    15,
+                    20
+                ]
+            },
+            "formulas": {
+                "AD": {
+                    "text": "10/20/30 (+25% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% 攻撃力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OlafRagnarokPassiveBuff",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "デュエリスト",
+        "自身を回復"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

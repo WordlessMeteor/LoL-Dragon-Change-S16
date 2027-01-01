@@ -1,0 +1,705 @@
+{
+    "id": 60036,
+    "alias": "Jade_DrMundo",
+    "name": "Dr. Mundo",
+    "title": "Šílenec ze Zaunu",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60036.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.23,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 560,
+        "healthPerLevel": 90,
+        "healthRegen": 1.4499999,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_DrMundoPassive",
+            "name": "Nával adrenalinu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_adrenalinerush.png",
+            "ranks": 1,
+            "summary": "Dr. Mundo si každou sekundu obnoví část maximálního zdraví.",
+            "description": "Dr. Mundo si každou sekundu obnoví 0.3% maximálního zdraví zdraví.",
+            "markup": "Dr. Mundo si každou sekundu obnoví <healing><number of=\"{0ee04500}\">0.3% maximálního zdraví</number> zdraví</healing>.",
+            "values": {
+                "MaxHealthRatio": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "{0ee04500}": {
+                    "text": "0.3% maximálního zdraví",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.3% maximálního zdraví",
+                            "values": [
+                                0.003
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_DrMundoQ",
+            "name": "Infikovaný sekáček",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_infectedcleaver.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "50/60/70/80/90 zdraví",
+            "range": [
+                975
+            ],
+            "summary": "Dr. Mundo vrhne svůj sekáček, který způsobuje nepřátelům poškození odvíjející se od jejich maximálního zdraví.",
+            "description": "Dr. Mundo vrhne svůj sekáček, čímž nepříteli způsobí magické poškození ve výši 15/18/21/23/25% aktuálního zdraví cíle (nejméně však 80/130/180/230/280 bodů) a na 2 sek. jej zpomalí o 40%.\nPokud sekáček zasáhne cíl, získá Dr. Mundo zpět 25/30/35/40/45 zdraví spotřebovaného na seslání schopnosti.",
+            "details": "Schopnost může způsobit maximálně 300/400/500/600/700 bodů magického poškození.",
+            "markup": "Dr. Mundo vrhne svůj sekáček, čímž nepříteli způsobí <magicDamage>magické poškození</magicDamage> ve výši <number of=\"DamageMod\" times=\"100\" unit=\"%\">15/18/21/23/25%</number> aktuálního zdraví cíle (nejméně však <number of=\"MinDamage\">80/130/180/230/280</number> bodů) a na <number of=\"SlowDuration\">2</number> sek. jej <status>zpomalí</status> o <number of=\"MoveMod\" times=\"-100\" unit=\"%\">40%</number>.<br><br>Pokud sekáček zasáhne cíl, získá Dr. Mundo zpět <healing><number of=\"HealthReturn\">25/30/35/40/45</number> zdraví</healing> spotřebovaného na seslání schopnosti.",
+            "levelUp": [
+                {
+                    "name": "Minimální poškození",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Procento poškození",
+                    "text": "15/18/21/23/25%"
+                },
+                {
+                    "name": "Zdraví pro seslání",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Maximální poškození",
+                    "text": "300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "DamageMod": [
+                    0.15,
+                    0.18,
+                    0.21,
+                    0.23,
+                    0.25
+                ],
+                "HealthCost": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "HealthReturn": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "MaxDamage": [
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "MinDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "MoveMod": [
+                    -0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/18/21/23/25% aktuálního zdraví cíle",
+                    "parts": [
+                        {
+                            "by": "target's current health",
+                            "text": "15/18/21/23/25% aktuálního zdraví cíle",
+                            "values": [
+                                0.15,
+                                0.18,
+                                0.21,
+                                0.23,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_DrMundoQ_Missile",
+                    "name": "Infikovaná pilka",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_infectedcleaver.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        4
+                    ],
+                    "costText": "50/60/70/80/90 zdraví",
+                    "range": [
+                        975
+                    ],
+                    "summary": "Dr. Mundo hodí infikovanou pilku, která způsobí prvnímu zasaženému nepříteli poškození odvíjející se od jeho aktuálního zdraví a zpomalí ho.",
+                    "description": "Dr. Mundo vrhne svou pilku, čímž prvnímu zasaženému nepříteli způsobí magické poškození ve výši 20/22.5/25/27.5/30% aktuálního zdraví a na 2 sek. ho zpomalí o 40%.\nPokud pilka zasáhne šampiona nebo příšeru, obnoví si Dr. Mundo 50/60/70/80/90 zdraví. Zasáhne-li jinou jednotku než šampiona nebo příšeru, obnoví si Dr. Mundo místo toho 25/30/35/40/45 zdraví.",
+                    "details": "Tato schopnost může způsobit minimálně 80/130/180/230/280 bodů magického poškození a příšerám v džungli maximálně 300/375/450/525/600 bodů magického poškození.",
+                    "markup": "Dr. Mundo vrhne svou pilku, čímž prvnímu zasaženému nepříteli způsobí <magicDamage>magické poškození ve výši <number of=\"CurrentHealthDamage\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> aktuálního zdraví</magicDamage> a na <number of=\"SlowDuration\">2</number> sek. ho <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>.<br><br>Pokud pilka zasáhne šampiona nebo příšeru, obnoví si Dr. Mundo <healing><number of=\"HealthRestoreOnHitChampionMonster\">50/60/70/80/90</number> zdraví</healing>. Zasáhne-li jinou jednotku než šampiona nebo příšeru, obnoví si Dr. Mundo místo toho <healing><number of=\"HealthRestoreOnHitMinion\">25/30/35/40/45</number> zdraví</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "Poškození v závislosti na aktuálním zdraví",
+                            "text": "20/22.5/25/27.5/30%"
+                        },
+                        {
+                            "name": "Minimální poškození",
+                            "text": "80/130/180/230/280"
+                        },
+                        {
+                            "name": "Maximální poškození příšerám",
+                            "text": "300/375/450/525/600"
+                        },
+                        {
+                            "name": "Zdraví pro seslání",
+                            "text": "50/60/70/80/90"
+                        }
+                    ],
+                    "values": {
+                        "CurrentHealthDamage": [
+                            0.2,
+                            0.225,
+                            0.25,
+                            0.275,
+                            0.3
+                        ],
+                        "HealthCost": [
+                            50,
+                            60,
+                            70,
+                            80,
+                            90
+                        ],
+                        "HealthRefundOnHitChampionMonsterPercent": [
+                            1
+                        ],
+                        "HealthRefundOnHitMinionPercent": [
+                            0.5
+                        ],
+                        "MaximumMonsterDamage": [
+                            300,
+                            375,
+                            450,
+                            525,
+                            600
+                        ],
+                        "MinimumDamage": [
+                            80,
+                            130,
+                            180,
+                            230,
+                            280
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ],
+                        "SlowDuration": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "HealthRestoreOnHitChampionMonster": {
+                            "text": "50/60/70/80/90",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealthRestoreOnHitMinion": {
+                            "text": "25/30/35/40/45",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        30,
+                                        35,
+                                        40,
+                                        45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "Jade_DrMundoQ_Missile",
+                            "speed": 2000,
+                            "width": 60,
+                            "castRange": [
+                                1050
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1050
+                    ],
+                    "displayRange": [
+                        975
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_DrMundoQ_Missile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_DrMundoW",
+            "name": "Spalující muka",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_burningagony.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "costText": "10/15/20/25/30 zdraví",
+            "range": [
+                325
+            ],
+            "summary": "Dr. Mundo odčerpává své zdraví, aby zkrátil trvání omezujících efektů a způsobil postupné poškození okolním nepřátelům.",
+            "description": "Přepnutí: Dr. Mundo bude způsobovat okolním nepřátelům 40/55/70/85/100 (+20% SS) bodů magického poškození a zkrátí o 15/20/25/30/35% trvání omezujících efektů, které má právě na sobě.",
+            "markup": "<toggle>Přepnutí: </toggle>Dr. Mundo bude způsobovat okolním nepřátelům <magicDamage><number of=\"TotalDamage\">40/55/70/85/100 (+20% SS)</number> bodů magického poškození</magicDamage> a zkrátí o <number of=\"DurationMod\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> trvání omezujících efektů, které má právě na sobě.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Snížení účinnosti omezujících efektů",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Zdraví pro seslání",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DurationMod": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "HealthCost": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/55/70/85/100 (+20% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_DrMundoE",
+            "name": "Masochismus",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_masochism.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "costText": "25/35/45/55/65 zdraví",
+            "summary": "Dr. Mundo na několik sekund získá bonus k útočnému poškození, který se odvíjí od jeho chybějícího zdraví.",
+            "description": "Dr. Mundo získá na 5 sek. 40/55/70/85/100 k útočnému poškození. Dr. Mundo navíc dostane dalších +0.4/0.55/0.7/0.85/1 k útočnému poškození za každé procento zdraví, které mu schází.",
+            "markup": "Dr. Mundo získá na <number of=\"Duration\">5</number> sek. <physicalDamage><number of=\"BaseIncrease\">40/55/70/85/100</number> k útočnému poškození</physicalDamage>. Dr. Mundo navíc dostane dalších <physicalDamage>+<number of=\"DamageMod\">0.4/0.55/0.7/0.85/1</number> k útočnému poškození</physicalDamage> za každé procento zdraví, které mu schází.",
+            "levelUp": [
+                {
+                    "name": "Bonusové útočné poškození",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Závislost na bonusovém ÚP",
+                    "text": "0.4/0.55/0.7/0.85/1"
+                },
+                {
+                    "name": "Zdraví pro seslání",
+                    "text": "25/35/45/55/65"
+                }
+            ],
+            "values": {
+                "BaseIncrease": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DamageMod": [
+                    0.4,
+                    0.55,
+                    0.7,
+                    0.85,
+                    1
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealthCost": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_DrMundoR",
+            "name": "Sadismus",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_sadism.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "costText": "20% aktuálního zdraví",
+            "range": [
+                20
+            ],
+            "summary": "Dr. Mundo obětuje část svého zdraví na úkor zvýšení rychlosti pohybu a výrazného navýšení regenerace zdraví.",
+            "description": "Dr. Mundo si během 12 sek. obnoví 40/55/70% maximálního zdraví zdraví a získá na tuto dobu 15/25/35% k rychlosti pohybu.",
+            "markup": "Dr. Mundo si během <number of=\"Duration\">12</number> sek. obnoví <healing><number of=\"{0ee04500}\">40/55/70% maximálního zdraví</number> zdraví</healing> a získá na tuto dobu <speed><number of=\"SpeedMod\" times=\"100\" unit=\"%\">15/25/35%</number> k rychlosti pohybu</speed>.",
+            "levelUp": [
+                {
+                    "name": "Léčení",
+                    "text": "40/55/70%"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "15/25/35%"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    12
+                ],
+                "HealthCost": [
+                    20
+                ],
+                "MaxHealthRegenPercent": [
+                    40,
+                    55,
+                    70
+                ],
+                "SpeedMod": [
+                    0.15,
+                    0.25,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{0ee04500}": {
+                    "text": "40/55/70% maximálního zdraví",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "40/55/70% maximálního zdraví",
+                            "values": [
+                                0.4,
+                                0.55,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Odolnost",
+        "Léčení sebe"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_DrMundoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_DrMundoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_DrMundoBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_DrMundoBasicAttack3",
+            "probability": 0.34,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

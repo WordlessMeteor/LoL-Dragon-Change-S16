@@ -1,0 +1,636 @@
+{
+    "id": 60024,
+    "alias": "Jade_Jax",
+    "name": "Jax",
+    "title": "Il gran maestro d'armi",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60024.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.5,
+        "armorPerLevel": 3.2,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 83,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 265,
+        "manaPerLevel": 35,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 350,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JaxPassive",
+            "name": "Maestria dell'equipaggiamento",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_masterofarms.png",
+            "ranks": 1,
+            "summary": "Jax ottiene salute bonus in base ad attacco fisico e potere magico bonus ottenuti dagli oggetti.",
+            "description": "Jax ottiene 3 salute massima per attacco fisico bonus e 2 salute massima per potere magico bonus dagli oggetti.\nBonus attuale: @f1.0@ salute massima.",
+            "markup": "Jax ottiene <healing><number of=\"HealthPerAD\">3</number> salute massima</healing> per attacco fisico bonus e <healing><number of=\"HealthPerAP\">2</number> salute massima</healing> per potere magico bonus dagli oggetti.<br><br>Bonus attuale: <healing>@f1.0@ salute massima</healing>.",
+            "values": {
+                "HealthPerAD": [
+                    3
+                ],
+                "HealthPerAP": [
+                    2
+                ]
+            },
+            "live": [
+                "f1.0"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JaxQ",
+            "name": "Balzo mistico",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_relentlessassault.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                14,
+                11,
+                8,
+                5
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Jax balza in avanti e colpisce.",
+            "description": "Jax balza sull'unità bersaglio, infliggendo 50/75/100/125/150 (+80% potere magico) (+100% attacco fisico bonus) danni magici se è nemica.",
+            "markup": "Jax balza sull'unità bersaglio, infliggendo <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+80% potere magico) (+100% attacco fisico bonus)</number> danni magici</magicDamage> se è nemica.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "17/14/11/8/5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+80% potere magico) (+100% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% attacco fisico bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JaxW",
+            "name": "Caricamento energetico",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_empower.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Il prossimo attacco o Balzo mistico di Jax infligge danni bonus e danneggia i nemici vicini.",
+            "description": "Jax potenzia la sua arma con energia e il suo prossimo attacco base o Balzo mistico infligge 40/60/80/100/120 (+20% potere magico) (+20% attacco fisico bonus) danni magici aggiuntivi al bersaglio e ai nemici vicini.",
+            "markup": "Jax potenzia la sua arma con energia e il suo prossimo attacco base o Balzo mistico infligge <magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+20% potere magico) (+20% attacco fisico bonus)</number> danni magici aggiuntivi</magicDamage> al bersaglio e ai nemici vicini.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.2
+                ],
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "40/60/80/100/120 (+20% potere magico) (+20% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% attacco fisico bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+20% potere magico) (+20% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% attacco fisico bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JaxE",
+            "name": "Contrattacco stordente",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_disarm.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Jax assume una posizione difensiva, schivando tutti gli attacchi base in arrivo e subendo meno danni dalle abilità ad area. Poi stordisce i nemici vicini e infligge loro danni.",
+            "description": "Jax assume una posizione difensiva fino a 2 secondi, schivando gli attacchi e subendo un 25% di danni in meno dalle abilità ad area. Questa abilità si lancia di nuovo automaticamente al termine della durata.\nRilancio: Jax infligge 50/75/100/125/150 (+50% attacco fisico bonus) danni fisici e stordisce i nemici vicini per 1 secondo/i.\nI danni aumentano di un 20% per ogni attacco schivato, fino a un massimo di 100/150/200/250/300 (+100% attacco fisico bonus).",
+            "markup": "Jax assume una posizione difensiva fino a <number of=\"DodgeDuration\">2</number> secondi, schivando gli attacchi e subendo un <number of=\"AoEDamageReduction\" unit=\"%\">25%</number> di danni in meno dalle abilità ad area. Questa abilità si <recast>lancia di nuovo</recast> automaticamente al termine della durata.<br><br><recast>Rilancio</recast>: Jax infligge <physicalDamage><number of=\"TotalDamage\">50/75/100/125/150 (+50% attacco fisico bonus)</number> danni fisici</physicalDamage> e <status>stordisce</status> i nemici vicini per <number of=\"StunDuration\">1</number> secondo/i. <br><br>I danni aumentano di un <number of=\"PercentIncreasedPerDodge\" times=\"100\" unit=\"%\">20%</number> per ogni attacco schivato, fino a un massimo di <physicalDamage><number of=\"MaxDamage\">100/150/200/250/300 (+100% attacco fisico bonus)</number></physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AoEDamageReduction": [
+                    25
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "DamageRadius": [
+                    375
+                ],
+                "DodgeDuration": [
+                    2
+                ],
+                "MaxDodgesForDamageIncrease": [
+                    5
+                ],
+                "PercentIncreasedPerDodge": [
+                    0.2
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "100/150/200/250/300 (+100% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% attacco fisico bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+50% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% attacco fisico bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JaxR",
+            "name": "Assalto implacabile",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_coupdegrace.png",
+            "ranks": 3,
+            "costText": "Passiva",
+            "summary": "Jax ottiene velocità d'attacco quando colpisce. Ogni terzo attacco consecutivo infligge danni bonus.",
+            "description": "Passiva: Jax ottiene 6/10/14% velocità d'attacco a ogni colpo, accumulandosi fino a 10 volta/e. Ogni terzo colpo consecutivo infligge 140/170/200 (+70% potere magico) danni magici aggiuntivi.",
+            "markup": "<spellPassive>Passiva</spellPassive>: Jax ottiene <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">6/10/14%</number> velocità d'attacco</attackSpeed> a ogni colpo, accumulandosi fino a <number of=\"MaxStacks\">10</number> volta/e. Ogni terzo colpo consecutivo infligge <magicDamage><number of=\"OnHitDamage\">140/170/200 (+70% potere magico)</number> danni magici</magicDamage> aggiuntivi.",
+            "levelUp": [
+                {
+                    "name": "Velocità d'attacco",
+                    "text": "6/10/14%"
+                },
+                {
+                    "name": "Danni passivi",
+                    "text": "140/170/200"
+                }
+            ],
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.06,
+                    0.1,
+                    0.14
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveAPRatio": [
+                    0.7
+                ],
+                "PassiveBaseDamage": [
+                    140,
+                    170,
+                    200
+                ],
+                "PassiveFallOffTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "140/170/200 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duellante",
+        "Auto-attacco"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JaxBasicAttack",
+            "probability": 1,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JaxCritAttack",
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower2",
+            "spellSpeed": 400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

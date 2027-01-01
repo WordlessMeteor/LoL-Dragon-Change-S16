@@ -1,0 +1,784 @@
+{
+    "id": 60040,
+    "alias": "Jade_Janna",
+    "name": "Janna",
+    "title": "A vihar haragja",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60040.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 16.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 475,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.61,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 434,
+        "healthPerLevel": 78,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 366,
+        "manaPerLevel": 64,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JannaTailwindSelf",
+            "name": "Hátszél",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_tailwind.png",
+            "ranks": 1,
+            "summary": "Janna és a szövetséges hősök mozgási sebessége megnő.",
+            "description": "Janna és a szövetséges hősök mozgási sebessége 2%-kal nagyobb.",
+            "markup": "Janna és a szövetséges hősök <speed>mozgási sebessége</speed> <number of=\"MSPercent\" times=\"100\" unit=\"%\">2%</number>-kal nagyobb.",
+            "values": {
+                "MSPercent": [
+                    0.02
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JannaHowlingGale",
+            "name": "Süvöltő hurrikán",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_howlinggale.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                90,
+                105,
+                120,
+                135,
+                150
+            ],
+            "costText": "90/105/120/135/150 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Janna egy adott területen megváltoztatja a nyomást és a hőmérsékletet, így egy apró, de folyamatosan növekedő vihart hoz létre. A varázslat újraaktiválásával szabadjára eresztheti a vihart. Az elszabadult vihar abba az irányba indul, amerre Janna megidézte, és megsebzi, illetve félrelöki az útjába kerülő ellenfeleket.",
+            "description": "Janna egy forgószelet idéz meg, amely 60/85/110/135/160 (+75% varázserő) varázssebzést okoz minden útjába kerülő ellenfélnek, és a levegőbe löki őket. A forgószél legfeljebb 3 másodpercig tölthető, és minden másodperccel hosszabb utat tesz meg, 25/30/40/50/60 bónusz sebzést okoz, és magasabbra löki fel az ellenfeleket.\nÚjraaktiválással a forgószél idő előtt elindítható.",
+            "markup": "Janna egy forgószelet idéz meg, amely <magicDamage><number of=\"MinimumDamage\">60/85/110/135/160 (+75% varázserő)</number> varázssebzést</magicDamage> okoz minden útjába kerülő ellenfélnek, és a <status>levegőbe löki</status> őket. A forgószél legfeljebb <number of=\"MaxDuration\">3</number> másodpercig tölthető, és minden másodperccel hosszabb utat tesz meg, <magicDamage><number of=\"ChargeDamage\">25/30/40/50/60</number> bónusz sebzést</magicDamage> okoz, és magasabbra <status>löki fel</status> az ellenfeleket.<br><br><recast>Újraaktiválással</recast> a forgószél idő előtt elindítható.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Másodpercenkénti sebzés feltöltve",
+                    "text": "25/30/40/50/60"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "90/105/120/135/150"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BaseKnockup": [
+                    0.5
+                ],
+                "BaseRange": [
+                    1100
+                ],
+                "BonusRatio": [
+                    0.1
+                ],
+                "ChargeDamage": [
+                    25,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ChargeDistancePercent": [
+                    20
+                ],
+                "ChargeKnockup": [
+                    0.25
+                ],
+                "MaxDuration": [
+                    3
+                ],
+                "MinimumRatio": [
+                    0.5
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "MissileTravelTime": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "MinimumDamage": {
+                    "text": "60/85/110/135/160 (+75% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% varázserő",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamage": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "BonusRatio": [
+                            0.2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_JannaHowlingGaleSpell",
+                    "speed": 900,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "isChannel": true
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JannaSowTheWind",
+            "name": "Zefír",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_zephyr.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                -1
+            ],
+            "summary": "Janna megidéz egy levegőelementált, amely passzívan növeli a mozgási sebességét, és lehetővé teszi, hogy áthaladjon az ellenséges egységeken. A képesség aktiválásával sebzést is okozhat és lecsökkentheti egy ellenfél mozgási sebességét. Amíg töltődik a képesség, a passzív hatás elveszik.",
+            "description": "Passzív: 4/7/10/13/16%-kal növeli a hős mozgási sebességét, és áthaladhat az egységeken.\nAktív: 60/115/170/225/280 (+60% varázserő) varázssebzést okoz egy ellenfélnek, és 2 másodpercre 24/30/36/42/48%-kal lelassítja. Amíg a Szellő töltődik, a passzív hatás elvész.",
+            "markup": "<spellPassive>Passzív: </spellPassive><number of=\"MSPercent\" times=\"100\" unit=\"%\">4/7/10/13/16%</number>-kal növeli a hős <speed>mozgási sebességét</speed>, és áthaladhat az egységeken.<br><br><spellActive>Aktív: </spellActive><magicDamage><number of=\"TotalDamage\">60/115/170/225/280 (+60% varázserő)</number> varázssebzést</magicDamage> okoz egy ellenfélnek, és <number of=\"SlowDuration\">2</number> másodpercre <number of=\"{132e5eed}\" unit=\"%\">24/30/36/42/48%</number>-kal <status>lelassítja</status>. Amíg a <spellName>Szellő</spellName> töltődik, a passzív hatás elvész.",
+            "levelUp": [
+                {
+                    "name": "Passzív mozgási sebesség",
+                    "text": "4/7/10/13/16%"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "60/115/170/225/280"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "24/30/36/42/48%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    115,
+                    170,
+                    225,
+                    280
+                ],
+                "MSAPRatio": [
+                    0.0002
+                ],
+                "MSPercent": [
+                    0.04,
+                    0.07,
+                    0.1,
+                    0.13,
+                    0.16
+                ],
+                "SlowAPRatio": [
+                    0.06
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -24,
+                    -30,
+                    -36,
+                    -42,
+                    -48
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/115/170/225/280 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                115,
+                                170,
+                                225,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "4/7/10/13/16% (+2% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.07,
+                                0.1,
+                                0.13,
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 varázserő",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "-24/-30/-36/-42/-48% (+6% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.24,
+                                -0.3,
+                                -0.36,
+                                -0.42,
+                                -0.48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 varázserő",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                },
+                "{132e5eed}": {
+                    "text": "24/30/36/42/48",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                30,
+                                36,
+                                42,
+                                48
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.245,
+            "missiles": [
+                {
+                    "spell": "Jade_JannaSowTheWind",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                -1
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JannaEyeOfTheStorm",
+            "name": "A vihar szeme",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_eyeofthestorm.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Janna megidéz egy védelmező szélvihart, ami megvédi a szövetséges hőst vagy tornyot a sérüléstől, valamint megnöveli annak sebzését.",
+            "description": "5 másodpercre pajzsot von egy szövetséges hős vagy torony köré. A pajzs legfeljebb 80/120/160/200/240 (+90% varázserő) sebzést nyel el, és 14/23/32/41/50 sebzést biztosít a megszűnéséig.",
+            "markup": "<number of=\"ShieldDuration\">5</number> másodpercre pajzsot von egy szövetséges hős vagy torony köré. A pajzs legfeljebb <shield><number of=\"TotalShield\">80/120/160/200/240 (+90% varázserő)</number> sebzést</shield> nyel el, és <physicalDamage><number of=\"BonusAD\">14/23/32/41/50</number> sebzést</physicalDamage> biztosít a megszűnéséig.",
+            "levelUp": [
+                {
+                    "name": "Pajzs életereje",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "14/23/32/41/50"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "ADAPRatio": [
+                    0.1
+                ],
+                "BaseShield": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAD": [
+                    14,
+                    23,
+                    32,
+                    41,
+                    50
+                ],
+                "DecayGracePeriod": [
+                    4
+                ],
+                "ECDRefundforCC": [
+                    0.2
+                ],
+                "EmpowerDuration": [
+                    5
+                ],
+                "EmpowerPercent": [
+                    0
+                ],
+                "ShieldAPRatio": [
+                    0.9
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalAD": {
+                    "text": "14/23/32/41/50 (+10% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                23,
+                                32,
+                                41,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% varázserő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/120/160/200/240 (+90% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JannaReapTheWhirlwind",
+            "name": "Monszun",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_reapthewhirlwind.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                200,
+                275,
+                350
+            ],
+            "costText": "200/275/350 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Janna mágikus viharral veszi körül magát, amely hátralöki az ellenfeleket. Miután a vihar elült, enyhítő szellő gyógyítja a közeli szövetségeseket, amíg a képesség aktív.",
+            "description": "Megidézi a szél erejét, amellyel hátralöki a körülötte tartózkodó ellenfeleket, és 4 másodperc alatt 280/440/600 (+140% varázserő) életerőt tölt vissza a közeli szövetségeseknek. (Maximális gyógyítás: 280/440/600 (+140% varázserő))",
+            "markup": "Megidézi a szél erejét, amellyel <recast>hátralöki</recast> a körülötte tartózkodó ellenfeleket, és <number of=\"MaxChannelDuration\">4</number> másodperc alatt <healing><number of=\"TotalHeal\">280/440/600 (+140% varázserő)</number> életerőt</healing> tölt vissza a közeli szövetségeseknek. (Maximális gyógyítás: <healing><number of=\"TotalHeal\">280/440/600 (+140% varázserő)</number></healing>)",
+            "levelUp": [
+                {
+                    "name": "Gyógyítás másodpercenként",
+                    "text": "70/110/150"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "150/135/120"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "200/275/350"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.35
+                ],
+                "HealBasePerSecond": [
+                    70,
+                    110,
+                    150
+                ],
+                "MaxChannelDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "HealPerSecond": {
+                    "text": "70/110/150 (+35% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% varázserő",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "280/440/600 (+140% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                280,
+                                440,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "140% varázserő",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Tömegirányítás",
+        "Oltalmazó"
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JannaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JannaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JannaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

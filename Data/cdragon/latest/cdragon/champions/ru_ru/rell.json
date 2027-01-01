@@ -1,0 +1,1001 @@
+{
+    "id": 526,
+    "alias": "Rell",
+    "name": "Релл",
+    "title": "Железная дева",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/526.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 104,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.8,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 315,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RellP",
+            "name": "Безжалостный напор",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellp.png",
+            "ranks": 1,
+            "range": [
+                1500
+            ],
+            "summary": "Поражая врагов автоатаками и умениями, Релл наносит им дополнительный магический урон и похищает их броню и сопротивление магии.",
+            "description": "Поражая врагов автоатаками и умениями, Релл похищает у них 3% брони и 3% сопротивления магии на 5 сек. Максимум: 15%. Автоатаки Релл наносят 5% брони (+5% сопротивления магии) магического урона при попадании.",
+            "details": "Всегда похищает не менее 1.5–3 (Уровень 1–18) брони и сопротивления магии. Не похищает показатели у миньонов и эпических лесных монстров.",
+            "markup": "Поражая врагов автоатаками и умениями, Релл похищает у них <scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number> брони</scaleArmor> и <scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number> сопротивления магии</scaleMR> на <number of=\"ShredDuration\">5</number> сек. Максимум: <number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>. Автоатаки Релл наносят <magicDamage><number of=\"OnHitDamage\">5% брони (+5% сопротивления магии)</number> магического урона</magicDamage> при попадании.",
+            "values": {
+                "MaxPercentTooltipOnly": [
+                    15
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "RefreshDuration": [
+                    3.5
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "StealPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "5% брони (+5% сопротивления магии)",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "5% брони",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "5% сопротивления магии",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StealFloor": {
+                    "text": "1.5–3 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.58824,
+                                1.67647,
+                                1.76471,
+                                1.85294,
+                                1.94118,
+                                2.02941,
+                                2.11765,
+                                2.20588,
+                                2.29412,
+                                2.38235,
+                                2.47059,
+                                2.55882,
+                                2.64706,
+                                2.73529,
+                                2.82353,
+                                2.91176,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "Поражая врагов автоатаками и умениями, Релл похищает у них 2% брони и 2% сопротивления магии на 5 сек. Максимум: 15%. Автоатаки Релл наносят 5% брони (+5% сопротивления магии) магического урона при попадании.",
+                    "markup": "Поражая врагов автоатаками и умениями, Релл похищает у них <scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number> брони</scaleArmor> и <scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number> сопротивления магии</scaleMR> на <number of=\"ShredDuration\">5</number> сек. Максимум: <number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>. Автоатаки Релл наносят <magicDamage><number of=\"OnHitDamage\">5% брони (+5% сопротивления магии)</number> магического урона</magicDamage> при попадании."
+                }
+            },
+            "castRange": [
+                1500
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RellQ",
+            "name": "Пробивающий удар",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellq.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Мана",
+            "range": [
+                600
+            ],
+            "summary": "Релл наносит магический урон бойцам перед собой, оглушая их и уничтожая наложенные на них щиты.",
+            "description": "Релл совершает выпад копьем, оглушая пораженных врагов на 0.65 сек., уничтожая наложенные на них щиты и нанося 60/100/140/180/220 (+60% силы умений) магического урона.",
+            "details": "Не уничтожает щиты, наложенные на монстров.",
+            "markup": "Релл совершает выпад копьем, <status>оглушая</status> пораженных врагов на <number of=\"StunDuration\">0.65</number> сек., уничтожая наложенные на них <shield>щиты</shield> и нанося <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% силы умений)</number> магического урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "11/10.5/10/9.5/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "StunDuration": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RellW_Dismount",
+            "name": "Ферромантия: жесткая посадка",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                450
+            ],
+            "summary": "На коне: Релл спрыгивает с коня и надевает доспех, подбрасывая врагов и получая прочный щит. В спешенном виде у нее увеличены броня, сопротивление магии, скорость атаки и дальность атаки, но уменьшена скорость передвижения.\nПеший ход: Релл создает коня и запрыгивает на него, ненадолго увеличивая скорость передвижения. Кроме того, при следующей автоатаке она подбрасывает цель.",
+            "description": "Пассивно – Конная прыть: когда Релл находится на коне, ее скорость передвижения увеличена на 20/25/30/35/40.\nАктивно – Ферромантия: жесткая посадка: Релл спрыгивает со своего коня, подбрасывая врагов и нанося им 60/90/120/150/180 (+60% силы умений) магического урона. Кроме того, Релл получает щит прочностью 20/40/60/80/100 (+11% макс. здоровья), который действует до тех пор, пока она снова не запрыгнет на коня.\nЗатем Релл надевает доспех, получая 15% брони и сопротивления магии, а также увеличивая скорость атаки на 20% и дальность атаки на 75. В этой форме она может применить умение Ферромантия: по коням.",
+            "details": "Активно – Ферромантия: по коням: Релл запрыгивает на коня и увеличивает свою скорость передвижения на 30% (эффект постепенно ослабевает). Ее следующая автоатака в течение 3.5 сек. подбрасывает врагов и перебрасывает их через нее, дополнительно нанося 10/25/40/55/70 (+40% силы умений) магического урона.",
+            "markup": "<spellPassive>Пассивно – Конная прыть:</spellPassive> когда Релл находится на коне, ее <speed>скорость передвижения</speed> увеличена на <speed><number of=\"MountedMoveSpeed\">20/25/30/35/40</number></speed>.<br><br><spellActive>Активно – Ферромантия: жесткая посадка:</spellActive> Релл спрыгивает со своего коня, <status>подбрасывая</status> врагов и нанося им <magicDamage><number of=\"DismountDamage\">60/90/120/150/180 (+60% силы умений)</number> магического урона</magicDamage>. Кроме того, Релл получает <shield>щит прочностью <number of=\"Shield\">20/40/60/80/100 (+11% макс. здоровья)</number></shield>, который действует до тех пор, пока она снова не запрыгнет на коня.<br><br>Затем Релл надевает доспех, получая <scaleArmor><number of=\"ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number> брони</scaleArmor> и <scaleMR>сопротивления магии</scaleMR>, а также увеличивая <attackSpeed>скорость атаки на <number of=\"DismountedASBoost\" times=\"100\" unit=\"%\">20%</number></attackSpeed> и дальность атаки на <number of=\"DismountedRangeBoost\">75</number>. В этой форме она может применить умение <spellName>Ферромантия: по коням</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Урон при спешивании",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Прочность щита",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Урон от перебрасывания",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Пассивное ускорение",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "CrashDownDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CrashDownKnockupDuration": [
+                    0.4
+                ],
+                "CrashDownStunDuration": [
+                    0.8
+                ],
+                "DismountedASBoost": [
+                    0.2
+                ],
+                "DismountedRangeBoost": [
+                    75
+                ],
+                "FlipBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "FlipKnockupDuration": [
+                    0.4
+                ],
+                "FlipStunDuration": [
+                    0.6
+                ],
+                "MountUpDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "MountUpSpeed": [
+                    0.3
+                ],
+                "MountUpSpeedDuration": [
+                    3.5
+                ],
+                "MountedMoveSpeed": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ResistanceIncrease": [
+                    0.15
+                ],
+                "ShieldBase": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "ShieldHealthRatio": [
+                    0.11
+                ],
+                "SlideDistance": [
+                    320
+                ]
+            },
+            "formulas": {
+                "DismountDamage": {
+                    "text": "60/90/120/150/180 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "FlipDamage": {
+                    "text": "10/25/40/55/70 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Shield": {
+                    "text": "20/40/60/80/100 (+11% макс. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "11% макс. здоровья",
+                            "values": [
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "{a71a11d7}": {
+                    "text": "2 × прошедшее время",
+                    "parts": [
+                        {
+                            "by": "elapsed",
+                            "text": "2 × прошедшее время",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "RellW_MountUp",
+                    "name": "Ферромантия: по коням",
+                    "icon": "game/assets/characters/rell/hud/icons2d/rellmount.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "На коне: Релл спрыгивает с коня и надевает доспех, подбрасывая врагов и получая прочный щит. В спешенном виде у нее увеличены броня, сопротивление магии, скорость атаки и дальность атаки, но уменьшена скорость передвижения.\nПеший ход: Релл создает коня и запрыгивает на него, ненадолго увеличивая скорость передвижения. Кроме того, при следующей автоатаке она подбрасывает цель.",
+                    "description": "Пассивно – Пешая защита: когда Релл спешивается, она получает 15% брони и сопротивления магии, а также увеличивает скорость атаки на 20% и дальность атаки на 75.\nАктивно – Ферромантия: по коням: Релл запрыгивает на коня и увеличивает свою скорость передвижения на 30% (эффект постепенно ослабевает). Ее следующая автоатака в течение 3.5 сек. подбрасывает врагов и перебрасывает их через нее, дополнительно нанося 10/25/40/55/70 (+40% силы умений) магического урона.\nКогда Релл находится на коне, ее скорость передвижения увеличена на 20/25/30/35/40. В этой форме она может применить умение Ферромантия: жесткая посадка.",
+                    "details": "Активно – Ферромантия: жесткая посадка: Релл спрыгивает со своего коня, подбрасывая врагов и нанося им 60/90/120/150/180 (+60% силы умений) магического урона. Кроме того, Релл получает щит прочностью 20/40/60/80/100 (+11% макс. здоровья), который действует до тех пор, пока она снова не запрыгнет на коня.",
+                    "markup": "<spellPassive>Пассивно – Пешая защита:</spellPassive> когда Релл спешивается, она получает <scaleArmor><number of=\"RellW_Dismount:ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number> брони</scaleArmor> и <scaleMR>сопротивления магии</scaleMR>, а также увеличивает <attackSpeed>скорость атаки на <number of=\"RellW_Dismount:DismountedASBoost\" times=\"100\" unit=\"%\">20%</number></attackSpeed> и дальность атаки на <number of=\"RellW_Dismount:DismountedRangeBoost\">75</number>.<br><br><spellActive>Активно – Ферромантия: по коням:</spellActive> Релл запрыгивает на коня и увеличивает свою <speed>скорость передвижения на <number of=\"RellW_Dismount:MountUpSpeed\" times=\"100\" unit=\"%\">30%</number></speed> (эффект постепенно ослабевает). Ее следующая автоатака в течение <number of=\"RellW_Dismount:MountUpSpeedDuration\">3.5</number> сек. <status>подбрасывает</status> врагов и перебрасывает их через нее, дополнительно нанося <magicDamage><number of=\"RellW_Dismount:FlipDamage\">10/25/40/55/70 (+40% силы умений)</number> магического урона</magicDamage>.<br><br>Когда Релл находится на коне, ее <speed>скорость передвижения</speed> увеличена на <speed><number of=\"RellW_Dismount:MountedMoveSpeed\">20/25/30/35/40</number></speed>. В этой форме она может применить умение <spellName>Ферромантия: жесткая посадка</spellName>.",
+                    "levelUp": [
+                        {
+                            "name": "Урон от перебрасывания",
+                            "text": "10/25/40/55/70"
+                        },
+                        {
+                            "name": "Пассивное ускорение",
+                            "text": "20/25/30/35/40"
+                        },
+                        {
+                            "name": "Урон при спешивании",
+                            "text": "60/90/120/150/180"
+                        },
+                        {
+                            "name": "Прочность щита",
+                            "text": "20/40/60/80/100"
+                        }
+                    ],
+                    "values": {
+                        "CrashDownTooltip": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ],
+                        "FlipAttackTooltip": [
+                            10,
+                            25,
+                            40,
+                            55,
+                            70
+                        ],
+                        "HasteTooltip": [
+                            0.3
+                        ],
+                        "MoveSpeedTooltip": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "ShieldBaseTooltip": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ]
+                    },
+                    "formulas": {
+                        "RellW_Dismount:DismountedASBoost": {
+                            "text": "0.2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:DismountedRangeBoost": {
+                            "text": "75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:FlipDamage": {
+                            "text": "10/25/40/55/70 (+40% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        25,
+                                        40,
+                                        55,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% силы умений",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeed": {
+                            "text": "0.3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeedDuration": {
+                            "text": "3.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountedMoveSpeed": {
+                            "text": "20/25/30/35/40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:ResistanceIncrease": {
+                            "text": "0.15",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a71a11d7}": {
+                            "text": "2 × прошедшее время",
+                            "parts": [
+                                {
+                                    "by": "elapsed",
+                                    "text": "2 × прошедшее время",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "displayRange": [
+                450
+            ],
+            "targeting": "clampedArea"
+        },
+        {
+            "slot": "E",
+            "spell": "RellE",
+            "name": "Полный ход",
+            "icon": "game/assets/characters/rell/hud/icons2d/relle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                1200
+            ],
+            "summary": "Пассивно: у Релл увеличена скорость передвижения вне боя.\nАктивно: Релл и ее союзник постепенно ускоряются – вдвое сильнее при перемещении к врагам или друг к другу. Во время ее следующей автоатаки происходит взрыв, который наносит врагам магический урон.",
+            "description": "Релл и ее союзник получают 15% скорости передвижения на 3 сек. Ускорение увеличивается до 30% при перемещении к вражеским чемпионам или друг к другу. Во время следующей автоатаки или умения Пробивающий удар Релл происходит взрыв, который наносит пораженным врагам магический урон в размере 5/5.5/6/6.5/7% (+3% / 100 силы умений) от максимального запаса здоровья.",
+            "details": "Лесные монстры и строения получают не более 150–300 (Уровень 1–18) урона.",
+            "markup": "Релл и ее союзник получают <speed><number of=\"MinMS\" times=\"100\" unit=\"%\">15%</number> скорости передвижения</speed> на <number of=\"Duration\">3</number> сек. Ускорение увеличивается до <speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">30%</number></speed> при перемещении к вражеским чемпионам или друг к другу. Во время следующей автоатаки или умения <spellName>Пробивающий удар</spellName> Релл происходит взрыв, который наносит пораженным врагам <magicDamage>магический урон в размере <number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7% (+3% / 100 силы умений)</number> от максимального запаса здоровья</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "EmpowermentBuffer": [
+                    2
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "MSModPhase1": [
+                    1
+                ],
+                "MaxMS": [
+                    0.3
+                ],
+                "MinMS": [
+                    0.15
+                ],
+                "PassiveMSCombatPenalty": [
+                    0.5
+                ],
+                "PercentHealthDamage": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "Phase2Start": [
+                    0
+                ],
+                "Phase3Start": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamageCalc": {
+                    "text": "5/5.5/6/6.5/7% (+3% / 100 силы умений)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 силы умений",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamageCap": {
+                    "text": "150–300 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                158.824,
+                                167.647,
+                                176.471,
+                                185.294,
+                                194.118,
+                                202.941,
+                                211.765,
+                                220.588,
+                                229.412,
+                                238.235,
+                                247.059,
+                                255.882,
+                                264.706,
+                                273.529,
+                                282.353,
+                                291.176,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RellE_Ready",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RellE_Target1",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RellR",
+            "name": "Магнитная буря",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                200
+            ],
+            "summary": "Релл создает вокруг себя магнитную бурю, резко притягивая окружающих врагов. После этого она продолжает притягивать их к себе еще в течение некоторого времени, нанося им периодический магический урон.",
+            "description": "Релл создает вокруг себя магнитную бурю, резко притягивая окружающих врагов. После этого она продолжает притягивать их к себе еще в течение 2 сек., нанося им 150/250/350 (+110% силы умений) магического урона.",
+            "markup": "Релл создает вокруг себя магнитную бурю, резко <status>притягивая</status> окружающих врагов. После этого она продолжает <status>притягивать</status> их к себе еще в течение <number of=\"Duration\">2</number> сек., нанося им <magicDamage><number of=\"TotalDamage\">150/250/350 (+110% силы умений)</number> магического урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Урон",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    75,
+                    125,
+                    175
+                ],
+                "Duration": [
+                    2
+                ],
+                "GravityForce": [
+                    300
+                ],
+                "GravityHorizon": [
+                    225
+                ],
+                "GravityRadius": [
+                    375
+                ],
+                "InitialRadius": [
+                    425
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "75/125/175 (+55% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% силы умений",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+110% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% силы умений",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Контроль",
+        "Инициатор"
+    ],
+    "since": "10.25",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01792
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RellBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "RellCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "RellBasicAttack2",
+            "probability": 0,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

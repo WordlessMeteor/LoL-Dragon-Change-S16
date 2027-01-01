@@ -1,0 +1,697 @@
+{
+    "id": 60036,
+    "alias": "Jade_DrMundo",
+    "name": "문도 박사",
+    "title": "자운의 광인",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60036.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.23,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 560,
+        "healthPerLevel": 90,
+        "healthRegen": 1.4499999,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_DrMundoPassive",
+            "name": "아드레날린 분출",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_adrenalinerush.png",
+            "ranks": 1,
+            "summary": "문도 박사는 매초 최대 체력의 일부분을 회복합니다.",
+            "description": "문도 박사는 매초 0.3% 최대 체력의 체력을 회복합니다.",
+            "markup": "문도 박사는 매초 <healing><number of=\"{0ee04500}\">0.3% 최대 체력</number>의 체력</healing>을 회복합니다.",
+            "values": {
+                "MaxHealthRatio": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "{0ee04500}": {
+                    "text": "0.3% 최대 체력",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.3% 최대 체력",
+                            "values": [
+                                0.003
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_DrMundoQ",
+            "name": "오염된 대형식칼",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_infectedcleaver.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "체력 50/60/70/80/90",
+            "range": [
+                975
+            ],
+            "summary": "문도 박사가 식칼을 던져 적의 최대 체력에 비례한 피해를 입힙니다.",
+            "description": "문도 박사가 식칼을 던져, 대상 현재 체력의 15/18/21/23/25%에 해당하는 마법 피해(최소 80/130/180/230/280)를 입히고 2초 동안 40% 둔화시킵니다.\n식칼을 대상에게 맞히면 25/30/35/40/45의 체력을 돌려받습니다.",
+            "details": "최대 300/400/500/600/700의 마법 피해를 입힙니다.",
+            "markup": "문도 박사가 식칼을 던져, 대상 현재 체력의 <number of=\"DamageMod\" times=\"100\" unit=\"%\">15/18/21/23/25%</number>에 해당하는 <magicDamage>마법 피해</magicDamage>(최소 <number of=\"MinDamage\">80/130/180/230/280</number>)를 입히고 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"MoveMod\" times=\"-100\" unit=\"%\">40%</number> <status>둔화</status>시킵니다.<br><br>식칼을 대상에게 맞히면 <healing><number of=\"HealthReturn\">25/30/35/40/45</number>의 체력</healing>을 돌려받습니다.",
+            "levelUp": [
+                {
+                    "name": "최소 피해량",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "피해량 %",
+                    "text": "15/18/21/23/25%"
+                },
+                {
+                    "name": "체력 소모량",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "최대 피해량",
+                    "text": "300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "DamageMod": [
+                    0.15,
+                    0.18,
+                    0.21,
+                    0.23,
+                    0.25
+                ],
+                "HealthCost": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "HealthReturn": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "MaxDamage": [
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "MinDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "MoveMod": [
+                    -0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/18/21/23/25% 대상의 현재 체력",
+                    "parts": [
+                        {
+                            "by": "target's current health",
+                            "text": "15/18/21/23/25% 대상의 현재 체력",
+                            "values": [
+                                0.15,
+                                0.18,
+                                0.21,
+                                0.23,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_DrMundoQ_Missile",
+                    "name": "오염된 뼈톱",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_infectedcleaver.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        4
+                    ],
+                    "costText": "체력 50/60/70/80/90",
+                    "range": [
+                        975
+                    ],
+                    "summary": "문도 박사가 오염된 뼈톱을 던져 처음 맞는 적에게 적 현재 체력에 비례한 피해를 입히고 둔화 효과를 적용합니다.",
+                    "description": "문도 박사가 뼈톱을 던져 처음 맞는 적에게 적 현재 체력의 20/22.5/25/27.5/30%에 해당하는 마법 피해를 입히고 2초 동안 40% 둔화시킵니다.\n뼈톱이 챔피언이나 몬스터에게 적중하면 문도 박사가 50/60/70/80/90의 체력을 회복합니다. 챔피언 또는 몬스터가 아닌 대상에게 적중하면 25/30/35/40/45의 체력을 회복합니다.",
+                    "details": "최소 80/130/180/230/280의 마법 피해를 입히고, 정글 몬스터에게는 최대 300/375/450/525/600의 마법 피해를 입힙니다.",
+                    "markup": "문도 박사가 뼈톱을 던져 처음 맞는 적에게 <magicDamage>적 현재 체력의 <number of=\"CurrentHealthDamage\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number>에 해당하는 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> <status>둔화</status>시킵니다.<br><br>뼈톱이 챔피언이나 몬스터에게 적중하면 문도 박사가 <healing><number of=\"HealthRestoreOnHitChampionMonster\">50/60/70/80/90</number>의 체력</healing>을 회복합니다. 챔피언 또는 몬스터가 아닌 대상에게 적중하면 <healing><number of=\"HealthRestoreOnHitMinion\">25/30/35/40/45</number>의 체력</healing>을 회복합니다.",
+                    "levelUp": [
+                        {
+                            "name": "적 현재 체력 비례 피해량",
+                            "text": "20/22.5/25/27.5/30%"
+                        },
+                        {
+                            "name": "최소 피해량",
+                            "text": "80/130/180/230/280"
+                        },
+                        {
+                            "name": "몬스터 대상 최대 피해량",
+                            "text": "300/375/450/525/600"
+                        },
+                        {
+                            "name": "체력 소모량",
+                            "text": "50/60/70/80/90"
+                        }
+                    ],
+                    "values": {
+                        "CurrentHealthDamage": [
+                            0.2,
+                            0.225,
+                            0.25,
+                            0.275,
+                            0.3
+                        ],
+                        "HealthCost": [
+                            50,
+                            60,
+                            70,
+                            80,
+                            90
+                        ],
+                        "HealthRefundOnHitChampionMonsterPercent": [
+                            1
+                        ],
+                        "HealthRefundOnHitMinionPercent": [
+                            0.5
+                        ],
+                        "MaximumMonsterDamage": [
+                            300,
+                            375,
+                            450,
+                            525,
+                            600
+                        ],
+                        "MinimumDamage": [
+                            80,
+                            130,
+                            180,
+                            230,
+                            280
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ],
+                        "SlowDuration": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "HealthRestoreOnHitChampionMonster": {
+                            "text": "50/60/70/80/90",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealthRestoreOnHitMinion": {
+                            "text": "25/30/35/40/45",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        30,
+                                        35,
+                                        40,
+                                        45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "Jade_DrMundoQ_Missile",
+                            "speed": 2000,
+                            "width": 60,
+                            "castRange": [
+                                1050
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1050
+                    ],
+                    "displayRange": [
+                        975
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_DrMundoQ_Missile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_DrMundoW",
+            "name": "타오르는 고통",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_burningagony.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "costText": "체력 10/15/20/25/30",
+            "range": [
+                325
+            ],
+            "summary": "문도 박사가 체력을 소진하여 방해 효과의 지속시간을 줄이고 주변 적에게 지속적인 피해를 입힙니다.",
+            "description": "활성화/비활성화: 문도 박사가 주변 적에게 40/55/70/85/100 (+20% 주문력)의 마법 피해를 입히고 문도 박사에게 적용되는 방해 효과 지속시간이 15/20/25/30/35% 감소합니다.",
+            "markup": "<toggle>활성화/비활성화: </toggle>문도 박사가 주변 적에게 <magicDamage><number of=\"TotalDamage\">40/55/70/85/100 (+20% 주문력)</number>의 마법 피해</magicDamage>를 입히고 문도 박사에게 적용되는 방해 효과 지속시간이 <number of=\"DurationMod\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "군중 제어 효과 감소",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "체력 소모량",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DurationMod": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "HealthCost": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/55/70/85/100 (+20% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 주문력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_DrMundoE",
+            "name": "피학증",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_masochism.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "costText": "체력 25/35/45/55/65",
+            "summary": "문도 박사가 몇 초 동안 잃은 체력에 비례하는 공격력을 얻습니다.",
+            "description": "문도 박사가 5초 동안 40/55/70/85/100의 공격력을 얻습니다. 잃은 체력 1%당 0.4/0.55/0.7/0.85/1의 공격력을 추가로 얻습니다.",
+            "markup": "문도 박사가 <number of=\"Duration\">5</number>초 동안 <physicalDamage><number of=\"BaseIncrease\">40/55/70/85/100</number>의 공격력</physicalDamage>을 얻습니다. 잃은 체력 1%당 <physicalDamage><number of=\"DamageMod\">0.4/0.55/0.7/0.85/1</number>의 공격력</physicalDamage>을 추가로 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "추가 공격력",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "추가 공격력 %",
+                    "text": "0.4/0.55/0.7/0.85/1"
+                },
+                {
+                    "name": "체력 소모량",
+                    "text": "25/35/45/55/65"
+                }
+            ],
+            "values": {
+                "BaseIncrease": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DamageMod": [
+                    0.4,
+                    0.55,
+                    0.7,
+                    0.85,
+                    1
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealthCost": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_DrMundoR",
+            "name": "가학증",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_sadism.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "costText": "현재 체력의 20%",
+            "range": [
+                20
+            ],
+            "summary": "문도 박사가 체력의 일부를 희생하여 이동 속도를 높이고 체력 재생력을 크게 높입니다.",
+            "description": "문도 박사가 12초에 걸쳐 40/55/70% 최대 체력의 체력을 회복하고 15/25/35%의 이동 속도를 얻습니다.",
+            "markup": "문도 박사가 <number of=\"Duration\">12</number>초에 걸쳐 <healing><number of=\"{0ee04500}\">40/55/70% 최대 체력</number>의 체력</healing>을 회복하고 <speed><number of=\"SpeedMod\" times=\"100\" unit=\"%\">15/25/35%</number>의 이동 속도</speed>를 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "회복",
+                    "text": "40/55/70%"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "15/25/35%"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    12
+                ],
+                "HealthCost": [
+                    20
+                ],
+                "MaxHealthRegenPercent": [
+                    40,
+                    55,
+                    70
+                ],
+                "SpeedMod": [
+                    0.15,
+                    0.25,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{0ee04500}": {
+                    "text": "40/55/70% 최대 체력",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "40/55/70% 최대 체력",
+                            "values": [
+                                0.4,
+                                0.55,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "내구성",
+        "자가 체력 회복"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_DrMundoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_DrMundoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_DrMundoBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_DrMundoBasicAttack3",
+            "probability": 0.34,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

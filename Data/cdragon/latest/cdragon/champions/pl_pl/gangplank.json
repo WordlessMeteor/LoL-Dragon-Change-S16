@@ -1,0 +1,852 @@
+{
+    "id": 41,
+    "alias": "Gangplank",
+    "name": "Gangplank",
+    "title": "Postrach Siedmiu Mórz",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/41.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GangplankPassive",
+            "name": "Próba Ognia",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_passive.png",
+            "ranks": 1,
+            "summary": "Co kilka sekund atak Gangplanka w zwarciu podpala jego cel.",
+            "description": "Ataki Gangplanka w zwarciu podpalają cel, zadając dodatkowo 50–250 (Poziom 1–18) (+100% dodatkowych obrażeń od ataku) pkt. obrażeń nieuchronnych w ciągu 2.5 sek. i zapewniając Gangplankowi 15–30% (Poziom 1–18) jedn. prędkości ruchu na 2 sek.\nZniszczenie Beczki Prochu odświeża czas odnowienia tej umiejętności i zapewnia Gangplankowi tyle samo prędkości ruchu.",
+            "details": "Zadaje 50% obrażeń wieżom.\nPaktujemy? nie nakłada tej umiejętności.",
+            "markup": "Ataki Gangplanka w zwarciu podpalają cel, zadając dodatkowo <trueDamage><number of=\"TotalDamage\">50–250 (Poziom 1–18) (+100% dodatkowych obrażeń od ataku)</number> pkt. obrażeń nieuchronnych</trueDamage> w ciągu <number of=\"DoTDuration\">2.5</number> sek. i zapewniając Gangplankowi <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15–30% (Poziom 1–18)</number> jedn. prędkości ruchu</speed> na <number of=\"MoveSpeedDuration\">2</number> sek.<br><br>Zniszczenie <keywordMajor>Beczki Prochu</keywordMajor> odświeża czas odnowienia tej umiejętności i zapewnia Gangplankowi tyle samo <speed>prędkości ruchu</speed>.",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Cooldown": [
+                    15
+                ],
+                "DoTDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "TurretDamageMult": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "15–30% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.158824,
+                                0.167647,
+                                0.176471,
+                                0.185294,
+                                0.194118,
+                                0.202941,
+                                0.211765,
+                                0.220588,
+                                0.229412,
+                                0.238235,
+                                0.247059,
+                                0.255882,
+                                0.264706,
+                                0.273529,
+                                0.282353,
+                                0.291176,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–250 (Poziom 1–18) (+100% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                61.7647,
+                                73.5294,
+                                85.2941,
+                                97.0588,
+                                108.824,
+                                120.588,
+                                132.353,
+                                144.118,
+                                155.882,
+                                167.647,
+                                179.412,
+                                191.176,
+                                202.941,
+                                214.706,
+                                226.471,
+                                238.235,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            10
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GangplankQWrapper",
+            "name": "Paktujemy?",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4.5
+            ],
+            "cost": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "50/45/40/35/30 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Gangplank strzela w cel, łupiąc złoto za każdą zabitą w ten sposób wrogą jednostkę.",
+            "description": "Gangplank wystrzeliwuje pocisk, zadając 10/40/70/100/130 (+100% obrażeń od ataku) pkt. obrażeń fizycznych. Jeśli to zabije cel, Gangplank zyska dodatkowo 3/4/5/6/7 szt. złota i 4/5/6/7/8 szt. Srebrnych Węży.\nGangplank może wydać Srebrne Węże w sklepie, by ulepszyć umiejętność Kanonada.",
+            "details": "Pocisk nakłada efekty przy trafieniu (oprócz umiejętności biernej Próba Ognia) i może trafić krytycznie, zadając 20/80/140/200/260 (+200% obrażeń od ataku) pkt. obrażeń fizycznych.",
+            "markup": "Gangplank wystrzeliwuje pocisk, zadając <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Jeśli to zabije cel, Gangplank zyska dodatkowo 3/4/5/6/7 szt. złota i 4/5/6/7/8 szt. Srebrnych Węży.<br><br>Gangplank może wydać Srebrne Węże w sklepie, by ulepszyć umiejętność <spellName>Kanonada</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Łupione złoto",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "Łupione Srebrne Węże",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "CherryRatio": [
+                    0.07
+                ],
+                "CritDamageMod": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldProc": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "ManaRefundPercent": [
+                    0
+                ],
+                "PlunderThreshold": [
+                    500
+                ],
+                "SSProc": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "SpellDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "ShotCrit": {
+                    "text": "20/80/140/200/260 (+200% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/80/140/200/260",
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "ShotDamage": {
+                    "text": "10/40/70/100/130 (+100% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Gangplank wystrzeliwuje pocisk, zadając 10/40/70/100/130 (+100% obrażeń od ataku) pkt. obrażeń fizycznych. Gangplank zdobywa 7% zadanych obrażeń w formie złota i Srebrnych Węży w walce przeciwko bohaterom. Jeśli to zabije cel, Gangplank zyska dodatkowo 3/4/5/6/7 szt. złota i 4/5/6/7/8 szt. Srebrnych Węży.\nGangplank może wydać Srebrne Węże w sklepie, by ulepszyć umiejętność Kanonada.",
+                    "markup": "Gangplank wystrzeliwuje pocisk, zadając <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Gangplank zdobywa <number of=\"CherryRatio\" times=\"100\" unit=\"%\">7%</number> zadanych obrażeń w formie złota i Srebrnych Węży w walce przeciwko bohaterom. Jeśli to zabije cel, Gangplank zyska dodatkowo 3/4/5/6/7 szt. złota i 4/5/6/7/8 szt. Srebrnych Węży.<br><br>Gangplank może wydać Srebrne Węże w sklepie, by ulepszyć umiejętność <spellName>Kanonada</spellName>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "GangplankQProceed",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                },
+                {
+                    "spell": "GangplankQProceedCrit",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "GangplankW",
+            "name": "Usuń Szkorbut",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "summary": "Gangplank je cytrusy, by uwolnić się od efektów kontroli tłumu i przywrócić sobie zdrowie.",
+            "description": "Gangplank spożywa dużą liczbę owoców cytrusowych, uwalniając się od efektów osłabiających i przywracając sobie 45/70/95/120/145 (+90% mocy umiejętności) pkt. plus 13% brakującego zdrowia.",
+            "markup": "Gangplank spożywa dużą liczbę owoców cytrusowych, uwalniając się od efektów <status>osłabiających</status> i przywracając sobie <healing><number of=\"BaseHealth\">45/70/95/120/145 (+90% mocy umiejętności)</number> pkt. plus <number of=\"PercentHeal\" unit=\"%\">13%</number> brakującego zdrowia</healing>.",
+            "levelUp": [
+                {
+                    "name": "Leczenie",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BuffDuration_unused": [
+                    0.25
+                ],
+                "HasteAmount": [
+                    200
+                ],
+                "PercentHeal": [
+                    13
+                ],
+                "SteroidAmount_unused": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ]
+            },
+            "formulas": {
+                "BaseHealth": {
+                    "text": "45/70/95/120/145 (+90% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% mocy umiejętności",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GangplankE",
+            "name": "Beczka Prochu",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_e.png",
+            "ranks": 5,
+            "costText": "Darmowa",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Gangplank otwiera beczkę prochu w wybranym miejscu. Beczka wybuchnie, jeżeli Gangplank ją zaatakuje, zadając obrażenia pobliskim wrogom i spowalniając ich.",
+            "description": "Gangplank umieszcza beczkę prochu, która może zostać zaatakowana przez niego i wrogich bohaterów w ciągu 25 sek. Gdy wróg ją zniszczy, beczka zostanie rozbrojona. Gdy zniszczy ją Gangplank, beczka wybuchnie, spowalniając wrogów o 40/50/60/70/80% na 2 sek. i zadając obrażenia ataku, które ignorują 40% pancerza. Bohaterowie otrzymują dodatkowo 75/95/115/135/155 pkt. obrażeń fizycznych.\nZdrowie beczki zanika co 2/1/0.5 (Poziom 1/7/13) sek. Wybuchające beczki detonują inne beczki, których obszary wybuchu nachodzą na siebie, ale zadają obrażenia temu samemu celowi tylko raz. Wybuchy beczek wywołane umiejętnością Paktujemy? zapewnią dodatkowe złoto za zabite cele.",
+            "details": "Utrata zdrowia beczek przyspiesza na 7. i 13. poziomie.",
+            "markup": "Gangplank umieszcza beczkę prochu, która może zostać zaatakowana przez niego i wrogich bohaterów w ciągu <number of=\"BarrelDuration\">25</number> sek. Gdy wróg ją zniszczy, beczka zostanie rozbrojona. Gdy zniszczy ją Gangplank, beczka wybuchnie, <status>spowalniając</status> wrogów o <number of=\"FinalSlowAmount\" unit=\"%\">40/50/60/70/80%</number> na <number of=\"DebuffDuration\">2</number> sek. i zadając <physicalDamage>obrażenia ataku</physicalDamage>, które ignorują <number of=\"BarrelArmorPenetration\" unit=\"%\">40%</number> pancerza. Bohaterowie otrzymują dodatkowo <physicalDamage><number of=\"BonusDamageToChampions\">75/95/115/135/155</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br>Zdrowie beczki zanika co <number of=\"BarrelDecayTime\">2/1/0.5 (Poziom 1/7/13)</number> sek. Wybuchające beczki detonują inne beczki, których obszary wybuchu nachodzą na siebie, ale zadają obrażenia temu samemu celowi tylko raz. Wybuchy beczek wywołane umiejętnością <spellName>Paktujemy?</spellName> zapewnią dodatkowe złoto za zabite cele.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia dodatkowe przeciwko bohaterom",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Maksymalna liczba ładunków",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Czas ładowania",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "BarrelArmorPenetration": [
+                    40
+                ],
+                "BarrelBaseDecay": [
+                    2
+                ],
+                "BarrelDuration": [
+                    25
+                ],
+                "BarrelEnemyGoldBounty": [
+                    10
+                ],
+                "BarrelSlow": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "BonusDamageToChampions": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "CooldownBetweenBarrels": [
+                    0.5
+                ],
+                "DebuffDuration": [
+                    2
+                ],
+                "MaxBarrels": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MinionDamagePercentage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BarrelDecayTime": {
+                    "text": "2/1/0.5 (Poziom 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FinalSlowAmount": {
+                    "text": "40/50/60/70/80",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GangplankEBarrelFuseMissile",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GangplankR",
+            "name": "Kanonada",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                30000
+            ],
+            "summary": "Gangplank rozkazuje swojemu okrętowi ostrzeliwać obszar, zadając obrażenia i spowalniając wrogów.",
+            "description": "Gangplank wysyła sygnał do swojego okrętu, by wystrzelił następującą liczbę fal kul armatnich: 12 na dowolny obszar na mapie w ciągu 8 sek. Każda fala spowalnia o 30% na 0.5 sek. i zadaje 40/70/100 (+10% mocy umiejętności) pkt. obrażeń magicznych. Maksymalne obrażenia: 480/840/1200 (+120% mocy umiejętności) pkt.\nTę umiejętność można ulepszyć w sklepie za pomocą umiejętności Paktujemy?.\nStrzelać bez Rozkazu: Wystrzeliwuje dodatkowo 6 fal kul armatnich.\nCóra Śmierci: Wystrzeliwuje megakulę armatnią, która zadaje 120/210/300 (+30% mocy umiejętności) pkt. obrażeń nieuchronnych i spowalnia o 75% na 1 sek.\nPodnieś Morale: Sojusznicy wewnątrz Kanonady zyskują 40% prędkości ruchu na 2 sek.",
+            "markup": "Gangplank wysyła sygnał do swojego okrętu, by wystrzelił następującą liczbę fal kul armatnich: <number of=\"TotalWavesTooltip\">12</number> na dowolny obszar na mapie w ciągu <number of=\"ZoneDuration\">8</number> sek. Każda fala <status>spowalnia</status> o <number of=\"SlowPercent\" unit=\"%\">30%</number> na <number of=\"SlowDuration\">0.5</number> sek. i zadaje <magicDamage><number of=\"OneWaveDamage\">40/70/100 (+10% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Maksymalne obrażenia: <number of=\"TotalDamageTooltip\">480/840/1200 (+120% mocy umiejętności)</number> pkt.<br><br>Tę umiejętność można ulepszyć w sklepie za pomocą umiejętności <spellName>Paktujemy?</spellName>.<br><br><spellName>Strzelać bez Rozkazu</spellName>: Wystrzeliwuje dodatkowo 6 fal kul armatnich.<br><spellName>Córa Śmierci</spellName>: Wystrzeliwuje megakulę armatnią, która zadaje <trueDamage><number of=\"DeathsDaughterDamage\">120/210/300 (+30% mocy umiejętności)</number> pkt. obrażeń nieuchronnych</trueDamage> i <status>spowalnia</status> o <number of=\"DeathsDaughterSlow\" unit=\"%\">75%</number> na <number of=\"DeathsDaughterSlowDuration\">1</number> sek.<br><spellName>Podnieś Morale</spellName>: Sojusznicy wewnątrz Kanonady zyskują <speed><number of=\"RaiseMoraleHaste\" unit=\"%\">40%</number> prędkości ruchu</speed> na <number of=\"RaiseMoraleHasteDuration\">2</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia każdej fali",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "CannonDelay": [
+                    0.5
+                ],
+                "CannonInterval": [
+                    2
+                ],
+                "DamagePerWave": [
+                    40,
+                    70,
+                    100
+                ],
+                "DeathsDaughterBaseDamage": [
+                    120,
+                    210,
+                    300
+                ],
+                "DeathsDaughterSlow": [
+                    75
+                ],
+                "DeathsDaughterSlowDuration": [
+                    1
+                ],
+                "RaiseMoraleHaste": [
+                    40
+                ],
+                "RaiseMoraleHasteDuration": [
+                    2
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    30
+                ],
+                "TotalWavesTooltip": [
+                    12
+                ],
+                "ZoneDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DeathsDaughterDamage": {
+                    "text": "120/210/300 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "OneWaveDamage": {
+                    "text": "40/70/100 (+10% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% mocy umiejętności",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "480/840/1200 (+120% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                480,
+                                840,
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% mocy umiejętności",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                30000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Efekty obszarowe",
+        "Obrażenia eksplozywne"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02443
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

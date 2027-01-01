@@ -1,0 +1,647 @@
+{
+    "id": 60080,
+    "alias": "Jade_Pantheon",
+    "name": "Pantheon",
+    "title": "The Artisan of War",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60080.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.9,
+        "attackDamage": 53.600002,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 150,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.95,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 87,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 244,
+        "manaPerLevel": 34,
+        "manaRegen": 1.4100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 175,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PantheonPassive",
+            "name": "Aegis Protection",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_aoz.png",
+            "ranks": 1,
+            "summary": "Setelah setiap 4 kali serangan atau cast spell, Pantheon mendapatkan perlindungan dari serangan berikutnya.",
+            "description": "Pantheon mendapatkan perlindungan dari basic attack atau serangan turret berikutnya setelah beberapa kali menyerang atau cast Ability.",
+            "details": "Setelah setiap 4 kali serangan atau cast spell, Pantheon mendapatkan perlindungan dari serangan berikutnya.\nPantheon hanya akan memblokir damage yang melebihi 40–100 (Level 1–18) damage pramitigasi.\nPantheon bisa memblokir serangan dari Champion, Turret, Minion, atau Monster.",
+            "values": {
+                "AttacksRequired": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{3499c457}": {
+                    "text": "40–100 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                43.5294,
+                                47.0588,
+                                50.5882,
+                                54.1176,
+                                57.6471,
+                                61.1765,
+                                64.7059,
+                                68.2353,
+                                71.7647,
+                                75.2941,
+                                78.8235,
+                                82.3529,
+                                85.8824,
+                                89.4118,
+                                92.9412,
+                                96.4706,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PantheonQ",
+            "name": "Spear Shot",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_spearshot.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Pantheon melempar tombak ke lawan dan menghasilkan damage.",
+            "description": "Pantheon melempar tombak ke lawan, menghasilkan 65/105/145/185/225 (+140% AD bonus) physical damage.",
+            "details": "Elegan, simpel, sempurna …",
+            "markup": "Pantheon melempar tombak ke lawan, menghasilkan<physicalDamage> <number of=\"TotalDamage\">65/105/145/185/225 (+140% AD bonus)</number> physical damage</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "65/105/145/185/225"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "BonusADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/105/145/185/225 (+140% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% AD bonus",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_PantheonQ",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PantheonW",
+            "name": "Aegis of Zeonia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_leapbash.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Pantheon melompat ke arah musuh lalu menghantam mereka dengan perisainya, membuat mereka terkena stun. Setelah menyelesaikan serangan tersebut, Pantheon bersiap untuk memblokir serangan berikutnya.",
+            "description": "Pantheon melompat ke target musuh dan menghasilkan 50/75/100/125/150 (+100% AP) magic damage serta Stun selama 1 detik. Pantheon juga langsung me-refresh Aegis Protection miliknya.",
+            "markup": "Pantheon melompat ke target musuh dan menghasilkan <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+100% AP)</number> magic damage</magicDamage> serta <status>Stun</status> selama <number of=\"StunDuration\">1</number> detik. Pantheon juga langsung me-refresh <spellName>Aegis Protection</spellName> miliknya.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PantheonE",
+            "name": "Heartseeker Strike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_hss.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Pantheon memusatkan tenaga dan melancarkan serangan cepat ke area di hadapannya, menghasilkan peningkatan damage kepada champion. Pantheon juga jadi lebih peka terhadap titik vital musuhnya, memungkinkannya melakukan critical strike ke musuh yang terluka.",
+            "description": "Pasif: Spear Shot, Heartseeker Strike, dan basic attack Pantheon memberikan critical strike terhadap target dengan health di bawah 15%.\nAktif: Pantheon melakukan channeling dan menghasilkan 3 serangan cepat ke area di hadapannya sebesar 26/46/66/86/106 (+120% AD bonus) physical damage per serangan (total 78/138/198/258/318 (+360% AD bonus)).",
+            "details": "Damage pada minion berkurang sebesar 50%.",
+            "markup": "<spellPassive>Pasif:</spellPassive> <spellName>Spear Shot</spellName>, <spellName>Heartseeker Strike</spellName>, dan basic attack Pantheon memberikan critical strike terhadap target dengan health di bawah <number of=\"PassiveCritThreshold\" times=\"100\" unit=\"%\">15%</number>.<br><br><spellActive>Aktif:</spellActive> Pantheon melakukan channeling dan menghasilkan <number of=\"NumberOfStrikes\">3</number> serangan cepat ke area di hadapannya sebesar <physicalDamage><number of=\"TotalDamage\">26/46/66/86/106 (+120% AD bonus)</number> physical damage</physicalDamage> per serangan (total <physicalDamage><number of=\"{442d07f7}\">78/138/198/258/318 (+360% AD bonus)</number></physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "26/46/66/86/106"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    26,
+                    46,
+                    66,
+                    86,
+                    106
+                ],
+                "MinionDamageReduction": [
+                    0.5
+                ],
+                "NumberOfStrikes": [
+                    3
+                ],
+                "PassiveCritThreshold": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "26/46/66/86/106 (+120% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                26,
+                                46,
+                                66,
+                                86,
+                                106
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% AD bonus",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "78/138/198/258/318 (+360% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                78,
+                                138,
+                                198,
+                                258,
+                                318
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "360% AD bonus",
+                            "values": [
+                                3.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                1.5
+            ],
+            "displayRange": [
+                400
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PantheonR",
+            "name": "Grand Skyfall",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_grandskyfall.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Pantheon mengumpulkan tenaga dan melompat ke udara, lalu menghantam semua unit musuh dalam 1 area saat mendarat. Musuh yang lebih dekat dengan titik benturan menerima lebih banyak damage.",
+            "description": "Pantheon mengumpulkan kekuatannya lalu melompat tinggi ke udara, menghantam area target beberapa detik kemudian. Menghasilkan hingga 400/700/1000 (+100% AP) magic damage ke unit di tengah area (berkurang hingga 200/350/500 (+50% AP) magic damage di tepi area) dan menerapkan Slow sebesar 35% selama 1 detik.",
+            "markup": "Pantheon mengumpulkan kekuatannya lalu melompat tinggi ke udara, menghantam area target beberapa detik kemudian. Menghasilkan hingga <magicDamage><number of=\"MaxDamage\">400/700/1000 (+100% AP)</number> magic damage</magicDamage> ke unit di tengah area (berkurang hingga <magicDamage><number of=\"MinDamage\">200/350/500 (+50% AP)</number> magic damage</magicDamage> di tepi area) dan menerapkan <status>Slow</status> sebesar <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number> selama <number of=\"SlowDuration\">1</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "400/700/1000"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    400,
+                    700,
+                    1000
+                ],
+                "CenterRadius": [
+                    250
+                ],
+                "EdgeDamageReduction": [
+                    0.5
+                ],
+                "ManaRefund": [
+                    0.65
+                ],
+                "SlowAmount": [
+                    0.35
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "UltimateRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "400/700/1000 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                400,
+                                700,
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "200/350/500 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "channel": [
+                5
+            ],
+            "castRange": [
+                5500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Dive",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PantheonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PantheonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_PantheonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

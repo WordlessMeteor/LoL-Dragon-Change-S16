@@ -1,0 +1,622 @@
+{
+    "id": 92,
+    "alias": "Riven",
+    "name": "Riven",
+    "title": "renegata",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/92.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 100,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RivenPassive",
+            "name": "Sabie runică",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenrunicblades.png",
+            "ranks": 1,
+            "summary": "Abilitățile lui Riven îi încarcă sabia, iar atacurile de bază folosesc cumulurile pentru a provoca daune suplimentare.",
+            "description": "Folosirea unei abilități îi oferă lui Riven un cumul timp de 6 secunde (maximum 3). Atacurile ei folosesc un cumul pentru a provoca 30–45% (Nivel 1–18) AD daune fizice suplimentare.",
+            "details": "Daunele bonus pot lovi critic.\nProvoacă 50 daune bonus împotriva monștrilor.",
+            "markup": "Folosirea unei abilități îi oferă lui Riven un cumul timp de 6 secunde (maximum <number of=\"Charges\">3</number>). Atacurile ei folosesc un cumul pentru a provoca <physicalDamage><number of=\"TotalDamage\">30–45% (Nivel 1–18) AD</number> daune fizice</physicalDamage> suplimentare.",
+            "values": {
+                "Charges": [
+                    3
+                ],
+                "MonsterBonusDamage": [
+                    50
+                ],
+                "TowerRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–45% (Nivel 1–18) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30–45% (Nivel 1–18) AD",
+                            "levels": [
+                                0.3,
+                                0.308824,
+                                0.317647,
+                                0.326471,
+                                0.335294,
+                                0.344118,
+                                0.352941,
+                                0.361765,
+                                0.370588,
+                                0.379412,
+                                0.388235,
+                                0.397059,
+                                0.405882,
+                                0.414706,
+                                0.423529,
+                                0.432353,
+                                0.441176,
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RivenTriCleave",
+            "name": "Aripi sfâșiate",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbrokenwings.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "costText": "Fără cost",
+            "range": [
+                275
+            ],
+            "summary": "Riven se dezlănțuie într-o serie de atacuri. Această abilitate poate fi reactivată de trei ori într-un timp scurt, iar a treia lovitură va arunca inamicii din apropiere în spate.",
+            "description": "Riven se năpustește în față, provocând 45/75/105/135/165 (+60/65/70/75/80% AD bonus) daune fizice. Ea poate refolosi abilitatea de două ori. Prima refolosire este similară utilizării inițiale, însă a doua are un efect diferit.\nRefolosire: Riven sare înainte, apoi izbește pământul, provocând 45/75/105/135/165 (+60/65/70/75/80% AD bonus) daune fizice și aruncând în sus inamicii din apropiere timp de 0,75 secunde.",
+            "details": "Doar ultima folosire a acestei abilități poate trece peste teren.\nRiven țintește unitatea pe care ții cursorul. Dacă nu există nicio țintă, se năpustește în față.",
+            "markup": "Riven se năpustește în față, provocând <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% AD bonus)</number> daune fizice</physicalDamage>. Ea poate <recast>refolosi</recast> abilitatea de două ori. Prima <recast>refolosire</recast> este similară utilizării inițiale, însă a doua are un efect diferit.<br><br><recast>Refolosire</recast>: Riven sare înainte, apoi izbește pământul, provocând <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% AD bonus)</number> daune fizice</physicalDamage> și <status>aruncând în sus</status> inamicii din apropiere timp de 0,75 secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Raport daune din atac",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "FirstSlashDamage": {
+                    "text": "45/75/105/135/165 (+60/65/70/75/80% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60/65/70/75/80% AD bonus",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                275
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RivenMartyr",
+            "name": "Dezlănțuirea Ki",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenkishout.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Fără cost",
+            "range": [
+                260
+            ],
+            "summary": "Riven provoacă daune și amețește inamicii din apropiere printr-o ''Dezlănțuire Ki''.",
+            "description": "Sabia lui Riven emite un val de energie runică, provocând 65/95/125/155/185 (+100% AD bonus) daune fizice și amețind inamicii timp de 0.75 secunde.",
+            "markup": "Sabia lui Riven emite un val de energie runică, provocând <physicalDamage><number of=\"TotalDamage\">65/95/125/155/185 (+100% AD bonus)</number> daune fizice</physicalDamage> și <status>amețind</status> inamicii timp de <number of=\"StunDuration\">0.75</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2667,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                260
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RivenFeint",
+            "name": "Vitejie",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenpathoftheexile.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "Fără cost",
+            "range": [
+                250
+            ],
+            "summary": "Riven înaintează pe o distanță scurtă și blochează daunele de la agresori.",
+            "description": "Riven se năpustește rapid și primește un scut în valoare de 70/95/120/145/170 (+110% AD bonus) timp de 1,5 secunde.",
+            "details": "Această năpustire nu poate trece peste teren.",
+            "markup": "Riven se năpustește rapid și primește un <shield>scut în valoare de <number of=\"TotalShield\">70/95/120/145/170 (+110% AD bonus)</number></shield> timp de 1,5 secunde.",
+            "levelUp": [
+                {
+                    "name": "Valoarea scutului",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/95/120/145/170 (+110% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% AD bonus",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RivenFengShuiEngine",
+            "name": "Sabia renegatei",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbladeoftheexile.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "costText": "Fără cost",
+            "range": [
+                200
+            ],
+            "summary": "Riven își încarcă sabia cu energie și câștigă daune din atac și rază de acțiune. Cât timp abilitatea este activă, ea poate folosi o singură dată ''Lovitura vântului'', un atac la distanță foarte puternic.",
+            "description": "Sabia lui Riven se încarcă cu energie spirituală, oferindu-i 20% AD daune din atac, și rază mărită de acțiune pentru atacurile și abilitățile ofensive timp de 15 secunde. Cât timp abilitatea este activă, o poate refolosi.\nRefolosire: Riven lansează o lovitură a vântului care provoacă între 100/150/200 (+55% AD bonus) și 300/450/600 (+165% AD bonus) daune fizice, în funcție de viața lipsă.",
+            "details": "Primește 75 rază de atac.",
+            "markup": "Sabia lui Riven se încarcă cu energie spirituală, oferindu-i <physicalDamage><number of=\"BonusAD\">20% AD</number> daune din atac</physicalDamage>, și rază mărită de acțiune pentru atacurile și abilitățile ofensive timp de <number of=\"Duration\">15</number> secunde. Cât timp abilitatea este activă, o poate <recast>refolosi</recast>.<br><br><recast>Refolosire</recast>: Riven lansează o lovitură a vântului care provoacă între <physicalDamage><number of=\"MinDamage\">100/150/200 (+55% AD bonus)</number></physicalDamage> și <physicalDamage><number of=\"MaxDamage\">300/450/600 (+165% AD bonus)</number> daune fizice</physicalDamage>, în funcție de viața lipsă.",
+            "levelUp": [
+                {
+                    "name": "Daune minime undă de șoc",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Daune maxime undă de șoc",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/90/60"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    15
+                ],
+                "MaxBase": [
+                    300,
+                    450,
+                    600
+                ],
+                "MinBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "PercentBonusAD": [
+                    0.2
+                ],
+                "TooltipAttackRange": [
+                    75
+                ]
+            },
+            "formulas": {
+                "BonusAD": {
+                    "text": "20% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "300/450/600 (+165% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% AD bonus",
+                            "values": [
+                                1.65
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "100/150/200 (+55% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% AD bonus",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01422
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RivenBasicAttack",
+            "probability": 0.34,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RivenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack3",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

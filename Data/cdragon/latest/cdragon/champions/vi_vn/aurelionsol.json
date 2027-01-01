@@ -1,0 +1,1261 @@
+{
+    "id": 136,
+    "alias": "AurelionSol",
+    "name": "Aurelion Sol",
+    "title": "Ác Long Thượng Giới",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 530,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 0,
+        "selectionRadius": 150
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AurelionSolPassive",
+            "name": "Khởi Lập Vũ Trụ",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolp.png",
+            "ranks": 1,
+            "summary": "Các kỹ năng gây sát thương của Aurelion Sol sẽ nghiền nát kẻ địch thành các cộng dồn Bụi Sao và cải thiện vĩnh viễn từng kỹ năng của ông.",
+            "description": "Kĩ năng gây sát thương của Aurelion Sol sẽ nghiền nát kẻ địch thành những cộng dồn Bụi Sao, giúp tăng sức mạnh cho các kĩ năng của hắn.\n• Hơi Thở Hỏa Tinh: Vụ nổ gây thêm 0.031% mỗi cộng dồn Máu tối đa thành sát thương phép\n• Thượng Long Cảnh Giới: tăng khoảng cách thêm @f2.1@%.\n• Hố Đen Kỳ Bí: tăng phạm vi thêm @f3.1@% và tăng 0.026 mỗi cộng dồn ngưỡng máu kết liễu.\n• Sao Rơi và Màn Trời Giáng Thế: tăng @f4.1@% phạm vi.\nAurelion Sol đã thu thập Bụi Sao: @f1@",
+            "markup": "Kĩ năng gây sát thương của Aurelion Sol sẽ nghiền nát kẻ địch thành những cộng dồn <font color='#3458eb'>Bụi Sao</font>, giúp tăng sức mạnh cho các kĩ năng của hắn.<li><spellName>Hơi Thở Hỏa Tinh</spellName>: Vụ nổ gây thêm <magicDamage><number of=\"QPassiveScaling\" times=\"100\" unit=\"%\">0.031% mỗi cộng dồn</number> Máu tối đa thành sát thương phép</magicDamage></li><li><spellName>Thượng Long Cảnh Giới</spellName>: tăng khoảng cách thêm @f2.1@%.</li><li><spellName>Hố Đen Kỳ Bí</spellName>: tăng phạm vi thêm @f3.1@% và tăng <scaleHealth><number of=\"EPassiveScalingExecute\">0.026 mỗi cộng dồn</number></scaleHealth> ngưỡng máu kết liễu.</li><li><spellName>Sao Rơi và Màn Trời Giáng Thế</spellName>: tăng @f4.1@% phạm vi.</li><br><rules>Aurelion Sol đã thu thập <font color='#3458eb'>Bụi Sao</font>: <font color='#3458eb'>@f1@</font></rules>",
+            "values": {
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ]
+            },
+            "formulas": {
+                "EPassiveScalingExecute": {
+                    "text": "0.026 mỗi cộng dồn",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.026 mỗi cộng dồn",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteHealthThreshold": {
+                    "text": "5% Máu tối đa của mục tiêu (+0.026% Máu tối đa của mục tiêu mỗi cộng dồn)",
+                    "parts": [
+                        {
+                            "by": "stacks*target's health",
+                            "text": "0.026% Máu tối đa của mục tiêu mỗi cộng dồn",
+                            "values": [
+                                0.00026
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "5% Máu tối đa của mục tiêu",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QPassiveScaling": {
+                    "text": "0.031% mỗi cộng dồn",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% mỗi cộng dồn",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1",
+                "f3.1",
+                "f4.1",
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AurelionSolQ",
+            "name": "Hơi Thở Hỏa Tinh",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolq.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Năng lượng mỗi giây",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol bắn ra hơi thở của rồng trong vài giây, gây sát thương lên kẻ địch đầu tiên trúng đòn và lan lượng sát thương đã suy giảm lên những kẻ địch ở gần. Mỗi giây hơi thở được bắn trực tiếp lên một kẻ địch sẽ gây thêm sát thương nhờ lượng Bụi Sao đã thu thập được. Kỹ năng này sẽ thu được Bụi Sao nếu mục tiêu là tướng.",
+            "description": "Aurelion Sol thổi ra hỏa tinh lên tới 3.25/3.25/3.25/3.25/9999 giây, gây 45/60/75/90/105 (+55% SMPT) sát thương phép mỗi giây lên kẻ địch đầu tiên trúng phải và 50% sát thương lan lên những kẻ địch xung quanh.\nMỗi giây lửa thiêu đốt lên cùng một kẻ địch sẽ tạo ra một vụ nổ gây 60/70/80/90/100 (+30% SMPT) sát thương phép cộng thêm 0.031% mỗi cộng dồn Máu tối đa thành sát thương phép và hấp thụ 2 Bụi Sao nếu đó là tướng địch.",
+            "details": "Tầm thi triển của Kỹ Năng này là 750–920 (Cấp độ 1–18).\nHủy thi triển trong vòng 0,25 giây sẽ khóa Kỹ Năng này trong 1 giây.\nTiêu hao tối thiểu 30/35/40/45/50 năng lượng mỗi lần thi triển.\nLượng sát thương theo phần trăm máu gây tối đa 300 sát thương phép lên quái rừng.",
+            "markup": "Aurelion Sol thổi ra hỏa tinh lên tới <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> giây, gây <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% SMPT)</number> sát thương phép</magicDamage> mỗi giây lên kẻ địch đầu tiên trúng phải và <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> sát thương lan lên những kẻ địch xung quanh.<br><br>Mỗi giây lửa thiêu đốt lên cùng một kẻ địch sẽ tạo ra một vụ nổ gây <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% SMPT)</number> sát thương phép</magicDamage> cộng thêm <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% mỗi cộng dồn</number> Máu tối đa thành sát thương phép</magicDamage> và hấp thụ <font color='#3458eb'><number of=\"QMassStolen\">2</number> Bụi Sao</font> nếu đó là tướng địch.",
+            "levelUp": [
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Sát thương mỗi giây",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Sát Thương Nổ",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Thời Gian Vận Sức Tối Đa",
+                    "text": "3.25/3.25/3.25/3.25/9999"
+                }
+            ],
+            "values": {
+                "AOEModifier": [
+                    0.5
+                ],
+                "APPerSecond": [
+                    0.55
+                ],
+                "AngularDegreesPerSec": [
+                    180
+                ],
+                "BeamSegments": [
+                    6
+                ],
+                "BeamWidth": [
+                    140
+                ],
+                "BurstAPRatio": [
+                    0.3
+                ],
+                "BurstAfter": [
+                    1
+                ],
+                "DistancePerMass": [
+                    0.375
+                ],
+                "ManaCostPerSecond": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MaxChannelDuration": [
+                    3.25,
+                    3.25,
+                    3.25,
+                    3.25,
+                    9999
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "QMassStolen": [
+                    2
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ],
+                "RankBurstDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "RankDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "WProcCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BurstBonusTrueDamageToChamps": {
+                    "text": "0.031% mỗi cộng dồn",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% mỗi cộng dồn",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                },
+                "BurstDamage": {
+                    "text": "60/70/80/90/100 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "45/60/75/90/105 (+55% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% SMPT",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "description": "Aurelion Sol thổi ra hỏa tinh lên tới 3.25/3.25/3.25/3.25/9999 giây, gây 45/60/75/90/105 (+55% SMPT) sát thương phép mỗi giây lên kẻ địch đầu tiên trúng phải và 50% sát thương lan lên những kẻ địch xung quanh.\nMỗi giây lửa thiêu đốt lên cùng một kẻ địch sẽ tạo ra một vụ nổ gây 60/70/80/90/100 (+30% SMPT) sát thương phép cộng thêm 0.031% mỗi cộng dồn Máu tối đa thành sát thương phép và hấp thụ 4 Bụi Sao nếu đó là tướng địch.",
+                    "markup": "Aurelion Sol thổi ra hỏa tinh lên tới <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> giây, gây <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% SMPT)</number> sát thương phép</magicDamage> mỗi giây lên kẻ địch đầu tiên trúng phải và <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> sát thương lan lên những kẻ địch xung quanh.<br><br>Mỗi giây lửa thiêu đốt lên cùng một kẻ địch sẽ tạo ra một vụ nổ gây <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% SMPT)</number> sát thương phép</magicDamage> cộng thêm <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% mỗi cộng dồn</number> Máu tối đa thành sát thương phép</magicDamage> và hấp thụ <font color='#3458eb'><number of=\"QMassStolen\">4</number> Bụi Sao</font> nếu đó là tướng địch."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APPerSecond": [
+                            0.6
+                        ],
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecond": {
+                            "text": "45/60/75/90/105 (+60% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SMPT",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Aurelion Sol thổi ra hỏa tinh lên tới 3.25/3.25/3.25/3.25/9999 giây, gây 45/60/75/90/105 (+60% SMPT) sát thương phép mỗi giây lên kẻ địch đầu tiên trúng phải và 50% sát thương lan lên những kẻ địch xung quanh.\nMỗi giây lửa thiêu đốt lên cùng một kẻ địch sẽ tạo ra một vụ nổ gây 60/70/80/90/100 (+30% SMPT) sát thương phép cộng thêm 0.031% mỗi cộng dồn Máu tối đa thành sát thương phép và hấp thụ 4 Bụi Sao nếu đó là tướng địch.",
+                    "markup": "Aurelion Sol thổi ra hỏa tinh lên tới <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> giây, gây <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+60% SMPT)</number> sát thương phép</magicDamage> mỗi giây lên kẻ địch đầu tiên trúng phải và <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> sát thương lan lên những kẻ địch xung quanh.<br><br>Mỗi giây lửa thiêu đốt lên cùng một kẻ địch sẽ tạo ra một vụ nổ gây <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% SMPT)</number> sát thương phép</magicDamage> cộng thêm <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% mỗi cộng dồn</number> Máu tối đa thành sát thương phép</magicDamage> và hấp thụ <font color='#3458eb'><number of=\"QMassStolen\">4</number> Bụi Sao</font> nếu đó là tướng địch."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3.25
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AurelionSolW",
+            "name": "Thượng Long Cảnh Giới",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolw1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "range": [
+                1500
+            ],
+            "summary": "Aurelion Sol bay vượt địa hình theo hướng chỉ định. Ông vẫn có thể sử dụng các kỹ năng khác khi đang trong trạng thái này. Khi đang bay, Hơi Thở Hỏa Tinh sẽ không có hồi chiêu hay thời gian bắn tối đa và gây thêm sát thương.\nHồi chiêu còn lại của Thượng Long Cảnh Giới sẽ giảm khi Aurelion Sol gây sát thương lên tướng địch và hạ gục chúng.\nBụi Sao sẽ tăng tầm đánh tối đa của Thượng Long Cảnh Giới.",
+            "description": "Aurelion Sol bay theo hướng chỉ định. Trong khi bay, Hơi Thở Hỏa Tinh không có hồi chiêu, không bị giới hạn thời gian vận, và sát thương cơ bản của kỹ năng được tăng thêm 8/9/10/11/12%.\nTướng địch bị hạ gục trong vòng 3 giây sau khi nhận sát thương từ Aurelion Sol sẽ làm giảm 90% hồi chiêu của kỹ năng này.\nTái kích hoạt: Dừng bay sớm.",
+            "details": "Thi triển Hơi Thở Hỏa Tinh trong khi bay sẽ làm giảm 50% tốc độ bay.\nTốc độ bay là 340 (+100% Tốc Độ Di Chuyển).",
+            "markup": "Aurelion Sol bay theo hướng chỉ định. Trong khi bay, <spellName>Hơi Thở Hỏa Tinh</spellName> không có hồi chiêu, không bị giới hạn thời gian vận, và sát thương cơ bản của kỹ năng được tăng thêm <number of=\"TrueDamageBonus\" times=\"100\" unit=\"%\">8/9/10/11/12%</number>.<br><br>Tướng địch bị hạ gục trong vòng <number of=\"ResetWindow\">3</number> giây sau khi nhận sát thương từ Aurelion Sol sẽ làm giảm <number of=\"TooltipTakedownCooldownMultiplier\" unit=\"%\">90%</number> hồi chiêu của kỹ năng này.<br><br><recast>Tái kích hoạt:</recast> Dừng bay sớm.",
+            "levelUp": [
+                {
+                    "name": "ST Phép Cộng Thêm Theo % Máu",
+                    "text": "8/9/10/11/12%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "BaseCruiseMS": [
+                    340
+                ],
+                "BaseMS": [
+                    340
+                ],
+                "CD": [
+                    22,
+                    20.5,
+                    19,
+                    17.5,
+                    16
+                ],
+                "DistancePerMass": [
+                    7.5
+                ],
+                "FakeCastTime": [
+                    0.375
+                ],
+                "OverrideECastRange": [
+                    1100
+                ],
+                "ResetWindow": [
+                    3
+                ],
+                "TakedownCooldownMultiplier": [
+                    0.1
+                ],
+                "TooltipTakedownCooldownMultiplier": [
+                    90
+                ],
+                "TrueDamageBonus": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "340 (+100% Tốc Độ Di Chuyển)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Tốc Độ Di Chuyển",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{70212d39}": {
+                    "text": "170 (+50% Tốc Độ Di Chuyển)",
+                    "parts": [
+                        {
+                            "values": [
+                                170
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "50% Tốc Độ Di Chuyển",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{e3ddb2ca}": {
+                    "text": "0.8–1.2 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.823529,
+                                0.847059,
+                                0.870588,
+                                0.894118,
+                                0.917647,
+                                0.941176,
+                                0.964706,
+                                0.988235,
+                                1.01176,
+                                1.03529,
+                                1.05882,
+                                1.08235,
+                                1.10588,
+                                1.12941,
+                                1.15294,
+                                1.17647,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{ffd78035}": {
+                    "text": "340 (+100% Tốc Độ Di Chuyển)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Tốc Độ Di Chuyển",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.375,
+            "castRange": [
+                1500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AurelionSolE",
+            "name": "Hố Đen Kỳ Bí",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsole.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Năng Lượng",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol triệu hồi 1 hố đen, gây sát thương và từ từ kéo kẻ địch vào giữa tâm của hố. Kỹ năng này sẽ cho Bụi Sao với mỗi kẻ địch bị hạ gục trong hố đen và mỗi giây một tướng địch bị kẹt bên trong. Khi bị hút vào trung tâm, kẻ địch sẽ bị kết liễu nếu còn dưới một lượng % Máu tối đa nhất định. Bụi Sao giúp tăng phạm vi tác dụng của Hố Đen Kỳ Bí cũng như ngưỡng kết liễu.",
+            "description": "Aurelion Sol triệu hồi 1 hố đen, gây 10/16/22/28/34 (+12/13/14/15/16% SMPT) sát thương phép, đồng thời Kéo kẻ địch về phía tâm hố trong 5 giây. Những kẻ địch trong vùng trung tâm có thấp hơn 5% (+0.026% mỗi cộng dồn) Máu tối đa sẽ bị tiêu diệt ngay lập tức.\nHố đen sẽ hấp thụ Bụi Sao khi kẻ địch bị tiêu diệt trong đó và sau mỗi giây tác dụng lên tướng địch.",
+            "details": "Kỹ Năng này có tầm thi triển là 750–920 (Cấp độ 1–18).\nLính và quái rừng trong đó bị giảm Tốc Độ Di Chuyển về 0.\nKhông thể kết liễu quái khủng.\nHấp thụ 1 Bụi Sao mỗi giây từ Tướng địch.\nHấp thụ Bụi Sao từ các đơn vị bị hạ gục trong hố đen:\n• Tướng: 2 Bụi Sao\n• Quái khủng: 2 Bụi Sao\n• Quái lớn: 2 Bụi Sao\n• Lính xe: 2 Bụi Sao\n• Lính và quái nhỏ: 1 Bụi Sao",
+            "markup": "Aurelion Sol triệu hồi 1 hố đen, gây <magicDamage><number of=\"DamagePerSecond\">10/16/22/28/34 (+12/13/14/15/16% SMPT)</number> sát thương phép</magicDamage>, đồng thời <status>Kéo</status> kẻ địch về phía tâm hố trong <number of=\"Duration\">5</number> giây. Những kẻ địch trong vùng trung tâm có thấp hơn <scaleHealth><number of=\"CurrentExecutionThreshold\" unit=\"%\">5% (+0.026% mỗi cộng dồn)</number> Máu tối đa</scaleHealth> sẽ bị tiêu diệt ngay lập tức.<br><br>Hố đen sẽ hấp thụ <font color='#3458eb'>Bụi Sao</font> khi kẻ địch bị tiêu diệt trong đó và sau mỗi giây tác dụng lên tướng địch.",
+            "levelUp": [
+                {
+                    "name": "Sát thương mỗi giây",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "Tổng Tỉ lệ SMPT",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ChampionCountBonus": [
+                    2
+                ],
+                "ChampionMassPerSecond": [
+                    1
+                ],
+                "DamageAPRatioTT": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageperSecondAPRatio": [
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15,
+                    0.16
+                ],
+                "Duration": [
+                    5
+                ],
+                "EpicMonsterCountBonus": [
+                    2
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "GravityIncPerBreakpoint": [
+                    0
+                ],
+                "GrowthBreakPoint": [
+                    1
+                ],
+                "InnerRadiusAreaPerStack": [
+                    180
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "LargeMinionCountBonus": [
+                    2
+                ],
+                "LargeMonsterCountBonus": [
+                    2
+                ],
+                "MinionMassDeath": [
+                    1
+                ],
+                "NonChampGravity": [
+                    300
+                ],
+                "OuterRadiusAreaPerStack": [
+                    900
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "StartingGravity": [
+                    150
+                ],
+                "StartingInnerRadius": [
+                    120
+                ],
+                "StartingRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "CurrentExecutionThreshold": {
+                    "text": "5 (+0.026 mỗi cộng dồn)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.026 mỗi cộng dồn",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "10/16/22/28/34 (+12/13/14/15/16% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                16,
+                                22,
+                                28,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12/13/14/15/16% SMPT",
+                            "values": [
+                                0.12,
+                                0.13,
+                                0.14,
+                                0.15,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                },
+                "{57c521f0}": {
+                    "text": "150",
+                    "parts": [
+                        {
+                            "values": [
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{5dfac189}": {
+                    "text": "75625 (+286.48 mỗi cộng dồn)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 mỗi cộng dồn",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                },
+                "{7741d788}": {
+                    "text": "120/130/140/150 (Cấp độ 1/6/7/8)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                120,
+                                120,
+                                120,
+                                120,
+                                130,
+                                140,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{94f76880}": {
+                    "text": "15125 (+57.3 mỗi cộng dồn)",
+                    "parts": [
+                        {
+                            "values": [
+                                15125
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "57.3 mỗi cộng dồn",
+                            "values": [
+                                57.2958
+                            ]
+                        }
+                    ]
+                },
+                "{b0a79c98}": {
+                    "text": "275 (+1 mỗi cộng dồn)",
+                    "parts": [
+                        {
+                            "values": [
+                                275
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 mỗi cộng dồn",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "ChampionCountBonus": [
+                            4
+                        ],
+                        "ChampionMassPerSecond": [
+                            2
+                        ],
+                        "LargeMinionCountBonus": [
+                            4
+                        ],
+                        "LargeMonsterCountBonus": [
+                            4
+                        ],
+                        "MinionMassDeath": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.2,
+            "missiles": [
+                {
+                    "spell": "AurelionSolE",
+                    "speed": 2500000,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AurelionSolR",
+            "name": "Sao Rơi / Màn Trời Giáng Thế",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolr1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                1250
+            ],
+            "summary": "Sao Rơi: Aurelion Sol ném một ngôi sao xuống mặt đất. Vụ va chạm này sẽ gây sát thương phép và làm choáng kẻ địch đồng thời vẫn ban Bụi Sao tương ứng với mỗi kẻ địch trúng đòn. Sao Rơi tiếp theo của Aurelion Sol sẽ biến thể thành Màn Trời Giáng Thế nếu thu thập đủ Bụi Sao.\nMàn Trời Giáng Thế: Aurelion Sol lôi ra một ngôi sao khổng lồ từ thiên đường, gia tăng vùng ảnh hưởng cũng như lượng sát thương gây ra, đồng thời hất tung tất cả kẻ địch xung quanh thay vì làm choáng chúng. Sau đó, một luồng sóng xung kích sẽ lan tỏa từ rìa của vùng tác động, gây sát thương và làm chậm tất cả kẻ địch trúng đòn. Bụi Sao sẽ tăng phạm vi tác động của cả Sao Rơi lẫn Màn Trời Giáng Thế.",
+            "description": "Aurelion Sol ngắt một ngôi sao từ thượng giới và thả nó xuống mặt đất, gây 150/250/350 (+75% SMPT) sát thương phép và Làm Choáng kẻ địch trong 1 giây, đồng thời hấp thụ 5 Bụi Sao với mỗi tướng địch trúng chiêu.\nThu thập 75 Bụi Sao sẽ biến đổi kĩ năng Sao Rơi kế tiếp thành Màn Trời Giáng Thế.\nMàn Trời Giáng Thế: Aurelion Sol thả xuống cả một dải ngân hà từ vũ trụ, gây 187.5/312.5/437.5 (+93.75% SMPT) sát thương phép trong một phạm vi rộng hơn, Hất Tung kẻ địch trúng chiêu trong 1 giây, đồng thời tỏa ra một sóng năng lượng gây 135/225/315 (+67.5% SMPT) sát thương phép lên tướng địch và Quái Khủng và Làm Chậm chúng đi 50% trong 1 giây.",
+            "details": "Bụi Sao đã thu thập để thi triển Màn Trời Giáng Thế: @f1@/75.",
+            "markup": "Aurelion Sol ngắt một ngôi sao từ thượng giới và thả nó xuống mặt đất, gây <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Choáng</status> kẻ địch trong <number of=\"StunDuration\">1</number> giây, đồng thời hấp thụ <font color='#3458eb'><number of=\"MassStolen\">5</number> Bụi Sao</font> với mỗi tướng địch trúng chiêu.<br><br>Thu thập <font color='#3458eb'><number of=\"CalamityStacks\">75</number> Bụi Sao</font> sẽ biến đổi kĩ năng <spellName>Sao Rơi</spellName> kế tiếp thành <spellName>Màn Trời Giáng Thế</spellName>.<br><br><spellName>Màn Trời Giáng Thế</spellName>: Aurelion Sol thả xuống cả một dải ngân hà từ vũ trụ, gây <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% SMPT)</number> sát thương phép</magicDamage> trong một phạm vi rộng hơn, <status>Hất Tung</status> kẻ địch trúng chiêu trong <number of=\"StunDuration\">1</number> giây, đồng thời tỏa ra một sóng năng lượng gây <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% SMPT)</number> sát thương phép</magicDamage> lên tướng địch và Quái Khủng và <status>Làm Chậm</status> chúng đi <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> trong 1 giây.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Sát thương Cường hóa",
+                    "text": "187.5/312.5/437.5"
+                },
+                {
+                    "name": "Sát Thương Chấn Động",
+                    "text": "135/225/315"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "AreaPerPassiveStack": [
+                    900
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "CalamitySizeBonus": [
+                    2
+                ],
+                "CalamityStacks": [
+                    75
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "MassStolen": [
+                    5
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "R2DamageRatio": [
+                    1.25
+                ],
+                "ShockwaveDamageRatio": [
+                    0.9
+                ],
+                "ShockwaveSlow": [
+                    0.5
+                ],
+                "SkiesDescendStartingRadius": [
+                    550
+                ],
+                "StartingRadius": [
+                    275
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "150/250/350 (+75% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SMPT",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "R2Damage": {
+                    "text": "187.5/312.5/437.5 (+93.75% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                187.5,
+                                312.5,
+                                437.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "93.75% SMPT",
+                            "values": [
+                                0.9375
+                            ]
+                        }
+                    ]
+                },
+                "ShockwaveDamage": {
+                    "text": "135/225/315 (+67.5% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                225,
+                                315
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "67.5% SMPT",
+                            "values": [
+                                0.675
+                            ]
+                        }
+                    ]
+                },
+                "{1d7ce9ef}": {
+                    "text": "75625 (+286.48 mỗi cộng dồn)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 mỗi cộng dồn",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "MassStolen": [
+                            10
+                        ]
+                    },
+                    "description": "Aurelion Sol ngắt một ngôi sao từ thượng giới và thả nó xuống mặt đất, gây 150/250/350 (+75% SMPT) sát thương phép và Làm Choáng kẻ địch trong 1 giây, đồng thời hấp thụ 10 Bụi Sao với mỗi tướng địch trúng chiêu.\nThu thập 75 Bụi Sao sẽ biến đổi kĩ năng Sao Rơi kế tiếp thành Màn Trời Giáng Thế.\nMàn Trời Giáng Thế: Aurelion Sol thả xuống cả một dải ngân hà từ vũ trụ, gây 187.5/312.5/437.5 (+93.75% SMPT) sát thương phép trong một phạm vi rộng hơn, Hất Tung kẻ địch trúng chiêu trong 1 giây, đồng thời tỏa ra một sóng năng lượng gây 135/225/315 (+67.5% SMPT) sát thương phép lên tướng địch và Quái Khủng và Làm Chậm chúng đi 50% trong 1 giây.",
+                    "markup": "Aurelion Sol ngắt một ngôi sao từ thượng giới và thả nó xuống mặt đất, gây <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Choáng</status> kẻ địch trong <number of=\"StunDuration\">1</number> giây, đồng thời hấp thụ <font color='#3458eb'><number of=\"MassStolen\">10</number> Bụi Sao</font> với mỗi tướng địch trúng chiêu.<br><br>Thu thập <font color='#3458eb'><number of=\"CalamityStacks\">75</number> Bụi Sao</font> sẽ biến đổi kĩ năng <spellName>Sao Rơi</spellName> kế tiếp thành <spellName>Màn Trời Giáng Thế</spellName>.<br><br><spellName>Màn Trời Giáng Thế</spellName>: Aurelion Sol thả xuống cả một dải ngân hà từ vũ trụ, gây <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% SMPT)</number> sát thương phép</magicDamage> trong một phạm vi rộng hơn, <status>Hất Tung</status> kẻ địch trúng chiêu trong <number of=\"StunDuration\">1</number> giây, đồng thời tỏa ra một sóng năng lượng gây <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% SMPT)</number> sát thương phép</magicDamage> lên tướng địch và Quái Khủng và <status>Làm Chậm</status> chúng đi <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> trong 1 giây."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AurelionSolR",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2Missile",
+                    "movement": "time",
+                    "travelTime": 2,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2SFXMissile",
+                    "movement": "time",
+                    "travelTime": 3,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolRMissile",
+                    "movement": "time",
+                    "travelTime": 1.25,
+                    "castRange": [
+                        400000
+                    ]
+                }
+            ],
+            "castRange": [
+                1250
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Chủ Lực Gánh Đội",
+        "Hiệu Ứng Diện Rộng"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00883
+        }
+    ],
+    "attack": {
+        "castTime": 0.24533333,
+        "missileSpeed": 4000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AurelionSolBasicAttack",
+            "probability": 1,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        },
+        {
+            "kind": "critical",
+            "spell": "AurelionSolCritAttack",
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

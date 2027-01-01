@@ -1,0 +1,809 @@
+{
+    "id": 61,
+    "alias": "Orianna",
+    "name": "Orianna",
+    "title": "dansatoarea mecanică",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/61.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 20,
+        "armorPerLevel": 4.2,
+        "attackDamage": 44,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 565,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 26,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OriannaP",
+            "name": "Exterminare sigură",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannap.png",
+            "ranks": 1,
+            "summary": "Atacurile Oriannei provoacă daune magice suplimentare. Daunele cresc când atacă în mod repetat aceeași țintă.",
+            "description": "Abilitățile Oriannei își au originea din sferă. Sfera Oriannei se întoarce automat la ea dacă distanța dintre ele este prea mare.\nAtacurile Oriannei provoacă încă 10–50 (Nivel 1–18) (+15% AP) daune magice. Atacurile ulterioare asupra aceleiași ținte în decurs de 4 secunde provoacă 1.5–7.5 (Nivel 1–18) (+2.25% AP) daune magice suplimentare (maximum 3–15 (Nivel 1–18) (+4.5% AP) daune).",
+            "markup": "Abilitățile Oriannei își au originea din <keywordMajor>sferă</keywordMajor>. <keywordMajor>Sfera</keywordMajor> Oriannei se întoarce automat la ea dacă distanța dintre ele este prea mare.<br><br>Atacurile Oriannei provoacă încă <magicDamage><number of=\"TotalDamage\">10–50 (Nivel 1–18) (+15% AP)</number> daune magice</magicDamage>. Atacurile ulterioare asupra aceleiași ținte în decurs de <number of=\"StackDuration\">4</number> secunde provoacă <magicDamage><number of=\"StackDamage\">1.5–7.5 (Nivel 1–18) (+2.25% AP)</number> daune magice</magicDamage> suplimentare (maximum <magicDamage><number of=\"StackDamageMax\">3–15 (Nivel 1–18) (+4.5% AP)</number> daune</magicDamage>).",
+            "values": {
+                "APRatio": [
+                    0.15
+                ],
+                "StackCount": [
+                    2
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackMult": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "StackDamage": {
+                    "text": "1.5–7.5 (Nivel 1–18) (+2.25% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.85294,
+                                2.20588,
+                                2.55882,
+                                2.91176,
+                                3.26471,
+                                3.61765,
+                                3.97059,
+                                4.32353,
+                                4.67647,
+                                5.02941,
+                                5.38235,
+                                5.73529,
+                                6.08824,
+                                6.44118,
+                                6.79412,
+                                7.14706,
+                                7.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.25% AP",
+                            "values": [
+                                0.0225
+                            ]
+                        }
+                    ]
+                },
+                "StackDamageMax": {
+                    "text": "3–15 (Nivel 1–18) (+4.5% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.70588,
+                                4.41176,
+                                5.11765,
+                                5.82353,
+                                6.52941,
+                                7.23529,
+                                7.94118,
+                                8.64706,
+                                9.35294,
+                                10.0588,
+                                10.7647,
+                                11.4706,
+                                12.1765,
+                                12.8824,
+                                13.5882,
+                                14.2941,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.5% AP",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "10–50 (Nivel 1–18) (+15% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "OrianaIzunaCommand",
+            "name": "Comandă: Atac",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mană",
+            "range": [
+                815
+            ],
+            "summary": "Orianna îi poruncește sferei să atace un loc-țintă, provocându-le daune magice țintelor de pe traiectorie (fiecare nouă țintă suferă mai puține daune). După atac, sfera rămâne în locul indicat.",
+            "description": "Orianna îi poruncește sferei să se deplaseze într-o zonă, provocându-le 60/90/120/150/180 (+60% AP) daune magice inamicilor prin care trece și inamicilor din apropiere la destinație.\nDaunele sunt reduse la 42/63/84/105/126 (+42% AP) daune magice pentru inamicii după prima lovitură.",
+            "markup": "Orianna îi poruncește <keywordMajor>sferei</keywordMajor> să se deplaseze într-o zonă, provocându-le <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+60% AP)</number> daune magice</magicDamage> inamicilor prin care trece și inamicilor din apropiere la destinație.<br><br>Daunele sunt reduse la <magicDamage><number of=\"ReducedDamage\">42/63/84/105/126 (+42% AP)</number> daune magice</magicDamage> pentru inamicii după prima lovitură.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ReducedDamagePercent": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "42/63/84/105/126 (+42% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                63,
+                                84,
+                                105,
+                                126
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42% AP",
+                            "values": [
+                                0.42
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaIzuna",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "displayRange": [
+                815
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OrianaDissonanceCommand",
+            "name": "Comandă: Disonanță",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mană",
+            "range": [
+                225
+            ],
+            "summary": "Orianna îi poruncește sferei să dezlănțuie un impuls de energie ce provoacă daune magice în jur. Acest efect determină apariția unui câmp energetic care mărește viteza aliaților și încetinește inamicii.",
+            "description": "Orianna îi poruncește sferei sale să dezlănțuie un impuls electric, provocându-le 70/110/150/190/230 (+85% AP) daune magice inamicilor din jur.\nImpulsul determină apariția unui câmp energetic timp de 3 secunde, care încetinește inamicii cu 20/25/30/35/40% și le oferă aliaților un bonus de 20/25/30/35/40% la viteza de mișcare, care scade de-a lungul a 2 secunde.",
+            "markup": "Orianna îi poruncește <keywordMajor>sferei</keywordMajor> sale să dezlănțuie un impuls electric, provocându-le <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+85% AP)</number> daune magice</magicDamage> inamicilor din jur.<br><br>Impulsul determină apariția unui câmp energetic timp de <number of=\"FieldDuration\">3</number> secunde, care <status>încetinește</status> inamicii cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> și le oferă aliaților un bonus de <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> la viteza de mișcare</speed>, care scade de-a lungul a <number of=\"SlowAndHasteDuration\">2</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "FieldDuration": [
+                    3
+                ],
+                "HasteAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAndHasteDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+85% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% AP",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Orianna îi poruncește sferei sale să dezlănțuie un impuls electric, provocându-le 70/110/150/190/230 (+60% AP) daune magice inamicilor din jur.\nImpulsul determină apariția unui câmp energetic timp de 3 secunde, care încetinește inamicii cu 20/25/30/35/40% și le oferă aliaților un bonus de 20/25/30/35/40% la viteza de mișcare, care scade de-a lungul a 2 secunde.",
+                    "markup": "Orianna îi poruncește <keywordMajor>sferei</keywordMajor> sale să dezlănțuie un impuls electric, provocându-le <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% AP)</number> daune magice</magicDamage> inamicilor din jur.<br><br>Impulsul determină apariția unui câmp energetic timp de <number of=\"FieldDuration\">3</number> secunde, care <status>încetinește</status> inamicii cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> și le oferă aliaților un bonus de <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> la viteza de mișcare</speed>, care scade de-a lungul a <number of=\"SlowAndHasteDuration\">2</number> secunde."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OrianaRedactCommand",
+            "name": "Comandă: Protecție",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannae.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                1095
+            ],
+            "summary": "Orianna îi poruncește sferei să se atașeze de un campion aliat și să-l protejeze. Sfera le provoacă daune magice inamicilor prin care trece înainte să ajungă la aliat. În plus, sfera îi oferă armură și rezistență la magie suplimentare campionului de care s-a atașat.",
+            "description": "Pasivă: sfera îi oferă 6/12/18/24/30 armură și 6/12/18/24/30 rezistență la magie campionului aliat de care s-a atașat.\nActivă: Orianna îi poruncește sferei să se atașeze de un campion aliat, oferindu-i un scut în valoare de 55/90/125/160/195 (+45% AP) timp de 2.5 secunde. Inamicii prin care trece sfera suferă 60/90/120/150/180 (+30% AP) daune magice.",
+            "markup": "<spellPassive>Pasivă: </spellPassive><keywordMajor>sfera</keywordMajor> îi oferă <scaleArmor><number of=\"DefenseBonus\">6/12/18/24/30</number> armură</scaleArmor> și <scaleMR><number of=\"DefenseBonus\">6/12/18/24/30</number> rezistență la magie</scaleMR> campionului aliat de care s-a atașat.<br><br><spellActive>Activă: </spellActive>Orianna îi poruncește <keywordMajor>sferei</keywordMajor> să se atașeze de un campion aliat, oferindu-i un <shield>scut în valoare de <number of=\"TotalShieldTooltip\">55/90/125/160/195 (+45% AP)</number></shield> timp de <number of=\"ShieldDuration\">2.5</number> secunde. Inamicii prin care trece <keywordMajor>sfera</keywordMajor> suferă <magicDamage><number of=\"TotalDamageTooltip\">60/90/120/150/180 (+30% AP)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Bonus armură",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Bonus rezistență la magie",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Valoarea scutului",
+                    "text": "55/90/125/160/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DefenseBonus": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "ShieldAmount": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/90/120/150/180 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldTooltip": {
+                    "text": "55/90/125/160/195 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaRedact",
+                    "speed": 1850,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1120
+            ],
+            "displayRange": [
+                1095
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OrianaDetonateCommand",
+            "name": "Comandă: Undă de șoc",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannar.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                410
+            ],
+            "summary": "Orianna îi poruncește sferei să dezlănțuie după scurt timp o undă de șoc ce provoacă daune magice și proiectează inamicii către sferă.",
+            "description": "Orianna îi poruncește sferei să dezlănțuie o undă de șoc, provocându-le 225/350/475 (+110% AP) daune magice inamicilor din apropiere și aruncându-i către sferă.",
+            "markup": "Orianna îi poruncește <keywordMajor>sferei</keywordMajor> să dezlănțuie o undă de șoc, provocându-le <magicDamage><number of=\"TotalDamage\">225/350/475 (+110% AP)</number> daune magice</magicDamage> inamicilor din apropiere și <status>aruncându-i</status> către <keywordMajor>sferă</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "225/350/475"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    415
+                ],
+                "Damage": [
+                    225,
+                    350,
+                    475
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "225/350/475 (+110% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                350,
+                                475
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% AP",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                410
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "AoE",
+        "Rază lungă"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02066
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OriannaBasicAttack",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "OriannaCritAttack",
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

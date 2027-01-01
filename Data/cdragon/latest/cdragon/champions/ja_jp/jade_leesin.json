@@ -1,0 +1,636 @@
+{
+    "id": 60064,
+    "alias": "Jade_LeeSin",
+    "name": "リー・シン",
+    "title": "盲目の修行僧",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60064.png",
+    "resource": "気",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.7,
+        "armorPerLevel": 3.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.39,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 350,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeeSinPassive",
+            "name": "練気",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leesinpassive.png",
+            "ranks": 1,
+            "summary": "スキル使用後、続く通常攻撃の攻撃速度が増加し、気を回復する。",
+            "description": "スキル使用後、次の通常攻撃2回の攻撃速度が40%増加し、それぞれ気を15回復する。",
+            "markup": "スキル使用後、次の通常攻撃<number of=\"TotalHits\">2</number>回の<attackSpeed>攻撃速度が<number of=\"PassiveAS\" unit=\"%\">40%</number></attackSpeed>増加し、それぞれ気を<number of=\"EnergyPerHit\">15</number>回復する。",
+            "values": {
+                "EnergyPerHit": [
+                    15
+                ],
+                "PassiveAS": [
+                    40
+                ],
+                "TotalHits": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeeSinQOne",
+            "name": "響掌/共鳴撃",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkqone.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 気",
+            "range": [
+                1100
+            ],
+            "summary": "響掌: 敵の位置を探るひずんだ音波を発射して、最初に当たった敵にダメージを与える。また、「響掌」が命中した場合、「共鳴撃」を発動できる。\n共鳴撃: 「響掌」が命中した敵に素早く接近し、追加ダメージに加えて対象の減少体力の一定割合にあたるダメージを与える。",
+            "description": "響掌: 敵の位置を探るひずんだ音波を発射して、最初に当たった敵に50/80/110/140/170 (+90% 増加攻撃力)の物理ダメージを与える。また、響掌が命中してから3秒間は共鳴撃を発動できる。\n共鳴撃: 「響掌」が命中した敵に素早く接近し、50/80/110/140/170 (+90% 増加攻撃力)の物理ダメージに加えて対象の減少体力の8%にあたるダメージを与える。",
+            "details": "モンスターに対する減少体力ダメージは400が上限。",
+            "markup": "<spellName>響掌: </spellName>敵の位置を探るひずんだ音波を発射して、最初に当たった敵に<physicalDamage><number of=\"InitialDamage\">50/80/110/140/170 (+90% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。また、<spellName>響掌</spellName>が命中してから3秒間は<spellName>共鳴撃</spellName>を発動できる。<br><br><spellName>共鳴撃: </spellName>「響掌」が命中した敵に素早く接近し、<physicalDamage><number of=\"RecastDamage\">50/80/110/140/170 (+90% 増加攻撃力)</number>の物理ダメージ</physicalDamage>に加えて対象の減少体力の<number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">8%</number>にあたるダメージを与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxMonsterHealthDamage": [
+                    400
+                ],
+                "MissingHealthDamage": [
+                    0.08
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+90% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 増加攻撃力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "50/80/110/140/170 (+90% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 増加攻撃力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                1150
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeeSinWOne",
+            "name": "守りの型/鉄の意志",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkwone.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 気",
+            "range": [
+                700
+            ],
+            "summary": "守りの型: 指定した味方に素早く接近し、自身と対象の両方にシールドを付与する。「守りの型」の使用後、「鉄の意志」を発動できる。\n鉄の意志: 厳しい修行の成果により、ライフスティール、スペルヴァンプ、物理防御を獲得する。",
+            "description": "守りの型: 指定した味方に素早く接近し、5秒間、自身と対象の両方に耐久値40/80/120/160/200 (+80% 魔力)のシールドを付与する。守りの型を使用してから3秒間は、鉄の意志を発動できる。\n鉄の意志: 厳しい修行の成果により、5秒間にわたってライフスティールを5/9/13/17/21%、スペルヴァンプ、物理防御を10/15/20/25/30増加させる。",
+            "markup": "<spellName>守りの型: </spellName>指定した味方に素早く接近し、<number of=\"ShieldDuration\">5</number>秒間、自身と対象の両方に耐久値<number of=\"ShieldAmount\">40/80/120/160/200 (+80% 魔力)</number>の<shield>シールド</shield>を付与する。<spellName>守りの型</spellName>を使用してから<number of=\"W1ReactivateTime\">3</number>秒間は、<spellName>鉄の意志</spellName>を発動できる。<br><br><spellName>鉄の意志: </spellName>厳しい修行の成果により、<number of=\"LifestealAndSpellVampTime\">5</number>秒間にわたってライフスティールを<number of=\"LifestealAndSpellVamp\" unit=\"%\">5/9/13/17/21%</number>、スペルヴァンプ、<scaleArmor>物理防御を<number of=\"ArmorBonus\">10/15/20/25/30</number></scaleArmor>増加させる。",
+            "levelUp": [
+                {
+                    "name": "「守りの型」シールド量",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "「鉄の意志」増加ライフスティール/スペルヴァンプ",
+                    "text": "5/9/13/17/21%"
+                },
+                {
+                    "name": "「鉄の意志」増加物理防御",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmorBonus": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    5,
+                    9,
+                    13,
+                    17,
+                    21
+                ],
+                "LifestealAndSpellVampTime": [
+                    5
+                ],
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldValue": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "40/80/120/160/200 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeeSinEOne",
+            "name": "破風/縛脚",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkeone.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 気",
+            "range": [
+                425
+            ],
+            "summary": "破風: 地面を強打して衝撃波を発生させることで魔法ダメージを与え、命中した敵ユニットを可視状態にする。「破風」が敵に命中した場合は、その後3秒間「縛脚」で追撃できる。\n縛脚: 「破風」で可視化された敵の移動速度と攻撃速度を4秒間低下させる。低下した移動速度と攻撃速度は時間の経過とともに徐々に元に戻る。",
+            "description": "破風: 地面を強打して衝撃波を発生させることで60/95/130/165/200 (+100% 増加攻撃力)の魔法ダメージを与え、命中した敵ユニットを4秒間可視化する。破風が敵に命中した場合は、その後3秒間縛脚で追撃できる。\n縛脚: 破風で可視化された周囲の敵に4秒間にわたってスロウ効果を与え、移動速度と攻撃速度を30/37.5/45/52.5/60%低下させる。低下した移動速度と攻撃速度は時間の経過とともに徐々に元に戻る。",
+            "markup": "<spellName>破風: </spellName>地面を強打して衝撃波を発生させることで<magicDamage><number of=\"InitialDamage\">60/95/130/165/200 (+100% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与え、命中した敵ユニットを4秒間可視化する。<spellName>破風</spellName>が敵に命中した場合は、その後3秒間<spellName>縛脚</spellName>で追撃できる。<br><br><spellName>縛脚: </spellName><spellName>破風</spellName>で可視化された周囲の敵に4秒間にわたって<status>スロウ効果</status>を与え、<speed>移動速度</speed>と<attackSpeed>攻撃速度</attackSpeed>を<number of=\"SlowAmount\" unit=\"%\">30/37.5/45/52.5/60%</number>低下させる。低下した<speed>移動速度</speed>と<attackSpeed>攻撃速度</attackSpeed>は時間の経過とともに徐々に元に戻る。",
+            "levelUp": [
+                {
+                    "name": "「破風」基本ダメージ",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "「縛脚」移動速度と攻撃速度の低下率",
+                    "text": "30/37.5/45/52.5/60%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "E2PercentReducion": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    30,
+                    37.5,
+                    45,
+                    52.5,
+                    60
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60/95/130/165/200 (+100% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinETwoMissile",
+                    "speed": 1600,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeeSinR",
+            "name": "龍の怒り",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkr.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "range": [
+                375
+            ],
+            "summary": "対象に強力な回し蹴りを食らわせ、物理ダメージを与えると同時に後方へノックバックさせ、その際に衝突した敵ユニットにも物理ダメージを与える。ノックバックした対象と接触した敵は、短時間ノックアップ状態になる。(この技はジェシー・パーリングにより伝授されたものだが、リー・シンはプレイヤーをゲームからキックすることはない…きっと)。",
+            "description": "敵チャンピオンに強力な回し蹴りを食らわせ、200/400/600 (+200% 増加攻撃力)の物理ダメージを与えると同時に後方へノックバックさせ、その際に衝突した敵ユニットにも物理ダメージを与える。ノックバックした対象と接触した敵は、短時間ノックアップ状態になる。",
+            "details": "生まれながらの定めであるかのように、敵を蹴り飛ばしていく。",
+            "markup": "敵チャンピオンに強力な回し蹴りを食らわせ、<physicalDamage><number of=\"Damage\">200/400/600 (+200% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えると同時に後方へ<status>ノックバック</status>させ、その際に衝突した敵ユニットにも物理ダメージを与える。ノックバックした対象と接触した敵は、短時間<status>ノックアップ</status>状態になる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+200% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% 増加攻撃力",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "機動性",
+        "デュエリスト"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

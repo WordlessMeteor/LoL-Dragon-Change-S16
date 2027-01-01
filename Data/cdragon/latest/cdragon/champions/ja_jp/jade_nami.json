@@ -1,0 +1,685 @@
+{
+    "id": 60267,
+    "alias": "Jade_Nami",
+    "name": "ナミ",
+    "title": "潮呼びの巫女",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60267.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 17,
+        "armorPerLevel": 4,
+        "attackDamage": 51.1,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.61,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 439,
+        "healthPerLevel": 74,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 348,
+        "manaPerLevel": 43,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NamiPassive",
+            "name": "さざなみの後押し",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namipassive.png",
+            "ranks": 1,
+            "summary": "スキルが味方チャンピオンに命中するたびに、命中した相手の移動速度が短時間増加する。",
+            "description": "スキルが味方チャンピオンに命中するたびに、1.5秒間、対象の移動速度が40増加する。",
+            "markup": "スキルが味方チャンピオンに命中するたびに、<number of=\"BuffDuration\">1.5</number>秒間、対象の<speed>移動速度が<number of=\"FlatMS\">40</number></speed>増加する。",
+            "values": {
+                "BuffDuration": [
+                    1.5
+                ],
+                "FlatMS": [
+                    40
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NamiQ",
+            "name": "水の牢獄",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namiq.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 マナ",
+            "range": [
+                875
+            ],
+            "summary": "指定地点に水泡を飛ばし、着弾時に範囲内の敵ユニットにダメージを与えてスタン効果を付与する。",
+            "description": "指定地点に水泡を放つ。命中した敵ユニットに90/145/200/255/310 (+100% 魔力)の魔法ダメージを与え、1.5秒間スタンさせる。",
+            "markup": "指定地点に水泡を放つ。命中した敵ユニットに<magicDamage><number of=\"TotalDamageTT\">90/145/200/255/310 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"StunDuration\">1.5</number>秒間スタンさせる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "90/145/200/255/310"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    255,
+                    310
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "90/145/200/255/310 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                255,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiQDummyMissile",
+                    "speed": 100,
+                    "width": 5,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiQMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.7,
+                    "castRange": [
+                        1625
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NamiW",
+            "name": "潮の流れ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namiw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 マナ",
+            "range": [
+                725
+            ],
+            "summary": "味方と敵の間を交互に跳ね返る水流を放つ。命中した味方は体力が回復し、敵はダメージを受ける。",
+            "description": "味方と敵の間を交互に跳ね返る水流を放つ。\n味方に命中時: 体力を65/95/125/155/185 (+30% 魔力)回復し、近くにいる敵チャンピオンに跳ね返る。\n敵に命中時: 70/110/150/190/230 (+50% 魔力)の魔法ダメージを与え、近くの味方チャンピオンに跳ね返る。\n各対象には1回しか跳ね返らず、最大3体の対象に命中する。跳ね返るたびにダメージが15%、体力回復効果が15%低下する。",
+            "markup": "味方と敵の間を交互に跳ね返る水流を放つ。<br><br><font color='#CCFF99'>味方に命中時: </font><healing>体力を<number of=\"TotalHeal\">65/95/125/155/185 (+30% 魔力)</number>回復</healing>し、近くにいる敵チャンピオンに跳ね返る。<br><br><font color='#FF9999'>敵に命中時: </font><magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% 魔力)</number>の魔法ダメージ</magicDamage>を与え、近くの味方チャンピオンに跳ね返る。<br><br>各対象には1回しか跳ね返らず、最大<number of=\"MaxTargets\">3</number>体の対象に命中する。跳ね返るたびにダメージが<number of=\"BounceScaling\" times=\"100\" unit=\"%\">15%</number>、体力回復効果が<number of=\"HealBounceScaling\" times=\"100\" unit=\"%\">15%</number>低下する。",
+            "levelUp": [
+                {
+                    "name": "体力回復量",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BaseHeal": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BounceScaling": [
+                    0.15
+                ],
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "HealAPRatio": [
+                    0.3
+                ],
+                "HealBounceScaling": [
+                    0.15
+                ],
+                "MaxTargets": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "65/95/125/155/185 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiWAlly",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWEnemy",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWMissileAlly",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWMissileEnemy",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NamiE",
+            "name": "潮使いの祝福",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namie.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 マナ",
+            "range": [
+                800
+            ],
+            "summary": "味方チャンピオン1体を短時間強化する。その味方の通常攻撃とスキルは対象に追加魔法ダメージとスロウ効果を付与する。",
+            "description": "味方チャンピオン1体を6秒間、または通常攻撃3回分強化する。味方の通常攻撃が25/40/55/70/85 (+20% 魔力)の追加魔法ダメージを与え、1秒間、対象に15/20/25/30/35%のスロウ効果を与える。",
+            "markup": "味方チャンピオン1体を<number of=\"BuffDuration\">6</number>秒間、または通常攻撃<number of=\"HitCount\">3</number>回分強化する。味方の通常攻撃が<magicDamage><number of=\"TotalDamage\">25/40/55/70/85 (+20% 魔力)</number>の追加魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">1</number>秒間、対象に<number of=\"BaseSlow\" times=\"100\" unit=\"%\">15/20/25/30/35%</number>の<status>スロウ効果</status>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BaseSlow": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "DamageRatio": [
+                    0.2
+                ],
+                "HitCount": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+20% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NamiR",
+            "name": "海神の舞",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                2550
+            ],
+            "summary": "巨大な「海神の舞」を呼び寄せ、敵をノックアップしてスロウ効果とダメージを与える。",
+            "description": "自身の位置から海神の舞を発生させる。\n海神の舞は敵をノックアップし、50/60/70%のスロウ効果を与え、150/250/350 (+70% 魔力)の魔法ダメージを与える。スロウ効果時間は海神の舞の波の移動距離に比例して長くなる(最短2秒、最長4秒)。",
+            "markup": "自身の位置から<spellName>海神の舞</spellName>を発生させる。<br><br><spellName>海神の舞</spellName>は敵を<status>ノックアップ</status>し、<number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number>の<status>スロウ効果</status>を与え、<magicDamage><number of=\"TotalDamage\">150/250/350 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<status>スロウ効果時間</status>は<spellName>海神の舞</spellName>の波の移動距離に比例して長くなる(最短<number of=\"MinSlowDuration\">2</number>秒、最長<number of=\"MaxSlowDuration\">4</number>秒)。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "50/60/70%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DistToSlowRatio": [
+                    0.002
+                ],
+                "KnockupDuration": [
+                    0.5
+                ],
+                "MaxSlowDuration": [
+                    4
+                ],
+                "MinSlowDuration": [
+                    2
+                ],
+                "PassiveUpdateAreaLength": [
+                    200
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiRMissile",
+                    "speed": 850,
+                    "width": 250,
+                    "castRange": [
+                        2750
+                    ]
+                }
+            ],
+            "castRange": [
+                2200
+            ],
+            "displayRange": [
+                2550
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "味方保護",
+        "行動妨害"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2795031,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NamiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NamiCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NamiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

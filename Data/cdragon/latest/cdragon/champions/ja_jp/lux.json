@@ -1,0 +1,862 @@
+{
+    "id": 99,
+    "alias": "Lux",
+    "name": "ラックス",
+    "title": "光の才女",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/99.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.2,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 99,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 440,
+        "manaPerLevel": 23.5,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LuxIlluminationPassive",
+            "name": "イルミネーション",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxilluminatingfraulein.png",
+            "ranks": 1,
+            "summary": "攻撃スキルが命中した対象を数秒間「イルミネーション」でマークする。マークした対象にラックスの攻撃が命中すると、エネルギーが爆発して追加魔法ダメージを与える(追加ダメージの量はラックスのレベルに比例する)。",
+            "description": "攻撃スキルが6秒間マークを付与する。通常攻撃でマークを消費して30–200 (レベル 1–18) (+35% 魔力)の魔法ダメージを与える。\n「ファイナルスパーク」を命中させた場合は敵のマークを消費したうえで再びマークを付与する。",
+            "markup": "攻撃スキルが<number of=\"DebuffDuration\">6</number>秒間マークを付与する。通常攻撃でマークを消費して<magicDamage><number of=\"TotalDamage\">30–200 (レベル 1–18) (+35% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br><spellName>「ファイナルスパーク」</spellName>を命中させた場合は敵のマークを消費したうえで再びマークを付与する。",
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "DebuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–200 (レベル 1–18) (+35% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔力",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "30–200 (レベル 1–18) (+50% 魔力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "攻撃スキルが6秒間マークを付与する。通常攻撃でマークを消費して30–200 (レベル 1–18) (+50% 魔力)の魔法ダメージを与える。\n「ファイナルスパーク」を命中させた場合は敵のマークを消費したうえで再びマークを付与する。",
+                    "markup": "攻撃スキルが<number of=\"DebuffDuration\">6</number>秒間マークを付与する。通常攻撃でマークを消費して<magicDamage><number of=\"TotalDamage\">30–200 (レベル 1–18) (+50% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br><spellName>「ファイナルスパーク」</spellName>を命中させた場合は敵のマークを消費したうえで再びマークを付与する。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LuxLightBinding",
+            "name": "ライトバインド",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxcrashingblitz2.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                1175
+            ],
+            "summary": "光の玉を発射し、最大2体までの敵にダメージを与えてスネア効果を付与する。",
+            "description": "光の玉を発射し、最初に命中した2体の敵に80/120/160/200/240 (+75% 魔力)の魔法ダメージと2秒間のスネア効果を付与する。",
+            "markup": "光の玉を発射し、最初に命中した2体の敵に<magicDamage><number of=\"TotalDamageTT\">80/120/160/200/240 (+75% 魔力)</number>の魔法ダメージ</magicDamage>と<number of=\"RootDuration\">2</number>秒間の<status>スネア効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RootDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "80/120/160/200/240 (+75% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "BaseDamage": [
+                            110,
+                            150,
+                            190,
+                            230,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTT": {
+                            "text": "110/150/190/230/270 (+65% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        150,
+                                        190,
+                                        230,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 魔力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "光の玉を発射し、最初に命中した2体の敵に110/150/190/230/270 (+65% 魔力)の魔法ダメージと2秒間のスネア効果を付与する。",
+                    "markup": "光の玉を発射し、最初に命中した2体の敵に<magicDamage><number of=\"TotalDamageTT\">110/150/190/230/270 (+65% 魔力)</number>の魔法ダメージ</magicDamage>と<number of=\"RootDuration\">2</number>秒間の<status>スネア効果</status>を付与する。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxLightBindingDummy",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "LuxLightBindingMis",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LuxPrismaticWave",
+            "name": "プリズムバリア",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxprismawrap.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 マナ",
+            "range": [
+                1150
+            ],
+            "summary": "指定方向に杖を投げ、自身と杖に触れた味方チャンピオンに光を屈折させたシールドを付与する。杖は最大距離に達するとラックスのもとへ戻り、触れた味方チャンピオンと杖をキャッチしたラックスに再びシールドを付与する。",
+            "description": "杖を投げて、それに触れた味方に2.5秒間40/55/70/85/100 (+40% 魔力)のシールドを付与する。杖が戻ってくる際も同量のシールドを付与する。",
+            "details": "往路と復路のシールド量はスタック可能。",
+            "markup": "杖を投げて、それに触れた味方に<number of=\"ShieldDuration\">2.5</number>秒間<shield><number of=\"TotalShieldTT\">40/55/70/85/100 (+40% 魔力)</number>のシールド</shield>を付与する。杖が戻ってくる際も同量の<shield>シールド</shield>を付与する。",
+            "levelUp": [
+                {
+                    "name": "シールド量",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseShieldAmount": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalShieldTT": {
+                    "text": "40/55/70/85/100 (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.45
+                        ],
+                        "BaseShieldAmount": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShieldTT": {
+                            "text": "60/90/120/150/180 (+45% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% 魔力",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "杖を投げて、それに触れた味方に2.5秒間60/90/120/150/180 (+45% 魔力)のシールドを付与する。杖が戻ってくる際も同量のシールドを付与する。",
+                    "markup": "杖を投げて、それに触れた味方に<number of=\"ShieldDuration\">2.5</number>秒間<shield><number of=\"TotalShieldTT\">60/90/120/150/180 (+45% 魔力)</number>のシールド</shield>を付与する。杖が戻ってくる際も同量の<shield>シールド</shield>を付与する。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxPrismaticWaveMissile",
+                    "movement": "accelerating",
+                    "speed": 2200,
+                    "width": 110,
+                    "minSpeed": 500,
+                    "maxSpeed": 2200,
+                    "acceleration": -2300,
+                    "castRange": [
+                        1175
+                    ]
+                },
+                {
+                    "spell": "LuxPrismaticWaveReturn",
+                    "movement": "accelerating",
+                    "speed": 50,
+                    "width": 110,
+                    "minSpeed": 50,
+                    "maxSpeed": 2400,
+                    "acceleration": 1800,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LuxPrismaticWaveReturnDead",
+                    "movement": "accelerating",
+                    "speed": 50,
+                    "width": 110,
+                    "minSpeed": 50,
+                    "maxSpeed": 2400,
+                    "acceleration": 1800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LuxLightStrikeKugel",
+            "name": "シンギュラリティー",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxlightstrikekugel.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 マナ",
+            "range": [
+                1100
+            ],
+            "summary": "指定地点に特異な光の玉を放ち、範囲内の敵にスロウ効果を付与する。効果時間内に再度発動すると光の玉が爆発し、範囲内の敵にダメージを与える。",
+            "description": "光の領域を作り出し、範囲内の敵に25/30/35/40/45%のスロウ効果を与えて視界を得る。5秒経過するか再発動で爆発し、65/115/165/215/265 (+80% 魔力)の魔法ダメージを与えてスロウ効果を追加で1秒間付与する。",
+            "markup": "光の領域を作り出し、範囲内の敵に<number of=\"SlowPercent\" unit=\"%\">25/30/35/40/45%</number>の<status>スロウ効果</status>を与えて視界を得る。<number of=\"SlowZoneDuration\">5</number>秒経過するか<recast>再発動</recast>で爆発し、<magicDamage><number of=\"TotalDamageTT\">65/115/165/215/265 (+80% 魔力)</number>の魔法ダメージ</magicDamage>を与えて<status>スロウ効果</status>を追加で<number of=\"SlowLingerDuration\">1</number>秒間付与する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "65/115/165/215/265"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    115,
+                    165,
+                    215,
+                    265
+                ],
+                "SlowLingerDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "SlowZoneDuration": [
+                    5
+                ],
+                "VisionRadius": [
+                    650
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "65/115/165/215/265 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                115,
+                                165,
+                                215,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{ee9714e4}": {
+                    "text": "-0.25/-0.3/-0.35/-0.4/-0.45",
+                    "parts": [
+                        {
+                            "values": [
+                                -0.25,
+                                -0.3,
+                                -0.35,
+                                -0.4,
+                                -0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowPercent": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ]
+                    },
+                    "formulas": {
+                        "{ee9714e4}": {
+                            "text": "-0.35/-0.4/-0.45/-0.5/-0.55",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -0.35,
+                                        -0.4,
+                                        -0.45,
+                                        -0.5,
+                                        -0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "光の領域を作り出し、範囲内の敵に35/40/45/50/55%のスロウ効果を与えて視界を得る。5秒経過するか再発動で爆発し、65/115/165/215/265 (+80% 魔力)の魔法ダメージを与えてスロウ効果を追加で1秒間付与する。",
+                    "markup": "光の領域を作り出し、範囲内の敵に<number of=\"SlowPercent\" unit=\"%\">35/40/45/50/55%</number>の<status>スロウ効果</status>を与えて視界を得る。<number of=\"SlowZoneDuration\">5</number>秒経過するか<recast>再発動</recast>で爆発し、<magicDamage><number of=\"TotalDamageTT\">65/115/165/215/265 (+80% 魔力)</number>の魔法ダメージ</magicDamage>を与えて<status>スロウ効果</status>を追加で<number of=\"SlowLingerDuration\">1</number>秒間付与する。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxLightStrikeKugel",
+                    "speed": 1200,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LuxR",
+            "name": "ファイナルスパーク",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxfinalefunkeln.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                3340
+            ],
+            "summary": "光のエネルギーを集めてビームを発射し、範囲内の敵にダメージを与える。「イルミネーション」効果を受けている敵に命中すると爆発させて追加魔法ダメージを与え、再度「イルミネーション」を付与する。",
+            "description": "まばゆい光線を発射し、直線上の敵に300/400/500 (+120% 魔力)の魔法ダメージを与える。",
+            "markup": "まばゆい光線を発射し、直線上の敵に<magicDamage><number of=\"TotalDamage\">300/400/500 (+120% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "60/50/40"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    300,
+                    400,
+                    500
+                ],
+                "ResetAssistWindow": [
+                    1.75
+                ],
+                "ResetPercent": [
+                    0.3,
+                    0.4,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "300/400/500 (+120% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 魔力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3340
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "バースト",
+        "長射程"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03463
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.02041
+        }
+    ],
+    "attack": {
+        "castTime": 0.23355755,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LuxBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "LuxCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "LuxBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

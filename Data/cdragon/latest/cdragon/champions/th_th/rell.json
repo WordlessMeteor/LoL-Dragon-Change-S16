@@ -1,0 +1,1001 @@
+{
+    "id": 526,
+    "alias": "Rell",
+    "name": "Rell",
+    "title": "หญิงเหล็กกล้า",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/526.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 104,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.8,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 315,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RellP",
+            "name": "Break the Mold",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellp.png",
+            "ranks": 1,
+            "range": [
+                1500
+            ],
+            "summary": "การโจมตีและสกิลของ Rell สร้างความเสียหายเวทเพิ่มเติม รวมถึงชิงเกราะและต้านทานเวทเมื่อโจมตีโดน",
+            "description": "การโจมตีและสกิลของ Rell จะชิงเกราะ 3% และต้านทานเวท 3% เป็นเวลา 5 วินาที สูงสุด: 15% การโจมตีปกติจะสร้างความเสียหายเวท 5% เกราะ (+5% ต้านทานเวท) หน่วย On-Hit",
+            "details": "จะขโมยค่าเกราะและค่าต้านทานเวทอย่างน้อย 1.5–3 (เลเวล 1–18) หน่วยเสมอ ไม่ขโมยจากมินเนี่ยนหรือมอนสเตอร์ป่าในตำนาน",
+            "markup": "การโจมตีและสกิลของ Rell จะชิง<scaleArmor>เกราะ <number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number></scaleArmor> และ<scaleMR>ต้านทานเวท <number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number></scaleMR> เป็นเวลา <number of=\"ShredDuration\">5</number> วินาที สูงสุด: <number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number> การโจมตีปกติจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"OnHitDamage\">5% เกราะ (+5% ต้านทานเวท)</number> หน่วย</magicDamage> On-Hit",
+            "values": {
+                "MaxPercentTooltipOnly": [
+                    15
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "RefreshDuration": [
+                    3.5
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "StealPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "5% เกราะ (+5% ต้านทานเวท)",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "5% เกราะ",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "5% ต้านทานเวท",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StealFloor": {
+                    "text": "1.5–3 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.58824,
+                                1.67647,
+                                1.76471,
+                                1.85294,
+                                1.94118,
+                                2.02941,
+                                2.11765,
+                                2.20588,
+                                2.29412,
+                                2.38235,
+                                2.47059,
+                                2.55882,
+                                2.64706,
+                                2.73529,
+                                2.82353,
+                                2.91176,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "การโจมตีและสกิลของ Rell จะชิงเกราะ 2% และต้านทานเวท 2% เป็นเวลา 5 วินาที สูงสุด: 15% การโจมตีปกติจะสร้างความเสียหายเวท 5% เกราะ (+5% ต้านทานเวท) หน่วย On-Hit",
+                    "markup": "การโจมตีและสกิลของ Rell จะชิง<scaleArmor>เกราะ <number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number></scaleArmor> และ<scaleMR>ต้านทานเวท <number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number></scaleMR> เป็นเวลา <number of=\"ShredDuration\">5</number> วินาที สูงสุด: <number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number> การโจมตีปกติจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"OnHitDamage\">5% เกราะ (+5% ต้านทานเวท)</number> หน่วย</magicDamage> On-Hit"
+                }
+            },
+            "castRange": [
+                1500
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RellQ",
+            "name": "Shattering Strike",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellq.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                600
+            ],
+            "summary": "Rell สร้างความเสียหายเวทต่อศัตรูเป็นเส้นตรง ทำลายโล่ป้องกันความเสียหายและสตันพวกเขา",
+            "description": "Rell แทงหอกออกไป สตันเป้าหมายเป็นเวลา 0.65 วินาที ทำลายโล่ป้องกันทั้งหมด และสร้างความเสียหายเวท 60/100/140/180/220 (+60% พลังเวท) หน่วย",
+            "details": "ไม่ทำให้โล่ป้องกันบนตัวมอนสเตอร์หายไป",
+            "markup": "Rell แทงหอกออกไป <status>สตัน</status>เป้าหมายเป็นเวลา <number of=\"StunDuration\">0.65</number> วินาที ทำลาย<shield>โล่ป้องกัน</shield>ทั้งหมด และสร้าง<magicDamage>ความเสียหายเวท <number of=\"Damage\">60/100/140/180/220 (+60% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "11/10.5/10/9.5/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "StunDuration": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RellW_Dismount",
+            "name": "Ferromancy: Crash Down",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "range": [
+                450
+            ],
+            "summary": "ขี่ม้า: Rell ลงจากม้า กระโดดทับด้วยเกราะ กระแทกศัตรูให้ลอยขึ้นและได้รับโล่ป้องกันความเสียหายจำนวนมาก ขณะลงจากม้า เธอจะได้รับเกราะ ต้านทานเวท ความเร็วโจมตี และระยะโจมตี แต่จะถูกสโลว์\nลงจากม้า: Rell จะสร้างม้าขึ้นเพื่อขี่ ได้รับความเร็วเคลื่อนที่และกระแทกศัตรูตัวถัดไปที่ทำการโจมตีให้ลอยขึ้น",
+            "description": "ติดตัว - Mounted Alacrity: Rell ได้รับความเร็วเคลื่อนที่ 20/25/30/35/40 หน่วยขณะขี่ม้า\nกดใช้ - Ferromancy: Crash Down: Rell กระโดดลงจากม้า กระแทกศัตรูให้ลอยขึ้น และสร้างความเสียหายเวท 60/90/120/150/180 (+60% พลังเวท) หน่วย Rell ได้รับโล่ป้องกัน 20/40/60/80/100 (+11% พลังชีวิตสูงสุด) หน่วย ซึ่งจะคงอยู่จนกว่าเธอจะขี่ม้าอีกครั้ง\nจากนั้น Rell จะเข้าสู่ร่างสวมเกราะ ได้รับเกราะและต้านทานเวทเพิ่มขึ้น 15%, ความเร็วโจมตี 20% และระยะโจมตี 75 หน่วย ขณะอยู่ในร่างสวมเกราะ เธอสามารถใช้ Ferromancy: Mount Up ได้",
+            "details": "กดใช้ - Ferromancy: Mount Up: Rell กระโดดขึ้นม้าและได้รับความเร็วเคลื่อนที่ 30% ซึ่งจะค่อย ๆ ลดลงในช่วงระยะเวลาหนึ่ง การโจมตีครั้งถัดไปของเธอภายใน 3.5 วินาทีจะกระแทกศัตรูให้ลอยขึ้น และโยนศัตรูไปด้านหลัง สร้างความเสียหายเวทเพิ่มเติม 10/25/40/55/70 (+40% พลังเวท) หน่วย",
+            "markup": "<spellPassive>ติดตัว - Mounted Alacrity:</spellPassive> Rell ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MountedMoveSpeed\">20/25/30/35/40</number> หน่วย</speed>ขณะขี่ม้า <br><br><spellActive>กดใช้ - Ferromancy: Crash Down:</spellActive> Rell กระโดดลงจากม้า <status>กระแทกศัตรูให้ลอยขึ้น</status> และสร้าง<magicDamage>ความเสียหายเวท <number of=\"DismountDamage\">60/90/120/150/180 (+60% พลังเวท)</number> หน่วย</magicDamage> Rell ได้รับ<shield>โล่ป้องกัน <number of=\"Shield\">20/40/60/80/100 (+11% พลังชีวิตสูงสุด)</number> หน่วย</shield> ซึ่งจะคงอยู่จนกว่าเธอจะขี่ม้าอีกครั้ง<br><br>จากนั้น Rell จะเข้าสู่ร่างสวมเกราะ ได้รับ<scaleArmor>เกราะ</scaleArmor>และ<scaleMR>ต้านทานเวท</scaleMR>เพิ่มขึ้น <number of=\"ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number>, <attackSpeed>ความเร็วโจมตี <number of=\"DismountedASBoost\" times=\"100\" unit=\"%\">20%</number></attackSpeed> และระยะโจมตี <number of=\"DismountedRangeBoost\">75</number> หน่วย ขณะอยู่ในร่างสวมเกราะ เธอสามารถใช้ <spellName>Ferromancy: Mount Up</spellName> ได้",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายจากการลงจากม้า",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "โล่ป้องกันความเสียหาย",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "ความเสียหายจากการโยนกลับหลัง",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่ของสกิลติดตัว",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "CrashDownDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CrashDownKnockupDuration": [
+                    0.4
+                ],
+                "CrashDownStunDuration": [
+                    0.8
+                ],
+                "DismountedASBoost": [
+                    0.2
+                ],
+                "DismountedRangeBoost": [
+                    75
+                ],
+                "FlipBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "FlipKnockupDuration": [
+                    0.4
+                ],
+                "FlipStunDuration": [
+                    0.6
+                ],
+                "MountUpDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "MountUpSpeed": [
+                    0.3
+                ],
+                "MountUpSpeedDuration": [
+                    3.5
+                ],
+                "MountedMoveSpeed": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ResistanceIncrease": [
+                    0.15
+                ],
+                "ShieldBase": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "ShieldHealthRatio": [
+                    0.11
+                ],
+                "SlideDistance": [
+                    320
+                ]
+            },
+            "formulas": {
+                "DismountDamage": {
+                    "text": "60/90/120/150/180 (+60% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "FlipDamage": {
+                    "text": "10/25/40/55/70 (+40% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% พลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Shield": {
+                    "text": "20/40/60/80/100 (+11% พลังชีวิตสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "11% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "{a71a11d7}": {
+                    "text": "2 × เวลาที่ผ่านไป",
+                    "parts": [
+                        {
+                            "by": "elapsed",
+                            "text": "2 × เวลาที่ผ่านไป",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "RellW_MountUp",
+                    "name": "Ferromancy: Mount Up",
+                    "icon": "game/assets/characters/rell/hud/icons2d/rellmount.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "ขี่ม้า: Rell ลงจากม้า กระโดดทับด้วยเกราะ กระแทกศัตรูให้ลอยขึ้นและได้รับโล่ป้องกันความเสียหายจำนวนมาก ขณะลงจากม้า เธอจะได้รับเกราะ ต้านทานเวท ความเร็วโจมตี และระยะโจมตี แต่จะถูกสโลว์\nลงจากม้า: Rell จะสร้างม้าขึ้นเพื่อขี่ ได้รับความเร็วเคลื่อนที่และกระแทกศัตรูตัวถัดไปที่ทำการโจมตีให้ลอยขึ้น",
+                    "description": "ติดตัว - Dismounted Resilience: Rell ได้รับเกราะและต้านทานเวทเพิ่มขึ้น 15%, ความเร็วโจมตี 20% และระยะโจมตี 75 หน่วย ขณะที่ลงจากหลังม้า\nกดใช้ - Ferromancy: Mount Up: Rell กระโดดขึ้นม้าและได้รับความเร็วเคลื่อนที่ 30% ซึ่งจะค่อย ๆ ลดลงในช่วงระยะเวลาหนึ่ง การโจมตีครั้งถัดไปของเธอภายใน 3.5 วินาทีจะกระแทกศัตรูให้ลอยขึ้น และโยนศัตรูไปด้านหลัง สร้างความเสียหายเวทเพิ่มเติม 10/25/40/55/70 (+40% พลังเวท) หน่วย\nจากนั้น Rell จะขึ้นขี่ม้า ได้รับความเร็วเคลื่อนที่ 20/25/30/35/40 หน่วย ในขณะที่ขี่ม้าอยู่ Rell สามารถใช้ Ferromancy: Crash Down ได้",
+                    "details": "กดใช้ - Ferromancy: Crash Down: Rell กระโดดลงจากม้า กระแทกศัตรูให้ลอยขึ้น และสร้างความเสียหายเวท 60/90/120/150/180 (+60% พลังเวท) หน่วย Rell ได้รับโล่ป้องกัน 20/40/60/80/100 (+11% พลังชีวิตสูงสุด) หน่วย ซึ่งจะคงอยู่จนกว่าเธอจะขี่ม้าอีกครั้ง",
+                    "markup": "<spellPassive>ติดตัว - Dismounted Resilience:</spellPassive> Rell ได้รับ<scaleArmor>เกราะ</scaleArmor>และ<scaleMR>ต้านทานเวท</scaleMR>เพิ่มขึ้น <number of=\"RellW_Dismount:ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number>, ความเร็วโจมตี <attackSpeed><number of=\"RellW_Dismount:DismountedASBoost\" times=\"100\" unit=\"%\">20%</number></attackSpeed> และระยะโจมตี <number of=\"RellW_Dismount:DismountedRangeBoost\">75</number> หน่วย ขณะที่ลงจากหลังม้า<br><br><spellActive>กดใช้ - Ferromancy: Mount Up:</spellActive> Rell กระโดดขึ้นม้าและได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"RellW_Dismount:MountUpSpeed\" times=\"100\" unit=\"%\">30%</number></speed> ซึ่งจะค่อย ๆ ลดลงในช่วงระยะเวลาหนึ่ง การโจมตีครั้งถัดไปของเธอภายใน <number of=\"RellW_Dismount:MountUpSpeedDuration\">3.5</number> วินาทีจะ<status>กระแทกศัตรูให้ลอยขึ้น</status> และโยนศัตรูไปด้านหลัง สร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"RellW_Dismount:FlipDamage\">10/25/40/55/70 (+40% พลังเวท)</number> หน่วย</magicDamage><br><br>จากนั้น Rell จะขึ้นขี่ม้า ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"RellW_Dismount:MountedMoveSpeed\">20/25/30/35/40</number> หน่วย</speed> ในขณะที่ขี่ม้าอยู่ Rell สามารถใช้ <spellName>Ferromancy: Crash Down</spellName> ได้",
+                    "levelUp": [
+                        {
+                            "name": "ความเสียหายจากการโยนกลับหลัง",
+                            "text": "10/25/40/55/70"
+                        },
+                        {
+                            "name": "ความเร็วเคลื่อนที่ของสกิลติดตัว",
+                            "text": "20/25/30/35/40"
+                        },
+                        {
+                            "name": "ความเสียหายจากการลงจากม้า",
+                            "text": "60/90/120/150/180"
+                        },
+                        {
+                            "name": "โล่ป้องกันความเสียหาย",
+                            "text": "20/40/60/80/100"
+                        }
+                    ],
+                    "values": {
+                        "CrashDownTooltip": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ],
+                        "FlipAttackTooltip": [
+                            10,
+                            25,
+                            40,
+                            55,
+                            70
+                        ],
+                        "HasteTooltip": [
+                            0.3
+                        ],
+                        "MoveSpeedTooltip": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "ShieldBaseTooltip": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ]
+                    },
+                    "formulas": {
+                        "RellW_Dismount:DismountedASBoost": {
+                            "text": "0.2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:DismountedRangeBoost": {
+                            "text": "75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:FlipDamage": {
+                            "text": "10/25/40/55/70 (+40% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        25,
+                                        40,
+                                        55,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% พลังเวท",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeed": {
+                            "text": "0.3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeedDuration": {
+                            "text": "3.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountedMoveSpeed": {
+                            "text": "20/25/30/35/40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:ResistanceIncrease": {
+                            "text": "0.15",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a71a11d7}": {
+                            "text": "2 × เวลาที่ผ่านไป",
+                            "parts": [
+                                {
+                                    "by": "elapsed",
+                                    "text": "2 × เวลาที่ผ่านไป",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "displayRange": [
+                450
+            ],
+            "targeting": "clampedArea"
+        },
+        {
+            "slot": "E",
+            "spell": "RellE",
+            "name": "Full Tilt",
+            "icon": "game/assets/characters/rell/hud/icons2d/relle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "range": [
+                1200
+            ],
+            "summary": "ติดตัว: Rell ได้รับความเร็วเคลื่อนที่เมื่อออกจากการต่อสู้\nกดใช้: Rell และเพื่อนร่วมทีมได้รับความเร็วเคลื่อนที่เป็นอย่างมาก เพิ่มขึ้นทวีคูณต่อศัตรูและต่อเพื่อนร่วมทีมกันเอง การโจมตีครั้งถัดไปของเธอจะระเบิดออกและสร้างความเสียหายเวท",
+            "description": "Rell และเพื่อนร่วมทีมพุ่งเข้าใส่ ได้รับความเร็วเคลื่อนที่ 15% เพิ่มขึ้นเป็น 30% เมื่อหันหน้าเข้าหาแชมเปี้ยนศัตรูหรือหันหน้าเข้าหาเพื่อนร่วมทีม เป็นเวลา 3 วินาที การโจมตีปกติครั้งถัดไปของ Rell หรือ Shattering Strike จะระเบิดพื้นที่ สร้างความเสียหายเวทจากพลังชีวิตสูงสุด 5/5.5/6/6.5/7% (+3% / 100 พลังเวท)",
+            "details": "ความเสียหายจะจำกัดที่ 150–300 (เลเวล 1–18) หน่วยต่อมอนสเตอร์ป่าและสิ่งปลูกสร้าง",
+            "markup": "Rell และเพื่อนร่วมทีมพุ่งเข้าใส่ ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MinMS\" times=\"100\" unit=\"%\">15%</number></speed> เพิ่มขึ้นเป็น <speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">30%</number></speed> เมื่อหันหน้าเข้าหาแชมเปี้ยนศัตรูหรือหันหน้าเข้าหาเพื่อนร่วมทีม เป็นเวลา <number of=\"Duration\">3</number> วินาที การโจมตีปกติครั้งถัดไปของ Rell หรือ <spellName>Shattering Strike</spellName> จะระเบิดพื้นที่ สร้าง<magicDamage>ความเสียหายเวทจากพลังชีวิตสูงสุด <number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7% (+3% / 100 พลังเวท)</number></magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "EmpowermentBuffer": [
+                    2
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "MSModPhase1": [
+                    1
+                ],
+                "MaxMS": [
+                    0.3
+                ],
+                "MinMS": [
+                    0.15
+                ],
+                "PassiveMSCombatPenalty": [
+                    0.5
+                ],
+                "PercentHealthDamage": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "Phase2Start": [
+                    0
+                ],
+                "Phase3Start": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamageCalc": {
+                    "text": "5/5.5/6/6.5/7% (+3% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 พลังเวท",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamageCap": {
+                    "text": "150–300 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                158.824,
+                                167.647,
+                                176.471,
+                                185.294,
+                                194.118,
+                                202.941,
+                                211.765,
+                                220.588,
+                                229.412,
+                                238.235,
+                                247.059,
+                                255.882,
+                                264.706,
+                                273.529,
+                                282.353,
+                                291.176,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RellE_Ready",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RellE_Target1",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RellR",
+            "name": "Magnet Storm",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                200
+            ],
+            "summary": "Rell ระเบิดสนามพลังแม่เหล็กออกมา ซึ่งจะดึงศัตรูรอบข้างเข้าหาเธออย่างรุนแรง จากนั้น Rell จะลากศัตรูรอบข้างเข้าหาเธออย่างต่อเนื่องในช่วงเวลาสั้น ๆ สร้างความเสียหายเวทได้ระยะหนึ่ง",
+            "description": "Rell ระเบิดสนามพลังแม่เหล็กออกมา ซึ่งจะดึงศัตรูรอบข้างเข้าหาเธออย่างรุนแรง จากนั้น Rell จะลากศัตรูรอบข้างเข้าหาเธออย่างต่อเนื่องและสร้างความเสียหายเวท 150/250/350 (+110% พลังเวท) หน่วยในช่วงเวลา 2 วินาที",
+            "markup": "Rell ระเบิดสนามพลังแม่เหล็กออกมา ซึ่งจะ<status>ดึง</status>ศัตรูรอบข้างเข้าหาเธออย่างรุนแรง จากนั้น Rell จะ<status>ลาก</status>ศัตรูรอบข้างเข้าหาเธออย่างต่อเนื่องและสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">150/250/350 (+110% พลังเวท)</number> หน่วย</magicDamage>ในช่วงเวลา <number of=\"Duration\">2</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    75,
+                    125,
+                    175
+                ],
+                "Duration": [
+                    2
+                ],
+                "GravityForce": [
+                    300
+                ],
+                "GravityHorizon": [
+                    225
+                ],
+                "GravityRadius": [
+                    375
+                ],
+                "InitialRadius": [
+                    425
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "75/125/175 (+55% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% พลังเวท",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+110% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% พลังเวท",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "ควบคุมการเคลื่อนไหว",
+        "ตัวเปิด"
+    ],
+    "since": "10.25",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01792
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RellBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "RellCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "RellBasicAttack2",
+            "probability": 0,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,884 @@
+{
+    "id": 121,
+    "alias": "Khazix",
+    "name": "Kha'Zix",
+    "title": "prădătorul din Vid",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/121.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 643,
+        "healthPerLevel": 99,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 327,
+        "manaPerLevel": 40,
+        "manaRegen": 1.518,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KhazixPassive",
+            "name": "Amenințare nevăzută",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_p.png",
+            "ranks": 1,
+            "summary": "Inamicii din apropiere care sunt izolați de aliații lor sunt însemnați. Abilitățile lui Kha'Zix au interacțiuni specifice cu țintele izolate.\nAtunci când Kha'Zix nu poate fi văzut de echipa inamică, primește efectul ''Amenințare nevăzută'', iar următorul său atac de bază asupra unui campion inamic va provoca daune magice bonus și îl va încetini timp de câteva secunde.",
+            "description": "Când Kha'Zix nu poate fi văzut de echipa inamică, următorul său atac asupra unui campion provoacă încă 22–141 (Nivel 1–18) (+50% AD bonus) daune magice și încetinește cu 25% timp de 2 secunde.\nInamicii care nu au aliați în apropiere devin izolați.",
+            "markup": "Când Kha'Zix nu poate fi văzut de echipa inamică, următorul său atac asupra unui campion provoacă încă <magicDamage><number of=\"TotalDamage\">22–141 (Nivel 1–18) (+50% AD bonus)</number> daune magice</magicDamage> și <status>încetinește</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number> timp de <number of=\"SlowDuration\">2</number> secunde.<br><br>Inamicii care nu au aliați în apropiere devin <keywordMajor>izolați</keywordMajor>.",
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "IsolationRange": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "22–141 (Nivel 1–18) (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                29,
+                                36,
+                                43,
+                                50,
+                                57,
+                                64,
+                                71,
+                                78,
+                                85,
+                                92,
+                                99,
+                                106,
+                                113,
+                                120,
+                                127,
+                                134,
+                                141
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.55
+                        ],
+                        "SlowAmount": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "22–141 (Nivel 1–18) (+55% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        22,
+                                        29,
+                                        36,
+                                        43,
+                                        50,
+                                        57,
+                                        64,
+                                        71,
+                                        78,
+                                        85,
+                                        92,
+                                        99,
+                                        106,
+                                        113,
+                                        120,
+                                        127,
+                                        134,
+                                        141
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% AD bonus",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Când Kha'Zix nu poate fi văzut de echipa inamică, următorul său atac asupra unui campion provoacă încă 22–141 (Nivel 1–18) (+55% AD bonus) daune magice și încetinește cu 35% timp de 2 secunde.\nInamicii care nu au aliați în apropiere devin izolați.",
+                    "markup": "Când Kha'Zix nu poate fi văzut de echipa inamică, următorul său atac asupra unui campion provoacă încă <magicDamage><number of=\"TotalDamage\">22–141 (Nivel 1–18) (+55% AD bonus)</number> daune magice</magicDamage> și <status>încetinește</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number> timp de <number of=\"SlowDuration\">2</number> secunde.<br><br>Inamicii care nu au aliați în apropiere devin <keywordMajor>izolați</keywordMajor>."
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "KhazixQ",
+            "name": "Gustă-le frica",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mană",
+            "range": [
+                325
+            ],
+            "summary": "Kha'Zix îi provoacă țintei daune fizice. Daunele cresc în cazul țintelor izolate. Dacă alege să utilizeze ''Evoluție: gheare'', aceasta va returna un procent din timpul său de reactivare la folosirea abilității asupra țintelor izolate. În plus, crește raza de acțiune a atacurilor de bază și a abilității ''Gustă-le frica''.",
+            "description": "Kha'Zix lovește un inamic, provocându-i 80/105/130/155/180 (+105% AD bonus) daune fizice. Provoacă 168/220.5/273/325.5/378 (+220.5% AD bonus) daune împotriva inamicilor izolați de aliații lor.",
+            "details": "Abilitate evoluată – pasivă: Kha'Zix crește raza acestei abilități și raza sa de atac.\nAbilitate evoluată – activă: Kha'Zix lovește cu ghearele îmbunătățite, provocând 80/105/130/155/180 (+105% AD bonus) daune. Împotriva țintelor izolate, abilitatea provoacă 168/220.5/273/325.5/378 (+220.5% AD bonus) daune, iar timpul de reactivare se reduce cu 45%.",
+            "markup": "Kha'Zix lovește un inamic, provocându-i <physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+105% AD bonus)</number> daune fizice</physicalDamage>. Provoacă <physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+220.5% AD bonus)</number> daune</physicalDamage> împotriva inamicilor <keywordMajor>izolați</keywordMajor> de aliații lor.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/105/130/155/180"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    1.05
+                ],
+                "EvolutionIsolationCDRPercentage": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/105/130/155/180 (+105% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "105% AD bonus",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "IsoDamage": {
+                    "text": "168/220.5/273/325.5/378 (+220.5% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                168,
+                                220.5,
+                                273,
+                                325.5,
+                                378
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "220.5% AD bonus",
+                            "values": [
+                                2.205
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ],
+                        "EvolutionIsolationCDRPercentage": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/105/130/155/180 (+115% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        105,
+                                        130,
+                                        155,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% AD bonus",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "IsoDamage": {
+                            "text": "168/220.5/273/325.5/378 (+241.5% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        168,
+                                        220.5,
+                                        273,
+                                        325.5,
+                                        378
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "241.5% AD bonus",
+                                    "values": [
+                                        2.415
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kha'Zix lovește un inamic, provocându-i 80/105/130/155/180 (+115% AD bonus) daune fizice. Provoacă 168/220.5/273/325.5/378 (+241.5% AD bonus) daune împotriva inamicilor izolați de aliații lor.",
+                    "markup": "Kha'Zix lovește un inamic, provocându-i <physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+115% AD bonus)</number> daune fizice</physicalDamage>. Provoacă <physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+241.5% AD bonus)</number> daune</physicalDamage> împotriva inamicilor <keywordMajor>izolați</keywordMajor> de aliații lor."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KhazixW",
+            "name": "Spinul Vidului",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mană",
+            "range": [
+                1000
+            ],
+            "summary": "Kha'Zix aruncă spini care explodează și le provoacă daune fizice inamicilor loviți. Dacă se află și el în raza exploziei, Kha'Zix este vindecat. Dacă alege să utilizeze ''Evoluție: șiruri de spini'', ''Spinul Vidului'' va arunca trei spini într-o zonă în formă de con, va încetini inamicii loviți și va dezvălui campionii inamici loviți timp de 2 secunde. Țintele izolate sunt încetinite suplimentar.",
+            "description": "Kha'Zix aruncă un spin care provoacă 75/105/135/165/195 (+100% AD bonus) daune fizice într-o zonă mică din jurul primului inamic lovit. Dacă se află în interiorul zonei, Kha'Zix își reface 55/75/95/115/135 (+50% AP) viață.",
+            "details": "Abilitate evoluată: Kha'Zix aruncă 3 spini. Fiecare spin provoacă 75/105/135/165/195 (+100% AD bonus) daune fizice într-o zonă mică din jurul primei ținte lovite, dezvăluie inamicii și îi încetinește cu 40% timp de 2.25 secunde. Kha'Zix își reface 55/75/95/115/135 (+50% AP) viață dacă se află în acea zonă. Inamicii izolați sunt încetiniți cu 60%.",
+            "markup": "Kha'Zix aruncă un spin care provoacă <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% AD bonus)</number> daune fizice</physicalDamage> într-o zonă mică din jurul primului inamic lovit. Dacă se află în interiorul zonei, Kha'Zix își reface <healing><number of=\"HealAmount\">55/75/95/115/135 (+50% AP)</number> viață</healing>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "75/105/135/165/195"
+                },
+                {
+                    "name": "Vindecare",
+                    "text": "55/75/95/115/135"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    55,
+                    75,
+                    95,
+                    115,
+                    135
+                ],
+                "HealAPRatio": [
+                    0.5
+                ],
+                "IsolatedSlowDuration": [
+                    2.25
+                ],
+                "IsolatedSlowPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.25
+                ],
+                "SlowPercentage": [
+                    40
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "75/105/135/165/195 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "55/75/95/115/135 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                75,
+                                95,
+                                115,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseHeal": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "HealAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HealAmount": {
+                            "text": "70/110/150/190/230 (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kha'Zix aruncă un spin care provoacă 75/105/135/165/195 (+100% AD bonus) daune fizice într-o zonă mică din jurul primului inamic lovit. Dacă se află în interiorul zonei, Kha'Zix își reface 70/110/150/190/230 (+100% AP) viață.",
+                    "markup": "Kha'Zix aruncă un spin care provoacă <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% AD bonus)</number> daune fizice</physicalDamage> într-o zonă mică din jurul primului inamic lovit. Dacă se află în interiorul zonei, Kha'Zix își reface <healing><number of=\"HealAmount\">70/110/150/190/230 (+100% AP)</number> viață</healing>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KhazixWMissile",
+                    "speed": 1700,
+                    "width": 70,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KhazixE",
+            "name": "Salt",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                700
+            ],
+            "summary": "Kha'Zix sare într-o zonă și provoacă daune fizice la aterizare. Dacă alege să utilizeze ''Evoluție: aripi'', raza ''Saltului'' va crește, iar timpul său de reactivare se va reseta la fiecare ucidere sau participare la ucidere de campion.",
+            "description": "Kha'Zix sare și provoacă 65/100/135/170/205 (+40% AD bonus) daune fizice la aterizare.",
+            "details": "Abilitate evoluată: Kha'Zix sare pe o distanță mai mare și provoacă 65/100/135/170/205 (+40% AD bonus) daune fizice la aterizare. După doborârea unui campion, timpul de reactivare al abilității se reîmprospătează.",
+            "markup": "Kha'Zix sare și provoacă <physicalDamage><number of=\"TotalDamage\">65/100/135/170/205 (+40% AD bonus)</number> daune fizice</physicalDamage> la aterizare.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "65/100/135/170/205"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    65,
+                    100,
+                    135,
+                    170,
+                    205
+                ],
+                "EvolvedLeapRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "65/100/135/170/205 (+40% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                100,
+                                135,
+                                170,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% AD bonus",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KhazixEInvisMissile",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KhazixR",
+            "name": "Asaltul Vidului",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                25000
+            ],
+            "summary": "La fiecare nivel nou, Kha'Zix își poate evolua una dintre abilități, oferindu-i astfel un efect suplimentar unic. La activare, Kha'Zix devine invizibil și primește efectul ''Amenințare nevăzută'', precum și un bonus la viteza de mișcare. Dacă alege ''Evoluție: adaptare cameleonică'', ''Asaltul Vidului'' poate fi folosit încă o dată, iar durata invizibilității crește.",
+            "description": "Activă: Kha'Zix devine invizibil timp de 1.25 secunde și primește 40% viteză de mișcare. Kha'Zix poate refolosi această abilitate o dată în decurs de 12 secunde.\nPasivă: când crește în nivel această abilitate, Kha'Zix poate evolua una dintre abilitățile sale, oferindu-i efecte suplimentare.\n• Gustă-le frica: mărește raza de acțiune a abilității, mărește raza de atac și reduce timpul de reactivare cu 45% împotriva țintelor izolate.\n• Spinul Vidului: aruncă 3 spini și încetinește cu 40%, valoare crescută împotriva țintelor izolate.\n• Salt: crește raza și reîmprospătează timpul de reactivare la doborârea campionilor.\n• Asaltul Vidului: durata invizibilității crește la 2 secunde, iar abilitatea poate fi refolosită încă o dată.",
+            "details": "Unitățile invizibile nu pot fi dezvăluite decât de turnuri sau prin ''viziune supranaturală''.",
+            "markup": "<spellActive>Activă:</spellActive> Kha'Zix devine <keywordStealth>invizibil</keywordStealth> timp de <number of=\"StealthDuration\">1.25</number> secunde și primește <speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number> viteză de mișcare</speed>. Kha'Zix poate <recast>refolosi</recast> această abilitate o dată în decurs de <number of=\"RecastWindow\">12</number> secunde.<br><br><spellPassive>Pasivă:</spellPassive> când crește în nivel această abilitate, Kha'Zix poate <evolve>evolua</evolve> una dintre abilitățile sale, oferindu-i efecte suplimentare.<li><spellName>Gustă-le frica:</spellName> mărește raza de acțiune a abilității, mărește raza de atac și reduce timpul de reactivare cu 45% împotriva țintelor <keywordMajor>izolate</keywordMajor>.<li><spellName>Spinul Vidului:</spellName> aruncă 3 spini și <status>încetinește</status> cu 40%, valoare crescută împotriva țintelor <keywordMajor>izolate</keywordMajor>.<li><spellName>Salt:</spellName> crește raza și reîmprospătează timpul de reactivare la doborârea campionilor.<li><spellName>Asaltul Vidului:</spellName> durata <keywordStealth>invizibilității</keywordStealth> crește la <number of=\"EvolvedStealthDuration\">2</number> secunde, iar abilitatea poate fi <recast>refolosită</recast> încă o dată.",
+            "levelUp": [
+                {
+                    "name": "Evoluții disponibile",
+                    "text": "1/2/3"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "BonusMovementSpeedPercent": [
+                    0.4
+                ],
+                "EvolutionsAvailable": [
+                    1,
+                    2,
+                    3
+                ],
+                "EvolvedNumberOfCasts": [
+                    3
+                ],
+                "EvolvedStealthDuration": [
+                    2
+                ],
+                "NumberOfCasts": [
+                    2
+                ],
+                "RecastCD": [
+                    2
+                ],
+                "RecastWindow": [
+                    12
+                ],
+                "StealthDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EvolvedNumberOfCasts": [
+                            4
+                        ],
+                        "EvolvedStealthDuration": [
+                            3
+                        ],
+                        "RecastWindow": [
+                            18
+                        ]
+                    },
+                    "description": "Activă: Kha'Zix devine invizibil timp de 1.25 secunde și primește 40% viteză de mișcare. Kha'Zix poate refolosi această abilitate o dată în decurs de 18 secunde.\nPasivă: când crește în nivel această abilitate, Kha'Zix poate evolua una dintre abilitățile sale, oferindu-i efecte suplimentare.\n• Gustă-le frica: mărește raza de acțiune a abilității, mărește raza de atac și reduce timpul de reactivare cu 45% împotriva țintelor izolate.\n• Spinul Vidului: aruncă 3 spini și încetinește cu 40%, valoare crescută împotriva țintelor izolate.\n• Salt: crește raza și reîmprospătează timpul de reactivare la doborârea campionilor.\n• Asaltul Vidului: durata invizibilității crește la 3 secunde, iar abilitatea poate fi refolosită încă o dată.",
+                    "markup": "<spellActive>Activă:</spellActive> Kha'Zix devine <keywordStealth>invizibil</keywordStealth> timp de <number of=\"StealthDuration\">1.25</number> secunde și primește <speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number> viteză de mișcare</speed>. Kha'Zix poate <recast>refolosi</recast> această abilitate o dată în decurs de <number of=\"RecastWindow\">18</number> secunde.<br><br><spellPassive>Pasivă:</spellPassive> când crește în nivel această abilitate, Kha'Zix poate <evolve>evolua</evolve> una dintre abilitățile sale, oferindu-i efecte suplimentare.<li><spellName>Gustă-le frica:</spellName> mărește raza de acțiune a abilității, mărește raza de atac și reduce timpul de reactivare cu 45% împotriva țintelor <keywordMajor>izolate</keywordMajor>.<li><spellName>Spinul Vidului:</spellName> aruncă 3 spini și <status>încetinește</status> cu 40%, valoare crescută împotriva țintelor <keywordMajor>izolate</keywordMajor>.<li><spellName>Salt:</spellName> crește raza și reîmprospătează timpul de reactivare la doborârea campionilor.<li><spellName>Asaltul Vidului:</spellName> durata <keywordStealth>invizibilității</keywordStealth> crește la <number of=\"EvolvedStealthDuration\">3</number> secunde, iar abilitatea poate fi <recast>refolosită</recast> încă o dată."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Daune pe termen scurt",
+        "Camuflare"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02725
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KhazixBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "KhazixCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "KhazixBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

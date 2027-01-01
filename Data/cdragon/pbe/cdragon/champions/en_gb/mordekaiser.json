@@ -1,0 +1,982 @@
+{
+    "id": 82,
+    "alias": "Mordekaiser",
+    "name": "Mordekaiser",
+    "title": "the Iron Revenant",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/82.png",
+    "resource": "Shield",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 4,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 645,
+        "healthPerLevel": 104,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MordekaiserPassive",
+            "name": "Darkness Rise",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserpassive.png",
+            "ranks": 1,
+            "summary": "Mordekaiser gains a powerful damage aura and Move Speed after landing 3 attacks or spells against champions or monsters.",
+            "description": "Mordekaiser's Attacks deal an additional 40% AP magic damage.\nMordekaiser cloaks himself in negative energy after hitting 3 basic Abilities or Attacks against champions or jungle monsters. This cloak deals 5 (+30% AP) plus 1–5% (level 1–18) max Health magic damage per second and grants him 3/6/9% (level 1/6/11) Move Speed.",
+            "details": "Damage aura and Move Speed last for 4 seconds and are refreshed with each Ability hit or Attack against a champion or jungle monster.\nThis Ability deals a max of 40–200 (level 1–18) damage to monsters per second.",
+            "markup": "Mordekaiser's Attacks deal an additional <magicDamage><number of=\"BonusAPAuto\">40% AP</number> magic damage</magicDamage>.<br><br>Mordekaiser cloaks himself in negative energy after hitting 3 basic Abilities or Attacks against champions or jungle monsters. This cloak deals <magicDamage><number of=\"AuraDamagePerStack\">5 (+30% AP)</number> plus <number of=\"PercentHealthForAura\" unit=\"%\">1–5% (level 1–18)</number> max Health magic damage per second</magicDamage> and grants him <speed><number of=\"PassiveMovementSpeed\" times=\"100\" unit=\"%\">3/6/9% (level 1/6/11)</number> Move Speed</speed>.",
+            "values": {
+                "CombatTrackingDuration": [
+                    4
+                ],
+                "DoTRadius": [
+                    375
+                ],
+                "FuryForAutoHit": [
+                    1
+                ],
+                "FuryForEHit": [
+                    1
+                ],
+                "FuryForQHit": [
+                    1
+                ],
+                "MaximumStacks": [
+                    3
+                ],
+                "MovementSpeed": [
+                    0.03
+                ],
+                "PercentAPAddedToAutos": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "AuraDamagePerStack": {
+                    "text": "5 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "BonusAPAuto": {
+                    "text": "40% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxAuraMonsterDamage": {
+                    "text": "40–200 (level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                49.4118,
+                                58.8235,
+                                68.2353,
+                                77.6471,
+                                87.0588,
+                                96.4706,
+                                105.882,
+                                115.294,
+                                124.706,
+                                134.118,
+                                143.529,
+                                152.941,
+                                162.353,
+                                171.765,
+                                181.176,
+                                190.588,
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMovementSpeed": {
+                    "text": "3/6/9% (level 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthForAura": {
+                    "text": "1–5 (level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.23529,
+                                1.47059,
+                                1.70588,
+                                1.94118,
+                                2.17647,
+                                2.41176,
+                                2.64706,
+                                2.88235,
+                                3.11765,
+                                3.35294,
+                                3.58824,
+                                3.82353,
+                                4.05882,
+                                4.29412,
+                                4.52941,
+                                4.76471,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "MordekaiserQ",
+            "name": "Obliterate",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "No Cost",
+            "range": [
+                675
+            ],
+            "summary": "Mordekaiser smashes the ground with his mace dealing damage to each enemy struck. Damage is increased when hitting a single enemy.",
+            "description": "Mordekaiser smashes the ground with Nightfall dealing 80–143/115–178/150–213/185–248/220–283 (level 1–18) (+70% AP) (+120% bonus AD) magic damage, increased to 104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (level 1–18) (+91/94.5/98/101.5/105% AP) (+156/162/168/174/180% bonus AD) if it hits only a single enemy.",
+            "markup": "Mordekaiser smashes the ground with Nightfall dealing <magicDamage><number of=\"QDamage\">80–143/115–178/150–213/185–248/220–283 (level 1–18) (+70% AP) (+120% bonus AD)</number> magic damage</magicDamage>, increased to <magicDamage><number of=\"EmpoweredDamageTooltip\">104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (level 1–18) (+91/94.5/98/101.5/105% AP) (+156/162/168/174/180% bonus AD)</number></magicDamage> if it hits only a single enemy.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Isolation Damage",
+                    "text": "130/135/140/145/150%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    0.7
+                ],
+                "IsolationScalar": [
+                    1.3,
+                    1.35,
+                    1.4,
+                    1.45,
+                    1.5
+                ],
+                "IsolationTooltip": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "MaceLength": [
+                    625
+                ],
+                "MaceStartDistance": [
+                    400
+                ],
+                "QBaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "RectangleWidth": [
+                    160
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageTooltip": {
+                    "text": "104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (level 1–18) (+91/94.5/98/101.5/105% AP) (+156/162/168/174/180% bonus AD)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    113.1,
+                                    122.2,
+                                    131.3,
+                                    140.4,
+                                    149.5,
+                                    158.6,
+                                    167.7,
+                                    176.8,
+                                    185.9
+                                ],
+                                [
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    164.7,
+                                    174.15,
+                                    183.6,
+                                    193.05,
+                                    202.5,
+                                    211.95,
+                                    221.4,
+                                    230.85,
+                                    240.3
+                                ],
+                                [
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    219.8,
+                                    229.6,
+                                    239.4,
+                                    249.2,
+                                    259,
+                                    268.8,
+                                    278.6,
+                                    288.4,
+                                    298.2
+                                ],
+                                [
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    278.4,
+                                    288.55,
+                                    298.7,
+                                    308.85,
+                                    319,
+                                    329.15,
+                                    339.3,
+                                    349.45,
+                                    359.6
+                                ],
+                                [
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    340.5,
+                                    351,
+                                    361.5,
+                                    372,
+                                    382.5,
+                                    393,
+                                    403.5,
+                                    414,
+                                    424.5
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "91/94.5/98/101.5/105% AP",
+                            "values": [
+                                0.91,
+                                0.945,
+                                0.98,
+                                1.015,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "156/162/168/174/180% bonus AD",
+                            "values": [
+                                1.56,
+                                1.62,
+                                1.68,
+                                1.74,
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "80–143/115–178/150–213/185–248/220–283 (level 1–18) (+70% AP) (+120% bonus AD)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    87,
+                                    94,
+                                    101,
+                                    108,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143
+                                ],
+                                [
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178
+                                ],
+                                [
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213
+                                ],
+                                [
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248
+                                ],
+                                [
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248,
+                                    255,
+                                    262,
+                                    269,
+                                    276,
+                                    283
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% bonus AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                675
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MordekaiserW",
+            "name": "Indestructible",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "No Cost",
+            "range": [
+                25000
+            ],
+            "summary": "Mordekaiser stores damage he deals and takes to create a shield. He may consume the shield to heal.",
+            "description": "Passive: Mordekaiser stores 45% of the damage he deals and 7.5% of the damage he takes.\nActive: Mordekaiser gains the stored damage as Shield. He may Recast this Ability to restore 35/37.5/40/42.5/45% of the remaining Shield as Health.\nMinimum Shield: 5% max health\nMaximum Shield: 30% max health",
+            "details": "Shield decays over time.\nDamage stored from non-champion sources reduced by 75%.",
+            "markup": "<passive>Passive:</passive> Mordekaiser stores <number of=\"DamageConversion\" times=\"100\" unit=\"%\">45%</number> of the damage he deals and <number of=\"DamageTakenConversion\" times=\"100\" unit=\"%\">7.5%</number> of the damage he takes.<br><br><active>Active:</active> Mordekaiser gains the stored damage as <shield>Shield</shield>. He may <recast>Recast</recast> this Ability to restore <healing><number of=\"HealingPercent\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number> of the remaining Shield as Health</healing>.<br><br>Minimum Shield: <shield><number of=\"MinHealthTooltip\">5% max health</number></shield><br>Maximum Shield: <shield><number of=\"MaxHealthTooltip\">30% max health</number></shield>",
+            "levelUp": [
+                {
+                    "name": "Healing Percent",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    0.05
+                ],
+                "DamageConversion": [
+                    0.45
+                ],
+                "DamageTakenConversion": [
+                    0.075
+                ],
+                "DecayPerSecond": [
+                    0.005
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealingPercent": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MaxHealthCap": [
+                    0.3
+                ],
+                "MinionPenalty": [
+                    0.25
+                ],
+                "TimeBeforeDecay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "HealthDecay": {
+                    "text": "0.5% base health",
+                    "parts": [
+                        {
+                            "by": "base health",
+                            "text": "0.5% base health",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthTooltip": {
+                    "text": "30% max health",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "30% max health",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinHealthTooltip": {
+                    "text": "5% max health",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% max health",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MordekaiserE",
+            "name": "Death's Grasp",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaisere.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "No Cost",
+            "range": [
+                700
+            ],
+            "summary": "Mordekaiser pulls all enemies in an area.",
+            "description": "Passive: Mordekaiser gains 5/9/13/17/21% Magic Penetration.\nActive: Pulls enemies in his direction, dealing 60/80/100/120/140 (+45% AP) magic damage.",
+            "markup": "<spellPassive>Passive:</spellPassive> Mordekaiser gains <magicPen><number of=\"MagicPen\" times=\"100\" unit=\"%\">5/9/13/17/21%</number> Magic Penetration</magicPen>.<br><br><spellActive>Active:</spellActive> Pulls enemies in his direction, dealing <magicDamage><number of=\"TotalDamage\">60/80/100/120/140 (+45% AP)</number> magic damage.</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "Percent Magic Penetration",
+                    "text": "5/9/13/17/21%"
+                },
+                {
+                    "name": "Damage",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "DelayBeforeMovement": [
+                    0.5
+                ],
+                "KnockTowardsDistance": [
+                    250
+                ],
+                "MagicPen": [
+                    0.05,
+                    0.09,
+                    0.13,
+                    0.17,
+                    0.21
+                ],
+                "MaxDistance": [
+                    550
+                ],
+                "StandAsideRange": [
+                    900
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/80/100/120/140 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MordekaiserEMissile",
+                    "speed": 3000,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MordekaiserR",
+            "name": "Realm of Death",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "costText": "No Cost",
+            "range": [
+                650
+            ],
+            "summary": "Mordekaiser drags his victim to a different dimension with him and steals a portion of their stats. If he kills them, he keeps the stats until the victim respawns.",
+            "description": "Mordekaiser banishes a champion to the Death Realm with him for 7s, stealing 10% of their core stats for the duration.\nIf Mordekaiser kills that enemy in the Death Realm he consumes their soul, keeping the stats he stole until the target respawns.",
+            "details": "Core stats stolen include: Ability Power, Attack Damage, Attack Speed, Armor, Magic Resist, and Maximum Health.",
+            "markup": "Mordekaiser banishes a champion to the Death Realm with him for <number of=\"SpiritRealmDuration\">7</number>s, stealing <number of=\"StatStealPercentScalar\" times=\"100\" unit=\"%\">10%</number> of their core stats for the duration.<br><br>If Mordekaiser kills that enemy in the Death Realm he consumes their soul, keeping the stats he stole until the target respawns.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "GhostAPRatio": [
+                    0.6
+                ],
+                "SpiritRealmDuration": [
+                    7
+                ],
+                "StatStealPercentScalar": [
+                    0.1
+                ],
+                "ZoneRadius": [
+                    1200
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "MordekaiserRWispMis",
+                    "speed": 250000
+                },
+                {
+                    "spell": "MordekaiserSoulMissile",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Duelist",
+        "Sustained Damage"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02619
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MordekaiserBasicAttack",
+            "probability": 1,
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MordekaiserBasicAttack2",
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

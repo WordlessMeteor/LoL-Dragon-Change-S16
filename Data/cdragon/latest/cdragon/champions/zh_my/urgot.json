@@ -1,0 +1,1124 @@
+{
+    "id": 6,
+    "alias": "Urgot",
+    "name": "乌尔加特",
+    "title": "重装无畏",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/6.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 36,
+        "armorPerLevel": 5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 4,
+        "attackRange": 350,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 655,
+        "healthPerLevel": 102,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155.5556,
+        "selectionRadius": 136.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "UrgotPassive",
+            "name": "振荡火炮",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_passive.png",
+            "ranks": 1,
+            "summary": "乌尔加特的普攻及杀戮射击会定期使他的脚向外喷射出火焰，同时对目标造成物理伤害。",
+            "description": "乌尔加特的 6 只腿上各有一具大炮。攻击和开启 杀戮射击 时将会发射面对着他目标的那具腿炮，造成 40/52/64/76/88/100% (等级 1/6/9/11/13/15) 攻击力 外加 2/3/4/5/6% (等级 1/6/9/11/13) 最大生命的物理伤害。每只腿的此效果各有 30/20/10/5/2.5 (等级 1/6/9/11/13) 秒冷却时间。",
+            "details": "对野怪最多造成 100–360 (等级 1–18) 伤害。",
+            "markup": "乌尔加特的 6 只腿上各有一具大炮。攻击和开启 <spellName>杀戮射击</spellName> 时将会发射面对着他目标的那具腿炮，造成 <physicalDamage><number of=\"ADDamage\">40/52/64/76/88/100% (等级 1/6/9/11/13/15) 攻击力</number> 外加 <number of=\"PercentHPRatio\" times=\"100\" unit=\"%\">2/3/4/5/6% (等级 1/6/9/11/13)</number> 最大生命的物理伤害</physicalDamage>。每只腿的此效果各有 <number of=\"PerLegCD\">30/20/10/5/2.5 (等级 1/6/9/11/13)</number> 秒冷却时间。",
+            "values": {
+                "LegWarningTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "ADDamage": {
+                    "text": "40/52/64/76/88/100% (等级 1/6/9/11/13/15) 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/52/64/76/88/100% (等级 1/6/9/11/13/15) 攻击力",
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.52,
+                                0.52,
+                                0.52,
+                                0.64,
+                                0.64,
+                                0.76,
+                                0.76,
+                                0.88,
+                                0.88,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "CastRange": {
+                    "text": "700 (+100% 额外攻击距离)",
+                    "parts": [
+                        {
+                            "values": [
+                                700
+                            ]
+                        },
+                        {
+                            "by": "bonus attack range",
+                            "text": "100% 额外攻击距离",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "100–360 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                115.294,
+                                130.588,
+                                145.882,
+                                161.176,
+                                176.471,
+                                191.765,
+                                207.059,
+                                222.353,
+                                237.647,
+                                252.941,
+                                268.235,
+                                283.529,
+                                298.824,
+                                314.118,
+                                329.412,
+                                344.706,
+                                360
+                            ]
+                        }
+                    ]
+                },
+                "PerLegCD": {
+                    "text": "30/20/10/5/2.5 (等级 1/6/9/11/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                20,
+                                20,
+                                20,
+                                10,
+                                10,
+                                5,
+                                5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPRatio": {
+                    "text": "2/3/4/5/6% (等级 1/6/9/11/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.02,
+                                0.02,
+                                0.02,
+                                0.02,
+                                0.02,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.04,
+                                0.04,
+                                0.05,
+                                0.05,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "TriggerRange": {
+                    "text": "650 (+100% 额外攻击距离)",
+                    "parts": [
+                        {
+                            "values": [
+                                650
+                            ]
+                        },
+                        {
+                            "by": "bonus attack range",
+                            "text": "100% 额外攻击距离",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "UrgotQ",
+            "name": "酸性榴弹",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 魔力",
+            "range": [
+                800
+            ],
+            "summary": "朝指定位置发射一枚爆炸榴弹，爆炸后对所有被击中的敌人造成物理伤害及缓速效果。",
+            "description": "乌尔加特发射一枚榴弹，爆炸后对所有被击中的敌人造成 25/70/115/160/205 (+70% 攻击力) 物理伤害和持续 1.25 秒的 45/50/55/60/65% 缓速。",
+            "markup": "乌尔加特发射一枚榴弹，爆炸后对所有被击中的敌人造成  <physicalDamage><number of=\"TotalDamage\">25/70/115/160/205 (+70% 攻击力)</number> 物理伤害</physicalDamage>和持续 <number of=\"SlowDuration\">1.25</number> 秒的 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45/50/55/60/65%</number> <status>缓速</status>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "伤害",
+                    "text": "25/70/115/160/205"
+                },
+                {
+                    "name": "缓速",
+                    "text": "45/50/55/60/65%"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    210
+                ],
+                "BaseDamage": [
+                    25,
+                    70,
+                    115,
+                    160,
+                    205
+                ],
+                "DelayOnMissileLaunch": [
+                    0.1
+                ],
+                "ExplosionDelayPostMissile": [
+                    0.3
+                ],
+                "SlowAmount": [
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6,
+                    0.65
+                ],
+                "SlowDuration": [
+                    1.25
+                ],
+                "WHalterDuration": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "25/70/115/160/205 (+70% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                70,
+                                115,
+                                160,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% 攻击力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            25,
+                            65,
+                            105,
+                            145,
+                            185
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/65/105/145/185 (+70% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        65,
+                                        105,
+                                        145,
+                                        185
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70% 攻击力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "乌尔加特发射一枚榴弹，爆炸后对所有被击中的敌人造成 25/65/105/145/185 (+70% 攻击力) 物理伤害和持续 1.25 秒的 45/50/55/60/65% 缓速。",
+                    "markup": "乌尔加特发射一枚榴弹，爆炸后对所有被击中的敌人造成  <physicalDamage><number of=\"TotalDamage\">25/65/105/145/185 (+70% 攻击力)</number> 物理伤害</physicalDamage>和持续 <number of=\"SlowDuration\">1.25</number> 秒的 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45/50/55/60/65%</number> <status>缓速</status>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "UrgotQMissile",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "UrgotQMissileExtraSkin03",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "UrgotQMissileSkin03",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "UrgotW",
+            "name": "杀戮射击",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                9,
+                6,
+                3,
+                0
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 魔力",
+            "range": [
+                490
+            ],
+            "summary": "乌尔加特急速射击最靠近的敌人，技能发动期间他的移动速度会降低。此技能会优先射击被其它技能击中的敌方英雄，同时也会触发振荡火炮。",
+            "description": "被动：乌尔加特的其他技能会将命中的最后一名敌方英雄标记5秒。\n主动：乌尔加特开始用他的链枪向距离最近的敌人开火，优先选择被标记的敌人。他每秒攻击目标3次并且每次射击造成12 (+20/23.5/27/30.5/34% 攻击力)物理伤害。乌尔加特可以在开火时移动，并且拥有40%缓速抗性，但会失去125移动速度。\n此技能的升级点数达到最高时，杀戮射击将可永久启动并且能开启和关闭。",
+            "details": "这些射击会以 50%伤害触发命中效果。他们无法造成暴击。\n对小兵和野怪的射击至少造成50点伤害。\n乌尔加特在射击时可以穿越小兵和非史诗级野怪。",
+            "markup": "<spellPassive>被动：</spellPassive>乌尔加特的其他技能会将命中的最后一名敌方英雄标记5秒。<br><br><spellActive>主动：</spellActive>乌尔加特开始用他的链枪向距离最近的敌人开火，优先选择被标记的敌人。他每秒攻击目标<number of=\"WAttacksPerSecond\">3</number>次并且每次射击造成<physicalDamage><number of=\"DamagePerShot\">12 (+20/23.5/27/30.5/34% 攻击力)</number>物理伤害</physicalDamage>。乌尔加特可以在开火时移动，并且拥有<number of=\"SlowResistance\" unit=\"%\">40%</number><status>缓速</status>抗性，但会失去<speed><number of=\"MoveSpeedMod\">125</number>移动速度</speed>。<br><br>此技能的升级点数达到最高时，杀戮射击将可永久启动并且能<toggle>开启</toggle>和关闭。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "12/9/6/3/0"
+                },
+                {
+                    "name": "每次射击物理攻击",
+                    "text": "0.2/0.235/0.27/0.305/0.34%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "40/30/20/10/0"
+                }
+            ],
+            "values": {
+                "ADRatioTT": [
+                    0.2,
+                    0.235,
+                    0.27,
+                    0.305,
+                    0.34
+                ],
+                "BaseDamage": [
+                    12
+                ],
+                "Duration": [
+                    4,
+                    4,
+                    4,
+                    4,
+                    25000
+                ],
+                "MinionMinimumDamage": [
+                    50
+                ],
+                "MoveSpeedDuration": [
+                    0.5
+                ],
+                "MoveSpeedMod": [
+                    125
+                ],
+                "OnHitDamageReduction": [
+                    0.5
+                ],
+                "SlowResistance": [
+                    40
+                ],
+                "WAttacksPerSecond": [
+                    3
+                ]
+            },
+            "formulas": {
+                "DamagePerShot": {
+                    "text": "12 (+20/23.5/27/30.5/34% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                12
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/23.5/27/30.5/34% 攻击力",
+                            "values": [
+                                0.2,
+                                0.235,
+                                0.27,
+                                0.305,
+                                0.34
+                            ]
+                        }
+                    ]
+                },
+                "RangeCheck": {
+                    "text": "450 (+100% 额外攻击距离)",
+                    "parts": [
+                        {
+                            "values": [
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus attack range",
+                            "text": "100% 额外攻击距离",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            17
+                        ],
+                        "OnHitDamageReduction": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerShot": {
+                            "text": "17 (+20/23.5/27/30.5/34% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        17
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "20/23.5/27/30.5/34% 攻击力",
+                                    "values": [
+                                        0.2,
+                                        0.235,
+                                        0.27,
+                                        0.305,
+                                        0.34
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：乌尔加特的其他技能会将命中的最后一名敌方英雄标记5秒。\n主动：乌尔加特开始用他的链枪向距离最近的敌人开火，优先选择被标记的敌人。他每秒攻击目标3次并且每次射击造成17 (+20/23.5/27/30.5/34% 攻击力)物理伤害。乌尔加特可以在开火时移动，并且拥有40%缓速抗性，但会失去125移动速度。\n此技能的升级点数达到最高时，杀戮射击将可永久启动并且能开启和关闭。",
+                    "markup": "<spellPassive>被动：</spellPassive>乌尔加特的其他技能会将命中的最后一名敌方英雄标记5秒。<br><br><spellActive>主动：</spellActive>乌尔加特开始用他的链枪向距离最近的敌人开火，优先选择被标记的敌人。他每秒攻击目标<number of=\"WAttacksPerSecond\">3</number>次并且每次射击造成<physicalDamage><number of=\"DamagePerShot\">17 (+20/23.5/27/30.5/34% 攻击力)</number>物理伤害</physicalDamage>。乌尔加特可以在开火时移动，并且拥有<number of=\"SlowResistance\" unit=\"%\">40%</number><status>缓速</status>抗性，但会失去<speed><number of=\"MoveSpeedMod\">125</number>移动速度</speed>。<br><br>此技能的升级点数达到最高时，杀戮射击将可永久启动并且能<toggle>开启</toggle>和关闭。"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "UrgotWCancel",
+                    "name": "取消杀戮射击",
+                    "icon": "game/assets/characters/urgot/hud/icons2d/urgot_wcancel.png",
+                    "ranks": 5,
+                    "description": "乌尔加特提早中止了这个技能。",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "UrgotWMissile",
+                            "speed": 2500,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "UrgotWMissile2Skin03",
+                            "speed": 2500,
+                            "castRange": [
+                                10000
+                            ]
+                        },
+                        {
+                            "spell": "UrgotWMissileExtra",
+                            "speed": 2500,
+                            "castRange": [
+                                10000
+                            ]
+                        },
+                        {
+                            "spell": "UrgotWMissileExtra2Skin03",
+                            "speed": 2500,
+                            "castRange": [
+                                10000
+                            ]
+                        }
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "UrgotWMissile",
+                    "speed": 2500,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "UrgotWMissile2Skin03",
+                    "speed": 2500,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "UrgotWMissileExtra",
+                    "speed": 2500,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "UrgotWMissileExtra2Skin03",
+                    "speed": 2500,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "displayRange": [
+                490
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "UrgotE",
+            "name": "恐怖袭击",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15.5,
+                15,
+                14.5,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                475
+            ],
+            "summary": "乌尔加特朝任一方向冲刺，给予自身护盾并击退路径上所有敌方非英雄单位。若他冲撞到一名敌方英雄，他将停止冲刺，同时将该名英雄抛到身后。",
+            "description": "乌尔加特向前冲刺，获得 55/75/95/115/135 (+135% 额外攻击力) (+13.5% 额外生命值) 护盾，持续 4 秒。第一个命中的英雄将被晕眩 1.5 秒，并抛至乌尔加特身后。乌尔加特碰撞到的所有敌人都会受到 90/120/150/180/210 (+100% 额外攻击力) 物理伤害。",
+            "details": "不能穿越地形。",
+            "markup": "乌尔加特向前冲刺，获得 <shield><number of=\"ETotalShieldHealth\">55/75/95/115/135 (+135% 额外攻击力) (+13.5% 额外生命值)</number> 护盾</shield>，持续 <number of=\"EShieldDuration\">4</number> 秒。第一个命中的英雄将被<status>晕眩</status> <number of=\"StunDuration\">1.5</number> 秒，并抛至乌尔加特身后。乌尔加特碰撞到的所有敌人都会受到 <physicalDamage><number of=\"EDamage\">90/120/150/180/210 (+100% 额外攻击力)</number> 物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "90/120/150/180/210"
+                },
+                {
+                    "name": "护盾值",
+                    "text": "55/75/95/115/135"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "16/15.5/15/14.5/14"
+                }
+            ],
+            "values": {
+                "BaseDashSpeed": [
+                    1200
+                ],
+                "EBaseDamage": [
+                    90,
+                    120,
+                    150,
+                    180,
+                    210
+                ],
+                "EShieldBaseHealth": [
+                    55,
+                    75,
+                    95,
+                    115,
+                    135
+                ],
+                "EShieldBonusHealthRatio": [
+                    0.135
+                ],
+                "EShieldDuration": [
+                    4
+                ],
+                "EShieldbADRatio": [
+                    1.35
+                ],
+                "MinimumDashRange": [
+                    450
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "ThrowDistance": [
+                    100
+                ],
+                "WHalterDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "90/120/150/180/210 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                120,
+                                150,
+                                180,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ETotalShieldHealth": {
+                    "text": "55/75/95/115/135 (+135% 额外攻击力) (+13.5% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                75,
+                                95,
+                                115,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% 额外攻击力",
+                            "values": [
+                                1.35
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "13.5% 额外生命值",
+                            "values": [
+                                0.135
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EShieldBonusHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "ETotalShieldHealth": {
+                            "text": "55/75/95/115/135 (+135% 额外攻击力) (+15% 额外生命值)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        75,
+                                        95,
+                                        115,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "135% 额外攻击力",
+                                    "values": [
+                                        1.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% 额外生命值",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "乌尔加特向前冲刺，获得 55/75/95/115/135 (+135% 额外攻击力) (+15% 额外生命值) 护盾，持续 4 秒。第一个命中的英雄将被晕眩 1.5 秒，并抛至乌尔加特身后。乌尔加特碰撞到的所有敌人都会受到 90/120/150/180/210 (+100% 额外攻击力) 物理伤害。",
+                    "markup": "乌尔加特向前冲刺，获得 <shield><number of=\"ETotalShieldHealth\">55/75/95/115/135 (+135% 额外攻击力) (+15% 额外生命值)</number> 护盾</shield>，持续 <number of=\"EShieldDuration\">4</number> 秒。第一个命中的英雄将被<status>晕眩</status> <number of=\"StunDuration\">1.5</number> 秒，并抛至乌尔加特身后。乌尔加特碰撞到的所有敌人都会受到 <physicalDamage><number of=\"EDamage\">90/120/150/180/210 (+100% 额外攻击力)</number> 物理伤害</physicalDamage>。"
+                }
+            },
+            "castTime": 0.45,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UrgotR",
+            "name": "索命虐杀",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                2500
+            ],
+            "summary": "乌尔加特发射一个钻头，命中首位敌方英雄后会穿刺目标。若目标的生命低于一定值，乌尔加特可以用锁链将他们拖向自己，并立刻处决目标。",
+            "description": "乌尔加特发射一个钻头，穿刺首位被击中的敌方英雄，造成 100/225/350 (+50% 额外攻击力) 物理伤害和持续 4 秒的缓速，为每 1% 已损失生命就多缓速 1%，最多75%。\n如果目标的生命值被穿刺状态下降为 25% 以下，乌尔加特就可以重新施放这个技能，来压制目标并将其拖向自己。在抵达至乌尔加特后，目标会被击杀并且附近敌人会被恐惧 1.5 秒。",
+            "details": "如果目标生命低于一定值，那么这个技能会在持续时间结束时自动重新施放。",
+            "markup": "乌尔加特发射一个钻头，穿刺首位被击中的敌方英雄，造成 <physicalDamage><number of=\"RCalculatedDamage\">100/225/350 (+50% 额外攻击力)</number> 物理伤害</physicalDamage>和持续 <number of=\"RSlowDuration\">4</number> 秒的<status>缓速</status>，为每 1% 已损失生命就多缓速 1%，最多<number of=\"RMoveSpeedMod\" unit=\"%\">75%</number>。<br><br>如果目标的生命值被穿刺状态下降为 <number of=\"RHealthThreshold\" unit=\"%\">25%</number> 以下，乌尔加特就可以<recast>重新施放</recast>这个技能，来<status>压制</status>目标并将其拖向自己。在抵达至乌尔加特后，目标会被击杀并且附近敌人会被<status>恐惧</status> <number of=\"RFearDuration\">1.5</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "100/225/350"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    100,
+                    225,
+                    350
+                ],
+                "RBonusADRatio": [
+                    0.5
+                ],
+                "RChannelTimeReel": [
+                    1
+                ],
+                "RFearDuration": [
+                    1.5
+                ],
+                "RFearRadius": [
+                    600
+                ],
+                "RHealthThreshold": [
+                    25
+                ],
+                "RMoveSpeedMod": [
+                    75
+                ],
+                "RSlowDuration": [
+                    4
+                ],
+                "RSlowMultiplier": [
+                    1
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "100/225/350 (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                225,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "UrgotRRecast",
+                    "name": "怜悯",
+                    "icon": "game/assets/characters/urgot/hud/icons2d/urgot_rrecast.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        5
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "处决弱者。",
+                    "description": "处决弱者。",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "UrgotR",
+                            "speed": 3200,
+                            "width": 80,
+                            "castRange": [
+                                2500
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "UrgotR",
+                    "speed": 3200,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                2500
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "决斗型",
+        "持续伤害"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01036
+        }
+    ],
+    "attack": {
+        "castTime": 0.24,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "UrgotBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "UrgotCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "UrgotBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "UrgotBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

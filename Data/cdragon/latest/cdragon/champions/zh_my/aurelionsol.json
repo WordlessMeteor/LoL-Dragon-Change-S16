@@ -1,0 +1,1261 @@
+{
+    "id": 136,
+    "alias": "AurelionSol",
+    "name": "翱锐龙兽",
+    "title": "星际漫游者",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 530,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 0,
+        "selectionRadius": 150
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AurelionSolPassive",
+            "name": "宇宙创造者",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolp.png",
+            "ranks": 1,
+            "summary": "翱锐龙兽的伤害性技能可使敌人裂解成星尘堆，用于永久提升自己的各项技能。",
+            "description": "翱锐龙兽的伤害性技能可使敌人裂解成星尘，用于提升自己的技能。\n• 光息：爆裂可额外造成0.031%/层最大生命值魔法伤害\n• 星界翱游：可以提升@f2.1@%施法范围。\n• 奇点：可以提升@f3.1@%黑洞范围，同时可以提升0.026/层的处刑阈值。\n• 陨星和天崩地裂：可以提升@f4.1@%施法范围。\n翱锐龙兽已获得星尘：@f1@",
+            "markup": "翱锐龙兽的伤害性技能可使敌人裂解成<font color='#3458eb'>星尘</font>，用于提升自己的技能。<li><spellName>光息</spellName>：爆裂可额外造成<magicDamage><number of=\"QPassiveScaling\" times=\"100\" unit=\"%\">0.031%/层</number>最大生命值魔法伤害</magicDamage></li><li><spellName>星界翱游</spellName>：可以提升@f2.1@%施法范围。</li><li><spellName>奇点</spellName>：可以提升@f3.1@%黑洞范围，同时可以提升<scaleHealth><number of=\"EPassiveScalingExecute\">0.026/层</number></scaleHealth>的处刑阈值。</li><li><spellName>陨星和天崩地裂</spellName>：可以提升@f4.1@%施法范围。</li><br><rules>翱锐龙兽已获得<font color='#3458eb'>星尘</font>：<font color='#3458eb'>@f1@</font></rules>",
+            "values": {
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ]
+            },
+            "formulas": {
+                "EPassiveScalingExecute": {
+                    "text": "0.026/层",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.026/层",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteHealthThreshold": {
+                    "text": "5% 目标最大生命值 (+0.026% 目标最大生命值/层)",
+                    "parts": [
+                        {
+                            "by": "stacks*target's health",
+                            "text": "0.026% 目标最大生命值/层",
+                            "values": [
+                                0.00026
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "5% 目标最大生命值",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QPassiveScaling": {
+                    "text": "0.031%/层",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031%/层",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1",
+                "f3.1",
+                "f4.1",
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AurelionSolQ",
+            "name": "光息",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolq.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "每秒30/35/40/45/50魔力",
+            "range": [
+                750
+            ],
+            "summary": "翱锐龙兽在数秒钟内引导龙息，对第一个命中的敌人造成伤害，并对附近敌人造成衰减溅射伤害。龙息每对敌人直接引导一秒，都会造成额外伤害，伤害增加量随星尘数量而变化。如果该技能的引导目标是英雄，则会收集星尘。",
+            "description": "翱锐龙兽吐出一道最多持续3.25/3.25/3.25/3.25/9999秒的星火，对首个命中的敌人造成每秒45/60/75/90/105 (+55% 法术强度)魔法伤害，对周围敌人造成50%的伤害。\n敌人每被累积击中一秒就会发生爆裂，受到60/70/80/90/100 (+30% 法术强度)魔法伤害加上0.031%/层最大生命值的魔法伤害。如果命中的目标是敌方英雄，则会吸收2星尘。",
+            "details": "施法范围：750–920 (等级 1–18)。\n在施放技能的0.25秒内取消黑洞，则会在1秒内无法再次施放该技能。\n每次施放最低消耗30/35/40/45/50魔力值。\n对野怪造成的百分比伤害最多不超过300魔法伤害。",
+            "markup": "翱锐龙兽吐出一道最多持续<number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number>秒的星火，对首个命中的敌人造成每秒<magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% 法术强度)</number>魔法伤害</magicDamage>，对周围敌人造成<number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number>的伤害。<br><br>敌人每被累积击中一秒就会发生爆裂，受到<magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% 法术强度)</number>魔法伤害</magicDamage>加上<magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031%/层</number>最大生命值的魔法伤害</magicDamage>。如果命中的目标是敌方英雄，则会吸收<font color='#3458eb'><number of=\"QMassStolen\">2</number>星尘</font>。",
+            "levelUp": [
+                {
+                    "name": "魔力 消耗",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "每秒造成伤害",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "爆发伤害",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "最大引导时间",
+                    "text": "3.25/3.25/3.25/3.25/9999"
+                }
+            ],
+            "values": {
+                "AOEModifier": [
+                    0.5
+                ],
+                "APPerSecond": [
+                    0.55
+                ],
+                "AngularDegreesPerSec": [
+                    180
+                ],
+                "BeamSegments": [
+                    6
+                ],
+                "BeamWidth": [
+                    140
+                ],
+                "BurstAPRatio": [
+                    0.3
+                ],
+                "BurstAfter": [
+                    1
+                ],
+                "DistancePerMass": [
+                    0.375
+                ],
+                "ManaCostPerSecond": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MaxChannelDuration": [
+                    3.25,
+                    3.25,
+                    3.25,
+                    3.25,
+                    9999
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "QMassStolen": [
+                    2
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ],
+                "RankBurstDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "RankDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "WProcCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BurstBonusTrueDamageToChamps": {
+                    "text": "0.031%/层",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031%/层",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                },
+                "BurstDamage": {
+                    "text": "60/70/80/90/100 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "45/60/75/90/105 (+55% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 法术强度",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "description": "翱锐龙兽吐出一道最多持续3.25/3.25/3.25/3.25/9999秒的星火，对首个命中的敌人造成每秒45/60/75/90/105 (+55% 法术强度)魔法伤害，对周围敌人造成50%的伤害。\n敌人每被累积击中一秒就会发生爆裂，受到60/70/80/90/100 (+30% 法术强度)魔法伤害加上0.031%/层最大生命值的魔法伤害。如果命中的目标是敌方英雄，则会吸收4星尘。",
+                    "markup": "翱锐龙兽吐出一道最多持续<number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number>秒的星火，对首个命中的敌人造成每秒<magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% 法术强度)</number>魔法伤害</magicDamage>，对周围敌人造成<number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number>的伤害。<br><br>敌人每被累积击中一秒就会发生爆裂，受到<magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% 法术强度)</number>魔法伤害</magicDamage>加上<magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031%/层</number>最大生命值的魔法伤害</magicDamage>。如果命中的目标是敌方英雄，则会吸收<font color='#3458eb'><number of=\"QMassStolen\">4</number>星尘</font>。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APPerSecond": [
+                            0.6
+                        ],
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecond": {
+                            "text": "45/60/75/90/105 (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "翱锐龙兽吐出一道最多持续3.25/3.25/3.25/3.25/9999秒的星火，对首个命中的敌人造成每秒45/60/75/90/105 (+60% 法术强度)魔法伤害，对周围敌人造成50%的伤害。\n敌人每被累积击中一秒就会发生爆裂，受到60/70/80/90/100 (+30% 法术强度)魔法伤害加上0.031%/层最大生命值的魔法伤害。如果命中的目标是敌方英雄，则会吸收4星尘。",
+                    "markup": "翱锐龙兽吐出一道最多持续<number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number>秒的星火，对首个命中的敌人造成每秒<magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+60% 法术强度)</number>魔法伤害</magicDamage>，对周围敌人造成<number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number>的伤害。<br><br>敌人每被累积击中一秒就会发生爆裂，受到<magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% 法术强度)</number>魔法伤害</magicDamage>加上<magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031%/层</number>最大生命值的魔法伤害</magicDamage>。如果命中的目标是敌方英雄，则会吸收<font color='#3458eb'><number of=\"QMassStolen\">4</number>星尘</font>。"
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3.25
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AurelionSolW",
+            "name": "星界翱游",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolw1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                1500
+            ],
+            "summary": "翱锐龙兽朝选定方向飞越地形。在飞行过程中，他可以施放其它技能。在飞行状态下，“光息”不再拥有冷却时间或最大引导时间，造成的伤害也会提升。\n每当敌方英雄在最近受到翱锐龙兽的伤害后死亡，则会减少“星界翱游”的剩余冷却时间。\n星尘可以提升“星界翱游”的最大飞行距离。",
+            "description": "翱锐龙兽朝选定方向飞行。在飞行期间，光息没有冷却时间，也没有最大引导时间，且技能固定伤害提升8/9/10/11/12%。\n在对敌方英雄造成伤害后3秒内参与将其击杀，可返还该技能90%的冷却时间。\n再次施放：提前结束飞行。",
+            "details": "在飞行期间施放光息会使飞行速度降低50%。\n飞行速度：340 (+100% 移动速度)。",
+            "markup": "翱锐龙兽朝选定方向飞行。在飞行期间，<spellName>光息</spellName>没有冷却时间，也没有最大引导时间，且技能固定伤害提升<number of=\"TrueDamageBonus\" times=\"100\" unit=\"%\">8/9/10/11/12%</number>。<br><br>在对敌方英雄造成伤害后<number of=\"ResetWindow\">3</number>秒内参与将其击杀，可返还该技能<number of=\"TooltipTakedownCooldownMultiplier\" unit=\"%\">90%</number>的冷却时间。<br><br><recast>再次施放：</recast>提前结束飞行。",
+            "levelUp": [
+                {
+                    "name": "百分比额外魔法伤害",
+                    "text": "8/9/10/11/12%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "BaseCruiseMS": [
+                    340
+                ],
+                "BaseMS": [
+                    340
+                ],
+                "CD": [
+                    22,
+                    20.5,
+                    19,
+                    17.5,
+                    16
+                ],
+                "DistancePerMass": [
+                    7.5
+                ],
+                "FakeCastTime": [
+                    0.375
+                ],
+                "OverrideECastRange": [
+                    1100
+                ],
+                "ResetWindow": [
+                    3
+                ],
+                "TakedownCooldownMultiplier": [
+                    0.1
+                ],
+                "TooltipTakedownCooldownMultiplier": [
+                    90
+                ],
+                "TrueDamageBonus": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "340 (+100% 移动速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 移动速度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{70212d39}": {
+                    "text": "170 (+50% 移动速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                170
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "50% 移动速度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{e3ddb2ca}": {
+                    "text": "0.8–1.2 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.823529,
+                                0.847059,
+                                0.870588,
+                                0.894118,
+                                0.917647,
+                                0.941176,
+                                0.964706,
+                                0.988235,
+                                1.01176,
+                                1.03529,
+                                1.05882,
+                                1.08235,
+                                1.10588,
+                                1.12941,
+                                1.15294,
+                                1.17647,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{ffd78035}": {
+                    "text": "340 (+100% 移动速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 移动速度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.375,
+            "castRange": [
+                1500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AurelionSolE",
+            "name": "奇点",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsole.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 魔力",
+            "range": [
+                750
+            ],
+            "summary": "翱锐龙兽召唤一个黑洞，对敌人造成伤害，并将其缓慢拉向中心。每有敌人在黑洞范围内死亡，或敌方英雄在黑洞范围内每停留一秒，该技能都会赋予星尘。黑洞中心将会处决低于最大生命值一定百分比的敌人。星尘可以提升奇点的范围以及处决阈值。",
+            "description": "翱锐龙兽召唤一个黑洞，每秒造成10/16/22/28/34 (+12/13/14/15/16% 法术强度)魔法伤害，并将敌人拉向中心，持续5秒。在黑洞中心，低于5% (+0.026%/层)最大生命值的敌人会立即死亡。\n敌人在黑洞内阵亡，或每名敌方英雄在黑洞内每存在一秒，黑洞都会吸收星尘。",
+            "details": "技能的施法范围为750–920 (等级 1–18)。\n黑洞内士兵和野怪的移动速度为0。\n无法处决史诗野怪。\n每秒从敌方英雄身上吸收1星尘。\n吸收黑洞内死亡的敌方单位提供的星尘如下：\n• 英雄：2星尘\n• 史诗野怪：2星尘\n• 大型野怪：2星尘\n• 攻城炮车：2星尘\n• 士兵和小型野怪：1星尘",
+            "markup": "翱锐龙兽召唤一个黑洞，每秒造成<magicDamage><number of=\"DamagePerSecond\">10/16/22/28/34 (+12/13/14/15/16% 法术强度)</number>魔法伤害</magicDamage>，并将敌人<status>拉向</status>中心，持续<number of=\"Duration\">5</number>秒。在黑洞中心，低于<scaleHealth><number of=\"CurrentExecutionThreshold\" unit=\"%\">5% (+0.026%/层)</number>最大生命值</scaleHealth>的敌人会立即死亡。<br><br>敌人在黑洞内阵亡，或每名敌方英雄在黑洞内每存在一秒，黑洞都会吸收<font color='#3458eb'>星尘</font>。",
+            "levelUp": [
+                {
+                    "name": "每秒造成伤害",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "总魔法攻击系数",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ChampionCountBonus": [
+                    2
+                ],
+                "ChampionMassPerSecond": [
+                    1
+                ],
+                "DamageAPRatioTT": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageperSecondAPRatio": [
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15,
+                    0.16
+                ],
+                "Duration": [
+                    5
+                ],
+                "EpicMonsterCountBonus": [
+                    2
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "GravityIncPerBreakpoint": [
+                    0
+                ],
+                "GrowthBreakPoint": [
+                    1
+                ],
+                "InnerRadiusAreaPerStack": [
+                    180
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "LargeMinionCountBonus": [
+                    2
+                ],
+                "LargeMonsterCountBonus": [
+                    2
+                ],
+                "MinionMassDeath": [
+                    1
+                ],
+                "NonChampGravity": [
+                    300
+                ],
+                "OuterRadiusAreaPerStack": [
+                    900
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "StartingGravity": [
+                    150
+                ],
+                "StartingInnerRadius": [
+                    120
+                ],
+                "StartingRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "CurrentExecutionThreshold": {
+                    "text": "5 (+0.026/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.026/层",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "10/16/22/28/34 (+12/13/14/15/16% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                16,
+                                22,
+                                28,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12/13/14/15/16% 法术强度",
+                            "values": [
+                                0.12,
+                                0.13,
+                                0.14,
+                                0.15,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                },
+                "{57c521f0}": {
+                    "text": "150",
+                    "parts": [
+                        {
+                            "values": [
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{5dfac189}": {
+                    "text": "75625 (+286.48/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48/层",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                },
+                "{7741d788}": {
+                    "text": "120/130/140/150 (等级 1/6/7/8)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                120,
+                                120,
+                                120,
+                                120,
+                                130,
+                                140,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{94f76880}": {
+                    "text": "15125 (+57.3/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                15125
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "57.3/层",
+                            "values": [
+                                57.2958
+                            ]
+                        }
+                    ]
+                },
+                "{b0a79c98}": {
+                    "text": "275 (+1/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                275
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1/层",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "ChampionCountBonus": [
+                            4
+                        ],
+                        "ChampionMassPerSecond": [
+                            2
+                        ],
+                        "LargeMinionCountBonus": [
+                            4
+                        ],
+                        "LargeMonsterCountBonus": [
+                            4
+                        ],
+                        "MinionMassDeath": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.2,
+            "missiles": [
+                {
+                    "spell": "AurelionSolE",
+                    "speed": 2500000,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AurelionSolR",
+            "name": "陨星/天崩地裂",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolr1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1250
+            ],
+            "summary": "陨星：翱锐龙兽引导一颗陨星撞向大地。陨星冲击将造成魔法伤害并击晕敌人，每命中一名敌方英雄将会赋予星尘。收集足够数量的星尘后，翱锐龙兽的下一次“陨星”将会转化为“天崩地裂”。\n天崩地裂：翱锐龙兽将一颗巨型陨星拖向大地，提升冲击的范围和伤害，同时击飞敌人（取代击晕效果）。随后，一道冲击波将从冲击区域的边缘扩散，对命中的敌人造成伤害并使其减速。星尘可以提升“陨星”和“天崩地裂”的冲击范围。",
+            "description": "翱锐龙兽从天上拉下一颗陨星撞向大地，造成150/250/350 (+75% 法术强度)魔法伤害，使敌人眩晕1秒，每命中一名敌方英雄可以吸收5星尘。\n收集75星尘后，翱锐龙兽的下一次陨星将会转化为天崩地裂。\n天崩地裂：翱锐龙兽从宇宙拽落一颗狂怒的巨型陨星撞向大地，大幅提升冲击范围，造成187.5/312.5/437.5 (+93.75% 法术强度)魔法伤害，并击飞命中的敌人，持续1秒。同时释放出一道巨型冲击波，对敌方英雄和史诗野怪造成135/225/315 (+67.5% 法术强度)魔法伤害，使所有被命中的敌人减速50%，持续1秒。",
+            "details": "天崩地裂已收集的星尘：@f1@/75。",
+            "markup": "翱锐龙兽从天上拉下一颗陨星撞向大地，造成<magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% 法术强度)</number>魔法伤害</magicDamage>，使敌人<status>眩晕</status><number of=\"StunDuration\">1</number>秒，每命中一名敌方英雄可以吸收<font color='#3458eb'><number of=\"MassStolen\">5</number>星尘</font>。<br><br>收集<font color='#3458eb'><number of=\"CalamityStacks\">75</number>星尘</font>后，翱锐龙兽的下一次<spellName>陨星</spellName>将会转化为<spellName>天崩地裂</spellName>。<br><br><spellName>天崩地裂</spellName>：翱锐龙兽从宇宙拽落一颗狂怒的巨型陨星撞向大地，大幅提升冲击范围，造成<magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% 法术强度)</number>魔法伤害</magicDamage>，并<status>击飞</status>命中的敌人，持续<number of=\"StunDuration\">1</number>秒。同时释放出一道巨型冲击波，对敌方英雄和史诗野怪造成<magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% 法术强度)</number>魔法伤害</magicDamage>，使所有被命中的敌人<status>减速</status><number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number>，持续1秒。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "伤害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "强化伤害",
+                    "text": "187.5/312.5/437.5"
+                },
+                {
+                    "name": "冲击波伤害",
+                    "text": "135/225/315"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "AreaPerPassiveStack": [
+                    900
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "CalamitySizeBonus": [
+                    2
+                ],
+                "CalamityStacks": [
+                    75
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "MassStolen": [
+                    5
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "R2DamageRatio": [
+                    1.25
+                ],
+                "ShockwaveDamageRatio": [
+                    0.9
+                ],
+                "ShockwaveSlow": [
+                    0.5
+                ],
+                "SkiesDescendStartingRadius": [
+                    550
+                ],
+                "StartingRadius": [
+                    275
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "150/250/350 (+75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "R2Damage": {
+                    "text": "187.5/312.5/437.5 (+93.75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                187.5,
+                                312.5,
+                                437.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "93.75% 法术强度",
+                            "values": [
+                                0.9375
+                            ]
+                        }
+                    ]
+                },
+                "ShockwaveDamage": {
+                    "text": "135/225/315 (+67.5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                225,
+                                315
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "67.5% 法术强度",
+                            "values": [
+                                0.675
+                            ]
+                        }
+                    ]
+                },
+                "{1d7ce9ef}": {
+                    "text": "75625 (+286.48/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48/层",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "MassStolen": [
+                            10
+                        ]
+                    },
+                    "description": "翱锐龙兽从天上拉下一颗陨星撞向大地，造成150/250/350 (+75% 法术强度)魔法伤害，使敌人眩晕1秒，每命中一名敌方英雄可以吸收10星尘。\n收集75星尘后，翱锐龙兽的下一次陨星将会转化为天崩地裂。\n天崩地裂：翱锐龙兽从宇宙拽落一颗狂怒的巨型陨星撞向大地，大幅提升冲击范围，造成187.5/312.5/437.5 (+93.75% 法术强度)魔法伤害，并击飞命中的敌人，持续1秒。同时释放出一道巨型冲击波，对敌方英雄和史诗野怪造成135/225/315 (+67.5% 法术强度)魔法伤害，使所有被命中的敌人减速50%，持续1秒。",
+                    "markup": "翱锐龙兽从天上拉下一颗陨星撞向大地，造成<magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% 法术强度)</number>魔法伤害</magicDamage>，使敌人<status>眩晕</status><number of=\"StunDuration\">1</number>秒，每命中一名敌方英雄可以吸收<font color='#3458eb'><number of=\"MassStolen\">10</number>星尘</font>。<br><br>收集<font color='#3458eb'><number of=\"CalamityStacks\">75</number>星尘</font>后，翱锐龙兽的下一次<spellName>陨星</spellName>将会转化为<spellName>天崩地裂</spellName>。<br><br><spellName>天崩地裂</spellName>：翱锐龙兽从宇宙拽落一颗狂怒的巨型陨星撞向大地，大幅提升冲击范围，造成<magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% 法术强度)</number>魔法伤害</magicDamage>，并<status>击飞</status>命中的敌人，持续<number of=\"StunDuration\">1</number>秒。同时释放出一道巨型冲击波，对敌方英雄和史诗野怪造成<magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% 法术强度)</number>魔法伤害</magicDamage>，使所有被命中的敌人<status>减速</status><number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number>，持续1秒。"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AurelionSolR",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2Missile",
+                    "movement": "time",
+                    "travelTime": 2,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2SFXMissile",
+                    "movement": "time",
+                    "travelTime": 3,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolRMissile",
+                    "movement": "time",
+                    "travelTime": 1.25,
+                    "castRange": [
+                        400000
+                    ]
+                }
+            ],
+            "castRange": [
+                1250
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "超强输出",
+        "范围伤害"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00883
+        }
+    ],
+    "attack": {
+        "castTime": 0.24533333,
+        "missileSpeed": 4000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AurelionSolBasicAttack",
+            "probability": 1,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        },
+        {
+            "kind": "critical",
+            "spell": "AurelionSolCritAttack",
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

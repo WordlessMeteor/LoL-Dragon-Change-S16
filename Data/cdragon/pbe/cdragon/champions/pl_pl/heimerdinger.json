@@ -1,0 +1,1318 @@
+{
+    "id": 74,
+    "alias": "Heimerdinger",
+    "name": "Heimerdinger",
+    "title": "Wielbiony Wynalazca",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/74.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 558,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 385,
+        "manaPerLevel": 20,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeimerdingerPassive",
+            "name": "Hextechowa Synergia",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_passive.png",
+            "ranks": 1,
+            "description": "Heimerdinger zyskuje 20% prędkości ruchu, kiedy znajduje się w pobliżu swoich działek i sojuszniczych wież.",
+            "markup": "Heimerdinger zyskuje <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">20%</number> prędkości ruchu</speed>, kiedy znajduje się w pobliżu swoich <keywordMajor>działek</keywordMajor> i sojuszniczych wież.",
+            "values": {
+                "MovementSpeed": [
+                    0.2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HeimerdingerQ",
+            "name": "Działko Rozwojowe H-28G",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "1 zestaw działek i 20 pkt. many",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                350
+            ],
+            "summary": "Heimerdinger rozstawia szybkostrzelne działko, które dodatkowo strzela przebijającymi promieniami (działka zadają połowę obrażeń wieżom).",
+            "description": "Heimerdinger buduje działko, które atakuje pobliskich wrogów. Liczba działek, które Heimerdinger może mieć jednocześnie aktywne: 3. Działka powoli się ładują. Po maksymalnym naładowaniu wystrzeliwują mocniejszy pocisk.\nJeżeli Heimerdinger za bardzo oddali się od działek, dezaktywują się one po 8 sek.\nLiczba ładunków umiejętności: 3.",
+            "details": "Działka priorytetowo obierają za cel wrogów, którym Heimerdinger ostatnio zadał obrażenia, oraz tych atakujących Heimerdingera.\nStatystyki działek:\n130–640 (Poziom 1–18) (+5–45% (Poziom 1–18) mocy umiejętności) pkt. zdrowia\n7/11/15/19/23 (+35% mocy umiejętności) pkt. obrażeń magicznych przy zwykłym strzale\n40/60/80/100/120 (+55% mocy umiejętności) pkt. obrażeń magicznych przy naładowanym strzale",
+            "markup": "Heimerdinger buduje <keywordMajor>działko</keywordMajor>, które atakuje pobliskich wrogów. Liczba działek, które Heimerdinger może mieć jednocześnie aktywne: <number of=\"MaxTurrets\">3</number>. <keywordMajor>Działka</keywordMajor> powoli się ładują. Po maksymalnym naładowaniu wystrzeliwują mocniejszy pocisk.<br><br>Jeżeli Heimerdinger za bardzo oddali się od <keywordMajor>działek</keywordMajor>, dezaktywują się one po 8 sek.<br><br>Liczba ładunków umiejętności: <number of=\"MaxKits\">3</number>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia działa",
+                    "text": "7/11/15/19/23"
+                },
+                {
+                    "name": "Obrażenia promienia",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    7,
+                    11,
+                    15,
+                    19,
+                    23
+                ],
+                "BaseDamageBeam": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BeamAPRatio": [
+                    0.55
+                ],
+                "DistanceToHeimer": [
+                    900
+                ],
+                "KitCost": [
+                    1
+                ],
+                "MaxKits": [
+                    3
+                ],
+                "MaxTurrets": [
+                    3
+                ],
+                "TurretAPRatio": [
+                    0.35
+                ],
+                "TurretHealthMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BeamCooldown": {
+                    "text": "90",
+                    "parts": [
+                        {
+                            "values": [
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "7/11/15/19/23 (+35% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% mocy umiejętności",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "DamageBeam": {
+                    "text": "40/60/80/100/120 (+55% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% mocy umiejętności",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "KitCooldown": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TurretHealth": {
+                    "text": "130–640 (Poziom 1–18) (+5–45% (Poziom 1–18) mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                130,
+                                160,
+                                190,
+                                220,
+                                250,
+                                280,
+                                310,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520,
+                                550,
+                                580,
+                                610,
+                                640
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5–45% (Poziom 1–18) mocy umiejętności",
+                            "levels": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.13,
+                                0.17,
+                                0.21,
+                                0.25,
+                                0.29,
+                                0.33,
+                                0.37,
+                                0.41,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{8109ae7b}": {
+                    "text": "0–41 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                6,
+                                11,
+                                16,
+                                21,
+                                26,
+                                31,
+                                41
+                            ]
+                        }
+                    ]
+                },
+                "{f0517331}": {
+                    "text": "0–80 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                5,
+                                5,
+                                10,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TurretAPRatio": [
+                            0.25
+                        ],
+                        "TurretHealthMod": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "7/11/15/19/23 (+25% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7,
+                                        11,
+                                        15,
+                                        19,
+                                        23
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% mocy umiejętności",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "TurretHealth": {
+                            "text": "91–448 (Poziom 1–18) (+3.5–31.5% (Poziom 1–18) mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        91,
+                                        112,
+                                        133,
+                                        154,
+                                        175,
+                                        196,
+                                        217,
+                                        238,
+                                        259,
+                                        280,
+                                        301,
+                                        322,
+                                        343,
+                                        364,
+                                        385,
+                                        406,
+                                        427,
+                                        448
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3.5–31.5% (Poziom 1–18) mocy umiejętności",
+                                    "levels": [
+                                        0.035,
+                                        0.0385,
+                                        0.042,
+                                        0.0455,
+                                        0.049,
+                                        0.0525,
+                                        0.056,
+                                        0.0595,
+                                        0.063,
+                                        0.091,
+                                        0.119,
+                                        0.147,
+                                        0.175,
+                                        0.203,
+                                        0.231,
+                                        0.259,
+                                        0.287,
+                                        0.315
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerQSpell1",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell2",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell3",
+                    "speed": 1600
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HeimerdingerW",
+            "name": "Minirakiety Hextech",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1325
+            ],
+            "summary": "Heimerdinger wystrzeliwuje rakiety dalekiego zasięgu, które uderzają w miejsce wskazane przez kursor.",
+            "description": "Heimerdinger wystrzeliwuje salwę 5 rakiet, które zadają 50/75/100/125/150 (+55% mocy umiejętności) pkt. obrażeń magicznych pierwszemu trafionemu wrogowi. Kolejne rakiety zadają zmniejszone obrażenia.\nMaks. obrażenia: 90/135/180/225/270 (+103% mocy umiejętności) pkt. obrażeń magicznych.\nPobliskie działka zyskują 20% naładowania za każdą rakietę, która trafi bohatera.",
+            "details": "Wrogowie trafieni przez wiele rakiet otrzymują 10/15/20/25/30 (+12% mocy umiejętności) pkt. obrażeń magicznych od każdej z nich z wyjątkiem pierwszej. Stwory otrzymują 30/45/60/75/90 (+36% mocy umiejętności) pkt. obrażeń magicznych od każdej z rakiet z wyjątkiem pierwszej.",
+            "markup": "Heimerdinger wystrzeliwuje salwę <number of=\"Rockets\">5</number> rakiet, które zadają <magicDamage><number of=\"Damage\">50/75/100/125/150 (+55% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pierwszemu trafionemu wrogowi. Kolejne rakiety zadają zmniejszone obrażenia.<br><br>Maks. obrażenia: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Pobliskie <keywordMajor>działka</keywordMajor> zyskują 20% naładowania za każdą rakietę, która trafi bohatera.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ExtraHitBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "InitialDamageAPRatio": [
+                    0.55
+                ],
+                "Rockets": [
+                    5
+                ],
+                "TotalBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/75/100/125/150 (+55% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% mocy umiejętności",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamage": {
+                    "text": "10/15/20/25/30 (+12% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% mocy umiejętności",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamageMinions": {
+                    "text": "30/45/60/75/90 (+36% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "36% mocy umiejętności",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/135/180/225/270 (+103% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "103% mocy umiejętności",
+                            "values": [
+                                1.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamageAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/75/100/125/150 (+65% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% mocy umiejętności",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger wystrzeliwuje salwę 5 rakiet, które zadają 50/75/100/125/150 (+65% mocy umiejętności) pkt. obrażeń magicznych pierwszemu trafionemu wrogowi. Kolejne rakiety zadają zmniejszone obrażenia.\nMaks. obrażenia: 90/135/180/225/270 (+103% mocy umiejętności) pkt. obrażeń magicznych.\nPobliskie działka zyskują 20% naładowania za każdą rakietę, która trafi bohatera.",
+                    "markup": "Heimerdinger wystrzeliwuje salwę <number of=\"Rockets\">5</number> rakiet, które zadają <magicDamage><number of=\"Damage\">50/75/100/125/150 (+65% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pierwszemu trafionemu wrogowi. Kolejne rakiety zadają zmniejszone obrażenia.<br><br>Maks. obrażenia: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Pobliskie <keywordMajor>działka</keywordMajor> zyskują 20% naładowania za każdą rakietę, która trafi bohatera."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerWAttack2",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 40,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2_Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1325
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HeimerdingerE",
+            "name": "Granat Burzy Elektronowej CH-2",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                85
+            ],
+            "costText": "85 Mana",
+            "range": [
+                970
+            ],
+            "summary": "Heimerdinger rzuca granatem we wskazane miejsce, zadając obrażenia, ogłuszając bezpośrednio trafionych wrogów i spowalniając pobliskie jednostki.",
+            "description": "Heimerdinger rzuca granatem, zadając 60/100/140/180/220 (+60% mocy umiejętności) pkt. obrażeń magicznych na danym obszarze. Trafione cele zostają spowolnione o 35% na 2 sek. Wrogowie znajdujący się w centrum wybuchu zostają dodatkowo ogłuszeni na 1.5 sek.\nTrafienie bohatera w pełni naładuje pobliskie działka.",
+            "markup": "Heimerdinger rzuca granatem, zadając <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> na danym obszarze. Trafione cele zostają <status>spowolnione</status> o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">35%</number> na <number of=\"SlowDuration\">2</number> sek. Wrogowie znajdujący się w centrum wybuchu zostają dodatkowo <status>ogłuszeni</status> na <number of=\"StunDuration\">1.5</number> sek.<br><br>Trafienie bohatera w pełni naładuje pobliskie <keywordMajor>działka</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.35
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerESpell",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult3",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HeimerdingerR",
+            "name": "ULEPSZENIE!!!",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Heimerdinger wymyśla ulepszenie, które wspomaga jego następną umiejętność.",
+            "description": "Heimerdinger ulepsza swoją następną umiejętność, która nie jest superumiejętnością.\nDziałko H-28Q Apex: Umieszcza ulepszone działko na 8 sek. To działko nie liczy się do limitu maks. aktywnych działek Heimerdingera, zadaje 80/100/120 (+35% mocy umiejętności) pkt. obrażeń magicznych przy zwykłym strzale i 100/140/180 (+70% mocy umiejętności) pkt. obrażeń magicznych przy naładowanym strzale. Jego ataki zadają obrażenia na obszarze i spowalniają o 25% na 2 sek. Działko jest niewrażliwe na efekty kontroli tłumu.\nRój Rakiet Hextech: Wystrzeliwuje 4 fale rakiet, z których każda zadaje 135/180/225 (+45% mocy umiejętności) pkt. obrażeń magicznych. Bohaterowie i potwory z dżungli trafione wieloma rakietami otrzymują zmniejszone obrażenia. Stwory odnoszą zwiększone obrażenia. Maks. obrażenia: 503/697.5/892 (+183% mocy umiejętności) pkt. obrażeń magicznych.\nGranat Elektryczny CH-3X: Rzuca odbijający się granat, który trzy razy wybucha i zadaje 100/200/300 (+60% mocy umiejętności) pkt. obrażeń magicznych. Obszary ogłuszenia i spowolnienia są większe.\nPonowne użycie: Anuluje użycie umiejętności.",
+            "details": "Ulepszona umiejętność jest darmowa.\nUlepszone rakiety zadają 2000% obrażeń stworom.\nStatystyki Działek Apex:\n725–1525 (Poziom 1–18) (+50% mocy umiejętności) pkt. zdrowia\n30–90 (Poziom 1–18) pkt. pancerza\n30–90 (Poziom 1–18) pkt. odporności na magię\n80/100/120 (+35% mocy umiejętności) pkt. obrażeń magicznych przy zwykłym strzale\n100/140/180 (+70% mocy umiejętności) pkt. obrażeń magicznych przy naładowanym strzale",
+            "markup": "Heimerdinger ulepsza swoją następną umiejętność, która nie jest superumiejętnością.<br><br><spellName>Działko H-28Q Apex:</spellName> Umieszcza ulepszone <keywordMajor>działko</keywordMajor> na 8 sek. To działko nie liczy się do limitu maks. aktywnych działek Heimerdingera, zadaje <magicDamage><number of=\"QUltDamage\">80/100/120 (+35% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> przy zwykłym strzale i <magicDamage><number of=\"QUltDamageBeam\">100/140/180 (+70% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> przy naładowanym strzale. Jego ataki zadają obrażenia na obszarze i <status>spowalniają</status> o 25% na 2 sek. Działko jest niewrażliwe na efekty kontroli tłumu.<br><br><spellName>Rój Rakiet Hextech:</spellName> Wystrzeliwuje 4 fale rakiet, z których każda zadaje <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Bohaterowie i potwory z dżungli trafione wieloma rakietami otrzymują zmniejszone obrażenia. Stwory odnoszą zwiększone obrażenia. Maks. obrażenia: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. <br><br><spellName>Granat Elektryczny CH-3X:</spellName> Rzuca odbijający się granat, który trzy razy wybucha i zadaje <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Obszary <status>ogłuszenia</status> i <status>spowolnienia</status> są większe.<br><br><recast>Ponowne użycie</recast>: Anuluje użycie umiejętności.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Obrażenia Działka Apex",
+                    "text": "80/100/120"
+                },
+                {
+                    "name": "Obrażenia promienia działka",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "Obrażenia Roju Rakiet",
+                    "text": "135/180/225"
+                },
+                {
+                    "name": "Maksymalne obrażenia Roju Rakiet",
+                    "text": "503/697.5/892"
+                },
+                {
+                    "name": "Obrażenia Granatu Elektrycznego",
+                    "text": "100/200/300"
+                }
+            ],
+            "values": {
+                "EUltBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "QUltBaseDamage": [
+                    80,
+                    100,
+                    120
+                ],
+                "QUltBaseDamageBeam": [
+                    100,
+                    140,
+                    180
+                ],
+                "WUltBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltExtraHitBaseDamage": [
+                    32,
+                    45,
+                    58
+                ],
+                "WUltPrimaryAPRatio": [
+                    0.45
+                ],
+                "WUltPrimaryBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltSecondaryAPRatio": [
+                    0.12
+                ],
+                "WUltSecondaryBaseDamage": [
+                    28,
+                    39,
+                    49
+                ],
+                "WUltTotalBaseDamage": [
+                    503,
+                    697.5,
+                    892
+                ]
+            },
+            "formulas": {
+                "EUltDamage": {
+                    "text": "100/200/300 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamage": {
+                    "text": "80/100/120 (+35% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% mocy umiejętności",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamageBeam": {
+                    "text": "100/140/180 (+70% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% mocy umiejętności",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "QUltTurretHealth": {
+                    "text": "725–1525 (Poziom 1–18) (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                750,
+                                775,
+                                800,
+                                825,
+                                875,
+                                925,
+                                975,
+                                1025,
+                                1075,
+                                1225,
+                                1375,
+                                1525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQTurretResists": {
+                    "text": "30–90 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "WUltDamage": {
+                    "text": "135/180/225 (+45% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                180,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% mocy umiejętności",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "WUltTotalDamage": {
+                    "text": "503/697.5/892 (+183% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                503,
+                                697.5,
+                                892
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "183% mocy umiejętności",
+                            "values": [
+                                1.83
+                            ]
+                        }
+                    ]
+                },
+                "{0df0e2e2}": {
+                    "text": "10060/13950/17840 (+3660% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                10060,
+                                13950,
+                                17840
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3660% mocy umiejętności",
+                            "values": [
+                                36.6
+                            ]
+                        }
+                    ]
+                },
+                "{a8af07ef}": {
+                    "text": "32/45/58 (+12% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                32,
+                                45,
+                                58
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% mocy umiejętności",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "{f058914b}": {
+                    "text": "16/22.5/29 (+6% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                22.5,
+                                29
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% mocy umiejętności",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "QUltBaseDamage": [
+                            50,
+                            65,
+                            80
+                        ],
+                        "QUltBaseDamageBeam": [
+                            90,
+                            125,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "QUltDamage": {
+                            "text": "50/65/80 (+35% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% mocy umiejętności",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "QUltDamageBeam": {
+                            "text": "90/125/160 (+70% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% mocy umiejętności",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger ulepsza swoją następną umiejętność, która nie jest superumiejętnością.\nDziałko H-28Q Apex: Umieszcza ulepszone działko na 8 sek. To działko nie liczy się do limitu maks. aktywnych działek Heimerdingera, zadaje 50/65/80 (+35% mocy umiejętności) pkt. obrażeń magicznych przy zwykłym strzale i 90/125/160 (+70% mocy umiejętności) pkt. obrażeń magicznych przy naładowanym strzale. Jego ataki zadają obrażenia na obszarze i spowalniają o 25% na 2 sek. Działko jest niewrażliwe na efekty kontroli tłumu.\nRój Rakiet Hextech: Wystrzeliwuje 4 fale rakiet, z których każda zadaje 135/180/225 (+45% mocy umiejętności) pkt. obrażeń magicznych. Bohaterowie i potwory z dżungli trafione wieloma rakietami otrzymują zmniejszone obrażenia. Stwory odnoszą zwiększone obrażenia. Maks. obrażenia: 503/697.5/892 (+183% mocy umiejętności) pkt. obrażeń magicznych.\nGranat Elektryczny CH-3X: Rzuca odbijający się granat, który trzy razy wybucha i zadaje 100/200/300 (+60% mocy umiejętności) pkt. obrażeń magicznych. Obszary ogłuszenia i spowolnienia są większe.\nPonowne użycie: Anuluje użycie umiejętności.",
+                    "markup": "Heimerdinger ulepsza swoją następną umiejętność, która nie jest superumiejętnością.<br><br><spellName>Działko H-28Q Apex:</spellName> Umieszcza ulepszone <keywordMajor>działko</keywordMajor> na 8 sek. To działko nie liczy się do limitu maks. aktywnych działek Heimerdingera, zadaje <magicDamage><number of=\"QUltDamage\">50/65/80 (+35% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> przy zwykłym strzale i <magicDamage><number of=\"QUltDamageBeam\">90/125/160 (+70% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> przy naładowanym strzale. Jego ataki zadają obrażenia na obszarze i <status>spowalniają</status> o 25% na 2 sek. Działko jest niewrażliwe na efekty kontroli tłumu.<br><br><spellName>Rój Rakiet Hextech:</spellName> Wystrzeliwuje 4 fale rakiet, z których każda zadaje <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Bohaterowie i potwory z dżungli trafione wieloma rakietami otrzymują zmniejszone obrażenia. Stwory odnoszą zwiększone obrażenia. Maks. obrażenia: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. <br><br><spellName>Granat Elektryczny CH-3X:</spellName> Rzuca odbijający się granat, który trzy razy wybucha i zadaje <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Obszary <status>ogłuszenia</status> i <status>spowolnienia</status> są większe.<br><br><recast>Ponowne użycie</recast>: Anuluje użycie umiejętności."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Przywoływanie",
+        "Obrażenia ciągłe"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00618
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

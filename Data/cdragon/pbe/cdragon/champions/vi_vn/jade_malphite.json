@@ -1,0 +1,569 @@
+{
+    "id": 60054,
+    "alias": "Jade_Malphite",
+    "name": "Malphite",
+    "title": "Mảnh Vỡ Thiên Thạch",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60054.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 513,
+        "healthPerLevel": 90,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MalphiteShield",
+            "name": "Giáp Hoa Cương",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_graniteshield.png",
+            "ranks": 1,
+            "summary": "Malphite được bảo hộ bởi một lớp đá có thể hấp thụ sát thương. Nếu Malphite không bị tấn công trước đó, hiệu ứng tự động lặp lại.",
+            "description": "Mỗi khi Malphite không nhận sát thương trong 10 giây, hắn sẽ tạo ra một lá chắn đá chặn 10% Máu tối đa sát thương.",
+            "markup": "Mỗi khi Malphite không nhận sát thương trong <number of=\"PassiveCooldown\">10</number> giây, hắn sẽ tạo ra một lá chắn đá chặn <shield><number of=\"TotalShield\">10% Máu tối đa</number> sát thương</shield>.",
+            "values": {
+                "PassiveCooldown": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "10% Máu tối đa",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% Máu tối đa",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MalphiteSeismicShard",
+            "name": "Mảnh Vỡ Địa Chấn",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_seismicshard.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Năng Lượng",
+            "range": [
+                625
+            ],
+            "summary": "Sử dụng phép thuật nguyên thủy của bản thân, Malphite bắn một mảnh vỡ mặt đất đến kẻ địch, gây sát thương khi va chạm và đánh cắp tốc độ di chuyển của nạn nhân.",
+            "description": "Gây 70/120/170/220/270 (+60% SMPT) sát thương phép và đánh cắp 14/17/20/23/26% Tốc Độ Di Chuyển từ mục tiêu trong 4 giây.",
+            "markup": "Gây <magicDamage><number of=\"QDamageCalc\">70/120/170/220/270 (+60% SMPT)</number> sát thương phép</magicDamage> và đánh cắp <speed><number of=\"SpeedSteal\" unit=\"%\">14/17/20/23/26%</number> Tốc Độ Di Chuyển</speed> từ mục tiêu trong <number of=\"SlowDuration\">4</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "14/17/20/23/26%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "SlowDuration": [
+                    4
+                ],
+                "SpeedSteal": [
+                    14,
+                    17,
+                    20,
+                    23,
+                    26
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/120/170/220/270 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MalphiteSeismicShard",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "minSpeed": 1200,
+                    "maxSpeed": 1200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MalphiteObduracy",
+            "name": "Nắm Đấm Dung Nham",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_brutalstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "summary": "Malphite bắt đầu tấn công với sức mạnh ghê gớm đến nỗi đòn đánh gây sát thương lên tất cả đơn vị trước mặt. Kích hoạt Nắm Đấm Dung Nham sẽ tăng mạnh Giáp và Sức Mạnh Công Kích trong một khoảng thời gian ngắn.",
+            "description": "Nội Tại: Đòn đánh thường của Malphite gây sát thương lên các đơn vị gần mục tiêu bằng 30/38/46/54/62% Sức Mạnh Công Kích của hắn.\nKích Hoạt: Giáp và Sức Mạnh Công Kích của Malphite được tăng thêm 20/25/30/35/40% trong 6 giây.",
+            "markup": "<spellPassive>Nội Tại: </spellPassive>Đòn đánh thường của Malphite gây sát thương lên các đơn vị gần mục tiêu bằng <number of=\"Jade_MalphiteObduracyPercentDamage\" times=\"100\" unit=\"%\">30/38/46/54/62%</number> <physicalDamage>Sức Mạnh Công Kích</physicalDamage> của hắn.<br><br><spellActive>Kích Hoạt: </spellActive><scaleArmor>Giáp</scaleArmor> và <physicalDamage>Sức Mạnh Công Kích</physicalDamage> của Malphite được tăng thêm <number of=\"ArmorBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> trong <number of=\"BuffDuration\">6</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Lượng Đánh Lan",
+                    "text": "30/38/46/54/62%"
+                },
+                {
+                    "name": "Tỉ lệ SMCK cộng thêm",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Giáp cộng thêm",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "ADBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ArmorBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Jade_MalphiteObduracyPercentDamage": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MalphiteLandslide",
+            "name": "Dậm Đất",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_groundslam.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "summary": "Malphite đập mạnh xuống mặt đất tạo một vụ chấn động gây một lượng sát thương phép dựa trên chỉ số Giáp của hắn, và làm giảm Tốc Độ Đánh của kẻ địch.",
+            "description": "Malphite đập mạnh xuống đất, gây 60/100/140/180/220 (+20% SMPT) (+30% Giáp) sát thương phép lên kẻ địch xung quanh, giảm Tốc Độ Đánh của chúng đi 30/35/40/45/50% trong 3 giây.\nKỹ năng này nhận thêm sát thương tương đương 30% Giáp của Malphite.",
+            "markup": "Malphite đập mạnh xuống đất, gây <magicDamage><number of=\"EDamageCalc\">60/100/140/180/220 (+20% SMPT) (+30% Giáp)</number> sát thương phép</magicDamage> lên kẻ địch xung quanh, giảm Tốc Độ Đánh của chúng đi <number of=\"ASReduction\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> trong <number of=\"Duration\">3</number> giây.<br><br>Kỹ năng này nhận thêm sát thương tương đương <number of=\"ArmorScaling_Jade\" times=\"100\" unit=\"%\">30%</number> Giáp của Malphite.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Tốc độ đánh giảm đi",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APScaling_Jade": [
+                    0.2
+                ],
+                "ASReduction": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "ArmorScaling_Jade": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/100/140/180/220 (+20% SMPT) (+30% Giáp)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30% Giáp",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MalphiteUFSlash",
+            "name": "Không Thể Cản Phá",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_unstoppableforce.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                1000
+            ],
+            "summary": "Malphite lao đến một vị trí mục tiêu, gây sát thương lên những kẻ địch trong vùng ảnh hưởng và hất văng chúng lên không.",
+            "description": "Malphite lao tới khu vực chỉ định, gây 200/300/400 (+100% SMPT) sát thương phép và Hất Tung kẻ địch lên không trung trong 1.5 giây.",
+            "markup": "Malphite lao tới khu vực chỉ định, gây <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% SMPT)</number> sát thương phép</magicDamage> và <status>Hất Tung</status> kẻ địch lên không trung trong <number of=\"KnockupDuration\">1.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Khởi Đầu Giao Tranh",
+        "Khống Chế"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MalphiteBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MalphiteCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MalphiteBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

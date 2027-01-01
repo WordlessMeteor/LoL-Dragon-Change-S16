@@ -1,0 +1,1195 @@
+{
+    "id": 887,
+    "alias": "Gwen",
+    "name": "Gwen",
+    "title": "Die begnadete Näherin",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/887.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 4.9,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 115,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 40,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GwenP",
+            "name": "Tausend Schnitte",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_passive.png",
+            "ranks": 1,
+            "summary": "Gwens Angriffe verursachen zusätzlichen magischen Schaden abhängig vom Leben des Ziels. Sie wird in Höhe eines Teils des Schadens geheilt, den dieser Effekt an Champions verursacht.",
+            "description": "Gwens Angriffe verursachen bei einem Treffer zusätzlich magischen Schaden in Höhe von 1% (+0.6% / 100 AP) des maximalen Lebens. Gwen stellt Leben in Höhe von 67% des Schadens wieder her, den diese Fähigkeit an Champions verursacht, bis maximal 12–40 (Stufe 1–18) (+7% AP).",
+            "details": "Maximaler Schaden gegen Monster: 3 (+5% AP). Verursacht 8–30 (Stufe 1–18) zusätzlichen Schaden an Vasallen mit weniger als 40% Leben.",
+            "markup": "Gwens Angriffe verursachen bei einem Treffer zusätzlich <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"PercentHealth1000Cuts\" times=\"100\" unit=\"%\">1% (+0.6% / 100 AP)</number> des maximalen Lebens. Gwen stellt Leben in Höhe von <healing><number of=\"HealingPercent\" times=\"100\" unit=\"%\">67%</number> des Schadens</healing> wieder her, den diese Fähigkeit an Champions verursacht, bis maximal <healing><number of=\"HealCap\">12–40 (Stufe 1–18) (+7% AP)</number></healing>.<br>",
+            "values": {
+                "ExecuteThreshold": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "ExecuteDamage": {
+                    "text": "8–30 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                9.29412,
+                                10.5882,
+                                11.8824,
+                                13.1765,
+                                14.4706,
+                                15.7647,
+                                17.0588,
+                                18.3529,
+                                19.6471,
+                                20.9412,
+                                22.2353,
+                                23.5294,
+                                24.8235,
+                                26.1176,
+                                27.4118,
+                                28.7059,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "HealCap": {
+                    "text": "12–40 (Stufe 1–18) (+7% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                13.6471,
+                                15.2941,
+                                16.9412,
+                                18.5882,
+                                20.2353,
+                                21.8824,
+                                23.5294,
+                                25.1765,
+                                26.8235,
+                                28.4706,
+                                30.1176,
+                                31.7647,
+                                33.4118,
+                                35.0588,
+                                36.7059,
+                                38.3529,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% AP",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                },
+                "HealingPercent": {
+                    "text": "67%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.67
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "3 (+5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxQTooltip": {
+                    "text": "6% (+3.6% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.6% / 100 AP",
+                            "values": [
+                                0.00036
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxRTooltip": {
+                    "text": "9% (+5.4% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5.4% / 100 AP",
+                            "values": [
+                                0.00054
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealth1000Cuts": {
+                    "text": "1% (+0.6% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.6% / 100 AP",
+                            "values": [
+                                6e-05
+                            ]
+                        }
+                    ]
+                },
+                "{4097817a}": {
+                    "text": "5% (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "{4197830d}": {
+                    "text": "3% (+1.8% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.8% / 100 AP",
+                            "values": [
+                                0.00018
+                            ]
+                        }
+                    ]
+                },
+                "{540bce84}": {
+                    "text": "100% (+60% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% / 100 AP",
+                            "values": [
+                                0.006
+                            ]
+                        }
+                    ]
+                },
+                "{5bade13c}": {
+                    "text": "1 pro Steigerung",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 pro Steigerung",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GwenQ",
+            "name": "Schnipp-schnapp!",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6.5,
+                5.75,
+                5,
+                4.25,
+                3.5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Gwen schneidet bis zu 6-mal schnell hintereinander mit ihrer Schere und verursacht in einem kegelförmigen Bereich magischen Schaden. Einheiten im Zentrum erleiden absoluten Schaden und werden bei jedem Schnitt mit Gwens Passiv belegt.",
+            "description": "Passiv: Gwen erhält 1 Steigerung, wenn sie einen Gegner mit einem Angriff trifft (max. 4, hält 6 Sekunden lang an).\nAktiv: Verbraucht Steigerungen. Gwen schneidet einmal mit 10/14/18/22/26 (+5% AP) magischem Schaden, schneidet erneut für jede verbrauchte Steigerung und schneidet ein letztes Mal mit 60/85/110/135/160 (+35% AP) magischem Schaden.\nDie Mitte jedes Angriffs wandelt stattdessen 50% des Schadens in absoluten Schaden um und belegt getroffene Gegner mit „Tausend Schnitte“.\nVasallen erleiden 80% Schaden.\nVasallen mit weniger als 20% Leben erleiden statt verringertem Schaden 1000% zusätzlichen Schaden.",
+            "details": "Maximaler Schaden: 110/155/200/245/290 (+60% AP) plus 6% (+3.6% / 100 AP) prozentuales Leben durch „Tausend Schnitte“.",
+            "markup": "<spellPassive>Passiv</spellPassive>: Gwen erhält 1 Steigerung, wenn sie einen Gegner mit einem Angriff trifft (max. 4, hält <number of=\"BuffDuration\">6</number> Sekunden lang an).<br><br><spellActive>Aktiv</spellActive>: Verbraucht Steigerungen. Gwen schneidet einmal mit <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% AP)</number> magischem Schaden</magicDamage>, schneidet erneut für jede verbrauchte Steigerung und schneidet ein letztes Mal mit <magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+35% AP)</number> magischem Schaden</magicDamage>. <br><br>Die Mitte jedes Angriffs wandelt stattdessen <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number> des Schadens in <trueDamage>absoluten Schaden</trueDamage> um und belegt getroffene Gegner mit „<spellName>Tausend Schnitte</spellName>“.<br><rules><br>Vasallen erleiden <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> Schaden.<br>Vasallen mit weniger als <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> Leben erleiden statt verringertem Schaden <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> zusätzlichen Schaden.</rules>",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "6.5/5.75/5/4.25/3.5"
+                },
+                {
+                    "name": "Anfänglicher Schaden",
+                    "text": "10/14/18/22/26"
+                },
+                {
+                    "name": "Trefferschaden des letzten Treffers",
+                    "text": "60/85/110/135/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "ExecuteBonus": [
+                    1000
+                ],
+                "ExecuteThreshold": [
+                    0.2
+                ],
+                "InitialArcLength": [
+                    475
+                ],
+                "MiniDamageRatio": [
+                    0.2
+                ],
+                "MiniSwipeAPRatio": [
+                    0.05
+                ],
+                "MiniSwipeBaseDamage": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "MinionMod": [
+                    0.8
+                ],
+                "SwipeDamageBase": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "TrueDamageConversion": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "FinalSwipeDamage": {
+                    "text": "60/85/110/135/160 (+35% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "110/155/200/245/290 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                155,
+                                200,
+                                245,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MiniSwipeDamage": {
+                    "text": "10/14/18/22/26 (+5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                14,
+                                18,
+                                22,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "60/85/110/135/160 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "110/155/200/245/290 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        155,
+                                        200,
+                                        245,
+                                        290
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Gwen erhält 1 Steigerung, wenn sie einen Gegner mit einem Angriff trifft (max. 4, hält 6 Sekunden lang an).\nAktiv: Verbraucht Steigerungen. Gwen schneidet einmal mit 10/14/18/22/26 (+5% AP) magischem Schaden, schneidet erneut für jede verbrauchte Steigerung und schneidet ein letztes Mal mit 60/85/110/135/160 (+40% AP) magischem Schaden.\nDie Mitte jedes Angriffs wandelt stattdessen 50% des Schadens in absoluten Schaden um und belegt getroffene Gegner mit „Tausend Schnitte“.\nVasallen erleiden 80% Schaden.\nVasallen mit weniger als 20% Leben erleiden statt verringertem Schaden 1000% zusätzlichen Schaden.",
+                    "markup": "<spellPassive>Passiv</spellPassive>: Gwen erhält 1 Steigerung, wenn sie einen Gegner mit einem Angriff trifft (max. 4, hält <number of=\"BuffDuration\">6</number> Sekunden lang an).<br><br><spellActive>Aktiv</spellActive>: Verbraucht Steigerungen. Gwen schneidet einmal mit <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% AP)</number> magischem Schaden</magicDamage>, schneidet erneut für jede verbrauchte Steigerung und schneidet ein letztes Mal mit <magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+40% AP)</number> magischem Schaden</magicDamage>. <br><br>Die Mitte jedes Angriffs wandelt stattdessen <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number> des Schadens in <trueDamage>absoluten Schaden</trueDamage> um und belegt getroffene Gegner mit „<spellName>Tausend Schnitte</spellName>“.<br><rules><br>Vasallen erleiden <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> Schaden.<br>Vasallen mit weniger als <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> Leben erleiden statt verringertem Schaden <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> zusätzlichen Schaden.</rules>"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.25
+                        ],
+                        "SwipeDamageBase": [
+                            50,
+                            70,
+                            90,
+                            110,
+                            130
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "50/70/90/110/130 (+25% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% AP",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "100/140/180/220/260 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Gwen erhält 1 Steigerung, wenn sie einen Gegner mit einem Angriff trifft (max. 4, hält 6 Sekunden lang an).\nAktiv: Verbraucht Steigerungen. Gwen schneidet einmal mit 10/14/18/22/26 (+5% AP) magischem Schaden, schneidet erneut für jede verbrauchte Steigerung und schneidet ein letztes Mal mit 50/70/90/110/130 (+25% AP) magischem Schaden.\nDie Mitte jedes Angriffs wandelt stattdessen 50% des Schadens in absoluten Schaden um und belegt getroffene Gegner mit „Tausend Schnitte“.\nVasallen erleiden 80% Schaden.\nVasallen mit weniger als 20% Leben erleiden statt verringertem Schaden 1000% zusätzlichen Schaden.",
+                    "markup": "<spellPassive>Passiv</spellPassive>: Gwen erhält 1 Steigerung, wenn sie einen Gegner mit einem Angriff trifft (max. 4, hält <number of=\"BuffDuration\">6</number> Sekunden lang an).<br><br><spellActive>Aktiv</spellActive>: Verbraucht Steigerungen. Gwen schneidet einmal mit <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% AP)</number> magischem Schaden</magicDamage>, schneidet erneut für jede verbrauchte Steigerung und schneidet ein letztes Mal mit <magicDamage><number of=\"FinalSwipeDamage\">50/70/90/110/130 (+25% AP)</number> magischem Schaden</magicDamage>. <br><br>Die Mitte jedes Angriffs wandelt stattdessen <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number> des Schadens in <trueDamage>absoluten Schaden</trueDamage> um und belegt getroffene Gegner mit „<spellName>Tausend Schnitte</spellName>“.<br><rules><br>Vasallen erleiden <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> Schaden.<br>Vasallen mit weniger als <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> Leben erleiden statt verringertem Schaden <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> zusätzlichen Schaden.</rules>"
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "GwenQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                450
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GwenW",
+            "name": "Geheiligter Nebel",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "summary": "Gwen beschwört einen Nebel, der sie vor Gegnern außerhalb des Bereichs schützt. Sie kann nur von Gegnern anvisiert werden, die den Nebel betreten.",
+            "description": "Gwen beschwört den geheiligten Nebel, durch den sie von allen Gegnern (Türme ausgenommen) außerhalb des Bereichs 4 Sekunden lang nicht anvisiert werden kann. Der Effekt endet, wenn sie den Bereich verlässt. Während sie sich im Nebel aufhält, erhält Gwen 22/24/26/28/30 (+7% AP) Rüstung und Magieresistenz.\nGwen kann diese Fähigkeit einmal reaktivieren, um den Nebel zu sich zu rufen. Die Fähigkeit wird automatisch reaktiviert, wenn Gwen das erste Mal den Bereich verlässt.",
+            "markup": "Gwen beschwört den geheiligten Nebel, durch den sie von allen Gegnern (Türme ausgenommen) außerhalb des Bereichs <number of=\"ZoneDuration\">4</number> Sekunden lang nicht anvisiert werden kann. Der Effekt endet, wenn sie den Bereich verlässt. Während sie sich im Nebel aufhält, erhält Gwen <number of=\"TotalResists\">22/24/26/28/30 (+7% AP)</number> <scaleArmor>Rüstung</scaleArmor> und <scaleMR>Magieresistenz</scaleMR>.<br><br>Gwen kann diese Fähigkeit einmal <recast>reaktivieren</recast>, um den Nebel zu sich zu rufen. Die Fähigkeit wird automatisch <recast>reaktiviert</recast>, wenn Gwen das erste Mal den Bereich verlässt.",
+            "levelUp": [
+                {
+                    "name": "Zusätzliche Resistenzen",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "BaseResists": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "DashTargetForgiveness": [
+                    125
+                ],
+                "NewDashCooldown": [
+                    2
+                ],
+                "PullOffset": [
+                    75
+                ],
+                "RecastDelay": [
+                    0.5
+                ],
+                "ZONE_VARS": [
+                    0
+                ],
+                "ZoneDuration": [
+                    4
+                ],
+                "ZonePullSpeed": [
+                    2000
+                ],
+                "ZoneRadius": [
+                    370
+                ],
+                "ZoneWallOffset": [
+                    -100
+                ]
+            },
+            "formulas": {
+                "TotalResists": {
+                    "text": "22/24/26/28/30 (+7% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% AP",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GwenE",
+            "name": "Scherensprung",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "summary": "Gwen springt über eine kurze Distanz nach vorn und erhält ein paar Sekunden lang Angriffstempo, Angriffsreichweite und magischen Schaden bei Treffern. Wenn sie während dieser Zeit einen Gegner trifft, wird die Abklingzeit dieser Fähigkeit teilweise zurückerstattet.",
+            "description": "Gwen springt nach vorn und verstärkt ihre Angriffe 4 Sekunden lang.\nVerstärkte Angriffe erhalten 30/42.5/55/67.5/80% Angriffstempo, 15 (+20% AP) magischen Schaden bei Treffer, 75 Reichweite und der erste Angriff, der einen Gegner trifft, erstattet 25/35/45/55/65% der Abklingzeit dieser Fähigkeit zurück.",
+            "markup": "Gwen springt nach vorn und verstärkt ihre Angriffe <number of=\"BuffDuration\">4</number> Sekunden lang.<br><br>Verstärkte Angriffe erhalten <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">30/42.5/55/67.5/80%</number> Angriffstempo</attackSpeed>, <magicDamage><number of=\"OnHitDamage\">15 (+20% AP)</number> magischen Schaden</magicDamage>  <OnHit>bei Treffer</OnHit>, <number of=\"BonusAttackRange\">75</number> Reichweite und der erste Angriff, der einen Gegner trifft, erstattet <number of=\"CDRefund\" times=\"100\" unit=\"%\">25/35/45/55/65%</number> der Abklingzeit dieser Fähigkeit zurück.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "Angriffstempo",
+                    "text": "30/42.5/55/67.5/80%"
+                },
+                {
+                    "name": "Rückerstattung der Abklingzeit",
+                    "text": "0.25/0.35/0.45/0.55/0.65"
+                }
+            ],
+            "values": {
+                "BaseAttackSpeed": [
+                    30,
+                    42.5,
+                    55,
+                    67.5,
+                    80
+                ],
+                "BaseDamage": [
+                    15
+                ],
+                "BonusAttackRange": [
+                    75
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CDRefund": [
+                    0.25,
+                    0.35,
+                    0.45,
+                    0.55,
+                    0.65
+                ],
+                "DashRange": [
+                    350
+                ],
+                "DashSpeed": [
+                    800
+                ],
+                "WallCheatDistance": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "30/42.5/55/67.5/80%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.425,
+                                0.55,
+                                0.675,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "15 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GwenR",
+            "name": "Nadelarbeit",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Gwen wirft eine Nadel, die getroffene Gegner verlangsamt, ihnen magischen Schaden zufügt und getroffene Champions mit „Tausend Schnitte“ belegt.\nDiese Fähigkeit kann bis zu zwei weitere Male aktiviert werden. Gwen wirft bei jeder Aktivierung zusätzliche Nadeln und verursacht mehr Schaden.",
+            "description": "1. Aktivierung: Wirft eine Nadel, die 30/50/70 (+10% AP) magischen Schaden verursacht, 1.5 Sekunden lang um 40/50/60% verlangsamt und alle getroffenen Gegner mit „Tausend Schnitte“ belegt. Gwen kann diese Fähigkeit innerhalb von 6 Sekunden bis zu 2-mal reaktivieren (1 Sek. Abklingzeit zwischen den Aktivierungen).\n2. Aktivierung: Wirft drei Nadeln, die 90/150/210 (+30% AP) magischen Schaden verursachen.\n3. Aktivierung: Wirft fünf Nadeln, die 150/250/350 (+50% AP) magischen Schaden verursachen.",
+            "details": "Folgetreffer der Nadeln auf das gleiche Ziel verlangsamen dieses stattdessen um 15/20/25%.\nMaximaler Schaden: 270/450/630 (+90% AP) plus 9% (+5.4% / 100 AP) des maximalen Lebens durch „Tausend Schnitte“.",
+            "markup": "<spellActive>1. Aktivierung:</spellActive> Wirft eine Nadel, die <magicDamage><number of=\"TotalDamage\">30/50/70 (+10% AP)</number> magischen Schaden</magicDamage> verursacht, <number of=\"DebuffDuration\">1.5</number> Sekunden lang um <number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number> <status>verlangsamt</status> und alle getroffenen Gegner mit „<spellName>Tausend Schnitte</spellName>“ belegt. Gwen kann diese Fähigkeit innerhalb von 6 Sekunden bis zu 2-mal <recast>reaktivieren</recast> (<number of=\"LockoutTime\">1</number> Sek. Abklingzeit zwischen den Aktivierungen).<br><br><recast>2. Aktivierung:</recast> Wirft drei Nadeln, die <magicDamage><number of=\"TotalDamage3\">90/150/210 (+30% AP)</number> magischen Schaden</magicDamage> verursachen.<br><recast>3. Aktivierung:</recast> Wirft fünf Nadeln, die <magicDamage><number of=\"TotalDamage5\">150/250/350 (+50% AP)</number> magischen Schaden</magicDamage> verursachen.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Grundschaden",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70
+                ],
+                "DebuffDuration": [
+                    1.5
+                ],
+                "InitialSlow": [
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "LockoutTime": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.15
+                ],
+                "SubsequentSlow": [
+                    -0.15,
+                    -0.2,
+                    -0.25
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "270/450/630 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                270,
+                                450,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage3": {
+                    "text": "90/150/210 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                150,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage5": {
+                    "text": "150/250/350 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            25,
+                            50,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "225/450/675 (+90% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        225,
+                                        450,
+                                        675
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "25/50/75 (+10% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% AP",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage3": {
+                            "text": "75/150/225 (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        150,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage5": {
+                            "text": "125/250/375 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        250,
+                                        375
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "1. Aktivierung: Wirft eine Nadel, die 25/50/75 (+10% AP) magischen Schaden verursacht, 1.5 Sekunden lang um 40/50/60% verlangsamt und alle getroffenen Gegner mit „Tausend Schnitte“ belegt. Gwen kann diese Fähigkeit innerhalb von 6 Sekunden bis zu 2-mal reaktivieren (1 Sek. Abklingzeit zwischen den Aktivierungen).\n2. Aktivierung: Wirft drei Nadeln, die 75/150/225 (+30% AP) magischen Schaden verursachen.\n3. Aktivierung: Wirft fünf Nadeln, die 125/250/375 (+50% AP) magischen Schaden verursachen.",
+                    "markup": "<spellActive>1. Aktivierung:</spellActive> Wirft eine Nadel, die <magicDamage><number of=\"TotalDamage\">25/50/75 (+10% AP)</number> magischen Schaden</magicDamage> verursacht, <number of=\"DebuffDuration\">1.5</number> Sekunden lang um <number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number> <status>verlangsamt</status> und alle getroffenen Gegner mit „<spellName>Tausend Schnitte</spellName>“ belegt. Gwen kann diese Fähigkeit innerhalb von 6 Sekunden bis zu 2-mal <recast>reaktivieren</recast> (<number of=\"LockoutTime\">1</number> Sek. Abklingzeit zwischen den Aktivierungen).<br><br><recast>2. Aktivierung:</recast> Wirft drei Nadeln, die <magicDamage><number of=\"TotalDamage3\">75/150/225 (+30% AP)</number> magischen Schaden</magicDamage> verursachen.<br><recast>3. Aktivierung:</recast> Wirft fünf Nadeln, die <magicDamage><number of=\"TotalDamage5\">125/250/375 (+50% AP)</number> magischen Schaden</magicDamage> verursachen."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GwenRMis",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "GwenRRecast",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Kontinuierlicher Schaden",
+        "Duellant"
+    ],
+    "since": "11.7",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01577
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GwenBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "GwenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,633 @@
+{
+    "id": 60020,
+    "alias": "Jade_Nunu",
+    "name": "Νούνου και Γουίλαμπ",
+    "title": "Ο Αναβάτης των Γέτι",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60020.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.510002,
+        "attackDamagePerLevel": 3.45,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 533,
+        "healthPerLevel": 96,
+        "healthRegen": 1.5699999,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 42,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NunuPassive",
+            "name": "Οραματιστής",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_frostnova.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Μάνα",
+            "range": [
+                20
+            ],
+            "summary": "Ο Νούνου μπορεί να χρησιμοποιήσει μια ικανότητα χωρίς κόστος, μετά από κάποιες επιθέσεις.",
+            "description": "Έπειτα από 5 βασικές επιθέσεις, η επόμενη ικανότητα του Νούνου δεν θα κοστίσει Μάνα.",
+            "markup": "<mainText>Έπειτα από <number of=\"AttacksRequired\">5</number> βασικές επιθέσεις, η επόμενη ικανότητα του Νούνου δεν θα κοστίσει Μάνα.</mainText>",
+            "values": {
+                "ADRatioForAOE": [
+                    0.3
+                ],
+                "ASIncrease": [
+                    0.2
+                ],
+                "AttacksRequired": [
+                    5
+                ],
+                "BloodBoilBaseDuration": [
+                    4
+                ],
+                "LargeRadius": [
+                    1000
+                ],
+                "MSIncrease": [
+                    0.1
+                ],
+                "MonsterRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "CleaveDamage": {
+                    "text": "30% Ζημιάς Επίθεσης",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% Ζημιάς Επίθεσης",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NunuQ",
+            "name": "Καταβρόχθισμα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_consume.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                15,
+                13,
+                11,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Μάνα",
+            "range": [
+                125
+            ],
+            "summary": "Ο Νούνου διατάζει το Γέτι να δαγκώσει έναν υπηρέτη ή ένα τέρας, προκαλώντας του μεγάλη ζημιά και θεραπεύοντας τον ίδιο.",
+            "description": "Δίνει εντολή στο Γέτι να δαγκώσει έναν υπηρέτη ή ένα τέρας, προκαλώντας 500/625/750/875/1000 Πραγματική Ζημιά στον στόχο και Θεραπεύοντας τον εαυτό του για 90/130/170/210/250 (+75% Ισχύος Ικανότητας).\nΟ Νούνου αποκτά μπόνους για 120/150/180/210/240 δευτ. ανάλογα με τον στόχο που κατανάλωσε.\nΛύκοι ή Ερπετά: Οι επιθέσεις και οι ικανότητές σας προκαλούν επιπλέον 1% μέγιστης Ζωής Μαγική Ζημιά.\nΓκόλεμ: 5% αυξημένο Μέγεθος και 10% Μέγιστη Ζωή.\nΠνεύματα: Η εξόντωση μιας μονάδας σάς χαρίζει 15% Ταχύτητα Κίνησης για 3 δευτ.",
+            "markup": "<mainText>Δίνει εντολή στο Γέτι να δαγκώσει έναν υπηρέτη ή ένα τέρας, προκαλώντας <trueDamage><number of=\"BaseDamage\">500/625/750/875/1000</number> Πραγματική Ζημιά</trueDamage> στον στόχο και <healing>Θεραπεύοντας</healing> τον εαυτό του για <number of=\"TotalHealing\">90/130/170/210/250 (+75% Ισχύος Ικανότητας)</number>.<br><br>Ο Νούνου αποκτά μπόνους για <number of=\"ConsumeDuration\">120/150/180/210/240</number> δευτ. ανάλογα με τον στόχο που κατανάλωσε.<br><br><attention>Λύκοι</attention> ή <attention>Ερπετά: </attention>Οι επιθέσεις και οι ικανότητές σας προκαλούν επιπλέον <magicDamage><number of=\"{de93d4e5}\">1% μέγιστης Ζωής</number> Μαγική Ζημιά</magicDamage>.<br><attention>Γκόλεμ:</attention> <number of=\"GolemSizeBonus\" times=\"100\" unit=\"%\">5%</number> αυξημένο Μέγεθος και <scaleHealth><number of=\"GolemHealthBonus\" times=\"100\" unit=\"%\">10%</number> Μέγιστη Ζωή</scaleHealth>.<br><attention>Πνεύματα:</attention> Η εξόντωση μιας μονάδας σάς χαρίζει <speed><number of=\"WraithMoveSpeed\" times=\"100\" unit=\"%\">15%</number> Ταχύτητα Κίνησης</speed> για <number of=\"WraithMoveSpeedDuration\">3</number> δευτ.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "500/625/750/875/1000"
+                },
+                {
+                    "name": "Θεραπεία",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "17/15/13/11/9"
+                },
+                {
+                    "name": "Διάρκεια Ενίσχυσης που καταναλώθηκε",
+                    "text": "120/150/180/210/240"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    500,
+                    625,
+                    750,
+                    875,
+                    1000
+                ],
+                "BaseHealing": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ConsumeDuration": [
+                    120,
+                    150,
+                    180,
+                    210,
+                    240
+                ],
+                "GolemHealthBonus": [
+                    0.1
+                ],
+                "GolemSizeBonus": [
+                    0.05
+                ],
+                "WraithMoveSpeed": [
+                    0.15
+                ],
+                "WraithMoveSpeedDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/130/170/210/250 (+75% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% Ισχύος Ικανότητας",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{de93d4e5}": {
+                    "text": "1% μέγιστης Ζωής",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1% μέγιστης Ζωής",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3,
+            "castRange": [
+                125
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NunuW",
+            "name": "Αίμα που Βράζει",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_yetismash.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Μάνα",
+            "range": [
+                700
+            ],
+            "summary": "Ο Νούνου αναζωογονεί τον εαυτό του και μια συμμαχική μονάδα θερμαίνοντας το αίμα τους, κάτι που αυξάνει την Ταχύτητα Κίνησης και επίθεσης.",
+            "description": "Η θερμοκρασία αίματος του Νούνου και ενός συμμάχου αυξάνεται, με αποτέλεσμα να αυξηθεί η Ταχύτητα Κίνησης κατά 8/9/10/11/12% και η Ταχύτητα Επίθεσής τους κατά 25/30/35/40/45% για 12 δευτ. Ο Νούνου μπορεί να στοχεύσει τον εαυτό του.",
+            "markup": "<mainText>Η θερμοκρασία αίματος του Νούνου και ενός συμμάχου αυξάνεται, με αποτέλεσμα να αυξηθεί η <speed>Ταχύτητα Κίνησης κατά <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">8/9/10/11/12%</number></speed> και η <attackSpeed>Ταχύτητα Επίθεσής τους κατά <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">25/30/35/40/45%</number></attackSpeed> για <number of=\"BuffDuration\">12</number> δευτ. Ο Νούνου μπορεί να στοχεύσει τον εαυτό του.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Ταχύτητα Επίθεσης",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Ταχύτητα Κίνησης",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "BuffDuration": [
+                    12
+                ],
+                "MoveSpeed": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "castRange": [
+                700
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NunuE",
+            "name": "Έκρηξη Πάγου",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_iceblast.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                75,
+                85,
+                95,
+                105,
+                115
+            ],
+            "costText": "75/85/95/105/115 Μάνα",
+            "range": [
+                550
+            ],
+            "summary": "Ο Νούνου εκτοξεύει μια μπάλα πάγου σε μια εχθρική μονάδα, προκαλώντας της ζημιά, ενώ παράλληλα Επιβραδύνει προσωρινά την Ταχύτητα Κίνησης και Επίθεσής της.",
+            "description": "Ο Νούνου εκτοξεύει μια μπάλα πάγου σε μια εχθρική μονάδα, προκαλώντας 85/130/175/225/275 (+100% Ισχύος Ικανότητας) Μαγική Ζημιά, ενώ παράλληλα Επιβραδύνει την Ταχύτητα Κίνησης κατά 20/30/40/50/60% και την Ταχύτητα Επίθεσής της κατά 25% για 3 δευτ.",
+            "markup": "<mainText>Ο Νούνου εκτοξεύει μια μπάλα πάγου σε μια εχθρική μονάδα, προκαλώντας <magicDamage><number of=\"TotalDamage\">85/130/175/225/275 (+100% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>, ενώ παράλληλα <status>Επιβραδύνει</status> την Ταχύτητα Κίνησης κατά <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/30/40/50/60%</number> και την Ταχύτητα Επίθεσής της κατά <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number> για <number of=\"SlowDuration\">3</number> δευτ.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "85/130/175/225/275"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "75/85/95/105/115"
+                },
+                {
+                    "name": "Επιβράδυνση Κίνησης",
+                    "text": "20/30/40/50/60%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    225,
+                    275
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/225/275 (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NunuE",
+                    "speed": 1000,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NunuR",
+            "name": "Απόλυτο Μηδέν",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_shatter.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                650
+            ],
+            "summary": "Ο Νούνου αρχίζει να απορροφά τη θερμότητα της περιοχής, Επιβραδύνοντας τους κοντινούς εχθρούς. Μόλις λήξει η ικανότητα, προκαλεί τεράστια ζημιά σε όλους τους εχθρούς που βρίσκονται στην περιοχή.",
+            "description": "Ο Νούνου απορροφά τη θερμότητα από την περιοχή, διοχετεύοντας ενέργεια, ενώ οι εχθροί εντός της ζώνης Επιβραδύνονται κατά 50% και η Ταχύτητα Επίθεσής τους μειώνεται κατά 25%.\nΟι εχθροί που βρίσκονται στην περιοχή όταν ολοκληρωθεί η διοχέτευση δέχονται έως και 625/875/1125 (+250% Ισχύος Ικανότητας) Μαγική Ζημιά, ανάλογα με τον χρόνο που διοχετεύτηκε η ικανότητα.",
+            "markup": "<mainText>Ο Νούνου απορροφά τη θερμότητα από την περιοχή, διοχετεύοντας ενέργεια, ενώ οι εχθροί εντός της ζώνης <status>Επιβραδύνονται</status> κατά <number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">50%</number> και η <attackSpeed>Ταχύτητα Επίθεσής</attackSpeed> τους μειώνεται κατά <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number>.<br><br>Οι εχθροί που βρίσκονται στην περιοχή όταν ολοκληρωθεί η διοχέτευση δέχονται έως και <magicDamage><number of=\"TotalDamage\">625/875/1125 (+250% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>, ανάλογα με τον χρόνο που διοχετεύτηκε η ικανότητα.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "625/875/1125"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    625,
+                    875,
+                    1125
+                ],
+                "MovementSpeedMod": [
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "625/875/1125 (+250% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                625,
+                                875,
+                                1125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% Ισχύος Ικανότητας",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Πρώτος στη Μάχη",
+        "Μάγος Πολεμιστής"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NunuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NunuCritAttack",
+            "probability": 1
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack1",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack2",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

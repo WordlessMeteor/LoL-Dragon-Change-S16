@@ -1,0 +1,1414 @@
+{
+    "id": 350,
+    "alias": "Yuumi",
+    "name": "Yuumi",
+    "title": "Kouzelná kočka",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/350.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 425,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 69,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 25,
+        "magicResistPerLevel": 1.1,
+        "mana": 440,
+        "manaPerLevel": 45,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YuumiP",
+            "name": "Kočičí přátelství",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip2.png",
+            "ranks": 1,
+            "summary": "Když Yuumi zasáhne nějakého šampiona útokem nebo schopností, v určitých intervalech tím může obnovovat zdraví sobě a příštímu spojenci, ke kterému se připojí.\nBěhem připojení si Yuumi vytváří speciální pouto se svými spojenci. Pokud se připne ke spojenci, s nímž má nejsilnější pouto, zvýší se tím účinnost jejích schopností.",
+            "description": "Když Yuumi zasáhne útokem nebo schopností šampiona, vyléčí si 20–110 (Úroveň 1–18) (+30% SS) zdraví. Pokud se Yuumi během 4 sek. připojí k nějakému spojenci, vyléčí i jej. Tento efekt má přebíjecí dobu 20–3 (Úroveň 1–18) sek.\nBěhem připojení získává Yuumi přátelství se svým spojencem za zabité šampiony a poskoky. Spojenec s nejvyšší hodnotou přátelství se stává jejím nejlepším přítelem a během připojení poskytuje Yuuminým schopnostem bonusové účinky.\nPokud je již Yuumi připojená k nějakému spojenci, aktivuje se léčení automaticky.",
+            "markup": "Když Yuumi zasáhne útokem nebo schopností šampiona, vyléčí si <healing><health><number of=\"HealAmount\">20–110 (Úroveň 1–18) (+30% SS)</number> zdraví</health></healing>. Pokud se Yuumi během <number of=\"HealDelayTime\">4</number> sek. <keywordMajor>připojí</keywordMajor> k nějakému spojenci, <heal>vyléčí</heal> i jej. Tento efekt má přebíjecí dobu <number of=\"PassiveCooldown\">20–3 (Úroveň 1–18)</number> sek.<br><br>Během <keywordMajor>připojení</keywordMajor> získává Yuumi <keywordMajor>přátelství</keywordMajor> se svým spojencem za zabité šampiony a poskoky. Spojenec s nejvyšší hodnotou <keywordMajor>přátelství</keywordMajor> se stává jejím <keywordMajor>nejlepším přítelem</keywordMajor> a během <keywordMajor>připojení</keywordMajor> poskytuje Yuuminým schopnostem bonusové účinky. <br><br><rules>Pokud je již Yuumi připojená k nějakému spojenci, aktivuje se léčení automaticky.</rules>",
+            "values": {
+                "HealDelayTime": [
+                    4
+                ],
+                "MinionKillCompanionship": [
+                    2
+                ],
+                "PityTimer": [
+                    6
+                ],
+                "TakedownCompanionship": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "20–110 (Úroveň 1–18) (+30% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                25.2941,
+                                30.5882,
+                                35.8824,
+                                41.1765,
+                                46.4706,
+                                51.7647,
+                                57.0588,
+                                62.3529,
+                                67.6471,
+                                72.9412,
+                                78.2353,
+                                83.5294,
+                                88.8235,
+                                94.1176,
+                                99.4118,
+                                104.706,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "20–3 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                19,
+                                18,
+                                17,
+                                16,
+                                15,
+                                14,
+                                13,
+                                12,
+                                11,
+                                10,
+                                9,
+                                8,
+                                7,
+                                6,
+                                5,
+                                4,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{656dde8a}": {
+                    "text": "50",
+                    "parts": [
+                        {
+                            "values": [
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YuumiPHealMis",
+                    "speed": 1500,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YuumiQ",
+            "name": "Plíživá střela",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiq.png",
+            "ranks": 6,
+            "cooldown": [
+                6.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "50/55/60/65/70/75 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Yuumi vystřelí projektil, který způsobí poškození prvnímu zasaženému cíli a zpomalí ho. Pokud let k cíli zabere alespoň 1,35 sek., způsobí schopnost bonusové poškození a výraznější zpomalení. Když je Yuumi na svém nejlepším příteli, je zpomalení vždy posílené a spojenec způsobuje bonusové zásahové poškození.\nPokud je Yuumi připojená, může projektil chvíli ovládat svým kurzorem.",
+            "description": "Yuumi vyvolá nevypočitatelnou střelu, která prvnímu zasaženému protivníkovi způsobí 60/95/130/165/200/235 (+20% SS) bodů magického poškození a zpomalí ho o 20%.\nPokud Yuumi tuto schopnost sešle, zatímco je připojená, může projektil chvíli navádět myší, načež střela prudce zrychlí a nabere přímý směr. Zrychlená střela způsobí 80/135/190/245/300/355 (+30% SS) bodů magického poškození a zasažený cíl zpomalí na 2 sek. o 50/53/56/59/62/65%.\nBonus nejlepšího přítele: Zpomalení Plíživou střelou bude vždy zvýšené a po dobu 5 sek. bude při zásahu způsobováno 10/12/14/16/18/20 (+5% SS) bodů magického poškození.\nV závislosti na spojencově šanci na kritický zásah se může bonusové zásahové poškození zvýšit o 75%.",
+            "markup": "Yuumi vyvolá nevypočitatelnou střelu, která prvnímu zasaženému protivníkovi způsobí <magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+20% SS)</number> bodů magického poškození</magicDamage> a <status>zpomalí</status> ho o <number of=\"SlowAmount\" unit=\"%\">20%</number>.<br><br>Pokud Yuumi tuto schopnost sešle, zatímco je <keywordMajor>připojená</keywordMajor>, může projektil chvíli navádět myší, načež střela prudce zrychlí a nabere přímý směr. Zrychlená střela způsobí <magicDamage><number of=\"TotalMissileDamageEmpowered\">80/135/190/245/300/355 (+30% SS)</number> bodů magického poškození</magicDamage> a zasažený cíl <status>zpomalí</status> na <number of=\"EmpoweredSlowDuration\">2</number> sek. o <number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number>.<br><br><keywordMajor>Bonus nejlepšího přítele:</keywordMajor> <status>Zpomalení</status> <spellName>Plíživou střelou</spellName> bude vždy zvýšené a po dobu <number of=\"BuffDuration\">5</number> sek. bude <OnHit>při zásahu </OnHit> způsobováno <magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% SS)</number> bodů magického poškození</magicDamage>.<br><br><rules>V závislosti na spojencově šanci na kritický zásah se může bonusové zásahové poškození zvýšit o <number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number>.</rules>",
+            "levelUp": [
+                {
+                    "name": "Základní poškození",
+                    "text": "60/95/130/165/200/235"
+                },
+                {
+                    "name": "Posílené poškození",
+                    "text": "80/135/190/245/300/355"
+                },
+                {
+                    "name": "Míra posíleného zpomalení",
+                    "text": "50/53/56/59/62/65%"
+                },
+                {
+                    "name": "Poškození při zásahu",
+                    "text": "10/12/14/16/18/20"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "AfterburnerSpeed": [
+                    950
+                ],
+                "AllyCritChanceMaxAmp": [
+                    0.75
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "EmpoweredAPRatio": [
+                    0.3
+                ],
+                "EmpoweredMissileDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300,
+                    355
+                ],
+                "EmpoweredSlowAmount": [
+                    50,
+                    53,
+                    56,
+                    59,
+                    62,
+                    65
+                ],
+                "EmpoweredSlowDuration": [
+                    2
+                ],
+                "InitialTimeDelay": [
+                    0.2
+                ],
+                "MissileDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200,
+                    235
+                ],
+                "MissileLifetime": [
+                    1.85
+                ],
+                "MissileStartingOffset": [
+                    75
+                ],
+                "OnHitBase": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "SlowAmount": [
+                    20
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "StartingSpeed": [
+                    650
+                ],
+                "TimeToAfterburners": [
+                    1.35
+                ]
+            },
+            "formulas": {
+                "OnHitDamageCalc": {
+                    "text": "10/12/14/16/18/20 (+5% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% SS",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "60/95/130/165/200/235 (+20% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamageEmpowered": {
+                    "text": "80/135/190/245/300/355 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300,
+                                355
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.6
+                        ],
+                        "EmpoweredMissileDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMissileDamage": {
+                            "text": "60/95/130/165/200/235 (+40% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% SS",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalMissileDamageEmpowered": {
+                            "text": "100/160/220/280/340/400 (+60% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SS",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yuumi vyvolá nevypočitatelnou střelu, která prvnímu zasaženému protivníkovi způsobí 60/95/130/165/200/235 (+40% SS) bodů magického poškození a zpomalí ho o 20%.\nPokud Yuumi tuto schopnost sešle, zatímco je připojená, může projektil chvíli navádět myší, načež střela prudce zrychlí a nabere přímý směr. Zrychlená střela způsobí 100/160/220/280/340/400 (+60% SS) bodů magického poškození a zasažený cíl zpomalí na 2 sek. o 50/53/56/59/62/65%.\nBonus nejlepšího přítele: Zpomalení Plíživou střelou bude vždy zvýšené a po dobu 5 sek. bude při zásahu způsobováno 10/12/14/16/18/20 (+5% SS) bodů magického poškození.\nV závislosti na spojencově šanci na kritický zásah se může bonusové zásahové poškození zvýšit o 75%.",
+                    "markup": "Yuumi vyvolá nevypočitatelnou střelu, která prvnímu zasaženému protivníkovi způsobí <magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+40% SS)</number> bodů magického poškození</magicDamage> a <status>zpomalí</status> ho o <number of=\"SlowAmount\" unit=\"%\">20%</number>.<br><br>Pokud Yuumi tuto schopnost sešle, zatímco je <keywordMajor>připojená</keywordMajor>, může projektil chvíli navádět myší, načež střela prudce zrychlí a nabere přímý směr. Zrychlená střela způsobí <magicDamage><number of=\"TotalMissileDamageEmpowered\">100/160/220/280/340/400 (+60% SS)</number> bodů magického poškození</magicDamage> a zasažený cíl <status>zpomalí</status> na <number of=\"EmpoweredSlowDuration\">2</number> sek. o <number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number>.<br><br><keywordMajor>Bonus nejlepšího přítele:</keywordMajor> <status>Zpomalení</status> <spellName>Plíživou střelou</spellName> bude vždy zvýšené a po dobu <number of=\"BuffDuration\">5</number> sek. bude <OnHit>při zásahu </OnHit> způsobováno <magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% SS)</number> bodů magického poškození</magicDamage>.<br><br><rules>V závislosti na spojencově šanci na kritický zásah se může bonusové zásahové poškození zvýšit o <number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number>.</rules>"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YuumiQRelease",
+                    "name": "Uvolnit!",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "charges": [
+                        1
+                    ],
+                    "recharge": [
+                        14,
+                        13,
+                        12,
+                        11,
+                        10
+                    ],
+                    "range": [
+                        25000
+                    ],
+                    "summary": "Ukončí ovládání střely.",
+                    "description": "Po opětovné aktivaci tohoto kouzla bude střela pokračovat ve svém aktuálním směru.",
+                    "levelUp": [
+                        {
+                            "name": "Rychlost pohybu",
+                            "text": "35/40/45/50/55"
+                        },
+                        {
+                            "name": "Minimální základní léčení",
+                            "text": "35/45/55/65/75"
+                        },
+                        {
+                            "name": "Doba dobíjení munice",
+                            "text": "14/13/12/11/10"
+                        }
+                    ],
+                    "values": {
+                        "HealAmountMin": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ],
+                        "HealAmountMultiplier": [
+                            2
+                        ],
+                        "MSAmount": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ],
+                        "MSDuration": [
+                            2
+                        ],
+                        "MaxHealThreshold": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "MinAmountToHeal": {
+                            "text": "35/45/55/65/75 (+20% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% SS",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "YuumiQCast",
+                            "movement": "guided",
+                            "speed": 100,
+                            "width": 60,
+                            "minSpeed": 50,
+                            "maxSpeed": 1200,
+                            "acceleration": 30,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "YuumiQSkillShot",
+                            "speed": 100,
+                            "width": 35,
+                            "castRange": [
+                                1150
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "YuumiQCast",
+                    "movement": "guided",
+                    "speed": 100,
+                    "width": 60,
+                    "minSpeed": 50,
+                    "maxSpeed": 1200,
+                    "acceleration": 30,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "YuumiQSkillShot",
+                    "speed": 100,
+                    "width": 35,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YuumiW",
+            "name": "Ty a já!",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+            "ranks": 5,
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                25000
+            ],
+            "summary": "Yuumi přiběhne k zaměřenému šampionovi a s výjimkou věží ji nebude moci nikdo zaměřit. Když je na svém příteli, získává bonus k síle léčení a štítů a poskytuje svému spojenci léčení při zásahu.",
+            "description": "Pasivní efekt: Dokud je Yuumi na svém nejlepším příteli, získává dodatečných 4/5/6/7/8% k síle léčení a štítů a její spojenec si navíc při zásahu obnoví 3/4/5/6/7 (+3% SS) zdraví.\nAktivace: Yuumi přiběhne ke spojeneckému šampionovi a připojí se k němu. Když je připojená, kopíruje pohyb svého partnera a s výjimkou věží ji nemůže nikdo zaměřit.\nPokud Yuumi zasáhne nějaký znehybňující efekt, začne se této schopnosti počítat přebíjecí doba dlouhá 5 sek.",
+            "details": "Tato schopnost má přebíjecí dobu 10/5/0 (Úroveň 1/6/11) sek., pokud je však Yuumi již k někomu připojená, může ji seslat kdykoliv a přejít tak na jiného spojence nebo se odpojit.\nYuuminy schopnosti používají pozici spojence, ke kterému je připojená, a ne její vlastní.\nPokud Yuumin partner použije vyvolávačovo kouzlo Teleport, odpojí se od něj.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Dokud je Yuumi na svém <keywordMajor>nejlepším příteli</keywordMajor>, získává dodatečných <keywordMajor><number of=\"HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number> k síle léčení a štítů</keywordMajor> a její spojenec si navíc <OnHit>při zásahu </OnHit> obnoví <healing><number of=\"HealthOnHit\">3/4/5/6/7 (+3% SS)</number> zdraví</healing>.<br><br><spellActive>Aktivace:</spellActive> Yuumi přiběhne ke spojeneckému šampionovi a <keywordMajor>připojí</keywordMajor> se k němu. Když je <keywordMajor>připojená</keywordMajor>, kopíruje pohyb svého partnera a s výjimkou věží ji nemůže nikdo zaměřit.<br><br>Pokud Yuumi zasáhne nějaký <status>znehybňující</status> efekt, začne se této schopnosti počítat přebíjecí doba dlouhá <number of=\"CCAttachLockout\">5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Léčení při zásahu",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "Bonusová síla léčení a štítů",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseHealthOnHit": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "CastForgivenessRange": [
+                    200
+                ],
+                "CastRange": [
+                    700
+                ],
+                "DashSpeed": [
+                    1300,
+                    1350,
+                    1400,
+                    1450,
+                    1500
+                ],
+                "HealAndShieldPower": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxBonusHealShieldPower": [
+                    0.15
+                ],
+                "MinBonusHealShieldPower": [
+                    0.05
+                ]
+            },
+            "formulas": {
+                "AttachCooldown": {
+                    "text": "10/5/0 (Úroveň 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    ]
+                },
+                "CCAttachLockout": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealthOnHit": {
+                    "text": "3/4/5/6/7 (+3% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% SS",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "YuumiWAlly",
+                    "name": "Změna plánu",
+                    "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+                    "ranks": 5,
+                    "range": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "summary": "Yuumi může opětovnou aktivací tohoto kouzla přeběhnout k jinému spojeneckému šampionovi nebo se odpojit od aktuálního spojence.",
+                    "description": "Pasivní efekt: Pokud je Yuumi na svém nejlepším příteli, zvyšuje si sílu léčení a štítů o 4/5/6/7/8%.\nJejí nejlepší přítel si navíc při zásahu obnovuje 3/4/5/6/7 (+3% SS) zdraví.\nAktivace: Yuumi přeběhne k jinému spojeneckému šampionovi nebo se odpojí od aktuálního partnera.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Pokud je Yuumi na svém nejlepším příteli, zvyšuje si <keywordMajor>sílu léčení a štítů</keywordMajor> o <keywordMajor><number of=\"YuumiW:HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></keywordMajor>.<br><br>Její <keywordMajor>nejlepší přítel</keywordMajor> si navíc při zásahu obnovuje <healing><number of=\"YuumiW:HealthOnHit\">3/4/5/6/7 (+3% SS)</number> zdraví</healing>.<br><br><spellActive>Aktivace:</spellActive> Yuumi přeběhne k jinému spojeneckému šampionovi nebo se odpojí od aktuálního partnera.",
+                    "formulas": {
+                        "YuumiW:HealAndShieldPower": {
+                            "text": "0.04/0.05/0.06/0.07/0.08",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04,
+                                        0.05,
+                                        0.06,
+                                        0.07,
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "YuumiW:HealthOnHit": {
+                            "text": "3/4/5/6/7 (+3% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        4,
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% SS",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "targeting": "targetOrLocation"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YuumiE",
+            "name": "Kočičárny",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                500
+            ],
+            "summary": "Poskytuje Yuumi štít a zvyšuje jí rychlost pohybu a útoků. Pokud je k někomu připojená, přejdou tyto výhody na jejího spojence.",
+            "description": "Yuumi si vytvoří štít, který zablokuje 65/90/115/140/165 (+40% SS) bodů poškození, a na 3 sek. získá 25/27.5/30/32.5/35% (+8% / 100 SS) k rychlosti útoků. Během působení štítu získává cíl také 20% k rychlosti pohybu.\nPokud je Yuumi připojená, působí tato schopnost namísto ní na jejího spojence a zároveň mu obnoví 20/24/28/32/36 many, tato hodnota se může v závislosti na chybějící maně cíle zvýšit až o 100%.",
+            "markup": "Yuumi si vytvoří štít, který zablokuje <shield><number of=\"TotalShielding\">65/90/115/140/165 (+40% SS)</number> bodů poškození</shield>, a na <number of=\"MSDuration\">3</number> sek. získá <attackSpeed><number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 SS)</number> k rychlosti útoků</attackSpeed>. Během působení štítu získává cíl také <speed><number of=\"MSAmount\" unit=\"%\">20%</number> k rychlosti pohybu</speed>.<br><br>Pokud je Yuumi <keywordMajor>připojená</keywordMajor>, působí tato schopnost namísto ní na jejího spojence a zároveň mu obnoví <magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number> many</magicDamage>, tato hodnota se může v závislosti na chybějící maně cíle zvýšit až o <number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number>.",
+            "levelUp": [
+                {
+                    "name": "Síla štítu",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Rychlost útoků",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Obnovení many",
+                    "text": "20/24/28/32/36"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedAmount": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "BaseShielding": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "MSAmount": [
+                    20
+                ],
+                "MSDuration": [
+                    3
+                ],
+                "ManaRestore": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ],
+                "MaxManaPercIncrease": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalAttackSpeed": {
+                    "text": "25/27.5/30/32.5/35 (+8% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                27.5,
+                                30,
+                                32.5,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% SS",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalShielding": {
+                    "text": "65/90/115/140/165 (+40% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "BaseShielding": [
+                            100,
+                            125,
+                            150,
+                            175,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShielding": {
+                            "text": "100/125/150/175/200 (+40% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        125,
+                                        150,
+                                        175,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% SS",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yuumi si vytvoří štít, který zablokuje 100/125/150/175/200 (+40% SS) bodů poškození, a na 3 sek. získá 25/27.5/30/32.5/35% (+8% / 100 SS) k rychlosti útoků. Během působení štítu získává cíl také 20% k rychlosti pohybu.\nPokud je Yuumi připojená, působí tato schopnost namísto ní na jejího spojence a zároveň mu obnoví 20/24/28/32/36 many, tato hodnota se může v závislosti na chybějící maně cíle zvýšit až o 100%.",
+                    "markup": "Yuumi si vytvoří štít, který zablokuje <shield><number of=\"TotalShielding\">100/125/150/175/200 (+40% SS)</number> bodů poškození</shield>, a na <number of=\"MSDuration\">3</number> sek. získá <attackSpeed><number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 SS)</number> k rychlosti útoků</attackSpeed>. Během působení štítu získává cíl také <speed><number of=\"MSAmount\" unit=\"%\">20%</number> k rychlosti pohybu</speed>.<br><br>Pokud je Yuumi <keywordMajor>připojená</keywordMajor>, působí tato schopnost namísto ní na jejího spojence a zároveň mu obnoví <magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number> many</magicDamage>, tato hodnota se může v závislosti na chybějící maně cíle zvýšit až o <number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "R",
+            "spell": "YuumiR",
+            "name": "Poslední kapitola",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Yuumi se soustředí a vyšle pět ohnivých vln, které způsobí poškození nepřátelům a vyléčí spojence. Během soustředění se může Yuumi pohybovat, připojovat k jednotkám a sesílat Kočičárny. Když je připojená k nejlepšímu příteli, sleduje tato schopnost také její myš.",
+            "description": "Yuumi se 3.5 sek. soustředí a vyšle 5 vln, které ovlivňují členy obou týmů. Pokud k úvodnímu seslání dojde, když je připojená, může vlny ovládat tak, aby následovaly její myš.\nZasažení nepřátelé utrpí 75/125/175 (+25% SS) bodů magického poškození a budou na 1.25 sek. zpomaleni o 10 %, při zásahu každou další vlnou se tato hodnota zvyšuje o 10%.\nSpojeneckým šampionům vyléčí každá vlna 30/50/70 (+12% SS) zdraví. Přebytečné léčení se místo do zdraví převádí do štítu.\nBonus nejlepšího přítele: U nejlepšího přítele se léčení zvyšuje na 39–57/65–95/91–133 (Úroveň 1–18) (+15.6–22.8% (Úroveň 1–18) SS) zdraví.\nPři seslání schopnosti Ty a já! se sesílání vln zamkne v aktuálním směru.\nBěhem soustředění se může Yuumi pohybovat a sesílat Kočičárny.",
+            "details": "Další projektily následující po prvním způsobí cíli 18.75/31.25/43.75 (+6.25% SS) bodů magického poškození. Jednomu nepříteli lze způsobit maximálně 150/250/350 (+50% SS) bodů magického poškození.",
+            "markup": "Yuumi se <number of=\"UltDuration\">3.5</number> sek. soustředí a vyšle <number of=\"NumberOfWaves\">5</number> vln, které ovlivňují členy obou týmů. Pokud k úvodnímu seslání dojde, když je <keywordMajor>připojená</keywordMajor>, může vlny ovládat tak, aby následovaly její myš.<br><br>Zasažení nepřátelé utrpí <magicDamage><number of=\"TotalMissileDamage\">75/125/175 (+25% SS)</number> bodů magického poškození</magicDamage> a budou na <number of=\"CCDuration\">1.25</number> sek. <status>zpomaleni</status> o <number of=\"BaseSlow\" times=\"-100\">10</number>  %, při zásahu každou další vlnou se tato hodnota zvyšuje o <number of=\"BonusSlowPerWave\" times=\"-100\" unit=\"%\">10%</number>.<br><br>Spojeneckým šampionům vyléčí každá vlna <healing><number of=\"TotalHealPerWave\">30/50/70 (+12% SS)</number> zdraví</healing>. Přebytečné léčení se místo do zdraví převádí do <shield>štítu</shield>.<br><br><keywordMajor>Bonus nejlepšího přítele:</keywordMajor> U <keywordMajor>nejlepšího přítele</keywordMajor> se léčení zvyšuje na <healing><number of=\"EnhancedHealPerWave\">39–57/65–95/91–133 (Úroveň 1–18) (+15.6–22.8% (Úroveň 1–18) SS)</number> zdraví</healing>.<br><br><rules>Při seslání schopnosti <spellName>Ty a já!</spellName> se sesílání vln zamkne v aktuálním směru.<br>Během soustředění se může Yuumi pohybovat a sesílat <spellName>Kočičárny</spellName>.</rules><br>",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Základní poškození každého projektilu",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Základní léčení každou vlnou",
+                    "text": "30/50/70"
+                }
+            ],
+            "values": {
+                "BaseHealPerWave": [
+                    30,
+                    50,
+                    70
+                ],
+                "BaseMissileDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "BaseSlow": [
+                    -0.1
+                ],
+                "BonusSlowPerWave": [
+                    -0.1
+                ],
+                "CCDuration": [
+                    1.25
+                ],
+                "DegreesPerTick": [
+                    10
+                ],
+                "MissileSlowPercent": [
+                    -0.4
+                ],
+                "MultiMissileReduction": [
+                    0.25
+                ],
+                "NumberOfWaves": [
+                    5
+                ],
+                "OvershieldBonusDuration": [
+                    1.5
+                ],
+                "SpaceBehindWave": [
+                    200
+                ],
+                "TimeBetweenWaves": [
+                    0.75
+                ],
+                "UltDuration": [
+                    3.5
+                ],
+                "UltLength": [
+                    1300
+                ],
+                "WavesToRoot": [
+                    3
+                ]
+            },
+            "formulas": {
+                "AllyHealingPerc": {
+                    "text": "1.3–1.9 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.35,
+                                1.4,
+                                1.45,
+                                1.5,
+                                1.55,
+                                1.6,
+                                1.65,
+                                1.7,
+                                1.75,
+                                1.8,
+                                1.85,
+                                1.9
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedHealPerWave": {
+                    "text": "39–57/65–95/91–133 (Úroveň 1–18) (+15.6–22.8% (Úroveň 1–18) SS)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    40.5,
+                                    42,
+                                    43.5,
+                                    45,
+                                    46.5,
+                                    48,
+                                    49.5,
+                                    51,
+                                    52.5,
+                                    54,
+                                    55.5,
+                                    57
+                                ],
+                                [
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    67.5,
+                                    70,
+                                    72.5,
+                                    75,
+                                    77.5,
+                                    80,
+                                    82.5,
+                                    85,
+                                    87.5,
+                                    90,
+                                    92.5,
+                                    95
+                                ],
+                                [
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    94.5,
+                                    98,
+                                    101.5,
+                                    105,
+                                    108.5,
+                                    112,
+                                    115.5,
+                                    119,
+                                    122.5,
+                                    126,
+                                    129.5,
+                                    133
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15.6–22.8% (Úroveň 1–18) SS",
+                            "levels": [
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.162,
+                                0.168,
+                                0.174,
+                                0.18,
+                                0.186,
+                                0.192,
+                                0.198,
+                                0.204,
+                                0.21,
+                                0.216,
+                                0.222,
+                                0.228
+                            ]
+                        }
+                    ]
+                },
+                "MultiMissileTotal": {
+                    "text": "18.75/31.25/43.75 (+6.25% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                18.75,
+                                31.25,
+                                43.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6.25% SS",
+                            "values": [
+                                0.0625
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealPerWave": {
+                    "text": "30/50/70 (+12% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% SS",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "75/125/175 (+25% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SS",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalSingleTargetDamage": {
+                    "text": "150/250/350 (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                3.5
+            ],
+            "missiles": [
+                {
+                    "spell": "YuumiRMissile",
+                    "speed": 3000,
+                    "width": 225,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 3
+    },
+    "tags": [
+        "Ochrana spojence",
+        "Plošné poškození"
+    ],
+    "since": "9.10",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02971
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YuumiBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "YuumiCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttackPassive"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

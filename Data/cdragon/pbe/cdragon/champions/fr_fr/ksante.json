@@ -1,0 +1,1322 @@
+{
+    "id": 897,
+    "alias": "KSante",
+    "name": "K'Santé",
+    "title": "Fierté de Nazumah",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/897.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 625,
+        "healthPerLevel": 120,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 30,
+        "magicResistPerLevel": 2.1,
+        "mana": 320,
+        "manaPerLevel": 60,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 225,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KSanteP",
+            "name": "Instinct intrépide",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_p.png",
+            "ranks": 1,
+            "summary": "Les compétences de K'Santé marquent ses cibles pour que sa prochaine attaque leur inflige plus de dégâts.\nDans sa forme Grand jeu, les attaques et les compétences de K'Santé infligent plus de dégâts.",
+            "description": "Les compétences blessantes de K'Santé marquent les ennemis touchés. Attaquer un ennemi marqué lui inflige 12 plus 1–2% (Niveau 1–18) des PV max en dégâts physiques et consomme la marque.\nGrand jeu : les attaques, les compétences et la compétence passive de K'Santé infligent 1% (+1% / 100 armure supplémentaire) (+1% / 100 résistance magique supplémentaire) des PV max en dégâts physiques bonus.",
+            "details": "Les dégâts infligés aux sbires ont un plafond minimum de 15-100 (en fonction du niveau).\nLes dégâts infligés aux monstres ont un plafond maximum de 20-105 (en fonction du niveau).",
+            "markup": "Les compétences blessantes de K'Santé marquent les ennemis touchés. Attaquer un ennemi marqué lui inflige <physicalDamage><number of=\"FlatDamage\">12</number> plus <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">1–2% (Niveau 1–18)</number> des PV max en dégâts physiques</physicalDamage> et consomme la marque.<br><br><keywordMajor>Grand jeu</keywordMajor> : les attaques, les compétences et la compétence passive de K'Santé infligent <number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1% (+1% / 100 armure supplémentaire) (+1% / 100 résistance magique supplémentaire)</number> des PV max en dégâts physiques bonus.",
+            "values": {
+                "ArmorMRMultiplier": [
+                    0.002
+                ],
+                "BonusRange": [
+                    0
+                ],
+                "FlatDamage": [
+                    12
+                ],
+                "MarkDamagePercentMax": [
+                    0.02
+                ],
+                "MarkDamagePercentMin": [
+                    0.01
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamagePercentBase": [
+                    0.01
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0001
+                ],
+                "PassiveStartingDamage": [
+                    0.0035
+                ],
+                "RecoveryPercent": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamagePercent": {
+                    "text": "1% (+1% / 100 armure supplémentaire) (+1% / 100 résistance magique supplémentaire)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "1% / 100 armure supplémentaire",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "1% / 100 résistance magique supplémentaire",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamage": {
+                    "text": "1–2% (Niveau 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0105882,
+                                0.0111765,
+                                0.0117647,
+                                0.0123529,
+                                0.0129412,
+                                0.0135294,
+                                0.0141176,
+                                0.0147059,
+                                0.0152941,
+                                0.0158824,
+                                0.0164706,
+                                0.0170588,
+                                0.0176471,
+                                0.0182353,
+                                0.0188235,
+                                0.0194118,
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{281dd874}": {
+                    "text": "10/13/16/19% (Niveau 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.19,
+                                0.19,
+                                0.19
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MarkDamagePercentMax": [
+                            0.03
+                        ],
+                        "MarkDamagePercentMin": [
+                            0.02
+                        ],
+                        "MaxHealthDamagePercentBase": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthDamagePercent": {
+                            "text": "1.5% (+1% / 100 armure supplémentaire) (+1% / 100 résistance magique supplémentaire)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "1% / 100 armure supplémentaire",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "1% / 100 résistance magique supplémentaire",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthDamage": {
+                            "text": "2–3% (Niveau 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.02,
+                                        0.0205882,
+                                        0.0211765,
+                                        0.0217647,
+                                        0.0223529,
+                                        0.0229412,
+                                        0.0235294,
+                                        0.0241176,
+                                        0.0247059,
+                                        0.0252941,
+                                        0.0258824,
+                                        0.0264706,
+                                        0.0270588,
+                                        0.0276471,
+                                        0.0282353,
+                                        0.0288235,
+                                        0.0294118,
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Les compétences blessantes de K'Santé marquent les ennemis touchés. Attaquer un ennemi marqué lui inflige 12 plus 2–3% (Niveau 1–18) des PV max en dégâts physiques et consomme la marque.\nGrand jeu : les attaques, les compétences et la compétence passive de K'Santé infligent 1.5% (+1% / 100 armure supplémentaire) (+1% / 100 résistance magique supplémentaire) des PV max en dégâts physiques bonus.",
+                    "markup": "Les compétences blessantes de K'Santé marquent les ennemis touchés. Attaquer un ennemi marqué lui inflige <physicalDamage><number of=\"FlatDamage\">12</number> plus <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">2–3% (Niveau 1–18)</number> des PV max en dégâts physiques</physicalDamage> et consomme la marque.<br><br><keywordMajor>Grand jeu</keywordMajor> : les attaques, les compétences et la compétence passive de K'Santé infligent <number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1.5% (+1% / 100 armure supplémentaire) (+1% / 100 résistance magique supplémentaire)</number> des PV max en dégâts physiques bonus."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KSanteQ",
+            "name": "Coups de ntofo",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                450
+            ],
+            "summary": "K'Santé frappe le sol, blessant et ralentissant tous les ennemis sur une courte ligne.\nÀ l'impact, cela lui octroie un effet Coups de ntofo. À 2 effets cumulés, K'Santé lance une onde de choc qui attire les ennemis à lui.\nDans sa forme Grand jeu, le délai de récupération est réduit.",
+            "description": "K'Santé assène un puissant coup avec son arme, infligeant 70/100/130/160/190 (+40% armure supplémentaire) (+40% résistance magique supplémentaire) pts de dégâts physiques et ralentissant les ennemis touchés de 80% pendant 0.5 sec. Quand un ennemi est touché, K'Santé gagne un effet Coups de ntofo pendant 6 sec. À 2 effets cumulés, il tire à la place une onde de choc qui étourdit et attire les ennemis pendant 1 sec.\nGrand jeu : le délai de récupération est réduit de 33.33%.",
+            "details": "Le délai de récupération et le délai d'incantation sont réduits par l'armure et la résistance magique bonus : @f2@ / 120.",
+            "markup": "K'Santé assène un puissant coup avec son arme, infligeant <physicalDamage><number of=\"BaseDamage\">70/100/130/160/190 (+40% armure supplémentaire) (+40% résistance magique supplémentaire)</number> pts de dégâts physiques</physicalDamage> et <status>ralentissant</status> les ennemis touchés de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> pendant <number of=\"SlowDuration\">0.5</number> sec. Quand un ennemi est touché, K'Santé gagne un effet Coups de ntofo pendant <number of=\"RecastWindow\">6</number> sec. À 2 effets cumulés, il tire à la place une onde de choc qui <status>étourdit</status> et <status>attire</status> les ennemis pendant <number of=\"StunDuration\">1</number> sec.<br><br><keywordMajor>Grand jeu</keywordMajor> : le délai de récupération est réduit de <number of=\"RCooldownReduction\" times=\"100\" unit=\"%\">33.33%</number>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseCD": [
+                    3.5
+                ],
+                "CAST_TIME_AND_COOLDOWN": [
+                    0
+                ],
+                "DefenseCapforCooldown": [
+                    120
+                ],
+                "FlatDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "KnockGrav": [
+                    30
+                ],
+                "KnockupDuration": [
+                    0.65
+                ],
+                "LifetimeMax": [
+                    0.45
+                ],
+                "MaxCastTime": [
+                    0.45
+                ],
+                "MinCD": [
+                    2
+                ],
+                "MinCastTime": [
+                    0.35
+                ],
+                "MinCastTimeQ3": [
+                    0.35
+                ],
+                "MissileOffset": [
+                    0
+                ],
+                "PullDistance": [
+                    300
+                ],
+                "PullDistanceMax": [
+                    400
+                ],
+                "PullDistanceMin": [
+                    100
+                ],
+                "PullSpeed": [
+                    500
+                ],
+                "PullSpeedMax": [
+                    600
+                ],
+                "PullSpeedMin": [
+                    110
+                ],
+                "Q3_VARS": [
+                    0
+                ],
+                "RCooldownReduction": [
+                    0.33333
+                ],
+                "Range": [
+                    700
+                ],
+                "RecastLockoutAO": [
+                    1.25
+                ],
+                "RecastWindow": [
+                    6
+                ],
+                "RectangleLength": [
+                    465
+                ],
+                "RectangleWidth": [
+                    100
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "70/100/130/160/190 (+40% armure supplémentaire) (+40% résistance magique supplémentaire)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "40% armure supplémentaire",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "40% résistance magique supplémentaire",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{9c9367bc}": {
+                    "text": "2 par effet cumulé",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "2 par effet cumulé",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseCD": [
+                            2.75
+                        ],
+                        "FlatDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "40/80/120/160/200 (+40% armure supplémentaire) (+40% résistance magique supplémentaire)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "40% armure supplémentaire",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "40% résistance magique supplémentaire",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Santé assène un puissant coup avec son arme, infligeant 40/80/120/160/200 (+40% armure supplémentaire) (+40% résistance magique supplémentaire) pts de dégâts physiques et ralentissant les ennemis touchés de 80% pendant 0.5 sec. Quand un ennemi est touché, K'Santé gagne un effet Coups de ntofo pendant 6 sec. À 2 effets cumulés, il tire à la place une onde de choc qui étourdit et attire les ennemis pendant 1 sec.\nGrand jeu : le délai de récupération est réduit de 33.33%.",
+                    "markup": "K'Santé assène un puissant coup avec son arme, infligeant <physicalDamage><number of=\"BaseDamage\">40/80/120/160/200 (+40% armure supplémentaire) (+40% résistance magique supplémentaire)</number> pts de dégâts physiques</physicalDamage> et <status>ralentissant</status> les ennemis touchés de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> pendant <number of=\"SlowDuration\">0.5</number> sec. Quand un ennemi est touché, K'Santé gagne un effet Coups de ntofo pendant <number of=\"RecastWindow\">6</number> sec. À 2 effets cumulés, il tire à la place une onde de choc qui <status>étourdit</status> et <status>attire</status> les ennemis pendant <number of=\"StunDuration\">1</number> sec.<br><br><keywordMajor>Grand jeu</keywordMajor> : le délai de récupération est réduit de <number of=\"RCooldownReduction\" times=\"100\" unit=\"%\">33.33%</number>."
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "KSanteQ3Missile",
+                    "speed": 1600,
+                    "width": 70,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KSanteW",
+            "name": "Pour Nazumah !",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                600
+            ],
+            "summary": "K'Santé charge son attaque, subissant moins de dégâts avant de se ruer en avant, ce qui repousse et étourdit les ennemis.\nEn forme Grand jeu, K'Santé inflige des dégâts bonus et ne repousse ni n'étourdit plus.",
+            "description": "K'Santé lève ses armes en position défensive pendant 0.4 - 1 sec, devenant impossible à arrêter et réduisant de 25% les dégâts qu'il subit. Puis, il fonce droit devant, infligeant 45/85/125/165/205 + 8% (+2% / 100 armure supplémentaire) (+2% / 100 résistance magique supplémentaire) des PV max en dégâts physiques. Les ennemis touchés sont repoussés et étourdis pendant 0.5 - 1.75 sec (selon la durée de la charge).\nGrand jeu : le délai de récupération est réinitialisé. La compétence inflige 10 - 75% de dégâts bruts bonus (selon la durée de la charge), la réduction des dégâts augmente à 70% et la vitesse de la ruée est augmentée, mais la ruée ne repousse ni n'étourdit plus.",
+            "details": "L'effet maximum est atteint à 90% de durée de charge.\nInflige un maximum de 180/260/340/420/500 pts de dégâts aux monstres.",
+            "markup": "K'Santé lève ses armes en position défensive pendant <number of=\"MinDurationTOOLTIP\">0.4</number> - <number of=\"MaxDuration\">1</number> sec, devenant impossible à arrêter et réduisant de <number of=\"DamageReduction\" times=\"100\" unit=\"%\">25%</number> les dégâts qu'il subit. Puis, il fonce droit devant, infligeant <physicalDamage><number of=\"BaseDamage\">45/85/125/165/205</number> + <number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 armure supplémentaire) (+2% / 100 résistance magique supplémentaire)</number> des PV max en dégâts physiques</physicalDamage>. Les ennemis touchés sont <status>repoussés</status> et <status>étourdis</status> pendant <number of=\"MinKnockbackDuration\">0.5</number> - <number of=\"MaxKnockbackDuration\">1.75</number> sec (selon la durée de la charge).<br><br><keywordMajor>Grand jeu :</keywordMajor> le délai de récupération est réinitialisé. La compétence inflige <number of=\"RDamageIncreaseMin\" times=\"100\">10</number> - <number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number> de <trueDamage>dégâts bruts</trueDamage> bonus (selon la durée de la charge), la réduction des dégâts augmente à <number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number> et la vitesse de la ruée est augmentée, mais la ruée ne <status>repousse</status> ni n'<status>étourdit</status> plus.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "45/85/125/165/205"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AOMinDurationTOOLTIP": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    45,
+                    85,
+                    125,
+                    165,
+                    205
+                ],
+                "DamageReduction": [
+                    0.25
+                ],
+                "DashSpeedAO": [
+                    1800
+                ],
+                "DashSpeedBase": [
+                    1400
+                ],
+                "HexflashBugfixLockout": [
+                    0.35
+                ],
+                "KnockbackDist": [
+                    125
+                ],
+                "KnockbackDistOnTopOfMod": [
+                    0.6
+                ],
+                "KnockbackSpeed": [
+                    800
+                ],
+                "MaxDashBase": [
+                    450
+                ],
+                "MaxDuration": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0002
+                ],
+                "MaxKnockbackDuration": [
+                    1.75
+                ],
+                "MaxMonsterDamage": [
+                    180,
+                    260,
+                    340,
+                    420,
+                    500
+                ],
+                "MinChargeTime": [
+                    0.4
+                ],
+                "MinDashBase": [
+                    100
+                ],
+                "MinDurationTOOLTIP": [
+                    0.4
+                ],
+                "MinKnockbackDuration": [
+                    0.5
+                ],
+                "MinimumMinionDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "RDamageIncreaseMax": [
+                    0.75
+                ],
+                "RDamageIncreaseMin": [
+                    0.1
+                ],
+                "RDamageReduction": [
+                    0.7
+                ],
+                "TimeToFullCharge": [
+                    0.9
+                ],
+                "VictimDashMod": [
+                    1.3
+                ]
+            },
+            "formulas": {
+                "TotalMaxHealthDamage": {
+                    "text": "8% (+2% / 100 armure supplémentaire) (+2% / 100 résistance magique supplémentaire)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "2% / 100 armure supplémentaire",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "2% / 100 résistance magique supplémentaire",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "DamageReduction": [
+                            0.45
+                        ]
+                    },
+                    "description": "K'Santé lève ses armes en position défensive pendant 0.4 - 1 sec, devenant impossible à arrêter et réduisant de 45% les dégâts qu'il subit. Puis, il fonce droit devant, infligeant 45/85/125/165/205 + 8% (+2% / 100 armure supplémentaire) (+2% / 100 résistance magique supplémentaire) des PV max en dégâts physiques. Les ennemis touchés sont repoussés et étourdis pendant 0.5 - 1.75 sec (selon la durée de la charge).\nGrand jeu : le délai de récupération est réinitialisé. La compétence inflige 10 - 75% de dégâts bruts bonus (selon la durée de la charge), la réduction des dégâts augmente à 70% et la vitesse de la ruée est augmentée, mais la ruée ne repousse ni n'étourdit plus.",
+                    "markup": "K'Santé lève ses armes en position défensive pendant <number of=\"MinDurationTOOLTIP\">0.4</number> - <number of=\"MaxDuration\">1</number> sec, devenant impossible à arrêter et réduisant de <number of=\"DamageReduction\" times=\"100\" unit=\"%\">45%</number> les dégâts qu'il subit. Puis, il fonce droit devant, infligeant <physicalDamage><number of=\"BaseDamage\">45/85/125/165/205</number> + <number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 armure supplémentaire) (+2% / 100 résistance magique supplémentaire)</number> des PV max en dégâts physiques</physicalDamage>. Les ennemis touchés sont <status>repoussés</status> et <status>étourdis</status> pendant <number of=\"MinKnockbackDuration\">0.5</number> - <number of=\"MaxKnockbackDuration\">1.75</number> sec (selon la durée de la charge).<br><br><keywordMajor>Grand jeu :</keywordMajor> le délai de récupération est réinitialisé. La compétence inflige <number of=\"RDamageIncreaseMin\" times=\"100\">10</number> - <number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number> de <trueDamage>dégâts bruts</trueDamage> bonus (selon la durée de la charge), la réduction des dégâts augmente à <number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number> et la vitesse de la ruée est augmentée, mais la ruée ne <status>repousse</status> ni n'<status>étourdit</status> plus."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "castRange": [
+                250
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "KSanteE",
+            "name": "Jeu de jambes",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                525
+            ],
+            "summary": "K'Santé se rue vers sa cible et gagne un bouclier. S'il cible un allié, la ruée de K'Santé a une plus grande portée et son allié gagne également un bouclier.\nDans sa forme Grand jeu, le délai de récupération est réduit et la vitesse de la ruée est augmentée.",
+            "description": "K'Santé se rue vers sa cible et gagne un bouclier de 70/112.5/155/197.5/240 (+13.5% PV supplémentaires) PV pendant 2 sec. S'il se rue vers un allié, sa portée est considérablement augmentée et cet allié gagne lui aussi un bouclier.\nGrand jeu : le délai de récupération est réduit de 50% et la vitesse de la ruée est augmentée.",
+            "markup": "K'Santé se rue vers sa cible et gagne un bouclier de <shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+13.5% PV supplémentaires)</number> PV</shield> pendant <number of=\"ShieldDuration\">2</number> sec. S'il se rue vers un allié, sa portée est considérablement augmentée et cet allié gagne lui aussi un <shield>bouclier</shield>.<br><br><keywordMajor>Grand jeu</keywordMajor> : le délai de récupération est réduit de <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> et la vitesse de la ruée est augmentée.",
+            "levelUp": [
+                {
+                    "name": "Bouclier",
+                    "text": "70/112.5/155/197.5/240"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "AllySpeedAO": [
+                    1400
+                ],
+                "AllySpeedBase": [
+                    1100
+                ],
+                "BASE_FORM": [
+                    0
+                ],
+                "CooldownModAO": [
+                    0.5
+                ],
+                "DashArrivial": [
+                    500
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "FreeTargetRangeAO": [
+                    400
+                ],
+                "FreeTargetRangeBase": [
+                    250
+                ],
+                "FreeTargetSpeedAO": [
+                    1250
+                ],
+                "FreeTargetSpeedBase": [
+                    550
+                ],
+                "ShieldBaseAmountFast": [
+                    70,
+                    112.5,
+                    155,
+                    197.5,
+                    240
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldHealthRatio": [
+                    0.135
+                ],
+                "TargetingForgiveness": [
+                    150
+                ],
+                "ULT_FORM": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/112.5/155/197.5/240 (+13.5% PV supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                112.5,
+                                155,
+                                197.5,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "13.5% PV supplémentaires",
+                            "values": [
+                                0.135
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% PV supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% PV supplémentaires",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Santé se rue vers sa cible et gagne un bouclier de 70/112.5/155/197.5/240 (+15% PV supplémentaires) PV pendant 2 sec. S'il se rue vers un allié, sa portée est considérablement augmentée et cet allié gagne lui aussi un bouclier.\nGrand jeu : le délai de récupération est réduit de 50% et la vitesse de la ruée est augmentée.",
+                    "markup": "K'Santé se rue vers sa cible et gagne un bouclier de <shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% PV supplémentaires)</number> PV</shield> pendant <number of=\"ShieldDuration\">2</number> sec. S'il se rue vers un allié, sa portée est considérablement augmentée et cet allié gagne lui aussi un <shield>bouclier</shield>.<br><br><keywordMajor>Grand jeu</keywordMajor> : le délai de récupération est réduit de <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> et la vitesse de la ruée est augmentée."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% PV supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% PV supplémentaires",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Santé se rue vers sa cible et gagne un bouclier de 70/112.5/155/197.5/240 (+15% PV supplémentaires) PV pendant 2 sec. S'il se rue vers un allié, sa portée est considérablement augmentée et cet allié gagne lui aussi un bouclier.\nGrand jeu : le délai de récupération est réduit de 50% et la vitesse de la ruée est augmentée.",
+                    "markup": "K'Santé se rue vers sa cible et gagne un bouclier de <shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% PV supplémentaires)</number> PV</shield> pendant <number of=\"ShieldDuration\">2</number> sec. S'il se rue vers un allié, sa portée est considérablement augmentée et cet allié gagne lui aussi un <shield>bouclier</shield>.<br><br><keywordMajor>Grand jeu</keywordMajor> : le délai de récupération est réduit de <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> et la vitesse de la ruée est augmentée."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                525
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KSanteR",
+            "name": "Grand jeu",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                250
+            ],
+            "summary": "K'Santé repousse un ennemi, le forçant à traverser tout mur sur sa trajectoire. Puis, K'Santé sort le Grand jeu et se rue sur l'ennemi, renforce ses dégâts et ses soins, et transforme ses compétences, au détriment de ses défenses.",
+            "description": "K'Santé brise ses ntofos pour repousser un champion ennemi, lui infligeant 80/115/150 pts de dégâts physiques. K'Santé se rue ensuite après cet ennemi et sort le Grand jeu pendant 15 sec. Si l'ennemi est repoussé contre un mur, il est repoussé à travers et K'Santé le frappe à nouveau, lui infligeant 80/115/150 (+5% PV supplémentaires) pts de dégâts physiques.\nEn forme Grand jeu, les compétences de K'Santé sont renforcées et il gagne +40/60/80% de vitesse d'attaque, +50% de pénétration d'armure bonus et +20% d'omnivampirisme, mais il perd 35% de ses PV max, 85% de son armure bonus et 85% de sa résistance magique bonus.",
+            "details": "K'Santé est impossible à arrêter et immobilise sa cible pendant l'incantation de cette compétence.",
+            "markup": "K'Santé brise ses ntofos pour <status>repousser</status> un champion ennemi, lui infligeant <physicalDamage><number of=\"BaseDamage\">80/115/150</number> pts de dégâts physiques</physicalDamage>. K'Santé se rue ensuite après cet ennemi et sort le <keywordMajor>Grand jeu</keywordMajor> pendant <number of=\"AllOutDuration\">15</number> sec. Si l'ennemi est repoussé contre un mur, il est <status>repoussé</status> à travers et K'Santé le frappe à nouveau, lui infligeant <physicalDamage><number of=\"TotalDamageSlamDown\">80/115/150 (+5% PV supplémentaires)</number> pts de dégâts physiques</physicalDamage>.<br><br>En forme <keywordMajor>Grand jeu</keywordMajor>, les compétences de K'Santé sont renforcées et il gagne <attackSpeed>+<number of=\"AttackSpeed\" times=\"100\" unit=\"%\">40/60/80%</number> de vitesse d'attaque</attackSpeed>, +<number of=\"ArmorPenPercent\" times=\"100\" unit=\"%\">50%</number> de pénétration d'armure bonus et <omnivamp>+<number of=\"Omnivamp\" times=\"100\" unit=\"%\">20%</number> d'omnivampirisme</omnivamp>, mais il perd <healing><number of=\"HealthLost\" times=\"100\" unit=\"%\">35%</number> de ses PV max</healing>, <scaleArmor><number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number> de son armure bonus</scaleArmor> et <scaleMR><number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number> de sa résistance magique bonus</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "Dégâts de traversée d'obstacle",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Vitesse d'attaque",
+                    "text": "40/60/80%"
+                }
+            ],
+            "values": {
+                "AfterImageArrivesFirstBySec": [
+                    0.2
+                ],
+                "AllOutDuration": [
+                    15
+                ],
+                "AnimationDashTime": [
+                    0.3
+                ],
+                "ArmorPenPercent": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "AuraOffset": [
+                    200
+                ],
+                "BaseDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "CameraHoldRatioMax": [
+                    0.7
+                ],
+                "CameraHoldRatioMin": [
+                    0.2
+                ],
+                "CarrySpeed": [
+                    1000
+                ],
+                "CarrySpeedNoWall": [
+                    800
+                ],
+                "CarrySpeedRatioMax": [
+                    1700
+                ],
+                "CarrySpeedRatioMin": [
+                    900
+                ],
+                "CarrySpeedUnderstatedNoWall": [
+                    1600
+                ],
+                "CastTime": [
+                    0.35
+                ],
+                "DebugWallExplosions": [
+                    0
+                ],
+                "DefensesLost": [
+                    0.85
+                ],
+                "DelayToStartSlamDown": [
+                    0
+                ],
+                "DistanceRatioMax": [
+                    2000
+                ],
+                "DistanceRatioMin": [
+                    600
+                ],
+                "DistanceTriggerFasterCarrySpeed": [
+                    1400
+                ],
+                "FasterCarrySpeed": [
+                    1500
+                ],
+                "HealthLost": [
+                    0.35
+                ],
+                "InitialAnimHoldMax": [
+                    0.27
+                ],
+                "InitialAnimHoldMin": [
+                    0
+                ],
+                "KSanteLandingOffset": [
+                    250
+                ],
+                "KnockGrav": [
+                    14
+                ],
+                "KsanteAnimLockNoWall": [
+                    0
+                ],
+                "KsanteAnimLockWall": [
+                    1
+                ],
+                "KsanteArrivesFirstBySec": [
+                    1
+                ],
+                "LingeringPerceptionPostStun": [
+                    1.5
+                ],
+                "MOVEMENT_VARS": [
+                    0
+                ],
+                "ManaRegenPercent": [
+                    5
+                ],
+                "MaxSuppressTime": [
+                    10
+                ],
+                "MaxWallCarry": [
+                    25000
+                ],
+                "MaxWallCarrySR": [
+                    5000
+                ],
+                "NoWallStunDuration": [
+                    0.25
+                ],
+                "Omnivamp": [
+                    0.2
+                ],
+                "STAT_CHANGE_VARS": [
+                    0
+                ],
+                "SlamDownStrikeDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "TackleRange": [
+                    300
+                ],
+                "TackleRangeOverstatedNoWall": [
+                    3000
+                ],
+                "TackleSpeed": [
+                    2000
+                ],
+                "TimeToLast": [
+                    0.18
+                ],
+                "VfxInWallPerDistance": [
+                    200
+                ],
+                "VictimCameraZoomMax": [
+                    0.8
+                ],
+                "VictimCameraZoomMin": [
+                    0.5
+                ],
+                "WallBuffer": [
+                    350
+                ],
+                "WallBufferFailCase": [
+                    100
+                ],
+                "WallCheckDist": [
+                    -25
+                ],
+                "WallLookAhead": [
+                    100
+                ],
+                "WallStunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageSlamDown": {
+                    "text": "80/115/150 (+5% PV supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% PV supplémentaires",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxWallCarry": [
+                            2000
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KSanteREndEarly",
+                    "name": "Grand jeu",
+                    "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        1.5
+                    ],
+                    "costText": "Pas de coût",
+                    "range": [
+                        20
+                    ],
+                    "description": "Réactivation : K'Santé met fin prématurément à cette compétence.",
+                    "markup": "Réactivation : K'Santé met fin prématurément à cette compétence.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "KSanteRMissile1",
+                            "speed": 2400,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        },
+                        {
+                            "spell": "KSanteRMissile2",
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "KSanteRMissile1",
+                    "speed": 2400,
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "KSanteRMissile2",
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                250
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Durable",
+        "Duelliste"
+    ],
+    "since": "12.21",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01958
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KSanteBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KSanteCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack4",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

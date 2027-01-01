@@ -1,0 +1,1166 @@
+{
+    "id": 90,
+    "alias": "Malzahar",
+    "name": "Malzahar",
+    "title": "Prophète du Néant",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/90.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 101,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 375,
+        "manaPerLevel": 28,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MalzaharPassive",
+            "name": "Plan du Néant",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_passive.png",
+            "ranks": 1,
+            "summary": "Quand il ne subit pas de dégâts ou de contrôle de foule pendant un temps, Malzahar gagne une énorme réduction des dégâts et devient insensible aux contrôles de foule. Cet effet perdure pendant un court instant après avoir subi des dégâts.",
+            "description": "Malzahar gagne +90% de réduction des dégâts ainsi qu'une immunité contre les entraves et les immobilisations. Cet effet perdure pendant 0.25 sec après avoir subi des dégâts ou après avoir bloqué l'un de ces effets. Cet effet a un délai de récupération de 30/24/18/12 (Niveau 1/6/11/16) sec.",
+            "details": "Subir des dégâts relance le délai de récupération.\nLes dégâts des sbires ne sont pas réduits, mais ils ne déclenchent et ne relancent pas le délai de récupération.",
+            "markup": "Malzahar gagne +<number of=\"DRPercent\" unit=\"%\">90%</number> de réduction des dégâts ainsi qu'une immunité contre les <status>entraves</status> et les <status>immobilisations</status>. Cet effet perdure pendant <number of=\"LingerDuration\">0.25</number> sec après avoir subi des dégâts ou après avoir bloqué l'un de ces effets. Cet effet a un délai de récupération de <number of=\"ShieldCooldown\">30/24/18/12 (Niveau 1/6/11/16)</number> sec.",
+            "values": {
+                "DRPercent": [
+                    90
+                ],
+                "LingerDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "30/24/18/12 (Niveau 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                24,
+                                24,
+                                24,
+                                24,
+                                24,
+                                18,
+                                18,
+                                18,
+                                18,
+                                18,
+                                12,
+                                12,
+                                12
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MalzaharQ",
+            "name": "Appel du Néant",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Malzahar ouvre deux portails vers le Néant. Après un court délai, ils tirent des projectiles qui infligent des dégâts magiques et réduisent les champions ennemis au silence.",
+            "description": "Malzahar ouvre deux portails vers le Néant dont partent des projectiles qui infligent 70/105/140/175/210 (+55% AP) pts de dégâts magiques et qui réduisent au silence pendant 1/1.25/1.5/1.75/2 sec.",
+            "markup": "Malzahar ouvre deux portails vers le Néant dont partent des projectiles qui infligent <magicDamage><number of=\"TotalDamageTooltip\">70/105/140/175/210 (+55% AP)</number> pts de dégâts magiques</magicDamage> et qui <status>réduisent au silence</status> pendant <number of=\"SilenceDuration\">1/1.25/1.5/1.75/2</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Durée du silence",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "DelayPostCast": [
+                    0.4
+                ],
+                "SilenceDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "70/105/140/175/210 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MalzaharQMissile",
+                    "speed": 1600,
+                    "width": 85,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MalzaharW",
+            "name": "Nuée du Néant",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                150
+            ],
+            "summary": "Malzahar invoque des êtres du Néant qui attaquent les ennemis proches.",
+            "description": "Passive : les autres compétences de Malzahar lui octroient un effet Nuée de Zz'Rot (max : 2).\nActive : Malzahar invoque un être du Néant, plus un être du Néant supplémentaire par effet cumulé. Les êtres du Néant durent 8/8/9/9/10 sec et infligent 17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Niveau 1–18) (+20% AP) (+40% dégâts d'attaque supplémentaires) pts de dégâts magiques par coup.",
+            "details": "Les êtres du Néant infligent 300% de dégâts aux sbires affectés par Visions maléfiques.\nLes êtres du Néant infligent 50% de dégâts aux monstres épiques.",
+            "markup": "<spellPassive>Passive :</spellPassive> les autres compétences de Malzahar lui octroient un effet Nuée de Zz'Rot (max : <number of=\"StackCap\">2</number>).<br><br><spellActive>Active :</spellActive> Malzahar invoque un être du Néant, plus un être du Néant supplémentaire par effet cumulé. Les êtres du Néant durent <number of=\"VoidlingDuration\">8/8/9/9/10</number> sec et infligent <magicDamage><number of=\"VoidlingBonusDamageTooltip\">17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Niveau 1–18) (+20% AP) (+40% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> par coup.",
+            "levelUp": [
+                {
+                    "name": "Dégâts des êtres du Néant",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "Durée des êtres du Néant",
+                    "text": "8/8/9/9/10"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "APRatio": [
+                    0.2
+                ],
+                "EpicMonsterMod": [
+                    0.5
+                ],
+                "LaneMinionMod": [
+                    3
+                ],
+                "MaxStacks": [
+                    2
+                ],
+                "StackCap": [
+                    2
+                ],
+                "StackDuration": [
+                    25000
+                ],
+                "SummonDelay": [
+                    0.5
+                ],
+                "VoidlingBaseDamage": [
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "VoidlingDuration": [
+                    8,
+                    8,
+                    9,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "VoidlingBonusDamageTooltip": {
+                    "text": "17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Niveau 1–18) (+20% AP) (+40% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    17,
+                                    19.52,
+                                    22.1625,
+                                    24.9275,
+                                    27.815,
+                                    30.825,
+                                    33.9575,
+                                    37.2125,
+                                    40.59,
+                                    44.09,
+                                    47.7125,
+                                    51.4575,
+                                    55.325,
+                                    59.315,
+                                    63.4275,
+                                    67.6625,
+                                    72.02,
+                                    76.5
+                                ],
+                                [
+                                    19,
+                                    21.52,
+                                    24.1625,
+                                    26.9275,
+                                    29.815,
+                                    32.825,
+                                    35.9575,
+                                    39.2125,
+                                    42.59,
+                                    46.09,
+                                    49.7125,
+                                    53.4575,
+                                    57.325,
+                                    61.315,
+                                    65.4275,
+                                    69.6625,
+                                    74.02,
+                                    78.5
+                                ],
+                                [
+                                    21,
+                                    23.52,
+                                    26.1625,
+                                    28.9275,
+                                    31.815,
+                                    34.825,
+                                    37.9575,
+                                    41.2125,
+                                    44.59,
+                                    48.09,
+                                    51.7125,
+                                    55.4575,
+                                    59.325,
+                                    63.315,
+                                    67.4275,
+                                    71.6625,
+                                    76.02,
+                                    80.5
+                                ],
+                                [
+                                    23,
+                                    25.52,
+                                    28.1625,
+                                    30.9275,
+                                    33.815,
+                                    36.825,
+                                    39.9575,
+                                    43.2125,
+                                    46.59,
+                                    50.09,
+                                    53.7125,
+                                    57.4575,
+                                    61.325,
+                                    65.315,
+                                    69.4275,
+                                    73.6625,
+                                    78.02,
+                                    82.5
+                                ],
+                                [
+                                    25,
+                                    27.52,
+                                    30.1625,
+                                    32.9275,
+                                    35.815,
+                                    38.825,
+                                    41.9575,
+                                    45.2125,
+                                    48.59,
+                                    52.09,
+                                    55.7125,
+                                    59.4575,
+                                    63.325,
+                                    67.315,
+                                    71.4275,
+                                    75.6625,
+                                    80.02,
+                                    84.5
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{c2505620}": {
+                    "text": "5–64.5 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.52,
+                                10.1625,
+                                12.9275,
+                                15.815,
+                                18.825,
+                                21.9575,
+                                25.2125,
+                                28.59,
+                                32.09,
+                                35.7125,
+                                39.4575,
+                                43.325,
+                                47.315,
+                                51.4275,
+                                55.6625,
+                                60.02,
+                                64.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.6
+                        ],
+                        "MaxStacks": [
+                            6
+                        ],
+                        "StackCap": [
+                            6
+                        ]
+                    },
+                    "formulas": {
+                        "VoidlingBonusDamageTooltip": {
+                            "text": "17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Niveau 1–18) (+20% AP) (+60% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            17,
+                                            19.52,
+                                            22.1625,
+                                            24.9275,
+                                            27.815,
+                                            30.825,
+                                            33.9575,
+                                            37.2125,
+                                            40.59,
+                                            44.09,
+                                            47.7125,
+                                            51.4575,
+                                            55.325,
+                                            59.315,
+                                            63.4275,
+                                            67.6625,
+                                            72.02,
+                                            76.5
+                                        ],
+                                        [
+                                            19,
+                                            21.52,
+                                            24.1625,
+                                            26.9275,
+                                            29.815,
+                                            32.825,
+                                            35.9575,
+                                            39.2125,
+                                            42.59,
+                                            46.09,
+                                            49.7125,
+                                            53.4575,
+                                            57.325,
+                                            61.315,
+                                            65.4275,
+                                            69.6625,
+                                            74.02,
+                                            78.5
+                                        ],
+                                        [
+                                            21,
+                                            23.52,
+                                            26.1625,
+                                            28.9275,
+                                            31.815,
+                                            34.825,
+                                            37.9575,
+                                            41.2125,
+                                            44.59,
+                                            48.09,
+                                            51.7125,
+                                            55.4575,
+                                            59.325,
+                                            63.315,
+                                            67.4275,
+                                            71.6625,
+                                            76.02,
+                                            80.5
+                                        ],
+                                        [
+                                            23,
+                                            25.52,
+                                            28.1625,
+                                            30.9275,
+                                            33.815,
+                                            36.825,
+                                            39.9575,
+                                            43.2125,
+                                            46.59,
+                                            50.09,
+                                            53.7125,
+                                            57.4575,
+                                            61.325,
+                                            65.315,
+                                            69.4275,
+                                            73.6625,
+                                            78.02,
+                                            82.5
+                                        ],
+                                        [
+                                            25,
+                                            27.52,
+                                            30.1625,
+                                            32.9275,
+                                            35.815,
+                                            38.825,
+                                            41.9575,
+                                            45.2125,
+                                            48.59,
+                                            52.09,
+                                            55.7125,
+                                            59.4575,
+                                            63.325,
+                                            67.315,
+                                            71.4275,
+                                            75.6625,
+                                            80.02,
+                                            84.5
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% AP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive : les autres compétences de Malzahar lui octroient un effet Nuée de Zz'Rot (max : 6).\nActive : Malzahar invoque un être du Néant, plus un être du Néant supplémentaire par effet cumulé. Les êtres du Néant durent 8/8/9/9/10 sec et infligent 17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Niveau 1–18) (+20% AP) (+60% dégâts d'attaque supplémentaires) pts de dégâts magiques par coup.",
+                    "markup": "<spellPassive>Passive :</spellPassive> les autres compétences de Malzahar lui octroient un effet Nuée de Zz'Rot (max : <number of=\"StackCap\">6</number>).<br><br><spellActive>Active :</spellActive> Malzahar invoque un être du Néant, plus un être du Néant supplémentaire par effet cumulé. Les êtres du Néant durent <number of=\"VoidlingDuration\">8/8/9/9/10</number> sec et infligent <magicDamage><number of=\"VoidlingBonusDamageTooltip\">17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Niveau 1–18) (+20% AP) (+60% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> par coup."
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "VoidlingBonusDamageTooltip": {
+                            "text": "17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Niveau 1–18) (+15% AP) (+40% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            17,
+                                            19.52,
+                                            22.1625,
+                                            24.9275,
+                                            27.815,
+                                            30.825,
+                                            33.9575,
+                                            37.2125,
+                                            40.59,
+                                            44.09,
+                                            47.7125,
+                                            51.4575,
+                                            55.325,
+                                            59.315,
+                                            63.4275,
+                                            67.6625,
+                                            72.02,
+                                            76.5
+                                        ],
+                                        [
+                                            19,
+                                            21.52,
+                                            24.1625,
+                                            26.9275,
+                                            29.815,
+                                            32.825,
+                                            35.9575,
+                                            39.2125,
+                                            42.59,
+                                            46.09,
+                                            49.7125,
+                                            53.4575,
+                                            57.325,
+                                            61.315,
+                                            65.4275,
+                                            69.6625,
+                                            74.02,
+                                            78.5
+                                        ],
+                                        [
+                                            21,
+                                            23.52,
+                                            26.1625,
+                                            28.9275,
+                                            31.815,
+                                            34.825,
+                                            37.9575,
+                                            41.2125,
+                                            44.59,
+                                            48.09,
+                                            51.7125,
+                                            55.4575,
+                                            59.325,
+                                            63.315,
+                                            67.4275,
+                                            71.6625,
+                                            76.02,
+                                            80.5
+                                        ],
+                                        [
+                                            23,
+                                            25.52,
+                                            28.1625,
+                                            30.9275,
+                                            33.815,
+                                            36.825,
+                                            39.9575,
+                                            43.2125,
+                                            46.59,
+                                            50.09,
+                                            53.7125,
+                                            57.4575,
+                                            61.325,
+                                            65.315,
+                                            69.4275,
+                                            73.6625,
+                                            78.02,
+                                            82.5
+                                        ],
+                                        [
+                                            25,
+                                            27.52,
+                                            30.1625,
+                                            32.9275,
+                                            35.815,
+                                            38.825,
+                                            41.9575,
+                                            45.2125,
+                                            48.59,
+                                            52.09,
+                                            55.7125,
+                                            59.4575,
+                                            63.325,
+                                            67.315,
+                                            71.4275,
+                                            75.6625,
+                                            80.02,
+                                            84.5
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% AP",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive : les autres compétences de Malzahar lui octroient un effet Nuée de Zz'Rot (max : 2).\nActive : Malzahar invoque un être du Néant, plus un être du Néant supplémentaire par effet cumulé. Les êtres du Néant durent 8/8/9/9/10 sec et infligent 17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Niveau 1–18) (+15% AP) (+40% dégâts d'attaque supplémentaires) pts de dégâts magiques par coup.",
+                    "markup": "<spellPassive>Passive :</spellPassive> les autres compétences de Malzahar lui octroient un effet Nuée de Zz'Rot (max : <number of=\"StackCap\">2</number>).<br><br><spellActive>Active :</spellActive> Malzahar invoque un être du Néant, plus un être du Néant supplémentaire par effet cumulé. Les êtres du Néant durent <number of=\"VoidlingDuration\">8/8/9/9/10</number> sec et infligent <magicDamage><number of=\"VoidlingBonusDamageTooltip\">17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Niveau 1–18) (+15% AP) (+40% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> par coup."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                150
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MalzaharE",
+            "name": "Visions maléfiques",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Malzahar tourmente sa cible avec des visions de sa mort, infligeant des dégâts sur la durée. Utiliser les autres sorts de Malzahar sur la cible renouvelle les visions.\nSi la cible meurt en étant affectée par cet effet, les visions sont transmises à une unité ennemie proche et Malzahar regagne du mana. Les êtres du Néant de Malzahar sont attirés par les cibles ainsi affectées.",
+            "description": "Malzahar donne d'horribles visions qui infligent 80/115/150/185/220 (+80% AP) pts de dégâts magiques en 4 sec. Pendant cette durée, appliquer Appel du Néant ou Poigne du Néant sur la victime renouvelle les visions.\nSi la victime meurt, Malzahar regagne 2% PM max pts de mana et les visions sont transmises à l'ennemi le plus proche.\nVisions maléfiques exécute les sbires qui ont moins de 10–44 (Niveau 1–18) PV.",
+            "markup": "Malzahar donne d'horribles visions qui infligent <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+80% AP)</number> pts de dégâts magiques</magicDamage> en <number of=\"Duration\">4</number> sec. Pendant cette durée, appliquer <spellName>Appel du Néant</spellName> ou <spellName>Poigne du Néant</spellName> sur la victime renouvelle les visions.<br><br>Si la victime meurt, Malzahar regagne <scaleMana><number of=\"ManaRestore\">2% PM max</number> pts de mana</scaleMana> et les visions sont transmises à l'ennemi le plus proche.<br><br><rules>Visions maléfiques exécute les sbires qui ont moins de <number of=\"MinionExecuteThreshold\">10–44 (Niveau 1–18)</number> PV.</rules>",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "Duration": [
+                    4
+                ],
+                "SecondsPerTick": [
+                    0.25
+                ],
+                "UnnamedEffectAmount2": [
+                    0
+                ]
+            },
+            "formulas": {
+                "ManaRestore": {
+                    "text": "2% PM max",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% PM max",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "MinionExecuteThreshold": {
+                    "text": "10–44 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                22,
+                                24,
+                                26,
+                                28,
+                                30,
+                                32,
+                                34,
+                                36,
+                                38,
+                                40,
+                                42,
+                                44
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/115/150/185/220 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MalzaharR",
+            "name": "Poigne du Néant",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Malzahar canalise l'essence du Néant pour neutraliser un champion ennemi dans une zone d'énergie négative infligeant des dégâts.",
+            "description": "Malzahar neutralise un champion ennemi et lui inflige 125/200/275 (+80% AP) pts de dégâts magiques en 2.5 sec. Une zone d'énergie négative est créée autour de sa cible, infligeant 10/15/20% (+2.5% / 100 AP) des PV max en dégâts magiques en 5 sec.",
+            "details": "Cette compétence cloue au sol les ennemis.",
+            "markup": "Malzahar <status>neutralise</status> un champion ennemi et lui inflige <magicDamage><number of=\"TotalDamageTooltip\">125/200/275 (+80% AP)</number> pts de dégâts magiques</magicDamage> en <number of=\"CCDuration\">2.5</number> sec. Une zone d'énergie négative est créée autour de sa cible, infligeant <magicDamage><number of=\"ZoneDamageTooltip\" times=\"100\" unit=\"%\">10/15/20% (+2.5% / 100 AP)</number> des PV max en dégâts magiques</magicDamage> en <number of=\"PoolDuration\">5</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts de Poigne du Néant",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Dégâts par seconde de Vide absolu",
+                    "text": "2/3/4%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BeamAPRatio": [
+                    0.8
+                ],
+                "BeamDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BeamDamageTicks": [
+                    10
+                ],
+                "BeamTetherRange": [
+                    1250
+                ],
+                "CCDuration": [
+                    2.5
+                ],
+                "MaxHealthDamage": [
+                    2,
+                    3,
+                    4
+                ],
+                "MaxHealthRatio": [
+                    0.005
+                ],
+                "NeutralMonsterDamageCap": [
+                    120
+                ],
+                "PoolDuration": [
+                    5
+                ],
+                "SuppressDuration": [
+                    2.5
+                ],
+                "ZoneDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "125/200/275 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "ZoneDamageTooltip": {
+                    "text": "10/15/20% (+2.5% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.15,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% / 100 AP",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BeamAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "125/200/275 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Malzahar neutralise un champion ennemi et lui inflige 125/200/275 (+60% AP) pts de dégâts magiques en 2.5 sec. Une zone d'énergie négative est créée autour de sa cible, infligeant 10/15/20% (+2.5% / 100 AP) des PV max en dégâts magiques en 5 sec.",
+                    "markup": "Malzahar <status>neutralise</status> un champion ennemi et lui inflige <magicDamage><number of=\"TotalDamageTooltip\">125/200/275 (+60% AP)</number> pts de dégâts magiques</magicDamage> en <number of=\"CCDuration\">2.5</number> sec. Une zone d'énergie négative est créée autour de sa cible, infligeant <magicDamage><number of=\"ZoneDamageTooltip\" times=\"100\" unit=\"%\">10/15/20% (+2.5% / 100 AP)</number> des PV max en dégâts magiques</magicDamage> en <number of=\"PoolDuration\">5</number> sec."
+                }
+            },
+            "castTime": 0.005,
+            "castRange": [
+                700
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Dégâts sur la durée",
+        "Invocation"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02396
+        }
+    ],
+    "attack": {
+        "castTime": 0.304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MalzaharBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "MalzaharCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "MalzaharBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

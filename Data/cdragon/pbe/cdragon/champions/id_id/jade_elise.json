@@ -1,0 +1,1144 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "Elise",
+    "title": "The Spider Queen",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "Spider Queen",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "Human Form: Serangan ability menyimpan Spiderling dalam kondisi tidak aktif. Spider Form: Serangan menghasilkan magic damage, dan Spiderling menyerang bersamamu.",
+            "description": "Human Form: Serangan ability menyimpan Spiderling dalam kondisi tidak aktif, hingga 2/3/4/5.\nSpider Form: Serangan menghasilkan 10/20/30/40 (+30% AP) bonus magic damage dan Spiderling kamu menyerang musuh di sekitar sebesar 10/20/30/40 (+10% AP) physical damage tiap serangan.",
+            "details": "Spiderling punya 90–260 (Level 1–18) Health, 30/50/70/90 Armor, 50/70/90/110 Magic Resist , dan cuma menerima 75% damage AoE.",
+            "markup": "<keywordMajor>Human Form</keywordMajor>: Serangan ability menyimpan <keywordMajor>Spiderling</keywordMajor> dalam kondisi tidak aktif, hingga <scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus>.<br><br><keywordMajor>Spider Form</keywordMajor>: Serangan menghasilkan <magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% AP)</number> bonus magic damage</magicDamage> dan <keywordMajor>Spiderling</keywordMajor> kamu menyerang musuh di sekitar sebesar <physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% AP)</number> physical damage</physicalDamage> tiap serangan.",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "Neurotoxin/Venomous Bite",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Human Form: Damage meningkat sesuai dengan Health musuh saat ini. Spider Form: Menerjang musuh, menghasilkan lebih banyak damage seiring dengan berkurangnya Health mereka.",
+            "description": "Human Form: Menyemburkan neurotoxin, menghasilkan 40/80/120/160/200 plus 8% (+3% / 100 AP) dari Health target saat ini sebagai magic damage. Damage berdasarkan Health dibatasi hingga 60/120/180/240/300 saat melawan monster.",
+            "details": "Spider Form: Menerjang musuh, menghasilkan 60/110/160/210/260 plus 8% (+3% / 100 AP) Health target yang hilang sebagai magic damage. Damage berdasarkan Health dibatasi hingga 60/120/180/240/300 saat melawan monster.",
+            "markup": "<keywordMajor>Human Form</keywordMajor>: Menyemburkan neurotoxin, menghasilkan <magicDamage><number of=\"BaseDamage\">40/80/120/160/200</number> plus <number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 AP)</number> dari Health target saat ini sebagai magic damage</magicDamage>. Damage berdasarkan Health dibatasi hingga <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> saat melawan monster.",
+            "levelUp": [
+                {
+                    "name": "Damage Neurotoxin",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Batas Damage Monster Neurotoxin",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Biaya Mana",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "Damage Venomous Bite",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Batas Damage Monster Venomous Bite",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% health target saat ini) (+0.03% AP × health target saat ini)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% AP × health target saat ini",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% health target saat ini",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "Venomous Bite/Neurotoxin",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "Menerjang musuh, menghasilkan lebih banyak damage seiring dengan berkurangnya Health mereka.",
+                    "description": "Spider Form: Menerjang musuh, menghasilkan 60/110/160/210/260 plus 8% (+3% / 100 AP) Health target yang hilang sebagai magic damage. Damage berdasarkan Health dibatasi hingga 60/120/180/240/300 saat melawan monster.",
+                    "details": "Human Form: Menyemburkan neurotoxin, menghasilkan 40/80/120/160/200 plus 8% (+3% / 100 AP) dari Health target saat ini sebagai magic damage. Damage berdasarkan Health dibatasi hingga 60/120/180/240/300 saat melawan monster.",
+                    "markup": "<keywordMajor>Spider Form</keywordMajor>: Menerjang musuh, menghasilkan <magicDamage><number of=\"BaseDamage\">60/110/160/210/260</number> plus <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 AP)</number> Health target yang hilang sebagai magic damage</magicDamage>. Damage berdasarkan Health dibatasi hingga <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> saat melawan monster.",
+                    "levelUp": [
+                        {
+                            "name": "Damage Neurotoxin",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "Batas Damage Monster Neurotoxin",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "Biaya Mana",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "Damage Venomous Bite",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "Batas Damage Monster Venomous Bite",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 AP",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% health target yang hilang) (+0.03% AP × health target yang hilang)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% AP × health target yang hilang",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% health target yang hilang",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "Volatile Spiderling/Skittering Frenzy",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Lepaskan Spiderling eksplosif yang mengejar musuh di sekitarnya.",
+            "description": "Human Form: Memanggil Spiderling eksplosif yang mengejar musuh di sekitar, meledak saat bersentuhan atau setelah 3 detik untuk menghasilkan 75/125/175/225/275 (+80% AP) magic damage.",
+            "details": "Spider Form Pasif: Spiderling mendapatkan 5/10/15/20/25% Attack Speed.\nAktif: Memberi kamu dan Spiderling-mu 60/80/100/120/140% Attack Speed selama 3 detik. Selama frenzy, seranganmu dan serangan Spiderling-mu memulihkan 4 (+4% AP) Health untukmu.",
+            "markup": "<keywordMajor>Human Form</keywordMajor>: Memanggil Spiderling eksplosif yang mengejar musuh di sekitar, meledak saat bersentuhan atau setelah <number of=\"TimeToExplode\">3</number> detik untuk menghasilkan <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage Volatile Spiderling",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Biaya Mana Volatile Spiderling",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Attack Speed Pasif Spiderling",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Attack Speed Skittering Frenzy",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "Skittering Frenzy",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Spiderling mendapatkan Attack Speed pasif. Aktifkan untuk meningkatkan Attack Speed Elise dan Spiderling-nya serta heal Elise saat mereka menyerang.",
+                    "description": "Spider Form Pasif: Spiderling mendapatkan 5/10/15/20/25% Attack Speed.\nAktif: Memberi kamu dan Spiderling-mu 60/80/100/120/140% Attack Speed selama 3 detik. Selama frenzy, seranganmu dan serangan Spiderling-mu memulihkan 4 (+4% AP) Health untukmu.",
+                    "details": "Human Form: Memanggil Spiderling eksplosif yang mengejar musuh di sekitar, meledak saat bersentuhan atau setelah 3 detik untuk menghasilkan 75/125/175/225/275 (+80% AP) magic damage.",
+                    "markup": "<keywordMajor>Spider Form</keywordMajor> <spellPassive>Pasif:</spellPassive> <keywordMajor>Spiderling</keywordMajor> mendapatkan <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> Attack Speed</attackSpeed>.<br><br><spellActive>Aktif:</spellActive> Memberi kamu dan <keywordMajor>Spiderling-mu</keywordMajor> <attackSpeed><number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number> Attack Speed</attackSpeed> selama <number of=\"SpiderWDuration\">3</number> detik. Selama frenzy, seranganmu dan serangan Spiderling-mu memulihkan <healing><number of=\"TotalHealing\">4 (+4% AP)</number> Health</healing> untukmu.",
+                    "levelUp": [
+                        {
+                            "name": "Damage Volatile Spiderling",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "Biaya Mana Volatile Spiderling",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "Attack Speed Pasif Spiderling",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "Attack Speed Skittering Frenzy",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% AP",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "Cocoon/Rappel",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Menembakkan cocoon yang menyebabkan stun pada musuh pertama yang terkena dan mengungkap mereka jika mereka terlihat.",
+            "description": "Human Form: Menembakkan cocoon yang menerapkan Stun selama 1.5 detik dan mengungkap target.",
+            "details": "Cocoon tidak mengungkap unit yang Tak Terlihat.",
+            "markup": "<keywordMajor>Human Form</keywordMajor>: Menembakkan cocoon yang menerapkan <status>Stun</status> selama <number of=\"HumanEDuration\">1.5</number> detik dan <status>mengungkap</status> target.",
+            "levelUp": [
+                {
+                    "name": "Cooldown Cocoon",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Cooldown Rappel",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "Rappel/Cocoon",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "Naik ke atas bersama Spiderling kamu, menjadi tidak bisa ditarget, lalu turun menyerang musuh.",
+                    "description": "Spider Form: Naik ke atas bersama Spiderling kamu, menjadi tidak bisa ditarget dan memperlihatkan musuh di sekitar. Recast ke musuh untuk turun ke mereka.",
+                    "details": "Human Form: Menembakkan cocoon yang menerapkan Stun selama 1.5 detik dan mengungkap target.",
+                    "markup": "<keywordMajor>Spider Form</keywordMajor>: Naik ke atas bersama <keywordMajor>Spiderling</keywordMajor> kamu, menjadi tidak bisa ditarget dan memperlihatkan musuh di sekitar. <recast>Recast</recast> ke musuh untuk turun ke mereka.",
+                    "levelUp": [
+                        {
+                            "name": "Cooldown Cocoon",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "Cooldown Rappel",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "Spider Form",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Bertransformasi menjadi laba-laba, mendapatkan serangan melee, Move Speed, ability baru, dan Spiderling kamu yang sedang tidak aktif.",
+            "description": "Bertransformasi menjadi Spider Form, jadi melee, menghasilkan 10/20/30/40 (+30% AP) bonus magic damage on-hit, dan memanggil Spiderling kamu yang sedang tidak aktif yang menyerang sebesar 10/20/30/40 (+10% AP) physical damage per serangannya.",
+            "details": "Kembali ke Human Form. Spiderling kamu menjadi tidak aktif.",
+            "markup": "Bertransformasi menjadi <keywordMajor>Spider Form</keywordMajor>, jadi melee, menghasilkan <magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% AP)</number> bonus magic damage</magicDamage> on-hit, dan memanggil <keywordMajor>Spiderling</keywordMajor> kamu yang sedang tidak aktif yang menyerang sebesar <physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% AP)</number> physical damage</physicalDamage> per serangannya.",
+            "levelUp": [
+                {
+                    "name": "Attack Damage Spider Form",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Attack Damage Spiderling",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Maksimum Spiderling",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "Armor Spiderling",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "Magic Resist Spiderling",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "Human Form",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "Kembali ke Human Form dan menyimpan Spiderling kamu untuk transformasi berikutnya.",
+                    "description": "Kembali ke Human Form. Spiderling kamu menjadi tidak aktif.",
+                    "details": "Bertransformasi menjadi Spider Form, jadi melee, menghasilkan 10/20/30/40 (+30% AP) bonus magic damage on-hit, dan memanggil Spiderling kamu yang sedang tidak aktif yang menyerang sebesar 10/20/30/40 (+10% AP) physical damage per serangannya.",
+                    "markup": "Kembali ke <keywordMajor>Human Form</keywordMajor>. <keywordMajor>Spiderling</keywordMajor> kamu menjadi tidak aktif.",
+                    "levelUp": [
+                        {
+                            "name": "Attack Damage Spider Form",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Attack Damage Spiderling",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Maksimum Spiderling",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "Armor Spiderling",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "Magic Resist Spiderling",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Shapeshift",
+        "Burst"
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

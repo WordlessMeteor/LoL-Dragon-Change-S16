@@ -1,0 +1,635 @@
+{
+    "id": 60006,
+    "alias": "Jade_Urgot",
+    "name": "Urgot",
+    "title": "Der Stolz des Scharfrichters",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60006.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 22.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 51.6,
+        "attackDamagePerLevel": 3.6,
+        "attackRange": 425,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 526,
+        "healthPerLevel": 89,
+        "healthRegen": 1.22,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 275,
+        "manaPerLevel": 55,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 155.5556,
+        "selectionRadius": 136.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_UrgotPassive",
+            "name": "Zhaunberührter Bolzenverstärker",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgot_passive.png",
+            "ranks": 1,
+            "summary": "Urgots normale Angriffe und Säurejäger verringern kurzzeitig den Schaden seiner Ziele.",
+            "description": "Urgots Angriffe und Säurejäger verringern den Schaden seines Ziels 2.5 Sekunden lang um 15%.",
+            "markup": "Urgots Angriffe und <spellName>Säurejäger</spellName> verringern den Schaden seines Ziels <number of=\"Duration\">2.5</number> Sekunden lang um <number of=\"DamageReduction\" times=\"100\" unit=\"%\">15%</number>.",
+            "values": {
+                "DamageReduction": [
+                    0.15
+                ],
+                "Duration": [
+                    2.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_UrgotQ",
+            "name": "Säurejäger",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotacidhunter.png",
+            "ranks": 5,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Urgot feuert ein Säurejäger-Geschoss ab, das dem ersten getroffenen Gegner Schaden zufügt. Säurejäger erfasst Gegner, die von „Noxianische Ätzladung“ betroffen sind.",
+            "description": "Urgot feuert eine Rakete ab, die 10/40/70/100/130 (+85% AD) normalen Schaden verursacht.\nWird ein Ziel anvisiert, das von Noxischen Ätzladung betroffen ist, wird eine Raketenzielerfassung ausgelöst.",
+            "markup": "Urgot feuert eine Rakete ab, die <physicalDamage><number of=\"TotalDamage\">10/40/70/100/130 (+85% AD)</number> normalen Schaden</physicalDamage> verursacht.<br><br>Wird ein Ziel anvisiert, das von <spellName>Noxischen Ätzladung</spellName> betroffen ist, wird eine Raketenzielerfassung ausgelöst.",
+            "levelUp": [
+                {
+                    "name": "Grundschaden",
+                    "text": "10/40/70/100/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/40/70/100/130 (+85% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "85% AD",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotQ_Home",
+                    "speed": 1800,
+                    "width": 10,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotQ_Line",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_UrgotW",
+            "name": "Terrorkondensator",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotterrorcapacitor.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                490
+            ],
+            "summary": "Urgot lädt seinen Kondensator auf, um einen Schild zu erhalten. Solange der Schild aktiv ist, verlangsamen Urgots Angriffe und Säurejäger Ziele.",
+            "description": "Urgot erhält 7 Sekunden lang einen Schild in Höhe von 60/100/140/180/220 (+80% AP) (+8% maximales Mana). Solange der Schild aktiv ist, verlangsamen Urgots Angriffe und Säurejäger 1.5 Sekunden lang um 20/25/30/35/40%.",
+            "markup": "Urgot erhält <number of=\"Duration\">7</number> Sekunden lang einen <shield>Schild in Höhe von <number of=\"TotalShield\">60/100/140/180/220 (+80% AP) (+8% maximales Mana)</number></shield>. Solange der Schild aktiv ist, <status>verlangsamen</status> Urgots Angriffe und <spellName>Säurejäger</spellName> <number of=\"SlowDuration\">1.5</number> Sekunden lang um <number of=\"MoveSpeedModifier\" unit=\"%\">20/25/30/35/40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Schildstärke",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    7
+                ],
+                "ManaRatio": [
+                    0.08
+                ],
+                "MoveSpeedModifier": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ShieldAmount": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "60/100/140/180/220 (+80% AP) (+8% maximales Mana)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "8% maximales Mana",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "displayRange": [
+                490
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_UrgotE",
+            "name": "Noxianische Ätzladung",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotcorrosivecharge.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Urgot feuert eine Ätzladung ab, die Gegnern in einem Gebiet Schaden zufügt und ihre Rüstung reduziert.",
+            "description": "Urgot feuert eine Ätzladung ab, die die Rüstung von Gegnern um 12/14/16/18/20% verringert und über 5 Sekunden 75/130/185/240/295 (+60% zusätzlicher Angriffsschaden) normalen Schaden verursacht.",
+            "markup": "Urgot feuert eine Ätzladung ab, die die Rüstung von Gegnern um <number of=\"ArmourReduction\" times=\"-100\" unit=\"%\">12/14/16/18/20%</number> verringert und über <number of=\"Duration\">5</number> Sekunden <physicalDamage><number of=\"TotalDamage\">75/130/185/240/295 (+60% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht.",
+            "levelUp": [
+                {
+                    "name": "Grundschaden",
+                    "text": "75/130/185/240/295"
+                },
+                {
+                    "name": "Rüstungsverringerung (%)",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -0.12,
+                    -0.14,
+                    -0.16,
+                    -0.18,
+                    -0.2
+                ],
+                "BaseDamage": [
+                    75,
+                    130,
+                    185,
+                    240,
+                    295
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/130/185/240/295 (+60% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                130,
+                                185,
+                                240,
+                                295
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotCorrosiveDebuff",
+                    "speed": 1750,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotE_Boom",
+                    "speed": 1500,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_UrgotR",
+            "name": "Hyperkinetischer Positionsumkehrer",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotpositionreverser.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550,
+                700,
+                850
+            ],
+            "summary": "Urgot lädt seinen hyperkinetischen Positionsumkehrer und tauscht seine Position mit der seines Ziels. Sein Ziel wird für die Dauer der Kanalisierung unterdrückt. Er erhält nach dem Wechsel erhöhte Rüstung und Magieresistenz.",
+            "description": "Urgot unterdrückt einen gegnerischen Champion und kanalisiert 1 Sekunde lang. Bei Erfolg tauscht er mit seinem Ziel die Position und verlangsamt es 3 Sekunden lang um 40%.\nUrgot erhält zu Beginn der Kanalisierung 5 Sekunden lang 60/90/120 Rüstung und Magieresistenz.",
+            "markup": "Urgot <status>unterdrückt</status> einen gegnerischen Champion und kanalisiert <number of=\"ChannelDuration\">1</number> Sekunde lang. Bei Erfolg tauscht er mit seinem Ziel die Position und <status>verlangsamt</status> es <number of=\"SlowDuration\">3</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>.<br><br>Urgot erhält zu Beginn der Kanalisierung <number of=\"DefenseDuration\">5</number> Sekunden lang <scaleArmor><number of=\"DefenseIncrease\">60/90/120</number> Rüstung</scaleArmor> und <scaleMR>Magieresistenz</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Reichweite",
+                    "text": "550/700/850"
+                },
+                {
+                    "name": "Rüstung/Magieresistenz",
+                    "text": "60/90/120"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ChannelDuration": [
+                    1
+                ],
+                "DefenseDuration": [
+                    5
+                ],
+                "DefenseIncrease": [
+                    60,
+                    90,
+                    120
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotR_Missile",
+                    "speed": 1000,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotR_Missile2",
+                    "speed": 1000,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                550,
+                700,
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Duellant",
+        "Kontinuierlicher Schaden"
+    ],
+    "attack": {
+        "castTime": 0.20010245,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_UrgotBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_UrgotCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UrgotBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UrgotBasicAttack3_JAde",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

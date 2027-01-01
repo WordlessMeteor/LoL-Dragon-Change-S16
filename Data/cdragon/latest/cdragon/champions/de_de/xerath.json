@@ -1,0 +1,955 @@
+{
+    "id": 101,
+    "alias": "Xerath",
+    "name": "Xerath",
+    "title": "der aufgestiegene Magier",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/101.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 106,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 22,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "XerathAscended2",
+            "name": "Manareserve",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_passive1.png",
+            "ranks": 1,
+            "summary": "Xeraths normale Angriffe stellen regelmäßig Mana wieder her. Wenn Xerath eine Einheit tötet, wird diese Abklingzeit verringert.",
+            "description": "Alle 16 Sekunden stellt Xeraths nächster Angriff gegen einen Champion 60–390 (Stufe 1–18) Mana wieder her. Er stellt 30–195 (Stufe 1–18) Mana wieder her, wenn Xerath Vasallen, Dschungelmonster oder Gebäude angreift.\nWenn Xerath eine Einheit tötet, wird diese Abklingzeit um 3.5 Sekunden verringert.",
+            "markup": "Alle 16 Sekunden stellt Xeraths nächster Angriff gegen einen Champion <scaleMana><number of=\"ChampionManaRestoreTT\">60–390 (Stufe 1–18)</number> Mana</scaleMana> wieder her. Er stellt <scaleMana><number of=\"MinionManaRestoreTT\">30–195 (Stufe 1–18)</number> Mana</scaleMana> wieder her, wenn Xerath Vasallen, Dschungelmonster oder Gebäude angreift.<br><br>Wenn Xerath eine Einheit tötet, wird diese Abklingzeit um <number of=\"CooldownKillRefund\">3.5</number> Sekunden verringert.",
+            "values": {
+                "CooldownKillRefund": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "ChampionManaRestoreTT": {
+                    "text": "60–390 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                66,
+                                72,
+                                84,
+                                96,
+                                108,
+                                126,
+                                144,
+                                162,
+                                180,
+                                204,
+                                228,
+                                252,
+                                276,
+                                300,
+                                330,
+                                360,
+                                390
+                            ]
+                        }
+                    ]
+                },
+                "MinionManaRestoreTT": {
+                    "text": "30–195 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                33,
+                                36,
+                                42,
+                                48,
+                                54,
+                                63,
+                                72,
+                                81,
+                                90,
+                                102,
+                                114,
+                                126,
+                                138,
+                                150,
+                                165,
+                                180,
+                                195
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "XerathArcanopulseChargeUp",
+            "name": "Arkanpuls",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "recharge": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "range": [
+                750
+            ],
+            "summary": "Feuert einen weitreichenden Energiestrahl, der an allen getroffenen Zielen magischen Schaden verursacht.",
+            "description": "Aufladungsbeginn: Xerath lädt einen arkanen Strahl auf und verlangsamt sich selbst schrittweise um bis zu 50 %.\nAuslösen: Xerath feuert den Strahl ab, der 70/110/150/190/230 (+90% AP) magischen Schaden verursacht. Die Reichweite erhöht sich mit der Aufladungszeit.",
+            "details": "Wenn Xerath den Strahl nicht abfeuert, wird die Hälfte der Kosten zurückerstattet.",
+            "markup": "<charge>Aufladungsbeginn:</charge> Xerath lädt einen arkanen Strahl auf und <status>verlangsamt</status> sich selbst schrittweise um bis zu 50 %. <br><br><release>Auslösen:</release> Xerath feuert den Strahl ab, der <magicDamage><number of=\"TooltipTotalDamage\">70/110/150/190/230 (+90% AP)</number> magischen Schaden</magicDamage> verursacht. Die Reichweite erhöht sich mit der Aufladungszeit.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "ChargeTime": [
+                    4
+                ],
+                "ManaRefundFail": [
+                    0.5
+                ],
+                "RampingSlow": [
+                    0.1
+                ],
+                "RangeGrowthMult": [
+                    1.5
+                ],
+                "RectangleWidth": [
+                    145
+                ],
+                "StartRangePercent": [
+                    0.5
+                ],
+                "StartingSelfSlow": [
+                    -0.2
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/110/150/190/230 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            140,
+                            180,
+                            220,
+                            260
+                        ]
+                    },
+                    "formulas": {
+                        "TooltipTotalDamage": {
+                            "text": "100/140/180/220/260 (+90% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Aufladungsbeginn: Xerath lädt einen arkanen Strahl auf und verlangsamt sich selbst schrittweise um bis zu 50 %.\nAuslösen: Xerath feuert den Strahl ab, der 100/140/180/220/260 (+90% AP) magischen Schaden verursacht. Die Reichweite erhöht sich mit der Aufladungszeit.",
+                    "markup": "<charge>Aufladungsbeginn:</charge> Xerath lädt einen arkanen Strahl auf und <status>verlangsamt</status> sich selbst schrittweise um bis zu 50 %. <br><br><release>Auslösen:</release> Xerath feuert den Strahl ab, der <magicDamage><number of=\"TooltipTotalDamage\">100/140/180/220/260 (+90% AP)</number> magischen Schaden</magicDamage> verursacht. Die Reichweite erhöht sich mit der Aufladungszeit."
+                }
+            },
+            "castTime": 0.005,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                750
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "XerathArcaneBarrage2",
+            "name": "Auge der Zerstörung",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Beschwört ein Trommelfeuer aus arkaner Energie, das Gegner im Wirkbereich verlangsamt und magischen Schaden verursacht. Ziele im Zentrum erleiden zusätzlichen Schaden und werden stärker verlangsamt.",
+            "description": "Xerath ruft einen Stoß arkaner Energie herab, der 50/85/120/155/190 (+65% AP) magischen Schaden verursacht und 2.5 Sekunden lang um 25% verlangsamt. Gegner im Zentrum erleiden stattdessen\n83.35/141.7/200/258.39/316.73 (+108.36% AP) magischen Schaden und werden um 60/65/70/75/80% verlangsamt. Dieser Effekt fällt über 2.5 Sekunden ab.",
+            "details": "Verstärkte Verlangsamung fällt auf 25% ab.",
+            "markup": "Xerath ruft einen Stoß arkaner Energie herab, der <magicDamage><number of=\"TotalDamage\">50/85/120/155/190 (+65% AP)</number> magischen Schaden</magicDamage> verursacht und <number of=\"SlowDuration\">2.5</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number> <status>verlangsamt</status>. Gegner im Zentrum erleiden stattdessen<br><magicDamage><number of=\"SweetSpotTotalDamage\">83.35/141.7/200/258.39/316.73 (+108.36% AP)</number> magischen Schaden</magicDamage> und werden um <number of=\"SweetSpotSlowAmount\" times=\"100\" unit=\"%\">60/65/70/75/80%</number> <status>verlangsamt</status>. Dieser Effekt fällt über <number of=\"SlowDuration\">2.5</number> Sekunden ab.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "Max. Verlangsamung",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "DamageDelay": [
+                    0.5
+                ],
+                "MultiplicativeSlowDecayRate": [
+                    0.8
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SweetSpotMultiplier": [
+                    1.667
+                ],
+                "SweetSpotSlowAmount": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "SweetSpotTotalDamage": {
+                    "text": "83.35/141.7/200/258.39/316.73 (+108.36% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                83.35,
+                                141.695,
+                                200.04,
+                                258.385,
+                                316.73
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "108.36% AP",
+                            "values": [
+                                1.08355
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "SweetSpotTotalDamage": {
+                            "text": "150/208.38/266.72/325.07/383.41 (+108.36% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150.03,
+                                        208.375,
+                                        266.72,
+                                        325.065,
+                                        383.41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108.36% AP",
+                                    "values": [
+                                        1.08355
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Xerath ruft einen Stoß arkaner Energie herab, der 90/125/160/195/230 (+65% AP) magischen Schaden verursacht und 2.5 Sekunden lang um 40% verlangsamt. Gegner im Zentrum erleiden stattdessen\n150/208.38/266.72/325.07/383.41 (+108.36% AP) magischen Schaden und werden um 60/65/70/75/80% verlangsamt. Dieser Effekt fällt über 2.5 Sekunden ab.",
+                    "markup": "Xerath ruft einen Stoß arkaner Energie herab, der <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+65% AP)</number> magischen Schaden</magicDamage> verursacht und <number of=\"SlowDuration\">2.5</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> <status>verlangsamt</status>. Gegner im Zentrum erleiden stattdessen<br><magicDamage><number of=\"SweetSpotTotalDamage\">150/208.38/266.72/325.07/383.41 (+108.36% AP)</number> magischen Schaden</magicDamage> und werden um <number of=\"SweetSpotSlowAmount\" times=\"100\" unit=\"%\">60/65/70/75/80%</number> <status>verlangsamt</status>. Dieser Effekt fällt über <number of=\"SlowDuration\">2.5</number> Sekunden ab."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "XerathMageSpear",
+            "name": "Schockkugel",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Fügt Gegnern magischen Schaden zu und betäubt sie.",
+            "description": "Xerath feuert eine Kugel purer Magie ab, die den ersten getroffenen Gegner bis zu 2.25 Sekunden lang abhängig von der zurückgelegten Distanz betäubt und 70/100/130/160/190 (+45% AP) magischen Schaden verursacht.",
+            "details": "Die Mindestdauer der Betäubung beträgt 0,75 Sekunden.",
+            "markup": "Xerath feuert eine Kugel purer Magie ab, die den ersten getroffenen Gegner bis zu <number of=\"MaxStunDuration\">2.25</number> Sekunden lang abhängig von der zurückgelegten Distanz <status>betäubt</status> und <magicDamage><number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% AP)</number> magischen Schaden</magicDamage> verursacht.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MaxStunDuration": [
+                    2.25
+                ],
+                "MinStunDuration": [
+                    0.75
+                ],
+                "Range": [
+                    1125
+                ],
+                "StunScaling_RoughAverageWillBeThisNumber_Every100RangeForTheAdditionalStun_AddedTo_5_": [
+                    0.17
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/100/130/160/190 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxStunDuration": [
+                            2.5
+                        ],
+                        "MinStunDuration": [
+                            1.25
+                        ]
+                    },
+                    "description": "Xerath feuert eine Kugel purer Magie ab, die den ersten getroffenen Gegner bis zu 2.5 Sekunden lang abhängig von der zurückgelegten Distanz betäubt und 70/100/130/160/190 (+45% AP) magischen Schaden verursacht.",
+                    "markup": "Xerath feuert eine Kugel purer Magie ab, die den ersten getroffenen Gegner bis zu <number of=\"MaxStunDuration\">2.5</number> Sekunden lang abhängig von der zurückgelegten Distanz <status>betäubt</status> und <magicDamage><number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% AP)</number> magischen Schaden</magicDamage> verursacht."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "XerathMageSpearMissile",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "XerathLocusOfPower2",
+            "name": "Arkanes Ritual",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5000
+            ],
+            "summary": "Xerath macht sich selbst bewegungsunfähig und erhält etliche Trommelfeuerladungen.",
+            "description": "Xerath steigt zu seiner wahren Form auf und kanalisiert 10 Sekunden lang. Während dieser Zeit kann er die Fähigkeit bis zu 4/5/6-mal reaktivieren.\nReaktivierung: Xerath feuert ein magisches Artilleriegeschoss ab, das 170/220/270 (+45% AP) magischen Schaden verursacht. Für jeden getroffenen Champion verursacht die Artillerie zusätzlich 20/25/30 (+5% AP) magischen Schaden.",
+            "details": "Wenn Xerath die Fähigkeit überhaupt nicht reaktiviert, wird ihre Abklingzeit um 50% verringert.",
+            "markup": "Xerath steigt zu seiner wahren Form auf und kanalisiert <number of=\"Duration\">10</number> Sekunden lang. Während dieser Zeit kann er die Fähigkeit bis zu <number of=\"NumberOfShots\">4/5/6</number>-mal <recast>reaktivieren</recast>.<br><br><recast>Reaktivierung:</recast> Xerath feuert ein magisches Artilleriegeschoss ab, das <magicDamage><number of=\"TooltipTotalDamage\">170/220/270 (+45% AP)</number> magischen Schaden</magicDamage> verursacht. Für jeden getroffenen Champion verursacht die Artillerie zusätzlich <magicDamage><number of=\"RampDamageCalc\">20/25/30 (+5% AP)</number> magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "170/220/270"
+                },
+                {
+                    "name": "Anzahl der Schüsse",
+                    "text": "4/5/6"
+                },
+                {
+                    "name": "Nachfolgender zusätzlicher Schaden",
+                    "text": "20/25/30"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    200
+                ],
+                "BaseDamage": [
+                    170,
+                    220,
+                    270
+                ],
+                "CDPerShot": [
+                    0.6
+                ],
+                "Duration": [
+                    10
+                ],
+                "FailCastRefund": [
+                    0.5
+                ],
+                "NumberOfShots": [
+                    4,
+                    5,
+                    6
+                ],
+                "RampBaseDamage": [
+                    20,
+                    25,
+                    30
+                ]
+            },
+            "formulas": {
+                "RampDamageCalc": {
+                    "text": "20/25/30 (+5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TooltipTotalDamage": {
+                    "text": "170/220/270 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            250,
+                            300,
+                            350
+                        ],
+                        "RampBaseDamage": [
+                            30,
+                            35,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RampDamageCalc": {
+                            "text": "30/35/40 (+5% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% AP",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipTotalDamage": {
+                            "text": "250/300/350 (+45% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        250,
+                                        300,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% AP",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Xerath steigt zu seiner wahren Form auf und kanalisiert 10 Sekunden lang. Während dieser Zeit kann er die Fähigkeit bis zu 4/5/6-mal reaktivieren.\nReaktivierung: Xerath feuert ein magisches Artilleriegeschoss ab, das 250/300/350 (+45% AP) magischen Schaden verursacht. Für jeden getroffenen Champion verursacht die Artillerie zusätzlich 30/35/40 (+5% AP) magischen Schaden.",
+                    "markup": "Xerath steigt zu seiner wahren Form auf und kanalisiert <number of=\"Duration\">10</number> Sekunden lang. Während dieser Zeit kann er die Fähigkeit bis zu <number of=\"NumberOfShots\">4/5/6</number>-mal <recast>reaktivieren</recast>.<br><br><recast>Reaktivierung:</recast> Xerath feuert ein magisches Artilleriegeschoss ab, das <magicDamage><number of=\"TooltipTotalDamage\">250/300/350 (+45% AP)</number> magischen Schaden</magicDamage> verursacht. Für jeden getroffenen Champion verursacht die Artillerie zusätzlich <magicDamage><number of=\"RampDamageCalc\">30/35/40 (+5% AP)</number> magischen Schaden</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "missiles": [
+                {
+                    "spell": "XerathLocusPulse",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Fernbeschuss",
+        "Flächenschaden"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01862
+        },
+        {
+            "position": "UTILITY",
+            "share": 0.01423
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "XerathBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "XerathCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "XerathBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

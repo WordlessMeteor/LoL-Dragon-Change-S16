@@ -1,0 +1,659 @@
+{
+    "id": 60028,
+    "alias": "Jade_Evelynn",
+    "name": "イブリン",
+    "title": "幻妖のアサシン",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60028.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 20,
+        "armorPerLevel": 4,
+        "attackDamage": 51.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 90,
+        "healthRegen": 1.89,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 45,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_EvelynnPassive",
+            "name": "シャドウ ウォーク",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_shadowwalk.png",
+            "ranks": 1,
+            "summary": "非戦闘状態になると「カモフラージュ」状態になり、近くにいる敵チャンピオンまたは真の視界でしか可視化されなくなる。ステルス状態の間、マナを急速に回復する。",
+            "description": "影に潜んでカモフラージュ状態になり、毎秒0.8% 最大マナマナを回復する。\nスキルを使用するか、ダメージを受けるか、ダメージを与えると、6秒間カモフラージュ状態が解除される。",
+            "details": "カモフラージュ状態のユニットは敵チャンピオンが検出範囲内に入ってこない限り可視化されない。",
+            "markup": "影に潜んで<keywordStealth>カモフラージュ</keywordStealth>状態になり、毎秒<scaleMana><number of=\"{1200d33e}\">0.8% 最大マナ</number>マナ</scaleMana>を回復する。<br><br>スキルを使用するか、ダメージを受けるか、ダメージを与えると、<number of=\"StealthLockoutTimer\">6</number>秒間<keywordStealth>カモフラージュ</keywordStealth>状態が解除される。",
+            "values": {
+                "ManaRegenRatio": [
+                    0.8
+                ],
+                "StealthLockoutTimer": [
+                    6
+                ]
+            },
+            "formulas": {
+                "{1200d33e}": {
+                    "text": "0.8% 最大マナ",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "0.8% 最大マナ",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EvelynnQ",
+            "name": "ヘイトスパイク",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_onlyhelltopay.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                16,
+                22,
+                28,
+                34,
+                40
+            ],
+            "costText": "16/22/28/34/40 マナ",
+            "range": [
+                525
+            ],
+            "summary": "地面から一直線に貫通するトゲを放ち、命中した敵ユニットにダメージを与える。",
+            "description": "地面から一直線に貫通するトゲを近くの敵に放ち、命中したすべての敵に40/60/80/100/120 (+45% 魔力) (+50% 増加攻撃力)の魔法ダメージを与える。\nヘイトスパイクは、イブリンが直前に攻撃した敵を優先する。",
+            "markup": "地面から一直線に貫通するトゲを近くの敵に放ち、命中したすべての敵に<magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+45% 魔力) (+50% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与える。<br><br><spellName>ヘイトスパイク</spellName>は、イブリンが直前に攻撃した敵を優先する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+45% 魔力) (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔力",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_EvelynnQMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 2000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                525
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EvelynnW",
+            "name": "ダークフレンジー",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_readytobetray.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "summary": "スキルが敵チャンピオンに命中すると、自動効果で移動速度が増加する。発動すると、自身にかけられているスロウ効果を解除し、短時間、移動速度が大幅に増加する。",
+            "description": "自動効果: 敵チャンピオンにスキルが命中すると、3秒間、移動速度が4/8/12/16/20増加する(この効果は最大4回までスタックする)。\n発動効果: 自身にかけられているすべてのスロウ効果を解除し、3秒間、移動速度が30/40/50/60/70%増加する。\nチャンピオンからキルまたはアシストを獲得するとダークフレンジーのクールダウンが解消される。",
+            "markup": "<spellPassive>自動効果:</spellPassive> 敵チャンピオンにスキルが命中すると、<number of=\"PassiveDuration\">3</number>秒間、<speed>移動速度が<number of=\"PassiveMS\">4/8/12/16/20</number></speed>増加する(この効果は最大<number of=\"MaxPassiveStacks\">4</number>回までスタックする)。<br><br><spellActive>発動効果:</spellActive> 自身にかけられているすべてのスロウ効果を解除し、<number of=\"ActiveDuration\">3</number>秒間、<speed>移動速度が<number of=\"ActiveMS\" times=\"100\" unit=\"%\">30/40/50/60/70%</number></speed>増加する。<br><br>チャンピオンからキルまたはアシストを獲得すると<spellName>ダークフレンジー</spellName>のクールダウンが解消される。",
+            "levelUp": [
+                {
+                    "name": "自動効果による増加移動速度",
+                    "text": "4/8/12/16/20"
+                },
+                {
+                    "name": "発動効果による増加移動速度",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    3
+                ],
+                "ActiveMS": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxPassiveStacks": [
+                    4
+                ],
+                "PassiveDuration": [
+                    3
+                ],
+                "PassiveMS": [
+                    4,
+                    8,
+                    12,
+                    16,
+                    20
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EvelynnE",
+            "name": "ラベージ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_ravage.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                225
+            ],
+            "summary": "対象を2回斬りつけ、それぞれの攻撃でダメージを与える。その後、自身の攻撃速度が短時間増加する。",
+            "description": "対象を2回斬りつけ、合計70/110/150/190/230 (+100% 魔力) (+100% 増加攻撃力)の魔法ダメージを与える。その後、3秒間、攻撃速度が60/75/90/105/120%増加する。",
+            "markup": "対象を<number of=\"NumberOfStrikes\">2</number>回斬りつけ、合計<magicDamage><number of=\"TotalDamageTooltip\">70/110/150/190/230 (+100% 魔力) (+100% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与える。その後、<number of=\"AttackSpeedDuration\">3</number>秒間、<attackSpeed>攻撃速度が<number of=\"AttackSpeed\" times=\"100\" unit=\"%\">60/75/90/105/120%</number></attackSpeed>増加する。",
+            "levelUp": [
+                {
+                    "name": "攻撃ごとのダメージ",
+                    "text": "35/55/75/95/115"
+                },
+                {
+                    "name": "攻撃速度",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "DamagePerStrike": [
+                    35,
+                    55,
+                    75,
+                    95,
+                    115
+                ],
+                "NumberOfStrikes": [
+                    2
+                ],
+                "TooltipADRatio": [
+                    1
+                ],
+                "TooltipAPRatio": [
+                    1
+                ],
+                "TooltipDamageMax": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "70/110/150/190/230 (+100% 魔力) (+100% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{bc63ae25}": {
+                    "text": "35/55/75/95/115 (+50% 魔力) (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                55,
+                                75,
+                                95,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                225
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EvelynnR",
+            "name": "苦悶の抱擁",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_agonysembrace.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                120,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                650
+            ],
+            "summary": "地面からトゲを出現させ、範囲内の敵にダメージとスロウ効果を与える。その後、命中した敵チャンピオンの数に応じて耐久値が増加するシールドを獲得する。",
+            "description": "指定範囲内のすべての敵を串刺しにし、現在体力の15/20/25% (+1% / 100 魔力)にあたる魔法ダメージを与え、2秒間、30/50/70%のスロウ効果を付与する。\n敵の苦痛を吸い取り、命中した敵チャンピオン1体につき耐久値150/225/300のシールドを獲得する。このシールドは最大6秒間持続する。",
+            "markup": "指定範囲内のすべての敵を串刺しにし、<magicDamage>現在体力の<number of=\"TotalDamage\" unit=\"%\">15/20/25% (+1% / 100 魔力)</number>にあたる魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">2</number>秒間、<number of=\"Slow\" times=\"100\" unit=\"%\">30/50/70%</number>の<status>スロウ効果</status>を付与する。<br><br>敵の苦痛を吸い取り、命中した敵チャンピオン1体につき<shield>耐久値<number of=\"ShieldAmount\">150/225/300</number>のシールド</shield>を獲得する。このシールドは最大<number of=\"ShieldDuration\">6</number>秒間持続する。",
+            "levelUp": [
+                {
+                    "name": "現在体力%",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "30/50/70%"
+                },
+                {
+                    "name": "シールド量",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "150/120/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    15,
+                    20,
+                    25
+                ],
+                "ShieldAmount": [
+                    150,
+                    225,
+                    300
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "Slow": [
+                    0.3,
+                    0.5,
+                    0.7
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/20/25 (+1% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% 魔力",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnRShield_FakeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        9999
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "ステルス",
+        "バースト"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

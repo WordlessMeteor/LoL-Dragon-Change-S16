@@ -1,0 +1,876 @@
+{
+    "id": 60236,
+    "alias": "Jade_Lucian",
+    "name": "Lucian",
+    "title": "El Purificador",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60236.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 18,
+        "armorPerLevel": 3,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 80,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 271,
+        "manaPerLevel": 41,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LucianPassive",
+            "name": "Balas Luminosas",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_passive.png",
+            "ranks": 1,
+            "summary": "Cuando Lucian usa una habilidad, su siguiente ataque dispara dos veces.",
+            "description": "Después de lanzar un hechizo, el siguiente ataque básico de Lucian dentro de 6 seg dispara dos veces.\nEl segundo disparo inflige 50% DA de daño físico a campeones y estructuras enemigas, y aplica efectos al impacto. Los súbditos y monstruos reciben 100% DA de daño físico del segundo disparo.",
+            "markup": "Después de lanzar un hechizo, el siguiente ataque básico de Lucian dentro de <number of=\"OnhitPassiveDuration\">6</number> seg dispara dos veces.<br><br>El segundo disparo inflige <physicalDamage><number of=\"TotalDamage\">50% DA</number> de daño físico</physicalDamage> a campeones y estructuras enemigas, y aplica efectos al impacto. Los súbditos y monstruos reciben <physicalDamage><number of=\"MinionDamage\">100% DA</number> de daño físico</physicalDamage> del segundo disparo.",
+            "values": {
+                "NumAuto": [
+                    2
+                ],
+                "OnhitPassiveDuration": [
+                    6
+                ],
+                "PassiveADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "100% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% DA",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_LucianPAttributionMissile",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPAttributionMissile2",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveAttack",
+                    "speed": 2800,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveShot",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveShotDummy",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LucianQ",
+            "name": "Luz Lacerante",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Maná",
+            "range": [
+                550
+            ],
+            "summary": "Lucian dispara un proyectil de luz perforante a través de un objetivo.",
+            "description": "Lucian dispara un rayo de luz perforante a través de una unidad enemiga, lo que inflige 80/110/140/170/200 (+60/75/90/105/120% DA adicional) de daño físico a los enemigos en una línea. Inflige 60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% DA adicional) de daño a súbditos.",
+            "markup": "Lucian dispara un rayo de luz perforante a través de una unidad enemiga, lo que inflige <physicalDamage><number of=\"TotalDamage\">80/110/140/170/200 (+60/75/90/105/120% DA adicional)</number> de daño físico</physicalDamage> a los enemigos en una línea. Inflige <physicalDamage><number of=\"{341aec2a}\">60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% DA adicional)</number> de daño</physicalDamage> a súbditos.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Daño de ataque adicional",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BonusADRatio": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "MinionPenalty": [
+                    0.75
+                ],
+                "Range": [
+                    1150
+                ],
+                "Width": [
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+60/75/90/105/120% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60/75/90/105/120% DA adicional",
+                            "values": [
+                                0.6,
+                                0.75,
+                                0.9,
+                                1.05,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{341aec2a}": {
+                    "text": "60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                82.5,
+                                105,
+                                127.5,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45/56.25/67.5/78.75/90% DA adicional",
+                            "values": [
+                                0.45,
+                                0.5625,
+                                0.675,
+                                0.7875,
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LucianW",
+            "name": "Resplandor Ardiente",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "range": [
+                1000
+            ],
+            "summary": "Lucian dispara un misil que explota en forma de estrella y marca a los enemigos. Lucian obtiene velocidad de movimiento al atacar enemigos marcados.",
+            "description": "Lucian dispara un proyectil que explota al impactar con un enemigo o al llegar al final de su trayectoria. La explosión inflige 60/100/140/180/220 (+90% PH) (+60% DA adicional) de daño mágico y marca a los enemigos durante 6 seg.\nInfligir daño a objetivos marcados le otorga a Lucian 40 de Velocidad de Movimiento durante 2 seg.",
+            "markup": "Lucian dispara un proyectil que explota al impactar con un enemigo o al llegar al final de su trayectoria. La explosión inflige <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+90% PH) (+60% DA adicional)</number> de daño mágico</magicDamage> y marca a los enemigos durante <number of=\"DebuffDuration\">6</number> seg.<br><br>Infligir daño a objetivos marcados le otorga a Lucian <speed><number of=\"MoveSpeedAmount\">40</number> de Velocidad de Movimiento</speed> durante <number of=\"BuffDuration\">2</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "CrossWidth": [
+                    110
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "ImpactRangeCheck": [
+                    700
+                ],
+                "MinimumRange": [
+                    350
+                ],
+                "MoveSpeedAmount": [
+                    40
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/100/140/180/220 (+90% PH) (+60% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% DA adicional",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3,
+            "missiles": [
+                {
+                    "spell": "Jade_LucianWMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LucianE",
+            "name": "Persecución Implacable",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                45,
+                30,
+                15,
+                0
+            ],
+            "costText": "60/45/30/15/0 Maná",
+            "range": [
+                445
+            ],
+            "summary": "Lucian se desplaza una distancia corta y elimina todos los efectos de ralentización.",
+            "description": "Lucian se desplaza una distancia corta y elimina todos los efectos de ralentización. Si Lucian consigue asesinatos de un enemigo mientras El Sacrificio está activo, el enfriamiento de Persecución Implacable se restablece.",
+            "markup": "Lucian se desplaza una distancia corta y elimina todos los efectos de <status>ralentización</status>. Si Lucian consigue asesinatos de un enemigo mientras <spellName>El Sacrificio</spellName> está activo, el enfriamiento de <spellName>Persecución Implacable</spellName> se restablece.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "60/45/30/15/0"
+                }
+            ],
+            "values": {
+                "CDRefundBase": [
+                    1
+                ],
+                "CDRefundChampion": [
+                    2
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxDistance": [
+                    425
+                ],
+                "MinDistance": [
+                    200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                445
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LucianR",
+            "name": "El Sacrificio",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                75,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1400
+            ],
+            "summary": "Lucian libera un torrente de disparos de sus armas.",
+            "description": "Lucian se mueve libremente mientras dispara una ráfaga continua en una sola dirección durante 3 seg. Sus disparos impactan al primer enemigo que alcanzan y cada uno inflige 40/50/60 (+10% PH) (+25% DA adicional) de daño físico. La cantidad de disparos escala con su velocidad de ataque.\nTotal en 12.44/13.42/14.41 (+4.93/5.92/6.91 × velocidad de ataque adicional) disparos: 497.4/671.1/864.54 (+124.35/134.22/144.09% PH) (+310.88/335.55/360.23% DA adicional) (+197.4/296.1/414.54 × velocidad de ataque adicional) (+49.35/59.22/69.09% PH × velocidad de ataque adicional) (+123.38/148/172.73% DA adicional × velocidad de ataque adicional) de daño físico.\nEl Sacrificio inflige un 400% de daño a súbditos.",
+            "details": "Lucian puede usar Persecución Implacable durante El Sacrificio.\nRelanzar El Sacrificio la cancela antes de tiempo.",
+            "markup": "Lucian se mueve libremente mientras dispara una ráfaga continua en una sola dirección durante <number of=\"Duration\">3</number> seg. Sus disparos impactan al primer enemigo que alcanzan y cada uno inflige <physicalDamage><number of=\"DamagePerBullet\">40/50/60 (+10% PH) (+25% DA adicional)</number> de daño físico</physicalDamage>. La cantidad de disparos escala con su <attackSpeed>velocidad de ataque</attackSpeed>. <br><br>Total en <number of=\"TotalNumShots\">12.44/13.42/14.41 (+4.93/5.92/6.91 × velocidad de ataque adicional)</number> disparos: <physicalDamage><number of=\"TotalDamage\">497.4/671.1/864.54 (+124.35/134.22/144.09% PH) (+310.88/335.55/360.23% DA adicional) (+197.4/296.1/414.54 × velocidad de ataque adicional) (+49.35/59.22/69.09% PH × velocidad de ataque adicional) (+123.38/148/172.73% DA adicional × velocidad de ataque adicional)</number> de daño físico</physicalDamage>. <br><spellName>El Sacrificio</spellName> inflige un <attention><number of=\"PercentDamageAmpToMinions\" unit=\"%\">400%</number></attention> de daño a súbditos.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "40/50/60"
+                },
+                {
+                    "name": "Progresión de velocidad de ataque",
+                    "text": "2.5/3/3.5"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "ASConstant": [
+                    2.5
+                ],
+                "ASScaling": [
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "BaseDamage": [
+                    40,
+                    50,
+                    60
+                ],
+                "DamageADRatio": [
+                    0.25
+                ],
+                "DamageAPRatio": [
+                    0.1
+                ],
+                "Duration": [
+                    3
+                ],
+                "LegacyUltAttackSpeed": [
+                    0.658
+                ],
+                "PercentDamageAmpToMinions": [
+                    400
+                ],
+                "RangeCheck": [
+                    1050
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "UltiAS": [
+                    3
+                ],
+                "VisionBubbleDuration": [
+                    0.25
+                ],
+                "VisionBubbleRadius": [
+                    125
+                ]
+            },
+            "formulas": {
+                "DamagePerBullet": {
+                    "text": "40/50/60 (+10% PH) (+25% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% DA adicional",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "ShotsPerSecond": {
+                    "text": "4.14/4.47/4.8 (+1.65/1.97/2.3 × velocidad de ataque adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                4.145,
+                                4.474,
+                                4.803
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.65/1.97/2.3 × velocidad de ataque adicional",
+                            "values": [
+                                1.645,
+                                1.974,
+                                2.303
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "497.4/671.1/864.54 (+124.35/134.22/144.09% PH) (+310.88/335.55/360.23% DA adicional) (+197.4/296.1/414.54 × velocidad de ataque adicional) (+49.35/59.22/69.09% PH × velocidad de ataque adicional) (+123.38/148/172.73% DA adicional × velocidad de ataque adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                497.4,
+                                671.1,
+                                864.54
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "124.35/134.22/144.09% PH",
+                            "values": [
+                                1.2435,
+                                1.3422,
+                                1.4409
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus attack speed",
+                            "text": "49.35/59.22/69.09% PH × velocidad de ataque adicional",
+                            "values": [
+                                0.4935,
+                                0.5922,
+                                0.6909
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "310.88/335.55/360.23% DA adicional",
+                            "values": [
+                                3.10875,
+                                3.3555,
+                                3.60225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus attack speed",
+                            "text": "123.38/148/172.73% DA adicional × velocidad de ataque adicional",
+                            "values": [
+                                1.23375,
+                                1.4805,
+                                1.72725
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "197.4/296.1/414.54 × velocidad de ataque adicional",
+                            "values": [
+                                197.4,
+                                296.1,
+                                414.54
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumShots": {
+                    "text": "12.44/13.42/14.41 (+4.93/5.92/6.91 × velocidad de ataque adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                12.435,
+                                13.422,
+                                14.409
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "4.93/5.92/6.91 × velocidad de ataque adicional",
+                            "values": [
+                                4.935,
+                                5.922,
+                                6.909
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_LucianRMissile",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianRMissileOffhand",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1400
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1400
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Móvil",
+        "Ráfaga"
+    ],
+    "attack": {
+        "castTime": 0.23510972,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LucianBasicAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianCritAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianCritAttack2",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianPassiveAttack",
+            "probability": 0,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LucianBasicAttack2",
+            "probability": 1,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LucianPassiveAttack",
+            "probability": 0,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

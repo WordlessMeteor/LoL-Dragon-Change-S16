@@ -1,0 +1,880 @@
+{
+    "id": 888,
+    "alias": "Renata",
+    "name": "睿娜妲．格萊斯克",
+    "title": "化學女爵",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/888.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 545,
+        "healthPerLevel": 94,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenataPassive",
+            "name": "唯利是圖",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_p.png",
+            "ranks": 1,
+            "summary": "睿娜妲的普攻造成額外傷害並標記敵人。睿娜妲的友軍可傷害被標記的敵人以造成額外傷害。",
+            "description": "睿娜妲的普攻可標記敵人 6 秒，若其尚未被標記，則造成額外 1–3.3% (等級 1–18) (+2% / 100 魔法攻擊) 最大生命魔法傷害。\n友方英雄的普攻或技能可消耗印記，造成 1–3.3% (等級 1–18) (+2% / 100 魔法攻擊) 最大生命魔法傷害。\n睿娜妲只能同時標記一名目標。",
+            "markup": "睿娜妲的普攻可標記敵人 <number of=\"PassiveDuration\">6</number> 秒，若其尚未被標記，則造成額外 <magicDamage><number of=\"PercentAmpCalcSelf\" times=\"100\" unit=\"%\">1–3.3% (等級 1–18) (+2% / 100 魔法攻擊)</number> 最大生命魔法傷害</magicDamage>。<br><br>友方英雄的普攻或技能可消耗印記，造成 <magicDamage><number of=\"PercentAmpCalc\" times=\"100\" unit=\"%\">1–3.3% (等級 1–18) (+2% / 100 魔法攻擊)</number> 最大生命魔法傷害</magicDamage>。<br><br><rules>睿娜妲只能同時標記一名目標。</rules>",
+            "values": {
+                "APToPercentRatio": [
+                    0.0002
+                ],
+                "MonsterDamageCap": [
+                    150
+                ],
+                "PassiveDuration": [
+                    6
+                ],
+                "PercentAmp": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "PercentAmpCalc": {
+                    "text": "1–3.3% (等級 1–18) (+2% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 魔法攻擊",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "PercentAmpCalcSelf": {
+                    "text": "1–3.3% (等級 1–18) (+2% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 魔法攻擊",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "RenataPassiveBasicAttack",
+                    "speed": 1800
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RenataQ",
+            "name": "霸道手腕",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 魔力",
+            "range": [
+                900
+            ],
+            "summary": "睿娜妲送出一發飛彈，定身首個命中的敵人，並可以重新施放此技能，將該單位拋至指定方向。",
+            "description": "睿娜妲從手臂送出一發飛彈，定身首位命中的敵人1秒，並造成80/125/170/215/260 (+80% 魔法攻擊)魔法傷害。\n重新施放：睿娜妲將該敵人拉曳至指定方向，對砸中的敵人造成80/125/170/215/260 (+80% 魔法攻擊)魔法傷害，如果被拋出的敵人是一名英雄，還會暈眩他們0.5秒。",
+            "markup": "睿娜妲從手臂送出一發飛彈，<status>定身</status>首位命中的敵人<number of=\"RootDuration\">1</number>秒，並造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% 魔法攻擊)</number></magicDamage><magicDamage>魔法傷害</magicDamage>。<br><br><recast>重新施放：</recast>睿娜妲將該敵人<status>拉曳</status>至指定方向，對砸中的敵人造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>，如果被拋出的敵人是一名英雄，還會<status>暈眩</status>他們<number of=\"StunDuration\">0.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "PullDistance": [
+                    275
+                ],
+                "RootDuration": [
+                    1
+                ],
+                "SelfSlow": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+90% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 魔法攻擊",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "睿娜妲從手臂送出一發飛彈，定身首位命中的敵人1秒，並造成80/125/170/215/260 (+90% 魔法攻擊)魔法傷害。\n重新施放：睿娜妲將該敵人拉曳至指定方向，對砸中的敵人造成80/125/170/215/260 (+90% 魔法攻擊)魔法傷害，如果被拋出的敵人是一名英雄，還會暈眩他們0.5秒。",
+                    "markup": "睿娜妲從手臂送出一發飛彈，<status>定身</status>首位命中的敵人<number of=\"RootDuration\">1</number>秒，並造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% 魔法攻擊)</number></magicDamage><magicDamage>魔法傷害</magicDamage>。<br><br><recast>重新施放：</recast>睿娜妲將該敵人<status>拉曳</status>至指定方向，對砸中的敵人造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% 魔法攻擊)</number>魔法傷害</magicDamage>，如果被拋出的敵人是一名英雄，還會<status>暈眩</status>他們<number of=\"StunDuration\">0.5</number>秒。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataQ",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenataW",
+            "name": "急難救助",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_w.png",
+            "ranks": 5,
+            "cooldown": [
+                28,
+                27,
+                26,
+                25,
+                24
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 魔力",
+            "range": [
+                800
+            ],
+            "summary": "睿娜妲為一名友方英雄提供增益，使其加倍奮戰，並延遲其死亡，如果該友軍參與了英雄擊殺便可以撿回一命。",
+            "description": "睿娜妲為一名友方英雄注射藥劑，提供10/15/20/25/30% (+1% / 100 魔法攻擊)攻速與朝向敵人的10/12.5/15/17.5/20% (+1% / 100 魔法攻擊)跑速，在5秒內提升至20/30/40/50/60% (+2% / 100 魔法攻擊)攻速與20/25/30/35/40% (+2% / 100 魔法攻擊)跑速。參與擊殺可以刷新此增益效果的持續時間。\n如果該友軍即將死亡，則改為將生命回歸至全滿，並在3秒內逐漸失血。\n如果該友軍在失血過程中參與了一次英雄擊殺，則回復至20%最大生命並停止失血。\n該友方英雄在失血狀態中可藉由治療或類似效果延遲死亡，但無法避免死亡（除非該英雄參與了一次英雄擊殺）。英雄只能使他們的死亡延遲一次。",
+            "markup": "睿娜妲為一名友方英雄注射藥劑，提供<attackSpeed><number of=\"ASCalc\" times=\"100\" unit=\"%\">10/15/20/25/30% (+1% / 100 魔法攻擊)</number>攻速</attackSpeed>與朝向敵人的<speed><number of=\"MSCalc\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20% (+1% / 100 魔法攻擊)</number>跑速</speed>，在<number of=\"Duration\">5</number>秒內提升至<attackSpeed><number of=\"FinalASCalc\" times=\"100\" unit=\"%\">20/30/40/50/60% (+2% / 100 魔法攻擊)</number>攻速</attackSpeed>與<speed><number of=\"FinalMSCalc\" times=\"100\" unit=\"%\">20/25/30/35/40% (+2% / 100 魔法攻擊)</number>跑速</speed>。參與擊殺可以刷新此增益效果的持續時間。<br><br>如果該友軍即將死亡，則改為將生命回歸至全滿，並在3秒內逐漸失血。<br><br>如果該友軍在失血過程中參與了一次英雄擊殺，則回復至<healing><number of=\"TriumphPercent\" unit=\"%\">20%</number>最大生命</healing>並停止失血。<br><br><rules>該友方英雄在失血狀態中可藉由治療或類似效果延遲死亡，但無法避免死亡（除非該英雄參與了一次英雄擊殺）。英雄只能使他們的死亡延遲一次。</rules>",
+            "levelUp": [
+                {
+                    "name": "攻擊速度",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "跑速",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "28/27/26/25/24"
+                }
+            ],
+            "values": {
+                "APToPercentRatio": [
+                    0.01
+                ],
+                "BonusAttackSpeed": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusMoveSpeed": [
+                    10,
+                    12.5,
+                    15,
+                    17.5,
+                    20
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStatMultiplier": [
+                    2
+                ],
+                "TagDuration": [
+                    6
+                ],
+                "TicksBeforeDeath": [
+                    10
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "TriumphPercent": [
+                    20
+                ]
+            },
+            "formulas": {
+                "ASCalc": {
+                    "text": "10/15/20/25/30% (+1% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 魔法攻擊",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "FinalASCalc": {
+                    "text": "20/30/40/50/60% (+2% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 魔法攻擊",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "FinalMSCalc": {
+                    "text": "20/25/30/35/40% (+2% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 魔法攻擊",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "MSCalc": {
+                    "text": "10/12.5/15/17.5/20% (+1% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 魔法攻擊",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "{85d7d7f0}": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenataE",
+            "name": "有酬必報",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 魔力",
+            "range": [
+                800
+            ],
+            "summary": "睿娜妲送出一對生化科技飛彈，為友軍提供護盾，並對命中的敵人造成傷害與緩速。",
+            "description": "睿娜妲送出一對生化科技飛彈，對命中的敵人造成 65/95/125/155/185 (+55% 魔法攻擊) 魔法傷害，並緩速周遭敵人與飛彈命中的敵人 30%，持續 2 秒。命中的友軍獲得 50/65/80/95/110 (+50% 魔法攻擊) 護盾，持續 3 秒。",
+            "markup": "睿娜妲送出一對生化科技飛彈，對命中的敵人造成 <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% 魔法攻擊)</number> 魔法傷害</magicDamage>，並<status>緩速</status>周遭敵人與飛彈命中的敵人 30%，持續 <number of=\"SlowDuration\">2</number> 秒。命中的友軍獲得 <shield><number of=\"ShieldCalc\">50/65/80/95/110 (+50% 魔法攻擊)</number> 護盾</shield>，持續 <number of=\"ShieldDuration\">3</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "護盾值",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "EndAoE": [
+                    225
+                ],
+                "InitialAoE": [
+                    325
+                ],
+                "ShieldAPRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldValue": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    30
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/65/80/95/110 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+55% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔法攻擊",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{fe737c05}": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldCalc": {
+                            "text": "50/65/80/95/110 (+60% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 魔法攻擊",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "睿娜妲送出一對生化科技飛彈，對命中的敵人造成 65/95/125/155/185 (+55% 魔法攻擊) 魔法傷害，並緩速周遭敵人與飛彈命中的敵人 30%，持續 2 秒。命中的友軍獲得 50/65/80/95/110 (+60% 魔法攻擊) 護盾，持續 3 秒。",
+                    "markup": "睿娜妲送出一對生化科技飛彈，對命中的敵人造成 <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% 魔法攻擊)</number> 魔法傷害</magicDamage>，並<status>緩速</status>周遭敵人與飛彈命中的敵人 30%，持續 <number of=\"SlowDuration\">2</number> 秒。命中的友軍獲得 <shield><number of=\"ShieldCalc\">50/65/80/95/110 (+60% 魔法攻擊)</number> 護盾</shield>，持續 <number of=\"ShieldDuration\">3</number> 秒。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataE",
+                    "speed": 1450,
+                    "width": 110,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenataR",
+            "name": "惡意收購",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                2000
+            ],
+            "summary": "睿娜妲送出一波生化毒霧，使任何命中的敵人進入狂暴化狀態。",
+            "description": "睿娜妲送出一波生化毒霧，使任何命中的敵人進入狂暴化狀態 1.25/1.75/2.25 秒，使他們開始對最靠近的單位進行普攻，並會優先攻擊他們的友軍。\n處於狂暴化狀態時，敵人獲得 100% 攻速。",
+            "markup": "睿娜妲送出一波生化毒霧，使任何命中的敵人進入<status>狂暴化</status>狀態 <number of=\"BerserkDuration\">1.25/1.75/2.25</number> 秒，使他們開始對最靠近的單位進行普攻，並會優先攻擊他們的友軍。<br><br>處於<status>狂暴化</status>狀態時，敵人獲得 <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">100%</number> 攻速</attackSpeed>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "持續時間",
+                    "text": "1.25/1.75/2.25"
+                }
+            ],
+            "values": {
+                "BerserkDuration": [
+                    1.25,
+                    1.75,
+                    2.25
+                ],
+                "BonusAttackSpeed": [
+                    1
+                ]
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "RenataRMissile",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RenataRMissileSides",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "控場",
+        "團隊守護"
+    ],
+    "since": "12.4",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00932
+        }
+    ],
+    "attack": {
+        "castTime": 0.3008,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenataBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "RenataBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

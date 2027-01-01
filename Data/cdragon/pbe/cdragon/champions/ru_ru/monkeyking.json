@@ -1,0 +1,966 @@
+{
+    "id": 62,
+    "alias": "MonkeyKing",
+    "name": "Вуконг",
+    "title": "Царь обезьян",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/62.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 4.7,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 175,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 99,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 65,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MonkeyKingPassive",
+            "name": "Каменная кожа",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingstoneskin.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "summary": "Сражаясь с чемпионами и монстрами, Вуконг увеличивает броню и восстановление здоровья. Эффект суммируется.",
+            "description": "Вуконг получает 4.5–10 (Уровень 1–18) брони и восстанавливает 0.35% от максимального запаса здоровья каждые 5 сек. Эффективность этих бонусов увеличивается на 100% на 5 сек. каждый раз, когда Вуконг или его клон поражают вражеского чемпиона или лесного монстра с помощью атаки или умения (суммируется до 5 раз).",
+            "markup": "Вуконг получает <scaleArmor><number of=\"BonusArmor\">4.5–10 (Уровень 1–18)</number> брони</scaleArmor> и восстанавливает <healing><number of=\"HealthPercentPer5\" times=\"100\" unit=\"%\">0.35%</number> от максимального запаса здоровья каждые 5 сек.</healing> Эффективность этих бонусов увеличивается на <number of=\"StackMultiplier\" times=\"100\" unit=\"%\">100%</number> на <number of=\"StackDuration\">5</number> сек. каждый раз, когда Вуконг или его <keywordMajor>клон</keywordMajor> поражают вражеского чемпиона или лесного монстра с помощью атаки или умения (суммируется до <number of=\"MaxStacks\">5</number> раз).",
+            "values": {
+                "CombatDuration": [
+                    3
+                ],
+                "FallOffRate": [
+                    1
+                ],
+                "HealthPercentPer5": [
+                    0.0035
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ],
+                "StackMultiplier": [
+                    1
+                ],
+                "TooltipMaxHealthPercentPer5": [
+                    2.1
+                ],
+                "TooltipMult": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "4.5–10 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4.5,
+                                4.82353,
+                                5.14706,
+                                5.47059,
+                                5.79412,
+                                6.11765,
+                                6.44118,
+                                6.76471,
+                                7.08824,
+                                7.41176,
+                                7.73529,
+                                8.05882,
+                                8.38235,
+                                8.70588,
+                                9.02941,
+                                9.35294,
+                                9.67647,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "TooltipMaxArmor": {
+                    "text": "27–60 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                27,
+                                28.9412,
+                                30.8824,
+                                32.8235,
+                                34.7647,
+                                36.7059,
+                                38.6471,
+                                40.5882,
+                                42.5294,
+                                44.4706,
+                                46.4118,
+                                48.3529,
+                                50.2941,
+                                52.2353,
+                                54.1765,
+                                56.1176,
+                                58.0588,
+                                60
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MonkeyKingDoubleAttack",
+            "name": "Сокрушительный удар",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingcrushingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Мана",
+            "range": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "summary": "Следующая автоатака Вуконга имеет увеличенную дальность, наносит дополнительный урон и уменьшает броню цели на несколько секунд.",
+            "description": "Следующая автоатака Вуконга и его клона имеет увеличенную до 135/145/155/165/175 дальность, дополнительно наносит 20/45/70/95/120 (+50% доп. силы атаки) физического урона и уменьшает броню на 10/15/20/25/30% на 3 сек.\nПерезарядка этого умения сокращается на 0.5 сек. каждый раз, когда Вуконг или его клон поражают врага атакой или умением.\nПри нанесении урона это умение активирует эффекты заклинаний.",
+            "markup": "Следующая автоатака Вуконга и его <keywordMajor>клона</keywordMajor> имеет увеличенную до <number of=\"AttackRangeBonus\">135/145/155/165/175</number> дальность, дополнительно наносит <physicalDamage><number of=\"BonusDamageTT\">20/45/70/95/120 (+50% доп. силы атаки)</number> физического урона</physicalDamage> и уменьшает <scaleArmor>броню на <number of=\"ArmorShredPercent\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></scaleArmor> на <number of=\"ShredDuration\">3</number> сек.<br><br>Перезарядка этого умения сокращается на <number of=\"CooldownDecrease\">0.5</number> сек. каждый раз, когда Вуконг или его <keywordMajor>клон</keywordMajor> поражают врага атакой или умением.<br><br><rules>При нанесении урона это умение активирует эффекты заклинаний.</rules>",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Уменьшение брони",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Дальность",
+                    "text": "135/145/155/165/175"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "ArmorShredPercent": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "AttackRangeBonus": [
+                    135,
+                    145,
+                    155,
+                    165,
+                    175
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "CooldownDecrease": [
+                    0.5
+                ],
+                "ShredDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "BonusDamageTT": {
+                    "text": "20/45/70/95/120 (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.35
+                        ],
+                        "BaseDamage": [
+                            10,
+                            30,
+                            50,
+                            70,
+                            90
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamageTT": {
+                            "text": "10/30/50/70/90 (+35% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        30,
+                                        50,
+                                        70,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% доп. силы атаки",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "10/30/50/70/90 (+35% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        30,
+                                        50,
+                                        70,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% доп. силы атаки",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Следующая автоатака Вуконга и его клона имеет увеличенную до 135/145/155/165/175 дальность, дополнительно наносит 10/30/50/70/90 (+35% доп. силы атаки) физического урона и уменьшает броню на 10/15/20/25/30% на 3 сек.\nПерезарядка этого умения сокращается на 0.5 сек. каждый раз, когда Вуконг или его клон поражают врага атакой или умением.\nПри нанесении урона это умение активирует эффекты заклинаний.",
+                    "markup": "Следующая автоатака Вуконга и его <keywordMajor>клона</keywordMajor> имеет увеличенную до <number of=\"AttackRangeBonus\">135/145/155/165/175</number> дальность, дополнительно наносит <physicalDamage><number of=\"BonusDamageTT\">10/30/50/70/90 (+35% доп. силы атаки)</number> физического урона</physicalDamage> и уменьшает <scaleArmor>броню на <number of=\"ArmorShredPercent\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></scaleArmor> на <number of=\"ShredDuration\">3</number> сек.<br><br>Перезарядка этого умения сокращается на <number of=\"CooldownDecrease\">0.5</number> сек. каждый раз, когда Вуконг или его <keywordMajor>клон</keywordMajor> поражают врага атакой или умением.<br><br><rules>При нанесении урона это умение активирует эффекты заклинаний.</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MonkeyKingDecoy",
+            "name": "Воин-обманщик",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingdecoy.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 Мана",
+            "range": [
+                275
+            ],
+            "summary": "Вуконг становится невидимым и совершает рывок в выбранном направлении, оставляя за собой клона, который атакует ближайших врагов.",
+            "description": "Вуконг совершает рывок и становится невидимым на 1 сек., оставляя за собой неподвижного клона на 4 сек.\nКлон атакует врагов поблизости, которым недавно наносил урон Вуконг, и имитирует его абсолютное умение, нанося 35/40/45/50/55% от обычного урона.",
+            "details": "Невидимых бойцов могут раскрыть только башни или истинное видение.",
+            "markup": "Вуконг совершает рывок и становится <keywordStealth>невидимым</keywordStealth> на <number of=\"StealthDuration\">1</number> сек., оставляя за собой неподвижного <keywordMajor>клона</keywordMajor> на <number of=\"CloneDuration\">4</number> сек.<br><br><keywordMajor>Клон</keywordMajor> атакует врагов поблизости, которым недавно наносил урон Вуконг, и имитирует его абсолютное умение, нанося <number of=\"CloneDamageMod\" times=\"100\" unit=\"%\">35/40/45/50/55%</number> от обычного урона.",
+            "levelUp": [
+                {
+                    "name": "Процент урона",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/55/50/45/40"
+                }
+            ],
+            "values": {
+                "CloneDamageMod": [
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55
+                ],
+                "CloneDuration": [
+                    4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MinRange": [
+                    100
+                ],
+                "RangeClamp": [
+                    300
+                ],
+                "StealthDuration": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                275
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MonkeyKingNimbus",
+            "name": "Верхом на облаке",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingnimbusstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.25,
+                8.5,
+                7.75,
+                7
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Мана",
+            "range": [
+                650
+            ],
+            "summary": "Вуконг совершает рывок к выбранному врагу и бьет его, нанося урон. Кроме того, он создает свои копии, которые бьют врагов рядом с основной целью, нанося тот же урон.",
+            "description": "Вуконг совершает рывок к врагу и выпускает клонов, которые имитируют рывок к 2 дополнительным врагам поблизости. Все пораженные враги получают 80/120/160/200/240 (+100% силы умений) магического урона. После этого скорость атаки Вуконга и его клона увеличивается на 40/45/50/55/60% на 5 сек.",
+            "markup": "Вуконг совершает рывок к врагу и выпускает <keywordMajor>клонов</keywordMajor>, которые имитируют рывок к <number of=\"ExtraTargets\">2</number> дополнительным врагам поблизости. Все пораженные враги получают <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+100% силы умений)</number> магического урона</magicDamage>. После этого <attackSpeed>скорость атаки</attackSpeed> Вуконга и его <keywordMajor>клона</keywordMajor> увеличивается на <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">40/45/50/55/60%</number></attackSpeed> на <number of=\"AttackSpeedDuration\">5</number> сек.<br><br>",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Скорость атаки",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9.25/8.5/7.75/7"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "EndPointOffsetDistance": [
+                    75
+                ],
+                "ExtraTargetRange": [
+                    700
+                ],
+                "ExtraTargets": [
+                    2
+                ],
+                "MonsterDamageRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageMonsters": {
+                    "text": "80/120/160/200/240 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.2,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MonkeyKingSpinToWin",
+            "name": "Циклон",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingcyclone.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                120,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                315
+            ],
+            "summary": "Вуконг увеличивает свой посох и начинает вращать им вокруг себя, увеличивая скорость передвижения.\nПораженные враги получают урон и подбрасываются.",
+            "description": "Вуконг увеличивает свою скорость передвижения на 20% и начинает вращаться с посохом, подбрасывая окружающих врагов на 0.6 сек. и нанося физический урон в размере 275% силы атаки плюс 8/12/16% от максимального запаса здоровья в течение 2 сек.\nЭто умение можно применить еще раз в течение 8 сек., после чего оно уходит на перезарядку.",
+            "details": "Максимальный урон против лесных монстров - 400/800/1200 (Уровень 1/11/16) в течение 2 сек.",
+            "markup": "Вуконг увеличивает свою <speed>скорость передвижения на <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">20%</number></speed> и начинает вращаться с посохом, <status>подбрасывая</status> окружающих врагов на <number of=\"KnockupDuration\">0.6</number> сек. и нанося <physicalDamage>физический урон в размере <number of=\"TotalDamageTT\">275% силы атаки</number> плюс <number of=\"PercentHPDamageTT\" times=\"100\" unit=\"%\">8/12/16%</number> от максимального запаса здоровья</physicalDamage> в течение <number of=\"SpinDuration\">2</number> сек.<br><br>Это умение можно применить еще раз в течение <number of=\"RecastWindow\">8</number> сек., после чего оно уходит на перезарядку.",
+            "levelUp": [
+                {
+                    "name": "Коэффициент урона от макс. запаса здоровья",
+                    "text": "8/12/16%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "130/120/110"
+                }
+            ],
+            "values": {
+                "ADRatioPerSecond": [
+                    1.375
+                ],
+                "BasePercentMaxHPDmgPerSec": [
+                    0.04,
+                    0.06,
+                    0.08
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "LockoutTimeBetweenCasts": [
+                    1
+                ],
+                "MoveSpeed": [
+                    0.2
+                ],
+                "RecastWindow": [
+                    8
+                ],
+                "SecondsPerTick": [
+                    0.25
+                ],
+                "SpinDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "DamagePerSecondTotal": {
+                    "text": "137.5% силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "137.5% силы атаки",
+                            "values": [
+                                1.375
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "200/400/600 (Уровень 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                600,
+                                600,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCapTT": {
+                    "text": "400/800/1200 (Уровень 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                1200,
+                                1200,
+                                1200
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamageTT": {
+                    "text": "8/12/16%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.12,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "275% силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "275% силы атаки",
+                            "values": [
+                                2.75
+                            ]
+                        }
+                    ]
+                },
+                "{26c20668}": {
+                    "text": "4/6/8%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatioPerSecond": [
+                            1.1
+                        ],
+                        "BasePercentMaxHPDmgPerSec": [
+                            0.03,
+                            0.045,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecondTotal": {
+                            "text": "110% силы атаки",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "110% силы атаки",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHPDamageTT": {
+                            "text": "6/9/12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06,
+                                        0.09,
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTT": {
+                            "text": "220% силы атаки",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "220% силы атаки",
+                                    "values": [
+                                        2.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{26c20668}": {
+                            "text": "3/4.5/6%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.045,
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Вуконг увеличивает свою скорость передвижения на 20% и начинает вращаться с посохом, подбрасывая окружающих врагов на 0.6 сек. и нанося физический урон в размере 220% силы атаки плюс 6/9/12% от максимального запаса здоровья в течение 2 сек.\nЭто умение можно применить еще раз в течение 8 сек., после чего оно уходит на перезарядку.",
+                    "markup": "Вуконг увеличивает свою <speed>скорость передвижения на <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">20%</number></speed> и начинает вращаться с посохом, <status>подбрасывая</status> окружающих врагов на <number of=\"KnockupDuration\">0.6</number> сек. и нанося <physicalDamage>физический урон в размере <number of=\"TotalDamageTT\">220% силы атаки</number> плюс <number of=\"PercentHPDamageTT\" times=\"100\" unit=\"%\">6/9/12%</number> от максимального запаса здоровья</physicalDamage> в течение <number of=\"SpinDuration\">2</number> сек.<br><br>Это умение можно применить еще раз в течение <number of=\"RecastWindow\">8</number> сек., после чего оно уходит на перезарядку."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                315
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Дайв",
+        "УпП"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02678
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MonkeyKingBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "MonkeyKingCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MonkeyKingBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

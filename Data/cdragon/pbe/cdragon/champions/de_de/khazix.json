@@ -1,0 +1,884 @@
+{
+    "id": 121,
+    "alias": "Khazix",
+    "name": "Kha'Zix",
+    "title": "Räuber der Leere",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/121.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 643,
+        "healthPerLevel": 99,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 327,
+        "manaPerLevel": 40,
+        "manaRegen": 1.518,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KhazixPassive",
+            "name": "Verborgene Bedrohung",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_p.png",
+            "ranks": 1,
+            "summary": "Nahe Gegner, die von ihren Verbündeten isoliert sind, werden markiert. Kha'Zix' Fähigkeiten interagieren besonders mit isolierten Zielen.\nWenn Kha'Zix für das gegnerische Team nicht sichtbar ist, wird er zur „verborgenen Bedrohung“, wodurch sein nächster normaler Angriff auf einen gegnerischen Champion zusätzlichen magischen Schaden verursacht und diesen einige Sekunden lang verlangsamt.",
+            "description": "Wenn Kha'Zix für das gegnerische Team nicht sichtbar ist, verursacht sein nächster Angriff gegen einen Champion zusätzlich 22–141 (Stufe 1–18) (+50% zusätzlicher Angriffsschaden) magischen Schaden und verlangsamt ihn 2 Sekunden lang um 25%.\nGegner ohne Verbündete in der Nähe werden isoliert.",
+            "markup": "Wenn Kha'Zix für das gegnerische Team nicht sichtbar ist, verursacht sein nächster Angriff gegen einen Champion zusätzlich <magicDamage><number of=\"TotalDamage\">22–141 (Stufe 1–18) (+50% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> und <status>verlangsamt</status> ihn <number of=\"SlowDuration\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number>.<br><br>Gegner ohne Verbündete in der Nähe werden <keywordMajor>isoliert</keywordMajor>.",
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "IsolationRange": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "22–141 (Stufe 1–18) (+50% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                29,
+                                36,
+                                43,
+                                50,
+                                57,
+                                64,
+                                71,
+                                78,
+                                85,
+                                92,
+                                99,
+                                106,
+                                113,
+                                120,
+                                127,
+                                134,
+                                141
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.55
+                        ],
+                        "SlowAmount": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "22–141 (Stufe 1–18) (+55% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        22,
+                                        29,
+                                        36,
+                                        43,
+                                        50,
+                                        57,
+                                        64,
+                                        71,
+                                        78,
+                                        85,
+                                        92,
+                                        99,
+                                        106,
+                                        113,
+                                        120,
+                                        127,
+                                        134,
+                                        141
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Wenn Kha'Zix für das gegnerische Team nicht sichtbar ist, verursacht sein nächster Angriff gegen einen Champion zusätzlich 22–141 (Stufe 1–18) (+55% zusätzlicher Angriffsschaden) magischen Schaden und verlangsamt ihn 2 Sekunden lang um 35%.\nGegner ohne Verbündete in der Nähe werden isoliert.",
+                    "markup": "Wenn Kha'Zix für das gegnerische Team nicht sichtbar ist, verursacht sein nächster Angriff gegen einen Champion zusätzlich <magicDamage><number of=\"TotalDamage\">22–141 (Stufe 1–18) (+55% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> und <status>verlangsamt</status> ihn <number of=\"SlowDuration\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number>.<br><br>Gegner ohne Verbündete in der Nähe werden <keywordMajor>isoliert</keywordMajor>."
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "KhazixQ",
+            "name": "Geschmack der Furcht",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Verursacht normalen Schaden am Ziel. Bei isolierten Zielen wird der Schaden erhöht. Kha'Zix kann die vergrößerten Klauen entwickeln, um bei Angriffen gegen isolierte Ziele einen Teil der Abklingzeit zurückerstattet zu bekommen. Außerdem vergrößert sich die Reichweite von Kha'Zix' normalen Angriffen und „Geschmack der Furcht“.",
+            "description": "Kha'Zix greift einen Gegner in der Nähe an und fügt ihm 80/105/130/155/180 (+105% zusätzlicher Angriffsschaden) normalen Schaden zu. Gegner, die von ihren Verbündeten isoliert sind, erleiden stattdessen 168/220.5/273/325.5/378 (+220.5% zusätzlicher Angriffsschaden) Schaden.",
+            "details": "Entwickelte Fähigkeit – Passiv: Kha'Zix erhöht seine Fähigkeits- und Angriffsreichweite.\nEntwickelte Fähigkeit – Aktiv: Kha'Zix greift mit seinen verbesserten Klauen an und verursacht 80/105/130/155/180 (+105% zusätzlicher Angriffsschaden) Schaden. Isolierte Ziele erleiden stattdessen 168/220.5/273/325.5/378 (+220.5% zusätzlicher Angriffsschaden) Schaden und verringern die Abklingzeit um 45%.",
+            "markup": "Kha'Zix greift einen Gegner in der Nähe an und fügt ihm <physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+105% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu. Gegner, die von ihren Verbündeten <keywordMajor>isoliert</keywordMajor> sind, erleiden stattdessen <physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+220.5% zusätzlicher Angriffsschaden)</number> Schaden</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/105/130/155/180"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    1.05
+                ],
+                "EvolutionIsolationCDRPercentage": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/105/130/155/180 (+105% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "105% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "IsoDamage": {
+                    "text": "168/220.5/273/325.5/378 (+220.5% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                168,
+                                220.5,
+                                273,
+                                325.5,
+                                378
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "220.5% zusätzlicher Angriffsschaden",
+                            "values": [
+                                2.205
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ],
+                        "EvolutionIsolationCDRPercentage": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/105/130/155/180 (+115% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        105,
+                                        130,
+                                        155,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "IsoDamage": {
+                            "text": "168/220.5/273/325.5/378 (+241.5% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        168,
+                                        220.5,
+                                        273,
+                                        325.5,
+                                        378
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "241.5% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        2.415
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kha'Zix greift einen Gegner in der Nähe an und fügt ihm 80/105/130/155/180 (+115% zusätzlicher Angriffsschaden) normalen Schaden zu. Gegner, die von ihren Verbündeten isoliert sind, erleiden stattdessen 168/220.5/273/325.5/378 (+241.5% zusätzlicher Angriffsschaden) Schaden.",
+                    "markup": "Kha'Zix greift einen Gegner in der Nähe an und fügt ihm <physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+115% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu. Gegner, die von ihren Verbündeten <keywordMajor>isoliert</keywordMajor> sind, erleiden stattdessen <physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+241.5% zusätzlicher Angriffsschaden)</number> Schaden</physicalDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KhazixW",
+            "name": "Leerenstachel",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Kha'Zix schießt explodierende Stacheln, die an getroffenen Gegnern normalen Schaden verursachen. Kha'Zix heilt sich, wenn er im Explosionsradius steht. Wenn er sich dazu entschließt, seine Stachelreihen zu entwickeln, feuert „Leerenstachel“ 3 Stacheln in einem Kegel ab, verlangsamt getroffene Gegner und deckt gegnerische Champions für 2 Sekunden auf. Isolierte Ziele werden stärker verlangsamt.",
+            "description": "Kha'Zix feuert einen Stachel ab, der dem ersten getroffenen Gegner in einem kleinen Bereich 75/105/135/165/195 (+100% zusätzlicher Angriffsschaden) normalen Schaden zufügt. Wenn Kha'Zix sich innerhalb dieses Bereichs befindet, stellt er 55/75/95/115/135 (+50% AP) Leben wieder her.",
+            "details": "Entwickelte Fähigkeit: Kha'Zix feuert 3 Stacheln ab, von denen jeder dem ersten getroffenen Ziel in einem Bereich 75/105/135/165/195 (+100% zusätzlicher Angriffsschaden) normalen Schaden zufügt, es aufdeckt und 2.25 Sekunden lang um 40% verlangsamt. Kha'Zix stellt 55/75/95/115/135 (+50% AP) Leben wieder her, wenn er sich in der Explosion befindet. Isolierte Gegner werden stattdessen um 60% verlangsamt.",
+            "markup": "Kha'Zix feuert einen Stachel ab, der dem ersten getroffenen Gegner in einem kleinen Bereich <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zufügt. Wenn Kha'Zix sich innerhalb dieses Bereichs befindet, stellt er <healing><number of=\"HealAmount\">55/75/95/115/135 (+50% AP)</number> Leben</healing> wieder her.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "75/105/135/165/195"
+                },
+                {
+                    "name": "Heilung",
+                    "text": "55/75/95/115/135"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    55,
+                    75,
+                    95,
+                    115,
+                    135
+                ],
+                "HealAPRatio": [
+                    0.5
+                ],
+                "IsolatedSlowDuration": [
+                    2.25
+                ],
+                "IsolatedSlowPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.25
+                ],
+                "SlowPercentage": [
+                    40
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "75/105/135/165/195 (+100% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "55/75/95/115/135 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                75,
+                                95,
+                                115,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseHeal": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "HealAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HealAmount": {
+                            "text": "70/110/150/190/230 (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kha'Zix feuert einen Stachel ab, der dem ersten getroffenen Gegner in einem kleinen Bereich 75/105/135/165/195 (+100% zusätzlicher Angriffsschaden) normalen Schaden zufügt. Wenn Kha'Zix sich innerhalb dieses Bereichs befindet, stellt er 70/110/150/190/230 (+100% AP) Leben wieder her.",
+                    "markup": "Kha'Zix feuert einen Stachel ab, der dem ersten getroffenen Gegner in einem kleinen Bereich <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zufügt. Wenn Kha'Zix sich innerhalb dieses Bereichs befindet, stellt er <healing><number of=\"HealAmount\">70/110/150/190/230 (+100% AP)</number> Leben</healing> wieder her."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KhazixWMissile",
+                    "speed": 1700,
+                    "width": 70,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KhazixE",
+            "name": "Sprung",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Kha'Zix springt in einen Bereich und verursacht bei seiner Landung normalen Schaden. Er kann die Flügel entwickeln, um die Reichweite des Sprungs zu erhöhen. Außerdem wird dann bei Champion-Kills und Unterstützungen die Abklingzeit von „Sprung“ zurückgesetzt.",
+            "description": "Kha'Zix springt und verursacht bei der Landung 65/100/135/170/205 (+40% zusätzlicher Angriffsschaden) normalen Schaden.",
+            "details": "Entwickelte Fähigkeit: Kha'Zix springt eine weitere Entfernung und verursacht bei der Landung 65/100/135/170/205 (+40% zusätzlicher Angriffsschaden) normalen Schaden. Wenn er an einem Kill beteiligt war, wird die Abklingzeit der Fähigkeit zurückgesetzt.",
+            "markup": "Kha'Zix springt und verursacht bei der Landung <physicalDamage><number of=\"TotalDamage\">65/100/135/170/205 (+40% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "65/100/135/170/205"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    65,
+                    100,
+                    135,
+                    170,
+                    205
+                ],
+                "EvolvedLeapRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "65/100/135/170/205 (+40% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                100,
+                                135,
+                                170,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KhazixEInvisMissile",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KhazixR",
+            "name": "Leerenangriff",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Jeder Rang ermöglicht es Kha'Zix, eine seiner Fähigkeiten weiterzuentwickeln, wodurch diese zusätzlich einzigartige Effekte erhalten. Die Aktivierung macht Kha'Zix unsichtbar, löst „Verborgene Bedrohung“ aus und erhöht sein Lauftempo. Wenn er Adaptive Tarnung weiterentwickelt, hält die Unsichtbarkeit länger an und kann ein zusätzliches Mal eingesetzt werden.",
+            "description": "Aktiv: Kha'Zix wird 1.25 Sekunden lang unsichtbar und erhält 40% Lauftempo. Kha'Zix kann diese Fähigkeit innerhalb von 12 Sekunden reaktivieren.\nPassiv: Die Aufwertung dieser Fähigkeit ermöglicht es Kha'Zix, eine seiner Fähigkeiten weiterzuentwickeln, um ihr zusätzliche Effekte zu verleihen.\n• Geschmack der Furcht: Er erhält zusätzliche Fähigkeitsreichweite und Angriffsreichweite und die Abklingzeit verringert sich um 45% gegen isolierte Ziele.\n• Leerenstachel: Schleudert 3 Stacheln und verlangsamt um 40% (erhöht gegen isolierte Ziele).\n• Sprung: Erhöhte Reichweite und die Abklingzeit wird bei Kills/Unterstützungen zurückgesetzt.\n• Leerenangriff: Die Unsichtbarkeit hält 2 Sekunden lang an und eine Reaktivierung ist möglich.",
+            "details": "Unsichtbare Einheiten können nur durch Türme oder absolute Sicht aufgedeckt werden.",
+            "markup": "<spellActive>Aktiv:</spellActive> Kha'Zix wird <number of=\"StealthDuration\">1.25</number> Sekunden lang <keywordStealth>unsichtbar</keywordStealth> und erhält <speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number> Lauftempo</speed>. Kha'Zix kann diese Fähigkeit innerhalb von <number of=\"RecastWindow\">12</number> Sekunden <recast>reaktivieren</recast>.<br><br><spellPassive>Passiv:</spellPassive> Die Aufwertung dieser Fähigkeit ermöglicht es Kha'Zix, eine seiner Fähigkeiten <evolve>weiterzuentwickeln</evolve>, um ihr zusätzliche Effekte zu verleihen.<li><spellName>Geschmack der Furcht:</spellName> Er erhält zusätzliche Fähigkeitsreichweite und Angriffsreichweite und die Abklingzeit verringert sich um 45% gegen <keywordMajor>isolierte</keywordMajor> Ziele.<li><spellName>Leerenstachel:</spellName> Schleudert 3 Stacheln und <status>verlangsamt</status> um 40% (erhöht gegen <keywordMajor>isolierte</keywordMajor> Ziele).<li><spellName>Sprung:</spellName> Erhöhte Reichweite und die Abklingzeit wird bei Kills/Unterstützungen zurückgesetzt.<li><spellName>Leerenangriff:</spellName> Die <keywordStealth>Unsichtbarkeit</keywordStealth> hält <number of=\"EvolvedStealthDuration\">2</number> Sekunden lang an und eine <recast>Reaktivierung</recast> ist möglich.",
+            "levelUp": [
+                {
+                    "name": "Verfügbare Evolutionen",
+                    "text": "1/2/3"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "BonusMovementSpeedPercent": [
+                    0.4
+                ],
+                "EvolutionsAvailable": [
+                    1,
+                    2,
+                    3
+                ],
+                "EvolvedNumberOfCasts": [
+                    3
+                ],
+                "EvolvedStealthDuration": [
+                    2
+                ],
+                "NumberOfCasts": [
+                    2
+                ],
+                "RecastCD": [
+                    2
+                ],
+                "RecastWindow": [
+                    12
+                ],
+                "StealthDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EvolvedNumberOfCasts": [
+                            4
+                        ],
+                        "EvolvedStealthDuration": [
+                            3
+                        ],
+                        "RecastWindow": [
+                            18
+                        ]
+                    },
+                    "description": "Aktiv: Kha'Zix wird 1.25 Sekunden lang unsichtbar und erhält 40% Lauftempo. Kha'Zix kann diese Fähigkeit innerhalb von 18 Sekunden reaktivieren.\nPassiv: Die Aufwertung dieser Fähigkeit ermöglicht es Kha'Zix, eine seiner Fähigkeiten weiterzuentwickeln, um ihr zusätzliche Effekte zu verleihen.\n• Geschmack der Furcht: Er erhält zusätzliche Fähigkeitsreichweite und Angriffsreichweite und die Abklingzeit verringert sich um 45% gegen isolierte Ziele.\n• Leerenstachel: Schleudert 3 Stacheln und verlangsamt um 40% (erhöht gegen isolierte Ziele).\n• Sprung: Erhöhte Reichweite und die Abklingzeit wird bei Kills/Unterstützungen zurückgesetzt.\n• Leerenangriff: Die Unsichtbarkeit hält 3 Sekunden lang an und eine Reaktivierung ist möglich.",
+                    "markup": "<spellActive>Aktiv:</spellActive> Kha'Zix wird <number of=\"StealthDuration\">1.25</number> Sekunden lang <keywordStealth>unsichtbar</keywordStealth> und erhält <speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number> Lauftempo</speed>. Kha'Zix kann diese Fähigkeit innerhalb von <number of=\"RecastWindow\">18</number> Sekunden <recast>reaktivieren</recast>.<br><br><spellPassive>Passiv:</spellPassive> Die Aufwertung dieser Fähigkeit ermöglicht es Kha'Zix, eine seiner Fähigkeiten <evolve>weiterzuentwickeln</evolve>, um ihr zusätzliche Effekte zu verleihen.<li><spellName>Geschmack der Furcht:</spellName> Er erhält zusätzliche Fähigkeitsreichweite und Angriffsreichweite und die Abklingzeit verringert sich um 45% gegen <keywordMajor>isolierte</keywordMajor> Ziele.<li><spellName>Leerenstachel:</spellName> Schleudert 3 Stacheln und <status>verlangsamt</status> um 40% (erhöht gegen <keywordMajor>isolierte</keywordMajor> Ziele).<li><spellName>Sprung:</spellName> Erhöhte Reichweite und die Abklingzeit wird bei Kills/Unterstützungen zurückgesetzt.<li><spellName>Leerenangriff:</spellName> Die <keywordStealth>Unsichtbarkeit</keywordStealth> hält <number of=\"EvolvedStealthDuration\">3</number> Sekunden lang an und eine <recast>Reaktivierung</recast> ist möglich."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Burst",
+        "Tarnung"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02645
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KhazixBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "KhazixCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "KhazixBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

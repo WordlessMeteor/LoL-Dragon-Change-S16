@@ -1,0 +1,687 @@
+{
+    "id": 60099,
+    "alias": "Jade_Lux",
+    "name": "Lux",
+    "title": "prințesa luminii",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60099.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16,
+        "armorPerLevel": 4,
+        "attackDamage": 53.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 424,
+        "healthPerLevel": 79,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.32,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LuxIlluminationPassive",
+            "name": "Iluminare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxilluminatingfraulein.png",
+            "ranks": 1,
+            "summary": "Vrăjile lui Lux care provoacă daune încarcă ținta cu energie. Următorul atac al lui Lux aprinde energia, provocându-i țintei daune magice bonus.",
+            "description": "Abilitățile care provoacă daune le aplică inamicilor efectul ''Iluminare'' timp de 6 secunde. Atacurile de bază ale lui Lux consumă ''Iluminarea'' și provoacă 20–190 (Nivel 1–18) daune magice.",
+            "markup": "Abilitățile care provoacă daune le aplică inamicilor efectul <keyword>''Iluminare''</keyword> timp de <number of=\"DebuffDuration\">6</number> secunde. Atacurile de bază ale lui Lux consumă <keyword>''Iluminarea''</keyword> și provoacă <magicDamage><number of=\"TotalDamage\">20–190 (Nivel 1–18)</number> daune magice</magicDamage>.",
+            "values": {
+                "DebuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20–190 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LuxLightBinding",
+            "name": "Capcană de lumină",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxcrashingblitz2.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mană",
+            "range": [
+                1175
+            ],
+            "summary": "Lux lansează o sferă de lumină care imobilizează maximum două unități inamice și le provoacă daune.",
+            "description": "Lansează o sferă de lumină, țintuind primul inamic lovit timp de 2 secunde și provocându-i 60/110/160/210/260 (+70% AP) daune magice. Al doilea inamic suferă 30/55/80/105/130 (+35% AP) daune magice și este țintuit timp de 1 secundă.",
+            "markup": "Lansează o sferă de lumină, <status>țintuind</status> primul inamic lovit timp de 2 secunde și provocându-i <magicDamage><number of=\"TotalDamageTT\">60/110/160/210/260 (+70% AP)</number> daune magice</magicDamage>. Al doilea inamic suferă <magicDamage><number of=\"{0cd0a5b3}\">30/55/80/105/130 (+35% AP)</number></magicDamage> daune magice și este <status>țintuit</status> timp de 1 secundă.",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "60/110/160/210/260 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{0cd0a5b3}": {
+                    "text": "30/55/80/105/130 (+35% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuxLightBindingDummy",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "Jade_LuxLightBindingMis",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LuxPrismaticWave",
+            "name": "Barieră prismatică",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxprismawrap.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                1150
+            ],
+            "summary": "Lux își aruncă bagheta și curbează lumina din jurul tuturor țintelor aliate atinse, protejând-o de daunele suferite din partea inamicilor.",
+            "description": "Aruncă bagheta lui Lux spre o locație-țintă și înapoi, protejând-o pe ea și pe toți campionii aliați atinși de 80/105/130/155/180 (+35% AP) daune timp de 3 secunde.",
+            "markup": "Aruncă bagheta lui Lux spre o locație-țintă și înapoi, <shield>protejând-o</shield> pe ea și pe toți campionii aliați atinși de <shield><number of=\"TotalShieldTT\">80/105/130/155/180 (+35% AP)</number> daune</shield> timp de 3 secunde.",
+            "levelUp": [
+                {
+                    "name": "Valoarea scutului",
+                    "text": "80/105/130/155/180"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseShieldAmount": [
+                    80,
+                    105,
+                    130,
+                    155,
+                    180
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalShieldTT": {
+                    "text": "80/105/130/155/180 (+35% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuxPrismaticWaveMissile",
+                    "speed": 1400,
+                    "width": 110,
+                    "castRange": [
+                        1175
+                    ]
+                },
+                {
+                    "spell": "Jade_LuxPrismaticWaveReturn",
+                    "speed": 1400,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LuxPrismaticWaveReturnDead",
+                    "speed": 1400,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LuxLightStrikeKugel",
+            "name": "Singularitate translucidă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxlightstrikekugel.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 Mană",
+            "range": [
+                1000
+            ],
+            "summary": "Lansează o anomalie de lumină cristalizată către o zonă, încetinind inamicii din apropiere. Lux poate detona anomalia pentru a provoca daune AoE inamicilor din zonă.",
+            "description": "Lux creează o zonă de lumină care încetinește inamicii cu 20/24/28/32/36% și dezvăluie zona. După 5 secunde, bomba se detonează, provocând 60/105/150/195/240 (+60% AP) daune magice.\nRefolosește pentru a o detona mai repede.",
+            "markup": "Lux creează o zonă de lumină care <status>încetinește</status> inamicii cu <number of=\"SlowPercent\" unit=\"%\">20/24/28/32/36%</number> și dezvăluie zona. După <number of=\"SlowZoneDuration\">5</number> secunde, bomba se detonează, provocând <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+60% AP)</number> daune magice</magicDamage>.<br><br><recast>Refolosește</recast> pentru a o detona mai repede.",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Reducere a vitezei de mișcare",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "AOEradius": [
+                    350
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "Damage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "ECooldown": [
+                    10
+                ],
+                "SlowPercent": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ],
+                "SlowZoneDuration": [
+                    5
+                ],
+                "VisionRadius": [
+                    650
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{ee9714e4}": {
+                    "text": "-0.2/-0.24/-0.28/-0.32/-0.36",
+                    "parts": [
+                        {
+                            "values": [
+                                -0.2,
+                                -0.24,
+                                -0.28,
+                                -0.32,
+                                -0.36
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuxLightStrikeKugel",
+                    "speed": 1300,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LuxR",
+            "name": "Lumină infinită",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxfinalefunkeln.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                60,
+                40
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                3340
+            ],
+            "summary": "După ce strânge energie, Lux lansează o rază de lumină care le provoacă daune tuturor țintelor din zonă. În plus, abilitatea declanșează pasiva lui Lux și reînnoiește durata debuff-ului ''Iluminare''.",
+            "description": "Pregătește o rază de lumină orbitoare, provocându-le 300/400/500 (+85% AP) daune magice tuturor inamicilor aflați într-o linie dreaptă. ''Lumina infinită'' se declanșează și reîmprospătează ''Iluminarea''.",
+            "markup": "Pregătește o rază de lumină orbitoare, provocându-le <magicDamage><number of=\"TotalDamage\">300/400/500 (+85% AP)</number> daune magice</magicDamage> tuturor inamicilor aflați într-o linie dreaptă. <spellName>''Lumina infinită''</spellName> se declanșează și reîmprospătează <spellName>''Iluminarea''</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "80/60/40"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "Damage": [
+                    300,
+                    400,
+                    500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "300/400/500 (+85% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% AP",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3340
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Daune pe termen scurt",
+        "Rază lungă"
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LuxBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LuxCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LuxBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

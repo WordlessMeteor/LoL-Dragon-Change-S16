@@ -1,0 +1,830 @@
+{
+    "id": 238,
+    "alias": "Zed",
+    "name": "Ζεντ",
+    "title": "ο Άρχοντας των Σκιών",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/238.png",
+    "resource": "Ενέργεια",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.7,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 654,
+        "healthPerLevel": 99,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 29,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZedPassive",
+            "name": "Περιφρόνηση των Αδυνάτων",
+            "icon": "game/assets/characters/zed/hud/icons2d/zedp.png",
+            "ranks": 1,
+            "summary": "Οι βασικές επιθέσεις του Ζεντ ενάντια σε στόχους με χαμηλή Ζωή προκαλούν μπόνους Μαγική Ζημιά. Η επίδραση αυτή μπορεί να εφαρμοστεί στον ίδιο αντίπαλο Ήρωα μία φορά κάθε λίγα δευτερόλεπτα.",
+            "description": "Όταν ο Ζεντ επιτίθεται σε έναν εχθρό που έχει λιγότερο από 50% Ζωή, προκαλεί επιπλέον Μαγική Ζημιά ίση με το 5/7.5/10% (Επίπεδο 1/7/17) της μέγιστης Ζωής του. Οι αντίπαλοι Ήρωες μπορούν να χτυπηθούν μία φορά κάθε 10 δευτ.",
+            "details": "Η ικανότητα αυτή προκαλεί 75% ζημιά σε τέρατα της Ζούγκλας, με μέγιστο επίπεδο 175 ζημιά σε επικά τέρατα.",
+            "markup": "Όταν ο Ζεντ επιτίθεται σε έναν εχθρό που έχει λιγότερο από <number of=\"CurrentHealthThreshold\" times=\"100\" unit=\"%\">50%</number> Ζωή, προκαλεί επιπλέον <magicDamage>Μαγική Ζημιά ίση με το <number of=\"MaxHPDamage\" times=\"100\" unit=\"%\">5/7.5/10% (Επίπεδο 1/7/17)</number> της μέγιστης Ζωής του</magicDamage>. Οι αντίπαλοι Ήρωες μπορούν να χτυπηθούν μία φορά κάθε <number of=\"PerUnitCD\">10</number> δευτ.",
+            "values": {
+                "CurrentHealthThreshold": [
+                    0.5
+                ],
+                "MonsterDamageCap": [
+                    175
+                ],
+                "MonsterDamageMod": [
+                    0.75
+                ],
+                "PerUnitCD": [
+                    10
+                ],
+                "ShenZedQuestBonus": [
+                    0.02
+                ],
+                "ShenZedQuestKillCount": [
+                    2
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "5/7.5/10% (Επίπεδο 1/7/17) μέγιστης Ζωής του στόχου",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "5/7.5/10% (Επίπεδο 1/7/17) μέγιστης Ζωής του στόχου",
+                            "levels": [
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MaxHPDamage": {
+                    "text": "5/7.5/10% (Επίπεδο 1/7/17)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "5/7.5/10% (Επίπεδο 1/7/17) μέγιστης Ζωής του στόχου",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "5/7.5/10% (Επίπεδο 1/7/17) μέγιστης Ζωής του στόχου",
+                            "levels": [
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{6a1a62e9}": {
+                    "text": "5/7.5/10% (Επίπεδο 1/7/17)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{ad3d785f}": {
+                    "text": "7/9.5/12% (Επίπεδο 1/7/17)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.12,
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerUnitCD": [
+                            6
+                        ]
+                    },
+                    "description": "Όταν ο Ζεντ επιτίθεται σε έναν εχθρό που έχει λιγότερο από 50% Ζωή, προκαλεί επιπλέον Μαγική Ζημιά ίση με το 5/7.5/10% (Επίπεδο 1/7/17) της μέγιστης Ζωής του. Οι αντίπαλοι Ήρωες μπορούν να χτυπηθούν μία φορά κάθε 6 δευτ.",
+                    "markup": "Όταν ο Ζεντ επιτίθεται σε έναν εχθρό που έχει λιγότερο από <number of=\"CurrentHealthThreshold\" times=\"100\" unit=\"%\">50%</number> Ζωή, προκαλεί επιπλέον <magicDamage>Μαγική Ζημιά ίση με το <number of=\"MaxHPDamage\" times=\"100\" unit=\"%\">5/7.5/10% (Επίπεδο 1/7/17)</number> της μέγιστης Ζωής του</magicDamage>. Οι αντίπαλοι Ήρωες μπορούν να χτυπηθούν μία φορά κάθε <number of=\"PerUnitCD\">6</number> δευτ."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ZedQ",
+            "name": "Κοφτερό Σούρικεν",
+            "icon": "game/assets/characters/zed/hud/icons2d/zedq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                75,
+                70,
+                65,
+                60,
+                55
+            ],
+            "costText": "75/70/65/60/55 Ενέργεια",
+            "range": [
+                900
+            ],
+            "summary": "Ο Ζεντ και οι σκιές του ρίχνουν τα σούρικέν τους.\nΚάθε σούρικεν προκαλεί ζημιά σε κάθε αντίπαλο που χτυπά.",
+            "description": "Ο Ζεντ και οι Σκιές του ρίχνουν τα σούρικέν τους, το καθένα από τα οποία προκαλεί 80/120/160/200/240 (+100% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά στον πρώτο εχθρό που θα διαπεράσει, καθώς και 48/72/96/120/144 (+60% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά σε κάθε επιπλέον εχθρό.",
+            "markup": "Ο Ζεντ και οι <keywordMajor>Σκιές</keywordMajor> του ρίχνουν τα σούρικέν τους, το καθένα από τα οποία προκαλεί <physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+100% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> στον πρώτο εχθρό που θα διαπεράσει, καθώς και <physicalDamage><number of=\"PassThroughDamage\">48/72/96/120/144 (+60% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> σε κάθε επιπλέον εχθρό.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Κόστος Ενέργεια",
+                    "text": "75/70/65/60/55"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "PassThroughDamage": {
+                    "text": "48/72/96/120/144 (+60% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                48,
+                                72,
+                                96,
+                                120,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+100% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "ZedQMissile",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        925
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZedW",
+            "name": "Ζωντανή Σκιά",
+            "icon": "game/assets/characters/zed/hud/icons2d/zedw.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                40,
+                35,
+                30,
+                25,
+                20
+            ],
+            "costText": "40/35/30/25/20 Ενέργεια",
+            "range": [
+                650
+            ],
+            "summary": "Παθητική: Όταν ο Ζεντ και οι σκιές του χτυπούν έναν εχθρό με την ίδια ικανότητα, ο Ζεντ αποκτά Ενέργεια. Μπορεί να αποκτήσει Ενέργεια μόνο μία φορά με κάθε χρήση ικανότητας.\nΕνεργή: Η σκιά του Ζεντ ορμά προς τα εμπρός και παραμένει στη θέση της για λίγα δευτερόλεπτα. Αν ενεργοποιηθεί ξανά η Ζωντανή Σκιά, ο Ζεντ θα αλλάξει θέση με τη σκιά του.",
+            "description": "Παθητική: Όταν ο Ζεντ και οι Σκιές του χτυπούν έναν εχθρό με την ίδια ικανότητα, ο Ζεντ αποκτά 30/35/40/45/50 Ενέργεια.\nΕνεργή: Η Σκιά του Ζεντ ορμά προς τα εμπρός και παραμένει στη θέση της για 5 δευτ. Αν χρησιμοποιήσετε ξανά αυτή την ικανότητα, ο Ζεντ θα αλλάξει θέση με τη Σκιά του.",
+            "details": "Μπορεί να αποκτηθεί Ενέργεια μόνο μία φορά με κάθε χρήση ικανότητας.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Όταν ο Ζεντ και οι <keywordMajor>Σκιές</keywordMajor> του χτυπούν έναν εχθρό με την ίδια ικανότητα, ο Ζεντ αποκτά <keywordMajor><number of=\"EnergyRestoreDoubleHit\">30/35/40/45/50</number> Ενέργεια</keywordMajor>.<br><br><spellActive>Ενεργή:</spellActive> Η <keywordMajor>Σκιά</keywordMajor> του Ζεντ ορμά προς τα εμπρός και παραμένει στη θέση της για <number of=\"ShadowDurationTooltip\">5</number> δευτ. Αν <recast>χρησιμοποιήσετε ξανά</recast> αυτή την ικανότητα, ο Ζεντ θα αλλάξει θέση με τη <keywordMajor>Σκιά</keywordMajor> του.",
+            "levelUp": [
+                {
+                    "name": "Επιστροφή Ενέργειας",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Κόστος Ενέργεια",
+                    "text": "40/35/30/25/20"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "EnergyRestoreDoubleHit": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MimickRange": [
+                    25000
+                ],
+                "RecastRange": [
+                    2000
+                ],
+                "ShadowDuration": [
+                    5.25
+                ],
+                "ShadowDurationTooltip": [
+                    5
+                ],
+                "SwapTimeLimit": [
+                    5.25
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ZedWMissile",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZedE",
+            "name": "Κόψιμο της Σκιάς",
+            "icon": "game/assets/characters/zed/hud/icons2d/zede.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Ενέργεια",
+            "range": [
+                290
+            ],
+            "summary": "Ο Ζεντ και οι Σκιές του χτυπούν με τις λεπίδες τους και προκαλούν Ζημιά στους κοντινούς εχθρούς. Οι εχθροί που δέχονται χτύπημα από μια Σκιά επιβραδύνονται.",
+            "description": "Ο Ζεντ και οι Σκιές του χτυπούν με τις λεπίδες τους και προκαλούν 70/92.5/115/137.5/160 (+70% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά σε κοντινούς εχθρούς.\nΓια κάθε εχθρό που πετυχαίνει το χτύπημα του Ζεντ, ο Χρόνος Επαναφόρτισης της Ζωντανής Σκιάς μειώνεται κατά 3 δευτ.\nΟι εχθροί που δέχονται χτύπημα από μια Σκιά Επιβραδύνονται κατά 20/25/30/35/40% για 1.5 δευτ. Οι εχθροί που δέχονται πολλά χτυπήματα δεν δέχονται επιπλέον ζημιά, αλλά Επιβραδύνονται κατά 30/37.5/45/52.5/60%.",
+            "markup": "Ο Ζεντ και οι <keywordMajor>Σκιές</keywordMajor> του χτυπούν με τις λεπίδες τους και προκαλούν <physicalDamage><number of=\"TotalDamage\">70/92.5/115/137.5/160 (+70% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> σε κοντινούς εχθρούς.<br><br>Για κάθε εχθρό που πετυχαίνει το χτύπημα του Ζεντ, ο Χρόνος Επαναφόρτισης της <spellName>Ζωντανής Σκιάς</spellName> μειώνεται κατά <number of=\"ShadowHitCDR\">3</number> δευτ.<br><br>Οι εχθροί που δέχονται χτύπημα από μια <keywordMajor>Σκιά</keywordMajor> <status>Επιβραδύνονται</status> κατά <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number> για <number of=\"SlowDuration\">1.5</number> δευτ. Οι εχθροί που δέχονται πολλά χτυπήματα δεν δέχονται επιπλέον ζημιά, αλλά <status>Επιβραδύνονται</status> κατά <number of=\"MoveSpeedModBonus\" times=\"-100\" unit=\"%\">30/37.5/45/52.5/60%</number>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "70/92.5/115/137.5/160"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    92.5,
+                    115,
+                    137.5,
+                    160
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ],
+                "MoveSpeedModBonus": [
+                    -0.3,
+                    -0.375,
+                    -0.45,
+                    -0.525,
+                    -0.6
+                ],
+                "ShadowHitCDR": [
+                    3
+                ],
+                "ShadowRadius": [
+                    290
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "ZedRadius": [
+                    315
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/92.5/115/137.5/160 (+70% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                92.5,
+                                115,
+                                137.5,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                290
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ZedR",
+            "name": "Σημάδι του Θανάτου",
+            "icon": "game/assets/characters/zed/hud/icons2d/zedr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                625
+            ],
+            "summary": "Ο Ζεντ δεν μπορεί να γίνει στόχος, ενώ εφορμά σε έναν αντίπαλο Ήρωα και τον σημαδεύει. Μετά από 3 δευτερόλεπτα, το σημάδι ενεργοποιείται και προκαλεί ξανά ένα μέρος της συνολικής ζημιάς που προκάλεσε στον στόχο ο Ζεντ, όσο το σημάδι ήταν ενεργό.",
+            "description": "Ο Ζεντ δεν μπορεί να γίνει στόχος των αντιπάλων του, εφορμά σε έναν αντίπαλο Ήρωα και τον σημαδεύει. Μετά από 3 δευτ., το σημάδι ενεργοποιείται, προκαλώντας 100% Ζημιάς Επίθεσης Σωματική Ζημιά και επαναλαμβάνοντας το 25/40/55% της συνολικής ζημιάς που προκάλεσε στον στόχο ο Ζεντ, όσο το σημάδι ήταν ενεργό.\nΚατά την εφόρμηση, αφήνει πίσω του μια Σκιά για 7.5 δευτ. Ο Ζεντ μπορεί να χρησιμοποιήσει ξανά αυτήν την ικανότητα, για να αλλάξει θέση με τη Σκιά του.",
+            "details": "Οι μονάδες που δεν μπορούν να γίνουν στόχοι, δεν επηρεάζονται από τις επιθέσεις και τις ικανότητες των εχθρών, εκτός και αν έχουν ήδη χτυπηθεί από αυτές.\nΗ Σκιά παραμένει για επιπλέον 1,5 δευτερόλεπτα μετά τη λήξη του παράθυρου νέας χρήσης.",
+            "markup": "Ο Ζεντ δεν μπορεί να γίνει στόχος των αντιπάλων του, εφορμά σε έναν αντίπαλο Ήρωα και τον σημαδεύει. Μετά από <number of=\"RDeathMarkDuration\">3</number> δευτ., το σημάδι ενεργοποιείται, προκαλώντας <physicalDamage><number of=\"RCalculatedDamage\">100% Ζημιάς Επίθεσης</number> Σωματική Ζημιά</physicalDamage> και επαναλαμβάνοντας το <number of=\"RDamageAmp\" times=\"100\" unit=\"%\">25/40/55%</number> της συνολικής ζημιάς που προκάλεσε στον στόχο ο Ζεντ, όσο το σημάδι ήταν ενεργό.<br><br>Κατά την εφόρμηση, αφήνει πίσω του μια <keywordMajor>Σκιά</keywordMajor> για <number of=\"RShadowDurationDisplayed\">7.5</number> δευτ. Ο Ζεντ μπορεί να <recast>χρησιμοποιήσει ξανά</recast> αυτήν την ικανότητα, για να αλλάξει θέση με τη <keywordMajor>Σκιά</keywordMajor> του.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά έκρηξης σημαδιού",
+                    "text": "25/40/55%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    0
+                ],
+                "RCanSwapBuffDuration": [
+                    7.5
+                ],
+                "RDamageAmp": [
+                    0.25,
+                    0.4,
+                    0.55
+                ],
+                "RDeathMarkDuration": [
+                    3
+                ],
+                "RGhostedDuration": [
+                    4
+                ],
+                "RReactivateCD": [
+                    0.5
+                ],
+                "RShadowDurationDisplayed": [
+                    7.5
+                ],
+                "RVisionDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "100% Ζημιάς Επίθεσης",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{43a019eb}": {
+                    "text": "8",
+                    "parts": [
+                        {
+                            "values": [
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "ZedR2",
+                    "name": "Εναλλαγή Σκιάς",
+                    "icon": "game/assets/characters/zed/hud/icons2d/zedr2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        120,
+                        100,
+                        80
+                    ],
+                    "costText": "Χωρίς κόστος",
+                    "description": "Ο Ζεντ αλλάζει θέση με τη σκιά του.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "ZedRMissile",
+                            "speed": 1750,
+                            "width": 60,
+                            "castRange": [
+                                25000
+                            ]
+                        }
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ZedRMissile",
+                    "speed": 1750,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Άμεση Ζημιά",
+        "Κινητικότητα"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0391
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.01441
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZedBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "ZedCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ZedBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

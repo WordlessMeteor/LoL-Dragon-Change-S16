@@ -1,0 +1,1063 @@
+{
+    "id": 268,
+    "alias": "Azir",
+    "name": "Azir",
+    "title": "o Imperador das Areias",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/268.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 700,
+        "armor": 25,
+        "armorPerLevel": 5,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 5,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 108,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 320,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AzirPassive",
+            "name": "Legado de Shurima",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_passive.png",
+            "ranks": 1,
+            "cooldown": [
+                90
+            ],
+            "range": [
+                700
+            ],
+            "summary": "Azir pode invocar o Disco Solar das ruínas de uma torre aliada ou inimiga.",
+            "description": "Azir pode invocar o Disco Solar dos escombros de uma torre. O Disco Solar causa 230–410 (Nível 1–18) (+40% PdH) de Dano Mágico, além de ter 30–90 (Nível 1–18) de Armadura e Resistência Mágica, mas se desintegra ao longo de 45s.",
+            "details": "Não é possível usar a Habilidade nas torres dos Inibidores nem nas do Nexus inimigo.\nO Disco Solar perde 100 de Armadura e Resistência Mágica se você morrer ou estiver muito longe.",
+            "markup": "Azir pode invocar o <keywordMajor>Disco Solar</keywordMajor> dos escombros de uma torre. O <keywordMajor>Disco Solar</keywordMajor> causa <magicDamage><number of=\"TowerDamage\">230–410 (Nível 1–18) (+40% PdH)</number> de Dano Mágico</magicDamage>, além de ter <number of=\"BonusResists\">30–90 (Nível 1–18)</number> de <scaleArmor>Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR>, mas se desintegra ao longo de <number of=\"TowerDisintegrationTime\">45</number>s.",
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "SoldierDeactivationRange": [
+                    660
+                ],
+                "SoldierStabRange": [
+                    350
+                ],
+                "TowerDisintegrationTime": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BonusResists": {
+                    "text": "30–90 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "TowerDamage": {
+                    "text": "230–410 (Nível 1–18) (+40% PdH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                230,
+                                230,
+                                230,
+                                230,
+                                230,
+                                230,
+                                245,
+                                260,
+                                275,
+                                290,
+                                305,
+                                320,
+                                335,
+                                350,
+                                365,
+                                380,
+                                395,
+                                410
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PdH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                700
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AzirQWrapper",
+            "name": "Areias da Conquista",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                740
+            ],
+            "summary": "Azir comanda todos os Soldados de Areia na direção do local-alvo. Eles causam Dano Mágico aos inimigos que atravessam e aplicam redução de velocidade por 1 segundo.",
+            "description": "Azir envia todos os Soldados de Areia até uma área, causando aos inimigos atravessados 75/95/115/135/155 (+35/40/45/50/55% PdH) de Dano Mágico e 25% de Lentidão por 1s.",
+            "details": "Inimigos atingidos por múltiplos Soldados de Areia não sofrem dano adicional.",
+            "markup": "Azir envia todos os <keywordMajor>Soldados de Areia</keywordMajor> até uma área, causando aos inimigos atravessados <magicDamage><number of=\"TotalDamage\">75/95/115/135/155 (+35/40/45/50/55% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">25%</number> de <status>Lentidão</status> por 1s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Total de Multiplicador de PdH",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55
+                ],
+                "BaseDamage": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "SlowAmount": [
+                    -0.25
+                ],
+                "SoldierDashSpeed": [
+                    1600
+                ],
+                "SoldierFormationClumpDistance": [
+                    200
+                ],
+                "SpearLength": [
+                    325
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/95/115/135/155 (+35/40/45/50/55% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                95,
+                                115,
+                                135,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35/40/45/50/55% PdH",
+                            "values": [
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                720
+            ],
+            "displayRange": [
+                740
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AzirW",
+            "name": "Surja!",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                40,
+                35,
+                30,
+                25,
+                20
+            ],
+            "costText": "40/35/30/25/20 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "range": [
+                525
+            ],
+            "summary": "Azir invoca um Soldado de Areia para atacar alvos próximos por ele, substituindo seu ataque básico contra alvos no alcance do soldado. Seu ataque causa Dano Mágico a inimigos em linha reta.",
+            "description": "Azir invoca um Soldado de Areia por 10s. Quando Azir Ataca um inimigo próximo a um Soldado de Areia, ele ordena que o soldado apunhale, causando 50–122/65–137/80–152/95–167/110–182 (Nível 1–18) (+35/42.5/50/57.5/65% PdH) de Dano Mágico na direção do inimigo.\nEssa habilidade tem 2 cargas.",
+            "details": "Soldados de Areia aplicam 67% de dano ao contato uma vez por Ataque ao alvo primário de Azir.\nSoldados de Areia que atacarem os mesmos alvos causam 25% de dano depois do primeiro Ataque.\nSoldados de Areia causam 20–100% (Nível 1–18) de dano a inimigos que não forem o alvo do Ataque de Azir.\nSoldados de Areia somem duas vezes mais rápido quando estão perto de uma torre inimiga.",
+            "markup": "Azir invoca um <keywordMajor>Soldado de Areia</keywordMajor> por <number of=\"SoldierDuration\">10</number>s. Quando Azir Ataca um inimigo próximo a um <keywordMajor>Soldado de Areia</keywordMajor>, ele ordena que o soldado apunhale, causando <magicDamage><number of=\"TotalDamage\">50–122/65–137/80–152/95–167/110–182 (Nível 1–18) (+35/42.5/50/57.5/65% PdH)</number> de Dano Mágico</magicDamage> na direção do inimigo.<br><br>Essa habilidade tem 2 cargas.",
+            "levelUp": [
+                {
+                    "name": "Dano de Ataque do Soldado",
+                    "text": "50/65/80/95/110"
+                },
+                {
+                    "name": "Total de Multiplicador de PdH",
+                    "text": "0.35/0.425/0.5/0.575/0.65"
+                },
+                {
+                    "name": "Tempo de recarga",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "40/35/30/25/20"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35,
+                    0.425,
+                    0.5,
+                    0.575,
+                    0.65
+                ],
+                "BaseDamage": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "InputBufferProtection": [
+                    0.5
+                ],
+                "OnHitMultiplier": [
+                    0.67
+                ],
+                "SoldierDuration": [
+                    10
+                ],
+                "SubsequentDamageMod": [
+                    25
+                ],
+                "URFManaCost": [
+                    0
+                ]
+            },
+            "formulas": {
+                "SecondaryTargetDamageMod": {
+                    "text": "20–100% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.28,
+                                0.36,
+                                0.44,
+                                0.52,
+                                0.6,
+                                0.68,
+                                0.76,
+                                0.84,
+                                0.92,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–122/65–137/80–152/95–167/110–182 (Nível 1–18) (+35/42.5/50/57.5/65% PdH)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    58,
+                                    66,
+                                    74,
+                                    82,
+                                    90,
+                                    98,
+                                    106,
+                                    114,
+                                    122
+                                ],
+                                [
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    73,
+                                    81,
+                                    89,
+                                    97,
+                                    105,
+                                    113,
+                                    121,
+                                    129,
+                                    137
+                                ],
+                                [
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    88,
+                                    96,
+                                    104,
+                                    112,
+                                    120,
+                                    128,
+                                    136,
+                                    144,
+                                    152
+                                ],
+                                [
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    103,
+                                    111,
+                                    119,
+                                    127,
+                                    135,
+                                    143,
+                                    151,
+                                    159,
+                                    167
+                                ],
+                                [
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    118,
+                                    126,
+                                    134,
+                                    142,
+                                    150,
+                                    158,
+                                    166,
+                                    174,
+                                    182
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35/42.5/50/57.5/65% PdH",
+                            "values": [
+                                0.35,
+                                0.425,
+                                0.5,
+                                0.575,
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            55,
+                            72,
+                            89,
+                            106,
+                            123
+                        ],
+                        "OnHitMultiplier": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55–127/72–144/89–161/106–178/123–195 (Nível 1–18) (+60% PdH)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            63,
+                                            71,
+                                            79,
+                                            87,
+                                            95,
+                                            103,
+                                            111,
+                                            119,
+                                            127
+                                        ],
+                                        [
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            80,
+                                            88,
+                                            96,
+                                            104,
+                                            112,
+                                            120,
+                                            128,
+                                            136,
+                                            144
+                                        ],
+                                        [
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            97,
+                                            105,
+                                            113,
+                                            121,
+                                            129,
+                                            137,
+                                            145,
+                                            153,
+                                            161
+                                        ],
+                                        [
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            114,
+                                            122,
+                                            130,
+                                            138,
+                                            146,
+                                            154,
+                                            162,
+                                            170,
+                                            178
+                                        ],
+                                        [
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            131,
+                                            139,
+                                            147,
+                                            155,
+                                            163,
+                                            171,
+                                            179,
+                                            187,
+                                            195
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PdH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Azir invoca um Soldado de Areia por 10s. Quando Azir Ataca um inimigo próximo a um Soldado de Areia, ele ordena que o soldado apunhale, causando 55–127/72–144/89–161/106–178/123–195 (Nível 1–18) (+60% PdH) de Dano Mágico na direção do inimigo.\nEssa habilidade tem 2 cargas.",
+                    "markup": "Azir invoca um <keywordMajor>Soldado de Areia</keywordMajor> por <number of=\"SoldierDuration\">10</number>s. Quando Azir Ataca um inimigo próximo a um <keywordMajor>Soldado de Areia</keywordMajor>, ele ordena que o soldado apunhale, causando <magicDamage><number of=\"TotalDamage\">55–127/72–144/89–161/106–178/123–195 (Nível 1–18) (+60% PdH)</number> de Dano Mágico</magicDamage> na direção do inimigo.<br><br>Essa habilidade tem 2 cargas."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AzirWSelfMissile",
+                    "movement": "time",
+                    "travelTime": 0.38,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AzirEWrapper",
+            "name": "Areias Oscilantes",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20.5,
+                19,
+                17.5,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Azir se protege com um escudo por um momento e avança na direção de um de seus Soldados de Areia, causando dano aos inimigos atingidos. Se Azir acertar um Campeão inimigo, ele prepara instantaneamente um novo Soldado de Areia para mobilização e cessa seu avanço.",
+            "description": "Azir concede a si mesmo 70/110/150/190/230 (+60% PdH) de Escudo por 1.5s e avança até um de seus Soldados de Areia, causando 70/110/150/190/230 (+60% PdH) de Dano Mágico aos inimigos atravessados.\nSe atingir um Campeão inimigo, Azir para e recebe uma carga de Soldado de Areia.",
+            "markup": "Azir concede a si mesmo <shield><number of=\"TotalShield\">70/110/150/190/230 (+60% PdH)</number> de Escudo</shield> por <number of=\"ShieldDuration\">1.5</number>s e avança até um de seus <keywordMajor>Soldados de Areia</keywordMajor>, causando <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% PdH)</number> de Dano Mágico</magicDamage> aos inimigos atravessados.<br><br>Se atingir um Campeão inimigo, Azir para e recebe uma carga de <keywordMajor>Soldado de Areia.</keywordMajor>",
+            "levelUp": [
+                {
+                    "name": "Quantidade do escudo",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Dano",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "22/20.5/19/17.5/16"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BaseShield": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "CastRange": [
+                    1100
+                ],
+                "DamageRatio": [
+                    0.6
+                ],
+                "DashSpeed": [
+                    1700
+                ],
+                "ShieldAPRatio": [
+                    0.6
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "70/110/150/190/230 (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/110/150/190/230 (+75% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% PdH",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Azir concede a si mesmo 70/110/150/190/230 (+75% PdH) de Escudo por 1.5s e avança até um de seus Soldados de Areia, causando 70/110/150/190/230 (+60% PdH) de Dano Mágico aos inimigos atravessados.\nSe atingir um Campeão inimigo, Azir para e recebe uma carga de Soldado de Areia.",
+                    "markup": "Azir concede a si mesmo <shield><number of=\"TotalShield\">70/110/150/190/230 (+75% PdH)</number> de Escudo</shield> por <number of=\"ShieldDuration\">1.5</number>s e avança até um de seus <keywordMajor>Soldados de Areia</keywordMajor>, causando <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% PdH)</number> de Dano Mágico</magicDamage> aos inimigos atravessados.<br><br>Se atingir um Campeão inimigo, Azir para e recebe uma carga de <keywordMajor>Soldado de Areia.</keywordMajor>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AzirR",
+            "name": "Decreto do Imperador",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Azir invoca uma parede de soldados que marcha em frente, causando dano e empurrando para trás os inimigos.",
+            "description": "Azir invoca uma barreira de soldados que avança, Empurrando inimigos e causando a eles 200/400/600 (+75% PdH) de Dano Mágico. Os soldados permanecem no lugar, bloqueando o caminho dos inimigos por 5s.",
+            "markup": "Azir invoca uma barreira de soldados que avança, <status>Empurrando</status> inimigos e causando a eles <magicDamage><number of=\"TotalDamage\">200/400/600 (+75% PdH)</number> de Dano Mágico</magicDamage>. Os soldados permanecem no lugar, bloqueando o caminho dos inimigos por <number of=\"WallDuration\">5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Número de soldados",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "NumberOfSoldiers": [
+                    6,
+                    7,
+                    8
+                ],
+                "WallDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/400/600 (+75% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PdH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Ataque automático"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0125
+        }
+    ],
+    "attack": {
+        "castTime": 0.25
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AzirBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "AzirCritAttack",
+            "spellSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "AzirBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "AzirBasicAttackSoldier"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1037 @@
+{
+    "id": 201,
+    "alias": "Braum",
+    "name": "布郎姆",
+    "title": "弗雷爾卓德豪腕",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/201.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 610,
+        "healthPerLevel": 112,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 311,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 122,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BraumPassive",
+            "name": "震盪冰封",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_passive.png",
+            "ranks": 1,
+            "summary": "布郎姆的普攻將會造成震盪冰封效果。只要目標獲得第一層堆層， 友軍 的普攻也會累加震盪冰封。\n累加 4 層之後，目標將會被暈眩並受到魔法傷害。在接下來的幾秒內該名目標無法再獲得新的累加，但被布郎姆攻擊將會承受額外魔法傷害。",
+            "description": "布郎姆的普攻會附加震盪冰封效果，持續 4 秒。身上有震盪冰封效果的敵人會被任何布郎姆友軍的普攻附加額外層數。\n堆積至 4 層時，目標會被暈眩 1.25/1.5/1.75 (等級 1/7/13) 秒，並受到 26–196 (等級 1–18) 魔法傷害。接下來 8/6/4 (等級 1/6/11) 秒內，該目標不會再被附加層數，但布郎姆的普攻會對其造成額外 10.4–78.4 (等級 1–18) 魔法傷害。",
+            "markup": "布郎姆的普攻會附加<keywordMajor>震盪冰封</keywordMajor>效果，持續 <number of=\"StackDuration\">4</number> 秒。身上有<keywordMajor>震盪冰封</keywordMajor>效果的敵人會被任何布郎姆友軍的普攻附加額外層數。<br><br>堆積至 <number of=\"StackCap\">4</number> 層時，目標會被<status>暈眩</status> <number of=\"StunDuration\">1.25/1.5/1.75 (等級 1/7/13)</number> 秒，並受到 <magicDamage><number of=\"TotalDamage\">26–196 (等級 1–18)</number> 魔法傷害</magicDamage>。接下來 <number of=\"StunCD\">8/6/4 (等級 1/6/11)</number> 秒內，該目標不會再被附加層數，但布郎姆的普攻會對其造成額外 <magicDamage><number of=\"OnHitDamage\">10.4–78.4 (等級 1–18)</number> 魔法傷害</magicDamage>。",
+            "values": {
+                "AlreadyStunnedDamageAmp": [
+                    0.4
+                ],
+                "StackCap": [
+                    4
+                ],
+                "StackDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "10.4–78.4 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10.4,
+                                14.4,
+                                18.4,
+                                22.4,
+                                26.4,
+                                30.4,
+                                34.4,
+                                38.4,
+                                42.4,
+                                46.4,
+                                50.4,
+                                54.4,
+                                58.4,
+                                62.4,
+                                66.4,
+                                70.4,
+                                74.4,
+                                78.4
+                            ]
+                        }
+                    ]
+                },
+                "StunCD": {
+                    "text": "8/6/4 (等級 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "StunDuration": {
+                    "text": "1.25/1.5/1.75 (等級 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "26–196 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                26,
+                                36,
+                                46,
+                                56,
+                                66,
+                                76,
+                                86,
+                                96,
+                                106,
+                                116,
+                                126,
+                                136,
+                                146,
+                                156,
+                                166,
+                                176,
+                                186,
+                                196
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AlreadyStunnedDamageAmp": [
+                            0.25
+                        ]
+                    },
+                    "formulas": {
+                        "OnHitDamage": {
+                            "text": "6.5–49 (等級 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        6.5,
+                                        9,
+                                        11.5,
+                                        14,
+                                        16.5,
+                                        19,
+                                        21.5,
+                                        24,
+                                        26.5,
+                                        29,
+                                        31.5,
+                                        34,
+                                        36.5,
+                                        39,
+                                        41.5,
+                                        44,
+                                        46.5,
+                                        49
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "布郎姆的普攻會附加震盪冰封效果，持續 4 秒。身上有震盪冰封效果的敵人會被任何布郎姆友軍的普攻附加額外層數。\n堆積至 4 層時，目標會被暈眩 1.25/1.5/1.75 (等級 1/7/13) 秒，並受到 26–196 (等級 1–18) 魔法傷害。接下來 8/6/4 (等級 1/6/11) 秒內，該目標不會再被附加層數，但布郎姆的普攻會對其造成額外 6.5–49 (等級 1–18) 魔法傷害。",
+                    "markup": "布郎姆的普攻會附加<keywordMajor>震盪冰封</keywordMajor>效果，持續 <number of=\"StackDuration\">4</number> 秒。身上有<keywordMajor>震盪冰封</keywordMajor>效果的敵人會被任何布郎姆友軍的普攻附加額外層數。<br><br>堆積至 <number of=\"StackCap\">4</number> 層時，目標會被<status>暈眩</status> <number of=\"StunDuration\">1.25/1.5/1.75 (等級 1/7/13)</number> 秒，並受到 <magicDamage><number of=\"TotalDamage\">26–196 (等級 1–18)</number> 魔法傷害</magicDamage>。接下來 <number of=\"StunCD\">8/6/4 (等級 1/6/11)</number> 秒內，該目標不會再被附加層數，但布郎姆的普攻會對其造成額外 <magicDamage><number of=\"OnHitDamage\">6.5–49 (等級 1–18)</number> 魔法傷害</magicDamage>。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BraumQ",
+            "name": "凜冬衝擊",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "布郎姆朝前方擊出一塊冰石，對命中的目標造成魔法傷害和緩速效果。\n附加一層震盪冰封效果。",
+            "description": "布郎姆從重盾內驅動寒冰攻擊，對首位命中的敵軍造成75/120/165/210/255 (+2.5% 最大生命)魔法傷害和2秒內衰減至失效的70%緩速效果。\n附加一層震盪冰封。",
+            "markup": "布郎姆從重盾內驅動寒冰攻擊，對首位命中的敵軍造成<magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+2.5% 最大生命)</number>魔法傷害</magicDamage>和<number of=\"SlowDuration\">2</number>秒內衰減至失效的<number of=\"InitialSlow\" unit=\"%\">70%</number><status>緩速</status>效果。<br><br>附加一層<keywordMajor>震盪冰封</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "InitialSlow": [
+                    70
+                ],
+                "MaxHPDamageValue": [
+                    0.025
+                ],
+                "MinSlow": [
+                    30
+                ],
+                "MissileRange": [
+                    1050
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+2.5% 最大生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "2.5% 最大生命",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPDamageValue": [
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/120/165/210/255 (+5% 最大生命)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        120,
+                                        165,
+                                        210,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "5% 最大生命",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "布郎姆從重盾內驅動寒冰攻擊，對首位命中的敵軍造成75/120/165/210/255 (+5% 最大生命)魔法傷害和2秒內衰減至失效的70%緩速效果。\n附加一層震盪冰封。",
+                    "markup": "布郎姆從重盾內驅動寒冰攻擊，對首位命中的敵軍造成<magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+5% 最大生命)</number>魔法傷害</magicDamage>和<number of=\"SlowDuration\">2</number>秒內衰減至失效的<number of=\"InitialSlow\" unit=\"%\">70%</number><status>緩速</status>效果。<br><br>附加一層<keywordMajor>震盪冰封</keywordMajor>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BraumQMissile",
+                    "speed": 1700,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                200000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BraumW",
+            "name": "壁壘守護",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                650
+            ],
+            "summary": "布郎姆躍至周圍一名友方英雄或士兵身旁。落地後布郎姆和該名友軍獲得物理防禦和魔法防禦加成，持續數秒。",
+            "description": "布郎姆跳到友方英雄或士兵身旁。落地後，布郎姆為該目標提供20/25/30/35/40 (+12% 額外物理防禦)物防及20/25/30/35/40 (+12% 額外魔法防禦)魔防，持續3秒；布郎姆則增加20/25/30/35/40 (+36% 額外物理防禦)物防及20/25/30/35/40 (+36% 額外魔法防禦)魔防，持續相同時間。",
+            "markup": "布郎姆跳到友方英雄或士兵身旁。落地後，布郎姆為該目標提供<scaleArmor><number of=\"GrantedAllyArmor\">20/25/30/35/40 (+12% 額外物理防禦)</number>物防</scaleArmor>及<scaleMR><number of=\"GrantedAllyMR\">20/25/30/35/40 (+12% 額外魔法防禦)</number>魔防</scaleMR>，持續<number of=\"Duration\">3</number>秒；布郎姆則增加<scaleArmor><number of=\"GrantedBraumArmor\">20/25/30/35/40 (+36% 額外物理防禦)</number>物防</scaleArmor>及<scaleMR><number of=\"GrantedBraumMR\">20/25/30/35/40 (+36% 額外魔法防禦)</number>魔防</scaleMR>，持續相同時間。",
+            "levelUp": [
+                {
+                    "name": "基礎防禦",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "AllyArmorPercent": [
+                    0.12
+                ],
+                "BaseResists": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "BonusDashSpeed": [
+                    750
+                ],
+                "BraumArmorPercent": [
+                    0.36
+                ],
+                "Duration": [
+                    3
+                ],
+                "RangedDamageThreshold": [
+                    400
+                ]
+            },
+            "formulas": {
+                "GrantedAllyArmor": {
+                    "text": "20/25/30/35/40 (+12% 額外物理防禦)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "12% 額外物理防禦",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "GrantedAllyMR": {
+                    "text": "20/25/30/35/40 (+12% 額外魔法防禦)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "12% 額外魔法防禦",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "GrantedBraumArmor": {
+                    "text": "20/25/30/35/40 (+36% 額外物理防禦)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "36% 額外物理防禦",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "GrantedBraumMR": {
+                    "text": "20/25/30/35/40 (+36% 額外魔法防禦)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "36% 額外魔法防禦",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AllyArmorPercent": [
+                            0.16
+                        ],
+                        "BaseResists": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "BraumArmorPercent": [
+                            0.45
+                        ]
+                    },
+                    "formulas": {
+                        "GrantedAllyArmor": {
+                            "text": "20/30/40/50/60 (+16% 額外物理防禦)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "16% 額外物理防禦",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedAllyMR": {
+                            "text": "20/30/40/50/60 (+16% 額外魔法防禦)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "16% 額外魔法防禦",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedBraumArmor": {
+                            "text": "20/30/40/50/60 (+45% 額外物理防禦)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "45% 額外物理防禦",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedBraumMR": {
+                            "text": "20/30/40/50/60 (+45% 額外魔法防禦)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "45% 額外魔法防禦",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "布郎姆跳到友方英雄或士兵身旁。落地後，布郎姆為該目標提供20/30/40/50/60 (+16% 額外物理防禦)物防及20/30/40/50/60 (+16% 額外魔法防禦)魔防，持續3秒；布郎姆則增加20/30/40/50/60 (+45% 額外物理防禦)物防及20/30/40/50/60 (+45% 額外魔法防禦)魔防，持續相同時間。",
+                    "markup": "布郎姆跳到友方英雄或士兵身旁。落地後，布郎姆為該目標提供<scaleArmor><number of=\"GrantedAllyArmor\">20/30/40/50/60 (+16% 額外物理防禦)</number>物防</scaleArmor>及<scaleMR><number of=\"GrantedAllyMR\">20/30/40/50/60 (+16% 額外魔法防禦)</number>魔防</scaleMR>，持續<number of=\"Duration\">3</number>秒；布郎姆則增加<scaleArmor><number of=\"GrantedBraumArmor\">20/30/40/50/60 (+45% 額外物理防禦)</number>物防</scaleArmor>及<scaleMR><number of=\"GrantedBraumMR\">20/30/40/50/60 (+45% 額外魔法防禦)</number>魔防</scaleMR>，持續相同時間。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BraumE",
+            "name": "雄心重盾",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "布郎姆朝目標方向舉起盾牌數秒，攔截所有朝布郎姆襲來的遠程火力並使其集火在他身上。盾牌可完全阻擋第一個攻擊的傷害，並減少接下來攻擊的傷害。",
+            "description": "布郎姆朝著指定方向舉盾3/3.25/3.5/3.75/4秒，攔截所有迎面而來的敵方射彈使其命中布朗姆然後被摧毀。布郎姆格擋的首次射彈不會造成傷害，而後續射彈造成的傷害會降低35/40/45/50/55%。\n布郎姆舉盾時增加10%跑速。",
+            "markup": "布郎姆朝著指定方向舉盾<number of=\"ShieldHoldDuration\">3/3.25/3.5/3.75/4</number>秒，攔截所有迎面而來的敵方射彈使其命中布朗姆然後被摧毀。布郎姆格擋的首次射彈不會造成傷害，而後續射彈造成的傷害會降低<number of=\"ShieldFacingDRAmount\" unit=\"%\">35/40/45/50/55%</number>。<br><br>布郎姆舉盾時增加<speed><number of=\"MoveSpeedPercent\" unit=\"%\">10%</number>跑速</speed>。",
+            "levelUp": [
+                {
+                    "name": "持續時間",
+                    "text": "3/3.25/3.5/3.75/4"
+                },
+                {
+                    "name": "傷害減免",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "MoveSpeedPercent": [
+                    10
+                ],
+                "RangedReflect": [
+                    0.15
+                ],
+                "ShieldFacingDRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "ShieldHoldDuration": [
+                    3,
+                    3.25,
+                    3.5,
+                    3.75,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BraumRWrapper",
+            "name": "冰河裂隙",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1250
+            ],
+            "summary": "布郎姆用盾牌猛擊地面，擊飛周圍和前方一直線上的敵人。留在地面的裂隙會使行經的敵人緩速。",
+            "description": "布郎姆猛砸地面並且留下一個極寒裂隙，擊飛路徑上和布郎姆身邊的敵人，並造成 150/250/350 (+60% 魔法攻擊) 魔法傷害。被命中的第一個目標會被擊飛0.6 到 1/1.5/2 秒，取決於其與布郎姆之間的距離。被命中的其他目標也會被擊飛 0.6 秒。\n裂隙還會留下一個持續 4 秒的區域，可使敵人緩速 40/50/60%。",
+            "markup": "布郎姆猛砸地面並且留下一個極寒裂隙，<status>擊飛</status>路徑上和布郎姆身邊的敵人，並造成 <magicDamage><number of=\"TotalDamage\">150/250/350 (+60% 魔法攻擊)</number> 魔法傷害</magicDamage>。被命中的第一個目標會被<status>擊飛</status><number of=\"MinKnockup\">0.6</number> 到 <number of=\"MaxKnockup\">1/1.5/2</number> 秒，取決於其與布郎姆之間的距離。被命中的其他目標也會被擊飛 <number of=\"MinKnockup\">0.6</number> 秒。<br><br>裂隙還會留下一個持續 <number of=\"SlowZoneDuration\">4</number> 秒的區域，可使敵人<status>緩速</status> <number of=\"MoveSpeedMod\" unit=\"%\">40/50/60%</number>。<br>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "擊飛持續時間",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "緩速",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "FirstKnockupDuration": [
+                    1,
+                    1.5,
+                    2
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "MaxKnockup": [
+                    1,
+                    1.5,
+                    2
+                ],
+                "MaxKnockupRatio": [
+                    0.9
+                ],
+                "MinKnockup": [
+                    0.6
+                ],
+                "MoveSpeedMod": [
+                    40,
+                    50,
+                    60
+                ],
+                "SlowDebuffDuration": [
+                    0.25
+                ],
+                "SlowZoneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            200,
+                            400,
+                            600
+                        ],
+                        "MoveSpeedMod": [
+                            50,
+                            60,
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "200/400/600 (+60% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 魔法攻擊",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "布郎姆猛砸地面並且留下一個極寒裂隙，擊飛路徑上和布郎姆身邊的敵人，並造成 200/400/600 (+60% 魔法攻擊) 魔法傷害。被命中的第一個目標會被擊飛0.6 到 1/1.5/2 秒，取決於其與布郎姆之間的距離。被命中的其他目標也會被擊飛 0.6 秒。\n裂隙還會留下一個持續 4 秒的區域，可使敵人緩速 50/60/70%。",
+                    "markup": "布郎姆猛砸地面並且留下一個極寒裂隙，<status>擊飛</status>路徑上和布郎姆身邊的敵人，並造成 <magicDamage><number of=\"TotalDamage\">200/400/600 (+60% 魔法攻擊)</number> 魔法傷害</magicDamage>。被命中的第一個目標會被<status>擊飛</status><number of=\"MinKnockup\">0.6</number> 到 <number of=\"MaxKnockup\">1/1.5/2</number> 秒，取決於其與布郎姆之間的距離。被命中的其他目標也會被擊飛 <number of=\"MinKnockup\">0.6</number> 秒。<br><br>裂隙還會留下一個持續 <number of=\"SlowZoneDuration\">4</number> 秒的區域，可使敵人<status>緩速</status> <number of=\"MoveSpeedMod\" unit=\"%\">50/60/70%</number>。<br>"
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BraumRMissile",
+                    "speed": 1400,
+                    "width": 115,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "耐戰型",
+        "控場"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02383
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BraumBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical"
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackShieldOverride",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackPassiveOverride",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackTower",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

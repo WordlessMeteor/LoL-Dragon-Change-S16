@@ -1,0 +1,612 @@
+{
+    "id": 60091,
+    "alias": "Jade_Talon",
+    "name": "Talon",
+    "title": "A Sombra da Lâmina",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60091.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53.1,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.6684492,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.6684492,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 525,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TalonPassive",
+            "name": "Piedade",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonp.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "Os Ataques de Talon causam mais dano a inimigos afetados por certos efeitos de controle de grupo.",
+            "description": "Os Ataques de Talon causam 10% de dano adicional a inimigos que estejam sob efeito de Lentidão, Atordoamento, Enraizamento ou Supressão.",
+            "markup": "Os Ataques de Talon causam <physicalDamage><number of=\"BonusDamage\" times=\"100\" unit=\"%\">10%</number> de dano adicional</physicalDamage> a inimigos que estejam sob efeito de <status>Lentidão</status>, <status>Atordoamento</status>, <status>Enraizamento</status> ou <status>Supressão</status>.",
+            "values": {
+                "BonusDamage": [
+                    0.1
+                ]
+            },
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TalonQ",
+            "name": "Diplomacia Noxiana",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                300
+            ],
+            "summary": "O próximo Ataque de Talon causa dano adicional e faz com que Campeões inimigos sangrem, revelando-os.",
+            "description": "O próximo Ataque de Talon em até 5s causará 30/60/90/120/150 (+100% DdA) (+30% DdA adicional) de Dano Físico.\nAtingir um Campeão também causa 12/24/36/48/60 (+100% DdA adicional) de Dano Físico ao longo de 5s e o revela por 6s.",
+            "markup": "O próximo Ataque de Talon em até <number of=\"ReadyDuration\">5</number>s causará <physicalDamage><number of=\"TotalAttackDamage\">30/60/90/120/150 (+100% DdA) (+30% DdA adicional)</number> de Dano Físico</physicalDamage>.<br><br>Atingir um Campeão também causa <physicalDamage><number of=\"TotalBleedDamage\">12/24/36/48/60 (+100% DdA adicional)</number> de Dano Físico</physicalDamage> ao longo de <number of=\"BleedDuration\">5</number>s e o revela por <number of=\"RevealDuration\">6</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Dano de Sangramento",
+                    "text": "12/24/36/48/60"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BleedBaseDamage": [
+                    12,
+                    24,
+                    36,
+                    48,
+                    60
+                ],
+                "BleedBonusADRatio": [
+                    1
+                ],
+                "BleedDuration": [
+                    5
+                ],
+                "BonusADRatio": [
+                    0.3
+                ],
+                "ReadyDuration": [
+                    5
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalAttackDamage": {
+                    "text": "30/60/90/120/150 (+100% DdA) (+30% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DdA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% DdA adicional",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalBleedDamage": {
+                    "text": "12/24/36/48/60 (+100% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                24,
+                                36,
+                                48,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+30% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% DdA adicional",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TalonW",
+            "name": "Ancinho",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Talon arremessa lâminas que retornam, causando dano e Lentidão aos inimigos na ida e na volta.",
+            "description": "Talon arremessa lâminas que retornam rapidamente, causando 30/55/80/105/130 (+60% DdA adicional) de Dano Físico na ida e na volta e 20/25/30/35/40% de Lentidão por 2s.",
+            "markup": "Talon arremessa lâminas que retornam rapidamente, causando <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+60% DdA adicional)</number> de Dano Físico</physicalDamage> na ida e na volta e <scaleBonus><number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></scaleBonus> de <status>Lentidão</status> por <number of=\"WSlowDuration\">2</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WSlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+60% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% DdA adicional",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TalonE",
+            "name": "Degolador",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talone.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Talon teleporta-se para trás de um alvo. Ele silencia inimigos e causa mais dano contra eles.",
+            "description": "Talon teleporta-se para trás de um alvo. Se for um inimigo, ele o Silenciará por 1s e causará 3/6/9/12/15% mais de dano a ele por 3s.",
+            "markup": "Talon teleporta-se para trás de um alvo. Se for um inimigo, ele o <status>Silenciará</status> por <number of=\"SilenceDuration\">1</number>s e causará <scaleBonus><number of=\"DamageAmp\" times=\"100\" unit=\"%\">3/6/9/12/15%</number></scaleBonus> mais de dano a ele por <number of=\"AmpDuration\">3</number>s.",
+            "levelUp": [
+                {
+                    "name": "Aumento de dano",
+                    "text": "3/6/9/12/15%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AmpDuration": [
+                    3
+                ],
+                "DamageAmp": [
+                    0.03,
+                    0.06,
+                    0.09,
+                    0.12,
+                    0.15
+                ],
+                "SilenceDuration": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TalonR",
+            "name": "Ataque das Sombras",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonr.png",
+            "ranks": 3,
+            "cooldown": [
+                75,
+                65,
+                55
+            ],
+            "cost": [
+                80,
+                90,
+                100
+            ],
+            "costText": "80/90/100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Talon espalha lâminas e fica invisível com Velocidade de Movimento adicional. As lâminas retornam quando o Campeão reaparece.",
+            "description": "Talon espalha lâminas, causando 120/170/220 (+75% DdA adicional) de Dano Físico e recebendo Invisibilidade e 40% de Velocidade de Movimento por 2.5s.\nQuando a invisibilidade acaba, as lâminas retornam, causando 120/170/220 (+75% DdA adicional) de Dano Físico novamente.\nReconjure, ataque ou use uma Habilidade para encerrar a invisibilidade mais cedo.",
+            "markup": "Talon espalha lâminas, causando <physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% DdA adicional)</number> de Dano Físico</physicalDamage> e recebendo <keywordStealth>Invisibilidade</keywordStealth> e <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">40%</number> de Velocidade de Movimento</speed> por <number of=\"RStealthDuration\">2.5</number>s.<br><br>Quando a invisibilidade acaba, as lâminas retornam, causando <physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% DdA adicional)</number> de Dano Físico</physicalDamage> novamente.<br><br><recast>Reconjure</recast>, ataque ou use uma Habilidade para encerrar a invisibilidade mais cedo.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "120/170/220"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "75/65/55"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    120,
+                    170,
+                    220
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "MoveSpeed": [
+                    0.4
+                ],
+                "RStealthDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220 (+75% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% DdA adicional",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilidade",
+        "Dano explosivo"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TalonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TalonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TalonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

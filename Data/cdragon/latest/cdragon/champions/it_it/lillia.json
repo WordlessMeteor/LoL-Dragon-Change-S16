@@ -1,0 +1,1131 @@
+{
+    "id": 876,
+    "alias": "Lillia",
+    "name": "Lillia",
+    "title": "il timido bocciolo",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/876.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 325,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 605,
+        "healthPerLevel": 105,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "mana": 410,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 330,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LilliaP",
+            "name": "Bastone dei sogni",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_passive.png",
+            "ranks": 1,
+            "summary": "Colpire un campione o un mostro con un'abilità infliggerà ulteriori danni in base alla salute massima del bersaglio nel tempo.",
+            "description": "Le abilità di Lillia applicano Polvere dei sogni, infliggendo danni magici pari a un 5% (+1.25% / 100 potere magico) della salute massima del bersaglio per 3 secondi. Lillia ripristina 39 (+15% potere magico) salute per tutta la durata contro i mostri grandi della giungla o 6–90 (Livello 1–18) (+30% potere magico) salute contro i campioni.",
+            "details": "Polvere dei sogni infligge un massimo di 70–180 (Livello 1–18) danni per tutta la durata ai mostri della giungla.\nLa cura di Polvere dei sogni ha 15% di efficacia per ogni fonte oltre la prima.\nPolvere dei sogni può curare da un solo mostro della giungla alla volta.",
+            "markup": "Le abilità di Lillia applicano <keywordMajor>Polvere dei sogni</keywordMajor>, infliggendo <magicDamage>danni magici pari a un <number of=\"DotPercentTooltip\" times=\"100\" unit=\"%\">5% (+1.25% / 100 potere magico)</number> della salute massima</magicDamage> del bersaglio per <number of=\"Duration\">3</number> secondi. Lillia ripristina <healing><number of=\"MonsterHealTT\">39 (+15% potere magico)</number> salute</healing> per tutta la durata contro i mostri grandi della giungla o <healing><number of=\"ChampionHealTT\">6–90 (Livello 1–18) (+30% potere magico)</number> salute</healing> contro i campioni.",
+            "values": {
+                "ChampionHealingPercent": [
+                    1
+                ],
+                "DotDamagePercent": [
+                    5
+                ],
+                "DotTicks": [
+                    6
+                ],
+                "Duration": [
+                    3
+                ],
+                "LargeMonsterHealMod": [
+                    1.5
+                ],
+                "MonsterHealingPercent": [
+                    0.25
+                ],
+                "MultiHealMod": [
+                    0.15
+                ],
+                "SmallMonsterHealMod": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "1–15 (Livello 1–18) (+5% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.59294,
+                                2.21471,
+                                2.86529,
+                                3.54471,
+                                4.25294,
+                                4.99,
+                                5.75588,
+                                6.55059,
+                                7.37412,
+                                8.22647,
+                                9.10765,
+                                10.0176,
+                                10.9565,
+                                11.9241,
+                                12.9206,
+                                13.9459,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% potere magico",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "ChampionHealTT": {
+                    "text": "6–90 (Livello 1–18) (+30% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                9.55765,
+                                13.2882,
+                                17.1918,
+                                21.2682,
+                                25.5176,
+                                29.94,
+                                34.5353,
+                                39.3035,
+                                44.2447,
+                                49.3588,
+                                54.6459,
+                                60.1059,
+                                65.7388,
+                                71.5447,
+                                77.5235,
+                                83.6753,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DotPercentTooltip": {
+                    "text": "5% (+1.25% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.25% / 100 potere magico",
+                            "values": [
+                                0.000125
+                            ]
+                        }
+                    ]
+                },
+                "DotPercentTotal": {
+                    "text": "500% (+125% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% / 100 potere magico",
+                            "values": [
+                                0.0125
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "70–180 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                76.4706,
+                                82.9412,
+                                89.4118,
+                                95.8824,
+                                102.353,
+                                108.824,
+                                115.294,
+                                121.765,
+                                128.235,
+                                134.706,
+                                141.176,
+                                147.647,
+                                154.118,
+                                160.588,
+                                167.059,
+                                173.529,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealTT": {
+                    "text": "39 (+15% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                39
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% potere magico",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{395ffd44}": {
+                    "text": "1.63 (+0.625% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.625
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.625% potere magico",
+                            "values": [
+                                0.00625
+                            ]
+                        }
+                    ]
+                },
+                "{7969ffc2}": {
+                    "text": "9.75 (+3.75% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.75% potere magico",
+                            "values": [
+                                0.0375
+                            ]
+                        }
+                    ]
+                },
+                "{b5d0316f}": {
+                    "text": "6.5 (+2.5% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                6.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% potere magico",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DotDamagePercent": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "DotPercentTooltip": {
+                            "text": "3% (+1.25% / 100 potere magico)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.25% / 100 potere magico",
+                                    "values": [
+                                        0.000125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DotPercentTotal": {
+                            "text": "300% (+125% / 100 potere magico)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "125% / 100 potere magico",
+                                    "values": [
+                                        0.0125
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Le abilità di Lillia applicano Polvere dei sogni, infliggendo danni magici pari a un 3% (+1.25% / 100 potere magico) della salute massima del bersaglio per 3 secondi. Lillia ripristina 39 (+15% potere magico) salute per tutta la durata contro i mostri grandi della giungla o 6–90 (Livello 1–18) (+30% potere magico) salute contro i campioni.",
+                    "markup": "Le abilità di Lillia applicano <keywordMajor>Polvere dei sogni</keywordMajor>, infliggendo <magicDamage>danni magici pari a un <number of=\"DotPercentTooltip\" times=\"100\" unit=\"%\">3% (+1.25% / 100 potere magico)</number> della salute massima</magicDamage> del bersaglio per <number of=\"Duration\">3</number> secondi. Lillia ripristina <healing><number of=\"MonsterHealTT\">39 (+15% potere magico)</number> salute</healing> per tutta la durata contro i mostri grandi della giungla o <healing><number of=\"ChampionHealTT\">6–90 (Livello 1–18) (+30% potere magico)</number> salute</healing> contro i campioni."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "LilliaQ",
+            "name": "Colpi in fiore",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Lillia accumula passivamente velocità di movimento quando colpisce i nemici con gli incantesimi. Può attivarla per infliggere danni magici ai nemici nelle vicinanze, infliggendo danni puri extra sul bordo.",
+            "description": "Passiva: i colpi dell'abilità di Lillia conferiscono 3/4/5/6/7% (+3% / 100 potere magico) velocità di movimento per 6.5 secondi, accumulandosi fino a 4 volte.\nAttiva: Lillia rotea il suo incensiere, infliggendo 35/45/55/65/75 (+35% potere magico) danni magici più 35/45/55/65/75 (+35% potere magico) danni puri aggiuntivi sul bordo esterno.",
+            "markup": "<spellPassive>Passiva:</spellPassive> i colpi dell'abilità di Lillia conferiscono <speed><number of=\"PranceSpeed\" times=\"100\" unit=\"%\">3/4/5/6/7% (+3% / 100 potere magico)</number> velocità di movimento</speed> per <number of=\"PranceDuration\">6.5</number> secondi, accumulandosi fino a <number of=\"PranceMaxStacks\">4</number> volte.<br><br><spellActive>Attiva:</spellActive> Lillia rotea il suo incensiere, infliggendo <magicDamage><number of=\"TotalDamage\">35/45/55/65/75 (+35% potere magico)</number> danni magici</magicDamage> più <trueDamage><number of=\"BonusTrueDamage\">35/45/55/65/75 (+35% potere magico)</number> danni puri</trueDamage> aggiuntivi sul bordo esterno.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "6/5.5/5/4.5/4"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "Danni magici",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Danni puri",
+                    "text": "35/45/55/65/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "CAST_VARS": [
+                    0
+                ],
+                "FlatDamageBase": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "FlatDamageTrue": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "MaximumRadius": [
+                    485
+                ],
+                "MinimumRadius": [
+                    225
+                ],
+                "MinionDamageMod": [
+                    1
+                ],
+                "PRANCE_VARS": [
+                    0
+                ],
+                "PranceBonusPerStack": [
+                    0.03,
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "PranceDuration": [
+                    6.5
+                ],
+                "PranceFalloffTime": [
+                    1
+                ],
+                "PranceMaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusTrueDamage": {
+                    "text": "35/45/55/65/75 (+35% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% potere magico",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "PranceSpeed": {
+                    "text": "3/4/5/6/7% (+3% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 potere magico",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "35/45/55/65/75 (+35% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% potere magico",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.3
+                        ],
+                        "PranceBonusPerStack": [
+                            0.02,
+                            0.03,
+                            0.04,
+                            0.05,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "BonusTrueDamage": {
+                            "text": "35/45/55/65/75 (+30% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% potere magico",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "PranceSpeed": {
+                            "text": "2/3/4/5/6% (+3% / 100 potere magico)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.03,
+                                        0.04,
+                                        0.05,
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 potere magico",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "35/45/55/65/75 (+30% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% potere magico",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: i colpi dell'abilità di Lillia conferiscono 2/3/4/5/6% (+3% / 100 potere magico) velocità di movimento per 6.5 secondi, accumulandosi fino a 4 volte.\nAttiva: Lillia rotea il suo incensiere, infliggendo 35/45/55/65/75 (+30% potere magico) danni magici più 35/45/55/65/75 (+30% potere magico) danni puri aggiuntivi sul bordo esterno.",
+                    "markup": "<spellPassive>Passiva:</spellPassive> i colpi dell'abilità di Lillia conferiscono <speed><number of=\"PranceSpeed\" times=\"100\" unit=\"%\">2/3/4/5/6% (+3% / 100 potere magico)</number> velocità di movimento</speed> per <number of=\"PranceDuration\">6.5</number> secondi, accumulandosi fino a <number of=\"PranceMaxStacks\">4</number> volte.<br><br><spellActive>Attiva:</spellActive> Lillia rotea il suo incensiere, infliggendo <magicDamage><number of=\"TotalDamage\">35/45/55/65/75 (+30% potere magico)</number> danni magici</magicDamage> più <trueDamage><number of=\"BonusTrueDamage\">35/45/55/65/75 (+30% potere magico)</number> danni puri</trueDamage> aggiuntivi sul bordo esterno."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LilliaW",
+            "name": "Attenzione! Scusa!",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Lillia infligge danni in un'area vicina, provocando ingenti danni al centro.",
+            "description": "Lillia carica un potente attacco, infliggendo 80/100/120/140/160 (+35% potere magico) danni magici. I nemici nel centro subiscono invece 240/300/360/420/480 (+105% potere magico) danni.",
+            "details": "Lillia non scatta sul terreno con quest'abilità.\nInfligge il 50% dei danni in meno ai minion.",
+            "markup": "Lillia carica un potente attacco, infliggendo <magicDamage><number of=\"FlatDamage\">80/100/120/140/160 (+35% potere magico)</number> danni magici</magicDamage>. I nemici nel centro subiscono invece <magicDamage><number of=\"FlatDamageSweetSpot\">240/300/360/420/480 (+105% potere magico)</number> danni</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "80/100/120/140/160"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AnimRangeCutoff": [
+                    300
+                ],
+                "FlatDamageBase": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ],
+                "LandingOffset": [
+                    150
+                ],
+                "MaxSpeed": [
+                    500
+                ],
+                "MaximumCastTime": [
+                    0.75
+                ],
+                "MaximumDistance": [
+                    700
+                ],
+                "MinimumCastTime": [
+                    0.6
+                ],
+                "MinimumDistance": [
+                    500
+                ],
+                "MinimumRadius": [
+                    250
+                ],
+                "MinionDamageMod": [
+                    0.5
+                ],
+                "SweetSpotBonus": [
+                    3
+                ],
+                "SweetSpotRadius": [
+                    65
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "80/100/120/140/160 (+35% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% potere magico",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamageSweetSpot": {
+                    "text": "240/300/360/420/480 (+105% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                300,
+                                360,
+                                420,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% potere magico",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LilliaE",
+            "name": "Seme turbinante",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Lillia lancia un seme che danneggia e rallenta le unità su cui atterra. Se non colpisce nulla, continuerà a rotolare finché non trova un muro o un bersaglio.",
+            "description": "Lillia lancia un Seme turbinante davanti a sé, infliggendo 60/85/110/135/160 (+50% potere magico) danni magici ai nemici nel punto di impatto, rivelandoli e rallentandoli del 40% per 3 secondi. Se non viene colpito nessun nemico, il seme rotola finché non colpisce un nemico o il terreno.",
+            "markup": "Lillia lancia un Seme turbinante davanti a sé, infliggendo <magicDamage><number of=\"ImpactDamageTotal\">60/85/110/135/160 (+50% potere magico)</number> danni magici</magicDamage> ai nemici nel punto di impatto, rivelandoli e <status>rallentandoli</status> del <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> per <number of=\"SlowDuration\">3</number> secondi. Se non viene colpito nessun nemico, il seme rotola finché non colpisce un nemico o il terreno.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AnimCutoffRange": [
+                    350
+                ],
+                "BounceRange": [
+                    25000
+                ],
+                "HitboxLength": [
+                    200
+                ],
+                "HitboxWidth": [
+                    350
+                ],
+                "ImpactDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "ImpactRangeCheck": [
+                    115
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ImpactDamageTotal": {
+                    "text": "60/85/110/135/160 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "LilliaE",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LilliaERollingMissile",
+                    "speed": 1150,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LilliaR",
+            "name": "Ninnananna melodica",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1600
+            ],
+            "summary": "Tutti i nemici con addosso Polvere dei sogni diventano sonnolenti prima di addormentarsi. Quei nemici subiranno danni extra se verranno svegliati con la forza.",
+            "description": "Tutti i nemici con addosso Polvere dei sogni diventano sonnolenti per 1.5 secondi. Poi si addormentano per 2.5/2.75/3 secondi.\nQuando vengono svegliati subendo danni, subiscono ulteriori 100/150/200 (+40% potere magico) danni magici.",
+            "details": "Le unità sonnolente subiscono rallentamento per la durata e poi si addormentano.\nLe unità addormentate non possono muoversi o agire finché non vengono danneggiate da un nemico con danni non periodici.",
+            "markup": "Tutti i nemici con addosso <keywordMajor>Polvere dei sogni</keywordMajor> diventano <status>sonnolenti</status> per <number of=\"DrowsyDuration\">1.5</number> secondi. Poi si <status>addormentano</status> per <number of=\"SleepDuration\">2.5/2.75/3</number> secondi.<br><br>Quando vengono svegliati subendo danni, subiscono ulteriori <magicDamage><number of=\"TotalDamage\">100/150/200 (+40% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "Danni da interruzione",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Durata",
+                    "text": "2.5/2.75/3"
+                }
+            ],
+            "values": {
+                "BreakDamageBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "DrowsyDuration": [
+                    1.5
+                ],
+                "ImpactDamage": [
+                    25
+                ],
+                "InitialSlow": [
+                    -0.1
+                ],
+                "SleepDuration": [
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "SlowIncrement": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "LilliaR",
+                    "movement": "time",
+                    "width": 100,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        1600
+                    ]
+                },
+                {
+                    "spell": "LilliaRExpungeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        19500
+                    ]
+                },
+                {
+                    "spell": "LilliaRExpungeMissileTwo",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        19500
+                    ]
+                }
+            ],
+            "castRange": [
+                1600
+            ],
+            "displayRange": [
+                1600
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Mobilità",
+        "Danni nel tempo"
+    ],
+    "since": "10.15",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02363
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LilliaBasicAttack1",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.7,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LilliaCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.7,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LilliaBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LilliaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

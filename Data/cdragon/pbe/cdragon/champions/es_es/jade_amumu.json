@@ -1,0 +1,618 @@
+{
+    "id": 60032,
+    "alias": "Jade_Amumu",
+    "name": "Amumu",
+    "title": "La Momia Triste",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60032.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 50.8,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.18,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 556,
+        "healthPerLevel": 84,
+        "healthRegen": 1.66,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AmumuP",
+            "name": "Toque maldito",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_corpseexplosion.png",
+            "ranks": 1,
+            "summary": "Los ataques de Amumu reducen la resistencia mágica de su objetivo.",
+            "description": "Los ataques básicos de Amumu reducen la resistencia mágica del objetivo en 15/20/25 (Nivel 1/7/13) durante 4 s.",
+            "markup": "Los ataques básicos de Amumu reducen la <scaleMR>resistencia mágica del objetivo en <number of=\"{46da6601}\">15/20/25 (Nivel 1/7/13)</number></scaleMR> durante <number of=\"DebuffDuration\">4</number> s.",
+            "values": {
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{46da6601}": {
+                    "text": "15/20/25 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AmumuBandageToss",
+            "name": "Lanzamiento de vendas",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_bandageflinger.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Maná",
+            "recharge": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "range": [
+                1100
+            ],
+            "summary": "Amumu lanza una venda adhesiva a un objetivo, causándole daño y aturdimiento mientras se acerca a él.",
+            "description": "Amumu lanza una venda que lo desplaza hasta el primer enemigo alcanzado, a quien aturde durante 1 s e inflige 80/130/180/230/280 (+70% PH) de daño mágico.",
+            "markup": "Amumu lanza una venda que lo desplaza hasta el primer enemigo alcanzado, a quien <status>aturde</status> durante <number of=\"StunDuration\">1</number> s e inflige <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+70% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Coste de maná",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AmumuSadMummyBandageToss",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AmumuAuraofDespair",
+            "name": "Desesperación",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_auraofdespair.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "8 Maná por s.",
+            "range": [
+                300
+            ],
+            "summary": "Abrumados por la angustia, los enemigos cercanos pierden cada segundo un porcentaje de su vida máxima.",
+            "description": "Activación: Amumu empieza a llorar e inflige 8/12/16/20/24 más un 1.5/1.8/2.1/2.4/2.7% (+1% / 100 PH) de la vida máxima como daño mágico a los enemigos cercanos cada segundo.",
+            "markup": "<toggle>Activación:</toggle> Amumu empieza a llorar e inflige <magicDamage><number of=\"BaseDamage\">8/12/16/20/24</number> más un <number of=\"TotalHealthDamage\" unit=\"%\">1.5/1.8/2.1/2.4/2.7% (+1% / 100 PH)</number> de la vida máxima como daño mágico</magicDamage> a los enemigos cercanos cada segundo.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "8/12/16/20/24"
+                },
+                {
+                    "name": "% de vida como daño",
+                    "text": "1.5/1.8/2.1/2.4/2.7%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    8,
+                    12,
+                    16,
+                    20,
+                    24
+                ],
+                "HealthDamage": [
+                    1.5,
+                    1.8,
+                    2.1,
+                    2.4,
+                    2.7
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "1.5/1.8/2.1/2.4/2.7 (+1% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5,
+                                1.8,
+                                2.1,
+                                2.4,
+                                2.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% PH",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{c8e45bc3}": {
+                    "text": "8/12/16/20/24",
+                    "parts": [
+                        {
+                            "values": [
+                                8,
+                                12,
+                                16,
+                                20,
+                                24
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AmumuTantrum",
+            "name": "Berrinche",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_tantrum.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Maná",
+            "range": [
+                350
+            ],
+            "summary": "Reduce permanentemente el daño físico que recibe Amumu. Amumu puede desatar su furia para infligir daño a enemigos cercanos. Cada vez que recibe un golpe, se reduce el enfriamiento de Berrinche.",
+            "description": "Pasiva: Amumu recibe 2/4/6/8/10 menos de daño físico.\nActiva: Amumu inflige 75/100/125/150/175 (+50% PH) de daño mágico a las unidades circundantes. Cada vez que Amumu recibe un golpe, el enfriamiento de Berrinche se reduce 0.5 s.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Amumu recibe <number of=\"PassiveDamageReduction\">2/4/6/8/10</number> menos de daño físico.<br><br><spellActive>Activa:</spellActive> Amumu inflige <magicDamage><number of=\"TantrumDamage\">75/100/125/150/175 (+50% PH)</number> de daño mágico</magicDamage> a las unidades circundantes.  Cada vez que Amumu recibe un golpe, el enfriamiento de Berrinche se reduce <number of=\"CooldownReduction\">0.5</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño reducido",
+                    "text": "2/4/6/8/10"
+                },
+                {
+                    "name": "Daño",
+                    "text": "75/100/125/150/175"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    100,
+                    125,
+                    150,
+                    175
+                ],
+                "CooldownReduction": [
+                    0.5
+                ],
+                "PassiveDamageReduction": [
+                    2,
+                    4,
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "formulas": {
+                "TantrumDamage": {
+                    "text": "75/100/125/150/175 (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                100,
+                                125,
+                                150,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AmumuCurseoftheSadMummy",
+            "name": "Maldición de la momia triste",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_bandaidthingy.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                145,
+                120
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 Maná",
+            "range": [
+                550
+            ],
+            "summary": "Amumu envuelve en vendas a las unidades enemigas cercanas, les aplica su Maldición, les inflige daño y las aturde.",
+            "description": "Amumu envuelve en vendas a las unidades enemigas circundantes, lo que les inflige 150/250/350 (+80% PH) de daño mágico e impide que ataquen y se muevan durante 2 s.",
+            "markup": "Amumu envuelve en vendas a las unidades enemigas circundantes, lo que les inflige <magicDamage><number of=\"RCalculatedDamage\">150/250/350 (+80% PH)</number> de daño mágico</magicDamage> e impide que ataquen y se muevan durante <number of=\"DebuffDuration\">2</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "170/145/120"
+                },
+                {
+                    "name": "Coste de maná",
+                    "text": "100/150/200"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    2
+                ],
+                "RCoefficient": [
+                    0.8
+                ],
+                "RDamage": [
+                    150,
+                    250,
+                    350
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "150/250/350 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Control de adversario",
+        "Iniciadora"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AmumuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AmumuCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AmumuBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

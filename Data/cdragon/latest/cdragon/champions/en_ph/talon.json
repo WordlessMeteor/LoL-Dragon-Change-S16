@@ -1,0 +1,1255 @@
+{
+    "id": 91,
+    "alias": "Talon",
+    "name": "Talon",
+    "title": "the Blade's Shadow",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/91.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4.7,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 658,
+        "healthPerLevel": 109,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 36,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 37,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TalonPassive",
+            "name": "Blade's End",
+            "icon": "game/assets/characters/talon/hud/icons2d/talonp.png",
+            "ranks": 1,
+            "summary": "Talon's spells Wound champions and large monsters, stacking up to 3 times. When Talon attacks a champion with 3 stacks of Wound, they bleed for heavy damage over time.",
+            "description": "Talon's Abilities apply a stack to champions and large jungle monsters they damage for 6 seconds (max 3 stacks).\nWhen Talon Attacks a target with 3 stacks, he deals an additional 80–280 (level 1–18) (+210% bonus AD) physical damage over 2 seconds.",
+            "details": "Damage over time effect deals 100% damage to jungle monsters.",
+            "markup": "Talon's Abilities apply a stack to champions and large jungle monsters they damage for <number of=\"StackDuration\">6</number> seconds (max 3 stacks).<br><br>When Talon Attacks a target with 3 stacks, he deals an additional <physicalDamage><number of=\"BleedDamage\">80–280 (level 1–18) (+210% bonus AD)</number> physical damage</physicalDamage> over <number of=\"BleedDuration\">2</number> seconds.",
+            "values": {
+                "BleedDuration": [
+                    2
+                ],
+                "BonusADRatio": [
+                    2.1
+                ],
+                "MonsterMod": [
+                    1
+                ],
+                "StackDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BleedDamage": {
+                    "text": "80–280 (level 1–18) (+210% bonus AD)",
+                    "parts": [
+                        {
+                            "levels": [
+                                80,
+                                91.7647,
+                                103.529,
+                                115.294,
+                                127.059,
+                                138.824,
+                                150.588,
+                                162.353,
+                                174.118,
+                                185.882,
+                                197.647,
+                                209.412,
+                                221.176,
+                                232.941,
+                                244.706,
+                                256.471,
+                                268.235,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "210% bonus AD",
+                            "values": [
+                                2.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            2.6
+                        ]
+                    },
+                    "formulas": {
+                        "BleedDamage": {
+                            "text": "80–280 (level 1–18) (+260% bonus AD)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        80,
+                                        91.7647,
+                                        103.529,
+                                        115.294,
+                                        127.059,
+                                        138.824,
+                                        150.588,
+                                        162.353,
+                                        174.118,
+                                        185.882,
+                                        197.647,
+                                        209.412,
+                                        221.176,
+                                        232.941,
+                                        244.706,
+                                        256.471,
+                                        268.235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "260% bonus AD",
+                                    "values": [
+                                        2.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Talon's Abilities apply a stack to champions and large jungle monsters they damage for 6 seconds (max 3 stacks).\nWhen Talon Attacks a target with 3 stacks, he deals an additional 80–280 (level 1–18) (+260% bonus AD) physical damage over 2 seconds.",
+                    "markup": "Talon's Abilities apply a stack to champions and large jungle monsters they damage for <number of=\"StackDuration\">6</number> seconds (max 3 stacks).<br><br>When Talon Attacks a target with 3 stacks, he deals an additional <physicalDamage><number of=\"BleedDamage\">80–280 (level 1–18) (+260% bonus AD)</number> physical damage</physicalDamage> over <number of=\"BleedDuration\">2</number> seconds."
+                }
+            },
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "TalonQ",
+            "name": "Noxian Diplomacy",
+            "icon": "game/assets/characters/talon/hud/icons2d/talonq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                575
+            ],
+            "summary": "Talon stabs the target unit. If they are within melee range, this attack deals critical damage. If they are outside melee range, Talon will leap at his target before stabbing them. Talon refunds some health and cooldown if this ability kills the target.",
+            "description": "Talon leaps to a target and deals 65/85/105/125/145 (+100% bonus AD) physical damage. If used in melee range, this Ability instead critically strikes for 97.5/127.5/157.5/187.5/217.5 (+150% bonus AD) (+65/85/105/125/145 × bonus crit damage) (+100% bonus AD × bonus crit damage) physical damage.\nIf this Ability kills the target, Talon restores 9–55 (level 1–18) Health and refunds 50% of its Cooldown.",
+            "details": "Melee damage is affected by Critical Strike Damage increase.",
+            "markup": "Talon leaps to a target and deals <physicalDamage><number of=\"LeapDamage\">65/85/105/125/145 (+100% bonus AD)</number> physical damage</physicalDamage>. If used in melee range, this Ability instead critically strikes for <physicalDamage><number of=\"CriticalDamage\">97.5/127.5/157.5/187.5/217.5 (+150% bonus AD) (+65/85/105/125/145 × bonus crit damage) (+100% bonus AD × bonus crit damage)</number> physical damage</physicalDamage>.<br><br>If this Ability kills the target, Talon restores <healing><number of=\"TotalHealing\">9–55 (level 1–18)</number> Health</healing> and refunds <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">50%</number> of its Cooldown.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "CooldownRefund": [
+                    0.5
+                ],
+                "EnhancedDamageMod": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "CriticalDamage": {
+                    "text": "97.5/127.5/157.5/187.5/217.5 (+150% bonus AD) (+65/85/105/125/145 × bonus crit damage) (+100% bonus AD × bonus crit damage)",
+                    "parts": [
+                        {
+                            "values": [
+                                97.5,
+                                127.5,
+                                157.5,
+                                187.5,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% bonus AD",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus crit damage",
+                            "text": "100% bonus AD × bonus crit damage",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "65/85/105/125/145 × bonus crit damage",
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        }
+                    ]
+                },
+                "LeapDamage": {
+                    "text": "65/85/105/125/145 (+100% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonus AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "9–55 (level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                9,
+                                11.7059,
+                                14.4118,
+                                17.1176,
+                                19.8235,
+                                22.5294,
+                                25.2353,
+                                27.9412,
+                                30.6471,
+                                33.3529,
+                                36.0588,
+                                38.7647,
+                                41.4706,
+                                44.1765,
+                                46.8824,
+                                49.5882,
+                                52.2941,
+                                55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalDamage": {
+                            "text": "97.5/127.5/157.5/187.5/217.5 (+172.5% bonus AD) (+65/85/105/125/145 × bonus crit damage) (+115% bonus AD × bonus crit damage)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        97.5,
+                                        127.5,
+                                        157.5,
+                                        187.5,
+                                        217.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "172.5% bonus AD",
+                                    "values": [
+                                        1.725
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "115% bonus AD × bonus crit damage",
+                                    "values": [
+                                        1.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "65/85/105/125/145 × bonus crit damage",
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeapDamage": {
+                            "text": "65/85/105/125/145 (+115% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% bonus AD",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Talon leaps to a target and deals 65/85/105/125/145 (+115% bonus AD) physical damage. If used in melee range, this Ability instead critically strikes for 97.5/127.5/157.5/187.5/217.5 (+172.5% bonus AD) (+65/85/105/125/145 × bonus crit damage) (+115% bonus AD × bonus crit damage) physical damage.\nIf this Ability kills the target, Talon restores 9–55 (level 1–18) Health and refunds 50% of its Cooldown.",
+                    "markup": "Talon leaps to a target and deals <physicalDamage><number of=\"LeapDamage\">65/85/105/125/145 (+115% bonus AD)</number> physical damage</physicalDamage>. If used in melee range, this Ability instead critically strikes for <physicalDamage><number of=\"CriticalDamage\">97.5/127.5/157.5/187.5/217.5 (+172.5% bonus AD) (+65/85/105/125/145 × bonus crit damage) (+115% bonus AD × bonus crit damage)</number> physical damage</physicalDamage>.<br><br>If this Ability kills the target, Talon restores <healing><number of=\"TotalHealing\">9–55 (level 1–18)</number> Health</healing> and refunds <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">50%</number> of its Cooldown."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalDamage": {
+                            "text": "97.5/127.5/157.5/187.5/217.5 (+172.5% bonus AD) (+65/85/105/125/145 × bonus crit damage) (+115% bonus AD × bonus crit damage)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        97.5,
+                                        127.5,
+                                        157.5,
+                                        187.5,
+                                        217.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "172.5% bonus AD",
+                                    "values": [
+                                        1.725
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "115% bonus AD × bonus crit damage",
+                                    "values": [
+                                        1.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "65/85/105/125/145 × bonus crit damage",
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeapDamage": {
+                            "text": "65/85/105/125/145 (+115% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% bonus AD",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Talon leaps to a target and deals 65/85/105/125/145 (+115% bonus AD) physical damage. If used in melee range, this Ability instead critically strikes for 97.5/127.5/157.5/187.5/217.5 (+172.5% bonus AD) (+65/85/105/125/145 × bonus crit damage) (+115% bonus AD × bonus crit damage) physical damage.\nIf this Ability kills the target, Talon restores 9–55 (level 1–18) Health and refunds 50% of its Cooldown.",
+                    "markup": "Talon leaps to a target and deals <physicalDamage><number of=\"LeapDamage\">65/85/105/125/145 (+115% bonus AD)</number> physical damage</physicalDamage>. If used in melee range, this Ability instead critically strikes for <physicalDamage><number of=\"CriticalDamage\">97.5/127.5/157.5/187.5/217.5 (+172.5% bonus AD) (+65/85/105/125/145 × bonus crit damage) (+115% bonus AD × bonus crit damage)</number> physical damage</physicalDamage>.<br><br>If this Ability kills the target, Talon restores <healing><number of=\"TotalHealing\">9–55 (level 1–18)</number> Health</healing> and refunds <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">50%</number> of its Cooldown."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalDamage": {
+                            "text": "97.5/127.5/157.5/187.5/217.5 (+172.5% bonus AD) (+65/85/105/125/145 × bonus crit damage) (+115% bonus AD × bonus crit damage)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        97.5,
+                                        127.5,
+                                        157.5,
+                                        187.5,
+                                        217.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "172.5% bonus AD",
+                                    "values": [
+                                        1.725
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "115% bonus AD × bonus crit damage",
+                                    "values": [
+                                        1.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "65/85/105/125/145 × bonus crit damage",
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeapDamage": {
+                            "text": "65/85/105/125/145 (+115% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% bonus AD",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Talon leaps to a target and deals 65/85/105/125/145 (+115% bonus AD) physical damage. If used in melee range, this Ability instead critically strikes for 97.5/127.5/157.5/187.5/217.5 (+172.5% bonus AD) (+65/85/105/125/145 × bonus crit damage) (+115% bonus AD × bonus crit damage) physical damage.\nIf this Ability kills the target, Talon restores 9–55 (level 1–18) Health and refunds 50% of its Cooldown.",
+                    "markup": "Talon leaps to a target and deals <physicalDamage><number of=\"LeapDamage\">65/85/105/125/145 (+115% bonus AD)</number> physical damage</physicalDamage>. If used in melee range, this Ability instead critically strikes for <physicalDamage><number of=\"CriticalDamage\">97.5/127.5/157.5/187.5/217.5 (+172.5% bonus AD) (+65/85/105/125/145 × bonus crit damage) (+115% bonus AD × bonus crit damage)</number> physical damage</physicalDamage>.<br><br>If this Ability kills the target, Talon restores <healing><number of=\"TotalHealing\">9–55 (level 1–18)</number> Health</healing> and refunds <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">50%</number> of its Cooldown."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "TalonQ",
+                    "speed": 2000,
+                    "castRange": [
+                        575
+                    ]
+                }
+            ],
+            "castRange": [
+                575
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "TalonW",
+            "name": "Rake",
+            "icon": "game/assets/characters/talon/hud/icons2d/talonw.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Talon sends out a volley of daggers that then return back to him, dealing physical damage every time it passes through an enemy. The returning blades deal bonus damage and slow units hit.",
+            "description": "Talon tosses a volley of blades, dealing 50/60/70/80/90 (+40% bonus AD) physical damage. The blades then return to him, dealing 60/90/120/150/180 (+90% bonus AD) physical damage and Slowing by 40/45/50/55/60% for 1 second.",
+            "markup": "Talon tosses a volley of blades, dealing <physicalDamage><number of=\"TotalInitialDamage\">50/60/70/80/90 (+40% bonus AD)</number> physical damage</physicalDamage>. The blades then return to him, dealing <physicalDamage><number of=\"TotalReturnDamage\">60/90/120/150/180 (+90% bonus AD)</number> physical damage</physicalDamage> and <status>Slowing</status> by <number of=\"MovespeedSlow\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> for <number of=\"SlowDuration\">1</number> second.",
+            "levelUp": [
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Initial Damage",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Return Damage",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Slow",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "InitialBaseDamage": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "InitialBonusADRatio": [
+                    0.4
+                ],
+                "MonsterDamageMod": [
+                    1
+                ],
+                "MovespeedSlow": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "ReturnBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ReturnBonusADRatio": [
+                    0.9
+                ],
+                "ReturnDelay": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalInitialDamage": {
+                    "text": "50/60/70/80/90 (+40% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% bonus AD",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalReturnDamage": {
+                    "text": "60/90/120/150/180 (+90% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bonus AD",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "InitialBonusADRatio": [
+                            0.5
+                        ],
+                        "ReturnBonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalInitialDamage": {
+                            "text": "50/60/70/80/90 (+50% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% bonus AD",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalReturnDamage": {
+                            "text": "60/90/120/150/180 (+100% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bonus AD",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Talon tosses a volley of blades, dealing 50/60/70/80/90 (+50% bonus AD) physical damage. The blades then return to him, dealing 60/90/120/150/180 (+100% bonus AD) physical damage and Slowing by 40/45/50/55/60% for 1 second.",
+                    "markup": "Talon tosses a volley of blades, dealing <physicalDamage><number of=\"TotalInitialDamage\">50/60/70/80/90 (+50% bonus AD)</number> physical damage</physicalDamage>. The blades then return to him, dealing <physicalDamage><number of=\"TotalReturnDamage\">60/90/120/150/180 (+100% bonus AD)</number> physical damage</physicalDamage> and <status>Slowing</status> by <number of=\"MovespeedSlow\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> for <number of=\"SlowDuration\">1</number> second."
+                },
+                "CHERRY": {
+                    "values": {
+                        "InitialBaseDamage": [
+                            60,
+                            75,
+                            90,
+                            105,
+                            120
+                        ],
+                        "MovespeedSlow": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ],
+                        "ReturnBaseDamage": [
+                            75,
+                            112.5,
+                            150,
+                            187.5,
+                            225
+                        ]
+                    },
+                    "formulas": {
+                        "TotalInitialDamage": {
+                            "text": "60/75/90/105/120 (+40% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        75,
+                                        90,
+                                        105,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% bonus AD",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalReturnDamage": {
+                            "text": "75/112.5/150/187.5/225 (+90% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        112.5,
+                                        150,
+                                        187.5,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% bonus AD",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Talon tosses a volley of blades, dealing 60/75/90/105/120 (+40% bonus AD) physical damage. The blades then return to him, dealing 75/112.5/150/187.5/225 (+90% bonus AD) physical damage and Slowing by 50/55/60/65/70% for 1 second.",
+                    "markup": "Talon tosses a volley of blades, dealing <physicalDamage><number of=\"TotalInitialDamage\">60/75/90/105/120 (+40% bonus AD)</number> physical damage</physicalDamage>. The blades then return to him, dealing <physicalDamage><number of=\"TotalReturnDamage\">75/112.5/150/187.5/225 (+90% bonus AD)</number> physical damage</physicalDamage> and <status>Slowing</status> by <number of=\"MovespeedSlow\" times=\"100\" unit=\"%\">50/55/60/65/70%</number> for <number of=\"SlowDuration\">1</number> second."
+                },
+                "KIWI": {
+                    "values": {
+                        "InitialBonusADRatio": [
+                            0.5
+                        ],
+                        "ReturnBonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalInitialDamage": {
+                            "text": "50/60/70/80/90 (+50% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% bonus AD",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalReturnDamage": {
+                            "text": "60/90/120/150/180 (+100% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bonus AD",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Talon tosses a volley of blades, dealing 50/60/70/80/90 (+50% bonus AD) physical damage. The blades then return to him, dealing 60/90/120/150/180 (+100% bonus AD) physical damage and Slowing by 40/45/50/55/60% for 1 second.",
+                    "markup": "Talon tosses a volley of blades, dealing <physicalDamage><number of=\"TotalInitialDamage\">50/60/70/80/90 (+50% bonus AD)</number> physical damage</physicalDamage>. The blades then return to him, dealing <physicalDamage><number of=\"TotalReturnDamage\">60/90/120/150/180 (+100% bonus AD)</number> physical damage</physicalDamage> and <status>Slowing</status> by <number of=\"MovespeedSlow\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> for <number of=\"SlowDuration\">1</number> second."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TalonWMissileOne",
+                    "movement": "time",
+                    "width": 75,
+                    "travelTime": 0.35,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "TalonWMissileTwo",
+                    "speed": 3000,
+                    "width": 75,
+                    "castRange": [
+                        5000,
+                        5000,
+                        5000,
+                        5000,
+                        20000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TalonE",
+            "name": "Assassin's Path",
+            "icon": "game/assets/characters/talon/hud/icons2d/talone.png",
+            "ranks": 5,
+            "costText": "No Cost",
+            "range": [
+                725
+            ],
+            "summary": "Talon vaults over any terrain or structure, up to a max distance. This ability has a low cooldown, but puts the used terrain on a long cooldown.",
+            "description": "Talon vaults over the nearest terrain or structure. Talon cannot dash over the same terrain more than once every 160/135/110/85/60 seconds.",
+            "markup": "Talon vaults over the nearest terrain or structure. Talon cannot dash over the same terrain more than once every <number of=\"WallCD\">160/135/110/85/60</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Terrain Cooldown",
+                    "text": "160/135/110/85/60"
+                }
+            ],
+            "values": {
+                "DisplayCD": [
+                    2
+                ],
+                "WallCD": [
+                    160,
+                    135,
+                    110,
+                    85,
+                    60
+                ],
+                "WallJumpDistance": [
+                    625
+                ],
+                "WallLockoutWidth": [
+                    1250
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "WallCD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    },
+                    "description": "Talon vaults over the nearest terrain or structure. Talon cannot dash over the same terrain more than once every 10/9/8/7/6 seconds.",
+                    "markup": "Talon vaults over the nearest terrain or structure. Talon cannot dash over the same terrain more than once every <number of=\"WallCD\">10/9/8/7/6</number> seconds."
+                },
+                "BRAWL": {
+                    "values": {
+                        "WallCD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    },
+                    "description": "Talon vaults over the nearest terrain or structure. Talon cannot dash over the same terrain more than once every 10/9/8/7/6 seconds.",
+                    "markup": "Talon vaults over the nearest terrain or structure. Talon cannot dash over the same terrain more than once every <number of=\"WallCD\">10/9/8/7/6</number> seconds."
+                },
+                "CHERRY": {
+                    "values": {
+                        "WallCD": [
+                            16,
+                            12,
+                            8,
+                            4,
+                            0
+                        ]
+                    },
+                    "description": "Talon vaults over the nearest terrain or structure. Talon cannot dash over the same terrain more than once every 16/12/8/4/0 seconds.",
+                    "markup": "Talon vaults over the nearest terrain or structure. Talon cannot dash over the same terrain more than once every <number of=\"WallCD\">16/12/8/4/0</number> seconds."
+                },
+                "KIWI": {
+                    "values": {
+                        "WallCD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    },
+                    "description": "Talon vaults over the nearest terrain or structure. Talon cannot dash over the same terrain more than once every 10/9/8/7/6 seconds.",
+                    "markup": "Talon vaults over the nearest terrain or structure. Talon cannot dash over the same terrain more than once every <number of=\"WallCD\">10/9/8/7/6</number> seconds."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                6000
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TalonR",
+            "name": "Shadow Assault",
+            "icon": "game/assets/characters/talon/hud/icons2d/talonr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Talon disperses a ring of blades and becomes Invisible while gaining additional Move Speed. When Talon emerges from Invisibility, the blades converge on his location. Each time the blades move, Shadow Assault deals physical damage to enemies hit by at least one blade.",
+            "description": "Talon disperses a ring of blades that deal 90/135/180 (+100% bonus AD) physical damage, gains 40/55/70% Move Speed, and becomes Invisible for 2.5 seconds. When the Invisibility ends, the blades return to Talon, dealing 90/135/180 (+100% bonus AD) physical damage again.\nIf Talon cancels the Invisibility with an Attack or with Noxian Diplomacy, the blades return to the target instead.",
+            "details": "Invisible units cannot be revealed except by turrets or True Sight.",
+            "markup": "Talon disperses a ring of blades that deal <physicalDamage><number of=\"Damage\">90/135/180 (+100% bonus AD)</number> physical damage</physicalDamage>, gains <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">40/55/70%</number> Move Speed</speed>, and becomes <keywordStealth>Invisible</keywordStealth> for <number of=\"Duration\">2.5</number> seconds. When the <keywordStealth>Invisibility</keywordStealth> ends, the blades return to Talon, dealing <physicalDamage><number of=\"Damage\">90/135/180 (+100% bonus AD)</number> physical damage</physicalDamage> again.<br><br>If Talon cancels the <keywordStealth>Invisibility</keywordStealth> with an Attack or with <spellName>Noxian Diplomacy</spellName>, the blades return to the target instead.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "90/135/180"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "40/55/70%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    135,
+                    180
+                ],
+                "Duration": [
+                    2.5
+                ],
+                "MoveSpeed": [
+                    0.4,
+                    0.55,
+                    0.7
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "90/135/180 (+100% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonus AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MoveSpeed": [
+                            0.6,
+                            0.8,
+                            1
+                        ]
+                    },
+                    "description": "Talon disperses a ring of blades that deal 90/135/180 (+100% bonus AD) physical damage, gains 60/80/100% Move Speed, and becomes Invisible for 2.5 seconds. When the Invisibility ends, the blades return to Talon, dealing 90/135/180 (+100% bonus AD) physical damage again.\nIf Talon cancels the Invisibility with an Attack or with Noxian Diplomacy, the blades return to the target instead.",
+                    "markup": "Talon disperses a ring of blades that deal <physicalDamage><number of=\"Damage\">90/135/180 (+100% bonus AD)</number> physical damage</physicalDamage>, gains <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">60/80/100%</number> Move Speed</speed>, and becomes <keywordStealth>Invisible</keywordStealth> for <number of=\"Duration\">2.5</number> seconds. When the <keywordStealth>Invisibility</keywordStealth> ends, the blades return to Talon, dealing <physicalDamage><number of=\"Damage\">90/135/180 (+100% bonus AD)</number> physical damage</physicalDamage> again.<br><br>If Talon cancels the <keywordStealth>Invisibility</keywordStealth> with an Attack or with <spellName>Noxian Diplomacy</spellName>, the blades return to the target instead."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "TalonRMisOne",
+                    "speed": 2400,
+                    "width": 140,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "TalonRMisTwo",
+                    "speed": 4000,
+                    "width": 140,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobile",
+        "Burst"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02385
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TalonBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.198,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "TalonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TalonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

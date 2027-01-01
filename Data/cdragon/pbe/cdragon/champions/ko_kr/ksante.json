@@ -1,0 +1,1321 @@
+{
+    "id": 897,
+    "alias": "KSante",
+    "name": "크산테",
+    "title": "나주마의 긍지",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/897.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 625,
+        "healthPerLevel": 120,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 30,
+        "magicResistPerLevel": 2.1,
+        "mana": 320,
+        "manaPerLevel": 60,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 225,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KSanteP",
+            "name": "불굴의 본능",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_p.png",
+            "ranks": 1,
+            "summary": "크산테의 스킬이 대상에게 표식을 남겨 다음번 기본 공격 시 추가 피해를 입힙니다.\n총공세 시 크산테가 모든 기본 공격과 스킬로 입히는 피해량이 증가합니다.",
+            "description": "크산테의 스킬이 적중한 적에게 표식을 남깁니다. 표식이 남은 적을 공격하면 12+적 최대 체력의 1–2% (레벨 1–18)에 해당하는 물리 피해를 입히고 표식을 소모합니다.\n총공세: 크산테의 기본 공격, 스킬, 기본 지속 효과가 적 최대 체력의 1% (+1% / 100 추가 방어력) (+1% / 100 추가 마법 저항력)에 해당하는 물리 피해를 추가로 입힙니다.",
+            "details": "미니언 대상 최소 피해량은 15~100입니다. (레벨에 따라)\n몬스터 대상 최소 피해량은 20~105입니다. (레벨에 따라)",
+            "markup": "크산테의 스킬이 적중한 적에게 표식을 남깁니다. 표식이 남은 적을 공격하면 <physicalDamage><number of=\"FlatDamage\">12</number>+적 최대 체력의 <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">1–2% (레벨 1–18)</number>에 해당하는 물리 피해</physicalDamage>를 입히고 표식을 소모합니다.<br><br><keywordMajor>총공세</keywordMajor>: 크산테의 기본 공격, 스킬, 기본 지속 효과가 적 최대 체력의 <number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1% (+1% / 100 추가 방어력) (+1% / 100 추가 마법 저항력)</number>에 해당하는 물리 피해를 추가로 입힙니다.",
+            "values": {
+                "ArmorMRMultiplier": [
+                    0.002
+                ],
+                "BonusRange": [
+                    0
+                ],
+                "FlatDamage": [
+                    12
+                ],
+                "MarkDamagePercentMax": [
+                    0.02
+                ],
+                "MarkDamagePercentMin": [
+                    0.01
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamagePercentBase": [
+                    0.01
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0001
+                ],
+                "PassiveStartingDamage": [
+                    0.0035
+                ],
+                "RecoveryPercent": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamagePercent": {
+                    "text": "1% (+1% / 100 추가 방어력) (+1% / 100 추가 마법 저항력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "1% / 100 추가 방어력",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "1% / 100 추가 마법 저항력",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamage": {
+                    "text": "1–2% (레벨 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0105882,
+                                0.0111765,
+                                0.0117647,
+                                0.0123529,
+                                0.0129412,
+                                0.0135294,
+                                0.0141176,
+                                0.0147059,
+                                0.0152941,
+                                0.0158824,
+                                0.0164706,
+                                0.0170588,
+                                0.0176471,
+                                0.0182353,
+                                0.0188235,
+                                0.0194118,
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{281dd874}": {
+                    "text": "10/13/16/19% (레벨 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.19,
+                                0.19,
+                                0.19
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MarkDamagePercentMax": [
+                            0.03
+                        ],
+                        "MarkDamagePercentMin": [
+                            0.02
+                        ],
+                        "MaxHealthDamagePercentBase": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthDamagePercent": {
+                            "text": "1.5% (+1% / 100 추가 방어력) (+1% / 100 추가 마법 저항력)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "1% / 100 추가 방어력",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "1% / 100 추가 마법 저항력",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthDamage": {
+                            "text": "2–3% (레벨 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.02,
+                                        0.0205882,
+                                        0.0211765,
+                                        0.0217647,
+                                        0.0223529,
+                                        0.0229412,
+                                        0.0235294,
+                                        0.0241176,
+                                        0.0247059,
+                                        0.0252941,
+                                        0.0258824,
+                                        0.0264706,
+                                        0.0270588,
+                                        0.0276471,
+                                        0.0282353,
+                                        0.0288235,
+                                        0.0294118,
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "크산테의 스킬이 적중한 적에게 표식을 남깁니다. 표식이 남은 적을 공격하면 12+적 최대 체력의 2–3% (레벨 1–18)에 해당하는 물리 피해를 입히고 표식을 소모합니다.\n총공세: 크산테의 기본 공격, 스킬, 기본 지속 효과가 적 최대 체력의 1.5% (+1% / 100 추가 방어력) (+1% / 100 추가 마법 저항력)에 해당하는 물리 피해를 추가로 입힙니다.",
+                    "markup": "크산테의 스킬이 적중한 적에게 표식을 남깁니다. 표식이 남은 적을 공격하면 <physicalDamage><number of=\"FlatDamage\">12</number>+적 최대 체력의 <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">2–3% (레벨 1–18)</number>에 해당하는 물리 피해</physicalDamage>를 입히고 표식을 소모합니다.<br><br><keywordMajor>총공세</keywordMajor>: 크산테의 기본 공격, 스킬, 기본 지속 효과가 적 최대 체력의 <number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1.5% (+1% / 100 추가 방어력) (+1% / 100 추가 마법 저항력)</number>에 해당하는 물리 피해를 추가로 입힙니다."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KSanteQ",
+            "name": "엔토포 타격",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 마나",
+            "range": [
+                450
+            ],
+            "summary": "크산테가 타격해 짧은 일직선상에 있는 적에게 피해를 입히고 둔화시킵니다.\n적중 시 엔토포 타격 중첩을 1회 얻습니다. 2회 중첩되면 크산테가 적들을 끌어당기는 충격파를 발사합니다.\n총공세 시 재사용 대기시간이 감소합니다.",
+            "description": "크산테가 무기를 내리쳐 70/100/130/160/190 (+40% 추가 방어력) (+40% 추가 마법 저항력)의 물리 피해를 입히고 0.5초 동안 적에게 80%의 둔화 효과를 적용합니다. 적중 시 6초 동안 엔토포 타격 중첩을 1회 얻습니다. 2회 중첩되면 1초 동안 적들을 기절시키고 끌어당기는 충격파를 발사합니다.\n총공세: 재사용 대기시간이 33.33% 감소합니다.",
+            "details": "추가 방어력 및 마법 저항력만큼 재사용 대기시간 및 시전 시간 감소: @f2@ / 120.",
+            "markup": "크산테가 무기를 내리쳐 <physicalDamage><number of=\"BaseDamage\">70/100/130/160/190 (+40% 추가 방어력) (+40% 추가 마법 저항력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"SlowDuration\">0.5</number>초 동안 적에게 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number>의 <status>둔화</status> 효과를 적용합니다. 적중 시 <number of=\"RecastWindow\">6</number>초 동안 엔토포 타격 중첩을 1회 얻습니다. 2회 중첩되면 <number of=\"StunDuration\">1</number>초 동안 적들을 <status>기절</status>시키고 <status>끌어당기는</status> 충격파를 발사합니다.<br><br><keywordMajor>총공세</keywordMajor>: 재사용 대기시간이 <number of=\"RCooldownReduction\" times=\"100\" unit=\"%\">33.33%</number> 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseCD": [
+                    3.5
+                ],
+                "CAST_TIME_AND_COOLDOWN": [
+                    0
+                ],
+                "DefenseCapforCooldown": [
+                    120
+                ],
+                "FlatDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "KnockGrav": [
+                    30
+                ],
+                "KnockupDuration": [
+                    0.65
+                ],
+                "LifetimeMax": [
+                    0.45
+                ],
+                "MaxCastTime": [
+                    0.45
+                ],
+                "MinCD": [
+                    2
+                ],
+                "MinCastTime": [
+                    0.35
+                ],
+                "MinCastTimeQ3": [
+                    0.35
+                ],
+                "MissileOffset": [
+                    0
+                ],
+                "PullDistance": [
+                    300
+                ],
+                "PullDistanceMax": [
+                    400
+                ],
+                "PullDistanceMin": [
+                    100
+                ],
+                "PullSpeed": [
+                    500
+                ],
+                "PullSpeedMax": [
+                    600
+                ],
+                "PullSpeedMin": [
+                    110
+                ],
+                "Q3_VARS": [
+                    0
+                ],
+                "RCooldownReduction": [
+                    0.33333
+                ],
+                "Range": [
+                    700
+                ],
+                "RecastLockoutAO": [
+                    1.25
+                ],
+                "RecastWindow": [
+                    6
+                ],
+                "RectangleLength": [
+                    465
+                ],
+                "RectangleWidth": [
+                    100
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "70/100/130/160/190 (+40% 추가 방어력) (+40% 추가 마법 저항력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "40% 추가 방어력",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "40% 추가 마법 저항력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{9c9367bc}": {
+                    "text": "2/중첩",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "2/중첩",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseCD": [
+                            2.75
+                        ],
+                        "FlatDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "40/80/120/160/200 (+40% 추가 방어력) (+40% 추가 마법 저항력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "40% 추가 방어력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "40% 추가 마법 저항력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "크산테가 무기를 내리쳐 40/80/120/160/200 (+40% 추가 방어력) (+40% 추가 마법 저항력)의 물리 피해를 입히고 0.5초 동안 적에게 80%의 둔화 효과를 적용합니다. 적중 시 6초 동안 엔토포 타격 중첩을 1회 얻습니다. 2회 중첩되면 1초 동안 적들을 기절시키고 끌어당기는 충격파를 발사합니다.\n총공세: 재사용 대기시간이 33.33% 감소합니다.",
+                    "markup": "크산테가 무기를 내리쳐 <physicalDamage><number of=\"BaseDamage\">40/80/120/160/200 (+40% 추가 방어력) (+40% 추가 마법 저항력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"SlowDuration\">0.5</number>초 동안 적에게 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number>의 <status>둔화</status> 효과를 적용합니다. 적중 시 <number of=\"RecastWindow\">6</number>초 동안 엔토포 타격 중첩을 1회 얻습니다. 2회 중첩되면 <number of=\"StunDuration\">1</number>초 동안 적들을 <status>기절</status>시키고 <status>끌어당기는</status> 충격파를 발사합니다.<br><br><keywordMajor>총공세</keywordMajor>: 재사용 대기시간이 <number of=\"RCooldownReduction\" times=\"100\" unit=\"%\">33.33%</number> 감소합니다."
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "KSanteQ3Missile",
+                    "speed": 1600,
+                    "width": 70,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KSanteW",
+            "name": "길을 여는 자",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 마나",
+            "range": [
+                600
+            ],
+            "summary": "크산테가 충전하며 받는 피해량이 감소합니다. 이후 돌진하며 적을 뒤로 밀어내고 기절시킵니다.\n총공세 시 피해량이 증가하고 더는 적을 뒤로 밀어내거나 기절시키지 않습니다.",
+            "description": "크산테가 무기를 치켜들며 0.4~1초 동안 방어 태세에 돌입합니다. 이때 크산테는 저지 불가 상태가 되며 받는 피해가 25% 감소합니다. 이후 전방으로 돌진하며 45/85/125/165/205+최대 체력의 8% (+2% / 100 추가 방어력) (+2% / 100 추가 마법 저항력)에 해당하는 물리 피해를 입힙니다. 적중당한 적은 뒤로 밀려나며 0.5~1.75초(충전 시간에 비례) 동안 기절합니다.\n총공세: 재사용 대기시간이 초기화됩니다. 피해의 10~75%만큼 고정 피해(충전 시간에 비례)를 추가로 입힙니다. 피해량 감소 효과가 70%까지 증가하며 돌진 속도가 증가하지만 더는 적을 뒤로 밀어내거나 기절시키지 않습니다.",
+            "details": "충전 시간이 90%가 되면 최대 효과에 도달합니다.\n몬스터를 상대로는 최대 180/260/340/420/500의 피해를 입힙니다.",
+            "markup": "크산테가 무기를 치켜들며 <number of=\"MinDurationTOOLTIP\">0.4</number>~<number of=\"MaxDuration\">1</number>초 동안 방어 태세에 돌입합니다. 이때 크산테는 저지 불가 상태가 되며 받는 피해가 <number of=\"DamageReduction\" times=\"100\" unit=\"%\">25%</number> 감소합니다. 이후 전방으로 돌진하며 <physicalDamage><number of=\"BaseDamage\">45/85/125/165/205</number>+최대 체력의 <number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 추가 방어력) (+2% / 100 추가 마법 저항력)</number>에 해당하는 물리 피해</physicalDamage>를 입힙니다. 적중당한 적은 <status>뒤로 밀려나며</status> <number of=\"MinKnockbackDuration\">0.5</number>~<number of=\"MaxKnockbackDuration\">1.75</number>초(충전 시간에 비례) 동안 <status>기절</status>합니다.<br><br><keywordMajor>총공세:</keywordMajor> 재사용 대기시간이 초기화됩니다. 피해의 <number of=\"RDamageIncreaseMin\" times=\"100\">10</number>~<number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number>만큼 <trueDamage>고정 피해</trueDamage>(충전 시간에 비례)를 추가로 입힙니다. 피해량 감소 효과가 <number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number>까지 증가하며 돌진 속도가 증가하지만 더는 적을 <status>뒤로 밀어내거나</status> <status>기절</status>시키지 않습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "45/85/125/165/205"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AOMinDurationTOOLTIP": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    45,
+                    85,
+                    125,
+                    165,
+                    205
+                ],
+                "DamageReduction": [
+                    0.25
+                ],
+                "DashSpeedAO": [
+                    1800
+                ],
+                "DashSpeedBase": [
+                    1400
+                ],
+                "HexflashBugfixLockout": [
+                    0.35
+                ],
+                "KnockbackDist": [
+                    125
+                ],
+                "KnockbackDistOnTopOfMod": [
+                    0.6
+                ],
+                "KnockbackSpeed": [
+                    800
+                ],
+                "MaxDashBase": [
+                    450
+                ],
+                "MaxDuration": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0002
+                ],
+                "MaxKnockbackDuration": [
+                    1.75
+                ],
+                "MaxMonsterDamage": [
+                    180,
+                    260,
+                    340,
+                    420,
+                    500
+                ],
+                "MinChargeTime": [
+                    0.4
+                ],
+                "MinDashBase": [
+                    100
+                ],
+                "MinDurationTOOLTIP": [
+                    0.4
+                ],
+                "MinKnockbackDuration": [
+                    0.5
+                ],
+                "MinimumMinionDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "RDamageIncreaseMax": [
+                    0.75
+                ],
+                "RDamageIncreaseMin": [
+                    0.1
+                ],
+                "RDamageReduction": [
+                    0.7
+                ],
+                "TimeToFullCharge": [
+                    0.9
+                ],
+                "VictimDashMod": [
+                    1.3
+                ]
+            },
+            "formulas": {
+                "TotalMaxHealthDamage": {
+                    "text": "8% (+2% / 100 추가 방어력) (+2% / 100 추가 마법 저항력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "2% / 100 추가 방어력",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "2% / 100 추가 마법 저항력",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "DamageReduction": [
+                            0.45
+                        ]
+                    },
+                    "description": "크산테가 무기를 치켜들며 0.4~1초 동안 방어 태세에 돌입합니다. 이때 크산테는 저지 불가 상태가 되며 받는 피해가 45% 감소합니다. 이후 전방으로 돌진하며 45/85/125/165/205+최대 체력의 8% (+2% / 100 추가 방어력) (+2% / 100 추가 마법 저항력)에 해당하는 물리 피해를 입힙니다. 적중당한 적은 뒤로 밀려나며 0.5~1.75초(충전 시간에 비례) 동안 기절합니다.\n총공세: 재사용 대기시간이 초기화됩니다. 피해의 10~75%만큼 고정 피해(충전 시간에 비례)를 추가로 입힙니다. 피해량 감소 효과가 70%까지 증가하며 돌진 속도가 증가하지만 더는 적을 뒤로 밀어내거나 기절시키지 않습니다.",
+                    "markup": "크산테가 무기를 치켜들며 <number of=\"MinDurationTOOLTIP\">0.4</number>~<number of=\"MaxDuration\">1</number>초 동안 방어 태세에 돌입합니다. 이때 크산테는 저지 불가 상태가 되며 받는 피해가 <number of=\"DamageReduction\" times=\"100\" unit=\"%\">45%</number> 감소합니다. 이후 전방으로 돌진하며 <physicalDamage><number of=\"BaseDamage\">45/85/125/165/205</number>+최대 체력의 <number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 추가 방어력) (+2% / 100 추가 마법 저항력)</number>에 해당하는 물리 피해</physicalDamage>를 입힙니다. 적중당한 적은 <status>뒤로 밀려나며</status> <number of=\"MinKnockbackDuration\">0.5</number>~<number of=\"MaxKnockbackDuration\">1.75</number>초(충전 시간에 비례) 동안 <status>기절</status>합니다.<br><br><keywordMajor>총공세:</keywordMajor> 재사용 대기시간이 초기화됩니다. 피해의 <number of=\"RDamageIncreaseMin\" times=\"100\">10</number>~<number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number>만큼 <trueDamage>고정 피해</trueDamage>(충전 시간에 비례)를 추가로 입힙니다. 피해량 감소 효과가 <number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number>까지 증가하며 돌진 속도가 증가하지만 더는 적을 <status>뒤로 밀어내거나</status> <status>기절</status>시키지 않습니다."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "castRange": [
+                250
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "KSanteE",
+            "name": "발놀림",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 마나",
+            "range": [
+                525
+            ],
+            "summary": "크산테가 돌진해 보호막을 얻습니다. 아군을 대상으로 지정하면 크산테가 해당 아군에게 돌진하며 돌진 사거리가 증가하고 크산테와 아군 모두 보호막을 얻습니다.\n총공세 시 재사용 대기시간이 감소하고 속도가 증가합니다.",
+            "description": "크산테가 돌진해 2초 동안 70/112.5/155/197.5/240 (+13.5% 추가 체력)의 피해를 흡수하는 보호막을 얻습니다. 아군에게 돌진하면 돌진 사거리가 크게 증가하며 아군도 같이 보호막을 얻습니다.\n총공세: 재사용 대기시간이 50% 감소하고 돌진 속도가 증가합니다.",
+            "markup": "크산테가 돌진해 <number of=\"ShieldDuration\">2</number>초 동안 <shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+13.5% 추가 체력)</number>의 피해를 흡수하는 보호막</shield>을 얻습니다. 아군에게 돌진하면 돌진 사거리가 크게 증가하며 아군도 같이 <shield>보호막</shield>을 얻습니다.<br><br><keywordMajor>총공세</keywordMajor>: 재사용 대기시간이 <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> 감소하고 돌진 속도가 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "보호막",
+                    "text": "70/112.5/155/197.5/240"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "AllySpeedAO": [
+                    1400
+                ],
+                "AllySpeedBase": [
+                    1100
+                ],
+                "BASE_FORM": [
+                    0
+                ],
+                "CooldownModAO": [
+                    0.5
+                ],
+                "DashArrivial": [
+                    500
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "FreeTargetRangeAO": [
+                    400
+                ],
+                "FreeTargetRangeBase": [
+                    250
+                ],
+                "FreeTargetSpeedAO": [
+                    1250
+                ],
+                "FreeTargetSpeedBase": [
+                    550
+                ],
+                "ShieldBaseAmountFast": [
+                    70,
+                    112.5,
+                    155,
+                    197.5,
+                    240
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldHealthRatio": [
+                    0.135
+                ],
+                "TargetingForgiveness": [
+                    150
+                ],
+                "ULT_FORM": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/112.5/155/197.5/240 (+13.5% 추가 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                112.5,
+                                155,
+                                197.5,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "13.5% 추가 체력",
+                            "values": [
+                                0.135
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% 추가 체력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% 추가 체력",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "크산테가 돌진해 2초 동안 70/112.5/155/197.5/240 (+15% 추가 체력)의 피해를 흡수하는 보호막을 얻습니다. 아군에게 돌진하면 돌진 사거리가 크게 증가하며 아군도 같이 보호막을 얻습니다.\n총공세: 재사용 대기시간이 50% 감소하고 돌진 속도가 증가합니다.",
+                    "markup": "크산테가 돌진해 <number of=\"ShieldDuration\">2</number>초 동안 <shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% 추가 체력)</number>의 피해를 흡수하는 보호막</shield>을 얻습니다. 아군에게 돌진하면 돌진 사거리가 크게 증가하며 아군도 같이 <shield>보호막</shield>을 얻습니다.<br><br><keywordMajor>총공세</keywordMajor>: 재사용 대기시간이 <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> 감소하고 돌진 속도가 증가합니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% 추가 체력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% 추가 체력",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "크산테가 돌진해 2초 동안 70/112.5/155/197.5/240 (+15% 추가 체력)의 피해를 흡수하는 보호막을 얻습니다. 아군에게 돌진하면 돌진 사거리가 크게 증가하며 아군도 같이 보호막을 얻습니다.\n총공세: 재사용 대기시간이 50% 감소하고 돌진 속도가 증가합니다.",
+                    "markup": "크산테가 돌진해 <number of=\"ShieldDuration\">2</number>초 동안 <shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% 추가 체력)</number>의 피해를 흡수하는 보호막</shield>을 얻습니다. 아군에게 돌진하면 돌진 사거리가 크게 증가하며 아군도 같이 <shield>보호막</shield>을 얻습니다.<br><br><keywordMajor>총공세</keywordMajor>: 재사용 대기시간이 <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> 감소하고 돌진 속도가 증가합니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                525
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KSanteR",
+            "name": "총공세",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                250
+            ],
+            "summary": "크산테가 적을 뒤로 밀어내며 경로에 있는 벽을 뚫고 날려 버립니다. 이후 총공세 상태에 돌입하고 적을 뒤쫓아 돌진하며, 이때 방어력이 감소하는 대신 피해량과 체력 회복량이 증가하고 변형된 스킬을 얻습니다.",
+            "description": "크산테가 엔토포를 부숴 적 챔피언을 뒤로 밀어내고 80/115/150의 물리 피해를 입힌 후 적 챔피언 뒤로 돌진하며 15초 동안 총공세 상태에 돌입합니다. 벽에 부딪힌 적은 벽을 뚫고 뒤로 밀려나며 크산테가 다시 공격해 80/115/150 (+5% 추가 체력)의 물리 피해를 입힙니다.\n총공세 상태에서는 크산테의 스킬이 업그레이드되며 크산테의 공격 속도가 40/60/80%, 추가 방어구 관통력이 50%, 모든 피해 흡혈이 20% 증가하지만 최대 체력이 35%, 추가 방어력이 85%, 추가 마법 저항력이 85% 감소합니다.",
+            "details": "크산테가 저지 불가 상태가 되어 스킬 시전 중에 대상을 속박합니다.",
+            "markup": "크산테가 엔토포를 부숴 적 챔피언을 <status>뒤로 밀어내고</status> <physicalDamage><number of=\"BaseDamage\">80/115/150</number>의 물리 피해</physicalDamage>를 입힌 후 적 챔피언 뒤로 돌진하며 <number of=\"AllOutDuration\">15</number>초 동안 <keywordMajor>총공세</keywordMajor> 상태에 돌입합니다. 벽에 부딪힌 적은 벽을 뚫고 <status>뒤로 밀려나며</status> 크산테가 다시 공격해 <physicalDamage><number of=\"TotalDamageSlamDown\">80/115/150 (+5% 추가 체력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br><keywordMajor>총공세</keywordMajor> 상태에서는 크산테의 스킬이 업그레이드되며 크산테의 <attackSpeed>공격 속도가 <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">40/60/80%</number></attackSpeed>, 추가 방어구 관통력이 <number of=\"ArmorPenPercent\" times=\"100\" unit=\"%\">50%</number>, <omnivamp>모든 피해 흡혈이 <number of=\"Omnivamp\" times=\"100\" unit=\"%\">20%</number></omnivamp> 증가하지만 <healing>최대 체력이 <number of=\"HealthLost\" times=\"100\" unit=\"%\">35%</number></healing>, <scaleArmor>추가 방어력이 <number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number></scaleArmor>, <scaleMR>추가 마법 저항력이 <number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number></scaleMR> 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "후속 피해",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "40/60/80%"
+                }
+            ],
+            "values": {
+                "AfterImageArrivesFirstBySec": [
+                    0.2
+                ],
+                "AllOutDuration": [
+                    15
+                ],
+                "AnimationDashTime": [
+                    0.3
+                ],
+                "ArmorPenPercent": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "AuraOffset": [
+                    200
+                ],
+                "BaseDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "CameraHoldRatioMax": [
+                    0.7
+                ],
+                "CameraHoldRatioMin": [
+                    0.2
+                ],
+                "CarrySpeed": [
+                    1000
+                ],
+                "CarrySpeedNoWall": [
+                    800
+                ],
+                "CarrySpeedRatioMax": [
+                    1700
+                ],
+                "CarrySpeedRatioMin": [
+                    900
+                ],
+                "CarrySpeedUnderstatedNoWall": [
+                    1600
+                ],
+                "CastTime": [
+                    0.35
+                ],
+                "DebugWallExplosions": [
+                    0
+                ],
+                "DefensesLost": [
+                    0.85
+                ],
+                "DelayToStartSlamDown": [
+                    0
+                ],
+                "DistanceRatioMax": [
+                    2000
+                ],
+                "DistanceRatioMin": [
+                    600
+                ],
+                "DistanceTriggerFasterCarrySpeed": [
+                    1400
+                ],
+                "FasterCarrySpeed": [
+                    1500
+                ],
+                "HealthLost": [
+                    0.35
+                ],
+                "InitialAnimHoldMax": [
+                    0.27
+                ],
+                "InitialAnimHoldMin": [
+                    0
+                ],
+                "KSanteLandingOffset": [
+                    250
+                ],
+                "KnockGrav": [
+                    14
+                ],
+                "KsanteAnimLockNoWall": [
+                    0
+                ],
+                "KsanteAnimLockWall": [
+                    1
+                ],
+                "KsanteArrivesFirstBySec": [
+                    1
+                ],
+                "LingeringPerceptionPostStun": [
+                    1.5
+                ],
+                "MOVEMENT_VARS": [
+                    0
+                ],
+                "ManaRegenPercent": [
+                    5
+                ],
+                "MaxSuppressTime": [
+                    10
+                ],
+                "MaxWallCarry": [
+                    25000
+                ],
+                "MaxWallCarrySR": [
+                    5000
+                ],
+                "NoWallStunDuration": [
+                    0.25
+                ],
+                "Omnivamp": [
+                    0.2
+                ],
+                "STAT_CHANGE_VARS": [
+                    0
+                ],
+                "SlamDownStrikeDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "TackleRange": [
+                    300
+                ],
+                "TackleRangeOverstatedNoWall": [
+                    3000
+                ],
+                "TackleSpeed": [
+                    2000
+                ],
+                "TimeToLast": [
+                    0.18
+                ],
+                "VfxInWallPerDistance": [
+                    200
+                ],
+                "VictimCameraZoomMax": [
+                    0.8
+                ],
+                "VictimCameraZoomMin": [
+                    0.5
+                ],
+                "WallBuffer": [
+                    350
+                ],
+                "WallBufferFailCase": [
+                    100
+                ],
+                "WallCheckDist": [
+                    -25
+                ],
+                "WallLookAhead": [
+                    100
+                ],
+                "WallStunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageSlamDown": {
+                    "text": "80/115/150 (+5% 추가 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% 추가 체력",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxWallCarry": [
+                            2000
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KSanteREndEarly",
+                    "name": "총공세",
+                    "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        1.5
+                    ],
+                    "costText": "소모값 없음",
+                    "range": [
+                        20
+                    ],
+                    "description": "재사용 시: 이 스킬을 일찍 종료합니다.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "KSanteRMissile1",
+                            "speed": 2400,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        },
+                        {
+                            "spell": "KSanteRMissile2",
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "KSanteRMissile1",
+                    "speed": 2400,
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "KSanteRMissile2",
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                250
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "내구성",
+        "결투가"
+    ],
+    "since": "12.21",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01958
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KSanteBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KSanteCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack4",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

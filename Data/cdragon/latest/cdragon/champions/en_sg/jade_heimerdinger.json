@@ -1,0 +1,782 @@
+{
+    "id": 60074,
+    "alias": "Jade_Heimerdinger",
+    "name": "Heimerdinger",
+    "title": "The Revered Inventor",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60074.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 14,
+        "armorPerLevel": 3,
+        "attackDamage": 52.24,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.21,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 425,
+        "healthPerLevel": 75,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 65,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 325,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_HeimerdingerPassive",
+            "name": "Techmaturgical Repair Bots",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_techmaturgicalrepairbots.png",
+            "ranks": 1,
+            "range": [
+                900
+            ],
+            "summary": "Heimerdinger gives nearby allied Turrets and Champions increased Health Regeneration.",
+            "description": "Heimerdinger and nearby allied champions and turrets gain 10/15/20/25 (level 1/6/11/15) health regen per 5 seconds.",
+            "markup": "Heimerdinger and nearby allied champions and turrets gain <healing><number of=\"{926618a6}\">10/15/20/25 (level 1/6/11/15)</number> health regen</healing> per 5 seconds.",
+            "formulas": {
+                "HealthRegen": {
+                    "text": "2/3/4/5 (level 1/6/11/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                4,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5,
+                                5,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "{926618a6}": {
+                    "text": "10/15/20/25 (level 1/6/11/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                25,
+                                25,
+                                25,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                900
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_HeimerdingerQ",
+            "name": "H-28G Evolution Turret",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_h28gevolutionturret.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "charges": [
+                1,
+                1,
+                2,
+                2,
+                2
+            ],
+            "recharge": [
+                25
+            ],
+            "range": [
+                350
+            ],
+            "summary": "Heimerdinger lays down a machine gun turret. Turrets gain abilities as this skill is increased. (Turrets deal half damage to towers).",
+            "description": "Heimerdinger constructs a Machine Gun Turret that deals 30/38/46/54/62 (+20% AP) magic damage per attack. Turrets gain 50% attack speed for the first 6 seconds after being placed. This ability has 1/1/2/2/2 charges (25 second refresh).\nEach rank of this skill grants a further enhancement:\nRank 2: Turret attacks reduce the target's Armor and Magic Resist by 1 (max 50)\nRank 3: Maximum turrets increased to 2\nRank 4: Turrets gain an additional 125 Health\nRank 5: Turret attacks deal 40% splash damage",
+            "details": "Turrets deal 0.5% damage to turrets.",
+            "markup": "Heimerdinger constructs a Machine Gun Turret that deals <magicDamage><number of=\"BonusDamage\">30/38/46/54/62 (+20% AP)</number> magic damage</magicDamage> per attack. Turrets gain <attackSpeed><number of=\"TurretBonusAttackSpeed\" times=\"100\" unit=\"%\">50%</number> attack speed</attackSpeed> for the first <number of=\"AttackSpeedDuration\">6</number> seconds after being placed. This ability has 1/1/2/2/2 charges (25 second refresh).<br><br>Each rank of this skill grants a further enhancement:<br><attention>Rank 2:</attention> Turret attacks reduce the target's Armor and Magic Resist by <number of=\"Level2ResistShred\">1</number> (max <number of=\"MaxShredCapTooltip\">50</number>)<br><attention>Rank 3:</attention> Maximum turrets increased to 2<br><attention>Rank 4:</attention> Turrets gain an additional <scaleHealth><number of=\"Level4HPTooltip\">125</number> Health</scaleHealth><br><attention>Rank 5:</attention>  Turret attacks deal <number of=\"AoEDamageMod\" times=\"100\" unit=\"%\">40%</number> splash damage",
+            "levelUp": [
+                {
+                    "name": "Base Damage",
+                    "text": "30/38/46/54/62"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AoEDamageMod": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    30,
+                    38,
+                    46,
+                    54,
+                    62
+                ],
+                "DamageToTurretsMod": [
+                    0.5
+                ],
+                "Level2ResistShred": [
+                    1
+                ],
+                "Level4BonusHP": [
+                    0,
+                    0,
+                    0,
+                    125,
+                    125
+                ],
+                "Level4HPTooltip": [
+                    125
+                ],
+                "MaxShredCapTooltip": [
+                    50
+                ],
+                "TurretBonusAttackSpeed": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30/38/46/54/62 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                38,
+                                46,
+                                54,
+                                62
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Health": {
+                    "text": "275–530/275–530/275–530/400–655/400–655 (level 1–18)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    275,
+                                    290,
+                                    305,
+                                    320,
+                                    335,
+                                    350,
+                                    365,
+                                    380,
+                                    395,
+                                    410,
+                                    425,
+                                    440,
+                                    455,
+                                    470,
+                                    485,
+                                    500,
+                                    515,
+                                    530
+                                ],
+                                [
+                                    275,
+                                    290,
+                                    305,
+                                    320,
+                                    335,
+                                    350,
+                                    365,
+                                    380,
+                                    395,
+                                    410,
+                                    425,
+                                    440,
+                                    455,
+                                    470,
+                                    485,
+                                    500,
+                                    515,
+                                    530
+                                ],
+                                [
+                                    275,
+                                    290,
+                                    305,
+                                    320,
+                                    335,
+                                    350,
+                                    365,
+                                    380,
+                                    395,
+                                    410,
+                                    425,
+                                    440,
+                                    455,
+                                    470,
+                                    485,
+                                    500,
+                                    515,
+                                    530
+                                ],
+                                [
+                                    400,
+                                    415,
+                                    430,
+                                    445,
+                                    460,
+                                    475,
+                                    490,
+                                    505,
+                                    520,
+                                    535,
+                                    550,
+                                    565,
+                                    580,
+                                    595,
+                                    610,
+                                    625,
+                                    640,
+                                    655
+                                ],
+                                [
+                                    400,
+                                    415,
+                                    430,
+                                    445,
+                                    460,
+                                    475,
+                                    490,
+                                    505,
+                                    520,
+                                    535,
+                                    550,
+                                    565,
+                                    580,
+                                    595,
+                                    610,
+                                    625,
+                                    640,
+                                    655
+                                ]
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_HeimerdingerW",
+            "name": "Hextech Micro-Rockets",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_hextechmicrorockets.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Heimerdinger fires long-range rockets that hit the enemies closest to Heimerdinger.",
+            "description": "Heimerdinger fires 3 enemy seeking Micro-Rocket(s) (max 1 per person), hitting targets nearest to him. Each rocket deals 70/120/170/220/270 (+55% AP) magic damage.",
+            "markup": "Heimerdinger fires <number of=\"MaxTargets\">3</number> enemy seeking Micro-Rocket(s) (max 1 per person), hitting targets nearest to him. Each rocket deals <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+55% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Base Damage",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/75/90/105/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "MaxTargets": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_HeimerdingerW_Missile",
+                    "movement": "accelerating",
+                    "speed": 500,
+                    "minSpeed": 500,
+                    "maxSpeed": 4000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_HeimerdingerE",
+            "name": "CH-1 Concussion Grenade",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_ch1concussiongrenade.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                920
+            ],
+            "summary": "Heimerdinger lobs a grenade at a location, dealing damage to enemy units as well as stunning anyone directly hit and blinding surrounding units.",
+            "description": "Heimerdinger tosses a grenade, dealing 80/135/190/245/300 (+60% AP) magic damage to enemy units and Blinding them for 1/1.5/2/2.5/3 seconds. Enemies who are directly hit are Stunned for 1.5 seconds.",
+            "markup": "Heimerdinger tosses a grenade, dealing <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+60% AP)</number> magic damage</magicDamage> to enemy units and <status>Blinding</status> them for <number of=\"BlindDuration\">1/1.5/2/2.5/3</number> seconds.  Enemies who are directly hit are <status>Stunned</status> for <number of=\"StunDuration\">1.5</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Base Damage",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Blind Duration",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "80/90/100/110/120"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BlindDuration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_HeimerdingerE_Spell",
+                    "speed": 750,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_HeimerdingerE_Upgrade",
+                    "speed": 1000,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                920
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_HeimerdingerR",
+            "name": "UPGRADE!!!",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_upgrade.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Passive / Active: Passively increases Cooldown Reduction. Activate to heal all active Evolution Turrets and cause them to fire frost shots, which reduce Movement Speed, for a short time.",
+            "description": "Passive: 10/15/20% Cooldown Reduction.\nActive: Empower all abilities and turrets for the duration.\nEvolution Turrets: All turrets are fully healed. Each attack applies a 20/25/30% Slow.\nHextech Micro-Rockets: Fire 5 rockets.\nCH-1 Concussion Grenade: Travels 33% faster.",
+            "markup": "<spellPassive>Passive: </spellPassive><number of=\"CooldownBonus\" times=\"-100\" unit=\"%\">10/15/20%</number> Cooldown Reduction.<br><br><spellActive>Active: </spellActive>Empower all abilities and turrets for the duration.<br><br><spellName>Evolution Turrets:</spellName> All turrets are fully <healing>healed</healing>. Each attack applies a <status><number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">20/25/30%</number> Slow</status>.<br><spellName>Hextech Micro-Rockets:</spellName> Fire <number of=\"WMaxMissiles\">5</number> rockets.<br><spellName>CH-1 Concussion Grenade:</spellName> Travels 33% faster.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "120/105/90"
+                },
+                {
+                    "name": "Cooldown Reduction",
+                    "text": "10/15/20%"
+                },
+                {
+                    "name": "Slow",
+                    "text": "20/25/30%"
+                }
+            ],
+            "values": {
+                "CooldownBonus": [
+                    -0.1,
+                    -0.15,
+                    -0.2
+                ],
+                "MovementSpeedMod": [
+                    -0.2,
+                    -0.25,
+                    -0.3
+                ],
+                "WMaxMissiles": [
+                    5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Summon",
+        "Sustained Damage"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1046 @@
+{
+    "id": 904,
+    "alias": "Zaahen",
+    "name": "Zaahen",
+    "title": "Nierozdarty",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/904.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 4.1,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 119,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 55,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZaahenPassive",
+            "name": "Rozwijanie Sztuki Wojennej",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenp.png",
+            "ranks": 1,
+            "cooldown": [
+                100
+            ],
+            "summary": "Ataki i umiejętności Zaahena kierowane przeciw wrogim bohaterom zapewniają mu ładunki Zdecydowania. Każdy ładunek zapewnia dodatkowe obrażenia od ataku. Po osiągnięciu pełni Zdecydowania Zaahen zyskuje zwiększone obrażenia od ataku i może się odrodzić.",
+            "description": "Zaahen zyskuje ładunek Zdecydowania, gdy trafi wrogiego bohatera atakiem lub umiejętnością (maksymalna liczba ładunków: 12). Zyskuje 1.5–2.8% (Poziom 1–18) obrażeń od ataku za każdy ładunek.\nPo osiągnięciu pełni Zdecydowania Zaahen zyskuje dwukrotność przyznawanych obrażeń od ataku, a w sytuacji, w której miałby zginąć, zamiast tego na 4 sek. wchodzi w stan inercji, a następnie odradza się z 30/45/60/75% (Poziom 1/6/11/16) swojego maksymalnego zdrowia.\nOdrodzenie się Zaahena ma 300/240/180/120 (Poziom 1/6/11/16) sek. odnowienia.",
+            "details": "Jednostki będące pod wpływem inercji nie mogą się ruszać i wykonywać czynności, są niewrażliwe oraz nie można ich obrać za cel.",
+            "markup": "Zaahen zyskuje ładunek <keyword>Zdecydowania</keyword>, gdy trafi wrogiego bohatera atakiem lub umiejętnością (maksymalna liczba ładunków: <number of=\"MaxStacks\">12</number>). Zyskuje <physicalDamage><number of=\"PercentBonusADCalc\" times=\"100\" unit=\"%\">1.5–2.8% (Poziom 1–18)</number> obrażeń od ataku</physicalDamage> za każdy ładunek.<br><br>Po osiągnięciu pełni <keyword>Zdecydowania</keyword> Zaahen zyskuje dwukrotność przyznawanych <physicalDamage>obrażeń od ataku</physicalDamage>, a w sytuacji, w której miałby zginąć, zamiast tego na <number of=\"ReviveDuration\">4</number> sek. wchodzi w stan inercji, a następnie odradza się z <healing><number of=\"RevivePercentCalc\" times=\"100\" unit=\"%\">30/45/60/75% (Poziom 1/6/11/16)</number> swojego maksymalnego zdrowia</healing>.<br><br>Odrodzenie się Zaahena ma <number of=\"ReviveCooldownCalc\">300/240/180/120 (Poziom 1/6/11/16)</number> sek. odnowienia.<br>",
+            "values": {
+                "FallOffDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    12
+                ],
+                "MaxStacksMultiplier": [
+                    2
+                ],
+                "NumberOfTicks": [
+                    32
+                ],
+                "PBonusADMax": [
+                    0.028
+                ],
+                "PBonusADMin": [
+                    0.015
+                ],
+                "PercentBonusAD": [
+                    0.025
+                ],
+                "ReviveAdditionalBonusAtThisLevel": [
+                    0.15
+                ],
+                "ReviveBonusPerLevel": [
+                    0
+                ],
+                "ReviveBonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "ReviveDuration": [
+                    4
+                ],
+                "ReviveLevel1Value": [
+                    0.3
+                ],
+                "RevivePercent": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "PercentBonusADCalc": {
+                    "text": "1.5–2.8% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.0157647,
+                                0.0165294,
+                                0.0172941,
+                                0.0180588,
+                                0.0188235,
+                                0.0195882,
+                                0.0203529,
+                                0.0211176,
+                                0.0218824,
+                                0.0226471,
+                                0.0234118,
+                                0.0241765,
+                                0.0249412,
+                                0.0257059,
+                                0.0264706,
+                                0.0272353,
+                                0.028
+                            ]
+                        }
+                    ]
+                },
+                "ReviveCooldownCalc": {
+                    "text": "300/240/180/120 (Poziom 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                300,
+                                300,
+                                300,
+                                300,
+                                300,
+                                240,
+                                240,
+                                240,
+                                240,
+                                240,
+                                180,
+                                180,
+                                180,
+                                180,
+                                180,
+                                120,
+                                120,
+                                120
+                            ]
+                        }
+                    ]
+                },
+                "RevivePercentCalc": {
+                    "text": "30/45/60/75% (Poziom 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.75,
+                                0.75,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PBonusADMax": [
+                            0.01
+                        ],
+                        "PBonusADMin": [
+                            0.01
+                        ],
+                        "ReviveAdditionalBonusAtThisLevel": [
+                            0.05
+                        ],
+                        "ReviveLevel1Value": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "PercentBonusADCalc": {
+                            "text": "1%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        },
+                        "RevivePercentCalc": {
+                            "text": "30/35/40/45% (Poziom 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.45,
+                                        0.45,
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zaahen zyskuje ładunek Zdecydowania, gdy trafi wrogiego bohatera atakiem lub umiejętnością (maksymalna liczba ładunków: 12). Zyskuje 1% obrażeń od ataku za każdy ładunek.\nPo osiągnięciu pełni Zdecydowania Zaahen zyskuje dwukrotność przyznawanych obrażeń od ataku, a w sytuacji, w której miałby zginąć, zamiast tego na 4 sek. wchodzi w stan inercji, a następnie odradza się z 30/35/40/45% (Poziom 1/6/11/16) swojego maksymalnego zdrowia.\nOdrodzenie się Zaahena ma 300/240/180/120 (Poziom 1/6/11/16) sek. odnowienia.",
+                    "markup": "Zaahen zyskuje ładunek <keyword>Zdecydowania</keyword>, gdy trafi wrogiego bohatera atakiem lub umiejętnością (maksymalna liczba ładunków: <number of=\"MaxStacks\">12</number>). Zyskuje <physicalDamage><number of=\"PercentBonusADCalc\" times=\"100\" unit=\"%\">1%</number> obrażeń od ataku</physicalDamage> za każdy ładunek.<br><br>Po osiągnięciu pełni <keyword>Zdecydowania</keyword> Zaahen zyskuje dwukrotność przyznawanych <physicalDamage>obrażeń od ataku</physicalDamage>, a w sytuacji, w której miałby zginąć, zamiast tego na <number of=\"ReviveDuration\">4</number> sek. wchodzi w stan inercji, a następnie odradza się z <healing><number of=\"RevivePercentCalc\" times=\"100\" unit=\"%\">30/35/40/45% (Poziom 1/6/11/16)</number> swojego maksymalnego zdrowia</healing>.<br><br>Odrodzenie się Zaahena ma <number of=\"ReviveCooldownCalc\">300/240/180/120 (Poziom 1/6/11/16)</number> sek. odnowienia.<br>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ZaahenQ",
+            "name": "Glewia Darkinów",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Przy następnym ataku Zaahen tnie dwa razy, zadając dodatkowe obrażenia i się lecząc. Zaahen może użyć tej umiejętności ponownie, aby jego kolejny atak zadał dodatkowe obrażenia i wyrzucił cel w powietrze.",
+            "description": "Przy następnym ataku Zaahen tnie dwa razy, zadając dodatkowo 15/30/45/60/75 (+20/25/30/35/40% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i lecząc się o 5/6/7/8/9% swojego maksymalnego zdrowia.\nPonowne użycie: Następny atak Zaahena zadaje dodatkowo 30/60/90/120/150 (+20/25/30/35/40% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i wyrzuca cel w powietrze na 0.75 sek.",
+            "details": "Leczenie zmniejszone do 50% przeciwko jednostkom niebędącym bohaterami.\nZadaje dodatkowo 100% obrażeń potworom.",
+            "markup": "Przy następnym ataku Zaahen tnie dwa razy, zadając dodatkowo <physicalDamage><number of=\"InitialDamage\">15/30/45/60/75 (+20/25/30/35/40% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i lecząc się o <healing><number of=\"HealPercent\" times=\"100\" unit=\"%\">5/6/7/8/9%</number> swojego maksymalnego zdrowia</healing>.<br><br><recast>Ponowne użycie:</recast> Następny atak Zaahena zadaje dodatkowo <physicalDamage><number of=\"SecondHitDamage\">30/60/90/120/150 (+20/25/30/35/40% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <status>wyrzuca cel w powietrze</status> na <number of=\"KnockUpDuration\">0.75</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "Obrażenia przy ponownym użyciu",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Procent uleczonego zdrowia",
+                    "text": "5/6/7/8/9%"
+                },
+                {
+                    "name": "Skalowanie z dodatkowymi obrażeniami od ataku",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "HealPercent": [
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "MinionHealPercent": [
+                    0.5
+                ],
+                "MonsterDamagePercent": [
+                    1
+                ],
+                "Q1BaseDamage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "Q2BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "QBonusRange": [
+                    25
+                ],
+                "QCoeff": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "RecastWindow": [
+                    4
+                ],
+                "TimeBetweenAttacks": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "15/30/45/60/75 (+20/25/30/35/40% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45,
+                                60,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20/25/30/35/40% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamage": {
+                    "text": "30/60/90/120/150 (+20/25/30/35/40% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20/25/30/35/40% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealPercent": [
+                            0.03,
+                            0.04,
+                            0.05,
+                            0.06,
+                            0.07
+                        ],
+                        "QCoeff": [
+                            0.1,
+                            0.175,
+                            0.25,
+                            0.325,
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "15/30/45/60/75 (+10/17.5/25/32.5/40% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        30,
+                                        45,
+                                        60,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10/17.5/25/32.5/40% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.1,
+                                        0.175,
+                                        0.25,
+                                        0.325,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondHitDamage": {
+                            "text": "30/60/90/120/150 (+10/17.5/25/32.5/40% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        60,
+                                        90,
+                                        120,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10/17.5/25/32.5/40% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.1,
+                                        0.175,
+                                        0.25,
+                                        0.325,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Przy następnym ataku Zaahen tnie dwa razy, zadając dodatkowo 15/30/45/60/75 (+10/17.5/25/32.5/40% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i lecząc się o 3/4/5/6/7% swojego maksymalnego zdrowia.\nPonowne użycie: Następny atak Zaahena zadaje dodatkowo 30/60/90/120/150 (+10/17.5/25/32.5/40% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i wyrzuca cel w powietrze na 0.75 sek.",
+                    "markup": "Przy następnym ataku Zaahen tnie dwa razy, zadając dodatkowo <physicalDamage><number of=\"InitialDamage\">15/30/45/60/75 (+10/17.5/25/32.5/40% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i lecząc się o <healing><number of=\"HealPercent\" times=\"100\" unit=\"%\">3/4/5/6/7%</number> swojego maksymalnego zdrowia</healing>.<br><br><recast>Ponowne użycie:</recast> Następny atak Zaahena zadaje dodatkowo <physicalDamage><number of=\"SecondHitDamage\">30/60/90/120/150 (+10/17.5/25/32.5/40% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <status>wyrzuca cel w powietrze</status> na <number of=\"KnockUpDuration\">0.75</number> sek."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZaahenW",
+            "name": "Przerażający Powrót",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Zaahen dźga w wybranym kierunku, zadając obrażenia trafionym wrogom, a następnie przyciąga ich do siebie.",
+            "description": "Zaahen dźga w wybranym kierunku, zadając 40/60/80/100/120 (+50% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych trafionym wrogom, a następnie przyciąga ich w swoim kierunku, zadając 30/50/70/90/110 (+30% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych.",
+            "markup": "Zaahen dźga w wybranym kierunku, zadając <physicalDamage><number of=\"InitialDamage\">40/60/80/100/120 (+50% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> trafionym wrogom, a następnie <status>przyciąga</status> ich w swoim kierunku, zadając <physicalDamage><number of=\"SecondaryDamage\">30/50/70/90/110 (+30% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "InitialBaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "MaximumPullDistance": [
+                    225
+                ],
+                "PullSpeed": [
+                    900
+                ],
+                "SecondaryBaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "40/60/80/100/120 (+50% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "30/50/70/90/110 (+30% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "ZaahenW",
+                    "speed": 2900,
+                    "width": 70,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZaahenE",
+            "name": "Złocisty Pęd",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahene.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Zaahen doskakuje w wybrane miejsce i wykonuje cięcie wokół siebie.",
+            "description": "Zaahen doskakuje i wykonuje wokół siebie cięcie, zadając 40/60/80/100/120 (+50% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych pobliskim wrogom.\nWrogowie na krawędzi zasięgu cięcia otrzymują 60/90/120/150/180 (+75% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych oraz obrażenia magiczne równe 4/4.5/5/5.5/6% ich maksymalnego zdrowia.",
+            "details": "Zadaje dodatkowo 50 pkt. obrażeń fizycznych potworom.\nDodatkowe obrażenia od maksymalnego zdrowia ograniczone do 400 pkt. przeciwko potworom.",
+            "markup": "Zaahen doskakuje i wykonuje wokół siebie cięcie, zadając <physicalDamage><number of=\"BaseDamageCalc\">40/60/80/100/120 (+50% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> pobliskim wrogom.<br><br>Wrogowie na krawędzi zasięgu cięcia otrzymują <physicalDamage><number of=\"BonusDamageCalc\">60/90/120/150/180 (+75% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> oraz <magicDamage>obrażenia magiczne równe <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6%</number> ich maksymalnego zdrowia</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Obrażenia na krawędzi",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "% obrażeń od zdrowia",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "DamageBonusBase": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Damage_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DashDistance": [
+                    350
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MaximumRadius": [
+                    375
+                ],
+                "MinimumRadius": [
+                    200
+                ],
+                "MonsterDamageBonus": [
+                    50
+                ],
+                "MonsterDamageCap": [
+                    400
+                ],
+                "PercentHPDamage": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "SweetSpotDamageMod": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BaseDamageCalc": {
+                    "text": "40/60/80/100/120 (+50% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamageCalc": {
+                    "text": "60/90/120/150/180 (+75% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "ZaahenR",
+            "name": "Ponure Uwolnienie",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Zaahen wznosi się, a następnie dźga w dół, zadając obrażenia wrogom i lecząc się o część zadanych obrażeń.",
+            "description": "Biernie: Zaahen zyskuje 10/20/30% przebicia pancerza.\nUżycie: Zaahen wznosi się, zyskując 50% zmniejszenia obrażeń podczas używania tej umiejętności.\nNastępnie Zaahen dźga w dół, zadając 250/400/550 (+200% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i lecząc się o 33% obrażeń zadanych wrogim bohaterom.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Zaahen zyskuje <armorPen><number of=\"ArmorPen\" times=\"100\" unit=\"%\">10/20/30%</number>  przebicia pancerza</armorPen>.<br><br><spellActive>Użycie:</spellActive> Zaahen wznosi się, zyskując <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number> zmniejszenia obrażeń podczas używania tej umiejętności.<br><br>Następnie Zaahen dźga w dół, zadając <physicalDamage><number of=\"DamageEndCalc\">250/400/550 (+200% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i lecząc się o <healing><number of=\"HealPercent\" times=\"100\" unit=\"%\">33%</number> obrażeń zadanych wrogim bohaterom</healing>.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "110/95/80"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "250/400/550"
+                },
+                {
+                    "name": "Przebicie pancerza",
+                    "text": "10/20/30%"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    550
+                ],
+                "ArmorPen": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "BonusADDamageRatio": [
+                    2
+                ],
+                "DamageReduction": [
+                    0.5
+                ],
+                "DashMaxDistance": [
+                    600
+                ],
+                "DashMinDistance": [
+                    10
+                ],
+                "DashSpeed": [
+                    2800
+                ],
+                "EndDamage": [
+                    250,
+                    400,
+                    550
+                ],
+                "HealPercent": [
+                    0.33
+                ]
+            },
+            "formulas": {
+                "DamageEndCalc": {
+                    "text": "250/400/550 (+200% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                400,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% dodatkowych obrażeń od ataku",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorPen": [
+                            0.05,
+                            0.15,
+                            0.25
+                        ],
+                        "BonusADDamageRatio": [
+                            1.5
+                        ],
+                        "EndDamage": [
+                            200,
+                            350,
+                            500
+                        ]
+                    },
+                    "formulas": {
+                        "DamageEndCalc": {
+                            "text": "200/350/500 (+150% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        350,
+                                        500
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Biernie: Zaahen zyskuje 5/15/25% przebicia pancerza.\nUżycie: Zaahen wznosi się, zyskując 50% zmniejszenia obrażeń podczas używania tej umiejętności.\nNastępnie Zaahen dźga w dół, zadając 200/350/500 (+150% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i lecząc się o 33% obrażeń zadanych wrogim bohaterom.",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Zaahen zyskuje <armorPen><number of=\"ArmorPen\" times=\"100\" unit=\"%\">5/15/25%</number>  przebicia pancerza</armorPen>.<br><br><spellActive>Użycie:</spellActive> Zaahen wznosi się, zyskując <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number> zmniejszenia obrażeń podczas używania tej umiejętności.<br><br>Następnie Zaahen dźga w dół, zadając <physicalDamage><number of=\"DamageEndCalc\">200/350/500 (+150% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i lecząc się o <healing><number of=\"HealPercent\" times=\"100\" unit=\"%\">33%</number> obrażeń zadanych wrogim bohaterom</healing>."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "since": "15.23",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02051
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZaahenBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ZaahenCritAttack",
+            "castTime": 0.32,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ZaahenBasicAttack2",
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "extra",
+            "spell": "ZaahenBasicAttack3",
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 20
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

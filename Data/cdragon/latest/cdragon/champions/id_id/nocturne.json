@@ -1,0 +1,779 @@
+{
+    "id": 56,
+    "alias": "Nocturne",
+    "name": "Nocturne",
+    "title": "the Eternal Nightmare",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/56.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.6,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.721,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.721,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 275,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NocturneP",
+            "name": "Umbra Blades",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_umbrablades.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "Setiap beberapa detik, serangan Nocturne berikutnya menyerang musuh di sekitarnya dengan physical damage bonus dan memberikan heal ke dirinya sendiri.\nBasic attack Nocturne mengurangi cooldown ini.",
+            "description": "Setiap 12 detik, Serangan Nocturne berikutnya akan menyerang semua musuh di sekitar sebesar 120% AD physical damage dan memulihkan 13–32 (Level 1–18) (+30% AP) Health per target yang terkena.\nSerangan Nocturne mengurangi Cooldown Ability ini selama 1 detik, yang meningkat menjadi 3 terhadap champion dan monster jungle.",
+            "details": "Umbra Blades memberikan 50% lebih sedikit damage ke minion dan menerima heal 50% lebih sedikit dari minion lane.",
+            "markup": "Setiap 12 detik, Serangan Nocturne berikutnya akan menyerang semua musuh di sekitar sebesar <physicalDamage><number of=\"TotalDamageNoCrit\">120% AD</number> physical damage</physicalDamage> dan memulihkan <healing><number of=\"TotalHealing\">13–32 (Level 1–18) (+30% AP)</number> Health</healing> per target yang terkena.<br><br>Serangan Nocturne mengurangi Cooldown Ability ini selama <number of=\"AACDR\">1</number> detik, yang meningkat menjadi <number of=\"AAChampMonsterCDR\">3</number> terhadap champion dan monster jungle.",
+            "values": {
+                "AACDR": [
+                    1
+                ],
+                "AAChampMonsterCDR": [
+                    3
+                ],
+                "Cooldown": [
+                    12
+                ],
+                "DamageMinionMod": [
+                    0.5
+                ],
+                "HealLevel18Value": [
+                    32
+                ],
+                "HealLevel1Value": [
+                    13
+                ],
+                "HealMinionMod": [
+                    0.5
+                ],
+                "HealingAPRatio": [
+                    0.3
+                ],
+                "Radius": [
+                    360
+                ],
+                "TotalDamageCritADRatio": [
+                    1.1
+                ],
+                "TotalDamageNoCritADRatio": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamageCrit": {
+                    "text": "110% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110% AD",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageNoCrit": {
+                    "text": "120% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "13–32 (Level 1–18) (+30% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                13,
+                                14.1176,
+                                15.2353,
+                                16.3529,
+                                17.4706,
+                                18.5882,
+                                19.7059,
+                                20.8235,
+                                21.9412,
+                                23.0588,
+                                24.1765,
+                                25.2941,
+                                26.4118,
+                                27.5294,
+                                28.6471,
+                                29.7647,
+                                30.8824,
+                                32
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            9
+                        ],
+                        "HealLevel18Value": [
+                            50
+                        ],
+                        "HealLevel1Value": [
+                            15
+                        ],
+                        "TotalDamageCritADRatio": [
+                            1.2
+                        ],
+                        "TotalDamageNoCritADRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageCrit": {
+                            "text": "120% AD",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "120% AD",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageNoCrit": {
+                            "text": "130% AD",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "130% AD",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHealing": {
+                            "text": "15–50 (Level 1–18) (+30% AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        17.0588,
+                                        19.1176,
+                                        21.1765,
+                                        23.2353,
+                                        25.2941,
+                                        27.3529,
+                                        29.4118,
+                                        31.4706,
+                                        33.5294,
+                                        35.5882,
+                                        37.6471,
+                                        39.7059,
+                                        41.7647,
+                                        43.8235,
+                                        45.8824,
+                                        47.9412,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Setiap 12 detik, Serangan Nocturne berikutnya akan menyerang semua musuh di sekitar sebesar 130% AD physical damage dan memulihkan 15–50 (Level 1–18) (+30% AP) Health per target yang terkena.\nSerangan Nocturne mengurangi Cooldown Ability ini selama 1 detik, yang meningkat menjadi 3 terhadap champion dan monster jungle.",
+                    "markup": "Setiap 12 detik, Serangan Nocturne berikutnya akan menyerang semua musuh di sekitar sebesar <physicalDamage><number of=\"TotalDamageNoCrit\">130% AD</number> physical damage</physicalDamage> dan memulihkan <healing><number of=\"TotalHealing\">15–50 (Level 1–18) (+30% AP)</number> Health</healing> per target yang terkena.<br><br>Serangan Nocturne mengurangi Cooldown Ability ini selama <number of=\"AACDR\">1</number> detik, yang meningkat menjadi <number of=\"AAChampMonsterCDR\">3</number> terhadap champion dan monster jungle."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NocturneDuskbringer",
+            "name": "Duskbringer",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_duskbringer.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1125
+            ],
+            "summary": "Nocturne melemparkan pedang bayangan yang menghasilkan damage, meninggalkan Dusk Trail, dan menyebabkan champion meninggalkan Dusk Trail. Saat di trail, Nocturne dapat bergerak melewati unit dan memiliki Move Speed dan Attack Damage yang meningkat.",
+            "description": "Nocturne melemparkan pedang bayangan, menghasilkan 65/105/145/185/225 (+85% AD bonus) physical damage dan meninggalkan dusk trail selama 5 detik. Champion musuh yang terkena juga meninggalkan trail.\nSaat di trail, Nocturne terkena efek Ghost dan mendapatkan 20/25/30/35/40% Move Speed dan 15/25/35/45/55 Attack Damage.",
+            "details": "Unit yang terkena efek Ghost bisa melewati unit lain.",
+            "markup": "Nocturne melemparkan pedang bayangan, menghasilkan <physicalDamage><number of=\"TotalDamage\">65/105/145/185/225 (+85% AD bonus)</number> physical damage</physicalDamage> dan meninggalkan dusk trail selama <number of=\"TrailDuration\">5</number> detik. Champion musuh yang terkena juga meninggalkan trail. <br><br>Saat di trail, Nocturne terkena efek Ghost dan mendapatkan <speed><number of=\"MoveSpeed\" unit=\"%\">20/25/30/35/40%</number> Move Speed</speed> dan <physicalDamage><number of=\"BonusTrailAD\">15/25/35/45/55</number> Attack Damage</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "65/105/145/185/225"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Attack Damage Bonus",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "BonusTrailAD": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "MoveSpeed": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "TrailDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/105/145/185/225 (+85% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% AD bonus",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NocturneDuskbringer",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1125
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NocturneShroudofDarkness",
+            "name": "Shroud of Darkness",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_shroudofdarkness.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Nocturne memperkuat pedangnya, secara pasif memperoleh Attack Speed. Mengaktifkan Shroud of Darkness memungkinkan Nocturne menghilang ke dalam bayangan, menciptakan penghalang sihir yang memblokir satu ability musuh dan menggandakan Attack Speed pasifnya jika berhasil.",
+            "description": "Pasif: Nocturne mendapatkan 30/35/40/45/50% Attack Speed.\nAktif: Nocturne menciptakan penghalang bayangan selama 1,5 detik yang menahan Ability berikutnya dari musuh. Jika suatu Ability ditahan, efek pasif Ability ini meningkat menjadi 60/70/80/90/100% Attack Speed selama 5 detik.",
+            "details": "Ability ini akan tetap aktif selama terbangnya Paranoia.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Nocturne mendapatkan <attackSpeed><number of=\"ActiveAS\" unit=\"%\">30/35/40/45/50%</number> Attack Speed</attackSpeed>.<br><br><spellActive>Aktif:</spellActive> Nocturne menciptakan penghalang bayangan selama 1,5 detik yang menahan Ability berikutnya dari musuh. Jika suatu Ability ditahan, efek pasif Ability ini meningkat menjadi <attackSpeed><number of=\"ActiveAS\" times=\"2\" unit=\"%\">60/70/80/90/100%</number> Attack Speed</attackSpeed> selama <number of=\"DoubleASDuration\">5</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Attack Speed Bonus",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ActiveAS": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "DoubleASDuration": [
+                    5
+                ],
+                "PassiveAS": [
+                    0.3,
+                    0.05,
+                    0.05,
+                    0.05,
+                    0.05
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NocturneUnspeakableHorror",
+            "name": "Unspeakable Horror",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_unspeakablehorror.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                425
+            ],
+            "summary": "Nocturne menanamkan mimpi buruk ke dalam pikiran targetnya, menghasilkan damage setiap detik dan menerapkan efek fear ke target jika mereka tidak keluar dari range pada akhir durasi.",
+            "description": "Pasif: Nocturne mendapatkan 90% Move Speed ke arah musuh yang terkena efek Fear.\nAktif: Nocturne menanamkan tether mimpi buruk ke targetnya, menghasilkan 80/125/170/215/260 (+100% AP) magic damage selama 2 detik. Jika tether-nya tidak terputus, target akan terkena efek Fear selama 1.25/1.5/1.75/2/2.25 detik.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Nocturne mendapatkan <speed><number of=\"TooltipFearMS\" times=\"100\" unit=\"%\">90%</number> Move Speed</speed> ke arah musuh yang terkena efek <status>Fear</status>.<br><br><spellActive>Aktif:</spellActive> Nocturne menanamkan tether mimpi buruk ke targetnya, menghasilkan <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% AP)</number> magic damage</magicDamage> selama <number of=\"LeashDuration\">2</number> detik. Jika tether-nya tidak terputus, target akan terkena efek <status>Fear</status> selama <number of=\"CCDuration\">1.25/1.5/1.75/2/2.25</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Durasi Fear",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "DamageToDeal": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "LeashBreakRange": [
+                    465
+                ],
+                "LeashDuration": [
+                    2
+                ],
+                "TooltipFearMS": [
+                    0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NocturneParanoia",
+            "name": "Paranoia",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_paranoia.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2500,
+                3250,
+                4000
+            ],
+            "summary": "Nocturne mengurangi radius penglihatan semua champion musuh dan menghilangkan penglihatan sekutu mereka dalam prosesnya. Ia kemudian bisa melontarkan dirinya ke arah champion musuh di sekitar.",
+            "description": "Nocturne menggelapkan map, mengurangi radius penglihatan semua champion musuh dan menghilangkan penglihatan mereka terhadap sekutu selama 6 detik. Nocturne bisa Recast Ability ini selama durasi untuk melontarkan dirinya ke champion musuh sehingga menghasilkan 150/275/400 (+120% AD bonus) physical damage.",
+            "markup": "Nocturne menggelapkan map, mengurangi radius penglihatan semua champion musuh dan menghilangkan penglihatan mereka terhadap sekutu selama <number of=\"ParanoiaDuration\">6</number> detik. Nocturne bisa <recast>Recast</recast> Ability ini selama durasi untuk melontarkan dirinya ke champion musuh sehingga menghasilkan <physicalDamage><number of=\"Damage\">150/275/400 (+120% AD bonus)</number> physical damage</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "150/275/400"
+                },
+                {
+                    "name": "Range",
+                    "text": "2500/3250/4000"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "ParanoiaDuration": [
+                    6
+                ],
+                "TrackDistance": [
+                    3500,
+                    4250,
+                    5000
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/275/400 (+120% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% AD bonus",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                2500,
+                3250,
+                4000
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Dive",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02096
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NocturneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "NocturneCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NocturneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NocturneBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NocturneUmbraBladesAttack",
+            "spellSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

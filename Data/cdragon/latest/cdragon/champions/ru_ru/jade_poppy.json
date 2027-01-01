@@ -1,0 +1,663 @@
+{
+    "id": 60078,
+    "alias": "Jade_Poppy",
+    "name": "Поппи",
+    "title": "Железный посол",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60078.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 26,
+        "armorPerLevel": 4,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.35,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 504,
+        "healthPerLevel": 81,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 215,
+        "manaPerLevel": 30,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PoppyPassive",
+            "name": "Доблестный воин",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_valiantfighter.png",
+            "ranks": 1,
+            "summary": "Урон, который получает Поппи, снижается, если превышает определенную долю ее текущ. здоровья.",
+            "description": "Поппи не сдастся без боя. Любой наносимый ей урон выше 10% от ее текущего здоровья снижается на 50%. Не распространяется на урон от строений.",
+            "markup": "Поппи не сдастся без боя. Любой наносимый ей урон выше <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">10%</number> от ее текущего здоровья снижается на <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number>. Не распространяется на урон от строений.",
+            "values": {
+                "DamageReduction": [
+                    0.5
+                ],
+                "HealthThreshold": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PoppyQ",
+            "name": "Разрушительный удар",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydevastatingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Мана",
+            "range": [
+                430
+            ],
+            "summary": "Следующая автоатака Поппи сокрушает врага, нанося доп. урон, зависящий от макс. здоровья цели.",
+            "description": "Следующая атака Поппи наносит маг. урон в размере 20/40/60/80/100 (+100% силы атаки) (+60% силы умений) ед. + 8% от макс. здоровья.",
+            "details": "Урон Сотрясающего удара не выше 75/150/225/300/375 (+100% силы атаки) (+60% силы умений) ед.\nУрон от Чародейского клинка преобразуется в маг. урон.\nМожет нанести крит. удар с 20/40/60/80/100 (+200% силы атаки) (+60% силы умений) урона (не выше 75/150/225/300/375 (+200% силы атаки) (+60% силы умений) ед.)",
+            "markup": "Следующая атака Поппи наносит маг. урон в размере <magicDamage><number of=\"FlatDamageCalc\">20/40/60/80/100 (+100% силы атаки) (+60% силы умений)</number> ед. + <number of=\"HealthRatio\" times=\"100\" unit=\"%\">8%</number> от макс. здоровья</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Доп. урон",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Максимальный урон",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "HealthDamageCap": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "HealthRatio": [
+                    0.08
+                ],
+                "TotalADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "20/40/60/80/100 (+100% силы атаки) (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% силы атаки",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "8% макс. здоровья цели",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "8% макс. здоровья цели",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{4703f6f4}": {
+                    "text": "75/150/225/300/375 (+200% силы атаки) (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% силы атаки",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{c8693ea4}": {
+                    "text": "75/150/225/300/375 (+100% силы атаки) (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% силы атаки",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{dfd66c3f}": {
+                    "text": "20/40/60/80/100 (+200% силы атаки) (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% силы атаки",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PoppyW",
+            "name": "Герой Демасии",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydefenseofdemacia.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Мана",
+            "summary": "Пассивно: получая урон от автоатак или нанося урон ими, Поппи получает броню и бонус к урону (эффект суммируется). Активно: Поппи получает макс. зарядов бонуса к скорости передвижения от Героя Демасии.",
+            "description": "Пассивно: когда Поппи наносит или получает урон автоатакой, ее броня и сила атаки растут на 1.5/2/2.5/3/3.5 на 5 сек. Суммируется до 10 р.\nАктивно: Поппи получает 10 зар. Героя Демасии и 17/19/21/23/25% скорости передвижения на 5 сек.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> когда Поппи наносит или получает урон автоатакой, ее <scaleArmor>броня</scaleArmor> и <scaleAD>сила атаки</scaleAD> растут на <number of=\"BonusStats\">1.5/2/2.5/3/3.5</number> на <number of=\"PassiveDuration\">5</number> сек. Суммируется до <number of=\"MaxStacks\">10</number> р.<br><br><spellActive>Активно:</spellActive> Поппи получает 10 зар. Героя Демасии и <number of=\"Speed\" times=\"100\" unit=\"%\">17/19/21/23/25%</number> скорости передвижения на <number of=\"ActiveDuration\">5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Броня и сила атаки",
+                    "text": "1.5/2/2.5/3/3.5"
+                },
+                {
+                    "name": "Максимальная скорость передвижения",
+                    "text": "17/19/21/23/25%"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    5
+                ],
+                "BonusStats": [
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveDuration": [
+                    5
+                ],
+                "Speed": [
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PoppyE",
+            "name": "Героический рывок",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_heroiccharge.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Мана",
+            "range": [
+                525
+            ],
+            "summary": "Поппи совершает рывок к врагу, отбрасывая его назад. Сам рывок наносит небольшой урон, но если враг столкнется с препятствием, он получит высокий урон и будет оглушен.",
+            "description": "Поппи совершает рывок к врагу, отбрасывая его назад и нанося ему 50/75/100/125/150 (+40% силы умений) ед. маг. урона. Если враг столкнется с препятствием, он дополнительно получит 75/125/175/225/275 (+40% силы умений) ед. маг. урона и будет оглушен на 1.5 сек.",
+            "markup": "Поппи совершает рывок к врагу, отбрасывая его назад и нанося ему <magicDamage><number of=\"InitialDamageCalc\">50/75/100/125/150 (+40% силы умений)</number> ед. маг. урона</magicDamage>. Если враг столкнется с препятствием, он дополнительно получит <magicDamage><number of=\"{f846fa4d}\">75/125/175/225/275 (+40% силы умений)</number> ед. маг. урона</magicDamage> и будет <status>оглушен</status> на <number of=\"StunDuration\">1.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Начальный урон",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Урон при ударе о стену",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    1600
+                ],
+                "EnemyPushSpeed": [
+                    1400
+                ],
+                "InitialDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "WallDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "50/75/100/125/150 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{f846fa4d}": {
+                    "text": "75/125/175/225/275 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PoppyR",
+            "name": "Дипломатическая неприкосновенность",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_diplomaticimmunity.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                900
+            ],
+            "summary": "Поппи фокусируется на вражеском чемпионе, нанося ему повышенный урон. Поппи получает неуязвимость к любым вражеским атакам и умениям, кроме исходящих от ее цели.",
+            "description": "Поппи выбирает главного противника. В течение 6/7/8 сек. Поппи наносит ему на 20/30/40% больше урона и невосприимчива к прочим врагам.",
+            "markup": "Поппи выбирает главного противника. В течение <number of=\"Duration\">6/7/8</number> сек. Поппи наносит ему на <number of=\"DamageMulti\" unit=\"%\">20/30/40%</number> больше урона и <status>невосприимчива</status> к прочим врагам.",
+            "levelUp": [
+                {
+                    "name": "Продолжительность",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "Доп. урон",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "DamageMulti": [
+                    20,
+                    30,
+                    40
+                ],
+                "Duration": [
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ]
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Живучесть",
+        "Дайв"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

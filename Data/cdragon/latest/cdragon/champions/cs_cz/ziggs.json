@@ -1,0 +1,1537 @@
+{
+    "id": 115,
+    "alias": "Ziggs",
+    "name": "Ziggs",
+    "title": "Odborník na exploze",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/115.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 21,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 606,
+        "healthPerLevel": 106,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 420,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 110,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZiggsPassiveBuff",
+            "name": "Krátký doutnák",
+            "icon": "game/assets/characters/ziggs/hud/icons2d/ziggspassiveready.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "Vždy po určité době způsobí Ziggsův další základní útok bonusové magické poškození. Tato přebíjecí doba se zkrátí pokaždé, když Ziggs použije nějakou schopnost.",
+            "description": "Každých 12 sek. způsobí Ziggsův další útok dodatečných 20–160 (Úroveň 1–18) (+50% SS) bodů magického poškození. Budovám je místo této hodnoty způsobováno 35–280 (Úroveň 1–18) (+87.5% SS) poškození.\nZiggsovy schopnosti zkracují přebíjecí dobu této schopnosti o 4/5/6 (Úroveň 1/7/13) sek.",
+            "markup": "Každých 12 sek. způsobí Ziggsův další útok dodatečných <magicDamage><number of=\"TotalDamage\">20–160 (Úroveň 1–18) (+50% SS)</number> bodů magického poškození</magicDamage>. Budovám je místo této hodnoty způsobováno <magicDamage><number of=\"StructureDamage\">35–280 (Úroveň 1–18) (+87.5% SS)</number> poškození</magicDamage>. <br><br>Ziggsovy schopnosti zkracují přebíjecí dobu této schopnosti o <number of=\"SpellCdr\">4/5/6 (Úroveň 1/7/13)</number> sek.",
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "StructureDamageRatio": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "SpellCdr": {
+                    "text": "4/5/6 (Úroveň 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "StructureDamage": {
+                    "text": "35–280 (Úroveň 1–18) (+87.5% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                42,
+                                49,
+                                56,
+                                63,
+                                70,
+                                84,
+                                98,
+                                112,
+                                126,
+                                140,
+                                154,
+                                175,
+                                196,
+                                217,
+                                238,
+                                259,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "87.5% SS",
+                            "values": [
+                                0.875
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20–160 (Úroveň 1–18) (+50% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                48,
+                                56,
+                                64,
+                                72,
+                                80,
+                                88,
+                                100,
+                                112,
+                                124,
+                                136,
+                                148,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "StructureDamageRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "StructureDamage": {
+                            "text": "30–240 (Úroveň 1–18) (+75% SS)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        36,
+                                        42,
+                                        48,
+                                        54,
+                                        60,
+                                        72,
+                                        84,
+                                        96,
+                                        108,
+                                        120,
+                                        132,
+                                        150,
+                                        168,
+                                        186,
+                                        204,
+                                        222,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% SS",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Každých 12 sek. způsobí Ziggsův další útok dodatečných 20–160 (Úroveň 1–18) (+50% SS) bodů magického poškození. Budovám je místo této hodnoty způsobováno 30–240 (Úroveň 1–18) (+75% SS) poškození.\nZiggsovy schopnosti zkracují přebíjecí dobu této schopnosti o 4/5/6 (Úroveň 1/7/13) sek.",
+                    "markup": "Každých 12 sek. způsobí Ziggsův další útok dodatečných <magicDamage><number of=\"TotalDamage\">20–160 (Úroveň 1–18) (+50% SS)</number> bodů magického poškození</magicDamage>. Budovám je místo této hodnoty způsobováno <magicDamage><number of=\"StructureDamage\">30–240 (Úroveň 1–18) (+75% SS)</number> poškození</magicDamage>. <br><br>Ziggsovy schopnosti zkracují přebíjecí dobu této schopnosti o <number of=\"SpellCdr\">4/5/6 (Úroveň 1/7/13)</number> sek."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "StructureDamage": {
+                            "text": "35–280 (Úroveň 1–18) (+131.25% SS)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        42,
+                                        49,
+                                        56,
+                                        63,
+                                        70,
+                                        84,
+                                        98,
+                                        112,
+                                        126,
+                                        140,
+                                        154,
+                                        175,
+                                        196,
+                                        217,
+                                        238,
+                                        259,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "131.25% SS",
+                                    "values": [
+                                        1.3125
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "20–160 (Úroveň 1–18) (+75% SS)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        24,
+                                        28,
+                                        32,
+                                        36,
+                                        40,
+                                        48,
+                                        56,
+                                        64,
+                                        72,
+                                        80,
+                                        88,
+                                        100,
+                                        112,
+                                        124,
+                                        136,
+                                        148,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% SS",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Každých 12 sek. způsobí Ziggsův další útok dodatečných 20–160 (Úroveň 1–18) (+75% SS) bodů magického poškození. Budovám je místo této hodnoty způsobováno 35–280 (Úroveň 1–18) (+131.25% SS) poškození.\nZiggsovy schopnosti zkracují přebíjecí dobu této schopnosti o 4/5/6 (Úroveň 1/7/13) sek.",
+                    "markup": "Každých 12 sek. způsobí Ziggsův další útok dodatečných <magicDamage><number of=\"TotalDamage\">20–160 (Úroveň 1–18) (+75% SS)</number> bodů magického poškození</magicDamage>. Budovám je místo této hodnoty způsobováno <magicDamage><number of=\"StructureDamage\">35–280 (Úroveň 1–18) (+131.25% SS)</number> poškození</magicDamage>. <br><br>Ziggsovy schopnosti zkracují přebíjecí dobu této schopnosti o <number of=\"SpellCdr\">4/5/6 (Úroveň 1/7/13)</number> sek."
+                },
+                "KIWI": {
+                    "values": {
+                        "StructureDamageRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "StructureDamage": {
+                            "text": "30–240 (Úroveň 1–18) (+75% SS)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        36,
+                                        42,
+                                        48,
+                                        54,
+                                        60,
+                                        72,
+                                        84,
+                                        96,
+                                        108,
+                                        120,
+                                        132,
+                                        150,
+                                        168,
+                                        186,
+                                        204,
+                                        222,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% SS",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Každých 12 sek. způsobí Ziggsův další útok dodatečných 20–160 (Úroveň 1–18) (+50% SS) bodů magického poškození. Budovám je místo této hodnoty způsobováno 30–240 (Úroveň 1–18) (+75% SS) poškození.\nZiggsovy schopnosti zkracují přebíjecí dobu této schopnosti o 4/5/6 (Úroveň 1/7/13) sek.",
+                    "markup": "Každých 12 sek. způsobí Ziggsův další útok dodatečných <magicDamage><number of=\"TotalDamage\">20–160 (Úroveň 1–18) (+50% SS)</number> bodů magického poškození</magicDamage>. Budovám je místo této hodnoty způsobováno <magicDamage><number of=\"StructureDamage\">30–240 (Úroveň 1–18) (+75% SS)</number> poškození</magicDamage>. <br><br>Ziggsovy schopnosti zkracují přebíjecí dobu této schopnosti o <number of=\"SpellCdr\">4/5/6 (Úroveň 1/7/13)</number> sek."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZiggsPassiveAttack",
+                    "speed": 1500,
+                    "castRange": [
+                        575.1
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "ZiggsQ",
+            "name": "Skákavá bomba",
+            "icon": "game/assets/characters/ziggs/hud/icons2d/ziggsq.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Ziggs hodí skákavou bombu, jež způsobuje magické poškození.",
+            "description": "Ziggs hodí skákavou bombu, jež zasaženému cíli způsobí 80/130/180/230/280 (+60/65/70/75/80% SS) bodů magického poškození.",
+            "markup": "Ziggs hodí skákavou bombu, jež zasaženému cíli způsobí <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+60/65/70/75/80% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Závislost na celkové síle schopností",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "6/5.5/5/4.5/4"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "BombTriggerRange": [
+                    180
+                ],
+                "BoundingBoxTrigger": [
+                    70
+                ],
+                "ExplosionRadius": [
+                    240
+                ],
+                "MaxRange": [
+                    850
+                ],
+                "MaxRangeFirstBounce": [
+                    325
+                ],
+                "MaxRangeSecondBounce": [
+                    225
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+60/65/70/75/80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60/65/70/75/80% SS",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.6,
+                            0.625,
+                            0.65,
+                            0.675,
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/130/180/230/280 (+60/62.5/65/67.5/70% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        130,
+                                        180,
+                                        230,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60/62.5/65/67.5/70% SS",
+                                    "values": [
+                                        0.6,
+                                        0.625,
+                                        0.65,
+                                        0.675,
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ziggs hodí skákavou bombu, jež zasaženému cíli způsobí 80/130/180/230/280 (+60/62.5/65/67.5/70% SS) bodů magického poškození.",
+                    "markup": "Ziggs hodí skákavou bombu, jež zasaženému cíli způsobí <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+60/62.5/65/67.5/70% SS)</number> bodů magického poškození</magicDamage>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BaseDamage": [
+                            105,
+                            155,
+                            205,
+                            255,
+                            305
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "105/155/205/255/305 (+70% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        155,
+                                        205,
+                                        255,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% SS",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ziggs hodí skákavou bombu, jež zasaženému cíli způsobí 105/155/205/255/305 (+70% SS) bodů magického poškození.",
+                    "markup": "Ziggs hodí skákavou bombu, jež zasaženému cíli způsobí <magicDamage><number of=\"TotalDamage\">105/155/205/255/305 (+70% SS)</number> bodů magického poškození</magicDamage>."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.6,
+                            0.625,
+                            0.65,
+                            0.675,
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/130/180/230/280 (+60/62.5/65/67.5/70% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        130,
+                                        180,
+                                        230,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60/62.5/65/67.5/70% SS",
+                                    "values": [
+                                        0.6,
+                                        0.625,
+                                        0.65,
+                                        0.675,
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ziggs hodí skákavou bombu, jež zasaženému cíli způsobí 80/130/180/230/280 (+60/62.5/65/67.5/70% SS) bodů magického poškození.",
+                    "markup": "Ziggs hodí skákavou bombu, jež zasaženému cíli způsobí <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+60/62.5/65/67.5/70% SS)</number> bodů magického poškození</magicDamage>."
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/130/180/230/280 (+75% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        130,
+                                        180,
+                                        230,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% SS",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ziggs hodí skákavou bombu, jež zasaženému cíli způsobí 80/130/180/230/280 (+75% SS) bodů magického poškození.",
+                    "markup": "Ziggs hodí skákavou bombu, jež zasaženému cíli způsobí <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+75% SS)</number> bodů magického poškození</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "ZiggsQSpell",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        1625
+                    ]
+                },
+                {
+                    "spell": "ZiggsQSpell2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.48,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "ZiggsQSpell3",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.48,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZiggsW",
+            "name": "Demoliční nálož",
+            "icon": "game/assets/characters/ziggs/hud/icons2d/ziggsw.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Ziggs vrhne výbušnou nálož, která exploduje po určité prodlevě nebo při opakované aktivaci této schopnosti. Výbuch způsobí nepřátelům magické poškození a odhodí je pryč. Ziggse výbuch odhodí také, ale nezpůsobí mu žádné poškození.\nZiggs může Náloží magitechnicky odpálit oslabené nepřátelské věže.",
+            "description": "Ziggs vrhne výbušnou nálož, která exploduje po uplynutí 4 sek. nebo při opětovném seslání této schopnosti. Zasaženým nepřátelům způsobí 70/115/160/205/250 (+50% SS) bodů magického poškození a odhodí je zpět. Ziggse výbuch odhodí také, ale nezpůsobí mu žádné poškození.\nDemoliční nálož automaticky zničí věže, které mají méně než 25/27.5/30/32.5/35% zdraví.",
+            "markup": "Ziggs vrhne výbušnou nálož, která exploduje po uplynutí <number of=\"BombDuration\">4</number> sek. nebo při <recast>opětovném seslání</recast> této schopnosti. Zasaženým nepřátelům způsobí <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% SS)</number> bodů magického poškození</magicDamage> a <status>odhodí</status> je <status>zpět</status>. Ziggse výbuch odhodí také, ale nezpůsobí mu žádné poškození.<br><br>Demoliční nálož automaticky zničí věže, které mají méně než <number of=\"TurretDestroyPercent\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35%</number> zdraví.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Práh zničení věže",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BombDuration": [
+                    4
+                ],
+                "CherryBonusHaste": [
+                    30
+                ],
+                "ExplosionRadius": [
+                    325
+                ],
+                "KnockbackDistance": [
+                    500
+                ],
+                "KnockbackDistanceAlly": [
+                    775
+                ],
+                "KnockbackGravity": [
+                    50
+                ],
+                "KnockbackSpeed": [
+                    600
+                ],
+                "PerceptionBubbleDuration": [
+                    6
+                ],
+                "PerceptionBubbleRadius": [
+                    400
+                ],
+                "TurretDestroyPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "TurretDestroyPercent": [
+                            0.125,
+                            0.15,
+                            0.175,
+                            0.2,
+                            0.225
+                        ]
+                    },
+                    "description": "Ziggs vrhne výbušnou nálož, která exploduje po uplynutí 4 sek. nebo při opětovném seslání této schopnosti. Zasaženým nepřátelům způsobí 70/115/160/205/250 (+50% SS) bodů magického poškození a odhodí je zpět. Ziggse výbuch odhodí také, ale nezpůsobí mu žádné poškození.\nDemoliční nálož automaticky zničí věže, které mají méně než 12.5/15/17.5/20/22.5% zdraví.",
+                    "markup": "Ziggs vrhne výbušnou nálož, která exploduje po uplynutí <number of=\"BombDuration\">4</number> sek. nebo při <recast>opětovném seslání</recast> této schopnosti. Zasaženým nepřátelům způsobí <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% SS)</number> bodů magického poškození</magicDamage> a <status>odhodí</status> je <status>zpět</status>. Ziggse výbuch odhodí také, ale nezpůsobí mu žádné poškození.<br><br>Demoliční nálož automaticky zničí věže, které mají méně než <number of=\"TurretDestroyPercent\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5%</number> zdraví."
+                },
+                "KIWI": {
+                    "values": {
+                        "TurretDestroyPercent": [
+                            0.125,
+                            0.15,
+                            0.175,
+                            0.2,
+                            0.225
+                        ]
+                    },
+                    "description": "Ziggs vrhne výbušnou nálož, která exploduje po uplynutí 4 sek. nebo při opětovném seslání této schopnosti. Zasaženým nepřátelům způsobí 70/115/160/205/250 (+50% SS) bodů magického poškození a odhodí je zpět. Ziggse výbuch odhodí také, ale nezpůsobí mu žádné poškození.\nDemoliční nálož automaticky zničí věže, které mají méně než 12.5/15/17.5/20/22.5% zdraví.",
+                    "markup": "Ziggs vrhne výbušnou nálož, která exploduje po uplynutí <number of=\"BombDuration\">4</number> sek. nebo při <recast>opětovném seslání</recast> této schopnosti. Zasaženým nepřátelům způsobí <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% SS)</number> bodů magického poškození</magicDamage> a <status>odhodí</status> je <status>zpět</status>. Ziggse výbuch odhodí také, ale nezpůsobí mu žádné poškození.<br><br>Demoliční nálož automaticky zničí věže, které mají méně než <number of=\"TurretDestroyPercent\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5%</number> zdraví."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "ZiggsW",
+                    "speed": 1750,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZiggsE",
+            "name": "Výbušné minové pole",
+            "icon": "game/assets/characters/ziggs/hud/icons2d/ziggse.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Ziggs rozmístí nášlapné miny, které při kontaktu s nepřítelem vybuchnou. Miny způsobují magické poškození a zpomalení. Další výbuchy min, které zasáhnou tentýž cíl, způsobí snížené poškození.",
+            "description": "Ziggs rozmístí nášlapné miny, které při kontaktu s nepřítelem vybuchnou, způsobí cíli 30/70/110/150/190 (+25/30/35/40/45% SS) bodů magického poškození a na 1.5 sek. ho zpomalí o 10/20/30/40/50%. Miny zmizí po uplynutí 10 sek.",
+            "details": "Další miny kromě té první způsobí cíli 12/28/44/60/76 (+10/12/14/16/18% SS) bodů poškození.",
+            "markup": "Ziggs rozmístí nášlapné miny, které při kontaktu s nepřítelem vybuchnou, způsobí cíli <magicDamage><number of=\"TotalDamage\">30/70/110/150/190 (+25/30/35/40/45% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">1.5</number> sek. ho <status>zpomalí</status> o <number of=\"Slow\" times=\"-100\" unit=\"%\">10/20/30/40/50%</number>. Miny zmizí po uplynutí <number of=\"MineDuration\">10</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Poškození minou",
+                    "text": "30/70/110/150/190"
+                },
+                {
+                    "name": "Závislost na celkové síle schopností",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "10/20/30/40/50%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatioPerMine": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "DamagePerMine": [
+                    30,
+                    70,
+                    110,
+                    150,
+                    190
+                ],
+                "MineDuration": [
+                    10
+                ],
+                "MinePerceptionBubbleSize": [
+                    150
+                ],
+                "Slow": [
+                    -0.1,
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SubsequentMineDamageMod": [
+                    0.4
+                ],
+                "TriggerRange": [
+                    135
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "12/28/44/60/76 (+10/12/14/16/18% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                28,
+                                44,
+                                60,
+                                76
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10/12/14/16/18% SS",
+                            "values": [
+                                0.1,
+                                0.12,
+                                0.14,
+                                0.16,
+                                0.18
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/70/110/150/190 (+25/30/35/40/45% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                70,
+                                110,
+                                150,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25/30/35/40/45% SS",
+                            "values": [
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatioPerMine": [
+                            0.25,
+                            0.275,
+                            0.3,
+                            0.325,
+                            0.35
+                        ],
+                        "MineDuration": [
+                            7
+                        ]
+                    },
+                    "formulas": {
+                        "ReducedDamage": {
+                            "text": "12/28/44/60/76 (+10/11/12/13/14% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        28,
+                                        44,
+                                        60,
+                                        76
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10/11/12/13/14% SS",
+                                    "values": [
+                                        0.1,
+                                        0.11,
+                                        0.12,
+                                        0.13,
+                                        0.14
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "30/70/110/150/190 (+25/27.5/30/32.5/35% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        70,
+                                        110,
+                                        150,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25/27.5/30/32.5/35% SS",
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ziggs rozmístí nášlapné miny, které při kontaktu s nepřítelem vybuchnou, způsobí cíli 30/70/110/150/190 (+25/27.5/30/32.5/35% SS) bodů magického poškození a na 1.5 sek. ho zpomalí o 10/20/30/40/50%. Miny zmizí po uplynutí 7 sek.",
+                    "markup": "Ziggs rozmístí nášlapné miny, které při kontaktu s nepřítelem vybuchnou, způsobí cíli <magicDamage><number of=\"TotalDamage\">30/70/110/150/190 (+25/27.5/30/32.5/35% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">1.5</number> sek. ho <status>zpomalí</status> o <number of=\"Slow\" times=\"-100\" unit=\"%\">10/20/30/40/50%</number>. Miny zmizí po uplynutí <number of=\"MineDuration\">7</number> sek."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerMine": [
+                            0.3
+                        ],
+                        "MineDuration": [
+                            7
+                        ],
+                        "Slow": [
+                            -0.3,
+                            -0.4,
+                            -0.5,
+                            -0.6,
+                            -0.7
+                        ]
+                    },
+                    "formulas": {
+                        "ReducedDamage": {
+                            "text": "12/28/44/60/76 (+12% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        28,
+                                        44,
+                                        60,
+                                        76
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "12% SS",
+                                    "values": [
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "30/70/110/150/190 (+30% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        70,
+                                        110,
+                                        150,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SS",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ziggs rozmístí nášlapné miny, které při kontaktu s nepřítelem vybuchnou, způsobí cíli 30/70/110/150/190 (+30% SS) bodů magického poškození a na 1.5 sek. ho zpomalí o 30/40/50/60/70%. Miny zmizí po uplynutí 7 sek.",
+                    "markup": "Ziggs rozmístí nášlapné miny, které při kontaktu s nepřítelem vybuchnou, způsobí cíli <magicDamage><number of=\"TotalDamage\">30/70/110/150/190 (+30% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">1.5</number> sek. ho <status>zpomalí</status> o <number of=\"Slow\" times=\"-100\" unit=\"%\">30/40/50/60/70%</number>. Miny zmizí po uplynutí <number of=\"MineDuration\">7</number> sek."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatioPerMine": [
+                            0.25,
+                            0.275,
+                            0.3,
+                            0.325,
+                            0.35
+                        ],
+                        "MineDuration": [
+                            7
+                        ]
+                    },
+                    "formulas": {
+                        "ReducedDamage": {
+                            "text": "12/28/44/60/76 (+10/11/12/13/14% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        28,
+                                        44,
+                                        60,
+                                        76
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10/11/12/13/14% SS",
+                                    "values": [
+                                        0.1,
+                                        0.11,
+                                        0.12,
+                                        0.13,
+                                        0.14
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "30/70/110/150/190 (+25/27.5/30/32.5/35% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        70,
+                                        110,
+                                        150,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25/27.5/30/32.5/35% SS",
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ziggs rozmístí nášlapné miny, které při kontaktu s nepřítelem vybuchnou, způsobí cíli 30/70/110/150/190 (+25/27.5/30/32.5/35% SS) bodů magického poškození a na 1.5 sek. ho zpomalí o 10/20/30/40/50%. Miny zmizí po uplynutí 7 sek.",
+                    "markup": "Ziggs rozmístí nášlapné miny, které při kontaktu s nepřítelem vybuchnou, způsobí cíli <magicDamage><number of=\"TotalDamage\">30/70/110/150/190 (+25/27.5/30/32.5/35% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">1.5</number> sek. ho <status>zpomalí</status> o <number of=\"Slow\" times=\"-100\" unit=\"%\">10/20/30/40/50%</number>. Miny zmizí po uplynutí <number of=\"MineDuration\">7</number> sek."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "ZiggsE2",
+                    "speed": 1550,
+                    "width": 120,
+                    "castRange": [
+                        1675
+                    ]
+                },
+                {
+                    "spell": "ZiggsE3",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ZiggsR",
+            "name": "Megapekelná bomba",
+            "icon": "game/assets/characters/ziggs/hud/icons2d/ziggsr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                95,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5000
+            ],
+            "summary": "Ziggs nasadí svůj nejdokonalejší výtvor, Megapekelnou bombu, kterou vrhne na neuvěřitelnou vzdálenost. Nepřátelům, kteří se nacházejí v primární oblasti výbuchu, způsobí bomba větší poškození než protivníkům, kteří jsou od epicentra dál.",
+            "description": "Ziggs vrhne na zvolenou pozici svůj nejlepší vynález. Jednotkám v centru výbuchu způsobí 300/500/700 (+100% SS) bodů magického poškození, těm na okraji 195/325/455 (+65% SS) bodů magického poškození.",
+            "markup": "Ziggs vrhne na zvolenou pozici svůj nejlepší vynález. Jednotkám v centru výbuchu způsobí <magicDamage><number of=\"EmpoweredDamage\">300/500/700 (+100% SS)</number> bodů magického poškození</magicDamage>, těm na okraji <magicDamage><number of=\"BlastDamage\">195/325/455 (+65% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození dalšími výbuchy",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "195/325/455"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/95/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "EmpoweredRadius": [
+                    250
+                ],
+                "MaximumRadius": [
+                    525
+                ],
+                "OuterRingModifier": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "BlastDamage": {
+                    "text": "195/325/455 (+65% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                195,
+                                325,
+                                455
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% SS",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredDamage": {
+                    "text": "300/500/700 (+100% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.275
+                        ],
+                        "BaseDamage": [
+                            375,
+                            600,
+                            825
+                        ]
+                    },
+                    "formulas": {
+                        "BlastDamage": {
+                            "text": "243.75/390/536.25 (+82.88% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        243.75,
+                                        390,
+                                        536.25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "82.88% SS",
+                                    "values": [
+                                        0.82875
+                                    ]
+                                }
+                            ]
+                        },
+                        "EmpoweredDamage": {
+                            "text": "375/600/825 (+127.5% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        375,
+                                        600,
+                                        825
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "127.5% SS",
+                                    "values": [
+                                        1.275
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ziggs vrhne na zvolenou pozici svůj nejlepší vynález. Jednotkám v centru výbuchu způsobí 375/600/825 (+127.5% SS) bodů magického poškození, těm na okraji 243.75/390/536.25 (+82.88% SS) bodů magického poškození.",
+                    "markup": "Ziggs vrhne na zvolenou pozici svůj nejlepší vynález. Jednotkám v centru výbuchu způsobí <magicDamage><number of=\"EmpoweredDamage\">375/600/825 (+127.5% SS)</number> bodů magického poškození</magicDamage>, těm na okraji <magicDamage><number of=\"BlastDamage\">243.75/390/536.25 (+82.88% SS)</number> bodů magického poškození</magicDamage>."
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "ZiggsRBoom",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 1.2,
+                    "castRange": [
+                        2775
+                    ]
+                },
+                {
+                    "spell": "ZiggsRBoomExtraLong",
+                    "speed": 2250,
+                    "width": 120,
+                    "castRange": [
+                        5775
+                    ]
+                },
+                {
+                    "spell": "ZiggsRBoomLong",
+                    "speed": 2250,
+                    "width": 120,
+                    "castRange": [
+                        5775
+                    ]
+                },
+                {
+                    "spell": "ZiggsRBoomMedium",
+                    "speed": 2250,
+                    "width": 120,
+                    "castRange": [
+                        5775
+                    ]
+                },
+                {
+                    "spell": "ZiggsRTimer",
+                    "movement": "time",
+                    "travelTime": 0.65,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                5000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Dlouhý dosah",
+        "Plošné poškození"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01177
+        }
+    ],
+    "attack": {
+        "castTime": 0.30487806,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZiggsBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "ZiggsCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "ZiggsBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "ZiggsBasicAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "ZiggsPassiveAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

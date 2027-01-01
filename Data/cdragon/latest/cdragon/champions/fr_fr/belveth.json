@@ -1,0 +1,1146 @@
+{
+    "id": 200,
+    "alias": "Belveth",
+    "name": "Bel'Veth",
+    "title": "Impératrice du Néant",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/200.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 28,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 1.5,
+        "attackRange": 150,
+        "attackSpeed": 0.67,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 105,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BelvethPassive",
+            "name": "Mer de lavande",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belveth_passive.png",
+            "ranks": 1,
+            "summary": "Bel'Veth gagne définitivement des bonus cumulables en vitesse d'attaque après avoir tué des grands monstres, des grands sbires et des champions. Elle gagne aussi un bonus temporaire en vitesse d'attaque après avoir utilisé une compétence.",
+            "description": "Après avoir utilisé une compétence, Bel'Veth devient fantomatique et gagne 20% vitesse d'attaque pendant 3 sec.\nBel'Veth gagne 1 effet Lavande en participant à l'élimination d'un grand monstre ou d'un grand sbire, et 2 effets Lavande en participant à l'élimination d'un champion ou d'un monstre épique. Chaque effet cumulé octroie définitivement 0.1–2% (Niveau 1–18) de vitesse d'attaque.\nVitesse d'attaque bonus totale : 0.1–2% (Niveau 1–18) par effet cumulé",
+            "details": "Bel'Veth ne gagne pas de vitesse d'attaque quand son niveau augmente et sa vitesse d'attaque n'a pas de limite.\nLes unités fantomatiques traversent les autres unités.",
+            "markup": "Après avoir utilisé une compétence, Bel'Veth devient fantomatique et gagne <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> vitesse d'attaque</attackSpeed> pendant <number of=\"SheenDuration\">3</number> sec.<br><br>Bel'Veth gagne <keywordMajor><number of=\"MonsterStacks\">1</number> effet Lavande</keywordMajor> en participant à l'élimination d'un grand monstre ou d'un grand sbire, et <keywordMajor><number of=\"ChampionStacks\">2</number> effets Lavande</keywordMajor> en participant à l'élimination d'un champion ou d'un monstre épique. Chaque effet cumulé octroie définitivement <attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–2% (Niveau 1–18)</number> de vitesse d'attaque</attackSpeed>.<br><br><attackSpeed>Vitesse d'attaque</attackSpeed> bonus totale : <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–2% (Niveau 1–18) par effet cumulé</number></attackSpeed>",
+            "values": {
+                "ARAMBonusStacks": [
+                    1
+                ],
+                "ASPerStackInitialBonusPerLevel": [
+                    0.05
+                ],
+                "ASPerStackLevel11BonusPerLevel": [
+                    0.15
+                ],
+                "ASPerStackLevel1Value": [
+                    0.1
+                ],
+                "ASPerStackLevel6BonusPerLevel": [
+                    0.1
+                ],
+                "AdditionalBonusAtThisLevel": [
+                    0
+                ],
+                "AttackADRatio": [
+                    1
+                ],
+                "BaronBuffDuration": [
+                    180
+                ],
+                "BrawlBonusStacks": [
+                    2
+                ],
+                "ChampionStacks": [
+                    2
+                ],
+                "MonsterStacks": [
+                    1
+                ],
+                "OnHitRatio": [
+                    1
+                ],
+                "SheenDuration": [
+                    3
+                ],
+                "SheenNumberOfAttacks": [
+                    2
+                ],
+                "TakedownDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AttackSpeedPerStack": {
+                    "text": "0.1–2 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "SheenSpeedPerStack": {
+                    "text": "20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackSpeedFromStacks": {
+                    "text": "0.1–2 (Niveau 1–18) par effet cumulé",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.1–2 (Niveau 1–18) par effet cumulé",
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ASPerStackLevel11BonusPerLevel": [
+                            0.1
+                        ],
+                        "ASPerStackLevel6BonusPerLevel": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "AttackSpeedPerStack": {
+                            "text": "0.1–1.5 (Niveau 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalAttackSpeedFromStacks": {
+                            "text": "0.1–1.5 (Niveau 1–18) par effet cumulé",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.1–1.5 (Niveau 1–18) par effet cumulé",
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Après avoir utilisé une compétence, Bel'Veth devient fantomatique et gagne 20% vitesse d'attaque pendant 3 sec.\nBel'Veth gagne 1 effet Lavande en participant à l'élimination d'un grand monstre ou d'un grand sbire, et 2 effets Lavande en participant à l'élimination d'un champion ou d'un monstre épique. Chaque effet cumulé octroie définitivement 0.1–1.5% (Niveau 1–18) de vitesse d'attaque.\nVitesse d'attaque bonus totale : 0.1–1.5% (Niveau 1–18) par effet cumulé",
+                    "markup": "Après avoir utilisé une compétence, Bel'Veth devient fantomatique et gagne <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> vitesse d'attaque</attackSpeed> pendant <number of=\"SheenDuration\">3</number> sec.<br><br>Bel'Veth gagne <keywordMajor><number of=\"MonsterStacks\">1</number> effet Lavande</keywordMajor> en participant à l'élimination d'un grand monstre ou d'un grand sbire, et <keywordMajor><number of=\"ChampionStacks\">2</number> effets Lavande</keywordMajor> en participant à l'élimination d'un champion ou d'un monstre épique. Chaque effet cumulé octroie définitivement <attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–1.5% (Niveau 1–18)</number> de vitesse d'attaque</attackSpeed>.<br><br><attackSpeed>Vitesse d'attaque</attackSpeed> bonus totale : <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–1.5% (Niveau 1–18) par effet cumulé</number></attackSpeed>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "BelvethPassiveMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "BelvethQ",
+            "name": "Charge du Néant",
+            "icon": "game/assets/characters/belveth/hud/icons2d/bv_q_1.png",
+            "ranks": 5,
+            "cooldown": [
+                4,
+                3.25,
+                2.5,
+                1.75,
+                1
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                450
+            ],
+            "summary": "Bel'Veth se rue dans la direction choisie et blesse tous les ennemis qu'elle traverse.",
+            "description": "Bel'Veth se rue dans une direction, infligeant 12/14/16/18/20 (+105% AD) pts de dégâts physiques aux ennemis qu'elle traverse.\nChaque direction a son propre délai de récupération de @f1@ sec, lequel diminue à mesure que la vitesse d'attaque augmente.",
+            "details": "Applique les effets à l'impact sur la première cible touchée.\nLe délai de récupération de cette compétence bénéficie de 0.2 accélération de compétence tous les 1% de vitesse d'attaque.\nBel'Veth inflige 70 de dégâts physiques bonus aux monstres.",
+            "markup": "Bel'Veth se rue dans une direction, infligeant <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+105% AD)</number> pts de dégâts physiques</physicalDamage> aux ennemis qu'elle traverse.<br><br>Chaque direction a son propre délai de récupération de @f1@ sec, lequel diminue à mesure que la <attackSpeed>vitesse d'attaque</attackSpeed> augmente.<br>",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "Délai de récupération par direction",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "4/3.25/2.5/1.75/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "AttackSpeed": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    2
+                ],
+                "BaseDashSpeed": [
+                    850
+                ],
+                "BaseHealthSteal": [
+                    0.01,
+                    0.02,
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "CDReduction": [
+                    0.5
+                ],
+                "Damage": [
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "DashDistance": [
+                    400
+                ],
+                "MaxDistanceOverWalls": [
+                    625
+                ],
+                "MinonMod": [
+                    1
+                ],
+                "MonsterMod": [
+                    70
+                ],
+                "NumberOfAttacks": [
+                    2
+                ],
+                "PerSideCDAttackSpeedMultiplier": [
+                    0.2
+                ],
+                "PerSideCooldown": [
+                    16,
+                    15,
+                    14,
+                    13,
+                    12
+                ],
+                "RiftDashSpeed": [
+                    1500
+                ],
+                "SpeedDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "12/14/16/18/20 (+105% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% AD",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{290ee56e}": {
+                    "text": "100% × vitesse d'attaque",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "100% × vitesse d'attaque",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "12/14/16/18/20 (+95% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        14,
+                                        16,
+                                        18,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "95% AD",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bel'Veth se rue dans une direction, infligeant 12/14/16/18/20 (+95% AD) pts de dégâts physiques aux ennemis qu'elle traverse.\nChaque direction a son propre délai de récupération de @f1@ sec, lequel diminue à mesure que la vitesse d'attaque augmente.",
+                    "markup": "Bel'Veth se rue dans une direction, infligeant <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+95% AD)</number> pts de dégâts physiques</physicalDamage> aux ennemis qu'elle traverse.<br><br>Chaque direction a son propre délai de récupération de @f1@ sec, lequel diminue à mesure que la <attackSpeed>vitesse d'attaque</attackSpeed> augmente.<br>"
+                },
+                "URF": {
+                    "values": {
+                        "PerSideCooldown": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation"
+        },
+        {
+            "slot": "W",
+            "spell": "BelvethW",
+            "name": "Projection cinglante",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                715
+            ],
+            "summary": "Bel'Veth donne un coup de queue au sol, ce qui blesse, projette dans les airs et ralentit les ennemis.",
+            "description": "Bel'Veth donne un coup de queue, infligeant 80/140/200/260/320 (+150% AP supplémentaire) pts de dégâts magiques, projetant dans les airs les ennemis pendant 0.6/0.7/0.8/0.9/1 sec et les ralentissant de 30% pendant 2 sec. Si Bel'Veth touche un champion, le délai de récupération de Charge du Néant est réinitialisé pour cette direction.",
+            "markup": "Bel'Veth donne un coup de queue, infligeant <magicDamage><number of=\"Damage\">80/140/200/260/320 (+150% AP supplémentaire)</number> pts de dégâts magiques</magicDamage>, <status>projetant dans les airs</status> les ennemis pendant <number of=\"Duration\">0.6/0.7/0.8/0.9/1</number> sec et les <status>ralentissant</status> de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30%</number> pendant <number of=\"SlowDuration\">2</number> sec. Si Bel'Veth touche un champion, le délai de récupération de <spellName>Charge du Néant</spellName> est réinitialisé pour cette direction.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Durée de la projection",
+                    "text": "0.6/0.7/0.8/0.9/1"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "Duration": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+150% AP supplémentaire)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "150% AP supplémentaire",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BelvethW",
+                    "speed": 300000,
+                    "width": 100,
+                    "castRange": [
+                        715
+                    ]
+                }
+            ],
+            "castRange": [
+                715
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BelvethE",
+            "name": "Maelström impérial",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethe.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                500
+            ],
+            "summary": "Bel'Veth s'immobilise et canalise une tempête de coups autour d'elle qui cible l'ennemi ayant le moins de PV. De plus, elle gagne du vol de vie et de la réduction des dégâts.",
+            "description": "Bel'Veth canalise une tempête de coups autour d'elle. Elle gagne alors +20/30/40/50/60% de réduction des dégâts et +20/25/30/35/40% vol de vie, et elle attaque @f2.0@ fois en 1.5 sec (le nombre d'attaques augmente avec la vitesse d'attaque). Chaque attaque frappe l'ennemi qui a le moins de PV, lui infligeant 10/12/14/16/18 (+12% AD) - 20/24/28/32/36 (+24% AD) pts de dégâts physiques selon les PV manquants de la cible.\nLancer une autre compétence ou réactiver cette compétence y met fin prématurément.",
+            "details": "Les attaques de cette compétence infligent 200% de dégâts contre les monstres et elles appliquent les effets à l'impact avec 12% - 24% d'efficacité (selon les PV manquants de la cible).",
+            "markup": "Bel'Veth canalise une tempête de coups autour d'elle. Elle gagne alors +<number of=\"DRPercent\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> de réduction des dégâts et +<number of=\"TotalLifesteal\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> vol de vie, et elle attaque @f2.0@ fois en <number of=\"TotalDuration\">1.5</number> sec (le nombre d'attaques augmente avec la <attackSpeed>vitesse d'attaque</attackSpeed>). Chaque attaque frappe l'ennemi qui a le moins de PV, lui infligeant <physicalDamage><number of=\"DamagePerStrike\">10/12/14/16/18 (+12% AD)</number></physicalDamage> - <physicalDamage><number of=\"MaxDamagePerStrikeTooltip\">20/24/28/32/36 (+24% AD)</number> pts de dégâts physiques</physicalDamage> selon les PV manquants de la cible.<br><br>Lancer une autre compétence ou <recast>réactiver</recast> cette compétence y met fin prématurément.<br>",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "10/12/14/16/18"
+                },
+                {
+                    "name": "Réduction des dégâts",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Vol de vie",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "24/21/18/15/12"
+                }
+            ],
+            "values": {
+                "AttackSpeedMult": [
+                    8
+                ],
+                "BonusLifeSteal": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "DRPercent": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "DamagePerHit": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18
+                ],
+                "MissingHealthMult": [
+                    1
+                ],
+                "MonsterMod": [
+                    2
+                ],
+                "NumberOfStrikes": [
+                    6
+                ],
+                "OnHitRatio": [
+                    0.12
+                ],
+                "TotalDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamagePerStrike": {
+                    "text": "10/12/14/16/18 (+12% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% AD",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerStrikeTooltip": {
+                    "text": "20/24/28/32/36 (+24% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "24% AD",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalLifesteal": {
+                    "text": "20/25/30/35/40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalStrikes": {
+                    "text": "6 (+2.4 × vitesse d'attaque supplémentaire)",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "2.4 × vitesse d'attaque supplémentaire",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitRatio": [
+                            0.08
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f2.0"
+            ],
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "self",
+            "isChannel": true
+        },
+        {
+            "slot": "R",
+            "spell": "BelvethR",
+            "name": "Banquet infini",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethr.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                450
+            ],
+            "summary": "Bel'Veth consomme du corail du Néant. Elle prend alors sa véritable forme, ce qui augmente ses PV max, sa portée d'attaque et sa vitesse d'attaque. Consommer du corail du Néant généré par un monstre épique du Néant lui donne le pouvoir d'invoquer des rémoras du Néant.",
+            "description": "Passive : les attaques infligent 2/4/6 (+3% dégâts d'attaque supplémentaires) pts de dégâts bruts bonus, cumulables à l'infini. Participer à l'élimination de champions et de monstres épiques génère des coraux du Néant.\nActive : Bel'Veth consomme du corail du Néant pour gagner 1 effet Lavande et activer sa forme véritable. Les coraux du Néant générés par des monstres épiques du Néant transforment en rémoras du Néant les sbires tués à proximité. Pendant l'incantation, Bel'Veth ralentit les ennemis proches avant d'exploser, infligeant des dégâts bruts équivalents à 150/200/250 (+150% AP) + 20% des PV manquants.\nDans sa véritable forme, Bel'Veth gagne 100/250/400 (+150% AP) (+150% dégâts d'attaque supplémentaires) PV max, 25/75/125 portée d'attaque, 6/13/20% de vitesse d'attaque totale, et Charge du Néant peut traverser les murs.\nLa forme véritable dure 45 sec, augmenté à 90 sec avec 40 effets Lavande. À 80 effets Lavande, la forme véritable dure jusqu'à la mort.",
+            "details": "Les rémoras du Néant sont considérés comme des sbires des voies, et ont 20/45/70% de PV et 110% de dégâts d'attaque.\nLe ralentissement appliqué augmente jusqu'à 99% pendant que Bel'Veth consomme du corail du Néant.\nLa propriété passive inflige un maximum de 16/32/48 (+24% dégâts d'attaque supplémentaires) pts de dégâts bruts aux monstres épiques.\nSi Bel'Veth consomme des coraux du Néant alors qu'elle est déjà dans sa véritable forme, elle réinitialise la durée et récupère 100/250/400 PV.",
+            "markup": "<spellPassive>Passive :</spellPassive> les attaques infligent <trueDamage><number of=\"FinalOnHitDamage\">2/4/6 (+3% dégâts d'attaque supplémentaires)</number> pts de dégâts bruts</trueDamage> bonus, cumulables à l'infini. Participer à l'élimination de champions et de monstres épiques génère des coraux du Néant.<br><br><spellActive>Active :</spellActive> Bel'Veth consomme du corail du Néant pour gagner <keywordMajor><number of=\"PassiveStacksOnDevour\">1</number> effet Lavande</keywordMajor> et activer sa forme véritable. Les coraux du Néant générés par des monstres épiques du Néant transforment en rémoras du Néant les sbires tués à proximité. Pendant l'incantation, Bel'Veth <status>ralentit</status> les ennemis proches avant d'exploser, infligeant des dégâts bruts équivalents à <trueDamage><number of=\"TotalExplosionDamage\">150/200/250 (+150% AP)</number> + <number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">20%</number> des PV manquants</trueDamage>.<br><br>Dans sa véritable forme, Bel'Veth gagne <healing><number of=\"MaxHealthOnDevour\">100/250/400 (+150% AP) (+150% dégâts d'attaque supplémentaires)</number> PV max</healing>, <number of=\"BonusAARange\">25/75/125</number> portée d'attaque, <attackSpeed><number of=\"TotalASMod\" times=\"100\" unit=\"%\">6/13/20%</number> de vitesse d'attaque totale</attackSpeed>, et <spellName>Charge du Néant</spellName> peut traverser les murs.<br><br><rules>La forme véritable dure <number of=\"SteroidDuration\">45</number> sec, augmenté à <number of=\"SteroidDurationUpgrade\">90</number> sec avec <keywordMajor><number of=\"StackThresholdForUpgrade\">40</number> effets Lavande</keywordMajor>. À <keywordMajor><number of=\"StackThresholdForPermanent\">80</number> effets Lavande</keywordMajor>, la forme véritable dure jusqu'à la mort.</rules><br><br><br>",
+            "levelUp": [
+                {
+                    "name": "Dégâts à l'impact",
+                    "text": "2/4/6"
+                },
+                {
+                    "name": "Dégâts de l'explosion",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "PV supplémentaires",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "Vitesse d'attaque",
+                    "text": "6/13/20%"
+                },
+                {
+                    "name": "Portée",
+                    "text": "25/75/125"
+                },
+                {
+                    "name": "PV des rémoras du Néant",
+                    "text": "20/45/70%"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    500
+                ],
+                "BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "BaseMaxHealth": [
+                    100,
+                    250,
+                    400
+                ],
+                "BonusAARange": [
+                    25,
+                    75,
+                    125
+                ],
+                "CorpseDuration": [
+                    15
+                ],
+                "MaxEpicMonsterStacks": [
+                    8
+                ],
+                "MaxExecuteVsMonsters": [
+                    1500
+                ],
+                "MeleeVoidlingSkinScaleMod": [
+                    0.15
+                ],
+                "MinionRadius": [
+                    1000
+                ],
+                "MissingHealthDamage": [
+                    0.2
+                ],
+                "OOCMS": [
+                    0
+                ],
+                "OnHitDamage": [
+                    2,
+                    4,
+                    6
+                ],
+                "PassiveStacksOnDevour": [
+                    1
+                ],
+                "RPassiveStackDuration": [
+                    5
+                ],
+                "SizeIncreasePercent": [
+                    0.05,
+                    0.13,
+                    0.21
+                ],
+                "StackThresholdForPermanent": [
+                    80
+                ],
+                "StackThresholdForUpgrade": [
+                    40
+                ],
+                "SteroidDuration": [
+                    45
+                ],
+                "SteroidDurationUpgrade": [
+                    90
+                ],
+                "TotalASMod": [
+                    0.06,
+                    0.13,
+                    0.2
+                ],
+                "VoidDuration": [
+                    180
+                ],
+                "VoidlingADScale": [
+                    1.1
+                ],
+                "VoidlingHPScale": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "VoidlingMovementSpeedMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "FinalOnHitDamage": {
+                    "text": "2/4/6 (+3% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                4,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthOnDevour": {
+                    "text": "100/250/400 (+150% AP) (+150% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                250,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxMonsterOnHitTooltip": {
+                    "text": "16/32/48 (+24% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                32,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "24% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalExplosionDamage": {
+                    "text": "150/200/250 (+150% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Attaque auto",
+        "Mobile"
+    ],
+    "since": "12.11",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01355
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BelvethBasicAttack",
+            "probability": 1,
+            "castTime": 0.22,
+            "totalTime": 1.493,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "BelvethBasicAttack2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

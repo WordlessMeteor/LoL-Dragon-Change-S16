@@ -1,0 +1,1173 @@
+{
+    "id": 901,
+    "alias": "Smolder",
+    "name": "Smolder",
+    "title": "a tűzokádó tökmag",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/901.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.3,
+        "attackRange": 550,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SmolderP",
+            "name": "Sárkányedzés",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_passive.png",
+            "ranks": 1,
+            "summary": "Ha a képességeivel hősöket talál el, vagy a Szupertüzes lehelet képességgel ellenfeleket öl meg, Sárkányedzés jelzőt kap. A jelzők növelik Smolder alapképességeinek sebzését.",
+            "description": "Ha a képességeivel hősöket talál el, vagy a Szupertüzes lehelet képességgel ellenfeleket öl meg, Sárkányedzés-jelzőt kap, amelyek javítják Smolder alapképességeit.\n• Szupertüzes lehelet: további 0.25 jelzőnként (+0.35 × kritikus csapási esély jelzőnként) varázssebzést okoz, és új hatásokra tesz szert 25, 125 és 225 jelzőnél.\n• Hapci!: a robbanások további 0.55 jelzőnként varázssebzést okoznak.\n• Huss: minden találat további 0.08 jelzőnként (+0.06 × kritikus csapási esély jelzőnként) varázssebzést okoz, és 100 jelzőnként egy további lövedéket kap.\nSmolder megszerezte a következőt: Sárkányedzés: @f1.0@.",
+            "details": "Ha a képességeivel hősöket talál el, vagy a Szupertüzes lehelet képességgel ellenfeleket öl meg, Smolder Sárkányedzés-jelzőt kap. A jelzők növelik Smolder alapképességeinek sebzését.\n• Szupertüzes lehelet: további 0.25 jelzőnként (+0.35 × kritikus csapási esély jelzőnként) = (25% jelzőnként * (1 + 140% jelzőnként)) varázssebzést okoz, és @Tier3_Breakpoint@ Sárkányedzés-jelző esetén az égés további, a maximális életerő @Q_tier3_bonus_burn@-ával egyenlő mértékű tényleges sebzést okoz.\n• Hapci!: a robbanások további 0.55 jelzőnként varázssebzést okoznak.\n• Huss: mindegyik találat további 0.08 jelzőnként (+0.06 × kritikus csapási esély jelzőnként) varázssebzést okoz.\nSmolder megszerezte a következőt: Sárkányedzés: @f1.0@.",
+            "markup": "Ha a képességeivel hősöket talál el, vagy a <spellName>Szupertüzes lehelet</spellName> képességgel ellenfeleket öl meg, <spellName>Sárkányedzés</spellName>-jelzőt kap, amelyek javítják Smolder alapképességeit.<br><li><spellName>Szupertüzes lehelet</spellName>: további <magicDamage><number of=\"Passive_QDamageIncrease\">0.25 jelzőnként (+0.35 × kritikus csapási esély jelzőnként)</number> varázssebzést</magicDamage> okoz, és új hatásokra tesz szert <number of=\"SmolderQ:StackTier1\">25</number>, <number of=\"SmolderQ:StackTier2\">125</number> és <number of=\"SmolderQ:StackTier3\">225</number> jelzőnél.<li><spellName>Hapci!</spellName>: a robbanások további <magicDamage><number of=\"Passive_WDamageIncrease\">0.55 jelzőnként</number> varázssebzést</magicDamage> okoznak.<li><spellName>Huss</spellName>: minden találat további <magicDamage><number of=\"EBonusDamage\">0.08 jelzőnként (+0.06 × kritikus csapási esély jelzőnként)</number> varázssebzést</magicDamage> okoz, és <number of=\"EStacksPerAttackTooltip\">100</number> jelzőnként egy további lövedéket kap.<br><br><rules>Smolder megszerezte a következőt: <font color='#c93c3c'>Sárkányedzés:</font> <font color='#c93c3c'>@f1.0@</font>.</rules>",
+            "values": {
+                "EDamagePerStack": [
+                    0.08
+                ],
+                "EStacksPerAttackTooltip": [
+                    100
+                ],
+                "QCritRatio": [
+                    1.4
+                ],
+                "QDamagePerStack": [
+                    0.25
+                ],
+                "WDamagePerStack": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "EBonusDamage": {
+                    "text": "0.08 jelzőnként (+0.06 × kritikus csapási esély jelzőnként)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × kritikus csapási esély jelzőnként",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × kritikus csapási esély jelzőnként",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08 jelzőnként",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Passive_QDamageIncrease": {
+                    "text": "0.25 jelzőnként (+0.35 × kritikus csapási esély jelzőnként)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × kritikus csapási esély jelzőnként",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × kritikus csapási esély jelzőnként",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25 jelzőnként",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Passive_WDamageIncrease": {
+                    "text": "0.55 jelzőnként",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55 jelzőnként",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier1": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier2": {
+                    "text": "125",
+                    "parts": [
+                        {
+                            "values": [
+                                125
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier3": {
+                    "text": "225",
+                    "parts": [
+                        {
+                            "values": [
+                                225
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QCritMultiplier": {
+                    "text": "140% jelzőnként",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "140% jelzőnként",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QStacks": {
+                    "text": "25% jelzőnként",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "25% jelzőnként",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1.0",
+                "Tier3_Breakpoint",
+                "Q_tier3_bonus_burn"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SmolderQ",
+            "name": "Szupertüzes lehelet",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                5.5,
+                5,
+                4.5,
+                4,
+                3.5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Smolder tüzet fúj egy ellenfélre. Ahogy gyűjti a jelzőket, ez a képesség egyre erősebb lesz.",
+            "description": "Smolder lángot okád, amivel 60/70/80/90/100 (+130% bónusz sebzés) (+45/52.5/60/67.5/75 × kritikus csapási esély) (+97.5% bónusz sebzés × kritikus csapási esély) fizikai sebzést + 0.25 jelzőnként (+0.35 × kritikus csapási esély jelzőnként) varázssebzést okoz. Ha a célpont meghal, Smolder visszatölt 15 manát, elsütésenként egyszer.\nA Sárkányedzés jelzőinek számától függően a képesség továbbfejlődik, és a következő hatásokkal bővül:\n• 25 jelző: megsebzi a célpont körüli összes ellenfelet.\n• 125 jelző: 2 (+0.008 jelzőnként) robbanást küld a célpont mögé, amelyek a képessége sebzésének 50%-ával egyenlő sebzést okoznak.\n• 225 jelző: lángba borítja a célpontot, és ezzel 3 másodpercre a maximális életerő 2.5% / 100 bónusz sebzés (+0.005% jelzőnként)-ával egyelő tényleges sebzést okoz. Azok az ellenséges hősök, akiknek a teljes életereje 6.5% alá csökken égés közben, azonnal meghalnak.",
+            "details": "A Szupertüzes lehelet alaptámadásnak számít, találati hatásokat aktivál, és az életlopást 50%-os hatékonysággal alkalmazza.\nA sebzés kritikus csapási eséllyel és kritikus csapási sebzéssel nő, 75%-os hatékonyság mellett.\nEz a képesség elsütésenként egy célpontot csak egyszer sebez.",
+            "markup": "Smolder lángot okád, amivel <physicalDamage><number of=\"TotalDamage\">60/70/80/90/100 (+130% bónusz sebzés) (+45/52.5/60/67.5/75 × kritikus csapási esély) (+97.5% bónusz sebzés × kritikus csapási esély)</number> fizikai sebzést</physicalDamage> + <magicDamage><number of=\"SmolderP:Passive_QDamageIncrease\">0.25 jelzőnként (+0.35 × kritikus csapási esély jelzőnként)</number> varázssebzést</magicDamage> okoz. Ha a célpont meghal, Smolder visszatölt <scaleMana><number of=\"ManaRestore\">15</number> manát</scaleMana>, elsütésenként egyszer.<br><br>A <spellName>Sárkányedzés</spellName> jelzőinek számától függően a képesség továbbfejlődik, és a következő hatásokkal bővül:<li><keywordMajor><number of=\"StackTier1\">25</number> jelző</keywordMajor>: megsebzi a célpont körüli összes ellenfelet.<li><keywordMajor><number of=\"StackTier2\">125</number> jelző</keywordMajor>: <spellName><number of=\"Tier2_NumberOfBlowback\">2 (+0.008 jelzőnként)</number></spellName> robbanást küld a célpont mögé, amelyek a képessége sebzésének <number of=\"Tier2_BlowbackPercentageDamage\" unit=\"%\">50%</number>-ával egyenlő sebzést okoznak.<li><keywordMajor><number of=\"StackTier3\">225</number> jelző</keywordMajor>: lángba borítja a célpontot, és ezzel <number of=\"Tier3_DotLength\">3</number> másodpercre <trueDamage>a maximális életerő <number of=\"Tier3_Burn\" times=\"100\" unit=\"%\">2.5% / 100 bónusz sebzés (+0.005% jelzőnként)</number>-ával egyelő tényleges sebzést</trueDamage> okoz. Azok az ellenséges hősök, akiknek a teljes életereje <trueDamage><number of=\"Tier3_ExecuteThreshold\" times=\"100\" unit=\"%\">6.5%</number></trueDamage> alá csökken égés közben, azonnal meghalnak.",
+            "levelUp": [
+                {
+                    "name": "Alapsebzés",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "5.5/5/4.5/4/3.5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.3
+                ],
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "CritRatio": [
+                    0.75
+                ],
+                "LifestealMod": [
+                    0.5
+                ],
+                "ManaRestore": [
+                    15
+                ],
+                "StackTier1": [
+                    25
+                ],
+                "StackTier2": [
+                    125
+                ],
+                "StackTier3": [
+                    225
+                ],
+                "Tier1_ExplosionRadius": [
+                    285
+                ],
+                "Tier2_BlowbackAmountBase": [
+                    2
+                ],
+                "Tier2_BlowbackDistance": [
+                    500
+                ],
+                "Tier2_BlowbackExplosionRadius": [
+                    150
+                ],
+                "Tier2_BlowbackPercentageDamage": [
+                    50
+                ],
+                "Tier2_BlowbackSpreadAngle": [
+                    15
+                ],
+                "Tier3_Burn_Stack_Mult": [
+                    5e-05
+                ],
+                "Tier3_DotLength": [
+                    3
+                ],
+                "Tier3_ExecuteThresholdStart": [
+                    6.5
+                ],
+                "Tier3_MonsterCap": [
+                    300
+                ],
+                "Tier3_TrueDamagePercent": [
+                    0.01
+                ],
+                "minionmod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "SmolderP:Passive_QDamageIncrease": {
+                    "text": "0.25 jelzőnként (+0.35 × kritikus csapási esély jelzőnként)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × kritikus csapási esély jelzőnként",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × kritikus csapási esély jelzőnként",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25 jelzőnként",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Tier2_NumberOfBlowback": {
+                    "text": "2 (+0.008 jelzőnként)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.008 jelzőnként",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_Burn": {
+                    "text": "2.5% / 100 bónusz sebzés (+0.005% jelzőnként)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 bónusz sebzés",
+                            "values": [
+                                0.00025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.005% jelzőnként",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_ExecuteThreshold": {
+                    "text": "6.5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.065
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/70/80/90/100 (+130% bónusz sebzés) (+45/52.5/60/67.5/75 × kritikus csapási esély) (+97.5% bónusz sebzés × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "130% bónusz sebzés",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-97.5% bónusz sebzés × kritikus csapási esély",
+                            "values": [
+                                -0.975
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "195% bónusz sebzés × kritikus csapási esély",
+                            "values": [
+                                0.975
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-45/-52.5/-60/-67.5/-75 × kritikus csapási esély",
+                            "values": [
+                                -45,
+                                -52.5,
+                                -60,
+                                -67.5,
+                                -75
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "90/105/120/135/150 × kritikus csapási esély",
+                            "values": [
+                                45,
+                                52.5,
+                                60,
+                                67.5,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SmolderQ",
+                    "speed": 1800,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileA",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileB",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.36,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileC",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.21,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SmolderW",
+            "name": "Hapci!",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1500
+            ],
+            "summary": "Smolder imádni való, lángoló tüsszentése felrobban, amikor eltalálja az ellenséges hősöket.",
+            "description": "Smolder imádni való, lángoló tüsszentése 60/70/80/90/100 (+60% bónusz sebzés) fizikai sebzést és 1.5 másodpercig 35%-os lassítást okoz.\nA hősök eltalálása robbanást okoz, ami 25/50/75/100/125 (+80% varázserő) (+50% bónusz sebzés) fizikai sebzést + 0.55 jelzőnként varázssebzést okoz.",
+            "details": "Az egymást követő robbanások 75%-os sebzést okoznak.\nSmolder eltalált hősönként csak egy Sárkányedzés jelzőt szerezhet.",
+            "markup": "Smolder imádni való, lángoló tüsszentése <physicalDamage><number of=\"InitialDamage\">60/70/80/90/100 (+60% bónusz sebzés)</number> fizikai sebzést</physicalDamage> és <number of=\"SlowDuration\">1.5</number> másodpercig <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number>-os <status>lassítást</status> okoz.<br><br>A hősök eltalálása robbanást okoz, ami <physicalDamage><number of=\"ExplosionDamage\">25/50/75/100/125 (+80% varázserő) (+50% bónusz sebzés)</number> fizikai sebzést</physicalDamage> + <magicDamage><number of=\"SmolderP:Passive_WDamageIncrease\">0.55 jelzőnként</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Robbanás sebzése",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "ExplosionBaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "ExplosionDamageMult": [
+                    1
+                ],
+                "ExplosionDamageMultihitPenalty": [
+                    0.75
+                ],
+                "ExplosionRadius": [
+                    385
+                ],
+                "HitADRatio": [
+                    0.6
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.35
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "25/50/75/100/125 (+80% varázserő) (+50% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bónusz sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/70/80/90/100 (+60% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bónusz sebzés",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:Passive_WDamageIncrease": {
+                    "text": "0.55 jelzőnként",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55 jelzőnként",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "SmolderW",
+                    "movement": "slowing",
+                    "speed": 2000,
+                    "width": 115,
+                    "minSpeed": 400,
+                    "maxSpeed": 2000,
+                    "acceleration": -1600,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                1500
+            ],
+            "displayRange": [
+                1500
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SmolderE",
+            "name": "Huss",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Smolder a levegőbe emelkedik, figyelmen kívül hagyja a tereptárgyakat, és bombázni kezdi a legalacsonyabb életerejű ellenfelet.",
+            "description": "Smolder a levegőbe emelkedik, 1.25 másodpercre 75% mozgási sebességre tesz szert, és figyelmen kívül hagyja a tereptárgyakat.\nRepülés közben Smolder 5 (+0.01 jelzőnként) (lefelé kerekítve) alkalommal lebombázza a legalacsonyabb életerejű ellenfelet találatonként 10/15/20/25/30 (+30% sebzés) fizikai sebzést + 0.08 jelzőnként (+0.06 × kritikus csapási esély jelzőnként) varázssebzést okozva.",
+            "details": "A képesség elsősorban hősöket céloz.\nRepülés közben Smolder nagyobb rálátásra tesz szert.",
+            "markup": "Smolder a levegőbe emelkedik, <number of=\"Duration\">1.25</number> másodpercre <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">75%</number> mozgási sebességre</speed> tesz szert, és figyelmen kívül hagyja a tereptárgyakat.<br><br>Repülés közben Smolder <spellName><number of=\"TotalNumberOfAttacks\">5 (+0.01 jelzőnként)</number></spellName> (lefelé kerekítve) alkalommal lebombázza a legalacsonyabb életerejű ellenfelet találatonként <physicalDamage><number of=\"DamagePerHit\">10/15/20/25/30 (+30% sebzés)</number> fizikai sebzést</physicalDamage> + <magicDamage><number of=\"SmolderP:EBonusDamage\">0.08 jelzőnként (+0.06 × kritikus csapási esély jelzőnként)</number> varázssebzést</magicDamage> okozva.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "24/22/20/18/16"
+                },
+                {
+                    "name": "Alapsebzés",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    1.25
+                ],
+                "MoveSpeed": [
+                    0.75
+                ],
+                "NumAttackStackRatio": [
+                    0.01
+                ],
+                "NumOfAttacksBase": [
+                    5
+                ],
+                "Range": [
+                    700
+                ]
+            },
+            "formulas": {
+                "DamagePerHit": {
+                    "text": "10/15/20/25/30 (+30% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% sebzés",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:EBonusDamage": {
+                    "text": "0.08 jelzőnként (+0.06 × kritikus csapási esély jelzőnként)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × kritikus csapási esély jelzőnként",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × kritikus csapási esély jelzőnként",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08 jelzőnként",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumberOfAttacks": {
+                    "text": "5 (+0.01 jelzőnként)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.01 jelzőnként",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SmolderEAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SmolderR",
+            "name": "ANYUUUUU!",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                4200
+            ],
+            "summary": "Smolder az anyukájáért kiált, hogy tüzet leheljen a magasból, amivel megnövelt sebzést okoz, és lelassítja a tűz közepén lévő ellenfeleket.",
+            "description": "Smolder anyukája tüzet lehel a magasból, amivel 150/250/350 (+100% varázserő) (+100% bónusz sebzés) fizikai sebzést okoz. A középen lévő ellenségek 225/375/525 (+150% varázserő) (+150% bónusz sebzés) fizikai sebzést szenvednek, és 2 másodpercig 40%-kal lelassulnak.\nSmolder anyukája 100/175/250 (+75% varázserő) (+75% bónusz sebzés) életerővel gyógyítja a fiát, ha eltalálja.",
+            "details": "50%-os sebzést okoz a minionoknak és a szörnyeknek.",
+            "markup": "Smolder anyukája tüzet lehel a magasból, amivel <physicalDamage><number of=\"TotalDamage\">150/250/350 (+100% varázserő) (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz. A középen lévő ellenségek <physicalDamage><number of=\"TooltipOnly_TotalSweetspotDamage\">225/375/525 (+150% varázserő) (+150% bónusz sebzés)</number> fizikai sebzést</physicalDamage> szenvednek, és <number of=\"SlowDuration\">2</number> másodpercig <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>-kal <status>lelassulnak</status>.<br><br>Smolder anyukája <healing><number of=\"MomHealCalc\">100/175/250 (+75% varázserő) (+75% bónusz sebzés)</number> életerővel</healing> gyógyítja a fiát, ha eltalálja.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Gyógyítás",
+                    "text": "100/175/250"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "LingeringSimmerSoundAmount": [
+                    3
+                ],
+                "LingeringSimmerSoundDebug": [
+                    0
+                ],
+                "LingeringSimmerSoundDelay": [
+                    1
+                ],
+                "LingeringSimmerSoundOffset": [
+                    1500
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "MissileLandingSound": [
+                    500
+                ],
+                "MomDistBehindOffset": [
+                    600
+                ],
+                "MomHeal": [
+                    100,
+                    175,
+                    250
+                ],
+                "MomSpawnDelay": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SoundDistanceBehindSmolder": [
+                    100
+                ],
+                "SoundDistanceBehindSmolderSelfOnly": [
+                    1000
+                ],
+                "SweetspotPercentageIncrease": [
+                    1.5
+                ],
+                "VFXNorthAngleReplacement": [
+                    90
+                ]
+            },
+            "formulas": {
+                "MomHealCalc": {
+                    "text": "100/175/250 (+75% varázserő) (+75% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                175,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% varázserő",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% bónusz sebzés",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_TotalSweetspotDamage": {
+                    "text": "225/375/525 (+150% varázserő) (+150% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% varázserő",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% bónusz sebzés",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% varázserő) (+100% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "SmolderRMomMissile",
+                    "speed": 1700,
+                    "width": 300,
+                    "castRange": [
+                        4250
+                    ]
+                },
+                {
+                    "spell": "SmolderRMomMissileSweetspot",
+                    "speed": 1700,
+                    "width": 125,
+                    "castRange": [
+                        4250
+                    ]
+                }
+            ],
+            "castRange": [
+                4200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Szuperlövész",
+        "Területre ható képesség"
+    ],
+    "since": "14.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02904
+        }
+    ],
+    "attack": {
+        "castTime": 0.2500635,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SmolderBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "SmolderCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "SmolderBasicAttack2",
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,650 @@
+{
+    "id": 60072,
+    "alias": "Jade_Skarner",
+    "name": "Skarner",
+    "title": "Kristal Öncü",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60072.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.3,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 536,
+        "healthPerLevel": 96,
+        "healthRegen": 1.67,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 245,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SkarnerPassive",
+            "name": "Enerji Ver",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerenergize.png",
+            "ranks": 1,
+            "summary": "Normal saldırılar tüm yeteneklerin bekleme sürelerini azaltır. Bu etki şampiyonlara karşı daha güçlüdür.",
+            "description": "Normal saldırılar tüm yeteneklerin bekleme sürelerini 0.5 saniye azaltır. Şampiyonlara saldırırken 1 saniye azaltır.",
+            "details": "Nereye gitmem gerekiyor? Yordle süvarimi özledim...",
+            "markup": "Normal saldırılar tüm yeteneklerin bekleme sürelerini <number of=\"CooldownReduction\">0.5</number> saniye azaltır. Şampiyonlara saldırırken <number of=\"ChampionCooldownReduction\">1</number> saniye azaltır.",
+            "values": {
+                "ChampionCooldownReduction": [
+                    1
+                ],
+                "CooldownReduction": [
+                    0.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SkarnerQ",
+            "name": "Kristal Kıskaç",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnervirulentslash.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20,
+                22,
+                24,
+                26,
+                28
+            ],
+            "costText": "20/22/24/26/28 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Skarner kıskaçlarını açar ve yakınındaki bütün rakiplere fiziksel hasar verir. Herhangi bir birim isabet alırsa Skarner birkaç saniyeliğine Kristal Enerji ile yüklenir. Kristal Enerji yüklüyken Kristal Kıskaç'ı tekrar kullanırsa ilave büyü hasarı verir ve isabet alan hedefleri yavaşlatır.",
+            "description": "Skarner yakınındaki tüm rakiplere 25/40/55/70/85 (+80% ilave SG) Fiziksel Hasar verir. Bir birim bu yetenekten isabet alırsa Skarner 5 saniyeliğine Kristal Enerji ile yüklenir.\nSkarner, Kristal Enerji yüklüyken Kristal Kıskaç 24/36/48/60/72 (+40% YG) İlave Büyü Hasarı verir ve 2 saniyeliğine %25/30/35/40/45 yavaşlatır.",
+            "markup": "Skarner yakınındaki tüm rakiplere <physicalDamage><number of=\"TotalBaseDamage\">25/40/55/70/85 (+80% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir. Bir birim bu yetenekten isabet alırsa Skarner <number of=\"CrystalEnergyDuration\">5</number> saniyeliğine <keywordMajor>Kristal Enerji</keywordMajor> ile yüklenir.<br><br>Skarner, Kristal Enerji yüklüyken <spellName>Kristal Kıskaç</spellName> <magicDamage><number of=\"TotalProcDamage\">24/36/48/60/72 (+40% YG)</number> İlave Büyü Hasarı</magicDamage> verir ve <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"SlowPercent\" times=\"-100\">25/30/35/40/45</number> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Taban Hasar",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "İlave Hasar",
+                    "text": "24/36/48/60/72"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "20/22/24/26/28"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "CrystalEnergyDuration": [
+                    5
+                ],
+                "ProcDamage": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45
+                ]
+            },
+            "formulas": {
+                "TotalBaseDamage": {
+                    "text": "25/40/55/70/85 (+80% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% ilave SG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalProcDamage": {
+                    "text": "24/36/48/60/72 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                36,
+                                48,
+                                60,
+                                72
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SkarnerW",
+            "name": "Kristal Kabuk",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerexoskeleton.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Skarner bir kalkan kazanır ve kalkan etkin olduğu sürece hareket hızı ile saldırı hızı artar.",
+            "description": "Skarner 6 saniyeliğine 70/115/160/205/250 (+60% YG) Hasar engelleyen bir kalkan kazanır. Kalkan etkinken Skarner %30/35/40/45/50 Saldırı Hızı ve %15/17/19/21/23 Hareket Hızı elde eder.",
+            "markup": "Skarner <number of=\"ShieldDuration\">6</number> saniyeliğine <number of=\"{b7ea64af}\">70/115/160/205/250 (+60% YG)</number> Hasar engelleyen bir <shield>kalkan</shield> kazanır. Kalkan etkinken Skarner <attackSpeed>%<number of=\"ASBonus\" times=\"100\">30/35/40/45/50</number> Saldırı Hızı</attackSpeed> ve <speed>%<number of=\"MSBonus\" times=\"100\">15/17/19/21/23</number> Hareket Hızı</speed> elde eder.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Hareket Hızı",
+                    "text": "15/17/19/21/23%"
+                },
+                {
+                    "name": "Saldırı Hızı",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "MSBonus": [
+                    0.15,
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "baseBlockDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "{b7ea64af}": {
+                    "text": "70/115/160/205/250 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SkarnerW",
+                    "speed": 1650,
+                    "width": 200,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SkarnerE",
+            "name": "Parçacık",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerfracture.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Skarner, isabet ettiği rakiplere hasar veren ve onları işaretleyen bir kristal patlaması oluşturur. Rakiplere saldırmak işareti tüketerek Skarner'ın canını yeniler. Hedefleri doğrudan katletmek de iyileştirmeyi tetikler.",
+            "description": "Skarner bir hat üstündeki rakiplere 80/120/160/200/240 (+70% YG) Büyü Hasarı verir ve onları 6 saniye işaretler.\nRakiplere saldırmak işareti tüketerek Skarner'ı 30/45/60/75/90 (+30% YG) Can iyileştirir. Hedefleri doğrudan katletmek de iyileştirmeyi tetikler. (Her tetikleme %50 daha az can yeniler.)",
+            "markup": "Skarner bir hat üstündeki rakiplere <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+70% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"MarkDuration\">6</number> saniye işaretler.<br><br>Rakiplere saldırmak işareti tüketerek Skarner'ı <number of=\"TotalHealing\">30/45/60/75/90 (+30% YG)</number> Can <healing>iyileştirir</healing>. Hedefleri doğrudan katletmek de iyileştirmeyi tetikler. (Her tetikleme %<number of=\"SubsequentHealMultiplier\" times=\"100\">50</number> daha az can yeniler.)",
+            "levelUp": [
+                {
+                    "name": "Taban Hasar",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "İyileştirme",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "HealingAmount": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "MarkDuration": [
+                    6
+                ],
+                "MinimumHealingMultiplier": [
+                    0.0625
+                ],
+                "SubsequentHealMultiplier": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "30/45/60/75/90 (+30% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SkarnerE_Missile",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SkarnerR",
+            "name": "Mıhla",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerimpale.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                120,
+                110
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Skarner bir rakip şampiyonu sindirir ve ona büyü hasarı verir. Bu esnada Skarner serbestçe hareket edip çaresiz kurbanını peşinden sürükleyebilir. Etki sona erdiğinde Skarner'ın hedefi fazladan hasar alır.",
+            "description": "Skarner bir rakip şampiyonu 1.75 saniyeliğine sindirir ve ona 100/150/200 (+50% YG) Büyü Hasarı verir. Bu esnada Skarner serbestçe hareket edip çaresiz kurbanını peşinden sürükleyebilir. Etki sona erdiğinde Skarner'ın hedefi fazladan 100/150/200 (+50% YG) Büyü Hasarı alır.",
+            "markup": "Skarner bir rakip şampiyonu <number of=\"SuppressionDuration\">1.75</number> saniyeliğine <status>sindirir</status> ve ona <magicDamage><number of=\"{44692fb2}\">100/150/200 (+50% YG)</number> Büyü Hasarı</magicDamage> verir. Bu esnada Skarner serbestçe hareket edip çaresiz kurbanını peşinden sürükleyebilir. Etki sona erdiğinde Skarner'ın hedefi fazladan <magicDamage><number of=\"{44692fb2}\">100/150/200 (+50% YG)</number> Büyü Hasarı</magicDamage> alır.",
+            "levelUp": [
+                {
+                    "name": "Taban Hasar",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "130/120/110"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "SuppressionDuration": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "{44692fb2}": {
+                    "text": "100/150/200 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Kitle Kontrolü",
+        "Çatışma Başlatma"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SkarnerBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

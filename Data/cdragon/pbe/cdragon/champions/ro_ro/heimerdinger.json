@@ -1,0 +1,1318 @@
+{
+    "id": 74,
+    "alias": "Heimerdinger",
+    "name": "Heimerdinger",
+    "title": "idolul inventatorilor",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/74.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 558,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 385,
+        "manaPerLevel": 20,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeimerdingerPassive",
+            "name": "Afinitate hextech",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_passive.png",
+            "ranks": 1,
+            "description": "Heimerdinger primește 20% viteză de mișcare în apropierea turelelor sale și turnurilor aliate.",
+            "markup": "Heimerdinger primește <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">20%</number> viteză de mișcare</speed> în apropierea <keywordMajor>turelelor</keywordMajor> sale și turnurilor aliate.",
+            "values": {
+                "MovementSpeed": [
+                    0.2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HeimerdingerQ",
+            "name": "Turelă perfecționată H-28G",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "1 kit de turele și 20 mană",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                350
+            ],
+            "summary": "Heimerdinger plasează o turelă-tun cu foc rapid, echipată cu un atac secundar cu laser (turelele provoacă jumătate din daune turnurilor).",
+            "description": "Heimerdinger construiește o turelă care atacă inamicii din apropiere. Heimerdinger poate avea 3 turele active în același timp. Turelele își încarcă încet puterea. După ce s-au încărcat complet, acestea lansează un atac mai puternic.\nDacă Heimerdinger se îndepărtează prea mult, turelele sale se vor dezactiva după 8 secunde.\nAbilitatea are 3 cumuluri.",
+            "details": "Turelele atacă cu prioritate inamicii cărora Heimerdinger le-a provocat recent daune și inamicii care îl atacă pe Heimerdinger.\nAtributele turelelor:\n130–640 (Nivel 1–18) (+5–45% (Nivel 1–18) AP) viață\n7/11/15/19/23 (+35% AP) daune magice per lovitură obișnuită\n40/60/80/100/120 (+55% AP) daune magice per lovitură încărcată.",
+            "markup": "Heimerdinger construiește o <keywordMajor>turelă</keywordMajor> care atacă inamicii din apropiere. Heimerdinger poate avea <number of=\"MaxTurrets\">3</number> turele active în același timp. <keywordMajor>Turelele</keywordMajor> își încarcă încet puterea. După ce s-au încărcat complet, acestea lansează un atac mai puternic.<br><br>Dacă Heimerdinger se îndepărtează prea mult, <keywordMajor>turelele</keywordMajor> sale se vor dezactiva după 8 secunde.<br><br>Abilitatea are <number of=\"MaxKits\">3</number> cumuluri.",
+            "levelUp": [
+                {
+                    "name": "Daune tun",
+                    "text": "7/11/15/19/23"
+                },
+                {
+                    "name": "Daune laser",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    7,
+                    11,
+                    15,
+                    19,
+                    23
+                ],
+                "BaseDamageBeam": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BeamAPRatio": [
+                    0.55
+                ],
+                "DistanceToHeimer": [
+                    900
+                ],
+                "KitCost": [
+                    1
+                ],
+                "MaxKits": [
+                    3
+                ],
+                "MaxTurrets": [
+                    3
+                ],
+                "TurretAPRatio": [
+                    0.35
+                ],
+                "TurretHealthMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BeamCooldown": {
+                    "text": "90",
+                    "parts": [
+                        {
+                            "values": [
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "7/11/15/19/23 (+35% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "DamageBeam": {
+                    "text": "40/60/80/100/120 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "KitCooldown": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TurretHealth": {
+                    "text": "130–640 (Nivel 1–18) (+5–45% (Nivel 1–18) AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                130,
+                                160,
+                                190,
+                                220,
+                                250,
+                                280,
+                                310,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520,
+                                550,
+                                580,
+                                610,
+                                640
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5–45% (Nivel 1–18) AP",
+                            "levels": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.13,
+                                0.17,
+                                0.21,
+                                0.25,
+                                0.29,
+                                0.33,
+                                0.37,
+                                0.41,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{8109ae7b}": {
+                    "text": "0–41 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                6,
+                                11,
+                                16,
+                                21,
+                                26,
+                                31,
+                                41
+                            ]
+                        }
+                    ]
+                },
+                "{f0517331}": {
+                    "text": "0–80 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                5,
+                                5,
+                                10,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TurretAPRatio": [
+                            0.25
+                        ],
+                        "TurretHealthMod": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "7/11/15/19/23 (+25% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7,
+                                        11,
+                                        15,
+                                        19,
+                                        23
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% AP",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "TurretHealth": {
+                            "text": "91–448 (Nivel 1–18) (+3.5–31.5% (Nivel 1–18) AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        91,
+                                        112,
+                                        133,
+                                        154,
+                                        175,
+                                        196,
+                                        217,
+                                        238,
+                                        259,
+                                        280,
+                                        301,
+                                        322,
+                                        343,
+                                        364,
+                                        385,
+                                        406,
+                                        427,
+                                        448
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3.5–31.5% (Nivel 1–18) AP",
+                                    "levels": [
+                                        0.035,
+                                        0.0385,
+                                        0.042,
+                                        0.0455,
+                                        0.049,
+                                        0.0525,
+                                        0.056,
+                                        0.0595,
+                                        0.063,
+                                        0.091,
+                                        0.119,
+                                        0.147,
+                                        0.175,
+                                        0.203,
+                                        0.231,
+                                        0.259,
+                                        0.287,
+                                        0.315
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerQSpell1",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell2",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell3",
+                    "speed": 1600
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HeimerdingerW",
+            "name": "Micro-rachete hextech",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mană",
+            "range": [
+                1325
+            ],
+            "summary": "Heimerdinger lansează rachete cu rază lungă de acțiune orientate spre cursor.",
+            "description": "Heimerdinger dezlănțuie o ploaie de 5 rachete care îi provoacă 50/75/100/125/150 (+55% AP) daune magice primului inamic lovit. Rachetele suplimentare care lovesc aceeași țintă provoacă daune reduse.\nDaune maxime: 90/135/180/225/270 (+103% AP) daune magice.\nTurelele din apropiere se încarcă cu 20% per rachetă care lovește un campion.",
+            "details": "Inamicii loviți de mai multe rachete suferă 10/15/20/25/30 (+12% AP) daune magice din partea rachetelor de după prima. Minionii suferă 30/45/60/75/90 (+36% AP) daune magice din partea rachetelor de după prima.",
+            "markup": "Heimerdinger dezlănțuie o ploaie de <number of=\"Rockets\">5</number> rachete care îi provoacă <magicDamage><number of=\"Damage\">50/75/100/125/150 (+55% AP)</number> daune magice</magicDamage> primului inamic lovit. Rachetele suplimentare care lovesc aceeași țintă provoacă daune reduse.<br><br>Daune maxime: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% AP)</number> daune magice</magicDamage>.<br><br><keywordMajor>Turelele</keywordMajor> din apropiere se încarcă cu 20% per rachetă care lovește un campion.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Daune",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ExtraHitBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "InitialDamageAPRatio": [
+                    0.55
+                ],
+                "Rockets": [
+                    5
+                ],
+                "TotalBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/75/100/125/150 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamage": {
+                    "text": "10/15/20/25/30 (+12% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% AP",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamageMinions": {
+                    "text": "30/45/60/75/90 (+36% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "36% AP",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/135/180/225/270 (+103% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "103% AP",
+                            "values": [
+                                1.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamageAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/75/100/125/150 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger dezlănțuie o ploaie de 5 rachete care îi provoacă 50/75/100/125/150 (+65% AP) daune magice primului inamic lovit. Rachetele suplimentare care lovesc aceeași țintă provoacă daune reduse.\nDaune maxime: 90/135/180/225/270 (+103% AP) daune magice.\nTurelele din apropiere se încarcă cu 20% per rachetă care lovește un campion.",
+                    "markup": "Heimerdinger dezlănțuie o ploaie de <number of=\"Rockets\">5</number> rachete care îi provoacă <magicDamage><number of=\"Damage\">50/75/100/125/150 (+65% AP)</number> daune magice</magicDamage> primului inamic lovit. Rachetele suplimentare care lovesc aceeași țintă provoacă daune reduse.<br><br>Daune maxime: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% AP)</number> daune magice</magicDamage>.<br><br><keywordMajor>Turelele</keywordMajor> din apropiere se încarcă cu 20% per rachetă care lovește un campion."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerWAttack2",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 40,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2_Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1325
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HeimerdingerE",
+            "name": "Grenadă CH-2 cu furtună de electroni",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                85
+            ],
+            "costText": "85 Mană",
+            "range": [
+                970
+            ],
+            "summary": "Heimerdinger aruncă o grenadă spre locația-țintă, provocându-le daune unităților inamice, amețindu-le pe cele lovite direct și încetinind unitățile din jur.",
+            "description": "Heimerdinger aruncă o grenadă care provoacă 60/100/140/180/220 (+60% AP) daune magice într-o zonă și încetinește inamicii cu 35% timp de 2 secunde. Inamicii aflați în centru sunt și amețiți timp de 1.5 secunde.\nDacă abilitatea lovește un campion, turelele din apropiere se încarcă.",
+            "markup": "Heimerdinger aruncă o grenadă care provoacă <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% AP)</number> daune magice</magicDamage> într-o zonă și <status>încetinește</status> inamicii cu <number of=\"SlowPercent\" times=\"100\" unit=\"%\">35%</number> timp de <number of=\"SlowDuration\">2</number> secunde. Inamicii aflați în centru sunt și <status>amețiți</status> timp de <number of=\"StunDuration\">1.5</number> secunde.<br><br>Dacă abilitatea lovește un campion, <keywordMajor>turelele</keywordMajor> din apropiere se încarcă.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.35
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerESpell",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult3",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HeimerdingerR",
+            "name": "ACTUALIZARE!!!",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                1
+            ],
+            "summary": "Heimerdinger inventează o actualizare, făcând ca următoarea lui vrajă să aibă efecte sporite.",
+            "description": "Heimerdinger își îmbunătățește următoarea abilitate de bază.\nTurelă superioară H-28Q: plasează o turelă îmbunătățită timp de 8 secunde care nu este luată în calculul limitei de turele maxime, provoacă 80/100/120 (+35% AP) daune magice per lovitură și 100/140/180 (+70% AP) daune magice per lovitură încărcată. Atacurile sale provoacă daune într-o zonă, încetinesc inamicii cu 25% timp de 2 secunde și este imună la efectele de control al maselor.\nRoi de rachete hextech: lansează 4 valuri de rachete, fiecare provocând 135/180/225 (+45% AP) daune magice. Campionii și monștrii din junglă loviți de mai multe rachete suferă daune reduse, iar minionii suferă daune crescute. Daune maxime: 503/697.5/892 (+183% AP) daune magice.\nGrenadă electrică CH-3X: aruncă o grenadă care sare și se detonează de trei ori, provocând 100/200/300 (+60% AP) daune magice. Zonele de amețire și încetinire sunt mai mari.\nRefolosire: anulează această abilitate.",
+            "details": "Abilitatea îmbunătățită nu costă mană.\nRachetele îmbunătățite provoacă 2000% daune împotriva minionilor.\nAtributele turelei superioare:\n725–1525 (Nivel 1–18) (+50% AP) viață\n30–90 (Nivel 1–18) armură\n30–90 (Nivel 1–18) rezistență la magie\n80/100/120 (+35% AP) daune magice per lovitură obișnuită\n100/140/180 (+70% AP) daune magice per lovitură încărcată.",
+            "markup": "Heimerdinger își îmbunătățește următoarea abilitate de bază.<br><br><spellName>Turelă superioară H-28Q:</spellName> plasează o <keywordMajor>turelă</keywordMajor> îmbunătățită timp de 8 secunde care nu este luată în calculul limitei de turele maxime, provoacă <magicDamage><number of=\"QUltDamage\">80/100/120 (+35% AP)</number> daune magice</magicDamage> per lovitură și <magicDamage><number of=\"QUltDamageBeam\">100/140/180 (+70% AP)</number> daune magice</magicDamage> per lovitură încărcată. Atacurile sale provoacă daune într-o zonă, <status>încetinesc</status> inamicii cu 25% timp de 2 secunde și este imună la efectele de control al maselor.<br><br><spellName>Roi de rachete hextech:</spellName> lansează 4 valuri de rachete, fiecare provocând <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% AP)</number> daune magice</magicDamage>. Campionii și monștrii din junglă loviți de mai multe rachete suferă daune reduse, iar minionii suferă daune crescute. Daune maxime: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% AP)</number> daune magice</magicDamage>. <br><br><spellName>Grenadă electrică CH-3X:</spellName> aruncă o grenadă care sare și se detonează de trei ori, provocând <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% AP)</number> daune magice</magicDamage>. Zonele de <status>amețire</status> și <status>încetinire</status> sunt mai mari.<br><br><recast>Refolosire:</recast> anulează această abilitate.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Daune tun turelă superioară",
+                    "text": "80/100/120"
+                },
+                {
+                    "name": "Daune laser turelă",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "Daune roi de rachete",
+                    "text": "135/180/225"
+                },
+                {
+                    "name": "Daune maxime roi de rachete",
+                    "text": "503/697.5/892"
+                },
+                {
+                    "name": "Daune ''Grenadă electrică''",
+                    "text": "100/200/300"
+                }
+            ],
+            "values": {
+                "EUltBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "QUltBaseDamage": [
+                    80,
+                    100,
+                    120
+                ],
+                "QUltBaseDamageBeam": [
+                    100,
+                    140,
+                    180
+                ],
+                "WUltBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltExtraHitBaseDamage": [
+                    32,
+                    45,
+                    58
+                ],
+                "WUltPrimaryAPRatio": [
+                    0.45
+                ],
+                "WUltPrimaryBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltSecondaryAPRatio": [
+                    0.12
+                ],
+                "WUltSecondaryBaseDamage": [
+                    28,
+                    39,
+                    49
+                ],
+                "WUltTotalBaseDamage": [
+                    503,
+                    697.5,
+                    892
+                ]
+            },
+            "formulas": {
+                "EUltDamage": {
+                    "text": "100/200/300 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamage": {
+                    "text": "80/100/120 (+35% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamageBeam": {
+                    "text": "100/140/180 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "QUltTurretHealth": {
+                    "text": "725–1525 (Nivel 1–18) (+50% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                750,
+                                775,
+                                800,
+                                825,
+                                875,
+                                925,
+                                975,
+                                1025,
+                                1075,
+                                1225,
+                                1375,
+                                1525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQTurretResists": {
+                    "text": "30–90 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "WUltDamage": {
+                    "text": "135/180/225 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                180,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "WUltTotalDamage": {
+                    "text": "503/697.5/892 (+183% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                503,
+                                697.5,
+                                892
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "183% AP",
+                            "values": [
+                                1.83
+                            ]
+                        }
+                    ]
+                },
+                "{0df0e2e2}": {
+                    "text": "10060/13950/17840 (+3660% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10060,
+                                13950,
+                                17840
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3660% AP",
+                            "values": [
+                                36.6
+                            ]
+                        }
+                    ]
+                },
+                "{a8af07ef}": {
+                    "text": "32/45/58 (+12% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                32,
+                                45,
+                                58
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% AP",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "{f058914b}": {
+                    "text": "16/22.5/29 (+6% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                22.5,
+                                29
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% AP",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "QUltBaseDamage": [
+                            50,
+                            65,
+                            80
+                        ],
+                        "QUltBaseDamageBeam": [
+                            90,
+                            125,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "QUltDamage": {
+                            "text": "50/65/80 (+35% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% AP",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "QUltDamageBeam": {
+                            "text": "90/125/160 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger își îmbunătățește următoarea abilitate de bază.\nTurelă superioară H-28Q: plasează o turelă îmbunătățită timp de 8 secunde care nu este luată în calculul limitei de turele maxime, provoacă 50/65/80 (+35% AP) daune magice per lovitură și 90/125/160 (+70% AP) daune magice per lovitură încărcată. Atacurile sale provoacă daune într-o zonă, încetinesc inamicii cu 25% timp de 2 secunde și este imună la efectele de control al maselor.\nRoi de rachete hextech: lansează 4 valuri de rachete, fiecare provocând 135/180/225 (+45% AP) daune magice. Campionii și monștrii din junglă loviți de mai multe rachete suferă daune reduse, iar minionii suferă daune crescute. Daune maxime: 503/697.5/892 (+183% AP) daune magice.\nGrenadă electrică CH-3X: aruncă o grenadă care sare și se detonează de trei ori, provocând 100/200/300 (+60% AP) daune magice. Zonele de amețire și încetinire sunt mai mari.\nRefolosire: anulează această abilitate.",
+                    "markup": "Heimerdinger își îmbunătățește următoarea abilitate de bază.<br><br><spellName>Turelă superioară H-28Q:</spellName> plasează o <keywordMajor>turelă</keywordMajor> îmbunătățită timp de 8 secunde care nu este luată în calculul limitei de turele maxime, provoacă <magicDamage><number of=\"QUltDamage\">50/65/80 (+35% AP)</number> daune magice</magicDamage> per lovitură și <magicDamage><number of=\"QUltDamageBeam\">90/125/160 (+70% AP)</number> daune magice</magicDamage> per lovitură încărcată. Atacurile sale provoacă daune într-o zonă, <status>încetinesc</status> inamicii cu 25% timp de 2 secunde și este imună la efectele de control al maselor.<br><br><spellName>Roi de rachete hextech:</spellName> lansează 4 valuri de rachete, fiecare provocând <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% AP)</number> daune magice</magicDamage>. Campionii și monștrii din junglă loviți de mai multe rachete suferă daune reduse, iar minionii suferă daune crescute. Daune maxime: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% AP)</number> daune magice</magicDamage>. <br><br><spellName>Grenadă electrică CH-3X:</spellName> aruncă o grenadă care sare și se detonează de trei ori, provocând <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% AP)</number> daune magice</magicDamage>. Zonele de <status>amețire</status> și <status>încetinire</status> sunt mai mari.<br><br><recast>Refolosire:</recast> anulează această abilitate."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Invocare",
+        "Daune susținute"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00618
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

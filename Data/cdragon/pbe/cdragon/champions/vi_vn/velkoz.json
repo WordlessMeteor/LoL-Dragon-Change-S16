@@ -1,0 +1,755 @@
+{
+    "id": 161,
+    "alias": "Velkoz",
+    "name": "Vel'Koz",
+    "title": "Con Mắt Hư Không",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/161.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.1415927,
+        "attackRange": 525,
+        "attackSpeed": 0.643,
+        "attackSpeedPerLevel": 1.59,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 102,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 469,
+        "manaPerLevel": 21,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VelkozPassive",
+            "name": "Phân Rã Hữu Cơ",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_passive.png",
+            "ranks": 1,
+            "summary": "Các kỹ năng cơ bản của Vel'Koz đặt Phân Rã Hữu Cơ lên kẻ địch khi trúng đích. Nếu tích đủ 3 điểm cộng dồn, kẻ địch sẽ phải chịu một lượng sát thương chuẩn.",
+            "description": "Các Kỹ Năng của Vel'Koz đặt cộng dồn Phân Rã lên kẻ địch trong 7 giây. Khi cộng dồn trên kẻ địch đạt tới 3, tiêu hao chúng để gây 35–205 (Cấp độ 1–18) (+65% SMPT) sát thương chuẩn.\nCác Đòn đánh của Vel'Koz sẽ làm mới thời gian duy trì Phân Rã, nhưng sẽ không thêm cộng dồn mới.",
+            "markup": "Các Kỹ Năng của Vel'Koz đặt cộng dồn <keywordMajor>Phân Rã</keywordMajor> lên kẻ địch trong <number of=\"Duration\">7</number> giây. Khi cộng dồn trên kẻ địch đạt tới 3, tiêu hao chúng để gây <trueDamage><number of=\"TotalDamage\">35–205 (Cấp độ 1–18) (+65% SMPT)</number> sát thương chuẩn</trueDamage>.<br><br>Các Đòn đánh của Vel'Koz sẽ làm mới thời gian duy trì <keywordMajor>Phân Rã</keywordMajor>, nhưng sẽ không thêm cộng dồn mới.",
+            "values": {
+                "Duration": [
+                    7
+                ],
+                "MaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35–205 (Cấp độ 1–18) (+65% SMPT)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                165,
+                                175,
+                                185,
+                                195,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% SMPT",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VelkozQ",
+            "name": "Phân Hạch Plasma",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Năng Lượng",
+            "range": [
+                1050
+            ],
+            "summary": "Vel'Koz bắn tia plasma tách làm đôi khi tái kích hoạt hoặc khi trúng kẻ địch. Tia plasma làm chậm và gây sát thương.",
+            "description": "Vel'Koz bắn tia plasma gây 80/120/160/200/240 (+90% SMPT) sát thương phép và Làm Chậm kẻ địch đi 70%, giảm dần trong 1/1.4/1.8/2.2/2.6 giây. Ở cuối tầm kỹ năng, khi trúng mục tiêu, hoặc khi Tái Kích Hoạt, tia plasma sẽ tách ra làm đôi theo góc 90 độ.\nHạ gục một đơn vị với kỹ năng này sẽ hồi lại 20/22.5/25/27.5/30 Năng Lượng.",
+            "markup": "Vel'Koz bắn tia plasma gây <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+90% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch đi <number of=\"SlowAmount\" times=\"100\" unit=\"%\">70%</number>, giảm dần trong <number of=\"SlowDuration\">1/1.4/1.8/2.2/2.6</number> giây. Ở cuối tầm kỹ năng, khi trúng mục tiêu, hoặc khi <recast>Tái Kích Hoạt</recast>, tia plasma sẽ tách ra làm đôi theo góc 90 độ.<br><br>Hạ gục một đơn vị với kỹ năng này sẽ hồi lại <scaleMana><number of=\"TooltipManaRefund\">20/22.5/25/27.5/30</number> Năng Lượng</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Tổng sát thương",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Thời gian làm chậm",
+                    "text": "1/1.4/1.8/2.2/2.6"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1,
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6
+                ],
+                "SplitTelegraphTime": [
+                    0.25
+                ],
+                "TooltipManaRefund": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+90% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SMPT",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "VelkozQSplitActivate",
+                    "name": "Phân Hạch Plasma",
+                    "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_q2.png",
+                    "ranks": 5,
+                    "range": [
+                        300
+                    ],
+                    "summary": "Tái kích hoạt để tách đôi tia plasma theo góc 90 độ.",
+                    "description": "Tái kích hoạt để tách đôi tia plasma theo góc 90 độ.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "VelkozQMissile",
+                            "speed": 1300,
+                            "width": 50,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "VelkozQMissileSplit",
+                            "speed": 2100,
+                            "width": 45,
+                            "castRange": [
+                                1100
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.251,
+            "missiles": [
+                {
+                    "spell": "VelkozQMissile",
+                    "speed": 1300,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "VelkozQMissileSplit",
+                    "speed": 2100,
+                    "width": 45,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VelkozW",
+            "name": "Vết Rách Hư Không",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                1050
+            ],
+            "summary": "Vel'Koz mở ra một vết rách không gian dẫn tới vùng hư không, gây một lượng sát thương bộc phá khởi điểm, sau đó sẽ gây sát thương theo thời gian lên những nạn nhân bên trong vệt rách không gian đó.",
+            "description": "Vel'Koz mở ra một vết rách dẫn tới vùng hư không, gây 30/50/70/90/110 (+20% SMPT) sát thương phép. Vùng ảnh hưởng sau đó phát nổ, gây 45/75/105/135/165 (+25% SMPT) sát thương phép.\nKỹ năng có 2 điểm tích trữ (hồi lại điểm mỗi 18/17/16/15/14 giây).",
+            "markup": "Vel'Koz mở ra một vết rách dẫn tới vùng hư không, gây <magicDamage><number of=\"InitialDamage\">30/50/70/90/110 (+20% SMPT)</number> sát thương phép</magicDamage>. Vùng ảnh hưởng sau đó phát nổ, gây <magicDamage><number of=\"SecondaryDamage\">45/75/105/135/165 (+25% SMPT)</number> sát thương phép</magicDamage>.<br><br>Kỹ năng có 2 điểm tích trữ (hồi lại điểm mỗi 18/17/16/15/14 giây).",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Khởi Đầu",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Sát thương phụ",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Thời gian Sạc lại",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseInitialDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BaseSecondaryDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "30/50/70/90/110 (+20% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "45/75/105/135/165 (+25% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SMPT",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "VelkozWMissile",
+                    "speed": 1700,
+                    "width": 87.5,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VelkozE",
+            "name": "Phá Vỡ Kết Cấu",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "range": [
+                810
+            ],
+            "summary": "Vel'Koz khiến một khu vực phát nổ, hất văng kẻ địch lên không, và đầy lùi nhẹ những kẻ địch cạnh bên.",
+            "description": "Vel'Koz phá vỡ kết cấu của một khu vực ở gần, khiến nó phát nổ, Hất Tung kẻ địch chịu ảnh hưởng trong 0.75 giây và gây 70/100/130/160/190 (+30% SMPT) sát thương phép. Kẻ địch ở gần Vel'Koz sẽ bị Đẩy Lùi thay vì Hất Tung.",
+            "markup": "Vel'Koz phá vỡ kết cấu của một khu vực ở gần, khiến nó phát nổ, <status>Hất Tung</status> kẻ địch chịu ảnh hưởng trong <number of=\"StunDuration\">0.75</number> giây và gây <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+30% SMPT)</number> sát thương phép</magicDamage>. Kẻ địch ở gần Vel'Koz sẽ bị <status>Đẩy Lùi</status> thay vì <status>Hất Tung</status>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MaxDetonationTime": [
+                    0.55
+                ],
+                "MinDetonationTime": [
+                    0.25
+                ],
+                "MoveDistance": [
+                    225
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VelkozEMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                810
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VelkozR",
+            "name": "Tia Phân Hủy Sự Sống",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                1575
+            ],
+            "summary": "Vel'Koz phóng thích ra một luồng năng lượng tích tụ theo con trỏ chuột trong 2.5 giây sát thương kẻ địch. Tướng địch bị Soi Chiếu sẽ chịu sát thương chuẩn.",
+            "description": "Vel'Koz vận sức phóng ra một luồng tia năng lượng chạy theo trỏ chuột, gây tổng cộng 450/700/950 (+125% SMPT) sát thương phép trong 2.5 giây và Làm Chậm kẻ địch đi 20%. Kỹ năng này sẽ gây sát thương chuẩn lên kẻ địch mới chịu sát thương từ Phân Rã Hữu Cơ.\nKẻ địch sẽ nhận cộng dồn Phân Rã theo chu kỳ nhất định khi đứng trong tia năng lượng.",
+            "markup": "Vel'Koz vận sức phóng ra một luồng tia năng lượng chạy theo trỏ chuột, gây tổng cộng <magicDamage><number of=\"TotalDamage\">450/700/950 (+125% SMPT)</number> sát thương phép</magicDamage> trong 2.5 giây và <status>Làm Chậm</status> kẻ địch đi 20%. Kỹ năng này sẽ gây <trueDamage>sát thương chuẩn</trueDamage> lên kẻ địch mới chịu sát thương từ <spellName>Phân Rã Hữu Cơ</spellName>.<br><br>Kẻ địch sẽ nhận cộng dồn <keywordMajor>Phân Rã</keywordMajor> theo chu kỳ nhất định khi đứng trong tia năng lượng.",
+            "levelUp": [
+                {
+                    "name": "Tổng sát thương",
+                    "text": "450/700/950"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "PassiveStacksToAddPerTick": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "450/700/950 (+125% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                450,
+                                700,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% SMPT",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2.6
+            ],
+            "castRange": [
+                1550
+            ],
+            "displayRange": [
+                1575
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Tấn Công Tầm Xa",
+        "Hiệu Ứng Diện Rộng"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01739
+        }
+    ],
+    "attack": {
+        "castTime": 0.31104198
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VelkozBasicAttack",
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "critical",
+            "spell": "VelkozCritAttack",
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "extra",
+            "spell": "VelkozBasicAttack2",
+            "spellSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VelkozBasicAttack3",
+            "spellSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

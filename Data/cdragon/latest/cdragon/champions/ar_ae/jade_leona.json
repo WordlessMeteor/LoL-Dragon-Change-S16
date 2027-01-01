@@ -1,0 +1,638 @@
+{
+    "id": 60089,
+    "alias": "Jade_Leona",
+    "name": "ليونا",
+    "title": "الفجر المشع",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60089.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.1,
+        "armorPerLevel": 3.1,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 517,
+        "healthPerLevel": 87,
+        "healthRegen": 1.9699999,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 40,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeonaSunlightPassive",
+            "name": "ضوء الشمس",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasunlight.png",
+            "ranks": 1,
+            "summary": "تُخضِع تعويذات الضرر الأعداء لتأثير ضوء الشمس. عندما يلحق أبطال الحلفاء الضرر بتلك الأهداف، يستهلكون تأثير تعطيل ضوء الشمس لإلحاق ضرر إضافي.",
+            "description": "تُخضِع التعويذات الأعداء لتأثير ضوء الشمس لمدة 3.5ث. وعندما يلحق الأبطال الحلفاء الضرر بأولئك الأعداء، فإنهم يلحقون 20–140 (المستوى 1–18) ضرر سحر إضافي ويستهلكون ضوء الشمس.",
+            "markup": "تُخضِع التعويذات الأعداء لتأثير <spellName>ضوء الشمس</spellName> لمدة <number of=\"MarkDuration\">3.5</number>ث. وعندما يلحق الأبطال الحلفاء الضرر بأولئك الأعداء، فإنهم يلحقون <magicDamage><number of=\"TotalDamage\">20–140 (المستوى 1–18)</number> ضرر سحر</magicDamage> إضافي ويستهلكون <spellName>ضوء الشمس</spellName>.",
+            "values": {
+                "MarkDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20–140 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                35,
+                                35,
+                                50,
+                                50,
+                                65,
+                                65,
+                                80,
+                                80,
+                                95,
+                                95,
+                                110,
+                                110,
+                                125,
+                                125,
+                                140,
+                                140
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeonaShieldOfDaybreak",
+            "name": "درع بزوغ الفجر",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonashieldofdaybreak.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 المانا",
+            "range": [
+                100
+            ],
+            "summary": "تستخدم ليونا درعها لتنفيذ هجومها الأساسي التالي، فتلحق ضرر سحر إضافيًا وتصعق الهدف.",
+            "description": "يلحق الهجوم الأساسي التالي 40/70/100/130/160 (+30% قوة القدرة) ضرر سحر إضافي ويصعق أحد الأعداء لمدة 1ث.",
+            "markup": "يلحق الهجوم الأساسي التالي <magicDamage><number of=\"TotalDamageTooltip\">40/70/100/130/160 (+30% قوة القدرة)</number> ضرر سحر</magicDamage> إضافي و<status>يصعق</status> أحد الأعداء لمدة <number of=\"StunDuration\">1</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "40/70/100/130/160 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeonaSolarBarrier",
+            "name": "الكسوف",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarbarrier.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                450
+            ],
+            "summary": "ترفع ليونا درعها لكسب الدروع ومقاومة السحر. عند انتهاء التأثير لأول مرة، إذا كان هناك أعداء قريبون، تلحق ضرر السحر بهم وتطيل مدة التأثير.",
+            "description": "تكسب ليونا 30/40/50/60/70 دروع ومقاومة سحر لمدة 3ث. عند انتهاء التأثير، يتلقى الأعداء القريبون المصابون 60/110/160/210/260 (+40% قوة القدرة) ضرر سحر وتحتفظ ليونا بالدروع ومقاومة السحر الإضافية لديها لمدة 3ث.",
+            "markup": "تكسب ليونا <scaleArmor><number of=\"BonusARMR\">30/40/50/60/70</number> دروع</scaleArmor> و<scaleMR>مقاومة سحر</scaleMR> لمدة <number of=\"BuffDuration\">3</number>ث. عند انتهاء التأثير، يتلقى الأعداء القريبون المصابون <magicDamage><number of=\"TotalDamageTooltip\">60/110/160/210/260 (+40% قوة القدرة)</number> ضرر سحر</magicDamage> وتحتفظ ليونا <scaleArmor>بالدروع</scaleArmor> و<scaleMR>مقاومة السحر</scaleMR> الإضافية لديها لمدة <number of=\"BuffDuration\">3</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "الدروع ومقاومة السحر",
+                    "text": "30/40/50/60/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BonusARMR": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "Damage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/110/160/210/260 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeonaZenithBlade",
+            "name": "سيف السطوع",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonazenithblade.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                875
+            ],
+            "summary": "تطلق ليونا صورة شمسية لسيفها، فتلحق ضرر سحر بكل الأعداء في خط مستقيم. عندما تتلاشى الصورة، يتم شل حركة آخر بطل عدو تصيبه لفترة وجيزة وتندفع ليونا نحوه.",
+            "description": "تصيب جميع الأعداء في خط مستقيم، فتلحق 60/100/140/180/220 (+40% قوة القدرة) ضرر سحر. يتم تثبيت آخر بطل معادٍ تصيبه لفترة وجيزة وتندفع ليونا نحوه.",
+            "markup": "تصيب جميع الأعداء في خط مستقيم، فتلحق <magicDamage><number of=\"TotalDamageTooltip\">60/100/140/180/220 (+40% قوة القدرة)</number> ضرر سحر</magicDamage>. يتم <status>تثبيت</status> آخر بطل معادٍ تصيبه لفترة وجيزة وتندفع ليونا نحوه.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/100/140/180/220 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeonaZenithBladeMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeonaSolarFlare",
+            "name": "الوهج الشمسي",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarflare.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 المانا",
+            "range": [
+                1200
+            ],
+            "summary": "تستدعي ليونا شعاعًا من الطاقة الشمسية، فتلحق الضرر بالأعداء ضمن منطقة. يتم صعق الأعداء في مركز تلك المنطقة، بينما يتم إبطاء الأعداء على الأطراف.",
+            "description": "تستدعي شعاعًا ساطعًا من الطاقة الشمسية يلحق 150/250/350 (+80% قوة القدرة) ضرر سحر كما يبطئ الأعداء بنسبة 80% لمدة 1.5ث. يتم صعق الأعداء الموجودين في مركز التوهج.",
+            "markup": "تستدعي شعاعًا ساطعًا من الطاقة الشمسية يلحق <magicDamage><number of=\"ExplosionCalculatedDamage\">150/250/350 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> كما <status>يبطئ</status> الأعداء بنسبة <number of=\"SlowPercent\" unit=\"%\">80%</number> لمدة <number of=\"CCDuration\">1.5</number>ث. يتم <status>صعق</status> الأعداء الموجودين في مركز التوهج.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "90/75/60"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "100/150/200"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    100
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "ExplosionAPRatio": [
+                    0.8
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "OnHitAPRatio": [
+                    0.15
+                ],
+                "OnHitBaseDamage": [
+                    30,
+                    40,
+                    50
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitStacks": [
+                    3,
+                    4,
+                    5
+                ],
+                "SlowPercent": [
+                    80
+                ]
+            },
+            "formulas": {
+                "ExplosionCalculatedDamage": {
+                    "text": "150/250/350 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{f4c90e5c}": {
+                    "text": "30/40/50 (+15% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% قوة القدرة",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "مبادر",
+        "إعاقة تحكم"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeonaCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

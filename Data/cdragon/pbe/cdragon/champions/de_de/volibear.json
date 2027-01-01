@@ -1,0 +1,1237 @@
+{
+    "id": 106,
+    "alias": "Volibear",
+    "name": "Volibear",
+    "title": "der unerbittliche Sturm",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/106.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.7,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 104,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 70,
+        "manaRegen": 1.25,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VolibearP",
+            "name": "Der unerbittliche Sturm",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_p.png",
+            "ranks": 1,
+            "summary": "Volibears Angriffe und Fähigkeiten gewähren ihm Angriffstempo, bis sie nahen Gegnern schließlich zusätzlichen magischen Schaden zufügen.",
+            "description": "Volibear erhält 6 Sekunden lang 5% (+4% / 100 AP) Angriffstempo, wenn er mit einer Fähigkeit oder einem Angriff Schaden verursacht (kann bis zu 5-mal gesteigert werden).\nBei 5 Steigerungen werden Volibears Pranken mit Blitzen geladen, wodurch seine Angriffe dem Ziel und den 4 nächstbefindlichen Gegnern zusätzlich 11–60 (Stufe 1–18) (+45% AP) (+20% zusätzlicher Angriffsschaden) magischen Schaden zufügen.",
+            "markup": "Volibear erhält <number of=\"BuffDuration\">6</number> Sekunden lang <attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 AP)</number> Angriffstempo</attackSpeed>, wenn er mit einer Fähigkeit oder einem Angriff Schaden verursacht (kann bis zu 5-mal gesteigert werden).<br><br>Bei 5 Steigerungen werden Volibears Pranken mit Blitzen geladen, wodurch seine Angriffe dem Ziel und den 4 nächstbefindlichen Gegnern zusätzlich <magicDamage><number of=\"ChainLightningDamage\">11–60 (Stufe 1–18) (+45% AP) (+20% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> zufügen.",
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BounceCounterMax": [
+                    5
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "PAttackSpeed": [
+                    0.05
+                ],
+                "PDamageRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "AttackSpeedCalc": {
+                    "text": "5% (+4% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 AP",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "ChainLightningDamage": {
+                    "text": "11–60 (Stufe 1–18) (+45% AP) (+20% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "levels": [
+                                11,
+                                12,
+                                13,
+                                15,
+                                17,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "ChainLightningDamage": {
+                            "text": "11–60 (Stufe 1–18) (+35% AP) (+20% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        11,
+                                        12,
+                                        13,
+                                        15,
+                                        17,
+                                        19,
+                                        22,
+                                        25,
+                                        28,
+                                        31,
+                                        34,
+                                        37,
+                                        40,
+                                        44,
+                                        48,
+                                        52,
+                                        56,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% AP",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear erhält 6 Sekunden lang 5% (+4% / 100 AP) Angriffstempo, wenn er mit einer Fähigkeit oder einem Angriff Schaden verursacht (kann bis zu 5-mal gesteigert werden).\nBei 5 Steigerungen werden Volibears Pranken mit Blitzen geladen, wodurch seine Angriffe dem Ziel und den 4 nächstbefindlichen Gegnern zusätzlich 11–60 (Stufe 1–18) (+35% AP) (+20% zusätzlicher Angriffsschaden) magischen Schaden zufügen.",
+                    "markup": "Volibear erhält <number of=\"BuffDuration\">6</number> Sekunden lang <attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 AP)</number> Angriffstempo</attackSpeed>, wenn er mit einer Fähigkeit oder einem Angriff Schaden verursacht (kann bis zu 5-mal gesteigert werden).<br><br>Bei 5 Steigerungen werden Volibears Pranken mit Blitzen geladen, wodurch seine Angriffe dem Ziel und den 4 nächstbefindlichen Gegnern zusätzlich <magicDamage><number of=\"ChainLightningDamage\">11–60 (Stufe 1–18) (+35% AP) (+20% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> zufügen."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VolibearQ",
+            "name": "Donnernder Schlag",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Volibear erhält Lauftempo, wenn er sich auf Gegner zubewegt. Das erste Ziel seines Angriffs erleidet Schaden und wird betäubt.",
+            "description": "Volibear erhält für die nächsten 4 Sekunden 12/15.5/19/22.5/26% Lauftempo, das in Richtung gegnerischer Champions auf 24/31/38/45/52% verdoppelt wird. Während „Donnernder Schlag“ aktiv ist, verursacht Volibears nächster Angriff 10/20/30/40/50 (+100% AD) (+160% zusätzlicher Angriffsschaden) normalen Schaden und betäubt das Ziel 1 Sekunde(n) lang.\nWird Volibear von einem Gegner bewegungsunfähig gemacht, bevor er ein Ziel betäuben konnte, endet die Fähigkeit vorzeitig und setzt ihre Abklingzeit zurück.",
+            "details": "Volibear erhält 25 Angriffsreichweite für diesen Angriff.",
+            "markup": "Volibear erhält für die nächsten <number of=\"Duration\">4</number> Sekunden <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> Lauftempo</speed>, das in Richtung gegnerischer Champions auf <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed> verdoppelt wird. Während „Donnernder Schlag“ aktiv ist, verursacht Volibears nächster Angriff <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% AD) (+160% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> und <status>betäubt</status> das Ziel <number of=\"StunDuration\">1</number> Sekunde(n) lang.<br><br>Wird Volibear von einem Gegner <status>bewegungsunfähig</status> gemacht, bevor er ein Ziel <status>betäuben</status> konnte, endet die Fähigkeit vorzeitig und setzt ihre Abklingzeit zurück.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Lauftempo",
+                    "text": "12/15.5/19/22.5/26%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusADRatio": [
+                    1.6
+                ],
+                "BonusRange": [
+                    25
+                ],
+                "CDReset": [
+                    0
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxSpeed": [
+                    0.24,
+                    0.31,
+                    0.38,
+                    0.45,
+                    0.52
+                ],
+                "MinSpeed": [
+                    0.12,
+                    0.155,
+                    0.19,
+                    0.225,
+                    0.26
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ADRatioTooltip": {
+                    "text": "160% zusätzlicher Angriffsschaden",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "160% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "10/20/30/40/50 (+100% AD) (+160% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxSpeedCalc": {
+                    "text": "24/31/38/45/52%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.31,
+                                0.38,
+                                0.45,
+                                0.52
+                            ]
+                        }
+                    ]
+                },
+                "MinSpeedCalc": {
+                    "text": "12/15.5/19/22.5/26%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.155,
+                                0.19,
+                                0.225,
+                                0.26
+                            ]
+                        }
+                    ]
+                },
+                "{10404951}": {
+                    "text": "10/20/30/40/50 (+160% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioTooltip": {
+                            "text": "100% zusätzlicher Angriffsschaden",
+                            "parts": [
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "CalculatedDamage": {
+                            "text": "10/20/30/40/50 (+100% AD) (+100% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% AD",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "{10404951}": {
+                            "text": "10/20/30/40/50 (+100% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear erhält für die nächsten 4 Sekunden 12/15.5/19/22.5/26% Lauftempo, das in Richtung gegnerischer Champions auf 24/31/38/45/52% verdoppelt wird. Während „Donnernder Schlag“ aktiv ist, verursacht Volibears nächster Angriff 10/20/30/40/50 (+100% AD) (+100% zusätzlicher Angriffsschaden) normalen Schaden und betäubt das Ziel 1 Sekunde(n) lang.\nWird Volibear von einem Gegner bewegungsunfähig gemacht, bevor er ein Ziel betäuben konnte, endet die Fähigkeit vorzeitig und setzt ihre Abklingzeit zurück.",
+                    "markup": "Volibear erhält für die nächsten <number of=\"Duration\">4</number> Sekunden <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> Lauftempo</speed>, das in Richtung gegnerischer Champions auf <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed> verdoppelt wird. Während „Donnernder Schlag“ aktiv ist, verursacht Volibears nächster Angriff <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% AD) (+100% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> und <status>betäubt</status> das Ziel <number of=\"StunDuration\">1</number> Sekunde(n) lang.<br><br>Wird Volibear von einem Gegner <status>bewegungsunfähig</status> gemacht, bevor er ein Ziel <status>betäuben</status> konnte, endet die Fähigkeit vorzeitig und setzt ihre Abklingzeit zurück."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VolibearW",
+            "name": "Zerfleischen",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Volibear fügt einem Gegner Schaden zu, löst Treffereffekte aus und markiert ihn. Wirkt Volibear die Fähigkeit erneut auf den gleichen Gegner, verursacht er zusätzlichen Schaden und heilt sich.",
+            "description": "Volibear beißt einen Gegner, fügt ihm 5/30/55/80/105 (+110% AD) (+6% zusätzliches Leben) normalen Schaden zu und markiert ihn 8 Sekunden lang.\nWenn diese Fähigkeit gegen ein markiertes Ziel eingesetzt wird, wird der Schaden auf 7.5/45/82.5/120/157.5 (+165% AD) (+1.25/7.5/13.75/20/26.25% zusätzlicher Angriffsschaden) (+9% zusätzliches Leben) (+0.275% AD × zusätzlicher Angriffsschaden) (+0.015% zusätzlicher Angriffsschaden × zusätzliches Leben) erhöht und Volibear heilt sich um 20/35/50/65/80 plus 8/11/14/17/20% seines fehlenden Lebens.",
+            "details": "Der verstärkte Schaden skaliert mit (Schadensmultiplikator: 150% + 25%)\nDiese Fähigkeit löst Treffereffekte aus.\nDie Effektivität der Heilung beträgt bei Vasallen 50%.",
+            "markup": "Volibear beißt einen Gegner, fügt ihm <physicalDamage><number of=\"TotalDamage\">5/30/55/80/105 (+110% AD) (+6% zusätzliches Leben)</number> normalen Schaden</physicalDamage> zu und markiert ihn <number of=\"MarkDuration\">8</number> Sekunden lang.<br><br>Wenn diese Fähigkeit gegen ein markiertes Ziel eingesetzt wird, wird der Schaden auf <physicalDamage><number of=\"EmpoweredDamage\">7.5/45/82.5/120/157.5 (+165% AD) (+1.25/7.5/13.75/20/26.25% zusätzlicher Angriffsschaden) (+9% zusätzliches Leben) (+0.275% AD × zusätzlicher Angriffsschaden) (+0.015% zusätzlicher Angriffsschaden × zusätzliches Leben)</number></physicalDamage> erhöht und Volibear heilt sich um <healing><number of=\"BaseHeal\">20/35/50/65/80</number> plus <number of=\"PercentMissingHealthHealingRatio\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> seines fehlenden Lebens</healing>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "5/30/55/80/105"
+                },
+                {
+                    "name": "Grundheilung",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Prozentsatz des fehlenden Lebens",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    30,
+                    55,
+                    80,
+                    105
+                ],
+                "BaseHeal": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BonusHealthRatio": [
+                    0.06
+                ],
+                "HealPercent": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinionAndMonsterMod": [
+                    0.5
+                ],
+                "W2BonusADDamageMultiplier": [
+                    0.0025
+                ],
+                "W2DamageMultiplier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "7.5/45/82.5/120/157.5 (+165% AD) (+1.25/7.5/13.75/20/26.25% zusätzlicher Angriffsschaden) (+9% zusätzliches Leben) (+0.275% AD × zusätzlicher Angriffsschaden) (+0.015% zusätzlicher Angriffsschaden × zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                45,
+                                82.5,
+                                120,
+                                157.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "165% AD",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus ad",
+                            "text": "0.275% AD × zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.00275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.25/7.5/13.75/20/26.25% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.0125,
+                                0.075,
+                                0.1375,
+                                0.2,
+                                0.2625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus health",
+                            "text": "0.015% zusätzlicher Angriffsschaden × zusätzliches Leben",
+                            "values": [
+                                0.00015
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "9% zusätzliches Leben",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentMissingHealthHealingRatio": {
+                    "text": "8/11/14/17/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "5/30/55/80/105 (+110% AD) (+6% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                30,
+                                55,
+                                80,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% AD",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "6% zusätzliches Leben",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VolibearE",
+            "name": "Himmelsbrecher",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Volibear lässt einen Blitz am Zielort einschlagen, der Gegnern Schaden zufügt und sie verlangsamt. Befindet er sich im Wirkradius, wird ihm ein Schild gewährt.",
+            "description": "Volibear beschwört eine Donnerwolke, die einen Blitz entfesselt, der 80/110/140/170/200 (+70% AP) magischen Schaden plus 11/12/13/14/15% des maximalen Lebens als magischen Schaden verursacht und 2 Sekunden lang um 40% verlangsamt.\nWenn sich Volibear im Wirkbereich befindet, erhält er 3 Sekunden lang einen Schild in Höhe von 75% AP plus 14% seines maximalen Lebens.",
+            "details": "Schaden gegen Einheiten, die keine Champions sind, ist auf 150/265/380/495/610 (+70% AP) begrenzt.",
+            "markup": "Volibear beschwört eine Donnerwolke, die einen Blitz entfesselt, der <magicDamage><number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% AP)</number> magischen Schaden plus <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> des maximalen Lebens als magischen Schaden</magicDamage> verursacht und <number of=\"SlowDuration\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> <status>verlangsamt</status>.<br><br>Wenn sich Volibear im Wirkbereich befindet, erhält er <number of=\"ShieldDuration\">3</number> Sekunden lang einen <shield>Schild</shield> in Höhe von <number of=\"ShieldAPRatioTooltip\">75% AP</number> plus <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">14%</number> seines maximalen Lebens.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Schaden (%)",
+                    "text": "11/12/13/14/15%"
+                },
+                {
+                    "name": "Grenze für Monsterschaden",
+                    "text": "150/265/380/495/610"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCapBase": [
+                    150,
+                    265,
+                    380,
+                    495,
+                    610
+                ],
+                "PercentDamage": [
+                    0.11,
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15
+                ],
+                "ShieldAPRatio": [
+                    0.75
+                ],
+                "ShieldAmount": [
+                    0.14
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "APRatioTooltip": {
+                    "text": "70% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "80/110/140/170/200 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150/265/380/495/610 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                265,
+                                380,
+                                495,
+                                610
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAPRatioTooltip": {
+                    "text": "75% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "75% AP (+14% maximales Leben)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "14% maximales Leben",
+                            "values": [
+                                0.14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "80/110/140/170/200 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShieldAmount": [
+                            0.11
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValue": {
+                            "text": "75% AP (+11% maximales Leben)",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "11% maximales Leben",
+                                    "values": [
+                                        0.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear beschwört eine Donnerwolke, die einen Blitz entfesselt, der 80/110/140/170/200 (+70% AP) magischen Schaden plus 11/12/13/14/15% des maximalen Lebens als magischen Schaden verursacht und 2 Sekunden lang um 40% verlangsamt.\nWenn sich Volibear im Wirkbereich befindet, erhält er 3 Sekunden lang einen Schild in Höhe von 75% AP plus 11% seines maximalen Lebens.",
+                    "markup": "Volibear beschwört eine Donnerwolke, die einen Blitz entfesselt, der <magicDamage><number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% AP)</number> magischen Schaden plus <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> des maximalen Lebens als magischen Schaden</magicDamage> verursacht und <number of=\"SlowDuration\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> <status>verlangsamt</status>.<br><br>Wenn sich Volibear im Wirkbereich befindet, erhält er <number of=\"ShieldDuration\">3</number> Sekunden lang einen <shield>Schild</shield> in Höhe von <number of=\"ShieldAPRatioTooltip\">75% AP</number> plus <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">11%</number> seines maximalen Lebens."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VolibearR",
+            "name": "Sturmbringer",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                135,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Volibear springt zu einem Zielort, wodurch die Gegner unter ihm Schaden erleiden und verlangsamt werden. Er erhält dabei zusätzliches Leben. Gegnerische Türme in der Nähe seiner Landung werden vorübergehend deaktiviert.",
+            "description": "Volibear verwandelt sich und springt nach vorn, wodurch er 12 Sekunden lang 175/350/525 (+100% zusätzlicher Angriffsschaden) Leben und 50 Angriffsreichweite erhält.\nBei der Landung erschüttert Volibear den Boden, deaktiviert nahe Türme 2/3/4 Sekunden lang und fügt ihnen 300/500/700 (+125% AP) (+250% zusätzlicher Angriffsschaden) normalen Schaden zu. Nahe Gegner werden um 50% verlangsamt. Die Verlangsamung fällt über 1 Sekunde hinweg ab. Gegner, die sich direkt unter Volibear befinden, erleiden 300/500/700 (+125% AP) (+250% zusätzlicher Angriffsschaden) normalen Schaden.",
+            "markup": "Volibear verwandelt sich und springt nach vorn, wodurch er <number of=\"TransformDuration\">12</number> Sekunden lang <healing><number of=\"{d9a2963e}\">175/350/525 (+100% zusätzlicher Angriffsschaden)</number> Leben</healing> und <number of=\"BonusAttackRange\">50</number> Angriffsreichweite erhält.<br><br>Bei der Landung erschüttert Volibear den Boden, <status>deaktiviert</status> nahe Türme <number of=\"TowerDisableDuration\">2/3/4</number> Sekunden lang und fügt ihnen <physicalDamage><number of=\"TowerDamageTooltip\">300/500/700 (+125% AP) (+250% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu. Nahe Gegner werden um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> <status>verlangsamt</status>. Die Verlangsamung fällt über 1 Sekunde hinweg ab. Gegner, die sich direkt unter Volibear befinden, erleiden <physicalDamage><number of=\"SweetSpotDamageTooltip\">300/500/700 (+125% AP) (+250% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "Zusätzliches Leben",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Dauer der Turmdeaktivierung",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "160/135/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.25
+                ],
+                "BonusAttackRange": [
+                    50
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "HealthAmount": [
+                    175,
+                    350,
+                    525
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SweetSpotDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDisableDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "TransformDuration": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ADRatio": {
+                    "text": "250% zusätzlicher Angriffsschaden",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "250% zusätzlicher Angriffsschaden",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "APRatioTooltip": {
+                    "text": "125% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "SweetSpotDamageTooltip": {
+                    "text": "300/500/700 (+125% AP) (+250% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% zusätzlicher Angriffsschaden",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TowerDamageTooltip": {
+                    "text": "300/500/700 (+125% AP) (+250% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% zusätzlicher Angriffsschaden",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{4402b0fa}": {
+                    "text": "300/500/700 (+125% AP) (+250% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% zusätzlicher Angriffsschaden",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{d9a2963e}": {
+                    "text": "175/350/525 (+100% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duellant",
+        "Zäh"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02304
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VolibearBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "VolibearCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttackTower",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

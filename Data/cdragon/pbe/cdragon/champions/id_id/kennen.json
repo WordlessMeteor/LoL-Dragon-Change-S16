@@ -1,0 +1,941 @@
+{
+    "id": 85,
+    "alias": "Kennen",
+    "name": "Kennen",
+    "title": "the Heart of the Tempest",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/85.png",
+    "resource": "Energy",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 29,
+        "armorPerLevel": 4.95,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 580,
+        "healthPerLevel": 98,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KennenPassive",
+            "name": "Mark of the Storm",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_passive.png",
+            "ranks": 1,
+            "summary": "Kennen menerapkan stun pada musuh yang 3 kali terkena ability miliknya.",
+            "description": "Ability Kennen menerapkan stack selama 6 detik. Setelah mencapai 3 stack, musuh terkena Stun selama 1.25 detik, dan Kennen memperoleh 25 Energy.",
+            "details": "Jika musuh terkena Stun lebih dari sekali oleh ability ini dalam 6 detik, durasi Stun menjadi 0.5 detik.",
+            "markup": "Ability Kennen menerapkan stack selama <number of=\"MarkDuration\">6</number> detik. Setelah mencapai 3 stack, musuh terkena <status>Stun</status> selama <number of=\"StunDuration\">1.25</number> detik, dan Kennen memperoleh <keywordMajor><number of=\"EnergyRestore\">25</number> Energy</keywordMajor>.",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KennenShurikenHurlMissile1",
+            "name": "Thundering Shuriken",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.25,
+                5.5,
+                4.75,
+                4
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 Energy",
+            "range": [
+                950
+            ],
+            "summary": "Kennen melempar shuriken yang bergerak cepat ke arah tertentu, memberikan damage dan menambahkan Mark of the Storm pada lawan yang terkena hit.",
+            "description": "Kennen melempar shuriken, menghasilkan 75/125/175/225/275 (+75% AP) magic damage pada musuh pertama yang terkena hit.",
+            "markup": "Kennen melempar shuriken, menghasilkan <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+75% AP)</number> magic damage</magicDamage> pada musuh pertama yang terkena hit.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "7/6.25/5.5/4.75/4"
+                },
+                {
+                    "name": "Energy Cost",
+                    "text": "60/55/50/45/40"
+                },
+                {
+                    "name": "Damage",
+                    "text": "75/125/175/225/275"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "KennenShurikenHurlMissile1",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KennenBringTheLight",
+            "name": "Electrical Surge",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Energy",
+            "range": [
+                725
+            ],
+            "summary": "Kennen secara pasif menghasilkan damage ekstra dan menambahkan Mark of the Storm ke target setiap beberapa serangan, dan dia bisa mengaktifkan ability ini untuk menghasilkan damage dan menambahkan satu lagi Mark of the Storm ke target yang sudah ditandai.",
+            "description": "Pasif: Setiap Serangan ke-5 menghasilkan tambahan 35/45/55/65/75 (+35% AP) (+80/90/100/110/120% AD bonus) magic damage On-Hit.\nAktif: Kennen melepaskan gelombang listrik yang menghasilkan 70/95/120/145/170 (+80% AP) magic damage ke musuh di sekitar yang terkena Mark of the Storm.",
+            "details": "Pasif ini juga menerapkan Mark of the Storm dan dapat menghasilkan critical strike sebesar 49/63/77/91/105 (+49% AP) (+112/126/140/154/168% AD bonus) (+14/18/22/26/30 × critical strike damage bonus) (+14% AP × critical strike damage bonus) (+32/36/40/44/48% AD bonus × critical strike damage bonus) sebagai gantinya.\nMenyerang bangunan akan menumpuk stack pasif, tapi tidak akan menggunakannya. Skill aktif ini otomatis mengenai musuh di dalam area Slicing Maelstrom.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Setiap Serangan ke-5 menghasilkan tambahan <magicDamage><number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% AP) (+80/90/100/110/120% AD bonus)</number> magic damage</magicDamage>  <OnHit>On-Hit</OnHit>.<br><br><spellActive>Aktif:</spellActive> Kennen melepaskan gelombang listrik yang menghasilkan <magicDamage><number of=\"TotalDamageActive\">70/95/120/145/170 (+80% AP)</number> magic damage</magicDamage> ke musuh di sekitar yang terkena <spellName>Mark of the Storm</spellName>.<br>",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "13/11.25/9.5/7.75/6"
+                },
+                {
+                    "name": "Rasio AD Bonus",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Damage (pasif)",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Damage (aktif)",
+                    "text": "70/95/120/145/170"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.8
+                ],
+                "BaseDamageActive": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BaseOnHitDamage": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "bADRatio": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "70/95/120/145/170 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "35/45/55/65/75 (+35% AP) (+80/90/100/110/120% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80/90/100/110/120% AD bonus",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassiveCrit": {
+                    "text": "49/63/77/91/105 (+49% AP) (+112/126/140/154/168% AD bonus) (+14/18/22/26/30 × critical strike damage bonus) (+14% AP × critical strike damage bonus) (+32/36/40/44/48% AD bonus × critical strike damage bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                49,
+                                63,
+                                77,
+                                91,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "49% AP",
+                            "values": [
+                                0.49
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus crit damage",
+                            "text": "14% AP × critical strike damage bonus",
+                            "values": [
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "112/126/140/154/168% AD bonus",
+                            "values": [
+                                1.12,
+                                1.26,
+                                1.4,
+                                1.54,
+                                1.68
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus crit damage",
+                            "text": "32/36/40/44/48% AD bonus × critical strike damage bonus",
+                            "values": [
+                                0.32,
+                                0.36,
+                                0.4,
+                                0.44,
+                                0.48
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "14/18/22/26/30 × critical strike damage bonus",
+                            "values": [
+                                14,
+                                18,
+                                22,
+                                26,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioActive": [
+                            0.6
+                        ],
+                        "BaseDamageActive": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ],
+                        "bADRatio": [
+                            1.1,
+                            1.2,
+                            1.3,
+                            1.4,
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageActive": {
+                            "text": "70/90/110/130/150 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassive": {
+                            "text": "35/45/55/65/75 (+35% AP) (+110/120/130/140/150% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% AP",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110/120/130/140/150% AD bonus",
+                                    "values": [
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassiveCrit": {
+                            "text": "49/63/77/91/105 (+49% AP) (+154/168/182/196/210% AD bonus) (+14/18/22/26/30 × critical strike damage bonus) (+14% AP × critical strike damage bonus) (+44/48/52/56/60% AD bonus × critical strike damage bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        49,
+                                        63,
+                                        77,
+                                        91,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "49% AP",
+                                    "values": [
+                                        0.49
+                                    ]
+                                },
+                                {
+                                    "by": "ap*bonus crit damage",
+                                    "text": "14% AP × critical strike damage bonus",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "154/168/182/196/210% AD bonus",
+                                    "values": [
+                                        1.54,
+                                        1.68,
+                                        1.82,
+                                        1.96,
+                                        2.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "44/48/52/56/60% AD bonus × critical strike damage bonus",
+                                    "values": [
+                                        0.44,
+                                        0.48,
+                                        0.52,
+                                        0.56,
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "14/18/22/26/30 × critical strike damage bonus",
+                                    "values": [
+                                        14,
+                                        18,
+                                        22,
+                                        26,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Setiap Serangan ke-5 menghasilkan tambahan 35/45/55/65/75 (+35% AP) (+110/120/130/140/150% AD bonus) magic damage On-Hit.\nAktif: Kennen melepaskan gelombang listrik yang menghasilkan 70/90/110/130/150 (+60% AP) magic damage ke musuh di sekitar yang terkena Mark of the Storm.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Setiap Serangan ke-5 menghasilkan tambahan <magicDamage><number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% AP) (+110/120/130/140/150% AD bonus)</number> magic damage</magicDamage>  <OnHit>On-Hit</OnHit>.<br><br><spellActive>Aktif:</spellActive> Kennen melepaskan gelombang listrik yang menghasilkan <magicDamage><number of=\"TotalDamageActive\">70/90/110/130/150 (+60% AP)</number> magic damage</magicDamage> ke musuh di sekitar yang terkena <spellName>Mark of the Storm</spellName>.<br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KennenLightningRush",
+            "name": "Lightning Rush",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Energy",
+            "range": [
+                170
+            ],
+            "summary": "Kennen berubah menjadi bola petir, memungkinkannya menembus unit dan menerapkan Mark of the Storm. Kennen memperoleh tambahan Move Speed dalam wujud ini, dan attack speed saat keluar dari wujud ini.",
+            "description": "Kennen berubah menjadi bola petir, memperoleh 100% Move Speed, menghasilkan 80/120/160/200/240 (+80% AP) magic damage ke musuh yang ditembusnya, dan menjadi Ghost selama 2 detik. Jika Kennen memberikan damage setidaknya ke satu musuh, dia memperoleh 40 Energy.\nSetelah ability ini berakhir, Kennen memperoleh 50/65/80/95/110% Attack Speed selama 5 detik. Critical Strike memperpanjang durasi ini sebanyak 1 detik. Kennen bisa Recast untuk mengakhiri ability ini lebih awal.",
+            "details": "Unit Ghosted dapat menembus unit lain.\nMenghasilkan 65% damage ke minion dan monster jungle.\nDurasi tidak bisa diperpanjang melebihi nilai awalnya.",
+            "markup": "Kennen berubah menjadi bola petir, memperoleh <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number> Move Speed</speed>, menghasilkan <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% AP)</number> magic damage</magicDamage> ke musuh yang ditembusnya, dan menjadi Ghost selama <number of=\"DurationAsBall\">2</number> detik. Jika Kennen memberikan damage setidaknya ke satu musuh, dia memperoleh <number of=\"EnergyRefund\">40</number> Energy. <br><br>Setelah ability ini berakhir, Kennen memperoleh <attackSpeed><number of=\"TotalAS\" times=\"100\" unit=\"%\">50/65/80/95/110%</number> Attack Speed</attackSpeed> selama <number of=\"DurationAfterBall\">5</number> detik. Critical Strike memperpanjang durasi ini sebanyak <number of=\"CritDurationBonus\">1</number> detik. Kennen bisa <recast>Recast</recast> untuk mengakhiri ability ini lebih awal.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Damage",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Attack Speed",
+                    "text": "50/65/80/95/110%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CritDurationBonus": [
+                    1
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.65
+                ],
+                "DurationAfterBall": [
+                    5
+                ],
+                "DurationAsBall": [
+                    2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "TotalAS": [
+                    0.5,
+                    0.65,
+                    0.8,
+                    0.95,
+                    1.1
+                ],
+                "defenses": [
+                    0
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "KennenLRCancel",
+                    "name": "Lightning Rush Cancel",
+                    "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "Kamu bisa mengaktifkan Lightning Rush lagi sekarang untuk membatalkan spell saat ini.",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KennenShurikenStorm",
+            "name": "Slicing Maelstrom",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                550
+            ],
+            "summary": "Kennen memanggil badai yang menyerang champion musuh di sekitarnya dengan magic damage.",
+            "description": "Kennen melepaskan magical storm, menghasilkan 50/85/120 (+25% AP) magic damage ke semua musuh di sekitar setiap 0.5 detik, serta memperoleh tambahan 25/50/75 Armor dan 25/50/75 Magic Resist selama 3 detik. Serangan beruntun menghasilkan 10% damage tambahan untuk setiap serangan yang sudah diterima musuh sebelumnya.",
+            "details": "Musuh hanya bisa menerima maksimal 3 stack Mark of the Storm dari ability ini.",
+            "markup": "Kennen melepaskan magical storm, menghasilkan <magicDamage><number of=\"PerTickDamageCalculated\">50/85/120 (+25% AP)</number> magic damage</magicDamage> ke semua musuh di sekitar setiap <number of=\"KennenRTickRate\">0.5</number> detik, serta memperoleh tambahan <scaleArmor><number of=\"KennenRDefenses\">25/50/75</number> Armor</scaleArmor> dan <scaleMR><number of=\"KennenRDefenses\">25/50/75</number> Magic Resist</scaleMR> selama <number of=\"KennenRDuration\">3</number> detik. Serangan beruntun menghasilkan <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> damage tambahan untuk setiap serangan yang sudah diterima musuh sebelumnya.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "50/85/120"
+                },
+                {
+                    "name": "Bonus Armor",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "Bonus Magic Resist",
+                    "text": "25/50/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "KennenRDefenses": [
+                    25,
+                    50,
+                    75
+                ],
+                "KennenRDuration": [
+                    3
+                ],
+                "KennenRTickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "50/85/120 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.18
+                        ],
+                        "BaseDamage": [
+                            30,
+                            55,
+                            80
+                        ],
+                        "KennenRDefenses": [
+                            20,
+                            30,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "PerTickDamageCalculated": {
+                            "text": "30/55/80 (+18% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        55,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "18% AP",
+                                    "values": [
+                                        0.18
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kennen melepaskan magical storm, menghasilkan 30/55/80 (+18% AP) magic damage ke semua musuh di sekitar setiap 0.5 detik, serta memperoleh tambahan 20/30/40 Armor dan 20/30/40 Magic Resist selama 3 detik. Serangan beruntun menghasilkan 10% damage tambahan untuk setiap serangan yang sudah diterima musuh sebelumnya.",
+                    "markup": "Kennen melepaskan magical storm, menghasilkan <magicDamage><number of=\"PerTickDamageCalculated\">30/55/80 (+18% AP)</number> magic damage</magicDamage> ke semua musuh di sekitar setiap <number of=\"KennenRTickRate\">0.5</number> detik, serta memperoleh tambahan <scaleArmor><number of=\"KennenRDefenses\">20/30/40</number> Armor</scaleArmor> dan <scaleMR><number of=\"KennenRDefenses\">20/30/40</number> Magic Resist</scaleMR> selama <number of=\"KennenRDuration\">3</number> detik. Serangan beruntun menghasilkan <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> damage tambahan untuk setiap serangan yang sudah diterima musuh sebelumnya."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Burst",
+        "AoE"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01054
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

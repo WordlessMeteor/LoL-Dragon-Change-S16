@@ -1,0 +1,827 @@
+{
+    "id": 119,
+    "alias": "Draven",
+    "name": "Draven",
+    "title": "Đao Phủ Kiêu Hùng",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/119.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 29,
+        "armorPerLevel": 4.5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 550,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 675,
+        "healthPerLevel": 104,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 361,
+        "manaPerLevel": 39,
+        "manaRegen": 1.61,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 330,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DravenPassive",
+            "name": "Liên Minh Draven",
+            "icon": "game/assets/characters/draven/hud/icons2d/draven_passive.png",
+            "ranks": 1,
+            "summary": "Draven tích điểm Ngưỡng Mộ khi bắt được một Rìu Xoay hoặc tiêu diệt một lính, quái hay trụ. Hạ gục tướng địch cho Draven thêm vàng dựa theo số điểm Ngưỡng Mộ.",
+            "description": "Draven nhận 1 cộng dồn mỗi khi hạ gục đơn vị không phải tướng hoặc trụ, hay khi bắt thành công Rìu Xoay.\nDraven nhận thêm 25 vàng và thêm 2 vàng nữa với mỗi cộng dồn khi kết liễu tướng. Draven mất 50% số cộng dồn khi bị hạ gục.\nTổng Vàng Kiếm Được: 1 mỗi cộng dồn\nThưởng Cao Nhất: 1 mỗi cộng dồn",
+            "markup": "Draven nhận <number of=\"StackGain\">1</number> cộng dồn mỗi khi hạ gục đơn vị không phải tướng hoặc trụ, hay khi bắt thành công <keywordMajor>Rìu Xoay</keywordMajor>.<br><br>Draven nhận thêm <number of=\"PassiveGoldBase\">25</number> vàng và thêm <number of=\"PassiveGoldPerStack\">2</number> vàng nữa với mỗi cộng dồn khi kết liễu tướng. Draven mất <number of=\"PercentOfStacksLost\" unit=\"%\">50%</number> số cộng dồn khi bị hạ gục.<br><br>Tổng Vàng Kiếm Được: <statTracking><number of=\"DravenPassiveGoldEarned\">1 mỗi cộng dồn</number></statTracking><br>Thưởng Cao Nhất: <statTracking><number of=\"DravenPassiveHighestBounty\">1 mỗi cộng dồn</number></statTracking>",
+            "values": {
+                "CherryStackMultiplier": [
+                    5
+                ],
+                "CherryStacksPerRoundBeforeMultiplier": [
+                    10
+                ],
+                "PassiveGoldBase": [
+                    25
+                ],
+                "PassiveGoldPerStack": [
+                    2
+                ],
+                "PercentOfStacksLost": [
+                    50
+                ],
+                "StackGain": [
+                    1
+                ],
+                "StackGainEnemy": [
+                    10
+                ]
+            },
+            "formulas": {
+                "DravenPassiveGoldEarned": {
+                    "text": "1 mỗi cộng dồn",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 mỗi cộng dồn",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "DravenPassiveHighestBounty": {
+                    "text": "1 mỗi cộng dồn",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 mỗi cộng dồn",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveGoldBase": [
+                            40
+                        ],
+                        "PercentOfStacksLost": [
+                            30
+                        ]
+                    },
+                    "description": "Draven nhận 1 cộng dồn mỗi khi hạ gục đơn vị không phải tướng hoặc trụ, hay khi bắt thành công Rìu Xoay.\nDraven nhận thêm 40 vàng và thêm 2 vàng nữa với mỗi cộng dồn khi kết liễu tướng. Draven mất 30% số cộng dồn khi bị hạ gục.\nTổng Vàng Kiếm Được: 1 mỗi cộng dồn\nThưởng Cao Nhất: 1 mỗi cộng dồn",
+                    "markup": "Draven nhận <number of=\"StackGain\">1</number> cộng dồn mỗi khi hạ gục đơn vị không phải tướng hoặc trụ, hay khi bắt thành công <keywordMajor>Rìu Xoay</keywordMajor>.<br><br>Draven nhận thêm <number of=\"PassiveGoldBase\">40</number> vàng và thêm <number of=\"PassiveGoldPerStack\">2</number> vàng nữa với mỗi cộng dồn khi kết liễu tướng. Draven mất <number of=\"PercentOfStacksLost\" unit=\"%\">30%</number> số cộng dồn khi bị hạ gục.<br><br>Tổng Vàng Kiếm Được: <statTracking><number of=\"DravenPassiveGoldEarned\">1 mỗi cộng dồn</number></statTracking><br>Thưởng Cao Nhất: <statTracking><number of=\"DravenPassiveHighestBounty\">1 mỗi cộng dồn</number></statTracking>"
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveGoldBase": [
+                            40
+                        ],
+                        "PercentOfStacksLost": [
+                            30
+                        ]
+                    },
+                    "description": "Draven nhận 1 cộng dồn mỗi khi hạ gục đơn vị không phải tướng hoặc trụ, hay khi bắt thành công Rìu Xoay.\nDraven nhận thêm 40 vàng và thêm 2 vàng nữa với mỗi cộng dồn khi kết liễu tướng. Draven mất 30% số cộng dồn khi bị hạ gục.\nTổng Vàng Kiếm Được: 1 mỗi cộng dồn\nThưởng Cao Nhất: 1 mỗi cộng dồn",
+                    "markup": "Draven nhận <number of=\"StackGain\">1</number> cộng dồn mỗi khi hạ gục đơn vị không phải tướng hoặc trụ, hay khi bắt thành công <keywordMajor>Rìu Xoay</keywordMajor>.<br><br>Draven nhận thêm <number of=\"PassiveGoldBase\">40</number> vàng và thêm <number of=\"PassiveGoldPerStack\">2</number> vàng nữa với mỗi cộng dồn khi kết liễu tướng. Draven mất <number of=\"PercentOfStacksLost\" unit=\"%\">30%</number> số cộng dồn khi bị hạ gục.<br><br>Tổng Vàng Kiếm Được: <statTracking><number of=\"DravenPassiveGoldEarned\">1 mỗi cộng dồn</number></statTracking><br>Thưởng Cao Nhất: <statTracking><number of=\"DravenPassiveHighestBounty\">1 mỗi cộng dồn</number></statTracking>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "DravenSpinning",
+            "name": "Rìu Xoay",
+            "icon": "game/assets/characters/draven/hud/icons2d/draven_spinningaxe.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Năng Lượng",
+            "range": [
+                300
+            ],
+            "summary": "Đòn đánh kế tiếp của Draven sẽ gây thêm sát thương vật lí. Chiếc rìu sẽ nảy ra khỏi mục tiêu văng lên không trung. Nếu Draven bắt được nó, hắn sẽ tự động sẵn sàng để tung ra chiêu Rìu Xoay lần nữa. Draven có thể sẵn sàng cho tối đa hai chiếc Rìu Xoay.",
+            "description": "Draven chuẩn bị một Rìu Xoay, giúp Đòn đánh kế tiếp gây thêm 40/45/50/55/60 (+75/85/95/105/115% SMCK cộng thêm) sát thương vật lý và nảy bật lại lên không trung. Nếu Draven bắt thành công, hắn sẽ chuẩn bị thêm Rìu Xoay.\nDraven có thể giữ tối đa hai Rìu Xoay cùng lúc.",
+            "details": "Draven sẽ rơi Rìu Xoay nếu không tấn công trong vòng 6 giây. Tấn công trụ hoặc công trình sẽ không khiến Rìu Xoay của Draven bật nảy.",
+            "markup": "Draven chuẩn bị một <keywordMajor>Rìu Xoay</keywordMajor>, giúp Đòn đánh kế tiếp gây thêm <physicalDamage><number of=\"TotalDamage\">40/45/50/55/60 (+75/85/95/105/115% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và nảy bật lại lên không trung. Nếu Draven bắt thành công, hắn sẽ chuẩn bị thêm <keywordMajor>Rìu Xoay</keywordMajor>.<br><br>Draven có thể giữ tối đa hai <keywordMajor>Rìu Xoay</keywordMajor> cùng lúc.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Tỉ lệ SMCK cộng thêm",
+                    "text": "0.75/0.85/0.95/1.05/1.15%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADScaling": [
+                    0.75,
+                    0.85,
+                    0.95,
+                    1.05,
+                    1.15
+                ],
+                "AxeDuration": [
+                    5.75
+                ],
+                "BaseDamage": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ],
+                "DurationTOOLTIP": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/45/50/55/60 (+75/85/95/105/115% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                45,
+                                50,
+                                55,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75/85/95/105/115% SMCK cộng thêm",
+                            "values": [
+                                0.75,
+                                0.85,
+                                0.95,
+                                1.05,
+                                1.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADScaling": [
+                            0.7,
+                            0.8,
+                            0.9,
+                            1,
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "40/45/50/55/60 (+70/80/90/100/110% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        45,
+                                        50,
+                                        55,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70/80/90/100/110% SMCK cộng thêm",
+                                    "values": [
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Draven chuẩn bị một Rìu Xoay, giúp Đòn đánh kế tiếp gây thêm 40/45/50/55/60 (+70/80/90/100/110% SMCK cộng thêm) sát thương vật lý và nảy bật lại lên không trung. Nếu Draven bắt thành công, hắn sẽ chuẩn bị thêm Rìu Xoay.\nDraven có thể giữ tối đa hai Rìu Xoay cùng lúc.",
+                    "markup": "Draven chuẩn bị một <keywordMajor>Rìu Xoay</keywordMajor>, giúp Đòn đánh kế tiếp gây thêm <physicalDamage><number of=\"TotalDamage\">40/45/50/55/60 (+70/80/90/100/110% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và nảy bật lại lên không trung. Nếu Draven bắt thành công, hắn sẽ chuẩn bị thêm <keywordMajor>Rìu Xoay</keywordMajor>.<br><br>Draven có thể giữ tối đa hai <keywordMajor>Rìu Xoay</keywordMajor> cùng lúc."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "DravenSpinningAttack",
+                    "speed": 1700,
+                    "castRange": [
+                        387.5
+                    ]
+                },
+                {
+                    "spell": "DravenSpinningAttack2",
+                    "speed": 1700,
+                    "castRange": [
+                        387.5
+                    ]
+                },
+                {
+                    "spell": "DravenSpinningAttack2Crit",
+                    "speed": 1700,
+                    "castRange": [
+                        387.5
+                    ]
+                },
+                {
+                    "spell": "DravenSpinningAttackCrit",
+                    "speed": 1700,
+                    "castRange": [
+                        387.5
+                    ]
+                },
+                {
+                    "spell": "DravenSpinningReturn",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 1.2,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "DravenSpinningReturnCatch",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.8666,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "DravenSpinningReturnLeftAxe",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 1.2,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DravenFury",
+            "name": "Xung Huyết",
+            "icon": "game/assets/characters/draven/hud/icons2d/draven_bloodrage.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                35,
+                30,
+                25,
+                20
+            ],
+            "costText": "40/35/30/25/20 Năng Lượng",
+            "range": [
+                1000
+            ],
+            "summary": "Draven nhận thêm Tốc độ Di chuyển và Tốc độ đánh. Lượng Tốc độ Di chuyển cộng thêm sẽ giảm dần theo thời gian. Bắt lại chiếc Rìu Xoay sẽ hoàn thành thời gian hồi chiêu Xung Huyết.",
+            "description": "Draven nhận hiệu ứng Bóng Mờ, tăng 50/55/60/65/70% Tốc Độ Di Chuyển giảm dần trong 1.5 giây và 20/25/30/35/40% Tốc Độ Đánh trong 3 giây.\nKhi Draven bắt được Rìu Xoay, Hồi Chiêu của Kỹ Năng này sẽ được làm mới.",
+            "details": "Đơn vị đang có hiệu ứng Bóng Mờ, có thể đi xuyên qua các đơn vị khác.",
+            "markup": "Draven nhận hiệu ứng Bóng Mờ, tăng <speed><number of=\"Temp_MSMod\" unit=\"%\">50/55/60/65/70%</number> Tốc Độ Di Chuyển</speed> giảm dần trong <number of=\"Temp_MSDuration\">1.5</number> giây và <attackSpeed><number of=\"Temp_AS\" unit=\"%\">20/25/30/35/40%</number> Tốc Độ Đánh</attackSpeed> trong <number of=\"Temp_ASDuration\">3</number> giây.<br><br>Khi Draven bắt được <keywordMajor>Rìu Xoay</keywordMajor>, Hồi Chiêu của Kỹ Năng này sẽ được làm mới.",
+            "levelUp": [
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "40/35/30/25/20"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "MoveSpeed": [
+                    0.5,
+                    0.55,
+                    0.6,
+                    0.65,
+                    0.7
+                ],
+                "MoveSpeedDuration": [
+                    1.5
+                ],
+                "Temp_AS": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "Temp_ASDuration": [
+                    3
+                ],
+                "Temp_MSDecay": [
+                    -0.062,
+                    -0.069,
+                    -0.075,
+                    -0.081,
+                    -0.087
+                ],
+                "Temp_MSDuration": [
+                    1.5
+                ],
+                "Temp_MSMod": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "DravenDoubleShot",
+            "name": "Dạt Ra",
+            "icon": "game/assets/characters/draven/hud/icons2d/draven_twinaxe.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Năng Lượng",
+            "range": [
+                1050
+            ],
+            "summary": "Draven quẳng chiếc rìu ra, gây sát thương vật lí lên những mục tiêu bị trúng phải và hất chúng sang một bên. Ngoài ra nạn nhân cũng bị làm chậm.",
+            "description": "Draven ném một chiếc rìu ngang gây 75/110/145/180/215 (+50% SMCK cộng thêm) sát thương vật lý, Đẩy Lùi và Làm Chậm 20/25/30/35/40% trong 2 giây.",
+            "markup": "Draven ném một chiếc rìu ngang gây <physicalDamage><number of=\"TotalDamage\">75/110/145/180/215 (+50% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>, <status>Đẩy Lùi</status> và <status>Làm Chậm</status> <number of=\"SlowAmount\" unit=\"%\">20/25/30/35/40%</number> trong <number of=\"SlowDuration\">2</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "KnockbackDuration": [
+                    0.5
+                ],
+                "SlowAmount": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/110/145/180/215 (+50% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% SMCK cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "DravenDoubleShotMissile",
+                    "speed": 1400,
+                    "width": 130,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DravenRCast",
+            "name": "Lốc Xoáy Tử Vong",
+            "icon": "game/assets/characters/draven/hud/icons2d/draven_whirlingdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                20000
+            ],
+            "summary": "Draven ném hai chiếc rìu khổng lồ gây sát thương vật lý lên những kẻ địch chúng đi qua. Lốc Xoáy Tử Vong sẽ từ từ đổi chiều và quay trở về Draven sau khi trúng một mục tiêu. Draven cũng có thể kích hoạt kỹ năng này trong khi lưỡi rìu đang bay để thu nó về sớm hơn. Gây ít sát thương hơn với mỗi kẻ địch nó đi qua và tái tạo lại khi đổi hướng. Kết liễu ngay lập tức kẻ địch có ít máu hơn số cộng dồn Ngưỡng Mộ của Draven.",
+            "description": "Draven ném hai chiếc rìu to bản của mình đi để gây 200/300/400 (+110/130/150% SMCK cộng thêm) sát thương vật lý. Khi trúng vào tướng hoặc Tái kích hoạt, cặp rìu sẽ đổi hướng quay trở lại phía Draven. Rìu sẽ gây ít hơn 5% sát thương với mỗi kẻ địch trúng phải, xuống tối thiểu 50%.\nNếu Lốc Xoáy Tử Vong khiến máu kẻ địch xuống dưới 100% lượng cộng dồn Liên Minh Draven của Draven (1 mỗi cộng dồn), hắn sẽ hành quyết chúng.",
+            "details": "Giảm sát thương sẽ được tái tạo khi rìu đổi hướng.\nSố lần Lốc Xoáy Tử Vong hành quyết kẻ địch: @f1@",
+            "markup": "Draven ném hai chiếc rìu to bản của mình đi để gây <physicalDamage><number of=\"RCalculatedDamage\">200/300/400 (+110/130/150% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>. Khi trúng vào tướng hoặc <recast>Tái kích hoạt</recast>, cặp rìu sẽ đổi hướng quay trở lại phía Draven. Rìu sẽ gây ít hơn <number of=\"RDamageReductionPerHit\" times=\"100\" unit=\"%\">5%</number> sát thương với mỗi kẻ địch trúng phải, xuống tối thiểu <number of=\"RMinDamagePercent\" unit=\"%\">50%</number>.<br><br>Nếu <keywordMajor>Lốc Xoáy Tử Vong</keywordMajor> khiến máu kẻ địch xuống dưới <number of=\"RPassiveStacksCoefficient\" times=\"100\" unit=\"%\">100%</number> lượng cộng dồn <keywordMajor>Liên Minh Draven</keywordMajor> của Draven  (<number of=\"RPassiveTrueDamage\">1 mỗi cộng dồn</number>), hắn sẽ hành quyết chúng.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "100/90/80"
+                },
+                {
+                    "name": "Tỉ lệ SMCK cộng thêm",
+                    "text": "110/130/150%"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RCoefficient": [
+                    1.1,
+                    1.3,
+                    1.5
+                ],
+                "RDamageReductionPerHit": [
+                    0.05
+                ],
+                "RMinDamagePercent": [
+                    50
+                ],
+                "RPassiveStacksCoefficient": [
+                    1
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "200/300/400 (+110/130/150% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110/130/150% SMCK cộng thêm",
+                            "values": [
+                                1.1,
+                                1.3,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "RPassiveTrueDamage": {
+                    "text": "1 mỗi cộng dồn",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 mỗi cộng dồn",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "DravenR",
+                    "movement": "slowing",
+                    "speed": 2000,
+                    "width": 160,
+                    "minSpeed": 2000,
+                    "maxSpeed": 2000,
+                    "acceleration": 4500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Dùng Đòn Đánh Thường",
+        "Dồn Sát Thương"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0195
+        }
+    ],
+    "attack": {
+        "castTime": 0.22996159,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DravenBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.23,
+            "totalTime": 1.473,
+            "spellSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "DravenCritAttack",
+            "spellSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "DravenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "DravenAttackP_L",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "DravenAttackP_R",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1034 @@
+{
+    "id": 126,
+    "alias": "Jayce",
+    "name": "ジェイス",
+    "title": "未来への希望",
+    "roles": [
+        "fighter",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/126.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 200,
+        "armor": 22,
+        "armorPerLevel": 5,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 4.25,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 109,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 375,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JaycePassive",
+            "name": "ヘクステック・コンデンサー",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycep_melee.png",
+            "ranks": 1,
+            "summary": "武器を切り替えると少しの間移動速度が増加する。",
+            "description": "ジェイスはチャンピオンレベル1から「マーキュリーキャノン/マーキュリーハンマー」を使って、近接武器と遠隔武器を切り替えられる。武器を切り替えるとすべてのスキルも変化し、0.75秒間、移動速度が30増加する。",
+            "markup": "ジェイスはチャンピオンレベル1から<spellName>「マーキュリーキャノン/マーキュリーハンマー」</spellName>を使って、近接武器と遠隔武器を切り替えられる。武器を切り替えるとすべてのスキルも変化し、<number of=\"MovementSpeedDuration\">0.75</number>秒間、<speed>移動速度が<number of=\"FlatMovementSpeed\">30</number></speed>増加する。",
+            "values": {
+                "FlatMovementSpeed": [
+                    30
+                ],
+                "MovementSpeedDuration": [
+                    0.75
+                ]
+            },
+            "missiles": [
+                {
+                    "spell": "JaycePassiveRangedAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        485.6
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JayceToTheSkies",
+            "name": "スカイバスター/ショックブラスト",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                600
+            ],
+            "summary": "ハンマーモード: 敵に飛びかかって物理ダメージとスロウ効果を与える。\nキャノンモード: 電流の玉を発射し、敵に命中するか最大射程に達すると爆発して、範囲内の敵ユニットに物理ダメージを与える。",
+            "description": "マーキュリーハンマー: 敵に飛びかかって、周囲の敵に60/110/160/210/260/310 (+135% 増加攻撃力)の物理ダメージを与え、2秒間35/40/45/50/55/60%のスロウ効果を与える。",
+            "details": "ジャングルモンスターには10の追加ダメージを与える。",
+            "markup": "<keywordMajor>マーキュリーハンマー:</keywordMajor> 敵に飛びかかって、周囲の敵に<physicalDamage><number of=\"Damage\">60/110/160/210/260/310 (+135% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、<number of=\"SlowDuration\">2</number>秒間<number of=\"Slow\" times=\"-100\" unit=\"%\">35/40/45/50/55/60%</number>の<status>スロウ効果</status>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/110/160/210/260/310"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "16/14/12/10/8/6"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "35/40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "MonsterBonusDamage": [
+                    10
+                ],
+                "Slow": [
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/110/160/210/260/310 (+135% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% 増加攻撃力",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "JayceShockBlast",
+                    "name": "ショックブラスト",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        8
+                    ],
+                    "cost": [
+                        55,
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "55/60/65/70/75/80 マナ",
+                    "range": [
+                        1050
+                    ],
+                    "summary": "電流の玉を発射し、敵に命中するか最大射程に達すると爆発して、範囲内にいる敵ユニットに物理ダメージを与える。",
+                    "description": "マーキュリーキャノン: 電流の玉を発射し、最初に命中した敵とその周囲のすべての敵に80/121/162/203/244/285 (+130% 増加攻撃力)の物理ダメージを与える。この玉は「アクセルゲート」を通過すると射程と速度が上昇し、ダメージが112/169.4/226.8/284.2/341.6/399 (+182% 増加攻撃力)に増加する。",
+                    "details": "ジャングルモンスターには10の追加ダメージを与える。",
+                    "markup": "<keywordMajor>マーキュリーキャノン</keywordMajor>: 電流の玉を発射し、最初に命中した敵とその周囲のすべての敵に<physicalDamage><number of=\"Damage\">80/121/162/203/244/285 (+130% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。この玉は<spellName>「アクセルゲート」</spellName>を通過すると射程と速度が上昇し、ダメージが<physicalDamage><number of=\"EmpoweredDamage\">112/169.4/226.8/284.2/341.6/399 (+182% 増加攻撃力)</number></physicalDamage>に増加する。",
+                    "levelUp": [
+                        {
+                            "name": "ダメージ",
+                            "text": "80/121/162/203/244/285"
+                        },
+                        {
+                            "name": "マナコスト",
+                            "text": "55/60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ADRatio": [
+                            1.3
+                        ],
+                        "BaseDamage": [
+                            80,
+                            121,
+                            162,
+                            203,
+                            244,
+                            285
+                        ],
+                        "EmpowerMultiplier": [
+                            1.4
+                        ],
+                        "MonsterBonusDamage": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "80/121/162/203/244/285 (+130% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        121,
+                                        162,
+                                        203,
+                                        244,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "130% 増加攻撃力",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "EmpoweredDamage": {
+                            "text": "112/169.4/226.8/284.2/341.6/399 (+182% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        112,
+                                        169.4,
+                                        226.8,
+                                        284.2,
+                                        341.6,
+                                        399
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "182% 増加攻撃力",
+                                    "values": [
+                                        1.82
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.2143,
+                    "missiles": [
+                        {
+                            "spell": "JayceShockBlastMis",
+                            "speed": 1450,
+                            "width": 70,
+                            "castRange": [
+                                1300
+                            ]
+                        },
+                        {
+                            "spell": "JayceShockBlastWallMis",
+                            "speed": 2350,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        1050
+                    ],
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JayceStaticField",
+            "name": "ライトニング/ハイパーチャージ",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                285
+            ],
+            "summary": "ハンマーモード:\n自動効果: 攻撃のたびにマナが回復する。\n発動効果: 雷のフィールドを発生させ、周囲の敵に数秒間ダメージを与える。\nキャノンモード: 爆発的なエネルギーを得て、次の数回の攻撃速度が最大まで増加する。",
+            "description": "マーキュリーハンマー - 自動効果: 「マーキュリーハンマー」による通常攻撃はマナを15/17/19/21/23/25回復する。\nマーキュリーハンマー - 発動効果: 電気のオーラを身にまとい、4秒かけて140/200/260/320/380/440 (+100% 魔力)の魔法ダメージを与える。",
+            "details": "マーキュリーキャノン: キャノンをオーバーチャージして、次の3回の通常攻撃の攻撃速度が最大になる。この通常攻撃は70/78/86/94/102/110% 攻撃力の物理ダメージを与える。",
+            "markup": "<keywordMajor>マーキュリーハンマー - 自動効果:</keywordMajor> <keywordMajor>「マーキュリーハンマー」</keywordMajor>による通常攻撃は<scaleMana>マナを<number of=\"ManaGain\">15/17/19/21/23/25</number></scaleMana>回復する。<br><br><keywordMajor>マーキュリーハンマー - 発動効果:</keywordMajor> 電気のオーラを身にまとい、<number of=\"Duration\">4</number>秒かけて<magicDamage><number of=\"Damage\">140/200/260/320/380/440 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "140/200/260/320/380/440"
+                },
+                {
+                    "name": "マナ回復",
+                    "text": "15/17/19/21/23/25"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    140,
+                    200,
+                    260,
+                    320,
+                    380,
+                    440
+                ],
+                "Duration": [
+                    4
+                ],
+                "ManaGain": [
+                    15,
+                    17,
+                    19,
+                    21,
+                    23,
+                    25
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "140/200/260/320/380/440 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                200,
+                                260,
+                                320,
+                                380,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "JayceHyperCharge",
+                    "name": "ハイパーチャージ",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        13,
+                        11.4,
+                        9.8,
+                        8.2,
+                        6.6,
+                        5
+                    ],
+                    "cost": [
+                        40
+                    ],
+                    "costText": "40 マナ",
+                    "range": [
+                        50000
+                    ],
+                    "summary": "爆発的なエネルギーを得て、次の数回の攻撃速度が最大まで増加する。",
+                    "description": "マーキュリーキャノン: キャノンをオーバーチャージして、次の3回の通常攻撃の攻撃速度が最大になる。この通常攻撃は70/78/86/94/102/110% 攻撃力の物理ダメージを与える。",
+                    "details": "マーキュリーハンマー - 自動効果: 「マーキュリーハンマー」による通常攻撃はマナを15/17/19/21/23/25回復する。\nマーキュリーハンマー - 発動効果: 電気のオーラを身にまとい、4秒かけて140/200/260/320/380/440 (+100% 魔力)の魔法ダメージを与える。",
+                    "markup": "<keywordMajor>マーキュリーキャノン:</keywordMajor> キャノンをオーバーチャージして、次の<number of=\"NumAttacks\">3</number>回の通常攻撃の<attackSpeed>攻撃速度</attackSpeed>が最大になる。この通常攻撃は<physicalDamage><number of=\"ActualDamage\">70/78/86/94/102/110% 攻撃力</number>の物理ダメージ</physicalDamage>を与える。",
+                    "levelUp": [
+                        {
+                            "name": "1撃ごとの攻撃力反映率",
+                            "text": "70/78/86/94/102/110%"
+                        },
+                        {
+                            "name": "クールダウン",
+                            "text": "13/11.4/9.8/8.2/6.6/5"
+                        }
+                    ],
+                    "values": {
+                        "DamagePerc": [
+                            0.7,
+                            0.78,
+                            0.86,
+                            0.94,
+                            1.02,
+                            1.1
+                        ],
+                        "Duration": [
+                            3.6
+                        ],
+                        "NumAttacks": [
+                            3
+                        ],
+                        "PercentIncreasedAS": [
+                            3.6
+                        ]
+                    },
+                    "formulas": {
+                        "ActualDamage": {
+                            "text": "70/78/86/94/102/110% 攻撃力",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "70/78/86/94/102/110% 攻撃力",
+                                    "values": [
+                                        0.7,
+                                        0.78,
+                                        0.86,
+                                        0.94,
+                                        1.02,
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "URF": {
+                            "values": {
+                                "PercentIncreasedAS": [
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "JayceHyperChargeRangedAttack",
+                            "speed": 1800,
+                            "castRange": [
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                284.6
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        50000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                285
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JayceThunderingBlow",
+            "name": "サンダーブロー/アクセルゲート",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 マナ",
+            "range": [
+                240
+            ],
+            "summary": "ハンマーモード: 敵に魔法ダメージを与え、わずかに突き飛ばす。\nキャノンモード: そこを通過したすべての味方チャンピオンの移動速度が増加する「アクセルゲート」を配備する。「ショックブラスト」が「アクセルゲート」を通過すると、弾速、射程、ダメージが増加する。",
+            "description": "ハンマーフォーム: ハンマーを振って対象をノックバックさせ、100% 増加攻撃力(+最大体力の8/10.8/13.6/16.4/19.2/22%)の魔法ダメージを与える。",
+            "details": "「マーキュリーハンマー」によるこの攻撃は、ジャングルモンスターに対して最大200/300/400/500/600/700の魔法ダメージを与える。",
+            "markup": "<keywordMajor>ハンマーフォーム</keywordMajor>: ハンマーを振って対象を<status>ノックバック</status>させ、<magicDamage><number of=\"FlatDamage\">100% 増加攻撃力</number>(+最大体力の<number of=\"PercHPDamage\" times=\"100\" unit=\"%\">8/10.8/13.6/16.4/19.2/22%</number>)の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "最大体力 %",
+                    "text": "8/10.8/13.6/16.4/19.2/22%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "20/18/16/14/12/10"
+                },
+                {
+                    "name": "モンスターへのダメージ上限",
+                    "text": "200/300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "KnockbackDistance": [
+                    600
+                ],
+                "KnockbackDuration": [
+                    0.35
+                ],
+                "MonsterCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "PercHPDamage": [
+                    0.08,
+                    0.108,
+                    0.136,
+                    0.164,
+                    0.192,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "100% 増加攻撃力",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "JayceAccelerationGate",
+                    "name": "アクセルゲート",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        16
+                    ],
+                    "cost": [
+                        50
+                    ],
+                    "costText": "50 マナ",
+                    "range": [
+                        685
+                    ],
+                    "summary": "「アクセルゲート」を設置し、そこを通過したすべての味方チャンピオンの移動速度が増加する。\n「ショックブラスト」が「アクセルゲート」を通過すると、弾速、射程距離、ダメージが増加する。",
+                    "description": "マーキュリーキャノン: 4秒間、アクセルゲートを設置し、通過した味方チャンピオンの移動速度を35/40/45/50/55/60%増加させる。増加した移動速度は3秒かけて元に戻る。",
+                    "details": "ハンマーフォーム: ハンマーを振って対象をノックバックさせ、100% 増加攻撃力(+最大体力の8/10.8/13.6/16.4/19.2/22%)の魔法ダメージを与える。",
+                    "markup": "<keywordMajor>マーキュリーキャノン</keywordMajor>: <number of=\"Duration\">4</number>秒間、アクセルゲートを設置し、通過した味方チャンピオンの<speed>移動速度を<number of=\"MovementSpeed\" times=\"100\" unit=\"%\">35/40/45/50/55/60%</number></speed>増加させる。増加した移動速度は<number of=\"HasteDuration\">3</number>秒かけて元に戻る。",
+                    "levelUp": [
+                        {
+                            "name": "移動速度",
+                            "text": "35/40/45/50/55/60%"
+                        }
+                    ],
+                    "values": {
+                        "Duration": [
+                            4
+                        ],
+                        "GateVisionSegments": [
+                            10
+                        ],
+                        "GateWidth": [
+                            750
+                        ],
+                        "HasteDuration": [
+                            3
+                        ],
+                        "MovementSpeed": [
+                            0.35,
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ],
+                        "ShockBlastAmp": [
+                            0.4
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        685
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                240
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JayceStanceHtG",
+            "name": "マーキュリーキャノン/マーキュリーハンマー",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_ranged.png",
+            "ranks": 3,
+            "cooldown": [
+                6
+            ],
+            "costText": "コスト無し",
+            "range": [
+                600
+            ],
+            "summary": "ハンマーモード: 「マーキュリーハンマー」が「マーキュリーキャノン」に切り替わり、スキルが変化すると同時に射程距離が広がる。モード変更後の最初の一撃には、対象の物理防御と魔法防御を低下させる効果がつく。\nキャノンモード: 「マーキュリーキャノン」が「マーキュリーハンマー」に切り替わり、変化と同時に物理防御と魔法防御が増加する。モード変更後の最初の一撃には魔法ダメージが追加される。",
+            "description": "マーキュリーハンマー: 武器を「マーキュリーキャノン」に切り替えて射程距離が増加する。この際にスキルも切り替わる。また、次の通常攻撃が5秒間、魔法防御と物理防御を20/25/30/35% (レベル 1/6/11/16)低下させる。",
+            "details": "マーキュリーキャノン: 武器を「マーキュリーハンマー」に切り替えて近接攻撃の射程に変化する。この際にスキルも切り替わり、5/12/19/26 (レベル 1/6/11/16) (+7.5% 増加攻撃力)の物理防御と魔法防御を獲得する。また、次の通常攻撃が25/60/95/130 (レベル 1/6/11/16) (+30% 増加攻撃力)の魔法ダメージを追加で与える。",
+            "markup": "<keywordMajor>マーキュリーハンマー</keywordMajor>: 武器を<keywordMajor>「マーキュリーキャノン」</keywordMajor>に切り替えて射程距離が増加する。この際にスキルも切り替わる。また、次の通常攻撃が<number of=\"ShredDuration\">5</number>秒間、<scaleMR>魔法防御</scaleMR>と<scaleArmor>物理防御を<number of=\"RangedFormShred\" times=\"100\" unit=\"%\">20/25/30/35% (レベル 1/6/11/16)</number></scaleArmor>低下させる。",
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "RangedFormRangeIncrease": [
+                    375
+                ],
+                "ShredDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "25/60/95/130 (レベル 1/6/11/16) (+30% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                95,
+                                95,
+                                95,
+                                95,
+                                95,
+                                130,
+                                130,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 増加攻撃力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RangedFormShred": {
+                    "text": "20/25/30/35% (レベル 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.35,
+                                0.35,
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "Resists": {
+                    "text": "5/12/19/26 (レベル 1/6/11/16) (+7.5% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                26,
+                                26,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% 増加攻撃力",
+                            "values": [
+                                0.075
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "JayceStanceGtH",
+                    "name": "マーキュリーハンマー/マーキュリーキャノン",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_melee.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "コスト無し",
+                    "range": [
+                        600
+                    ],
+                    "summary": "「マーキュリーキャノン」が「マーキュリーハンマー」に切り替わり、スキルが変化すると同時に、物理防御と魔法防御が増加する。モード変更後の最初の一撃には魔法ダメージが追加される。",
+                    "description": "マーキュリーキャノン: 武器を「マーキュリーハンマー」に切り替えて近接攻撃の射程に変化する。この際にスキルも切り替わり、5/12/19/26 (レベル 1/6/11/16) (+7.5% 増加攻撃力)の物理防御と魔法防御を獲得する。また、次の通常攻撃が25/60/95/130 (レベル 1/6/11/16) (+30% 増加攻撃力)の魔法ダメージを追加で与える。",
+                    "details": "マーキュリーハンマー: 武器を「マーキュリーキャノン」に切り替えて射程距離が増加する。この際にスキルも切り替わる。また、次の通常攻撃が5秒間、魔法防御と物理防御を20/25/30/35% (レベル 1/6/11/16)低下させる。",
+                    "markup": "<keywordMajor>マーキュリーキャノン:</keywordMajor> 武器を<keywordMajor>「マーキュリーハンマー」</keywordMajor>に切り替えて近接攻撃の射程に変化する。この際にスキルも切り替わり、<scaleArmor><number of=\"JayceStanceHtG:Resists\">5/12/19/26 (レベル 1/6/11/16) (+7.5% 増加攻撃力)</number>の物理防御</scaleArmor>と<scaleMR>魔法防御</scaleMR>を獲得する。また、次の通常攻撃が<magicDamage><number of=\"JayceStanceHtG:Damage\">25/60/95/130 (レベル 1/6/11/16) (+30% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を追加で与える。",
+                    "formulas": {
+                        "JayceStanceHtG:Damage": {
+                            "text": "25/60/95/130 (レベル 1/6/11/16) (+30% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        130,
+                                        130,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "30% 増加攻撃力",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "JayceStanceHtG:Resists": {
+                            "text": "5/12/19/26 (レベル 1/6/11/16) (+7.5% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        26,
+                                        26,
+                                        26
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7.5% 増加攻撃力",
+                                    "values": [
+                                        0.075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        600
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "変身",
+        "長射程"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02459
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.02148
+        }
+    ],
+    "attack": {
+        "castTime": 0.1443769
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JayceBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "JayceCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

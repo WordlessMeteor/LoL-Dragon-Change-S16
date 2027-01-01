@@ -1,0 +1,664 @@
+{
+    "id": 60079,
+    "alias": "Jade_Gragas",
+    "name": "Γκράγκας",
+    "title": "Ο Καβγατζής",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60079.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 23.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 59.155,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.05,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 523,
+        "healthPerLevel": 89,
+        "healthRegen": 1.62,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 30,
+        "mana": 268,
+        "manaPerLevel": 47,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 185,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GragasPassive",
+            "name": "Φτηνά Ποτά",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragaspassiveheal.png",
+            "ranks": 1,
+            "summary": "Με τη χρήση ικανότητας, ο Γκράγκας πίνει μια γουλιά και επαναφέρει ένα μέρος της Ζωής του.",
+            "description": "Κάθε φορά που ο Γκράγκας χρησιμοποιεί μια ικανότητα, ανακτά 2% μέγιστης Ζωής Ζωή μέσα σε 4 δευτ.",
+            "markup": "Κάθε φορά που ο Γκράγκας χρησιμοποιεί μια ικανότητα, ανακτά <healing><number of=\"HealAmount\">2% μέγιστης Ζωής</number> Ζωή</healing> μέσα σε <number of=\"HealDuration\">4</number> δευτ.",
+            "values": {
+                "HealDuration": [
+                    4
+                ],
+                "HealRatio": [
+                    0.02
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "2% μέγιστης Ζωής",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "2% μέγιστης Ζωής",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{f5ba9851}": {
+                    "text": "0.5% μέγιστης Ζωής",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% μέγιστης Ζωής",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GragasQ",
+            "name": "Κύλιση Βαρελιού",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragasbarrelroll.png",
+            "ranks": 5,
+            "cooldown": [
+                12.5,
+                11.5,
+                10.5,
+                9.5,
+                8.5
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Μάνα",
+            "range": [
+                1100
+            ],
+            "summary": "Ο Γκράγκας κυλάει ένα βαρέλι που ανατινάζεται μετά από λίγο, προκαλώντας ζημιά και μειώνοντας την Ταχύτητα Επίθεσης. Κάντε νέα χρήση για να ανατινάξετε το βαρέλι νωρίτερα.",
+            "description": "Ο Γκράγκας κυλάει ένα βαρέλι που ανατινάζεται μετά από 5 δευτερόλεπτα, προκαλώντας 75/125/175/225/275 (+90% Ισχύος Ικανότητας) Μαγική Ζημιά και μειώνοντας την Ταχύτητα Επίθεσης κατά 20/25/30/35/40% για 4 δευτερόλεπτα.\nΕπανάληψη χρήσης: Πυροδοτήστε το βαρέλι νωρίτερα.",
+            "markup": "Ο Γκράγκας κυλάει ένα βαρέλι που ανατινάζεται μετά από <number of=\"BarrelDuration\">5</number> δευτερόλεπτα, προκαλώντας <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+90% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>μειώνοντας την Ταχύτητα Επίθεσης</status> κατά <number of=\"ASDebuff\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number> για <number of=\"DebuffDuration\">4</number> δευτερόλεπτα.<br><br><recast>Επανάληψη χρήσης</recast>: Πυροδοτήστε το βαρέλι νωρίτερα.",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Μείωση ταχύτητας επίθεσης",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "12.5/11.5/10.5/9.5/8.5"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "ASDebuff": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ],
+                "BarrelDuration": [
+                    5
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+90% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% Ισχύος Ικανότητας",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GragasQ_Missile",
+                    "speed": 1000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GragasW",
+            "name": "Μεθυσμένη Οργή",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragasdrunkenrage.png",
+            "ranks": 5,
+            "cooldown": [
+                30
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Ο Γκράγκας κατεβάζει πιοτό από το βαρέλι του, αναπληρώνοντας Μάνα. Στη συνέχεια, αποκτά Ζημιά Επίθεσης και μειώνει τη ζημιά που δέχεται για μερικά δευτερόλεπτα.",
+            "description": "Ο Γκράγκας κατεβάζει πιοτό από το βαρέλι του, αναπληρώνοντας 30/45/60/75/90 Μάνα. Στη συνέχεια, αποκτά 30/40/50/60/70 Ζημιά Επίθεσης και μειώνει τη ζημιά που δέχεται κατά 10/12/14/16/18% για 20 δευτερόλεπτα.",
+            "markup": "Ο Γκράγκας κατεβάζει πιοτό από το βαρέλι του, αναπληρώνοντας <scaleMana><number of=\"ManaRestored\">30/45/60/75/90</number> Μάνα</scaleMana>. Στη συνέχεια, αποκτά <physicalDamage><number of=\"DamageIncrease\">30/40/50/60/70</number> Ζημιά Επίθεσης</physicalDamage> και μειώνει τη ζημιά που δέχεται κατά <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/12/14/16/18%</number> για <number of=\"Duration\">20</number> δευτερόλεπτα.",
+            "levelUp": [
+                {
+                    "name": "Μείωση ζημιάς",
+                    "text": "10/12/14/16/18%"
+                },
+                {
+                    "name": "Μπόνους ζημιά",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Αναπλήρωση Μάνα",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "DamageIncrease": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "DamageReduction": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "Duration": [
+                    20
+                ],
+                "ManaRestored": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ]
+            },
+            "formulas": {
+                "{dda2232f}": {
+                    "text": "15/22.5/30/37.5/45",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GragasE",
+            "name": "Σωματική Βία",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragasbodyslam.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Μάνα",
+            "range": [
+                600
+            ],
+            "summary": "Ο Γκράγκας ορμάει μπροστά και συγκρούεται με τον πρώτο εχθρό που θα βρει, προκαλώντας ζημιά στους εχθρούς που βρίσκονται κοντά και Επιβραδύνοντάς τους.",
+            "description": "Ο Γκράγκας ορμάει μπροστά και συγκρούεται με τον πρώτο εχθρό που θα βρει, προκαλώντας διαμοιρασμένη 80/120/160/200/240 (+66% Ζημιάς Επίθεσης) (+50% Ισχύος Ικανότητας) Μαγική Ζημιά στους κοντινούς εχθρούς και Επιβραδύνοντάς τους κατά 35% για 2.5 δευτερόλεπτα.",
+            "details": "Οι εχθροί δέχονται τουλάχιστον 50/75/100/125/150 (+50% Ισχύος Ικανότητας) ζημιά.",
+            "markup": "Ο Γκράγκας ορμάει μπροστά και συγκρούεται με τον πρώτο εχθρό που θα βρει, προκαλώντας διαμοιρασμένη <magicDamage><number of=\"{aaffb967}\">80/120/160/200/240 (+66% Ζημιάς Επίθεσης) (+50% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> στους κοντινούς εχθρούς και <status>Επιβραδύνοντάς</status> τους κατά <number of=\"Slow\" times=\"-100\" unit=\"%\">35%</number> για <number of=\"SlowDuration\">2.5</number> δευτερόλεπτα.",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Ελάχιστη ζημιά",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.66
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MinimumDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "MinimumDistance": [
+                    200
+                ],
+                "Slow": [
+                    -0.35
+                ],
+                "SlowDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "{aaffb967}": {
+                    "text": "80/120/160/200/240 (+66% Ζημιάς Επίθεσης) (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "66% Ζημιάς Επίθεσης",
+                            "values": [
+                                0.66
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{c529f643}": {
+                    "text": "50/75/100/125/150 (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GragasR",
+            "name": "Εκρηκτικό Βαρέλι",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragasexplosivecask.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Μάνα",
+            "range": [
+                1000
+            ],
+            "summary": "Ο Γκράγκας πετάει το βαρέλι του, προκαλώντας ζημιά και Απωθώντας τους εχθρούς από τη ζώνη πρόσκρουσης.",
+            "description": "Ο Γκράγκας πετάει το βαρέλι του, προκαλώντας 200/325/450 (+100% Ισχύος Ικανότητας) Μαγική Ζημιά και Απωθώντας τους εχθρούς από τη ζώνη πρόσκρουσης.",
+            "markup": "Ο Γκράγκας πετάει το βαρέλι του, προκαλώντας <magicDamage><number of=\"TotalDamage\">200/325/450 (+100% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>Απωθώντας</status> τους εχθρούς από τη ζώνη πρόσκρουσης.",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GragasR_Boom",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "Jade_GragasR_Debuff",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Άμεση Ζημιά",
+        "Καταστολή Πλήθους"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GragasBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GragasCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GragasBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

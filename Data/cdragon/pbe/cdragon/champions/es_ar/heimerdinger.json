@@ -1,0 +1,1318 @@
+{
+    "id": 74,
+    "alias": "Heimerdinger",
+    "name": "Heimerdinger",
+    "title": "el Venerable Inventor",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/74.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 558,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 385,
+        "manaPerLevel": 20,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeimerdingerPassive",
+            "name": "Afinidad Hextech",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_passive.png",
+            "ranks": 1,
+            "description": "Heimerdinger obtiene un 20% de Velocidad de Movimiento cerca de sus Torretas y torres aliadas.",
+            "markup": "Heimerdinger obtiene un <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">20%</number> de Velocidad de Movimiento</speed> cerca de sus <keywordMajor>Torretas</keywordMajor> y torres aliadas.",
+            "values": {
+                "MovementSpeed": [
+                    0.2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HeimerdingerQ",
+            "name": "Torreta Evolutiva H-28 G",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "1 Kit de Torreta y 20 de Maná",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                350
+            ],
+            "summary": "Heimerdinger despliega una torreta de fuego rápido equipada con un rayo secundario que atraviesa a los enemigos (inflige la mitad de daño a torres).",
+            "description": "Heimerdinger construye una torreta que ataca a los enemigos cercanos. Heimerdinger puede tener 3 torretas activas a la vez. Las torretas acumulan carga lentamente. Al tener el máximo de carga, lanzan un ataque más fuerte.\nSi Heimerdinger se aleja demasiado, sus torretas se desactivarán tras 8 seg.\nEsta habilidad tiene 3 cargas.",
+            "details": "Las torretas dan prioridad a atacar a enemigos que Heimerdinger haya dañado recientemente y a los enemigos que lo ataquen.\nEstadísticas de las torretas:\n130–640 (Nivel 1–18) (+5–45% (Nivel 1–18) PH) de Vida\n7/11/15/19/23 (+35% PH) de daño mágico por cada disparo normal\n40/60/80/100/120 (+55% PH) de daño mágico por cada disparo cargado",
+            "markup": "Heimerdinger construye una <keywordMajor>torreta</keywordMajor> que ataca a los enemigos cercanos. Heimerdinger puede tener <number of=\"MaxTurrets\">3</number> torretas activas a la vez. Las <keywordMajor>torretas</keywordMajor> acumulan carga lentamente. Al tener el máximo de carga, lanzan un ataque más fuerte.<br><br>Si Heimerdinger se aleja demasiado, sus <keywordMajor>torretas</keywordMajor> se desactivarán tras 8 seg.<br><br>Esta habilidad tiene <number of=\"MaxKits\">3</number> cargas.",
+            "levelUp": [
+                {
+                    "name": "Daño de cañón",
+                    "text": "7/11/15/19/23"
+                },
+                {
+                    "name": "Daño de rayo",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    7,
+                    11,
+                    15,
+                    19,
+                    23
+                ],
+                "BaseDamageBeam": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BeamAPRatio": [
+                    0.55
+                ],
+                "DistanceToHeimer": [
+                    900
+                ],
+                "KitCost": [
+                    1
+                ],
+                "MaxKits": [
+                    3
+                ],
+                "MaxTurrets": [
+                    3
+                ],
+                "TurretAPRatio": [
+                    0.35
+                ],
+                "TurretHealthMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BeamCooldown": {
+                    "text": "90",
+                    "parts": [
+                        {
+                            "values": [
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "7/11/15/19/23 (+35% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "DamageBeam": {
+                    "text": "40/60/80/100/120 (+55% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "KitCooldown": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TurretHealth": {
+                    "text": "130–640 (Nivel 1–18) (+5–45% (Nivel 1–18) PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                130,
+                                160,
+                                190,
+                                220,
+                                250,
+                                280,
+                                310,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520,
+                                550,
+                                580,
+                                610,
+                                640
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5–45% (Nivel 1–18) PH",
+                            "levels": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.13,
+                                0.17,
+                                0.21,
+                                0.25,
+                                0.29,
+                                0.33,
+                                0.37,
+                                0.41,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{8109ae7b}": {
+                    "text": "0–41 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                6,
+                                11,
+                                16,
+                                21,
+                                26,
+                                31,
+                                41
+                            ]
+                        }
+                    ]
+                },
+                "{f0517331}": {
+                    "text": "0–80 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                5,
+                                5,
+                                10,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TurretAPRatio": [
+                            0.25
+                        ],
+                        "TurretHealthMod": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "7/11/15/19/23 (+25% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7,
+                                        11,
+                                        15,
+                                        19,
+                                        23
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% PH",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "TurretHealth": {
+                            "text": "91–448 (Nivel 1–18) (+3.5–31.5% (Nivel 1–18) PH)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        91,
+                                        112,
+                                        133,
+                                        154,
+                                        175,
+                                        196,
+                                        217,
+                                        238,
+                                        259,
+                                        280,
+                                        301,
+                                        322,
+                                        343,
+                                        364,
+                                        385,
+                                        406,
+                                        427,
+                                        448
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3.5–31.5% (Nivel 1–18) PH",
+                                    "levels": [
+                                        0.035,
+                                        0.0385,
+                                        0.042,
+                                        0.0455,
+                                        0.049,
+                                        0.0525,
+                                        0.056,
+                                        0.0595,
+                                        0.063,
+                                        0.091,
+                                        0.119,
+                                        0.147,
+                                        0.175,
+                                        0.203,
+                                        0.231,
+                                        0.259,
+                                        0.287,
+                                        0.315
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerQSpell1",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell2",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell3",
+                    "speed": 1600
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HeimerdingerW",
+            "name": "Microcohetes Hextech",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Maná",
+            "range": [
+                1325
+            ],
+            "summary": "Heimerdinger dispara proyectiles de largo alcance que convergen en su cursor.",
+            "description": "Heimerdinger desata una descarga de 5 cohetes que inflige 50/75/100/125/150 (+55% PH) de daño mágico al primer enemigo alcanzado. Los cohetes adicionales infligen daño reducido.\nDaño máximo: 90/135/180/225/270 (+103% PH) de daño mágico.\nLas torretas cercanas obtienen un 20% de carga por cada cohete que impacte a un campeón.",
+            "details": "Los enemigos alcanzados por varios cohetes recibirán 10/15/20/25/30 (+12% PH) de daño mágico después del primero. Los súbditos recibirán 30/45/60/75/90 (+36% PH) de daño mágico después del primero.",
+            "markup": "Heimerdinger desata una descarga de <number of=\"Rockets\">5</number> cohetes que inflige <magicDamage><number of=\"Damage\">50/75/100/125/150 (+55% PH)</number> de daño mágico</magicDamage> al primer enemigo alcanzado. Los cohetes adicionales infligen daño reducido.<br><br>Daño máximo: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% PH)</number> de daño mágico</magicDamage>.<br><br>Las <keywordMajor>torretas</keywordMajor> cercanas obtienen un 20% de carga por cada cohete que impacte a un campeón.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Daño",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ExtraHitBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "InitialDamageAPRatio": [
+                    0.55
+                ],
+                "Rockets": [
+                    5
+                ],
+                "TotalBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/75/100/125/150 (+55% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamage": {
+                    "text": "10/15/20/25/30 (+12% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% PH",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamageMinions": {
+                    "text": "30/45/60/75/90 (+36% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "36% PH",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/135/180/225/270 (+103% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "103% PH",
+                            "values": [
+                                1.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamageAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/75/100/125/150 (+65% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% PH",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger desata una descarga de 5 cohetes que inflige 50/75/100/125/150 (+65% PH) de daño mágico al primer enemigo alcanzado. Los cohetes adicionales infligen daño reducido.\nDaño máximo: 90/135/180/225/270 (+103% PH) de daño mágico.\nLas torretas cercanas obtienen un 20% de carga por cada cohete que impacte a un campeón.",
+                    "markup": "Heimerdinger desata una descarga de <number of=\"Rockets\">5</number> cohetes que inflige <magicDamage><number of=\"Damage\">50/75/100/125/150 (+65% PH)</number> de daño mágico</magicDamage> al primer enemigo alcanzado. Los cohetes adicionales infligen daño reducido.<br><br>Daño máximo: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% PH)</number> de daño mágico</magicDamage>.<br><br>Las <keywordMajor>torretas</keywordMajor> cercanas obtienen un 20% de carga por cada cohete que impacte a un campeón."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerWAttack2",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 40,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2_Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1325
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HeimerdingerE",
+            "name": "Granada de Tormenta de Electrones CH-2",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                85
+            ],
+            "costText": "85 Maná",
+            "range": [
+                970
+            ],
+            "summary": "Heimerdinger arroja una granada en la zona objetivo que inflige daño las unidades enemigas, además de aturdir a cualquiera que alcance directamente y de ralentizar a las unidades cercanas.",
+            "description": "Heimerdinger arroja una granada que inflige 60/100/140/180/220 (+60% PH) de daño mágico en un área y ralentiza un 35% durante 2 seg. Los enemigos en el centro también quedan aturdidos durante 1.5 seg.\nAlcanzar a un campeón carga completamente las torretas cercanas.",
+            "markup": "Heimerdinger arroja una granada que inflige <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% PH)</number> de daño mágico</magicDamage> en un área y <status>ralentiza</status> un <number of=\"SlowPercent\" times=\"100\" unit=\"%\">35%</number> durante <number of=\"SlowDuration\">2</number> seg. Los enemigos en el centro también quedan <status>aturdidos</status> durante <number of=\"StunDuration\">1.5</number> seg.<br><br>Alcanzar a un campeón carga completamente las <keywordMajor>torretas</keywordMajor> cercanas.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.35
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerESpell",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult3",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HeimerdingerR",
+            "name": "¡ACTUALIZACIÓN!",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1
+            ],
+            "summary": "Heimerdinger inventa una mejora con la que aumenta los efectos de su próximo hechizo.",
+            "description": "Heimerdinger mejora su próxima habilidad no definitiva.\nTorreta de Élite H-28Q: Coloca una torreta durante 8 seg que no cuenta para el máximo de torretas de Heimerdinger, inflige 80/100/120 (+35% PH) de daño mágico por cada disparo y 100/140/180 (+70% PH) de daño mágico por cada disparo cargado. Sus ataques infligen daño en un área, ralentizan un 25% durante 2 seg y son inmunes al control de masas.\nEnjambre de Cohetes Hextech: Dispara 4 oleadas de cohetes. Cada una inflige 135/180/225 (+45% PH) de daño mágico. Los campeones y monstruos de la jungla impactados por cohetes adicionales recibirán daño reducido y los súbditos recibirán daño aumentado. Daño máximo: 503/697.5/892 (+183% PH) de daño mágico.\nGranada de Relámpagos CH-3X: Arroja una granada que rebota y desata tres descargas que infligen 100/200/300 (+60% PH) de daño mágico. Las áreas de aturdimiento y ralentización se vuelven más grandes.\nRelanzamiento: Cancela esta habilidad.",
+            "details": "La habilidad mejorada no tiene costo.\nLos cohetes mejorados infligen un 2000% de daño a súbditos.\nEstadísticas de la Torreta de Élite:\n725–1525 (Nivel 1–18) (+50% PH) de Vida\n30–90 (Nivel 1–18) de Armadura\n30–90 (Nivel 1–18) de Resistencia Mágica\n80/100/120 (+35% PH) de daño mágico por cada disparo normal\n100/140/180 (+70% PH) de daño mágico por cada disparo cargado.",
+            "markup": "Heimerdinger mejora su próxima habilidad no definitiva.<br><br><spellName>Torreta de Élite H-28Q:</spellName> Coloca una <keywordMajor>torreta</keywordMajor> durante 8 seg que no cuenta para el máximo de torretas de Heimerdinger, inflige <magicDamage><number of=\"QUltDamage\">80/100/120 (+35% PH)</number> de daño mágico</magicDamage> por cada disparo y <magicDamage><number of=\"QUltDamageBeam\">100/140/180 (+70% PH)</number> de daño mágico</magicDamage> por cada disparo cargado. Sus ataques infligen daño en un área, <status>ralentizan</status> un 25% durante 2 seg y son inmunes al control de masas.<br><br><spellName>Enjambre de Cohetes Hextech:</spellName> Dispara 4 oleadas de cohetes. Cada una inflige <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% PH)</number> de daño mágico</magicDamage>. Los campeones y monstruos de la jungla impactados por cohetes adicionales recibirán daño reducido y los súbditos recibirán daño aumentado. Daño máximo: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% PH)</number> de daño mágico</magicDamage>. <br><br><spellName>Granada de Relámpagos CH-3X:</spellName> Arroja una granada que rebota y desata tres descargas que infligen <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% PH)</number> de daño mágico</magicDamage>. Las áreas de <status>aturdimiento</status> y <status>ralentización</status> se vuelven más grandes.<br><br><recast>Relanzamiento:</recast> Cancela esta habilidad.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Daño de cañón de Torreta de Élite",
+                    "text": "80/100/120"
+                },
+                {
+                    "name": "Daño de rayo de torreta",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "Daño de Enjambre de Cohetes",
+                    "text": "135/180/225"
+                },
+                {
+                    "name": "Daño máx. de Enjambre de Cohetes",
+                    "text": "503/697.5/892"
+                },
+                {
+                    "name": "Daño de Granada de Relámpagos",
+                    "text": "100/200/300"
+                }
+            ],
+            "values": {
+                "EUltBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "QUltBaseDamage": [
+                    80,
+                    100,
+                    120
+                ],
+                "QUltBaseDamageBeam": [
+                    100,
+                    140,
+                    180
+                ],
+                "WUltBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltExtraHitBaseDamage": [
+                    32,
+                    45,
+                    58
+                ],
+                "WUltPrimaryAPRatio": [
+                    0.45
+                ],
+                "WUltPrimaryBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltSecondaryAPRatio": [
+                    0.12
+                ],
+                "WUltSecondaryBaseDamage": [
+                    28,
+                    39,
+                    49
+                ],
+                "WUltTotalBaseDamage": [
+                    503,
+                    697.5,
+                    892
+                ]
+            },
+            "formulas": {
+                "EUltDamage": {
+                    "text": "100/200/300 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamage": {
+                    "text": "80/100/120 (+35% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamageBeam": {
+                    "text": "100/140/180 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "QUltTurretHealth": {
+                    "text": "725–1525 (Nivel 1–18) (+50% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                750,
+                                775,
+                                800,
+                                825,
+                                875,
+                                925,
+                                975,
+                                1025,
+                                1075,
+                                1225,
+                                1375,
+                                1525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQTurretResists": {
+                    "text": "30–90 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "WUltDamage": {
+                    "text": "135/180/225 (+45% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                180,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "WUltTotalDamage": {
+                    "text": "503/697.5/892 (+183% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                503,
+                                697.5,
+                                892
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "183% PH",
+                            "values": [
+                                1.83
+                            ]
+                        }
+                    ]
+                },
+                "{0df0e2e2}": {
+                    "text": "10060/13950/17840 (+3660% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10060,
+                                13950,
+                                17840
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3660% PH",
+                            "values": [
+                                36.6
+                            ]
+                        }
+                    ]
+                },
+                "{a8af07ef}": {
+                    "text": "32/45/58 (+12% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                32,
+                                45,
+                                58
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% PH",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "{f058914b}": {
+                    "text": "16/22.5/29 (+6% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                22.5,
+                                29
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% PH",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "QUltBaseDamage": [
+                            50,
+                            65,
+                            80
+                        ],
+                        "QUltBaseDamageBeam": [
+                            90,
+                            125,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "QUltDamage": {
+                            "text": "50/65/80 (+35% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% PH",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "QUltDamageBeam": {
+                            "text": "90/125/160 (+70% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger mejora su próxima habilidad no definitiva.\nTorreta de Élite H-28Q: Coloca una torreta durante 8 seg que no cuenta para el máximo de torretas de Heimerdinger, inflige 50/65/80 (+35% PH) de daño mágico por cada disparo y 90/125/160 (+70% PH) de daño mágico por cada disparo cargado. Sus ataques infligen daño en un área, ralentizan un 25% durante 2 seg y son inmunes al control de masas.\nEnjambre de Cohetes Hextech: Dispara 4 oleadas de cohetes. Cada una inflige 135/180/225 (+45% PH) de daño mágico. Los campeones y monstruos de la jungla impactados por cohetes adicionales recibirán daño reducido y los súbditos recibirán daño aumentado. Daño máximo: 503/697.5/892 (+183% PH) de daño mágico.\nGranada de Relámpagos CH-3X: Arroja una granada que rebota y desata tres descargas que infligen 100/200/300 (+60% PH) de daño mágico. Las áreas de aturdimiento y ralentización se vuelven más grandes.\nRelanzamiento: Cancela esta habilidad.",
+                    "markup": "Heimerdinger mejora su próxima habilidad no definitiva.<br><br><spellName>Torreta de Élite H-28Q:</spellName> Coloca una <keywordMajor>torreta</keywordMajor> durante 8 seg que no cuenta para el máximo de torretas de Heimerdinger, inflige <magicDamage><number of=\"QUltDamage\">50/65/80 (+35% PH)</number> de daño mágico</magicDamage> por cada disparo y <magicDamage><number of=\"QUltDamageBeam\">90/125/160 (+70% PH)</number> de daño mágico</magicDamage> por cada disparo cargado. Sus ataques infligen daño en un área, <status>ralentizan</status> un 25% durante 2 seg y son inmunes al control de masas.<br><br><spellName>Enjambre de Cohetes Hextech:</spellName> Dispara 4 oleadas de cohetes. Cada una inflige <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% PH)</number> de daño mágico</magicDamage>. Los campeones y monstruos de la jungla impactados por cohetes adicionales recibirán daño reducido y los súbditos recibirán daño aumentado. Daño máximo: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% PH)</number> de daño mágico</magicDamage>. <br><br><spellName>Granada de Relámpagos CH-3X:</spellName> Arroja una granada que rebota y desata tres descargas que infligen <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% PH)</number> de daño mágico</magicDamage>. Las áreas de <status>aturdimiento</status> y <status>ralentización</status> se vuelven más grandes.<br><br><recast>Relanzamiento:</recast> Cancela esta habilidad."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Invocar",
+        "Daño sostenido"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00618
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

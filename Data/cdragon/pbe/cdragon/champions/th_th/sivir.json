@@ -1,0 +1,890 @@
+{
+    "id": 15,
+    "alias": "Sivir",
+    "name": "Sivir",
+    "title": "นายหญิงนักรบ",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/15.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 104,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 160,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SivirPassive",
+            "name": "Fleet of Foot",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_passive.png",
+            "ranks": 1,
+            "summary": "เมื่อ Sivir โจมตีใส่แชมเปี้ยนศัตรู เธอจะได้รับความเร็วเคลื่อนที่เพิ่มมหาศาลชั่วขณะ",
+            "description": "การโจมตีและสกิลของที่สร้างความเสียหายให้กับแชมเปี้ยนศัตรูของ Sivir จะมอบความเร็วเคลื่อนที่ 55/60/65/70/75 (เลเวล 1/6/11/16/18) หน่วยที่ค่อย ๆ ลดลงเป็นเวลา 1.5 วินาที",
+            "markup": "การโจมตีและสกิลของที่สร้างความเสียหายให้กับแชมเปี้ยนศัตรูของ Sivir จะมอบ<speed>ความเร็วเคลื่อนที่ <number of=\"FlatMS\">55/60/65/70/75 (เลเวล 1/6/11/16/18)</number> หน่วย</speed>ที่ค่อย ๆ ลดลงเป็นเวลา <number of=\"HasteDuration\">1.5</number> วินาที",
+            "values": {
+                "HasteDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatMS": {
+                    "text": "55/60/65/70/75 (เลเวล 1/6/11/16/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                65,
+                                65,
+                                65,
+                                65,
+                                65,
+                                70,
+                                70,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SivirQ",
+            "name": "Boomerang Blade",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 มานา",
+            "range": [
+                1200
+            ],
+            "summary": "Sivir ขว้างดาบกางเขนของเธอออกไป และย้อนกลับเหมือนบูมเมอแรง สร้างความเสียหายแก่ศัตรูทุกตัวที่มันผ่าน ทั้งไปและกลับ",
+            "description": "Sivir เหวี่ยงดาบกางเขนของเธอออกไปเหมือนบูมเมอแรง สร้างความเสียหาย 60/85/110/135/160 (+60% พลังเวท) (+70% โบนัสพลังโจมตี) (+24/34/44/54/64 × โอกาสคริติคอล) (+24% พลังเวท × โอกาสคริติคอล) (+28% โบนัสพลังโจมตี × โอกาสคริติคอล) หน่วย ให้กับศัตรูทุกตัวที่มันเฉือนผ่าน การโจมตีโดนศัตรูที่ไม่ใช่แชมเปี้ยนจะลดความเสียหายของเป้าหมายต่อไปลง ลดลงต่ำสุดที่ 40%",
+            "details": "ความเสียหายที่ลดลงจะถูกรีเซ็ตเมื่อสกิลย้อนกลับ\nความเสียหายนี้เพิ่มขึ้นได้ด้วยโอกาสคริติคอลและความเสียหายคริติคอลที่ประสิทธิภาพ 40%\nระยะเวลาร่ายจะลดลงตามความเร็วโจมตี",
+            "markup": "Sivir เหวี่ยงดาบกางเขนของเธอออกไปเหมือนบูมเมอแรง สร้างความเสียหาย <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% พลังเวท) (+70% โบนัสพลังโจมตี) (+24/34/44/54/64 × โอกาสคริติคอล) (+24% พลังเวท × โอกาสคริติคอล) (+28% โบนัสพลังโจมตี × โอกาสคริติคอล)</number> หน่วย</physicalDamage> ให้กับศัตรูทุกตัวที่มันเฉือนผ่าน การโจมตีโดนศัตรูที่ไม่ใช่แชมเปี้ยนจะลดความเสียหายของเป้าหมายต่อไปลง ลดลงต่ำสุดที่ <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "CritRatio": [
+                    0.4
+                ],
+                "FallOffMinimum": [
+                    0.4
+                ],
+                "FallOffRatio": [
+                    0.15
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.5
+                ],
+                "QBaseCastTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritScaling": {
+                    "text": "40% × โอกาสคริติคอล",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "40% × โอกาสคริติคอล",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PreCritDamage": {
+                    "text": "60/85/110/135/160 (+60% พลังเวท) (+70% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% โบนัสพลังโจมตี",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% พลังเวท) (+70% โบนัสพลังโจมตี) (+24/34/44/54/64 × โอกาสคริติคอล) (+24% พลังเวท × โอกาสคริติคอล) (+28% โบนัสพลังโจมตี × โอกาสคริติคอล)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-24% พลังเวท × โอกาสคริติคอล",
+                            "values": [
+                                -0.24
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "48% พลังเวท × โอกาสคริติคอล",
+                            "values": [
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% โบนัสพลังโจมตี",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-28% โบนัสพลังโจมตี × โอกาสคริติคอล",
+                            "values": [
+                                -0.28
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "56% โบนัสพลังโจมตี × โอกาสคริติคอล",
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-24/-34/-44/-54/-64 × โอกาสคริติคอล",
+                            "values": [
+                                -24,
+                                -34,
+                                -44,
+                                -54,
+                                -64
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "48/68/88/108/128 × โอกาสคริติคอล",
+                            "values": [
+                                24,
+                                34,
+                                44,
+                                54,
+                                64
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/85/110/135/160 (+80% พลังเวท) (+70% โบนัสพลังโจมตี) (+24/34/44/54/64 × โอกาสคริติคอล) (+32% พลังเวท × โอกาสคริติคอล) (+28% โบนัสพลังโจมตี × โอกาสคริติคอล)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% พลังเวท",
+                                    "values": [
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-32% พลังเวท × โอกาสคริติคอล",
+                                    "values": [
+                                        -0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "64% พลังเวท × โอกาสคริติคอล",
+                                    "values": [
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-28% โบนัสพลังโจมตี × โอกาสคริติคอล",
+                                    "values": [
+                                        -0.28
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "56% โบนัสพลังโจมตี × โอกาสคริติคอล",
+                                    "values": [
+                                        0.28
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-24/-34/-44/-54/-64 × โอกาสคริติคอล",
+                                    "values": [
+                                        -24,
+                                        -34,
+                                        -44,
+                                        -54,
+                                        -64
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "48/68/88/108/128 × โอกาสคริติคอล",
+                                    "values": [
+                                        24,
+                                        34,
+                                        44,
+                                        54,
+                                        64
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir เหวี่ยงดาบกางเขนของเธอออกไปเหมือนบูมเมอแรง สร้างความเสียหาย 60/85/110/135/160 (+80% พลังเวท) (+70% โบนัสพลังโจมตี) (+24/34/44/54/64 × โอกาสคริติคอล) (+32% พลังเวท × โอกาสคริติคอล) (+28% โบนัสพลังโจมตี × โอกาสคริติคอล) หน่วย ให้กับศัตรูทุกตัวที่มันเฉือนผ่าน การโจมตีโดนศัตรูที่ไม่ใช่แชมเปี้ยนจะลดความเสียหายของเป้าหมายต่อไปลง ลดลงต่ำสุดที่ 40%",
+                    "markup": "Sivir เหวี่ยงดาบกางเขนของเธอออกไปเหมือนบูมเมอแรง สร้างความเสียหาย <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+80% พลังเวท) (+70% โบนัสพลังโจมตี) (+24/34/44/54/64 × โอกาสคริติคอล) (+32% พลังเวท × โอกาสคริติคอล) (+28% โบนัสพลังโจมตี × โอกาสคริติคอล)</number> หน่วย</physicalDamage> ให้กับศัตรูทุกตัวที่มันเฉือนผ่าน การโจมตีโดนศัตรูที่ไม่ใช่แชมเปี้ยนจะลดความเสียหายของเป้าหมายต่อไปลง ลดลงต่ำสุดที่ <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SivirQMissile",
+                    "speed": 1450,
+                    "width": 90,
+                    "castRange": [
+                        1250
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SivirW",
+            "name": "Ricochet",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 มานา",
+            "range": [
+                20
+            ],
+            "summary": "การโจมตีปกติของ Sivir ครั้งถัดไปจำนวนหนึ่งจะมีความเร็วโจมตีเพิ่มขึ้นและชิ่งไปหาศัตรูที่อยู่ใกล้ ๆ และสร้างความเสียหายลดลงขณะชิ่ง",
+            "description": "ภายใน 4 วินาทีถัดไป Sivir จะได้รับความเร็วโจมตี 20/25/30/35/40% และการโจมตีปกติของเธอจะถูกเสริมพลังให้ชิ่งไปหาศัตรูที่อยู่ใกล้ ๆ เป้าหมาย สร้างความเสียหายกายภาพ 40/42.5/45/47.5/50% พลังโจมตี หน่วยต่อการชิ่ง ชิ่งได้สูงสุด 8 ครั้ง\nการโจมตีชิ่งจะติดคริติคอลหากการโจมตีในครั้งแรกติดคริติคอล",
+            "details": "การโจมตีชิ่งจะชิ่งหาเป้าหมายใหม่ก่อนเสมอก่อนที่จะย้อนกลับมาหาเป้าหมายเดิมที่ถูกโจมตีแล้ว สามารถโจมตีเป้าหมายเดิมได้เพียงสองครั้งเท่านั้น\nการโจมตีชิ่งสร้างความเสียหาย 65% ให้กับมินเนี่ยน\nสกิลนี้จะสังหารมินเนี่ยนที่มีพลังชีวิตต่ำทันที",
+            "markup": "ภายใน <number of=\"BuffDuration\">4</number> วินาทีถัดไป Sivir จะได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"RicochetAttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> </attackSpeed>และการโจมตีปกติของเธอจะถูกเสริมพลังให้ชิ่งไปหาศัตรูที่อยู่ใกล้ ๆ เป้าหมาย สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"BounceDamage\">40/42.5/45/47.5/50% พลังโจมตี</number> หน่วย</physicalDamage>ต่อการชิ่ง ชิ่งได้สูงสุด <number of=\"MaxBounces\">8</number> ครั้ง<br><br>การโจมตีชิ่งจะติดคริติคอลหากการโจมตีในครั้งแรกติดคริติคอล",
+            "levelUp": [
+                {
+                    "name": "ความเร็วโจมตี",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "อัตราส่วนพลังโจมตีทั้งหมด",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "BounceADRatio": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "BounceAttacks": [
+                    3
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "MaxBounces": [
+                    8
+                ],
+                "MinionDamageMod": [
+                    0.65
+                ],
+                "RicochetAttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BounceDamage": {
+                    "text": "40/42.5/45/47.5/50% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/42.5/45/47.5/50% พลังโจมตี",
+                            "values": [
+                                0.4,
+                                0.425,
+                                0.45,
+                                0.475,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FirstTargetDamage": {
+                    "text": "100% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% พลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "420/440/460/480/500% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "420/440/460/480/500% พลังโจมตี",
+                            "values": [
+                                4.2,
+                                4.4,
+                                4.6,
+                                4.8,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "SivirE",
+            "name": "Spell Shield",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "range": [
+                20
+            ],
+            "summary": "สร้างบาเรียเวทมนตร์ที่ช่วยป้องกันสกิลศัตรูที่เล็งใส่ Sivir จากนั้นเธอจะได้รับพลังชีวิตและความเร็วเคลื่อนที่เพิ่มขึ้นอย่างมหาศาลหากป้องกันสกิลได้",
+            "description": "Sivir จะสร้างโล่เวทมนตร์ที่คงอยู่ได้เป็นเวลา 1.5 วินาที ซึ่งช่วยป้องกันสกิลศัตรูที่เล็งใส่ในครั้งถัดไป หากป้องกันสกิลสำเร็จ Sivir จะฟื้นฟูพลังชีวิต 60/65/70/75/80% พลังโจมตี (+50% พลังเวท) หน่วยและได้รับผล Fleet of Foot",
+            "details": "โล่ป้องกันนี้จะป้องกันทั้งสกิลและไอเทมกดใช้จากแชมเปี้ยน",
+            "markup": "Sivir จะสร้างโล่เวทมนตร์ที่คงอยู่ได้เป็นเวลา <number of=\"SpellShieldDuration\">1.5</number> วินาที ซึ่งช่วยป้องกันสกิลศัตรูที่เล็งใส่ในครั้งถัดไป หากป้องกันสกิลสำเร็จ Sivir จะฟื้นฟู<healing>พลังชีวิต <number of=\"TotalHeal\">60/65/70/75/80% พลังโจมตี (+50% พลังเวท)</number> หน่วย</healing>และได้รับผล Fleet of Foot",
+            "levelUp": [
+                {
+                    "name": "อัตราส่วนพลังโจมตีทั้งหมด",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "24/22.5/21/19.5/18"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.5
+                ],
+                "HealRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "SpellShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "60/65/70/75/80% พลังโจมตี (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/65/70/75/80% พลังโจมตี",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "60/65/70/75/80% พลังโจมตี (+120% พลังเวท)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "60/65/70/75/80% พลังโจมตี",
+                                    "values": [
+                                        0.6,
+                                        0.65,
+                                        0.7,
+                                        0.75,
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% พลังเวท",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir จะสร้างโล่เวทมนตร์ที่คงอยู่ได้เป็นเวลา 1.5 วินาที ซึ่งช่วยป้องกันสกิลศัตรูที่เล็งใส่ในครั้งถัดไป หากป้องกันสกิลสำเร็จ Sivir จะฟื้นฟูพลังชีวิต 60/65/70/75/80% พลังโจมตี (+120% พลังเวท) หน่วยและได้รับผล Fleet of Foot",
+                    "markup": "Sivir จะสร้างโล่เวทมนตร์ที่คงอยู่ได้เป็นเวลา <number of=\"SpellShieldDuration\">1.5</number> วินาที ซึ่งช่วยป้องกันสกิลศัตรูที่เล็งใส่ในครั้งถัดไป หากป้องกันสกิลสำเร็จ Sivir จะฟื้นฟู<healing>พลังชีวิต <number of=\"TotalHeal\">60/65/70/75/80% พลังโจมตี (+120% พลังเวท)</number> หน่วย</healing>และได้รับผล Fleet of Foot"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SivirR",
+            "name": "On The Hunt",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "Sivir นำทัพเข้าสู่การต่อสู้ มอบความเร็วเคลื่อนที่ให้เพื่อนร่วมทีมอย่างมากในช่วงเวลาหนึ่ง นอกจากนี้ การโจมตีของ Sivir จะช่วยลดคูลดาวน์สกิลต่าง ๆ ของเธอ",
+            "description": "Sivir ปลุกใจเพื่อนร่วมทีมใกล้เคียง มอบความเร็วเคลื่อนที่ 20/25/30% ให้กับพวกเขา เป็นเวลา 8/10/12 วินาที\nการโจมตีใส่แชมเปี้ยนของ Sivir ขณะที่ On The Hunt ทำงานจะช่วยลดคูลดาวน์สกิลพื้นฐานของเธอ 0.5 วินาที\nการโค่นล้มแชมเปี้ยนที่เพิ่งได้รับความเสียหายจะรีเฟรชระยะเวลาของสกิลนี้",
+            "markup": "Sivir ปลุกใจเพื่อนร่วมทีมใกล้เคียง มอบ<speed>ความเร็วเคลื่อนที่ <number of=\"MaxMS\" times=\"100\" unit=\"%\">20/25/30%</number></speed> ให้กับพวกเขา เป็นเวลา <number of=\"UltDuration\">8/10/12</number> วินาที<br><br>การโจมตีใส่แชมเปี้ยนของ Sivir ขณะที่ On The Hunt ทำงานจะช่วยลดคูลดาวน์สกิลพื้นฐานของเธอ <number of=\"AttackCooldownRefund\">0.5</number> วินาที<br><br>การโค่นล้มแชมเปี้ยนที่เพิ่งได้รับความเสียหายจะรีเฟรชระยะเวลาของสกิลนี้",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่สูงสุด",
+                    "text": "20/25/30%"
+                },
+                {
+                    "name": "ระยะเวลา",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "AttackCooldownRefund": [
+                    0.5
+                ],
+                "AuraRange": [
+                    1000
+                ],
+                "BuffExtension": [
+                    8,
+                    10,
+                    12
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "HuntAttackSpeed": [
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "MaxMS": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MaxMSDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "MinMS": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "UltDuration": [
+                    8,
+                    10,
+                    12
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "โจมตีวงกว้าง",
+        "โจมตีปกติ"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02147
+        }
+    ],
+    "attack": {
+        "castTime": 0.192,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SivirBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SivirCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack4"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,804 @@
+{
+    "id": 86,
+    "alias": "Garen",
+    "name": "가렌",
+    "title": "데마시아의 힘",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/86.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.65,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 690,
+        "healthPerLevel": 98,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "moveSpeed": 340,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GarenPassive",
+            "name": "인내심",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_passive.png",
+            "ranks": 1,
+            "summary": "가렌이 잠시 적의 기본 공격 및 스킬 공격에 맞지 않으면 1초마다 총 체력의 일정 비율씩 회복됩니다.",
+            "description": "가렌이 8초 동안 피해를 입지 않거나 적의 스킬에 맞지 않으면 5초마다 최대 체력의 1.5–10.1% (레벨 1–18)만큼 회복합니다.",
+            "details": "미니언과 에픽 정글 몬스터를 제외한 몬스터는 체력 재생에 영향을 주지 않습니다.",
+            "markup": "가렌이 <number of=\"DamageTimer\">8</number>초 동안 피해를 입지 않거나 적의 스킬에 맞지 않으면 5초마다 <healing>최대 체력의 <number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (레벨 1–18)</number></healing>만큼 회복합니다.",
+            "values": {
+                "DamageTimer": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RegenCalc": {
+                    "text": "1.5–10.1% (레벨 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023,
+                                0.025,
+                                0.033,
+                                0.041,
+                                0.049,
+                                0.057,
+                                0.065,
+                                0.073,
+                                0.081,
+                                0.085,
+                                0.089,
+                                0.093,
+                                0.097,
+                                0.101
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageTimer": [
+                            4
+                        ]
+                    },
+                    "description": "가렌이 4초 동안 피해를 입지 않거나 적의 스킬에 맞지 않으면 5초마다 최대 체력의 1.5–10.1% (레벨 1–18)만큼 회복합니다.",
+                    "markup": "가렌이 <number of=\"DamageTimer\">4</number>초 동안 피해를 입지 않거나 적의 스킬에 맞지 않으면 5초마다 <healing>최대 체력의 <number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (레벨 1–18)</number></healing>만큼 회복합니다."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GarenQ",
+            "name": "결정타",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                300
+            ],
+            "summary": "가렌의 이동 속도가 큰 폭으로 증가하고 현재 걸려 있는 모든 둔화 효과가 제거됩니다. 가렌의 다음 공격은 적의 급소를 가격하여 추가 피해를 입히고 침묵시킵니다.",
+            "description": "가렌에게 적용된 모든 둔화 효과가 제거되고 1.4/1.95/2.5/3.05/3.6초 동안 이동 속도가 35% 상승합니다.\n다음 기본 공격은 1.5초 동안 침묵시키고 30/60/90/120/150 (+150% 공격력)의 물리 피해를 입힙니다.",
+            "details": "강화된 기본 공격은 4.5초 후 끝납니다.\n이 스킬은 피해를 입힐 때 효과가 발동합니다.",
+            "markup": "가렌에게 적용된 모든 <status>둔화</status> 효과가 제거되고 <number of=\"MovementSpeedDuration\">1.4/1.95/2.5/3.05/3.6</number>초 동안 <speed>이동 속도가 <number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number></speed> 상승합니다.<br><br>다음 기본 공격은 <number of=\"SilenceDuration\">1.5</number>초 동안 <status>침묵</status>시키고 <physicalDamage><number of=\"TotalDamage\">30/60/90/120/150 (+150% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "이동 속도 지속시간",
+                    "text": "1.4/1.95/2.5/3.05/3.6"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.4,
+                    1.95,
+                    2.5,
+                    3.05,
+                    3.6
+                ],
+                "SilenceDuration": [
+                    1.5
+                ],
+                "tADRatio": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+150% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% 공격력",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GarenW",
+            "name": "용기",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19.5,
+                17,
+                14.5,
+                12
+            ],
+            "costText": "소모값 없음",
+            "summary": "가렌은 적을 처치하면 기본 지속 효과로 방어력과 마법 저항력이 증가합니다. 또한 효과가 활성화되면 잠시 동안 보호막과 강인함이 부여되며 이후에는 좀 더 긴 시간 동안 받는 피해량 감소 효과가 약하게 적용됩니다.",
+            "description": "기본 지속 효과: 가렌이 0.2/중첩의 추가 방어력과 0.2/중첩의 추가 마법 저항력을 얻습니다. 유닛을 처치하면 영구적으로 0.2의 방어력 및 마법 저항력이 부여되어 최대 30까지 증가합니다.\n사용 시: 가렌이 4초 동안 용기백배하여 받는 피해가 25/29/33/37/41% 감소합니다. 또한 0.75초 동안 65/85/105/125/145 (+18% 추가 체력)의 피해를 흡수하는 보호막과 60%의 강인함을 얻습니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 가렌이 <scaleArmor><number of=\"ResistsForTooltip\">0.2/중첩</number>의 추가 방어력</scaleArmor>과 <scaleMR><number of=\"ResistsForTooltip\">0.2/중첩</number>의 추가 마법 저항력</scaleMR>을 얻습니다. 유닛을 처치하면 영구적으로 <attention><number of=\"ResistGainOnKillTooltip\">0.2</number>의 방어력 및 마법 저항력</attention>이 부여되어 최대 <attention><number of=\"ResistMax\">30</number></attention>까지 증가합니다.<br><br><spellActive>사용 시:</spellActive> 가렌이 <number of=\"DRDuration\">4</number>초 동안 용기백배하여 받는 피해가 <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number> 감소합니다. 또한 <number of=\"UpfrontDuration\">0.75</number>초 동안 <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% 추가 체력)</number>의 피해를 흡수하는 보호막</shield>과 <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number>의 강인함</slow>을 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "보호막 흡수량",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "피해량 감소",
+                    "text": "25/29/33/37/41%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "22/19.5/17/14.5/12"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "BuffCounterPerKill": [
+                    1
+                ],
+                "DRDuration": [
+                    4
+                ],
+                "DRPercent": [
+                    0.25,
+                    0.29,
+                    0.33,
+                    0.37,
+                    0.41
+                ],
+                "EpicMonsterStacks": [
+                    1
+                ],
+                "LargeMonsterStacks": [
+                    1
+                ],
+                "NormalResistKillValue": [
+                    0
+                ],
+                "ResistGainOnKill": [
+                    0.2
+                ],
+                "ResistGainOnKillTooltip": [
+                    0.2
+                ],
+                "ResistMax": [
+                    30
+                ],
+                "ShieldHealthRatio": [
+                    0.18
+                ],
+                "UpfrontDuration": [
+                    0.75
+                ],
+                "UpfrontTenacity": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "ResistsForTooltip": {
+                    "text": "0.2/중첩",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.2/중첩",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "65/85/105/125/145 (+18% 추가 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "18% 추가 체력",
+                            "values": [
+                                0.18
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.4
+                        ]
+                    },
+                    "description": "기본 지속 효과: 가렌이 0.2/중첩의 추가 방어력과 0.2/중첩의 추가 마법 저항력을 얻습니다. 유닛을 처치하면 영구적으로 0.4의 방어력 및 마법 저항력이 부여되어 최대 30까지 증가합니다.\n사용 시: 가렌이 4초 동안 용기백배하여 받는 피해가 25/29/33/37/41% 감소합니다. 또한 0.75초 동안 65/85/105/125/145 (+18% 추가 체력)의 피해를 흡수하는 보호막과 60%의 강인함을 얻습니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 가렌이 <scaleArmor><number of=\"ResistsForTooltip\">0.2/중첩</number>의 추가 방어력</scaleArmor>과 <scaleMR><number of=\"ResistsForTooltip\">0.2/중첩</number>의 추가 마법 저항력</scaleMR>을 얻습니다. 유닛을 처치하면 영구적으로 <attention><number of=\"ResistGainOnKillTooltip\">0.4</number>의 방어력 및 마법 저항력</attention>이 부여되어 최대 <attention><number of=\"ResistMax\">30</number></attention>까지 증가합니다.<br><br><spellActive>사용 시:</spellActive> 가렌이 <number of=\"DRDuration\">4</number>초 동안 용기백배하여 받는 피해가 <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number> 감소합니다. 또한 <number of=\"UpfrontDuration\">0.75</number>초 동안 <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% 추가 체력)</number>의 피해를 흡수하는 보호막</shield>과 <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number>의 강인함</slow>을 얻습니다."
+                },
+                "CHERRY": {
+                    "values": {
+                        "ResistGainOnKill": [
+                            0.5
+                        ],
+                        "ResistGainOnKillTooltip": [
+                            0.5
+                        ],
+                        "ResistMax": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "ResistsForTooltip": {
+                            "text": "0.5/중첩",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5/중첩",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 가렌이 0.5/중첩의 추가 방어력과 0.5/중첩의 추가 마법 저항력을 얻습니다. 유닛을 처치하면 영구적으로 0.5의 방어력 및 마법 저항력이 부여되어 최대 60까지 증가합니다.\n사용 시: 가렌이 4초 동안 용기백배하여 받는 피해가 25/29/33/37/41% 감소합니다. 또한 0.75초 동안 65/85/105/125/145 (+18% 추가 체력)의 피해를 흡수하는 보호막과 60%의 강인함을 얻습니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 가렌이 <scaleArmor><number of=\"ResistsForTooltip\">0.5/중첩</number>의 추가 방어력</scaleArmor>과 <scaleMR><number of=\"ResistsForTooltip\">0.5/중첩</number>의 추가 마법 저항력</scaleMR>을 얻습니다. 유닛을 처치하면 영구적으로 <attention><number of=\"ResistGainOnKillTooltip\">0.5</number>의 방어력 및 마법 저항력</attention>이 부여되어 최대 <attention><number of=\"ResistMax\">60</number></attention>까지 증가합니다.<br><br><spellActive>사용 시:</spellActive> 가렌이 <number of=\"DRDuration\">4</number>초 동안 용기백배하여 받는 피해가 <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number> 감소합니다. 또한 <number of=\"UpfrontDuration\">0.75</number>초 동안 <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% 추가 체력)</number>의 피해를 흡수하는 보호막</shield>과 <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number>의 강인함</slow>을 얻습니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.75
+                        ],
+                        "ShieldHealthRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "65/85/105/125/145 (+20% 추가 체력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "20% 추가 체력",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 가렌이 0.2/중첩의 추가 방어력과 0.2/중첩의 추가 마법 저항력을 얻습니다. 유닛을 처치하면 영구적으로 0.75의 방어력 및 마법 저항력이 부여되어 최대 30까지 증가합니다.\n사용 시: 가렌이 4초 동안 용기백배하여 받는 피해가 25/29/33/37/41% 감소합니다. 또한 0.75초 동안 65/85/105/125/145 (+20% 추가 체력)의 피해를 흡수하는 보호막과 60%의 강인함을 얻습니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 가렌이 <scaleArmor><number of=\"ResistsForTooltip\">0.2/중첩</number>의 추가 방어력</scaleArmor>과 <scaleMR><number of=\"ResistsForTooltip\">0.2/중첩</number>의 추가 마법 저항력</scaleMR>을 얻습니다. 유닛을 처치하면 영구적으로 <attention><number of=\"ResistGainOnKillTooltip\">0.75</number>의 방어력 및 마법 저항력</attention>이 부여되어 최대 <attention><number of=\"ResistMax\">30</number></attention>까지 증가합니다.<br><br><spellActive>사용 시:</spellActive> 가렌이 <number of=\"DRDuration\">4</number>초 동안 용기백배하여 받는 피해가 <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number> 감소합니다. 또한 <number of=\"UpfrontDuration\">0.75</number>초 동안 <shield><number of=\"TotalShield\">65/85/105/125/145 (+20% 추가 체력)</number>의 피해를 흡수하는 보호막</shield>과 <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number>의 강인함</slow>을 얻습니다."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GarenE",
+            "name": "심판",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                325
+            ],
+            "summary": "가렌이 검을 들고 빠르게 회전하여 주변 적에게 물리 피해를 입힙니다.",
+            "description": "가렌이 3초 동안 검을 들고 빠르게 회전하여 4/7/10/13/16 (+38/40/42/44/46% 공격력) (+2.5% 추가 체력)의 물리 피해를 @f1@회 입힙니다. 가장 가까운 적을 대상으로는 피해량이 25% 증가합니다. 공격에 6번 맞은 챔피언은 6초 동안 방어력이 25% 감소합니다.\n재사용 시: 이 스킬을 일찍 종료합니다.",
+            "details": "아이템 및 레벨로 얻은 공격 속도 25%당 공격 횟수가 1회 증가합니다.\n치명타가 적용될 수 있고 치명타 적용 시 5.2/9.1/13/16.9/20.8 (+49.4/52/54.6/57.2/59.8% 공격력) (+3.25% 추가 체력)의 물리 피해를 입힙니다.",
+            "markup": "가렌이 <number of=\"Duration\">3</number>초 동안 검을 들고 빠르게 회전하여 <physicalDamage><number of=\"TotalDamage\">4/7/10/13/16 (+38/40/42/44/46% 공격력) (+2.5% 추가 체력)</number>의 물리 피해</physicalDamage>를 @f1@회 입힙니다. 가장 가까운 적을 대상으로는 <physicalDamage>피해량이 <number of=\"NearestEnemyBonus\" times=\"100\" unit=\"%\">25%</number> 증가</physicalDamage>합니다. 공격에 <number of=\"StacksToShred\">6</number>번 맞은 챔피언은 <number of=\"ShredDuration\">6</number>초 동안 <scaleArmor>방어력이 <number of=\"ShredAmount\" times=\"100\" unit=\"%\">25%</number></scaleArmor> 감소합니다.<br><br><recast>재사용 시</recast>: 이 스킬을 일찍 종료합니다.",
+            "levelUp": [
+                {
+                    "name": "회전당 기본 피해량",
+                    "text": "4/7/10/13/16"
+                },
+                {
+                    "name": "회전당 공격력 증가",
+                    "text": "38/40/42/44/46%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "9/8.25/7.5/6.75/6"
+                }
+            ],
+            "values": {
+                "ADRatioPerTick": [
+                    0.38,
+                    0.4,
+                    0.42,
+                    0.44,
+                    0.46
+                ],
+                "ASPerTick": [
+                    0.25
+                ],
+                "BaseDamagePerTick": [
+                    4,
+                    7,
+                    10,
+                    13,
+                    16
+                ],
+                "CritMod": [
+                    0.3
+                ],
+                "Duration": [
+                    3
+                ],
+                "NearestEnemyBonus": [
+                    0.25
+                ],
+                "NumTicks": [
+                    7
+                ],
+                "ShredAmount": [
+                    0.25
+                ],
+                "ShredDuration": [
+                    6
+                ],
+                "StacksToShred": [
+                    6
+                ]
+            },
+            "formulas": {
+                "CriticalDamage": {
+                    "text": "5.2/9.1/13/16.9/20.8 (+49.4/52/54.6/57.2/59.8% 공격력) (+3.25% 추가 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                2.8,
+                                4.9,
+                                7,
+                                9.1,
+                                11.2
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "26.6/28/29.4/30.8/32.2% 공격력",
+                            "values": [
+                                0.266,
+                                0.28,
+                                0.294,
+                                0.308,
+                                0.322
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "22.8/24/25.2/26.4/27.6% 공격력",
+                            "values": [
+                                0.114,
+                                0.12,
+                                0.126,
+                                0.132,
+                                0.138
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.75% 추가 체력",
+                            "values": [
+                                0.0175
+                            ]
+                        },
+                        {
+                            "by": "bonus health*crit damage",
+                            "text": "1.5% 추가 체력",
+                            "values": [
+                                0.0075
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.4/4.2/6/7.8/9.6",
+                            "values": [
+                                1.2,
+                                2.1,
+                                3,
+                                3.9,
+                                4.8
+                            ]
+                        }
+                    ]
+                },
+                "NumberOfStrikes": {
+                    "text": "7",
+                    "parts": [
+                        {
+                            "values": [
+                                7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "4/7/10/13/16 (+38/40/42/44/46% 공격력) (+2.5% 추가 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10,
+                                13,
+                                16
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "38/40/42/44/46% 공격력",
+                            "values": [
+                                0.38,
+                                0.4,
+                                0.42,
+                                0.44,
+                                0.46
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% 추가 체력",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "GarenECancel",
+                    "name": "심판 취소",
+                    "icon": "game/assets/characters/garen/hud/icons2d/garen_e2.png",
+                    "ranks": 5,
+                    "costText": "소모값 없음",
+                    "description": "가렌이 스킬 사용을 중단합니다.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GarenR",
+            "name": "데마시아의 정의",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "소모값 없음",
+            "summary": "가렌이 적 챔피언을 처단할 데마시아의 힘을 소환합니다.",
+            "description": "가렌이 적을 처단할 데마시아의 힘을 소환하여 125/200/275+잃은 체력의 25/30/35%에 해당하는 고정 피해를 입힙니다.",
+            "markup": "가렌이 적을 처단할 데마시아의 힘을 소환하여 <trueDamage><number of=\"BaseDamage\">125/200/275</number>+잃은 체력의 <number of=\"ExecuteDamage\" times=\"100\" unit=\"%\">25/30/35%</number>에 해당하는 고정 피해</trueDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "피해량",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "잃은 체력 비례 피해량",
+                    "text": "25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "ExecuteDamage": [
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "내구성",
+        "지속 피해"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03787
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

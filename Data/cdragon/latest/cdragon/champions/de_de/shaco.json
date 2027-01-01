@@ -1,0 +1,1561 @@
+{
+    "id": 35,
+    "alias": "Shaco",
+    "name": "Shaco",
+    "title": "der dunkle Hofnarr",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/35.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 297,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.07,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ShacoPassive",
+            "name": "Heimtücke",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_carefulstrikes.png",
+            "ranks": 1,
+            "summary": "Shacos normale Angriffe und „Klingengift“ verursachen zusätzlichen Schaden, wenn er hinterrücks zuschlägt.",
+            "description": "Wenn Shaco Gegner trifft, die von ihm abgewandt sind:\n• Seine Angriffe verursachen zusätzlich 20–35 (Stufe 1–18) (+20% zusätzlicher Angriffsschaden) normalen Schaden, der kritisch treffen kann.\n• Klingengift verursacht zusätzlich 15–30 (Stufe 1–18) (+10% AP) (+10% zusätzlicher Angriffsschaden) magischen Schaden, der sich auf 22.5–45 (Stufe 1–18) (+15% AP) (+15% zusätzlicher Angriffsschaden) magischen Schaden erhöht, wenn das Ziel über weniger als 30 % Leben verfügt.",
+            "markup": "Wenn Shaco Gegner trifft, die von ihm abgewandt sind:<li>Seine Angriffe verursachen zusätzlich <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Stufe 1–18) (+20% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>, der kritisch treffen kann.<li><spellName>Klingengift</spellName> verursacht zusätzlich <magicDamage><number of=\"ShivDamage\">15–30 (Stufe 1–18) (+10% AP) (+10% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage>, der sich auf <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Stufe 1–18) (+15% AP) (+15% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> erhöht, wenn das Ziel über weniger als 30 % Leben verfügt.",
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackBonusADRatio": [
+                    0.2
+                ],
+                "CloneMult": [
+                    0.75
+                ],
+                "MonsterCritMod": [
+                    2
+                ],
+                "PerUnitCD": [
+                    3
+                ],
+                "ShivExecuteDamagePercent": [
+                    1.5
+                ],
+                "ShivSlowAmount": [
+                    -0.4
+                ],
+                "ShredDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicAttackDamage": {
+                    "text": "20–35 (Stufe 1–18) (+20% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20.8824,
+                                21.7647,
+                                22.6471,
+                                23.5294,
+                                24.4118,
+                                25.2941,
+                                26.1765,
+                                27.0588,
+                                27.9412,
+                                28.8235,
+                                29.7059,
+                                30.5882,
+                                31.4706,
+                                32.3529,
+                                33.2353,
+                                34.1176,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageTooltip": {
+                    "text": "200% AD (+40% AP) (+100% AD × zusätzlicher kritischer Schaden)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% AD",
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% AD × zusätzlicher kritischer Schaden",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamage": {
+                    "text": "15–30 (Stufe 1–18) (+10% AP) (+10% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15.8824,
+                                16.7647,
+                                17.6471,
+                                18.5294,
+                                19.4118,
+                                20.2941,
+                                21.1765,
+                                22.0588,
+                                22.9412,
+                                23.8235,
+                                24.7059,
+                                25.5882,
+                                26.4706,
+                                27.3529,
+                                28.2353,
+                                29.1176,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamageExecute": {
+                    "text": "22.5–45 (Stufe 1–18) (+15% AP) (+15% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22.5,
+                                23.8235,
+                                25.1471,
+                                26.4706,
+                                27.7941,
+                                29.1176,
+                                30.4412,
+                                31.7647,
+                                33.0882,
+                                34.4118,
+                                35.7353,
+                                37.0588,
+                                38.3824,
+                                39.7059,
+                                41.0294,
+                                42.3529,
+                                43.6765,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (Stufe 1–18) (+40% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Wenn Shaco Gegner trifft, die von ihm abgewandt sind:\n• Seine Angriffe verursachen zusätzlich 20–35 (Stufe 1–18) (+40% zusätzlicher Angriffsschaden) normalen Schaden, der kritisch treffen kann.\n• Klingengift verursacht zusätzlich 15–30 (Stufe 1–18) (+10% AP) (+10% zusätzlicher Angriffsschaden) magischen Schaden, der sich auf 22.5–45 (Stufe 1–18) (+15% AP) (+15% zusätzlicher Angriffsschaden) magischen Schaden erhöht, wenn das Ziel über weniger als 30 % Leben verfügt.",
+                    "markup": "Wenn Shaco Gegner trifft, die von ihm abgewandt sind:<li>Seine Angriffe verursachen zusätzlich <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Stufe 1–18) (+40% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>, der kritisch treffen kann.<li><spellName>Klingengift</spellName> verursacht zusätzlich <magicDamage><number of=\"ShivDamage\">15–30 (Stufe 1–18) (+10% AP) (+10% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage>, der sich auf <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Stufe 1–18) (+15% AP) (+15% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> erhöht, wenn das Ziel über weniger als 30 % Leben verfügt."
+                },
+                "CHERRY": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (Stufe 1–18) (+40% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Wenn Shaco Gegner trifft, die von ihm abgewandt sind:\n• Seine Angriffe verursachen zusätzlich 20–35 (Stufe 1–18) (+40% zusätzlicher Angriffsschaden) normalen Schaden, der kritisch treffen kann.\n• Klingengift verursacht zusätzlich 15–30 (Stufe 1–18) (+10% AP) (+10% zusätzlicher Angriffsschaden) magischen Schaden, der sich auf 22.5–45 (Stufe 1–18) (+15% AP) (+15% zusätzlicher Angriffsschaden) magischen Schaden erhöht, wenn das Ziel über weniger als 30 % Leben verfügt.",
+                    "markup": "Wenn Shaco Gegner trifft, die von ihm abgewandt sind:<li>Seine Angriffe verursachen zusätzlich <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Stufe 1–18) (+40% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>, der kritisch treffen kann.<li><spellName>Klingengift</spellName> verursacht zusätzlich <magicDamage><number of=\"ShivDamage\">15–30 (Stufe 1–18) (+10% AP) (+10% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage>, der sich auf <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Stufe 1–18) (+15% AP) (+15% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> erhöht, wenn das Ziel über weniger als 30 % Leben verfügt."
+                },
+                "KIWI": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (Stufe 1–18) (+40% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Wenn Shaco Gegner trifft, die von ihm abgewandt sind:\n• Seine Angriffe verursachen zusätzlich 20–35 (Stufe 1–18) (+40% zusätzlicher Angriffsschaden) normalen Schaden, der kritisch treffen kann.\n• Klingengift verursacht zusätzlich 15–30 (Stufe 1–18) (+10% AP) (+10% zusätzlicher Angriffsschaden) magischen Schaden, der sich auf 22.5–45 (Stufe 1–18) (+15% AP) (+15% zusätzlicher Angriffsschaden) magischen Schaden erhöht, wenn das Ziel über weniger als 30 % Leben verfügt.",
+                    "markup": "Wenn Shaco Gegner trifft, die von ihm abgewandt sind:<li>Seine Angriffe verursachen zusätzlich <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Stufe 1–18) (+40% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>, der kritisch treffen kann.<li><spellName>Klingengift</spellName> verursacht zusätzlich <magicDamage><number of=\"ShivDamage\">15–30 (Stufe 1–18) (+10% AP) (+10% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage>, der sich auf <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Stufe 1–18) (+15% AP) (+15% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> erhöht, wenn das Ziel über weniger als 30 % Leben verfügt."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Deceive",
+            "name": "Täuschen",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_maniacalcloak2.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Shaco wird unsichtbar und teleportiert sich an den Zielort.\nWährend er unsichtbar ist, ist sein nächster normaler Angriff verstärkt, wodurch er zusätzlichen Schaden verursacht und kritisch trifft, wenn er hinterrücks angreift.",
+            "description": "Shaco teleportiert sich und wird 2.5/2.75/3/3.25/3.5 Sekunden lang unsichtbar. Die Unsichtbarkeit wird nicht aufgehoben, wenn Springteufel oder Halluzination eingesetzt werden.\nWährend Shaco unsichtbar ist, verursacht sein nächster Angriff zusätzlich 25/35/45/55/65 (+60% zusätzlicher Angriffsschaden) normalen Schaden. Wird der Angriff hinterrücks ausgeführt, trifft er kritisch und verursacht 160% Schaden.",
+            "details": "Der zusätzliche Angriffsschaden kann kritisch treffen.\nUnsichtbare Einheiten können nur durch Türme oder absolute Sicht aufgedeckt werden.",
+            "markup": "Shaco teleportiert sich und wird <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> Sekunden lang <keywordStealth>unsichtbar</keywordStealth>. Die <keywordStealth>Unsichtbarkeit</keywordStealth> wird nicht aufgehoben, wenn <spellName>Springteufel</spellName> oder <spellName>Halluzination</spellName> eingesetzt werden.<br><br>Während Shaco <keywordStealth>unsichtbar</keywordStealth> ist, verursacht sein nächster Angriff zusätzlich <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+60% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>. Wird der Angriff hinterrücks ausgeführt, trifft er kritisch und verursacht <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> Schaden.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "Tarnungsdauer",
+                    "text": "2.5/2.75/3/3.25/3.5"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "13/12.5/12/11.5/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "CDRefund": [
+                    2.5
+                ],
+                "ExtraAATime": [
+                    0.25
+                ],
+                "NonCritBackstabMod": [
+                    0.6
+                ],
+                "PseudoCastTime": [
+                    0.125
+                ],
+                "StealthDuration": [
+                    2.5,
+                    2.75,
+                    3,
+                    3.25,
+                    3.5
+                ]
+            },
+            "formulas": {
+                "QCritDamageMod": {
+                    "text": "160%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "120%",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/35/45/55/65 (+60% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco teleportiert sich und wird 2.5/2.75/3/3.25/3.5 Sekunden lang unsichtbar. Die Unsichtbarkeit wird nicht aufgehoben, wenn Springteufel oder Halluzination eingesetzt werden.\nWährend Shaco unsichtbar ist, verursacht sein nächster Angriff zusätzlich 25/35/45/55/65 (+85% zusätzlicher Angriffsschaden) normalen Schaden. Wird der Angriff hinterrücks ausgeführt, trifft er kritisch und verursacht 160% Schaden.",
+                    "markup": "Shaco teleportiert sich und wird <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> Sekunden lang <keywordStealth>unsichtbar</keywordStealth>. Die <keywordStealth>Unsichtbarkeit</keywordStealth> wird nicht aufgehoben, wenn <spellName>Springteufel</spellName> oder <spellName>Halluzination</spellName> eingesetzt werden.<br><br>Während Shaco <keywordStealth>unsichtbar</keywordStealth> ist, verursacht sein nächster Angriff zusätzlich <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>. Wird der Angriff hinterrücks ausgeführt, trifft er kritisch und verursacht <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> Schaden."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            45,
+                            65,
+                            85,
+                            105,
+                            125
+                        ],
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "45/65/85/105/125 (+85% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        65,
+                                        85,
+                                        105,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco teleportiert sich und wird 2.5/2.75/3/3.25/3.5 Sekunden lang unsichtbar. Die Unsichtbarkeit wird nicht aufgehoben, wenn Springteufel oder Halluzination eingesetzt werden.\nWährend Shaco unsichtbar ist, verursacht sein nächster Angriff zusätzlich 45/65/85/105/125 (+85% zusätzlicher Angriffsschaden) normalen Schaden. Wird der Angriff hinterrücks ausgeführt, trifft er kritisch und verursacht 160% Schaden.",
+                    "markup": "Shaco teleportiert sich und wird <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> Sekunden lang <keywordStealth>unsichtbar</keywordStealth>. Die <keywordStealth>Unsichtbarkeit</keywordStealth> wird nicht aufgehoben, wenn <spellName>Springteufel</spellName> oder <spellName>Halluzination</spellName> eingesetzt werden.<br><br>Während Shaco <keywordStealth>unsichtbar</keywordStealth> ist, verursacht sein nächster Angriff zusätzlich <physicalDamage><number of=\"TotalDamage\">45/65/85/105/125 (+85% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>. Wird der Angriff hinterrücks ausgeführt, trifft er kritisch und verursacht <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> Schaden."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco teleportiert sich und wird 2.5/2.75/3/3.25/3.5 Sekunden lang unsichtbar. Die Unsichtbarkeit wird nicht aufgehoben, wenn Springteufel oder Halluzination eingesetzt werden.\nWährend Shaco unsichtbar ist, verursacht sein nächster Angriff zusätzlich 25/35/45/55/65 (+85% zusätzlicher Angriffsschaden) normalen Schaden. Wird der Angriff hinterrücks ausgeführt, trifft er kritisch und verursacht 160% Schaden.",
+                    "markup": "Shaco teleportiert sich und wird <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> Sekunden lang <keywordStealth>unsichtbar</keywordStealth>. Die <keywordStealth>Unsichtbarkeit</keywordStealth> wird nicht aufgehoben, wenn <spellName>Springteufel</spellName> oder <spellName>Halluzination</spellName> eingesetzt werden.<br><br>Während Shaco <keywordStealth>unsichtbar</keywordStealth> ist, verursacht sein nächster Angriff zusätzlich <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>. Wird der Angriff hinterrücks ausgeführt, trifft er kritisch und verursacht <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> Schaden."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "JackInTheBox",
+            "name": "Springteufel",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_deathward.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                65,
+                60,
+                55,
+                50
+            ],
+            "costText": "70/65/60/55/50 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Shaco stellt einen versteckten Springteufel auf. Wenn er ausgelöst wird, greift er nahe Gegner an und versetzt sie in Furcht.",
+            "description": "Shaco stellt eine Falle, die sich nach 2 Sekunden tarnt und 40 (+10% AP) Sekunden lang bestehen bleibt. Sie wird aktiviert, wenn sich ein Gegner nähert oder wenn sie aufgedeckt wird. Gegnerische Champions in der Nähe werden 0.5/0.75/1/1.25/1.5 Sekunden lang und Vasallen sowie Dschungelmonster 2 Sekunden lang in Furcht versetzt.\nNach ihrer Aktivierung feuert die Falle 5 Sekunden lang auf alle Gegner in der Nähe und fügt ihnen 10/15/20/25/30 (+10% AP) magischen Schaden zu (bzw. 25/40/55/70/85 (+15% AP) magischen Schaden an einem einzelnen Ziel).\nDie Angriffe von „Springteufel“ fügen Monstern zusätzlich 20/35/50/65/80 Schaden zu.",
+            "markup": "Shaco stellt eine Falle, die sich nach <number of=\"ArmTime\">2</number> Sekunden tarnt und <number of=\"TrapDuration\">40 (+10% AP)</number> Sekunden lang bestehen bleibt. Sie wird aktiviert, wenn sich ein Gegner nähert oder wenn sie aufgedeckt wird. Gegnerische Champions in der Nähe werden <number of=\"FearDuration\">0.5/0.75/1/1.25/1.5</number> Sekunden lang und Vasallen sowie Dschungelmonster <number of=\"MinionFearDuration\">2</number> Sekunden lang in <status>Furcht</status> versetzt.<br><br>Nach ihrer Aktivierung feuert die Falle 5 Sekunden lang auf alle Gegner in der Nähe und fügt ihnen <magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% AP)</number> magischen Schaden</magicDamage> zu (bzw. <magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% AP)</number> magischen Schaden</magicDamage> an einem einzelnen Ziel).<br><br>Die Angriffe von „Springteufel“ fügen Monstern zusätzlich <magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage> Schaden zu.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Zusätzlicher Schaden an Monstern",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Furchtdauer",
+                    "text": "0.5/0.75/1/1.25/1.5"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/65/60/55/50"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ArmTime": [
+                    2
+                ],
+                "BoxDuration": [
+                    40
+                ],
+                "FearDuration": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "MinionFearDuration": [
+                    2
+                ],
+                "MonsterBonusDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "STBaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "WAoEAPRatio": [
+                    0.1
+                ],
+                "WSingleTargetAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/15/20/25/30 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/40/55/70/85 (+15% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TrapDuration": {
+                    "text": "40 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "FearDuration": [
+                            0.5,
+                            0.625,
+                            0.75,
+                            0.875,
+                            1
+                        ],
+                        "MaxTraps": [
+                            6
+                        ]
+                    },
+                    "description": "Shaco stellt eine Falle, die sich nach 2 Sekunden tarnt und 40 (+10% AP) Sekunden lang bestehen bleibt. Sie wird aktiviert, wenn sich ein Gegner nähert oder wenn sie aufgedeckt wird. Gegnerische Champions in der Nähe werden 0.5/0.625/0.75/0.875/1 Sekunden lang und Vasallen sowie Dschungelmonster 2 Sekunden lang in Furcht versetzt.\nNach ihrer Aktivierung feuert die Falle 5 Sekunden lang auf alle Gegner in der Nähe und fügt ihnen 10/15/20/25/30 (+10% AP) magischen Schaden zu (bzw. 25/40/55/70/85 (+15% AP) magischen Schaden an einem einzelnen Ziel).\nDie Angriffe von „Springteufel“ fügen Monstern zusätzlich 20/35/50/65/80 Schaden zu.",
+                    "markup": "Shaco stellt eine Falle, die sich nach <number of=\"ArmTime\">2</number> Sekunden tarnt und <number of=\"TrapDuration\">40 (+10% AP)</number> Sekunden lang bestehen bleibt. Sie wird aktiviert, wenn sich ein Gegner nähert oder wenn sie aufgedeckt wird. Gegnerische Champions in der Nähe werden <number of=\"FearDuration\">0.5/0.625/0.75/0.875/1</number> Sekunden lang und Vasallen sowie Dschungelmonster <number of=\"MinionFearDuration\">2</number> Sekunden lang in <status>Furcht</status> versetzt.<br><br>Nach ihrer Aktivierung feuert die Falle 5 Sekunden lang auf alle Gegner in der Nähe und fügt ihnen <magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% AP)</number> magischen Schaden</magicDamage> zu (bzw. <magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% AP)</number> magischen Schaden</magicDamage> an einem einzelnen Ziel).<br><br>Die Angriffe von „Springteufel“ fügen Monstern zusätzlich <magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage> Schaden zu."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TwoShivPoison",
+            "name": "Klingengift",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_incrediblyprecise.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Shacos Klingen vergiften Ziele bei jedem Treffer und verringern so deren Lauftempo. Er kann seine Klingen werfen, um Schaden zu verursachen und sein Ziel zu vergiften. Die geworfene Klinge verursacht zusätzlichen Schaden, wenn das Ziel über weniger als 30 % Leben verfügt.",
+            "description": "Passiv: Wenn die Fähigkeit nicht gerade abklingt, verlangsamen Shacos Angriffe das Ziel 2 Sekunden lang um 20/22.5/25/27.5/30%.\nAktiv: Shaco wirft eine Klinge, die dem Ziel 70/95/120/145/170 (+60% AP) (+80% zusätzlicher Angriffsschaden) magischen Schaden zufügt und es 3 Sekunden lang um 20/22.5/25/27.5/30% verlangsamt. Liegt das Leben des Ziels unter 30%, fügt ihm die Klinge stattdessen 105/142.5/180/217.5/255 (+90% AP) (+120% zusätzlicher Angriffsschaden) Schaden zu.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Wenn die Fähigkeit nicht gerade abklingt, <status>verlangsamen</status> Shacos Angriffe das Ziel <number of=\"SlowDurationPassive\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number>.<br><br><spellActive>Aktiv:</spellActive> Shaco wirft eine Klinge, die dem Ziel <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% AP) (+80% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> zufügt und es <number of=\"SlowDurationActive\">3</number> Sekunden lang um <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> <status>verlangsamt</status>. Liegt das Leben des Ziels unter <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number>, fügt ihm die Klinge stattdessen <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% AP) (+120% zusätzlicher Angriffsschaden)</number> Schaden</magicDamage> zu.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "ExecuteDamagePercent": [
+                    1.5
+                ],
+                "ExecuteHealthThreshold": [
+                    0.3
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.225,
+                    -0.25,
+                    -0.275,
+                    -0.3
+                ],
+                "SlowDurationActive": [
+                    3
+                ],
+                "SlowDurationPassive": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+60% AP) (+80% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalExecuteDamage": {
+                    "text": "105/142.5/180/217.5/255 (+90% AP) (+120% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                105,
+                                142.5,
+                                180,
+                                217.5,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% AP) (+100% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% AP) (+150% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Wenn die Fähigkeit nicht gerade abklingt, verlangsamen Shacos Angriffe das Ziel 2 Sekunden lang um 20/22.5/25/27.5/30%.\nAktiv: Shaco wirft eine Klinge, die dem Ziel 70/95/120/145/170 (+60% AP) (+100% zusätzlicher Angriffsschaden) magischen Schaden zufügt und es 3 Sekunden lang um 20/22.5/25/27.5/30% verlangsamt. Liegt das Leben des Ziels unter 30%, fügt ihm die Klinge stattdessen 105/142.5/180/217.5/255 (+90% AP) (+150% zusätzlicher Angriffsschaden) Schaden zu.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Wenn die Fähigkeit nicht gerade abklingt, <status>verlangsamen</status> Shacos Angriffe das Ziel <number of=\"SlowDurationPassive\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number>.<br><br><spellActive>Aktiv:</spellActive> Shaco wirft eine Klinge, die dem Ziel <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% AP) (+100% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> zufügt und es <number of=\"SlowDurationActive\">3</number> Sekunden lang um <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> <status>verlangsamt</status>. Liegt das Leben des Ziels unter <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number>, fügt ihm die Klinge stattdessen <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% AP) (+150% zusätzlicher Angriffsschaden)</number> Schaden</magicDamage> zu."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+50% AP) (+100% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+75% AP) (+150% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Wenn die Fähigkeit nicht gerade abklingt, verlangsamen Shacos Angriffe das Ziel 2 Sekunden lang um 20/22.5/25/27.5/30%.\nAktiv: Shaco wirft eine Klinge, die dem Ziel 70/95/120/145/170 (+50% AP) (+100% zusätzlicher Angriffsschaden) magischen Schaden zufügt und es 3 Sekunden lang um 20/22.5/25/27.5/30% verlangsamt. Liegt das Leben des Ziels unter 30%, fügt ihm die Klinge stattdessen 105/142.5/180/217.5/255 (+75% AP) (+150% zusätzlicher Angriffsschaden) Schaden zu.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Wenn die Fähigkeit nicht gerade abklingt, <status>verlangsamen</status> Shacos Angriffe das Ziel <number of=\"SlowDurationPassive\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number>.<br><br><spellActive>Aktiv:</spellActive> Shaco wirft eine Klinge, die dem Ziel <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+50% AP) (+100% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> zufügt und es <number of=\"SlowDurationActive\">3</number> Sekunden lang um <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> <status>verlangsamt</status>. Liegt das Leben des Ziels unter <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number>, fügt ihm die Klinge stattdessen <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+75% AP) (+150% zusätzlicher Angriffsschaden)</number> Schaden</magicDamage> zu."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% AP) (+100% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% AP) (+150% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Wenn die Fähigkeit nicht gerade abklingt, verlangsamen Shacos Angriffe das Ziel 2 Sekunden lang um 20/22.5/25/27.5/30%.\nAktiv: Shaco wirft eine Klinge, die dem Ziel 70/95/120/145/170 (+60% AP) (+100% zusätzlicher Angriffsschaden) magischen Schaden zufügt und es 3 Sekunden lang um 20/22.5/25/27.5/30% verlangsamt. Liegt das Leben des Ziels unter 30%, fügt ihm die Klinge stattdessen 105/142.5/180/217.5/255 (+90% AP) (+150% zusätzlicher Angriffsschaden) Schaden zu.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Wenn die Fähigkeit nicht gerade abklingt, <status>verlangsamen</status> Shacos Angriffe das Ziel <number of=\"SlowDurationPassive\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number>.<br><br><spellActive>Aktiv:</spellActive> Shaco wirft eine Klinge, die dem Ziel <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% AP) (+100% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> zufügt und es <number of=\"SlowDurationActive\">3</number> Sekunden lang um <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> <status>verlangsamt</status>. Liegt das Leben des Ziels unter <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number>, fügt ihm die Klinge stattdessen <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% AP) (+150% zusätzlicher Angriffsschaden)</number> Schaden</magicDamage> zu."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TwoShivPoison",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HallucinateFull",
+            "name": "Halluzination",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                200
+            ],
+            "summary": "Shaco erzeugt in seiner Nähe eine Illusion von sich selbst, die nahe Gegner angreifen kann (verringerter Schaden an Türmen). Wenn sie stirbt, explodiert sie, erzeugt 3 Mini-Springteufel und verursacht an nahen Gegnern Schaden.",
+            "description": "Shaco verschwindet kurzzeitig und erscheint dann mit einem Klon wieder. Dieser Klon bleibt 18 Sekunden lang bestehen und explodiert, wenn er stirbt. Dabei verursacht er 150/225/300 (+70% AP) magischen Schaden und hinterlässt 3 Mini-Springteufel, die sofort ausgelöst werden. Der Klon verursacht 60% von Shacos Schaden und erleidet um 50% erhöhten Schaden.\nDie Mini-Springteufel verursachen 10/20/30 (+10% AP) magischen Schaden (bzw. 25/50/75 (+15% AP) magischen Schaden an einem einzelnen Ziel) und versetzen Gegner 1 Sekunden lang in Furcht.",
+            "details": "Der Klon kann durch Klicken der rechten Maustaste mit gedrückter Alt-Taste oder Reaktivierung der Fähigkeit gesteuert werden.",
+            "markup": "Shaco verschwindet kurzzeitig und erscheint dann mit einem Klon wieder. Dieser Klon bleibt <number of=\"CloneLifetime\">18</number> Sekunden lang bestehen und explodiert, wenn er stirbt. Dabei verursacht er <magicDamage><number of=\"ExplosionTotalDamage\">150/225/300 (+70% AP)</number> magischen Schaden</magicDamage> und hinterlässt 3 Mini-<spellName>Springteufel</spellName>, die sofort ausgelöst werden. Der Klon verursacht <number of=\"CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number> von Shacos Schaden und erleidet um <number of=\"CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number> erhöhten Schaden.<br><br>Die Mini-<spellName>Springteufel</spellName> verursachen <magicDamage><number of=\"AoEDamage\">10/20/30 (+10% AP)</number> magischen Schaden</magicDamage> (bzw. <magicDamage><number of=\"STDamage\">25/50/75 (+15% AP)</number> magischen Schaden</magicDamage> an einem einzelnen Ziel) und versetzen Gegner <number of=\"BoxFearDuration\">1</number> Sekunden lang in <status>Furcht</status>.<br>",
+            "levelUp": [
+                {
+                    "name": "Schaden bei Tod",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Mini-Springteufel: Schaden",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    20,
+                    30
+                ],
+                "BoxArmTime": [
+                    2
+                ],
+                "BoxFearDuration": [
+                    1
+                ],
+                "BoxLifetime": [
+                    6
+                ],
+                "CloneAADamagePercent": [
+                    0.6
+                ],
+                "CloneIncomingDamagePercent": [
+                    0.5
+                ],
+                "CloneLifetime": [
+                    18
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "STBaseDamage": [
+                    25,
+                    50,
+                    75
+                ],
+                "TeleportRange": [
+                    150
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/20/30 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ExplosionTotalDamage": {
+                    "text": "150/225/300 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/50/75 (+15% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "HallucinateGuide",
+                    "name": "Befehl: Halluzination",
+                    "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb_r.png",
+                    "ranks": 3,
+                    "costText": "Keine Kosten",
+                    "range": [
+                        20000
+                    ],
+                    "description": "Shaco befiehlt seinem Klon, sich zur angegebenen Position zu bewegen oder den anvisierten Gegner anzugreifen.\nNach spätestens 18 Sekunden stirbt der Klon, wobei er detoniert, allen nahen Gegnern 150/225/300 (+70% AP) magischen Schaden zufügt und 3 Mini-Springteufel fallen lässt.\n• Mini-Springteufel verursachen 10/20/30 (+10% AP) magischen Schaden (bzw. 25/50/75 (+15% AP) magischen Schaden an einem einzelnen Ziel) und versetzen Gegner 1 Sekunde(n) in Furcht.\n• Der Klon verursacht 60% von Shacos Schaden und erleidet 50% mehr Schaden.\nEr kann kontrolliert werden, indem man bei gehaltener Alt-Taste mit der rechten Maustaste klickt.",
+                    "markup": "Shaco befiehlt seinem Klon, sich zur angegebenen Position zu bewegen oder den anvisierten Gegner anzugreifen.<br><br>Nach spätestens <number of=\"HallucinateFull:CloneLifetime\">18</number> Sekunden stirbt der Klon, wobei er detoniert, allen nahen Gegnern <magicDamage><number of=\"HallucinateFull:ExplosionTotalDamage\">150/225/300 (+70% AP)</number> magischen Schaden</magicDamage> zufügt und 3 Mini-<spellName>Springteufel</spellName> fallen lässt.<ul><li>Mini-Springteufel verursachen <magicDamage><number of=\"HallucinateFull:AoEDamage\">10/20/30 (+10% AP)</number> magischen Schaden</magicDamage> (bzw. <magicDamage><number of=\"HallucinateFull:STDamage\">25/50/75 (+15% AP)</number> magischen Schaden</magicDamage> an einem einzelnen Ziel) und versetzen Gegner <number of=\"HallucinateFull:BoxFearDuration\">1</number> Sekunde(n) in <status>Furcht</status>.</li><li>Der Klon verursacht <number of=\"HallucinateFull:CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number> von Shacos Schaden und erleidet <number of=\"HallucinateFull:CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number> mehr Schaden.</li></ul><br>Er kann kontrolliert werden, indem man bei gehaltener Alt-Taste mit der rechten Maustaste klickt.",
+                    "formulas": {
+                        "HallucinateFull:AoEDamage": {
+                            "text": "10/20/30 (+10% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% AP",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:BoxFearDuration": {
+                            "text": "1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneAADamagePercent": {
+                            "text": "0.6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneIncomingDamagePercent": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneLifetime": {
+                            "text": "18",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:ExplosionTotalDamage": {
+                            "text": "150/225/300 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:STDamage": {
+                            "text": "25/50/75 (+15% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% AP",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "area",
+                    "isChannel": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Tarnung",
+        "Beschwören"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02244
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ShacoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ShacoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShacoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

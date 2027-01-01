@@ -1,0 +1,829 @@
+{
+    "id": 164,
+    "alias": "Camille",
+    "name": "卡蜜儿",
+    "title": "钢铁残影",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/164.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 375,
+        "manaPerLevel": 52,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 280,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CamillePassive",
+            "name": "适性防御",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_passive.png",
+            "ranks": 1,
+            "summary": "卡蜜儿普攻敌方英雄时获得一个相当于自身一定百分比最大生命的护盾，持续一段时间。护盾类型取决于敌方英雄主要的伤害形式（物理伤害或是魔法伤害）。",
+            "description": "卡蜜儿对敌方英雄的普攻会依照敌人的主要伤害类型赋予自身 10/15/20% (等级 1/7/13) 最大生命值 不同型态的护盾 (物理护盾 或 魔法护盾)， 持续 2 秒。此被动效果的冷却时间为 14/11/8 (等级 1/7/13) 秒。",
+            "markup": "卡蜜儿对敌方英雄的普攻会依照敌人的主要伤害类型赋予自身 <shield><number of=\"ShieldAmount\">10/15/20% (等级 1/7/13) 最大生命值</number> 不同型态的护盾</shield> (<physicalDamage>物理护盾</physicalDamage> 或 <magicDamage>魔法护盾</magicDamage>)， 持续 <number of=\"ShieldDuration\">2</number> 秒。此被动效果的冷却时间为 <number of=\"PassiveCooldown\">14/11/8 (等级 1/7/13)</number> 秒。",
+            "values": {
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "14/11/8 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAmount": {
+                    "text": "10/15/20% (等级 1/7/13) 最大生命值",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10/15/20% (等级 1/7/13) 最大生命值",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "CamilleQ",
+            "name": "精密解剖",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 魔力",
+            "range": [
+                325
+            ],
+            "summary": "卡蜜儿的下次普攻造成额外伤害并获得额外移动速度。此技能可于一段时间之后重启，若两次技能间的时间达一定长度，卡蜜儿第二次技能造成的额外伤害将大幅提升。",
+            "description": "卡蜜儿的下一次普攻造成额外 20/25/30/35/40% 攻击力 物理伤害并获得 25/30/35/40/45% 移动速度，持续 1 秒。此技能可在接下来 3.5 秒内重新施放。\n若重新施放后的普攻与第一次普攻间隔至少 1.5 秒，则该普攻的额外伤害将提升至 40/50/60/70/80% 攻击力，并将该普攻的 40–108% (等级 1–18) 物理伤害转换成真实伤害。\n此技能会在造成伤害时触发技能效果。",
+            "markup": "卡蜜儿的下一次普攻造成额外 <physicalDamage><number of=\"BonusDamage\">20/25/30/35/40% 攻击力</number> 物理伤害</physicalDamage>并获得 <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">25/30/35/40/45%</number> 移动速度</speed>，持续 <number of=\"MSDuration\">1</number> 秒。此技能可在接下来 <number of=\"QTotalRecastTime\">3.5</number> 秒内<recast>重新施放</recast>。<br><br>若<recast>重新施放</recast>后的普攻与第一次普攻间隔至少 <number of=\"QRampUpTime\">1.5</number> 秒，则该普攻的额外伤害将提升至 <physicalDamage><number of=\"EmpoweredBonusDamage\">40/50/60/70/80% 攻击力</number></physicalDamage>，并将该普攻的 <number of=\"DamageConversionPercentage\" times=\"100\" unit=\"%\">40–108% (等级 1–18)</number> 物理伤害转换成<trueDamage>真实伤害</trueDamage>。<br><br><rules>此技能会在造成伤害时触发技能效果。</rules>",
+            "levelUp": [
+                {
+                    "name": "总物理攻击系数",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "BonusAARange": [
+                    50
+                ],
+                "MSBonus": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "MSDuration": [
+                    1
+                ],
+                "Q2Duration": [
+                    2
+                ],
+                "QEmpoweredAmp": [
+                    2
+                ],
+                "QRampUpTime": [
+                    1.5
+                ],
+                "QTotalRecastTime": [
+                    3.5
+                ],
+                "TADRatio": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "20/25/30/35/40% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20/25/30/35/40% 攻击力",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "DamageConversionPercentage": {
+                    "text": "40–108% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.44,
+                                0.48,
+                                0.52,
+                                0.56,
+                                0.6,
+                                0.64,
+                                0.68,
+                                0.72,
+                                0.76,
+                                0.8,
+                                0.84,
+                                0.88,
+                                0.92,
+                                0.96,
+                                1,
+                                1.04,
+                                1.08
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredBonusDamage": {
+                    "text": "40/50/60/70/80% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/50/60/70/80% 攻击力",
+                            "values": [
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CamilleW",
+            "name": "刀光掠影",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                610
+            ],
+            "summary": "卡蜜儿经过短暂延迟后向前方锥形范围发射一道冲击波，造成伤害。刀光掠影会大幅缓速位于技能范围后半部的敌人，并造成额外伤害，且治疗卡蜜儿。",
+            "description": "卡蜜儿汇聚能量，并踢出斩击，造成 60/85/110/135/160 (+60% 额外攻击力) 物理伤害。\n命中目标若位于技能范围后半部，将被缓速 80%，其效果会在2 秒内减弱。此外，刀光掠影对位于后半部的目标造成额外7/7.5/8/8.5/9% (+2.5% / 100 额外攻击力) 其最大生命物理伤害。过程中，若卡蜜儿对敌方英雄造成伤害，其将回复相当于 100% 此额外伤害的生命。",
+            "details": "此技能对非史诗级野怪造成的伤害降低50%。\n对野怪造成的最大生命值伤害上限为300。",
+            "markup": "卡蜜儿汇聚能量，并踢出斩击，造成 <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% 额外攻击力)</number> 物理伤害</physicalDamage>。<br><br>命中目标若位于技能范围后半部，将被<status>缓速</status> <number of=\"SlowPercentage\" unit=\"%\">80%</number>，其效果会在<number of=\"SlowDuration\">2</number> 秒内减弱。此外，刀光掠影对位于后半部的目标造成额外<physicalDamage><number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+2.5% / 100 额外攻击力)</number> 其最大生命物理伤害</physicalDamage>。过程中，若卡蜜儿对敌方英雄造成伤害，其将回复相当于 <healing><number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number> 此额外伤害的生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "魔力 消耗",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "伤害",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "最大生命伤害",
+                    "text": "7/7.5/8/8.5/9%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "ADRequiredFor1PercentDamage": [
+                    40
+                ],
+                "ADRequiredTooltipOnly": [
+                    0.00025
+                ],
+                "BADRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BlastLength": [
+                    650
+                ],
+                "ChargeDuration": [
+                    0.75
+                ],
+                "ConeAngle": [
+                    35
+                ],
+                "MonsterDamageReduction": [
+                    50
+                ],
+                "OuterConeHealingRatio": [
+                    100
+                ],
+                "OuterConeMaxHPDamage": [
+                    0.07,
+                    0.075,
+                    0.08,
+                    0.085,
+                    0.09
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercentage": [
+                    80
+                ]
+            },
+            "formulas": {
+                "BaseDamageTotal": {
+                    "text": "60/85/110/135/160 (+60% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 额外攻击力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealthDamageCap": {
+                    "text": "300",
+                    "parts": [
+                        {
+                            "values": [
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "OuterEdgeTooltip": {
+                    "text": "7/7.5/8/8.5/9% (+2.5% / 100 额外攻击力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 额外攻击力",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRequiredTooltipOnly": [
+                            0.0003
+                        ]
+                    },
+                    "formulas": {
+                        "OuterEdgeTooltip": {
+                            "text": "7/7.5/8/8.5/9% (+3% / 100 额外攻击力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085,
+                                        0.09
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 额外攻击力",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "卡蜜儿汇聚能量，并踢出斩击，造成 60/85/110/135/160 (+60% 额外攻击力) 物理伤害。\n命中目标若位于技能范围后半部，将被缓速 80%，其效果会在2 秒内减弱。此外，刀光掠影对位于后半部的目标造成额外7/7.5/8/8.5/9% (+3% / 100 额外攻击力) 其最大生命物理伤害。过程中，若卡蜜儿对敌方英雄造成伤害，其将回复相当于 100% 此额外伤害的生命。",
+                    "markup": "卡蜜儿汇聚能量，并踢出斩击，造成 <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% 额外攻击力)</number> 物理伤害</physicalDamage>。<br><br>命中目标若位于技能范围后半部，将被<status>缓速</status> <number of=\"SlowPercentage\" unit=\"%\">80%</number>，其效果会在<number of=\"SlowDuration\">2</number> 秒内减弱。此外，刀光掠影对位于后半部的目标造成额外<physicalDamage><number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+3% / 100 额外攻击力)</number> 其最大生命物理伤害</physicalDamage>。过程中，若卡蜜儿对敌方英雄造成伤害，其将回复相当于 <healing><number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number> 此额外伤害的生命</healing>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CamilleE",
+            "name": "钢铁钩射",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 魔力",
+            "range": [
+                800
+            ],
+            "summary": "卡蜜儿将自身拉向地形物，接着朝敌人俯冲。落地后跃起并击飞敌方英雄。",
+            "description": "卡蜜儿发射一个可附着在地形上的钩索，将卡蜜儿迅速拉至钩索处，持续一秒，可使此技能重新施放。\n重施技能：卡蜜儿从墙体上跳下，冲撞击中的首个敌方英雄。落地时，她获得40/45/50/55/60%攻速，持续5秒，对附近敌人造成60/90/120/150/180 (+75% 额外攻击力)物理伤害，晕眩敌方英雄，持续0.75秒。冲向敌方英雄时移动距离加倍。",
+            "markup": "卡蜜儿发射一个可附着在地形上的钩索，将卡蜜儿迅速拉至钩索处，持续一秒，可使此技能<recast>重新施放</recast>。<br><br><recast>重施技能：</recast>卡蜜儿从墙体上跳下，冲撞击中的首个敌方英雄。落地时，她获得<attackSpeed><number of=\"ASBuff\" times=\"100\" unit=\"%\">40/45/50/55/60%</number>攻速</attackSpeed>，持续<number of=\"ASDuration\">5</number>秒，对附近敌人造成<physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+75% 额外攻击力)</number>物理伤害</physicalDamage>，<status>晕眩</status>敌方英雄，持续<number of=\"KnockupDuration\">0.75</number>秒。冲向敌方英雄时移动距离加倍。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "ASBuff": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BADRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "E2LongDashRange": [
+                    800
+                ],
+                "E2ShortDashRange": [
+                    400
+                ],
+                "ECollisionRange": [
+                    130
+                ],
+                "EMinionMonsterGhostDuration": [
+                    3
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "WallHangDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+75% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 额外攻击力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "CamilleELeftMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleEMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleERightMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CamilleR",
+            "name": "海克斯晶体结界",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                475
+            ],
+            "summary": "卡蜜儿跳向目标敌方英雄并将其禁锢在结界内，她对目标的普攻会造成额外魔法伤害。",
+            "description": "卡蜜儿短暂变为无法指定的目标，跳向一位敌方英雄中断其施法并将其禁锢在结界内，敌方英雄无法藉由任何方式脱离结界，结界持续2.5/3.25/4秒。其他邻近敌人则会被击退至结界外。卡蜜儿对被困住的敌方英雄的攻击可造成额外4/6/8%当前生命的魔法伤害。",
+            "details": "此技能会在卡蜜儿脱离结界时自动解除。",
+            "markup": "卡蜜儿短暂变为无法指定的目标，跳向一位敌方英雄中断其施法并将其禁锢在结界内，敌方英雄无法藉由任何方式脱离结界，结界持续<number of=\"RDuration\">2.5/3.25/4</number>秒。其他邻近敌人则会被<status>击退</status>至结界外。卡蜜儿对被困住的敌方英雄的攻击可造成额外<magicDamage><number of=\"RPercentCurrentHPDamage\" unit=\"%\">4/6/8%</number>当前生命的魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "当前生命伤害",
+                    "text": "4/6/8%"
+                },
+                {
+                    "name": "持续时间",
+                    "text": "2.5/3.25/4"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RCircleRadius": [
+                    425
+                ],
+                "RDuration": [
+                    2.5,
+                    3.25,
+                    4
+                ],
+                "ROnHitDamage": [
+                    0
+                ],
+                "RPercentCurrentHPDamage": [
+                    4,
+                    6,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "深潜",
+        "决斗型"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02267
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CamilleBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.552,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "CamilleCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack3",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

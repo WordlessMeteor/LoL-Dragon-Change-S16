@@ -1,0 +1,1187 @@
+{
+    "id": 17,
+    "alias": "Teemo",
+    "name": "Teemo",
+    "title": "der flinke Späher",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/17.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 24,
+        "armorPerLevel": 4.5,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 615,
+        "healthPerLevel": 104,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 334,
+        "manaPerLevel": 25,
+        "manaRegen": 1.92,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TeemoPassive",
+            "name": "Guerillakriegsführung",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemopassive.png",
+            "ranks": 1,
+            "summary": "Wenn Teemo stillsteht und für eine kurze Zeit nichts tut, wird er unsichtbar. Im hohen Gras kann sich Teemo auch bewegen, ohne wieder sichtbar zu werden. Nach Ende der Unsichtbarkeit hat Teemo das Überraschungsmoment auf seiner Seite, wodurch sein Angriffstempo für ein paar Sekunden lang erhöht ist.",
+            "description": "Wenn Teemo 1.5 Sekunden lang stillsteht, ohne Schaden zu erleiden, wird er unsichtbar, bis er sich bewegt. Im hohen Gras kann er auch in Bewegung unsichtbar bleiben.\nWenn Teemo die Unsichtbarkeit abbricht, erhält er 5 Sekunden lang 20/40/60/80% (Stufe 1/5/10/15) Angriffstempo.",
+            "details": "Unsichtbare Einheiten können nur durch Türme oder absolute Sicht aufgedeckt werden.",
+            "markup": "Wenn Teemo <number of=\"StealthCooldownDuration\">1.5</number> Sekunden lang stillsteht, ohne Schaden zu erleiden, wird er <keywordStealth>unsichtbar</keywordStealth>, bis er sich bewegt. Im hohen Gras kann er auch in Bewegung <keywordStealth>unsichtbar</keywordStealth> bleiben.<br><br>Wenn Teemo die <keywordStealth>Unsichtbarkeit</keywordStealth> abbricht, erhält er <number of=\"AttackSpeedDuration\">5</number> Sekunden lang <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">20/40/60/80% (Stufe 1/5/10/15)</number> Angriffstempo</attackSpeed>.",
+            "values": {
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "StealthCooldownDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "20/40/60/80% (Stufe 1/5/10/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "TeemoQ",
+            "name": "Blendpfeil",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemoq.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                680
+            ],
+            "summary": "Verschleiert die Sicht eines Gegners mithilfe eines mächtigen Giftes, das dem Ziel Schaden zufügt und über die Dauer blendet.",
+            "description": "Teemo verschießt einen Pfeil, der das Ziel 2/2.25/2.5/2.75/3 Sekunden lang blendet und ihm 80/125/170/215/260 (+70% AP) magischen Schaden zufügt.",
+            "details": "Vasallen und Dschungelmonster werden 200% länger geblendet.",
+            "markup": "Teemo verschießt einen Pfeil, der das Ziel <number of=\"BlindDuration\">2/2.25/2.5/2.75/3</number> Sekunden lang <status>blendet</status> und ihm <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% AP)</number> magischen Schaden</magicDamage> zufügt.",
+            "levelUp": [
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "Dauer",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "MinionMonsterDurationMod": [
+                    2
+                ],
+                "MissChance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{0f87e4ba}": {
+                    "text": "4/4.5/5/5.5/6",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                4.5,
+                                5,
+                                5.5,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BlindDuration": [
+                            1.5,
+                            1.75,
+                            2,
+                            2.25,
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "{0f87e4ba}": {
+                            "text": "3/3.5/4/4.5/5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        3.5,
+                                        4,
+                                        4.5,
+                                        5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo verschießt einen Pfeil, der das Ziel 1.5/1.75/2/2.25/2.5 Sekunden lang blendet und ihm 80/125/170/215/260 (+70% AP) magischen Schaden zufügt.",
+                    "markup": "Teemo verschießt einen Pfeil, der das Ziel <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number> Sekunden lang <status>blendet</status> und ihm <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% AP)</number> magischen Schaden</magicDamage> zufügt."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TeemoW",
+            "name": "Schnelle Bewegung",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemow.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Teemo saust umher und erhöht passiv sein Lauftempo, bis er von einem gegnerischen Champion oder Turm getroffen wird. Teemo kann kurzzeitig rennen, um zusätzliches Lauftempo zu erhalten, das nicht durch Angriffe abgebrochen wird.",
+            "description": "Passiv: Teemo erhält 12/16/20/24/28% Lauftempo, sofern er nicht in den letzten 5 Sekunden durch einen Champion oder Turm Schaden erlitten hat.\nAktiv: Teemo sprintet und erhält 3 Sekunden lang 24/32/40/48/56% Lauftempo. Dieser Bonus geht nicht verloren, wenn er getroffen wird.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Teemo erhält <speed><number of=\"PassiveMoveSpeedBonus\" times=\"100\" unit=\"%\">12/16/20/24/28%</number> Lauftempo</speed>, sofern er nicht in den letzten <number of=\"PassiveCooldownOnDamageTaken\">5</number> Sekunden durch einen Champion oder Turm Schaden erlitten hat.<br><br><spellActive>Aktiv:</spellActive> Teemo sprintet und erhält <number of=\"ActiveMoveSpeedBuffDuration\">3</number> Sekunden lang <speed><number of=\"ActiveMoveSpeedBonus\" times=\"100\" unit=\"%\">24/32/40/48/56%</number> Lauftempo</speed>. Dieser Bonus geht nicht verloren, wenn er getroffen wird.",
+            "levelUp": [
+                {
+                    "name": "Passives Lauftempo",
+                    "text": "12/16/20/24/28%"
+                },
+                {
+                    "name": "Aktives Lauftempo",
+                    "text": "24/32/40/48/56%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.24,
+                    0.32,
+                    0.4,
+                    0.48,
+                    0.56
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.12,
+                    0.16,
+                    0.2,
+                    0.24,
+                    0.28
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "TeemoE",
+            "name": "Giftschuss",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemoe.png",
+            "ranks": 5,
+            "costText": "Passiv",
+            "range": [
+                680
+            ],
+            "summary": "Teemo vergiftet bei Treffer mit seinen Angriffen das Ziel und verursacht 4 Sekunden lang jede Sekunde Schaden.",
+            "description": "Passiv: Teemos Angriffe vergiften bei Treffer und verursachen zusätzlich 9/23/37/51/65 (+30% AP) (+5% zusätzlicher Angriffsschaden) magischen Schaden plus 24/48/72/96/120 (+40% AP) (+10% zusätzlicher Angriffsschaden) magischen Schaden über 4 Sekunden.",
+            "details": "Das Gift fügt Dschungelmonstern 160% Schaden zu.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Teemos Angriffe vergiften  <OnHit>bei Treffer</OnHit> und verursachen zusätzlich <magicDamage><number of=\"ImpactCalculatedDamage\">9/23/37/51/65 (+30% AP) (+5% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> plus <magicDamage><number of=\"TotalDotDamage\">24/48/72/96/120 (+40% AP) (+10% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> über <number of=\"PoisonDuration\">4</number> Sekunden.",
+            "levelUp": [
+                {
+                    "name": "Einschlagschaden",
+                    "text": "9/23/37/51/65"
+                },
+                {
+                    "name": "Schaden pro Sekunde",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    9,
+                    23,
+                    37,
+                    51,
+                    65
+                ],
+                "ImpactBonusADRatio": [
+                    0.05
+                ],
+                "MonsterMod": [
+                    1.6
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickBonusADRatio": [
+                    0.025
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "9/23/37/51/65 (+30% AP) (+5% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                9,
+                                23,
+                                37,
+                                51,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% AP) (+2.5% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% AP) (+10% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{8b70cfd6}": {
+                    "text": "14.4/36.8/59.2/81.6/104 (+48% AP) (+8% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                14.4,
+                                36.8,
+                                59.2,
+                                81.6,
+                                104
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% AP",
+                            "values": [
+                                0.48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "8% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{938cba49}": {
+                    "text": "9.6/19.2/28.8/38.4/48 (+16% AP) (+4% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                9.6,
+                                19.2,
+                                28.8,
+                                38.4,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% AP",
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ImpactBonusADRatio": [
+                            0.1
+                        ],
+                        "TickBonusADRatio": [
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "ImpactCalculatedDamage": {
+                            "text": "9/23/37/51/65 (+30% AP) (+10% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9,
+                                        23,
+                                        37,
+                                        51,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TickCalculatedDamage": {
+                            "text": "6/12/18/24/30 (+10% AP) (+5% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6,
+                                        12,
+                                        18,
+                                        24,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% AP",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "5% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDotDamage": {
+                            "text": "24/48/72/96/120 (+40% AP) (+20% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        24,
+                                        48,
+                                        72,
+                                        96,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{8b70cfd6}": {
+                            "text": "14.4/36.8/59.2/81.6/104 (+48% AP) (+16% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14.4,
+                                        36.8,
+                                        59.2,
+                                        81.6,
+                                        104
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "48% AP",
+                                    "values": [
+                                        0.48
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "16% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "{938cba49}": {
+                            "text": "9.6/19.2/28.8/38.4/48 (+16% AP) (+8% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9.6,
+                                        19.2,
+                                        28.8,
+                                        38.4,
+                                        48
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "16% AP",
+                                    "values": [
+                                        0.16
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Teemos Angriffe vergiften bei Treffer und verursachen zusätzlich 9/23/37/51/65 (+30% AP) (+10% zusätzlicher Angriffsschaden) magischen Schaden plus 24/48/72/96/120 (+40% AP) (+20% zusätzlicher Angriffsschaden) magischen Schaden über 4 Sekunden.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Teemos Angriffe vergiften  <OnHit>bei Treffer</OnHit> und verursachen zusätzlich <magicDamage><number of=\"ImpactCalculatedDamage\">9/23/37/51/65 (+30% AP) (+10% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> plus <magicDamage><number of=\"TotalDotDamage\">24/48/72/96/120 (+40% AP) (+20% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> über <number of=\"PoisonDuration\">4</number> Sekunden."
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "TeemoEAttack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "TeemoECrit",
+                    "speed": 1500,
+                    "castRange": [
+                        200
+                    ]
+                },
+                {
+                    "spell": "TeemoEDot",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TeemoR",
+            "name": "Giftfalle",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemor.png",
+            "ranks": 3,
+            "cooldown": [
+                0.25
+            ],
+            "cost": [
+                75,
+                55,
+                35
+            ],
+            "costText": "75/55/35 Mana",
+            "charges": [
+                3,
+                4,
+                5
+            ],
+            "recharge": [
+                35,
+                30,
+                25
+            ],
+            "range": [
+                600,
+                750,
+                900
+            ],
+            "summary": "Teemo fertigt aus einem der Pilze in seinem Rucksack eine explosive, giftige Falle und wirft diese aus. Wenn ein Gegner in die Falle tappt, wird eine Giftwolke freigesetzt, welche die Gegner verlangsamt und ihnen Schaden über Zeit zufügt. Wenn Teemo einen Pilz auf einen bereits platzierten Pilz wirft, prallt er darauf ab und verleiht ihm so zusätzliche Reichweite.",
+            "description": "Teemo wirft eine Pilzfalle, die explodiert, wenn ein Gegner auf sie tritt. Die Fallen verlangsamen um 30/40/50% und verursachen 200/325/450 (+50% AP) magischen Schaden über 4 Sekunden. Gegner werden für dieselbe Dauer aufgedeckt.\nDie Fallen bleiben 5 Minuten lang bestehen und sind getarnt. Ein Pilz, der auf einen anderen Pilz geworfen wird, prallt ab und landet dann an seiner Position. Diese Fähigkeit hat 3/4/5 Aufladungen (35/30/25 Sekunden Aufladungszeit).",
+            "markup": "Teemo wirft eine Pilzfalle, die explodiert, wenn ein Gegner auf sie tritt. Die Fallen <status>verlangsamen</status> um <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> und verursachen <magicDamage><number of=\"TotalDamage\">200/325/450 (+50% AP)</number> magischen Schaden</magicDamage> über <number of=\"DebuffDuration\">4</number> Sekunden. Gegner werden für dieselbe Dauer aufgedeckt.<br><br>Die Fallen bleiben <number of=\"MushroomDuration\">5</number> Minuten lang bestehen und sind getarnt. Ein Pilz, der auf einen anderen Pilz geworfen wird, prallt ab und landet dann an seiner Position. Diese Fähigkeit hat 3/4/5 Aufladungen (35/30/25 Sekunden Aufladungszeit).<br>",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Wurfreichweite",
+                    "text": "600/750/900"
+                },
+                {
+                    "name": "Max. Sprungdistanz",
+                    "text": "360/440/550"
+                },
+                {
+                    "name": "Maximale Fallenanzahl",
+                    "text": "3/4/5"
+                },
+                {
+                    "name": "Manakosten",
+                    "text": "75/55/35"
+                }
+            ],
+            "values": {
+                "APRatioPerTick": [
+                    0.5
+                ],
+                "ArmTime": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "ExplosionRadius": [
+                    450
+                ],
+                "MaxAmmo": [
+                    3,
+                    4,
+                    5
+                ],
+                "MaxBounceDistance": [
+                    360,
+                    440,
+                    550
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "MinTossDistanceBounceThreshold": [
+                    220,
+                    500,
+                    500
+                ],
+                "MushroomDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ],
+                "TriggerRadius": [
+                    160
+                ],
+                "VisionRadius": [
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            180,
+                            290,
+                            400
+                        ],
+                        "MushroomDuration": [
+                            3
+                        ],
+                        "SlowAmount": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "180/290/400 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        290,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo wirft eine Pilzfalle, die explodiert, wenn ein Gegner auf sie tritt. Die Fallen verlangsamen um 20% und verursachen 180/290/400 (+40% AP) magischen Schaden über 4 Sekunden. Gegner werden für dieselbe Dauer aufgedeckt.\nDie Fallen bleiben 3 Minuten lang bestehen und sind getarnt. Ein Pilz, der auf einen anderen Pilz geworfen wird, prallt ab und landet dann an seiner Position. Diese Fähigkeit hat 3/4/5 Aufladungen (35/30/25 Sekunden Aufladungszeit).",
+                    "markup": "Teemo wirft eine Pilzfalle, die explodiert, wenn ein Gegner auf sie tritt. Die Fallen <status>verlangsamen</status> um <number of=\"SlowAmount\" unit=\"%\">20%</number> und verursachen <magicDamage><number of=\"TotalDamage\">180/290/400 (+40% AP)</number> magischen Schaden</magicDamage> über <number of=\"DebuffDuration\">4</number> Sekunden. Gegner werden für dieselbe Dauer aufgedeckt.<br><br>Die Fallen bleiben <number of=\"MushroomDuration\">3</number> Minuten lang bestehen und sind getarnt. Ein Pilz, der auf einen anderen Pilz geworfen wird, prallt ab und landet dann an seiner Position. Diese Fähigkeit hat 3/4/5 Aufladungen (35/30/25 Sekunden Aufladungszeit).<br>"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.45
+                        ],
+                        "BaseDamage": [
+                            150,
+                            250,
+                            350
+                        ],
+                        "SlowAmount": [
+                            20,
+                            30,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/250/350 (+45% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% AP",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo wirft eine Pilzfalle, die explodiert, wenn ein Gegner auf sie tritt. Die Fallen verlangsamen um 20/30/40% und verursachen 150/250/350 (+45% AP) magischen Schaden über 4 Sekunden. Gegner werden für dieselbe Dauer aufgedeckt.\nDie Fallen bleiben 5 Minuten lang bestehen und sind getarnt. Ein Pilz, der auf einen anderen Pilz geworfen wird, prallt ab und landet dann an seiner Position. Diese Fähigkeit hat 3/4/5 Aufladungen (35/30/25 Sekunden Aufladungszeit).",
+                    "markup": "Teemo wirft eine Pilzfalle, die explodiert, wenn ein Gegner auf sie tritt. Die Fallen <status>verlangsamen</status> um <number of=\"SlowAmount\" unit=\"%\">20/30/40%</number> und verursachen <magicDamage><number of=\"TotalDamage\">150/250/350 (+45% AP)</number> magischen Schaden</magicDamage> über <number of=\"DebuffDuration\">4</number> Sekunden. Gegner werden für dieselbe Dauer aufgedeckt.<br><br>Die Fallen bleiben <number of=\"MushroomDuration\">5</number> Minuten lang bestehen und sind getarnt. Ein Pilz, der auf einen anderen Pilz geworfen wird, prallt ab und landet dann an seiner Position. Diese Fähigkeit hat 3/4/5 Aufladungen (35/30/25 Sekunden Aufladungszeit).<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            180,
+                            290,
+                            400
+                        ],
+                        "MushroomDuration": [
+                            3
+                        ],
+                        "SlowAmount": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "180/290/400 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        290,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo wirft eine Pilzfalle, die explodiert, wenn ein Gegner auf sie tritt. Die Fallen verlangsamen um 20% und verursachen 180/290/400 (+40% AP) magischen Schaden über 4 Sekunden. Gegner werden für dieselbe Dauer aufgedeckt.\nDie Fallen bleiben 3 Minuten lang bestehen und sind getarnt. Ein Pilz, der auf einen anderen Pilz geworfen wird, prallt ab und landet dann an seiner Position. Diese Fähigkeit hat 3/4/5 Aufladungen (35/30/25 Sekunden Aufladungszeit).",
+                    "markup": "Teemo wirft eine Pilzfalle, die explodiert, wenn ein Gegner auf sie tritt. Die Fallen <status>verlangsamen</status> um <number of=\"SlowAmount\" unit=\"%\">20%</number> und verursachen <magicDamage><number of=\"TotalDamage\">180/290/400 (+40% AP)</number> magischen Schaden</magicDamage> über <number of=\"DebuffDuration\">4</number> Sekunden. Gegner werden für dieselbe Dauer aufgedeckt.<br><br>Die Fallen bleiben <number of=\"MushroomDuration\">3</number> Minuten lang bestehen und sind getarnt. Ein Pilz, der auf einen anderen Pilz geworfen wird, prallt ab und landet dann an seiner Position. Diese Fähigkeit hat 3/4/5 Aufladungen (35/30/25 Sekunden Aufladungszeit).<br>"
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.45
+                        ],
+                        "BaseDamage": [
+                            200,
+                            300,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "200/300/400 (+45% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        300,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% AP",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo wirft eine Pilzfalle, die explodiert, wenn ein Gegner auf sie tritt. Die Fallen verlangsamen um 30/40/50% und verursachen 200/300/400 (+45% AP) magischen Schaden über 4 Sekunden. Gegner werden für dieselbe Dauer aufgedeckt.\nDie Fallen bleiben 5 Minuten lang bestehen und sind getarnt. Ein Pilz, der auf einen anderen Pilz geworfen wird, prallt ab und landet dann an seiner Position. Diese Fähigkeit hat 3/4/5 Aufladungen (35/30/25 Sekunden Aufladungszeit).",
+                    "markup": "Teemo wirft eine Pilzfalle, die explodiert, wenn ein Gegner auf sie tritt. Die Fallen <status>verlangsamen</status> um <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> und verursachen <magicDamage><number of=\"TotalDamage\">200/300/400 (+45% AP)</number> magischen Schaden</magicDamage> über <number of=\"DebuffDuration\">4</number> Sekunden. Gegner werden für dieselbe Dauer aufgedeckt.<br><br>Die Fallen bleiben <number of=\"MushroomDuration\">5</number> Minuten lang bestehen und sind getarnt. Ein Pilz, der auf einen anderen Pilz geworfen wird, prallt ab und landet dann an seiner Position. Diese Fähigkeit hat 3/4/5 Aufladungen (35/30/25 Sekunden Aufladungszeit).<br>"
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            12
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TeemoRTrap",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                600,
+                750,
+                900
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Schaden über Zeit",
+        "Tarnung"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02106
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

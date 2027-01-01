@@ -1,0 +1,1557 @@
+{
+    "id": 166,
+    "alias": "Akshan",
+    "name": "أكشان",
+    "title": "الحارس المارق",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/166.png",
+    "resource": "المانا",
+    "stats": {
+        "armor": 26,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.4,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 107,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AkshanPassive",
+            "name": "القتال الشرس",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_p.png",
+            "ranks": 1,
+            "summary": "إنّ كل ثلاث ضربات من هجمات وقدرات أكشان تلحق ضرر إضافي وتمنحه درعًا إذا كان الهدف بطلاً.\nعندما يهاجم أكشان، يطلق هجومًا إضافيًا أقل ضررًا. إذا قام بإلغاء الهجوم الإضافي، فإنه يكسب بدلاً من ذلك سرعة حركة.",
+            "description": "بعد إطلاق هجمة، سيطلق أكشان طلقة إضافية تلحق 50% ضرر الهجوم ضرر مادي. يمكنه إلغاء هذه الطلقة للحصول بدلًا منها على 20–75 (المستوى 1–18) (+20–75 (المستوى 1–18) × سرعة الهجوم الإضافية) سرعة حركة تتلاشى خلال 1ث.\nإنّ كل ثلاث إصابات نتيجة الهجمات أو القدرات تلحق قدرًا إضافيًا من 15/40/80/150 (المستوى 1/6/11/16) (+60% قوة القدرة) ضرر السحر. يكسب أكشان أيضًا في مواجهة الأبطال 40–280 (المستوى 1–18) (+35% ضرر الهجوم الإضافي) من الدروع لمدة 2ث (16/12/8/4 (المستوى 1/6/11/16) ثانية فترة تبريد).",
+            "details": "يمكن للهجوم الثاني أن يلحق ضربة حرجة بنسبة فعالية تبلغ 100%.\nيلحق الهجوم الثاني 100% من ضرر الهجوم الإجمالي بالأتباع.\nتزداد سرعة حركة الهجوم الأول مع 100% من سرعة الهجوم.",
+            "markup": "بعد إطلاق هجمة، سيطلق أكشان طلقة إضافية تلحق <physicalDamage><number of=\"SecondAutoDamage\">50% ضرر الهجوم</number> ضرر مادي</physicalDamage>. يمكنه إلغاء هذه الطلقة للحصول بدلًا منها على <speed><number of=\"ASModdedMS\">20–75 (المستوى 1–18) (+20–75 (المستوى 1–18) × سرعة الهجوم الإضافية)</number> سرعة حركة</speed> تتلاشى خلال <number of=\"HasteDuration\">1</number>ث.<br><br>إنّ كل ثلاث إصابات نتيجة الهجمات أو القدرات تلحق قدرًا إضافيًا من <magicDamage><number of=\"PassiveProcDamage\">15/40/80/150 (المستوى 1/6/11/16) (+60% قوة القدرة)</number> ضرر السحر</magicDamage>. يكسب أكشان أيضًا في مواجهة الأبطال <shield><number of=\"TotalShieldAmount\">40–280 (المستوى 1–18) (+35% ضرر الهجوم الإضافي)</number> من الدروع</shield> لمدة <number of=\"ShieldDuration\">2</number>ث (<number of=\"PassiveCooldown\">16/12/8/4 (المستوى 1/6/11/16)</number> ثانية فترة تبريد).<br><br>",
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "DebuffDuration": [
+                    4.5
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "SecondAutoADRatio": [
+                    0.5
+                ],
+                "SecondAutoCritRatio": [
+                    1
+                ],
+                "SecondAutoFlexedAttackRange": [
+                    200
+                ],
+                "ShieldBADRatio": [
+                    0.35
+                ],
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ASModdedMS": {
+                    "text": "20–75 (المستوى 1–18) (+20–75 (المستوى 1–18) × سرعة الهجوم الإضافية)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "20–75 (المستوى 1–18) × سرعة الهجوم الإضافية",
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "MS": {
+                    "text": "20–75 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "16/12/8/4 (المستوى 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                4,
+                                4,
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveProcDamage": {
+                    "text": "15/40/80/150 (المستوى 1/6/11/16) (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                80,
+                                80,
+                                80,
+                                80,
+                                80,
+                                150,
+                                150,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SecondAutoDamage": {
+                    "text": "50% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% ضرر الهجوم",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldAmount": {
+                    "text": "40–280 (المستوى 1–18) (+35% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                50.1647,
+                                60.8235,
+                                71.9765,
+                                83.6235,
+                                95.7647,
+                                108.4,
+                                121.529,
+                                135.153,
+                                149.271,
+                                163.882,
+                                178.988,
+                                194.588,
+                                210.682,
+                                227.271,
+                                244.353,
+                                261.929,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{82593567}": {
+                    "text": "100% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AkshanPassiveAttack",
+                    "speed": 5000,
+                    "width": 60,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AkshanQ",
+            "name": "البومرانغ المنتقم",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "range": [
+                850
+            ],
+            "summary": "يلقي أكشان بومرانغ يلحق ضررًا عند الخروج والعودة، حيث يتسع نطاقه كلما أصاب عدوًا جديدًا.",
+            "description": "يلقي أكشان بومرانغ يلحق 45/75/105/135/165 (+70% ضرر الهجوم الإضافي) ضررًا ماديًا، يتسع نطاقه في كل مرة يصيب فيها عدو.\nتمنح إصابات الأبطال أكشن 20% (+5% / 100 قوة القدرة) سرعة حركة تتلاشى خلال 1ث.",
+            "details": "يلحق 40/50/60/70/80% ضررًا بغير الأبطال. يُكشفُ عن الأعداء المصابين لفترة وجيزة.",
+            "markup": "يلقي أكشان بومرانغ يلحق <physicalDamage><number of=\"FinalDamage\">45/75/105/135/165 (+70% ضرر الهجوم الإضافي)</number> ضررًا ماديًا</physicalDamage>، يتسع نطاقه في كل مرة يصيب فيها عدو.<br><br>تمنح إصابات الأبطال أكشن <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">20% (+5% / 100 قوة القدرة)</number> سرعة حركة</speed> تتلاشى خلال <number of=\"HasteDuration\">1</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "ضرر الأتباع %",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ],
+                "ExtensionDistance": [
+                    500
+                ],
+                "HasteAPRatio": [
+                    0.0005
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "HasteValue": [
+                    0.2
+                ],
+                "RevealDuration": [
+                    1
+                ],
+                "SecondaryTargetDamage": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "45/75/105/135/165 (+70% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHaste": {
+                    "text": "20% (+5% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 قوة القدرة",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.9
+                        ],
+                        "BaseDamage": [
+                            55,
+                            95,
+                            135,
+                            175,
+                            215
+                        ],
+                        "HasteValue": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalDamage": {
+                            "text": "55/95/135/175/215 (+90% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        95,
+                                        135,
+                                        175,
+                                        215
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHaste": {
+                            "text": "40% (+5% / 100 قوة القدرة)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 قوة القدرة",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يلقي أكشان بومرانغ يلحق 55/95/135/175/215 (+90% ضرر الهجوم الإضافي) ضررًا ماديًا، يتسع نطاقه في كل مرة يصيب فيها عدو.\nتمنح إصابات الأبطال أكشن 40% (+5% / 100 قوة القدرة) سرعة حركة تتلاشى خلال 1ث.",
+                    "markup": "يلقي أكشان بومرانغ يلحق <physicalDamage><number of=\"FinalDamage\">55/95/135/175/215 (+90% ضرر الهجوم الإضافي)</number> ضررًا ماديًا</physicalDamage>، يتسع نطاقه في كل مرة يصيب فيها عدو.<br><br>تمنح إصابات الأبطال أكشن <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">40% (+5% / 100 قوة القدرة)</number> سرعة حركة</speed> تتلاشى خلال <number of=\"HasteDuration\">1</number>ث."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkshanQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanQMissileReturn",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AkshanW",
+            "name": "التهوّر",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                14,
+                10,
+                6,
+                2
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 المانا",
+            "range": [
+                5500
+            ],
+            "summary": "يسم أكشان بصورة كامنة أبطال العدو على أنهم الأوغاد عندما يقتلون أبطال حليفه. إذا قتل أكشان أحد الأوغاد، فإنه يعيد إحياء الحلفاء الذين قتلوا، ويكسب ذهبًا إضافيًا، ويزيل كل إشارات الوسم.\nعند تنشيطه، يتموّه أكشان ويكسب سرعة حركة وتجدد المانا أثناء التحرك نحو الأوغاد. يفقد أكشان التمويه بسرعة رغم عدم وجوده بين الأعشاب أو بالقرب من التضاريس.",
+            "description": "التأثير الكامن: يصبح الأعداء الذين يقتلون حلفاء أكشان أوغاد لمدة 60ث. الإطاحات بالأوغاد خلال 3ث من تلقيهم ضررًا من أكشان يمنحه 100 ذهب ويبعث الحلفاء المقتولين ويزيل باقي الأوغاد.\nالتأثير النشط: يدخل أكشان في طور التمويه لمدة 2ث أو بشكل دائم عند وجوده قرب الجدران أو في الأعشاب. أثناء التمويه بهذه الطريقة، يكسب أكشان أيضًا 80/90/100/110/120 سرعة حركة و12% من تجدد المانا الناقصة أثناء التوجه نحو الأوغاد.",
+            "details": "لا يمكن رؤية الوحدات المموهة إلا إذا كان بطل عدو معين داخل نطاق رصدها.\nعند تنشيطه، يرى أكشان كذلك مسارات تقود إلى مكان الأوغاد.\nلا يستطيع أكشان ملاحقة الأوغاد إلا عندما يكون على قيد الحياة.\nإجمالي الذهب المكتسب: @f2@",
+            "markup": "<spellPassive>التأثير الكامن</spellPassive>: يصبح الأعداء الذين يقتلون حلفاء أكشان <keywordMajor>أوغاد</keywordMajor> لمدة <number of=\"VengeanceDuration\">60</number>ث. الإطاحات <keywordMajor>بالأوغاد</keywordMajor> خلال <number of=\"RecentlyDamagedWindow\">3</number>ث من تلقيهم ضررًا من أكشان يمنحه <number of=\"GoldReward\">100</number> ذهب ويبعث الحلفاء المقتولين ويزيل باقي <keywordMajor>الأوغاد</keywordMajor>.<br><br><spellActive>التأثير النشط</spellActive>: يدخل أكشان في طور <keywordStealth>التمويه</keywordStealth> لمدة <number of=\"WallGracePeriod\">2</number>ث أو بشكل دائم عند وجوده قرب الجدران أو في الأعشاب. أثناء <keywordStealth>التمويه</keywordStealth> بهذه الطريقة، يكسب أكشان أيضًا <speed><number of=\"MSValue\">80/90/100/110/120</number> سرعة حركة</speed> و<scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> من تجدد المانا الناقصة</scaleMana> أثناء التوجه نحو <keywordMajor>الأوغاد</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "18/14/10/6/2"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "40/30/20/10/0"
+                },
+                {
+                    "name": "سرعة الحركة",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "DeathTimer": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldReward": [
+                    100
+                ],
+                "MSValue": [
+                    80,
+                    90,
+                    100,
+                    110,
+                    120
+                ],
+                "MissingManaRegen": [
+                    0.12
+                ],
+                "PassiveSecondAutoRatio": [
+                    0.46,
+                    0.52,
+                    0.58,
+                    0.64,
+                    0.7
+                ],
+                "PassiveWallRange": [
+                    175
+                ],
+                "RecentlyDamagedWindow": [
+                    3
+                ],
+                "ReviveHealthPercent": [
+                    1
+                ],
+                "ShredValue": [
+                    15,
+                    17.5,
+                    20,
+                    22.5,
+                    25
+                ],
+                "StealthDetectionRange": [
+                    800
+                ],
+                "VFXTrailSpeed": [
+                    3
+                ],
+                "VengeanceDuration": [
+                    60
+                ],
+                "WallGracePeriod": [
+                    2
+                ]
+            },
+            "formulas": {
+                "SecondAutoDamage": {
+                    "text": "46/52/58/64/70% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "46/52/58/64/70% ضرر الهجوم",
+                            "values": [
+                                0.46,
+                                0.52,
+                                0.58,
+                                0.64,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "التأثير الكامن: يصبح الأعداء الذين يقتلون حلفاء أكشان أوغاد لمدة 10ث. الإطاحات بالأوغاد خلال 3ث من تلقيهم ضررًا من أكشان يمنحه 100 ذهب ويبعث الحلفاء المقتولين ويزيل باقي الأوغاد.\nالتأثير النشط: يدخل أكشان في طور التمويه لمدة 2ث أو بشكل دائم عند وجوده قرب الجدران أو في الأعشاب. أثناء التمويه بهذه الطريقة، يكسب أكشان أيضًا 80/90/100/110/120 سرعة حركة و12% من تجدد المانا الناقصة أثناء التوجه نحو الأوغاد.",
+                    "markup": "<spellPassive>التأثير الكامن</spellPassive>: يصبح الأعداء الذين يقتلون حلفاء أكشان <keywordMajor>أوغاد</keywordMajor> لمدة <number of=\"VengeanceDuration\">10</number>ث. الإطاحات <keywordMajor>بالأوغاد</keywordMajor> خلال <number of=\"RecentlyDamagedWindow\">3</number>ث من تلقيهم ضررًا من أكشان يمنحه <number of=\"GoldReward\">100</number> ذهب ويبعث الحلفاء المقتولين ويزيل باقي <keywordMajor>الأوغاد</keywordMajor>.<br><br><spellActive>التأثير النشط</spellActive>: يدخل أكشان في طور <keywordStealth>التمويه</keywordStealth> لمدة <number of=\"WallGracePeriod\">2</number>ث أو بشكل دائم عند وجوده قرب الجدران أو في الأعشاب. أثناء <keywordStealth>التمويه</keywordStealth> بهذه الطريقة، يكسب أكشان أيضًا <speed><number of=\"MSValue\">80/90/100/110/120</number> سرعة حركة</speed> و<scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> من تجدد المانا الناقصة</scaleMana> أثناء التوجه نحو <keywordMajor>الأوغاد</keywordMajor>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ],
+                        "GoldReward": [
+                            200
+                        ],
+                        "ReviveHealthPercent": [
+                            0.6
+                        ],
+                        "StealthDetectionRange": [
+                            600
+                        ]
+                    },
+                    "description": "التأثير الكامن: يصبح الأعداء الذين يقتلون حلفاء أكشان أوغاد لمدة 60ث. الإطاحات بالأوغاد خلال 3ث من تلقيهم ضررًا من أكشان يمنحه وشريكه 200 ذهب ويزيل باقي الأوغاد.\nالتأثير النشط: يدخل أكشان في طور التمويه لمدة 2ث أو بشكل دائم عند وجوده قرب الجدران أو في الأعشاب. أثناء التمويه بهذه الطريقة، يكسب أكشان أيضًا 80/90/100/110/120 سرعة حركة و12% من تجدد المانا الناقصة أثناء التوجه نحو الأوغاد.",
+                    "markup": "<spellPassive>التأثير الكامن</spellPassive>: يصبح الأعداء الذين يقتلون حلفاء أكشان <keywordMajor>أوغاد</keywordMajor> لمدة <number of=\"VengeanceDuration\">60</number>ث. الإطاحات <keywordMajor>بالأوغاد</keywordMajor> خلال <number of=\"RecentlyDamagedWindow\">3</number>ث من تلقيهم ضررًا من أكشان يمنحه وشريكه <number of=\"GoldReward\">200</number> ذهب ويزيل باقي <keywordMajor>الأوغاد</keywordMajor>.<br><br><spellActive>التأثير النشط</spellActive>: يدخل أكشان في طور <keywordStealth>التمويه</keywordStealth> لمدة <number of=\"WallGracePeriod\">2</number>ث أو بشكل دائم عند وجوده قرب الجدران أو في الأعشاب. أثناء <keywordStealth>التمويه</keywordStealth> بهذه الطريقة، يكسب أكشان أيضًا <speed><number of=\"MSValue\">80/90/100/110/120</number> سرعة حركة</speed> و<scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> من تجدد المانا الناقصة</scaleMana> أثناء التوجه نحو <keywordMajor>الأوغاد</keywordMajor>."
+                },
+                "KIWI": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "التأثير الكامن: يصبح الأعداء الذين يقتلون حلفاء أكشان أوغاد لمدة 10ث. الإطاحات بالأوغاد خلال 3ث من تلقيهم ضررًا من أكشان يمنحه 100 ذهب ويبعث الحلفاء المقتولين ويزيل باقي الأوغاد.\nالتأثير النشط: يدخل أكشان في طور التمويه لمدة 2ث أو بشكل دائم عند وجوده قرب الجدران أو في الأعشاب. أثناء التمويه بهذه الطريقة، يكسب أكشان أيضًا 80/90/100/110/120 سرعة حركة و12% من تجدد المانا الناقصة أثناء التوجه نحو الأوغاد.",
+                    "markup": "<spellPassive>التأثير الكامن</spellPassive>: يصبح الأعداء الذين يقتلون حلفاء أكشان <keywordMajor>أوغاد</keywordMajor> لمدة <number of=\"VengeanceDuration\">10</number>ث. الإطاحات <keywordMajor>بالأوغاد</keywordMajor> خلال <number of=\"RecentlyDamagedWindow\">3</number>ث من تلقيهم ضررًا من أكشان يمنحه <number of=\"GoldReward\">100</number> ذهب ويبعث الحلفاء المقتولين ويزيل باقي <keywordMajor>الأوغاد</keywordMajor>.<br><br><spellActive>التأثير النشط</spellActive>: يدخل أكشان في طور <keywordStealth>التمويه</keywordStealth> لمدة <number of=\"WallGracePeriod\">2</number>ث أو بشكل دائم عند وجوده قرب الجدران أو في الأعشاب. أثناء <keywordStealth>التمويه</keywordStealth> بهذه الطريقة، يكسب أكشان أيضًا <speed><number of=\"MSValue\">80/90/100/110/120</number> سرعة حركة</speed> و<scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> من تجدد المانا الناقصة</scaleMana> أثناء التوجه نحو <keywordMajor>الأوغاد</keywordMajor>."
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.5,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5500
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AkshanE",
+            "name": "التأرجح البطولي",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 المانا",
+            "range": [
+                800
+            ],
+            "summary": "يطلق أكشان ضربة خطاف على التضاريس ثم يتأرجح حوله، ويطلق النار بصورة متكررة على أقرب عدو أثناء التأرجح. يمكنه القفز مبكرًا وإلا تعرّض للسقوط عند الاصطدام بالأبطال أو التضاريس.",
+            "description": "الإلقاء الأول: يطلق أكشان ضربة خطاف تتعلق بأول تضاريس تصيبها.\nالإلقاء الثاني: يتأرجح أكشان حول التضاريس، ويطلق النار بصورة متكررة على أقرب عدو ليلحق به 12/21/30/39/48 (+25% ضرر الهجوم) (+3.6/6.3/9/11.7/14.4 × سرعة الهجوم الإضافية) (+7.5% ضرر الهجوم × سرعة الهجوم الإضافية) ضرر مادي لكل طلقة.\nالإلقاء الثالث: ينقض أكشان من الحبل ويطلق طلقة أخيرة.\nيؤدي الاصطدام ببطل معادٍ أو بالتضاريس إلى إنهاء التأرجح مبكرًا.\nتتجدد فترة تبريد هذه القدرة مع الإطاحات بالأبطال.",
+            "details": "يعطي أكشان الأولوية في إطلاق النار للأبطال الموسومين بتأثير القتال الشرس.\nيزداد الضرر بنسبة 30% من سرعة الهجوم الإضافية.\nتطبق الهجمات تأثيرات الإصابة والهجوم بنسبة فعالية تبلغ 30%.\nيمكن للهجمات التسبب في ضربة حرجة تلحق 18/31.5/45/58.5/72 (+37.5% ضرر الهجوم) (+5.4/9.45/13.5/17.55/21.6 × سرعة الهجوم الإضافية) (+11.25% ضرر الهجوم × سرعة الهجوم الإضافية) ضرر مادي.",
+            "markup": "<spellActive>الإلقاء الأول:</spellActive> يطلق أكشان ضربة خطاف تتعلق بأول تضاريس تصيبها.<br><br><spellActive>الإلقاء الثاني:</spellActive> يتأرجح أكشان حول التضاريس، ويطلق النار بصورة متكررة على أقرب عدو ليلحق به <physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+25% ضرر الهجوم) (+3.6/6.3/9/11.7/14.4 × سرعة الهجوم الإضافية) (+7.5% ضرر الهجوم × سرعة الهجوم الإضافية)</number> ضرر مادي</physicalDamage> لكل طلقة.<br><br><spellActive>الإلقاء الثالث:</spellActive> ينقض أكشان من الحبل ويطلق طلقة أخيرة.<br><br>يؤدي الاصطدام ببطل معادٍ أو بالتضاريس إلى إنهاء التأرجح مبكرًا.<br><br>تتجدد فترة تبريد هذه القدرة مع الإطاحات بالأبطال.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "12/21/30/39/48"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.25
+                ],
+                "AnchorLifetime": [
+                    3
+                ],
+                "AttackFrequency": [
+                    0.2
+                ],
+                "AttackSpeedCoefficient": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    12,
+                    21,
+                    30,
+                    39,
+                    48
+                ],
+                "CritDamageMod": [
+                    0.5
+                ],
+                "DistanceShiftTowardsWall": [
+                    175
+                ],
+                "E3LockoutDuration": [
+                    0.5
+                ],
+                "EdgeToEdgeCollisionRadius": [
+                    50
+                ],
+                "MinJumpbackDistance": [
+                    250
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "ResetCooldownToSet": [
+                    0.5
+                ],
+                "SpinDuration": [
+                    25000
+                ],
+                "TimeToCastE2": [
+                    2
+                ]
+            },
+            "formulas": {
+                "CriticalCalc": {
+                    "text": "18/31.5/45/58.5/72 (+37.5% ضرر الهجوم) (+5.4/9.45/13.5/17.55/21.6 × سرعة الهجوم الإضافية) (+11.25% ضرر الهجوم × سرعة الهجوم الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12.5% ضرر الهجوم",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "3.75% ضرر الهجوم × سرعة الهجوم الإضافية",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed*crit damage",
+                            "text": "7.5% ضرر الهجوم × سرعة الهجوم الإضافية",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "25% ضرر الهجوم",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.8/3.15/4.5/5.85/7.2 × سرعة الهجوم الإضافية",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed*crit damage",
+                            "text": "3.6/6.3/9/11.7/14.4 × سرعة الهجوم الإضافية",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "12/21/30/39/48",
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        }
+                    ]
+                },
+                "DamageToDeal": {
+                    "text": "12/21/30/39/48 (+25% ضرر الهجوم) (+3.6/6.3/9/11.7/14.4 × سرعة الهجوم الإضافية) (+7.5% ضرر الهجوم × سرعة الهجوم الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                21,
+                                30,
+                                39,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% ضرر الهجوم",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "7.5% ضرر الهجوم × سرعة الهجوم الإضافية",
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "3.6/6.3/9/11.7/14.4 × سرعة الهجوم الإضافية",
+                            "values": [
+                                3.6,
+                                6.3,
+                                9,
+                                11.7,
+                                14.4
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.225
+                        ],
+                        "EdgeToEdgeCollisionRadius": [
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalCalc": {
+                            "text": "18/31.5/45/58.5/72 (+33.75% ضرر الهجوم) (+5.4/9.45/13.5/17.55/21.6 × سرعة الهجوم الإضافية) (+10.13% ضرر الهجوم × سرعة الهجوم الإضافية)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "11.25% ضرر الهجوم",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "3.38% ضرر الهجوم × سرعة الهجوم الإضافية",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed*crit damage",
+                                    "text": "6.75% ضرر الهجوم × سرعة الهجوم الإضافية",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "22.5% ضرر الهجوم",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "1.8/3.15/4.5/5.85/7.2 × سرعة الهجوم الإضافية",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed*crit damage",
+                                    "text": "3.6/6.3/9/11.7/14.4 × سرعة الهجوم الإضافية",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "12/21/30/39/48",
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamageToDeal": {
+                            "text": "12/21/30/39/48 (+22.5% ضرر الهجوم) (+3.6/6.3/9/11.7/14.4 × سرعة الهجوم الإضافية) (+6.75% ضرر الهجوم × سرعة الهجوم الإضافية)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        21,
+                                        30,
+                                        39,
+                                        48
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "22.5% ضرر الهجوم",
+                                    "values": [
+                                        0.225
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "6.75% ضرر الهجوم × سرعة الهجوم الإضافية",
+                                    "values": [
+                                        0.0675
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "3.6/6.3/9/11.7/14.4 × سرعة الهجوم الإضافية",
+                                    "values": [
+                                        3.6,
+                                        6.3,
+                                        9,
+                                        11.7,
+                                        14.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "الإلقاء الأول: يطلق أكشان ضربة خطاف تتعلق بأول تضاريس تصيبها.\nالإلقاء الثاني: يتأرجح أكشان حول التضاريس، ويطلق النار بصورة متكررة على أقرب عدو ليلحق به 12/21/30/39/48 (+22.5% ضرر الهجوم) (+3.6/6.3/9/11.7/14.4 × سرعة الهجوم الإضافية) (+6.75% ضرر الهجوم × سرعة الهجوم الإضافية) ضرر مادي لكل طلقة.\nالإلقاء الثالث: ينقض أكشان من الحبل ويطلق طلقة أخيرة.\nيؤدي الاصطدام ببطل معادٍ أو بالتضاريس إلى إنهاء التأرجح مبكرًا.\nتتجدد فترة تبريد هذه القدرة مع الإطاحات بالأبطال.",
+                    "markup": "<spellActive>الإلقاء الأول:</spellActive> يطلق أكشان ضربة خطاف تتعلق بأول تضاريس تصيبها.<br><br><spellActive>الإلقاء الثاني:</spellActive> يتأرجح أكشان حول التضاريس، ويطلق النار بصورة متكررة على أقرب عدو ليلحق به <physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+22.5% ضرر الهجوم) (+3.6/6.3/9/11.7/14.4 × سرعة الهجوم الإضافية) (+6.75% ضرر الهجوم × سرعة الهجوم الإضافية)</number> ضرر مادي</physicalDamage> لكل طلقة.<br><br><spellActive>الإلقاء الثالث:</spellActive> ينقض أكشان من الحبل ويطلق طلقة أخيرة.<br><br>يؤدي الاصطدام ببطل معادٍ أو بالتضاريس إلى إنهاء التأرجح مبكرًا.<br><br>تتجدد فترة تبريد هذه القدرة مع الإطاحات بالأبطال."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AkshanEAttack",
+                    "speed": 3000,
+                    "width": 60,
+                    "castRange": [
+                        300
+                    ]
+                },
+                {
+                    "spell": "AkshanEMissile",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalCounterClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "R",
+            "spell": "AkshanR",
+            "name": "القصاص العادل",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                2500
+            ],
+            "summary": "يتثبت أكشان التصويب على بطل معادٍ، ويبدأ في تخزين الطلقات. عند إطلاقه، يطلق جميع الطلقات المخزنة، مما يلحق ضررًا بناء على الصحة المفقودة للبطل الأول أو التابع أو البناء المصاب.",
+            "description": "يثبت أكشان على بطل ويبدأ بشحن سلاحه شحنًا زائدًا لمدة تصل إلى 2.5ث، فيخزن ما يصل إلى 5/6/7 من الطلقات.\nإعادة الإلقاء: يطلق أكشان الطلقات المخزنة، فتلحق كل منها 25/35/45 (+15% ضرر الهجوم) (+7.5/10.5/13.5 × فرصة الضربة الحرجة) (+4.5% ضرر الهجوم × فرصة الضربة الحرجة) ضرر مادي على الأقل بأول عدو أو بناء تصيبه، ويزداد الضرر حتى 75/105/135 (+45% ضرر الهجوم) (+22.5/31.5/40.5 × فرصة الضربة الحرجة) (+13.5% ضرر الهجوم × فرصة الضربة الحرجة) ضرر مادي بناءً على الصحة الناقصة.",
+            "details": "تجهز الطلقات على الأتباع وتطبق تأثيرات الإصابة والهجوم بنسبة ضرر تبلغ 30% بالإضافة إلى سرقة صحة بفعالية كاملة.\nيتزايد ضرر الطلقات مع فرصة الضربة الحرجة وضرر الضربة الحرجة بنسبة فعالية تبلغ 30%.",
+            "markup": "يثبت أكشان على بطل ويبدأ بشحن سلاحه شحنًا زائدًا لمدة تصل إلى <number of=\"ChannelDuration\">2.5</number>ث، فيخزن ما يصل إلى <number of=\"NumberOfBullets\">5/6/7</number> من الطلقات.<br><br><recast>إعادة الإلقاء:</recast> يطلق أكشان الطلقات المخزنة، فتلحق كل منها <physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+15% ضرر الهجوم) (+7.5/10.5/13.5 × فرصة الضربة الحرجة) (+4.5% ضرر الهجوم × فرصة الضربة الحرجة)</number> ضرر مادي</physicalDamage> على الأقل بأول عدو أو بناء تصيبه، ويزداد الضرر حتى <physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+45% ضرر الهجوم) (+22.5/31.5/40.5 × فرصة الضربة الحرجة) (+13.5% ضرر الهجوم × فرصة الضربة الحرجة)</number> ضرر مادي</physicalDamage> بناءً على الصحة الناقصة.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "الحد الأقصى من الطلقات",
+                    "text": "5/6/7"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "25/35/45"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "BonusDamage": [
+                    25,
+                    35,
+                    45
+                ],
+                "CastTimePerBullet": [
+                    0.15
+                ],
+                "ChannelDuration": [
+                    2.5
+                ],
+                "CritDamageMod": [
+                    0.3
+                ],
+                "GraceCooldown": [
+                    5
+                ],
+                "MaxIncrease": [
+                    3
+                ],
+                "MinimumChannelDuration": [
+                    0.5
+                ],
+                "NumberOfBullets": [
+                    5,
+                    6,
+                    7
+                ],
+                "OnHitRatio": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "DamagePerBulletWithCrit": {
+                    "text": "25/35/45 (+15% ضرر الهجوم) (+7.5/10.5/13.5 × فرصة الضربة الحرجة) (+4.5% ضرر الهجوم × فرصة الضربة الحرجة)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% ضرر الهجوم",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-4.5% ضرر الهجوم × فرصة الضربة الحرجة",
+                            "values": [
+                                -0.045
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "9% ضرر الهجوم × فرصة الضربة الحرجة",
+                            "values": [
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-7.5/-10.5/-13.5 × فرصة الضربة الحرجة",
+                            "values": [
+                                -7.5,
+                                -10.5,
+                                -13.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "15/21/27 × فرصة الضربة الحرجة",
+                            "values": [
+                                7.5,
+                                10.5,
+                                13.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerBullet": {
+                    "text": "75/105/135 (+45% ضرر الهجوم) (+22.5/31.5/40.5 × فرصة الضربة الحرجة) (+13.5% ضرر الهجوم × فرصة الضربة الحرجة)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "45% ضرر الهجوم",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-13.5% ضرر الهجوم × فرصة الضربة الحرجة",
+                            "values": [
+                                -0.135
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "27% ضرر الهجوم × فرصة الضربة الحرجة",
+                            "values": [
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22.5/-31.5/-40.5 × فرصة الضربة الحرجة",
+                            "values": [
+                                -22.5,
+                                -31.5,
+                                -40.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "45/63/81 × فرصة الضربة الحرجة",
+                            "values": [
+                                22.5,
+                                31.5,
+                                40.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerBulletWithCrit": {
+                            "text": "25/35/45 (+20% ضرر الهجوم) (+7.5/10.5/13.5 × فرصة الضربة الحرجة) (+6% ضرر الهجوم × فرصة الضربة الحرجة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "20% ضرر الهجوم",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-6% ضرر الهجوم × فرصة الضربة الحرجة",
+                                    "values": [
+                                        -0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "12% ضرر الهجوم × فرصة الضربة الحرجة",
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-7.5/-10.5/-13.5 × فرصة الضربة الحرجة",
+                                    "values": [
+                                        -7.5,
+                                        -10.5,
+                                        -13.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "15/21/27 × فرصة الضربة الحرجة",
+                                    "values": [
+                                        7.5,
+                                        10.5,
+                                        13.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamagePerBullet": {
+                            "text": "75/105/135 (+60% ضرر الهجوم) (+22.5/31.5/40.5 × فرصة الضربة الحرجة) (+18% ضرر الهجوم × فرصة الضربة الحرجة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "60% ضرر الهجوم",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-18% ضرر الهجوم × فرصة الضربة الحرجة",
+                                    "values": [
+                                        -0.18
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "36% ضرر الهجوم × فرصة الضربة الحرجة",
+                                    "values": [
+                                        0.18
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22.5/-31.5/-40.5 × فرصة الضربة الحرجة",
+                                    "values": [
+                                        -22.5,
+                                        -31.5,
+                                        -40.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "45/63/81 × فرصة الضربة الحرجة",
+                                    "values": [
+                                        22.5,
+                                        31.5,
+                                        40.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يثبت أكشان على بطل ويبدأ بشحن سلاحه شحنًا زائدًا لمدة تصل إلى 2.5ث، فيخزن ما يصل إلى 5/6/7 من الطلقات.\nإعادة الإلقاء: يطلق أكشان الطلقات المخزنة، فتلحق كل منها 25/35/45 (+20% ضرر الهجوم) (+7.5/10.5/13.5 × فرصة الضربة الحرجة) (+6% ضرر الهجوم × فرصة الضربة الحرجة) ضرر مادي على الأقل بأول عدو أو بناء تصيبه، ويزداد الضرر حتى 75/105/135 (+60% ضرر الهجوم) (+22.5/31.5/40.5 × فرصة الضربة الحرجة) (+18% ضرر الهجوم × فرصة الضربة الحرجة) ضرر مادي بناءً على الصحة الناقصة.",
+                    "markup": "يثبت أكشان على بطل ويبدأ بشحن سلاحه شحنًا زائدًا لمدة تصل إلى <number of=\"ChannelDuration\">2.5</number>ث، فيخزن ما يصل إلى <number of=\"NumberOfBullets\">5/6/7</number> من الطلقات.<br><br><recast>إعادة الإلقاء:</recast> يطلق أكشان الطلقات المخزنة، فتلحق كل منها <physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+20% ضرر الهجوم) (+7.5/10.5/13.5 × فرصة الضربة الحرجة) (+6% ضرر الهجوم × فرصة الضربة الحرجة)</number> ضرر مادي</physicalDamage> على الأقل بأول عدو أو بناء تصيبه، ويزداد الضرر حتى <physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+60% ضرر الهجوم) (+22.5/31.5/40.5 × فرصة الضربة الحرجة) (+18% ضرر الهجوم × فرصة الضربة الحرجة)</number> ضرر مادي</physicalDamage> بناءً على الصحة الناقصة."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.5
+            ],
+            "missiles": [
+                {
+                    "spell": "AkshanRAmmo",
+                    "movement": "circle",
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanRMissile",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "حركة رشيقة",
+        "تخفي"
+    ],
+    "since": "11.15",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01639
+        }
+    ],
+    "attack": {
+        "castTime": 0.20898642,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AkshanBasicAttack",
+            "castTime": 0.2,
+            "totalTime": 1.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "AkshanCritAttack",
+            "spellSpeed": 20,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack2",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack3",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

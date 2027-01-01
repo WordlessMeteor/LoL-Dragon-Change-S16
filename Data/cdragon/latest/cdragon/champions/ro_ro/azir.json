@@ -1,0 +1,1063 @@
+{
+    "id": 268,
+    "alias": "Azir",
+    "name": "Azir",
+    "title": "împăratul nisipurilor",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/268.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 700,
+        "armor": 25,
+        "armorPerLevel": 5,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 5,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 108,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 320,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AzirPassive",
+            "name": "Moștenirea Shurimei",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_passive.png",
+            "ranks": 1,
+            "cooldown": [
+                90
+            ],
+            "range": [
+                700
+            ],
+            "summary": "Azir poate invoca ''Discul soarelui'' din ruinele unui turn aliat sau inamic.",
+            "description": "Azir poate invoca ''Discul soarelui'' din ruinele unui turn. ''Discul soarelui'' provoacă 230–410 (Nivel 1–18) (+40% AP) daune magice și are 30–90 (Nivel 1–18) armură și rezistență la magie, dar se dezintegrează de-a lungul a 45 secunde.",
+            "details": "Nu poți ținti turnurile Nexusului inamic sau cele ale inhibitoarelor inamice cu această abilitate.\n''Discul soarelui'' pierde 100 armură și rezistență la magie dacă mori sau ești prea departe.",
+            "markup": "Azir poate invoca <keywordMajor>''Discul soarelui''</keywordMajor> din ruinele unui turn. <keywordMajor>''Discul soarelui''</keywordMajor> provoacă <magicDamage><number of=\"TowerDamage\">230–410 (Nivel 1–18) (+40% AP)</number> daune magice</magicDamage> și are <number of=\"BonusResists\">30–90 (Nivel 1–18)</number> <scaleArmor>armură</scaleArmor> și <scaleMR>rezistență la magie</scaleMR>, dar se dezintegrează de-a lungul a <number of=\"TowerDisintegrationTime\">45</number> secunde.",
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "SoldierDeactivationRange": [
+                    660
+                ],
+                "SoldierStabRange": [
+                    350
+                ],
+                "TowerDisintegrationTime": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BonusResists": {
+                    "text": "30–90 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "TowerDamage": {
+                    "text": "230–410 (Nivel 1–18) (+40% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                230,
+                                230,
+                                230,
+                                230,
+                                230,
+                                230,
+                                245,
+                                260,
+                                275,
+                                290,
+                                305,
+                                320,
+                                335,
+                                350,
+                                365,
+                                380,
+                                395,
+                                410
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                700
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AzirQWrapper",
+            "name": "Furia nisipurilor",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mană",
+            "range": [
+                740
+            ],
+            "summary": "Azir trimite toți soldații nisipurilor spre o locație. Soldații nisipurilor le provoacă daune magice tuturor inamicilor prin care trec și le aplică un efect de încetinire ce durează o secundă.",
+            "description": "Azir le ordonă tuturor soldaților nisipurilor să avanseze într-o zonă, provocându-le 75/95/115/135/155 (+35/40/45/50/55% AP) daune magice inamicilor prin care trec și încetinindu-i cu 25% timp de 1 secundă.",
+            "details": "Inamicii loviți de mai mulți soldați ai nisipurilor nu vor primi daune suplimentare.",
+            "markup": "Azir le ordonă tuturor <keywordMajor>soldaților nisipurilor</keywordMajor> să avanseze într-o zonă, provocându-le <magicDamage><number of=\"TotalDamage\">75/95/115/135/155 (+35/40/45/50/55% AP)</number> daune magice</magicDamage> inamicilor prin care trec și <status>încetinindu-i</status> cu <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">25%</number> timp de 1 secundă.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Raport total puterea abilităților",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55
+                ],
+                "BaseDamage": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "SlowAmount": [
+                    -0.25
+                ],
+                "SoldierDashSpeed": [
+                    1600
+                ],
+                "SoldierFormationClumpDistance": [
+                    200
+                ],
+                "SpearLength": [
+                    325
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/95/115/135/155 (+35/40/45/50/55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                95,
+                                115,
+                                135,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35/40/45/50/55% AP",
+                            "values": [
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                720
+            ],
+            "displayRange": [
+                740
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AzirW",
+            "name": "Reînsuflețire!",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                40,
+                35,
+                30,
+                25,
+                20
+            ],
+            "costText": "40/35/30/25/20 Mană",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "range": [
+                525
+            ],
+            "summary": "Azir invocă un soldat al nisipurilor care să atace țintele din apropiere pentru el, înlocuindu-i atacul de bază împotriva țintelor din raza soldatului. Atacurile acestuia le provoacă daune magice inamicilor aflați în linie.",
+            "description": "Azir invocă un soldat al nisipurilor timp de 10 secunde. Când Azir atacă un inamic din apropierea unui soldat al nisipurilor, le ordonă soldaților să atace, provocând 50–122/65–137/80–152/95–167/110–182 (Nivel 1–18) (+35/42.5/50/57.5/65% AP) daune magice în acea direcție.\nAceastă abilitate are 2 cumuluri.",
+            "details": "Soldații nisipurilor îi provoacă 67% daune la impact cu fiecare atac țintei principale a lui Azir.\nSoldații nisipurilor care lovesc aceleași ținte le provoacă 25% din daune după primul.\nSoldații nisipurilor le provoacă 20–100% (Nivel 1–18) daune inamicilor care nu sunt ținta lui Azir.\nSoldații nisipurilor dispar de două ori mai rapid când se află în apropierea unui turn inamic.",
+            "markup": "Azir invocă un <keywordMajor>soldat al nisipurilor</keywordMajor> timp de <number of=\"SoldierDuration\">10</number> secunde. Când Azir atacă un inamic din apropierea unui <keywordMajor>soldat al nisipurilor</keywordMajor>, le ordonă soldaților să atace, provocând <magicDamage><number of=\"TotalDamage\">50–122/65–137/80–152/95–167/110–182 (Nivel 1–18) (+35/42.5/50/57.5/65% AP)</number> daune magice</magicDamage> în acea direcție.<br><br>Această abilitate are 2 cumuluri.",
+            "levelUp": [
+                {
+                    "name": "Daune din atac soldat",
+                    "text": "50/65/80/95/110"
+                },
+                {
+                    "name": "Raport total puterea abilităților",
+                    "text": "0.35/0.425/0.5/0.575/0.65"
+                },
+                {
+                    "name": "Timp de reîncărcare",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "40/35/30/25/20"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35,
+                    0.425,
+                    0.5,
+                    0.575,
+                    0.65
+                ],
+                "BaseDamage": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "InputBufferProtection": [
+                    0.5
+                ],
+                "OnHitMultiplier": [
+                    0.67
+                ],
+                "SoldierDuration": [
+                    10
+                ],
+                "SubsequentDamageMod": [
+                    25
+                ],
+                "URFManaCost": [
+                    0
+                ]
+            },
+            "formulas": {
+                "SecondaryTargetDamageMod": {
+                    "text": "20–100% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.28,
+                                0.36,
+                                0.44,
+                                0.52,
+                                0.6,
+                                0.68,
+                                0.76,
+                                0.84,
+                                0.92,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–122/65–137/80–152/95–167/110–182 (Nivel 1–18) (+35/42.5/50/57.5/65% AP)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    58,
+                                    66,
+                                    74,
+                                    82,
+                                    90,
+                                    98,
+                                    106,
+                                    114,
+                                    122
+                                ],
+                                [
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    73,
+                                    81,
+                                    89,
+                                    97,
+                                    105,
+                                    113,
+                                    121,
+                                    129,
+                                    137
+                                ],
+                                [
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    88,
+                                    96,
+                                    104,
+                                    112,
+                                    120,
+                                    128,
+                                    136,
+                                    144,
+                                    152
+                                ],
+                                [
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    103,
+                                    111,
+                                    119,
+                                    127,
+                                    135,
+                                    143,
+                                    151,
+                                    159,
+                                    167
+                                ],
+                                [
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    118,
+                                    126,
+                                    134,
+                                    142,
+                                    150,
+                                    158,
+                                    166,
+                                    174,
+                                    182
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35/42.5/50/57.5/65% AP",
+                            "values": [
+                                0.35,
+                                0.425,
+                                0.5,
+                                0.575,
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            55,
+                            72,
+                            89,
+                            106,
+                            123
+                        ],
+                        "OnHitMultiplier": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55–127/72–144/89–161/106–178/123–195 (Nivel 1–18) (+60% AP)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            63,
+                                            71,
+                                            79,
+                                            87,
+                                            95,
+                                            103,
+                                            111,
+                                            119,
+                                            127
+                                        ],
+                                        [
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            80,
+                                            88,
+                                            96,
+                                            104,
+                                            112,
+                                            120,
+                                            128,
+                                            136,
+                                            144
+                                        ],
+                                        [
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            97,
+                                            105,
+                                            113,
+                                            121,
+                                            129,
+                                            137,
+                                            145,
+                                            153,
+                                            161
+                                        ],
+                                        [
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            114,
+                                            122,
+                                            130,
+                                            138,
+                                            146,
+                                            154,
+                                            162,
+                                            170,
+                                            178
+                                        ],
+                                        [
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            131,
+                                            139,
+                                            147,
+                                            155,
+                                            163,
+                                            171,
+                                            179,
+                                            187,
+                                            195
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Azir invocă un soldat al nisipurilor timp de 10 secunde. Când Azir atacă un inamic din apropierea unui soldat al nisipurilor, le ordonă soldaților să atace, provocând 55–127/72–144/89–161/106–178/123–195 (Nivel 1–18) (+60% AP) daune magice în acea direcție.\nAceastă abilitate are 2 cumuluri.",
+                    "markup": "Azir invocă un <keywordMajor>soldat al nisipurilor</keywordMajor> timp de <number of=\"SoldierDuration\">10</number> secunde. Când Azir atacă un inamic din apropierea unui <keywordMajor>soldat al nisipurilor</keywordMajor>, le ordonă soldaților să atace, provocând <magicDamage><number of=\"TotalDamage\">55–127/72–144/89–161/106–178/123–195 (Nivel 1–18) (+60% AP)</number> daune magice</magicDamage> în acea direcție.<br><br>Această abilitate are 2 cumuluri."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AzirWSelfMissile",
+                    "movement": "time",
+                    "travelTime": 0.38,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AzirEWrapper",
+            "name": "Nisipuri mișcătoare",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20.5,
+                19,
+                17.5,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                1100
+            ],
+            "summary": "Azir se apără cu un scut pentru scurt timp și se năpustește către unul dintre soldații nisipurilor, provocându-le daune inamicilor. Dacă lovește un campion inamic, un nou soldat devine disponibil pentru a fi invocat, iar năpustirea ia sfârșit.",
+            "description": "Azir se protejează cu un scut în volare de 70/110/150/190/230 (+60% AP) timp de 1.5 secunde și se năpustește spre un soldat al nisipurilor, provocându-le 70/110/150/190/230 (+60% AP) daune magice inamicilor prin care trece.\nDacă Azir lovește un campion inamic, se oprește și primește un cumul de soldat al nisipurilor.",
+            "markup": "Azir se protejează cu un <shield>scut în volare de <number of=\"TotalShield\">70/110/150/190/230 (+60% AP)</number></shield> timp de <number of=\"ShieldDuration\">1.5</number> secunde și se năpustește spre un <keywordMajor>soldat al nisipurilor</keywordMajor>, provocându-le <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% AP)</number> daune magice</magicDamage> inamicilor prin care trece.<br><br>Dacă Azir lovește un campion inamic, se oprește și primește un cumul de <keywordMajor>soldat al nisipurilor</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Valoarea scutului",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Daune",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "22/20.5/19/17.5/16"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BaseShield": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "CastRange": [
+                    1100
+                ],
+                "DamageRatio": [
+                    0.6
+                ],
+                "DashSpeed": [
+                    1700
+                ],
+                "ShieldAPRatio": [
+                    0.6
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "70/110/150/190/230 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/110/150/190/230 (+75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Azir se protejează cu un scut în volare de 70/110/150/190/230 (+75% AP) timp de 1.5 secunde și se năpustește spre un soldat al nisipurilor, provocându-le 70/110/150/190/230 (+60% AP) daune magice inamicilor prin care trece.\nDacă Azir lovește un campion inamic, se oprește și primește un cumul de soldat al nisipurilor.",
+                    "markup": "Azir se protejează cu un <shield>scut în volare de <number of=\"TotalShield\">70/110/150/190/230 (+75% AP)</number></shield> timp de <number of=\"ShieldDuration\">1.5</number> secunde și se năpustește spre un <keywordMajor>soldat al nisipurilor</keywordMajor>, provocându-le <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% AP)</number> daune magice</magicDamage> inamicilor prin care trece.<br><br>Dacă Azir lovește un campion inamic, se oprește și primește un cumul de <keywordMajor>soldat al nisipurilor</keywordMajor>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AzirR",
+            "name": "Furtuna deșertului",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                250
+            ],
+            "summary": "Azir invocă un zid format din soldați care înaintează, împingând în spate inamicii și provocându-le daune.",
+            "description": "Azir invocă un zid format din soldați care înaintează, aruncând în spate inamicii și provocându-le 200/400/600 (+75% AP) daune magice. Soldații rămân pe loc, împiedicând inamicii să treacă timp de 5 secunde.",
+            "markup": "Azir invocă un zid format din soldați care înaintează, <status>aruncând în spate</status> inamicii și provocându-le <magicDamage><number of=\"TotalDamage\">200/400/600 (+75% AP)</number> daune magice</magicDamage>. Soldații rămân pe loc, împiedicând inamicii să treacă timp de <number of=\"WallDuration\">5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Număr de soldați",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "NumberOfSoldiers": [
+                    6,
+                    7,
+                    8
+                ],
+                "WallDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/400/600 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Atacuri automate"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0138
+        }
+    ],
+    "attack": {
+        "castTime": 0.25
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AzirBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "AzirCritAttack",
+            "spellSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "AzirBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "AzirBasicAttackSoldier"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

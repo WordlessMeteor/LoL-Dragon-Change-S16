@@ -1,0 +1,829 @@
+{
+    "id": 429,
+    "alias": "Kalista",
+    "name": "كاليستا",
+    "title": "رمح الانتقام",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/429.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 5.2,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4.75,
+        "attackRange": 525,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 4.5,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 560,
+        "healthPerLevel": 114,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 45,
+        "manaRegen": 1.26,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KalistaPassiveBuff",
+            "name": "وقار عسكري",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_passive.png",
+            "ranks": 1,
+            "summary": "أدخل امر حركة أثناء إنهاء هجوم أساسي أو اختراق كاليستا من أجل الاندفاع لمسافة قصيرة عندما تشن هجومها.",
+            "description": "عندما تحضّر كاليستا هجماتها، يؤدي إصدار أمرٍ بالحركة إلى اندفاعها في الاتجاه المحدد بعد تنفيذ الهجوم.\nتبدأ كاليستا أيضًا المباراة بامتلاك الرمح الأسود، مما يسمح لها بعقد يمين الولاء مع أحد حلفائها بشكل دائم.",
+            "details": "لا تستطيع هجمات كاليستا أن تُلغى.\nتتناسب مسافة الاندفاع مع مستوى الحذاء.",
+            "markup": "عندما تحضّر كاليستا هجماتها، يؤدي إصدار أمرٍ بالحركة إلى اندفاعها في الاتجاه المحدد بعد تنفيذ الهجوم.<br><br>تبدأ كاليستا أيضًا المباراة بامتلاك الرمح الأسود، مما يسمح لها بعقد <keywordMajor>يمين الولاء</keywordMajor> مع أحد حلفائها بشكل دائم.",
+            "values": {
+                "DashSpeedDivisor": [
+                    1.5
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "ModesASCap": [
+                    6
+                ],
+                "ModesAStoADRatio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "MoveSpeedMultiplier": {
+                    "text": "0.28 (+0.2% سرعة الحركة)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "0.2% سرعة الحركة",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "{091295b4}": {
+                    "text": "1 × سرعة الهجوم",
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "1 × سرعة الهجوم",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{5728f7e1}": {
+                    "text": "-420% (+70% × سرعة الهجوم)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -4.2
+                            ]
+                        },
+                        {
+                            "by": "attack speed",
+                            "text": "70% × سرعة الهجوم",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{c3169619}": {
+                    "text": "1.5 (+1.5 × سرعة الهجوم الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.5 × سرعة الهجوم الإضافية",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "عندما تحضّر كاليستا هجماتها، يؤدي إصدار أمرٍ بالحركة إلى اندفاعها في الاتجاه المحدد بعد تنفيذ الهجوم.\nتبدأ كاليستا أيضًا المباراة بامتلاك الرمح الأسود، مما يسمح لها بعقد يمين الولاء مع أحد حلفائها بشكل دائم.\nيصبح سقف سرعة الهجوم لدى كاليستا 6. تحوّل أي زيادة في سرعة الهجوم إلى ضرر هجوم إضافي (الحالي: @f1.0@).",
+                    "markup": "عندما تحضّر كاليستا هجماتها، يؤدي إصدار أمرٍ بالحركة إلى اندفاعها في الاتجاه المحدد بعد تنفيذ الهجوم.<br><br>تبدأ كاليستا أيضًا المباراة بامتلاك الرمح الأسود، مما يسمح لها بعقد <keywordMajor>يمين الولاء</keywordMajor> مع أحد حلفائها بشكل دائم.<br><br><buffedStat>يصبح سقف <attackSpeed>سرعة الهجوم</attackSpeed> لدى كاليستا <number of=\"ModesASCap\">6</number>. تحوّل أي زيادة في <attackSpeed>سرعة الهجوم</attackSpeed> إلى <physicalDamage>ضرر هجوم</physicalDamage> إضافي (الحالي: <physicalDamage>@f1.0@</physicalDamage>).</buffedStat>"
+                },
+                "URF": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "عندما تحضّر كاليستا هجماتها، يؤدي إصدار أمرٍ بالحركة إلى اندفاعها في الاتجاه المحدد بعد تنفيذ الهجوم.\nتبدأ كاليستا أيضًا المباراة بامتلاك الرمح الأسود، مما يسمح لها بعقد يمين الولاء مع أحد حلفائها بشكل دائم.\nيصبح سقف سرعة الهجوم لدى كاليستا 6. تحوّل أي زيادة في سرعة الهجوم إلى ضرر هجوم إضافي (الحالي: @f1.0@).",
+                    "markup": "عندما تحضّر كاليستا هجماتها، يؤدي إصدار أمرٍ بالحركة إلى اندفاعها في الاتجاه المحدد بعد تنفيذ الهجوم.<br><br>تبدأ كاليستا أيضًا المباراة بامتلاك الرمح الأسود، مما يسمح لها بعقد <keywordMajor>يمين الولاء</keywordMajor> مع أحد حلفائها بشكل دائم.<br><br><buffedStat>يصبح سقف <attackSpeed>سرعة الهجوم</attackSpeed> لدى كاليستا <number of=\"ModesASCap\">6</number>. تحوّل أي زيادة في <attackSpeed>سرعة الهجوم</attackSpeed> إلى <physicalDamage>ضرر هجوم</physicalDamage> إضافي (الحالي: <physicalDamage>@f1.0@</physicalDamage>).</buffedStat>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KalistaAltarOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPAltarBuff",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPInvocation",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaPassiveDashTargeter",
+                    "width": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KalistaMysticShot",
+            "name": "اختراق",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "range": [
+                1150
+            ],
+            "summary": "ترمي رمحًا سريع الحركة يمر عبر الأعداء الذين يقتلهم.",
+            "description": "ترمي كاليستا رمحًا يلحق 10/75/140/205/270 (+105% ضرر الهجوم) ضرر مادي بأول هدف يصيبه. إذا أدى هذا إلى قتل الهدف، يستمر الرمح في التقدم حاملاً أي تمزيق من التكدسات إلى الهدف المصاب التالي.\nتستطيع كاليستا الاندفاع بعد استخدام هذه القدرة فتستعمل وقار عسكري.",
+            "markup": "ترمي كاليستا رمحًا يلحق <physicalDamage><number of=\"TotalDamage\">10/75/140/205/270 (+105% ضرر الهجوم)</number> ضرر مادي</physicalDamage> بأول هدف يصيبه. إذا أدى هذا إلى قتل الهدف، يستمر الرمح في التقدم حاملاً أي <spellName>تمزيق</spellName> من التكدسات إلى الهدف المصاب التالي.<br><br>تستطيع كاليستا الاندفاع بعد استخدام هذه القدرة فتستعمل <spellName>وقار عسكري</spellName>.",
+            "levelUp": [
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "10/75/140/205/270"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    75,
+                    140,
+                    205,
+                    270
+                ],
+                "TotalADRatio": [
+                    1.05
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/75/140/205/270 (+105% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                75,
+                                140,
+                                205,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% ضرر الهجوم",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KalistaMysticShotMisTrue",
+                    "speed": 2400,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaMysticShotMissile",
+                    "speed": 3000,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KalistaW",
+            "name": "الحارسة",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30
+            ],
+            "costText": "بلا تكاليف",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "range": [
+                5000
+            ],
+            "summary": "تكسب ضررًا إضافيًا عندما تضرب كاليستا ومعاهِدها نفس الهدف.\nعند التفعيل يتم إرسال روح لاستطلاع الطريق، مما يكشف المنطقة أمامها.",
+            "description": "تأثير كامن: عندما تشن كاليستا بصحبة يمين ولائها هجومًا على ذات الهدف، تلحق 10/12/14/16/18% من الصحة القصوى على شكل ضرر سحر. لهذا التأثير فترة تبريد تدوم 10ث لكل الهدف وحد أقصى يساوي 100/125/150/175/200 لغير الأبطال.\nتأثير نشط: ترسل كاليستا شبحًا للقيام بدوريات في منطقة معينة لمدة ثلاث لفات. يتم كشف الأبطال المرصودين لمدة 4 ثوان. لدى هذه القدرة شحنتان (90/80/70/60/50ث فترة تبريد).",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> عندما تشن كاليستا بصحبة <keywordMajor>يمين ولائها</keywordMajor> هجومًا على ذات الهدف، تلحق <magicDamage><number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">10/12/14/16/18%</number> من الصحة القصوى على شكل ضرر سحر</magicDamage>. لهذا التأثير فترة تبريد تدوم <number of=\"PerTargetCooldown\">10</number>ث لكل الهدف وحد أقصى يساوي <number of=\"MaximumMonsterDamage\">100/125/150/175/200</number> لغير الأبطال.<br><br><spellPassive>تأثير نشط: </spellPassive>ترسل كاليستا شبحًا للقيام بدوريات في منطقة معينة لمدة ثلاث لفات. يتم كشف الأبطال المرصودين لمدة 4 ثوان. لدى هذه القدرة شحنتان (<number of=\"AmmoRechargeTooltip\">90/80/70/60/50</number>ث فترة تبريد).",
+            "levelUp": [
+                {
+                    "name": "ضرر الصحة القصوى",
+                    "text": "10/12/14/16/18%"
+                },
+                {
+                    "name": "إعادة شحن الذخيرة",
+                    "text": "90/80/70/60/50"
+                },
+                {
+                    "name": "سقف ضرر الوحوش",
+                    "text": "100/125/150/175/200"
+                }
+            ],
+            "values": {
+                "AmmoRechargeTooltip": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "MaximumMonsterDamage": [
+                    100,
+                    125,
+                    150,
+                    175,
+                    200
+                ],
+                "PerTargetCooldown": [
+                    10
+                ],
+                "ProcDamage": [
+                    0
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "KalistaWAllyPassive",
+                    "speed": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KalistaExpungeWrapper",
+            "name": "تمزيق",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_e.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "تخترق الهجمات أهدافها بالرماح. عند التفعيل يتم نزع الرماح، مما يبطئ الأهداف ويلحق ضررًا متصاعدًا.",
+            "description": "التأثير الكامن: تظل رماح كاليستا في هدفها لمدة 4 ثوانٍ، وتتكدس لمرات عديدة.\nالتأثير النشط: تُكسّر كاليستا رماح الأعداء في الجوار، فتلحق 5/15/25/35/45 (+70% ضرر الهجوم) (+65% قوة القدرة) إضافة إلى 7/14/21/28/35 (+20/27.5/35/42.5/50% ضرر الهجوم) (+50% قوة القدرة) ضرر مادي لكل رمح بعد الأول. يبطئ الأعداء المصابين بنسبة 10/18/26/34/42% (+5% / 100 قوة القدرة) لمدة 2 من الثواني.\nإذا قتلت هذه القدرة هدفًا واحدًا على الأقل، فسيتم تحديث فترة تبريدها وتعوّض 10/15/20/25/30 المانا.",
+            "details": "تلحق هذه القدرة 50% ضرر ضد وحوش الأدغال الخارقة.",
+            "markup": "<spellPassive>التأثير الكامن: </spellPassive>تظل رماح كاليستا في هدفها لمدة 4 ثوانٍ، وتتكدس لمرات عديدة.<br><br><spellActive>التأثير النشط:</spellActive> تُكسّر كاليستا رماح الأعداء في الجوار، فتلحق <physicalDamage><number of=\"NormalDamage\">5/15/25/35/45 (+70% ضرر الهجوم) (+65% قوة القدرة)</number></physicalDamage> إضافة إلى <physicalDamage><number of=\"AdditionalDamage\">7/14/21/28/35 (+20/27.5/35/42.5/50% ضرر الهجوم) (+50% قوة القدرة)</number> ضرر مادي</physicalDamage> لكل رمح بعد الأول. <status>يبطئ</status> الأعداء المصابين بنسبة <attention><number of=\"TotalSlowAmount\" times=\"100\" unit=\"%\">10/18/26/34/42% (+5% / 100 قوة القدرة)</number></attention> لمدة <number of=\"SlowDuration\">2</number> من الثواني.<br><br>إذا قتلت هذه القدرة هدفًا واحدًا على الأقل، فسيتم تحديث فترة تبريدها وتعوّض <scaleMana><number of=\"ManaRefund\">10/15/20/25/30</number> المانا</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "الضرر لكل تكدس",
+                    "text": "7/14/21/28/35"
+                },
+                {
+                    "name": "نسبة ضرر الهجوم لكل تكدس",
+                    "text": "20/27.5/35/42.5/50%"
+                },
+                {
+                    "name": "إبطاء سرعة الحركة",
+                    "text": "10/18/26/34/42%"
+                },
+                {
+                    "name": "تعويض المانا",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "AdditionalADRatio": [
+                    0.2,
+                    0.275,
+                    0.35,
+                    0.425,
+                    0.5
+                ],
+                "AdditionalAPRatio": [
+                    0.5
+                ],
+                "AdditionalBaseDamage": [
+                    7,
+                    14,
+                    21,
+                    28,
+                    35
+                ],
+                "BaseADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "EpicMonsterDamageMod": [
+                    0.5
+                ],
+                "FakedCooldown": [
+                    10,
+                    9.5,
+                    9,
+                    8.5,
+                    8
+                ],
+                "ManaRefund": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MaxSpears": [
+                    254
+                ],
+                "SlowAPRatio": [
+                    0.0005
+                ],
+                "SlowAmount": [
+                    0.1,
+                    0.18,
+                    0.26,
+                    0.34,
+                    0.42
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "7/14/21/28/35 (+20/27.5/35/42.5/50% ضرر الهجوم) (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                14,
+                                21,
+                                28,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/27.5/35/42.5/50% ضرر الهجوم",
+                            "values": [
+                                0.2,
+                                0.275,
+                                0.35,
+                                0.425,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "NormalDamage": {
+                    "text": "5/15/25/35/45 (+70% ضرر الهجوم) (+65% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% ضرر الهجوم",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% قوة القدرة",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "10/18/26/34/42% (+5% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.18,
+                                0.26,
+                                0.34,
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 قوة القدرة",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaExpungeParticle",
+                    "speed": 3000,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KalistaRx",
+            "name": "نداء القدر",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "تستخدم كاليستا الانتقال السريع لنقل حليفها المعاهِد إليها. فيكسبان القدرة على الاندفاع نحو موقع معين، مما يطيح بأبطال العدو إلى الخلف.",
+            "description": "تضع كاليستا يمين ولائها في حالة سبات وتجذبه إليها لمدة تصل إلى 4 ثوانٍ. يستطيع يمين الولاء النقر لينطلق، ليتوقف عندما يبلغ أول بطل مصاب و يطيح إلى الخلف جميع الأعداء في الجوار. إذا أصاب يمين الولاء بطلًا، فسوف يُوضع عند أقصى نطاق هجوم منه.",
+            "markup": "تضع كاليستا <keywordMajor>يمين ولائها</keywordMajor> في حالة سبات وتجذبه إليها لمدة تصل إلى 4 ثوانٍ. يستطيع <keywordMajor>يمين الولاء</keywordMajor> النقر لينطلق، ليتوقف عندما يبلغ أول بطل مصاب و <status>يطيح إلى الخلف</status> جميع الأعداء في الجوار. إذا أصاب <keywordMajor>يمين الولاء</keywordMajor> بطلًا، فسوف يُوضع عند أقصى نطاق هجوم منه.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "160/140/120"
+                },
+                {
+                    "name": "مدة الإطاحة في الهواء",
+                    "text": "1/1.5/2"
+                }
+            ],
+            "values": {
+                "KnockupDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaRAlly",
+                    "speed": 700,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KalistaRMis",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "حركة رشيقة",
+        "هجوم تلقائي"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01843
+        }
+    ],
+    "attack": {
+        "castTime": 0.518732,
+        "missileSpeed": 2600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KalistaBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "KalistaCritAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "KalistaBasicAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1019 @@
+{
+    "id": 1,
+    "alias": "Annie",
+    "name": "安妮",
+    "title": "黑暗之女",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/1.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 23,
+        "armorPerLevel": 4,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.65,
+        "attackRange": 625,
+        "attackSpeed": 0.61,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 560,
+        "healthPerLevel": 96,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AnniePassive",
+            "name": "嗜火",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_passive.png",
+            "ranks": 1,
+            "summary": "每施放四次技能后，安妮的下一个攻击技能会使目标晕眩。\n安妮在游戏开始和重生时可获得嗜火效果。",
+            "description": "每施放四次技能，安妮的下一个攻击技能会使目标晕眩1.25/1.5/1.75 (等级 1/6/11)秒。\n安妮在游戏开始和重生时可获得嗜火效果。",
+            "markup": "每施放四次技能，安妮的下一个攻击技能会使目标<status>晕眩</status><number of=\"StunDuration\">1.25/1.5/1.75 (等级 1/6/11)</number>秒。<br><br>安妮在游戏开始和重生时可获得<spellName>嗜火</spellName>效果。",
+            "values": {
+                "MaxStacks": [
+                    4
+                ],
+                "StunBaseDuration": [
+                    1.25
+                ],
+                "StunDurationPerTier": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.25/1.5/1.75 (等级 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StunBaseDuration": [
+                            1
+                        ]
+                    }
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "AnnieQ",
+            "name": "瓦解怒焰",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                625
+            ],
+            "summary": "安妮对目标施放魔法火球造成可观的伤害。如果目标死于瓦解怒焰的话，安妮会得到施展此技能消耗的魔力。",
+            "description": "安妮投出一颗火球，造成 80/125/170/215/260 (+80% 法术强度) 魔法伤害。如果目标死亡，那么安妮会获得消耗的魔力并缩短 50% 冷却时间。",
+            "markup": "安妮投出一颗火球，造成 <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% 法术强度)</number> 魔法伤害</magicDamage>。如果目标死亡，那么安妮会获得消耗的魔力并缩短 50% 冷却时间。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "BaseDamage": [
+                            60,
+                            95,
+                            130,
+                            165,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/95/130/165/200 (+65% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 法术强度",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "安妮投出一颗火球，造成 60/95/130/165/200 (+65% 法术强度) 魔法伤害。如果目标死亡，那么安妮会获得消耗的魔力并缩短 50% 冷却时间。",
+                    "markup": "安妮投出一颗火球，造成 <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+65% 法术强度)</number> 魔法伤害</magicDamage>。如果目标死亡，那么安妮会获得消耗的魔力并缩短 50% 冷却时间。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AnnieQ",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AnnieW",
+            "name": "烈焰冲击",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                600
+            ],
+            "summary": "安妮向锥形区域施放一道烈焰，对面前全部的敌人造成伤害。",
+            "description": "安妮释放出一道火焰波，造成 70/110/150/190/230 (+80% 法术强度) 魔法伤害。",
+            "markup": "安妮释放出一道火焰波，造成 <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+80% 法术强度)</number> 魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            60,
+                            100,
+                            140,
+                            180,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/100/140/180/220 (+75% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        100,
+                                        140,
+                                        180,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% 法术强度",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "安妮释放出一道火焰波，造成 60/100/140/180/220 (+75% 法术强度) 魔法伤害。",
+                    "markup": "安妮释放出一道火焰波，造成 <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+75% 法术强度)</number> 魔法伤害</magicDamage>。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AnnieE",
+            "name": "熔炎护盾",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                800
+            ],
+            "summary": "安妮为自身或一名友军提供一个护盾，并暂时提升移动速度，敌人使用普攻或技能对护盾进行攻击时会受到伤害。",
+            "description": "安妮为一名友军英雄提供60/95/130/165/200 (+40% 法术强度)护盾，持续3秒。同时提供20–50% (等级 1–18)随时间递减的移动速度，持续1.5秒。护盾存在时，敌人使用普攻或技能对其进行攻击会受到25/35/45/55/65 (+40% 法术强度)魔法伤害，每个护盾只能造成一次伤害。\n若泰贝尔被召唤到场上，则它必定会获得熔炎护盾的效果。",
+            "markup": "安妮为一名友军英雄提供<shield><number of=\"ShieldBlockTotal\">60/95/130/165/200 (+40% 法术强度)</number>护盾</shield>，持续<number of=\"ShieldDuration\">3</number>秒。同时提供<speed><number of=\"MoveSpeedCalc\" times=\"100\" unit=\"%\">20–50% (等级 1–18)</number>随时间递减的移动速度</speed>，持续<number of=\"MovementSpeedDuration\">1.5</number>秒。护盾存在时，敌人使用普攻或技能对其进行攻击会受到<magicDamage><number of=\"DamageReturn\">25/35/45/55/65 (+40% 法术强度)</number>魔法伤害</magicDamage>，每个护盾只能造成一次伤害。<br><br>若泰贝尔被召唤到场上，则它必定会获得<spellName>熔炎护盾</spellName>的效果。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "伤害反弹",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "CastRangeGenerosity": [
+                    225
+                ],
+                "DamageReduction": [
+                    13,
+                    17,
+                    21,
+                    25,
+                    29
+                ],
+                "DamageReflection": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5
+                ],
+                "ShieldAmount": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "DamageReturn": {
+                    "text": "25/35/45/55/65 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedCalc": {
+                    "text": "20–50% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.217647,
+                                0.235294,
+                                0.252941,
+                                0.270588,
+                                0.288235,
+                                0.305882,
+                                0.323529,
+                                0.341176,
+                                0.358824,
+                                0.376471,
+                                0.394118,
+                                0.411765,
+                                0.429412,
+                                0.447059,
+                                0.464706,
+                                0.482353,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "ShieldBlockTotal": {
+                    "text": "60/95/130/165/200 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AnnieR",
+            "name": "召唤：泰贝尔",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                600
+            ],
+            "summary": "安妮将生命力注入泰贝尔的身躯里。泰贝尔自烈焰中现形，对目标区域内全部的敌人造成伤害。泰贝尔攻击时会持续伤害周围的敌人。",
+            "description": "被动：安妮获得10/15/20%魔法穿透。\n安妮召唤出她的熊熊泰贝尔，造成150/275/400 (+75% 法术强度)魔法伤害。接下来45秒内，泰贝尔会灼烧附近敌人，每秒造成10/15/20 (+4% 法术强度)魔法伤害。\n泰贝尔会在下列情况进入暴怒状态：在被召唤出来时、在安妮晕眩一名敌方英雄时、以及在安妮死亡时。暴怒状态的泰贝尔获得275%攻速和3秒内持续衰减的100%移动速度。\n重施技能：手动指挥泰贝尔。",
+            "details": "泰贝尔拥有：\n1275–4000 (等级 1–18) (+50% 法术强度) (+150% 额外生命值)生命值\n30–90 (等级 1–18)物理防御\n30–90 (等级 1–18)魔法防御\n30/50/70 (+10% 法术强度)物理攻击",
+            "markup": "<spellPassive>被动：</spellPassive>安妮获得<magicPen><number of=\"RPercentPenBuff\" times=\"100\" unit=\"%\">10/15/20%</number>魔法穿透</magicPen>。<br><br>安妮召唤出她的熊熊泰贝尔，造成<magicDamage><number of=\"InitialBurstDamage\">150/275/400 (+75% 法术强度)</number>魔法伤害</magicDamage>。接下来<number of=\"TibbersLifetime\">45</number>秒内，泰贝尔会灼烧附近敌人，每秒造成<magicDamage><number of=\"TibbersAuraDamage\">10/15/20 (+4% 法术强度)</number>魔法伤害</magicDamage>。<br><br>泰贝尔会在下列情况进入暴怒状态：在被召唤出来时、在安妮晕眩一名敌方英雄时、以及在安妮死亡时。暴怒状态的泰贝尔获得<attackSpeed>275%攻速</attackSpeed>和3秒内持续衰减的<speed>100%移动速度</speed>。<br><br><recast>重施技能：</recast>手动指挥泰贝尔。",
+            "levelUp": [
+                {
+                    "name": "起始伤害",
+                    "text": "150/275/400"
+                },
+                {
+                    "name": "灵气伤害",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "物理攻击",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "额外移动速度",
+                    "text": "0/25/50"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "魔法穿透",
+                    "text": "10/15/20%"
+                }
+            ],
+            "values": {
+                "AuraDamage": [
+                    10,
+                    15,
+                    20
+                ],
+                "AvengerEnrageDuration": [
+                    10
+                ],
+                "EnrageDuration": [
+                    3
+                ],
+                "InitialDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "MovespeedBurst": [
+                    1
+                ],
+                "RPercentPenBuff": [
+                    0.1,
+                    0.15,
+                    0.2
+                ],
+                "TibbersAttackAPRatio": [
+                    0.1
+                ],
+                "TibbersAttackDamage": [
+                    30,
+                    50,
+                    70
+                ],
+                "TibbersAttackSpeedDecay": [
+                    -0.1
+                ],
+                "TibbersBonusMS": [
+                    0,
+                    25,
+                    50
+                ],
+                "TibbersLifetime": [
+                    45
+                ],
+                "TibbersModeSpecificHPMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "InitialBurstDamage": {
+                    "text": "150/275/400 (+75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TibbersAADamage": {
+                    "text": "30/50/70 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TibbersAuraDamage": {
+                    "text": "10/15/20 (+4% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 法术强度",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "TibbersTotalHP": {
+                    "text": "1275–4000 (等级 1–18) (+50% 法术强度) (+150% 额外生命值)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1275,
+                                1275,
+                                1275,
+                                1275,
+                                1275,
+                                1275,
+                                1350,
+                                1425,
+                                1500,
+                                1575,
+                                1850,
+                                2125,
+                                2400,
+                                2675,
+                                2950,
+                                3300,
+                                3650,
+                                4000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "150% 额外生命值",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TibbersTotalResists": {
+                    "text": "30–90 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamage": [
+                            125,
+                            225,
+                            325
+                        ],
+                        "TibbersAttackAPRatio": [
+                            0.1
+                        ],
+                        "TibbersAttackDamage": [
+                            25,
+                            50,
+                            75
+                        ],
+                        "TibbersModeSpecificHPMod": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "InitialBurstDamage": {
+                            "text": "125/225/325 (+75% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        225,
+                                        325
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% 法术强度",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "TibbersAADamage": {
+                            "text": "25/50/75 (+10% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% 法术强度",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TibbersTotalHP": {
+                            "text": "637.5–2000 (等级 1–18) (+50% 法术强度) (+150% 额外生命值)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        637.5,
+                                        637.5,
+                                        637.5,
+                                        637.5,
+                                        637.5,
+                                        637.5,
+                                        675,
+                                        712.5,
+                                        750,
+                                        787.5,
+                                        925,
+                                        1062.5,
+                                        1200,
+                                        1337.5,
+                                        1475,
+                                        1650,
+                                        1825,
+                                        2000
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "150% 额外生命值",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：安妮获得10/15/20%魔法穿透。\n安妮召唤出她的熊熊泰贝尔，造成125/225/325 (+75% 法术强度)魔法伤害。接下来45秒内，泰贝尔会灼烧附近敌人，每秒造成10/15/20 (+4% 法术强度)魔法伤害。\n泰贝尔会在下列情况进入暴怒状态：在被召唤出来时、在安妮晕眩一名敌方英雄时、以及在安妮死亡时。暴怒状态的泰贝尔获得275%攻速和3秒内持续衰减的100%移动速度。\n重施技能：手动指挥泰贝尔。",
+                    "markup": "<spellPassive>被动：</spellPassive>安妮获得<magicPen><number of=\"RPercentPenBuff\" times=\"100\" unit=\"%\">10/15/20%</number>魔法穿透</magicPen>。<br><br>安妮召唤出她的熊熊泰贝尔，造成<magicDamage><number of=\"InitialBurstDamage\">125/225/325 (+75% 法术强度)</number>魔法伤害</magicDamage>。接下来<number of=\"TibbersLifetime\">45</number>秒内，泰贝尔会灼烧附近敌人，每秒造成<magicDamage><number of=\"TibbersAuraDamage\">10/15/20 (+4% 法术强度)</number>魔法伤害</magicDamage>。<br><br>泰贝尔会在下列情况进入暴怒状态：在被召唤出来时、在安妮晕眩一名敌方英雄时、以及在安妮死亡时。暴怒状态的泰贝尔获得<attackSpeed>275%攻速</attackSpeed>和3秒内持续衰减的<speed>100%移动速度</speed>。<br><br><recast>重施技能：</recast>手动指挥泰贝尔。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "召唤型",
+        "爆发型"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0142
+        }
+    ],
+    "attack": {
+        "castTime": 0.320975,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AnnieBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "AnnieCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "AnnieBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

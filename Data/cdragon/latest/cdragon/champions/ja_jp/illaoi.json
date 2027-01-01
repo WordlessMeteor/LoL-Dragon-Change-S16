@@ -1,0 +1,1150 @@
+{
+    "id": 420,
+    "alias": "Illaoi",
+    "name": "イラオイ",
+    "title": "海の女司祭",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/420.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 656,
+        "healthPerLevel": 115,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 350,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "IllaoiPassive",
+            "name": "旧神の預言者",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_p.png",
+            "ranks": 1,
+            "summary": "イラオイと、イラオイに「器」にされた者は、周囲の地形に一定時間ごとに触手を発生させる。触手は魂、「器」、イラオイの「過酷なる教訓」をくらった者を攻撃する。触手は命中すると敵に物理ダメージを与え、敵チャンピオンにダメージを与えた場合はイラオイを回復する。",
+            "description": "近くに触手が存在しないとき、神の力を呼び寄せて付近の地形に触手を生み出す(クールダウン18–7 (レベル 1–18)秒)。触手は自ら攻撃することはないが、イラオイがスキルを使うと連動して「叩きつけ」を行う。\n「叩きつけ」は9.9–198/10.35–207/10.8–216/11.25–225/11.7–234 (レベル 1–18) (+121/126.5/132/137.5/143% 攻撃力) (+44/46/48/50/52% 魔力)の物理ダメージを与える。1体以上の敵チャンピオンに当たると、自身の減少体力の5%を回復する。",
+            "details": "一度に複数の「叩きつけ」を受けた敵は、2つ目から受けるダメージが50%、3つ目以降から受けるダメージが25%になる。\n触手は自らがキルされるか、イラオイが範囲外に出て30秒経過するまで持続する。",
+            "markup": "近くに触手が存在しないとき、神の力を呼び寄せて付近の地形に触手を生み出す(クールダウン<scaleLevel><number of=\"SpawnCD\">18–7 (レベル 1–18)</number></scaleLevel>秒)。触手は自ら攻撃することはないが、イラオイがスキルを使うと連動して<keywordMajor>「叩きつけ」</keywordMajor>を行う。<br><br><keywordMajor>「叩きつけ」</keywordMajor>は<physicalDamage><number of=\"IllaoiQ:TentacleDamageTotal\">9.9–198/10.35–207/10.8–216/11.25–225/11.7–234 (レベル 1–18) (+121/126.5/132/137.5/143% 攻撃力) (+44/46/48/50/52% 魔力)</number>の物理ダメージ</physicalDamage>を与える。1体以上の敵チャンピオンに当たると、自身の<healing>減少体力の<number of=\"MissingHPPercentHeal\" times=\"100\" unit=\"%\">5%</number></healing>を回復する。",
+            "values": {
+                "MissingHPPercentHeal": [
+                    0.05
+                ],
+                "PassiveTentacleLength": [
+                    925
+                ],
+                "PassiveTentacleWidth": [
+                    200
+                ],
+                "SpawnDensity": [
+                    1000
+                ],
+                "SpawnRadius": [
+                    1200
+                ],
+                "TentacleDisabledLifetime": [
+                    30
+                ]
+            },
+            "formulas": {
+                "IllaoiQ:TentacleDamageTotal": {
+                    "text": "9.9–198/10.35–207/10.8–216/11.25–225/11.7–234 (レベル 1–18) (+121/126.5/132/137.5/143% 攻撃力) (+44/46/48/50/52% 魔力)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    9.9,
+                                    20.9647,
+                                    32.0294,
+                                    43.0941,
+                                    54.1588,
+                                    65.2235,
+                                    76.2882,
+                                    87.3529,
+                                    98.4176,
+                                    109.482,
+                                    120.547,
+                                    131.612,
+                                    142.676,
+                                    153.741,
+                                    164.806,
+                                    175.871,
+                                    186.935,
+                                    198
+                                ],
+                                [
+                                    10.35,
+                                    21.9176,
+                                    33.4853,
+                                    45.0529,
+                                    56.6206,
+                                    68.1882,
+                                    79.7559,
+                                    91.3235,
+                                    102.891,
+                                    114.459,
+                                    126.026,
+                                    137.594,
+                                    149.162,
+                                    160.729,
+                                    172.297,
+                                    183.865,
+                                    195.432,
+                                    207
+                                ],
+                                [
+                                    10.8,
+                                    22.8706,
+                                    34.9412,
+                                    47.0118,
+                                    59.0824,
+                                    71.1529,
+                                    83.2235,
+                                    95.2941,
+                                    107.365,
+                                    119.435,
+                                    131.506,
+                                    143.576,
+                                    155.647,
+                                    167.718,
+                                    179.788,
+                                    191.859,
+                                    203.929,
+                                    216
+                                ],
+                                [
+                                    11.25,
+                                    23.8235,
+                                    36.3971,
+                                    48.9706,
+                                    61.5441,
+                                    74.1176,
+                                    86.6912,
+                                    99.2647,
+                                    111.838,
+                                    124.412,
+                                    136.985,
+                                    149.559,
+                                    162.132,
+                                    174.706,
+                                    187.279,
+                                    199.853,
+                                    212.426,
+                                    225
+                                ],
+                                [
+                                    11.7,
+                                    24.7765,
+                                    37.8529,
+                                    50.9294,
+                                    64.0059,
+                                    77.0824,
+                                    90.1588,
+                                    103.235,
+                                    116.312,
+                                    129.388,
+                                    142.465,
+                                    155.541,
+                                    168.618,
+                                    181.694,
+                                    194.771,
+                                    207.847,
+                                    220.924,
+                                    234
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "121/126.5/132/137.5/143% 攻撃力",
+                            "values": [
+                                1.21,
+                                1.265,
+                                1.32,
+                                1.375,
+                                1.43
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "44/46/48/50/52% 魔力",
+                            "values": [
+                                0.44,
+                                0.46,
+                                0.48,
+                                0.5,
+                                0.52
+                            ]
+                        }
+                    ]
+                },
+                "SpawnCD": {
+                    "text": "18–7 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                18,
+                                17.3529,
+                                16.7059,
+                                16.0588,
+                                15.4118,
+                                14.7647,
+                                14.1176,
+                                13.4706,
+                                12.8235,
+                                12.1765,
+                                11.5294,
+                                10.8824,
+                                10.2353,
+                                9.58824,
+                                8.94118,
+                                8.29412,
+                                7.64706,
+                                7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MissingHPPercentHeal": [
+                            0.025
+                        ]
+                    },
+                    "description": "近くに触手が存在しないとき、神の力を呼び寄せて付近の地形に触手を生み出す(クールダウン18–7 (レベル 1–18)秒)。触手は自ら攻撃することはないが、イラオイがスキルを使うと連動して「叩きつけ」を行う。\n「叩きつけ」は9.9–198/10.35–207/10.8–216/11.25–225/11.7–234 (レベル 1–18) (+121/126.5/132/137.5/143% 攻撃力) (+44/46/48/50/52% 魔力)の物理ダメージを与える。1体以上の敵チャンピオンに当たると、自身の減少体力の2.5%を回復する。",
+                    "markup": "近くに触手が存在しないとき、神の力を呼び寄せて付近の地形に触手を生み出す(クールダウン<scaleLevel><number of=\"SpawnCD\">18–7 (レベル 1–18)</number></scaleLevel>秒)。触手は自ら攻撃することはないが、イラオイがスキルを使うと連動して<keywordMajor>「叩きつけ」</keywordMajor>を行う。<br><br><keywordMajor>「叩きつけ」</keywordMajor>は<physicalDamage><number of=\"IllaoiQ:TentacleDamageTotal\">9.9–198/10.35–207/10.8–216/11.25–225/11.7–234 (レベル 1–18) (+121/126.5/132/137.5/143% 攻撃力) (+44/46/48/50/52% 魔力)</number>の物理ダメージ</physicalDamage>を与える。1体以上の敵チャンピオンに当たると、自身の<healing>減少体力の<number of=\"MissingHPPercentHeal\" times=\"100\" unit=\"%\">2.5%</number></healing>を回復する。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "IllaoiQ",
+            "name": "触手の鉄槌",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 マナ",
+            "range": [
+                850
+            ],
+            "summary": "触手の与ダメージが増加する。発動すると、触手を叩きつけて物理ダメージを与える。",
+            "description": "自動効果: 「叩きつけ」のダメージが10/15/20/25/30%増加する(現在は9.9–198/10.35–207/10.8–216/11.25–225/11.7–234 (レベル 1–18) (+121/126.5/132/137.5/143% 攻撃力) (+44/46/48/50/52% 魔力)の物理ダメージ)。\n発動効果: 偶像を振って、触手が前方に「叩きつけ」を行う。",
+            "markup": "<passive>自動効果:</passive> <keywordMajor>「叩きつけ」</keywordMajor>のダメージが<physicalDamage><number of=\"TentacleDamageAmp\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></physicalDamage>増加する(現在は<physicalDamage><number of=\"TentacleDamageTotal\">9.9–198/10.35–207/10.8–216/11.25–225/11.7–234 (レベル 1–18) (+121/126.5/132/137.5/143% 攻撃力) (+44/46/48/50/52% 魔力)</number>の物理ダメージ</physicalDamage>)。<br><br><active>発動効果:</active> 偶像を振って、触手が前方に<keywordMajor>「叩きつけ」</keywordMajor>を行う。",
+            "levelUp": [
+                {
+                    "name": "「叩きつけ」追加ダメージ",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "TentacleDamageAmp": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "TentacleLength": [
+                    800
+                ],
+                "TentacleWidth": [
+                    200
+                ],
+                "TotalADRatio": [
+                    1.1
+                ]
+            },
+            "formulas": {
+                "DamageIncreaseTooltip": {
+                    "text": "0.9–16.2/1.35–24.3/1.8–32.4/2.25–40.5/2.7–48.6 (レベル 1–18) (+11/16.5/22/27.5/33% 攻撃力) (+4/6/8/10/12% 魔力)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    0.9,
+                                    1.8,
+                                    2.7,
+                                    3.6,
+                                    4.5,
+                                    5.4,
+                                    6.3,
+                                    7.2,
+                                    8.1,
+                                    9,
+                                    9.9,
+                                    10.8,
+                                    11.7,
+                                    12.6,
+                                    13.5,
+                                    14.4,
+                                    15.3,
+                                    16.2
+                                ],
+                                [
+                                    1.35,
+                                    2.7,
+                                    4.05,
+                                    5.4,
+                                    6.75,
+                                    8.1,
+                                    9.45,
+                                    10.8,
+                                    12.15,
+                                    13.5,
+                                    14.85,
+                                    16.2,
+                                    17.55,
+                                    18.9,
+                                    20.25,
+                                    21.6,
+                                    22.95,
+                                    24.3
+                                ],
+                                [
+                                    1.8,
+                                    3.6,
+                                    5.4,
+                                    7.2,
+                                    9,
+                                    10.8,
+                                    12.6,
+                                    14.4,
+                                    16.2,
+                                    18,
+                                    19.8,
+                                    21.6,
+                                    23.4,
+                                    25.2,
+                                    27,
+                                    28.8,
+                                    30.6,
+                                    32.4
+                                ],
+                                [
+                                    2.25,
+                                    4.5,
+                                    6.75,
+                                    9,
+                                    11.25,
+                                    13.5,
+                                    15.75,
+                                    18,
+                                    20.25,
+                                    22.5,
+                                    24.75,
+                                    27,
+                                    29.25,
+                                    31.5,
+                                    33.75,
+                                    36,
+                                    38.25,
+                                    40.5
+                                ],
+                                [
+                                    2.7,
+                                    5.4,
+                                    8.1,
+                                    10.8,
+                                    13.5,
+                                    16.2,
+                                    18.9,
+                                    21.6,
+                                    24.3,
+                                    27,
+                                    29.7,
+                                    32.4,
+                                    35.1,
+                                    37.8,
+                                    40.5,
+                                    43.2,
+                                    45.9,
+                                    48.6
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "11/16.5/22/27.5/33% 攻撃力",
+                            "values": [
+                                0.11,
+                                0.165,
+                                0.22,
+                                0.275,
+                                0.33
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4/6/8/10/12% 魔力",
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08,
+                                0.1,
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TentacleDamageTotal": {
+                    "text": "9.9–198/10.35–207/10.8–216/11.25–225/11.7–234 (レベル 1–18) (+121/126.5/132/137.5/143% 攻撃力) (+44/46/48/50/52% 魔力)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    9.9,
+                                    20.9647,
+                                    32.0294,
+                                    43.0941,
+                                    54.1588,
+                                    65.2235,
+                                    76.2882,
+                                    87.3529,
+                                    98.4176,
+                                    109.482,
+                                    120.547,
+                                    131.612,
+                                    142.676,
+                                    153.741,
+                                    164.806,
+                                    175.871,
+                                    186.935,
+                                    198
+                                ],
+                                [
+                                    10.35,
+                                    21.9176,
+                                    33.4853,
+                                    45.0529,
+                                    56.6206,
+                                    68.1882,
+                                    79.7559,
+                                    91.3235,
+                                    102.891,
+                                    114.459,
+                                    126.026,
+                                    137.594,
+                                    149.162,
+                                    160.729,
+                                    172.297,
+                                    183.865,
+                                    195.432,
+                                    207
+                                ],
+                                [
+                                    10.8,
+                                    22.8706,
+                                    34.9412,
+                                    47.0118,
+                                    59.0824,
+                                    71.1529,
+                                    83.2235,
+                                    95.2941,
+                                    107.365,
+                                    119.435,
+                                    131.506,
+                                    143.576,
+                                    155.647,
+                                    167.718,
+                                    179.788,
+                                    191.859,
+                                    203.929,
+                                    216
+                                ],
+                                [
+                                    11.25,
+                                    23.8235,
+                                    36.3971,
+                                    48.9706,
+                                    61.5441,
+                                    74.1176,
+                                    86.6912,
+                                    99.2647,
+                                    111.838,
+                                    124.412,
+                                    136.985,
+                                    149.559,
+                                    162.132,
+                                    174.706,
+                                    187.279,
+                                    199.853,
+                                    212.426,
+                                    225
+                                ],
+                                [
+                                    11.7,
+                                    24.7765,
+                                    37.8529,
+                                    50.9294,
+                                    64.0059,
+                                    77.0824,
+                                    90.1588,
+                                    103.235,
+                                    116.312,
+                                    129.388,
+                                    142.465,
+                                    155.541,
+                                    168.618,
+                                    181.694,
+                                    194.771,
+                                    207.847,
+                                    220.924,
+                                    234
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "121/126.5/132/137.5/143% 攻撃力",
+                            "values": [
+                                1.21,
+                                1.265,
+                                1.32,
+                                1.375,
+                                1.43
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "44/46/48/50/52% 魔力",
+                            "values": [
+                                0.44,
+                                0.46,
+                                0.48,
+                                0.5,
+                                0.52
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "IllaoiW",
+            "name": "過酷なる教訓",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_w.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 マナ",
+            "range": [
+                400
+            ],
+            "summary": "次の通常攻撃で対象に飛びかかって偶像で殴りつけ、物理ダメージを与える。周囲の触手にも対象を攻撃させる。",
+            "description": "次の通常攻撃で対象に飛びかかり、追加で最大体力の3/3.5/4/4.5/5% (+3.5% / 100 攻撃力)の物理ダメージを与える。攻撃が命中すると、付近にある触手もまた対象へ向かって「叩きつけ」を行う。",
+            "details": "最大体力に応じたダメージは最低でも20/30/40/50/60のダメージを与える。ジャングルモンスターに対しては300ダメージが上限。\nこのスキルはダメージを与えた際にスキル命中時効果を発動する。",
+            "markup": "次の通常攻撃で対象に飛びかかり、追加で<physicalDamage>最大体力の<number of=\"HealthPercentTotal\" times=\"100\" unit=\"%\">3/3.5/4/4.5/5% (+3.5% / 100 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。攻撃が命中すると、付近にある触手もまた対象へ向かって<keywordMajor>「叩きつけ」</keywordMajor>を行う。",
+            "levelUp": [
+                {
+                    "name": "最大体力ダメージ",
+                    "text": "3/3.5/4/4.5/5%"
+                },
+                {
+                    "name": "最小ダメージ",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    6
+                ],
+                "CooldownDuringR": [
+                    2
+                ],
+                "DashSpeedBonus": [
+                    600
+                ],
+                "HealthDamageADRatio": [
+                    0.035
+                ],
+                "HealthPercentDamage": [
+                    3,
+                    3.5,
+                    4,
+                    4.5,
+                    5
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "WMinDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "600 (+100% 移動速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 移動速度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "HealthPercentTotal": {
+                    "text": "3/3.5/4/4.5/5% (+3.5% / 100 攻撃力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "3.5% / 100 攻撃力",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                400
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "IllaoiE",
+            "name": "魂の試練",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 マナ",
+            "range": [
+                900
+            ],
+            "summary": "偶像から触手を伸ばし、敵の肉体から魂を引きずり出して、自身の前に立たせる。魂は受けたダメージから一定の割合を、本体に反映させる。魂がキルされるか本体が遠く離れた場合、対象は「器」となり、その周囲に触手が発生するようになる。",
+            "description": "イラオイが敵チャンピオンから7秒間、魂を引きずり出す。この魂を攻撃すると、魂が受けたダメージのうち25/30/35/40/45% (+8% / 100 攻撃力)が本体に反映される。\n魂が倒されるか対象が魂から遠く離れた場合、対象は4秒間マークされ、1.5秒間80%のスロウ状態となる。マークされた敵は、可能であれば触手を発生させる。\n触手は魂とマークされた敵に4/3.5/3 (レベル 1/7/13)秒ごとに自動的に「叩きつけ」を行う。",
+            "details": "マークされた敵は少しの間だけ可視化される。",
+            "markup": "イラオイが敵チャンピオンから<number of=\"SpiritDuration\">7</number>秒間、魂を引きずり出す。この魂を攻撃すると、魂が受けたダメージのうち<number of=\"EchoPercent\" times=\"100\" unit=\"%\">25/30/35/40/45% (+8% / 100 攻撃力)</number>が本体に反映される。<br><br>魂が倒されるか対象が魂から遠く離れた場合、対象は<number of=\"VesselDuration\">4</number>秒間マークされ、<number of=\"SlowDuration\">1.5</number>秒間<number of=\"SlowAmount\" times=\"100\" unit=\"%\">80%</number>の<status>スロウ状態</status>となる。マークされた敵は、可能であれば触手を発生させる。<br><br>触手は魂とマークされた敵に<number of=\"TimeBetweenVesselTentacleSlams\">4/3.5/3 (レベル 1/7/13)</number>秒ごとに自動的に<keywordMajor>「叩きつけ」</keywordMajor>を行う。",
+            "levelUp": [
+                {
+                    "name": "ダメージ反映率",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "35/40/45/50/55"
+                }
+            ],
+            "values": {
+                "BaseDamageTransferPercent": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "Density": [
+                    700
+                ],
+                "EchoTADScalar": [
+                    0.0008
+                ],
+                "GraceBeforeDormantAfterELand": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.8
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SpiritDuration": [
+                    7
+                ],
+                "SpiritLeashRange": [
+                    1500
+                ],
+                "VesselDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "EchoPercent": {
+                    "text": "25/30/35/40/45% (+8% / 100 攻撃力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "8% / 100 攻撃力",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "TimeBetweenVesselTentacleSlams": {
+                    "text": "4/3.5/3 (レベル 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{87aff6dd}": {
+                    "text": "5/4/3 (レベル 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "IllaoiEMis",
+                    "speed": 1900,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "IllaoiESpiritMissile",
+                    "movement": "time",
+                    "travelTime": 0.75,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "IllaoiR",
+            "name": "信仰震",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                95,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                450
+            ],
+            "summary": "偶像を地面に叩きつけて衝撃波を生み出し、周囲の敵に物理ダメージを与える。命中した敵チャンピオン1体ごとに、触手が1本発生する。",
+            "description": "偶像を地面にたたきつけ、周囲の敵ユニットに150/250/350 (+50% 増加攻撃力)の物理ダメージを与え、命中した敵チャンピオン1体ごとに触手が1本発生する。\nこのスキルを発動してから8秒間、触手は対象指定できなくなり、「叩きつけ」速度が50%増加する。また発動中は「過酷なる教訓」のクールダウンが2秒になる。",
+            "details": "このスキルが命中した場合、「魂の試練」の魂も触手を発生させる。",
+            "markup": "偶像を地面にたたきつけ、周囲の敵ユニットに<physicalDamage><number of=\"DamageCalc\">150/250/350 (+50% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、命中した敵チャンピオン1体ごとに触手が1本発生する。<br><br>このスキルを発動してから<number of=\"Duration\">8</number>秒間、触手は対象指定できなくなり、<keywordMajor>「叩きつけ」</keywordMajor>速度が50%増加する。また発動中は<spellName>「過酷なる教訓」</spellName>のクールダウンが<number of=\"IllaoiW:CooldownDuringR\">2</number>秒になる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/95/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "BuffRadius": [
+                    500
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "150/250/350 (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "IllaoiW:CooldownDuringR": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                450
+            ],
+            "displayRange": [
+                450
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedArea",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "自身を回復",
+        "デュエリスト"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01327
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "IllaoiBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.75,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "IllaoiCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "IllaoiBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "IllaoiBasicAttack3",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "IllaoiBasicAttackTurret",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

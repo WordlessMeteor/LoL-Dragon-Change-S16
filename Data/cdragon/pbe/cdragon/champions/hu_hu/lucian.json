@@ -1,0 +1,925 @@
+{
+    "id": 236,
+    "alias": "Lucian",
+    "name": "Lucian",
+    "title": "a megtisztító",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/236.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 28,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 641,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 43,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LucianPassive",
+            "name": "Fényvető",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_passive.png",
+            "ranks": 1,
+            "summary": "Ha Lucian használ egy képességet, a következő támadása dupla lövés lesz. Amikor egy szövetséges gyógyítja Luciant vagy pajzsot ad neki, valamint amikor egy közeli ellenséges hős mozgásképtelenné válik, Lucian következő 2 alaptámadása bónusz varázssebzést okoz.",
+            "description": "A képesség használata után 3.5 másodpercen belül Lucian következő támadása két lövedéket lő ki. A második lövés 50/55/60% (Szint 1/7/13) sebzés fizikai sebzést okoz a célpontnak (minionok ellen megnövelt, 100% sebzés sebzést).\nÉberség: Amikor egy szövetséges közvetlenül gyógyítja Luciant vagy ad neki pajzsot, valamint amikor egy közeli ellenséges hős mozgásképtelenné válik, Lucian fegyverei túltöltődnek energiával, és a következő 2 alaptámadása további 5 (+15% sebzés) varázssebzést okoz.",
+            "details": "Az Éberség legfeljebb 4 felerősített alaptámadást tud eltárolni.",
+            "markup": "A képesség használata után <number of=\"PassiveDuration\">3.5</number> másodpercen belül Lucian következő támadása két lövedéket lő ki. A második lövés <physicalDamage><number of=\"TotalDamage\">50/55/60% (Szint 1/7/13) sebzés</number> fizikai sebzést</physicalDamage> okoz a célpontnak (minionok ellen megnövelt, <physicalDamage><number of=\"MinionDamage\">100% sebzés</number></physicalDamage> sebzést).<br><br><attention>Éberség: </attention>Amikor egy szövetséges közvetlenül gyógyítja Luciant vagy ad neki pajzsot, valamint amikor egy közeli ellenséges hős <status>mozgásképtelenné</status> válik, Lucian fegyverei <keywordMajor>túltöltődnek</keywordMajor> energiával, és a következő <number of=\"NumAuto\">2</number> alaptámadása további <magicDamage><number of=\"PassiveTotalDamage\">5 (+15% sebzés)</number> varázssebzést</magicDamage> okoz.",
+            "values": {
+                "CCRange": [
+                    1000
+                ],
+                "MaxAutos": [
+                    4
+                ],
+                "NumAuto": [
+                    2
+                ],
+                "OnhitPassiveDuration": [
+                    6
+                ],
+                "PassiveDamageBase": [
+                    5
+                ],
+                "PassiveDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "87.5/96.25/105% (Szint 1/7/13) sebzés (+50/55/60% (Szint 1/7/13) sebzés × kritikus csapás bónusz sebzése)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "87.5/96.25/105% (Szint 1/7/13) sebzés",
+                            "levels": [
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "50/55/60% (Szint 1/7/13) sebzés × kritikus csapás bónusz sebzése",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinionCritDamage": {
+                    "text": "175% sebzés (+100% sebzés × kritikus csapás bónusz sebzése)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "175% sebzés",
+                            "values": [
+                                1.75
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% sebzés × kritikus csapás bónusz sebzése",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "100% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveTotalDamage": {
+                    "text": "5 (+15% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% sebzés",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/55/60% (Szint 1/7/13) sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/55/60% (Szint 1/7/13) sebzés",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LucianPAttributionMissile",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPAttributionMissile2",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveAttack",
+                    "speed": 2800,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShot",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShotDummy",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LucianQ",
+            "name": "Fénylándzsa",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                48,
+                56,
+                64,
+                72,
+                80
+            ],
+            "costText": "48/56/64/72/80 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Lucian egy fénynyalábot lő ki, amely áthatol a célponton.",
+            "description": "Lucian egy fénynyalábot lő ki, amely 90/130/170/210/250 (+100% bónusz sebzés) fizikai sebzést okoz.",
+            "details": "A képesség elsütésének ideje Lucian minden szintlépésével csökken.",
+            "markup": "Lucian egy fénynyalábot lő ki, amely <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz.<br>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "48/56/64/72/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "Range": [
+                    1000
+                ],
+                "Width": [
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+100% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LucianW",
+            "name": "Hívők tüze",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Lucian csillag alakban robbanó rakétát lő ki, amely megjelöli és rövid időre felfedi az ellenfeleket. Lucian mozgási sebessége megnő, ha a megjelölt egységekre támad.",
+            "description": "Lucian kilő egy lövedéket, amely a röppálya végén vagy az első ellenfél eltalálásakor felrobban, és 75/110/145/180/215 (+90% varázserő) varázssebzést okoz, rövid időre felfedve és 6 másodpercre megjelölve az ellenfeleket.\nHa Lucian vagy egy szövetségese megsebesít egy megjelölt ellenfelet, Lucian 1 másodpercre 60/65/70/75/80 mozgási sebességre tesz szert. Ha egy szövetséges aktiválja a hatást, Lucian az Éberség hatást is megkapja.",
+            "markup": "Lucian kilő egy lövedéket, amely a röppálya végén vagy az első ellenfél eltalálásakor felrobban, és <magicDamage><number of=\"TotalDamage\">75/110/145/180/215 (+90% varázserő)</number> varázssebzést</magicDamage> okoz, rövid időre felfedve és 6 másodpercre megjelölve az ellenfeleket.<br><br>Ha Lucian vagy egy szövetségese megsebesít egy megjelölt ellenfelet, Lucian 1 másodpercre <speed><number of=\"MoveSpeedAmount\">60/65/70/75/80</number> mozgási sebességre</speed> tesz szert. Ha egy szövetséges aktiválja a hatást, Lucian az <attention>Éberség</attention> hatást is megkapja.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "BuffDuration": [
+                    1
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "DebuffMarkerDuration": [
+                    1
+                ],
+                "ImpactRangeCheck": [
+                    700
+                ],
+                "MoveSpeedAmount": [
+                    60,
+                    65,
+                    70,
+                    75,
+                    80
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/110/145/180/215 (+90% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LucianWMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LucianE",
+            "name": "Könyörtelen hajsza",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15.5,
+                15,
+                14.5,
+                14
+            ],
+            "cost": [
+                32,
+                24,
+                16,
+                8,
+                0
+            ],
+            "costText": "32/24/16/8/0 Mana",
+            "range": [
+                445
+            ],
+            "summary": "Lucian gyorsan előretör. A Fényvetőt alkalmazó támadások csökkentik a Könyörtelen hajsza töltési idejét.",
+            "description": "Lucian rohamoz.\nA töltési idő minden alkalommal 1 másodperccel csökken, amikor Lucian eltalál egy ellenfelet a Fényvetővel (hősök esetében 2 másodperccel).",
+            "details": "Lucian más képességeket is használhat roham közben.",
+            "markup": "Lucian rohamoz.<br><br>A töltési idő minden alkalommal <number of=\"CDRefundBase\">1</number> másodperccel csökken, amikor Lucian eltalál egy ellenfelet a <spellName>Fényvetővel</spellName> (hősök esetében <number of=\"CDRefundChampion\">2</number> másodperccel).",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "16/15.5/15/14.5/14"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "32/24/16/8/0"
+                }
+            ],
+            "values": {
+                "CDRefundBase": [
+                    1
+                ],
+                "CDRefundChampion": [
+                    2
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxDistance": [
+                    425
+                ],
+                "MinDistance": [
+                    200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                445
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LucianR",
+            "name": "Sorozatlövés",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1400
+            ],
+            "summary": "Lucian lövéssorozatot ad le a fegyvereivel.",
+            "description": "Lucian 3 másodpercig vagy a képesség újraaktiválásáig gyors ütemben tüzel egy adott irányba (legfeljebb 22 (+22 × kritikus csapási esély) lövést ad le). Minden egyes lövés 15/30/45 (+25% sebzés) (+15% varázserő) fizikai sebzést okoz az első eltalált ellenfélnek.\nMiközben tüzel, Lucian használhatja a Könyörtelen hajsza képességét.\nTeljes sebzés: 330/660/990 (+550% sebzés) (+330% varázserő) (+330/660/990 × kritikus csapási esély) (+550% sebzés × kritikus csapási esély) (+330% varázserő × kritikus csapási esély) fizikai sebzés",
+            "details": "A leadott lövések száma Lucian kritikus csapási esélyével és kritikus csapási sebzésével arányosan nő, 100%-os hatékonyság mellett.\n200%-os sebzést okoz a minionoknak.",
+            "markup": "Lucian <number of=\"Duration\">3</number> másodpercig vagy a képesség <recast>újraaktiválásáig</recast> gyors ütemben tüzel egy adott irányba (legfeljebb <keywordMajor><number of=\"TotalNumShots\">22 (+22 × kritikus csapási esély)</number></keywordMajor> lövést ad le). Minden egyes lövés <physicalDamage><number of=\"DamagePerBullet\">15/30/45 (+25% sebzés) (+15% varázserő)</number> fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek.<br><br>Miközben tüzel, Lucian használhatja a <spellName>Könyörtelen hajsza</spellName> képességét.<br><br>Teljes sebzés: <physicalDamage><number of=\"TotalDamage\">330/660/990 (+550% sebzés) (+330% varázserő) (+330/660/990 × kritikus csapási esély) (+550% sebzés × kritikus csapási esély) (+330% varázserő × kritikus csapási esély)</number> fizikai sebzés</physicalDamage><br>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    15,
+                    30,
+                    45
+                ],
+                "CritValueMod": [
+                    1
+                ],
+                "DamageADRatio": [
+                    0.25
+                ],
+                "DamageAPRatio": [
+                    0.15
+                ],
+                "Duration": [
+                    3
+                ],
+                "NumShots": [
+                    22
+                ],
+                "PercentDamageAmpToMinions": [
+                    200
+                ],
+                "RangeCheck": [
+                    1050
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleRadius": [
+                    100
+                ]
+            },
+            "formulas": {
+                "DamagePerBullet": {
+                    "text": "15/30/45 (+25% sebzés) (+15% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% sebzés",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% varázserő",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "330/660/990 (+550% sebzés) (+330% varázserő) (+330/660/990 × kritikus csapási esély) (+550% sebzés × kritikus csapási esély) (+330% varázserő × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "550% sebzés",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-550% sebzés × kritikus csapási esély",
+                            "values": [
+                                -5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "1100% sebzés × kritikus csapási esély",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "330% varázserő",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-330% varázserő × kritikus csapási esély",
+                            "values": [
+                                -3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "660% varázserő × kritikus csapási esély",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-330/-660/-990 × kritikus csapási esély",
+                            "values": [
+                                -330,
+                                -660,
+                                -990
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "660/1320/1980 × kritikus csapási esély",
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumShots": {
+                    "text": "22 (+22 × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                22
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22 × kritikus csapási esély",
+                            "values": [
+                                -22
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44 × kritikus csapási esély",
+                            "values": [
+                                22
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LucianRMissile",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "LucianRMissileOffhand",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1400
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Hirtelen sebzés"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.04029
+        }
+    ],
+    "attack": {
+        "castTime": 0.23510972,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LucianBasicAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack2",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "LucianBasicAttack2",
+            "probability": 1,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

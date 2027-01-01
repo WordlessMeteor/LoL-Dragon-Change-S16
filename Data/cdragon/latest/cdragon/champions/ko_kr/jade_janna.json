@@ -1,0 +1,789 @@
+{
+    "id": 60040,
+    "alias": "Jade_Janna",
+    "name": "잔나",
+    "title": "폭풍의 분노",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60040.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 16.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 475,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.61,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 434,
+        "healthPerLevel": 78,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 366,
+        "manaPerLevel": 64,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JannaTailwindSelf",
+            "name": "순풍",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_tailwind.png",
+            "ranks": 1,
+            "summary": "잔나와 아군 챔피언의 이동 속도가 증가합니다.",
+            "description": "잔나와 아군 챔피언의 이동 속도가 2% 증가합니다.",
+            "markup": "잔나와 아군 챔피언의 <speed>이동 속도</speed>가 <number of=\"MSPercent\" times=\"100\" unit=\"%\">2%</number> 증가합니다.",
+            "values": {
+                "MSPercent": [
+                    0.02
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JannaHowlingGale",
+            "name": "울부짖는 돌풍",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_howlinggale.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                90,
+                105,
+                120,
+                135,
+                150
+            ],
+            "costText": "90/105/120/135/150 마나",
+            "range": [
+                1075
+            ],
+            "summary": "잔나가 기압과 기온을 국지적으로 조작하여, 시간이 지남에 따라 점차 커지는 작은 회오리바람을 생성합니다. 스킬을 재사용하면 회오리바람을 날려보낼 수 있습니다. 회오리바람은 최초 사용 시 지정한 방향으로 날아가며, 경로상의 적에게 피해를 입히고 공중에 띄웁니다.",
+            "description": "회오리바람을 소환하여, 경로상의 적에게 60/85/110/135/160 (+75% 주문력)의 마법 피해를 입히고 공중에 띄웁니다. 회오리바람은 충전한 시간(최대 3초)에 따라 이동 거리가 증가하고, 25/30/40/50/60의 추가 피해를 입히며, 적을 더 높이 띄웁니다.\n재사용하면 회오리바람을 일찍 발사합니다.",
+            "markup": "회오리바람을 소환하여, 경로상의 적에게 <magicDamage><number of=\"MinimumDamage\">60/85/110/135/160 (+75% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <status>공중에 띄웁니다</status>. 회오리바람은 충전한 시간(최대 <number of=\"MaxDuration\">3</number>초)에 따라 이동 거리가 증가하고, <magicDamage><number of=\"ChargeDamage\">25/30/40/50/60</number>의 추가 피해</magicDamage>를 입히며, 적을 더 높이 <status>띄웁니다</status>.<br><br><recast>재사용</recast>하면 회오리바람을 일찍 발사합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "충전 시간당 피해 증가량",
+                    "text": "25/30/40/50/60"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "90/105/120/135/150"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BaseKnockup": [
+                    0.5
+                ],
+                "BaseRange": [
+                    1100
+                ],
+                "BonusRatio": [
+                    0.1
+                ],
+                "ChargeDamage": [
+                    25,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ChargeDistancePercent": [
+                    20
+                ],
+                "ChargeKnockup": [
+                    0.25
+                ],
+                "MaxDuration": [
+                    3
+                ],
+                "MinimumRatio": [
+                    0.5
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "MissileTravelTime": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "MinimumDamage": {
+                    "text": "60/85/110/135/160 (+75% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 주문력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamage": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "BonusRatio": [
+                            0.2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_JannaHowlingGaleSpell",
+                    "speed": 900,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "isChannel": true
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JannaSowTheWind",
+            "name": "서풍",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_zephyr.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 마나",
+            "range": [
+                -1
+            ],
+            "summary": "잔나가 바람 정령을 소환해, 기본 지속 효과로 이동 속도를 얻고 다른 유닛을 통과해 움직일 수 있게 됩니다. 스킬을 사용하면 적에게 피해를 입히고 이동 속도를 감소시킵니다. 이 스킬이 재사용 대기 중일 때는 기본 지속 효과가 적용되지 않습니다.",
+            "description": "기본 지속 효과: 이동 속도가 4/7/10/13/16% 증가하고, 다른 유닛을 통과하여 움직일 수 있게 됩니다.\n사용 시: 적에게 60/115/170/225/280 (+60% 주문력)의 마법 피해를 입히고, 2초간 24/30/36/42/48% 둔화시킵니다. 서풍이 재사용 대기 중일 때는 기본 지속 효과가 적용되지 않습니다.",
+            "markup": "<spellPassive>기본 지속 효과: </spellPassive><speed>이동 속도</speed>가 <number of=\"MSPercent\" times=\"100\" unit=\"%\">4/7/10/13/16%</number> 증가하고, 다른 유닛을 통과하여 움직일 수 있게 됩니다.<br><br><spellActive>사용 시: </spellActive>적에게 <magicDamage><number of=\"TotalDamage\">60/115/170/225/280 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입히고, <number of=\"SlowDuration\">2</number>초간 <number of=\"{132e5eed}\" unit=\"%\">24/30/36/42/48%</number> <status>둔화</status>시킵니다. <spellName>서풍</spellName>이 재사용 대기 중일 때는 기본 지속 효과가 적용되지 않습니다.",
+            "levelUp": [
+                {
+                    "name": "기본 지속 효과 이동 속도",
+                    "text": "4/7/10/13/16%"
+                },
+                {
+                    "name": "피해량",
+                    "text": "60/115/170/225/280"
+                },
+                {
+                    "name": "둔화",
+                    "text": "24/30/36/42/48%"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    115,
+                    170,
+                    225,
+                    280
+                ],
+                "MSAPRatio": [
+                    0.0002
+                ],
+                "MSPercent": [
+                    0.04,
+                    0.07,
+                    0.1,
+                    0.13,
+                    0.16
+                ],
+                "SlowAPRatio": [
+                    0.06
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -24,
+                    -30,
+                    -36,
+                    -42,
+                    -48
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/115/170/225/280 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                115,
+                                170,
+                                225,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "4/7/10/13/16% (+2% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.07,
+                                0.1,
+                                0.13,
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 주문력",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "-24/-30/-36/-42/-48% (+6% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.24,
+                                -0.3,
+                                -0.36,
+                                -0.42,
+                                -0.48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 주문력",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                },
+                "{132e5eed}": {
+                    "text": "24/30/36/42/48",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                30,
+                                36,
+                                42,
+                                48
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.245,
+            "missiles": [
+                {
+                    "spell": "Jade_JannaSowTheWind",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                -1
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JannaEyeOfTheStorm",
+            "name": "폭풍의 눈",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_eyeofthestorm.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 마나",
+            "range": [
+                800
+            ],
+            "summary": "잔나가 수호의 바람을 소환해 아군 챔피언 또는 포탑을 들어오는 피해로부터 보호하고 공격력을 부여합니다.",
+            "description": "아군 챔피언 또는 포탑에 5초 동안 보호막을 부여합니다. 보호막은 파괴되기 전까지 최대 80/120/160/200/240 (+90% 주문력)의 피해를 흡수하고, 14/23/32/41/50의 공격력을 부여합니다.",
+            "markup": "아군 챔피언 또는 포탑에 <number of=\"ShieldDuration\">5</number>초 동안 보호막을 부여합니다. 보호막은 파괴되기 전까지 최대 <shield><number of=\"TotalShield\">80/120/160/200/240 (+90% 주문력)</number>의 피해</shield>를 흡수하고, <physicalDamage><number of=\"BonusAD\">14/23/32/41/50</number>의 공격력</physicalDamage>을 부여합니다.",
+            "levelUp": [
+                {
+                    "name": "보호막 흡수량",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "공격력",
+                    "text": "14/23/32/41/50"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "ADAPRatio": [
+                    0.1
+                ],
+                "BaseShield": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAD": [
+                    14,
+                    23,
+                    32,
+                    41,
+                    50
+                ],
+                "DecayGracePeriod": [
+                    4
+                ],
+                "ECDRefundforCC": [
+                    0.2
+                ],
+                "EmpowerDuration": [
+                    5
+                ],
+                "EmpowerPercent": [
+                    0
+                ],
+                "ShieldAPRatio": [
+                    0.9
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalAD": {
+                    "text": "14/23/32/41/50 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                23,
+                                32,
+                                41,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/120/160/200/240 (+90% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 주문력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JannaReapTheWhirlwind",
+            "name": "계절풍",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_reapthewhirlwind.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                200,
+                275,
+                350
+            ],
+            "costText": "200/275/350 마나",
+            "range": [
+                725
+            ],
+            "summary": "잔나가 자신을 마법의 폭풍으로 둘러싸며 적을 뒤로 밀어냅니다. 폭풍이 잦아든 뒤에는 스킬이 종료될 때까지 부드러운 바람이 아군의 체력을 회복시킵니다.",
+            "description": "강력한 바람을 소환해 근처의 적을 뒤로 밀어내고, 주변 아군의 체력을 4초에 걸쳐 280/440/600 (+140% 주문력)만큼 회복시킵니다. (최대 체력 회복량: 280/440/600 (+140% 주문력))",
+            "markup": "강력한 바람을 소환해 근처의 적을 <recast>뒤로 밀어내고</recast>, 주변 아군의 체력을 <number of=\"MaxChannelDuration\">4</number>초에 걸쳐 <healing><number of=\"TotalHeal\">280/440/600 (+140% 주문력)</number></healing>만큼 회복시킵니다. (최대 체력 회복량: <healing><number of=\"TotalHeal\">280/440/600 (+140% 주문력)</number></healing>)",
+            "levelUp": [
+                {
+                    "name": "초당 체력 회복량",
+                    "text": "70/110/150"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "150/135/120"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "200/275/350"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.35
+                ],
+                "HealBasePerSecond": [
+                    70,
+                    110,
+                    150
+                ],
+                "MaxChannelDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "HealPerSecond": {
+                    "text": "70/110/150 (+35% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 주문력",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "280/440/600 (+140% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                280,
+                                440,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "140% 주문력",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "군중 제어",
+        "아군 보호"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JannaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JannaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JannaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

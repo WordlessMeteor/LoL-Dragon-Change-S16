@@ -1,0 +1,1195 @@
+{
+    "id": 887,
+    "alias": "Gwen",
+    "name": "グウェン",
+    "title": "聖なるお針子",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/887.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 4.9,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 115,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 40,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GwenP",
+            "name": "裁断",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_passive.png",
+            "ranks": 1,
+            "summary": "通常攻撃が対象の体力に応じて追加魔法ダメージを与える。この効果でチャンピオンに与えたダメージの一定割合を体力として回復する。",
+            "description": "通常攻撃が通常攻撃時効果により、最大体力の1% (+0.6% / 100 魔力)にあたる魔法ダメージを追加で与える。このスキルでチャンピオンに与えたダメージの67%を体力として回復する。最大12–40 (レベル 1–18) (+7% 魔力)まで。",
+            "details": "モンスターには最大で3 (+5% 魔力)のダメージを与える。体力が40%未満に低下したミニオンには8–30 (レベル 1–18)の追加ダメージを与える。",
+            "markup": "通常攻撃が通常攻撃時効果により、<magicDamage>最大体力の<number of=\"PercentHealth1000Cuts\" times=\"100\" unit=\"%\">1% (+0.6% / 100 魔力)</number>にあたる魔法ダメージ</magicDamage>を追加で与える。このスキルでチャンピオンに与えた<healing>ダメージの<number of=\"HealingPercent\" times=\"100\" unit=\"%\">67%</number></healing>を体力として回復する。最大<healing><number of=\"HealCap\">12–40 (レベル 1–18) (+7% 魔力)</number></healing>まで。<br>",
+            "values": {
+                "ExecuteThreshold": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "ExecuteDamage": {
+                    "text": "8–30 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                9.29412,
+                                10.5882,
+                                11.8824,
+                                13.1765,
+                                14.4706,
+                                15.7647,
+                                17.0588,
+                                18.3529,
+                                19.6471,
+                                20.9412,
+                                22.2353,
+                                23.5294,
+                                24.8235,
+                                26.1176,
+                                27.4118,
+                                28.7059,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "HealCap": {
+                    "text": "12–40 (レベル 1–18) (+7% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                13.6471,
+                                15.2941,
+                                16.9412,
+                                18.5882,
+                                20.2353,
+                                21.8824,
+                                23.5294,
+                                25.1765,
+                                26.8235,
+                                28.4706,
+                                30.1176,
+                                31.7647,
+                                33.4118,
+                                35.0588,
+                                36.7059,
+                                38.3529,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% 魔力",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                },
+                "HealingPercent": {
+                    "text": "67%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.67
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "3 (+5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxQTooltip": {
+                    "text": "6% (+3.6% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.6% / 100 魔力",
+                            "values": [
+                                0.00036
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxRTooltip": {
+                    "text": "9% (+5.4% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5.4% / 100 魔力",
+                            "values": [
+                                0.00054
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealth1000Cuts": {
+                    "text": "1% (+0.6% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.6% / 100 魔力",
+                            "values": [
+                                6e-05
+                            ]
+                        }
+                    ]
+                },
+                "{4097817a}": {
+                    "text": "5% (+3% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 魔力",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "{4197830d}": {
+                    "text": "3% (+1.8% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.8% / 100 魔力",
+                            "values": [
+                                0.00018
+                            ]
+                        }
+                    ]
+                },
+                "{540bce84}": {
+                    "text": "100% (+60% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% / 100 魔力",
+                            "values": [
+                                0.006
+                            ]
+                        }
+                    ]
+                },
+                "{5bade13c}": {
+                    "text": "1/スタック",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1/スタック",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GwenQ",
+            "name": "チョキチョキッ！",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6.5,
+                5.75,
+                5,
+                4.25,
+                3.5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                450
+            ],
+            "summary": "ハサミで扇状の範囲を最大6回切りつけて魔法ダメージを与える。範囲の中心にいるユニットには確定ダメージを与え、切るたびに固有スキルの効果を適用する。",
+            "description": "自動効果: 通常攻撃が敵に命中するとスタックを1つ獲得する(最大4つ、6秒間持続)。\n発動効果: スタックを消費する。1回切って10/14/18/22/26 (+5% 魔力)の魔法ダメージを与え、その後消費したスタック1つごとに再び切りつける。最後にもう一度切りつけて、60/85/110/135/160 (+35% 魔力)の魔法ダメージを与える。\n各攻撃の範囲中心部ではダメージの50%が確定ダメージに変換され、命中した敵に「裁断」の効果を適用する。\nミニオンには80%のダメージを与える。\nミニオンの体力が20%未満の場合は、減少ダメージではなく1000%の追加ダメージを与える。",
+            "details": "最大ダメージ: 110/155/200/245/290 (+60% 魔力) + 「裁断」による最大体力の6% (+3.6% / 100 魔力)のダメージ",
+            "markup": "<spellPassive>自動効果</spellPassive>: 通常攻撃が敵に命中するとスタックを1つ獲得する(最大4つ、<number of=\"BuffDuration\">6</number>秒間持続)。<br><br><spellActive>発動効果</spellActive>: スタックを消費する。1回切って<magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% 魔力)</number>の魔法ダメージ</magicDamage>を与え、その後消費したスタック1つごとに再び切りつける。最後にもう一度切りつけて、<magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+35% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>各攻撃の範囲中心部ではダメージの<number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number>が<trueDamage>確定ダメージ</trueDamage>に変換され、命中した敵に<spellName>「裁断」</spellName>の効果を適用する。<br><rules><br>ミニオンには<number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number>のダメージを与える。<br>ミニオンの体力が<number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number>未満の場合は、減少ダメージではなく<number of=\"ExecuteBonus\" unit=\"%\">1000%</number>の追加ダメージを与える。</rules>",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "6.5/5.75/5/4.25/3.5"
+                },
+                {
+                    "name": "初期ダメージ",
+                    "text": "10/14/18/22/26"
+                },
+                {
+                    "name": "最後の攻撃のダメージ",
+                    "text": "60/85/110/135/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "ExecuteBonus": [
+                    1000
+                ],
+                "ExecuteThreshold": [
+                    0.2
+                ],
+                "InitialArcLength": [
+                    475
+                ],
+                "MiniDamageRatio": [
+                    0.2
+                ],
+                "MiniSwipeAPRatio": [
+                    0.05
+                ],
+                "MiniSwipeBaseDamage": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "MinionMod": [
+                    0.8
+                ],
+                "SwipeDamageBase": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "TrueDamageConversion": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "FinalSwipeDamage": {
+                    "text": "60/85/110/135/160 (+35% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔力",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "110/155/200/245/290 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                155,
+                                200,
+                                245,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MiniSwipeDamage": {
+                    "text": "10/14/18/22/26 (+5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                14,
+                                18,
+                                22,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "60/85/110/135/160 (+40% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 魔力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "110/155/200/245/290 (+65% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        155,
+                                        200,
+                                        245,
+                                        290
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 魔力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 通常攻撃が敵に命中するとスタックを1つ獲得する(最大4つ、6秒間持続)。\n発動効果: スタックを消費する。1回切って10/14/18/22/26 (+5% 魔力)の魔法ダメージを与え、その後消費したスタック1つごとに再び切りつける。最後にもう一度切りつけて、60/85/110/135/160 (+40% 魔力)の魔法ダメージを与える。\n各攻撃の範囲中心部ではダメージの50%が確定ダメージに変換され、命中した敵に「裁断」の効果を適用する。\nミニオンには80%のダメージを与える。\nミニオンの体力が20%未満の場合は、減少ダメージではなく1000%の追加ダメージを与える。",
+                    "markup": "<spellPassive>自動効果</spellPassive>: 通常攻撃が敵に命中するとスタックを1つ獲得する(最大4つ、<number of=\"BuffDuration\">6</number>秒間持続)。<br><br><spellActive>発動効果</spellActive>: スタックを消費する。1回切って<magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% 魔力)</number>の魔法ダメージ</magicDamage>を与え、その後消費したスタック1つごとに再び切りつける。最後にもう一度切りつけて、<magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+40% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>各攻撃の範囲中心部ではダメージの<number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number>が<trueDamage>確定ダメージ</trueDamage>に変換され、命中した敵に<spellName>「裁断」</spellName>の効果を適用する。<br><rules><br>ミニオンには<number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number>のダメージを与える。<br>ミニオンの体力が<number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number>未満の場合は、減少ダメージではなく<number of=\"ExecuteBonus\" unit=\"%\">1000%</number>の追加ダメージを与える。</rules>"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.25
+                        ],
+                        "SwipeDamageBase": [
+                            50,
+                            70,
+                            90,
+                            110,
+                            130
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "50/70/90/110/130 (+25% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% 魔力",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "100/140/180/220/260 (+50% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 通常攻撃が敵に命中するとスタックを1つ獲得する(最大4つ、6秒間持続)。\n発動効果: スタックを消費する。1回切って10/14/18/22/26 (+5% 魔力)の魔法ダメージを与え、その後消費したスタック1つごとに再び切りつける。最後にもう一度切りつけて、50/70/90/110/130 (+25% 魔力)の魔法ダメージを与える。\n各攻撃の範囲中心部ではダメージの50%が確定ダメージに変換され、命中した敵に「裁断」の効果を適用する。\nミニオンには80%のダメージを与える。\nミニオンの体力が20%未満の場合は、減少ダメージではなく1000%の追加ダメージを与える。",
+                    "markup": "<spellPassive>自動効果</spellPassive>: 通常攻撃が敵に命中するとスタックを1つ獲得する(最大4つ、<number of=\"BuffDuration\">6</number>秒間持続)。<br><br><spellActive>発動効果</spellActive>: スタックを消費する。1回切って<magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% 魔力)</number>の魔法ダメージ</magicDamage>を与え、その後消費したスタック1つごとに再び切りつける。最後にもう一度切りつけて、<magicDamage><number of=\"FinalSwipeDamage\">50/70/90/110/130 (+25% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>各攻撃の範囲中心部ではダメージの<number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number>が<trueDamage>確定ダメージ</trueDamage>に変換され、命中した敵に<spellName>「裁断」</spellName>の効果を適用する。<br><rules><br>ミニオンには<number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number>のダメージを与える。<br>ミニオンの体力が<number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number>未満の場合は、減少ダメージではなく<number of=\"ExecuteBonus\" unit=\"%\">1000%</number>の追加ダメージを与える。</rules>"
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "GwenQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                450
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GwenW",
+            "name": "聖なる霧",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 マナ",
+            "summary": "霧を召喚して、霧の外にいる敵から身を守る。霧の中にいる敵からしか対象指定されない。",
+            "description": "「聖なる霧」を召喚して、4秒間、または自分が範囲外に出るまで、霧の外側にいるすべての敵(タワーを除く)から対象指定されなくなる。霧の内側にいる間は、物理防御と魔法防御が22/24/26/28/30 (+7% 魔力)増加する。\n一度だけ再発動して、霧を自分のところまで動かせる。自分が最初に範囲外に出ようとした際に、このスキルは自動で再発動される。",
+            "markup": "「聖なる霧」を召喚して、<number of=\"ZoneDuration\">4</number>秒間、または自分が範囲外に出るまで、霧の外側にいるすべての敵(タワーを除く)から対象指定されなくなる。霧の内側にいる間は、<scaleArmor>物理防御</scaleArmor>と<scaleMR>魔法防御</scaleMR>が<number of=\"TotalResists\">22/24/26/28/30 (+7% 魔力)</number>増加する。<br><br>一度だけ<recast>再発動</recast>して、霧を自分のところまで動かせる。自分が最初に範囲外に出ようとした際に、このスキルは自動で<recast>再発動</recast>される。",
+            "levelUp": [
+                {
+                    "name": "増加防御力",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "BaseResists": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "DashTargetForgiveness": [
+                    125
+                ],
+                "NewDashCooldown": [
+                    2
+                ],
+                "PullOffset": [
+                    75
+                ],
+                "RecastDelay": [
+                    0.5
+                ],
+                "ZONE_VARS": [
+                    0
+                ],
+                "ZoneDuration": [
+                    4
+                ],
+                "ZonePullSpeed": [
+                    2000
+                ],
+                "ZoneRadius": [
+                    370
+                ],
+                "ZoneWallOffset": [
+                    -100
+                ]
+            },
+            "formulas": {
+                "TotalResists": {
+                    "text": "22/24/26/28/30 (+7% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% 魔力",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GwenE",
+            "name": "スキップスラッシュ",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 マナ",
+            "summary": "短い距離をダッシュして数秒間、攻撃速度と射程が増加し、通常攻撃時効果で魔法ダメージを与える。効果時間中に通常攻撃を命中させた場合、このスキルのクールダウンが一定割合解消される。",
+            "description": "ダッシュして4秒間、通常攻撃が強化される。\n強化された通常攻撃は攻撃速度が30/42.5/55/67.5/80%、射程距離が75増加し、 通常攻撃時効果で15 (+20% 魔力)の魔法ダメージを追加で与える。また最初の通常攻撃を敵に命中させると、このスキルのクールダウンが25/35/45/55/65%解消される。",
+            "markup": "ダッシュして<number of=\"BuffDuration\">4</number>秒間、通常攻撃が強化される。<br><br>強化された通常攻撃は<attackSpeed>攻撃速度が<number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">30/42.5/55/67.5/80%</number></attackSpeed>、射程距離が<number of=\"BonusAttackRange\">75</number>増加し、 <OnHit>通常攻撃時効果</OnHit>で<magicDamage><number of=\"OnHitDamage\">15 (+20% 魔力)</number>の魔法ダメージ</magicDamage>を追加で与える。また最初の通常攻撃を敵に命中させると、このスキルのクールダウンが<number of=\"CDRefund\" times=\"100\" unit=\"%\">25/35/45/55/65%</number>解消される。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "攻撃速度",
+                    "text": "30/42.5/55/67.5/80%"
+                },
+                {
+                    "name": "クールダウン短縮",
+                    "text": "0.25/0.35/0.45/0.55/0.65"
+                }
+            ],
+            "values": {
+                "BaseAttackSpeed": [
+                    30,
+                    42.5,
+                    55,
+                    67.5,
+                    80
+                ],
+                "BaseDamage": [
+                    15
+                ],
+                "BonusAttackRange": [
+                    75
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CDRefund": [
+                    0.25,
+                    0.35,
+                    0.45,
+                    0.55,
+                    0.65
+                ],
+                "DashRange": [
+                    350
+                ],
+                "DashSpeed": [
+                    800
+                ],
+                "WallCheatDistance": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "30/42.5/55/67.5/80%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.425,
+                                0.55,
+                                0.675,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "15 (+20% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GwenR",
+            "name": "針仕事",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                1200
+            ],
+            "summary": "針を投げ、命中した敵にスロウ効果と魔法ダメージを与えて、チャンピオンに命中した場合は「裁断」を適用する。\nこのスキルは最大2回まで再発動可能で、再発動するたびに投げる針の本数とダメージが増加する。",
+            "description": "1回目の発動: 針を1本投げ、命中したすべての敵に30/50/70 (+10% 魔力)の魔法ダメージを与えて1.5秒間40/50/60%のスロウ効果を付与し、「裁断」の効果を適用する。このスキルは6秒以内に2回まで再発動できる(再発動可能になるまでのクールダウンは1秒)。\n2回目の発動: 針を3本投げて90/150/210 (+30% 魔力)の魔法ダメージを与える。\n3回目の発動: 針を5本投げて150/250/350 (+50% 魔力)の魔法ダメージを与える。",
+            "details": "同じユニットに複数の針が命中した場合はスロウ効果が15/20/25%になる。\n最大ダメージ: 270/450/630 (+90% 魔力) + 「裁断」による最大体力の9% (+5.4% / 100 魔力)のダメージ",
+            "markup": "<spellActive>1回目の発動:</spellActive> 針を1本投げ、命中したすべての敵に<magicDamage><number of=\"TotalDamage\">30/50/70 (+10% 魔力)</number>の魔法ダメージ</magicDamage>を与えて<number of=\"DebuffDuration\">1.5</number>秒間<number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number>の<status>スロウ効果</status>を付与し、<spellName>「裁断」</spellName>の効果を適用する。このスキルは6秒以内に2回まで<recast>再発動</recast>できる(再発動可能になるまでのクールダウンは<number of=\"LockoutTime\">1</number>秒)。<br><br><recast>2回目の発動:</recast> 針を3本投げて<magicDamage><number of=\"TotalDamage3\">90/150/210 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><recast>3回目の発動:</recast> 針を5本投げて<magicDamage><number of=\"TotalDamage5\">150/250/350 (+50% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "基本ダメージ",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70
+                ],
+                "DebuffDuration": [
+                    1.5
+                ],
+                "InitialSlow": [
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "LockoutTime": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.15
+                ],
+                "SubsequentSlow": [
+                    -0.15,
+                    -0.2,
+                    -0.25
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "270/450/630 (+90% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                270,
+                                450,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70 (+10% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage3": {
+                    "text": "90/150/210 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                150,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage5": {
+                    "text": "150/250/350 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            25,
+                            50,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "225/450/675 (+90% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        225,
+                                        450,
+                                        675
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 魔力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "25/50/75 (+10% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% 魔力",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage3": {
+                            "text": "75/150/225 (+30% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        150,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔力",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage5": {
+                            "text": "125/250/375 (+50% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        250,
+                                        375
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "1回目の発動: 針を1本投げ、命中したすべての敵に25/50/75 (+10% 魔力)の魔法ダメージを与えて1.5秒間40/50/60%のスロウ効果を付与し、「裁断」の効果を適用する。このスキルは6秒以内に2回まで再発動できる(再発動可能になるまでのクールダウンは1秒)。\n2回目の発動: 針を3本投げて75/150/225 (+30% 魔力)の魔法ダメージを与える。\n3回目の発動: 針を5本投げて125/250/375 (+50% 魔力)の魔法ダメージを与える。",
+                    "markup": "<spellActive>1回目の発動:</spellActive> 針を1本投げ、命中したすべての敵に<magicDamage><number of=\"TotalDamage\">25/50/75 (+10% 魔力)</number>の魔法ダメージ</magicDamage>を与えて<number of=\"DebuffDuration\">1.5</number>秒間<number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number>の<status>スロウ効果</status>を付与し、<spellName>「裁断」</spellName>の効果を適用する。このスキルは6秒以内に2回まで<recast>再発動</recast>できる(再発動可能になるまでのクールダウンは<number of=\"LockoutTime\">1</number>秒)。<br><br><recast>2回目の発動:</recast> 針を3本投げて<magicDamage><number of=\"TotalDamage3\">75/150/225 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><recast>3回目の発動:</recast> 針を5本投げて<magicDamage><number of=\"TotalDamage5\">125/250/375 (+50% 魔力)</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GwenRMis",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "GwenRRecast",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "サステインダメージ",
+        "デュエリスト"
+    ],
+    "since": "11.7",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01577
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GwenBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "GwenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

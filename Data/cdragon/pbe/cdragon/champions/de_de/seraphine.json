@@ -1,0 +1,948 @@
+{
+    "id": 147,
+    "alias": "Seraphine",
+    "name": "Seraphine",
+    "title": "das verträumte Goldkehlchen",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/147.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 95,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 360,
+        "manaPerLevel": 40,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SeraphinePassive",
+            "name": "Bühnenpräsenz",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_passive.png",
+            "ranks": 1,
+            "range": [
+                800
+            ],
+            "summary": "Jede dritte Grundfähigkeit wird von Seraphine ein zweites Mal ausgeführt. Sie erhält außerdem für ihren nächsten Angriff zusätzlichen magischen Schaden und Reichweite, wenn sie Fähigkeiten in der Nähe von Verbündeten ausführt.",
+            "description": "Jede dritte ausgeführte Grundfähigkeit von Seraphine erzeugt ein Echo und wird dadurch automatisch erneut ausgeführt.\nAußerdem lässt sich Seraphine von der Musik in ihren Verbündeten inspirieren und erschafft eine Note für jeden nahen Verbündeten, wenn sie eine Fähigkeit einsetzt. Jede Note gewährt Seraphines Angriffen 25 Angriffsreichweite und sie verursachen zusätzlich 4–25 (Stufe 1–18) (+4% AP) magischen Schaden, wodurch die Noten verbraucht werden.",
+            "details": "Jede dritte ausgeführte Grundfähigkeit von Seraphine erzeugt ein Echo und wird dadurch automatisch erneut ausgeführt.\nAußerdem lässt sich Seraphine von der Musik in ihren Verbündeten inspirieren und erschafft eine Note auf jedem nahen Verbündeten, wenn sie eine Fähigkeit einsetzt (Noten halten 6 Sekunden lang an und werden bis zu 4-mal pro Verbündetem gesteigert). Jede Note gewährt Seraphines Angriffen 25 Angriffsreichweite und sie verursachen zusätzlich 4–25 (Stufe 1–18) (+4% AP) magischen Schaden, wodurch die Noten verbraucht werden.\nNoten von Verbündeten verursachen 25% Schaden.",
+            "markup": "Jede dritte ausgeführte Grundfähigkeit von Seraphine erzeugt ein Echo und wird dadurch automatisch erneut ausgeführt.<br><br>Außerdem lässt sich Seraphine von der Musik in ihren Verbündeten inspirieren und erschafft eine <keywordMajor>Note</keywordMajor> für jeden nahen Verbündeten, wenn sie eine Fähigkeit einsetzt. Jede <keywordMajor>Note</keywordMajor> gewährt Seraphines Angriffen <number of=\"BonusAARange\">25</number> Angriffsreichweite und sie verursachen zusätzlich <magicDamage><number of=\"AutoDamage\">4–25 (Stufe 1–18) (+4% AP)</number> magischen Schaden</magicDamage>, wodurch die <keywordMajor>Noten</keywordMajor> verbraucht werden.",
+            "values": {
+                "AllyNoteDamagePercent": [
+                    0.25
+                ],
+                "AutoAPRatio": [
+                    0.075
+                ],
+                "BonusAARange": [
+                    25
+                ],
+                "DelayBetweenNoteCasts": [
+                    0.075
+                ],
+                "DelayBetweenNoteCastsDecayRate": [
+                    0.95
+                ],
+                "EchoCastDelay": [
+                    0.01
+                ],
+                "MaxNotes": [
+                    4
+                ],
+                "MinionDamageMultiplier": [
+                    1
+                ],
+                "NoteAPRatio": [
+                    0.04
+                ],
+                "NoteDuration": [
+                    6
+                ],
+                "NoteRadius": [
+                    100
+                ]
+            },
+            "formulas": {
+                "AutoDamage": {
+                    "text": "4–25 (Stufe 1–18) (+4% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.23529,
+                                6.47059,
+                                7.70588,
+                                8.94118,
+                                10.1765,
+                                11.4118,
+                                12.6471,
+                                13.8824,
+                                15.1176,
+                                16.3529,
+                                17.5882,
+                                18.8235,
+                                20.0588,
+                                21.2941,
+                                22.5294,
+                                23.7647,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% AP",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                800
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SeraphineQ",
+            "name": "Absolutes Gehör",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Seraphine verursacht Flächenschaden.",
+            "description": "Seraphine singt eine perfekte Note und verursacht 60/85/110/135/160 (+40% AP) magischen Schaden, der sich gegen Champions und Monster mit dem prozentual fehlenden Leben des Ziels auf bis zu 105/148.75/192.5/236.25/280 (+70% AP) Schaden bei unter 25% Leben erhöht.",
+            "markup": "Seraphine singt eine perfekte Note und verursacht <magicDamage><number of=\"ExplosionDamage\">60/85/110/135/160 (+40% AP)</number> magischen Schaden</magicDamage>, der sich gegen Champions und Monster mit dem prozentual fehlenden Leben des Ziels auf bis zu <magicDamage><number of=\"TotalEmpoweredDamage\">105/148.75/192.5/236.25/280 (+70% AP)</number> Schaden</magicDamage> bei unter <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">25%</number> Leben erhöht.",
+            "levelUp": [
+                {
+                    "name": "Anfänglicher Schaden",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DamageAmp": [
+                    75
+                ],
+                "ExecuteThreshold": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "60/85/110/135/160 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "105/148.75/192.5/236.25/280 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                105,
+                                148.75,
+                                192.5,
+                                236.25,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ExplosionDamage": {
+                            "text": "60/85/110/135/160 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "105/148.75/192.5/236.25/280 (+87.5% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        148.75,
+                                        192.5,
+                                        236.25,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "87.5% AP",
+                                    "values": [
+                                        0.875
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Seraphine singt eine perfekte Note und verursacht 60/85/110/135/160 (+50% AP) magischen Schaden, der sich gegen Champions und Monster mit dem prozentual fehlenden Leben des Ziels auf bis zu 105/148.75/192.5/236.25/280 (+87.5% AP) Schaden bei unter 25% Leben erhöht.",
+                    "markup": "Seraphine singt eine perfekte Note und verursacht <magicDamage><number of=\"ExplosionDamage\">60/85/110/135/160 (+50% AP)</number> magischen Schaden</magicDamage>, der sich gegen Champions und Monster mit dem prozentual fehlenden Leben des Ziels auf bis zu <magicDamage><number of=\"TotalEmpoweredDamage\">105/148.75/192.5/236.25/280 (+87.5% AP)</number> Schaden</magicDamage> bei unter <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">25%</number> Leben erhöht."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SeraphineQInitialMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SeraphineQSecondaryMissile",
+                    "speed": 600,
+                    "width": 50,
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SeraphineW",
+            "name": "Raumklang",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                22
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Seraphine gewährt nahen Verbündeten Schilde und Lauftempo. Wenn sie bereits von einem Schild geschützt ist, heilt sie nahe Verbündete zusätzlich.",
+            "description": "Seraphine unterstützt nahe verbündete Champions mit einem Lied, wodurch diese 2.5 Sekunden lang 8% (+0.8% / 100 AP) Lauftempo, sie selbst 20% (+2% / 100 AP) abfallendes Lauftempo und alle gemeinsam einen Schild in Höhe von 60/80/100/120/140 (+20% AP) erhalten.\nWenn Seraphine bereits von einem Schild geschützt ist, ruft sie nach einer Verzögerung von 2.5 Sekunde(n) ihre Verbündeten zu sich und stellt bei ihnen 8/10/12/14/16% des fehlenden Lebens wieder her.",
+            "details": "Diese Fähigkeit heilt nur einmal, auch wenn sie zweimal ausgeführt wird.",
+            "markup": "Seraphine unterstützt nahe verbündete Champions mit einem Lied, wodurch diese <number of=\"ShieldDuration\">2.5</number> Sekunden lang <speed><number of=\"HasteValueAllies\" times=\"100\" unit=\"%\">8% (+0.8% / 100 AP)</number> Lauftempo</speed>, sie selbst <speed><number of=\"WMSBonusTotal\" times=\"100\" unit=\"%\">20% (+2% / 100 AP)</number> abfallendes Lauftempo</speed> und alle gemeinsam einen <shield>Schild in Höhe von <number of=\"ShieldValueSeraphine\">60/80/100/120/140 (+20% AP)</number></shield> erhalten.<br><br>Wenn Seraphine bereits von einem <shield>Schild</shield> geschützt ist, ruft sie nach einer Verzögerung von <number of=\"WHealSplitDelay\">2.5</number> Sekunde(n) ihre Verbündeten zu sich und stellt bei ihnen <healing><number of=\"WMissingHPHeal\" unit=\"%\">8/10/12/14/16%</number> des fehlenden Lebens</healing> wieder her.",
+            "levelUp": [
+                {
+                    "name": "Schildstärke",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Prozentuale Heilung",
+                    "text": "8/10/12/14/16"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "HasteValueForAllies": [
+                    0.4
+                ],
+                "ShieldAPRatio": [
+                    0.2
+                ],
+                "ShieldAmpForSeraphine": [
+                    1
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldStrength": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "WHealSplitDelay": [
+                    2.5
+                ],
+                "WMSBonus": [
+                    0.2
+                ],
+                "WMSBonusAPRatio": [
+                    0.0002
+                ],
+                "WMissingHPBase": [
+                    8,
+                    10,
+                    12,
+                    14,
+                    16
+                ],
+                "WMissingHPPer100AP": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HasteValueAllies": {
+                    "text": "8% (+0.8% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.8% / 100 AP",
+                            "values": [
+                                8e-05
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValueSeraphine": {
+                    "text": "60/80/100/120/140 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldStrength": {
+                    "text": "60/80/100/120/140 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "WMSBonusTotal": {
+                    "text": "20% (+2% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 AP",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "WMissingHPHeal": {
+                    "text": "8/10/12/14/16",
+                    "parts": [
+                        {
+                            "values": [
+                                8,
+                                10,
+                                12,
+                                14,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValueSeraphine": {
+                            "text": "60/80/100/120/140 (+15% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% AP",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalShieldStrength": {
+                            "text": "60/80/100/120/140 (+15% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% AP",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Seraphine unterstützt nahe verbündete Champions mit einem Lied, wodurch diese 2.5 Sekunden lang 8% (+0.8% / 100 AP) Lauftempo, sie selbst 20% (+2% / 100 AP) abfallendes Lauftempo und alle gemeinsam einen Schild in Höhe von 60/80/100/120/140 (+15% AP) erhalten.\nWenn Seraphine bereits von einem Schild geschützt ist, ruft sie nach einer Verzögerung von 2.5 Sekunde(n) ihre Verbündeten zu sich und stellt bei ihnen 8/10/12/14/16% des fehlenden Lebens wieder her.",
+                    "markup": "Seraphine unterstützt nahe verbündete Champions mit einem Lied, wodurch diese <number of=\"ShieldDuration\">2.5</number> Sekunden lang <speed><number of=\"HasteValueAllies\" times=\"100\" unit=\"%\">8% (+0.8% / 100 AP)</number> Lauftempo</speed>, sie selbst <speed><number of=\"WMSBonusTotal\" times=\"100\" unit=\"%\">20% (+2% / 100 AP)</number> abfallendes Lauftempo</speed> und alle gemeinsam einen <shield>Schild in Höhe von <number of=\"ShieldValueSeraphine\">60/80/100/120/140 (+15% AP)</number></shield> erhalten.<br><br>Wenn Seraphine bereits von einem <shield>Schild</shield> geschützt ist, ruft sie nach einer Verzögerung von <number of=\"WHealSplitDelay\">2.5</number> Sekunde(n) ihre Verbündeten zu sich und stellt bei ihnen <healing><number of=\"WMissingHPHeal\" unit=\"%\">8/10/12/14/16%</number> des fehlenden Lebens</healing> wieder her."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SeraphineE",
+            "name": "Rhythmuswechsel",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Seraphine verursacht Schaden und beeinträchtigt die Bewegung von Gegnern in einer Reihe.",
+            "description": "Seraphine entfesselt eine schwere Schallwelle, die 70/100/130/160/190 (+50% AP) magischen Schaden an Gegnern in einer Reihe verursacht und sie 1.1/1.2/1.3/1.4/1.5 Sekunde(n) lang um 99% verlangsamt.\nBereits verlangsamte Gegner werden stattdessen festgehalten und bewegungsunfähige Gegner werden betäubt.",
+            "details": "Verursacht 70% Schaden an Vasallen.",
+            "markup": "Seraphine entfesselt eine schwere Schallwelle, die <magicDamage><number of=\"FinalDamage\">70/100/130/160/190 (+50% AP)</number> magischen Schaden</magicDamage> an Gegnern in einer Reihe verursacht und sie <number of=\"SlowDuration\">1.1/1.2/1.3/1.4/1.5</number> Sekunde(n) lang um <number of=\"SlowValue\" unit=\"%\">99%</number> <status>verlangsamt</status>.<br><br>Bereits <status>verlangsamte</status> Gegner werden stattdessen <status>festgehalten</status> und <status>bewegungsunfähige</status> Gegner werden <status>betäubt</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Verlangsamungsdauer",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MinionDamageMod": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ],
+                "SlowValue": [
+                    99
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "70/100/130/160/190 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            105,
+                            140,
+                            175,
+                            210
+                        ]
+                    },
+                    "formulas": {
+                        "FinalDamage": {
+                            "text": "70/105/140/175/210 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        105,
+                                        140,
+                                        175,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Seraphine entfesselt eine schwere Schallwelle, die 70/105/140/175/210 (+60% AP) magischen Schaden an Gegnern in einer Reihe verursacht und sie 1.1/1.2/1.3/1.4/1.5 Sekunde(n) lang um 99% verlangsamt.\nBereits verlangsamte Gegner werden stattdessen festgehalten und bewegungsunfähige Gegner werden betäubt.",
+                    "markup": "Seraphine entfesselt eine schwere Schallwelle, die <magicDamage><number of=\"FinalDamage\">70/105/140/175/210 (+60% AP)</number> magischen Schaden</magicDamage> an Gegnern in einer Reihe verursacht und sie <number of=\"SlowDuration\">1.1/1.2/1.3/1.4/1.5</number> Sekunde(n) lang um <number of=\"SlowValue\" unit=\"%\">99%</number> <status>verlangsamt</status>.<br><br>Bereits <status>verlangsamte</status> Gegner werden stattdessen <status>festgehalten</status> und <status>bewegungsunfähige</status> Gegner werden <status>betäubt</status>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SeraphineEMissile",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SeraphineR",
+            "name": "Zugabe",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Seraphine fügt getroffenen Gegnern Schaden zu und bezaubert sie. Die Reichweite wird mit jedem getroffenen verbündeten oder gegnerischen Champion verlängert.",
+            "description": "Seraphine betritt die Bühne und entfesselt eine unwiderstehliche Anziehungskraft, die 1.25/1.5/1.75 Sekunden lang bezaubert und 150/200/250 (+40% AP) magischen Schaden verursacht.\nJeder getroffene Champion (einschließlich Verbündete) wird Teil des Auftritts und verlängert die Reichweite dieser Fähigkeit. Verbündete Champions erhalten maximal Noten.",
+            "markup": "Seraphine betritt die Bühne und entfesselt eine unwiderstehliche Anziehungskraft, die <number of=\"RChannelDuration\">1.25/1.5/1.75</number> Sekunden lang <status>bezaubert</status> und <magicDamage><number of=\"R1TotalDamage\">150/200/250 (+40% AP)</number> magischen Schaden</magicDamage> verursacht.<br><br>Jeder getroffene Champion (einschließlich Verbündete) wird Teil des Auftritts und verlängert die Reichweite dieser Fähigkeit. Verbündete Champions erhalten maximal <keywordMajor>Noten</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Anfänglicher Schaden",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "Dauer von Bezaubern",
+                    "text": "1.25/1.5/1.75"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "R1APRatio": [
+                    0.4
+                ],
+                "R1BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "RChannelDuration": [
+                    1.25,
+                    1.5,
+                    1.75
+                ],
+                "RMaxSlow": [
+                    -0.99
+                ],
+                "RMinSlow": [
+                    -0.4
+                ],
+                "RRange": [
+                    1200
+                ]
+            },
+            "formulas": {
+                "R1TotalDamage": {
+                    "text": "150/200/250 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "SeraphineR",
+                    "speed": 1600,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Flächenschaden",
+        "Schutz von Verbündeten"
+    ],
+    "since": "10.22",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03299
+        }
+    ],
+    "attack": {
+        "castTime": 0.27952167,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SeraphineBasicAttack",
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1243 @@
+{
+    "id": 800,
+    "alias": "Mel",
+    "name": "멜",
+    "title": "영혼의 반향",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 107,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 455,
+        "manaPerLevel": 38,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.18,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MelPassive",
+            "name": "이글거리는 광휘",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_passive.png",
+            "ranks": 1,
+            "summary": "멜이 스킬을 사용할 때마다 다음 기본 공격 시 투사체가 3개 (최대 9개) 추가됩니다.\n멜이 스킬 또는 기본 공격으로 피해를 입히면 무한히 중첩할 수 있는 압도를 적용합니다. 압도 피해가 충분한 상태에서 멜의 공격이 적에게 적중하면 중첩을 소모하여 대상을 처형합니다.",
+            "description": "멜이 기본 공격과 스킬로 피해를 입힐 때마다 5초 동안 압도 중첩을 적용하고 초기화하여 60/70/80 (+10% 주문력)+중첩당 3/4/5 (+0.75% 주문력)의 마법 피해를 비축합니다. 적용 시, 비축한 피해량이 적의 보호막과 체력을 합친 것보다 크면 적이 처형됩니다.\n스킬을 사용하면 멜이 다음 기본 공격 시 3개의 추가 투사체를 발사하며 개당 4–30 (레벨 1–18) (+4% 주문력)의 마법 피해를 입힙니다. 이 효과로 추가할 수 있는 투사체는 최대 9개입니다.",
+            "details": "압도는 미니언에게 사용하면 첫 중첩으로 55%의 피해를 입힙니다.",
+            "markup": "멜이 기본 공격과 스킬로 피해를 입힐 때마다 <number of=\"OverwhelmDuration\">5</number>초 동안 <keywordMajor>압도</keywordMajor> 중첩을 적용하고 초기화하여 <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% 주문력)</number>+중첩당 <number of=\"MelR:PassiveStackDamage\">3/4/5 (+0.75% 주문력)</number>의 마법 피해</magicDamage>를 비축합니다. 적용 시, 비축한 피해량이 적의 보호막과 체력을 합친 것보다 크면 적이 처형됩니다.<br><br>스킬을 사용하면 멜이 다음 기본 공격 시 <number of=\"PassiveBonusMissiles\">3</number>개의 추가 투사체를 발사하며 개당 <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (레벨 1–18) (+4% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 이 효과로 추가할 수 있는 투사체는 최대 <number of=\"MaxPassiveBonusMissiles\">9</number>개입니다.",
+            "values": {
+                "BonusAttackDuration": [
+                    5
+                ],
+                "MaxPassiveBonusMissiles": [
+                    9
+                ],
+                "OverwhelmDuration": [
+                    5
+                ],
+                "PassiveBonusMissiles": [
+                    3
+                ]
+            },
+            "formulas": {
+                "MelR:PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MelR:PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% 주문력",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusMissileDamage": {
+                    "text": "4–30 (레벨 1–18) (+4% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 주문력",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "MelR:PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% 주문력",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "멜이 기본 공격과 스킬로 피해를 입힐 때마다 5초 동안 압도 중첩을 적용하고 초기화하여 60/70/80 (+10% 주문력)+중첩당 5/6/7 (+0.75% 주문력)의 마법 피해를 비축합니다. 적용 시, 비축한 피해량이 적의 보호막과 체력을 합친 것보다 크면 적이 처형됩니다.\n스킬을 사용하면 멜이 다음 기본 공격 시 3개의 추가 투사체를 발사하며 개당 4–30 (레벨 1–18) (+4% 주문력)의 마법 피해를 입힙니다. 이 효과로 추가할 수 있는 투사체는 최대 9개입니다.",
+                    "markup": "멜이 기본 공격과 스킬로 피해를 입힐 때마다 <number of=\"OverwhelmDuration\">5</number>초 동안 <keywordMajor>압도</keywordMajor> 중첩을 적용하고 초기화하여 <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% 주문력)</number>+중첩당 <number of=\"MelR:PassiveStackDamage\">5/6/7 (+0.75% 주문력)</number>의 마법 피해</magicDamage>를 비축합니다. 적용 시, 비축한 피해량이 적의 보호막과 체력을 합친 것보다 크면 적이 처형됩니다.<br><br>스킬을 사용하면 멜이 다음 기본 공격 시 <number of=\"PassiveBonusMissiles\">3</number>개의 추가 투사체를 발사하며 개당 <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (레벨 1–18) (+4% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 이 효과로 추가할 수 있는 투사체는 최대 <number of=\"MaxPassiveBonusMissiles\">9</number>개입니다."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MelPassiveBonusMissileLeft",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelPassiveBonusMissileRight",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MelQ",
+            "name": "빛의 폭격",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 마나",
+            "range": [
+                950
+            ],
+            "summary": "멜이 투사체를 퍼부어 마법 피해를 입힙니다. 적 챔피언을 맞히면 이 스킬의 재사용 대기시간이 감소합니다.",
+            "description": "멜이 대상 지점에 폭발하는 투사체 6/7/8/9/10개를 퍼붓습니다. 적이 처음으로 적중당하면 60 (+25% 주문력)의 마법 피해를 입고, 이후 적중 시 각각 6/11/16/21/26 (+9% 주문력)의 마법 피해를 입습니다. 최대 90/126/172/228/294 (+70/79/88/97/106% 주문력)의 마법 피해를 입습니다.\n투사체가 적 챔피언에게 1번 이상 적중하면 이 스킬의 재사용 대기시간이 0.5–1 (레벨 1–18)초 감소합니다.",
+            "markup": "멜이 대상 지점에 폭발하는 투사체 <number of=\"Count\">6/7/8/9/10</number>개를 퍼붓습니다. 적이 처음으로 적중당하면 <magicDamage><number of=\"InitialDamage\">60 (+25% 주문력)</number>의 마법 피해</magicDamage>를 입고, 이후 적중 시 각각 <magicDamage><number of=\"{1baafc99}\">6/11/16/21/26 (+9% 주문력)</number>의 마법 피해</magicDamage>를 입습니다. 최대 <magicDamage><number of=\"TotalDamageTT\">90/126/172/228/294 (+70/79/88/97/106% 주문력)</number>의 마법 피해</magicDamage>를 입습니다.<br><br>투사체가 적 챔피언에게 1번 이상 적중하면 이 스킬의 재사용 대기시간이 <number of=\"{b7b202ec}\">0.5–1 (레벨 1–18)</number>초 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "후속 피해량",
+                    "text": "6/11/16/21/26"
+                },
+                {
+                    "name": "투사체 개수",
+                    "text": "6/7/8/9/10"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatioInitial": [
+                    0.25
+                ],
+                "APRatioSubsuquent": [
+                    0.09
+                ],
+                "BaseDamageInitial": [
+                    60
+                ],
+                "BaseDamageSubsequent": [
+                    6,
+                    11,
+                    16,
+                    21,
+                    26
+                ],
+                "Count": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "PostCastTime": [
+                    0.5
+                ],
+                "Radius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60 (+25% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 주문력",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "90/126/172/228/294 (+70/79/88/97/106% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                126,
+                                172,
+                                228,
+                                294
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/79/88/97/106% 주문력",
+                            "values": [
+                                0.7,
+                                0.79,
+                                0.88,
+                                0.97,
+                                1.06
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "6/11/16/21/26 (+9% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                11,
+                                16,
+                                21,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% 주문력",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "{b7b202ec}": {
+                    "text": "0.5–1 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.529412,
+                                0.558824,
+                                0.588235,
+                                0.617647,
+                                0.647059,
+                                0.676471,
+                                0.705882,
+                                0.735294,
+                                0.764706,
+                                0.794118,
+                                0.823529,
+                                0.852941,
+                                0.882353,
+                                0.911765,
+                                0.941176,
+                                0.970588,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "MelQMissile1",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile10",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile2",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile3",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile4",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile5",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile6",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile7",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile8",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile9",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissileBase",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.75,
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MelW",
+            "name": "반박",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                28.5,
+                27,
+                25.5,
+                24
+            ],
+            "cost": [
+                100,
+                75,
+                50,
+                25,
+                0
+            ],
+            "costText": "100/75/50/25/0 마나",
+            "range": [
+                250
+            ],
+            "summary": "멜이 굴절 파장을 방출해 충돌하는 적의 투사체를 파괴하고 마법 미사일로 반격합니다.\n또한 파장은 멜과 아군에게 보호막을 씌우고 이동 속도를 부여합니다.",
+            "description": "멜이 굴절 파장을 방출해 충돌하는 적의 투사체를 파괴하고 광선으로 반격해 35/45/55/65/75 (+10% 주문력)의 마법 피해를 입힙니다. 이후 같은 적에게 연속해서 반격 시 대신 5/10/15/20/25 (+5% 주문력)의 마법 피해를 입힙니다.\n또한 파장은 멜과 아군에게 2초 동안 50/90/130/170/210 (+50% 주문력)의 보호막을 씌우고 10–30% (레벨 1–18) (+4% / 100 주문력)의 이동 속도를 부여합니다.",
+            "details": "개별 적마다 최대 7번 반격합니다.",
+            "markup": "멜이 굴절 파장을 방출해 충돌하는 적의 투사체를 파괴하고 광선으로 반격해 <magicDamage><number of=\"InitialDamage\">35/45/55/65/75 (+10% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 이후 같은 적에게 연속해서 반격 시 대신 <magicDamage><number of=\"{1baafc99}\">5/10/15/20/25 (+5% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>또한 파장은 멜과 아군에게 <number of=\"BuffDuration\">2</number>초 동안 <shield><number of=\"TotalShield\">50/90/130/170/210 (+50% 주문력)</number>의 보호막</shield>을 씌우고 <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10–30% (레벨 1–18) (+4% / 100 주문력)</number>의 이동 속도</speed>를 부여합니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "30/28.5/27/25.5/24"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "100/75/50/25/0"
+                },
+                {
+                    "name": "보호막 흡수량",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "최초 피해량",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "후속 피해량",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamageInitial": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "BaseDamageSubsequent": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseShield": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "MaxRetaliation": [
+                    7
+                ],
+                "Radius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/45/55/65/75 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "10–30% (레벨 1–18) (+4% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.111765,
+                                0.123529,
+                                0.135294,
+                                0.147059,
+                                0.158824,
+                                0.170588,
+                                0.182353,
+                                0.194118,
+                                0.205882,
+                                0.217647,
+                                0.229412,
+                                0.241176,
+                                0.252941,
+                                0.264706,
+                                0.276471,
+                                0.288235,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 주문력",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "50/90/130/170/210 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "5/10/15/20/25 (+5% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 주문력",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MelWAbsorbMis",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis3",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis4",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis5",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "MelE",
+            "name": "태양 올가미",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 마나",
+            "range": [
+                1000
+            ],
+            "summary": "멜이 전방으로 찬란한 구체를 발사하여 중심에 있는 적을 속박하는 한편 그 주변에 있는 적을 둔화시키며 지속 피해를 입힙니다.",
+            "description": "멜이 찬란한 구체를 발사하여 중심에 있는 적을 0.8/0.85/0.9/0.95/1~1.6/1.75/1.9/2.05/2.2초(이동한 거리에 비례) 동안 속박하고 60/105/150/195/240 (+70% 주문력)의 마법 피해를 입힙니다.\n구체는 그 주변에 적대적 영역을 형성하여 적을 20/25/30/35/40% 둔화시키고 초당 16/28/40/52/64 (+8% 주문력)의 마법 피해를 입힙니다.",
+            "details": "둔화와 지속 피해 효과는 적이 구체가 생성한 영역을 떠난 후에도 짧은 시간 동안 남습니다.\n미니언에게 사용하면 피해가 50% 감소합니다.",
+            "markup": "멜이 찬란한 구체를 발사하여 중심에 있는 적을 <number of=\"RootDurationMin\">0.8/0.85/0.9/0.95/1</number>~<number of=\"RootDurationMax\">1.6/1.75/1.9/2.05/2.2</number>초(이동한 거리에 비례) 동안 <status>속박</status>하고 <magicDamage><number of=\"Damage\">60/105/150/195/240 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>구체는 그 주변에 적대적 영역을 형성하여 적을 <number of=\"AreaSlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> <status>둔화</status>시키고 <magicDamage>초당 <number of=\"AreaDamagePerSecond\">16/28/40/52/64 (+8% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "초당 피해량",
+                    "text": "16/28/40/52/64"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "둔화",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "최대 속박 지속시간",
+                    "text": "1.6/1.75/1.9/2.05/2.2"
+                }
+            ],
+            "values": {
+                "AreaAPRatio": [
+                    0.08
+                ],
+                "AreaSlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AreaSlowDuration": [
+                    0.25
+                ],
+                "AreaTicksPerSecond": [
+                    8
+                ],
+                "BaseAreaDamage": [
+                    16,
+                    28,
+                    40,
+                    52,
+                    64
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DoTDuration": [
+                    0.5
+                ],
+                "MaxAreaRadius": [
+                    230
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RootDurationMax": [
+                    1.6,
+                    1.75,
+                    1.9,
+                    2.05,
+                    2.2
+                ],
+                "RootDurationMin": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "TimeToMaxRadius": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AreaDamagePerSecond": {
+                    "text": "16/28/40/52/64 (+8% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                28,
+                                40,
+                                52,
+                                64
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% 주문력",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "60/105/150/195/240 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MinionModTooltip": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MelE",
+                    "speed": 1100,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MelR",
+            "name": "황금 일식",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                25000
+            ],
+            "summary": "멜이 압도 중첩이 적용된 모든 적을 거리와 상관없이 공격하여 압도 중첩당 추가 피해를 입힙니다.\n황금 일식의 레벨이 높을수록 압도의 피해가 커집니다.",
+            "description": "기본 지속 효과: 압도 피해가 60/70/80 (+10% 주문력)의 마법 피해+중첩당 3/4/5 (+0.75% 주문력)의 마법 피해까지 증가합니다.\n사용 시: 멜이 압도의 영향을 받는 모든 적에게 힘을 방출하여 125/200/275 (+30% 주문력)의 마법 피해+압도 중첩당 4/7/10 (+4% 주문력)의 마법 피해를 입힙니다.\n적 챔피언이 압도의 영향을 받고 있을 때만 사용할 수 있습니다.",
+            "markup": "<spellPassive>기본 지속 효과</spellPassive>: <keywordMajor>압도</keywordMajor> 피해가 <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% 주문력)</number>의 마법 피해+중첩당 <number of=\"PassiveStackDamage\">3/4/5 (+0.75% 주문력)</number>의 마법 피해</magicDamage>까지 증가합니다.<br><br><spellActive>사용 시</spellActive>: 멜이 <keywordMajor>압도</keywordMajor>의 영향을 받는 모든 적에게 힘을 방출하여 <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% 주문력)</number>의 마법 피해+<keywordMajor>압도</keywordMajor> 중첩당 <number of=\"UltStackDamage\">4/7/10 (+4% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><rules>적 챔피언이 <keywordMajor>압도</keywordMajor>의 영향을 받고 있을 때만 사용할 수 있습니다.</rules>",
+            "levelUp": [
+                {
+                    "name": "황금 일식 기본 피해량",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "황금 일식 중첩 피해량",
+                    "text": "4/7/10"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "압도 기본 피해량",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "압도 중첩 피해량",
+                    "text": "3/4/5"
+                }
+            ],
+            "values": {
+                "BasePassiveFlatDamage": [
+                    60,
+                    70,
+                    80
+                ],
+                "BasePassiveStackDamage": [
+                    3,
+                    4,
+                    5
+                ],
+                "BaseUltFlatDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseUltStackDamage": [
+                    4,
+                    7,
+                    10
+                ],
+                "DisintegrateDelay": [
+                    0.9
+                ],
+                "FlatMinionMod": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% 주문력",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "UltFlatDamage": {
+                    "text": "125/200/275 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "UltStackDamage": {
+                    "text": "4/7/10 (+4% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 주문력",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePassiveStackDamage": [
+                            5,
+                            6,
+                            7
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% 주문력",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 압도 피해가 60/70/80 (+10% 주문력)의 마법 피해+중첩당 5/6/7 (+0.75% 주문력)의 마법 피해까지 증가합니다.\n사용 시: 멜이 압도의 영향을 받는 모든 적에게 힘을 방출하여 125/200/275 (+30% 주문력)의 마법 피해+압도 중첩당 4/7/10 (+4% 주문력)의 마법 피해를 입힙니다.\n적 챔피언이 압도의 영향을 받고 있을 때만 사용할 수 있습니다.",
+                    "markup": "<spellPassive>기본 지속 효과</spellPassive>: <keywordMajor>압도</keywordMajor> 피해가 <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% 주문력)</number>의 마법 피해+중첩당 <number of=\"PassiveStackDamage\">5/6/7 (+0.75% 주문력)</number>의 마법 피해</magicDamage>까지 증가합니다.<br><br><spellActive>사용 시</spellActive>: 멜이 <keywordMajor>압도</keywordMajor>의 영향을 받는 모든 적에게 힘을 방출하여 <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% 주문력)</number>의 마법 피해+<keywordMajor>압도</keywordMajor> 중첩당 <number of=\"UltStackDamage\">4/7/10 (+4% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><rules>적 챔피언이 <keywordMajor>압도</keywordMajor>의 영향을 받고 있을 때만 사용할 수 있습니다.</rules>"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "장거리",
+        "광역"
+    ],
+    "since": "15.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01026
+        }
+    ],
+    "attack": {
+        "castTime": 0.2496,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MelBasicAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MelCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

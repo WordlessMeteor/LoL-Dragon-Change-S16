@@ -1,0 +1,893 @@
+{
+    "id": 81,
+    "alias": "Ezreal",
+    "name": "Ezreal",
+    "title": "der verwegene Forscher",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/81.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 102,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 375,
+        "manaPerLevel": 70,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EzrealPassive",
+            "name": "Erhöhte Zaubermacht",
+            "icon": "game/assets/characters/ezreal/hud/icons2d/ezreal_passive.png",
+            "ranks": 1,
+            "summary": "Ezreal erhält zusätzliches Angriffstempo, jedes Mal wenn er erfolgreich mit einer Fähigkeit trifft. Dieser Effekt kann bis zu 5 Mal gesteigert werden.",
+            "description": "Ezreals Fähigkeitstreffer gewähren ihm 6 Sekunden lang 10% Angriffstempo. Kann bis zu 5-mal gesteigert werden.",
+            "markup": "Ezreals Fähigkeitstreffer gewähren ihm <number of=\"StackDuration\">6</number> Sekunden lang <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">10%</number> Angriffstempo</attackSpeed>. Kann bis zu <number of=\"MaxStacks\">5</number>-mal gesteigert werden.",
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.1
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "StackDuration": [
+                    6
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackSpeedPerStack": [
+                            0.2
+                        ],
+                        "StackDuration": [
+                            8
+                        ]
+                    },
+                    "description": "Ezreals Fähigkeitstreffer gewähren ihm 8 Sekunden lang 20% Angriffstempo. Kann bis zu 5-mal gesteigert werden.",
+                    "markup": "Ezreals Fähigkeitstreffer gewähren ihm <number of=\"StackDuration\">8</number> Sekunden lang <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> Angriffstempo</attackSpeed>. Kann bis zu <number of=\"MaxStacks\">5</number>-mal gesteigert werden."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EzrealQ",
+            "name": "Mystischer Schuss",
+            "icon": "game/assets/characters/ezreal/hud/icons2d/ezreal_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5.5,
+                5.25,
+                5,
+                4.75,
+                4.5
+            ],
+            "cost": [
+                28,
+                31,
+                34,
+                37,
+                40
+            ],
+            "costText": "28/31/34/37/40 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Ezreal feuert einen Schaden verursachenden Energieblitz ab, der alle seine Abklingzeiten etwas verringert, wenn er einen Gegner trifft.",
+            "description": "Ezreal feuert ein Energiegeschoss ab, das dem ersten getroffenen Gegner 20/45/70/95/120 (+130% AD) (+40% AP) normalen Schaden zufügt und die Abklingzeiten von Ezreals Fähigkeiten um 1.5 Sekunden verringert.",
+            "details": "Diese Fähigkeit löst Effekte bei Treffern aus.",
+            "markup": "Ezreal feuert ein Energiegeschoss ab, das dem ersten getroffenen Gegner <physicalDamage><number of=\"Damage\">20/45/70/95/120 (+130% AD) (+40% AP)</number> normalen Schaden</physicalDamage> zufügt und die Abklingzeiten von Ezreals Fähigkeiten um <number of=\"CDRefund\">1.5</number> Sekunden verringert.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "5.5/5.25/5/4.75/4.5"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "28/31/34/37/40"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "BaseDamageADRatio": [
+                    1.3
+                ],
+                "BaseDamageAPRatio": [
+                    0.4
+                ],
+                "CDRefund": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "20/45/70/95/120 (+130% AD) (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "130% AD",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            30,
+                            60,
+                            90,
+                            110,
+                            135
+                        ],
+                        "BaseDamageADRatio": [
+                            1.6
+                        ],
+                        "BaseDamageAPRatio": [
+                            0.5
+                        ],
+                        "CDRefund": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "30/60/90/110/135 (+160% AD) (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        60,
+                                        90,
+                                        110,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "160% AD",
+                                    "values": [
+                                        1.6
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ezreal feuert ein Energiegeschoss ab, das dem ersten getroffenen Gegner 30/60/90/110/135 (+160% AD) (+50% AP) normalen Schaden zufügt und die Abklingzeiten von Ezreals Fähigkeiten um 2.5 Sekunden verringert.",
+                    "markup": "Ezreal feuert ein Energiegeschoss ab, das dem ersten getroffenen Gegner <physicalDamage><number of=\"Damage\">30/60/90/110/135 (+160% AD) (+50% AP)</number> normalen Schaden</physicalDamage> zufügt und die Abklingzeiten von Ezreals Fähigkeiten um <number of=\"CDRefund\">2.5</number> Sekunden verringert."
+                },
+                "URF": {
+                    "values": {
+                        "CDRefund": [
+                            0.33333
+                        ]
+                    },
+                    "description": "Ezreal feuert ein Energiegeschoss ab, das dem ersten getroffenen Gegner 20/45/70/95/120 (+130% AD) (+40% AP) normalen Schaden zufügt und die Abklingzeiten von Ezreals Fähigkeiten um 0.333 Sekunden verringert.",
+                    "markup": "Ezreal feuert ein Energiegeschoss ab, das dem ersten getroffenen Gegner <physicalDamage><number of=\"Damage\">20/45/70/95/120 (+130% AD) (+40% AP)</number> normalen Schaden</physicalDamage> zufügt und die Abklingzeiten von Ezreals Fähigkeiten um <number of=\"CDRefund\">0.333</number> Sekunden verringert."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EzrealQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1150
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EzrealW",
+            "name": "Essenzflux",
+            "icon": "game/assets/characters/ezreal/hud/icons2d/ezreal_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Ezreal feuert eine Kugel ab, die am ersten getroffenen Champion oder Ziel haften bleibt. Falls Ezreal einen Gegner mit der Kugel trifft, explodiert diese und fügt Schaden zu.",
+            "description": "Ezreal feuert eine magische Kugel ab, die 4 Sekunden lang am ersten getroffenen Champion, Gebäude oder epischen Dschungelmonster hängen bleibt. Wenn Ezreal dieses Ziel mit einem Angriff oder einer Fähigkeit trifft, explodiert die Kugel und verursacht 80/135/190/245/300 (+100% AP) (+115% zusätzlicher Angriffsschaden) magischen Schaden. Wird die Explosion durch eine Fähigkeit ausgelöst, werden die Manakosten dieser Fähigkeit und 60 Mana zurückerstattet.",
+            "markup": "Ezreal feuert eine magische Kugel ab, die <number of=\"DetonationTimeout\">4</number> Sekunden lang am ersten getroffenen Champion, Gebäude oder epischen Dschungelmonster hängen bleibt. Wenn Ezreal dieses Ziel mit einem Angriff oder einer Fähigkeit trifft, explodiert die Kugel und verursacht <magicDamage><number of=\"Damage\">80/135/190/245/300 (+100% AP) (+115% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage>. Wird die Explosion durch eine Fähigkeit ausgelöst, werden die Manakosten dieser Fähigkeit und <scaleMana><number of=\"ManaReturn\">60</number> Mana</scaleMana> zurückerstattet.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DetonationTimeout": [
+                    4
+                ],
+                "ManaReturn": [
+                    60
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/135/190/245/300 (+100% AP) (+115% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            110,
+                            170,
+                            230,
+                            290,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "110/170/230/290/350 (+100% AP) (+115% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        170,
+                                        230,
+                                        290,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ezreal feuert eine magische Kugel ab, die 4 Sekunden lang am ersten getroffenen Champion, Gebäude oder epischen Dschungelmonster hängen bleibt. Wenn Ezreal dieses Ziel mit einem Angriff oder einer Fähigkeit trifft, explodiert die Kugel und verursacht 110/170/230/290/350 (+100% AP) (+115% zusätzlicher Angriffsschaden) magischen Schaden. Wird die Explosion durch eine Fähigkeit ausgelöst, werden die Manakosten dieser Fähigkeit und 60 Mana zurückerstattet.",
+                    "markup": "Ezreal feuert eine magische Kugel ab, die <number of=\"DetonationTimeout\">4</number> Sekunden lang am ersten getroffenen Champion, Gebäude oder epischen Dschungelmonster hängen bleibt. Wenn Ezreal dieses Ziel mit einem Angriff oder einer Fähigkeit trifft, explodiert die Kugel und verursacht <magicDamage><number of=\"Damage\">110/170/230/290/350 (+100% AP) (+115% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage>. Wird die Explosion durch eine Fähigkeit ausgelöst, werden die Manakosten dieser Fähigkeit und <scaleMana><number of=\"ManaReturn\">60</number> Mana</scaleMana> zurückerstattet."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EzrealW",
+                    "speed": 1700,
+                    "width": 80,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1150
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EzrealE",
+            "name": "Arkaner Sprung",
+            "icon": "game/assets/characters/ezreal/hud/icons2d/ezreal_e.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23,
+                20,
+                17,
+                14
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                475
+            ],
+            "summary": "Ezreal teleportiert zum Zielort in der Nähe und schießt ein zielsuchendes Geschoss auf die nächste gegnerische Einheit ab. Priorisiert Gegner, an denen „Essenzflux“ haftet.",
+            "description": "Ezreal teleportiert sich und feuert ein Geschoss auf den nächstbefindlichen Gegner ab, das 80/130/180/230/280 (+75% AP) (+60% zusätzlicher Angriffsschaden) magischen Schaden verursacht. Das Geschoss priorisiert Gegner, die von Essenzflux betroffen sind.",
+            "markup": "Ezreal teleportiert sich und feuert ein Geschoss auf den nächstbefindlichen Gegner ab, das <magicDamage><number of=\"Damage\">80/130/180/230/280 (+75% AP) (+60% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> verursacht. Das Geschoss priorisiert Gegner, die von <spellName>Essenzflux</spellName> betroffen sind.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "26/23/20/17/14"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "80/130/180/230/280"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "CherryBonusHaste": [
+                    15
+                ],
+                "EAPRatio": [
+                    0.75
+                ],
+                "MissileRange": [
+                    750
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/130/180/230/280 (+75% AP) (+60% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            140,
+                            190,
+                            240,
+                            290
+                        ],
+                        "EAPRatio": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "90/140/190/240/290 (+90% AP) (+60% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        140,
+                                        190,
+                                        240,
+                                        290
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ezreal teleportiert sich und feuert ein Geschoss auf den nächstbefindlichen Gegner ab, das 90/140/190/240/290 (+90% AP) (+60% zusätzlicher Angriffsschaden) magischen Schaden verursacht. Das Geschoss priorisiert Gegner, die von Essenzflux betroffen sind.",
+                    "markup": "Ezreal teleportiert sich und feuert ein Geschoss auf den nächstbefindlichen Gegner ab, das <magicDamage><number of=\"Damage\">90/140/190/240/290 (+90% AP) (+60% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> verursacht. Das Geschoss priorisiert Gegner, die von <spellName>Essenzflux</spellName> betroffen sind."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EzrealEMissile",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        1400
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EzrealR",
+            "name": "Energietrommelfeuer",
+            "icon": "game/assets/characters/ezreal/hud/icons2d/ezreal_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Ezreal holt aus, um ein mächtiges, energiegeladenes Trommelfeuer zu entladen, das an jeder getroffenen Einheit auf seinem Flug massiven Schaden verursacht. (Der Schaden ist für Vasallen und nicht-epische Monster verringert.)",
+            "description": "Ezreal feuert einen gewaltigen Energiebogen ab, der 350/600/850 (+120% AP) (+110% zusätzlicher Angriffsschaden) magischen Schaden verursacht. Schaden an Vasallen und nichtepischen Dschungelmonstern wird auf 150/225/300 (+110% AP) (+100% zusätzlicher Angriffsschaden) magischen Schaden reduziert.",
+            "markup": "Ezreal feuert einen gewaltigen Energiebogen ab, der <magicDamage><number of=\"Damage\">350/600/850 (+120% AP) (+110% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> verursacht. Schaden an Vasallen und nichtepischen Dschungelmonstern wird auf <magicDamage><number of=\"DamageMinionMonster\">150/225/300 (+110% AP) (+100% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> reduziert.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "350/600/850"
+                },
+                {
+                    "name": "Schaden an Nicht-Champions",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    350,
+                    600,
+                    850
+                ],
+                "BaseDamageMinionMonster": [
+                    150,
+                    225,
+                    300
+                ],
+                "DamageReductionPerHit": [
+                    0.1
+                ],
+                "MinimumDamagePercent": [
+                    0.3
+                ],
+                "RAPRatio": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "350/600/850 (+120% AP) (+110% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                350,
+                                600,
+                                850
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% AP",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "DamageMinionMonster": {
+                    "text": "150/225/300 (+110% AP) (+100% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% AP",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RAPRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "350/600/850 (+110% AP) (+110% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        600,
+                                        850
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% AP",
+                                    "values": [
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ezreal feuert einen gewaltigen Energiebogen ab, der 350/600/850 (+110% AP) (+110% zusätzlicher Angriffsschaden) magischen Schaden verursacht. Schaden an Vasallen und nichtepischen Dschungelmonstern wird auf 150/225/300 (+110% AP) (+100% zusätzlicher Angriffsschaden) magischen Schaden reduziert.",
+                    "markup": "Ezreal feuert einen gewaltigen Energiebogen ab, der <magicDamage><number of=\"Damage\">350/600/850 (+110% AP) (+110% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> verursacht. Schaden an Vasallen und nichtepischen Dschungelmonstern wird auf <magicDamage><number of=\"DamageMinionMonster\">150/225/300 (+110% AP) (+100% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> reduziert."
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "EzrealR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Fernbeschuss",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.08957
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.02342
+        }
+    ],
+    "attack": {
+        "castTime": 0.30141845,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EzrealBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "EzrealCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "EzrealBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1114 @@
+{
+    "id": 83,
+    "alias": "Yorick",
+    "name": "Yorick",
+    "title": "Pasterz Dusz",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/83.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 5.1,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 119,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YorickPassive",
+            "name": "Pasterz Dusz",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_p.png",
+            "ranks": 1,
+            "summary": "Przeklęta Horda: Yorick przyzywa Istoty Mgły, które osaczają i atakują pobliskich wrogów.",
+            "description": "Yorick wznosi grób za każdym razem, gdy w jego pobliżu zginie następująca liczba wrogów: 8–2 (Poziom 1–18). Bohaterowie i duże potwory zawsze pozostawiają po sobie grób.\nYorick może wykorzystać te groby, by przebudzić Istoty Mgły z 100–300 (Poziom 1–18) (+15% dodatkowego zdrowia) pkt. zdrowia i 15–100 (Poziom 1–18) (+20% dodatkowych obrażeń od ataku) pkt. obrażeń od ataku, maksymalnie 4 na danym obszarze.",
+            "details": "Istoty Mgły\nZadają 50% obrażeń budowlom.\nZadają 60% obrażeń potworom z dżungli.\nOtrzymują 200% obrażeń od ataków bohaterów walczących w zwarciu.\nOtrzymują 66–32% (Poziom 1–18) pkt. obrażeń od efektów obszarowych.\nOtrzymują 60% obrażeń od stworów w alejach.\nOtrzymują 100% obrażeń od potworów z dżungli.",
+            "markup": "Yorick wznosi grób za każdym razem, gdy w jego pobliżu zginie następująca liczba wrogów: <number of=\"YorickPassiveSpawnThreshold\">8–2 (Poziom 1–18)</number>. Bohaterowie i duże potwory zawsze pozostawiają po sobie grób.<br><br>Yorick może wykorzystać te groby, by <spellName>przebudzić</spellName> <keywordMajor>Istoty Mgły</keywordMajor> z <healing><number of=\"YorickPassiveGhoulHealth\">100–300 (Poziom 1–18) (+15% dodatkowego zdrowia)</number> pkt. zdrowia</healing> i <physicalDamage><number of=\"YorickPassiveGhoulDamage\">15–100 (Poziom 1–18) (+20% dodatkowych obrażeń od ataku)</number> pkt. obrażeń od ataku</physicalDamage>, maksymalnie <number of=\"YorickPassiveGhoulMax\">4</number> na danym obszarze.",
+            "values": {
+                "ARAMPassiveSpawnThreshold": [
+                    5
+                ],
+                "CherryGhoulHPMod": [
+                    0.8
+                ],
+                "GhoulADRatio": [
+                    0.2
+                ],
+                "GhoulHealthRatio": [
+                    0.15
+                ],
+                "GhoulMonsterDamageMod": [
+                    0.6
+                ],
+                "GraveDuration": [
+                    300
+                ],
+                "MeleeAttackDamageModifier": [
+                    2
+                ],
+                "MinionDamageTakenMod": [
+                    0.6
+                ],
+                "MinionMoveBonus": [
+                    40
+                ],
+                "MonsterDamageTakenMod": [
+                    1
+                ],
+                "ProcDamageModifier": [
+                    0.5
+                ],
+                "YorickGhoulDamageReductionVsTowers": [
+                    0.5
+                ],
+                "YorickGhoulLeashRange": [
+                    1600
+                ],
+                "YorickGhoulSpawnDelay": [
+                    1
+                ],
+                "YorickPassiveGhoulMax": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AOEDamageModifier": {
+                    "text": "66–32% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.66,
+                                0.64,
+                                0.62,
+                                0.6,
+                                0.58,
+                                0.56,
+                                0.54,
+                                0.52,
+                                0.5,
+                                0.48,
+                                0.46,
+                                0.44,
+                                0.42,
+                                0.4,
+                                0.38,
+                                0.36,
+                                0.34,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "BonusAttackSpeed": {
+                    "text": "0.08–0.8 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.110494,
+                                0.142471,
+                                0.175929,
+                                0.210871,
+                                0.247294,
+                                0.2852,
+                                0.324588,
+                                0.365459,
+                                0.407812,
+                                0.451647,
+                                0.496965,
+                                0.543765,
+                                0.592047,
+                                0.641812,
+                                0.693059,
+                                0.745788,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulDamage": {
+                    "text": "15–100 (Poziom 1–18) (+20% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                18.6,
+                                22.375,
+                                26.325,
+                                30.45,
+                                34.75,
+                                39.225,
+                                43.875,
+                                48.7,
+                                53.7,
+                                58.875,
+                                64.225,
+                                69.75,
+                                75.45,
+                                81.325,
+                                87.375,
+                                93.6,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulHealth": {
+                    "text": "100–300 (Poziom 1–18) (+15% dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                108.471,
+                                117.353,
+                                126.647,
+                                136.353,
+                                146.471,
+                                157,
+                                167.941,
+                                179.294,
+                                191.059,
+                                203.235,
+                                215.824,
+                                228.824,
+                                242.235,
+                                256.059,
+                                270.294,
+                                284.941,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% dodatkowego zdrowia",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveSpawnThreshold": {
+                    "text": "8–2 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                7,
+                                7,
+                                6,
+                                6,
+                                5,
+                                5,
+                                4,
+                                4,
+                                3,
+                                3,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "YorickGhoulDamageReductionVsTowers": [
+                            0.3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YorickQ",
+            "name": "Ostatni Rytuał",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "summary": "Przy następnym ataku Yorick zada dodatkowe obrażenia i uleczy się. Jeśli celem jest bohater lub duży potwór albo cel zginie, wykopany zostanie grób.",
+            "description": "Następny atak Yoricka zadaje dodatkowo 30/50/70/90/110 (+50% obrażeń od ataku) pkt. obrażeń fizycznych i przywraca 10–68 (Poziom 1–18) pkt. zdrowia plus 6/7/8/9/10% jego brakującego zdrowia. Wartość leczenia jest zmniejszona o 50% przeciwko jednostkom niebędącym bohaterami. Jeśli ten atak trafi bohatera lub dużego potwora albo zabije cel, pozostawia po sobie grób.\nGdy w pobliżu znajdują się co najmniej 3 groby, a ta umiejętność została użyta, Yorick może ponownie jej użyć, by przyzwać Istoty Mgły ze wszystkich pobliskich grobów.",
+            "details": "Ta umiejętność aktywuje efekty zaklęć podczas zadawania obrażeń.",
+            "markup": "Następny atak Yoricka zadaje dodatkowo <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+50% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i przywraca <healing><number of=\"QHeal\">10–68 (Poziom 1–18)</number> pkt. zdrowia plus <number of=\"MissingHealthRatio\" unit=\"%\">6/7/8/9/10%</number> jego brakującego zdrowia</healing>. Wartość leczenia jest zmniejszona o <number of=\"HealReduction\" unit=\"%\">50%</number> przeciwko jednostkom niebędącym bohaterami. Jeśli ten atak trafi bohatera lub dużego potwora albo zabije cel, pozostawia po sobie grób.<br><br>Gdy w pobliżu znajdują się co najmniej 3 groby, a ta umiejętność została użyta, Yorick może <recast>ponownie jej użyć</recast>, by przyzwać <keywordMajor>Istoty Mgły</keywordMajor> ze wszystkich pobliskich grobów.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia dodatkowe",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Leczenie",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusDamageAD": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CherryGhoulPassiveSpawnRate": [
+                    8
+                ],
+                "HealReduction": [
+                    50
+                ],
+                "MissingHealthRatio": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30/50/70/90/110 (+50% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% obrażeń od ataku",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "QHeal": {
+                    "text": "10–68 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                43,
+                                48,
+                                53,
+                                58,
+                                63,
+                                68
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% obrażeń od ataku",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Następny atak Yoricka zadaje dodatkowo 30/50/70/90/110 (+30% obrażeń od ataku) pkt. obrażeń fizycznych i przywraca 10–68 (Poziom 1–18) pkt. zdrowia plus 4/5/6/7/8% jego brakującego zdrowia. Wartość leczenia jest zmniejszona o 50% przeciwko jednostkom niebędącym bohaterami. Jeśli ten atak trafi bohatera lub dużego potwora albo zabije cel, pozostawia po sobie grób.\nGdy w pobliżu znajdują się co najmniej 3 groby, a ta umiejętność została użyta, Yorick może ponownie jej użyć, by przyzwać Istoty Mgły ze wszystkich pobliskich grobów.",
+                    "markup": "Następny atak Yoricka zadaje dodatkowo <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i przywraca <healing><number of=\"QHeal\">10–68 (Poziom 1–18)</number> pkt. zdrowia plus <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> jego brakującego zdrowia</healing>. Wartość leczenia jest zmniejszona o <number of=\"HealReduction\" unit=\"%\">50%</number> przeciwko jednostkom niebędącym bohaterami. Jeśli ten atak trafi bohatera lub dużego potwora albo zabije cel, pozostawia po sobie grób.<br><br>Gdy w pobliżu znajdują się co najmniej 3 groby, a ta umiejętność została użyta, Yorick może <recast>ponownie jej użyć</recast>, by przyzwać <keywordMajor>Istoty Mgły</keywordMajor> ze wszystkich pobliskich grobów."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% obrażeń od ataku",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Następny atak Yoricka zadaje dodatkowo 30/50/70/90/110 (+30% obrażeń od ataku) pkt. obrażeń fizycznych i przywraca 10–68 (Poziom 1–18) pkt. zdrowia plus 4/5/6/7/8% jego brakującego zdrowia. Wartość leczenia jest zmniejszona o 50% przeciwko jednostkom niebędącym bohaterami. Jeśli ten atak trafi bohatera lub dużego potwora albo zabije cel, pozostawia po sobie grób.\nGdy w pobliżu znajdują się co najmniej 3 groby, a ta umiejętność została użyta, Yorick może ponownie jej użyć, by przyzwać Istoty Mgły ze wszystkich pobliskich grobów.",
+                    "markup": "Następny atak Yoricka zadaje dodatkowo <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i przywraca <healing><number of=\"QHeal\">10–68 (Poziom 1–18)</number> pkt. zdrowia plus <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> jego brakującego zdrowia</healing>. Wartość leczenia jest zmniejszona o <number of=\"HealReduction\" unit=\"%\">50%</number> przeciwko jednostkom niebędącym bohaterami. Jeśli ten atak trafi bohatera lub dużego potwora albo zabije cel, pozostawia po sobie grób.<br><br>Gdy w pobliżu znajdują się co najmniej 3 groby, a ta umiejętność została użyta, Yorick może <recast>ponownie jej użyć</recast>, by przyzwać <keywordMajor>Istoty Mgły</keywordMajor> ze wszystkich pobliskich grobów."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YorickQ2",
+                    "name": "Przebudzenie",
+                    "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "costText": "Darmowa",
+                    "range": [
+                        1000
+                    ],
+                    "description": "Yorick wskrzesza Istoty Mgły z pobliskich grobów.",
+                    "markup": "Yorick wskrzesza <keywordMajor>Istoty Mgły</keywordMajor> z pobliskich grobów.",
+                    "castTime": 0,
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YorickW",
+            "name": "Mroczna Procesja",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Yorick przywołuje zniszczalną ścianę wokoło wybranego obszaru, która uniemożliwi wrogom opuszczenie go.",
+            "description": "Yorick przyzywa ścianę duchów, blokując drogę wrogom, ale nie sojusznikom. Ściana ma 2/2/3/3/4 pkt. zdrowia i znika po 4 sek.",
+            "markup": "Yorick przyzywa ścianę duchów, blokując drogę wrogom, ale nie sojusznikom. Ściana ma <healing><number of=\"WallHealthTooltip\">2/2/3/3/4</number> pkt. zdrowia</healing> i znika po <number of=\"CircleDuration\">4</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Zdrowie",
+                    "text": "2/2/3/3/4"
+                }
+            ],
+            "values": {
+                "CircleDuration": [
+                    4
+                ],
+                "Delay": [
+                    0.75
+                ],
+                "GhoulNumber": [
+                    18
+                ],
+                "HPBonus": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    2
+                ],
+                "WallHealthTooltip": [
+                    2,
+                    2,
+                    3,
+                    3,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YorickE",
+            "name": "Żałobna Mgła",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Yorick ciska kulą Czarnej Mgły, która zmniejsza pancerz i obrażenia, spowalnia oraz oznacza wrogów. Przywołane jednostki zyskują prędkość ruchu podczas poruszania się w kierunku oznaczonych celów.",
+            "description": "Yorick ciska kulą Czarnej Mgły, która zadaje obrażenia magiczne równe 6/6.5/7/7.5/8% (+3% / 100 mocy umiejętności) maksymalnego zdrowia, spowalnia o 30% na 1.5 sek. i oznacza bohaterów oraz potwory na 4 sek. Oznaczeni wrogowie stale przebudzają pobliskie groby (do maks. 4), a ich pancerz zmniejsza się o 13/16/19/22/25%.\nYorick i jego przyzwane jednostki zyskują 18/21/24/27/30% prędkości ruchu, gdy poruszają się w kierunku znaku. Gdy oznaczeni wrogowie odejdą wystarczająco daleko, Istoty Mgły raz do nich doskoczą.",
+            "details": "Zadaje min. 70/105/140/175/210 (+100% mocy umiejętności) pkt. obrażeń magicznych stworom w alejach.\nZadaje maks. 50/75/100/125/150 (+100% mocy umiejętności) pkt. obrażeń magicznych potworom z dżungli.",
+            "markup": "Yorick ciska kulą Czarnej Mgły, która zadaje obrażenia magiczne równe <magicDamage><number of=\"Calc_HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+3% / 100 mocy umiejętności)</number> maksymalnego zdrowia</magicDamage>, <status>spowalnia</status> o <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">30%</number> na <number of=\"SlowDuration\">1.5</number> sek. i oznacza bohaterów oraz potwory na <number of=\"MarkDuration\">4</number> sek. Oznaczeni wrogowie stale <spellName>przebudzają</spellName> pobliskie groby (do maks. <number of=\"YorickPassive:YorickPassiveGhoulMax\">4</number>), a ich pancerz zmniejsza się o <scaleArmor><number of=\"ArmorShred\" times=\"100\" unit=\"%\">13/16/19/22/25%</number></scaleArmor>.<br><br>Yorick i jego przyzwane jednostki zyskują <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">18/21/24/27/30%</number> prędkości ruchu</speed>, gdy poruszają się w kierunku znaku. Gdy oznaczeni wrogowie odejdą wystarczająco daleko, <keywordMajor>Istoty Mgły</keywordMajor> raz do nich doskoczą.",
+            "levelUp": [
+                {
+                    "name": "Procent redukcji pancerza",
+                    "text": "13/16/19/22/25%"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "18/21/24/27/30%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Obrażenia od maksymalnego zdrowia",
+                    "text": "6/6.5/7/7.5/8%"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22,
+                    0.25
+                ],
+                "HasteAmount": [
+                    0.18,
+                    0.21,
+                    0.24,
+                    0.27,
+                    0.3
+                ],
+                "HealthAPRatio": [
+                    0.03
+                ],
+                "HealthDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MarkRange": [
+                    1500
+                ],
+                "MinimumMinionDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MonsterMaxDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "SlowAmount": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_HealthDamage": {
+                    "text": "6/6.5/7/7.5/8% (+3% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 mocy umiejętności",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MinimumDamage": {
+                    "text": "70/105/140/175/210 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MonsterCapDamage": {
+                    "text": "50/75/100/125/150 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassive:YorickPassiveGhoulMax": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "GhoulBonusDamage": [
+                            0.15
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "YorickEMissile",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YorickR",
+            "name": "Chluba Wysp",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Yorick przyzywa Mglistą Dziewicę. Atakując jej cel, Yorick zadaje dodatkowe obrażenia. Dziewica automatycznie wskrzesza również Istoty Mgły z martwych wrogów.",
+            "description": "Yorick przyzywa Mglistą Dziewicę z 1050–3200 (Poziom 1–18) (+60% dodatkowego zdrowia) pkt. zdrowia i 50/75/100 (+30% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych oraz następującą liczbę Istot Mgły: 2/3/4. Dziewica automatycznie wskrzesza Istoty Mgły z ginących w pobliżu wrogów i oznacza wrogich bohaterów swoimi atakami. Kiedy Yorick atakuje cel Dziewicy, zadaje mu obrażenia magiczne równe 2/2.5/3% jego maks. zdrowia.\nPo 10 sek. Yorick może ponownie użyć tej umiejętności, by uwolnić Dziewicę, wysyłając ją wzdłuż najbliższej alei.",
+            "details": "Mglista Dziewica\n30–90 (Poziom 1–18) pkt. pancerza\n30–90 (Poziom 1–18) pkt. odporności na magię\nOtrzymuje 30% obrażeń od stworów w alei",
+            "markup": "Yorick przyzywa <keywordMajor>Mglistą Dziewicę</keywordMajor> z <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Poziom 1–18) (+60% dodatkowego zdrowia)</number> pkt. zdrowia</healing> i <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage> oraz następującą liczbę <keywordMajor>Istot Mgły</keywordMajor>: <number of=\"RGhoulNumbers\">2/3/4</number>. <keywordMajor>Dziewica</keywordMajor> automatycznie wskrzesza <keywordMajor>Istoty Mgły</keywordMajor> z ginących w pobliżu wrogów i oznacza wrogich bohaterów swoimi atakami. Kiedy Yorick atakuje cel <keywordMajor>Dziewicy</keywordMajor>, zadaje mu <magicDamage>obrażenia magiczne równe <number of=\"RMarkDamagePercent\" unit=\"%\">2/2.5/3%</number> jego maks. zdrowia</magicDamage>.<br><br>Po 10 sek. Yorick może <recast>ponownie użyć</recast> tej umiejętności, by uwolnić <keywordMajor>Dziewicę</keywordMajor>, wysyłając ją wzdłuż najbliższej alei.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia od ataku",
+                    "text": "50/75/100"
+                },
+                {
+                    "name": "Obrażenia znaku",
+                    "text": "2/2.5/3%"
+                },
+                {
+                    "name": "Istoty Mgły",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "MaidenADRatio": [
+                    0.3
+                ],
+                "MaidenHealthRatio": [
+                    0.6
+                ],
+                "MinionDamageTakenModifier": [
+                    0.3
+                ],
+                "RBigGhoulBonusAD": [
+                    50,
+                    75,
+                    100
+                ],
+                "RControlTime": [
+                    25000
+                ],
+                "RGhoulNumbers": [
+                    2,
+                    3,
+                    4
+                ],
+                "RMarkDamagePercent": [
+                    2,
+                    2.5,
+                    3
+                ],
+                "RMarkMaxDamage": [
+                    30
+                ],
+                "RRadius": [
+                    700
+                ],
+                "RSummonDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "YorickBigGhoulDamage": {
+                    "text": "50/75/100 (+30% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickBigGhoulHealth": {
+                    "text": "1050–3200 (Poziom 1–18) (+60% dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1150,
+                                1250,
+                                1350,
+                                1450,
+                                1650,
+                                1850,
+                                2050,
+                                2250,
+                                2450,
+                                2700,
+                                2950,
+                                3200
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "60% dodatkowego zdrowia",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "YorickMaidenResists": {
+                    "text": "30–90 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "RMarkDamagePercent": [
+                            1.5,
+                            1.75,
+                            2
+                        ]
+                    },
+                    "description": "Yorick przyzywa Mglistą Dziewicę z 1050–3200 (Poziom 1–18) (+60% dodatkowego zdrowia) pkt. zdrowia i 50/75/100 (+30% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych oraz następującą liczbę Istot Mgły: 2/3/4. Dziewica automatycznie wskrzesza Istoty Mgły z ginących w pobliżu wrogów i oznacza wrogich bohaterów swoimi atakami. Kiedy Yorick atakuje cel Dziewicy, zadaje mu obrażenia magiczne równe 1.5/1.75/2% jego maks. zdrowia.\nPo 10 sek. Yorick może ponownie użyć tej umiejętności, by uwolnić Dziewicę, wysyłając ją wzdłuż najbliższej alei.",
+                    "markup": "Yorick przyzywa <keywordMajor>Mglistą Dziewicę</keywordMajor> z <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Poziom 1–18) (+60% dodatkowego zdrowia)</number> pkt. zdrowia</healing> i <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage> oraz następującą liczbę <keywordMajor>Istot Mgły</keywordMajor>: <number of=\"RGhoulNumbers\">2/3/4</number>. <keywordMajor>Dziewica</keywordMajor> automatycznie wskrzesza <keywordMajor>Istoty Mgły</keywordMajor> z ginących w pobliżu wrogów i oznacza wrogich bohaterów swoimi atakami. Kiedy Yorick atakuje cel <keywordMajor>Dziewicy</keywordMajor>, zadaje mu <magicDamage>obrażenia magiczne równe <number of=\"RMarkDamagePercent\" unit=\"%\">1.5/1.75/2%</number> jego maks. zdrowia</magicDamage>.<br><br>Po 10 sek. Yorick może <recast>ponownie użyć</recast> tej umiejętności, by uwolnić <keywordMajor>Dziewicę</keywordMajor>, wysyłając ją wzdłuż najbliższej alei."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Przywoływanie",
+        "Pojedynkowicz"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01544
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

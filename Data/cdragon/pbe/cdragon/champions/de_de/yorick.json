@@ -1,0 +1,1114 @@
+{
+    "id": 83,
+    "alias": "Yorick",
+    "name": "Yorick",
+    "title": "der Hirte der verlorenen Seelen",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/83.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 5.1,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 119,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YorickPassive",
+            "name": "Hirte verlorener Seelen",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_p.png",
+            "ranks": 1,
+            "summary": "Die verfluchte Horde: Yorick kann Nebelgänger beschwören, die ausschwärmen und nahe Gegner angreifen.",
+            "description": "Yorick erschafft ein Grab für jeden 8–2 (Stufe 1–18). Gegner, der in seiner Nähe stirbt. Champions und große Monster hinterlassen immer ein Grab.\nDurch diese Gräber können Nebelgänger mit 100–300 (Stufe 1–18) (+15% zusätzliches Leben) Leben und 15–100 (Stufe 1–18) (+20% zusätzlicher Angriffsschaden) Angriffsschaden erweckt werden (bis zu 4 in einem Bereich).",
+            "details": "Nebelgänger\nFügen Gebäuden 50% Schaden zu.\nFügen Dschungelmonstern 60% Schaden zu.\nErleiden 200% Schaden durch Angriffe von Nahkampf-Champions.\nErleiden 66–32% (Stufe 1–18) Schaden durch Flächeneffekte.\nErleiden 60% Schaden durch Angriffe von Lane-Vasallen.\nErleiden 100% Schaden durch Dschungelmonster.",
+            "markup": "Yorick erschafft ein Grab für jeden <number of=\"YorickPassiveSpawnThreshold\">8–2 (Stufe 1–18)</number>. Gegner, der in seiner Nähe stirbt. Champions und große Monster hinterlassen immer ein Grab.<br><br>Durch diese Gräber können <keywordMajor>Nebelgänger</keywordMajor> mit <healing><number of=\"YorickPassiveGhoulHealth\">100–300 (Stufe 1–18) (+15% zusätzliches Leben)</number> Leben</healing> und <physicalDamage><number of=\"YorickPassiveGhoulDamage\">15–100 (Stufe 1–18) (+20% zusätzlicher Angriffsschaden)</number> Angriffsschaden</physicalDamage> <spellName>erweckt</spellName> werden (bis zu <number of=\"YorickPassiveGhoulMax\">4</number> in einem Bereich).",
+            "values": {
+                "ARAMPassiveSpawnThreshold": [
+                    5
+                ],
+                "CherryGhoulHPMod": [
+                    0.8
+                ],
+                "GhoulADRatio": [
+                    0.2
+                ],
+                "GhoulHealthRatio": [
+                    0.15
+                ],
+                "GhoulMonsterDamageMod": [
+                    0.6
+                ],
+                "GraveDuration": [
+                    300
+                ],
+                "MeleeAttackDamageModifier": [
+                    2
+                ],
+                "MinionDamageTakenMod": [
+                    0.6
+                ],
+                "MinionMoveBonus": [
+                    40
+                ],
+                "MonsterDamageTakenMod": [
+                    1
+                ],
+                "ProcDamageModifier": [
+                    0.5
+                ],
+                "YorickGhoulDamageReductionVsTowers": [
+                    0.5
+                ],
+                "YorickGhoulLeashRange": [
+                    1600
+                ],
+                "YorickGhoulSpawnDelay": [
+                    1
+                ],
+                "YorickPassiveGhoulMax": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AOEDamageModifier": {
+                    "text": "66–32% (Stufe 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.66,
+                                0.64,
+                                0.62,
+                                0.6,
+                                0.58,
+                                0.56,
+                                0.54,
+                                0.52,
+                                0.5,
+                                0.48,
+                                0.46,
+                                0.44,
+                                0.42,
+                                0.4,
+                                0.38,
+                                0.36,
+                                0.34,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "BonusAttackSpeed": {
+                    "text": "0.08–0.8 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.110494,
+                                0.142471,
+                                0.175929,
+                                0.210871,
+                                0.247294,
+                                0.2852,
+                                0.324588,
+                                0.365459,
+                                0.407812,
+                                0.451647,
+                                0.496965,
+                                0.543765,
+                                0.592047,
+                                0.641812,
+                                0.693059,
+                                0.745788,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulDamage": {
+                    "text": "15–100 (Stufe 1–18) (+20% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                18.6,
+                                22.375,
+                                26.325,
+                                30.45,
+                                34.75,
+                                39.225,
+                                43.875,
+                                48.7,
+                                53.7,
+                                58.875,
+                                64.225,
+                                69.75,
+                                75.45,
+                                81.325,
+                                87.375,
+                                93.6,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulHealth": {
+                    "text": "100–300 (Stufe 1–18) (+15% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                108.471,
+                                117.353,
+                                126.647,
+                                136.353,
+                                146.471,
+                                157,
+                                167.941,
+                                179.294,
+                                191.059,
+                                203.235,
+                                215.824,
+                                228.824,
+                                242.235,
+                                256.059,
+                                270.294,
+                                284.941,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% zusätzliches Leben",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveSpawnThreshold": {
+                    "text": "8–2 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                7,
+                                7,
+                                6,
+                                6,
+                                5,
+                                5,
+                                4,
+                                4,
+                                3,
+                                3,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "YorickGhoulDamageReductionVsTowers": [
+                            0.3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YorickQ",
+            "name": "Sterbesakramente",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "summary": "Yorick teilt zusätzlichen Schaden bei seinem nächsten Angriff aus und heilt sich. Ist das Ziel ein Champion oder großes Monster oder wenn es stirbt, wird ein Grab ausgehoben.",
+            "description": "Yoricks nächster Angriff verursacht zusätzlich 30/50/70/90/110 (+50% AD) normalen Schaden und stellt Leben in Höhe von 10–68 (Stufe 1–18) plus 6/7/8/9/10% des fehlenden Lebens wieder her. Dieser Effekt ist gegen Einheiten, die keine Champions sind, um 50% verringert. Wenn dieser Angriff einen Champion oder ein großes Monster trifft oder das Ziel tötet, hinterlässt er ein Grab.\nWenn sich 3 oder mehr Gräber in der Nähe befinden und diese Fähigkeit bereits eingesetzt wurde, kann Yorick sie reaktivieren, um aus allen Gräbern in der Nähe Nebelgänger zu erwecken.",
+            "details": "Diese Fähigkeit löst Zaubereffekte aus, wenn sie Schaden verursacht.",
+            "markup": "Yoricks nächster Angriff verursacht zusätzlich <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+50% AD)</number> normalen Schaden</physicalDamage> und stellt Leben in Höhe von <healing><number of=\"QHeal\">10–68 (Stufe 1–18)</number> plus <number of=\"MissingHealthRatio\" unit=\"%\">6/7/8/9/10%</number> des fehlenden Lebens</healing> wieder her. Dieser Effekt ist gegen Einheiten, die keine Champions sind, um <number of=\"HealReduction\" unit=\"%\">50%</number> verringert. Wenn dieser Angriff einen Champion oder ein großes Monster trifft oder das Ziel tötet, hinterlässt er ein Grab.<br><br>Wenn sich 3 oder mehr Gräber in der Nähe befinden und diese Fähigkeit bereits eingesetzt wurde, kann Yorick sie <recast>reaktivieren</recast>, um aus allen Gräbern in der Nähe <keywordMajor>Nebelgänger</keywordMajor> zu erwecken.",
+            "levelUp": [
+                {
+                    "name": "Zusätzlicher Schaden",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Heilung",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusDamageAD": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CherryGhoulPassiveSpawnRate": [
+                    8
+                ],
+                "HealReduction": [
+                    50
+                ],
+                "MissingHealthRatio": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30/50/70/90/110 (+50% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% AD",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "QHeal": {
+                    "text": "10–68 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                43,
+                                48,
+                                53,
+                                58,
+                                63,
+                                68
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% AD",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yoricks nächster Angriff verursacht zusätzlich 30/50/70/90/110 (+30% AD) normalen Schaden und stellt Leben in Höhe von 10–68 (Stufe 1–18) plus 4/5/6/7/8% des fehlenden Lebens wieder her. Dieser Effekt ist gegen Einheiten, die keine Champions sind, um 50% verringert. Wenn dieser Angriff einen Champion oder ein großes Monster trifft oder das Ziel tötet, hinterlässt er ein Grab.\nWenn sich 3 oder mehr Gräber in der Nähe befinden und diese Fähigkeit bereits eingesetzt wurde, kann Yorick sie reaktivieren, um aus allen Gräbern in der Nähe Nebelgänger zu erwecken.",
+                    "markup": "Yoricks nächster Angriff verursacht zusätzlich <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% AD)</number> normalen Schaden</physicalDamage> und stellt Leben in Höhe von <healing><number of=\"QHeal\">10–68 (Stufe 1–18)</number> plus <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> des fehlenden Lebens</healing> wieder her. Dieser Effekt ist gegen Einheiten, die keine Champions sind, um <number of=\"HealReduction\" unit=\"%\">50%</number> verringert. Wenn dieser Angriff einen Champion oder ein großes Monster trifft oder das Ziel tötet, hinterlässt er ein Grab.<br><br>Wenn sich 3 oder mehr Gräber in der Nähe befinden und diese Fähigkeit bereits eingesetzt wurde, kann Yorick sie <recast>reaktivieren</recast>, um aus allen Gräbern in der Nähe <keywordMajor>Nebelgänger</keywordMajor> zu erwecken."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% AD",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yoricks nächster Angriff verursacht zusätzlich 30/50/70/90/110 (+30% AD) normalen Schaden und stellt Leben in Höhe von 10–68 (Stufe 1–18) plus 4/5/6/7/8% des fehlenden Lebens wieder her. Dieser Effekt ist gegen Einheiten, die keine Champions sind, um 50% verringert. Wenn dieser Angriff einen Champion oder ein großes Monster trifft oder das Ziel tötet, hinterlässt er ein Grab.\nWenn sich 3 oder mehr Gräber in der Nähe befinden und diese Fähigkeit bereits eingesetzt wurde, kann Yorick sie reaktivieren, um aus allen Gräbern in der Nähe Nebelgänger zu erwecken.",
+                    "markup": "Yoricks nächster Angriff verursacht zusätzlich <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% AD)</number> normalen Schaden</physicalDamage> und stellt Leben in Höhe von <healing><number of=\"QHeal\">10–68 (Stufe 1–18)</number> plus <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> des fehlenden Lebens</healing> wieder her. Dieser Effekt ist gegen Einheiten, die keine Champions sind, um <number of=\"HealReduction\" unit=\"%\">50%</number> verringert. Wenn dieser Angriff einen Champion oder ein großes Monster trifft oder das Ziel tötet, hinterlässt er ein Grab.<br><br>Wenn sich 3 oder mehr Gräber in der Nähe befinden und diese Fähigkeit bereits eingesetzt wurde, kann Yorick sie <recast>reaktivieren</recast>, um aus allen Gräbern in der Nähe <keywordMajor>Nebelgänger</keywordMajor> zu erwecken."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YorickQ2",
+                    "name": "Erwecken",
+                    "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "costText": "Keine Kosten",
+                    "range": [
+                        1000
+                    ],
+                    "description": "Yorick lässt Nebelgänger aus Gräbern in der Nähe auferstehen.",
+                    "markup": "Yorick lässt <keywordMajor>Nebelgänger</keywordMajor> aus Gräbern in der Nähe auferstehen.",
+                    "castTime": 0,
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YorickW",
+            "name": "Düstere Prozession",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Yorick beschwört eine zerstörbare Mauer am Zielort, die Gegner aufhält.",
+            "description": "Yorick beschwört eine Mauer aus Seelen, die Gegnern den Weg versperrt. Verbündete können sie passieren. Die Mauer verfügt über 2/2/3/3/4 Leben und verschwindet nach 4 Sekunden.",
+            "markup": "Yorick beschwört eine Mauer aus Seelen, die Gegnern den Weg versperrt. Verbündete können sie passieren. Die Mauer verfügt über <healing><number of=\"WallHealthTooltip\">2/2/3/3/4</number> Leben</healing> und verschwindet nach <number of=\"CircleDuration\">4</number> Sekunden.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Leben",
+                    "text": "2/2/3/3/4"
+                }
+            ],
+            "values": {
+                "CircleDuration": [
+                    4
+                ],
+                "Delay": [
+                    0.75
+                ],
+                "GhoulNumber": [
+                    18
+                ],
+                "HPBonus": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    2
+                ],
+                "WallHealthTooltip": [
+                    2,
+                    2,
+                    3,
+                    3,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YorickE",
+            "name": "Klagenebel",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Yorick schleudert eine Sphäre aus schwarzem Nebel, die Gegnern Schaden zufügt, ihre Rüstung verringert, sie verlangsamt und sie markiert. Beschworene Einheiten erhalten Lauftempo, wenn sie sich auf markierte Ziele zubewegen.",
+            "description": "Yorick schleudert eine Sphäre aus schwarzem Nebel, die 6/6.5/7/7.5/8% (+3% / 100 AP) magischen Schaden (basierend auf max. Leben) verursacht, 1.5 Sekunden lang um 30% verlangsamt und Champions und Monster 4 Sekunden lang markiert. Markierte Gegner erwecken kontinuierlich Gräber in der Nähe (bis zu einer Grenze von maximal 4), während ihre Rüstung um 13/16/19/22/25% verringert wird.\nYorick und seine beschworenen Einheiten erhalten 18/21/24/27/30% Lauftempo, wenn sie sich auf das markierte Ziel zubewegen. Nebelgänger springen einmal zu markierten Gegnern, die sich von ihnen entfernen.",
+            "details": "Verursacht mindestens 70/105/140/175/210 (+100% AP) magischen Schaden an Lane-Vasallen.\nDschungelmonster erleiden maximal 50/75/100/125/150 (+100% AP) magischen Schaden.",
+            "markup": "Yorick schleudert eine Sphäre aus schwarzem Nebel, die <magicDamage><number of=\"Calc_HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+3% / 100 AP)</number> magischen Schaden</magicDamage> (basierend auf max. Leben) verursacht, <number of=\"SlowDuration\">1.5</number> Sekunden lang um <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">30%</number> <status>verlangsamt</status> und Champions und Monster <number of=\"MarkDuration\">4</number> Sekunden lang markiert. Markierte Gegner <spellName>erwecken</spellName> kontinuierlich Gräber in der Nähe (bis zu einer Grenze von maximal <number of=\"YorickPassive:YorickPassiveGhoulMax\">4</number>), während ihre <scaleArmor>Rüstung</scaleArmor> um <number of=\"ArmorShred\" times=\"100\" unit=\"%\">13/16/19/22/25%</number> verringert wird.<br><br>Yorick und seine beschworenen Einheiten erhalten <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">18/21/24/27/30%</number> Lauftempo</speed>, wenn sie sich auf das markierte Ziel zubewegen. <keywordMajor>Nebelgänger</keywordMajor> springen einmal zu markierten Gegnern, die sich von ihnen entfernen.",
+            "levelUp": [
+                {
+                    "name": "Rüstungsverringerung (%)",
+                    "text": "13/16/19/22/25%"
+                },
+                {
+                    "name": "Lauftempo",
+                    "text": "18/21/24/27/30%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Schaden abhängig vom maximalen Leben",
+                    "text": "6/6.5/7/7.5/8%"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22,
+                    0.25
+                ],
+                "HasteAmount": [
+                    0.18,
+                    0.21,
+                    0.24,
+                    0.27,
+                    0.3
+                ],
+                "HealthAPRatio": [
+                    0.03
+                ],
+                "HealthDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MarkRange": [
+                    1500
+                ],
+                "MinimumMinionDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MonsterMaxDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "SlowAmount": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_HealthDamage": {
+                    "text": "6/6.5/7/7.5/8% (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MinimumDamage": {
+                    "text": "70/105/140/175/210 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MonsterCapDamage": {
+                    "text": "50/75/100/125/150 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassive:YorickPassiveGhoulMax": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "GhoulBonusDamage": [
+                            0.15
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "YorickEMissile",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YorickR",
+            "name": "Abgesang der Inseln",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Yorick beschwört die Herrin des Nebels, wodurch seine Angriffe gegen das Ziel der Herrin zusätzlichen Schaden verursachen. Die Herrin erweckt aus toten Gegnern automatisch Nebelgänger.",
+            "description": "Yorick beschwört die Herrin des Nebels, die über 1050–3200 (Stufe 1–18) (+60% zusätzliches Leben) Leben und 50/75/100 (+30% zusätzlicher Angriffsschaden) magischen Angriffsschaden verfügt, und 2/3/4 Nebelgänger. Die Herrin erweckt automatisch weitere Nebelgänger, wenn Gegner in der Nähe sterben. Markiert gegnerische Champions durch ihre Angriffe. Wenn Yorick dem Ziel der Herrin Schaden zufügt, verursacht er magischen Schaden in Höhe von 2/2.5/3% des maximalen Lebens.\nNach 10 Sekunden kann Yorick diese Fähigkeit reaktivieren, um die Herrin freizulassen und sie auf die nächstgelegene Lane zu schicken.",
+            "details": "Herrin des Nebels\n30–90 (Stufe 1–18) Rüstung\n30–90 (Stufe 1–18) Magieresistenz\nErleidet 30% Schaden durch Lane-Vasallen.",
+            "markup": "Yorick beschwört die <keywordMajor>Herrin des Nebels</keywordMajor>, die über <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Stufe 1–18) (+60% zusätzliches Leben)</number> Leben</healing> und <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% zusätzlicher Angriffsschaden)</number>  magischen Angriffsschaden</magicDamage> verfügt, und <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>Nebelgänger</keywordMajor>. Die <keywordMajor>Herrin</keywordMajor> erweckt automatisch weitere <keywordMajor>Nebelgänger</keywordMajor>, wenn Gegner in der Nähe sterben. Markiert gegnerische Champions durch ihre Angriffe. Wenn Yorick dem Ziel der <keywordMajor>Herrin</keywordMajor> Schaden zufügt, verursacht er <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"RMarkDamagePercent\" unit=\"%\">2/2.5/3%</number> des maximalen Lebens.<br><br>Nach 10 Sekunden kann Yorick diese Fähigkeit <recast>reaktivieren</recast>, um die <keywordMajor>Herrin</keywordMajor> freizulassen und sie auf die nächstgelegene Lane zu schicken.",
+            "levelUp": [
+                {
+                    "name": "Angriffsschaden",
+                    "text": "50/75/100"
+                },
+                {
+                    "name": "Markierungsschaden",
+                    "text": "2/2.5/3%"
+                },
+                {
+                    "name": "Nebelgänger",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "MaidenADRatio": [
+                    0.3
+                ],
+                "MaidenHealthRatio": [
+                    0.6
+                ],
+                "MinionDamageTakenModifier": [
+                    0.3
+                ],
+                "RBigGhoulBonusAD": [
+                    50,
+                    75,
+                    100
+                ],
+                "RControlTime": [
+                    25000
+                ],
+                "RGhoulNumbers": [
+                    2,
+                    3,
+                    4
+                ],
+                "RMarkDamagePercent": [
+                    2,
+                    2.5,
+                    3
+                ],
+                "RMarkMaxDamage": [
+                    30
+                ],
+                "RRadius": [
+                    700
+                ],
+                "RSummonDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "YorickBigGhoulDamage": {
+                    "text": "50/75/100 (+30% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickBigGhoulHealth": {
+                    "text": "1050–3200 (Stufe 1–18) (+60% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1150,
+                                1250,
+                                1350,
+                                1450,
+                                1650,
+                                1850,
+                                2050,
+                                2250,
+                                2450,
+                                2700,
+                                2950,
+                                3200
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "60% zusätzliches Leben",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "YorickMaidenResists": {
+                    "text": "30–90 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "RMarkDamagePercent": [
+                            1.5,
+                            1.75,
+                            2
+                        ]
+                    },
+                    "description": "Yorick beschwört die Herrin des Nebels, die über 1050–3200 (Stufe 1–18) (+60% zusätzliches Leben) Leben und 50/75/100 (+30% zusätzlicher Angriffsschaden) magischen Angriffsschaden verfügt, und 2/3/4 Nebelgänger. Die Herrin erweckt automatisch weitere Nebelgänger, wenn Gegner in der Nähe sterben. Markiert gegnerische Champions durch ihre Angriffe. Wenn Yorick dem Ziel der Herrin Schaden zufügt, verursacht er magischen Schaden in Höhe von 1.5/1.75/2% des maximalen Lebens.\nNach 10 Sekunden kann Yorick diese Fähigkeit reaktivieren, um die Herrin freizulassen und sie auf die nächstgelegene Lane zu schicken.",
+                    "markup": "Yorick beschwört die <keywordMajor>Herrin des Nebels</keywordMajor>, die über <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Stufe 1–18) (+60% zusätzliches Leben)</number> Leben</healing> und <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% zusätzlicher Angriffsschaden)</number>  magischen Angriffsschaden</magicDamage> verfügt, und <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>Nebelgänger</keywordMajor>. Die <keywordMajor>Herrin</keywordMajor> erweckt automatisch weitere <keywordMajor>Nebelgänger</keywordMajor>, wenn Gegner in der Nähe sterben. Markiert gegnerische Champions durch ihre Angriffe. Wenn Yorick dem Ziel der <keywordMajor>Herrin</keywordMajor> Schaden zufügt, verursacht er <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"RMarkDamagePercent\" unit=\"%\">1.5/1.75/2%</number> des maximalen Lebens.<br><br>Nach 10 Sekunden kann Yorick diese Fähigkeit <recast>reaktivieren</recast>, um die <keywordMajor>Herrin</keywordMajor> freizulassen und sie auf die nächstgelegene Lane zu schicken."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Beschwören",
+        "Duellant"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01544
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

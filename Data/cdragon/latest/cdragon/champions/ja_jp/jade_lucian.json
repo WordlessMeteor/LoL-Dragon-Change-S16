@@ -1,0 +1,876 @@
+{
+    "id": 60236,
+    "alias": "Jade_Lucian",
+    "name": "ルシアン",
+    "title": "不浄殲滅者",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60236.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 18,
+        "armorPerLevel": 3,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 80,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 271,
+        "manaPerLevel": 41,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LucianPassive",
+            "name": "二挺拳銃",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_passive.png",
+            "ranks": 1,
+            "summary": "スキル使用後、次の通常攻撃で2回射撃を行う。",
+            "description": "スキルを使用するたび、6秒以内の次の通常攻撃が2回攻撃になる。\n2発目の弾丸は敵チャンピオンと建造物に対し50% 攻撃力の物理ダメージを与え、通常攻撃時効果を適用する。ミニオンとモンスターは2発目の弾丸から100% 攻撃力のダメージを受ける。",
+            "markup": "スキルを使用するたび、<number of=\"OnhitPassiveDuration\">6</number>秒以内の次の通常攻撃が2回攻撃になる。<br><br>2発目の弾丸は敵チャンピオンと建造物に対し<physicalDamage><number of=\"TotalDamage\">50% 攻撃力</number>の物理ダメージ</physicalDamage>を与え、通常攻撃時効果を適用する。ミニオンとモンスターは2発目の弾丸から<physicalDamage><number of=\"MinionDamage\">100% 攻撃力</number></physicalDamage>のダメージを受ける。",
+            "values": {
+                "NumAuto": [
+                    2
+                ],
+                "OnhitPassiveDuration": [
+                    6
+                ],
+                "PassiveADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "100% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% 攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_LucianPAttributionMissile",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPAttributionMissile2",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveAttack",
+                    "speed": 2800,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveShot",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveShotDummy",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LucianQ",
+            "name": "ピアシングライト",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 マナ",
+            "range": [
+                550
+            ],
+            "summary": "指定した敵ユニットへ光線を発射する。",
+            "description": "指定した敵ユニットに光線を発射し、その軌道上の敵ユニットに80/110/140/170/200 (+60/75/90/105/120% 増加攻撃力)の物理ダメージを与える。ミニオンには60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% 増加攻撃力)のダメージを与える。",
+            "markup": "指定した敵ユニットに光線を発射し、その軌道上の敵ユニットに<physicalDamage><number of=\"TotalDamage\">80/110/140/170/200 (+60/75/90/105/120% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。ミニオンには<physicalDamage><number of=\"{341aec2a}\">60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% 増加攻撃力)</number>のダメージ</physicalDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "増加攻撃力",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BonusADRatio": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "MinionPenalty": [
+                    0.75
+                ],
+                "Range": [
+                    1150
+                ],
+                "Width": [
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+60/75/90/105/120% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60/75/90/105/120% 増加攻撃力",
+                            "values": [
+                                0.6,
+                                0.75,
+                                0.9,
+                                1.05,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{341aec2a}": {
+                    "text": "60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                82.5,
+                                105,
+                                127.5,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45/56.25/67.5/78.75/90% 増加攻撃力",
+                            "values": [
+                                0.45,
+                                0.5625,
+                                0.675,
+                                0.7875,
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LucianW",
+            "name": "アーデントブレイズ",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 マナ",
+            "range": [
+                1000
+            ],
+            "summary": "星形に爆発して敵にマークを付与するミサイルを発射する。マークを付与した敵を攻撃すると、移動速度が増加する。",
+            "description": "敵に命中するか、射程の限界に達すると爆発する弾を発射する。爆発により60/100/140/180/220 (+90% 魔力) (+60% 増加攻撃力)の魔法ダメージを与え、敵に6秒間マークを付与する。\nマークが付与された対象にダメージを与えると、2秒間40の移動速度を獲得する。",
+            "markup": "敵に命中するか、射程の限界に達すると爆発する弾を発射する。爆発により<magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+90% 魔力) (+60% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与え、敵に<number of=\"DebuffDuration\">6</number>秒間マークを付与する。<br><br>マークが付与された対象にダメージを与えると、<number of=\"BuffDuration\">2</number>秒間<speed><number of=\"MoveSpeedAmount\">40</number>の移動速度</speed>を獲得する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "CrossWidth": [
+                    110
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "ImpactRangeCheck": [
+                    700
+                ],
+                "MinimumRange": [
+                    350
+                ],
+                "MoveSpeedAmount": [
+                    40
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/100/140/180/220 (+90% 魔力) (+60% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔力",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 増加攻撃力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3,
+            "missiles": [
+                {
+                    "spell": "Jade_LucianWMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LucianE",
+            "name": "スライド",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                45,
+                30,
+                15,
+                0
+            ],
+            "costText": "60/45/30/15/0 マナ",
+            "range": [
+                445
+            ],
+            "summary": "短距離をダッシュし、すべてのスロウ効果を解除する。",
+            "description": "短距離をダッシュし、すべてのスロウ効果を解除する。二挺掃射の発動中に敵をキルすると、スライドのクールダウンが解消される。",
+            "markup": "短距離をダッシュし、すべての<status>スロウ効果</status>を解除する。<spellName>二挺掃射</spellName>の発動中に敵をキルすると、<spellName>スライド</spellName>のクールダウンが解消される。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/45/30/15/0"
+                }
+            ],
+            "values": {
+                "CDRefundBase": [
+                    1
+                ],
+                "CDRefundChampion": [
+                    2
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxDistance": [
+                    425
+                ],
+                "MinDistance": [
+                    200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                445
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LucianR",
+            "name": "二挺掃射",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                75,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                1400
+            ],
+            "summary": "二挺拳銃を構えて弾丸を高速で連射する。",
+            "description": "3秒間、一定方向に素早く射撃しながら自由に移動する。弾丸は最初に当たった敵に命中し、それぞれに40/50/60 (+10% 魔力) (+25% 増加攻撃力)の物理ダメージを与える。射撃回数は攻撃速度に応じて増加する。\n合計12.44/13.42/14.41 (+4.93/5.92/6.91 × 増加攻撃速度)発以上: 497.4/671.1/864.54 (+124.35/134.22/144.09% 魔力) (+310.88/335.55/360.23% 増加攻撃力) (+197.4/296.1/414.54 × 増加攻撃速度) (+49.35/59.22/69.09% 魔力 × 増加攻撃速度) (+123.38/148/172.73% 増加攻撃力 × 増加攻撃速度)の物理ダメージ\n二挺掃射は、ミニオンに400%のダメージを与える。",
+            "details": "ルシアンは二挺掃射中にスライドを使える。\n二挺掃射を再発動すれば早期キャンセルできる。",
+            "markup": "<number of=\"Duration\">3</number>秒間、一定方向に素早く射撃しながら自由に移動する。弾丸は最初に当たった敵に命中し、それぞれに<physicalDamage><number of=\"DamagePerBullet\">40/50/60 (+10% 魔力) (+25% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。射撃回数は<attackSpeed>攻撃速度</attackSpeed>に応じて増加する。<br><br>合計<number of=\"TotalNumShots\">12.44/13.42/14.41 (+4.93/5.92/6.91 × 増加攻撃速度)</number>発以上: <physicalDamage><number of=\"TotalDamage\">497.4/671.1/864.54 (+124.35/134.22/144.09% 魔力) (+310.88/335.55/360.23% 増加攻撃力) (+197.4/296.1/414.54 × 増加攻撃速度) (+49.35/59.22/69.09% 魔力 × 増加攻撃速度) (+123.38/148/172.73% 増加攻撃力 × 増加攻撃速度)</number>の物理ダメージ</physicalDamage><br><spellName>二挺掃射</spellName>は、ミニオンに<attention><number of=\"PercentDamageAmpToMinions\" unit=\"%\">400%</number></attention>のダメージを与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "40/50/60"
+                },
+                {
+                    "name": "攻撃速度反映率",
+                    "text": "2.5/3/3.5"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "ASConstant": [
+                    2.5
+                ],
+                "ASScaling": [
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "BaseDamage": [
+                    40,
+                    50,
+                    60
+                ],
+                "DamageADRatio": [
+                    0.25
+                ],
+                "DamageAPRatio": [
+                    0.1
+                ],
+                "Duration": [
+                    3
+                ],
+                "LegacyUltAttackSpeed": [
+                    0.658
+                ],
+                "PercentDamageAmpToMinions": [
+                    400
+                ],
+                "RangeCheck": [
+                    1050
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "UltiAS": [
+                    3
+                ],
+                "VisionBubbleDuration": [
+                    0.25
+                ],
+                "VisionBubbleRadius": [
+                    125
+                ]
+            },
+            "formulas": {
+                "DamagePerBullet": {
+                    "text": "40/50/60 (+10% 魔力) (+25% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔力",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% 増加攻撃力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "ShotsPerSecond": {
+                    "text": "4.14/4.47/4.8 (+1.65/1.97/2.3 × 増加攻撃速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                4.145,
+                                4.474,
+                                4.803
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.65/1.97/2.3 × 増加攻撃速度",
+                            "values": [
+                                1.645,
+                                1.974,
+                                2.303
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "497.4/671.1/864.54 (+124.35/134.22/144.09% 魔力) (+310.88/335.55/360.23% 増加攻撃力) (+197.4/296.1/414.54 × 増加攻撃速度) (+49.35/59.22/69.09% 魔力 × 増加攻撃速度) (+123.38/148/172.73% 増加攻撃力 × 増加攻撃速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                497.4,
+                                671.1,
+                                864.54
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "124.35/134.22/144.09% 魔力",
+                            "values": [
+                                1.2435,
+                                1.3422,
+                                1.4409
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus attack speed",
+                            "text": "49.35/59.22/69.09% 魔力 × 増加攻撃速度",
+                            "values": [
+                                0.4935,
+                                0.5922,
+                                0.6909
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "310.88/335.55/360.23% 増加攻撃力",
+                            "values": [
+                                3.10875,
+                                3.3555,
+                                3.60225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus attack speed",
+                            "text": "123.38/148/172.73% 増加攻撃力 × 増加攻撃速度",
+                            "values": [
+                                1.23375,
+                                1.4805,
+                                1.72725
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "197.4/296.1/414.54 × 増加攻撃速度",
+                            "values": [
+                                197.4,
+                                296.1,
+                                414.54
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumShots": {
+                    "text": "12.44/13.42/14.41 (+4.93/5.92/6.91 × 増加攻撃速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                12.435,
+                                13.422,
+                                14.409
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "4.93/5.92/6.91 × 増加攻撃速度",
+                            "values": [
+                                4.935,
+                                5.922,
+                                6.909
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_LucianRMissile",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianRMissileOffhand",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1400
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1400
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "機動性",
+        "バースト"
+    ],
+    "attack": {
+        "castTime": 0.23510972,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LucianBasicAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianCritAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianCritAttack2",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianPassiveAttack",
+            "probability": 0,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LucianBasicAttack2",
+            "probability": 1,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LucianPassiveAttack",
+            "probability": 0,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

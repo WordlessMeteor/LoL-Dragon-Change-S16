@@ -1,0 +1,1762 @@
+{
+    "id": 84,
+    "alias": "Akali",
+    "name": "Akali",
+    "title": "l'assassina solitaria",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/84.png",
+    "resource": "Energia",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 119,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 37,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AkaliP",
+            "name": "Marchio dell'assassino",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_p.png",
+            "ranks": 1,
+            "summary": "Infliggere danni magici a un campione crea un anello di energia intorno a lui. Uscire dall'anello potenzia l'attacco successivo di Akali, conferendogli gittata e danni bonus.",
+            "description": "Quando Akali colpisce un campione nemico con un'abilità, rivela un'area ad anello intorno al bersaglio per 4 secondi e ottiene 30/40/50/60% (Livello 1/6/11/16) velocità di movimento per spostarsi verso di essa. Entrare nell'anello raddoppia la gittata del prossimo attacco di Akali, che infligge 35–182 (Livello 1–18) (+55% potere magico) (+60% attacco fisico bonus) danni magici aggiuntivi.",
+            "details": "Quando attraversa l'anello, Akali ottiene velocità di movimento verso i nemici.",
+            "markup": "Quando Akali colpisce un campione nemico con un'abilità, rivela un'area ad anello intorno al bersaglio per 4 secondi e ottiene <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (Livello 1/6/11/16)</number> velocità di movimento</speed> per spostarsi verso di essa. Entrare nell'anello raddoppia la gittata del prossimo attacco di Akali, che infligge <magicDamage><number of=\"Damage\">35–182 (Livello 1–18) (+55% potere magico) (+60% attacco fisico bonus)</number> danni magici</magicDamage> aggiuntivi.",
+            "values": {
+                "Level1MS": [
+                    0.3
+                ],
+                "MSAdditionalBonusAtThreshold": [
+                    0.1
+                ],
+                "MSBonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "PassiveAPRatio": [
+                    0.55
+                ],
+                "PassiveBADRatio": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "35–182 (Livello 1–18) (+55% potere magico) (+60% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38,
+                                41,
+                                44,
+                                47,
+                                50,
+                                53,
+                                62,
+                                71,
+                                80,
+                                89,
+                                98,
+                                107,
+                                122,
+                                137,
+                                152,
+                                167,
+                                182
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% potere magico",
+                            "values": [
+                                0.55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% attacco fisico bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "EnergyRestore": {
+                    "text": "0",
+                    "parts": []
+                },
+                "PassiveSpeedBonus": {
+                    "text": "30/40/50/60% (Livello 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (Livello 1–18) (+65% potere magico) (+60% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% potere magico",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% attacco fisico bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Quando Akali colpisce un campione nemico con un'abilità, rivela un'area ad anello intorno al bersaglio per 4 secondi e ottiene 30/40/50/60% (Livello 1/6/11/16) velocità di movimento per spostarsi verso di essa. Entrare nell'anello raddoppia la gittata del prossimo attacco di Akali, che infligge 35–182 (Livello 1–18) (+65% potere magico) (+60% attacco fisico bonus) danni magici aggiuntivi.",
+                    "markup": "Quando Akali colpisce un campione nemico con un'abilità, rivela un'area ad anello intorno al bersaglio per 4 secondi e ottiene <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (Livello 1/6/11/16)</number> velocità di movimento</speed> per spostarsi verso di essa. Entrare nell'anello raddoppia la gittata del prossimo attacco di Akali, che infligge <magicDamage><number of=\"Damage\">35–182 (Livello 1–18) (+65% potere magico) (+60% attacco fisico bonus)</number> danni magici</magicDamage> aggiuntivi."
+                },
+                "CHERRY": {
+                    "values": {
+                        "Level1MS": [
+                            0.4
+                        ],
+                        "MSAdditionalBonusAtThreshold": [
+                            0.15
+                        ],
+                        "PassiveAPRatio": [
+                            0.65
+                        ],
+                        "PassiveBADRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (Livello 1–18) (+65% potere magico) (+70% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% potere magico",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% attacco fisico bonus",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveSpeedBonus": {
+                            "text": "40/55/70/85% (Livello 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.85,
+                                        0.85,
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Quando Akali colpisce un campione nemico con un'abilità, rivela un'area ad anello intorno al bersaglio per 4 secondi e ottiene 40/55/70/85% (Livello 1/6/11/16) velocità di movimento per spostarsi verso di essa. Entrare nell'anello raddoppia la gittata del prossimo attacco di Akali, che infligge 35–182 (Livello 1–18) (+65% potere magico) (+70% attacco fisico bonus) danni magici aggiuntivi.",
+                    "markup": "Quando Akali colpisce un campione nemico con un'abilità, rivela un'area ad anello intorno al bersaglio per 4 secondi e ottiene <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">40/55/70/85% (Livello 1/6/11/16)</number> velocità di movimento</speed> per spostarsi verso di essa. Entrare nell'anello raddoppia la gittata del prossimo attacco di Akali, che infligge <magicDamage><number of=\"Damage\">35–182 (Livello 1–18) (+65% potere magico) (+70% attacco fisico bonus)</number> danni magici</magicDamage> aggiuntivi."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (Livello 1–18) (+65% potere magico) (+60% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% potere magico",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% attacco fisico bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Quando Akali colpisce un campione nemico con un'abilità, rivela un'area ad anello intorno al bersaglio per 4 secondi e ottiene 30/40/50/60% (Livello 1/6/11/16) velocità di movimento per spostarsi verso di essa. Entrare nell'anello raddoppia la gittata del prossimo attacco di Akali, che infligge 35–182 (Livello 1–18) (+65% potere magico) (+60% attacco fisico bonus) danni magici aggiuntivi.",
+                    "markup": "Quando Akali colpisce un campione nemico con un'abilità, rivela un'area ad anello intorno al bersaglio per 4 secondi e ottiene <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (Livello 1/6/11/16)</number> velocità di movimento</speed> per spostarsi verso di essa. Entrare nell'anello raddoppia la gittata del prossimo attacco di Akali, che infligge <magicDamage><number of=\"Damage\">35–182 (Livello 1–18) (+65% potere magico) (+60% attacco fisico bonus)</number> danni magici</magicDamage> aggiuntivi."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "AkaliQ",
+            "name": "Attacco a cinque punte",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_q.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                110,
+                100,
+                90,
+                80,
+                70
+            ],
+            "costText": "110/100/90/80/70 Energia",
+            "range": [
+                550
+            ],
+            "summary": "Akali lancia cinque kunai, rallentando e infliggendo danni in base al suo attacco fisico bonus e al suo potere magico.",
+            "description": "Akali lancia i kunai in un arco, infliggendo 45/70/95/120/145 (+65% attacco fisico) (+60% potere magico) danni magici e rallentando i nemici sulla punta del 50% per 0.5 secondi.",
+            "markup": "Akali lancia i kunai in un arco, infliggendo <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% attacco fisico) (+60% potere magico)</number> danni magici</magicDamage> e <status>rallentando</status> i nemici sulla punta del <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number> per <number of=\"SlowDuration\">0.5</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Costo in Energia",
+                    "text": "110/100/90/80/70"
+                },
+                {
+                    "name": "Danni",
+                    "text": "45/70/95/120/145"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamageNamed": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BonusDamageToMinions": [
+                    1
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercentage": [
+                    0.5
+                ],
+                "tADRatio": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+65% attacco fisico) (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% attacco fisico",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "45/70/95/120/145 (+65% attacco fisico) (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% attacco fisico",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "45/70/95/120/145 (+65% attacco fisico) (+70% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% attacco fisico",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% potere magico",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "45/70/95/120/145 (+65% attacco fisico) (+70% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% attacco fisico",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% potere magico",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali lancia i kunai in un arco, infliggendo 45/70/95/120/145 (+65% attacco fisico) (+70% potere magico) danni magici e rallentando i nemici sulla punta del 50% per 0.5 secondi.",
+                    "markup": "Akali lancia i kunai in un arco, infliggendo <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% attacco fisico) (+70% potere magico)</number> danni magici</magicDamage> e <status>rallentando</status> i nemici sulla punta del <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number> per <number of=\"SlowDuration\">0.5</number> secondi."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamageNamed": [
+                            70,
+                            100,
+                            130,
+                            160,
+                            190
+                        ],
+                        "tAD Ratio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/100/130/160/190 (+65% attacco fisico) (+75% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% attacco fisico",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% potere magico",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "70/100/130/160/190 (+65% attacco fisico) (+75% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% attacco fisico",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% potere magico",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali lancia i kunai in un arco, infliggendo 70/100/130/160/190 (+65% attacco fisico) (+75% potere magico) danni magici e rallentando i nemici sulla punta del 50% per 0.5 secondi.",
+                    "markup": "Akali lancia i kunai in un arco, infliggendo <magicDamage><number of=\"Damage\">70/100/130/160/190 (+65% attacco fisico) (+75% potere magico)</number> danni magici</magicDamage> e <status>rallentando</status> i nemici sulla punta del <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number> per <number of=\"SlowDuration\">0.5</number> secondi."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "45/70/95/120/145 (+65% attacco fisico) (+70% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% attacco fisico",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% potere magico",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "45/70/95/120/145 (+65% attacco fisico) (+70% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% attacco fisico",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% potere magico",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali lancia i kunai in un arco, infliggendo 45/70/95/120/145 (+65% attacco fisico) (+70% potere magico) danni magici e rallentando i nemici sulla punta del 50% per 0.5 secondi.",
+                    "markup": "Akali lancia i kunai in un arco, infliggendo <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% attacco fisico) (+70% potere magico)</number> danni magici</magicDamage> e <status>rallentando</status> i nemici sulla punta del <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number> per <number of=\"SlowDuration\">0.5</number> secondi."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "AkaliQSpellPassive",
+                    "name": "Marchio dell'assassino",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "Infliggere danni magici a un campione crea un anello di energia intorno a lui. Uscire dall'anello potenzia l'attacco successivo di Akali, conferendogli gittata e danni bonus.",
+                    "description": "Quando Akali colpisce un campione nemico con un'abilità, rivela un'area ad anello intorno al bersaglio per 4 secondi e ottiene 40/50/60/70% (Livello 1/6/11/16) velocità di movimento per spostarsi verso di essa. Entrare nell'anello raddoppia la gittata del prossimo attacco di Akali, che infligge 39–180 (Livello 1–18) (+50% potere magico) (+60% attacco fisico bonus) danni magici aggiuntivi.",
+                    "details": "Quando attraversa l'anello, Akali ottiene velocità di movimento verso i nemici.",
+                    "markup": "Quando Akali colpisce un campione nemico con un'abilità, rivela un'area ad anello intorno al bersaglio per 4 secondi e ottiene <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">40/50/60/70% (Livello 1/6/11/16)</number> velocità di movimento</speed> per spostarsi verso di essa. Entrare nell'anello raddoppia la gittata del prossimo attacco di Akali, che infligge <magicDamage><number of=\"Damage\">39–180 (Livello 1–18) (+50% potere magico) (+60% attacco fisico bonus)</number> danni magici</magicDamage> aggiuntivi.",
+                    "formulas": {
+                        "Damage": {
+                            "text": "39–180 (Livello 1–18) (+50% potere magico) (+60% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        39,
+                                        42,
+                                        45,
+                                        48,
+                                        51,
+                                        54,
+                                        57,
+                                        60,
+                                        69,
+                                        78,
+                                        87,
+                                        96,
+                                        105,
+                                        120,
+                                        135,
+                                        150,
+                                        165,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% potere magico",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% attacco fisico bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "EnergyRestore": {
+                            "text": "10/15/20 (Livello 1/8/13)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        15,
+                                        15,
+                                        15,
+                                        15,
+                                        15,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveSpeedBonus": {
+                            "text": "40/50/60/70% (Livello 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.7,
+                                        0.7,
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "missiles": [
+                        {
+                            "spell": "AkaliQMis",
+                            "speed": 99999,
+                            "width": 10,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis0",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis1",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis2",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis3",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis4",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis5",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        }
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliQMis",
+                    "speed": 99999,
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis0",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis1",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis2",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis3",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis4",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis5",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AkaliW",
+            "name": "Velo di penombra",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "costText": "Ripristina 100 energia",
+            "range": [
+                350
+            ],
+            "summary": "Akali lascia una copertura di fumo e ottiene momentaneamente velocità di movimento. Dentro il Velo, Akali ottiene Invisibilità e non può essere bersaglio di attacchi e abilità nemici. Attaccare o utilizzare abilità svela brevemente la sua presenza.",
+            "description": "Akali lascia una bomba fumogena che genera una cortina di fumo dalla durata di 5/5.5/6/6.5/7 secondi e le conferisce 30/35/40/45/50% velocità di movimento, che decresce nell'arco di 2 secondi.\nMentre il Velo è attivo, l'energia massima di Akali aumenta di 100.\nMentre è all'interno del fumo, Akali è invisibile.",
+            "details": "Le unità invisibili non possono essere rivelate, se non dalle torri o da Visione magica.",
+            "markup": "Akali lascia una bomba fumogena che genera una cortina di fumo dalla durata di <number of=\"BaseDuration\">5/5.5/6/6.5/7</number> secondi e le conferisce <speed><number of=\"MovementSpeed\" unit=\"%\">30/35/40/45/50%</number> velocità di movimento</speed>, che decresce nell'arco di <number of=\"MovementSpeedDuration\">2</number> secondi.<br><br>Mentre il Velo è attivo, l'energia massima di Akali aumenta di <number of=\"EnergyRestore\">100</number>. <br><br>Mentre è all'interno del fumo, Akali è <keywordStealth>invisibile</keywordStealth>.",
+            "levelUp": [
+                {
+                    "name": "Velocità di movimento",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Durata",
+                    "text": "5/5.5/6/6.5/7"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "BaseDuration": [
+                    5,
+                    5.5,
+                    6,
+                    6.5,
+                    7
+                ],
+                "CherryBonusHaste": [
+                    30
+                ],
+                "CloudRadius": [
+                    140
+                ],
+                "EnergyRestore": [
+                    100
+                ],
+                "MaxDuration": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "MovementSpeed": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "{955fbaa3}": {
+                    "text": "1/0.9/0.825/0.725/0.625 (Livello 1/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.825,
+                                0.825,
+                                0.825,
+                                0.725,
+                                0.725,
+                                0.725,
+                                0.625,
+                                0.625,
+                                0.625
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EnergyRestore": [
+                            200
+                        ],
+                        "MovementSpeed": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "Akali lascia una bomba fumogena che genera una cortina di fumo dalla durata di 5/5.5/6/6.5/7 secondi e le conferisce 40/45/50/55/60% velocità di movimento, che decresce nell'arco di 2 secondi.\nMentre il Velo è attivo, l'energia massima di Akali aumenta di 200.\nMentre è all'interno del fumo, Akali è invisibile.",
+                    "markup": "Akali lascia una bomba fumogena che genera una cortina di fumo dalla durata di <number of=\"BaseDuration\">5/5.5/6/6.5/7</number> secondi e le conferisce <speed><number of=\"MovementSpeed\" unit=\"%\">40/45/50/55/60%</number> velocità di movimento</speed>, che decresce nell'arco di <number of=\"MovementSpeedDuration\">2</number> secondi.<br><br>Mentre il Velo è attivo, l'energia massima di Akali aumenta di <number of=\"EnergyRestore\">200</number>. <br><br>Mentre è all'interno del fumo, Akali è <keywordStealth>invisibile</keywordStealth>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliWSmokeMissile",
+                    "movement": "physics",
+                    "speed": 150,
+                    "width": 205,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeMissileRiver",
+                    "movement": "physics",
+                    "speed": 150,
+                    "width": 205,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeParentRiver",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AkaliE",
+            "name": "Capriola shuriken",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Energia",
+            "range": [
+                825
+            ],
+            "summary": "Fa una capriola all'indietro e lancia uno shuriken in avanti, infliggendo danni magici. Il primo nemico o nuvola di fumo colpiti vengono marchiati. Rilancia per scattare verso il bersaglio marchiato, infliggendo danni aggiuntivi.",
+            "description": "Akali fa una capriola all'indietro e lancia uno shuriken, che infligge 21/42/63/84/105 (+30% attacco fisico) (+33% potere magico) danni fisici e marchia il primo nemico o la prima nuvola di fumo che colpisce. Akali può rilanciare questa abilità una volta per scattare verso il bersaglio marchiato, infliggendo 49/98/147/196/245 (+70% attacco fisico) (+77% potere magico) danni magici.",
+            "markup": "Akali fa una capriola all'indietro e lancia uno shuriken, che infligge <magicDamage><number of=\"E1Damage\">21/42/63/84/105 (+30% attacco fisico) (+33% potere magico)</number> danni fisici</magicDamage> e marchia il primo nemico o la prima nuvola di fumo che colpisce. Akali può <recast>rilanciare</recast> questa abilità una volta per scattare verso il bersaglio marchiato, infliggendo <magicDamage><number of=\"E2DamageCalc\">49/98/147/196/245 (+70% attacco fisico) (+77% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "16/14.5/13/11.5/10"
+                },
+                {
+                    "name": "Danni base",
+                    "text": "70/140/210/280/350"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    140,
+                    210,
+                    280,
+                    350
+                ],
+                "E1PercentageOfTotal": [
+                    0.3
+                ],
+                "E2PercentageOfTotal": [
+                    0.7
+                ],
+                "SelfKnockbackRange": [
+                    400
+                ],
+                "TotalADRatio": [
+                    1
+                ],
+                "TotalAPRatio": [
+                    1.1
+                ]
+            },
+            "formulas": {
+                "E1Damage": {
+                    "text": "21/42/63/84/105 (+30% attacco fisico) (+33% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                21,
+                                42,
+                                63,
+                                84,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% attacco fisico",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33% potere magico",
+                            "values": [
+                                0.33
+                            ]
+                        }
+                    ]
+                },
+                "E2DamageCalc": {
+                    "text": "49/98/147/196/245 (+70% attacco fisico) (+77% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                49,
+                                98,
+                                147,
+                                196,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% attacco fisico",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "77% potere magico",
+                            "values": [
+                                0.77
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliEMis",
+                    "speed": 1900,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AkaliR",
+            "name": "Esecuzione perfetta",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                675
+            ],
+            "summary": "Akali balza in una direzione, danneggiando i nemici che colpisce. Rilancio: Akali scatta in una direzione, giustiziando tutti i nemici che colpisce.",
+            "description": "Akali supera con un salto il campione nemico bersaglio, infliggendo 110/220/330 (+30% potere magico) (+50% attacco fisico bonus) danni magici a tutti i nemici nella traiettoria.\nAkali può rilanciare quest'abilità dopo 2.5 secondi per eseguire uno slancio perforante, scattando e infliggendo da 70/140/210 (+30% potere magico) a 210/420/630 (+90% potere magico) danni magici in base alla salute mancante.",
+            "details": "Infligge danni fisici ai nemici con meno del 30% di salute.",
+            "markup": "Akali supera con un salto il campione nemico bersaglio, infliggendo <magicDamage><number of=\"Cast1Damage\">110/220/330 (+30% potere magico) (+50% attacco fisico bonus)</number> danni magici</magicDamage> a tutti i nemici nella traiettoria. <br><br>Akali può <recast>rilanciare</recast> quest'abilità dopo <number of=\"CooldownBetweenCasts\">2.5</number> secondi per eseguire uno slancio perforante, scattando e infliggendo da <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+30% potere magico)</number></magicDamage> a <magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+90% potere magico)</number> danni magici</magicDamage> in base alla salute mancante.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Danni iniziali",
+                    "text": "110/220/330"
+                },
+                {
+                    "name": "Danni minimi",
+                    "text": "70/140/210"
+                },
+                {
+                    "name": "Danni massimi",
+                    "text": "210/420/630"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    110,
+                    220,
+                    330
+                ],
+                "CooldownBetweenCasts": [
+                    2.5
+                ],
+                "DashDistance": [
+                    715
+                ],
+                "MaxExecuteThreshold": [
+                    0.3
+                ],
+                "R1ADRatio": [
+                    0.5
+                ],
+                "R1APRatio": [
+                    0.3
+                ],
+                "R2APRatio": [
+                    0.3
+                ],
+                "R2BaseDamage": [
+                    70,
+                    140,
+                    210
+                ]
+            },
+            "formulas": {
+                "Cast1Damage": {
+                    "text": "110/220/330 (+30% potere magico) (+50% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                220,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% attacco fisico bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Cast2DamageMax": {
+                    "text": "210/420/630 (+90% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                210,
+                                420,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% potere magico",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Cast2DamageMin": {
+                    "text": "70/140/210 (+30% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                140,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% potere magico) (+50% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% potere magico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% attacco fisico bonus",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% potere magico",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% potere magico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali supera con un salto il campione nemico bersaglio, infliggendo 110/220/330 (+40% potere magico) (+50% attacco fisico bonus) danni magici a tutti i nemici nella traiettoria.\nAkali può rilanciare quest'abilità dopo 2.5 secondi per eseguire uno slancio perforante, scattando e infliggendo da 70/140/210 (+40% potere magico) a 210/420/630 (+120% potere magico) danni magici in base alla salute mancante.",
+                    "markup": "Akali supera con un salto il campione nemico bersaglio, infliggendo <magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% potere magico) (+50% attacco fisico bonus)</number> danni magici</magicDamage> a tutti i nemici nella traiettoria. <br><br>Akali può <recast>rilanciare</recast> quest'abilità dopo <number of=\"CooldownBetweenCasts\">2.5</number> secondi per eseguire uno slancio perforante, scattando e infliggendo da <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% potere magico)</number></magicDamage> a <magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% potere magico)</number> danni magici</magicDamage> in base alla salute mancante."
+                },
+                "CHERRY": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% potere magico) (+50% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% potere magico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% attacco fisico bonus",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% potere magico",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% potere magico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali supera con un salto il campione nemico bersaglio, infliggendo 110/220/330 (+40% potere magico) (+50% attacco fisico bonus) danni magici a tutti i nemici nella traiettoria.\nAkali può rilanciare quest'abilità dopo 2.5 secondi per eseguire uno slancio perforante, scattando e infliggendo da 70/140/210 (+40% potere magico) a 210/420/630 (+120% potere magico) danni magici in base alla salute mancante.",
+                    "markup": "Akali supera con un salto il campione nemico bersaglio, infliggendo <magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% potere magico) (+50% attacco fisico bonus)</number> danni magici</magicDamage> a tutti i nemici nella traiettoria. <br><br>Akali può <recast>rilanciare</recast> quest'abilità dopo <number of=\"CooldownBetweenCasts\">2.5</number> secondi per eseguire uno slancio perforante, scattando e infliggendo da <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% potere magico)</number></magicDamage> a <magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% potere magico)</number> danni magici</magicDamage> in base alla salute mancante."
+                },
+                "KIWI": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% potere magico) (+50% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% potere magico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% attacco fisico bonus",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% potere magico",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% potere magico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali supera con un salto il campione nemico bersaglio, infliggendo 110/220/330 (+40% potere magico) (+50% attacco fisico bonus) danni magici a tutti i nemici nella traiettoria.\nAkali può rilanciare quest'abilità dopo 2.5 secondi per eseguire uno slancio perforante, scattando e infliggendo da 70/140/210 (+40% potere magico) a 210/420/630 (+120% potere magico) danni magici in base alla salute mancante.",
+                    "markup": "Akali supera con un salto il campione nemico bersaglio, infliggendo <magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% potere magico) (+50% attacco fisico bonus)</number> danni magici</magicDamage> a tutti i nemici nella traiettoria. <br><br>Akali può <recast>rilanciare</recast> quest'abilità dopo <number of=\"CooldownBetweenCasts\">2.5</number> secondi per eseguire uno slancio perforante, scattando e infliggendo da <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% potere magico)</number></magicDamage> a <magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% potere magico)</number> danni magici</magicDamage> in base alla salute mancante."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                675
+            ],
+            "displayRange": [
+                675
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilità",
+        "Raffica"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03563
+        },
+        {
+            "position": "TOP",
+            "share": 0.01621
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AkaliBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "AkaliCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AkaliBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,852 @@
+{
+    "id": 41,
+    "alias": "Gangplank",
+    "name": "Gangplank",
+    "title": "Hiểm Họa Vùng Saltwater",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/41.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GangplankPassive",
+            "name": "Thử Lửa",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_passive.png",
+            "ranks": 1,
+            "summary": "Cứ sau vài giây, đòn đánh cận chiến của Gangplank sẽ thiêu đốt kẻ địch.",
+            "description": "Đòn đánh cận chiến của Gangplank thiêu đốt mục tiêu, gây thêm 50–250 (Cấp độ 1–18) (+100% SMCK cộng thêm) sát thương chuẩn trong 2.5 giây và tăng cho Gangplank 15–30% (Cấp độ 1–18) Tốc độ Di chuyển trong 2 giây.\nPhá hủy Thùng Thuốc Súng sẽ hoàn trả Hồi chiêu và tăng cho Gangplank cùng lượng Tốc độ Di chuyển.",
+            "details": "Gây 50% sát thương lên trụ.\nĐàm Phán không áp dụng Kỹ Năng này.",
+            "markup": "Đòn đánh cận chiến của Gangplank thiêu đốt mục tiêu, gây thêm <trueDamage><number of=\"TotalDamage\">50–250 (Cấp độ 1–18) (+100% SMCK cộng thêm)</number> sát thương chuẩn</trueDamage> trong <number of=\"DoTDuration\">2.5</number> giây và tăng cho Gangplank <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15–30% (Cấp độ 1–18)</number> Tốc độ Di chuyển</speed> trong <number of=\"MoveSpeedDuration\">2</number> giây.<br><br>Phá hủy <keywordMajor>Thùng Thuốc Súng</keywordMajor> sẽ hoàn trả Hồi chiêu và tăng cho Gangplank cùng lượng <speed>Tốc độ Di chuyển</speed>.",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Cooldown": [
+                    15
+                ],
+                "DoTDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "TurretDamageMult": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "15–30% (Cấp độ 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.158824,
+                                0.167647,
+                                0.176471,
+                                0.185294,
+                                0.194118,
+                                0.202941,
+                                0.211765,
+                                0.220588,
+                                0.229412,
+                                0.238235,
+                                0.247059,
+                                0.255882,
+                                0.264706,
+                                0.273529,
+                                0.282353,
+                                0.291176,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–250 (Cấp độ 1–18) (+100% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                61.7647,
+                                73.5294,
+                                85.2941,
+                                97.0588,
+                                108.824,
+                                120.588,
+                                132.353,
+                                144.118,
+                                155.882,
+                                167.647,
+                                179.412,
+                                191.176,
+                                202.941,
+                                214.706,
+                                226.471,
+                                238.235,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            10
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GangplankQWrapper",
+            "name": "Đàm Phán",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4.5
+            ],
+            "cost": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "50/45/40/35/30 Năng Lượng",
+            "range": [
+                625
+            ],
+            "summary": "Bắn mục tiêu, cướp được thêm Vàng cho mỗi đơn vị địch bị tiêu diệt",
+            "description": "Gangplank bắn ra một viên đạn, gây 10/40/70/100/130 (+100% SMCK) sát thương vật lý. Nếu hạ gục mục tiêu, Gangplank nhận thêm 3/4/5/6/7 Vàng và 4/5/6/7/8 Ngân Xà.\nGangplank có thể sử dụng Ngân Xà tại cửa hàng để nâng cấp Mưa Đại Bác.",
+            "details": "Phát bắn áp dụng hiệu ứng Trên Đòn Đánh (trừ Thử Lửa) và có thể chí mạng gây 20/80/140/200/260 (+200% SMCK) sát thương vật lý.",
+            "markup": "Gangplank bắn ra một viên đạn, gây <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% SMCK)</number> sát thương vật lý</physicalDamage>. Nếu hạ gục mục tiêu, Gangplank nhận thêm 3/4/5/6/7 Vàng và 4/5/6/7/8 Ngân Xà.<br><br>Gangplank có thể sử dụng Ngân Xà tại cửa hàng để nâng cấp <spellName>Mưa Đại Bác</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Vàng cướp được",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "Ngân Xà cướp được",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "CherryRatio": [
+                    0.07
+                ],
+                "CritDamageMod": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldProc": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "ManaRefundPercent": [
+                    0
+                ],
+                "PlunderThreshold": [
+                    500
+                ],
+                "SSProc": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "SpellDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "ShotCrit": {
+                    "text": "20/80/140/200/260 (+200% SMCK)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/80/140/200/260",
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "ShotDamage": {
+                    "text": "10/40/70/100/130 (+100% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Gangplank bắn ra một viên đạn, gây 10/40/70/100/130 (+100% SMCK) sát thương vật lý. Khi sử dụng lên Tướng, Gangplank kiếm được số Vàng và Ngân Xà bằng với 7% lượng sát thương gây ra. Nếu hạ gục mục tiêu, Gangplank nhận thêm 3/4/5/6/7 Vàng và 4/5/6/7/8 Ngân Xà.\nGangplank có thể sử dụng Ngân Xà tại cửa hàng để nâng cấp Mưa Đại Bác.",
+                    "markup": "Gangplank bắn ra một viên đạn, gây <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% SMCK)</number> sát thương vật lý</physicalDamage>. Khi sử dụng lên Tướng, Gangplank kiếm được số Vàng và Ngân Xà bằng với <number of=\"CherryRatio\" times=\"100\" unit=\"%\">7%</number> lượng sát thương gây ra. Nếu hạ gục mục tiêu, Gangplank nhận thêm 3/4/5/6/7 Vàng và 4/5/6/7/8 Ngân Xà.<br><br>Gangplank có thể sử dụng Ngân Xà tại cửa hàng để nâng cấp <spellName>Mưa Đại Bác</spellName>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "GangplankQProceed",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                },
+                {
+                    "spell": "GangplankQProceedCrit",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "GangplankW",
+            "name": "Bổ Sung Vitamin",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Năng Lượng",
+            "summary": "Ăn trái cây để chữa lành các hiệu ứng khống chế và hồi Máu.",
+            "description": "Gangplank tiêu thụ một lượng lớn trái cây chua, loại bỏ tất cả các hiệu ứng Khống Chế và hồi máu bằng 45/70/95/120/145 (+90% SMPT) cộng 13% Máu đã mất.",
+            "markup": "Gangplank tiêu thụ một lượng lớn trái cây chua, loại bỏ tất cả các hiệu ứng <status>Khống Chế</status> và hồi máu bằng <healing><number of=\"BaseHealth\">45/70/95/120/145 (+90% SMPT)</number> cộng <number of=\"PercentHeal\" unit=\"%\">13%</number> Máu đã mất</healing>.",
+            "levelUp": [
+                {
+                    "name": "Hồi Máu",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BuffDuration_unused": [
+                    0.25
+                ],
+                "HasteAmount": [
+                    200
+                ],
+                "PercentHeal": [
+                    13
+                ],
+                "SteroidAmount_unused": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ]
+            },
+            "formulas": {
+                "BaseHealth": {
+                    "text": "45/70/95/120/145 (+90% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SMPT",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GangplankE",
+            "name": "Thùng Thuốc Súng",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_e.png",
+            "ranks": 5,
+            "costText": "Không Tiêu hao",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Gangplank đặt ra một thùng thuốc súng tại địa điểm chỉ định. Nếu hắn tấn công nó, nó sẽ phát nổ, gây sát thương của đòn đánh lan ra các kẻ địch trong phạm vi ảnh hưởng, và làm chậm chúng.",
+            "description": "Gangplank đặt ra một thùng thuốc súng có thể bị tấn công bởi Gangplank hoặc tướng địch trong 25 giây. Thuốc súng bị vô hiệu hóa khi kẻ địch phá thùng. Khi Gangplank phá thùng, thuốc súng sẽ phát nổ, Làm Chậm 40/50/60/70/80% trong 2 giây và gây sát thương của Đòn Đánh, bỏ qua 40% Giáp. Tướng sẽ nhận thêm 75/95/115/135/155 sát thương vật lý.\nMáu của thùng thuốc súng sẽ giảm sau mỗi 2/1/0.5 (Cấp độ 1/7/13) giây. Thùng khi phát nổ cũng sẽ kích nổ các thùng khác nằm trong phạm vi phát nổ của nó, nhưng không gây sát thương nhiều lần lên cùng một mục tiêu. Thùng được kích nổ bởi Đàm Phán sẽ ban lượng vàng cộng thêm với các mục tiêu bị tiêu diệt.",
+            "details": "Tốc độ tụt máu của thùng sẽ tăng thêm ở cấp 7 và 13.",
+            "markup": "Gangplank đặt ra một thùng thuốc súng có thể bị tấn công bởi Gangplank hoặc tướng địch trong <number of=\"BarrelDuration\">25</number> giây. Thuốc súng bị vô hiệu hóa khi kẻ địch phá thùng. Khi Gangplank phá thùng, thuốc súng sẽ phát nổ, <status>Làm Chậm</status> <number of=\"FinalSlowAmount\" unit=\"%\">40/50/60/70/80%</number> trong <number of=\"DebuffDuration\">2</number> giây và gây <physicalDamage>sát thương của Đòn Đánh</physicalDamage>, bỏ qua <number of=\"BarrelArmorPenetration\" unit=\"%\">40%</number> Giáp. Tướng sẽ nhận thêm <physicalDamage><number of=\"BonusDamageToChampions\">75/95/115/135/155</number> sát thương vật lý</physicalDamage>.<br><br>Máu của thùng thuốc súng sẽ giảm sau mỗi <number of=\"BarrelDecayTime\">2/1/0.5 (Cấp độ 1/7/13)</number> giây. Thùng khi phát nổ cũng sẽ kích nổ các thùng khác nằm trong phạm vi phát nổ của nó, nhưng không gây sát thương nhiều lần lên cùng một mục tiêu. Thùng được kích nổ bởi <spellName>Đàm Phán</spellName> sẽ ban lượng vàng cộng thêm với các mục tiêu bị tiêu diệt.",
+            "levelUp": [
+                {
+                    "name": "Sát thương cộng thêm lên tướng",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Tích trữ Tối đa",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Thời gian Sạc lại",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "BarrelArmorPenetration": [
+                    40
+                ],
+                "BarrelBaseDecay": [
+                    2
+                ],
+                "BarrelDuration": [
+                    25
+                ],
+                "BarrelEnemyGoldBounty": [
+                    10
+                ],
+                "BarrelSlow": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "BonusDamageToChampions": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "CooldownBetweenBarrels": [
+                    0.5
+                ],
+                "DebuffDuration": [
+                    2
+                ],
+                "MaxBarrels": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MinionDamagePercentage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BarrelDecayTime": {
+                    "text": "2/1/0.5 (Cấp độ 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FinalSlowAmount": {
+                    "text": "40/50/60/70/80",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GangplankEBarrelFuseMissile",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GangplankR",
+            "name": "Mưa Đại Bác",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                30000
+            ],
+            "summary": "Gangplank ra hiệu cho tàu chiến của hắn oanh tạc một khu vực, làm chậm và gây sát thương lên kẻ địch.",
+            "description": "Gangplank ra hiệu cho tàu chiến của mình bắn 12 đợt đại bác vào bất cứ đâu trên bản đồ trong 8 giây. Mỗi đợt sẽ Làm Chậm kẻ địch đi 30% trong 0.5 giây và gây 40/70/100 (+10% SMPT) sát thương phép. Sát thương tối đa: 480/840/1200 (+120% SMPT)\nKỹ Năng này có thể được nâng cấp trong cửa hàng qua Đàm Phán.\nMưa Bom Bão Đạn: Bắn thêm 6 đợt đại bác.\nHậu Duệ Tử Thần: Bắn ra một quả Siêu-Đại-Bác, gây 120/210/300 (+30% SMPT) sát thương chuẩn và Làm Chậm kẻ địch đi 75% trong 1 giây.\nHào Khí Dâng Cao: Đồng minh đứng trong Mưa Đại Bác được tăng 40% Tốc Độ Di Chuyển trong 2 giây.",
+            "markup": "Gangplank ra hiệu cho tàu chiến của mình bắn <number of=\"TotalWavesTooltip\">12</number> đợt đại bác vào bất cứ đâu trên bản đồ trong <number of=\"ZoneDuration\">8</number> giây. Mỗi đợt sẽ <status>Làm Chậm</status> kẻ địch đi <number of=\"SlowPercent\" unit=\"%\">30%</number> trong <number of=\"SlowDuration\">0.5</number> giây và gây <magicDamage><number of=\"OneWaveDamage\">40/70/100 (+10% SMPT)</number> sát thương phép</magicDamage>. Sát thương tối đa: <number of=\"TotalDamageTooltip\">480/840/1200 (+120% SMPT)</number><br><br>Kỹ Năng này có thể được nâng cấp trong cửa hàng qua <spellName>Đàm Phán</spellName>.<br><br><spellName>Mưa Bom Bão Đạn</spellName>: Bắn thêm 6 đợt đại bác.<br><spellName>Hậu Duệ Tử Thần</spellName>: Bắn ra một quả Siêu-Đại-Bác, gây <trueDamage><number of=\"DeathsDaughterDamage\">120/210/300 (+30% SMPT)</number> sát thương chuẩn</trueDamage> và <status>Làm Chậm</status> kẻ địch đi <number of=\"DeathsDaughterSlow\" unit=\"%\">75%</number> trong <number of=\"DeathsDaughterSlowDuration\">1</number> giây.<br><spellName>Hào Khí Dâng Cao</spellName>: Đồng minh đứng trong Mưa Đại Bác được tăng <speed><number of=\"RaiseMoraleHaste\" unit=\"%\">40%</number> Tốc Độ Di Chuyển</speed> trong <number of=\"RaiseMoraleHasteDuration\">2</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương mỗi đợt",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "CannonDelay": [
+                    0.5
+                ],
+                "CannonInterval": [
+                    2
+                ],
+                "DamagePerWave": [
+                    40,
+                    70,
+                    100
+                ],
+                "DeathsDaughterBaseDamage": [
+                    120,
+                    210,
+                    300
+                ],
+                "DeathsDaughterSlow": [
+                    75
+                ],
+                "DeathsDaughterSlowDuration": [
+                    1
+                ],
+                "RaiseMoraleHaste": [
+                    40
+                ],
+                "RaiseMoraleHasteDuration": [
+                    2
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    30
+                ],
+                "TotalWavesTooltip": [
+                    12
+                ],
+                "ZoneDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DeathsDaughterDamage": {
+                    "text": "120/210/300 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "OneWaveDamage": {
+                    "text": "40/70/100 (+10% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SMPT",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "480/840/1200 (+120% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                480,
+                                840,
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% SMPT",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                30000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Hiệu Ứng Diện Rộng",
+        "Dồn Sát Thương"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

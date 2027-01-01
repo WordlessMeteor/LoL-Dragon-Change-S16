@@ -1,0 +1,1036 @@
+{
+    "id": 11,
+    "alias": "MasterYi",
+    "name": "Master Yi",
+    "title": "นักดาบวูจู",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/11.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 251,
+        "manaPerLevel": 42,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MasterYiPassive",
+            "name": "Double Strike",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_passive1.png",
+            "ranks": 1,
+            "summary": "ทุกการโจมตีอย่างต่อเนื่องไม่กี่ครั้ง Master Yi จะโจมตีสองครั้ง",
+            "description": "ทุก ๆ การโจมตีครั้งที่ 4 Master Yi จะโจมตีสองครั้ง การโจมตีครั้งที่สองจะสร้างความเสียหายกายภาพ 50% พลังโจมตี หน่วย",
+            "details": "การโจมตีครั้งที่สองนับเป็นการโจมตีปกติ มันสามารถติดคริติคอลและติดเอฟเฟกต์พิเศษจากการโจมตีปกติได้",
+            "markup": "ทุก ๆ การโจมตีครั้งที่ <number of=\"AttackCount\">4</number> Master Yi จะโจมตีสองครั้ง การโจมตีครั้งที่สองจะสร้างความเสียหายกายภาพ <physicalDamage><number of=\"TotalDamage\">50% พลังโจมตี</number> หน่วย</physicalDamage>",
+            "values": {
+                "AttackCount": [
+                    4
+                ],
+                "StackDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% พลังโจมตี",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AlphaStrike",
+            "name": "Alpha Strike",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_q.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19.5,
+                19,
+                18.5,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 มานา",
+            "range": [
+                600
+            ],
+            "summary": "Master Yi เทเลพอร์ตไปทั่วสนามรบด้วยความเร็วที่ไม่อาจตามทันได้ สร้างความเสียหายกายภาพให้กับยูนิตหลายตัวในเส้นทาง และจะไม่ตกเป็นเป้าหมายใด ๆ ในระหว่างนั้น Alpha Strike จะสามารถติดคริติคอลได้ และจะสร้างโบนัสความเสียหายกายภาพให้กับสัตว์ป่า การโจมตีปกติจะช่วยลดคูลดาวน์ของ Alpha Strike",
+            "description": "Master Yi จะไม่ตกเป็นเป้าหมาย และเทเลพอร์ตไปโจมตีศัตรูที่อยู่ใกล้กับเป้าหมายของเขาอย่างรวดเร็ว สร้างความเสียหายกายภาพ 20/40/60/80/100 (+60% พลังโจมตี) หน่วย ให้กับศัตรูทุกตัวที่โดนหลังจากที่โจมตีไป 4 ครั้ง\nสกิลนี้สามารถโจมตีเป้าหมายเดิมซ้ำได้หากไม่มีเป้าหมายอื่น สร้างความเสียหาย 25% สำหรับการโจมตีครั้งถัด ๆ ไป (5/10/15/20/25 (+15% พลังโจมตี) หน่วย) ความเสียหายกายภาพสูงสุดที่ทำใส่เป้าหมายเดี่ยวได้คือ 35/70/105/140/175 (+105% พลังโจมตี) หน่วย",
+            "details": "สกิลนี้จะส่งผลเอฟเฟกต์ On-Hit ที่ความเสียหาย 75% การโจมตีครั้งถัด ๆ ไปของสกิลนี้ จะลดลงเหลือ 25%\nสามารถติดคริติคอลได้ ซึ่งสร้างความเสียหายกายภาพเพิ่มเติม 20/40/60/80/100 (+60% พลังโจมตี) หน่วย การโจมตีครั้งถัด ๆ ไปของสกิลนี้จะลดลงเหลือ 25% ความเสียหายสูงสุดที่ทำใส่เป้าหมายเดี่ยวได้คือ 70/140/210/280/350 (+210% พลังโจมตี) หน่วย\nมอนสเตอร์ป่าจะได้รับโบนัสความเสียหาย 60/85/110/135/160 หน่วยต่อการโจมตี\nการโจมตีจะลดคูลดาวน์ของสกิลนี้ลง 1 วินาที\nAlpha Strike ไม่สามารถลดคูลดาวน์ของตัวมันเองหรือเพิ่มแต้ม Double Strike On-Hit ได้\nMaster Yi จะปรากฏตัวอีกครั้งใกล้กับเป้าหมายแรกที่โจมตี",
+            "markup": "Master Yi จะไม่ตกเป็นเป้าหมาย และเทเลพอร์ตไปโจมตีศัตรูที่อยู่ใกล้กับเป้าหมายของเขาอย่างรวดเร็ว สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">20/40/60/80/100 (+60% พลังโจมตี)</number> หน่วย</physicalDamage> ให้กับศัตรูทุกตัวที่โดนหลังจากที่โจมตีไป <number of=\"AlphaStrikeBounces\">4</number> ครั้ง <br><br>สกิลนี้สามารถโจมตีเป้าหมายเดิมซ้ำได้หากไม่มีเป้าหมายอื่น สร้างความเสียหาย <number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number> สำหรับการโจมตีครั้งถัด ๆ ไป (<physicalDamage><number of=\"SubesquentDamage\">5/10/15/20/25 (+15% พลังโจมตี)</number> หน่วย</physicalDamage>) ความเสียหายกายภาพสูงสุดที่ทำใส่เป้าหมายเดี่ยวได้คือ <physicalDamage><number of=\"SingleTotalDamage\">35/70/105/140/175 (+105% พลังโจมตี)</number> หน่วย</physicalDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "โบนัสความเสียหายต่อสัตว์ป่า",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "20/19.5/19/18.5/18"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AlphaStrikeBounces": [
+                    4
+                ],
+                "AttackDamageRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "BaseOnHitMultiplier": [
+                    0.75
+                ],
+                "BasicAttackCDR": [
+                    1
+                ],
+                "BonusCritDamageRatio": [
+                    1
+                ],
+                "BonusMonsterDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "SubsequentHitMultiplier": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritBonus": {
+                    "text": "20/40/60/80/100 (+60% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                -20,
+                                -40,
+                                -60,
+                                -80,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-60% พลังโจมตี",
+                            "values": [
+                                -0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "120% พลังโจมตี",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "40/80/120/160/200",
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "SingleCritTotalDamage": {
+                    "text": "70/140/210/280/350 (+210% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% พลังโจมตี",
+                            "values": [
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "70/140/210/280/350",
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "SingleTotalDamage": {
+                    "text": "35/70/105/140/175 (+105% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% พลังโจมตี",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "SubesquentDamage": {
+                    "text": "5/10/15/20/25 (+15% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% พลังโจมตี",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/40/60/80/100 (+60% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% พลังโจมตี",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{b0f66055}": {
+                    "text": "5/10/15/20/25 (+15% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                -5,
+                                -10,
+                                -15,
+                                -20,
+                                -25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-15% พลังโจมตี",
+                            "values": [
+                                -0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "30% พลังโจมตี",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10/20/30/40/50",
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackDamageRatio": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            20,
+                            45,
+                            70,
+                            95,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "CritBonus": {
+                            "text": "20/45/70/95/120 (+40% พลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -20,
+                                        -45,
+                                        -70,
+                                        -95,
+                                        -120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-40% พลังโจมตี",
+                                    "values": [
+                                        -0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "80% พลังโจมตี",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "40/90/140/190/240",
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleCritTotalDamage": {
+                            "text": "70/157.5/245/332.5/420 (+140% พลังโจมตี)",
+                            "parts": [
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "140% พลังโจมตี",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "70/157.5/245/332.5/420",
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleTotalDamage": {
+                            "text": "35/78.75/122.5/166.25/210 (+70% พลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70% พลังโจมตี",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "SubesquentDamage": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% พลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10% พลังโจมตี",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "20/45/70/95/120 (+40% พลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% พลังโจมตี",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b0f66055}": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% พลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -5,
+                                        -11.25,
+                                        -17.5,
+                                        -23.75,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-10% พลังโจมตี",
+                                    "values": [
+                                        -0.1
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "20% พลังโจมตี",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "10/22.5/35/47.5/60",
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Master Yi จะไม่ตกเป็นเป้าหมาย และเทเลพอร์ตไปโจมตีศัตรูที่อยู่ใกล้กับเป้าหมายของเขาอย่างรวดเร็ว สร้างความเสียหายกายภาพ 20/45/70/95/120 (+40% พลังโจมตี) หน่วย ให้กับศัตรูทุกตัวที่โดนหลังจากที่โจมตีไป 4 ครั้ง\nสกิลนี้สามารถโจมตีเป้าหมายเดิมซ้ำได้หากไม่มีเป้าหมายอื่น สร้างความเสียหาย 25% สำหรับการโจมตีครั้งถัด ๆ ไป (5/11.25/17.5/23.75/30 (+10% พลังโจมตี) หน่วย) ความเสียหายกายภาพสูงสุดที่ทำใส่เป้าหมายเดี่ยวได้คือ 35/78.75/122.5/166.25/210 (+70% พลังโจมตี) หน่วย",
+                    "markup": "Master Yi จะไม่ตกเป็นเป้าหมาย และเทเลพอร์ตไปโจมตีศัตรูที่อยู่ใกล้กับเป้าหมายของเขาอย่างรวดเร็ว สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">20/45/70/95/120 (+40% พลังโจมตี)</number> หน่วย</physicalDamage> ให้กับศัตรูทุกตัวที่โดนหลังจากที่โจมตีไป <number of=\"AlphaStrikeBounces\">4</number> ครั้ง <br><br>สกิลนี้สามารถโจมตีเป้าหมายเดิมซ้ำได้หากไม่มีเป้าหมายอื่น สร้างความเสียหาย <number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number> สำหรับการโจมตีครั้งถัด ๆ ไป (<physicalDamage><number of=\"SubesquentDamage\">5/11.25/17.5/23.75/30 (+10% พลังโจมตี)</number> หน่วย</physicalDamage>) ความเสียหายกายภาพสูงสุดที่ทำใส่เป้าหมายเดี่ยวได้คือ <physicalDamage><number of=\"SingleTotalDamage\">35/78.75/122.5/166.25/210 (+70% พลังโจมตี)</number> หน่วย</physicalDamage>"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AlphaStrikeBounce",
+                    "movement": "time",
+                    "travelTime": 0.18,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissile",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissileReturn",
+                    "movement": "time",
+                    "travelTime": 0.15,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "MasterYi_Q_Reposition",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Meditate",
+            "name": "Meditate",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "มานา 40 หน่วย (+6% ตามมานาสูงสุดต่อวินาที)",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi ฟื้นฟูร่างกายของเขาด้วยการตั้งสมาธิ เขาจะฟื้นฟูพลังชีวิตและได้รับความเสียหายลดลงเป็นช่วงเวลาหนึ่ง อีกทั้ง Master Yi จะได้รับสแตค Double Strike และหยุดระยะเวลาที่เหลืออยู่ของ Wuju Style และ Highlander ทุก ๆ วินาทีที่เขาร่าย",
+            "description": "Master Yi นั่งสมาธิ ฟื้นฟูพลังชีวิต 120/200/280/360/440 (+100% พลังเวท) หน่วยภายในช่วงเวลา 4 วินาที ผลฮีลจะเพิ่มขึ้นได้สูงสุด 100% ตามพลังชีวิตที่หายไปของ Master Yi\nขณะนั่งสมาธิและอีก 0.5 วินาทีหลังจากนั้น เขาจะได้รับความเสียหายลดลง 70% ซึ่งจะลดลงถึง 45/47.5/50/52.5/55% หลังผ่านไป 0.5 วินาที",
+            "details": "Master Yi จะได้รับสแตค Double Strike\nเอฟเฟกต์ลดความเสียหายของ Meditate จะลดลงครึ่งหนึ่งเมื่อความเสียหายนั้นมาจากป้อมปราการ",
+            "markup": "Master Yi นั่งสมาธิ ฟื้นฟู<healing>พลังชีวิต <number of=\"TotalHeal\">120/200/280/360/440 (+100% พลังเวท)</number> หน่วย</healing>ภายในช่วงเวลา <number of=\"HealDuration\">4</number> วินาที ผลฮีลจะเพิ่มขึ้นได้สูงสุด <number of=\"MaxMissingHealthPercent\" times=\"100\" unit=\"%\">100%</number> ตามพลังชีวิตที่หายไปของ Master Yi<br><br>ขณะนั่งสมาธิและอีก <number of=\"DRLinger\">0.5</number> วินาทีหลังจากนั้น เขาจะได้รับความเสียหายลดลง <number of=\"InitialDR\" times=\"100\" unit=\"%\">70%</number> ซึ่งจะลดลงถึง <number of=\"DamageReduction\" times=\"100\" unit=\"%\">45/47.5/50/52.5/55%</number> หลังผ่านไป <number of=\"InitialExtraDRDuration\">0.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ฟื้นฟูพลังชีวิต",
+                    "text": "120/200/280/360/440"
+                },
+                {
+                    "name": "ลดความเสียหาย",
+                    "text": "45/47.5/50/52.5/55%"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    120,
+                    200,
+                    280,
+                    360,
+                    440
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DRLinger": [
+                    0.5
+                ],
+                "DamageReduction": [
+                    0.45,
+                    0.475,
+                    0.5,
+                    0.525,
+                    0.55
+                ],
+                "DamageReductionTowerMod": [
+                    0.5
+                ],
+                "HealDuration": [
+                    4
+                ],
+                "InitialExtraDR": [
+                    0.25,
+                    0.225,
+                    0.2,
+                    0.175,
+                    0.15
+                ],
+                "InitialExtraDRDuration": [
+                    0.5
+                ],
+                "MaxMissingHealthPercent": [
+                    1
+                ],
+                "PercentManaCostPerSecond": [
+                    0.06
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "InitialDR": {
+                    "text": "70%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "120/200/280/360/440 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280,
+                                360,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WujuStyle",
+            "name": "Wuju Style",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                20
+            ],
+            "summary": "เพิ่มโบนัสความเสียหายจริงให้กับการโจมตีปกติ",
+            "description": "การโจมตีของ Master Yi สร้างความเสียหายจริงเพิ่มเติม 20/25/30/35/40 (+35% โบนัสพลังโจมตี) หน่วยเป็นเวลา 5 วินาที",
+            "details": "ระยะเวลาของ Wuju Style จะหยุดชั่วคราวขณะใช้ Alpha Strike และ Meditate",
+            "markup": "การโจมตีของ Master Yi สร้าง<trueDamage>ความเสียหายจริงเพิ่มเติม <number of=\"TotalDamage\">20/25/30/35/40 (+35% โบนัสพลังโจมตี)</number> หน่วย</trueDamage>เป็นเวลา <number of=\"Duration\">5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "Duration": [
+                    5
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/25/30/35/40 (+35% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% โบนัสพลังโจมตี",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "15/20/25/30/35 (+20% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "การโจมตีของ Master Yi สร้างความเสียหายจริงเพิ่มเติม 15/20/25/30/35 (+20% โบนัสพลังโจมตี) หน่วยเป็นเวลา 5 วินาที",
+                    "markup": "การโจมตีของ Master Yi สร้าง<trueDamage>ความเสียหายจริงเพิ่มเติม <number of=\"TotalDamage\">15/20/25/30/35 (+20% โบนัสพลังโจมตี)</number> หน่วย</trueDamage>เป็นเวลา <number of=\"Duration\">5</number> วินาที"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Highlander",
+            "name": "Highlander",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_r.png",
+            "ranks": 3,
+            "cooldown": [
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                1
+            ],
+            "summary": "Master Yi เคลื่อนที่ด้วยความเร็วที่ยากจะหาใครเปรียบ เพิ่มความเร็วเคลื่อนที่และความเร็วโจมตีของเขาชั่วขณะ และยังทำให้เขาไม่ได้รับผลจากเอฟเฟกต์สโลว์ทั้งหมด ระหว่างที่สกิล Highlander ทำงานอยู่ การสังหารหรือช่วยสังหารแชมเปี้ยนจะเพิ่มระยะเวลาของสกิลนี้ และยังช่วยลดคูลดาวน์กับสกิลอื่น ๆ ของเขา",
+            "description": "ติดตัว: การโค่นล้มแชมเปี้ยนจะทำให้คูลดาวน์ของสกิลพื้นฐานที่เหลืออยู่ของ Master Yi ลดลง 70%\nกดใช้: Master Yi เข้าสู่ภวังค์ ได้รับความเร็วเคลื่อนที่ 40/50/60% ความเร็วโจมตี 25/45/65% และไม่โดนเอฟเฟกต์สโลว์เป็นเวลา 7 วินาที การโค่นล้มแชมเปี้ยนจะทำให้ระยะเวลาของสกิลนี้เพิ่มขึ้น 7 วินาที",
+            "details": "ระยะเวลาของ Highlander จะหยุดชั่วคราวขณะใช้ Alpha Strike และ Meditate",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> การโค่นล้มแชมเปี้ยนจะทำให้คูลดาวน์ของสกิลพื้นฐานที่เหลืออยู่ของ Master Yi ลดลง <number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">70%</number><br><br><spellActive>กดใช้:</spellActive> Master Yi เข้าสู่ภวังค์ ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"RMSBonus\" unit=\"%\">40/50/60%</number></speed> <attackSpeed>ความเร็วโจมตี <number of=\"RASBonus\" unit=\"%\">25/45/65%</number></attackSpeed> และไม่โดนเอฟเฟกต์<status>สโลว์</status>เป็นเวลา <number of=\"RDuration\">7</number> วินาที การโค่นล้มแชมเปี้ยนจะทำให้ระยะเวลาของสกิลนี้เพิ่มขึ้น <number of=\"RKillAssistExtension\">7</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเร็วโจมตี",
+                    "text": "25/45/65%"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    25,
+                    45,
+                    65
+                ],
+                "RCooldownRefund": [
+                    0.7
+                ],
+                "RDuration": [
+                    7
+                ],
+                "RKillAssistExtension": [
+                    7
+                ],
+                "RMSBonus": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RCooldownRefund": [
+                            0.5
+                        ],
+                        "RDuration": [
+                            5
+                        ],
+                        "RKillAssistExtension": [
+                            5
+                        ]
+                    },
+                    "description": "ติดตัว: การโค่นล้มแชมเปี้ยนจะทำให้คูลดาวน์ของสกิลพื้นฐานที่เหลืออยู่ของ Master Yi ลดลง 50%\nกดใช้: Master Yi เข้าสู่ภวังค์ ได้รับความเร็วเคลื่อนที่ 40/50/60% ความเร็วโจมตี 25/45/65% และไม่โดนเอฟเฟกต์สโลว์เป็นเวลา 5 วินาที การโค่นล้มแชมเปี้ยนจะทำให้ระยะเวลาของสกิลนี้เพิ่มขึ้น 5 วินาที",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> การโค่นล้มแชมเปี้ยนจะทำให้คูลดาวน์ของสกิลพื้นฐานที่เหลืออยู่ของ Master Yi ลดลง <number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">50%</number><br><br><spellActive>กดใช้:</spellActive> Master Yi เข้าสู่ภวังค์ ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"RMSBonus\" unit=\"%\">40/50/60%</number></speed> <attackSpeed>ความเร็วโจมตี <number of=\"RASBonus\" unit=\"%\">25/45/65%</number></attackSpeed> และไม่โดนเอฟเฟกต์<status>สโลว์</status>เป็นเวลา <number of=\"RDuration\">5</number> วินาที การโค่นล้มแชมเปี้ยนจะทำให้ระยะเวลาของสกิลนี้เพิ่มขึ้น <number of=\"RKillAssistExtension\">5</number> วินาที"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "โจมตีปกติ",
+        "แครี่ท้ายเกม"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02518
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

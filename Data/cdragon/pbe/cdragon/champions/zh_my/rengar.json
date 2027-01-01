@@ -1,0 +1,1804 @@
+{
+    "id": 107,
+    "alias": "Rengar",
+    "name": "雷葛尔",
+    "title": "傲慢伏击者",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/107.png",
+    "resource": "残虐",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 4,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RengarPassive",
+            "name": "潜行怒狮",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_p.png",
+            "ranks": 1,
+            "summary": "当雷葛尔处于草丛中，他普攻时会跳跃至目标身上。\n每当雷葛尔施放一个技能，便会产生残虐值。达到最大残虐值时，他的下一次技能将被强化。\n击杀敌方英雄可使雷格尔的骨牙项链获得战利品，提供他额外物理攻击。",
+            "description": "当雷葛尔处于草丛中，他普攻时会跳跃至敌人身上。\n当他使用非终极技能时，雷葛尔会产生1残虐值。在起跳时，如果当前的残虐值中没有通过这种方式生成，则“潜伏杀机”会生成 1点残虐值 。\n达到4残虐值时，他的下一次非终极技能将被强化。施放一个强化技能时，雷葛尔获得30/40/50% (等级 1/7/13)移动速度，持续1.5秒。\n雷葛尔参与的每个不重复击杀/助攻会藉由骨牙项链提升他的物理攻击。",
+            "details": "雷葛尔脱离战斗 10 秒后会失去所有残虐值。\n雷葛尔击杀卡力斯可获得额外物理攻击。",
+            "markup": "当雷葛尔处于草丛中，他普攻时会跳跃至敌人身上。<br><br>当他使用非终极技能时，雷葛尔会产生<keywordMajor>1残虐值</keywordMajor>。在起跳时，如果当前的残虐值中没有通过这种方式生成，则“潜伏杀机”会生成 <keywordMajor>1点残虐值</keywordMajor> 。<br><br>达到<keywordMajor><number of=\"MaxFerocity\">4</number>残虐值</keywordMajor>时，他的下一次非终极技能将被强化。施放一个强化技能时，雷葛尔获得<speed><number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">30/40/50% (等级 1/7/13)</number>移动速度</speed>，持续<number of=\"EmpoweredMSDuration\">1.5</number>秒。<br><br>雷葛尔参与的每个不重复击杀/助攻会藉由<keywordMajor>骨牙项链</keywordMajor>提升他的<physicalDamage>物理攻击</physicalDamage>。",
+            "values": {
+                "BonusLeapRange": [
+                    620
+                ],
+                "EmpoweredMSDuration": [
+                    1.5
+                ],
+                "InCombatTimer": [
+                    10
+                ],
+                "InCombatTimerVisual": [
+                    10
+                ],
+                "LeapFerocityGeneration": [
+                    1
+                ],
+                "MaxFerocity": [
+                    4
+                ],
+                "RengarPassiveRangeIncrease": [
+                    620
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "30/40/50% (等级 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RengarQ",
+            "name": "凶残打击",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengarq.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "产生 1 点残虐值",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "range": [
+                450
+            ],
+            "summary": "雷葛尔的下次普攻残忍地刺穿目标并造成额外伤害。\n残虐效果：造成更大伤害并获得攻速。",
+            "description": "雷葛尔接下来的2次普攻获得40%攻速。首次普攻会造成20/55/90/125/160 (+105% 攻击力)物理伤害。\n最大残虐值：首次普攻会造成35–240 (等级 1–18) (+120% 攻击力)物理伤害，并为雷葛尔提供50–101% (等级 1–18)攻速，持续5秒。",
+            "details": "此技能对建筑物的额外伤害减少至60%。",
+            "markup": "雷葛尔接下来的2次普攻获得<attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number>攻速</attackSpeed>。首次普攻会造成<physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+105% 攻击力)</number>物理伤害</physicalDamage>。<br><br><keywordMajor>最大残虐值：</keywordMajor>首次普攻会造成<physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (等级 1–18) (+120% 攻击力)</number>物理伤害</physicalDamage>，并为雷葛尔提供<attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (等级 1–18)</number>攻速</attackSpeed>，持续<number of=\"ASDuration\">5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "20/55/90/125/160"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    40
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BaseADRatio": [
+                    0.05
+                ],
+                "BaseADRatioTooltip": [
+                    5
+                ],
+                "BaseDamage": [
+                    20,
+                    55,
+                    90,
+                    125,
+                    160
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "EmpoweredADRatio": [
+                    0.2
+                ],
+                "TowerMod": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "EmpoweredQAS": {
+                    "text": "50–101% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.53,
+                                0.56,
+                                0.59,
+                                0.62,
+                                0.65,
+                                0.68,
+                                0.71,
+                                0.74,
+                                0.77,
+                                0.8,
+                                0.83,
+                                0.86,
+                                0.89,
+                                0.92,
+                                0.95,
+                                0.98,
+                                1.01
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredQTotalDamage": {
+                    "text": "35–240 (等级 1–18) (+120% 攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% 攻击力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "QBonusDamage": {
+                    "text": "20/55/90/125/160 (+5% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "5% 攻击力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QTotalDamage": {
+                    "text": "20/55/90/125/160 (+105% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% 攻击力",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{95c7ca04}": {
+                    "text": "12/33/54/75/96 (+3% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                33,
+                                54,
+                                75,
+                                96
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "3% 攻击力",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "{d4a43abe}": {
+                    "text": "35–240 (等级 1–18) (+20% 攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% 攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{f2ca2500}": {
+                    "text": "21–144 (等级 1–18) (+12% 攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                21,
+                                30,
+                                39,
+                                48,
+                                57,
+                                66,
+                                75,
+                                84,
+                                90,
+                                96,
+                                102,
+                                108,
+                                114,
+                                120,
+                                126,
+                                132,
+                                138,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% 攻击力",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (等级 1–18) (+140% 攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% 攻击力",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% 攻击力",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% 攻击力",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% 攻击力",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (等级 1–18) (+40% 攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% 攻击力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (等级 1–18) (+24% 攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% 攻击力",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷葛尔接下来的2次普攻获得40%攻速。首次普攻会造成20/55/90/125/160 (+110/113.75/117.5/121.25/125% 攻击力)物理伤害。\n最大残虐值：首次普攻会造成35–240 (等级 1–18) (+140% 攻击力)物理伤害，并为雷葛尔提供50–101% (等级 1–18)攻速，持续5秒。",
+                    "markup": "雷葛尔接下来的2次普攻获得<attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number>攻速</attackSpeed>。首次普攻会造成<physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% 攻击力)</number>物理伤害</physicalDamage>。<br><br><keywordMajor>最大残虐值：</keywordMajor>首次普攻会造成<physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (等级 1–18) (+140% 攻击力)</number>物理伤害</physicalDamage>，并为雷葛尔提供<attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (等级 1–18)</number>攻速</attackSpeed>，持续<number of=\"ASDuration\">5</number>秒。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "BaseDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ],
+                        "EmpoweredADRatio": [
+                            0.55
+                        ],
+                        "TotalADRatio": [
+                            1.05,
+                            1.1,
+                            1.15,
+                            1.2,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.55
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (等级 1–18) (+155% 攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "155% 攻击力",
+                                    "values": [
+                                        1.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "40/80/120/160/200 (+5/10/15/20/25% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "5/10/15/20/25% 攻击力",
+                                    "values": [
+                                        0.05,
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "40/80/120/160/200 (+105/110/115/120/125% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "105/110/115/120/125% 攻击力",
+                                    "values": [
+                                        1.05,
+                                        1.1,
+                                        1.15,
+                                        1.2,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "24/48/72/96/120 (+3/6/9/12/15% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        24,
+                                        48,
+                                        72,
+                                        96,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "3/6/9/12/15% 攻击力",
+                                    "values": [
+                                        0.03,
+                                        0.06,
+                                        0.09,
+                                        0.12,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (等级 1–18) (+55% 攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "55% 攻击力",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (等级 1–18) (+33% 攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "33% 攻击力",
+                                    "values": [
+                                        0.33
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷葛尔接下来的2次普攻获得40%攻速。首次普攻会造成40/80/120/160/200 (+105/110/115/120/125% 攻击力)物理伤害。\n最大残虐值：首次普攻会造成35–240 (等级 1–18) (+155% 攻击力)物理伤害，并为雷葛尔提供50–101% (等级 1–18)攻速，持续5秒。",
+                    "markup": "雷葛尔接下来的2次普攻获得<attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number>攻速</attackSpeed>。首次普攻会造成<physicalDamage><number of=\"QTotalDamage\">40/80/120/160/200 (+105/110/115/120/125% 攻击力)</number>物理伤害</physicalDamage>。<br><br><keywordMajor>最大残虐值：</keywordMajor>首次普攻会造成<physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (等级 1–18) (+155% 攻击力)</number>物理伤害</physicalDamage>，并为雷葛尔提供<attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (等级 1–18)</number>攻速</attackSpeed>，持续<number of=\"ASDuration\">5</number>秒。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            1.1,
+                            1.1375,
+                            1.175,
+                            1.2125,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (等级 1–18) (+140% 攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% 攻击力",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% 攻击力",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% 攻击力",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% 攻击力",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (等级 1–18) (+40% 攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% 攻击力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (等级 1–18) (+24% 攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% 攻击力",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷葛尔接下来的2次普攻获得40%攻速。首次普攻会造成20/55/90/125/160 (+110/113.75/117.5/121.25/125% 攻击力)物理伤害。\n最大残虐值：首次普攻会造成35–240 (等级 1–18) (+140% 攻击力)物理伤害，并为雷葛尔提供50–101% (等级 1–18)攻速，持续5秒。",
+                    "markup": "雷葛尔接下来的2次普攻获得<attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number>攻速</attackSpeed>。首次普攻会造成<physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% 攻击力)</number>物理伤害</physicalDamage>。<br><br><keywordMajor>最大残虐值：</keywordMajor>首次普攻会造成<physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (等级 1–18) (+140% 攻击力)</number>物理伤害</physicalDamage>，并为雷葛尔提供<attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (等级 1–18)</number>攻速</attackSpeed>，持续<number of=\"ASDuration\">5</number>秒。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RengarW",
+            "name": "怒狮战吼",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "产生 1 点残虐值",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "range": [
+                450
+            ],
+            "summary": "雷葛尔发出狂嚎，对敌人造成伤害并治疗自己近期受到的伤害。\n残虐加成：额外解除控制效果。",
+            "description": "雷葛尔狂吼，对附近敌人造成50/80/110/140/170 (+80% 法术强度)魔法伤害并治疗自身，治疗量相当于他在过去1.5秒内受到伤害的50%。\n最大残虐值：造成50–220 (等级 1–18) (+80% 法术强度)魔法伤害并额外净化雷葛尔所受的控场效果。",
+            "details": "对野怪造成额外65–130 (等级 1–18)魔法伤害。恢复100%来自野怪所受的伤害。",
+            "markup": "雷葛尔狂吼，对附近敌人造成<magicDamage><number of=\"TotalDamage\">50/80/110/140/170 (+80% 法术强度)</number>魔法伤害</magicDamage>并治疗自身，治疗量相当于他在过去<number of=\"HealingWindow\">1.5</number>秒内受到伤害的<healing><number of=\"DamagePercentageHealed\" unit=\"%\">50%</number></healing>。<br><br><keywordMajor>最大残虐值：</keywordMajor>造成<magicDamage><number of=\"TotalDamageEmpowered\">50–220 (等级 1–18) (+80% 法术强度)</number>魔法伤害</magicDamage>并额外净化雷葛尔所受的控场效果。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "CCImmuneDuration": [
+                    1.5
+                ],
+                "DamagePercentageHealed": [
+                    50
+                ],
+                "EmpoweredAPRatio": [
+                    0.8
+                ],
+                "HealingWindow": [
+                    1.5
+                ],
+                "MonsterHealingMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusMonsterDamage": {
+                    "text": "65–130 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                68.8235,
+                                72.6471,
+                                76.4706,
+                                80.2941,
+                                84.1176,
+                                87.9412,
+                                91.7647,
+                                95.5882,
+                                99.4118,
+                                103.235,
+                                107.059,
+                                110.882,
+                                114.706,
+                                118.529,
+                                122.353,
+                                126.176,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/80/110/140/170 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageEmpowered": {
+                    "text": "50–220 (等级 1–18) (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "BaseDamage": [
+                            60,
+                            100,
+                            140,
+                            180,
+                            220
+                        ],
+                        "DamagePercentageHealed": [
+                            60
+                        ],
+                        "EmpoweredAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/100/140/180/220 (+120% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        100,
+                                        140,
+                                        180,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 法术强度",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageEmpowered": {
+                            "text": "50–220 (等级 1–18) (+120% 法术强度)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 法术强度",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷葛尔狂吼，对附近敌人造成60/100/140/180/220 (+120% 法术强度)魔法伤害并治疗自身，治疗量相当于他在过去1.5秒内受到伤害的60%。\n最大残虐值：造成50–220 (等级 1–18) (+120% 法术强度)魔法伤害并额外净化雷葛尔所受的控场效果。",
+                    "markup": "雷葛尔狂吼，对附近敌人造成<magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+120% 法术强度)</number>魔法伤害</magicDamage>并治疗自身，治疗量相当于他在过去<number of=\"HealingWindow\">1.5</number>秒内受到伤害的<healing><number of=\"DamagePercentageHealed\" unit=\"%\">60%</number></healing>。<br><br><keywordMajor>最大残虐值：</keywordMajor>造成<magicDamage><number of=\"TotalDamageEmpowered\">50–220 (等级 1–18) (+120% 法术强度)</number>魔法伤害</magicDamage>并额外净化雷葛尔所受的控场效果。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RengarE",
+            "name": "狩猎抛绳",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "产生 1 点残虐值",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                10
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "雷葛尔掷出坠绳，对目标造成缓速效果。\n残虐加成：目标定身在原地。",
+            "description": "雷葛尔投掷抛绳，对命中的首个敌人造成55/100/145/190/235 (+80% 额外攻击力)物理伤害，揭露并使其减缓30/45/60/75/90%，持续1.75秒。\n最大残虐值：攻击造成50–305 (等级 1–18) (+80% 额外攻击力)物理伤害并禁锢目标，持续1.75秒。",
+            "details": "揭露敌人2秒。\n狩猎抛绳在跳跃过程中没有施放时间。",
+            "markup": "雷葛尔投掷抛绳，对命中的首个敌人造成<physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+80% 额外攻击力)</number>物理伤害</physicalDamage>，揭露并使其<status>减缓</status><number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number>，持续<number of=\"CCDuration\">1.75</number>秒。<br><br><keywordMajor>最大残虐值：</keywordMajor>攻击造成<physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (等级 1–18) (+80% 额外攻击力)</number>物理伤害</physicalDamage>并<status>禁锢</status>目标，持续<number of=\"CCDuration\">1.75</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "55/100/145/190/235"
+                },
+                {
+                    "name": "缓速",
+                    "text": "30/45/60/75/90%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    100,
+                    145,
+                    190,
+                    235
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "CCDuration": [
+                    1.75
+                ],
+                "RevealDuration": [
+                    2
+                ],
+                "SlowAmount": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/100/145/190/235 (+80% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                100,
+                                145,
+                                190,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 额外攻击力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "50–305 (等级 1–18) (+80% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215,
+                                230,
+                                245,
+                                260,
+                                275,
+                                290,
+                                305
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 额外攻击力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 额外攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (等级 1–18) (+100% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 额外攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷葛尔投掷抛绳，对命中的首个敌人造成55/100/145/190/235 (+100% 额外攻击力)物理伤害，揭露并使其减缓30/45/60/75/90%，持续1.75秒。\n最大残虐值：攻击造成50–305 (等级 1–18) (+100% 额外攻击力)物理伤害并禁锢目标，持续1.75秒。",
+                    "markup": "雷葛尔投掷抛绳，对命中的首个敌人造成<physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% 额外攻击力)</number>物理伤害</physicalDamage>，揭露并使其<status>减缓</status><number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number>，持续<number of=\"CCDuration\">1.75</number>秒。<br><br><keywordMajor>最大残虐值：</keywordMajor>攻击造成<physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (等级 1–18) (+100% 额外攻击力)</number>物理伤害</physicalDamage>并<status>禁锢</status>目标，持续<number of=\"CCDuration\">1.75</number>秒。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 额外攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (等级 1–18) (+100% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 额外攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷葛尔投掷抛绳，对命中的首个敌人造成55/100/145/190/235 (+100% 额外攻击力)物理伤害，揭露并使其减缓30/45/60/75/90%，持续1.75秒。\n最大残虐值：攻击造成50–305 (等级 1–18) (+100% 额外攻击力)物理伤害并禁锢目标，持续1.75秒。",
+                    "markup": "雷葛尔投掷抛绳，对命中的首个敌人造成<physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% 额外攻击力)</number>物理伤害</physicalDamage>，揭露并使其<status>减缓</status><number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number>，持续<number of=\"CCDuration\">1.75</number>秒。<br><br><keywordMajor>最大残虐值：</keywordMajor>攻击造成<physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (等级 1–18) (+100% 额外攻击力)</number>物理伤害</physicalDamage>并<status>禁锢</status>目标，持续<number of=\"CCDuration\">1.75</number>秒。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RengarEMis",
+                    "speed": 1500,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RengarR",
+            "name": "血性猎杀",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "costText": "无消耗",
+            "range": [
+                2500,
+                3000,
+                3500
+            ],
+            "summary": "雷葛尔的掠夺天性控制了他。伪装 自己并在大范围内揭露最近敌方英雄。在血性猎杀作用期间，雷葛尔获得移动速度，而就算没有在草丛内，他的下次攻击依然可以跳向敌人，并减少他们的物理防御。",
+            "description": "被动：雷葛尔在伪装状态中也能跳向敌人攻击。\n主动：雷葛尔获得40/50/60% 移动速度及最近敌方英雄周遭小范围的真视视野，持续12/16/20秒。\n在2秒后，雷葛尔进入伪装状态，且无须处在草丛内就能跳向敌人。跳向最近的英雄，造成额外100% 攻击力物理伤害，削减15/20/25物理防御，持续4秒，并结束此技能。",
+            "details": "伪装单位无法被看见，除非进入邻近敌方英雄的视野范围内。",
+            "markup": "<spellPassive>被动：</spellPassive>雷葛尔在<keywordStealth>伪装</keywordStealth>状态中也能跳向敌人攻击。<br><br><spellActive>主动：</spellActive>雷葛尔获得<speed><number of=\"StealthMS\" unit=\"%\">40/50/60%</number> 移动速度</speed>及最近敌方英雄周遭小范围的<keywordStealth>真视</keywordStealth>视野，持续<number of=\"StealthDuration\">12/16/20</number>秒。<br><br>在<number of=\"FadeTime\">2</number>秒后，雷葛尔进入<keywordStealth>伪装</keywordStealth>状态，且无须处在草丛内就能跳向敌人。跳向最近的英雄，造成额外<physicalDamage><number of=\"BonusDamage\">100% 攻击力</number>物理伤害</physicalDamage>，削减<scaleArmor><number of=\"ArmorShred\">15/20/25</number>物理防御</scaleArmor>，持续<number of=\"ArmorShredDuration\">4</number>秒，并结束此技能。",
+            "levelUp": [
+                {
+                    "name": "物理防御降低",
+                    "text": "15/20/25"
+                },
+                {
+                    "name": "持续时间",
+                    "text": "12/16/20"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "追踪距离",
+                    "text": "2500/3000/3500"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    15,
+                    20,
+                    25
+                ],
+                "ArmorShredDuration": [
+                    4
+                ],
+                "EnemyDetectionRange": [
+                    1600
+                ],
+                "FadeTime": [
+                    2
+                ],
+                "LeapRange": [
+                    725
+                ],
+                "SelfRevealRange": [
+                    750
+                ],
+                "SelfVisionRange": [
+                    2500,
+                    3000,
+                    3500
+                ],
+                "StealthDuration": [
+                    12,
+                    16,
+                    20
+                ],
+                "StealthMS": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "100% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealthMS": [
+                            50,
+                            70,
+                            90
+                        ]
+                    },
+                    "description": "被动：雷葛尔在伪装状态中也能跳向敌人攻击。\n主动：雷葛尔获得50/70/90% 移动速度及最近敌方英雄周遭小范围的真视视野，持续12/16/20秒。\n在2秒后，雷葛尔进入伪装状态，且无须处在草丛内就能跳向敌人。跳向最近的英雄，造成额外100% 攻击力物理伤害，削减15/20/25物理防御，持续4秒，并结束此技能。",
+                    "markup": "<spellPassive>被动：</spellPassive>雷葛尔在<keywordStealth>伪装</keywordStealth>状态中也能跳向敌人攻击。<br><br><spellActive>主动：</spellActive>雷葛尔获得<speed><number of=\"StealthMS\" unit=\"%\">50/70/90%</number> 移动速度</speed>及最近敌方英雄周遭小范围的<keywordStealth>真视</keywordStealth>视野，持续<number of=\"StealthDuration\">12/16/20</number>秒。<br><br>在<number of=\"FadeTime\">2</number>秒后，雷葛尔进入<keywordStealth>伪装</keywordStealth>状态，且无须处在草丛内就能跳向敌人。跳向最近的英雄，造成额外<physicalDamage><number of=\"BonusDamage\">100% 攻击力</number>物理伤害</physicalDamage>，削减<scaleArmor><number of=\"ArmorShred\">15/20/25</number>物理防御</scaleArmor>，持续<number of=\"ArmorShredDuration\">4</number>秒，并结束此技能。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                2500,
+                3000,
+                3500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "潜行型",
+        "爆发型"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02211
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RengarBasicAttack",
+            "probability": 0.45,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RengarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "probability": 0.45
+        },
+        {
+            "kind": "extra",
+            "probability": 0.1
+        },
+        {
+            "kind": "extra",
+            "spell": "RengarPassiveAttack",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

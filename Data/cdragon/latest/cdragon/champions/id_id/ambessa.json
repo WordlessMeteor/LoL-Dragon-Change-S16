@@ -1,0 +1,1359 @@
+{
+    "id": 799,
+    "alias": "Ambessa",
+    "name": "Ambessa",
+    "title": "Matriarch of War",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/799.png",
+    "resource": "Energy",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.9,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmbessaPassive",
+            "name": "Drakehound's Step",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_passive.png",
+            "ranks": 1,
+            "range": [
+                350
+            ],
+            "summary": "Memasukkan perintah serangan atau gerakan saat cast ability akan membuat Ambessa dash dalam jarak dekat setelah ability ini digunakan, sehingga memberikan range bonus, damage, attack speed, dan pengembalian energi pada serangan selanjutnya.",
+            "description": "Saat Ambessa melakukan cast Ability, memberi perintah Bergerak atau Serangan akan membuatnya dash ke arah tersebut setelah Ability-nya selesai.\nSetiap inisiasi cast memberinya charge selama 4 detik (maksimum: 3). Saat Ambessa memiliki charge, dia mendapatkan 75 Attack Range dan 50% Attack Speed. Serangan mengonsumsi satu charge untuk menghasilkan 5–25 (Level 1–18) (+20% AD bonus) physical damage dan memulihkan 40/55/70 (Level 1/7/13) Energy.",
+            "details": "Perintah yang diberikan selama waktu cast atau durasi Ability atau Serangan akan disimpan. Setelah Ability atau Serangan selesai, perintah yang terakhir disimpan akan dieksekusi. Persiapan Serangan charge tidak dapat dibatalkan. Jika perintah Penghentian digunakan setelah perintah Serangan dilancarkan selama cast Ability, dash Ambessa akan dibatalkan, tetapi perintah Serangannya tetap akan dijalankan jika target berada dalam range.",
+            "markup": "Saat Ambessa melakukan cast Ability, memberi perintah Bergerak atau Serangan akan membuatnya dash ke arah tersebut setelah Ability-nya selesai.<br><br>Setiap inisiasi cast memberinya charge selama <number of=\"Attack_Buff_Duration\">4</number> detik (maksimum: <number of=\"Attack_Buff_Max_Stacks\">3</number>). Saat Ambessa memiliki charge, dia mendapatkan <attention><number of=\"Attack_Range_Amount\">75</number>  Attack Range</attention> dan <attackSpeed><number of=\"Calc_Attack_Speed\" times=\"100\" unit=\"%\">50%</number>  Attack Speed</attackSpeed>. Serangan mengonsumsi satu charge untuk menghasilkan <physicalDamage><number of=\"Calc_OnHit_Damage_Flat\">5–25 (Level 1–18) (+20% AD bonus)</number> physical damage</physicalDamage> dan memulihkan <keywordMajor><number of=\"Calc_OnHit_Energy_Refund\">40/55/70 (Level 1/7/13)</number> Energy</keywordMajor>.",
+            "values": {
+                "Attack_Buff_Duration": [
+                    4
+                ],
+                "Attack_Buff_Max_Stacks": [
+                    3
+                ],
+                "Attack_Range_Amount": [
+                    75
+                ],
+                "Attack_Range_Total": [
+                    200
+                ],
+                "Attack_Speed": [
+                    0.5
+                ],
+                "Buffer_Dash_Distance": [
+                    350
+                ],
+                "Buffer_Dash_Forgiveness_Window": [
+                    0.275
+                ],
+                "Buffer_Dash_Min_Distance": [
+                    175
+                ],
+                "Buffer_Dash_Time": [
+                    0.3
+                ],
+                "Buffer_Dash_W_Forgiveness_Window": [
+                    0.25
+                ],
+                "Buffer_Dash_Wall_Forgiveness": [
+                    500
+                ]
+            },
+            "formulas": {
+                "Calc_Attack_Speed": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Damage_Flat": {
+                    "text": "5–25 (Level 1–18) (+20% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Energy_Refund": {
+                    "text": "40/55/70 (Level 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70
+                            ]
+                        }
+                    ]
+                },
+                "{01a5d393}": {
+                    "text": "10–50 (Level 1–18) (+40% AD bonus)",
+                    "parts": [
+                        {
+                            "by": "bonus ad*crit damage",
+                            "text": "40% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10–50 (Level 1–18)",
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "770/830/890/950 (Level 1/6/11/16) (+100% move speed)",
+                    "parts": [
+                        {
+                            "levels": [
+                                770,
+                                770,
+                                770,
+                                770,
+                                770,
+                                830,
+                                830,
+                                830,
+                                830,
+                                830,
+                                890,
+                                890,
+                                890,
+                                890,
+                                890,
+                                950,
+                                950,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% move speed",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{d87d470b}": {
+                    "text": "0",
+                    "parts": []
+                }
+            },
+            "castRange": [
+                350
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AmbessaQ",
+            "name": "Cunning Sweep/Sundering Slam",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Energy",
+            "range": [
+                650
+            ],
+            "summary": "Ambessa mengayunkan Twin Drakehound dalam bentuk setengah lingkaran di depannya, menghasilkan damage bonus ke musuh yang terkena tebasannya. Menyerang musuh akan mengubah cast berikutnya dari ability ini selama beberapa saat, menyebabkan dia menghantamkan Twin Drakehound ke bawah dalam satu garis di depannya, menghasilkan damage bonus ke musuh pertama yang terkena.",
+            "description": "Cunning Sweep: Ambessa mengayunkan pedang ke depan, menghasilkan 40/60/80/100/120 (+60% AD bonus) + 4/4.5/5/5.5/6% (+3% / 100 AD bonus) physical damage Health maksimum ke musuh di tepi serangan. Semua musuh lainnya menerima 50% damage. Menyerang musuh akan menyiapkan Sundering Slam.\nSundering Slam: Ambessa menghantamkan pedangnya ke bawah, menghasilkan 50/75/100/125/150 (+90% AD bonus) + 4/4.5/5/5.5/6% (+4% / 100 AD bonus) physical damage Health maksimum terhadap musuh pertama yang terkena. Semua musuh lainnya menerima 50% damage.",
+            "details": "Menghasilkan tambahan 75 physical damage ke monster.\nPersentase damage Health maksimum ke monster dibatasi pada 100–300 (Level 1–18).",
+            "markup": "<spellActive>Cunning Sweep</spellActive>: Ambessa mengayunkan pedang ke depan, menghasilkan <physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+60% AD bonus)</number> + <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+3% / 100 AD bonus)</number> physical damage Health maksimum</physicalDamage> ke musuh di tepi serangan. Semua musuh lainnya menerima <number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> damage. Menyerang musuh akan menyiapkan <spellActive>Sundering Slam</spellActive>.<br><br><spellActive>Sundering Slam</spellActive>: Ambessa menghantamkan pedangnya ke bawah, menghasilkan <physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+90% AD bonus)</number> + <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+4% / 100 AD bonus)</number> physical damage Health maksimum</physicalDamage> terhadap musuh pertama yang terkena. Semua musuh lainnya menerima <number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> damage.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Cunning Sweep | Damage",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Cunning Sweep | Damage Health Maksimum",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "Sundering Slam | Damage",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Sundering Slam | Damage Health Maksimum",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "Damage_1_BAD_Ratio": [
+                    0.6
+                ],
+                "Damage_1_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Damage_1_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_1_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Damage_2_BAD_Ratio": [
+                    0.9
+                ],
+                "Damage_2_Base": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Damage_2_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_2_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Swap_Duration": [
+                    4
+                ],
+                "Swap_Static_Cooldown": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_1_Max": {
+                    "text": "40/60/80/100/120 (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+3% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 AD bonus",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Max": {
+                    "text": "50/75/100/125/150 (+90% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% AD bonus",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+4% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 AD bonus",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Flat_Bonus": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Percent_Cap": {
+                    "text": "100–300 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "{1442dbe0}": {
+                    "text": "2/2.25/2.5/2.75/3% (+2% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 AD bonus",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "{17768f39}": {
+                    "text": "2/2.25/2.5/2.75/3% (+1.5% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.5% / 100 AD bonus",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "{3ce89b9e}": {
+                    "text": "25/37.5/50/62.5/75 (+45% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                37.5,
+                                50,
+                                62.5,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% AD bonus",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{a7907b77}": {
+                    "text": "20/30/40/50/60 (+30% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% AD bonus",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage_1_BAD_Ratio": [
+                            0.45
+                        ],
+                        "Damage_1_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ],
+                        "Damage_2_BAD_Ratio": [
+                            0.7
+                        ],
+                        "Damage_2_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage_1_Max": {
+                            "text": "40/60/80/100/120 (+45% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "45% AD bonus",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_1_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+3% / 100 AD bonus)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 AD bonus",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Max": {
+                            "text": "50/75/100/125/150 (+70% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% AD bonus",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+4% / 100 AD bonus)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "4% / 100 AD bonus",
+                                    "values": [
+                                        0.0004
+                                    ]
+                                }
+                            ]
+                        },
+                        "{1442dbe0}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+2% / 100 AD bonus)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 AD bonus",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "{17768f39}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+1.5% / 100 AD bonus)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 AD bonus",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "{3ce89b9e}": {
+                            "text": "25/37.5/50/62.5/75 (+35% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        37.5,
+                                        50,
+                                        62.5,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% AD bonus",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a7907b77}": {
+                            "text": "20/30/40/50/60 (+22.5% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "22.5% AD bonus",
+                                    "values": [
+                                        0.225
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cunning Sweep: Ambessa mengayunkan pedang ke depan, menghasilkan 40/60/80/100/120 (+45% AD bonus) + 2/2.75/3.5/4.25/5% (+3% / 100 AD bonus) physical damage Health maksimum ke musuh di tepi serangan. Semua musuh lainnya menerima 50% damage. Menyerang musuh akan menyiapkan Sundering Slam.\nSundering Slam: Ambessa menghantamkan pedangnya ke bawah, menghasilkan 50/75/100/125/150 (+70% AD bonus) + 2/2.75/3.5/4.25/5% (+4% / 100 AD bonus) physical damage Health maksimum terhadap musuh pertama yang terkena. Semua musuh lainnya menerima 50% damage.",
+                    "markup": "<spellActive>Cunning Sweep</spellActive>: Ambessa mengayunkan pedang ke depan, menghasilkan <physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+45% AD bonus)</number> + <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+3% / 100 AD bonus)</number> physical damage Health maksimum</physicalDamage> ke musuh di tepi serangan. Semua musuh lainnya menerima <number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> damage. Menyerang musuh akan menyiapkan <spellActive>Sundering Slam</spellActive>.<br><br><spellActive>Sundering Slam</spellActive>: Ambessa menghantamkan pedangnya ke bawah, menghasilkan <physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+70% AD bonus)</number> + <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+4% / 100 AD bonus)</number> physical damage Health maksimum</physicalDamage> terhadap musuh pertama yang terkena. Semua musuh lainnya menerima <number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> damage."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AmbessaW",
+            "name": "Repudiation",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Energy",
+            "range": [
+                325
+            ],
+            "summary": "Ambessa mendapatkan shield, melindungi dirinya sesaat, kemudian menghantam tanah untuk menghasilkan damage ke musuh di sekitar. Jika dia menangkis damage dari non-minion saat melindungi diri, ability ini akan menghasilkan peningkatan damage.",
+            "description": "Ambessa mendapatkan 50–320 (Level 1–18) (+150% AD bonus) Shield selama 1.5 detik and melindungi dirinya selama 0.5 detik. Dia kemudian menghantam tanah, menghasilkan 50/75/100/125/150 (+50% AD bonus) physical damage ke musuh di sekitar, yang meningkat ke 75/112.5/150/187.5/225 (+75% AD bonus) physical damage jika dia melindungi diri dari damage champion musuh, monster besar, atau bangunan.",
+            "markup": "Ambessa mendapatkan <shield><number of=\"Calc_Shield\">50–320 (Level 1–18) (+150% AD bonus)</number> Shield</shield> selama <number of=\"Shield_Duration\">1.5</number> detik and melindungi dirinya selama <number of=\"Buff_Duration\">0.5</number> detik. Dia kemudian menghantam tanah, menghasilkan <physicalDamage><number of=\"Calc_Damage_Low\">50/75/100/125/150 (+50% AD bonus)</number> physical damage</physicalDamage> ke musuh di sekitar, yang meningkat ke <physicalDamage><number of=\"Calc_Damage_High\">75/112.5/150/187.5/225 (+75% AD bonus)</number> physical damage</physicalDamage> jika dia melindungi diri dari damage champion musuh, monster besar, atau bangunan.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Damage",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Buff_Duration": [
+                    0.5
+                ],
+                "DamageADRatio": [
+                    0.5
+                ],
+                "Dash_Delay": [
+                    0.225
+                ],
+                "HighDamageMultiplier": [
+                    1.5
+                ],
+                "Shield_Duration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_High": {
+                    "text": "75/112.5/150/187.5/225 (+75% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% AD bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Low": {
+                    "text": "50/75/100/125/150 (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield": {
+                    "text": "50–320 (Level 1–18) (+150% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65.8824,
+                                81.7647,
+                                97.6471,
+                                113.529,
+                                129.412,
+                                145.294,
+                                161.176,
+                                177.059,
+                                192.941,
+                                208.824,
+                                224.706,
+                                240.588,
+                                256.471,
+                                272.353,
+                                288.235,
+                                304.118,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% AD bonus",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AmbessaE",
+            "name": "Lacerate",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Energy",
+            "range": [
+                325
+            ],
+            "summary": "Ambessa mencambukkan Twin Drakehound di sekelilingnya, menghasilkan damage dan menerapkan slow ke musuh di sekitar. Memulai Drakehound's Step dari ability ini menyebabkan dia menyerang untuk kedua kalinya di akhir dash.",
+            "description": "Ambessa mencambukkan rantainya, menghasilkan 40/60/80/100/120 (+50% AD bonus) physical damage dan menerapkan efek Slow ke musuh sebesar 99%, yang berkurang dalam 1 detik. Memulai Drakehound's Step dari Ability ini akan memicu serangan tambahan.",
+            "markup": "Ambessa mencambukkan rantainya, menghasilkan <physicalDamage><number of=\"Calc_Damage_Flat\">40/60/80/100/120 (+50% AD bonus)</number> physical damage</physicalDamage> dan <status>menerapkan efek Slow</status> ke musuh sebesar <status> <number of=\"Slow_Amount\" times=\"100\" unit=\"%\">99%</number></status>, yang berkurang dalam <number of=\"Slow_Duration\">1</number> detik. Memulai <spellName>Drakehound's Step</spellName> dari Ability ini akan memicu serangan tambahan.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Damage",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "Damage_Flat_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Slow_Amount": [
+                    0.99
+                ],
+                "Slow_Duration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_Flat": {
+                    "text": "40/60/80/100/120 (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.225,
+            "castRange": [
+                325
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AmbessaR",
+            "name": "Public Execution",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "costText": "Tanpa biaya",
+            "range": [
+                1250
+            ],
+            "summary": "Ambessa blink ke arah champion musuh terjauh dalam garis yang dipilihnya dan menekan mereka saat tiba. Lalu musuh tersebut dibanting ke tanah sehingga menerima damage dan terkena stun.",
+            "description": "Pasif: Ambessa mendapatkan 10/20/30% Armor Penetration, dan Ability-nya memberinya heal sebesar 15/17.5/20% (+50% × life steal) dari damage yang dihasilkan.\nAktif: Ambessa menjadi Tak Terhentikan dan blink ke arah champion musuh terjauh dalam garis lurus, Menekan target selama 0.75 detik kemudian membanting target ke tanah, menghasilkan 150/250/350 (+80% AD bonus) physical damage dan memberikan stun ke target selama 0.4 detik.",
+            "details": "Heal 25% efektif terhadap minion dan 25% efektif terhadap monster.",
+            "markup": "<spellPassive>Pasif</spellPassive>: Ambessa mendapatkan <armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">10/20/30%</number>  Armor Penetration</armorPen>, dan Ability-nya <healing>memberinya heal sebesar <number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × life steal)</number> dari damage yang dihasilkan</healing>.<br><br><spellActive>Aktif</spellActive>: Ambessa menjadi <attention>Tak Terhentikan</attention> dan blink ke arah champion musuh terjauh dalam garis lurus, <status>Menekan</status> target selama <number of=\"Suppress_Duration\">0.75</number> detik kemudian membanting target ke tanah, menghasilkan <physicalDamage><number of=\"Calc_Damage\">150/250/350 (+80% AD bonus)</number> physical damage</physicalDamage> dan <status>memberikan stun</status> ke target selama <number of=\"Stun_Duration\">0.4</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Armor Penetration",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "Heal",
+                    "text": "15/17.5/20%"
+                },
+                {
+                    "name": "Damage",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "Armor_Penetration": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Omnivamp": [
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "Omnivamp_LifeStealScaling": [
+                    0.5
+                ],
+                "Omnivamp_MinionMod": [
+                    0.25
+                ],
+                "Omnivamp_MonsterMod": [
+                    0.25
+                ],
+                "Stun_Duration": [
+                    0.4
+                ],
+                "Suppress_Duration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Calc_Damage": {
+                    "text": "150/250/350 (+80% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% AD bonus",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Omnivamp": {
+                    "text": "15/17.5/20% (+50% × life steal)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "life steal",
+                            "text": "50% × life steal",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ],
+                        "Armor_Penetration": [
+                            0.075,
+                            0.15,
+                            0.225
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage": {
+                            "text": "150/250/350 (+70% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% AD bonus",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Ambessa mendapatkan 7.5/15/22.5% Armor Penetration, dan Ability-nya memberinya heal sebesar 15/17.5/20% (+50% × life steal) dari damage yang dihasilkan.\nAktif: Ambessa menjadi Tak Terhentikan dan blink ke arah champion musuh terjauh dalam garis lurus, Menekan target selama 0.75 detik kemudian membanting target ke tanah, menghasilkan 150/250/350 (+70% AD bonus) physical damage dan memberikan stun ke target selama 0.4 detik.",
+                    "markup": "<spellPassive>Pasif</spellPassive>: Ambessa mendapatkan <armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">7.5/15/22.5%</number>  Armor Penetration</armorPen>, dan Ability-nya <healing>memberinya heal sebesar <number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × life steal)</number> dari damage yang dihasilkan</healing>.<br><br><spellActive>Aktif</spellActive>: Ambessa menjadi <attention>Tak Terhentikan</attention> dan blink ke arah champion musuh terjauh dalam garis lurus, <status>Menekan</status> target selama <number of=\"Suppress_Duration\">0.75</number> detik kemudian membanting target ke tanah, menghasilkan <physicalDamage><number of=\"Calc_Damage\">150/250/350 (+70% AD bonus)</number> physical damage</physicalDamage> dan <status>memberikan stun</status> ke target selama <number of=\"Stun_Duration\">0.4</number> detik."
+                }
+            },
+            "castTime": 0.7,
+            "castRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobile",
+        "Dive"
+    ],
+    "since": "14.22",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0204
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmbessaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

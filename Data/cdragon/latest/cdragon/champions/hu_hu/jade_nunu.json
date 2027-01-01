@@ -1,0 +1,638 @@
+{
+    "id": 60020,
+    "alias": "Jade_Nunu",
+    "name": "Nunu és Willump",
+    "title": "A jetilovas",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60020.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.510002,
+        "attackDamagePerLevel": 3.45,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 533,
+        "healthPerLevel": 96,
+        "healthRegen": 1.5699999,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 42,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NunuPassive",
+            "name": "Látnok",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_frostnova.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Több támadást követően Nunu ingyen vetheti be az egyik képességét.",
+            "description": "5 alaptámadást követően Nunu következő varázslata nem kerül manába.",
+            "markup": "<mainText><number of=\"AttacksRequired\">5</number> alaptámadást követően Nunu következő varázslata nem kerül manába.</mainText>",
+            "values": {
+                "ADRatioForAOE": [
+                    0.3
+                ],
+                "ASIncrease": [
+                    0.2
+                ],
+                "AttacksRequired": [
+                    5
+                ],
+                "BloodBoilBaseDuration": [
+                    4
+                ],
+                "LargeRadius": [
+                    1000
+                ],
+                "MSIncrease": [
+                    0.1
+                ],
+                "MonsterRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "CleaveDamage": {
+                    "text": "30% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% sebzés",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NunuQ",
+            "name": "Felfalás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_consume.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                15,
+                13,
+                11,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                125
+            ],
+            "summary": "Nunu megparancsolja a jetinek, hogy harapjon ki egy darabot a célba vett minionból vagy szörnyből, amivel komoly sérüléseket okoz az ellenfélnek, és gyógyítja saját magát.",
+            "description": "Megparancsolja a jetinek, hogy harapjon ki egy darabot egy minionból vagy szörnyből, amivel 500/625/750/875/1000 tényleges sebzést okoz a célpontnak, és 90/130/170/210/250 (+75% varázserő) életerővel gyógyítja saját magát.\nNunu 120/150/180/210/240 másodpercre különböző bónuszokat kap, a felfalt lény típusától függően.\nFarkasok vagy hüllők: a támadásaid és varázslataid további 1% maximális életerő varázssebzést okoznak.\nGólemek: 5%-kal nagyobb méret és 10%-kal nagyobb maximális életerő.\nLidércek: az egységek megölése 3 másodpercre 15%-kal növeli a mozgási sebességet.",
+            "markup": "<mainText>Megparancsolja a jetinek, hogy harapjon ki egy darabot egy minionból vagy szörnyből, amivel <trueDamage><number of=\"BaseDamage\">500/625/750/875/1000</number> tényleges sebzést</trueDamage> okoz a célpontnak, és <number of=\"TotalHealing\">90/130/170/210/250 (+75% varázserő)</number> életerővel <healing>gyógyítja</healing> saját magát.<br><br>Nunu <number of=\"ConsumeDuration\">120/150/180/210/240</number> másodpercre különböző bónuszokat kap, a felfalt lény típusától függően.<br><br><attention>Farkasok</attention> vagy <attention>hüllők: </attention>a támadásaid és varázslataid további <magicDamage><number of=\"{de93d4e5}\">1% maximális életerő</number> varázssebzést</magicDamage> okoznak.<br><attention>Gólemek:</attention> <number of=\"GolemSizeBonus\" times=\"100\" unit=\"%\">5%</number>-kal nagyobb méret és <scaleHealth><number of=\"GolemHealthBonus\" times=\"100\" unit=\"%\">10%</number>-kal nagyobb maximális életerő</scaleHealth>.<br><attention>Lidércek:</attention> az egységek megölése <number of=\"WraithMoveSpeedDuration\">3</number> másodpercre <speed><number of=\"WraithMoveSpeed\" times=\"100\" unit=\"%\">15%</number>-kal növeli a mozgási sebességet</speed>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "500/625/750/875/1000"
+                },
+                {
+                    "name": "Gyógyítás",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "17/15/13/11/9"
+                },
+                {
+                    "name": "Felfalás erősítő hatásának időtartama",
+                    "text": "120/150/180/210/240"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    500,
+                    625,
+                    750,
+                    875,
+                    1000
+                ],
+                "BaseHealing": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ConsumeDuration": [
+                    120,
+                    150,
+                    180,
+                    210,
+                    240
+                ],
+                "GolemHealthBonus": [
+                    0.1
+                ],
+                "GolemSizeBonus": [
+                    0.05
+                ],
+                "WraithMoveSpeed": [
+                    0.15
+                ],
+                "WraithMoveSpeedDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/130/170/210/250 (+75% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% varázserő",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{de93d4e5}": {
+                    "text": "1% maximális életerő",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1% maximális életerő",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3,
+            "castRange": [
+                125
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NunuW",
+            "name": "Vérforralás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_yetismash.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Nunu megerősíti magát és egyik szövetségesét azzal, hogy felmelegíti mindkettejük vérét, amitől megnő a mozgási és a támadási sebességük.",
+            "description": "Nunu és a kijelölt szövetséges testhőmérséklete emelkedik, így 12 másodpercre a mozgási sebességük 8/9/10/11/12%-kal, a támadási sebességük pedig 25/30/35/40/45%-kal nő. Nunu saját magát is megcélozhatja.",
+            "markup": "<mainText>Nunu és a kijelölt szövetséges testhőmérséklete emelkedik, így <number of=\"BuffDuration\">12</number> másodpercre a <speed>mozgási sebességük <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">8/9/10/11/12%</number>-kal</speed>, a <attackSpeed>támadási sebességük pedig <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">25/30/35/40/45%</number>-kal</attackSpeed> nő. Nunu saját magát is megcélozhatja.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Támadási sebesség",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "BuffDuration": [
+                    12
+                ],
+                "MoveSpeed": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "castRange": [
+                700
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NunuE",
+            "name": "Hógolyó",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_iceblast.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                75,
+                85,
+                95,
+                105,
+                115
+            ],
+            "costText": "75/85/95/105/115 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Nunu egy jéggömböt lő ki az ellenséges egységre, amivel sebzést okoz neki, és ideiglenesen csökkenti a mozgási és támadási sebességét.",
+            "description": "Nunu egy jéggömböt lő ki az ellenséges egységre, amivel 85/130/175/225/275 (+100% varázserő) varázssebzést okoz, valamint 3 másodperc erejéig a mozgási sebességét 20/30/40/50/60%-kal, a támadási sebességét pedig 25%-kal csökkenti.",
+            "markup": "<mainText>Nunu egy jéggömböt lő ki az ellenséges egységre, amivel <magicDamage><number of=\"TotalDamage\">85/130/175/225/275 (+100% varázserő)</number> varázssebzést</magicDamage> okoz, valamint <number of=\"SlowDuration\">3</number> másodperc erejéig a mozgási sebességét <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/30/40/50/60%</number>-kal, a támadási sebességét pedig <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number>-kal <status>csökkenti</status>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "85/130/175/225/275"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "75/85/95/105/115"
+                },
+                {
+                    "name": "Mozgás lassítása",
+                    "text": "20/30/40/50/60%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    225,
+                    275
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/225/275 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NunuE",
+                    "speed": 1000,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NunuR",
+            "name": "Abszolút nulla fok",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_shatter.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Nunu elkezdi kiszívni a hőt az adott területről, és ezzel lelassítja a közelben tartózkodó ellenfeleket. Amikor véget ér a varázslat, hatalmas sebzést okoz a hatóterületen ragadt ellenséges egységeknek.",
+            "description": "Nunu varázslással elszívja a hőt a területről. A területen belüli ellenfelek mozgási sebessége 50%-kal, a támadási sebességük pedig 25%-kal csökken.\nAmint a varázslás véget ér, a területen tartózkodó ellenfelek legfeljebb 625/875/1125 (+250% varázserő) varázssebzést szenvednek el, amelynek pontos mértéke a varázslás időtartamától függ.",
+            "markup": "<mainText>Nunu varázslással elszívja a hőt a területről. A területen belüli ellenfelek <status>mozgási sebessége</status> <number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">50%</number>-kal, a <attackSpeed>támadási sebességük</attackSpeed> pedig <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number>-kal csökken.<br><br>Amint a varázslás véget ér, a területen tartózkodó ellenfelek legfeljebb <magicDamage><number of=\"TotalDamage\">625/875/1125 (+250% varázserő)</number> varázssebzést</magicDamage> szenvednek el, amelynek pontos mértéke a varázslás időtartamától függ.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "625/875/1125"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    625,
+                    875,
+                    1125
+                ],
+                "MovementSpeedMod": [
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "625/875/1125 (+250% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                625,
+                                875,
+                                1125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% varázserő",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Kezdeményező",
+        "Harci mágus"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NunuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NunuCritAttack",
+            "probability": 1
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack1",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack2",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

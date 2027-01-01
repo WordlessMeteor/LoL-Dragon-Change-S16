@@ -1,0 +1,848 @@
+{
+    "id": 893,
+    "alias": "Aurora",
+    "name": "Aurora",
+    "title": "Phù Thủy Giữa Hai Thế Giới",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/893.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.5,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 607,
+        "healthPerLevel": 110,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AuroraPassive",
+            "name": "Thanh Tẩy Linh Hồn",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorapassive.png",
+            "ranks": 1,
+            "summary": "Đòn đánh và kỹ năng của Aurora sẽ thanh tẩy linh hồn trên những kẻ địch mà cô gây sát thương lên. Các linh hồn được thanh tẩy sẽ đi theo Aurora và hồi máu cho cô.",
+            "description": "Gây sát thương lên một kẻ địch 3 lần bằng Kỹ Năng hoặc Đòn Đánh sẽ thanh tẩy chúng, gây 1% (+2.7% / 100 SMPT) Máu tối đa thành sát thương phép, nếu kẻ địch là tướng, giải phóng một linh hồn đi theo Aurora trong 4 giây, hồi lại 3–20 (Cấp độ 1–18) (+2% SMPT) Máu mỗi giây.",
+            "details": "Sát thương phép theo máu tối đa lên Quái giới hạn ở 100 - 270, tùy theo cấp của Aurora.",
+            "markup": "Gây sát thương lên một kẻ địch 3 lần bằng Kỹ Năng hoặc Đòn Đánh sẽ thanh tẩy chúng, gây <magicDamage><number of=\"ProcDamage\" times=\"100\" unit=\"%\">1% (+2.7% / 100 SMPT)</number> Máu tối đa thành sát thương phép</magicDamage>, nếu kẻ địch là tướng, giải phóng một linh hồn đi theo Aurora trong <number of=\"SpiritModeDuration\">4</number> giây, hồi lại <healing><number of=\"HealCalc\">3–20 (Cấp độ 1–18) (+2% SMPT)</number></healing> Máu mỗi giây.",
+            "values": {
+                "BaseHPDamage": [
+                    0.01
+                ],
+                "BonusMsIncrease": [
+                    0.02
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MSIncrease": [
+                    5
+                ],
+                "MonsterMaxDamage": [
+                    90
+                ],
+                "SpiritModeDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusMSCalc": {
+                    "text": "2% (+1.5% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 SMPT",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "CooldownDuration": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealCalc": {
+                    "text": "3–20 (Cấp độ 1–18) (+2% SMPT)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% SMPT",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedCalc": {
+                    "text": "5–8.6% (Cấp độ 1–18) (+3% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.054,
+                                0.056,
+                                0.058,
+                                0.06,
+                                0.062,
+                                0.064,
+                                0.066,
+                                0.068,
+                                0.07,
+                                0.072,
+                                0.074,
+                                0.076,
+                                0.078,
+                                0.08,
+                                0.082,
+                                0.084,
+                                0.086
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 SMPT",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "ProcDamage": {
+                    "text": "1% (+2.7% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.7% / 100 SMPT",
+                            "values": [
+                                0.00027
+                            ]
+                        }
+                    ]
+                },
+                "{394d1781}": {
+                    "text": "100–270 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270
+                            ]
+                        }
+                    ]
+                },
+                "{406b6e3e}": {
+                    "text": "1% Máu tối đa của mục tiêu (+0.027% SMPT × Máu tối đa của mục tiêu)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "0.027% SMPT × Máu tối đa của mục tiêu",
+                            "values": [
+                                0.00027
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1% Máu tối đa của mục tiêu",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AuroraQ",
+            "name": "Bùa Chú Tâm Linh",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraq.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                900
+            ],
+            "summary": "Aurora bắn ra một bùa chú, nguyền rủa bất cứ kẻ địch nào trúng chiêu. Cô ấy có thể tái kích hoạt kỹ năng này để thu những lời nguyền đang kích hoạt về bản thân, gây sát thương lên những kẻ địch trúng chiêu trên đường thu về.",
+            "description": "Bắn ra năng lượng nguyền rủa về hướng chỉ định, gây 45/70/95/120/145 (+40% SMPT) sát thương phép lên kẻ địch và nguyền rủa chúng trong 3.5 giây.\nTái Kích Hoạt: Kết thúc lời nguyền, rút lấy một phần linh hồn của kẻ địch về với Aurora, gây tối đa 67.5/105/142.5/180/217.5 (+60% SMPT) sát thương phép lên những kẻ địch nó đi qua dựa trên Máu đã mất của chúng. Sát thương sau mục tiêu đầu tiên bị giảm đi 20%.\nNếu thời gian tác dụng kết thúc, Aurora sẽ tự động Tái Kích Hoạt kỹ năng.",
+            "details": "Tái kích hoạt để gây 40% sát thương lên lính và quái vật.",
+            "markup": "Bắn ra năng lượng nguyền rủa về hướng chỉ định, gây <magicDamage><number of=\"Damage\">45/70/95/120/145 (+40% SMPT)</number> sát thương phép</magicDamage> lên kẻ địch và nguyền rủa chúng trong <number of=\"MarkDuration\">3.5</number> giây.<br><br><recast>Tái Kích Hoạt:</recast> Kết thúc lời nguyền, rút lấy một phần linh hồn của kẻ địch về với Aurora, gây tối đa <magicDamage><number of=\"Q2DamageMax\">67.5/105/142.5/180/217.5 (+60% SMPT)</number> sát thương phép</magicDamage> lên những kẻ địch nó đi qua dựa trên Máu đã mất của chúng. Sát thương sau mục tiêu đầu tiên bị giảm đi 20%.<br><br>Nếu thời gian tác dụng kết thúc, Aurora sẽ tự động <recast>Tái Kích Hoạt</recast> kỹ năng.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "DamageReduction": [
+                    0.2
+                ],
+                "MarkDuration": [
+                    3.5
+                ],
+                "MinionDamageReduction": [
+                    0.1
+                ],
+                "MissingHealthPercentMod": [
+                    0.5
+                ],
+                "Q2BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "Q2MinionMod": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Q2DamageMax": {
+                    "text": "67.5/105/142.5/180/217.5 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                67.5,
+                                105,
+                                142.5,
+                                180,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f7c018c7}": {
+                    "text": "45/70/95/120/145 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AuroraQ",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "AuroraQReturnMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuroraW",
+            "name": "Bên Kia Bức Màn",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Năng Lượng",
+            "range": [
+                700
+            ],
+            "summary": "Aurora nhảy về hướng chỉ định, bước vào cõi linh giới khi tới nơi, trở nên tàng hình và nhận thêm Tốc Độ Di Chuyển trong một khoảng thời gian ngắn.",
+            "description": "Nhảy về hướng chỉ định. Khi tiếp đất, bước vào cõi linh giới, trở nên Tàng Hình trong 1/1.15/1.3/1.45/1.6 giây và tiến vào trạng thái Xuyên Không, nhận thêm 20/25/30/35/40% Tốc Độ Di Chuyển.\nTham gia hạ gục tướng địch sẽ làm mới hồi chiêu của Kỹ Năng này.",
+            "markup": "Nhảy về hướng chỉ định. Khi tiếp đất, bước vào cõi linh giới, trở nên <keywordStealth>Tàng Hình</keywordStealth> trong <number of=\"InvisDuration\">1/1.15/1.3/1.45/1.6</number> giây và tiến vào trạng thái <keywordMajor>Xuyên Không</keywordMajor>, nhận thêm <speed><number of=\"MoveSpeedBonus\" unit=\"%\">20/25/30/35/40%</number> Tốc Độ Di Chuyển</speed>.<br><br>Tham gia hạ gục tướng địch sẽ làm mới hồi chiêu của Kỹ Năng này.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "1/1.15/1.3/1.45/1.6"
+                },
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DashBonusSpeed": [
+                    350
+                ],
+                "InvisDuration": [
+                    1,
+                    1.15,
+                    1.3,
+                    1.45,
+                    1.6
+                ],
+                "JumpDistance": [
+                    300
+                ],
+                "MoveSpeedBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WallCheatDistance": [
+                    450
+                ]
+            },
+            "castTime": 0,
+            "displayRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AuroraE",
+            "name": "Hiện Tượng Lạ Kỳ",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorae.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Năng Lượng",
+            "range": [
+                825
+            ],
+            "summary": "Aurora hội tụ cõi linh giới, giải phóng năng lượng linh hồn, gây sát thương phép và làm chậm những kẻ địch trúng chiêu. Sau đó cô ấy sẽ nhảy lùi lại để vào vị trí an toàn.",
+            "description": "Hội tụ cõi linh giới, bắn ra phép thuật linh hồn gây 80/120/160/200/240 (+70% SMPT) sát thương phép lên một khu vực và Làm Chậm kẻ địch trúng chiêu đi 80%, giảm dần trong 1 giây.\nAurora nhảy ngược lại về sau một khoảng ngắn sau khi tung chiêu.",
+            "markup": "Hội tụ cõi linh giới, bắn ra phép thuật linh hồn gây <magicDamage><number of=\"DamageCalc\">80/120/160/200/240 (+70% SMPT)</number> sát thương phép</magicDamage> lên một khu vực và <status>Làm Chậm</status> kẻ địch trúng chiêu đi <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">80%</number>, giảm dần trong <number of=\"SlowDuration\">1</number> giây.<br><br>Aurora nhảy ngược lại về sau một khoảng ngắn sau khi tung chiêu.<br>",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "AoELength": [
+                    825
+                ],
+                "AoEWidth": [
+                    175
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "SelfKnockBackDistance": [
+                    250
+                ],
+                "SlowDecay": [
+                    0.85
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160/200/240 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AuroraR",
+            "name": "Giữa Hai Thế Giới",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorar.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                250
+            ],
+            "summary": "Aurora nhảy về hướng chỉ định, phóng ra một sóng âm gây sát thương và làm chậm những kẻ địch trúng chiêu. Sau đó, cô ấy tạo ra một khu vực làm chậm kẻ địch bên trong và cho phép Aurora dịch chuyển từ đầu này sang đầu kia.",
+            "description": "Nhảy về hướng chỉ định. Aurora hội tụ cõi linh giới khi đáp xuống, tỏa ra một xung nhịp năng lượng linh hồn gây 175/275/375 (+70% SMPT) sát thương phép và Làm Chậm kẻ địch trúng chiêu đi 30% trong 2 giây.\nKhu vực hội tụ linh giới duy trì trong 3/3.5/4 giây, cho Aurora hiệu ứng Xuyên Không trong 3/3.5/4 giây và cho phép cô nhảy qua lại giữa hai rìa của vùng tác dụng.\nKẻ địch cố gắng tiến vào hoặc thoát ra khỏi vùng tác dụng sẽ bị Làm Chậm đi 50% trong 1.5/1.75/2 giây.\nAurora có thể Tái Kích Hoạt Kỹ Năng này để kết thúc sớm hiệu ứng.",
+            "markup": "Nhảy về hướng chỉ định. Aurora hội tụ cõi linh giới khi đáp xuống, tỏa ra một xung nhịp năng lượng linh hồn gây <magicDamage><number of=\"DamageCalc\">175/275/375 (+70% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch trúng chiêu đi <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number> trong 2 giây.<br><br>Khu vực hội tụ linh giới duy trì trong <number of=\"AreaDuration\">3/3.5/4</number> giây, cho Aurora hiệu ứng <keywordMajor>Xuyên Không</keywordMajor> trong <number of=\"AreaDuration\">3/3.5/4</number> giây và cho phép cô nhảy qua lại giữa hai rìa của vùng tác dụng.<br><br>Kẻ địch cố gắng tiến vào hoặc thoát ra khỏi vùng tác dụng sẽ bị <status>Làm Chậm</status> đi <number of=\"ExitSlowPercent\" times=\"-100\" unit=\"%\">50%</number> trong <number of=\"StunDuration\">1.5/1.75/2</number> giây.<br><br>Aurora có thể <recast>Tái Kích Hoạt</recast> Kỹ Năng này để kết thúc sớm hiệu ứng.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "175/275/375"
+                },
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "3/3.5/4"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    700
+                ],
+                "AreaDuration": [
+                    3,
+                    3.5,
+                    4
+                ],
+                "BaseDamage": [
+                    175,
+                    275,
+                    375
+                ],
+                "ExitBaseDamage": [
+                    50,
+                    100,
+                    150
+                ],
+                "ExitSlowPercent": [
+                    -0.5
+                ],
+                "JumpMaxDistance": [
+                    250
+                ],
+                "JumpMinDistance": [
+                    25
+                ],
+                "MSMultiplier": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "175/275/375 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                275,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AuroraRMissile",
+                    "speed": 700,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Dồn Sát Thương",
+        "Tàng Hình"
+    ],
+    "since": "14.14",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01304
+        }
+    ],
+    "attack": {
+        "castTime": 0.3002021,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AuroraBasicAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AuroraCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AuroraBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

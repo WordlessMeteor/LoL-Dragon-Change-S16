@@ -1,0 +1,688 @@
+{
+    "id": 59,
+    "alias": "JarvanIV",
+    "name": "Jarvan IV",
+    "title": "Biểu Tượng Của Demacia",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/59.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.6,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 104,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 55,
+        "manaRegen": 1.3,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JarvanIVMartialCadence",
+            "name": "Thương Thuật",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivp.png",
+            "ranks": 1,
+            "summary": "Đòn đánh đầu tiên của Jarvan lên 1 kẻ địch gây thêm sát thương vật lý dựa theo máu hiện tại của mục tiêu. Hiệu ứng không thể xảy ra trên cùng 1 kẻ địch trong vài giây.",
+            "description": "Đòn đánh Jarvan tung ra gây thêm sát thương vật lý tương đương 8% Máu hiện tại của mục tiêu. Hiệu ứng này hồi lại sau 6/5/4/3 (Cấp độ 1/6/11/16) giây trên mỗi mục tiêu.",
+            "details": "Gây tối thiểu 20 và tối đa 400 sát thương lên mục tiêu không phải tướng.",
+            "markup": "Đòn đánh Jarvan tung ra gây thêm <physicalDamage>sát thương vật lý tương đương <number of=\"TooltipCurrentHealthDamage\" times=\"100\" unit=\"%\">8%</number> Máu hiện tại</physicalDamage> của mục tiêu. Hiệu ứng này hồi lại sau  <number of=\"TooltipCooldown\">6/5/4/3 (Cấp độ 1/6/11/16)</number> giây trên mỗi mục tiêu.",
+            "values": {
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ],
+                "TooltipCurrentHealthDamage": [
+                    0.08
+                ]
+            },
+            "formulas": {
+                "TooltipCooldown": {
+                    "text": "6/5/4/3 (Cấp độ 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "JarvanIVDragonStrike",
+            "name": "Giáng Long Kích",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Năng Lượng",
+            "range": [
+                770
+            ],
+            "summary": "Jarvan IV đâm thương về phía trước, gây sát thương vật lí và giảm giáp của tất cả kẻ địch trúng phải. Ngoài ra, kỹ năng này sẽ kéo Jarvan IV đến điểm rơi của Hoàng Kì Demacia, hất tung những kẻ địch trúng chiêu lên không.",
+            "description": "Jarvan đâm thương ra phía trước, gây 90/130/170/210/250 (+145% SMCK cộng thêm) sát thương vật lý và giảm 10/14/18/22/26% Giáp trong 3 giây.\nNếu ngọn thương kết nối với Hoàng Kỳ Demacia, Jarvan sẽ kéo mình đến đó, Hất Tung những mục tiêu nằm trên đường lao tới trong 0,75 giây.",
+            "details": "Jarvan có thể kéo bản thân đến cờ hiệu ngay cả khi dính hiệu ứng Bất Động.",
+            "markup": "Jarvan đâm thương ra phía trước, gây <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+145% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và giảm <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> Giáp</scaleArmor> trong 3 giây.<br><br>Nếu ngọn thương kết nối với <spellName>Hoàng Kỳ Demacia</spellName>, Jarvan sẽ kéo mình đến đó, <status>Hất Tung</status> những mục tiêu nằm trên đường lao tới trong 0,75 giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Giảm Giáp",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseARShred": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+145% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "145% SMCK cộng thêm",
+                            "values": [
+                                1.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+145% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "145% SMCK cộng thêm",
+                                    "values": [
+                                        1.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jarvan đâm thương ra phía trước, gây 70/110/150/190/230 (+145% SMCK cộng thêm) sát thương vật lý và giảm 10/14/18/22/26% Giáp trong 3 giây.\nNếu ngọn thương kết nối với Hoàng Kỳ Demacia, Jarvan sẽ kéo mình đến đó, Hất Tung những mục tiêu nằm trên đường lao tới trong 0,75 giây.",
+                    "markup": "Jarvan đâm thương ra phía trước, gây <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+145% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và giảm <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> Giáp</scaleArmor> trong 3 giây.<br><br>Nếu ngọn thương kết nối với <spellName>Hoàng Kỳ Demacia</spellName>, Jarvan sẽ kéo mình đến đó, <status>Hất Tung</status> những mục tiêu nằm trên đường lao tới trong 0,75 giây."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JarvanIVGoldenAegis",
+            "name": "Hoàng Kim Giáp",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Năng Lượng",
+            "range": [
+                625
+            ],
+            "summary": "Jarvan IV viện cầu sức mạnh từ những vì vua cổ đại của Demacia giúp bảo vệ anh khỏi sát thương và làm chậm kẻ địch xung quanh.",
+            "description": "Jarvan triệu hồi lá chắn bảo hộ, Làm Chậm kẻ địch xung quanh đi 15/20/25/30/35% trong 2 giây và tạo cho bản thân 60/80/100/120/140 (+70% SMCK cộng thêm) Lá Chắn, tăng lên thành 1.3% Máu tối đa với mỗi tướng địch trúng chiêu.",
+            "markup": "Jarvan triệu hồi lá chắn bảo hộ, <status>Làm Chậm</status> kẻ địch xung quanh đi <number of=\"BaseSlowAmount\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> trong 2 giây và tạo cho bản thân <shield><number of=\"TotalShield\">60/80/100/120/140 (+70% SMCK cộng thêm)</number> Lá Chắn</shield>, tăng lên thành <shield><number of=\"BonusShield\">1.3% Máu tối đa</number></shield> với mỗi tướng địch trúng chiêu.",
+            "levelUp": [
+                {
+                    "name": "Giá trị lá chắn",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseSlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "BonusShield": {
+                    "text": "1.3% Máu tối đa",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1.3% Máu tối đa",
+                            "values": [
+                                0.013
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "60/80/100/120/140 (+70% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% SMCK cộng thêm",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JarvanIVDemacianStandard",
+            "name": "Hoàng Kỳ Demacia",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Năng Lượng",
+            "range": [
+                860
+            ],
+            "summary": "Jarvan IV mang theo niềm tự hào của Demacia giúp tăng một lượng Tốc độ Đánh nội tại. Kích hoạt Hoàng Kì Demacia cho phép Jarvan IV phóng đi lá cờ của Demacia gây sát thương tại điểm tiếp xúc, đồng thời tăng cho tướng đồng minh cạnh bên Tốc độ Đánh.",
+            "description": "Nội tại: Jarvan tăng 20/22.5/25/27.5/30% Tốc Độ Đánh.\nKích hoạt: Jarvan ném cờ hiệu xuống mặt đất, gây 80/120/160/200/240 (+80% SMPT) sát thương phép và tăng cho đồng minh ở gần cờ hiệu 20/22.5/25/27.5/30% Tốc Độ Đánh trong 8 giây.",
+            "markup": "<spellPassive>Nội tại:</spellPassive> Jarvan tăng <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> Tốc Độ Đánh</attackSpeed>.<br><br><spellActive>Kích hoạt:</spellActive> Jarvan ném cờ hiệu xuống mặt đất, gây <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% SMPT)</number> sát thương phép</magicDamage> và tăng cho đồng minh ở gần cờ hiệu <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> Tốc Độ Đánh</attackSpeed> trong 8 giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Tốc độ Đánh Nội tại",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Tốc độ Đánh Kích hoạt",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseAuraAS": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "EBehindJarvanCheck": [
+                    400
+                ],
+                "EDashSpeed": [
+                    1400
+                ],
+                "EKnockUpAoE": [
+                    180
+                ],
+                "PermanentAttackSpeed": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+140% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% SMPT",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nội tại: Jarvan tăng 20/22.5/25/27.5/30% Tốc Độ Đánh.\nKích hoạt: Jarvan ném cờ hiệu xuống mặt đất, gây 80/120/160/200/240 (+140% SMPT) sát thương phép và tăng cho đồng minh ở gần cờ hiệu 20/22.5/25/27.5/30% Tốc Độ Đánh trong 8 giây.",
+                    "markup": "<spellPassive>Nội tại:</spellPassive> Jarvan tăng <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> Tốc Độ Đánh</attackSpeed>.<br><br><spellActive>Kích hoạt:</spellActive> Jarvan ném cờ hiệu xuống mặt đất, gây <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+140% SMPT)</number> sát thương phép</magicDamage> và tăng cho đồng minh ở gần cờ hiệu <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> Tốc Độ Đánh</attackSpeed> trong 8 giây."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JarvanIVCataclysm",
+            "name": "Đại Địa Chấn",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                650
+            ],
+            "summary": "Jarvan IV anh dũng lao vào một mục tiêu mạnh đến mức địa hình xung quanh anh bị biến thành một vùng đấu trường. Những đơn vị đối phương cạnh bên cũng nhận sát thương tại cùng thời điểm.",
+            "description": "Jarvan dũng mãnh lao đến một Tướng địch, gây 200/325/450 (+180% SMCK cộng thêm) sát thương vật lý và bao vây chúng, tạo ra một vùng đấu trường nội bất xuất ngoại bất nhập trong 3.5 giây.\nJarvan có thể Tái kích hoạt để hủy vùng địa hình này.",
+            "markup": "Jarvan dũng mãnh lao đến một Tướng địch, gây <physicalDamage><number of=\"DamageCalc\">200/325/450 (+180% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và bao vây chúng, tạo ra một vùng đấu trường nội bất xuất ngoại bất nhập trong <number of=\"WallDuration\">3.5</number> giây.<br><br>Jarvan có thể <recast>Tái kích hoạt</recast> để hủy vùng địa hình này.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+180% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% SMCK cộng thêm",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Băng Vào",
+        "Khống Chế"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03702
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

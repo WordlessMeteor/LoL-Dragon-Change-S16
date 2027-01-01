@@ -1,0 +1,1165 @@
+{
+    "id": 875,
+    "alias": "Sett",
+    "name": "Sett",
+    "title": "der Boss",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/875.png",
+    "resource": "Streitlust",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.7,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 4.1,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 119,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SettPassive",
+            "name": "Streitlustig",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_p.png",
+            "ranks": 1,
+            "summary": "Sett schlägt bei seinen normalen Angriffen abwechselnd mit der linken und der rechten Faust zu. Sein rechter Faustschlag ist etwas kräftiger und schneller. Sett hasst es außerdem, zu verlieren. Er erhält zusätzliche Lebensregeneration, die auf seinem fehlenden Leben basiert.",
+            "description": "Sett schlägt bei seinen Angriffen abwechselnd mit der linken und der rechten Faust zu. Auf einen Schlag mit der Linken folgt direkt ein Schlag mit der Rechten, der zusätzlich 5–90 (Stufe 1–18) (+55% zusätzlicher Angriffsschaden) normalen Schaden verursacht.\nSett erhält 0.15/0.5/1/2 (Stufe 1/6/11/16) Lebensregeneration pro 5% des fehlenden Lebens.",
+            "details": "Sett muss innerhalb von 2 Sekunden nach einem linken Faustschlag einen rechten ausführen. Ansonsten beginnt er wieder mit dem linken Schlag. Das Angriffstempo des rechten Faustschlags entspricht dem 8-fachen Angriffstempo des linken Faustschlags.",
+            "markup": "Sett schlägt bei seinen Angriffen abwechselnd mit der linken und der rechten Faust zu. Auf einen Schlag mit der Linken folgt direkt ein Schlag mit der Rechten, der zusätzlich <physicalDamage><number of=\"RightPunchBonus\">5–90 (Stufe 1–18) (+55% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht.<br><br>Sett erhält <healing><number of=\"tooltipregenpermissinghealthcalc\">0.15/0.5/1/2 (Stufe 1/6/11/16)</number> Lebensregeneration</healing> pro <number of=\"MissingHealthUnit\" times=\"500\" unit=\"%\">5%</number> des fehlenden Lebens.",
+            "values": {
+                "AttackSpeed": [
+                    1.5
+                ],
+                "GrabDuration": [
+                    2
+                ],
+                "HookDamagePercentFinal": [
+                    1.5
+                ],
+                "JabDamagePercent": [
+                    1
+                ],
+                "LockoutTimer": [
+                    10
+                ],
+                "MarkerDuration": [
+                    3
+                ],
+                "MaxHPOnHit": [
+                    0.06
+                ],
+                "MissingHealthUnit": [
+                    0.01
+                ],
+                "NumHits": [
+                    2
+                ],
+                "PassiveHealthThreshold": [
+                    0.75
+                ],
+                "PassiveHealthThresholdAmp": [
+                    0.02
+                ],
+                "SelfSlowPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "HealingCalc": {
+                    "text": "0.4–2.1% (Stufe 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.004,
+                                0.005,
+                                0.006,
+                                0.007,
+                                0.008,
+                                0.009,
+                                0.01,
+                                0.011,
+                                0.012,
+                                0.013,
+                                0.014,
+                                0.015,
+                                0.016,
+                                0.017,
+                                0.018,
+                                0.019,
+                                0.02,
+                                0.021
+                            ]
+                        }
+                    ]
+                },
+                "RightPunchBonus": {
+                    "text": "5–90 (Stufe 1–18) (+55% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "tooltipregenpermissinghealthcalc": {
+                    "text": "0.15/0.5/1/2 (Stufe 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{7733e08c}": {
+                    "text": "0.03/0.1/0.2/0.4 (Stufe 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.4,
+                                0.4,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{a156fbdc}": {
+                    "text": "120/130/140/150% (Stufe 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                1.2,
+                                1.2,
+                                1.2,
+                                1.2,
+                                1.2,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MissingHealthUnit": [
+                            0.02
+                        ]
+                    },
+                    "description": "Sett schlägt bei seinen Angriffen abwechselnd mit der linken und der rechten Faust zu. Auf einen Schlag mit der Linken folgt direkt ein Schlag mit der Rechten, der zusätzlich 5–90 (Stufe 1–18) (+55% zusätzlicher Angriffsschaden) normalen Schaden verursacht.\nSett erhält 0.15/0.5/1/2 (Stufe 1/6/11/16) Lebensregeneration pro 10% des fehlenden Lebens.",
+                    "markup": "Sett schlägt bei seinen Angriffen abwechselnd mit der linken und der rechten Faust zu. Auf einen Schlag mit der Linken folgt direkt ein Schlag mit der Rechten, der zusätzlich <physicalDamage><number of=\"RightPunchBonus\">5–90 (Stufe 1–18) (+55% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht.<br><br>Sett erhält <healing><number of=\"tooltipregenpermissinghealthcalc\">0.15/0.5/1/2 (Stufe 1/6/11/16)</number> Lebensregeneration</healing> pro <number of=\"MissingHealthUnit\" times=\"500\" unit=\"%\">10%</number> des fehlenden Lebens."
+                },
+                "KIWI": {
+                    "values": {
+                        "MissingHealthUnit": [
+                            0.02
+                        ]
+                    },
+                    "description": "Sett schlägt bei seinen Angriffen abwechselnd mit der linken und der rechten Faust zu. Auf einen Schlag mit der Linken folgt direkt ein Schlag mit der Rechten, der zusätzlich 5–90 (Stufe 1–18) (+55% zusätzlicher Angriffsschaden) normalen Schaden verursacht.\nSett erhält 0.15/0.5/1/2 (Stufe 1/6/11/16) Lebensregeneration pro 10% des fehlenden Lebens.",
+                    "markup": "Sett schlägt bei seinen Angriffen abwechselnd mit der linken und der rechten Faust zu. Auf einen Schlag mit der Linken folgt direkt ein Schlag mit der Rechten, der zusätzlich <physicalDamage><number of=\"RightPunchBonus\">5–90 (Stufe 1–18) (+55% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht.<br><br>Sett erhält <healing><number of=\"tooltipregenpermissinghealthcalc\">0.15/0.5/1/2 (Stufe 1/6/11/16)</number> Lebensregeneration</healing> pro <number of=\"MissingHealthUnit\" times=\"500\" unit=\"%\">10%</number> des fehlenden Lebens."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SettQ",
+            "name": "Auf eigene Faust",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "costText": "Keine Kosten",
+            "summary": "Setts nächste beide Angriffe verursachen zusätzlichen Schaden, der auf dem maximalen Leben seines Ziels basiert. Außerdem erhält Sett Lauftempo, wenn er sich auf gegnerische Champions zubewegt.",
+            "description": "Sett ist auf Krawall gebürstet und erhält 1.5 Sekunden lang 30% Lauftempo, wenn er sich auf gegnerische Champions zubewegt.\nSetts nächste beide Angriffe verursachen zusätzlich normalen Schaden in Höhe von 10/20/30/40/50 plus 1% (+1/1.5/2/2.5/3% / 100 AD) des maximalen Lebens.",
+            "details": "Die Angriffe bestehen immer aus einem linken und einem rechten Faustschlag. Monster erleiden maximal 400 Schaden pro Schlag.",
+            "markup": "Sett ist auf Krawall gebürstet und erhält <number of=\"MSDuration\">1.5</number> Sekunden lang <speed><number of=\"MSAmount\" times=\"100\" unit=\"%\">30%</number> Lauftempo</speed>, wenn er sich auf gegnerische Champions zubewegt.<br><br>Setts nächste beide Angriffe verursachen zusätzlich <physicalDamage>normalen Schaden</physicalDamage> in Höhe von <number of=\"BaseDamage\">10/20/30/40/50</number> plus <number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">1% (+1/1.5/2/2.5/3% / 100 AD)</number> des maximalen Lebens.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Grundschaden",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Maximales Leben (%) pro 100 Angriffsschaden",
+                    "text": "1/1.5/2/2.5/3%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "AdrenalineDecayLockTimer": [
+                    1
+                ],
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealthCost": [
+                    20
+                ],
+                "Duration": [
+                    4
+                ],
+                "EnemyMaxHealthDamage": [
+                    0.01
+                ],
+                "HealthCost": [
+                    0.1
+                ],
+                "MSAmount": [
+                    0.3
+                ],
+                "MSDuration": [
+                    1.5
+                ],
+                "MaxHealthTADRatio": [
+                    0.0001,
+                    0.00015,
+                    0.0002,
+                    0.00025,
+                    0.0003
+                ],
+                "MaxHealthTADRatioTOOLTIP": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "MonsterCap": [
+                    400
+                ],
+                "QMinimumDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "StackCount": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BonusEnemyMaxHealthDamage": {
+                    "text": "1/1.5/2/2.5/3%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01,
+                                0.015,
+                                0.02,
+                                0.025,
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "1% (+1/1.5/2/2.5/3% / 100 AD)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "1/1.5/2/2.5/3% / 100 AD",
+                            "values": [
+                                0.0001,
+                                0.00015,
+                                0.0002,
+                                0.00025,
+                                0.0003
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SettW",
+            "name": "Schwinger",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                25000
+            ],
+            "summary": "Sett speichert erlittenen Schaden als „Streitlust“. Bei Aktivierung wird die gesammelte Streitlust verbraucht, Sett erhält einen Schild und er schlägt im Zielbereich mit den Fäusten zu. Im Zentrum verursacht er absoluten Schaden, an den Seiten normalen Schaden.",
+            "description": "Passiv: Sett speichert 100% des erlittenen Schadens als Streitlust, bis zu einem Maximum von 50% maximales Leben. Die Streitlust fällt 4 Sekunden nach dem Erleiden von Schaden rasch ab.\nAktiv: Sett verbraucht seine gesamte Streitlust und erhält einen Schild in Höhe von 100% der verbrauchten Streitlust, der über 3 Sekunden abfällt. Dann holt Sett zu einem gewaltigen Schlag aus, der Gegnern in der Mitte absoluten Schaden in Höhe von 80/100/120/140/160 plus 25% (+25% / 100 zusätzlicher Angriffsschaden) der verbrauchten Streitlust zufügt (max. @f1@ Schaden). Gegner, die sich nicht in der Mitte befinden, erleiden stattdessen normalen Schaden.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Sett speichert <number of=\"DamageStored\" times=\"100\" unit=\"%\">100%</number> des erlittenen Schadens als <keywordMajor>Streitlust</keywordMajor>, bis zu einem Maximum von <keywordMajor><number of=\"MaxGrit\">50% maximales Leben</number></keywordMajor>. Die <keywordMajor>Streitlust</keywordMajor> fällt <number of=\"AdrenalineStorageWindow\">4</number> Sekunden nach dem Erleiden von Schaden rasch ab.<br><br><spellActive>Aktiv:</spellActive> Sett verbraucht seine gesamte <keywordMajor>Streitlust</keywordMajor> und erhält einen <shield>Schild</shield> in Höhe von <number of=\"ShieldConversion\" times=\"100\" unit=\"%\">100%</number> der verbrauchten Streitlust, der über <number of=\"ShieldMaxDuration\">3</number> Sekunden abfällt. Dann holt Sett zu einem gewaltigen Schlag aus, der Gegnern in der Mitte <trueDamage>absoluten Schaden</trueDamage> in Höhe von <number of=\"DamageCalc\">80/100/120/140/160</number> plus <number of=\"DamageConversion\" times=\"100\" unit=\"%\">25% (+25% / 100 zusätzlicher Angriffsschaden)</number> der verbrauchten Streitlust zufügt (max. <trueDamage>@f1@ Schaden</trueDamage>). Gegner, die sich nicht in der Mitte befinden, erleiden stattdessen <physicalDamage>normalen Schaden</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Grundschaden",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "AdrenalineStorageWindow": [
+                    4
+                ],
+                "BaseDamage": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ],
+                "CDRefund": [
+                    0
+                ],
+                "DamageAmp": [
+                    1
+                ],
+                "DamageConversionBase": [
+                    0.25
+                ],
+                "DamageStored": [
+                    1
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "EnrageADMult": [
+                    0.1
+                ],
+                "EnrageArmorPen": [
+                    0.5
+                ],
+                "EnrageDuration": [
+                    6
+                ],
+                "EnrageHealingMult": [
+                    0.5
+                ],
+                "GreyHealthDuration": [
+                    3
+                ],
+                "LockTime": [
+                    2
+                ],
+                "MSDuration": [
+                    2
+                ],
+                "MovementSpeed": [
+                    0.5
+                ],
+                "ResourceDecayRate": [
+                    0.3
+                ],
+                "ShieldConversion": [
+                    1
+                ],
+                "ShieldDecayDelay": [
+                    0.75
+                ],
+                "ShieldMaxDuration": [
+                    3
+                ],
+                "StoredHealth": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/100/120/140/160",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        }
+                    ]
+                },
+                "DamageConversion": {
+                    "text": "25% (+25% / 100 zusätzlicher Angriffsschaden)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% / 100 zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.0025
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "12.5% maximales Leben (+5% zusätzlicher Angriffsschaden × maximales Leben)",
+                    "parts": [
+                        {
+                            "by": "bonus ad*health",
+                            "text": "5% zusätzlicher Angriffsschaden × maximales Leben",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.5% maximales Leben",
+                            "values": [
+                                0.125
+                            ]
+                        }
+                    ]
+                },
+                "MaxGrit": {
+                    "text": "50% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "50% maximales Leben",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "DamageConversionBase": [
+                            0.2
+                        ],
+                        "StoredHealth": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "DamageConversion": {
+                            "text": "20% (+25% / 100 zusätzlicher Angriffsschaden)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "25% / 100 zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "7% maximales Leben (+3.5% zusätzlicher Angriffsschaden × maximales Leben)",
+                            "parts": [
+                                {
+                                    "by": "bonus ad*health",
+                                    "text": "3.5% zusätzlicher Angriffsschaden × maximales Leben",
+                                    "values": [
+                                        0.035
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "7% maximales Leben",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxGrit": {
+                            "text": "35% maximales Leben",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "35% maximales Leben",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Sett speichert 100% des erlittenen Schadens als Streitlust, bis zu einem Maximum von 35% maximales Leben. Die Streitlust fällt 4 Sekunden nach dem Erleiden von Schaden rasch ab.\nAktiv: Sett verbraucht seine gesamte Streitlust und erhält einen Schild in Höhe von 100% der verbrauchten Streitlust, der über 3 Sekunden abfällt. Dann holt Sett zu einem gewaltigen Schlag aus, der Gegnern in der Mitte absoluten Schaden in Höhe von 80/100/120/140/160 plus 20% (+25% / 100 zusätzlicher Angriffsschaden) der verbrauchten Streitlust zufügt (max. @f1@ Schaden). Gegner, die sich nicht in der Mitte befinden, erleiden stattdessen normalen Schaden.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Sett speichert <number of=\"DamageStored\" times=\"100\" unit=\"%\">100%</number> des erlittenen Schadens als <keywordMajor>Streitlust</keywordMajor>, bis zu einem Maximum von <keywordMajor><number of=\"MaxGrit\">35% maximales Leben</number></keywordMajor>. Die <keywordMajor>Streitlust</keywordMajor> fällt <number of=\"AdrenalineStorageWindow\">4</number> Sekunden nach dem Erleiden von Schaden rasch ab.<br><br><spellActive>Aktiv:</spellActive> Sett verbraucht seine gesamte <keywordMajor>Streitlust</keywordMajor> und erhält einen <shield>Schild</shield> in Höhe von <number of=\"ShieldConversion\" times=\"100\" unit=\"%\">100%</number> der verbrauchten Streitlust, der über <number of=\"ShieldMaxDuration\">3</number> Sekunden abfällt. Dann holt Sett zu einem gewaltigen Schlag aus, der Gegnern in der Mitte <trueDamage>absoluten Schaden</trueDamage> in Höhe von <number of=\"DamageCalc\">80/100/120/140/160</number> plus <number of=\"DamageConversion\" times=\"100\" unit=\"%\">20% (+25% / 100 zusätzlicher Angriffsschaden)</number> der verbrauchten Streitlust zufügt (max. <trueDamage>@f1@ Schaden</trueDamage>). Gegner, die sich nicht in der Mitte befinden, erleiden stattdessen <physicalDamage>normalen Schaden</physicalDamage>."
+                },
+                "KIWI": {
+                    "values": {
+                        "DamageConversionBase": [
+                            0.2
+                        ],
+                        "StoredHealth": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "DamageConversion": {
+                            "text": "20% (+25% / 100 zusätzlicher Angriffsschaden)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "25% / 100 zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "7% maximales Leben (+3.5% zusätzlicher Angriffsschaden × maximales Leben)",
+                            "parts": [
+                                {
+                                    "by": "bonus ad*health",
+                                    "text": "3.5% zusätzlicher Angriffsschaden × maximales Leben",
+                                    "values": [
+                                        0.035
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "7% maximales Leben",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxGrit": {
+                            "text": "35% maximales Leben",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "35% maximales Leben",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Sett speichert 100% des erlittenen Schadens als Streitlust, bis zu einem Maximum von 35% maximales Leben. Die Streitlust fällt 4 Sekunden nach dem Erleiden von Schaden rasch ab.\nAktiv: Sett verbraucht seine gesamte Streitlust und erhält einen Schild in Höhe von 100% der verbrauchten Streitlust, der über 3 Sekunden abfällt. Dann holt Sett zu einem gewaltigen Schlag aus, der Gegnern in der Mitte absoluten Schaden in Höhe von 80/100/120/140/160 plus 20% (+25% / 100 zusätzlicher Angriffsschaden) der verbrauchten Streitlust zufügt (max. @f1@ Schaden). Gegner, die sich nicht in der Mitte befinden, erleiden stattdessen normalen Schaden.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Sett speichert <number of=\"DamageStored\" times=\"100\" unit=\"%\">100%</number> des erlittenen Schadens als <keywordMajor>Streitlust</keywordMajor>, bis zu einem Maximum von <keywordMajor><number of=\"MaxGrit\">35% maximales Leben</number></keywordMajor>. Die <keywordMajor>Streitlust</keywordMajor> fällt <number of=\"AdrenalineStorageWindow\">4</number> Sekunden nach dem Erleiden von Schaden rasch ab.<br><br><spellActive>Aktiv:</spellActive> Sett verbraucht seine gesamte <keywordMajor>Streitlust</keywordMajor> und erhält einen <shield>Schild</shield> in Höhe von <number of=\"ShieldConversion\" times=\"100\" unit=\"%\">100%</number> der verbrauchten Streitlust, der über <number of=\"ShieldMaxDuration\">3</number> Sekunden abfällt. Dann holt Sett zu einem gewaltigen Schlag aus, der Gegnern in der Mitte <trueDamage>absoluten Schaden</trueDamage> in Höhe von <number of=\"DamageCalc\">80/100/120/140/160</number> plus <number of=\"DamageConversion\" times=\"100\" unit=\"%\">20% (+25% / 100 zusätzlicher Angriffsschaden)</number> der verbrauchten Streitlust zufügt (max. <trueDamage>@f1@ Schaden</trueDamage>). Gegner, die sich nicht in der Mitte befinden, erleiden stattdessen <physicalDamage>normalen Schaden</physicalDamage>."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SettE",
+            "name": "Auf die Zwölf",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                490
+            ],
+            "summary": "Sett zieht alle Gegner zu sich heran, die auf beiden Seiten neben ihm stehen, fügt ihnen Schaden zu und betäubt sie. Falls sich nur auf einer Seite von ihm Gegner befinden, werden sie verlangsamt anstatt betäubt.",
+            "description": "Sett schleudert Gegner links und rechts von ihm gegeneinander, fügt ihnen dabei 50/70/90/110/130 (+60% AD) normalen Schaden zu und verlangsamt sie 0.5 Sekunden lang um 70%. Schnappt sich Sett mindestens einen Gegner auf jeder Seite, werden alle Gegner 1 Sekunde lang betäubt.",
+            "details": "Fügt Monstern 125–250 (Stufe 1–18) zusätzlichen Schaden zu.",
+            "markup": "Sett schleudert Gegner links und rechts von ihm gegeneinander, fügt ihnen dabei <physicalDamage><number of=\"DamageCalc\">50/70/90/110/130 (+60% AD)</number> normalen Schaden</physicalDamage> zu und <status>verlangsamt</status> sie <number of=\"SlowDuration\">0.5</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">70%</number>. Schnappt sich Sett mindestens einen Gegner auf jeder Seite, werden alle Gegner <number of=\"StunDuration\">1</number> Sekunde lang <status>betäubt</status>.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "16/14.5/13/11.5/10"
+                },
+                {
+                    "name": "Grundschaden",
+                    "text": "50/70/90/110/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "Duration": [
+                    0.25
+                ],
+                "LeapDistance": [
+                    250
+                ],
+                "MaxHealthDamage": [
+                    0.1
+                ],
+                "MonsterDamage": [
+                    150,
+                    175,
+                    200,
+                    225,
+                    250
+                ],
+                "SingleBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "SlowAmount": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1
+                ],
+                "ThrowRange": [
+                    500
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "50/70/90/110/130 (+60% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% AD",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonus": {
+                    "text": "125–250 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                132.353,
+                                139.706,
+                                147.059,
+                                154.412,
+                                161.765,
+                                169.118,
+                                176.471,
+                                183.824,
+                                191.176,
+                                198.529,
+                                205.882,
+                                213.235,
+                                220.588,
+                                227.941,
+                                235.294,
+                                242.647,
+                                250
+                            ]
+                        }
+                    ]
+                },
+                "tooltipadratio_e": {
+                    "text": "60% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60% AD",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                490
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SettR",
+            "name": "Das K.-o.-Kriterium",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Keine Kosten",
+            "summary": "Sett packt einen gegnerischen Champion, springt mit ihm nach vorn und schleudert ihn dann zu Boden. Dabei verursacht er Schaden und verlangsamt alle Gegner in der Nähe der Einschlagstelle.",
+            "description": "Sett packt einen gegnerischen Champion, zieht ihn mit nach vorn und unterdrückt ihn. Dann schmettert er ihn zu Boden, wodurch umstehende Gegner normalen Schaden in Höhe von 200/300/400 (+120% zusätzlicher Angriffsschaden) plus 40/50/60% des zusätzlichen Lebens des gepackten Champions erleiden und 1 Sekunde(n) lang um 99% verlangsamt werden. Gegner erleiden weniger Schaden, je weiter sie von Setts Landung entfernt sind.",
+            "markup": "Sett packt einen gegnerischen Champion, zieht ihn mit nach vorn und <status>unterdrückt</status> ihn. Dann schmettert er ihn zu Boden, wodurch umstehende Gegner <physicalDamage>normalen Schaden</physicalDamage> in Höhe von <number of=\"DamageCalc\">200/300/400 (+120% zusätzlicher Angriffsschaden)</number> plus <number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">40/50/60%</number> des zusätzlichen Lebens des gepackten Champions erleiden und <number of=\"SlowDuration\">1</number> Sekunde(n) lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">99%</number> <status>verlangsamt</status> werden. Gegner erleiden weniger Schaden, je weiter sie von Setts Landung entfernt sind.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Zusätzlicher Schaden abhängig vom Leben",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Grundschaden",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "CarryDistancePerStack": [
+                    200
+                ],
+                "CraterDuration": [
+                    10
+                ],
+                "CraterEdgeDamageReduction": [
+                    0.5
+                ],
+                "CraterMaxHaste": [
+                    0.6
+                ],
+                "CraterMaxSlow": [
+                    0.99
+                ],
+                "CraterRadius": [
+                    600
+                ],
+                "CraterSweetSpotRadius": [
+                    125
+                ],
+                "DelayBeforeDecay": [
+                    3
+                ],
+                "DistancePastFirstHit": [
+                    600
+                ],
+                "DistanceToFirstHit": [
+                    400
+                ],
+                "GrabDuration": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "MaxPassiveStacks": [
+                    4
+                ],
+                "MoveSpeedBonus": [
+                    800
+                ],
+                "ResistAmount": [
+                    0
+                ],
+                "ResistDuration": [
+                    6
+                ],
+                "SlowAmount": [
+                    0.99
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/300/400 (+120% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "40/50/60%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "tooltipadratio_r": {
+                    "text": "100% zusätzlicher Angriffsschaden",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "100% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duellant",
+        "Zäh"
+    ],
+    "since": "10.1",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02968
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SettBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.75,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "SettCritAttack",
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "SettCritAttack2",
+            "spellSpeed": 20
+        },
+        {
+            "kind": "extra",
+            "spell": "SettBasicAttack2",
+            "spellSpeed": 20
+        },
+        {
+            "kind": "extra",
+            "spell": "SettBasicAttack3",
+            "spellSpeed": 20
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

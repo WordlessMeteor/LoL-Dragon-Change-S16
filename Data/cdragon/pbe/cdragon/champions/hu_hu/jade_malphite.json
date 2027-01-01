@@ -1,0 +1,569 @@
+{
+    "id": 60054,
+    "alias": "Jade_Malphite",
+    "name": "Malphite",
+    "title": "A monolitszilánk",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60054.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 513,
+        "healthPerLevel": 90,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MalphiteShield",
+            "name": "Gránitpajzs",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_graniteshield.png",
+            "ranks": 1,
+            "summary": "Malphite-ot kőpajzs védi, ami sebzést nyel el. Ha egy ideig nem éri találat Malphite-ot, a pajzs újratöltődik.",
+            "description": "Valahányszor 10 másodpercig nem szenved el sebzést, Malphite egy 10% maximális életerő sebzést elnyelő kőpajzsot idéz meg.",
+            "markup": "Valahányszor <number of=\"PassiveCooldown\">10</number> másodpercig nem szenved el sebzést, Malphite egy <shield><number of=\"TotalShield\">10% maximális életerő</number> sebzést</shield> elnyelő kőpajzsot idéz meg.",
+            "values": {
+                "PassiveCooldown": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "10% maximális életerő",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% maximális életerő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MalphiteSeismicShard",
+            "name": "Szeizmikus kőtömb",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_seismicshard.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Ősi elementális varázslata segítségével Malphite a földön át egy kőtömböt küld az ellenfél felé, amely becsapódáskor sebzést okoz, és elszívja a célpont mozgási sebességének egy részét.",
+            "description": "70/120/170/220/270 (+60% varázserő) varázssebzést okoz, és 4 másodpercre ellopja a célpont mozgási sebességének 14/17/20/23/26%-át.",
+            "markup": "<magicDamage><number of=\"QDamageCalc\">70/120/170/220/270 (+60% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"SlowDuration\">4</number> másodpercre ellopja a célpont <speed>mozgási sebességének <number of=\"SpeedSteal\" unit=\"%\">14/17/20/23/26%</number>-át</speed>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "14/17/20/23/26%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "SlowDuration": [
+                    4
+                ],
+                "SpeedSteal": [
+                    14,
+                    17,
+                    20,
+                    23,
+                    26
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/120/170/220/270 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MalphiteSeismicShard",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "minSpeed": 1200,
+                    "maxSpeed": 1200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MalphiteObduracy",
+            "name": "Brutális ütések",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_brutalstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "summary": "Malphite olyan erővel kezdi osztani a csapásokat, hogy a támadásai minden előtte álló egységnek sebzést okoznak. A Brutális ütések aktiválása egy rövid időre jelentősen megnöveli a páncélját és a sebzését.",
+            "description": "Passzív: Malphite alaptámadásai a sebzésének 30/38/46/54/62%-ával találják el a célpontja közelében lévő egységeket.\nAktív: Malphite páncélja és sebzése 6 másodpercre 20/25/30/35/40%-kal megnő.",
+            "markup": "<spellPassive>Passzív: </spellPassive>Malphite alaptámadásai a <physicalDamage>sebzésének</physicalDamage> <number of=\"Jade_MalphiteObduracyPercentDamage\" times=\"100\" unit=\"%\">30/38/46/54/62%</number>-ával találják el a célpontja közelében lévő egységeket.<br><br><spellActive>Aktív: </spellActive>Malphite <scaleArmor>páncélja</scaleArmor> és <physicalDamage>sebzése</physicalDamage> <number of=\"BuffDuration\">6</number> másodpercre <number of=\"ArmorBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>-kal megnő.",
+            "levelUp": [
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Hasítás mértéke",
+                    "text": "30/38/46/54/62%"
+                },
+                {
+                    "name": "Százalékos bónusz sebzés",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Bónusz páncél",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "ADBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ArmorBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Jade_MalphiteObduracyPercentDamage": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MalphiteLandslide",
+            "name": "Talajcsapás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_groundslam.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "summary": "Malphite a földre sújt és egy lökéshullámot indít el, amely a páncéljával arányos varázssebzést okoz, valamint egy rövid időre csökkenti az ellenfelek támadási sebességét.",
+            "description": "Malphite a földre sújt, amivel 60/100/140/180/220 (+20% varázserő) (+30% páncél) varázssebzést okoz az ellenfeleknek maga körül, és 3 másodpercre 30/35/40/45/50%-kal csökkenti a támadási sebességüket.\nA képesség Malphite páncéljának 30%-val egyenlő további sebzést okoz.",
+            "markup": "Malphite a földre sújt, amivel <magicDamage><number of=\"EDamageCalc\">60/100/140/180/220 (+20% varázserő) (+30% páncél)</number> varázssebzést</magicDamage> okoz az ellenfeleknek maga körül, és <number of=\"Duration\">3</number> másodpercre <number of=\"ASReduction\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>-kal csökkenti a támadási sebességüket.<br><br>A képesség Malphite páncéljának <number of=\"ArmorScaling_Jade\" times=\"100\" unit=\"%\">30%</number>-val egyenlő további sebzést okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Támadási sebesség csökkentése",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APScaling_Jade": [
+                    0.2
+                ],
+                "ASReduction": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "ArmorScaling_Jade": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/100/140/180/220 (+20% varázserő) (+30% páncél)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% varázserő",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30% páncél",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MalphiteUFSlash",
+            "name": "Megállíthatatlan erő",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_unstoppableforce.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Malphite vadul megrohamoz egy területet, amivel sebzést okoz az ellenfeleknek, és a levegőbe röpíti őket.",
+            "description": "Malphite a kijelölt terület felé kezd rohamozni, 200/300/400 (+100% varázserő) varázssebzést okoz az ellenfeleknek, és 1.5 másodpercre a levegőbe repíti őket.",
+            "markup": "Malphite a kijelölt terület felé kezd rohamozni, <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% varázserő)</number> varázssebzést</magicDamage> okoz az ellenfeleknek, és <number of=\"KnockupDuration\">1.5</number> másodpercre a levegőbe <status>repíti</status> őket.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Kezdeményező",
+        "Tömegirányítás"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MalphiteBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MalphiteCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MalphiteBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

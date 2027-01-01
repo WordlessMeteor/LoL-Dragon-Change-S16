@@ -1,0 +1,616 @@
+{
+    "id": 25,
+    "alias": "Morgana",
+    "name": "Morgana",
+    "title": "la Caduta",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/25.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.53,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 104,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.08,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 340,
+        "manaPerLevel": 60,
+        "manaRegen": 2.2,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MorganaPassive",
+            "name": "Risucchio spirituale",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_empathize.png",
+            "ranks": 1,
+            "summary": "Morgana risucchia lo spirito dai suoi nemici, curandosi mentre infligge danni a campioni, minion grandi e mostri della giungla grandi e medi.",
+            "description": "Morgana si cura per il 18% dei danni inflitti dalle sue abilità a campioni, minion grandi e mostri della giungla grandi e medi.",
+            "markup": "Morgana <healing>si cura per il <number of=\"HealPercent\" unit=\"%\">18%</number></healing> dei danni inflitti dalle sue abilità a campioni, minion grandi e mostri della giungla grandi e medi.",
+            "values": {
+                "HealPercent": [
+                    18
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MorganaQ",
+            "name": "Legame oscuro",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_darkbinding.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Morgana blocca un nemico con la magia nera, costringendolo a provare il dolore che ha causato e infliggendogli danni magici.",
+            "description": "Morgana scaglia del fuoco stellare che trattiene il primo nemico colpito per 2/2.25/2.5/2.75/3 secondi e infligge 80/135/190/245/300 (+90% potere magico) danni magici.",
+            "markup": "Morgana scaglia del fuoco stellare che <status>trattiene</status> il primo nemico colpito per <number of=\"RootDuration\">2/2.25/2.5/2.75/3</number> secondi e infligge <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+90% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Durata trattenimento",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "RootDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+90% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% potere magico",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MorganaQ",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MorganaW",
+            "name": "Ombra tormentata",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_tormentedsoil.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Morgana evoca un'ombra maledetta su un'area, danneggiando i nemici che osano calpestare il suo cerchio oscuro. I nemici subiscono danni magici nel tempo, che aumentano al diminuire della loro salute.",
+            "description": "Morgana brucia il terreno per 5 secondi, infliggendo 18/31/44/57/70 (+20% potere magico) danni magici al secondo che aumentano fino a 36/62/88/114/140 (+40% potere magico) in base alla percentuale di salute mancante dei bersagli.\nLa ricarica di questa abilità si riduce di un 5% ogni volta che Morgana viene curata da Risucchio spirituale.",
+            "details": "Questa abilità infligge 170% danni ai mostri della giungla.",
+            "markup": "Morgana brucia il terreno per <number of=\"WDuration\">5</number> secondi, infliggendo <magicDamage><number of=\"TotalMinDamage\">18/31/44/57/70 (+20% potere magico)</number> danni magici</magicDamage> al secondo che aumentano fino a <magicDamage><number of=\"TotalMaxDamage\">36/62/88/114/140 (+40% potere magico)</number></magicDamage> in base alla percentuale di salute mancante dei bersagli.<br><br>La ricarica di questa abilità si riduce di un <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">5%</number> ogni volta che Morgana viene curata da <spellName>Risucchio spirituale</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Danni al secondo",
+                    "text": "18/31/44/57/70"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "BaseAPRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    18,
+                    31,
+                    44,
+                    57,
+                    70
+                ],
+                "CDRefundPercent": [
+                    0.05
+                ],
+                "MissingHealthAmpPercent": [
+                    1
+                ],
+                "MonsterMod": [
+                    170
+                ],
+                "TickRate": [
+                    0.5
+                ],
+                "WDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalMaxDamage": {
+                    "text": "36/62/88/114/140 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                62,
+                                88,
+                                114,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalMinDamage": {
+                    "text": "18/31/44/57/70 (+20% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                18,
+                                31,
+                                44,
+                                57,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MorganaE",
+            "name": "Scudo nero",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_blackshield.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23.5,
+                21,
+                18.5,
+                16
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Morgana ricopre un alleato con una barriera protettiva di fuoco stellare che assorbe i danni magici e gli impedimenti finché non viene distrutta.",
+            "description": "Morgana dona a un campione alleato uno scudo magico da 100/155/210/265/320 (+70% potere magico) per 5 secondi. Lo scudo blocca gli effetti di impedimento e immobilizzazione fino alla sua rottura.",
+            "markup": "Morgana dona a un campione alleato uno <shield>scudo magico da <number of=\"TotalShieldStrength\">100/155/210/265/320 (+70% potere magico)</number></shield> per <number of=\"ShieldDuration\">5</number> secondi. Lo scudo blocca gli effetti di <status>impedimento</status> e <status>immobilizzazione</status> fino alla sua rottura.",
+            "levelUp": [
+                {
+                    "name": "Quantità scudo",
+                    "text": "100/155/210/265/320"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "26/23.5/21/18.5/16"
+                }
+            ],
+            "values": {
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldStrength": [
+                    100,
+                    155,
+                    210,
+                    265,
+                    320
+                ]
+            },
+            "formulas": {
+                "TotalShieldStrength": {
+                    "text": "100/155/210/265/320 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                155,
+                                210,
+                                265,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MorganaR",
+            "name": "Catene spirituali",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_purgatory.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Morgana scatena tutto il suo potere celestiale spiegando le ali e librandosi in aria. Scaglia dolorose catene oscure contro i campioni nemici vicini, ottenendo velocità di movimento. Le catene rallentano e infliggono danni iniziali al nemico e, dopo un ritardo, stordiscono chi non è in grado di spezzarle.",
+            "description": "Morgana si incatena ai campioni nemici nelle vicinanze infliggendo 200/275/350 (+80% potere magico) danni magici e rallentandoli del 20%. Dopo 3 secondi, i nemici che non riescono a spezzare le catene subiscono 200/275/350 (+80% potere magico) danni magici aggiuntivi e vengono storditi per 1.5/1.75/2 secondi.\nMentre lancia l'abilità, Morgana ottiene 20/40/60% velocità di movimento.",
+            "details": "Morgana ottiene Visione magica di tutti i nemici colpiti da questa abilità.",
+            "markup": "Morgana si incatena ai campioni nemici nelle vicinanze infliggendo <magicDamage><number of=\"TotalDamage\">200/275/350 (+80% potere magico)</number> danni magici</magicDamage> e <status>rallentandoli</status> del <number of=\"SlowPercent\" unit=\"%\">20%</number>. Dopo <number of=\"ChainDuration\">3</number> secondi, i nemici che non riescono a spezzare le catene subiscono <magicDamage><number of=\"TotalDamage\">200/275/350 (+80% potere magico)</number> danni magici</magicDamage> aggiuntivi e vengono <status>storditi</status> per <number of=\"StunDuration\">1.5/1.75/2</number> secondi.<br><br>Mentre lancia l'abilità, Morgana ottiene <speed><number of=\"HastePercent\" unit=\"%\">20/40/60%</number> velocità di movimento</speed>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "200/275/350"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "20/40/60%"
+                },
+                {
+                    "name": "Durata stordimento",
+                    "text": "1.5/1.75/2"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ChainDuration": [
+                    3
+                ],
+                "Damage": [
+                    200,
+                    275,
+                    350
+                ],
+                "HastePercent": [
+                    20,
+                    40,
+                    60
+                ],
+                "SlowPercent": [
+                    20
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/275/350 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                275,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Effetti di controllo",
+        "Protezione alleato"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02182
+        }
+    ],
+    "attack": {
+        "castTime": 0.224,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MorganaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MorganaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "MorganaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

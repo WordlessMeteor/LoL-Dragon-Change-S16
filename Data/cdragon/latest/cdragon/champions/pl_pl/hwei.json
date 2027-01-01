@@ -1,0 +1,2762 @@
+{
+    "id": 910,
+    "alias": "Hwei",
+    "name": "Hwei",
+    "title": "Wizjoner",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/910.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21,
+        "armorPerLevel": 4.7,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 109,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 480,
+        "manaPerLevel": 30,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 330,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HweiPassive",
+            "name": "Podpis Wizjonera",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweipassive.png",
+            "ranks": 1,
+            "summary": "Hwei przygotowuje wrogich bohaterów, którym zada obrażenia swoimi umiejętnościami, do złożenia na nich swojego podpisu.\nTrafienie wroga drugim zadającym obrażenia zaklęciem ukończy podpis, który zostanie złożony pod nim. Po krótkiej chwili podpis wybucha, zadając obrażenia magiczne wszystkim wrogom w zasięgu.",
+            "description": "Zadające obrażenia umiejętności Hweia używane przeciwko wrogim bohaterom oznaczają ich na 4 sek.\nTrafienie oznaczonych wrogów drugą umiejętnością zadającą obrażenia powoduje eksplozję pod celem, zadając 40–285 (Poziom 1–18) (+35% mocy umiejętności) pkt. obrażeń magicznych wszystkim wrogom w zasięgu.",
+            "details": "Każda umiejętność może aktywować ten efekt tylko raz na danym celu.\nSpowolnienia z umiejętności Hweia kumulują się ze sobą ze zmniejszoną skutecznością (ale nie z przedmiotami ani innymi źródłami).",
+            "markup": "Zadające obrażenia umiejętności Hweia używane przeciwko wrogim bohaterom oznaczają ich na <number of=\"Duration\">4</number> sek.<br><br>Trafienie oznaczonych wrogów drugą umiejętnością zadającą obrażenia powoduje eksplozję pod celem, zadając <magicDamage><number of=\"TotalDamage\">40–285 (Poziom 1–18) (+35% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wszystkim wrogom w zasięgu.",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "InkTimeout": [
+                    25000
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40–285 (Poziom 1–18) (+35% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                54.4118,
+                                68.8235,
+                                83.2353,
+                                97.6471,
+                                112.059,
+                                126.471,
+                                140.882,
+                                155.294,
+                                169.706,
+                                184.118,
+                                198.529,
+                                212.941,
+                                227.353,
+                                241.765,
+                                256.176,
+                                270.588,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% mocy umiejętności",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HweiQ",
+            "name": "Temat: Katastrofa",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweiq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "summary": "Hwei wyobraża sobie serię katastrof, dzięki czemu jest w stanie namalować wyniszczający cios.\nTa umiejętność zastępuje umiejętności Hweia umiejętnościami skupionymi na zadawaniu obrażeń: Niszczycielskim Ogniem, Przeszywającym Pociskiem i Stopioną Rozpadliną.",
+            "description": "Hwei maluje wizje katastrof, w których wrogowie odnoszą ciężkie obrażenia.\nNiszczycielski Ogień\nHwei rzuca błyskawiczną kulę ognia, która wybucha przy pierwszym trafionym wrogu, zadając obrażenia magiczne równe 50/80/110/140/170 (+80% mocy umiejętności) pkt. plus 3/4/5/6/7% maksymalnego zdrowia.\nPrzeszywający Pocisk\nHwei uderza opóźnionym piorunem, który zadaje 60/85/110/135/160 (+30% mocy umiejętności) pkt. obrażeń magicznych. Trafienie odizolowanego lub unieruchomionego celu zwiększa obrażenia, do maks. 120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% mocy umiejętności) pkt. obrażeń magicznych, zależnie od brakującego zdrowia celu.\nStopiona Rozpadlina\nHwei uwalnia ścieżkę erupcji zadającą 20/35/50/65/80 (+30% mocy umiejętności) pkt. obrażeń magicznych na obszarze i pozostawiającą po sobie kałuże lawy, które spowalniają wrogów o 35% i zadają 20/35/50/65/80 (+24% mocy umiejętności) pkt. obrażeń magicznych na sekundę przez 2.5 sek.",
+            "details": "Hwei maluje wizje katastrof, w których wrogowie odnoszą ciężkie obrażenia.\nNiszczycielski Ogień\nHwei maluje kulę ognia, która leci w wybranym kierunku. Kula wybucha przy pierwszym trafionym wrogu, zadając wszystkim wrogom w pobliżu obrażenia magiczne równe 50/80/110/140/170 (+80% mocy umiejętności) pkt. powiększone o 3/4/5/6/7% maksymalnego zdrowia.\nPrzeszywający Pocisk\nHwei wystrzeliwuje opóźniony piorun dalekiego zasięgu w wybrane miejsce. Piorun zadaje 60/85/110/135/160 (+30% mocy umiejętności) pkt. obrażeń magicznych. Odizolowani lub unieruchomieni wrogowie otrzymują zwiększone obrażenia w zależności od ich brakującego zdrowia, maks. 120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% mocy umiejętności) pkt. obrażeń magicznych.\nStopiona Rozpadlina\nHwei maluje pole eksplodujących erupcji wulkanicznych, które tworzą na swojej drodze lawę. Każda erupcja zadaje 20/35/50/65/80 (+30% mocy umiejętności) pkt. obrażeń magicznych trafionym wrogom. Przeciwnicy znajdujący się w obszarze lawy otrzymują 20/35/50/65/80 (+24% mocy umiejętności) pkt. obrażeń magicznych co sekundę i zostają spowolnieni o 35%. Każdy z obszarów lawy trwa 2.5 sek.",
+            "markup": "Hwei maluje wizje katastrof, w których wrogowie odnoszą ciężkie obrażenia.<br><br><spellName>Niszczycielski Ogień</spellName><br>Hwei rzuca błyskawiczną kulę ognia, która wybucha przy pierwszym trafionym wrogu, zadając <magicDamage>obrażenia magiczne równe <number of=\"Tooltip_QQDamage\">50/80/110/140/170 (+80% mocy umiejętności)</number> pkt. plus <number of=\"Tooltip_QQBonusDamage\" unit=\"%\">3/4/5/6/7%</number> maksymalnego zdrowia</magicDamage>.<br><br><spellName>Przeszywający Pocisk</spellName><br>Hwei uderza opóźnionym piorunem, który zadaje <magicDamage><number of=\"Tooltip_QWDamage\">60/85/110/135/160 (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Trafienie odizolowanego lub <status>unieruchomionego</status> celu zwiększa obrażenia, do maks. <magicDamage><number of=\"Tooltip_QWBonusDamage\">120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>, zależnie od brakującego zdrowia celu.<br><br><spellName>Stopiona Rozpadlina</spellName><br>Hwei uwalnia ścieżkę erupcji zadającą <magicDamage><number of=\"Tooltip_QEDamage\">20/35/50/65/80 (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> na obszarze i pozostawiającą po sobie kałuże lawy, które <status>spowalniają</status> wrogów o <number of=\"HweiQE:SlowPercent\" unit=\"%\">35%</number> i zadają <magicDamage><number of=\"Tooltip_QEDamagePerSecond\">20/35/50/65/80 (+24% mocy umiejętności)</number> pkt. obrażeń magicznych na sekundę</magicDamage> przez <number of=\"HweiQE:Duration\">2.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Niszczycielski Ogień | Obrażenia",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Niszczycielski Ogień | Obrażenia od maksymalnego zdrowia",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "Przeszywający Pocisk | Obrażenia",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Przeszywający Pocisk | Maksymalne dodatkowe obrażenia",
+                    "text": "200/237.5/275/312.5/350%"
+                },
+                {
+                    "name": "Stopiona Rozpadlina | Obrażenia od wybuchu",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Stopiona Rozpadlina | Obrażenia na sekundę",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "Tooltip_QEBaseDPS": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "Tooltip_QEBaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "Tooltip_QQBaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "Tooltip_QQBonusDamage": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "Tooltip_QWBaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "Tooltip_QWBonusDamageMult": [
+                    2,
+                    2.375,
+                    2.75,
+                    3.125,
+                    3.5
+                ]
+            },
+            "formulas": {
+                "HweiQE:Duration": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "HweiQE:SlowPercent": {
+                    "text": "35",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QEDamage": {
+                    "text": "20/35/50/65/80 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QEDamagePerSecond": {
+                    "text": "20/35/50/65/80 (+24% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "24% mocy umiejętności",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QQDamage": {
+                    "text": "50/80/110/140/170 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QWBonusDamage": {
+                    "text": "120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                201.875,
+                                302.5,
+                                421.875,
+                                560
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60/71.25/82.5/93.75/105% mocy umiejętności",
+                            "values": [
+                                0.6,
+                                0.7125,
+                                0.825,
+                                0.9375,
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QWDamage": {
+                    "text": "60/85/110/135/160 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "HweiQE",
+                    "name": "Stopiona Rozpadlina",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiqe.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "cost": [
+                        80,
+                        90,
+                        100,
+                        110,
+                        120
+                    ],
+                    "costText": "80/90/100/110/120 Mana",
+                    "range": [
+                        1200
+                    ],
+                    "summary": "Hwei maluje pole wybuchów wulkanicznych, które pozostawia na swojej drodze lawę.",
+                    "description": "Hwei maluje pole eksplodujących erupcji wulkanicznych, które tworzą na swojej drodze lawę. Każda erupcja zadaje 20/35/50/65/80 (+30% mocy umiejętności) pkt. obrażeń magicznych trafionym wrogom. Przeciwnicy znajdujący się w obszarze lawy otrzymują 20/35/50/65/80 (+24% mocy umiejętności) pkt. obrażeń magicznych co sekundę i zostają spowolnieni o 35%. Każdy z obszarów lawy trwa 2.5 sek.",
+                    "details": "Stwory otrzymują 60% obrażeń; potwory z dżungli otrzymują 135% obrażeń.",
+                    "markup": "Hwei maluje pole eksplodujących erupcji wulkanicznych, które tworzą na swojej drodze lawę. Każda erupcja zadaje <magicDamage><number of=\"HweiQ:Tooltip_QEDamage\">20/35/50/65/80 (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> trafionym wrogom. Przeciwnicy znajdujący się w obszarze lawy otrzymują <magicDamage><number of=\"HweiQ:Tooltip_QEDamagePerSecond\">20/35/50/65/80 (+24% mocy umiejętności)</number> pkt. obrażeń magicznych co sekundę</magicDamage> i zostają <status>spowolnieni</status> o <number of=\"SlowPercent\" unit=\"%\">35%</number>. Każdy z obszarów lawy trwa <number of=\"Duration\">2.5</number> sek.",
+                    "levelUp": [
+                        {
+                            "name": "Obrażenia od wybuchu",
+                            "text": "20/35/50/65/80"
+                        },
+                        {
+                            "name": "Obrażenia na sekundę",
+                            "text": "20/35/50/65/80"
+                        },
+                        {
+                            "name": "Czas odnowienia",
+                            "text": "10/9/8/7/6"
+                        },
+                        {
+                            "name": "Koszt (Mana)",
+                            "text": "80/90/100/110/120"
+                        }
+                    ],
+                    "values": {
+                        "BaseDPS": [
+                            20,
+                            35,
+                            50,
+                            65,
+                            80
+                        ],
+                        "BaseDamage": [
+                            20,
+                            35,
+                            50,
+                            65,
+                            80
+                        ],
+                        "DamageDuration": [
+                            0.5
+                        ],
+                        "Duration": [
+                            2.5
+                        ],
+                        "JungleDamageRatio": [
+                            1.35
+                        ],
+                        "MinionDamageRatio": [
+                            0.6
+                        ],
+                        "Radius": [
+                            225
+                        ],
+                        "SlowPercent": [
+                            35
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "20/35/50/65/80 (+30% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% mocy umiejętności",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "20/35/50/65/80 (+24% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24% mocy umiejętności",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QEDamage": {
+                            "text": "20/35/50/65/80 (+30% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% mocy umiejętności",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QEDamagePerSecond": {
+                            "text": "20/35/50/65/80 (+24% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24% mocy umiejętności",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a8f705ac}": {
+                            "text": "15–30 (Poziom 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        15.8824,
+                                        16.7647,
+                                        17.6471,
+                                        18.5294,
+                                        19.4118,
+                                        20.2941,
+                                        21.1765,
+                                        22.0588,
+                                        22.9412,
+                                        23.8235,
+                                        24.7059,
+                                        25.5882,
+                                        26.4706,
+                                        27.3529,
+                                        28.2353,
+                                        29.1176,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.35,
+                    "missiles": [
+                        {
+                            "spell": "HweiQE",
+                            "speed": 800,
+                            "width": 90,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiQETell",
+                            "speed": 1500,
+                            "width": 90,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiQQ",
+                            "speed": 2000,
+                            "width": 70,
+                            "castRange": [
+                                800
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1200
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "Q",
+                    "spell": "HweiQQ",
+                    "name": "Niszczycielski Ogień",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiqq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "cost": [
+                        80,
+                        90,
+                        100,
+                        110,
+                        120
+                    ],
+                    "costText": "80/90/100/110/120 Mana",
+                    "range": [
+                        800
+                    ],
+                    "summary": "Hwei maluje płonącą kulę ognia, która wybucha po trafieniu wrogiej jednostki lub na końcu swojej drogi.",
+                    "description": "Hwei maluje kulę ognia, która leci w wybranym kierunku. Kula wybucha przy pierwszym trafionym wrogu, zadając wszystkim wrogom w pobliżu obrażenia magiczne równe 50/80/110/140/170 (+80% mocy umiejętności) pkt. powiększone o 3/4/5/6/7% maksymalnego zdrowia.",
+                    "details": "Dodatkowe obrażenia przeciwko potworom wynoszą maksymalnie 250 pkt. obrażeń magicznych",
+                    "markup": "Hwei maluje kulę ognia, która leci w wybranym kierunku. Kula wybucha przy pierwszym trafionym wrogu, zadając wszystkim wrogom w pobliżu obrażenia magiczne równe <magicDamage><number of=\"HweiQ:Tooltip_QQDamage\">50/80/110/140/170 (+80% mocy umiejętności)</number> pkt. powiększone o <number of=\"HweiQ:Tooltip_QQBonusDamage\" unit=\"%\">3/4/5/6/7%</number> maksymalnego zdrowia</magicDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Obrażenia",
+                            "text": "50/80/110/140/170"
+                        },
+                        {
+                            "name": "Obrażenia od maksymalnego zdrowia",
+                            "text": "3/4/5/6/7%"
+                        },
+                        {
+                            "name": "Czas odnowienia",
+                            "text": "10/9/8/7/6"
+                        },
+                        {
+                            "name": "Koszt (Mana)",
+                            "text": "80/90/100/110/120"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ],
+                        "BonusDamage": [
+                            3,
+                            4,
+                            5,
+                            6,
+                            7
+                        ],
+                        "MaxBonusDamage": [
+                            250
+                        ],
+                        "Radius": [
+                            175
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/80/110/140/170 (+80% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% mocy umiejętności",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QQBonusDamage": {
+                            "text": "3/4/5/6/7",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        4,
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QQDamage": {
+                            "text": "50/80/110/140/170 (+80% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% mocy umiejętności",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiQE",
+                            "speed": 800,
+                            "width": 90,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiQETell",
+                            "speed": 1500,
+                            "width": 90,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiQQ",
+                            "speed": 2000,
+                            "width": 70,
+                            "castRange": [
+                                800
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "Q",
+                    "spell": "HweiQW",
+                    "name": "Przeszywający Pocisk",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiqw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "cost": [
+                        80,
+                        90,
+                        100,
+                        110,
+                        120
+                    ],
+                    "costText": "80/90/100/110/120 Mana",
+                    "range": [
+                        1900
+                    ],
+                    "summary": "Hwei maluje dalekosiężny, długo ładujący się piorunujący pocisk, który zadaje dodatkowe obrażenia unieruchomionym lub odosobnionym celom o niskim poziomie zdrowia.",
+                    "description": "Hwei wystrzeliwuje opóźniony piorun dalekiego zasięgu w wybrane miejsce. Piorun zadaje 60/85/110/135/160 (+30% mocy umiejętności) pkt. obrażeń magicznych. Odizolowani lub unieruchomieni wrogowie otrzymują zwiększone obrażenia w zależności od ich brakującego zdrowia, maks. 120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% mocy umiejętności) pkt. obrażeń magicznych.",
+                    "details": "Zadaje 50% obrażeń stworom i niepotężnym potworom z dżungli.\nDodatkowe obrażenia magiczne przeciwko potworom wynoszą maks. 300 pkt.",
+                    "markup": "Hwei wystrzeliwuje opóźniony piorun dalekiego zasięgu w wybrane miejsce. Piorun zadaje <magicDamage><number of=\"HweiQ:Tooltip_QWDamage\">60/85/110/135/160 (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Odizolowani lub <status>unieruchomieni</status> wrogowie otrzymują zwiększone obrażenia w zależności od ich brakującego zdrowia, maks. <magicDamage><number of=\"HweiQ:Tooltip_QWBonusDamage\">120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Obrażenia",
+                            "text": "60/85/110/135/160"
+                        },
+                        {
+                            "name": "Maksymalne dodatkowe obrażenia",
+                            "text": "200/237.5/275/312.5/350%"
+                        },
+                        {
+                            "name": "Czas odnowienia",
+                            "text": "10/9/8/7/6"
+                        },
+                        {
+                            "name": "Koszt (Mana)",
+                            "text": "80/90/100/110/120"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            60,
+                            85,
+                            110,
+                            135,
+                            160
+                        ],
+                        "BonusDamageMult": [
+                            2,
+                            2.375,
+                            2.75,
+                            3.125,
+                            3.5
+                        ],
+                        "Delay": [
+                            1
+                        ],
+                        "MinionDamageMod": [
+                            0.5
+                        ],
+                        "Radius": [
+                            225
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        201.875,
+                                        302.5,
+                                        421.875,
+                                        560
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60/71.25/82.5/93.75/105% mocy umiejętności",
+                                    "values": [
+                                        0.6,
+                                        0.7125,
+                                        0.825,
+                                        0.9375,
+                                        1.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "Damage": {
+                            "text": "60/85/110/135/160 (+30% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% mocy umiejętności",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QWBonusDamage": {
+                            "text": "120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        201.875,
+                                        302.5,
+                                        421.875,
+                                        560
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60/71.25/82.5/93.75/105% mocy umiejętności",
+                                    "values": [
+                                        0.6,
+                                        0.7125,
+                                        0.825,
+                                        0.9375,
+                                        1.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QWDamage": {
+                            "text": "60/85/110/135/160 (+30% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% mocy umiejętności",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.5,
+                    "missiles": [
+                        {
+                            "spell": "HweiQE",
+                            "speed": 800,
+                            "width": 90,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiQETell",
+                            "speed": 1500,
+                            "width": 90,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiQQ",
+                            "speed": 2000,
+                            "width": 70,
+                            "castRange": [
+                                800
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1900
+                    ],
+                    "queueThreshold": 0.35,
+                    "targeting": "area",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiQE",
+                    "speed": 800,
+                    "width": 90,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "HweiQETell",
+                    "speed": 1500,
+                    "width": 90,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "HweiQQ",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HweiW",
+            "name": "Temat: Spokój",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweiw.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17.5,
+                17,
+                16.5,
+                16
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 Mana",
+            "summary": "Hwei wyobraża sobie uosobienie spokoju, dzięki czemu jest w stanie malować podnoszące na duchu pejzaże.\nTa umiejętność zastępuje umiejętności Hweia umiejętnościami skupionymi na użytkowości: Przemijającym Przepływem, Kałużą Odbić i Nastrojowymi Światłami.",
+            "description": "Hwei maluje wizje spokoju, które zapewniają użytkowość jemu i jego sojusznikom.\nPrzemijający Przepływ\nHwei maluje linię wartko płynącego nurtu, przyznając sojusznikom 30/32.5/35/37.5/40% (+3% / 100 mocy umiejętności) prędkości ruchu.\nKałuża Odbić\nHwei tworzy ochronną kałużę, która z czasem przyznaje tarcze o wartości 100/140/180/220/260 (+60% mocy umiejętności) pkt. sojuszniczym bohaterom znajdującym się na jej obszarze. Siła tarcz dla sojuszników jest zmniejszona o 15%.\nNastrojowe Światła\nHwei tworzy trzy wirujące światła, które wzmacniają jego kolejne trzy umiejętności lub ataki, aby każdy z nich zadał dodatkowo 20/30/40/50/60 (+15% mocy umiejętności) pkt. obrażeń magicznych i przywrócił 45/50/55/60/65 pkt. many.",
+            "details": "Hwei maluje wizję spokoju, która zapewnia użytkowość jemu i jego sojusznikom.\nPrzemijający Przepływ\nHwei maluje linię wartkiego nurtu, który zapewnia na 4/4.5/5/5.5/6 sek. 30/32.5/35/37.5/40% (+3% / 100 mocy umiejętności) jedn. prędkości ruchu jemu i sojuszniczym bohaterom.\nKałuża Odbić\nHwei maluje w wybranym miejscu ochronną kałużę utrzymującą się przez 3 sek., która przyznaje natychmiastową tarczę o wytrzymałości 50/70/90/110/130 (+30% mocy umiejętności) pkt., zwiększoną do 100/140/180/220/260 (+60% mocy umiejętności) pkt. w ciągu 3 sek., sojuszniczym bohaterom na tym obszarze. Siła tarcz dla sojuszników jest zmniejszona o 15%.\nNastrojowe Światła\nHwei maluje trzy wirujące światła, które go okrążają i dzięki którym jego kolejne trzy ataki lub umiejętności zadają dodatkowo 20/30/40/50/60 (+15% mocy umiejętności) pkt. obrażeń magicznych oraz zapewniają 45/50/55/60/65 pkt. many przy trafieniu.",
+            "markup": "Hwei maluje wizje spokoju, które zapewniają użytkowość jemu i jego sojusznikom.<br><br><spellName>Przemijający Przepływ</spellName><br>Hwei maluje linię wartko płynącego nurtu, przyznając sojusznikom <speed><number of=\"Tooltip_WQMoveSpeed\" times=\"100\" unit=\"%\">30/32.5/35/37.5/40% (+3% / 100 mocy umiejętności)</number> prędkości ruchu</speed>.<br><br><spellName>Kałuża Odbić</spellName><br>Hwei tworzy ochronną kałużę, która z czasem przyznaje <shield>tarcze o wartości <number of=\"Tooltip_WWShieldAmount\">100/140/180/220/260 (+60% mocy umiejętności)</number> pkt.</shield> sojuszniczym bohaterom znajdującym się na jej obszarze. Siła tarcz dla sojuszników jest zmniejszona o <number of=\"HweiWW:ToolTipAllyMod\" times=\"100\" unit=\"%\">15%</number>.<br><br><spellName>Nastrojowe Światła</spellName><br>Hwei tworzy trzy wirujące światła, które wzmacniają jego kolejne trzy umiejętności lub ataki, aby każdy z nich zadał dodatkowo <magicDamage><number of=\"Tooltip_WEOnHitDamage\">20/30/40/50/60 (+15% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i przywrócił <scaleMana><number of=\"Tooltip_WEOnHitManaRestore\">45/50/55/60/65</number> pkt. many</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Przemijający Przepływ | Prędkość ruchu",
+                    "text": "30/32.5/35/37.5/40%"
+                },
+                {
+                    "name": "Przemijający Przepływ | Czas działania",
+                    "text": "4/4.5/5/5.5/6"
+                },
+                {
+                    "name": "Kałuża Odbić | Wytrzymałość tarczy",
+                    "text": "100/140/180/220/260"
+                },
+                {
+                    "name": "Nastrojowe Światła | Obrażenia",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Nastrojowe Światła | Całkowita przywrócona mana",
+                    "text": "135/150/165/180/195"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "18/17.5/17/16.5/16"
+                },
+                {
+                    "name": "Koszt many",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "Tooltip_WEBaseOnHitDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "Tooltip_WEOnHitManaRestore": [
+                    45,
+                    50,
+                    55,
+                    60,
+                    65
+                ],
+                "Tooltip_WQAreaDuration": [
+                    4,
+                    4.5,
+                    5,
+                    5.5,
+                    6
+                ],
+                "Tooltip_WQBaseMoveSpeed": [
+                    30,
+                    32.5,
+                    35,
+                    37.5,
+                    40
+                ],
+                "Tooltip_WWShieldAmountBase": [
+                    100,
+                    140,
+                    180,
+                    220,
+                    260
+                ]
+            },
+            "formulas": {
+                "HweiWW:ToolTipAllyMod": {
+                    "text": "0.15",
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WEOnHitDamage": {
+                    "text": "20/30/40/50/60 (+15% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% mocy umiejętności",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WQMoveSpeed": {
+                    "text": "30/32.5/35/37.5/40% (+3% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.325,
+                                0.35,
+                                0.375,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 mocy umiejętności",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WWShieldAmount": {
+                    "text": "100/140/180/220/260 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180,
+                                220,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WWStartShieldAmount": {
+                    "text": "50/70/90/110/130 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "HweiWE",
+                    "name": "Nastrojowe Światła",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiwe.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        18,
+                        17.5,
+                        17,
+                        16.5,
+                        16
+                    ],
+                    "cost": [
+                        90,
+                        95,
+                        100,
+                        105,
+                        110
+                    ],
+                    "costText": "90/95/100/105/110 Mana",
+                    "range": [
+                        500
+                    ],
+                    "summary": "Hwei maluje trzy wirujące światła, które zapewniają jego trzem kolejnym zaklęciom lub atakom dodatkowe obrażenia magiczne i przywracają dodatkową manę.",
+                    "description": "Hwei maluje trzy wirujące światła, które go okrążają i dzięki którym jego kolejne trzy ataki lub umiejętności zadają dodatkowo 20/30/40/50/60 (+15% mocy umiejętności) pkt. obrażeń magicznych oraz zapewniają 45/50/55/60/65 pkt. many przy trafieniu.",
+                    "details": "Tylko ataki podstawowe mogą nałożyć lub zdetonować Podpis Wizjonera nałożony przez tę umiejętność.\nDodatkowe obrażenia zadawane stworom i potworom przez umiejętności obszarowe są zmniejszone o 50%.",
+                    "markup": "Hwei maluje trzy wirujące światła, które go okrążają i dzięki którym jego kolejne trzy ataki lub umiejętności zadają dodatkowo <magicDamage><number of=\"HweiW:Tooltip_WEOnHitDamage\">20/30/40/50/60 (+15% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> oraz zapewniają <scaleMana><number of=\"HweiW:Tooltip_WEOnHitManaRestore\">45/50/55/60/65</number> pkt. many</scaleMana> przy trafieniu.",
+                    "levelUp": [
+                        {
+                            "name": "Obrażenia",
+                            "text": "20/30/40/50/60"
+                        },
+                        {
+                            "name": "Całkowita przywrócona mana",
+                            "text": "135/150/165/180/195"
+                        },
+                        {
+                            "name": "Czas odnowienia",
+                            "text": "18/17.5/17/16.5/16"
+                        },
+                        {
+                            "name": "Koszt many",
+                            "text": "90/95/100/105/110"
+                        }
+                    ],
+                    "values": {
+                        "BaseOnHitDamage": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "Duration": [
+                            9
+                        ],
+                        "ManaCostHelper": [
+                            -90,
+                            -95,
+                            -100,
+                            -105,
+                            -110
+                        ],
+                        "OnHitManaRestore": [
+                            45,
+                            50,
+                            55,
+                            60,
+                            65
+                        ]
+                    },
+                    "formulas": {
+                        "HweiW:Tooltip_WEOnHitDamage": {
+                            "text": "20/30/40/50/60 (+15% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% mocy umiejętności",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiW:Tooltip_WEOnHitManaRestore": {
+                            "text": "45/50/55/60/65",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        50,
+                                        55,
+                                        60,
+                                        65
+                                    ]
+                                }
+                            ]
+                        },
+                        "OnHitDamage": {
+                            "text": "20/30/40/50/60 (+15% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% mocy umiejętności",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalOnHitDamage": {
+                            "text": "60/90/120/150/180 (+45% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% mocy umiejętności",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a14e3318}": {
+                            "text": "48/53/58/63/68",
+                            "parts": [
+                                {
+                                    "values": [
+                                        48,
+                                        53,
+                                        58,
+                                        63,
+                                        68
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "HweiWEFoxfireMis",
+                            "movement": "circle",
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "HweiWQ",
+                            "speed": 1700,
+                            "width": 145,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiWW",
+                            "speed": 0.5,
+                            "castRange": [
+                                650
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        500
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "W",
+                    "spell": "HweiWQ",
+                    "name": "Przemijający Przepływ",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiwq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        18,
+                        17.5,
+                        17,
+                        16.5,
+                        16
+                    ],
+                    "cost": [
+                        90,
+                        95,
+                        100,
+                        105,
+                        110
+                    ],
+                    "costText": "90/95/100/105/110 Mana",
+                    "range": [
+                        1200
+                    ],
+                    "summary": "Hwei maluje linię wartkiego nurtu, który zapewnia prędkość ruchu jemu oraz jego sojusznikom.",
+                    "description": "Hwei maluje linię wartkiego nurtu, który zapewnia na 4/4.5/5/5.5/6 sek. 30/32.5/35/37.5/40% (+3% / 100 mocy umiejętności) jedn. prędkości ruchu jemu i sojuszniczym bohaterom.",
+                    "markup": "Hwei maluje linię wartkiego nurtu, który zapewnia na <number of=\"HweiW:Tooltip_WQAreaDuration\">4/4.5/5/5.5/6</number> sek. <speed><number of=\"HweiW:Tooltip_WQMoveSpeed\" times=\"100\" unit=\"%\">30/32.5/35/37.5/40% (+3% / 100 mocy umiejętności)</number> jedn. prędkości ruchu</speed> jemu i sojuszniczym bohaterom.",
+                    "levelUp": [
+                        {
+                            "name": "Prędkość ruchu",
+                            "text": "30/32.5/35/37.5/40%"
+                        },
+                        {
+                            "name": "Czas działania",
+                            "text": "4/4.5/5/5.5/6"
+                        },
+                        {
+                            "name": "Czas odnowienia",
+                            "text": "18/17.5/17/16.5/16"
+                        },
+                        {
+                            "name": "Koszt many",
+                            "text": "90/95/100/105/110"
+                        }
+                    ],
+                    "values": {
+                        "AreaDuration": [
+                            4,
+                            4.5,
+                            5,
+                            5.5,
+                            6
+                        ],
+                        "AreaWidth": [
+                            300
+                        ],
+                        "BaseMoveSpeed": [
+                            30,
+                            32.5,
+                            35,
+                            37.5,
+                            40
+                        ],
+                        "Duration": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HweiW:Tooltip_WQAreaDuration": {
+                            "text": "4/4.5/5/5.5/6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4,
+                                        4.5,
+                                        5,
+                                        5.5,
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiW:Tooltip_WQMoveSpeed": {
+                            "text": "30/32.5/35/37.5/40% (+3% / 100 mocy umiejętności)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3,
+                                        0.325,
+                                        0.35,
+                                        0.375,
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 mocy umiejętności",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MoveSpeed": {
+                            "text": "30/32.5/35/37.5/40% (+3% / 100 mocy umiejętności)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3,
+                                        0.325,
+                                        0.35,
+                                        0.375,
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 mocy umiejętności",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiWEFoxfireMis",
+                            "movement": "circle",
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "HweiWQ",
+                            "speed": 1700,
+                            "width": 145,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiWW",
+                            "speed": 0.5,
+                            "castRange": [
+                                650
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1200
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "clampedLocation",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "W",
+                    "spell": "HweiWW",
+                    "name": "Kałuża Odbić",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiww.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        18,
+                        17.5,
+                        17,
+                        16.5,
+                        16
+                    ],
+                    "cost": [
+                        90,
+                        95,
+                        100,
+                        105,
+                        110
+                    ],
+                    "costText": "90/95/100/105/110 Mana",
+                    "range": [
+                        650
+                    ],
+                    "summary": "Hwei maluje w wybranym miejscu ochronną kałużę, która przyznaje jego sojusznikom tarcze.",
+                    "description": "Hwei maluje w wybranym miejscu ochronną kałużę utrzymującą się przez 3 sek., która przyznaje natychmiastową tarczę o wytrzymałości 50/70/90/110/130 (+30% mocy umiejętności) pkt., zwiększoną do 100/140/180/220/260 (+60% mocy umiejętności) pkt. w ciągu 3 sek., sojuszniczym bohaterom na tym obszarze. Siła tarcz dla sojuszników jest zmniejszona o 15%.",
+                    "markup": "Hwei maluje w wybranym miejscu ochronną kałużę utrzymującą się przez <number of=\"AreaDuration\">3</number> sek., która przyznaje natychmiastową <shield>tarczę o wytrzymałości <number of=\"HweiW:Tooltip_WWStartShieldAmount\">50/70/90/110/130 (+30% mocy umiejętności)</number> pkt.</shield>, zwiększoną do <shield><number of=\"HweiW:Tooltip_WWShieldAmount\">100/140/180/220/260 (+60% mocy umiejętności)</number> pkt.</shield> w ciągu <number of=\"SecsToFullStack\">3</number> sek., sojuszniczym bohaterom na tym obszarze. Siła tarcz dla sojuszników jest zmniejszona o <number of=\"ToolTipAllyMod\" times=\"100\" unit=\"%\">15%</number>.",
+                    "levelUp": [
+                        {
+                            "name": "Wytrzymałość tarczy",
+                            "text": "100/140/180/220/260"
+                        },
+                        {
+                            "name": "Czas odnowienia",
+                            "text": "18/17.5/17/16.5/16"
+                        },
+                        {
+                            "name": "Koszt (Mana)",
+                            "text": "90/95/100/105/110"
+                        }
+                    ],
+                    "values": {
+                        "AllyMod": [
+                            0.85
+                        ],
+                        "AreaDuration": [
+                            3
+                        ],
+                        "SecsToFullStack": [
+                            3
+                        ],
+                        "ShieldAPRatio": [
+                            0.6
+                        ],
+                        "ShieldAmountBase": [
+                            100,
+                            140,
+                            180,
+                            220,
+                            260
+                        ],
+                        "ShieldDuration": [
+                            1
+                        ],
+                        "ToolTipAllyMod": [
+                            0.15
+                        ],
+                        "ZoneRadius": [
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "HweiW:Tooltip_WWShieldAmount": {
+                            "text": "100/140/180/220/260 (+60% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% mocy umiejętności",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiW:Tooltip_WWStartShieldAmount": {
+                            "text": "50/70/90/110/130 (+30% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% mocy umiejętności",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ShieldAmount": {
+                            "text": "100/140/180/220/260 (+60% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% mocy umiejętności",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "{20a3d822}": {
+                            "text": "50/70/90/110/130 (+30% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% mocy umiejętności",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.3,
+                    "missiles": [
+                        {
+                            "spell": "HweiWEFoxfireMis",
+                            "movement": "circle",
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "HweiWQ",
+                            "speed": 1700,
+                            "width": 145,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiWW",
+                            "speed": 0.5,
+                            "castRange": [
+                                650
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        650
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiWEFoxfireMis",
+                    "movement": "circle",
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "HweiWQ",
+                    "speed": 1700,
+                    "width": 145,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "HweiWW",
+                    "speed": 0.5,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HweiE",
+            "name": "Temat: Udręka",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweie.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "summary": "Hwei wyobraża sobie serię udręk, dzięki czemu jest w stanie malować przejmujące kontrolę oblicza.\nTa umiejętność zastępuje umiejętności Hweia umiejętnościami skupionymi na kontroli tłumu: Ponurym Obliczem, Spojrzeniem Otchłani oraz Miażdżącą Paszczą.",
+            "description": "Hwei maluje wizje udręk, które kontrolują wrogów.\nPonure Oblicze\nHwei wystrzeliwuje przerażającą twarz, która zadaje pierwszemu trafionemu wrogowi 70/110/150/190/230 (+65% mocy umiejętności) pkt. obrażeń magicznych i zmusza go do ucieczki przez 1/1.13/1.25/1.38/1.5 sek.\nSpojrzenie Otchłani\nHwei tworzy oko zapewniające wizję w wybranym miejscu i namierzające pierwszego wrogiego bohatera, który wejdzie w jego zasięg, a następnie wystrzeliwujące w niego samonaprowadzający się pocisk, który unieruchamia pierwszego trafionego wroga na 1.2/1.4/1.6/1.8/2 sek. i zadaje mu 70/110/150/190/230 (+65% mocy umiejętności) pkt. obrażeń magicznych.\nMiażdżąca Paszcza\nHwei maluje w wybranym miejscu szczęki, które ciągną wrogów do swojego środka, zadają 70/110/150/190/230 (+65% mocy umiejętności) pkt. obrażeń magicznych i spowalniają pochwyconych wrogów o 40/47.5/55/62.5/70%. Spowolnienie zanika w ciągu 1,25 sek.",
+            "details": "Hwei maluje wizję Udręki, która kontroluje wrogów.\nPonure Oblicze\nHwei wystrzeliwuje przerażającą twarz, która zadaje pierwszemu trafionemu wrogowi 70/110/150/190/230 (+65% mocy umiejętności) pkt. obrażeń magicznych i zmusza go do ucieczki przez 1/1.13/1.25/1.38/1.5 sek.\nSpojrzenie Otchłani\nHwei maluje w wybranym miejscu oko otchłani zapewniające wizję, namierzając najbliższego wrogiego bohatera i wystrzeliwując w niego samonaprowadzający się pocisk, który unieruchamia pierwszego wroga na swojej drodze na 1.2/1.4/1.6/1.8/2 sek. i zadaje mu 70/110/150/190/230 (+65% mocy umiejętności) pkt. obrażeń magicznych.\nMiażdżąca Paszcza\nHwei maluje miażdżące szczęki, które zadają 70/110/150/190/230 (+65% mocy umiejętności) pkt. obrażeń magicznych trafionym wrogom i ciągną ich do środka, spowalniając ich o 40/47.5/55/62.5/70%. Spowolnienie zanika w ciągu 1,25 sek.",
+            "markup": "Hwei maluje wizje udręk, które kontrolują wrogów.<br><br><spellName>Ponure Oblicze</spellName><br>Hwei wystrzeliwuje przerażającą twarz, która zadaje pierwszemu trafionemu wrogowi <magicDamage><number of=\"Tooltip_EQDamage\">70/110/150/190/230 (+65% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i zmusza go do <status>ucieczki</status> przez <number of=\"Tooltip_EQFleeDuration\">1/1.13/1.25/1.38/1.5</number> sek.<br><br><spellName>Spojrzenie Otchłani</spellName><br>Hwei tworzy oko zapewniające wizję w wybranym miejscu i namierzające pierwszego wrogiego bohatera, który wejdzie w jego zasięg, a następnie wystrzeliwujące w niego samonaprowadzający się pocisk, który <status>unieruchamia</status> pierwszego trafionego wroga na <number of=\"Tooltip_EWRootDuration\">1.2/1.4/1.6/1.8/2</number> sek. i zadaje mu <magicDamage><number of=\"Tooltip_EWDamage\">70/110/150/190/230 (+65% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br><spellName>Miażdżąca Paszcza</spellName><br>Hwei maluje w wybranym miejscu szczęki, które <status>ciągną</status> wrogów do swojego środka, zadają <magicDamage><number of=\"Tooltip_EEDamage\">70/110/150/190/230 (+65% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalniają</status> pochwyconych wrogów o <number of=\"Tooltip_EESlowAmount\" unit=\"%\">40/47.5/55/62.5/70%</number>. Spowolnienie zanika w ciągu 1,25 sek.",
+            "levelUp": [
+                {
+                    "name": "Ponure Oblicze | Obrażenia",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Ponure Oblicze | Czas działania",
+                    "text": "1/1.13/1.25/1.38/1.5"
+                },
+                {
+                    "name": "Spojrzenie Otchłani | Obrażenia",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Spojrzenie Otchłani | Czas działania unieruchomienia",
+                    "text": "1.2/1.4/1.6/1.8/2"
+                },
+                {
+                    "name": "Miażdżąca Paszcza | Obrażenia",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Miażdżąca Paszcza | Stopień spowolnienia",
+                    "text": "40/47.5/55/62.5/70%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Koszt many",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "Tooltip_EEBaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Tooltip_EESlowAmount": [
+                    40,
+                    47.5,
+                    55,
+                    62.5,
+                    70
+                ],
+                "Tooltip_EQBaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Tooltip_EQFleeDuration": [
+                    1,
+                    1.125,
+                    1.25,
+                    1.375,
+                    1.5
+                ],
+                "Tooltip_EWBaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Tooltip_EWRootDuration": [
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8,
+                    2
+                ]
+            },
+            "formulas": {
+                "Tooltip_EEDamage": {
+                    "text": "70/110/150/190/230 (+65% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% mocy umiejętności",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_EQDamage": {
+                    "text": "70/110/150/190/230 (+65% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% mocy umiejętności",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_EWDamage": {
+                    "text": "70/110/150/190/230 (+65% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% mocy umiejętności",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "HweiEE",
+                    "name": "Miażdżąca Paszcza",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiee.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "cost": [
+                        50,
+                        55,
+                        60,
+                        65,
+                        70
+                    ],
+                    "costText": "50/55/60/65/70 Mana",
+                    "range": [
+                        800
+                    ],
+                    "summary": "Hwei maluje szczęki, które zaciskają się na wrogach, wciągają ich do środka i spowalniają.",
+                    "description": "Hwei maluje miażdżące szczęki, które zadają 70/110/150/190/230 (+65% mocy umiejętności) pkt. obrażeń magicznych trafionym wrogom i ciągną ich do środka, spowalniając ich o 40/47.5/55/62.5/70%. Spowolnienie zanika w ciągu 1,25 sek.",
+                    "markup": "Hwei maluje miażdżące szczęki, które zadają <magicDamage><number of=\"HweiE:Tooltip_EEDamage\">70/110/150/190/230 (+65% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> trafionym wrogom i <status>ciągną</status> ich do środka, <status>spowalniając</status> ich o <number of=\"HweiE:Tooltip_EESlowAmount\" unit=\"%\">40/47.5/55/62.5/70%</number>. Spowolnienie zanika w ciągu 1,25 sek.",
+                    "levelUp": [
+                        {
+                            "name": "Obrażenia",
+                            "text": "70/110/150/190/230"
+                        },
+                        {
+                            "name": "Stopień spowolnienia",
+                            "text": "40/47.5/55/62.5/70%"
+                        },
+                        {
+                            "name": "Czas odnowienia",
+                            "text": "12/11.5/11/10.5/10"
+                        },
+                        {
+                            "name": "Koszt many",
+                            "text": "50/55/60/65/70"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "Delay": [
+                            0.6
+                        ],
+                        "Depth": [
+                            340
+                        ],
+                        "SlowAmount": [
+                            40,
+                            47.5,
+                            55,
+                            62.5,
+                            70
+                        ],
+                        "Width": [
+                            320
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/110/150/190/230 (+65% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% mocy umiejętności",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EEDamage": {
+                            "text": "70/110/150/190/230 (+65% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% mocy umiejętności",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EESlowAmount": {
+                            "text": "40/47.5/55/62.5/70",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        47.5,
+                                        55,
+                                        62.5,
+                                        70
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.35,
+                    "missiles": [
+                        {
+                            "spell": "HweiEQ",
+                            "speed": 1300,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiEW",
+                            "speed": 1700,
+                            "castRange": [
+                                900
+                            ]
+                        },
+                        {
+                            "spell": "HweiEWTriggerMissile",
+                            "movement": "accelerating",
+                            "speed": 1300,
+                            "width": 30,
+                            "minSpeed": 1300,
+                            "maxSpeed": 2100,
+                            "acceleration": 2100,
+                            "castRange": [
+                                600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "area",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "E",
+                    "spell": "HweiEQ",
+                    "name": "Ponure Oblicze",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweieq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "cost": [
+                        50,
+                        55,
+                        60,
+                        65,
+                        70
+                    ],
+                    "costText": "50/55/60/65/70 Mana",
+                    "range": [
+                        1100
+                    ],
+                    "summary": "Hwei maluje przerażającą twarz, która zadaje obrażenia pierwszemu trafionemu wrogowi i zmusza go do ucieczki.",
+                    "description": "Hwei wystrzeliwuje przerażającą twarz, która zadaje pierwszemu trafionemu wrogowi 70/110/150/190/230 (+65% mocy umiejętności) pkt. obrażeń magicznych i zmusza go do ucieczki przez 1/1.13/1.25/1.38/1.5 sek.",
+                    "markup": "Hwei wystrzeliwuje przerażającą twarz, która zadaje pierwszemu trafionemu wrogowi <magicDamage><number of=\"HweiE:Tooltip_EQDamage\">70/110/150/190/230 (+65% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i zmusza go do <status>ucieczki</status> przez <number of=\"FleeDuration\">1/1.13/1.25/1.38/1.5</number> sek.",
+                    "levelUp": [
+                        {
+                            "name": "Obrażenia",
+                            "text": "70/110/150/190/230"
+                        },
+                        {
+                            "name": "Czas działania",
+                            "text": "1/1.13/1.25/1.38/1.5"
+                        },
+                        {
+                            "name": "Czas odnowienia",
+                            "text": "12/11.5/11/10.5/10"
+                        },
+                        {
+                            "name": "Koszt (Mana)",
+                            "text": "50/55/60/65/70"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "FleeDuration": [
+                            1,
+                            1.125,
+                            1.25,
+                            1.375,
+                            1.5
+                        ],
+                        "MaxSlow": [
+                            99
+                        ],
+                        "MinSlow": [
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/110/150/190/230 (+65% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% mocy umiejętności",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EQDamage": {
+                            "text": "70/110/150/190/230 (+65% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% mocy umiejętności",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiEQ",
+                            "speed": 1300,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiEW",
+                            "speed": 1700,
+                            "castRange": [
+                                900
+                            ]
+                        },
+                        {
+                            "spell": "HweiEWTriggerMissile",
+                            "movement": "accelerating",
+                            "speed": 1300,
+                            "width": 30,
+                            "minSpeed": 1300,
+                            "maxSpeed": 2100,
+                            "acceleration": 2100,
+                            "castRange": [
+                                600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1100
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "E",
+                    "spell": "HweiEW",
+                    "name": "Spojrzenie Otchłani",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiew.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "cost": [
+                        50,
+                        55,
+                        60,
+                        65,
+                        70
+                    ],
+                    "costText": "50/55/60/65/70 Mana",
+                    "range": [
+                        900
+                    ],
+                    "summary": "Hwei maluje w wybranym miejscu oko, które zapewnia wizję i skupia swoje spojrzenie na pierwszym wrogim bohaterze, jaki wejdzie w jego zasięg. Oko następnie rzuca się na swój cel, unieruchamiając pierwszego trafionego wroga.",
+                    "description": "Hwei maluje w wybranym miejscu oko otchłani zapewniające wizję, namierzając najbliższego wrogiego bohatera i wystrzeliwując w niego samonaprowadzający się pocisk, który unieruchamia pierwszego wroga na swojej drodze na 1.2/1.4/1.6/1.8/2 sek. i zadaje mu 70/110/150/190/230 (+65% mocy umiejętności) pkt. obrażeń magicznych.",
+                    "markup": "Hwei maluje w wybranym miejscu oko otchłani zapewniające wizję, namierzając najbliższego wrogiego bohatera i wystrzeliwując w niego samonaprowadzający się pocisk, który <status>unieruchamia</status> pierwszego wroga na swojej drodze na <number of=\"HweiE:Tooltip_EWRootDuration\">1.2/1.4/1.6/1.8/2</number> sek. i zadaje mu <magicDamage><number of=\"HweiE:Tooltip_EWDamage\">70/110/150/190/230 (+65% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Obrażenia",
+                            "text": "70/110/150/190/230"
+                        },
+                        {
+                            "name": "Czas działania unieruchomienia",
+                            "text": "1.2/1.4/1.6/1.8/2"
+                        },
+                        {
+                            "name": "Czas odnowienia",
+                            "text": "12/11.5/11/10.5/10"
+                        },
+                        {
+                            "name": "Koszt (Mana)",
+                            "text": "50/55/60/65/70"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "FireDelay": [
+                            0.3
+                        ],
+                        "MinSetupDelay": [
+                            0.65
+                        ],
+                        "MinStareDuration": [
+                            3
+                        ],
+                        "RootDuration": [
+                            1.2,
+                            1.4,
+                            1.6,
+                            1.8,
+                            2
+                        ],
+                        "SetupDelay": [
+                            0.65
+                        ],
+                        "StareDuration": [
+                            3
+                        ],
+                        "StareRadius": [
+                            350
+                        ],
+                        "VisibilityRadius": [
+                            450
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/110/150/190/230 (+65% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% mocy umiejętności",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EWDamage": {
+                            "text": "70/110/150/190/230 (+65% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% mocy umiejętności",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EWRootDuration": {
+                            "text": "1.2/1.4/1.6/1.8/2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.2,
+                                        1.4,
+                                        1.6,
+                                        1.8,
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiEQ",
+                            "speed": 1300,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiEW",
+                            "speed": 1700,
+                            "castRange": [
+                                900
+                            ]
+                        },
+                        {
+                            "spell": "HweiEWTriggerMissile",
+                            "movement": "accelerating",
+                            "speed": 1300,
+                            "width": 30,
+                            "minSpeed": 1300,
+                            "maxSpeed": 2100,
+                            "acceleration": 2100,
+                            "castRange": [
+                                600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        900
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiEQ",
+                    "speed": 1300,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "HweiEW",
+                    "speed": 1700,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "HweiEWTriggerMissile",
+                    "movement": "accelerating",
+                    "speed": 1300,
+                    "width": 30,
+                    "minSpeed": 1300,
+                    "maxSpeed": 2100,
+                    "acceleration": 2100,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HweiR",
+            "name": "Spirala Rozpaczy",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Hwei maluje wizję czystej rozpaczy. Pierwszy trafiony wrogi bohater staje się centrum rozrastającego się obrazu, który spowalnia pobliskich wrogów i zadaje im obrażenia. Wizja eksploduje po osiągnięciu swoich maksymalnych rozmiarów lub jeśli rozprzestrzeniający ją bohater umrze.",
+            "description": "Hwei roztacza wizję czystej rozpaczy, która przylega do wrogiego bohatera na 3 sek. Wizja rozszerza się z czasem, nakładając na wrogów spowolnienie równe 10%, kumulujące się co 0,25 sek., oraz zadając 10/20/30 (+5% mocy umiejętności) pkt. obrażeń magicznych na sekundę.\nPo zakończeniu wizja rozpada się, zadając 200/325/450 (+80% mocy umiejętności) pkt. obrażeń magicznych.",
+            "details": "Maksymalne obrażenia wynoszą 230/385/540 (+95% mocy umiejętności) pkt. obrażeń magicznych.",
+            "markup": "Hwei roztacza wizję czystej rozpaczy, która przylega do wrogiego bohatera na <number of=\"Duration\">3</number> sek. Wizja rozszerza się z czasem, nakładając na wrogów <status>spowolnienie</status> równe <number of=\"SlowPercentPerStack\" unit=\"%\">10%</number>, kumulujące się co 0,25 sek., oraz zadając <magicDamage><number of=\"DamageOverTime\">10/20/30 (+5% mocy umiejętności)</number> pkt. obrażeń magicznych na sekundę</magicDamage>.<br><br>Po zakończeniu wizja rozpada się, zadając <magicDamage><number of=\"Damage\">200/325/450 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Obrażenia na sekundę",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BaseDamageOverTime": [
+                    10,
+                    20,
+                    30
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxDamageHelper": [
+                    230,
+                    360,
+                    490
+                ],
+                "RBaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "SlowDuration": [
+                    0.35
+                ],
+                "SlowPercentPerStack": [
+                    10
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/325/450 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "DamageOverTime": {
+                    "text": "10/20/30 (+5% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% mocy umiejętności",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "230/385/540 (+95% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                230,
+                                385,
+                                540
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% mocy umiejętności",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "HweiWashBrush",
+                    "name": "Czyszczenie Pędzla",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiwashbrush.png",
+                    "ranks": 3,
+                    "summary": "Hwei czyści swój pędzel, dzięki czemu jego umiejętności powracają do swojej wersji podstawowej bez zużywania many ani czasu odnowienia. Umiejętność dostępna jest wyłącznie, gdy aktywne są Temat: Katastrofa, Temat: Spokój lub Temat: Udręka.",
+                    "description": "Hwei czyści swój pędzel, dzięki czemu jego umiejętności powracają do wersji podstawowej. Nie zużywa many ani czasów odnowienia.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "HweiR",
+                            "speed": 1400,
+                            "width": 90,
+                            "castRange": [
+                                1300
+                            ]
+                        }
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiR",
+                    "speed": 1400,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1300
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Efekty obszarowe",
+        "Daleki zasięg"
+    ],
+    "since": "13.24",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01747
+        }
+    ],
+    "attack": {
+        "castTime": 0.27143618,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HweiBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.495,
+            "spellSpeed": 347.8,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "HweiCritAttack",
+            "castTime": 0.28,
+            "totalTime": 1.8,
+            "spellSpeed": 347.8,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "HweiBasicAttack2",
+            "spellSpeed": 347.8,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

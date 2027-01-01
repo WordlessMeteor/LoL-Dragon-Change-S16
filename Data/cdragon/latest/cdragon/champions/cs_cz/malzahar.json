@@ -1,0 +1,1166 @@
+{
+    "id": 90,
+    "alias": "Malzahar",
+    "name": "Malzahar",
+    "title": "Prorok z Prázdnoty",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/90.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 101,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 375,
+        "manaPerLevel": 28,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MalzaharPassive",
+            "name": "Posun Prázdnoty",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_passive.png",
+            "ranks": 1,
+            "summary": "Když Malzahar nějakou dobu neutrpí žádné poškození ani omezující účinek, získá obrovské snížení poškození a imunitu vůči omezujícím efektům, což přetrvá krátce poté, co utrpí poškození.",
+            "description": "Malzahar získá 90% odolnost vůči poškození a imunitu vůči omezujícím a znehybňujícím efektům, tato ochrana přetrvá ještě 0.25 sek. poté, co utrpí poškození nebo zablokuje některý z uvedených efektů. Tento účinek má přebíjecí dobu 30/24/18/12 (Úroveň 1/6/11/16) sek.",
+            "details": "Utrpěním poškození se přebíjecí doba začne počítat znovu od začátku.\nPoškození od poskoků se nesnižuje, ale také nespouští ani neresetuje přebíjecí dobu.",
+            "markup": "Malzahar získá <number of=\"DRPercent\" unit=\"%\">90%</number> odolnost vůči poškození a imunitu vůči <status>omezujícím</status> a <status>znehybňujícím</status> efektům, tato ochrana přetrvá ještě <number of=\"LingerDuration\">0.25</number> sek. poté, co utrpí poškození nebo zablokuje některý z uvedených efektů. Tento účinek má přebíjecí dobu <number of=\"ShieldCooldown\">30/24/18/12 (Úroveň 1/6/11/16)</number> sek.",
+            "values": {
+                "DRPercent": [
+                    90
+                ],
+                "LingerDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "30/24/18/12 (Úroveň 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                24,
+                                24,
+                                24,
+                                24,
+                                24,
+                                18,
+                                18,
+                                18,
+                                18,
+                                18,
+                                12,
+                                12,
+                                12
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MalzaharQ",
+            "name": "Volání Prázdnoty",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Malzahar otevře dva portály do Prázdnoty. Ty po krátké době vystřelí dva projektily, které způsobí magické poškození a umlčí nepřátelské šampiony.",
+            "description": "Malzahar otevře dva portály do Prázdnoty, které mezi sebe vystřelí projektily, jež způsobí 70/105/140/175/210 (+55% SS) bodů magického poškození a zasažené nepřátele na 1/1.25/1.5/1.75/2 sek. umlčí.",
+            "markup": "Malzahar otevře dva portály do Prázdnoty, které mezi sebe vystřelí projektily, jež způsobí <magicDamage><number of=\"TotalDamageTooltip\">70/105/140/175/210 (+55% SS)</number> bodů magického poškození</magicDamage> a zasažené nepřátele na <number of=\"SilenceDuration\">1/1.25/1.5/1.75/2</number> sek. <status>umlčí</status>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Trvání umlčení",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "DelayPostCast": [
+                    0.4
+                ],
+                "SilenceDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "70/105/140/175/210 (+55% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% SS",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MalzaharQMissile",
+                    "speed": 1600,
+                    "width": 85,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MalzaharW",
+            "name": "Roj Prázdnoty",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                150
+            ],
+            "summary": "Malzahar vyvolává stvoření z Prázdnoty, jež útočí na okolní nepřátele.",
+            "description": "Pasivní efekt: Malzaharovy ostatní schopnosti mu při seslání poskytnou jeden stupeň efektu (max. 2).\nAktivace: Malzahar vyvolá jedno stvoření z Prázdnoty plus jedno další za každý stupeň efektu. Stvoření z Prázdnoty mají životnost 8/8/9/9/10 sek. a každým svým zásahem způsobují 17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Úroveň 1–18) (+20% SS) (+40% bonusového ÚP) bodů magického poškození.",
+            "details": "Lajnovým poskokům postiženým Zákeřnými vidinami způsobují stvoření z Prázdnoty 300% poškození.\nEpickým příšerám způsobují stvoření z Prázdnoty 50% poškození.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Malzaharovy ostatní schopnosti mu při seslání poskytnou jeden stupeň efektu (max. <number of=\"StackCap\">2</number>).<br><br><spellActive>Aktivace:</spellActive> Malzahar vyvolá jedno stvoření z Prázdnoty plus jedno další za každý stupeň efektu. Stvoření z Prázdnoty mají životnost <number of=\"VoidlingDuration\">8/8/9/9/10</number> sek. a každým svým zásahem způsobují <magicDamage><number of=\"VoidlingBonusDamageTooltip\">17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Úroveň 1–18) (+20% SS) (+40% bonusového ÚP)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození stvořením z Prázdnoty",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "Životnost stvoření z Prázdnoty",
+                    "text": "8/8/9/9/10"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "APRatio": [
+                    0.2
+                ],
+                "EpicMonsterMod": [
+                    0.5
+                ],
+                "LaneMinionMod": [
+                    3
+                ],
+                "MaxStacks": [
+                    2
+                ],
+                "StackCap": [
+                    2
+                ],
+                "StackDuration": [
+                    25000
+                ],
+                "SummonDelay": [
+                    0.5
+                ],
+                "VoidlingBaseDamage": [
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "VoidlingDuration": [
+                    8,
+                    8,
+                    9,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "VoidlingBonusDamageTooltip": {
+                    "text": "17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Úroveň 1–18) (+20% SS) (+40% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    17,
+                                    19.52,
+                                    22.1625,
+                                    24.9275,
+                                    27.815,
+                                    30.825,
+                                    33.9575,
+                                    37.2125,
+                                    40.59,
+                                    44.09,
+                                    47.7125,
+                                    51.4575,
+                                    55.325,
+                                    59.315,
+                                    63.4275,
+                                    67.6625,
+                                    72.02,
+                                    76.5
+                                ],
+                                [
+                                    19,
+                                    21.52,
+                                    24.1625,
+                                    26.9275,
+                                    29.815,
+                                    32.825,
+                                    35.9575,
+                                    39.2125,
+                                    42.59,
+                                    46.09,
+                                    49.7125,
+                                    53.4575,
+                                    57.325,
+                                    61.315,
+                                    65.4275,
+                                    69.6625,
+                                    74.02,
+                                    78.5
+                                ],
+                                [
+                                    21,
+                                    23.52,
+                                    26.1625,
+                                    28.9275,
+                                    31.815,
+                                    34.825,
+                                    37.9575,
+                                    41.2125,
+                                    44.59,
+                                    48.09,
+                                    51.7125,
+                                    55.4575,
+                                    59.325,
+                                    63.315,
+                                    67.4275,
+                                    71.6625,
+                                    76.02,
+                                    80.5
+                                ],
+                                [
+                                    23,
+                                    25.52,
+                                    28.1625,
+                                    30.9275,
+                                    33.815,
+                                    36.825,
+                                    39.9575,
+                                    43.2125,
+                                    46.59,
+                                    50.09,
+                                    53.7125,
+                                    57.4575,
+                                    61.325,
+                                    65.315,
+                                    69.4275,
+                                    73.6625,
+                                    78.02,
+                                    82.5
+                                ],
+                                [
+                                    25,
+                                    27.52,
+                                    30.1625,
+                                    32.9275,
+                                    35.815,
+                                    38.825,
+                                    41.9575,
+                                    45.2125,
+                                    48.59,
+                                    52.09,
+                                    55.7125,
+                                    59.4575,
+                                    63.325,
+                                    67.315,
+                                    71.4275,
+                                    75.6625,
+                                    80.02,
+                                    84.5
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% bonusového ÚP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{c2505620}": {
+                    "text": "5–64.5 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.52,
+                                10.1625,
+                                12.9275,
+                                15.815,
+                                18.825,
+                                21.9575,
+                                25.2125,
+                                28.59,
+                                32.09,
+                                35.7125,
+                                39.4575,
+                                43.325,
+                                47.315,
+                                51.4275,
+                                55.6625,
+                                60.02,
+                                64.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.6
+                        ],
+                        "MaxStacks": [
+                            6
+                        ],
+                        "StackCap": [
+                            6
+                        ]
+                    },
+                    "formulas": {
+                        "VoidlingBonusDamageTooltip": {
+                            "text": "17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Úroveň 1–18) (+20% SS) (+60% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            17,
+                                            19.52,
+                                            22.1625,
+                                            24.9275,
+                                            27.815,
+                                            30.825,
+                                            33.9575,
+                                            37.2125,
+                                            40.59,
+                                            44.09,
+                                            47.7125,
+                                            51.4575,
+                                            55.325,
+                                            59.315,
+                                            63.4275,
+                                            67.6625,
+                                            72.02,
+                                            76.5
+                                        ],
+                                        [
+                                            19,
+                                            21.52,
+                                            24.1625,
+                                            26.9275,
+                                            29.815,
+                                            32.825,
+                                            35.9575,
+                                            39.2125,
+                                            42.59,
+                                            46.09,
+                                            49.7125,
+                                            53.4575,
+                                            57.325,
+                                            61.315,
+                                            65.4275,
+                                            69.6625,
+                                            74.02,
+                                            78.5
+                                        ],
+                                        [
+                                            21,
+                                            23.52,
+                                            26.1625,
+                                            28.9275,
+                                            31.815,
+                                            34.825,
+                                            37.9575,
+                                            41.2125,
+                                            44.59,
+                                            48.09,
+                                            51.7125,
+                                            55.4575,
+                                            59.325,
+                                            63.315,
+                                            67.4275,
+                                            71.6625,
+                                            76.02,
+                                            80.5
+                                        ],
+                                        [
+                                            23,
+                                            25.52,
+                                            28.1625,
+                                            30.9275,
+                                            33.815,
+                                            36.825,
+                                            39.9575,
+                                            43.2125,
+                                            46.59,
+                                            50.09,
+                                            53.7125,
+                                            57.4575,
+                                            61.325,
+                                            65.315,
+                                            69.4275,
+                                            73.6625,
+                                            78.02,
+                                            82.5
+                                        ],
+                                        [
+                                            25,
+                                            27.52,
+                                            30.1625,
+                                            32.9275,
+                                            35.815,
+                                            38.825,
+                                            41.9575,
+                                            45.2125,
+                                            48.59,
+                                            52.09,
+                                            55.7125,
+                                            59.4575,
+                                            63.325,
+                                            67.315,
+                                            71.4275,
+                                            75.6625,
+                                            80.02,
+                                            84.5
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% SS",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% bonusového ÚP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Malzaharovy ostatní schopnosti mu při seslání poskytnou jeden stupeň efektu (max. 6).\nAktivace: Malzahar vyvolá jedno stvoření z Prázdnoty plus jedno další za každý stupeň efektu. Stvoření z Prázdnoty mají životnost 8/8/9/9/10 sek. a každým svým zásahem způsobují 17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Úroveň 1–18) (+20% SS) (+60% bonusového ÚP) bodů magického poškození.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Malzaharovy ostatní schopnosti mu při seslání poskytnou jeden stupeň efektu (max. <number of=\"StackCap\">6</number>).<br><br><spellActive>Aktivace:</spellActive> Malzahar vyvolá jedno stvoření z Prázdnoty plus jedno další za každý stupeň efektu. Stvoření z Prázdnoty mají životnost <number of=\"VoidlingDuration\">8/8/9/9/10</number> sek. a každým svým zásahem způsobují <magicDamage><number of=\"VoidlingBonusDamageTooltip\">17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Úroveň 1–18) (+20% SS) (+60% bonusového ÚP)</number> bodů magického poškození</magicDamage>."
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "VoidlingBonusDamageTooltip": {
+                            "text": "17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Úroveň 1–18) (+15% SS) (+40% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            17,
+                                            19.52,
+                                            22.1625,
+                                            24.9275,
+                                            27.815,
+                                            30.825,
+                                            33.9575,
+                                            37.2125,
+                                            40.59,
+                                            44.09,
+                                            47.7125,
+                                            51.4575,
+                                            55.325,
+                                            59.315,
+                                            63.4275,
+                                            67.6625,
+                                            72.02,
+                                            76.5
+                                        ],
+                                        [
+                                            19,
+                                            21.52,
+                                            24.1625,
+                                            26.9275,
+                                            29.815,
+                                            32.825,
+                                            35.9575,
+                                            39.2125,
+                                            42.59,
+                                            46.09,
+                                            49.7125,
+                                            53.4575,
+                                            57.325,
+                                            61.315,
+                                            65.4275,
+                                            69.6625,
+                                            74.02,
+                                            78.5
+                                        ],
+                                        [
+                                            21,
+                                            23.52,
+                                            26.1625,
+                                            28.9275,
+                                            31.815,
+                                            34.825,
+                                            37.9575,
+                                            41.2125,
+                                            44.59,
+                                            48.09,
+                                            51.7125,
+                                            55.4575,
+                                            59.325,
+                                            63.315,
+                                            67.4275,
+                                            71.6625,
+                                            76.02,
+                                            80.5
+                                        ],
+                                        [
+                                            23,
+                                            25.52,
+                                            28.1625,
+                                            30.9275,
+                                            33.815,
+                                            36.825,
+                                            39.9575,
+                                            43.2125,
+                                            46.59,
+                                            50.09,
+                                            53.7125,
+                                            57.4575,
+                                            61.325,
+                                            65.315,
+                                            69.4275,
+                                            73.6625,
+                                            78.02,
+                                            82.5
+                                        ],
+                                        [
+                                            25,
+                                            27.52,
+                                            30.1625,
+                                            32.9275,
+                                            35.815,
+                                            38.825,
+                                            41.9575,
+                                            45.2125,
+                                            48.59,
+                                            52.09,
+                                            55.7125,
+                                            59.4575,
+                                            63.325,
+                                            67.315,
+                                            71.4275,
+                                            75.6625,
+                                            80.02,
+                                            84.5
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% SS",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% bonusového ÚP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Malzaharovy ostatní schopnosti mu při seslání poskytnou jeden stupeň efektu (max. 2).\nAktivace: Malzahar vyvolá jedno stvoření z Prázdnoty plus jedno další za každý stupeň efektu. Stvoření z Prázdnoty mají životnost 8/8/9/9/10 sek. a každým svým zásahem způsobují 17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Úroveň 1–18) (+15% SS) (+40% bonusového ÚP) bodů magického poškození.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Malzaharovy ostatní schopnosti mu při seslání poskytnou jeden stupeň efektu (max. <number of=\"StackCap\">2</number>).<br><br><spellActive>Aktivace:</spellActive> Malzahar vyvolá jedno stvoření z Prázdnoty plus jedno další za každý stupeň efektu. Stvoření z Prázdnoty mají životnost <number of=\"VoidlingDuration\">8/8/9/9/10</number> sek. a každým svým zásahem způsobují <magicDamage><number of=\"VoidlingBonusDamageTooltip\">17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Úroveň 1–18) (+15% SS) (+40% bonusového ÚP)</number> bodů magického poškození</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                150
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MalzaharE",
+            "name": "Zákeřné vidiny",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Malzahar nakazí mysl svého cíle krutými vidinami jeho zkázy, čímž mu způsobí postupné poškození. Když Malzahar použije na cíl další kouzla, vidiny prodlouží.\nPokud cíl pod vlivem těchto vidin zemře, přesunou se na nedalekou nepřátelskou jednotku a Malzahar získá manu. Nakažené jednotky také přitahují pozornost Malzaharových stvoření z Prázdnoty.",
+            "description": "Malzahar na cíl sešle děsivé vidiny a v průběhu 4 sek. mu tak způsobí 80/115/150/185/220 (+80% SS) bodů magického poškození. Když na cíl použije Volání Prázdnoty či Spáry hlubin, trvání vidin tím prodlouží.\nPokud oběť zemře, získá Malzahar 2% maximální many many a vidiny přejdou na nejbližšího nepřítele.\nZákeřné vidiny popravují poskoky, kteří mají méně než 10–44 (Úroveň 1–18) zdraví.",
+            "markup": "Malzahar na cíl sešle děsivé vidiny a v průběhu <number of=\"Duration\">4</number> sek. mu tak způsobí <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+80% SS)</number> bodů magického poškození</magicDamage>. Když na cíl použije <spellName>Volání Prázdnoty</spellName> či <spellName>Spáry hlubin</spellName>, trvání vidin tím prodlouží.<br><br>Pokud oběť zemře, získá Malzahar <scaleMana><number of=\"ManaRestore\">2% maximální many</number> many</scaleMana> a vidiny přejdou na nejbližšího nepřítele.<br><br><rules>Zákeřné vidiny popravují poskoky, kteří mají méně než <number of=\"MinionExecuteThreshold\">10–44 (Úroveň 1–18)</number> zdraví.</rules>",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "Duration": [
+                    4
+                ],
+                "SecondsPerTick": [
+                    0.25
+                ],
+                "UnnamedEffectAmount2": [
+                    0
+                ]
+            },
+            "formulas": {
+                "ManaRestore": {
+                    "text": "2% maximální many",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% maximální many",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "MinionExecuteThreshold": {
+                    "text": "10–44 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                22,
+                                24,
+                                26,
+                                28,
+                                30,
+                                32,
+                                34,
+                                36,
+                                38,
+                                40,
+                                42,
+                                44
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/115/150/185/220 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MalzaharR",
+            "name": "Spáry hlubin",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Malzahar vyvolává esenci Prázdnoty, která potlačí nepřátelského šampiona nad zónou negativní energie způsobující poškození.",
+            "description": "Malzahar potlačí nepřátelského šampiona a v průběhu 2.5 sek. mu způsobí 125/200/275 (+80% SS) bodů magického poškození. Kolem svého cíle vytvoří zónu negativní energie, která mu během 5 sek. způsobí magické poškození ve výši 10/15/20% (+2.5% / 100 SS) maximálního zdraví.",
+            "details": "Tato schopnost sráží nepřátele k zemi.",
+            "markup": "Malzahar <status>potlačí</status> nepřátelského šampiona a v průběhu <number of=\"CCDuration\">2.5</number> sek. mu způsobí <magicDamage><number of=\"TotalDamageTooltip\">125/200/275 (+80% SS)</number> bodů magického poškození</magicDamage>. Kolem svého cíle vytvoří zónu negativní energie, která mu během <number of=\"PoolDuration\">5</number> sek. způsobí <magicDamage>magické poškození ve výši <number of=\"ZoneDamageTooltip\" times=\"100\" unit=\"%\">10/15/20% (+2.5% / 100 SS)</number> maximálního zdraví</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození Spáry hlubin",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Poškození Zónou nicoty za sekundu",
+                    "text": "2/3/4%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BeamAPRatio": [
+                    0.8
+                ],
+                "BeamDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BeamDamageTicks": [
+                    10
+                ],
+                "BeamTetherRange": [
+                    1250
+                ],
+                "CCDuration": [
+                    2.5
+                ],
+                "MaxHealthDamage": [
+                    2,
+                    3,
+                    4
+                ],
+                "MaxHealthRatio": [
+                    0.005
+                ],
+                "NeutralMonsterDamageCap": [
+                    120
+                ],
+                "PoolDuration": [
+                    5
+                ],
+                "SuppressDuration": [
+                    2.5
+                ],
+                "ZoneDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "125/200/275 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "ZoneDamageTooltip": {
+                    "text": "10/15/20% (+2.5% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.15,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% / 100 SS",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BeamAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "125/200/275 (+60% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SS",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Malzahar potlačí nepřátelského šampiona a v průběhu 2.5 sek. mu způsobí 125/200/275 (+60% SS) bodů magického poškození. Kolem svého cíle vytvoří zónu negativní energie, která mu během 5 sek. způsobí magické poškození ve výši 10/15/20% (+2.5% / 100 SS) maximálního zdraví.",
+                    "markup": "Malzahar <status>potlačí</status> nepřátelského šampiona a v průběhu <number of=\"CCDuration\">2.5</number> sek. mu způsobí <magicDamage><number of=\"TotalDamageTooltip\">125/200/275 (+60% SS)</number> bodů magického poškození</magicDamage>. Kolem svého cíle vytvoří zónu negativní energie, která mu během <number of=\"PoolDuration\">5</number> sek. způsobí <magicDamage>magické poškození ve výši <number of=\"ZoneDamageTooltip\" times=\"100\" unit=\"%\">10/15/20% (+2.5% / 100 SS)</number> maximálního zdraví</magicDamage>."
+                }
+            },
+            "castTime": 0.005,
+            "castRange": [
+                700
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Postupné poškození",
+        "Vyvolávání"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02346
+        }
+    ],
+    "attack": {
+        "castTime": 0.304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MalzaharBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "MalzaharCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "MalzaharBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

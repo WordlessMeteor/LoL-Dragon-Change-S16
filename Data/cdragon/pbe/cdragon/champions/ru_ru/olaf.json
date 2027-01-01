@@ -1,0 +1,808 @@
+{
+    "id": 2,
+    "alias": "Olaf",
+    "name": "Олаф",
+    "title": "Берсерк",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/2.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.7,
+        "attackRange": 125,
+        "attackSpeed": 0.72,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 119,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 316,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OlafBerzerkerRage",
+            "name": "Ярость берсерка",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafp.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "Олаф увеличивает свою скорость атаки и вампиризм в зависимости от недостающего здоровья.",
+            "description": "Олаф получает до 50–100% (Уровень 1–18) скорости атаки и 8–25% (Уровень 1–18) вампиризма (в зависимости от недостающего здоровья).",
+            "details": "Достигает максимальной эффективности при 30% здоровья.",
+            "markup": "Олаф получает до <attackSpeed><number of=\"MaxAttackSpeed\" times=\"100\" unit=\"%\">50–100% (Уровень 1–18)</number> скорости атаки</attackSpeed> и <number of=\"MaxLifeSteal\" times=\"100\" unit=\"%\">8–25% (Уровень 1–18)</number> вампиризма (в зависимости от недостающего здоровья).",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.009
+                ],
+                "MaxStatsThreshold": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxAttackSpeed": {
+                    "text": "50–100% (Уровень 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.521176,
+                                0.543382,
+                                0.566618,
+                                0.590882,
+                                0.616176,
+                                0.6425,
+                                0.669853,
+                                0.698235,
+                                0.727647,
+                                0.758088,
+                                0.789559,
+                                0.822059,
+                                0.855588,
+                                0.890147,
+                                0.925735,
+                                0.962353,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaxLifeSteal": {
+                    "text": "8–25% (Уровень 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.0872,
+                                0.09475,
+                                0.10265,
+                                0.1109,
+                                0.1195,
+                                0.12845,
+                                0.13775,
+                                0.1474,
+                                0.1574,
+                                0.16775,
+                                0.17845,
+                                0.1895,
+                                0.2009,
+                                0.21265,
+                                0.22475,
+                                0.2372,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "OlafAxeThrowCast",
+            "name": "Мощный бросок",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafq.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Олаф бросает топор в указанную точку, нанося пораженным врагам урон, уменьшая их броню и замедляя. Олаф может подобрать топор после броска, сбросив перезарядку умения.",
+            "description": "Олаф бросает топор, нанося целям 70/120/170/220/270 (+100% доп. силы атаки) ед. физического урона, а также замедляя их на 30/35/40/45/50% на время до 3 сек. (в зависимости от расстояния полета). Броня пораженных чемпионов уменьшается на 20% на 4 сек.\nЕсли Олаф подбирает топор, перезарядка умения сокращается до 2.5 сек. Если прошло 2.5 сек., перезарядка сбрасывается полностью.",
+            "details": "Наносит 20/45/70/95/120 дополнительного урона монстрам.",
+            "markup": "Олаф бросает топор, нанося целям <physicalDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% доп. силы атаки)</number> ед. физического урона</physicalDamage>, а также <status>замедляя</status> их на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> на время до <number of=\"MaxSlowDuration\">3</number> сек. (в зависимости от расстояния полета). <scaleArmor>Броня</scaleArmor> пораженных чемпионов уменьшается на <number of=\"ShredAmount\" times=\"100\" unit=\"%\">20%</number> на <number of=\"DebuffDuration\">4</number> сек.<br><br>Если Олаф подбирает топор, перезарядка умения сокращается до <number of=\"TooltipCDRefund\">2.5</number> сек. Если прошло <number of=\"TooltipCDRefund\">2.5</number> сек., перезарядка сбрасывается полностью.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Урон монстрам",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Затраты маны",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxSlowDistance": [
+                    800
+                ],
+                "MaxSlowDuration": [
+                    3
+                ],
+                "MinSlowDistance": [
+                    400
+                ],
+                "MinSlowDuration": [
+                    1
+                ],
+                "MinimumCooldown": [
+                    2.5
+                ],
+                "MinimumRange": [
+                    425
+                ],
+                "MonsterDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "ShredAmount": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TooltipCDRefund": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "OlafAxeThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "OlafAxeThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OlafFrenziedStrikes",
+            "name": "Превозмогание",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafw.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Мана",
+            "range": [
+                700
+            ],
+            "summary": "Скорость атаки Олафа увеличена, и он получает щит.",
+            "description": "Олаф увеличивает скорость атаки на 40/50/60/70/80% на 5 сек., а также получает щит прочностью 10/40/70/100/130 плюс 17.5% от недостающего здоровья (максимальная прочность: 10/40/70/100/130 (+12.25% макс. здоровья), когда уровень здоровья ниже 30%) на 2.5 сек.",
+            "markup": "Олаф увеличивает <attackSpeed>скорость атаки на <number of=\"Attackspeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number></attackSpeed> на <number of=\"Duration\">5</number> сек., а также получает <shield>щит прочностью <number of=\"BaseShield\">10/40/70/100/130</number> плюс <number of=\"ShieldPercMissingHP\" times=\"100\" unit=\"%\">17.5%</number> от недостающего здоровья (максимальная прочность: <number of=\"MaxShieldCalc\">10/40/70/100/130 (+12.25% макс. здоровья)</number>, когда уровень здоровья ниже <number of=\"ThresholdForMax\" times=\"100\" unit=\"%\">30%</number>)</shield> на <number of=\"ShieldDuration\">2.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Скорость атаки",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Базовая прочность щита",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "Attackspeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "BaseShield": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "Duration": [
+                    5
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldPercMissingHP": [
+                    0.175
+                ],
+                "ThresholdForMax": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxShieldCalc": {
+                    "text": "10/40/70/100/130 (+12.25% макс. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.25% макс. здоровья",
+                            "values": [
+                                0.1225
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "10/40/70/100/130 (+17.5% недостающего здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "missing health",
+                            "text": "17.5% недостающего здоровья",
+                            "values": [
+                                0.175
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OlafRecklessStrike",
+            "name": "Безрассудный замах",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafe.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "28/46/64/82/100 (+20% силы атаки) здоровья",
+            "range": [
+                325
+            ],
+            "summary": "Олаф атакует с такой силой, что наносит чистый урон как своей цели, так и самому себе, однако восстанавливает потраченное здоровье, если убьет цель.",
+            "description": "Олаф яростно взмахивает топорами, нанося цели 70/115/160/205/250 (+50% силы атаки) чистого урона. Если враг погибает, затраты на это умение компенсируются.\nАвтоатаки сокращают перезарядку этого умения на 1 сек. (или на 2 сек., если цель – монстр).",
+            "details": "Время применения зависит от дополнительной скорости атаки.",
+            "markup": "Олаф яростно взмахивает топорами, нанося цели <trueDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% силы атаки)</number> чистого урона</trueDamage>. Если враг погибает, затраты на это умение компенсируются.<br><br>Автоатаки сокращают перезарядку этого умения на 1 сек. (или на 2 сек., если цель – монстр).",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseHealthCost": [
+                    28,
+                    46,
+                    64,
+                    82,
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    125
+                ],
+                "Cast_Time_Base": [
+                    0.25
+                ],
+                "Cast_Time_Min": [
+                    0.175
+                ],
+                "ChampionRefresh": [
+                    1
+                ],
+                "HealthCostADRatio": [
+                    0.2
+                ],
+                "HealthCostPercent": [
+                    0.4
+                ],
+                "MonsterRefresh": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthCostCalc": {
+                    "text": "28/46/64/82/100 (+20% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% силы атаки",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+50% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{fcf1daee}": {
+                    "text": "28/46/64/82/100 (+20% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% силы атаки",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OlafRagnarok",
+            "name": "Рагнарек",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "summary": "Броня и сопротивление магии Олафа увеличены. Применив это умение, он становится невосприимчивым к нейтрализующим эффектам до тех пор, пока продолжает атаковать.",
+            "description": "Пассивно: Олаф получает 10/15/20 к броне и 10/15/20 к сопротивлению магии.\nАктивно: Олаф избавляется ото всех обездвиживающих и нейтрализующих эффектов и становится невосприимчивым к ним на 3 сек. Пока активно, сила атаки Олафа увеличена на 10/20/30 (+25% силы атаки). Автоатаки и Безрассудные замахи, поразившие чемпионов, продлевают действие умения на 2.5 сек.\nКроме того, Олаф увеличивает свою скорость передвижения на 20/45/70% при движении к вражеским чемпионам на 1 сек.",
+            "markup": "<spellPassive>Пассивно:</spellPassive>  Олаф получает <scaleArmor><number of=\"Resists\">10/15/20</number> к броне</scaleArmor> и <scaleMR><number of=\"Resists\">10/15/20</number> к сопротивлению магии</scaleMR>.<br><br><spellActive>Активно:</spellActive> Олаф избавляется ото всех <status>обездвиживающих</status> и <status>нейтрализующих</status> эффектов и становится невосприимчивым к ним на <number of=\"Duration\">3</number> сек. Пока активно, <scaleAD>сила атаки</scaleAD> Олафа увеличена на <number of=\"AD\">10/20/30 (+25% силы атаки)</number>. Автоатаки и <spellName>Безрассудные замахи</spellName>, поразившие чемпионов, продлевают действие умения на <number of=\"DurationExtension\">2.5</number> сек.<br><br>Кроме того, Олаф увеличивает свою <speed>скорость передвижения на <number of=\"Haste\" times=\"100\" unit=\"%\">20/45/70%</number></speed> при движении к вражеским чемпионам на <number of=\"HasteDuration\">1</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Броня и сопротивление магии",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "Сила атаки",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "20/45/70"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "DurationExtension": [
+                    2.5
+                ],
+                "FlatAD": [
+                    10,
+                    20,
+                    30
+                ],
+                "Haste": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "PercentTotalADAmp": [
+                    0.25
+                ],
+                "Resists": [
+                    10,
+                    15,
+                    20
+                ]
+            },
+            "formulas": {
+                "AD": {
+                    "text": "10/20/30 (+25% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% силы атаки",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OlafRagnarokPassiveBuff",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Дуэлянт",
+        "Самолечение"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

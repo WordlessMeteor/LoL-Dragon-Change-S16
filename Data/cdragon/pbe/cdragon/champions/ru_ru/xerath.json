@@ -1,0 +1,955 @@
+{
+    "id": 101,
+    "alias": "Xerath",
+    "name": "Зерат",
+    "title": "Высший маг",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/101.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 106,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 22,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "XerathAscended2",
+            "name": "Всплеск маны",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_passive1.png",
+            "ranks": 1,
+            "summary": "Автоатаки Зерата периодически восстанавливают ману. Когда Зерат убивает бойца, у этого умения сокращается перезарядка.",
+            "description": "Каждые 16 сек. следующая автоатака Зерата против чемпиона восстанавливает 60–390 (Уровень 1–18) маны. Если атакуется миньон, лесной монстр или строение, восстанавливается 30–195 (Уровень 1–18) маны.\nКогда Зерат убивает бойца, перезарядка этого умения сокращается на 3.5 сек.",
+            "markup": "Каждые 16 сек. следующая автоатака Зерата против чемпиона восстанавливает <scaleMana><number of=\"ChampionManaRestoreTT\">60–390 (Уровень 1–18)</number> маны</scaleMana>. Если атакуется миньон, лесной монстр или строение, восстанавливается <scaleMana><number of=\"MinionManaRestoreTT\">30–195 (Уровень 1–18)</number> маны</scaleMana>.<br><br>Когда Зерат убивает бойца, перезарядка этого умения сокращается на <number of=\"CooldownKillRefund\">3.5</number> сек.",
+            "values": {
+                "CooldownKillRefund": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "ChampionManaRestoreTT": {
+                    "text": "60–390 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                66,
+                                72,
+                                84,
+                                96,
+                                108,
+                                126,
+                                144,
+                                162,
+                                180,
+                                204,
+                                228,
+                                252,
+                                276,
+                                300,
+                                330,
+                                360,
+                                390
+                            ]
+                        }
+                    ]
+                },
+                "MinionManaRestoreTT": {
+                    "text": "30–195 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                33,
+                                36,
+                                42,
+                                48,
+                                54,
+                                63,
+                                72,
+                                81,
+                                90,
+                                102,
+                                114,
+                                126,
+                                138,
+                                150,
+                                165,
+                                180,
+                                195
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "XerathArcanopulseChargeUp",
+            "name": "Магический разряд",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Мана",
+            "recharge": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "range": [
+                750
+            ],
+            "summary": "Зерат выпускает разряд магической энергии, нанося магический урон всем врагам на прямой линии.",
+            "description": "Начало подготовки: Зерат начинает заряжать магический луч, постепенно замедляясь на значение вплоть до 50%.\nПрименение: Зерат выпускает луч, нанося 70/110/150/190/230 (+90% силы умений) магического урона. Дальность действия зависит от времени подготовки.",
+            "details": "Если Зерат не выпускает луч, он получает назад половину затраченной маны.",
+            "markup": "<charge>Начало подготовки:</charge> Зерат начинает заряжать магический луч, постепенно <status>замедляясь</status> на значение вплоть до 50%. <br><br><release>Применение:</release> Зерат выпускает луч, нанося <magicDamage><number of=\"TooltipTotalDamage\">70/110/150/190/230 (+90% силы умений)</number> магического урона</magicDamage>. Дальность действия зависит от времени подготовки.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "ChargeTime": [
+                    4
+                ],
+                "ManaRefundFail": [
+                    0.5
+                ],
+                "RampingSlow": [
+                    0.1
+                ],
+                "RangeGrowthMult": [
+                    1.5
+                ],
+                "RectangleWidth": [
+                    145
+                ],
+                "StartRangePercent": [
+                    0.5
+                ],
+                "StartingSelfSlow": [
+                    -0.2
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/110/150/190/230 (+90% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% силы умений",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            140,
+                            180,
+                            220,
+                            260
+                        ]
+                    },
+                    "formulas": {
+                        "TooltipTotalDamage": {
+                            "text": "100/140/180/220/260 (+90% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% силы умений",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Начало подготовки: Зерат начинает заряжать магический луч, постепенно замедляясь на значение вплоть до 50%.\nПрименение: Зерат выпускает луч, нанося 100/140/180/220/260 (+90% силы умений) магического урона. Дальность действия зависит от времени подготовки.",
+                    "markup": "<charge>Начало подготовки:</charge> Зерат начинает заряжать магический луч, постепенно <status>замедляясь</status> на значение вплоть до 50%. <br><br><release>Применение:</release> Зерат выпускает луч, нанося <magicDamage><number of=\"TooltipTotalDamage\">100/140/180/220/260 (+90% силы умений)</number> магического урона</magicDamage>. Дальность действия зависит от времени подготовки."
+                }
+            },
+            "castTime": 0.005,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                750
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "XerathArcaneBarrage2",
+            "name": "Око разрушения",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Зерат вызывает выброс темной энергии, который наносит магический урон всем врагам в зоне поражения и замедляет их. Враги, оказавшиеся в эпицентре, получают дополнительный урон и замедляются сильнее.",
+            "description": "Зерат обрушивает на землю заряд энергии, который наносит 50/85/120/155/190 (+65% силы умений) магического урона и замедляет врагов на 25% на 2.5 сек. Враги в центре получают 83.35/141.7/200/258.39/316.73 (+108.36% силы умений) магического урона и замедляются на 60/65/70/75/80% (эффект ослабевает в течение 2.5 сек.).",
+            "details": "Эффективность усиленного замедления уменьшается до 25%.",
+            "markup": "Зерат обрушивает на землю заряд энергии, который наносит <magicDamage><number of=\"TotalDamage\">50/85/120/155/190 (+65% силы умений)</number> магического урона</magicDamage> и <status>замедляет</status> врагов на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number> на <number of=\"SlowDuration\">2.5</number> сек. Враги в центре получают <magicDamage><number of=\"SweetSpotTotalDamage\">83.35/141.7/200/258.39/316.73 (+108.36% силы умений)</number> магического урона</magicDamage> и <status>замедляются</status> на <number of=\"SweetSpotSlowAmount\" times=\"100\" unit=\"%\">60/65/70/75/80%</number> (эффект ослабевает в течение <number of=\"SlowDuration\">2.5</number> сек.).",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "Максимальное замедление",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "DamageDelay": [
+                    0.5
+                ],
+                "MultiplicativeSlowDecayRate": [
+                    0.8
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SweetSpotMultiplier": [
+                    1.667
+                ],
+                "SweetSpotSlowAmount": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "SweetSpotTotalDamage": {
+                    "text": "83.35/141.7/200/258.39/316.73 (+108.36% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                83.35,
+                                141.695,
+                                200.04,
+                                258.385,
+                                316.73
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "108.36% силы умений",
+                            "values": [
+                                1.08355
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+65% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% силы умений",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "SweetSpotTotalDamage": {
+                            "text": "150/208.38/266.72/325.07/383.41 (+108.36% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150.03,
+                                        208.375,
+                                        266.72,
+                                        325.065,
+                                        383.41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108.36% силы умений",
+                                    "values": [
+                                        1.08355
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+65% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% силы умений",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Зерат обрушивает на землю заряд энергии, который наносит 90/125/160/195/230 (+65% силы умений) магического урона и замедляет врагов на 40% на 2.5 сек. Враги в центре получают 150/208.38/266.72/325.07/383.41 (+108.36% силы умений) магического урона и замедляются на 60/65/70/75/80% (эффект ослабевает в течение 2.5 сек.).",
+                    "markup": "Зерат обрушивает на землю заряд энергии, который наносит <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+65% силы умений)</number> магического урона</magicDamage> и <status>замедляет</status> врагов на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> на <number of=\"SlowDuration\">2.5</number> сек. Враги в центре получают <magicDamage><number of=\"SweetSpotTotalDamage\">150/208.38/266.72/325.07/383.41 (+108.36% силы умений)</number> магического урона</magicDamage> и <status>замедляются</status> на <number of=\"SweetSpotSlowAmount\" times=\"100\" unit=\"%\">60/65/70/75/80%</number> (эффект ослабевает в течение <number of=\"SlowDuration\">2.5</number> сек.)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "XerathMageSpear",
+            "name": "Поражающая сфера",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Мана",
+            "range": [
+                1050
+            ],
+            "summary": "Зерат выпускает сферу чистой магической энергии, которая оглушает пораженного врага и наносит ему магический урон.",
+            "description": "Зерат выпускает сферу чистой магии, оглушая первого врага на пути на время вплоть до 2.25 сек. в зависимости от расстояния полета, а также нанося 70/100/130/160/190 (+45% силы умений) магического урона.",
+            "details": "Минимальная продолжительность оглушения - 0.75 сек.",
+            "markup": "Зерат выпускает сферу чистой магии, <status>оглушая</status> первого врага на пути на время вплоть до <number of=\"MaxStunDuration\">2.25</number> сек. в зависимости от расстояния полета, а также нанося <magicDamage><number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% силы умений)</number> магического урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MaxStunDuration": [
+                    2.25
+                ],
+                "MinStunDuration": [
+                    0.75
+                ],
+                "Range": [
+                    1125
+                ],
+                "StunScaling_RoughAverageWillBeThisNumber_Every100RangeForTheAdditionalStun_AddedTo_5_": [
+                    0.17
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/100/130/160/190 (+45% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% силы умений",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxStunDuration": [
+                            2.5
+                        ],
+                        "MinStunDuration": [
+                            1.25
+                        ]
+                    },
+                    "description": "Зерат выпускает сферу чистой магии, оглушая первого врага на пути на время вплоть до 2.5 сек. в зависимости от расстояния полета, а также нанося 70/100/130/160/190 (+45% силы умений) магического урона.",
+                    "markup": "Зерат выпускает сферу чистой магии, <status>оглушая</status> первого врага на пути на время вплоть до <number of=\"MaxStunDuration\">2.5</number> сек. в зависимости от расстояния полета, а также нанося <magicDamage><number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% силы умений)</number> магического урона</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "XerathMageSpearMissile",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "XerathLocusOfPower2",
+            "name": "Мистический ритуал",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                5000
+            ],
+            "summary": "Зерат становится неподвижным и получает возможность наносить урон на большом расстоянии.",
+            "description": "Зерат принимает свою истинную форму на 10 сек. В это время он может повторно применять умение до 4/5/6 р.\nПовторное применение: Зерат выпускает магический заряд, нанося 170/220/270 (+45% силы умений) ед. маг. урона. Урон выше на 20/25/30 (+5% силы умений) ед. за каждого пораженного чемпиона.",
+            "details": "Если Зерат ни разу не применяет умение повторно, его перезарядка сокращается на 50%.",
+            "markup": "Зерат принимает свою истинную форму на <number of=\"Duration\">10</number> сек. В это время он может <recast>повторно применять</recast> умение до <number of=\"NumberOfShots\">4/5/6</number> р.<br><br><recast>Повторное применение:</recast> Зерат выпускает магический заряд, нанося <magicDamage><number of=\"TooltipTotalDamage\">170/220/270 (+45% силы умений)</number> ед. маг. урона</magicDamage>. Урон выше на <magicDamage><number of=\"RampDamageCalc\">20/25/30 (+5% силы умений)</number></magicDamage> ед. за каждого пораженного чемпиона.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "170/220/270"
+                },
+                {
+                    "name": "Количество выстрелов",
+                    "text": "4/5/6"
+                },
+                {
+                    "name": "Увеличение урона",
+                    "text": "20/25/30"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    200
+                ],
+                "BaseDamage": [
+                    170,
+                    220,
+                    270
+                ],
+                "CDPerShot": [
+                    0.6
+                ],
+                "Duration": [
+                    10
+                ],
+                "FailCastRefund": [
+                    0.5
+                ],
+                "NumberOfShots": [
+                    4,
+                    5,
+                    6
+                ],
+                "RampBaseDamage": [
+                    20,
+                    25,
+                    30
+                ]
+            },
+            "formulas": {
+                "RampDamageCalc": {
+                    "text": "20/25/30 (+5% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% силы умений",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TooltipTotalDamage": {
+                    "text": "170/220/270 (+45% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% силы умений",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            250,
+                            300,
+                            350
+                        ],
+                        "RampBaseDamage": [
+                            30,
+                            35,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RampDamageCalc": {
+                            "text": "30/35/40 (+5% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% силы умений",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipTotalDamage": {
+                            "text": "250/300/350 (+45% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        250,
+                                        300,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% силы умений",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Зерат принимает свою истинную форму на 10 сек. В это время он может повторно применять умение до 4/5/6 р.\nПовторное применение: Зерат выпускает магический заряд, нанося 250/300/350 (+45% силы умений) ед. маг. урона. Урон выше на 30/35/40 (+5% силы умений) ед. за каждого пораженного чемпиона.",
+                    "markup": "Зерат принимает свою истинную форму на <number of=\"Duration\">10</number> сек. В это время он может <recast>повторно применять</recast> умение до <number of=\"NumberOfShots\">4/5/6</number> р.<br><br><recast>Повторное применение:</recast> Зерат выпускает магический заряд, нанося <magicDamage><number of=\"TooltipTotalDamage\">250/300/350 (+45% силы умений)</number> ед. маг. урона</magicDamage>. Урон выше на <magicDamage><number of=\"RampDamageCalc\">30/35/40 (+5% силы умений)</number></magicDamage> ед. за каждого пораженного чемпиона."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "missiles": [
+                {
+                    "spell": "XerathLocusPulse",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Дальнобойность",
+        "УпП"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01826
+        },
+        {
+            "position": "UTILITY",
+            "share": 0.01401
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "XerathBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "XerathCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "XerathBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

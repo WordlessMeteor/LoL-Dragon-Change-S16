@@ -1,0 +1,741 @@
+{
+    "id": 89,
+    "alias": "Leona",
+    "name": "Leona",
+    "title": "Zářivý úsvit",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/89.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.7999997,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 646,
+        "healthPerLevel": 101,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 302,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeonaSunlightPassive",
+            "name": "Sluneční světlo",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonap.png",
+            "ranks": 1,
+            "summary": "Útočná kouzla umístí na nepřátele na dobu 1,5 sekundy efekt Sluneční světlo. Když jim pak spojenečtí šampioni způsobí poškození, Sluneční světlo se aktivuje a způsobí dodatečné magické poškození.",
+            "description": "Leoniny schopnosti zasažené nepřátele na 2.5 sek. označují. Když pak ostatní spojenečtí šampioni takto označeným protivníkům způsobí poškození, spotřebují tím označení a způsobí jednotce dalších 32–151 (Úroveň 1–18) bodů magického poškození.",
+            "markup": "Leoniny schopnosti zasažené nepřátele na <number of=\"MarkDuration\">2.5</number> sek. označují. Když pak ostatní spojenečtí šampioni takto označeným protivníkům způsobí poškození, spotřebují tím označení a způsobí jednotce dalších <magicDamage><number of=\"TotalDamage\">32–151 (Úroveň 1–18)</number> bodů magického poškození</magicDamage>.",
+            "values": {
+                "MarkDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "32–151 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                32,
+                                39,
+                                46,
+                                53,
+                                60,
+                                67,
+                                74,
+                                81,
+                                88,
+                                95,
+                                102,
+                                109,
+                                116,
+                                123,
+                                130,
+                                137,
+                                144,
+                                151
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeonaShieldOfDaybreak",
+            "name": "Štít rozbřesku",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonaq.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Mana",
+            "range": [
+                100
+            ],
+            "summary": "Leona provede svůj příští základní útok štítem, čímž cíli způsobí bonusové magické poškození a také ho omráčí.",
+            "description": "Leonin následující útok svůj cíl na 1 sek. omráčí a způsobí mu 10/35/60/85/110 (+30% SS) bodů dodatečného magického poškození.",
+            "details": "Tento útok musí proběhnout do 6 sekund, jinak propadne.",
+            "markup": "Leonin následující útok svůj cíl na <number of=\"StunDuration\">1</number> sek. <status>omráčí</status> a způsobí mu <magicDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+30% SS)</number></magicDamage> bodů dodatečného magického poškození.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "10/35/60/85/110"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    35,
+                    60,
+                    85,
+                    110
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "10/35/60/85/110 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                35,
+                                60,
+                                85,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeonaSolarBarrier",
+            "name": "Zatmění",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonaw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Leona pozvedne svůj štít a získá bonus k brnění, odolnosti vůči magii a snížení poškození. Když účinek poprvé vyprchá a v blízkosti Leony jsou nepřátelé, způsobí jim magické poškození a prodlouží trvání účinku této schopnosti.",
+            "description": "Leona pozvedne svůj štít, čímž se jí na 3 sek. sníží utrpěné poškození o 8/12/16/20/24 bodů a získá 20/27.5/35/42.5/50 (+20% bonusového brnění) k brnění a 20/27.5/35/42.5/50 (+20% bonusové odolnosti vůči magii) k odolnosti vůči magii. Poté štít vybuchne a způsobí okolním nepřátelům 55/85/115/145/175 (+40% SS) bodů magického poškození. Zasáhne-li tak Leona alespoň jednoho protivníka, ponechá si bonusy k brnění a odolnosti vůči magii ještě na 3 sek.",
+            "details": "Snižováním poškození nemůže utrpěné poškození klesnout pod 50%.",
+            "markup": "Leona pozvedne svůj štít, čímž se jí na <number of=\"ArmorMRDuration\">3</number> sek. sníží utrpěné poškození o <number of=\"FlatDamageReduction\">8/12/16/20/24</number> bodů a získá <scaleArmor><number of=\"BonusArmorTooltip\">20/27.5/35/42.5/50 (+20% bonusového brnění)</number> k brnění</scaleArmor> a <scaleMR><number of=\"BonusMRTooltip\">20/27.5/35/42.5/50 (+20% bonusové odolnosti vůči magii)</number> k odolnosti vůči magii</scaleMR>. Poté štít vybuchne a způsobí okolním nepřátelům <magicDamage><number of=\"TotalDamageTooltip\">55/85/115/145/175 (+40% SS)</number> bodů magického poškození</magicDamage>. Zasáhne-li tak Leona alespoň jednoho protivníka, ponechá si bonusy k <scaleArmor>brnění</scaleArmor> a <scaleMR>odolnosti vůči magii</scaleMR> ještě na <number of=\"ArmorMRDuration\">3</number> sek.<br>",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Brnění a odolnost vůči magii",
+                    "text": "20/27.5/35/42.5/50"
+                },
+                {
+                    "name": "Snížení poškození",
+                    "text": "8/12/16/20/24"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "ArmorBaseBonus": [
+                    20,
+                    27.5,
+                    35,
+                    42.5,
+                    50
+                ],
+                "ArmorMRDuration": [
+                    3
+                ],
+                "ExplosionBaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "FlatDamageReduction": [
+                    8,
+                    12,
+                    16,
+                    20,
+                    24
+                ],
+                "FlatDamageReductionMax": [
+                    0.5
+                ],
+                "MRBaseBonus": [
+                    20,
+                    27.5,
+                    35,
+                    42.5,
+                    50
+                ]
+            },
+            "formulas": {
+                "BonusArmorTooltip": {
+                    "text": "20/27.5/35/42.5/50 (+20% bonusového brnění)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                27.5,
+                                35,
+                                42.5,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "20% bonusového brnění",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "BonusMRTooltip": {
+                    "text": "20/27.5/35/42.5/50 (+20% bonusové odolnosti vůči magii)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                27.5,
+                                35,
+                                42.5,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "20% bonusové odolnosti vůči magii",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "55/85/115/145/175 (+40% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeonaZenithBlade",
+            "name": "Zenitová čepel",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonae.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                875
+            ],
+            "summary": "Leona vyšle sluneční obraz svého meče, který způsobí magické poškození všem nepřátelům v linii. Když se obraz vytratí, poslední zasažený nepřátelský šampion bude krátce znehybněn a Leona se k němu vrhne.",
+            "description": "Leona bodne mečem ze slunečního paprsku a způsobí jím 50/90/130/170/210 (+40% SS) bodů magického poškození. Poslední zasažený šampion bude na 0.5 sek. znehybněn a Leona se k němu vrhne.",
+            "markup": "Leona bodne mečem ze slunečního paprsku a způsobí jím <magicDamage><number of=\"TotalDamageTooltip\">50/90/130/170/210 (+40% SS)</number> bodů magického poškození</magicDamage>. Poslední zasažený šampion bude na <number of=\"RootDuration\">0.5</number> sek. <status>znehybněn</status> a Leona se k němu vrhne.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "RootDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "50/90/130/170/210 (+40% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeonaZenithBladeMissile",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeonaSolarFlare",
+            "name": "Sluneční záře",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonar.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Leona přivolá paprsek sluneční energie, který poškodí nepřátele v dané oblasti. Nepřátelé uprostřed oblasti budou omráčeni, zatímco nepřátelé na okraji budou zpomaleni.",
+            "description": "Leona přivolá paprsek sluneční energie, který způsobí 150/225/300 (+80% SS) bodů magického poškození a na 1.75 sek. zpomalí nepřátele o 80%. Protivníci, kteří se nacházejí uprostřed paprsku, jsou namísto zpomalení omráčeni.",
+            "markup": "Leona přivolá paprsek sluneční energie, který způsobí <magicDamage><number of=\"ExplosionCalculatedDamage\">150/225/300 (+80% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"CCDuration\">1.75</number> sek. <status>zpomalí</status> nepřátele o <number of=\"SlowPercent\" unit=\"%\">80%</number>. Protivníci, kteří se nacházejí uprostřed paprsku, jsou namísto <status>zpomalení</status> <status>omráčeni</status>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    100
+                ],
+                "CCDuration": [
+                    1.75
+                ],
+                "ExplosionAPRatio": [
+                    0.8
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "OnHitAPRatio": [
+                    0.15
+                ],
+                "OnHitBaseDamage": [
+                    30,
+                    40,
+                    50
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitStacks": [
+                    3,
+                    4,
+                    5
+                ],
+                "SlowPercent": [
+                    80
+                ]
+            },
+            "formulas": {
+                "ExplosionCalculatedDamage": {
+                    "text": "150/225/300 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{f4c90e5c}": {
+                    "text": "30/40/50 (+15% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SS",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ExplosionAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ExplosionCalculatedDamage": {
+                            "text": "150/225/300 (+100% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% SS",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Leona přivolá paprsek sluneční energie, který způsobí 150/225/300 (+100% SS) bodů magického poškození a na 1.75 sek. zpomalí nepřátele o 80%. Protivníci, kteří se nacházejí uprostřed paprsku, jsou namísto zpomalení omráčeni.",
+                    "markup": "Leona přivolá paprsek sluneční energie, který způsobí <magicDamage><number of=\"ExplosionCalculatedDamage\">150/225/300 (+100% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"CCDuration\">1.75</number> sek. <status>zpomalí</status> nepřátele o <number of=\"SlowPercent\" unit=\"%\">80%</number>. Protivníci, kteří se nacházejí uprostřed paprsku, jsou namísto <status>zpomalení</status> <status>omráčeni</status>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Zahajovač bojů",
+        "Omezující efekty"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03975
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "LeonaCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "LeonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "LeonaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

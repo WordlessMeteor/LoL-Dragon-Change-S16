@@ -1,0 +1,1261 @@
+{
+    "id": 136,
+    "alias": "AurelionSol",
+    "name": "奥瑞利安·索尔",
+    "title": "铸星龙王",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 530,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 0,
+        "selectionRadius": 150
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AurelionSolPassive",
+            "name": "星海焕然",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolp.png",
+            "ranks": 1,
+            "summary": "奥瑞利安·索尔的伤害型技能会将敌人们化为星尘，星尘可用来永久增强他的每个技能。",
+            "description": "奥瑞利安·索尔的伤害型技能会将敌人们化为星尘，星尘可用来永久增强他的每个技能。\n• 星河冲荡：爆发造成额外的0.031%/层最大生命值的魔法伤害\n• 星穹流丽：@f2.1@%距离提升。\n• 星芒凝汇：@f3.1@%区域提升和0.026/层额外处决阈值。\n• 星落和天瀑：@f4.1@%区域提升。\n奥瑞利安·索尔已获取的星尘数量：@f1@",
+            "markup": "奥瑞利安·索尔的伤害型技能会将敌人们化为<font color='#3458eb'>星尘</font>，星尘可用来永久增强他的每个技能。<li><spellName>星河冲荡</spellName>：爆发造成额外的<magicDamage><number of=\"QPassiveScaling\" times=\"100\" unit=\"%\">0.031%/层</number>最大生命值的魔法伤害</magicDamage></li><li><spellName>星穹流丽</spellName>：@f2.1@%距离提升。</li><li><spellName>星芒凝汇</spellName>：@f3.1@%区域提升和<scaleHealth><number of=\"EPassiveScalingExecute\">0.026/层</number></scaleHealth>额外处决阈值。</li><li><spellName>星落和天瀑</spellName>：@f4.1@%区域提升。</li><br><rules>奥瑞利安·索尔已获取的<font color='#3458eb'>星尘</font>数量：<font color='#3458eb'>@f1@</font></rules>",
+            "values": {
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ]
+            },
+            "formulas": {
+                "EPassiveScalingExecute": {
+                    "text": "0.026/层",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.026/层",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteHealthThreshold": {
+                    "text": "5% 目标最大生命值 (+0.026% 目标最大生命值/层)",
+                    "parts": [
+                        {
+                            "by": "stacks*target's health",
+                            "text": "0.026% 目标最大生命值/层",
+                            "values": [
+                                0.00026
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "5% 目标最大生命值",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QPassiveScaling": {
+                    "text": "0.031%/层",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031%/层",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1",
+                "f3.1",
+                "f4.1",
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AurelionSolQ",
+            "name": "星河冲荡",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolq.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "每秒30/35/40/45/50法力",
+            "range": [
+                750
+            ],
+            "summary": "奥瑞利安·索尔引导他的龙息若干秒，伤害首个命中的敌人并对附近的敌人们造成削减过的溅射伤害。龙息在一个敌人身上每直接引导一秒就会造成额外伤害，这个伤害可通过已收集的【星尘】来提升。如果目标是一名英雄，那么这个技能还会收集【星尘】。",
+            "description": "奥瑞利安·索尔喷吐星焰，至多持续3.25/3.25/3.25/3.25/9999秒，每秒对首个命中的敌人造成45/60/75/90/105 (+55% 法术强度)魔法伤害并对附近的敌人们造成50%此伤害。\n对相同敌人每进行一整秒的吐息，就会造成一次爆发性的60/70/80/90/100 (+30% 法术强度)魔法伤害外加0.031%/层最大生命值的魔法伤害，并且如果这个敌人是英雄，还会吸收2星尘。",
+            "details": "这个技能的距离是750–920 (等级 1–18)。\n在施放这个技能的0.25秒内将其取消，会使这个技能锁定1秒。\n每次施放的最小法力消耗为30/35/40/45/50。\n百分比伤害对野怪的上限为300魔法伤害。",
+            "markup": "奥瑞利安·索尔喷吐星焰，至多持续<number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number>秒，每秒对首个命中的敌人造成<magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% 法术强度)</number>魔法伤害</magicDamage>并对附近的敌人们造成<number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number>此伤害。<br><br>对相同敌人每进行一整秒的吐息，就会造成一次爆发性的<magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% 法术强度)</number>魔法伤害</magicDamage>外加<magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031%/层</number>最大生命值的魔法伤害</magicDamage>，并且如果这个敌人是英雄，还会吸收<font color='#3458eb'><number of=\"QMassStolen\">2</number>星尘</font>。",
+            "levelUp": [
+                {
+                    "name": "法力消耗",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "每秒伤害",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "爆发伤害",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "最大引导时长",
+                    "text": "3.25/3.25/3.25/3.25/9999"
+                }
+            ],
+            "values": {
+                "AOEModifier": [
+                    0.5
+                ],
+                "APPerSecond": [
+                    0.55
+                ],
+                "AngularDegreesPerSec": [
+                    180
+                ],
+                "BeamSegments": [
+                    6
+                ],
+                "BeamWidth": [
+                    140
+                ],
+                "BurstAPRatio": [
+                    0.3
+                ],
+                "BurstAfter": [
+                    1
+                ],
+                "DistancePerMass": [
+                    0.375
+                ],
+                "ManaCostPerSecond": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MaxChannelDuration": [
+                    3.25,
+                    3.25,
+                    3.25,
+                    3.25,
+                    9999
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "QMassStolen": [
+                    2
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ],
+                "RankBurstDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "RankDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "WProcCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BurstBonusTrueDamageToChamps": {
+                    "text": "0.031%/层",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031%/层",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                },
+                "BurstDamage": {
+                    "text": "60/70/80/90/100 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "45/60/75/90/105 (+55% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 法术强度",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "description": "奥瑞利安·索尔喷吐星焰，至多持续3.25/3.25/3.25/3.25/9999秒，每秒对首个命中的敌人造成45/60/75/90/105 (+55% 法术强度)魔法伤害并对附近的敌人们造成50%此伤害。\n对相同敌人每进行一整秒的吐息，就会造成一次爆发性的60/70/80/90/100 (+30% 法术强度)魔法伤害外加0.031%/层最大生命值的魔法伤害，并且如果这个敌人是英雄，还会吸收4星尘。",
+                    "markup": "奥瑞利安·索尔喷吐星焰，至多持续<number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number>秒，每秒对首个命中的敌人造成<magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% 法术强度)</number>魔法伤害</magicDamage>并对附近的敌人们造成<number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number>此伤害。<br><br>对相同敌人每进行一整秒的吐息，就会造成一次爆发性的<magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% 法术强度)</number>魔法伤害</magicDamage>外加<magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031%/层</number>最大生命值的魔法伤害</magicDamage>，并且如果这个敌人是英雄，还会吸收<font color='#3458eb'><number of=\"QMassStolen\">4</number>星尘</font>。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APPerSecond": [
+                            0.6
+                        ],
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecond": {
+                            "text": "45/60/75/90/105 (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "奥瑞利安·索尔喷吐星焰，至多持续3.25/3.25/3.25/3.25/9999秒，每秒对首个命中的敌人造成45/60/75/90/105 (+60% 法术强度)魔法伤害并对附近的敌人们造成50%此伤害。\n对相同敌人每进行一整秒的吐息，就会造成一次爆发性的60/70/80/90/100 (+30% 法术强度)魔法伤害外加0.031%/层最大生命值的魔法伤害，并且如果这个敌人是英雄，还会吸收4星尘。",
+                    "markup": "奥瑞利安·索尔喷吐星焰，至多持续<number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number>秒，每秒对首个命中的敌人造成<magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+60% 法术强度)</number>魔法伤害</magicDamage>并对附近的敌人们造成<number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number>此伤害。<br><br>对相同敌人每进行一整秒的吐息，就会造成一次爆发性的<magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% 法术强度)</number>魔法伤害</magicDamage>外加<magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031%/层</number>最大生命值的魔法伤害</magicDamage>，并且如果这个敌人是英雄，还会吸收<font color='#3458eb'><number of=\"QMassStolen\">4</number>星尘</font>。"
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3.25
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AurelionSolW",
+            "name": "星穹流丽",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolw1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                1500
+            ],
+            "summary": "奥瑞利安 · 索尔沿着目标方向飞越地形。在这个状态下，他可以施放其它技能。飞行期间，星河冲荡没有冷却时间，也没有最长蓄力时间，并且造成的伤害会提升。\n如果有敌方英雄因为奥瑞利安 · 索尔近期造成的伤害阵亡，星穹流丽的冷却时间会缩短。\n星尘会提升星穹流丽的最大飞行距离。",
+            "description": "奥瑞利安·索尔向一个方向飞行。在飞行时，星河冲荡没有冷却时间，没有最大引导时长，并且它的固定伤害提升8/9/10/11/12%。\n参与击杀那些在3秒内被你造成过伤害的英雄后，会返还这个技能90%的冷却时间。\n再次施放：提前结束飞行。",
+            "details": "在飞行时施放星河冲荡会使飞行速度降低50%。\n飞行速度是340 (+100% 移动速度)。",
+            "markup": "奥瑞利安·索尔向一个方向飞行。在飞行时，<spellName>星河冲荡</spellName>没有冷却时间，没有最大引导时长，并且它的固定伤害提升<number of=\"TrueDamageBonus\" times=\"100\" unit=\"%\">8/9/10/11/12%</number>。<br><br>参与击杀那些在<number of=\"ResetWindow\">3</number>秒内被你造成过伤害的英雄后，会返还这个技能<number of=\"TooltipTakedownCooldownMultiplier\" unit=\"%\">90%</number>的冷却时间。<br><br><recast>再次施放：</recast>提前结束飞行。",
+            "levelUp": [
+                {
+                    "name": "百分比额外魔法伤害",
+                    "text": "8/9/10/11/12%"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "BaseCruiseMS": [
+                    340
+                ],
+                "BaseMS": [
+                    340
+                ],
+                "CD": [
+                    22,
+                    20.5,
+                    19,
+                    17.5,
+                    16
+                ],
+                "DistancePerMass": [
+                    7.5
+                ],
+                "FakeCastTime": [
+                    0.375
+                ],
+                "OverrideECastRange": [
+                    1100
+                ],
+                "ResetWindow": [
+                    3
+                ],
+                "TakedownCooldownMultiplier": [
+                    0.1
+                ],
+                "TooltipTakedownCooldownMultiplier": [
+                    90
+                ],
+                "TrueDamageBonus": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "340 (+100% 移动速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 移动速度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{70212d39}": {
+                    "text": "170 (+50% 移动速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                170
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "50% 移动速度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{e3ddb2ca}": {
+                    "text": "0.8–1.2 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.823529,
+                                0.847059,
+                                0.870588,
+                                0.894118,
+                                0.917647,
+                                0.941176,
+                                0.964706,
+                                0.988235,
+                                1.01176,
+                                1.03529,
+                                1.05882,
+                                1.08235,
+                                1.10588,
+                                1.12941,
+                                1.15294,
+                                1.17647,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{ffd78035}": {
+                    "text": "340 (+100% 移动速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 移动速度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.375,
+            "castRange": [
+                1500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AurelionSolE",
+            "name": "星芒凝汇",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsole.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 法力",
+            "range": [
+                750
+            ],
+            "summary": "奥瑞利安·索尔召唤一个黑洞，对敌人们造成伤害并缓慢地将他们拉拽向黑洞的中心。每有一名敌人在黑洞中阵亡，以及一名敌方英雄在黑洞中每被困住一秒，这个技能都会提供【星尘】。黑洞的中心会处决低于一定百分比最大生命值的敌人。【星尘】会提升【星芒凝汇】的区域以及处决阈值。",
+            "description": "奥瑞利安·索尔召唤一个黑洞，对敌人们每秒造成10/16/22/28/34 (+12/13/14/15/16% 法术强度)魔法伤害并缓慢地将他们拉拽向黑洞的中心，持续5秒。黑洞中心的敌人一旦低于5% (+0.026%/层)最大生命值就会立刻阵亡。\n每有一名敌人在黑洞中阵亡，以及一名敌方英雄在黑洞中每被困住一秒，黑洞就会吸收星尘。",
+            "details": "这个技能的施放距离为750–920 (等级 1–18)。\n黑洞中的线上小兵和野怪拥有0移动速度。\n史诗级野怪无法被处决。\n英雄们每秒提供1星尘。\n阵亡于黑洞中的单位们提供的星尘：\n• 英雄：2星尘\n• 史诗级野怪：2星尘\n• 大型野怪：2星尘\n• 攻城小兵：2星尘\n• 小兵和小型野怪：1星尘",
+            "markup": "奥瑞利安·索尔召唤一个黑洞，对敌人们每秒造成<magicDamage><number of=\"DamagePerSecond\">10/16/22/28/34 (+12/13/14/15/16% 法术强度)</number>魔法伤害</magicDamage>并缓慢地将他们<status>拉拽</status>向黑洞的中心，持续<number of=\"Duration\">5</number>秒。黑洞中心的敌人一旦低于<scaleHealth><number of=\"CurrentExecutionThreshold\" unit=\"%\">5% (+0.026%/层)</number>最大生命值</scaleHealth>就会立刻阵亡。<br><br>每有一名敌人在黑洞中阵亡，以及一名敌方英雄在黑洞中每被困住一秒，黑洞就会吸收<font color='#3458eb'>星尘</font>。",
+            "levelUp": [
+                {
+                    "name": "每秒伤害",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "总法强收益",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ChampionCountBonus": [
+                    2
+                ],
+                "ChampionMassPerSecond": [
+                    1
+                ],
+                "DamageAPRatioTT": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageperSecondAPRatio": [
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15,
+                    0.16
+                ],
+                "Duration": [
+                    5
+                ],
+                "EpicMonsterCountBonus": [
+                    2
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "GravityIncPerBreakpoint": [
+                    0
+                ],
+                "GrowthBreakPoint": [
+                    1
+                ],
+                "InnerRadiusAreaPerStack": [
+                    180
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "LargeMinionCountBonus": [
+                    2
+                ],
+                "LargeMonsterCountBonus": [
+                    2
+                ],
+                "MinionMassDeath": [
+                    1
+                ],
+                "NonChampGravity": [
+                    300
+                ],
+                "OuterRadiusAreaPerStack": [
+                    900
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "StartingGravity": [
+                    150
+                ],
+                "StartingInnerRadius": [
+                    120
+                ],
+                "StartingRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "CurrentExecutionThreshold": {
+                    "text": "5 (+0.026/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.026/层",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "10/16/22/28/34 (+12/13/14/15/16% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                16,
+                                22,
+                                28,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12/13/14/15/16% 法术强度",
+                            "values": [
+                                0.12,
+                                0.13,
+                                0.14,
+                                0.15,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                },
+                "{57c521f0}": {
+                    "text": "150",
+                    "parts": [
+                        {
+                            "values": [
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{5dfac189}": {
+                    "text": "75625 (+286.48/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48/层",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                },
+                "{7741d788}": {
+                    "text": "120/130/140/150 (等级 1/6/7/8)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                120,
+                                120,
+                                120,
+                                120,
+                                130,
+                                140,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{94f76880}": {
+                    "text": "15125 (+57.3/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                15125
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "57.3/层",
+                            "values": [
+                                57.2958
+                            ]
+                        }
+                    ]
+                },
+                "{b0a79c98}": {
+                    "text": "275 (+1/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                275
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1/层",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "ChampionCountBonus": [
+                            4
+                        ],
+                        "ChampionMassPerSecond": [
+                            2
+                        ],
+                        "LargeMinionCountBonus": [
+                            4
+                        ],
+                        "LargeMonsterCountBonus": [
+                            4
+                        ],
+                        "MinionMassDeath": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.2,
+            "missiles": [
+                {
+                    "spell": "AurelionSolE",
+                    "speed": 2500000,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AurelionSolR",
+            "name": "星天落瀑",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolr1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                1250
+            ],
+            "summary": "星落：奥瑞利安 · 索尔召唤一颗星辰坠落地面。这次冲击造成魔法伤害并眩晕敌人，并且每命中一个敌方英雄还会提供星尘。收集足够的星尘后，奥瑞利安·索尔的下一次星落将会升级为天瀑。\n天瀑：奥瑞利安 · 索尔从诸天拽下一颗巨大的星辰撞击地面，拥有提升过的冲击范围和提升过的伤害，并且会对敌人们造成击飞而非晕眩。随后会有一道冲击波从冲击范围的边缘散播出去，对命中的敌人们造成伤害和减速。星尘会提升【星落】和【天瀑】的冲击范围。",
+            "description": "奥瑞利安·索尔从诸天摘取一颗巨型星星并将其砸入大地中，对敌人造成150/250/350 (+75% 法术强度)魔法伤害、1秒晕眩并且每命中一名英雄就会吸收5星尘。\n收集75星尘时会使下一个星落转变为天瀑。\n天瀑：奥瑞利安·索尔从宇宙中拖来一个星座的怒火，在一个更大的区域造成187.5/312.5/437.5 (+93.75% 法术强度)魔法伤害，对命中的敌人们造成1秒击飞，并释放一道巨型冲击波，对英雄和史诗级野怪造成135/225/315 (+67.5% 法术强度)魔法伤害并对命中的所有敌人造成持续1秒的50%减速。",
+            "details": "已收集的用于激活天瀑的星尘数量：@f1@/75。",
+            "markup": "奥瑞利安·索尔从诸天摘取一颗巨型星星并将其砸入大地中，对敌人造成<magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% 法术强度)</number>魔法伤害</magicDamage>、<number of=\"StunDuration\">1</number>秒<status>晕眩</status>并且每命中一名英雄就会吸收<font color='#3458eb'><number of=\"MassStolen\">5</number>星尘</font>。<br><br>收集<font color='#3458eb'><number of=\"CalamityStacks\">75</number>星尘</font>时会使下一个<spellName>星落</spellName>转变为<spellName>天瀑</spellName>。<br><br><spellName>天瀑</spellName>：奥瑞利安·索尔从宇宙中拖来一个星座的怒火，在一个更大的区域造成<magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% 法术强度)</number>魔法伤害</magicDamage>，对命中的敌人们造成<number of=\"StunDuration\">1</number>秒<status>击飞</status>，并释放一道巨型冲击波，对英雄和史诗级野怪造成<magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% 法术强度)</number>魔法伤害</magicDamage>并对命中的所有敌人造成持续1秒的<number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number><status>减速</status>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "伤害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "强化伤害",
+                    "text": "187.5/312.5/437.5"
+                },
+                {
+                    "name": "冲击波伤害",
+                    "text": "135/225/315"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "AreaPerPassiveStack": [
+                    900
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "CalamitySizeBonus": [
+                    2
+                ],
+                "CalamityStacks": [
+                    75
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "MassStolen": [
+                    5
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "R2DamageRatio": [
+                    1.25
+                ],
+                "ShockwaveDamageRatio": [
+                    0.9
+                ],
+                "ShockwaveSlow": [
+                    0.5
+                ],
+                "SkiesDescendStartingRadius": [
+                    550
+                ],
+                "StartingRadius": [
+                    275
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "150/250/350 (+75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "R2Damage": {
+                    "text": "187.5/312.5/437.5 (+93.75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                187.5,
+                                312.5,
+                                437.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "93.75% 法术强度",
+                            "values": [
+                                0.9375
+                            ]
+                        }
+                    ]
+                },
+                "ShockwaveDamage": {
+                    "text": "135/225/315 (+67.5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                225,
+                                315
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "67.5% 法术强度",
+                            "values": [
+                                0.675
+                            ]
+                        }
+                    ]
+                },
+                "{1d7ce9ef}": {
+                    "text": "75625 (+286.48/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48/层",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "MassStolen": [
+                            10
+                        ]
+                    },
+                    "description": "奥瑞利安·索尔从诸天摘取一颗巨型星星并将其砸入大地中，对敌人造成150/250/350 (+75% 法术强度)魔法伤害、1秒晕眩并且每命中一名英雄就会吸收10星尘。\n收集75星尘时会使下一个星落转变为天瀑。\n天瀑：奥瑞利安·索尔从宇宙中拖来一个星座的怒火，在一个更大的区域造成187.5/312.5/437.5 (+93.75% 法术强度)魔法伤害，对命中的敌人们造成1秒击飞，并释放一道巨型冲击波，对英雄和史诗级野怪造成135/225/315 (+67.5% 法术强度)魔法伤害并对命中的所有敌人造成持续1秒的50%减速。",
+                    "markup": "奥瑞利安·索尔从诸天摘取一颗巨型星星并将其砸入大地中，对敌人造成<magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% 法术强度)</number>魔法伤害</magicDamage>、<number of=\"StunDuration\">1</number>秒<status>晕眩</status>并且每命中一名英雄就会吸收<font color='#3458eb'><number of=\"MassStolen\">10</number>星尘</font>。<br><br>收集<font color='#3458eb'><number of=\"CalamityStacks\">75</number>星尘</font>时会使下一个<spellName>星落</spellName>转变为<spellName>天瀑</spellName>。<br><br><spellName>天瀑</spellName>：奥瑞利安·索尔从宇宙中拖来一个星座的怒火，在一个更大的区域造成<magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% 法术强度)</number>魔法伤害</magicDamage>，对命中的敌人们造成<number of=\"StunDuration\">1</number>秒<status>击飞</status>，并释放一道巨型冲击波，对英雄和史诗级野怪造成<magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% 法术强度)</number>魔法伤害</magicDamage>并对命中的所有敌人造成持续1秒的<number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number><status>减速</status>。"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AurelionSolR",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2Missile",
+                    "movement": "time",
+                    "travelTime": 2,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2SFXMissile",
+                    "movement": "time",
+                    "travelTime": 3,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolRMissile",
+                    "movement": "time",
+                    "travelTime": 1.25,
+                    "castRange": [
+                        400000
+                    ]
+                }
+            ],
+            "castRange": [
+                1250
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "大后期",
+        "群体效果"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00877
+        }
+    ],
+    "attack": {
+        "castTime": 0.24533333,
+        "missileSpeed": 4000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AurelionSolBasicAttack",
+            "probability": 1,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        },
+        {
+            "kind": "critical",
+            "spell": "AurelionSolCritAttack",
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

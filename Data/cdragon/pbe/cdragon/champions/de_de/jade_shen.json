@@ -1,0 +1,711 @@
+{
+    "id": 60098,
+    "alias": "Jade_Shen",
+    "name": "Shen",
+    "title": "Das Auge des Zwielichts",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60098.png",
+    "resource": "Energie",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 19,
+        "armorPerLevel": 4,
+        "attackDamage": 57.875,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 175,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShenPassive",
+            "name": "Ki-Schlag",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_kistrike.png",
+            "ranks": 1,
+            "cooldown": [
+                11
+            ],
+            "summary": "Shens nächster Angriff verursacht regelmäßig zusätzlichen Schaden. Immer wenn Shen einen Vasallen, ein Monster oder einen Champion angreift, verringert sich die Abklingzeit von Ki-Schlag.",
+            "description": "Alle 9 Sekunden stellt Shens nächster normaler Angriff 10/20/30 (Stufe 1/7/13) Energie wieder her und verursacht zusätzlich 8–76 (Stufe 1–18) (+10% zusätzliches Leben) magischen Schaden. Immer wenn Shen einen Vasallen, ein Monster oder einen Champion angreift, verringert sich die Abklingzeit des Passivs um 1 Sekunde.",
+            "markup": "Alle <number of=\"PassiveCooldown\">9</number> Sekunden stellt Shens nächster normaler Angriff <number of=\"{f1de9730}\">10/20/30 (Stufe 1/7/13)</number> Energie wieder her und verursacht zusätzlich <magicDamage><number of=\"{5abc5b7f}\">8–76 (Stufe 1–18) (+10% zusätzliches Leben)</number> magischen Schaden</magicDamage>. Immer wenn Shen einen Vasallen, ein Monster oder einen Champion angreift, verringert sich die Abklingzeit des Passivs um <number of=\"CooldownReduction\">1</number> Sekunde.",
+            "values": {
+                "CooldownReduction": [
+                    1
+                ],
+                "HealthPercentDamageMod": [
+                    0.1
+                ],
+                "PassiveCooldown": [
+                    9
+                ]
+            },
+            "formulas": {
+                "{5abc5b7f}": {
+                    "text": "8–76 (Stufe 1–18) (+10% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                12,
+                                16,
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60,
+                                64,
+                                68,
+                                72,
+                                76
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% zusätzliches Leben",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{f1de9730}": {
+                    "text": "10/20/30 (Stufe 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShenQ",
+            "name": "Vorpalklinge",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_vorpalblade.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Energie",
+            "range": [
+                475
+            ],
+            "summary": "Schädigt die Zieleinheit und lässt sie unter einem Lebensraub leiden, der verbündete Angreifer heilt.",
+            "description": "Shen wirft eine Vorpalklinge, die der Zieleinheit 60/100/140/180/220 (+60% AP) magischen Schaden zufügt und sie 5 Sekunden lang markiert. Verbündete Fähigkeiten und Angriffe gegen dieses Ziel heilen sie über 3 Sekunden um 6/10/14/18/22 (+1.5% maximales Leben). Wenn du mit dieser Fähigkeit einen Gegner tötest, wird sofort 2/3.33/4.67/6/7.33 (+0.5% maximales Leben) Leben wiederhergestellt.",
+            "markup": "Shen wirft eine Vorpalklinge, die der Zieleinheit <magicDamage><number of=\"{bea6a524}\">60/100/140/180/220 (+60% AP)</number> magischen Schaden</magicDamage> zufügt und sie <number of=\"MarkDuration_Jade\">5</number> Sekunden lang markiert. Verbündete Fähigkeiten und Angriffe gegen dieses Ziel heilen sie über <number of=\"HealDuration_Jade\">3</number> Sekunden um <healing><number of=\"{3a1fcf2b}\">6/10/14/18/22 (+1.5% maximales Leben)</number></healing>. Wenn du mit dieser Fähigkeit einen Gegner tötest, wird sofort <healing><number of=\"{01153b5e}\">2/3.33/4.67/6/7.33 (+0.5% maximales Leben)</number> Leben</healing> wiederhergestellt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Grundwert der Heilung",
+                    "text": "6/10/14/18/22"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "APRatio_Jade": [
+                    0.6
+                ],
+                "BaseDamage_Jade": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BaseHealAmount_Jade": [
+                    6,
+                    10,
+                    14,
+                    18,
+                    22
+                ],
+                "HealDuration_Jade": [
+                    3
+                ],
+                "HealthPercentBonus_Jade": [
+                    0.015
+                ],
+                "InstantHealMod": [
+                    0.33333
+                ],
+                "MarkDuration_Jade": [
+                    5
+                ]
+            },
+            "formulas": {
+                "{01153b5e}": {
+                    "text": "2/3.33/4.67/6/7.33 (+0.5% maximales Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.99998,
+                                3.3333,
+                                4.66662,
+                                5.99994,
+                                7.33326
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "0.5% maximales Leben",
+                            "values": [
+                                0.00499995
+                            ]
+                        }
+                    ]
+                },
+                "{3a1fcf2b}": {
+                    "text": "6/10/14/18/22 (+1.5% maximales Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10,
+                                14,
+                                18,
+                                22
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1.5% maximales Leben",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "{bea6a524}": {
+                    "text": "60/100/140/180/220 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShenQ",
+                    "speed": 1500,
+                    "castRange": [
+                        475
+                    ]
+                }
+            ],
+            "castRange": [
+                475
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShenW",
+            "name": "Finte",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_feint.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energie",
+            "range": [
+                20
+            ],
+            "summary": "Shen schützt sich selbst und absorbiert einige Sekunden lang eingehenden Schaden.",
+            "description": "Shen gewährt sich selbst 3 Sekunden lang einen Schild in Höhe von 60/100/140/180/220 (+60% AP). Solange diese Fähigkeit aktiv ist, verringern seine Angriffe die Abklingzeit von Ki-Schlag zusätzlich um 1 Sekunde.",
+            "markup": "Shen gewährt sich selbst <number of=\"ShieldDuration\">3</number> Sekunden lang einen <shield>Schild</shield> in Höhe von <number of=\"TotalShieldAmount\">60/100/140/180/220 (+60% AP)</number>. Solange diese Fähigkeit aktiv ist, verringern seine Angriffe die Abklingzeit von <keywordMajor>Ki-Schlag</keywordMajor> zusätzlich um <number of=\"PassiveCooldownReduction\">1</number> Sekunde.",
+            "levelUp": [
+                {
+                    "name": "Geblockter Schaden",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APShieldMod": [
+                    0.6
+                ],
+                "BaseShieldAmount": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "PassiveCooldownReduction": [
+                    1
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalShieldAmount": {
+                    "text": "60/100/140/180/220 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShenE",
+            "name": "Schattensturz",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_shadowdash.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Energie",
+            "range": [
+                575
+            ],
+            "summary": "Shen stürzt sich in die Richtung eines gewählten Zielorts, verspottet dabei alle gegnerischen Champions, denen er begegnet, und fügt ihnen geringen Schaden zu.",
+            "description": "Shen springt nach vorn, verspottet gegnerische Champions bei Kollision für 1.5 Sekunde(n) und fügt ihnen 50/85/120/155/190 (+50% AP) magischen Schaden zu. Verspottete Champions sind gezwungen, Shen anzugreifen, und verursachen 50% verringerten normalen Schaden. Stellt pro getroffenem Champion 40 Energie wieder her.",
+            "markup": "Shen springt nach vorn, <status>verspottet</status> gegnerische Champions bei Kollision für <number of=\"TauntDuration\">1.5</number> Sekunde(n) und fügt ihnen <magicDamage><number of=\"{05bf97a8}\">50/85/120/155/190 (+50% AP)</number> magischen Schaden</magicDamage> zu. <status>Verspottete</status> Champions sind gezwungen, Shen anzugreifen, und verursachen <number of=\"PhysDamageReductionRatio\" times=\"100\" unit=\"%\">50%</number> verringerten normalen Schaden. Stellt pro getroffenem Champion <keywordMajor><number of=\"EnergyRestore\">40</number> Energie</keywordMajor> wieder her.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Verursachter Schaden",
+                    "text": "50/85/120/155/190"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "CollisionPadding": [
+                    15
+                ],
+                "DashBonusSpeed": [
+                    800
+                ],
+                "EndRadius": [
+                    200
+                ],
+                "EnergyRestore": [
+                    40
+                ],
+                "MaximumDistance": [
+                    575
+                ],
+                "MinimumDistance": [
+                    300
+                ],
+                "PhysDamageReductionRatio": [
+                    0.5
+                ],
+                "StartRadius": [
+                    150
+                ],
+                "TauntDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{05bf97a8}": {
+                    "text": "50/85/120/155/190 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                575
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShenR",
+            "name": "Geeinter Halt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_standunited.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "range": [
+                25000
+            ],
+            "summary": "Shen schützt einen Verbündeten vor Schaden und teleportiert sich kurz darauf zu diesem.",
+            "description": "Shen gewährt einem verbündeten Champion 5 Sekunden lang 250/550/850 (+135% AP) Schild. Nach einer Kanalisierungszeit von 3 Sekunden teleportiert sich Shen zum anvisierten Verbündeten.",
+            "markup": "Shen gewährt einem verbündeten Champion <number of=\"ShieldDuration\">5</number> Sekunden lang <shield><number of=\"TotalShield\">250/550/850 (+135% AP)</number> Schild</shield>. Nach einer Kanalisierungszeit von <number of=\"ChannelDuration\">3</number> Sekunden teleportiert sich Shen zum anvisierten Verbündeten.",
+            "levelUp": [
+                {
+                    "name": "Schildstärke",
+                    "text": "250/550/850"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "200/180/160"
+                }
+            ],
+            "values": {
+                "ArrivalCheckRadiusInvisible": [
+                    600
+                ],
+                "ArrivalCheckRadiusVisible": [
+                    2000
+                ],
+                "ArrivalPersonalSpace": [
+                    175
+                ],
+                "BaseShieldAmount": [
+                    250,
+                    550,
+                    850
+                ],
+                "ChannelDuration": [
+                    3
+                ],
+                "ShieldAPRatio": [
+                    1.35
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "250/550/850 (+135% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                550,
+                                850
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "135% AP",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                25000
+            ],
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Schutz von Verbündeten",
+        "Duellant"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShenBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.26666,
+            "totalTime": 1.536
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShenBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

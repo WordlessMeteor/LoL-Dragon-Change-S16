@@ -1,0 +1,755 @@
+{
+    "id": 19,
+    "alias": "Warwick",
+    "name": "Warwick",
+    "title": "โทสะไร้พันธนาการแห่งซอน",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.4,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 99,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "WarwickP",
+            "name": "Eternal Hunger",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickp.png",
+            "ranks": 1,
+            "summary": "การโจมตีปกติของ Warwick จะสร้างโบนัสความเสียหายเวท หาก Warwick มีพลังชีวิตต่ำกว่า 50% เขาจะฮีลตนเองตามจำนวนนั้น หาก Warwick มีพลังชีวิตต่ำกว่า 25% ผลฮีลนี้จะมีผล 3 เท่า",
+            "description": "การโจมตีของ Warwick จะสร้างความเสียหายเวทเพิ่มเติม 6–55 (เลเวล 1–18) (+10% พลังเวท) (+15% โบนัสพลังโจมตี) หน่วยต่อการโจมตี\nหาก Warwick มีพลังชีวิตต่ำกว่า 50% เขาจะได้รับฮีล 100% ตามความเสียหายที่ทำได้จาก Eternal Hunger หาก Warwick มีพลังชีวิตต่ำกว่า 25% ผลฮีลจะเพิ่มเป็น 250% ตามความเสียหายที่ทำได้",
+            "markup": "การโจมตีของ Warwick จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"OnHitDamage\">6–55 (เลเวล 1–18) (+10% พลังเวท) (+15% โบนัสพลังโจมตี)</number> หน่วย</magicDamage>ต่อการโจมตี<br><br>หาก Warwick มีพลังชีวิตต่ำกว่า <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> เขาจะได้รับฮีล <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> ตามความเสียหายที่ทำได้จาก <keywordMajor>Eternal Hunger</keywordMajor></healing> หาก Warwick มีพลังชีวิตต่ำกว่า <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> ผลฮีลจะเพิ่มเป็น <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">250%</number> ตามความเสียหายที่ทำได้</healing>",
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "APRatio": [
+                    0.1
+                ],
+                "EmpoweredHealingRatio": [
+                    2.5
+                ],
+                "EmpoweredHealingThreshold": [
+                    0.25
+                ],
+                "HealingRatio": [
+                    1
+                ],
+                "HealingThreshold": [
+                    0.5
+                ],
+                "HealthRestoreSlushTime": [
+                    1.55
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "6–55 (เลเวล 1–18) (+10% พลังเวท) (+15% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                8.88235,
+                                11.7647,
+                                14.6471,
+                                17.5294,
+                                20.4118,
+                                23.2941,
+                                26.1765,
+                                29.0588,
+                                31.9412,
+                                34.8235,
+                                37.7059,
+                                40.5882,
+                                43.4706,
+                                46.3529,
+                                49.2353,
+                                52.1176,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% พลังเวท",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% โบนัสพลังโจมตี",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EmpoweredHealingRatio": [
+                            3
+                        ]
+                    },
+                    "description": "การโจมตีของ Warwick จะสร้างความเสียหายเวทเพิ่มเติม 6–55 (เลเวล 1–18) (+10% พลังเวท) (+15% โบนัสพลังโจมตี) หน่วยต่อการโจมตี\nหาก Warwick มีพลังชีวิตต่ำกว่า 50% เขาจะได้รับฮีล 100% ตามความเสียหายที่ทำได้จาก Eternal Hunger หาก Warwick มีพลังชีวิตต่ำกว่า 25% ผลฮีลจะเพิ่มเป็น 300% ตามความเสียหายที่ทำได้",
+                    "markup": "การโจมตีของ Warwick จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"OnHitDamage\">6–55 (เลเวล 1–18) (+10% พลังเวท) (+15% โบนัสพลังโจมตี)</number> หน่วย</magicDamage>ต่อการโจมตี<br><br>หาก Warwick มีพลังชีวิตต่ำกว่า <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> เขาจะได้รับฮีล <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> ตามความเสียหายที่ทำได้จาก <keywordMajor>Eternal Hunger</keywordMajor></healing> หาก Warwick มีพลังชีวิตต่ำกว่า <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> ผลฮีลจะเพิ่มเป็น <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">300%</number> ตามความเสียหายที่ทำได้</healing>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "WarwickQ",
+            "name": "Jaws of the Beast",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 มานา",
+            "range": [
+                365
+            ],
+            "summary": "Warwick พุ่งตัวไปด้านหน้าแล้วกัดเป้าหมาย สร้างความเสียหายตามค่าพลังชีวิตสูงสุดของเป้าหมาย พร้อมทั้งฟื้นฟูพลังชีวิตตามความเสียหายที่สร้าง",
+            "description": "กดใช้: Warwick พุ่งไปข้างหน้าและกัดเป้าหมาย สร้างความเสียหายเวท 120% พลังโจมตี (+100% พลังเวท) หน่วย และอีก 6/7/8/9/10% ตามพลังชีวิตสูงสุด และฮีลพลังชีวิต 25/37.5/50/62.5/75% ตามความเสียหายที่ทำได้\nกดค้าง: Warwick จะพุ่งเข้าใส่และงับเป้าหมายด้วยกรามของเขา พร้อมกระโจนไปอยู่ด้านหลังของเป้าหมาย ในขณะที่งับอยู่ Warwick จะติดตามการเคลื่อนที่ทุกท่วงท่าของเป้าหมาย หลังหยุดงับ เขาจะสร้างความเสียหายและฮีลเป็นจำนวนที่เท่ากัน",
+            "details": "สกิลนี้จะส่งผลเอฟเฟกต์ต่อการโจมตี และไม่สามารถติดคริติคอล\nในขณะที่งับอยู่ Warwick จะไม่สามารถถูกกระแทกออกไปได้",
+            "markup": "<tap>กดใช้:</tap> Warwick พุ่งไปข้างหน้าและกัดเป้าหมาย สร้าง<magicDamage>ความเสียหายเวท <number of=\"BaseBiteDamage\">120% พลังโจมตี (+100% พลังเวท)</number> หน่วย และอีก <number of=\"TargetPercentHPDamage\" unit=\"%\">6/7/8/9/10%</number> ตามพลังชีวิตสูงสุด</magicDamage> และ<healing>ฮีลพลังชีวิต <number of=\"LifestealPercent\" unit=\"%\">25/37.5/50/62.5/75%</number> ตามความเสียหายที่ทำได้</healing><br><br><hold>กดค้าง:</hold> Warwick จะพุ่งเข้าใส่และงับเป้าหมายด้วยกรามของเขา พร้อมกระโจนไปอยู่ด้านหลังของเป้าหมาย ในขณะที่งับอยู่ Warwick จะติดตามการเคลื่อนที่ทุกท่วงท่าของเป้าหมาย หลังหยุดงับ เขาจะสร้างความเสียหายและฮีลเป็นจำนวนที่เท่ากัน",
+            "levelUp": [
+                {
+                    "name": "ฮีล",
+                    "text": "25/37.5/50/62.5/75%"
+                },
+                {
+                    "name": "สร้างความเสียหายตามเปอร์เซ็นต์พลังชีวิต",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BiteZoneLength": [
+                    450
+                ],
+                "CheatLength": [
+                    200
+                ],
+                "CheatLengthMoveBlock": [
+                    300
+                ],
+                "HPDamageCap": [
+                    150,
+                    165,
+                    180,
+                    195,
+                    210
+                ],
+                "LifestealPercent": [
+                    25,
+                    37.5,
+                    50,
+                    62.5,
+                    75
+                ],
+                "QCastRangeOverride": [
+                    425
+                ],
+                "TargetPercentHPDamage": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "120% พลังโจมตี (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% พลังโจมตี",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.5
+            ],
+            "castRange": [
+                365
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "WarwickW",
+            "name": "Blood Hunt",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickw.png",
+            "ranks": 5,
+            "cooldown": [
+                80,
+                70,
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 มานา",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                3
+            ],
+            "range": [
+                4000
+            ],
+            "summary": "Warwick รับรู้ได้ถึงศัตรูที่เหลือพลังชีวิตน้อยกว่า 50% ได้รับความเร็วเคลื่อนที่เมื่อเข้าหาเป้าหมาย และได้รับความเร็วโจมตีเมื่อจู่โจมเป้าหมายดังกล่าว หากเป้าหมายเหลือพลังชีวิตต่ำกว่า 25% เขาจะบ้าคลั่ง และโบนัสเหล่านี้จะเพิ่มขึ้นเป็นสามเท่า",
+            "description": "ติดตัว: Warwick สามารถสัมผัสถึงแชมเปี้ยนที่มีพลังชีวิตต่ำกว่า 50% ได้รับความเร็วเคลื่อนที่ 35/42.5/50/57.5/65% เมื่อวิ่งเข้าหาพวกเขา สกิลและการโจมตีใส่ศัตรูที่มีพลังชีวิตเหลือต่ำกว่า 50% จะมอบความเร็วโจมตี 70/80/90/100/110% เอฟเฟกต์นี้จะเพิ่มขึ้นเป็น 200% กับศัตรูที่มีพลังชีวิตต่ำกว่า 25%\nกดใช้: Warwick สามารถสัมผัสถึงศัตรูทั้งหมดได้เป็นเวลาชั่วครู่ และได้รับเอฟเฟกต์ติดตัวของสกิลนี้กับแชมเปี้ยนที่อยู่ใกล้ที่สุดเป็นเวลา 8 วินาที โดยไม่คำนึงถึงพลังชีวิต หากไม่พบแชมเปี้ยนตัวใดเลย คูลดาวน์ของสกิลนี้จะลดลง 30%",
+            "details": "Warwick จะรับรู้ได้ถึงศัตรูที่ถูกแชมเปี้ยนพันธมิตรโจมตีจนมีพลังชีวิตต่ำกว่า 50% เท่านั้น",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> Warwick สามารถสัมผัสถึงแชมเปี้ยนที่มีพลังชีวิตต่ำกว่า 50% ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"PassiveMSBonus\" unit=\"%\">35/42.5/50/57.5/65%</number></speed> เมื่อวิ่งเข้าหาพวกเขา สกิลและการโจมตีใส่ศัตรูที่มีพลังชีวิตเหลือต่ำกว่า 50% จะมอบ<speed>ความเร็วโจมตี <number of=\"PassiveASBonus\" unit=\"%\">70/80/90/100/110%</number></speed> เอฟเฟกต์นี้จะเพิ่มขึ้นเป็น 200% กับศัตรูที่มีพลังชีวิตต่ำกว่า 25% <br><br><spellActive>กดใช้:</spellActive> Warwick สามารถสัมผัสถึงศัตรูทั้งหมดได้เป็นเวลาชั่วครู่ และได้รับเอฟเฟกต์ติดตัวของสกิลนี้กับแชมเปี้ยนที่อยู่ใกล้ที่สุดเป็นเวลา 8 วินาที โดยไม่คำนึงถึงพลังชีวิต หากไม่พบแชมเปี้ยนตัวใดเลย คูลดาวน์ของสกิลนี้จะลดลง 30%",
+            "levelUp": [
+                {
+                    "name": "ความเร็วเคลื่อนที่",
+                    "text": "35/42.5/50/57.5/65%"
+                },
+                {
+                    "name": "ความเร็วโจมตี",
+                    "text": "70/80/90/100/110%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "80/70/60/50/40"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "Duration": [
+                    8
+                ],
+                "FirstHPThreshold": [
+                    0.5
+                ],
+                "MSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "MoveSpeedBonus": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "NoTargetCDReduction": [
+                    0.7
+                ],
+                "PassiveASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "PassiveASDuration": [
+                    1.25
+                ],
+                "PassiveMSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "SecondHPThreshold": [
+                    0.25
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                4000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WarwickE",
+            "name": "Primal Howl",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwicke.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "range": [
+                375
+            ],
+            "summary": "Warwick จะได้รับความเสียหายน้อยลงเป็นเวลา 2.5 วินาที เมื่อหมดเวลาหรือเมื่อกดใช้อีกครั้ง เขาจะหอน ทำให้ศัตรูรอบข้างวิ่งหนีด้วยความกลัว เป็นเวลา 1 วินาที",
+            "description": "Warwick ได้รับความเสียหายลดลง 35/40/45/50/55% เป็นเวลา 2.75 วินาที หลังจากสิ้นสุด Warwick จะหอน ทำให้ศัตรูที่อยู่ใกล้ ๆ ติดสถานะหวาดกลัวเป็นเวลา 1 วินาที Warwick สามารถร่ายซ้ำเพื่อจบการใช้งานสกิลก่อนเวลาได้",
+            "markup": "Warwick ได้รับความเสียหายลดลง <number of=\"DRAmount\" unit=\"%\">35/40/45/50/55%</number> เป็นเวลา <number of=\"DRDuration\">2.75</number> วินาที หลังจากสิ้นสุด Warwick จะหอน ทำให้ศัตรูที่อยู่ใกล้ ๆ ติดสถานะ<status>หวาดกลัว</status>เป็นเวลา <number of=\"FearDuration\">1</number> วินาที Warwick สามารถ<recast>ร่ายซ้ำ</recast>เพื่อจบการใช้งานสกิลก่อนเวลาได้",
+            "levelUp": [
+                {
+                    "name": "ลดความเสียหาย",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "DRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "DRDuration": [
+                    2.75
+                ],
+                "DRDurationTooltipOnly": [
+                    2.5
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "RecastDelay": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DRAmount": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "Warwick ได้รับความเสียหายลดลง 40/45/50/55/60% เป็นเวลา 2.75 วินาที หลังจากสิ้นสุด Warwick จะหอน ทำให้ศัตรูที่อยู่ใกล้ ๆ ติดสถานะหวาดกลัวเป็นเวลา 1 วินาที Warwick สามารถร่ายซ้ำเพื่อจบการใช้งานสกิลก่อนเวลาได้",
+                    "markup": "Warwick ได้รับความเสียหายลดลง <number of=\"DRAmount\" unit=\"%\">40/45/50/55/60%</number> เป็นเวลา <number of=\"DRDuration\">2.75</number> วินาที หลังจากสิ้นสุด Warwick จะหอน ทำให้ศัตรูที่อยู่ใกล้ ๆ ติดสถานะ<status>หวาดกลัว</status>เป็นเวลา <number of=\"FearDuration\">1</number> วินาที Warwick สามารถ<recast>ร่ายซ้ำ</recast>เพื่อจบการใช้งานสกิลก่อนเวลาได้"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                375
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "WarwickR",
+            "name": "Infinite Duress",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                25000
+            ],
+            "summary": "Warwick กระโดดไปในทิศทางที่เลือก (ระยะไกลขึ้นได้ตามโบนัสความเร็วเคลื่อนที่ของเขา) หยุดที่แชมเปี้ยนตัวแรกที่ปะทะ ทำให้ศัตรูเคลื่อนไหวไม่ได้เป็นเวลา 1.5 วินาที",
+            "description": "Warwick กระโดดออกไปด้วยระยะทางที่ไกล ซึ่งจะเพิ่มขึ้นตามความเร็วเคลื่อนที่ของเขา หยุดยั้งแชมเปี้ยนตัวแรกที่โดน และเขาจะร่ายเป็นเวลา 1.5 วินาที เขาจะโจมตีแชมเปี้ยนตัวนั้น 3 ครั้งภายในระยะเวลานั้น และสร้างความเสียหายเวท 175/350/525 (+167% โบนัสพลังโจมตี) หน่วย Warwick จะฟื้นฟูพลังชีวิต 100% จากความเสียหายทั้งหมดที่ทำได้ในระหว่างที่ร่าย",
+            "details": "สกิลนี้ส่งผลเอฟเฟกต์ต่อการโจมตี 3 ครั้งอย่างชัดเจนในระหว่างร่ายสกิล และจะไม่ติดคริติคอล\nสกิลนี้ทำให้ศัตรูถูกกระแทกลงมา",
+            "markup": "Warwick กระโดดออกไปด้วยระยะทางที่ไกล ซึ่งจะเพิ่มขึ้นตาม<speed>ความเร็วเคลื่อนที่</speed>ของเขา <status>หยุดยั้ง</status>แชมเปี้ยนตัวแรกที่โดน และเขาจะร่ายเป็นเวลา <number of=\"RDuration\">1.5</number> วินาที เขาจะโจมตีแชมเปี้ยนตัวนั้น 3 ครั้งภายในระยะเวลานั้น และสร้าง<magicDamage>ความเสียหายเวท <number of=\"DamageCumulative\">175/350/525 (+167% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> Warwick <healing>จะฟื้นฟูพลังชีวิต 100% จากความเสียหายทั้งหมดที่ทำได้</healing>ในระหว่างที่ร่าย",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "110/90/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCumulative": {
+                    "text": "175/350/525 (+167% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "167% โบนัสพลังโจมตี",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ฟื้นฟูตนเอง",
+        "นักดวล"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01581
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

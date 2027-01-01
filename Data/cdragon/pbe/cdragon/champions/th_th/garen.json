@@ -1,0 +1,804 @@
+{
+    "id": 86,
+    "alias": "Garen",
+    "name": "Garen",
+    "title": "พลังแห่งเดมาเซีย",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/86.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.65,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 690,
+        "healthPerLevel": 98,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "moveSpeed": 340,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GarenPassive",
+            "name": "Perseverance",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_passive.png",
+            "ranks": 1,
+            "summary": "หาก Garen ไม่ได้รับความเสียหายจากการโจมตีปกติหรือสกิลของศัตรู เขาจะฟื้นฟูพลังชีวิตเป็นสัดส่วนจากพลังชีวิตสูงสุดของเขาในทุก ๆ วินาที",
+            "description": "Garen ฟื้นฟูพลังชีวิต 1.5–10.1% (เลเวล 1–18) ของพลังชีวิตสูงสุดทุก ๆ 5 วินาที หากเขาไม่ได้รับความเสียหายหรือถูกโจมตีด้วยสกิลจากศัตรูในช่วง 8 วินาทีที่ผ่านมา",
+            "details": "มินเนี่ยนและสัตว์ป่าที่ไม่ใช่สัตว์ในตำนานจะไม่หยุดการฟื้นฟูพลังชีวิต",
+            "markup": "Garen <healing>ฟื้นฟูพลังชีวิต <number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (เลเวล 1–18)</number> ของพลังชีวิตสูงสุด</healing>ทุก ๆ 5 วินาที หากเขาไม่ได้รับความเสียหายหรือถูกโจมตีด้วยสกิลจากศัตรูในช่วง <number of=\"DamageTimer\">8</number> วินาทีที่ผ่านมา",
+            "values": {
+                "DamageTimer": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RegenCalc": {
+                    "text": "1.5–10.1% (เลเวล 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023,
+                                0.025,
+                                0.033,
+                                0.041,
+                                0.049,
+                                0.057,
+                                0.065,
+                                0.073,
+                                0.081,
+                                0.085,
+                                0.089,
+                                0.093,
+                                0.097,
+                                0.101
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageTimer": [
+                            4
+                        ]
+                    },
+                    "description": "Garen ฟื้นฟูพลังชีวิต 1.5–10.1% (เลเวล 1–18) ของพลังชีวิตสูงสุดทุก ๆ 5 วินาที หากเขาไม่ได้รับความเสียหายหรือถูกโจมตีด้วยสกิลจากศัตรูในช่วง 4 วินาทีที่ผ่านมา",
+                    "markup": "Garen <healing>ฟื้นฟูพลังชีวิต <number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (เลเวล 1–18)</number> ของพลังชีวิตสูงสุด</healing>ทุก ๆ 5 วินาที หากเขาไม่ได้รับความเสียหายหรือถูกโจมตีด้วยสกิลจากศัตรูในช่วง <number of=\"DamageTimer\">4</number> วินาทีที่ผ่านมา"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GarenQ",
+            "name": "Decisive Strike",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                300
+            ],
+            "summary": "Garen จะได้รับความเร็วเคลื่อนที่เพิ่มขึ้นอย่างมหาศาล และเขาจะลบล้างเอฟเฟกต์สโลว์ทุกชนิดออกจากตัวเขา การโจมตีครั้งถัดไปของเขาจะเข้าโจมตีจุดสำคัญของศัตรู สร้างโบนัสความเสียหายและทำให้ศัตรูติดสถานะใบ้",
+            "description": "Garen ลบเอฟเฟกต์สโลว์ทั้งหมดบนตัวเขาและมอบความเร็วเคลื่อนที่ 35% เป็นเวลา 1.4/1.95/2.5/3.05/3.6 วินาที\nการโจมตีครั้งถัดไปจะใบ้ศัตรูเป็นเวลา 1.5 วินาที และสร้างความเสียหายกายภาพ 30/60/90/120/150 (+150% พลังโจมตี) หน่วย",
+            "details": "การโจมตีเสริมพลังนี้จะหมดไปหลังผ่านไป 4.5 วินาที\nสกิลนี้ส่งผลกับเอฟเฟกต์เวทเมื่อสร้างความเสียหาย",
+            "markup": "Garen ลบเอฟเฟกต์<status>สโลว์</status>ทั้งหมดบนตัวเขาและมอบ<speed>ความเร็วเคลื่อนที่ <number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number></speed> เป็นเวลา <number of=\"MovementSpeedDuration\">1.4/1.95/2.5/3.05/3.6</number> วินาที<br><br>การโจมตีครั้งถัดไปจะ<status>ใบ้</status>ศัตรูเป็นเวลา <number of=\"SilenceDuration\">1.5</number> วินาที และสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">30/60/90/120/150 (+150% พลังโจมตี)</number> หน่วย</physicalDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "ระยะเวลาความเร็วเคลื่อนที่",
+                    "text": "1.4/1.95/2.5/3.05/3.6"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.4,
+                    1.95,
+                    2.5,
+                    3.05,
+                    3.6
+                ],
+                "SilenceDuration": [
+                    1.5
+                ],
+                "tADRatio": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+150% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% พลังโจมตี",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GarenW",
+            "name": "Courage",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19.5,
+                17,
+                14.5,
+                12
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "summary": "การสังหารศัตรูจะทำให้ Garen ได้รับเกราะและต้านทานเวทเพิ่มขึ้น เขาสามารถกดใช้สกิลนี้เพื่อมอบโล่ป้องกันและเพิ่มค่า Tenacity เป็นเวลาสั้น ๆ ตามด้วยบัฟลดความเสียหายแบบย่อม ๆ ในระยะเวลาที่เหลืออยู่",
+            "description": "ติดตัว: Garen ได้รับโบนัสเกราะ 0.2 ต่อสแตค หน่วย และโบนัสต้านทานเวท 0.2 ต่อสแตค หน่วย การสังหารยูนิตจะได้รับค่าต้านทาน 0.2 หน่วยแบบถาวร สะสมได้สูงสุดถึง 30 หน่วย\nกดใช้: Garen กู่ร้องเพิ่มความกล้าเพื่อลดความเสียหายที่ได้รับลง 25/29/33/37/41% เป็นเวลา 4 วินาที นอกจากนี้เขายังได้รับโล่ป้องกัน 65/85/105/125/145 (+18% โบนัสพลังชีวิต) หน่วย และ Tenacity 60% เป็นเวลา 0.75 วินาที",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> Garen ได้รับ<scaleArmor>โบนัสเกราะ <number of=\"ResistsForTooltip\">0.2 ต่อสแตค</number> หน่วย</scaleArmor> และ<scaleMR>โบนัสต้านทานเวท <number of=\"ResistsForTooltip\">0.2 ต่อสแตค</number> หน่วย</scaleMR> การสังหารยูนิตจะได้รับ<attention>ค่าต้านทาน <number of=\"ResistGainOnKillTooltip\">0.2</number> หน่วย</attention>แบบถาวร สะสมได้สูงสุดถึง <attention><number of=\"ResistMax\">30</number></attention> หน่วย<br><br><spellActive>กดใช้:</spellActive> Garen กู่ร้องเพิ่มความกล้าเพื่อลดความเสียหายที่ได้รับลง <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number> เป็นเวลา <number of=\"DRDuration\">4</number> วินาที นอกจากนี้เขายังได้รับ<shield>โล่ป้องกัน <number of=\"TotalShield\">65/85/105/125/145 (+18% โบนัสพลังชีวิต)</number> หน่วย</shield> และ <slow>Tenacity <number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number></slow> เป็นเวลา <number of=\"UpfrontDuration\">0.75</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "โล่ป้องกันความเสียหาย",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "ลดความเสียหาย",
+                    "text": "25/29/33/37/41%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "22/19.5/17/14.5/12"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "BuffCounterPerKill": [
+                    1
+                ],
+                "DRDuration": [
+                    4
+                ],
+                "DRPercent": [
+                    0.25,
+                    0.29,
+                    0.33,
+                    0.37,
+                    0.41
+                ],
+                "EpicMonsterStacks": [
+                    1
+                ],
+                "LargeMonsterStacks": [
+                    1
+                ],
+                "NormalResistKillValue": [
+                    0
+                ],
+                "ResistGainOnKill": [
+                    0.2
+                ],
+                "ResistGainOnKillTooltip": [
+                    0.2
+                ],
+                "ResistMax": [
+                    30
+                ],
+                "ShieldHealthRatio": [
+                    0.18
+                ],
+                "UpfrontDuration": [
+                    0.75
+                ],
+                "UpfrontTenacity": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "ResistsForTooltip": {
+                    "text": "0.2 ต่อสแตค",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.2 ต่อสแตค",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "65/85/105/125/145 (+18% โบนัสพลังชีวิต)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "18% โบนัสพลังชีวิต",
+                            "values": [
+                                0.18
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.4
+                        ]
+                    },
+                    "description": "ติดตัว: Garen ได้รับโบนัสเกราะ 0.2 ต่อสแตค หน่วย และโบนัสต้านทานเวท 0.2 ต่อสแตค หน่วย การสังหารยูนิตจะได้รับค่าต้านทาน 0.4 หน่วยแบบถาวร สะสมได้สูงสุดถึง 30 หน่วย\nกดใช้: Garen กู่ร้องเพิ่มความกล้าเพื่อลดความเสียหายที่ได้รับลง 25/29/33/37/41% เป็นเวลา 4 วินาที นอกจากนี้เขายังได้รับโล่ป้องกัน 65/85/105/125/145 (+18% โบนัสพลังชีวิต) หน่วย และ Tenacity 60% เป็นเวลา 0.75 วินาที",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> Garen ได้รับ<scaleArmor>โบนัสเกราะ <number of=\"ResistsForTooltip\">0.2 ต่อสแตค</number> หน่วย</scaleArmor> และ<scaleMR>โบนัสต้านทานเวท <number of=\"ResistsForTooltip\">0.2 ต่อสแตค</number> หน่วย</scaleMR> การสังหารยูนิตจะได้รับ<attention>ค่าต้านทาน <number of=\"ResistGainOnKillTooltip\">0.4</number> หน่วย</attention>แบบถาวร สะสมได้สูงสุดถึง <attention><number of=\"ResistMax\">30</number></attention> หน่วย<br><br><spellActive>กดใช้:</spellActive> Garen กู่ร้องเพิ่มความกล้าเพื่อลดความเสียหายที่ได้รับลง <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number> เป็นเวลา <number of=\"DRDuration\">4</number> วินาที นอกจากนี้เขายังได้รับ<shield>โล่ป้องกัน <number of=\"TotalShield\">65/85/105/125/145 (+18% โบนัสพลังชีวิต)</number> หน่วย</shield> และ <slow>Tenacity <number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number></slow> เป็นเวลา <number of=\"UpfrontDuration\">0.75</number> วินาที"
+                },
+                "CHERRY": {
+                    "values": {
+                        "ResistGainOnKill": [
+                            0.5
+                        ],
+                        "ResistGainOnKillTooltip": [
+                            0.5
+                        ],
+                        "ResistMax": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "ResistsForTooltip": {
+                            "text": "0.5 ต่อสแตค",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5 ต่อสแตค",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: Garen ได้รับโบนัสเกราะ 0.5 ต่อสแตค หน่วย และโบนัสต้านทานเวท 0.5 ต่อสแตค หน่วย การสังหารยูนิตจะได้รับค่าต้านทาน 0.5 หน่วยแบบถาวร สะสมได้สูงสุดถึง 60 หน่วย\nกดใช้: Garen กู่ร้องเพิ่มความกล้าเพื่อลดความเสียหายที่ได้รับลง 25/29/33/37/41% เป็นเวลา 4 วินาที นอกจากนี้เขายังได้รับโล่ป้องกัน 65/85/105/125/145 (+18% โบนัสพลังชีวิต) หน่วย และ Tenacity 60% เป็นเวลา 0.75 วินาที",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> Garen ได้รับ<scaleArmor>โบนัสเกราะ <number of=\"ResistsForTooltip\">0.5 ต่อสแตค</number> หน่วย</scaleArmor> และ<scaleMR>โบนัสต้านทานเวท <number of=\"ResistsForTooltip\">0.5 ต่อสแตค</number> หน่วย</scaleMR> การสังหารยูนิตจะได้รับ<attention>ค่าต้านทาน <number of=\"ResistGainOnKillTooltip\">0.5</number> หน่วย</attention>แบบถาวร สะสมได้สูงสุดถึง <attention><number of=\"ResistMax\">60</number></attention> หน่วย<br><br><spellActive>กดใช้:</spellActive> Garen กู่ร้องเพิ่มความกล้าเพื่อลดความเสียหายที่ได้รับลง <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number> เป็นเวลา <number of=\"DRDuration\">4</number> วินาที นอกจากนี้เขายังได้รับ<shield>โล่ป้องกัน <number of=\"TotalShield\">65/85/105/125/145 (+18% โบนัสพลังชีวิต)</number> หน่วย</shield> และ <slow>Tenacity <number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number></slow> เป็นเวลา <number of=\"UpfrontDuration\">0.75</number> วินาที"
+                },
+                "KIWI": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.75
+                        ],
+                        "ShieldHealthRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "65/85/105/125/145 (+20% โบนัสพลังชีวิต)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "20% โบนัสพลังชีวิต",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: Garen ได้รับโบนัสเกราะ 0.2 ต่อสแตค หน่วย และโบนัสต้านทานเวท 0.2 ต่อสแตค หน่วย การสังหารยูนิตจะได้รับค่าต้านทาน 0.75 หน่วยแบบถาวร สะสมได้สูงสุดถึง 30 หน่วย\nกดใช้: Garen กู่ร้องเพิ่มความกล้าเพื่อลดความเสียหายที่ได้รับลง 25/29/33/37/41% เป็นเวลา 4 วินาที นอกจากนี้เขายังได้รับโล่ป้องกัน 65/85/105/125/145 (+20% โบนัสพลังชีวิต) หน่วย และ Tenacity 60% เป็นเวลา 0.75 วินาที",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> Garen ได้รับ<scaleArmor>โบนัสเกราะ <number of=\"ResistsForTooltip\">0.2 ต่อสแตค</number> หน่วย</scaleArmor> และ<scaleMR>โบนัสต้านทานเวท <number of=\"ResistsForTooltip\">0.2 ต่อสแตค</number> หน่วย</scaleMR> การสังหารยูนิตจะได้รับ<attention>ค่าต้านทาน <number of=\"ResistGainOnKillTooltip\">0.75</number> หน่วย</attention>แบบถาวร สะสมได้สูงสุดถึง <attention><number of=\"ResistMax\">30</number></attention> หน่วย<br><br><spellActive>กดใช้:</spellActive> Garen กู่ร้องเพิ่มความกล้าเพื่อลดความเสียหายที่ได้รับลง <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number> เป็นเวลา <number of=\"DRDuration\">4</number> วินาที นอกจากนี้เขายังได้รับ<shield>โล่ป้องกัน <number of=\"TotalShield\">65/85/105/125/145 (+20% โบนัสพลังชีวิต)</number> หน่วย</shield> และ <slow>Tenacity <number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number></slow> เป็นเวลา <number of=\"UpfrontDuration\">0.75</number> วินาที"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GarenE",
+            "name": "Judgment",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                325
+            ],
+            "summary": "Garen หมุนดาบไปรอบ ๆ ตัวเขาอย่างรวดเร็ว ทำความเสียหายกายภาพแก่ศัตรูที่อยู่ใกล้ ๆ",
+            "description": "Garen หมุนดาบอย่างรวดเร็วเป็นเวลา 3 วินาที สร้างความเสียหายกายภาพ 4/7/10/13/16 (+38/40/42/44/46% พลังโจมตี) (+2.5% โบนัสพลังชีวิต) หน่วย เป็นจำนวน @f1@ ครั้งในช่วงระยะเวลานั้น ศัตรูที่อยู่ใกล้ที่สุดจะได้รับความเสียหายกายภาพเพิ่มขึ้น 25% แชมเปี้ยนที่โดนท่านี้ 6 ครั้ง​จะสูญเสียเกราะ 25% เป็นเวลา 6 วินาที\nกดใช้ซ้ำ: Garen จะหยุดใช้สกิลนี้ก่อนหมดเวลา",
+            "details": "จำนวนครั้งการโจมตีจะเพิ่มขึ้นหนึ่งครั้ง ต่อทุก ๆ ความเร็วโจมตี 25% ที่ได้รับจากไอเทมและเลเวล\nสามารถติดคริติคอลได้เป็นความเสียหายกายภาพ 5.2/9.1/13/16.9/20.8 (+49.4/52/54.6/57.2/59.8% พลังโจมตี) (+3.25% โบนัสพลังชีวิต) หน่วย",
+            "markup": "Garen หมุนดาบอย่างรวดเร็วเป็นเวลา <number of=\"Duration\">3</number> วินาที สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">4/7/10/13/16 (+38/40/42/44/46% พลังโจมตี) (+2.5% โบนัสพลังชีวิต)</number> หน่วย</physicalDamage> เป็นจำนวน @f1@ ครั้งในช่วงระยะเวลานั้น ศัตรูที่อยู่ใกล้ที่สุดจะได้รับ<physicalDamage>ความเสียหายกายภาพเพิ่มขึ้น <number of=\"NearestEnemyBonus\" times=\"100\" unit=\"%\">25%</number></physicalDamage> แชมเปี้ยนที่โดนท่านี้ <number of=\"StacksToShred\">6</number> ครั้ง​จะสูญเสีย<scaleArmor>เกราะ <number of=\"ShredAmount\" times=\"100\" unit=\"%\">25%</number></scaleArmor> เป็นเวลา <number of=\"ShredDuration\">6</number> วินาที<br><br><recast>กดใช้ซ้ำ</recast>: Garen จะหยุดใช้สกิลนี้ก่อนหมดเวลา",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายพื้นฐานต่อการหมุน",
+                    "text": "4/7/10/13/16"
+                },
+                {
+                    "name": "อัตตราส่วนพลังโจมตีต่อการหมุน 1 รอบ",
+                    "text": "38/40/42/44/46%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "9/8.25/7.5/6.75/6"
+                }
+            ],
+            "values": {
+                "ADRatioPerTick": [
+                    0.38,
+                    0.4,
+                    0.42,
+                    0.44,
+                    0.46
+                ],
+                "ASPerTick": [
+                    0.25
+                ],
+                "BaseDamagePerTick": [
+                    4,
+                    7,
+                    10,
+                    13,
+                    16
+                ],
+                "CritMod": [
+                    0.3
+                ],
+                "Duration": [
+                    3
+                ],
+                "NearestEnemyBonus": [
+                    0.25
+                ],
+                "NumTicks": [
+                    7
+                ],
+                "ShredAmount": [
+                    0.25
+                ],
+                "ShredDuration": [
+                    6
+                ],
+                "StacksToShred": [
+                    6
+                ]
+            },
+            "formulas": {
+                "CriticalDamage": {
+                    "text": "5.2/9.1/13/16.9/20.8 (+49.4/52/54.6/57.2/59.8% พลังโจมตี) (+3.25% โบนัสพลังชีวิต)",
+                    "parts": [
+                        {
+                            "values": [
+                                2.8,
+                                4.9,
+                                7,
+                                9.1,
+                                11.2
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "26.6/28/29.4/30.8/32.2% พลังโจมตี",
+                            "values": [
+                                0.266,
+                                0.28,
+                                0.294,
+                                0.308,
+                                0.322
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "22.8/24/25.2/26.4/27.6% พลังโจมตี",
+                            "values": [
+                                0.114,
+                                0.12,
+                                0.126,
+                                0.132,
+                                0.138
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.75% โบนัสพลังชีวิต",
+                            "values": [
+                                0.0175
+                            ]
+                        },
+                        {
+                            "by": "bonus health*crit damage",
+                            "text": "1.5% โบนัสพลังชีวิต",
+                            "values": [
+                                0.0075
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.4/4.2/6/7.8/9.6",
+                            "values": [
+                                1.2,
+                                2.1,
+                                3,
+                                3.9,
+                                4.8
+                            ]
+                        }
+                    ]
+                },
+                "NumberOfStrikes": {
+                    "text": "7",
+                    "parts": [
+                        {
+                            "values": [
+                                7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "4/7/10/13/16 (+38/40/42/44/46% พลังโจมตี) (+2.5% โบนัสพลังชีวิต)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10,
+                                13,
+                                16
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "38/40/42/44/46% พลังโจมตี",
+                            "values": [
+                                0.38,
+                                0.4,
+                                0.42,
+                                0.44,
+                                0.46
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% โบนัสพลังชีวิต",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "GarenECancel",
+                    "name": "ยกเลิก Judgement",
+                    "icon": "game/assets/characters/garen/hud/icons2d/garen_e2.png",
+                    "ranks": 5,
+                    "costText": "ไม่เสียอะไรเลย",
+                    "description": "Garen หยุดใช้สกิลนี้",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GarenR",
+            "name": "Demacian Justice",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "summary": "Garen เรียกพลังแห่ง Demacia เพื่อทำการโจมตีปิดฉากแชมเปี้ยนศัตรู",
+            "description": "Garen เรียกพลังแห่ง Demacia เพื่อประหารศัตรู สร้างความเสียหายจริง 125/200/275 หน่วย บวกกับ 25/30/35% ของพลังชีวิตที่หายไป",
+            "markup": "Garen เรียกพลังแห่ง Demacia เพื่อประหารศัตรู สร้าง<trueDamage>ความเสียหายจริง <number of=\"BaseDamage\">125/200/275</number> หน่วย บวกกับ <number of=\"ExecuteDamage\" times=\"100\" unit=\"%\">25/30/35%</number> ของพลังชีวิตที่หายไป</trueDamage>",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "เปอร์เซ็นต์ความเสียหายจากพลังชีวิตที่หายไป",
+                    "text": "25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "ExecuteDamage": [
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ทนทาน",
+        "ความเสียหายตลอดไฟต์"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03787
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

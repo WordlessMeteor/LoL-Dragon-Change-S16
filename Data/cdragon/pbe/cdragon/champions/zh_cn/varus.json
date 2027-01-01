@@ -1,0 +1,1162 @@
+{
+    "id": 110,
+    "alias": "Varus",
+    "name": "韦鲁斯",
+    "title": "惩戒之箭",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 575,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 105,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VarusPassive",
+            "name": "复仇之欲",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuspassive.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "每完成一次击杀或助攻，韦鲁斯就会暂时获得攻击速度、攻击力和法术强度。如果敌人是个英雄，则这个加成的幅度会更大。",
+            "description": "韦鲁斯在每击杀一名敌人后，就会获得持续5/7/9/11 (等级 1/6/11/16)秒的10/15/20% (等级 1/7/13)攻击速度、14 × 额外攻击速度攻击力、和14 × 额外攻击速度法术强度。\n参与击杀英雄后会使这个加成转而提供30%攻击速度(能够突破攻速上限)、42 × 额外攻击速度攻击力、和42 × 额外攻击速度法术强度。",
+            "markup": "韦鲁斯在每击杀一名敌人后，就会获得持续<number of=\"ASDuration\">5/7/9/11 (等级 1/6/11/16)</number>秒的<attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (等级 1/7/13)</number>攻击速度</attackSpeed>、<scaleAD><number of=\"MinionAD\">14 × 额外攻击速度</number>攻击力</scaleAD>、和<scaleAP><number of=\"MinionAP\">14 × 额外攻击速度</number>法术强度</scaleAP>。<br><br>参与击杀英雄后会使这个加成转而提供<attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number>攻击速度</attackSpeed>(能够突破攻速上限)、<scaleAD><number of=\"ChampionAD\">42 × 额外攻击速度</number>攻击力</scaleAD>、和<scaleAP><number of=\"ChampionAP\">42 × 额外攻击速度</number>法术强度</scaleAP>。",
+            "values": {
+                "AStoADChampion": [
+                    42
+                ],
+                "AStoADMinion": [
+                    14
+                ],
+                "AStoAPChampion": [
+                    42
+                ],
+                "AStoAPMinion": [
+                    14
+                ],
+                "NewASCap": [
+                    3.33
+                ],
+                "PassiveAS": [
+                    0.3
+                ],
+                "PassiveASMinion": [
+                    0.1
+                ],
+                "PassiveASRatio": [
+                    0.4
+                ],
+                "PassiveASRatioMinion": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ASDuration": {
+                    "text": "5/7/9/11 (等级 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                9,
+                                9,
+                                9,
+                                9,
+                                9,
+                                11,
+                                11,
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAD": {
+                    "text": "42 × 额外攻击速度",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × 额外攻击速度",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAP": {
+                    "text": "42 × 额外攻击速度",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × 额外攻击速度",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAS": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionAD": {
+                    "text": "14 × 额外攻击速度",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × 额外攻击速度",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAP": {
+                    "text": "14 × 额外攻击速度",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × 额外攻击速度",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAS": {
+                    "text": "10/15/20% (等级 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AStoADChampion": [
+                            30
+                        ],
+                        "AStoADMinion": [
+                            15
+                        ],
+                        "AStoAPChampion": [
+                            30
+                        ],
+                        "AStoAPMinion": [
+                            15
+                        ],
+                        "NewASCap": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionAD": {
+                            "text": "30 × 额外攻击速度",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × 额外攻击速度",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChampionAP": {
+                            "text": "30 × 额外攻击速度",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × 额外攻击速度",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAD": {
+                            "text": "15 × 额外攻击速度",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × 额外攻击速度",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAP": {
+                            "text": "15 × 额外攻击速度",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × 额外攻击速度",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "韦鲁斯在每击杀一名敌人后，就会获得持续5/7/9/11 (等级 1/6/11/16)秒的10/15/20% (等级 1/7/13)攻击速度、15 × 额外攻击速度攻击力、和15 × 额外攻击速度法术强度。\n参与击杀英雄后会使这个加成转而提供30%攻击速度(能够突破攻速上限)、30 × 额外攻击速度攻击力、和30 × 额外攻击速度法术强度。",
+                    "markup": "韦鲁斯在每击杀一名敌人后，就会获得持续<number of=\"ASDuration\">5/7/9/11 (等级 1/6/11/16)</number>秒的<attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (等级 1/7/13)</number>攻击速度</attackSpeed>、<scaleAD><number of=\"MinionAD\">15 × 额外攻击速度</number>攻击力</scaleAD>、和<scaleAP><number of=\"MinionAP\">15 × 额外攻击速度</number>法术强度</scaleAP>。<br><br>参与击杀英雄后会使这个加成转而提供<attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number>攻击速度</attackSpeed>(能够突破攻速上限)、<scaleAD><number of=\"ChampionAD\">30 × 额外攻击速度</number>攻击力</scaleAD>、和<scaleAP><number of=\"ChampionAP\">30 × 额外攻击速度</number>法术强度</scaleAP>。"
+                },
+                "KIWI": {
+                    "values": {
+                        "NewASCap": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castRange": [
+                650
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "VarusQ",
+            "name": "穿刺之箭",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusq.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                925
+            ],
+            "summary": "韦鲁斯开始蓄力，随后进行一次远距离的强力射击，蓄力时间越长，伤害越高。",
+            "description": "开始蓄力：韦鲁斯为下一箭挽弓，自我减速20%。4秒后，如果未将箭射出，则韦鲁斯取消该技能并返还其50%法力消耗。\n释放：韦鲁斯将箭射出，造成50/100/150/200/250 (+80% 额外攻击力)物理伤害，每命中一个敌人，该伤害降低15%(最低降至33%)。伤害和枯萎的引爆效果会基于蓄力时间至多提升70%(最高可达85/170/255/340/425 (+136% 额外攻击力)物理伤害)。",
+            "markup": "<attention>开始蓄力：</attention>韦鲁斯为下一箭挽弓，自我<status>减速</status><number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>。<number of=\"MaxChannelDuration\">4</number>秒后，如果未将箭射出，则韦鲁斯取消该技能并返还其<number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>法力消耗。<br><br><attention>释放：</attention>韦鲁斯将箭射出，造成<physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+80% 额外攻击力)</number>物理伤害</physicalDamage>，每命中一个敌人，该伤害降低<number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number>(最低降至<number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>)。伤害和<keywordMajor>枯萎</keywordMajor>的引爆效果会基于蓄力时间至多提升<number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>(最高可达<physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+136% 额外攻击力)</number>物理伤害</physicalDamage>)。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamageMin": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "CDRefund": [
+                    3
+                ],
+                "FalloffPercent": [
+                    0.15
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "MaxChannelAmp": [
+                    0.7
+                ],
+                "MaxChannelDuration": [
+                    4
+                ],
+                "MinDamagePercent": [
+                    0.33
+                ],
+                "MoveSpeedMod": [
+                    -0.2
+                ],
+                "tADRatioMin": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamageMax": {
+                    "text": "85/170/255/340/425 (+136% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                170,
+                                255,
+                                340,
+                                425
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "136% 额外攻击力",
+                            "values": [
+                                1.36
+                            ]
+                        }
+                    ]
+                },
+                "{b3ef3984}": {
+                    "text": "50/100/150/200/250 (+80% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 额外攻击力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% 额外攻击力",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 额外攻击力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "开始蓄力：韦鲁斯为下一箭挽弓，自我减速20%。4秒后，如果未将箭射出，则韦鲁斯取消该技能并返还其50%法力消耗。\n释放：韦鲁斯将箭射出，造成50/100/150/200/250 (+90% 额外攻击力)物理伤害，每命中一个敌人，该伤害降低15%(最低降至33%)。伤害和枯萎的引爆效果会基于蓄力时间至多提升70%(最高可达85/170/255/340/425 (+153% 额外攻击力)物理伤害)。",
+                    "markup": "<attention>开始蓄力：</attention>韦鲁斯为下一箭挽弓，自我<status>减速</status><number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>。<number of=\"MaxChannelDuration\">4</number>秒后，如果未将箭射出，则韦鲁斯取消该技能并返还其<number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>法力消耗。<br><br><attention>释放：</attention>韦鲁斯将箭射出，造成<physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% 额外攻击力)</number>物理伤害</physicalDamage>，每命中一个敌人，该伤害降低<number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number>(最低降至<number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>)。伤害和<keywordMajor>枯萎</keywordMajor>的引爆效果会基于蓄力时间至多提升<number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>(最高可达<physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% 额外攻击力)</number>物理伤害</physicalDamage>)。"
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% 额外攻击力",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 额外攻击力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "开始蓄力：韦鲁斯为下一箭挽弓，自我减速20%。4秒后，如果未将箭射出，则韦鲁斯取消该技能并返还其50%法力消耗。\n释放：韦鲁斯将箭射出，造成50/100/150/200/250 (+90% 额外攻击力)物理伤害，每命中一个敌人，该伤害降低15%(最低降至33%)。伤害和枯萎的引爆效果会基于蓄力时间至多提升70%(最高可达85/170/255/340/425 (+153% 额外攻击力)物理伤害)。",
+                    "markup": "<attention>开始蓄力：</attention>韦鲁斯为下一箭挽弓，自我<status>减速</status><number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>。<number of=\"MaxChannelDuration\">4</number>秒后，如果未将箭射出，则韦鲁斯取消该技能并返还其<number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>法力消耗。<br><br><attention>释放：</attention>韦鲁斯将箭射出，造成<physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% 额外攻击力)</number>物理伤害</physicalDamage>，每命中一个敌人，该伤害降低<number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number>(最低降至<number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>)。伤害和<keywordMajor>枯萎</keywordMajor>的引爆效果会基于蓄力时间至多提升<number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>(最高可达<physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% 额外攻击力)</number>物理伤害</physicalDamage>)。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VarusW",
+            "name": "枯萎箭袋",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusw.png",
+            "ranks": 5,
+            "cooldown": [
+                40
+            ],
+            "costText": "无消耗",
+            "range": [
+                750
+            ],
+            "summary": "被动：韦鲁斯的普通攻击会造成额外的伤害，并附加枯萎效果。韦鲁斯的其它技能会引爆枯萎效果，造成基于目标最大生命值的魔法伤害。主动：韦鲁斯增强他的下一个【穿刺之箭】。",
+            "description": "被动：韦鲁斯的攻击造成额外的4/10/16/22/28 (+30% 法术强度) (+20% 额外攻击力)魔法伤害并施加一层持续6秒的枯萎(最多至3层)。\n韦鲁斯的其它技能会引爆枯萎层数来造成每层2.5/3/3.5/4/4.5% (+1.4% / 100 法术强度)最大生命值伤害(最大值为7.5/9/10.5/12/13.5% (+4.2% / 100 法术强度)最大生命值伤害)。引爆英雄和史诗级野怪身上的枯萎时也会使他基础技能的冷却时间缩短，数额为每层11%基础冷却时间。\n主动：韦鲁斯的下一个穿刺之箭会造成额外的6/7/8/9/10%已损失生命值的魔法伤害，并且基于蓄力时间不断提升，至多可达10.2/11.9/13.6/15.3/17%已损失生命值伤害。",
+            "details": "来自枯萎爆炸的被动伤害对野怪的封顶值为每层120伤害。",
+            "markup": "<spellPassive>被动：</spellPassive>韦鲁斯的攻击造成额外的<magicDamage><number of=\"OnHitDamage\">4/10/16/22/28 (+30% 法术强度) (+20% 额外攻击力)</number>魔法伤害</magicDamage>并施加一层持续<number of=\"DebuffDuration\">6</number>秒的<keywordMajor>枯萎</keywordMajor>(最多至<number of=\"MaxStacks\">3</number>层)。<br><br>韦鲁斯的其它技能会引爆<keywordMajor>枯萎</keywordMajor>层数来造成每层<magicDamage><number of=\"PercentHPPerStack\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.4% / 100 法术强度)</number>最大生命值伤害</magicDamage>(最大值为<magicDamage><number of=\"MaxPercentHPPerStack\" times=\"100\" unit=\"%\">7.5/9/10.5/12/13.5% (+4.2% / 100 法术强度)</number>最大生命值伤害</magicDamage>)。引爆英雄和史诗级野怪身上的<keywordMajor>枯萎</keywordMajor>时也会使他基础技能的冷却时间缩短，数额为每层<number of=\"CDRPerBlightStack\" times=\"100\" unit=\"%\">11%</number>基础冷却时间。<br><br><spellActive>主动：</spellActive>韦鲁斯的下一个<spellName>穿刺之箭</spellName>会造成额外的<magicDamage><number of=\"QEmpowerPercentHP\" times=\"100\" unit=\"%\">6/7/8/9/10%</number>已损失生命值的魔法伤害</magicDamage>，并且基于蓄力时间不断提升，至多可达<magicDamage><number of=\"MaxQEmpowerPercentHP\" times=\"100\" unit=\"%\">10.2/11.9/13.6/15.3/17%</number>已损失生命值伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "攻击附加的伤害",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "最大生命值伤害",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "已损失的生命值伤害",
+                    "text": "6/7/8/9/10%"
+                }
+            ],
+            "values": {
+                "BasePercentHPPerStack": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "CDRPerBlightStack": [
+                    0.11
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "MaxMonsterDamage": [
+                    120
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "OnHitADRatio": [
+                    0.2
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "QEmpowerMonsterCap": [
+                    360
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxChargeHPDamage": [
+                    1.7
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ],
+                "VarusWOnHitDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "WQHealthDamage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "MaxPercentHPPerStack": {
+                    "text": "7.5/9/10.5/12/13.5% (+4.2% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075,
+                                0.09,
+                                0.105,
+                                0.12,
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.2% / 100 法术强度",
+                            "values": [
+                                0.00042
+                            ]
+                        }
+                    ]
+                },
+                "MaxQEmpowerPercentHP": {
+                    "text": "10.2/11.9/13.6/15.3/17%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.102,
+                                0.119,
+                                0.136,
+                                0.153,
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "4/10/16/22/28 (+30% 法术强度) (+20% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 额外攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPPerStack": {
+                    "text": "2.5/3/3.5/4/4.5% (+1.4% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.4% / 100 法术强度",
+                            "values": [
+                                0.00014
+                            ]
+                        }
+                    ]
+                },
+                "QEmpowerPercentHP": {
+                    "text": "6/7/8/9/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VarusE",
+            "name": "恶灵箭雨",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuse.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 法力",
+            "range": [
+                925
+            ],
+            "summary": "韦鲁斯射出一阵箭雨，造成物理伤害并污染地面。被污染的地面将会减慢敌人的移动速度，并降低他们的自我治疗效果和回复效果。",
+            "description": "韦鲁斯射出一阵箭雨，造成60/90/120/150/180 (+90% 额外攻击力)物理伤害，并污染地面4秒，减速敌人30/35/40/45/50%并施加40%重伤。",
+            "details": "重伤会降低治疗效果和生命回复的效能。",
+            "markup": "韦鲁斯射出一阵箭雨，造成<physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+90% 额外攻击力)</number>物理伤害</physicalDamage>，并污染地面<number of=\"GroundDuration\">4</number>秒，<status>减速</status>敌人<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>并施加<number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>重伤。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "减速",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    300
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BonusADRatio": [
+                    0.9
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    0.5
+                ],
+                "GroundDuration": [
+                    4
+                ],
+                "SlowPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+90% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 额外攻击力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/90/120/150/180 (+110% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% 额外攻击力",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "韦鲁斯射出一阵箭雨，造成60/90/120/150/180 (+110% 额外攻击力)物理伤害，并污染地面4秒，减速敌人30/35/40/45/50%并施加40%重伤。",
+                    "markup": "韦鲁斯射出一阵箭雨，造成<physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+110% 额外攻击力)</number>物理伤害</physicalDamage>，并污染地面<number of=\"GroundDuration\">4</number>秒，<status>减速</status>敌人<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>并施加<number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>重伤。"
+                }
+            },
+            "castTime": 0.2419,
+            "missiles": [
+                {
+                    "spell": "VarusEMissileDummy",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "VarusEMissileDummyMedium",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VarusR",
+            "name": "腐败锁链",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                1300
+            ],
+            "summary": "韦鲁斯投掷出一个腐败藤蔓，来禁锢命中的第一个敌方英雄，随后向附近没有被感染的英雄蔓延，并在碰到后将他们也禁锢。",
+            "description": "韦鲁斯猛射出一根腐败藤蔓，禁锢命中的第一个敌方英雄2秒并造成150/250/350 (+100% 法术强度)魔法伤害。被禁锢的敌人们会在此期间持续获得3层枯萎。\n随后腐败藤蔓会从它的目标处向附近未被感染的英雄蔓延。如果它接触到了未被感染的英雄，就会使其承受相同的伤害和禁锢。",
+            "markup": "韦鲁斯猛射出一根腐败藤蔓，<status>禁锢</status>命中的第一个敌方英雄<number of=\"RootDuration\">2</number>秒并造成<magicDamage><number of=\"TotalDamage\">150/250/350 (+100% 法术强度)</number>魔法伤害</magicDamage>。被<status>禁锢</status>的敌人们会在此期间持续获得<number of=\"PassiveStacks\">3</number>层<keywordMajor>枯萎</keywordMajor>。<br><br>随后腐败藤蔓会从它的目标处向附近未被感染的英雄蔓延。如果它接触到了未被感染的英雄，就会使其承受相同的伤害和<status>禁锢</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "PassiveStacks": [
+                    3
+                ],
+                "PassiveStacksAdded": [
+                    3
+                ],
+                "RootDuration": [
+                    2
+                ],
+                "TimeBetweenStackAddition": [
+                    0.5
+                ],
+                "VarusRLeashTimer": [
+                    1.75
+                ],
+                "VarusRTargetAcquisitionRange": [
+                    650
+                ],
+                "VarusRTargetLeashRange": [
+                    600
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "远距离",
+        "普攻"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01852
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VarusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VarusCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,792 @@
+{
+    "id": 60082,
+    "alias": "Jade_Mordekaiser",
+    "name": "モルデカイザー",
+    "title": "メタルの支配者",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60082.png",
+    "resource": "シールド",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 501,
+        "healthPerLevel": 80,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 120,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MordekaiserPassive",
+            "name": "アイアンマン",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_ironman.png",
+            "ranks": 1,
+            "summary": "スキルでダメージを与えるたびに、与えたダメージ量の一定割合にあたる耐久値を持つシールドを一時的に獲得する。",
+            "description": "スキルでダメージを与えるたびに、与えたダメージ量の35%を変換して、シールド(最大120–630 (レベル 1–18))を一時的に獲得する。このシールドは毎秒3.6–18.9 (レベル 1–18)減衰する。",
+            "details": "ミニオンに対する効果は17.5%になる。",
+            "markup": "スキルでダメージを与えるたびに、与えたダメージ量の<number of=\"SiphonValue\" times=\"100\" unit=\"%\">35%</number>を変換して、<shield>シールド(最大<number of=\"MaxShield\">120–630 (レベル 1–18)</number>)</shield>を一時的に獲得する。このシールドは毎秒<number of=\"{d4885602}\">3.6–18.9 (レベル 1–18)</number>減衰する。",
+            "values": {
+                "Decay": [
+                    0.03
+                ],
+                "MinionSiphon": [
+                    0.175
+                ],
+                "SiphonValue": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "MaxShield": {
+                    "text": "120–630 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                150,
+                                180,
+                                210,
+                                240,
+                                270,
+                                300,
+                                330,
+                                360,
+                                390,
+                                420,
+                                450,
+                                480,
+                                510,
+                                540,
+                                570,
+                                600,
+                                630
+                            ]
+                        }
+                    ]
+                },
+                "{d4885602}": {
+                    "text": "3.6–18.9 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3.6,
+                                4.5,
+                                5.4,
+                                6.3,
+                                7.2,
+                                8.1,
+                                9,
+                                9.9,
+                                10.8,
+                                11.7,
+                                12.6,
+                                13.5,
+                                14.4,
+                                15.3,
+                                16.2,
+                                17.1,
+                                18,
+                                18.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MordekaiserQ",
+            "name": "メイス・オブ・スペーズ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisermaceofspades.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "体力25/32/39/46/53",
+            "range": [
+                25000
+            ],
+            "summary": "次の通常攻撃時、衝撃波を発生させ、近くにいる最大3体の対象に追加で攻撃を行って、ダメージに加えて追加ダメージを与える。対象が1体だった場合は追加ダメージを与える。",
+            "description": "次の通常攻撃時、衝撃波を発生させ、近くにいる最大3体の対象に追加で攻撃を行って、80/110/140/170/200 (+100% 増加攻撃力) (+40% 増加魔力)の魔法ダメージを与える。\n対象が1体だった場合は、代わりに132/181.5/231/280.5/330 (+165% 増加攻撃力) (+66% 増加魔力)の魔法ダメージを与える。",
+            "markup": "次の通常攻撃時、衝撃波を発生させ、近くにいる最大3体の対象に追加で攻撃を行って、<magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+100% 増加攻撃力) (+40% 増加魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>対象が1体だった場合は、代わりに<magicDamage><number of=\"{a650e555}\">132/181.5/231/280.5/330 (+165% 増加攻撃力) (+66% 増加魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "体力コスト",
+                    "text": "25/32/39/46/53"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "HealthCost": [
+                    25,
+                    32,
+                    39,
+                    46,
+                    53
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+100% 増加攻撃力) (+40% 増加魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "40% 増加魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{a650e555}": {
+                    "text": "132/181.5/231/280.5/330 (+165% 増加攻撃力) (+66% 増加魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                132,
+                                181.5,
+                                231,
+                                280.5,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% 増加攻撃力",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "66% 増加魔力",
+                            "values": [
+                                0.66
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserQ_Charge",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MordekaiserW",
+            "name": "クリーピング・デス",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisercreepingdeath.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "costText": "体力26/32/38/44/50",
+            "range": [
+                750
+            ],
+            "summary": "味方1体に金属片の雲をまとわせて保護し、対象の物理防御と魔法防御を増加させ、雲の中にいる敵に毎秒ダメージを与える。",
+            "description": "6秒間、味方1体に金属片の雲をまとわせて保護し、対象の物理防御を10/15/20/25/30と魔法防御を10/15/20/25/30を増加させ、周囲の敵に効果時間中に144/228/312/396/480 (+120% 魔力)の魔法ダメージを与える。",
+            "markup": "<number of=\"Duration\">6</number>秒間、味方1体に金属片の雲をまとわせて保護し、対象の<scaleArmor>物理防御を<number of=\"DefenseStats\">10/15/20/25/30</number></scaleArmor>と<scaleMR>魔法防御を<number of=\"DefenseStats\">10/15/20/25/30</number></scaleMR>を増加させ、周囲の敵に効果時間中に<magicDamage><number of=\"TotalDamage\">144/228/312/396/480 (+120% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "144/228/312/396/480"
+                },
+                {
+                    "name": "物理/魔法防御",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "体力コスト",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    144,
+                    228,
+                    312,
+                    396,
+                    480
+                ],
+                "DefenseStats": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    6
+                ],
+                "HealthCost": [
+                    26,
+                    32,
+                    38,
+                    44,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "144/228/312/396/480 (+120% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                144,
+                                228,
+                                312,
+                                396,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 魔力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserW",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_MordekaiserWCast",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MordekaiserE",
+            "name": "ハンド・オブ・ルーイン",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisersiphonofdestruction.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "costText": "体力24/36/48/60/72",
+            "range": [
+                700
+            ],
+            "summary": "前方の扇状の範囲内の敵にダメージを与える。",
+            "description": "前方の扇状の範囲内の敵に70/115/160/205/250 (+60% 魔力)の魔法ダメージを与える。",
+            "markup": "前方の扇状の範囲内の敵に<magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "体力コスト",
+                    "text": "24/36/48/60/72"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "HealthCost": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.32,
+            "castRange": [
+                700
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MordekaiserR",
+            "name": "グレイブ・チルドレン",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "costText": "コスト無し",
+            "range": [
+                850
+            ],
+            "summary": "敵1体に呪いをかけ、相手の体力の一定割合を吸収し、その後も毎秒体力を吸収し続ける。効果時間中に対象が倒されると、その魂が奴隷となり、30秒間、亡霊となってモルデカイザーに追従する。",
+            "description": "最大体力の24/29/34% (+4% / 100 魔力)にあたる魔法ダメージを吸収する。\n呪いの効果時間中に対象が倒されると、その魂が奴隷となり30秒間、亡霊となってモルデカイザーに追従する。モルデカイザーは亡霊の魔力と攻撃力の20%を獲得し、亡霊のステータスが強化される。",
+            "details": "ダメージは最初に50%与えられ、残りの50%は10秒かけて与えられる。\n亡霊はAltキーを押しながら右クリック、またはこのスキルを再使用することで操作できる。",
+            "markup": "<magicDamage>最大体力の<number of=\"TotalDamage\" unit=\"%\">24/29/34% (+4% / 100 魔力)</number>にあたる魔法ダメージ</magicDamage>を吸収する。<br><br>呪いの効果時間中に対象が倒されると、その魂が奴隷となり<number of=\"GhostDuration\">30</number>秒間、亡霊となってモルデカイザーに追従する。モルデカイザーは亡霊の<magicDamage>魔力</magicDamage>と<physicalDamage>攻撃力</physicalDamage>の20%を獲得し、亡霊のステータスが強化される。",
+            "levelUp": [
+                {
+                    "name": "奪った体力",
+                    "text": "24/29/34%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "AdditionalArmor": [
+                    4
+                ],
+                "CloneADRatio": [
+                    0.75
+                ],
+                "CloneAPRatio": [
+                    0.75
+                ],
+                "DOTPercent": [
+                    0.5
+                ],
+                "DamageBasePercent": [
+                    24,
+                    29,
+                    34
+                ],
+                "GhostDuration": [
+                    30
+                ],
+                "InhibitorMultiplier": [
+                    1.75
+                ],
+                "InitialPercent": [
+                    0.5
+                ],
+                "StatMultiplier": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TickDamage": {
+                    "text": "1.2/1.45/1.7 (+0.2% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2,
+                                1.45,
+                                1.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.2% 魔力",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "24/29/34 (+4% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                29,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 魔力",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "{034055fb}": {
+                    "text": "12/14.5/17 (+2% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% 魔力",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{8eed1af7}": {
+                    "text": "12/14.5/17 (+2% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% 魔力",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{d80a3bd9}": {
+                    "text": "1200/1450/1700% 対象の最大体力 (+2% 魔力 × 対象の最大体力)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "2% 魔力 × 対象の最大体力",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1200/1450/1700% 対象の最大体力",
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_MordekaiserR_Guide",
+                    "name": "使役: グレイブ・チルドレン",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg_r.png",
+                    "ranks": 3,
+                    "range": [
+                        20000
+                    ],
+                    "summary": "敵1体に呪いをかけ、相手の体力の一定割合を吸収し、その後も毎秒体力を吸収し続ける。効果時間中に対象が倒されると、その魂が奴隷となり、30秒間、亡霊となってモルデカイザーに追従する。",
+                    "description": "亡霊に指示を出して、指定地点に移動させたり、対象に通常攻撃を行わせる。\n亡霊は30秒間、モルデカイザーに追従し、モルデカイザーはその魔力と攻撃力の20%を獲得する。\n亡霊は、Altキーを押しながらマウスの右ボタンをクリックすることで操作することもできる。",
+                    "markup": "<mainText>亡霊に指示を出して、指定地点に移動させたり、対象に通常攻撃を行わせる。<br><br>亡霊は30秒間、モルデカイザーに追従し、モルデカイザーはその魔力と攻撃力の20%を獲得する。<br><br><font color='#99FF99'>亡霊は、Altキーを押しながらマウスの右ボタンをクリックすることで操作することもできる。</font></mainText>",
+                    "levelUp": [
+                        {
+                            "name": "クールダウン",
+                            "text": "0"
+                        }
+                    ],
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                850
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "デュエリスト",
+        "サステインダメージ"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MordekaiserBasicAttack",
+            "probability": 1.2,
+            "castTime": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MordekaiserBasicAttack2",
+            "castTime": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,779 @@
+{
+    "id": 56,
+    "alias": "Nocturne",
+    "name": "Nocturne",
+    "title": "the Eternal Nightmare",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/56.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.6,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.721,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.721,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 275,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NocturneP",
+            "name": "Umbra Blades",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_umbrablades.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "Every few seconds, Nocturne's next attack strikes surrounding enemies for bonus physical damage and heals himself.\nNocturne's basic attacks reduce this cooldown.",
+            "description": "Every 12 seconds, Nocturne's next Attack strikes all nearby enemies for 120% AD physical damage and restores 13–32 (level 1–18) (+30% AP) Health per target hit.\nNocturne's Attacks reduce this Ability's Cooldown by 1 second, increased to 3 against champions and jungle monsters.",
+            "details": "Umbra Blades deals 50% less damage to minions and heals 50% less from lane minions.",
+            "markup": "Every 12 seconds, Nocturne's next Attack strikes all nearby enemies for <physicalDamage><number of=\"TotalDamageNoCrit\">120% AD</number> physical damage</physicalDamage> and restores <healing><number of=\"TotalHealing\">13–32 (level 1–18) (+30% AP)</number> Health</healing> per target hit.<br><br>Nocturne's Attacks reduce this Ability's Cooldown by <number of=\"AACDR\">1</number> second, increased to <number of=\"AAChampMonsterCDR\">3</number> against champions and jungle monsters.",
+            "values": {
+                "AACDR": [
+                    1
+                ],
+                "AAChampMonsterCDR": [
+                    3
+                ],
+                "Cooldown": [
+                    12
+                ],
+                "DamageMinionMod": [
+                    0.5
+                ],
+                "HealLevel18Value": [
+                    32
+                ],
+                "HealLevel1Value": [
+                    13
+                ],
+                "HealMinionMod": [
+                    0.5
+                ],
+                "HealingAPRatio": [
+                    0.3
+                ],
+                "Radius": [
+                    360
+                ],
+                "TotalDamageCritADRatio": [
+                    1.1
+                ],
+                "TotalDamageNoCritADRatio": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamageCrit": {
+                    "text": "110% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110% AD",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageNoCrit": {
+                    "text": "120% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "13–32 (level 1–18) (+30% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                13,
+                                14.1176,
+                                15.2353,
+                                16.3529,
+                                17.4706,
+                                18.5882,
+                                19.7059,
+                                20.8235,
+                                21.9412,
+                                23.0588,
+                                24.1765,
+                                25.2941,
+                                26.4118,
+                                27.5294,
+                                28.6471,
+                                29.7647,
+                                30.8824,
+                                32
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            9
+                        ],
+                        "HealLevel18Value": [
+                            50
+                        ],
+                        "HealLevel1Value": [
+                            15
+                        ],
+                        "TotalDamageCritADRatio": [
+                            1.2
+                        ],
+                        "TotalDamageNoCritADRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageCrit": {
+                            "text": "120% AD",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "120% AD",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageNoCrit": {
+                            "text": "130% AD",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "130% AD",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHealing": {
+                            "text": "15–50 (level 1–18) (+30% AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        17.0588,
+                                        19.1176,
+                                        21.1765,
+                                        23.2353,
+                                        25.2941,
+                                        27.3529,
+                                        29.4118,
+                                        31.4706,
+                                        33.5294,
+                                        35.5882,
+                                        37.6471,
+                                        39.7059,
+                                        41.7647,
+                                        43.8235,
+                                        45.8824,
+                                        47.9412,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Every 12 seconds, Nocturne's next Attack strikes all nearby enemies for 130% AD physical damage and restores 15–50 (level 1–18) (+30% AP) Health per target hit.\nNocturne's Attacks reduce this Ability's Cooldown by 1 second, increased to 3 against champions and jungle monsters.",
+                    "markup": "Every 12 seconds, Nocturne's next Attack strikes all nearby enemies for <physicalDamage><number of=\"TotalDamageNoCrit\">130% AD</number> physical damage</physicalDamage> and restores <healing><number of=\"TotalHealing\">15–50 (level 1–18) (+30% AP)</number> Health</healing> per target hit.<br><br>Nocturne's Attacks reduce this Ability's Cooldown by <number of=\"AACDR\">1</number> second, increased to <number of=\"AAChampMonsterCDR\">3</number> against champions and jungle monsters."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NocturneDuskbringer",
+            "name": "Duskbringer",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_duskbringer.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1125
+            ],
+            "summary": "Nocturne throws a shadow blade that deals damage, leaves a Dusk Trail, and causes champions to leave a Dusk Trail. While on the trail, Nocturne can move through units and has increased Move Speed and Attack Damage.",
+            "description": "Nocturne throws a shadow blade, dealing 65/105/145/185/225 (+85% bonus AD) physical damage and leaving a dusk trail for 5 seconds. Enemy champions hit also leave a trail.\nWhile on the trail, Nocturne is Ghosted and gains 20/25/30/35/40% Move Speed and 15/25/35/45/55 Attack Damage.",
+            "details": "Ghosted units can pass through other units.",
+            "markup": "Nocturne throws a shadow blade, dealing <physicalDamage><number of=\"TotalDamage\">65/105/145/185/225 (+85% bonus AD)</number> physical damage</physicalDamage> and leaving a dusk trail for <number of=\"TrailDuration\">5</number> seconds. Enemy champions hit also leave a trail. <br><br>While on the trail, Nocturne is Ghosted and gains <speed><number of=\"MoveSpeed\" unit=\"%\">20/25/30/35/40%</number> Move Speed</speed> and <physicalDamage><number of=\"BonusTrailAD\">15/25/35/45/55</number> Attack Damage</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "65/105/145/185/225"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Bonus Attack Damage",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "BonusTrailAD": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "MoveSpeed": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "TrailDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/105/145/185/225 (+85% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% bonus AD",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NocturneDuskbringer",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1125
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NocturneShroudofDarkness",
+            "name": "Shroud of Darkness",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_shroudofdarkness.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Nocturne empowers his blades, passively gaining Attack Speed. Activating Shroud of Darkness allows Nocturne to fade into the shadows, creating a magical barrier which blocks a single enemy ability and doubles his passive Attack Speed if successful.",
+            "description": "Passive: Nocturne gains 30/35/40/45/50% Attack Speed.\nActive: Nocturne creates a shadow barrier for 1.5 seconds that blocks the next enemy Ability. If an Ability is blocked, this Ability's passive effect is increased to 60/70/80/90/100% Attack Speed for 5 seconds.",
+            "details": "This Ability will remain active during Paranoia's flight.",
+            "markup": "<spellPassive>Passive:</spellPassive> Nocturne gains <attackSpeed><number of=\"ActiveAS\" unit=\"%\">30/35/40/45/50%</number> Attack Speed</attackSpeed>.<br><br><spellActive>Active:</spellActive> Nocturne creates a shadow barrier for 1.5 seconds that blocks the next enemy Ability. If an Ability is blocked, this Ability's passive effect is increased to <attackSpeed><number of=\"ActiveAS\" times=\"2\" unit=\"%\">60/70/80/90/100%</number> Attack Speed</attackSpeed> for <number of=\"DoubleASDuration\">5</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Bonus Attack Speed",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ActiveAS": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "DoubleASDuration": [
+                    5
+                ],
+                "PassiveAS": [
+                    0.3,
+                    0.05,
+                    0.05,
+                    0.05,
+                    0.05
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NocturneUnspeakableHorror",
+            "name": "Unspeakable Horror",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_unspeakablehorror.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                425
+            ],
+            "summary": "Nocturne plants a nightmare into his target's mind, dealing damage each second and applying fear to the target if they do not get out of range by the end of the duration.",
+            "description": "Passive: Nocturne gains 90% Move Speed toward Feared enemies.\nActive: Nocturne plants a nightmare tether into his target, dealing 80/125/170/215/260 (+100% AP) magic damage over 2 seconds. If the tether remains unbroken, the target is Feared for 1.25/1.5/1.75/2/2.25 second(s).",
+            "markup": "<spellPassive>Passive:</spellPassive> Nocturne gains <speed><number of=\"TooltipFearMS\" times=\"100\" unit=\"%\">90%</number> Move Speed</speed> toward <status>Feared</status> enemies.<br><br><spellActive>Active:</spellActive> Nocturne plants a nightmare tether into his target, dealing <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% AP)</number> magic damage</magicDamage> over <number of=\"LeashDuration\">2</number> seconds. If the tether remains unbroken, the target is <status>Feared</status> for <number of=\"CCDuration\">1.25/1.5/1.75/2/2.25</number> second(s).",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Fear Duration",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "DamageToDeal": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "LeashBreakRange": [
+                    465
+                ],
+                "LeashDuration": [
+                    2
+                ],
+                "TooltipFearMS": [
+                    0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NocturneParanoia",
+            "name": "Paranoia",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_paranoia.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2500,
+                3250,
+                4000
+            ],
+            "summary": "Nocturne reduces the sight radius of all enemy champions and removes their ally vision in the process. He can then launch himself at a nearby enemy champion.",
+            "description": "Nocturne darkens the map, reducing the sight radius of all enemy champions and removing their vision of allies for 6 seconds. Nocturne can Recast this Ability during the duration to launch himself at an enemy champion dealing 150/275/400 (+120% bonus AD) physical damage.",
+            "markup": "Nocturne darkens the map, reducing the sight radius of all enemy champions and removing their vision of allies for <number of=\"ParanoiaDuration\">6</number> seconds. Nocturne can <recast>Recast</recast> this Ability during the duration to launch himself at an enemy champion dealing <physicalDamage><number of=\"Damage\">150/275/400 (+120% bonus AD)</number> physical damage</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "150/275/400"
+                },
+                {
+                    "name": "Range",
+                    "text": "2500/3250/4000"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "ParanoiaDuration": [
+                    6
+                ],
+                "TrackDistance": [
+                    3500,
+                    4250,
+                    5000
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/275/400 (+120% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% bonus AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                2500,
+                3250,
+                4000
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Dive",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02263
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NocturneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "NocturneCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NocturneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NocturneBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NocturneUmbraBladesAttack",
+            "spellSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

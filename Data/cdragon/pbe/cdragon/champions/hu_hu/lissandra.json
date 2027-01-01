@@ -1,0 +1,770 @@
+{
+    "id": 127,
+    "alias": "Lissandra",
+    "name": "Lissandra",
+    "title": "a jégboszorkány",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/127.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.2,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 250,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LissandraPassive",
+            "name": "A jégszülöttek igája",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_passive.png",
+            "ranks": 1,
+            "summary": "Ha egy ellenséges hős meghal Lissandra közelében, Jeges szolgává válik. A Jeges szolgák lelassítják a közeli ellenfeleket, majd egy kis idő elteltével széttörnek az átható hidegtől, varázssebzést okozva a közeli célpontoknak.",
+            "description": "Ha egy ellenséges hős meghal Lissandra közelében, jeges zombivá változik, és elindul az élő ellenfelek felé. A zombik közelében lévő ellenfelek 25%-kal lelassulnak. 4 másodperc elteltével a jeges zombik darabokra törnek, és 120–520 (Szint 1–18) (+50% varázserő) varázssebzést okoznak.",
+            "markup": "Ha egy ellenséges hős meghal Lissandra közelében, jeges zombivá változik, és elindul az élő ellenfelek felé. A zombik közelében lévő ellenfelek <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">25%</number>-kal <status>lelassulnak</status>. <number of=\"ExplosionDelay\">4</number> másodperc elteltével a jeges zombik darabokra törnek, és <magicDamage><number of=\"TotalDamage\">120–520 (Szint 1–18) (+50% varázserő)</number> varázssebzést</magicDamage> okoznak.",
+            "values": {
+                "ExplosionDelay": [
+                    4
+                ],
+                "MoveSpeedMod": [
+                    -0.25
+                ],
+                "Radius": [
+                    450
+                ],
+                "Range": [
+                    1350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120–520 (Szint 1–18) (+50% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                220,
+                                240,
+                                260,
+                                280,
+                                300,
+                                320,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LissandraPassiveAttack",
+                    "speed": 3500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LissandraQ",
+            "name": "Jégszilánk",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Elhajít egy jégdárdát, ami egy ellenségnek ütközve széttörik, varázssebzést okoz neki és lecsökkenti a mozgási sebességét. Szilánkok fúrják át a célpontot, ugyanezt a sebzést okozva a többi eltalált ellenfélnek.",
+            "description": "Lissandra elhajít egy jégdárdát, amely az első ellenfélnek ütközve széttörik, és 80/115/150/185/220 (+75% varázserő) varázssebzést okoz, valamint 1.5 másodpercre 20/24/28/32/36%-kal lelassítja az eltalált ellenfelet, továbbá a mögötte álló ellenfeleket is megsebzi és lelassítja.",
+            "markup": "Lissandra elhajít egy jégdárdát, amely az első ellenfélnek ütközve széttörik, és <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% varázserő)</number> varázssebzést</magicDamage> okoz, valamint <number of=\"slowDuration\">1.5</number> másodpercre <number of=\"slowPercentage\" times=\"-100\" unit=\"%\">20/24/28/32/36%</number>-kal <status>lelassítja</status> az eltalált ellenfelet, továbbá a mögötte álló ellenfeleket is megsebzi és lelassítja.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ],
+                "damage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "slowDuration": [
+                    1.5
+                ],
+                "slowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/115/150/185/220 (+75% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% varázserő",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LissandraQMissile",
+                    "speed": 2200,
+                    "width": 75,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LissandraQShards",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LissandraW",
+            "name": "Fagyos gyűrű",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Megfagyasztja a közelben tartózkodó ellenségeket, varázssebzést okoz nekik, és földbe gyökerezteti őket.",
+            "description": "Lissandra jégmezőt hoz létre, ezzel 1.25/1.35/1.45/1.55/1.65 másodpercre mozgásképtelenné teszi az ellenfeleket, és 70/105/140/175/210 (+70% varázserő) varázssebzést okoz nekik.",
+            "markup": "Lissandra jégmezőt hoz létre, ezzel <number of=\"SnareDuration\">1.25/1.35/1.45/1.55/1.65</number> másodpercre <status>mozgásképtelenné</status> teszi az ellenfeleket, és <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+70% varázserő)</number> varázssebzést</magicDamage> okoz nekik.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Mozgásképtelenség időtartama",
+                    "text": "1.25/1.35/1.45/1.55/1.65"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "FreeCastCD": [
+                    8
+                ],
+                "SnareDuration": [
+                    1.25,
+                    1.35,
+                    1.45,
+                    1.55,
+                    1.65
+                ],
+                "TargetsToHit": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraWFrozen",
+                    "speed": 2300,
+                    "width": 250,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LissandraE",
+            "name": "Jégösvény",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Lissandra egy jégkarmot hoz létre, ami varázssebzést okoz. A képesség ismételt aktiválásakor Lissandra a karom aktuális helyére teleportál.",
+            "description": "Lissandra megidéz egy jégkarmot, amely 70/105/140/175/210 (+60% varázserő) varázssebzést okoz. Ha Lissandra újraaktiválja a jégkarmot, miközben az még úton van, odateleportál hozzá.",
+            "markup": "Lissandra megidéz egy jégkarmot, amely <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+60% varázserő)</number> varázssebzést</magicDamage> okoz. Ha Lissandra <recast>újraaktiválja</recast> a jégkarmot, miközben az még úton van, odateleportál hozzá.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "24/21/18/15/12"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraEDamage",
+                    "speed": 850,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "LissandraEMissile",
+                    "speed": 1200,
+                    "width": 125,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LissandraR",
+            "name": "Fagyos sír",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Ha a varázslat célpontja egy ellenséges hős, akkor jéggé fagy és elkábul. Ha Lissandra a célpont, ő fekete jégbe burkolja magát, és gyógyulni kezd. Eközben nem célozható meg, és sérthetetlenné válik. A célpontból fekete jég kezd kiáradni, amely varázssebzést okoz az ellenfeleknek, és csökkenti a mozgási sebességüket.",
+            "description": "Lissandra jégbe burkolja önmagát vagy egy ellenséges hőst. Az ellenfelek 1.5 másodpercre elkábulnak. Amikor Lissandra saját magát burkolja jégbe, 2.5 másodpercre sztázisba kerül, és 100/150/200 (+55% varázserő) életerőt nyer vissza, amely 1%-kal növekszik a hiányzó életerő minden 1%-a után.\nA célpontból mindkét esetben fekete jég árad ki, amely 150/250/350 (+75% varázserő) varázssebzést okoz. A jég 3 másodpercig marad meg, és 45/60/75%-kal lelassítja az ellenfeleket.",
+            "details": "A sztázisban lévő hősök nem mozdulhatnak vagy cselekedhetnek, és nem lehet őket megcélozni, sem megsebezni.\nEz a képesség leteríti az ellenfeleket.",
+            "markup": "Lissandra jégbe burkolja önmagát vagy egy ellenséges hőst. Az ellenfelek <number of=\"EnemyCastDuration\">1.5</number> másodpercre <status>elkábulnak</status>. Amikor Lissandra saját magát burkolja jégbe, <number of=\"SelfCastDuration\">2.5</number> másodpercre sztázisba kerül, és <healing><number of=\"HealAmount\">100/150/200 (+55% varázserő)</number> életerőt</healing> nyer vissza, amely <number of=\"SelfCastMissingHPRatio\" unit=\"%\">1%</number>-kal növekszik a hiányzó életerő minden <number of=\"SelfCastMissingHPPerAbove\" unit=\"%\">1%</number>-a után.<br><br>A célpontból mindkét esetben fekete jég árad ki, amely <magicDamage><number of=\"CalculatedDamage\">150/250/350 (+75% varázserő)</number> varázssebzést</magicDamage> okoz. A jég <number of=\"SlowDuration\">3</number> másodpercig marad meg, és <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">45/60/75%</number>-kal <status>lelassítja</status> az ellenfeleket.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Gyógyítás",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "EnemyCastDuration": [
+                    1.5
+                ],
+                "PercentMissingHPRatio": [
+                    0.55
+                ],
+                "SelfCastDuration": [
+                    2.5
+                ],
+                "SelfCastFlatHeal": [
+                    100,
+                    150,
+                    200
+                ],
+                "SelfCastMissingHPPerAbove": [
+                    1
+                ],
+                "SelfCastMissingHPRatio": [
+                    1
+                ],
+                "SlowAmount": [
+                    -0.45,
+                    -0.6,
+                    -0.75
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StartingAoESize": [
+                    292
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "150/250/350 (+75% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% varázserő",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "100/150/200 (+55% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% varázserő",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraREnemy2",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "LissandraRSlow",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "LissandraRSpellShieldCheck",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Tömegirányítás",
+        "Hirtelen sebzés"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02367
+        }
+    ],
+    "attack": {
+        "castTime": 0.28582317,
+        "missileSpeed": 2200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LissandraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "critical",
+            "spell": "LissandraCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "LissandraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

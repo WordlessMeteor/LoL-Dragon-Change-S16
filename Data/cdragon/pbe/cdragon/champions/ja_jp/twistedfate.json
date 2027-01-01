@@ -1,0 +1,1039 @@
+{
+    "id": 4,
+    "alias": "TwistedFate",
+    "name": "ツイステッド・フェイト",
+    "title": "不敗のイカサマ師",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/4.png",
+    "resource": "マナ",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4.35,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 604,
+        "healthPerLevel": 108,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 333,
+        "manaPerLevel": 39,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SecondSight",
+            "name": "イカサマダイス",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_sealfate.png",
+            "ranks": 1,
+            "summary": "ユニットを1体倒すたびに「幸運のサイコロ」を振り、1～6の追加ゴールドを獲得する。",
+            "description": "ユニットを1体倒すたびに「幸運のサイコロ」を振り、1～6の追加ゴールドを獲得する。",
+            "details": "騙し取ったゴールドの合計: @f1@\nクリティカルで騙し取ったゴールドの合計: @f2@\nこのスキルはクリティカル判定を持つ。",
+            "values": {
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldRatioMaxCherry": [
+                    0.08
+                ],
+                "GoldRatioMinCherry": [
+                    0.02
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "敵チャンピオンにダメージを与えると、与えたダメージの2%から8%にあたる、ランダムな量のボーナスゴールドを獲得する。",
+                    "markup": "敵チャンピオンにダメージを与えると、与えたダメージの<number of=\"GoldRatioMinCherry\" times=\"100\" unit=\"%\">2%</number>から<number of=\"GoldRatioMaxCherry\" times=\"100\" unit=\"%\">8%</number>にあたる、ランダムな量のボーナスゴールドを獲得する。"
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "WildCards",
+            "name": "ワイルドカード",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.75,
+                5.5,
+                5.25,
+                5
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 マナ",
+            "range": [
+                10000
+            ],
+            "summary": "扇状を描くように敵を貫通する3枚のカードが投げられ、命中した敵ユニットにそれぞれダメージを与える。",
+            "description": "3枚のカードを投げ、それぞれが60/105/150/195/240 (+85% 魔力) (+50% 増加攻撃力)の魔法ダメージを与える。",
+            "details": "敵は1枚のカードからしかダメージを受けない。",
+            "markup": "3枚のカードを投げ、それぞれが<magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+85% 魔力) (+50% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "6/5.75/5.5/5.25/5"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+85% 魔力) (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% 魔力",
+                            "values": [
+                                0.85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "BaseDamage": [
+                            70,
+                            120,
+                            170,
+                            220,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/120/170/220/270 (+100% 魔力) (+50% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        120,
+                                        170,
+                                        220,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 魔力",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 増加攻撃力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "3枚のカードを投げ、それぞれが70/120/170/220/270 (+100% 魔力) (+50% 増加攻撃力)の魔法ダメージを与える。",
+                    "markup": "3枚のカードを投げ、それぞれが<magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% 魔力) (+50% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PickACard",
+            "name": "ドロー",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                200
+            ],
+            "summary": "デッキから魔法のカードを1枚選び、次の通常攻撃に使用する。この通常攻撃には追加効果がつく。",
+            "description": "カードのシャッフルを開始し、再発動で3枚のカードから1枚ピックする。選んだカードによって、次の通常攻撃に異なる効果が付与される。\n• ブルーカードは40/60/80/100/120 (+100% 攻撃力) (+100% 魔力) (+23/34.5/46/57.5/69 × クリティカル率) (+57.5% 攻撃力 × クリティカル率) (+57.5% 魔力 × クリティカル率)の魔法ダメージを与えて、マナを70/90/110/130/150回復する。\n• レッドカードは周囲の敵に30/45/60/75/90 (+100% 攻撃力) (+70% 魔力) (+10.5/15.75/21/26.25/31.5 × クリティカル率) (+35% 攻撃力 × クリティカル率) (+24.5% 魔力 × クリティカル率)の魔法ダメージを与えて、2.5秒間30/35/40/45/50%のスロウ効果を付与する。\n• ゴールドカードは15/22.5/30/37.5/45 (+100% 攻撃力) (+50% 魔力) (+3.75/5.63/7.5/9.38/11.25 × クリティカル率) (+25% 攻撃力 × クリティカル率) (+12.5% 魔力 × クリティカル率)の魔法ダメージを与えて、1/1.25/1.5/1.75/2秒間スタンさせる。",
+            "details": "カードのシャッフルを開始し、再発動で3枚のカードから1枚ピックする。選んだカードによって、次の通常攻撃に異なる効果が付与される。\n• ブルーカードはに応じて最大57.5%増加する40/60/80/100/120 (+100% 攻撃力) (+100% 魔力) (+23/34.5/46/57.5/69 × クリティカル率) (+57.5% 攻撃力 × クリティカル率) (+57.5% 魔力 × クリティカル率) = (40/60/80/100/120 + 100% + 100%)の魔法ダメージを与えて、マナを70/90/110/130/150回復する。\n• レッドカードは周囲の敵に、に応じて最大35%増加する30/45/60/75/90 (+100% 攻撃力) (+70% 魔力) (+10.5/15.75/21/26.25/31.5 × クリティカル率) (+35% 攻撃力 × クリティカル率) (+24.5% 魔力 × クリティカル率) = (30/45/60/75/90 + 100% + 70%)の魔法ダメージを与えて、2.5秒間30/35/40/45/50%スロウ効果を付与する。\n• ゴールドカードはに応じて最大25%増加する15/22.5/30/37.5/45 (+100% 攻撃力) (+50% 魔力) (+3.75/5.63/7.5/9.38/11.25 × クリティカル率) (+25% 攻撃力 × クリティカル率) (+12.5% 魔力 × クリティカル率) = (15/22.5/30/37.5/45 + 100% + 50%)の魔法ダメージを与えて、1/1.25/1.5/1.75/2秒間スタンさせる。",
+            "markup": "カードのシャッフルを開始し、<recast>再発動</recast>で3枚のカードから1枚ピックする。選んだカードによって、次の通常攻撃に異なる効果が付与される。<br><li>ブルーカードは<magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% 攻撃力) (+100% 魔力) (+23/34.5/46/57.5/69 × クリティカル率) (+57.5% 攻撃力 × クリティカル率) (+57.5% 魔力 × クリティカル率)</number>の魔法ダメージ</magicDamage>を与えて、<scaleMana>マナを70/90/110/130/150</scaleMana>回復する。<li>レッドカードは周囲の敵に<magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% 攻撃力) (+70% 魔力) (+10.5/15.75/21/26.25/31.5 × クリティカル率) (+35% 攻撃力 × クリティカル率) (+24.5% 魔力 × クリティカル率)</number>の魔法ダメージ</magicDamage>を与えて、2.5秒間30/35/40/45/50%の<status>スロウ効果</status>を付与する。<li>ゴールドカードは<magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% 攻撃力) (+50% 魔力) (+3.75/5.63/7.5/9.38/11.25 × クリティカル率) (+25% 攻撃力 × クリティカル率) (+12.5% 魔力 × クリティカル率)</number>の魔法ダメージ</magicDamage>を与えて、1/1.25/1.5/1.75/2秒間<status>スタン</status>させる。",
+            "levelUp": [
+                {
+                    "name": "ブルーカード: 基本ダメージ",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "ブルーカード: マナ回復量",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "レッドカード: 基本ダメージ",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "レッドカード: スロウ効果 %",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "ゴールドカード: 基本ダメージ",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "ゴールドカード: スタン効果時間",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BlueCritMultiplier": [
+                    0.575
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "GoldCritMultiplier": [
+                    0.25
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "RedCritMultiplier": [
+                    0.35
+                ],
+                "ttAD": [
+                    1
+                ],
+                "ttBlueAP": [
+                    1
+                ],
+                "ttGoldAP": [
+                    0.5
+                ],
+                "ttRedAP": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% 攻撃力) (+100% 魔力) (+23/34.5/46/57.5/69 × クリティカル率) (+57.5% 攻撃力 × クリティカル率) (+57.5% 魔力 × クリティカル率)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% 攻撃力 × クリティカル率",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% 魔力 × クリティカル率",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × クリティカル率",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% 攻撃力) (+50% 魔力) (+3.75/5.63/7.5/9.38/11.25 × クリティカル率) (+25% 攻撃力 × クリティカル率) (+12.5% 魔力 × クリティカル率)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% 攻撃力 × クリティカル率",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% 魔力 × クリティカル率",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × クリティカル率",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% 攻撃力) (+70% 魔力) (+10.5/15.75/21/26.25/31.5 × クリティカル率) (+35% 攻撃力 × クリティカル率) (+24.5% 魔力 × クリティカル率)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% 攻撃力 × クリティカル率",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% 魔力 × クリティカル率",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × クリティカル率",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                },
+                "ttBlueDamage": {
+                    "text": "40/60/80/100/120 (+100% 攻撃力) (+100% 魔力) (+23/34.5/46/57.5/69 × クリティカル率) (+57.5% 攻撃力 × クリティカル率) (+57.5% 魔力 × クリティカル率)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% 攻撃力 × クリティカル率",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% 魔力 × クリティカル率",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × クリティカル率",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "ttGoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% 攻撃力) (+50% 魔力) (+3.75/5.63/7.5/9.38/11.25 × クリティカル率) (+25% 攻撃力 × クリティカル率) (+12.5% 魔力 × クリティカル率)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% 攻撃力 × クリティカル率",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% 魔力 × クリティカル率",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × クリティカル率",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "ttRedDamage": {
+                    "text": "30/45/60/75/90 (+100% 攻撃力) (+70% 魔力) (+10.5/15.75/21/26.25/31.5 × クリティカル率) (+35% 攻撃力 × クリティカル率) (+24.5% 魔力 × クリティカル率)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% 攻撃力 × クリティカル率",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% 魔力 × クリティカル率",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × クリティカル率",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CardmasterStack",
+            "name": "スタックデッキ",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_rapidtoss.png",
+            "ranks": 5,
+            "costText": "固有スキル",
+            "summary": "通常攻撃4回ごとに追加ダメージがつき、攻撃速度が増加する。",
+            "description": "自動効果: 攻撃速度が15/25/35/45/55%増加する。また、通常攻撃4回ごとに65/90/115/140/165 (+40% 魔力) (+20% 増加攻撃力)の魔法ダメージを追加で与える。",
+            "details": "建造物に対しては効果が50%になる。",
+            "markup": "<spellPassive>自動効果:</spellPassive> <attackSpeed>攻撃速度が<number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number></attackSpeed>増加する。また、通常攻撃4回ごとに<magicDamage><number of=\"BonusDamage\">65/90/115/140/165 (+40% 魔力) (+20% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を追加で与える。",
+            "levelUp": [
+                {
+                    "name": "追加ダメージ",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "攻撃速度",
+                    "text": "15/25/35/45/55%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedBonus": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "BonusADRatio": [
+                    0.2
+                ],
+                "Damage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "TowerEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "65/90/115/140/165 (+40% 魔力) (+20% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 増加攻撃力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "Damage": [
+                            65,
+                            115,
+                            165,
+                            215,
+                            265
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "65/115/165/215/265 (+40% 魔力) (+20% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        115,
+                                        165,
+                                        215,
+                                        265
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 魔力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% 増加攻撃力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 攻撃速度が15/25/35/45/55%増加する。また、通常攻撃4回ごとに65/115/165/215/265 (+40% 魔力) (+20% 増加攻撃力)の魔法ダメージを追加で与える。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> <attackSpeed>攻撃速度が<number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number></attackSpeed>増加する。また、通常攻撃4回ごとに<magicDamage><number of=\"BonusDamage\">65/115/165/215/265 (+40% 魔力) (+20% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を追加で与える。"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Destiny",
+            "name": "デスティニー",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                140,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                5500
+            ],
+            "summary": "敵の運命を予知し、敵のチャンピオン全員を可視状態にする。また、1.5秒後に指定位置へワープする「ゲート」を使用できるようになる。",
+            "description": "カードに意識を集中し、6/8/10秒間マップ上にいるすべての敵チャンピオンの真の視界を得て、再発動が可能になる。\n再発動: 距離5500ユニット以内の場所にワープする。",
+            "details": "行動妨害効果を受けるとワープが中断される。",
+            "markup": "カードに意識を集中し、6/8/10秒間マップ上にいるすべての敵チャンピオンの<keywordStealth>真の視界</keywordStealth>を得て、<recast>再発動</recast>が可能になる。<br><br><recast>再発動</recast>: 距離5500ユニット以内の場所にワープする。",
+            "levelUp": [
+                {
+                    "name": "効果時間",
+                    "text": "6/8/10"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "170/140/110"
+                }
+            ],
+            "values": {
+                "RecastDuration": [
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RecastDuration": [
+                            3,
+                            4,
+                            5
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Gate",
+                    "name": "ゲート",
+                    "icon": "game/assets/spells/icons2d/cardmaster_premonition.png",
+                    "ranks": 3,
+                    "range": [
+                        5500
+                    ],
+                    "description": "1.5秒の詠唱の後、指定地点へワープする。",
+                    "castTime": 0,
+                    "castRange": [
+                        5500
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                5500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "バースト",
+        "通常攻撃"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02834
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

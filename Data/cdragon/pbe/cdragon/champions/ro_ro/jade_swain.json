@@ -1,0 +1,648 @@
+{
+    "id": 60050,
+    "alias": "Jade_Swain",
+    "name": "Swain",
+    "title": "Maestrul tactician",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60050.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 16,
+        "armorPerLevel": 4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 463,
+        "healthPerLevel": 78,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SwainPassive",
+            "name": "Necrofagie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaincarrionrenewal.png",
+            "ranks": 1,
+            "summary": "Swain își regenerează mană de fiecare dată când ucide o unitate. Această valoare crește în funcție de nivel.",
+            "description": "Swain își reface 10–27 (Nivel 1–18) mană când ucide o unitate.",
+            "markup": "Swain își reface <scaleMana><number of=\"ManaRestore\">10–27 (Nivel 1–18)</number> mană</scaleMana> când ucide o unitate.",
+            "formulas": {
+                "ManaRestore": {
+                    "text": "10–27 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25,
+                                26,
+                                27
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SwainQ",
+            "name": "Degenerare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaindecrepify.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mană",
+            "range": [
+                625
+            ],
+            "summary": "Swain își pune corbul să stoarcă de vlagă un inamic. În următoarele câteva secunde, ținta suferă daune în timp și este încetinită.",
+            "description": "Swain își pune corbul să stoarcă de vlagă un inamic. În următoarele 3 secunde, ținta suferă 25/40/55/70/85 (+30% AP) daune magice pe secundă (maximum: 75/120/165/210/255 (+90% AP) daune) și este încetinită cu 20/25/30/35/40%.",
+            "markup": "<mainText>Swain își pune corbul să stoarcă de vlagă un inamic. În următoarele <number of=\"Duration\">3</number> secunde, ținta suferă <magicDamage><number of=\"DamagePerSecond\">25/40/55/70/85 (+30% AP)</number> daune magice</magicDamage> pe secundă (maximum: <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+90% AP)</number> daune</magicDamage>) și este <status>încetinită</status> cu <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "Duration": [
+                    3
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "25/40/55/70/85 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SwainW",
+            "name": "Țintuire",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainnevermove.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mană",
+            "range": [
+                900
+            ],
+            "summary": "Swain însemnează o zonă-țintă. După un scurt interval, niște gheare puternice înșfacă unitățile inamice, provocându-le daune și țintuindu-le.",
+            "description": "Swain însemnează o zonă-țintă. După un scurt interval, niște gheare înșfacă unitățile inamice, provocându-le 80/120/160/200/240 (+70% AP) daune magice și țintuindu-le timp de 2 secunde.",
+            "markup": "<mainText>Swain însemnează o zonă-țintă. După un scurt interval, niște gheare înșfacă unitățile inamice, provocându-le <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+70% AP)</number> daune magice</magicDamage> și <status>țintuindu-le</status> timp de <number of=\"RootDuration\">2</number> secunde.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RootDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SwainE",
+            "name": "Chin",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaintorment.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Mană",
+            "range": [
+                625
+            ],
+            "summary": "Swain își marchează ținta, provocându-i daune în timp și făcând-o să sufere daune sporite din partea atacurilor lui Swain.",
+            "description": "Swain își marchează ținta, provocându-i 75/115/155/195/235 (+80% AP) daune magice de-a lungul a 4 secunde. În acest timp, ținta suferă cu 8/11/14/17/20% mai multe daune din atacurile lui Swain.",
+            "markup": "<mainText>Swain își marchează ținta, provocându-i <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+80% AP)</number> daune magice</magicDamage> de-a lungul a <number of=\"Duration\">4</number> secunde. În acest timp, ținta suferă cu <number of=\"TTAmp\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> mai multe daune din atacurile lui Swain.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "Amplificare daune",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "DoTDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "Duration": [
+                    4
+                ],
+                "TTAmp": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainE",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SwainR",
+            "name": "Stol lacom",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainravenousflock.png",
+            "ranks": 3,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mană",
+            "range": [
+                625
+            ],
+            "summary": "Swain își bagă adversarii în sperieți luând temporar forma unui corb. În acest timp, corbii lovesc inamici din apropiere. Fiecare corb provoacă daune și îl vindecă pe Swain în funcție de daunele provocate.",
+            "description": "Comutare: Swain ia forma unui corb. În acest timp, până la 3 corbi mai mici atacă inamicii din apropiere la fiecare 1 secundă, țintind cu prioritate campionii. Fiecare corb provoacă 50/70/90 (+20% AP) daune magice și îl vindecă pe Swain cu 75% din daunele provocate campionilor și cu 25% din daunele provocate minionilor.\nCostul de întreținere al ''Stolului lacom'' crește cu 5/6/7 mană la fiecare 1 secundă.",
+            "markup": "<mainText><toggle>Comutare: </toggle>Swain ia forma unui corb. În acest timp, până la <number of=\"MaxRavens\">3</number> corbi mai mici atacă inamicii din apropiere la fiecare <number of=\"TickInterval\">1</number> secundă, țintind cu prioritate campionii. Fiecare corb provoacă <magicDamage><number of=\"TotalDamage\">50/70/90 (+20% AP)</number> daune magice</magicDamage> și îl <healing>vindecă</healing> pe Swain cu <healing><number of=\"ChampionHealPercent\" times=\"100\" unit=\"%\">75%</number></healing> din daunele provocate campionilor și cu <healing><number of=\"MinionHealPercent\" times=\"100\" unit=\"%\">25%</number></healing> din daunele provocate minionilor.<br><br>Costul de întreținere al ''Stolului lacom'' crește cu <scaleMana><number of=\"ManaCostInc\">5/6/7</number> mană</scaleMana> la fiecare <number of=\"TickInterval\">1</number> secundă.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "50/70/90"
+                },
+                {
+                    "name": "Cost de mană pe secundă",
+                    "text": "5/6/7"
+                }
+            ],
+            "values": {
+                "ChampionHealPercent": [
+                    0.75
+                ],
+                "Damage": [
+                    50,
+                    70,
+                    90
+                ],
+                "ManaCost": [
+                    30,
+                    32,
+                    34
+                ],
+                "ManaCostInc": [
+                    5,
+                    6,
+                    7
+                ],
+                "MaxRavens": [
+                    3
+                ],
+                "MinionHealPercent": [
+                    0.25
+                ],
+                "TickInterval": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/70/90 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainR_HealTorment",
+                    "speed": 1000,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_SwainR_Nuke",
+                    "speed": 900,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                625
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Mag de bătălie",
+        "Auto-vindecare"
+    ],
+    "attack": {
+        "castTime": 0.20266667,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SwainCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

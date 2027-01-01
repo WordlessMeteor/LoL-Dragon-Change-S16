@@ -1,0 +1,730 @@
+{
+    "id": 60133,
+    "alias": "Jade_Quinn",
+    "name": "كوين",
+    "title": "أجنحة ديماسيا",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60133.png",
+    "resource": "المانا",
+    "stats": {
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 85,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 245,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_QuinnPassive",
+            "name": "الصقر السلاب",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_passive.png",
+            "ranks": 1,
+            "summary": "يقوم فالور بوسم الأعداء بشكل دوري بتأثير الضعف، ويمكن أن تهاجمهم كوين لإلحاق ضرر إضافي.",
+            "description": "يقوم فالور بوسم عدوٍ قريبٍ بشكل دوري بتأثير الضعف لمدة 4.5ث. تلحق هجمات كوين ضد الأعداء الخاضعين لتأثير الضعف 25–215 (المستوى 1–18) (+50% ضرر الهجوم الإضافي) ضرر مادي إضافي.",
+            "details": "تبلغ فترة التبريد 10ث، وتنخفض إلى 7.5–4.5 (المستوى 1–18) إذا استهلكت كوين الوسم.",
+            "markup": "يقوم فالور بوسم عدوٍ قريبٍ بشكل دوري بتأثير <keywordMajor>الضعف</keywordMajor> لمدة <number of=\"MarkDuration\">4.5</number>ث. تلحق هجمات كوين ضد الأعداء الخاضعين لتأثير <keywordMajor>الضعف</keywordMajor> <physicalDamage><number of=\"BonusDamage\">25–215 (المستوى 1–18) (+50% ضرر الهجوم الإضافي)</number> ضرر مادي إضافي</physicalDamage>.",
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "MarkCooldownPassive": [
+                    10
+                ],
+                "MarkCooldownRandomAdd": [
+                    2
+                ],
+                "MarkDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "25–215 (المستوى 1–18) (+50% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{66b382eb}": {
+                    "text": "7.5–4.5 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7.5,
+                                7.32353,
+                                7.14706,
+                                6.97059,
+                                6.79412,
+                                6.61765,
+                                6.44118,
+                                6.26471,
+                                6.08824,
+                                5.91176,
+                                5.73529,
+                                5.55882,
+                                5.38235,
+                                5.20588,
+                                5.02941,
+                                4.85294,
+                                4.67647,
+                                4.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_QuinnQ",
+            "name": "الهجوم المعمي",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 المانا",
+            "range": [
+                1025
+            ],
+            "summary": "ينطلق فالور طائرًا ويهاجم أول عدو في طريقه، ملحقًا الضرر ومسببًا العمى لجميع الأعداء بالقرب من تلك النقطة.",
+            "description": "في هيئة كوين: ينطلق فالور طائرًا ويهاجم أول عدو في طريقه. ثم يهاجم جميع الأعداء القريبين، فيلحق بهم 70/110/150/190/230 (+50% قوة القدرة) (+65% ضرر الهجوم الإضافي) ضرر مادي كما يعميهم لمدة 1.5ث.\nفي هيئة فالور: يهاجم جميع الأعداء القريبين، مما يلحق 70/110/150/190/230 (+50% قوة القدرة) (+65% ضرر الهجوم الإضافي) ضرر مادي كما يصيبهم بتأثير العمى لمدة 1.5ث.",
+            "markup": "<keywordMajor>في هيئة كوين</keywordMajor>: ينطلق فالور طائرًا ويهاجم أول عدو في طريقه. ثم يهاجم جميع الأعداء القريبين، فيلحق بهم <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% قوة القدرة) (+65% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> كما <status>يعميهم</status> لمدة <number of=\"BlindDuration\">1.5</number>ث.<br><br><keywordMajor>في هيئة فالور</keywordMajor>: يهاجم جميع الأعداء القريبين، مما يلحق <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% قوة القدرة) (+65% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> كما يصيبهم بتأثير <status>العمى</status> لمدة <number of=\"BlindDuration\">1.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.65
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BlindDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% قوة القدرة) (+65% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnQ",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        1050
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnQMelee",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        275
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_QuinnW",
+            "name": "الحواس المعززة",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                2100
+            ],
+            "summary": "تأثير كامن - كوين: تكسب زيادة في سرعة الهجوم والحركة لبضع ثوانٍ عند تفعيل الصقر السلاب.\nتأثير كامن - فالور: تكسب سرعة هجوم.\nتأثير نشط: تكشف مساحة كبيرة حول كوين وفالور.",
+            "description": "تأثير كامن - كوين: تمنح مهاجمة هدف ضعيف كوين 20/25/30/35/40% سرعة هجوم و 20/30/40/50/60 سرعة حركة لمدة 3ث.\nتأثير كامن - فالور: تكسب 40/50/60/70/80% سرعة هجوم.\nتأثير نشط: يكشف فالور منطقة واسعة قريبة لمدة 2ث.",
+            "markup": "<keywordMajor>تأثير كامن - كوين</keywordMajor>: تمنح مهاجمة هدف <keywordMajor>ضعيف</keywordMajor> كوين <speed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> سرعة هجوم</speed> و <speed><number of=\"MovespeedAmount\">20/30/40/50/60</number> سرعة حركة</speed> لمدة <number of=\"BuffDuration\">3</number>ث.<br><br><keywordMajor>تأثير كامن - فالور</keywordMajor>: تكسب <speed><number of=\"ValorAttackSpeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> سرعة هجوم</speed>.<br><br><keywordMajor>تأثير نشط:</keywordMajor> يكشف فالور منطقة واسعة قريبة لمدة <number of=\"VisionDuration\">2</number>ث.",
+            "levelUp": [
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "سرعة الحركة",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "AttackSpeedBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "MovespeedAmount": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ValorAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "VisionDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    1950
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnWEnhanced",
+                    "speed": 2000,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnWTimingMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        150
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                2100
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_QuinnE",
+            "name": "الوثبة",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                700
+            ],
+            "summary": "تندفع كوين أو فالور نحو عدو، مما يلحق الضرر ويطيح بالهدف إلى الخلف ويبطئه. إذا أُلقت كوين القدرة، فإنها تقفز مبتعدة عن الهدف، وتحافظ على مسافتها بينما يقوم فالور بوسمه بقدرة الصقر السلاب.",
+            "description": "في هيئة كوين أو فالور: تندفع نحو عدو، فتلحق 40/70/100/130/160 (+20% ضرر الهجوم الإضافي) ضرر مادي كما تطيح إلى الخلف وتطبق تأثير إبطاء على الهدف بنسبة 50%، تتلاشى خلال 2ث.\nفي هيئة كوين: إضافة إلى ذلك، تنفذ الوثبة بعيدًا عن هدفها ويقوم فالور بوسمه بتأثير ضعيف.",
+            "details": "تندفع كوين إلى مسافة أبعد إذا كانت قريبة من هدفها في البداية.",
+            "markup": "<keywordMajor>في هيئة كوين أو فالور</keywordMajor>: تندفع نحو عدو، فتلحق <physicalDamage><number of=\"TotalDamage\">40/70/100/130/160 (+20% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> كما <status>تطيح إلى الخلف</status> وتطبق تأثير <status>إبطاء</status> على الهدف بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>، تتلاشى خلال <number of=\"SlowDecayTime\">2</number>ث.<br><br><keywordMajor>في هيئة كوين</keywordMajor>: إضافة إلى ذلك، تنفذ الوثبة بعيدًا عن هدفها ويقوم فالور بوسمه بتأثير <keywordMajor>ضعيف</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDecayTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/70/100/130/160 (+20% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                725
+            ],
+            "displayRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_QuinnR",
+            "name": "تبادل الأدوار",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                700
+            ],
+            "summary": "يحل فالور محل كوين في ساحة المعركة كمهاجم قتال قريب متحرك، فيكسب سرعة حركة ويعدل قدراتها. يمكنك إعادة الإلقاء لتنفيذ ضربة السماء، مما يلحق الضرر بجميع الأعداء القريبين.",
+            "description": "في هيئة كوين: يحل فالور محل كوين في ساحة المعركة كمهاجم قتال قريب متحرك لمدة 20ث. يكسب فالور تأثيرًا شبحيًا و 80/90/100% سرعة حركة، تتلاشى تدريجيًا حتى 20/30/40% أثناء القتال. يستطيع فالور بعد ذلك إلقاء ضربة السماء.\nفي هيئة فالور: ضربة السماء: تعود كوين، فتلحق 100/150/200 (+50% ضرر الهجوم الإضافي) - 200/300/400 (+100% ضرر الهجوم الإضافي) ضرر مادي بجميع الأعداء في منطقة واسعة، بناءً على مقدار صحتهم الناقصة.",
+            "details": "إذا لم يتم إلقاء قدرة ضربة السماء قبل انتهاء هذه القدرة، يتم إلقاؤها تلقائيًا.\nيتم إلحاق الضرر الأقصى عند 25% من الصحة الحالية.",
+            "markup": "<keywordMajor>في هيئة كوين</keywordMajor>: يحل فالور محل كوين في ساحة المعركة كمهاجم قتال قريب متحرك لمدة <number of=\"TransformDuration\">20</number>ث. يكسب فالور تأثيرًا <status>شبحيًا</status> و <speed><number of=\"OoCMoveSpeed\" times=\"100\" unit=\"%\">80/90/100%</number> سرعة حركة</speed>، تتلاشى تدريجيًا حتى <number of=\"CombatMoveSpeed\" times=\"100\" unit=\"%\">20/30/40%</number> أثناء القتال. يستطيع فالور بعد ذلك إلقاء <keywordMajor>ضربة السماء</keywordMajor>.<br><br><keywordMajor>في هيئة فالور: ضربة السماء</keywordMajor>: تعود كوين، فتلحق <physicalDamage><number of=\"TotalDamage\">100/150/200 (+50% ضرر الهجوم الإضافي)</number> - <number of=\"{ea331176}\">200/300/400 (+100% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بجميع الأعداء في منطقة واسعة، بناءً على مقدار صحتهم الناقصة.",
+            "levelUp": [
+                {
+                    "name": "سرعة الحركة",
+                    "text": "80/90/100%"
+                },
+                {
+                    "name": "سرعة الحركة الدنيا",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "الضرر الأدنى",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "BonusAttackRange": [
+                    -400
+                ],
+                "CombatMoveSpeed": [
+                    0.2,
+                    0.3,
+                    0.4
+                ],
+                "MSLossPerSecond": [
+                    0.5
+                ],
+                "MaximumDamageMod": [
+                    2
+                ],
+                "OoCMoveSpeed": [
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "OoCTimer": [
+                    4
+                ],
+                "TargetHPforMaxDamage": [
+                    0.25
+                ],
+                "TransformDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+50% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{ea331176}": {
+                    "text": "200/300/400 (+100% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "حركة رشيقة",
+        "فئة مبارز"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attack": {
+        "castTime": 0.26263264,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_QuinnBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_QuinnCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

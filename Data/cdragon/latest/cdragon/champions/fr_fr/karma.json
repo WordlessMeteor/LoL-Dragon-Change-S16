@@ -1,0 +1,837 @@
+{
+    "id": 43,
+    "alias": "Karma",
+    "name": "Karma",
+    "title": "Sagesse incarnée",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/43.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 28,
+        "armorPerLevel": 5,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 374,
+        "manaPerLevel": 40,
+        "manaRegen": 2.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KarmaPassive",
+            "name": "Concentration ardente",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_passive.png",
+            "ranks": 1,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Les compétences de Karma qui infligent des dégâts réduisent le délai de récupération de Mantra.",
+            "description": "Karma commence la partie avec un point dans Mantra.\nElle réduit le délai de récupération de Mantra de 4 sec quand elle blesse un champion avec une compétence.",
+            "markup": "Karma commence la partie avec un point dans <spellName>Mantra</spellName>.<br><br>Elle réduit le délai de récupération de <spellName>Mantra</spellName> de <number of=\"SpellMantraRefund\">4</number> sec quand elle blesse un champion avec une compétence.",
+            "values": {
+                "BasicAttackMantraRefund": [
+                    0
+                ]
+            },
+            "formulas": {
+                "SpellMantraRefund": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "KarmaQ",
+            "name": "Flamme intérieure",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Karma envoie une boule d'énergie spirituelle qui explose et inflige des dégâts au contact d'une unité ennemie.\nBonus Mantra : en plus de l'explosion, Mantra augmente la puissance destructrice de Flamme intérieure, créant un cataclysme qui inflige des dégâts après un court délai.",
+            "description": "Karma tire une boule d'énergie qui inflige 60/110/160/210/260 (+70% AP) pts de dégâts magiques à la première cible touchée et aux ennemis proches et qui les ralentit de 40% pendant 1.5 sec.",
+            "details": "Mantra : Karma tire une boule d'énergie dévastatrice qui inflige 40/100/160/220 (+30% AP) pts de dégâts magiques bonus à la première cible touchée et aux ennemis proches. La boule d'énergie laisse un champ pendant 1.5 sec, ralentissant les ennemis de 50%. Le champ explose ensuite en infligeant 40/130/220/310 (+50% AP) pts de dégâts magiques.",
+            "markup": "Karma tire une boule d'énergie qui inflige <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% AP)</number> pts de dégâts magiques</magicDamage> à la première cible touchée et aux ennemis proches et qui les <status>ralentit</status> de <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">40%</number> pendant <number of=\"SlowDuration\">1.5</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "SlowAmount": [
+                    -0.4
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "IsEmpowered": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{087bc3ca}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{5d5198eb}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KarmaQMissile",
+                    "speed": 1700,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "KarmaQMissileMantra",
+                    "speed": 1700,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KarmaSpiritBind",
+            "name": "Volonté concentrée",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                675
+            ],
+            "summary": "Karma se lie à un ennemi, lui infligeant des dégâts et le révélant. Si le lien n'est pas brisé, l'ennemi sera immobilisé et subira de nouveau des dégâts.\nBonus Mantra : Karma renforce le lien, ce qui la soigne et prolonge la durée de l'immobilisation.",
+            "description": "Karma se lie à un champion ou à un monstre, infligeant 40/65/90/115/140 (+45% AP) pts de dégâts magiques et le révélant pendant 2 sec. Si le lien n'est pas brisé, la cible subit à nouveau 40/65/90/115/140 (+45% AP) pts de dégâts magiques et est immobilisée pendant 1.6/1.7/1.8/1.9/2 sec.",
+            "details": "Mantra : Karma crée un lien renforcé, récupérant 17% (+1% / 100 AP) de ses PV manquants, infligeant 40/65/90/115/140 (+45% AP) pts de dégâts magiques et révélant la cible pendant 2 sec. Si le lien n'est pas brisé, Karma récupère à nouveau 17% (+1% / 100 AP) de ses PV manquants, immobilise la cible pendant 0.5/0.75/1/1.25 sec de plus et inflige à nouveau 40/65/90/115/140 (+45% AP) pts de dégâts magiques.",
+            "markup": "Karma se lie à un champion ou à un monstre, infligeant <magicDamage><number of=\"InitialDamage\">40/65/90/115/140 (+45% AP)</number> pts de dégâts magiques</magicDamage> et le révélant pendant <number of=\"TetherDuration\">2</number> sec. Si le lien n'est pas brisé, la cible subit à nouveau <magicDamage><number of=\"InitialDamage\">40/65/90/115/140 (+45% AP)</number> pts de dégâts magiques</magicDamage> et est <status>immobilisée</status> pendant <number of=\"RootDuration\">1.6/1.7/1.8/1.9/2</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Durée de l'immobilisation",
+                    "text": "1.6/1.7/1.8/1.9/2"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "LeashBreakRange": [
+                    825
+                ],
+                "RootDuration": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "TetherDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "40/65/90/115/140 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KarmaSolKimShield",
+            "name": "Exaltation",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Karma invoque un bouclier qui absorbe les dégâts et qui augmente la vitesse de déplacement de l'allié protégé.\nBonus Mantra : de l'énergie se diffuse depuis la cible, renforçant le bouclier initial et octroyant Exaltation aux champions alliés proches.",
+            "description": "Karma octroie à un champion allié un bouclier de 80/130/180/230/280 (+60% AP) PV pendant 2.5 sec et +40% de vitesse de déplacement pendant 2 sec.",
+            "details": "Mantra : Karma concentre sa puissance, octroyant à un champion allié 45/85/125/165 (+45% AP) PV de bouclier bonus. La puissance du bouclier se répand, octroyant aux champions proches un bouclier de 45/85/125/165 (+45% AP) PV et +15% de vitesse de déplacement.",
+            "markup": "Karma octroie à un champion allié un <shield>bouclier de <number of=\"TotalShield\">80/130/180/230/280 (+60% AP)</number> PV</shield> pendant <number of=\"ShieldDuration\">2.5</number> sec et <speed>+<number of=\"MoveSpeed\" times=\"100\" unit=\"%\">40%</number> de vitesse de déplacement</speed> pendant <number of=\"MoveSpeedDuration\">2</number> sec.",
+            "levelUp": [
+                {
+                    "name": "PV du bouclier",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "MoveSpeed": [
+                    0.4
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldRatio": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "80/130/180/230/280 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ScarmaAwesomeWaveSpeed",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KarmaMantra",
+            "name": "Mantra",
+            "icon": "game/assets/characters/karma/hud/icons2d/karma_r.png",
+            "ranks": 4,
+            "cooldown": [
+                40,
+                38,
+                36,
+                34
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                1100
+            ],
+            "summary": "Karma renforce sa prochaine compétence pour qu'elle ait un effet supplémentaire. Mantra est disponible au niveau 1 sans nécessiter de point de compétence.",
+            "description": "Karma renforce sa prochaine compétence dans les 8 sec.\n• Flamme intérieure : inflige 40/100/160/220 (+30% AP) pts de dégâts magiques bonus et laisse un cercle de feu, ralentissant les ennemis et infligeant 40/130/220/310 (+50% AP) pts de dégâts magiques bonus.\n• Volonté concentrée : Karma récupère 17% (+1% / 100 AP) de ses PV manquants au début et à la fin du lien, et immobilise la cible pendant 0.5/0.75/1/1.25 sec de plus.\n• Exaltation : Karma octroie 45/85/125/165 (+45% AP) pts de bouclier en plus à sa cible, et elle protège aussi les alliés proches de la cible, leur octroyant un bouclier de 45/85/125/165 (+45% AP) PV et +15% de vitesse de déplacement.",
+            "markup": "Karma renforce sa prochaine compétence dans les 8 sec.<br><li><spellName>Flamme intérieure</spellName> : inflige <magicDamage><number of=\"RQImpactDamage\">40/100/160/220 (+30% AP)</number> pts de dégâts magiques</magicDamage> bonus et laisse un cercle de feu, <status>ralentissant</status> les ennemis et infligeant <magicDamage><number of=\"RQFieldDamage\">40/130/220/310 (+50% AP)</number> pts de dégâts magiques</magicDamage> bonus.<li><spellName>Volonté concentrée</spellName> : Karma récupère <healing><number of=\"RWHealAmount\" times=\"100\" unit=\"%\">17% (+1% / 100 AP)</number> de ses PV manquants</healing> au début et à la fin du lien, et <status>immobilise</status> la cible pendant <number of=\"RWBonusRoot\">0.5/0.75/1/1.25</number> sec de plus.<li><spellName>Exaltation</spellName> : Karma octroie <shield><number of=\"REBonusShield\">45/85/125/165 (+45% AP)</number> pts de bouclier en plus</shield> à sa cible, et elle protège aussi les alliés proches de la cible, leur octroyant un <shield>bouclier de <number of=\"REBonusShieldArea\">45/85/125/165 (+45% AP)</number> PV</shield> et <speed>+<number of=\"REMoveSpeed\" times=\"100\" unit=\"%\">15%</number> de vitesse de déplacement</speed>.",
+            "levelUp": [
+                {
+                    "name": "Impact de Flamme persistante",
+                    "text": "40/100/160/220"
+                },
+                {
+                    "name": "Dégâts du cercle de Flamme persistante",
+                    "text": "40/130/220/310"
+                },
+                {
+                    "name": "Prolongation d'immobilisation de Renouveau",
+                    "text": "0.5/0.75/1/1.25"
+                },
+                {
+                    "name": "Bouclier de Défi",
+                    "text": "45/85/125/165"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "40/38/36/34"
+                }
+            ],
+            "values": {
+                "EBonusShield": [
+                    45,
+                    85,
+                    125,
+                    165
+                ],
+                "EBonusShieldRatio": [
+                    0.45
+                ],
+                "QBonusAPRatio": [
+                    0.3
+                ],
+                "QBonusDamage": [
+                    40,
+                    100,
+                    160,
+                    220
+                ],
+                "QDetonationAPRatio": [
+                    0.5
+                ],
+                "QDetonationDamage": [
+                    40,
+                    130,
+                    220,
+                    310
+                ],
+                "REMoveSpeed": [
+                    0.15
+                ],
+                "RESharedRatio": [
+                    1
+                ],
+                "RQSlow": [
+                    -0.5
+                ],
+                "RQSlowDuration": [
+                    1.5
+                ],
+                "RWBaseHeal": [
+                    17
+                ],
+                "RWBonusRoot": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25
+                ],
+                "RWHealRatio": [
+                    0.01
+                ]
+            },
+            "formulas": {
+                "REBonusShield": {
+                    "text": "45/85/125/165 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                85,
+                                125,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "REBonusShieldArea": {
+                    "text": "45/85/125/165 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                85,
+                                125,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "RQFieldDamage": {
+                    "text": "40/130/220/310 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                130,
+                                220,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQImpactDamage": {
+                    "text": "40/100/160/220 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                100,
+                                160,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RWHealAmount": {
+                    "text": "17% (+1% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 AP",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "QBonusDamage": [
+                            40,
+                            90,
+                            140,
+                            190
+                        ]
+                    },
+                    "formulas": {
+                        "RQImpactDamage": {
+                            "text": "40/90/140/190 (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        90,
+                                        140,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Karma renforce sa prochaine compétence dans les 8 sec.\n• Flamme intérieure : inflige 40/90/140/190 (+30% AP) pts de dégâts magiques bonus et laisse un cercle de feu, ralentissant les ennemis et infligeant 40/130/220/310 (+50% AP) pts de dégâts magiques bonus.\n• Volonté concentrée : Karma récupère 17% (+1% / 100 AP) de ses PV manquants au début et à la fin du lien, et immobilise la cible pendant 0.5/0.75/1/1.25 sec de plus.\n• Exaltation : Karma octroie 45/85/125/165 (+45% AP) pts de bouclier en plus à sa cible, et elle protège aussi les alliés proches de la cible, leur octroyant un bouclier de 45/85/125/165 (+45% AP) PV et +15% de vitesse de déplacement.",
+                    "markup": "Karma renforce sa prochaine compétence dans les 8 sec.<br><li><spellName>Flamme intérieure</spellName> : inflige <magicDamage><number of=\"RQImpactDamage\">40/90/140/190 (+30% AP)</number> pts de dégâts magiques</magicDamage> bonus et laisse un cercle de feu, <status>ralentissant</status> les ennemis et infligeant <magicDamage><number of=\"RQFieldDamage\">40/130/220/310 (+50% AP)</number> pts de dégâts magiques</magicDamage> bonus.<li><spellName>Volonté concentrée</spellName> : Karma récupère <healing><number of=\"RWHealAmount\" times=\"100\" unit=\"%\">17% (+1% / 100 AP)</number> de ses PV manquants</healing> au début et à la fin du lien, et <status>immobilise</status> la cible pendant <number of=\"RWBonusRoot\">0.5/0.75/1/1.25</number> sec de plus.<li><spellName>Exaltation</spellName> : Karma octroie <shield><number of=\"REBonusShield\">45/85/125/165 (+45% AP)</number> pts de bouclier en plus</shield> à sa cible, et elle protège aussi les alliés proches de la cible, leur octroyant un <shield>bouclier de <number of=\"REBonusShieldArea\">45/85/125/165 (+45% AP)</number> PV</shield> et <speed>+<number of=\"REMoveSpeed\" times=\"100\" unit=\"%\">15%</number> de vitesse de déplacement</speed>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KarmaMantra",
+                    "speed": 1300,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Protection d'allié",
+        "Effet de zone"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03558
+        }
+    ],
+    "attack": {
+        "castTime": 0.25833333,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KarmaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "KarmaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "KarmaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,852 @@
+{
+    "id": 41,
+    "alias": "Gangplank",
+    "name": "普朗克",
+    "title": "海洋之灾",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/41.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GangplankPassive",
+            "name": "烈火审讯",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_passive.png",
+            "ranks": 1,
+            "summary": "每过几秒，普朗克的近战攻击就会让他的对手着火。",
+            "description": "普朗克的近战攻击会点燃目标，在2.5秒里持续造成额外的共50–250 (等级 1–18) (+100% 额外攻击力)真实伤害，并为普朗克提供15–30% (等级 1–18)移动速度，持续2秒。\n摧毁一个火药桶时会刷新这个技能的冷却时间并为普朗克提供相同的移动速度。",
+            "details": "对防御塔造成50%伤害。\n枪火谈判不适用于这个技能。",
+            "markup": "普朗克的近战攻击会点燃目标，在<number of=\"DoTDuration\">2.5</number>秒里持续造成额外的共<trueDamage><number of=\"TotalDamage\">50–250 (等级 1–18) (+100% 额外攻击力)</number>真实伤害</trueDamage>，并为普朗克提供<speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15–30% (等级 1–18)</number>移动速度</speed>，持续<number of=\"MoveSpeedDuration\">2</number>秒。<br><br>摧毁一个<keywordMajor>火药桶</keywordMajor>时会刷新这个技能的冷却时间并为普朗克提供相同的<speed>移动速度</speed>。",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Cooldown": [
+                    15
+                ],
+                "DoTDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "TurretDamageMult": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "15–30% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.158824,
+                                0.167647,
+                                0.176471,
+                                0.185294,
+                                0.194118,
+                                0.202941,
+                                0.211765,
+                                0.220588,
+                                0.229412,
+                                0.238235,
+                                0.247059,
+                                0.255882,
+                                0.264706,
+                                0.273529,
+                                0.282353,
+                                0.291176,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–250 (等级 1–18) (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                61.7647,
+                                73.5294,
+                                85.2941,
+                                97.0588,
+                                108.824,
+                                120.588,
+                                132.353,
+                                144.118,
+                                155.882,
+                                167.647,
+                                179.412,
+                                191.176,
+                                202.941,
+                                214.706,
+                                226.471,
+                                238.235,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            10
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GangplankQWrapper",
+            "name": "枪火谈判",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4.5
+            ],
+            "cost": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "50/45/40/35/30 法力",
+            "range": [
+                625
+            ],
+            "summary": "攻击目标，每击杀一个敌方单位时都会掠夺金币。",
+            "description": "普朗克发射一颗子弹，造成10/40/70/100/130 (+100% 攻击力)物理伤害。如果这颗子弹击杀了目标，那么普朗克获得额外的3/4/5/6/7金币和4/5/6/7/8银蛇币。\n普朗克可以在商店中花费银蛇币来升级加农炮幕。",
+            "details": "这颗子弹可以附带攻击特效(烈火审讯除外)并且可以暴击以造成20/80/140/200/260 (+200% 攻击力)物理伤害。",
+            "markup": "普朗克发射一颗子弹，造成<physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% 攻击力)</number>物理伤害</physicalDamage>。如果这颗子弹击杀了目标，那么普朗克获得额外的3/4/5/6/7金币和4/5/6/7/8银蛇币。<br><br>普朗克可以在商店中花费银蛇币来升级<spellName>加农炮幕</spellName>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "掠夺 金币",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "掠夺 银蛇币",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "CherryRatio": [
+                    0.07
+                ],
+                "CritDamageMod": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldProc": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "ManaRefundPercent": [
+                    0
+                ],
+                "PlunderThreshold": [
+                    500
+                ],
+                "SSProc": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "SpellDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "ShotCrit": {
+                    "text": "20/80/140/200/260 (+200% 攻击力)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/80/140/200/260",
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "ShotDamage": {
+                    "text": "10/40/70/100/130 (+100% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "普朗克发射一颗子弹，造成10/40/70/100/130 (+100% 攻击力)物理伤害。对抗英雄时，普朗克获得相当于7%已造成伤害的金币和银蛇币。如果这颗子弹击杀了目标，那么普朗克获得额外的3/4/5/6/7金币和4/5/6/7/8银蛇币。\n普朗克可以在商店中花费银蛇币来升级加农炮幕。",
+                    "markup": "普朗克发射一颗子弹，造成<physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% 攻击力)</number>物理伤害</physicalDamage>。对抗英雄时，普朗克获得相当于<number of=\"CherryRatio\" times=\"100\" unit=\"%\">7%</number>已造成伤害的金币和银蛇币。如果这颗子弹击杀了目标，那么普朗克获得额外的3/4/5/6/7金币和4/5/6/7/8银蛇币。<br><br>普朗克可以在商店中花费银蛇币来升级<spellName>加农炮幕</spellName>。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "GangplankQProceed",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                },
+                {
+                    "spell": "GangplankQProceedCrit",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "GangplankW",
+            "name": "坏血病疗法",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 法力",
+            "summary": "吃掉柑橘类水果，来移除控制效果并回复生命值。",
+            "description": "普朗克吃掉大量柑橘类水果，来移除所有限制效果并回复45/70/95/120/145 (+90% 法术强度)外加13%已损失生命值。",
+            "markup": "普朗克吃掉大量柑橘类水果，来移除所有<status>限制</status>效果并回复<healing><number of=\"BaseHealth\">45/70/95/120/145 (+90% 法术强度)</number>外加<number of=\"PercentHeal\" unit=\"%\">13%</number>已损失生命值</healing>。",
+            "levelUp": [
+                {
+                    "name": "治疗效果",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BuffDuration_unused": [
+                    0.25
+                ],
+                "HasteAmount": [
+                    200
+                ],
+                "PercentHeal": [
+                    13
+                ],
+                "SteroidAmount_unused": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ]
+            },
+            "formulas": {
+                "BaseHealth": {
+                    "text": "45/70/95/120/145 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GangplankE",
+            "name": "火药桶",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_e.png",
+            "ranks": 5,
+            "costText": "无消耗",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "普朗克在目标区域为一个火药桶开盖。如果他攻击火药桶，那么火药桶会爆炸，将这次攻击的伤害传播到范围内的敌人身上，并将他们减速。",
+            "description": "普朗克放置一个可被普朗克和敌方英雄攻击的火药桶，该火药桶持续25秒。当一名敌人将火药桶摧毁时，该火药桶会哑火。当普朗克将火药桶摧毁时，该火药桶会爆炸，造成持续2秒的40/50/60/70/80%减速和相当于攻击力的伤害，并无视40%护甲。英雄会受到额外的75/95/115/135/155物理伤害。\n火药桶的生命值会每2/1/0.5 (等级 1/7/13)秒衰减一次。火药桶会引爆其它爆炸区域与它有重叠的火药桶，但不会重复对相同目标造成伤害。火药桶的爆炸可通过枪火谈判来触发并在击杀目标们时提供额外金币。",
+            "details": "火药桶生命值的衰减速率会在7级和13级时提升。",
+            "markup": "普朗克放置一个可被普朗克和敌方英雄攻击的火药桶，该火药桶持续<number of=\"BarrelDuration\">25</number>秒。当一名敌人将火药桶摧毁时，该火药桶会哑火。当普朗克将火药桶摧毁时，该火药桶会爆炸，造成持续<number of=\"DebuffDuration\">2</number>秒的<number of=\"FinalSlowAmount\" unit=\"%\">40/50/60/70/80%</number><status>减速</status>和<physicalDamage>相当于攻击力的伤害</physicalDamage>，并无视<number of=\"BarrelArmorPenetration\" unit=\"%\">40%</number>护甲。英雄会受到额外的<physicalDamage><number of=\"BonusDamageToChampions\">75/95/115/135/155</number>物理伤害</physicalDamage>。<br><br>火药桶的生命值会每<number of=\"BarrelDecayTime\">2/1/0.5 (等级 1/7/13)</number>秒衰减一次。火药桶会引爆其它爆炸区域与它有重叠的火药桶，但不会重复对相同目标造成伤害。火药桶的爆炸可通过<spellName>枪火谈判</spellName>来触发并在击杀目标们时提供额外金币。",
+            "levelUp": [
+                {
+                    "name": "对英雄的额外伤害",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "最大充能",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "减速",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "充能时间",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "BarrelArmorPenetration": [
+                    40
+                ],
+                "BarrelBaseDecay": [
+                    2
+                ],
+                "BarrelDuration": [
+                    25
+                ],
+                "BarrelEnemyGoldBounty": [
+                    10
+                ],
+                "BarrelSlow": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "BonusDamageToChampions": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "CooldownBetweenBarrels": [
+                    0.5
+                ],
+                "DebuffDuration": [
+                    2
+                ],
+                "MaxBarrels": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MinionDamagePercentage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BarrelDecayTime": {
+                    "text": "2/1/0.5 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FinalSlowAmount": {
+                    "text": "40/50/60/70/80",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GangplankEBarrelFuseMissile",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GangplankR",
+            "name": "加农炮幕",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                30000
+            ],
+            "summary": "普朗克给他的船发信号，来轰炸一个区域，伤害并减速敌人。",
+            "description": "普朗克给他的舰船发射信号弹，让它在8秒里朝着目标区域持续发射共12波加农炮弹。每波炮弹造成持续0.5秒的30%减速，并造成40/70/100 (+10% 法术强度)魔法伤害。最大伤害：480/840/1200 (+120% 法术强度)\n这个技能可在商店中用枪火谈判来升级。\n随意开火：发射6波额外的加农炮弹。\n死亡之女：发射一颗巨型加农炮弹，造成120/210/300 (+30% 法术强度)真实伤害和持续1秒的75%减速。\n鼓舞士气：【加农炮幕】内的友军会获得持续2秒的40%移动速度。",
+            "markup": "普朗克给他的舰船发射信号弹，让它在<number of=\"ZoneDuration\">8</number>秒里朝着目标区域持续发射共<number of=\"TotalWavesTooltip\">12</number>波加农炮弹。每波炮弹造成持续<number of=\"SlowDuration\">0.5</number>秒的<number of=\"SlowPercent\" unit=\"%\">30%</number><status>减速</status>，并造成<magicDamage><number of=\"OneWaveDamage\">40/70/100 (+10% 法术强度)</number>魔法伤害</magicDamage>。最大伤害：<number of=\"TotalDamageTooltip\">480/840/1200 (+120% 法术强度)</number><br><br>这个技能可在商店中用<spellName>枪火谈判</spellName>来升级。<br><br><spellName>随意开火</spellName>：发射6波额外的加农炮弹。<br><spellName>死亡之女</spellName>：发射一颗巨型加农炮弹，造成<trueDamage><number of=\"DeathsDaughterDamage\">120/210/300 (+30% 法术强度)</number>真实伤害</trueDamage>和持续<number of=\"DeathsDaughterSlowDuration\">1</number>秒的<number of=\"DeathsDaughterSlow\" unit=\"%\">75%</number><status>减速</status>。<br><spellName>鼓舞士气</spellName>：【加农炮幕】内的友军会获得持续<number of=\"RaiseMoraleHasteDuration\">2</number>秒的<speed><number of=\"RaiseMoraleHaste\" unit=\"%\">40%</number>移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "每波伤害",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "CannonDelay": [
+                    0.5
+                ],
+                "CannonInterval": [
+                    2
+                ],
+                "DamagePerWave": [
+                    40,
+                    70,
+                    100
+                ],
+                "DeathsDaughterBaseDamage": [
+                    120,
+                    210,
+                    300
+                ],
+                "DeathsDaughterSlow": [
+                    75
+                ],
+                "DeathsDaughterSlowDuration": [
+                    1
+                ],
+                "RaiseMoraleHaste": [
+                    40
+                ],
+                "RaiseMoraleHasteDuration": [
+                    2
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    30
+                ],
+                "TotalWavesTooltip": [
+                    12
+                ],
+                "ZoneDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DeathsDaughterDamage": {
+                    "text": "120/210/300 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "OneWaveDamage": {
+                    "text": "40/70/100 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "480/840/1200 (+120% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                480,
+                                840,
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 法术强度",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                30000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "群体效果",
+        "爆发"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

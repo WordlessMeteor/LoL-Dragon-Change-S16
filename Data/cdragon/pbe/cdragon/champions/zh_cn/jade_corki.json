@@ -1,0 +1,672 @@
+{
+    "id": 60042,
+    "alias": "Jade_Corki",
+    "name": "库奇",
+    "title": "英勇投弹手",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60042.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51.2,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 457,
+        "healthPerLevel": 82,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 280,
+        "manaPerLevel": 37,
+        "manaRegen": 1.41,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_CorkiPassive",
+            "name": "海克斯科技榴弹",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_rapidreload.png",
+            "ranks": 1,
+            "summary": "库奇的普攻对小兵、野怪和英雄造成额外真实伤害。",
+            "description": "库奇的普攻会造成额外10% 攻击力真实伤害（不会影响建筑物）。",
+            "markup": "库奇的普攻会造成额外<trueDamage><number of=\"Damage\">10% 攻击力</number>真实伤害</trueDamage>（不会影响建筑物）。",
+            "values": {
+                "AttackConversion": [
+                    0.2
+                ],
+                "BonusMS": [
+                    0.4
+                ],
+                "InitialCD": [
+                    10
+                ],
+                "PackageDuration": [
+                    45
+                ],
+                "SubsequentCD": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "10% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10% 攻击力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_CorkiQ",
+            "name": "磷光炸弹",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_phosphorusbomb.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 法力",
+            "range": [
+                600
+            ],
+            "summary": "库奇发射一颗炸弹，从而伤害并显形爆裂点周围的敌人们。",
+            "description": "库奇发射一颗炸弹，从而造成80/130/180/230/280 (+50% 法术强度)魔法伤害。该区域及命中的敌方英雄会被显形6秒。",
+            "details": "该显形效果不会移除隐形。",
+            "markup": "库奇发射一颗炸弹，从而造成<magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+50% 法术强度)</number>魔法伤害</magicDamage>。该区域及命中的敌方英雄会被显形<number of=\"RevealDuration\">6</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_CorkiW",
+            "name": "瓦尔基里俯冲",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_valkyrie.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23,
+                20,
+                17,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 法力",
+            "range": [
+                600
+            ],
+            "summary": "库奇冲向目标位置，沿途投下炸弹，留下一道火焰路径，对停留其中的敌人造成伤害。",
+            "description": "库奇冲向目标位置，留下一道火焰路径，以对路径上的敌人每秒造成60/90/120/150/180 (+20% 法术强度)魔法伤害。",
+            "markup": "<mainText>库奇冲向目标位置，留下一道火焰路径，以对路径上的敌人每秒造成<magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+20% 法术强度)</number>魔法伤害</magicDamage>。</mainText>",
+            "levelUp": [
+                {
+                    "name": "持续伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "26/23/20/17/14"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MaxRange": [
+                    800
+                ],
+                "MaximumTicks": [
+                    5
+                ],
+                "MinRange": [
+                    300
+                ],
+                "TickAmount": [
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_CorkiE",
+            "name": "格林机枪",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_gatlinggun.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 法力",
+            "range": [
+                600
+            ],
+            "summary": "库奇使用格林机枪扫射他面前锥形范围内的敌人，造成伤害并削减敌人护甲。",
+            "description": "库奇使用格林机枪扫射他面前锥形范围内的敌人4秒，每秒造成20/32/44/56/68 (+40% 额外攻击力)物理伤害并削减敌人2/4/6/8/10护甲。该护甲削减效果可以叠层并且持续2秒。(最大伤害：80/128/176/224/272 (+160% 额外攻击力))",
+            "markup": "库奇使用格林机枪扫射他面前锥形范围内的敌人<number of=\"ActiveDuration\">4</number>秒，每秒造成<physicalDamage><number of=\"{5f73bdfe}\">20/32/44/56/68 (+40% 额外攻击力)</number>物理伤害</physicalDamage>并<status>削减敌人<number of=\"ArmorMod\" times=\"-1\">2/4/6/8/10</number>护甲</status>。该护甲削减效果可以叠层并且持续<number of=\"ShredDuration\">2</number>秒。(最大伤害：<physicalDamage><number of=\"{442d07f7}\">80/128/176/224/272 (+160% 额外攻击力)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "20/32/44/56/68"
+                },
+                {
+                    "name": "护甲削减",
+                    "text": "2/4/6/8/10"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADperSecond": [
+                    0.4
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "ArmorMod": [
+                    -2,
+                    -4,
+                    -6,
+                    -8,
+                    -10
+                ],
+                "BaseDPS": [
+                    20,
+                    32,
+                    44,
+                    56,
+                    68
+                ],
+                "ShredDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "{442d07f7}": {
+                    "text": "80/128/176/224/272 (+160% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                128,
+                                176,
+                                224,
+                                272
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% 额外攻击力",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "{5f73bdfe}": {
+                    "text": "20/32/44/56/68 (+40% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                32,
+                                44,
+                                56,
+                                68
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 额外攻击力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_CorkiR",
+            "name": "火箭轰击",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_missilebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                1.2
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 法力",
+            "charges": [
+                7
+            ],
+            "recharge": [
+                12,
+                10,
+                8
+            ],
+            "range": [
+                1225
+            ],
+            "summary": "库奇朝着他的目标地点发射一枚导弹。导弹会在命中第一个敌人后爆炸，并对目标周围单位造成伤害。有些导弹将是超级导弹，可造成额外伤害。",
+            "description": "库奇朝着他的目标地点发射一枚导弹，该导弹会在命中第一个敌人后爆炸。每枚导弹在一个区域内造成120/190/260 (+20% 攻击力) (+30% 法术强度)魔法伤害。\n这个技能拥有7层充能(12/10/8秒充能时间)。\n每第3枚导弹将是超级导弹，转而造成180/285/390 (+30% 攻击力) (+45% 法术强度)魔法伤害。",
+            "markup": "库奇朝着他的目标地点发射一枚导弹，该导弹会在命中第一个敌人后爆炸。每枚导弹在一个区域内造成<magicDamage><number of=\"TotalDamage\">120/190/260 (+20% 攻击力) (+30% 法术强度)</number>魔法伤害</magicDamage>。<br><br>这个技能拥有<number of=\"MaxAmmoTooltip\">7</number>层充能(12/10/8秒充能时间)。<br><br>每第3枚导弹将是超级导弹，转而造成<magicDamage><number of=\"{ee130656}\">180/285/390 (+30% 攻击力) (+45% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "120/190/260"
+                },
+                {
+                    "name": "充能时间",
+                    "text": "12/10/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    120,
+                    190,
+                    260
+                ],
+                "MaxAmmoTooltip": [
+                    7
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/190/260 (+20% 攻击力) (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                190,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% 攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{ee130656}": {
+                    "text": "180/285/390 (+30% 攻击力) (+45% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                285,
+                                390
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% 攻击力",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_CorkiR_Missile",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1225
+                    ]
+                },
+                {
+                    "spell": "Jade_CorkiR_Missile2",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1225
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1225
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "普攻",
+        "群体效果"
+    ],
+    "attack": {
+        "castTime": 0.17614695,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_CorkiBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.18,
+            "totalTime": 1.553,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_CorkiCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_CorkiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

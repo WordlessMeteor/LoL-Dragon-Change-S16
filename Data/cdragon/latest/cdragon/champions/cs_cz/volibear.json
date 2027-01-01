@@ -1,0 +1,1230 @@
+{
+    "id": 106,
+    "alias": "Volibear",
+    "name": "Volibear",
+    "title": "Neutuchající bouře",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/106.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.7,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 104,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 70,
+        "manaRegen": 1.25,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VolibearP",
+            "name": "Neutuchající bouře",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_p.png",
+            "ranks": 1,
+            "summary": "Volibear svými útoky a schopnostmi získává bonus k rychlosti útoků, po nasčítání maximálního počtu stupňů budou jeho útoky způsobovat bonusové magické poškození okolním nepřátelům.",
+            "description": "Kdykoliv Volibear způsobí nějaké poškození svou schopností nebo útokem, získá na 6 sek. 5% (+4% / 100 SS) k rychlosti útoků, tento efekt se může nasčítat až 5x.\nPo nasčítání 5 stupňů začnou z Volibearových spárů sršet blesky, jeho útoky díky tomu budou způsobovat cíli a až 4 nejbližším nepřátelům dalších 11–60 (Úroveň 1–18) (+45% SS) (+20% bonusového ÚP) bodů magického poškození.",
+            "markup": "Kdykoliv Volibear způsobí nějaké poškození svou schopností nebo útokem, získá na <number of=\"BuffDuration\">6</number> sek. <attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 SS)</number> k rychlosti útoků</attackSpeed>, tento efekt se může nasčítat až 5x.<br><br>Po nasčítání 5 stupňů začnou z Volibearových spárů sršet blesky, jeho útoky díky tomu budou způsobovat cíli a až 4 nejbližším nepřátelům dalších <magicDamage><number of=\"ChainLightningDamage\">11–60 (Úroveň 1–18) (+45% SS) (+20% bonusového ÚP)</number> bodů magického poškození</magicDamage>.",
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BounceCounterMax": [
+                    5
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "PAttackSpeed": [
+                    0.05
+                ],
+                "PDamageRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "AttackSpeedCalc": {
+                    "text": "5% (+4% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 SS",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "ChainLightningDamage": {
+                    "text": "11–60 (Úroveň 1–18) (+45% SS) (+20% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                11,
+                                12,
+                                13,
+                                15,
+                                17,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SS",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bonusového ÚP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "ChainLightningDamage": {
+                            "text": "11–60 (Úroveň 1–18) (+35% SS) (+20% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        11,
+                                        12,
+                                        13,
+                                        15,
+                                        17,
+                                        19,
+                                        22,
+                                        25,
+                                        28,
+                                        31,
+                                        34,
+                                        37,
+                                        40,
+                                        44,
+                                        48,
+                                        52,
+                                        56,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% SS",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% bonusového ÚP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kdykoliv Volibear způsobí nějaké poškození svou schopností nebo útokem, získá na 6 sek. 5% (+4% / 100 SS) k rychlosti útoků, tento efekt se může nasčítat až 5x.\nPo nasčítání 5 stupňů začnou z Volibearových spárů sršet blesky, jeho útoky díky tomu budou způsobovat cíli a až 4 nejbližším nepřátelům dalších 11–60 (Úroveň 1–18) (+35% SS) (+20% bonusového ÚP) bodů magického poškození.",
+                    "markup": "Kdykoliv Volibear způsobí nějaké poškození svou schopností nebo útokem, získá na <number of=\"BuffDuration\">6</number> sek. <attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 SS)</number> k rychlosti útoků</attackSpeed>, tento efekt se může nasčítat až 5x.<br><br>Po nasčítání 5 stupňů začnou z Volibearových spárů sršet blesky, jeho útoky díky tomu budou způsobovat cíli a až 4 nejbližším nepřátelům dalších <magicDamage><number of=\"ChainLightningDamage\">11–60 (Úroveň 1–18) (+35% SS) (+20% bonusového ÚP)</number> bodů magického poškození</magicDamage>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VolibearQ",
+            "name": "Hromová rána",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Volibear získá bonus k rychlosti pohybu při přesunu směrem k nepřátelům a prvního protivníka, na kterého zaútočí, omráčí a způsobí mu poškození.",
+            "description": "Volibear získá na 4 sek. 12/15.5/19/22.5/26% k rychlosti pohybu, při přesunu k nepřátelským šampionům se tato hodnota zdvojnásobí na 24/31/38/45/52%. Dokud na Volibeara tento efekt působí, svým následujícím útokem způsobí cíli 10/20/30/40/50 (+100% ÚP) (+160% bonusového ÚP) bodů fyzického poškození a na 1 sek. jej omráčí.\nPokud nějaký nepřítel Volibeara znehybní dřív, než stačí omráčit svůj cíl, rozzuří se a schopnost se předčasně ukončí, zároveň se tím ale obnoví její přebíjecí doba.",
+            "details": "Volibear pro tento útok získá 25 k dosahu útoků.",
+            "markup": "Volibear získá na <number of=\"Duration\">4</number> sek. <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> k rychlosti pohybu</speed>, při přesunu k nepřátelským šampionům se tato hodnota zdvojnásobí na <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed>. Dokud na Volibeara tento efekt působí, svým následujícím útokem způsobí cíli <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% ÚP) (+160% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a na <number of=\"StunDuration\">1</number> sek. jej <status>omráčí</status>.<br><br>Pokud nějaký nepřítel Volibeara <status>znehybní</status> dřív, než stačí <status>omráčit</status> svůj cíl, rozzuří se a schopnost se předčasně ukončí, zároveň se tím ale obnoví její přebíjecí doba.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "12/15.5/19/22.5/26%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusADRatio": [
+                    1.6
+                ],
+                "BonusRange": [
+                    25
+                ],
+                "CDReset": [
+                    0
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxSpeed": [
+                    0.24,
+                    0.31,
+                    0.38,
+                    0.45,
+                    0.52
+                ],
+                "MinSpeed": [
+                    0.12,
+                    0.155,
+                    0.19,
+                    0.225,
+                    0.26
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ADRatioTooltip": {
+                    "text": "160% bonusového ÚP",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "160% bonusového ÚP",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "10/20/30/40/50 (+100% ÚP) (+160% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% bonusového ÚP",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxSpeedCalc": {
+                    "text": "24/31/38/45/52%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.31,
+                                0.38,
+                                0.45,
+                                0.52
+                            ]
+                        }
+                    ]
+                },
+                "MinSpeedCalc": {
+                    "text": "12/15.5/19/22.5/26%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.155,
+                                0.19,
+                                0.225,
+                                0.26
+                            ]
+                        }
+                    ]
+                },
+                "{10404951}": {
+                    "text": "10/20/30/40/50 (+160% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% bonusového ÚP",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioTooltip": {
+                            "text": "100% bonusového ÚP",
+                            "parts": [
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bonusového ÚP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "CalculatedDamage": {
+                            "text": "10/20/30/40/50 (+100% ÚP) (+100% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% ÚP",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bonusového ÚP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "{10404951}": {
+                            "text": "10/20/30/40/50 (+100% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bonusového ÚP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear získá na 4 sek. 12/15.5/19/22.5/26% k rychlosti pohybu, při přesunu k nepřátelským šampionům se tato hodnota zdvojnásobí na 24/31/38/45/52%. Dokud na Volibeara tento efekt působí, svým následujícím útokem způsobí cíli 10/20/30/40/50 (+100% ÚP) (+100% bonusového ÚP) bodů fyzického poškození a na 1 sek. jej omráčí.\nPokud nějaký nepřítel Volibeara znehybní dřív, než stačí omráčit svůj cíl, rozzuří se a schopnost se předčasně ukončí, zároveň se tím ale obnoví její přebíjecí doba.",
+                    "markup": "Volibear získá na <number of=\"Duration\">4</number> sek. <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> k rychlosti pohybu</speed>, při přesunu k nepřátelským šampionům se tato hodnota zdvojnásobí na <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed>. Dokud na Volibeara tento efekt působí, svým následujícím útokem způsobí cíli <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% ÚP) (+100% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a na <number of=\"StunDuration\">1</number> sek. jej <status>omráčí</status>.<br><br>Pokud nějaký nepřítel Volibeara <status>znehybní</status> dřív, než stačí <status>omráčit</status> svůj cíl, rozzuří se a schopnost se předčasně ukončí, zároveň se tím ale obnoví její přebíjecí doba."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VolibearW",
+            "name": "Zběsilé potrhání",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Volibear způsobí nepříteli poškození, aplikuje na něj zásahové efekty a označí ho. Pokud sešle tuto schopnost znovu na tentýž cíl, způsobí mu bonusové poškození a sám se vyléčí.",
+            "description": "Volibear potrhá nepřítele, čímž mu způsobí 5/30/55/80/105 (+110% ÚP) (+6% bonusového zdraví) bodů fyzického poškození a na 8 sek. jej označí.\nPokud je tato schopnost použita na označený cíl, zvýší se poškození na 7.5/45/82.5/120/157.5 (+165% ÚP) (+1.25/7.5/13.75/20/26.25% bonusového ÚP) (+9% bonusového zdraví) (+0.275% ÚP × bonusového ÚP) (+0.015% bonusového ÚP × bonusového zdraví) bodů a Volibear si obnoví 20/35/50/65/80 zdraví plus 8/11/14/17/20% chybějícího zdraví.",
+            "details": "Posílené poškození se zvyšuje v závislosti na (násobitel poškození: 150% + 25%)\nTato schopnost aplikuje zásahové efekty.\nPři použití proti poskokům má léčení 50% účinnost.",
+            "markup": "Volibear potrhá nepřítele, čímž mu způsobí <physicalDamage><number of=\"TotalDamage\">5/30/55/80/105 (+110% ÚP) (+6% bonusového zdraví)</number> bodů fyzického poškození</physicalDamage> a na <number of=\"MarkDuration\">8</number> sek. jej označí.<br><br>Pokud je tato schopnost použita na označený cíl, zvýší se poškození na <physicalDamage><number of=\"EmpoweredDamage\">7.5/45/82.5/120/157.5 (+165% ÚP) (+1.25/7.5/13.75/20/26.25% bonusového ÚP) (+9% bonusového zdraví) (+0.275% ÚP × bonusového ÚP) (+0.015% bonusového ÚP × bonusového zdraví)</number> bodů</physicalDamage> a Volibear si obnoví <healing><number of=\"BaseHeal\">20/35/50/65/80</number> zdraví plus <number of=\"PercentMissingHealthHealingRatio\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> chybějícího zdraví</healing>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "5/30/55/80/105"
+                },
+                {
+                    "name": "Základní léčení",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Procento chybějícího zdraví",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    30,
+                    55,
+                    80,
+                    105
+                ],
+                "BaseHeal": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BonusHealthRatio": [
+                    0.06
+                ],
+                "HealPercent": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinionAndMonsterMod": [
+                    0.5
+                ],
+                "W2BonusADDamageMultiplier": [
+                    0.0025
+                ],
+                "W2DamageMultiplier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "7.5/45/82.5/120/157.5 (+165% ÚP) (+1.25/7.5/13.75/20/26.25% bonusového ÚP) (+9% bonusového zdraví) (+0.275% ÚP × bonusového ÚP) (+0.015% bonusového ÚP × bonusového zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                45,
+                                82.5,
+                                120,
+                                157.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "165% ÚP",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus ad",
+                            "text": "0.275% ÚP × bonusového ÚP",
+                            "values": [
+                                0.00275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.25/7.5/13.75/20/26.25% bonusového ÚP",
+                            "values": [
+                                0.0125,
+                                0.075,
+                                0.1375,
+                                0.2,
+                                0.2625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus health",
+                            "text": "0.015% bonusového ÚP × bonusového zdraví",
+                            "values": [
+                                0.00015
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "9% bonusového zdraví",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentMissingHealthHealingRatio": {
+                    "text": "8/11/14/17/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "5/30/55/80/105 (+110% ÚP) (+6% bonusového zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                30,
+                                55,
+                                80,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% ÚP",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "6% bonusového zdraví",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VolibearE",
+            "name": "Roztržení oblohy",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Volibear přivolá na zvolenou pozici blesk, který zasaženým nepřátelům způsobí poškození a zpomalí je, a pokud se Volibear sám nachází v oblasti výbuchu, získá štít.",
+            "description": "Volibear vyvolá bouřkový mrak, ze kterého vystřelí blesk, jenž způsobí magické poškození ve výši 80/110/140/170/200 (+70% SS) bodů plus 11/12/13/14/15% maximálního zdraví a na 2 sek. cíle zpomalí o 40%.\nPokud se Volibear nachází v oblasti výbuchu, získá na 3 sek. štít o síle 75% SS bodů plus 14% maximálního zdraví.",
+            "details": "Jiným jednotkám než šampionům může schopnost způsobit maximálně 150/265/380/495/610 (+70% SS) bodů poškození.",
+            "markup": "Volibear vyvolá bouřkový mrak, ze kterého vystřelí blesk, jenž způsobí <magicDamage>magické poškození ve výši <number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% SS)</number> bodů plus <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> maximálního zdraví</magicDamage> a na <number of=\"SlowDuration\">2</number> sek. cíle <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>.<br><br>Pokud se Volibear nachází v oblasti výbuchu, získá na <number of=\"ShieldDuration\">3</number> sek. <shield>štít o síle <number of=\"ShieldAPRatioTooltip\">75% SS</number> bodů plus <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">14%</number> maximálního zdraví</shield>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Procentní poškození",
+                    "text": "11/12/13/14/15%"
+                },
+                {
+                    "name": "Maximální poškození příšerám",
+                    "text": "150/265/380/495/610"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCapBase": [
+                    150,
+                    265,
+                    380,
+                    495,
+                    610
+                ],
+                "PercentDamage": [
+                    0.11,
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15
+                ],
+                "ShieldAPRatio": [
+                    0.75
+                ],
+                "ShieldAmount": [
+                    0.14
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "APRatioTooltip": {
+                    "text": "70% SS",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "80/110/140/170/200 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150/265/380/495/610 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                265,
+                                380,
+                                495,
+                                610
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAPRatioTooltip": {
+                    "text": "75% SS",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% SS",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "75% SS (+14% maximálního zdraví)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% SS",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "14% maximálního zdraví",
+                            "values": [
+                                0.14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "80/110/140/170/200 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShieldAmount": [
+                            0.11
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValue": {
+                            "text": "75% SS (+11% maximálního zdraví)",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "75% SS",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "11% maximálního zdraví",
+                                    "values": [
+                                        0.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear vyvolá bouřkový mrak, ze kterého vystřelí blesk, jenž způsobí magické poškození ve výši 80/110/140/170/200 (+70% SS) bodů plus 11/12/13/14/15% maximálního zdraví a na 2 sek. cíle zpomalí o 40%.\nPokud se Volibear nachází v oblasti výbuchu, získá na 3 sek. štít o síle 75% SS bodů plus 11% maximálního zdraví.",
+                    "markup": "Volibear vyvolá bouřkový mrak, ze kterého vystřelí blesk, jenž způsobí <magicDamage>magické poškození ve výši <number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% SS)</number> bodů plus <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> maximálního zdraví</magicDamage> a na <number of=\"SlowDuration\">2</number> sek. cíle <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>.<br><br>Pokud se Volibear nachází v oblasti výbuchu, získá na <number of=\"ShieldDuration\">3</number> sek. <shield>štít o síle <number of=\"ShieldAPRatioTooltip\">75% SS</number> bodů plus <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">11%</number> maximálního zdraví</shield>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VolibearR",
+            "name": "Zvěstovatel bouře",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                135,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Volibear skočí na zvolenou pozici, získá bonus ke zdraví a nepřátelům pod sebou způsobí poškození a zpomalí je. Nepřátelské věže poblíž místa jeho dopadu se dočasně deaktivují.",
+            "description": "Volibear se přemění, skočí a na následujících 12 sek. získá 175/350/525 zdraví a 50 k dosahu útoků.\nPo dopadu Volibear rozdrtí zem, deaktivuje na 2/3/4 sek. okolní věže a způsobí jim 300/500/700 (+125% SS) (+250% bonusového ÚP) bodů fyzického poškození. Okolní nepřátelé budou zpomaleni o 50%, tento postih během 1 sekundy postupně zmizí. Protivníci, kteří se nacházejí přímo pod Volibearem, utrpí 300/500/700 (+125% SS) (+250% bonusového ÚP) bodů fyzického poškození.",
+            "markup": "Volibear se přemění, skočí a na následujících <number of=\"TransformDuration\">12</number> sek. získá <healing><number of=\"HealthAmount\">175/350/525</number> zdraví</healing> a <number of=\"BonusAttackRange\">50</number> k dosahu útoků.<br><br>Po dopadu Volibear rozdrtí zem, <status>deaktivuje</status> na <number of=\"TowerDisableDuration\">2/3/4</number> sek. okolní věže a způsobí jim <physicalDamage><number of=\"TowerDamageTooltip\">300/500/700 (+125% SS) (+250% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>. Okolní nepřátelé budou <status>zpomaleni</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>, tento postih během 1 sekundy postupně zmizí. Protivníci, kteří se nacházejí přímo pod Volibearem, utrpí <physicalDamage><number of=\"SweetSpotDamageTooltip\">300/500/700 (+125% SS) (+250% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "Bonusové zdraví",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Trvání deaktivace věže",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "160/135/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.25
+                ],
+                "BonusAttackRange": [
+                    50
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "HealthAmount": [
+                    175,
+                    350,
+                    525
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SweetSpotDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDisableDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "TransformDuration": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ADRatio": {
+                    "text": "250% bonusového ÚP",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "250% bonusového ÚP",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "APRatioTooltip": {
+                    "text": "125% SS",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "125% SS",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "SweetSpotDamageTooltip": {
+                    "text": "300/500/700 (+125% SS) (+250% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% SS",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% bonusového ÚP",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TowerDamageTooltip": {
+                    "text": "300/500/700 (+125% SS) (+250% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% SS",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% bonusového ÚP",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{4402b0fa}": {
+                    "text": "300/500/700 (+125% SS) (+250% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% SS",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% bonusového ÚP",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{d9a2963e}": {
+                    "text": "175/350/525",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duelista",
+        "Odolnost"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02048
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VolibearBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "VolibearCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttackTower",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

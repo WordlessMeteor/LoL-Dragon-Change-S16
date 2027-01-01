@@ -1,0 +1,1034 @@
+{
+    "id": 126,
+    "alias": "Jayce",
+    "name": "Jayce",
+    "title": "Obránce zítřka",
+    "roles": [
+        "fighter",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/126.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 200,
+        "armor": 22,
+        "armorPerLevel": 5,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 4.25,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 109,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 375,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JaycePassive",
+            "name": "Magitechnický kondenzátor",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycep_melee.png",
+            "ranks": 1,
+            "summary": "Když si Jayce vymění zbraně, získá na chvíli bonus k rychlosti pohybu.",
+            "description": "Jayce může od 1. úrovně pomocí schopnosti Rtuťové dělo / Rtuťové kladivo přepínat mezi zbraní pro použití nablízko a na dálku. Výměnou zbraní se změní i jeho schopnosti a navíc tím na 0.75 sek. získá 30 k rychlosti pohybu.",
+            "markup": "Jayce může od 1. úrovně pomocí schopnosti <spellName>Rtuťové dělo / Rtuťové kladivo</spellName> přepínat mezi zbraní pro použití nablízko a na dálku. Výměnou zbraní se změní i jeho schopnosti a navíc tím na <number of=\"MovementSpeedDuration\">0.75</number> sek. získá <speed><number of=\"FlatMovementSpeed\">30</number> k rychlosti pohybu</speed>.",
+            "values": {
+                "FlatMovementSpeed": [
+                    30
+                ],
+                "MovementSpeedDuration": [
+                    0.75
+                ]
+            },
+            "missiles": [
+                {
+                    "spell": "JaycePassiveRangedAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        485.6
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JayceToTheSkies",
+            "name": "K oblakům! / Šokový výboj",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Postoj s kladivem: Přiskočí k nepříteli, přičemž nepřátelům způsobí fyzické poškození a také je zpomalí.\nPostoj s dělem: Vystřelí elektrickou kouli, která vybuchne po zásahu nepřítele (nebo když dorazí na konec své cesty) a způsobí fyzické poškození všem zasaženým nepřátelům.",
+            "description": "Rtuťové kladivo: Jayce přiskočí k nepříteli, způsobí okolním nepřátelům 60/110/160/210/260/310 (+135% bonusového ÚP) bodů fyzického poškození a na 2 sek. je zpomalí o 35/40/45/50/55/60%.",
+            "details": "Příšerám v džungli způsobuje tato schopnost 10 bodů bonusového poškození.",
+            "markup": "<keywordMajor>Rtuťové kladivo:</keywordMajor> Jayce přiskočí k nepříteli, způsobí okolním nepřátelům <physicalDamage><number of=\"Damage\">60/110/160/210/260/310 (+135% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a na <number of=\"SlowDuration\">2</number> sek. je <status>zpomalí</status> o <number of=\"Slow\" times=\"-100\" unit=\"%\">35/40/45/50/55/60%</number>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/110/160/210/260/310"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "16/14/12/10/8/6"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "35/40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "MonsterBonusDamage": [
+                    10
+                ],
+                "Slow": [
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/110/160/210/260/310 (+135% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% bonusového ÚP",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "JayceShockBlast",
+                    "name": "Šokový výboj",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        8
+                    ],
+                    "cost": [
+                        55,
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "55/60/65/70/75/80 Mana",
+                    "range": [
+                        1050
+                    ],
+                    "summary": "Vystřelí elektrickou kouli, která vybuchne po zásahu nepřítele (nebo když dorazí na konec své cesty) a způsobí fyzické poškození všem nepřátelům v oblasti výbuchu.",
+                    "description": "Rtuťové dělo: Jayce vystřelí elektrickou kouli, která prvnímu zasaženému nepříteli a všem okolním protivníkům způsobí 80/121/162/203/244/285 (+130% bonusového ÚP) bodů fyzického poškození. Pokud koule proletí skrz portál ze schopnosti Urychlovací brána, prodlouží se její dosah, zvýší se jí rychlost a způsobené poškození vzroste na 112/169.4/226.8/284.2/341.6/399 (+182% bonusového ÚP) bodů.",
+                    "details": "Příšerám v džungli způsobuje tato schopnost 10 bodů bonusového poškození.",
+                    "markup": "<keywordMajor>Rtuťové dělo</keywordMajor>: Jayce vystřelí elektrickou kouli, která prvnímu zasaženému nepříteli a všem okolním protivníkům způsobí <physicalDamage><number of=\"Damage\">80/121/162/203/244/285 (+130% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>. Pokud koule proletí skrz portál ze schopnosti <spellName>Urychlovací brána</spellName>, prodlouží se její dosah, zvýší se jí rychlost a způsobené poškození vzroste na <physicalDamage><number of=\"EmpoweredDamage\">112/169.4/226.8/284.2/341.6/399 (+182% bonusového ÚP)</number> bodů</physicalDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Poškození",
+                            "text": "80/121/162/203/244/285"
+                        },
+                        {
+                            "name": "Mana pro seslání",
+                            "text": "55/60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ADRatio": [
+                            1.3
+                        ],
+                        "BaseDamage": [
+                            80,
+                            121,
+                            162,
+                            203,
+                            244,
+                            285
+                        ],
+                        "EmpowerMultiplier": [
+                            1.4
+                        ],
+                        "MonsterBonusDamage": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "80/121/162/203/244/285 (+130% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        121,
+                                        162,
+                                        203,
+                                        244,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "130% bonusového ÚP",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "EmpoweredDamage": {
+                            "text": "112/169.4/226.8/284.2/341.6/399 (+182% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        112,
+                                        169.4,
+                                        226.8,
+                                        284.2,
+                                        341.6,
+                                        399
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "182% bonusového ÚP",
+                                    "values": [
+                                        1.82
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.2143,
+                    "missiles": [
+                        {
+                            "spell": "JayceShockBlastMis",
+                            "speed": 1450,
+                            "width": 70,
+                            "castRange": [
+                                1300
+                            ]
+                        },
+                        {
+                            "spell": "JayceShockBlastWallMis",
+                            "speed": 2350,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        1050
+                    ],
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JayceStaticField",
+            "name": "Bleskové pole / Hypervýboj",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                285
+            ],
+            "summary": "Postoj s kladivem: Pasivní efekt: S každým zásahem obnoví manu. Aktivace: Vytvoří pole blesků, které bude několik sekund poškozovat okolní nepřátele.\nPostoj s dělem: Obdrží nával energie, který na několik útoků zvyšuje rychlost útoků na maximum.",
+            "description": "Rtuťové kladivo – pasivní efekt: Útoky Jaycovým kladivem poskytují 15/17/19/21/23/25 many.\nRtuťové kladivo – aktivace: Jayce vytvoří elektrickou auru, která během 4 sek. způsobí 140/200/260/320/380/440 (+100% SS) bodů magického poškození.",
+            "details": "Rtuťové dělo: Jayce nabije naplno své dělo a na další 3 útoky získá maximální rychlost útoků. Tyto útoky způsobují 70/78/86/94/102/110% ÚP bodů fyzického poškození.",
+            "markup": "<keywordMajor>Rtuťové kladivo – pasivní efekt:</keywordMajor> Útoky Jaycovým <keywordMajor>kladivem</keywordMajor> poskytují <scaleMana><number of=\"ManaGain\">15/17/19/21/23/25</number> many</scaleMana>.<br><br><keywordMajor>Rtuťové kladivo – aktivace:</keywordMajor> Jayce vytvoří elektrickou auru, která během <number of=\"Duration\">4</number> sek. způsobí <magicDamage><number of=\"Damage\">140/200/260/320/380/440 (+100% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "140/200/260/320/380/440"
+                },
+                {
+                    "name": "Obnovení many",
+                    "text": "15/17/19/21/23/25"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    140,
+                    200,
+                    260,
+                    320,
+                    380,
+                    440
+                ],
+                "Duration": [
+                    4
+                ],
+                "ManaGain": [
+                    15,
+                    17,
+                    19,
+                    21,
+                    23,
+                    25
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "140/200/260/320/380/440 (+100% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                200,
+                                260,
+                                320,
+                                380,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "JayceHyperCharge",
+                    "name": "Hypervýboj",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        13,
+                        11.4,
+                        9.8,
+                        8.2,
+                        6.6,
+                        5
+                    ],
+                    "cost": [
+                        40
+                    ],
+                    "costText": "40 Mana",
+                    "range": [
+                        50000
+                    ],
+                    "summary": "Obdrží nával energie, který na několik útoků zvyšuje rychlost útoků na maximum.",
+                    "description": "Rtuťové dělo: Jayce nabije naplno své dělo a na další 3 útoky získá maximální rychlost útoků. Tyto útoky způsobují 70/78/86/94/102/110% ÚP bodů fyzického poškození.",
+                    "details": "Rtuťové kladivo – pasivní efekt: Útoky Jaycovým kladivem poskytují 15/17/19/21/23/25 many.\nRtuťové kladivo – aktivace: Jayce vytvoří elektrickou auru, která během 4 sek. způsobí 140/200/260/320/380/440 (+100% SS) bodů magického poškození.",
+                    "markup": "<keywordMajor>Rtuťové dělo:</keywordMajor> Jayce nabije naplno své dělo a na další <number of=\"NumAttacks\">3</number> útoky získá maximální <attackSpeed>rychlost útoků</attackSpeed>. Tyto útoky způsobují <physicalDamage><number of=\"ActualDamage\">70/78/86/94/102/110% ÚP</number> bodů fyzického poškození</physicalDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Poškození za výstřel",
+                            "text": "70/78/86/94/102/110%"
+                        },
+                        {
+                            "name": "Přebíjecí doba",
+                            "text": "13/11.4/9.8/8.2/6.6/5"
+                        }
+                    ],
+                    "values": {
+                        "DamagePerc": [
+                            0.7,
+                            0.78,
+                            0.86,
+                            0.94,
+                            1.02,
+                            1.1
+                        ],
+                        "Duration": [
+                            3.6
+                        ],
+                        "NumAttacks": [
+                            3
+                        ],
+                        "PercentIncreasedAS": [
+                            3.6
+                        ]
+                    },
+                    "formulas": {
+                        "ActualDamage": {
+                            "text": "70/78/86/94/102/110% ÚP",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "70/78/86/94/102/110% ÚP",
+                                    "values": [
+                                        0.7,
+                                        0.78,
+                                        0.86,
+                                        0.94,
+                                        1.02,
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "URF": {
+                            "values": {
+                                "PercentIncreasedAS": [
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "JayceHyperChargeRangedAttack",
+                            "speed": 1800,
+                            "castRange": [
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                284.6
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        50000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                285
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JayceThunderingBlow",
+            "name": "Hromový úder / Urychlovací brána",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                240
+            ],
+            "summary": "Postoj s kladivem: Způsobí nepříteli magické poškození a na krátkou vzdálenost ho odhodí.\nPostoj s dělem: Umístí Urychlovací bránu, která zvýší rychlost pohybu všem spojeneckým šampionům, kteří jí projdou. Pokud je skrz bránu vystřelen Šokový výboj, zvýší se rychlost, dosah i poškození střely.",
+            "description": "Rtuťové kladivo: Jayce máchne svým kladivem, odhodí zpět svůj cíl a způsobí mu magické poškození ve výši 100% bonusového ÚP bodů plus 8/10.8/13.6/16.4/19.2/22% maximálního zdraví.",
+            "details": "Příšerám v džungli způsobí máchnutí kladivem maximálně 200/300/400/500/600/700 bodů magického poškození.",
+            "markup": "<keywordMajor>Rtuťové kladivo</keywordMajor>: Jayce máchne svým kladivem, <status>odhodí zpět</status> svůj cíl a způsobí mu <magicDamage>magické poškození ve výši <number of=\"FlatDamage\">100% bonusového ÚP</number> bodů plus <number of=\"PercHPDamage\" times=\"100\" unit=\"%\">8/10.8/13.6/16.4/19.2/22%</number> maximálního zdraví</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "% maximálního zdraví",
+                    "text": "8/10.8/13.6/16.4/19.2/22%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "20/18/16/14/12/10"
+                },
+                {
+                    "name": "Maximální poškození příšerám",
+                    "text": "200/300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "KnockbackDistance": [
+                    600
+                ],
+                "KnockbackDuration": [
+                    0.35
+                ],
+                "MonsterCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "PercHPDamage": [
+                    0.08,
+                    0.108,
+                    0.136,
+                    0.164,
+                    0.192,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "100% bonusového ÚP",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "JayceAccelerationGate",
+                    "name": "Urychlovací brána",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        16
+                    ],
+                    "cost": [
+                        50
+                    ],
+                    "costText": "50 Mana",
+                    "range": [
+                        685
+                    ],
+                    "summary": "Umístí Urychlovací bránu, jež zvýší rychlost pohybu všem spojeneckým šampionům, kteří jí projdou.\nPokud je skrz bránu vystřelen Šokový výboj, zvýší se rychlost, dosah i poškození střely.",
+                    "description": "Rtuťové dělo: Jayce na 4 sek. umístí urychlovací bránu. Spojenečtí šampioni, kteří skrz ni projdou, získají 35/40/45/50/55/60% k rychlosti pohybu, tento bonus během 3 sek. postupně odezní.",
+                    "details": "Rtuťové kladivo: Jayce máchne svým kladivem, odhodí zpět svůj cíl a způsobí mu magické poškození ve výši 100% bonusového ÚP bodů plus 8/10.8/13.6/16.4/19.2/22% maximálního zdraví.",
+                    "markup": "<keywordMajor>Rtuťové dělo</keywordMajor>: Jayce na <number of=\"Duration\">4</number> sek. umístí urychlovací bránu. Spojenečtí šampioni, kteří skrz ni projdou, získají <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">35/40/45/50/55/60%</number> k rychlosti pohybu</speed>, tento bonus během <number of=\"HasteDuration\">3</number> sek. postupně odezní.",
+                    "levelUp": [
+                        {
+                            "name": "Rychlost pohybu",
+                            "text": "35/40/45/50/55/60%"
+                        }
+                    ],
+                    "values": {
+                        "Duration": [
+                            4
+                        ],
+                        "GateVisionSegments": [
+                            10
+                        ],
+                        "GateWidth": [
+                            750
+                        ],
+                        "HasteDuration": [
+                            3
+                        ],
+                        "MovementSpeed": [
+                            0.35,
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ],
+                        "ShockBlastAmp": [
+                            0.4
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        685
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                240
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JayceStanceHtG",
+            "name": "Rtuťové dělo / Rtuťové kladivo",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_ranged.png",
+            "ranks": 3,
+            "cooldown": [
+                6
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                600
+            ],
+            "summary": "Postoj s kladivem: Transformuje Rtuťové kladivo na Rtuťové dělo, které získá nové schopnosti a zvýšený dosah. Jeho první útok v této formě cíli sníží brnění a odolnost vůči magii.\nPostoj s dělem: Transformuje Rtuťové dělo na Rtuťové kladivo, které získá nové schopnosti a zvýší brnění a odolnost vůči magii. Jeho první útok v této formě způsobí dodatečné magické poškození.",
+            "description": "Rtuťové kladivo: Jayce přemění svou zbraň na Rtuťové dělo, čímž prodlouží dosah svých útoků a získá nové schopnosti. Jaycův příští útok připraví cíl na 5 sek. o 20/25/30/35% (Úroveň 1/6/11/16) brnění a odolnosti vůči magii.",
+            "details": "Rtuťové dělo: Jayce přemění svou zbraň na Rtuťové kladivo, čímž bude bojovat na kontaktní vzdálenost, získá nové schopnosti a obdrží 5/12/19/26 (Úroveň 1/6/11/16) (+7.5% bonusového ÚP) k hodnotám brnění a odolnosti vůči magii. Jaycův příští útok způsobí dodatečných 25/60/95/130 (Úroveň 1/6/11/16) (+30% bonusového ÚP) bodů magického poškození.",
+            "markup": "<keywordMajor>Rtuťové kladivo:</keywordMajor> Jayce přemění svou zbraň na <keywordMajor>Rtuťové dělo</keywordMajor>, čímž prodlouží dosah svých útoků a získá nové schopnosti. Jaycův příští útok připraví cíl na <number of=\"ShredDuration\">5</number> sek. o <scaleArmor><number of=\"RangedFormShred\" times=\"100\" unit=\"%\">20/25/30/35% (Úroveň 1/6/11/16)</number> brnění</scaleArmor> a <scaleMR>odolnosti vůči magii</scaleMR>.",
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "RangedFormRangeIncrease": [
+                    375
+                ],
+                "ShredDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "25/60/95/130 (Úroveň 1/6/11/16) (+30% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                95,
+                                95,
+                                95,
+                                95,
+                                95,
+                                130,
+                                130,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% bonusového ÚP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RangedFormShred": {
+                    "text": "20/25/30/35% (Úroveň 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.35,
+                                0.35,
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "Resists": {
+                    "text": "5/12/19/26 (Úroveň 1/6/11/16) (+7.5% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                26,
+                                26,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% bonusového ÚP",
+                            "values": [
+                                0.075
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "JayceStanceGtH",
+                    "name": "Rtuťové kladivo / Rtuťové dělo",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_melee.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "Bez ceny pro seslání",
+                    "range": [
+                        600
+                    ],
+                    "summary": "Transformuje Rtuťové dělo na Rtuťové kladivo, které získá nové schopnosti a zvýší brnění a odolnost vůči magii. Jeho první útok v této formě způsobí dodatečné magické poškození.",
+                    "description": "Rtuťové dělo: Jayce přemění svou zbraň na Rtuťové kladivo, čímž bude bojovat na kontaktní vzdálenost, získá nové schopnosti a obdrží 5/12/19/26 (Úroveň 1/6/11/16) (+7.5% bonusového ÚP) k hodnotám brnění a odolnosti vůči magii. Jaycův příští útok způsobí dodatečných 25/60/95/130 (Úroveň 1/6/11/16) (+30% bonusového ÚP) bodů magického poškození.",
+                    "details": "Rtuťové kladivo: Jayce přemění svou zbraň na Rtuťové dělo, čímž prodlouží dosah svých útoků a získá nové schopnosti. Jaycův příští útok připraví cíl na 5 sek. o 20/25/30/35% (Úroveň 1/6/11/16) brnění a odolnosti vůči magii.",
+                    "markup": "<keywordMajor>Rtuťové dělo:</keywordMajor> Jayce přemění svou zbraň na <keywordMajor>Rtuťové kladivo</keywordMajor>, čímž bude bojovat na kontaktní vzdálenost, získá nové schopnosti a obdrží <scaleArmor><number of=\"JayceStanceHtG:Resists\">5/12/19/26 (Úroveň 1/6/11/16) (+7.5% bonusového ÚP)</number> k hodnotám brnění</scaleArmor> a <scaleMR>odolnosti vůči magii</scaleMR>. Jaycův příští útok způsobí dodatečných <magicDamage><number of=\"JayceStanceHtG:Damage\">25/60/95/130 (Úroveň 1/6/11/16) (+30% bonusového ÚP)</number> bodů magického poškození</magicDamage>.",
+                    "formulas": {
+                        "JayceStanceHtG:Damage": {
+                            "text": "25/60/95/130 (Úroveň 1/6/11/16) (+30% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        130,
+                                        130,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "30% bonusového ÚP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "JayceStanceHtG:Resists": {
+                            "text": "5/12/19/26 (Úroveň 1/6/11/16) (+7.5% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        26,
+                                        26,
+                                        26
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7.5% bonusového ÚP",
+                                    "values": [
+                                        0.075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        600
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Proměňování",
+        "Dlouhý dosah"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02459
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.02148
+        }
+    ],
+    "attack": {
+        "castTime": 0.1443769
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JayceBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "JayceCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,926 @@
+{
+    "id": 31,
+    "alias": "Chogath",
+    "name": "Чо'Гат",
+    "title": "Ужас Бездны",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/31.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 4.5,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.44,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 644,
+        "healthPerLevel": 94,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 270,
+        "manaPerLevel": 60,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Carnivore",
+            "name": "Плотоядность",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_tailspike.png",
+            "ranks": 1,
+            "summary": "Каждый раз, когда Чо'Гат убивает бойца, он восстанавливает себе здоровье и ману. Величина восстановления растет с уровнем Чо'Гата.",
+            "description": "При убийстве врага Чо'Гат восстанавливает 18–52 (Уровень 1–18) здоровья и 4.72–9.48 (Уровень 1–18) маны.",
+            "markup": "При убийстве врага Чо'Гат восстанавливает <scaleLevel><number of=\"ChogathCarnivoreHeal\">18–52 (Уровень 1–18)</number></scaleLevel> здоровья и <scaleLevel><number of=\"ChogathCarnivoreMana\">4.72–9.48 (Уровень 1–18)</number></scaleLevel> маны.",
+            "formulas": {
+                "ChogathCarnivoreHeal": {
+                    "text": "18–52 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                18,
+                                20,
+                                22,
+                                24,
+                                26,
+                                28,
+                                30,
+                                32,
+                                34,
+                                36,
+                                38,
+                                40,
+                                42,
+                                44,
+                                46,
+                                48,
+                                50,
+                                52
+                            ]
+                        }
+                    ]
+                },
+                "ChogathCarnivoreMana": {
+                    "text": "4.72–9.48 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4.72,
+                                5,
+                                5.28,
+                                5.56,
+                                5.84,
+                                6.12,
+                                6.4,
+                                6.68,
+                                6.96,
+                                7.24,
+                                7.52,
+                                7.8,
+                                8.08,
+                                8.36,
+                                8.64,
+                                8.92,
+                                9.2,
+                                9.48
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Rupture",
+            "name": "Пролом",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_spikeslam.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Мана",
+            "range": [
+                950
+            ],
+            "summary": "Пронзает землю в указанной области, подбрасывая в воздух врагов и замедляя их.",
+            "description": "Чо'Гат пронзает землю, подбрасывая врагов на 1 сек., а также нанося им 80/135/190/245/300 (+100% силы умений) магического урона и замедляя на 60% на 1.5 сек.",
+            "markup": "Чо'Гат пронзает землю, <status>подбрасывая</status> врагов на 1 сек., а также нанося им <magicDamage><number of=\"TotalDamageTooltip\">80/135/190/245/300 (+100% силы умений)</number> магического урона</magicDamage> и <status>замедляя</status> на 60% на 1.5 сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "80/135/190/245/300 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340
+                        ],
+                        "SlowAmountPercentage": [
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "100/160/220/280/340 (+100% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% силы умений",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Чо'Гат пронзает землю, подбрасывая врагов на 1 сек., а также нанося им 100/160/220/280/340 (+100% силы умений) магического урона и замедляя на 60% на 1.5 сек.",
+                    "markup": "Чо'Гат пронзает землю, <status>подбрасывая</status> врагов на 1 сек., а также нанося им <magicDamage><number of=\"TotalDamageTooltip\">100/160/220/280/340 (+100% силы умений)</number> магического урона</magicDamage> и <status>замедляя</status> на 60% на 1.5 сек."
+                }
+            },
+            "castTime": 0.672,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FeralScream",
+            "name": "Дикий крик",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_feralscream.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Мана",
+            "range": [
+                300
+            ],
+            "summary": "Чо'Гат издает ужасающий крик, который наносит находящимся перед ним врагам магический урон и заставляет их замолчать на несколько секунд.",
+            "description": "Чо'Гат издает крик, накладывая на врагов безмолвие на 1.6/1.7/1.8/1.9/2 сек. и нанося им 80/130/180/230/280 (+70% силы умений) магического урона.",
+            "markup": "Чо'Гат издает крик, накладывая на врагов <status>безмолвие</status> на 1.6/1.7/1.8/1.9/2 сек. и нанося им <magicDamage><number of=\"TotalDamageTooltip\">80/130/180/230/280 (+70% силы умений)</number> магического урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Продолжительность безмолвия",
+                    "text": "1.6/1.7/1.8/1.9/2"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "80/130/180/230/280 (+70% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.64166665,
+            "castRange": [
+                300
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VorpalSpikes",
+            "name": "Смертоносные шипы",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_chitinousexoplates.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Мана",
+            "recharge": [
+                6
+            ],
+            "range": [
+                40
+            ],
+            "summary": "При каждой автоатаке Чо'Гат выпускает смертоносные шипы, наносящие урон всем врагам перед ним и замедляя их.",
+            "description": "Во время 3 следующих автоатак Чо'Гат выпускает шипы, которые наносят магический урон в размере 30/50/70/90/110 (+30% силы умений) ед. плюс 2.5/2.85/3.2/3.55/3.9% (+0.5% за заряд) от максимального запаса здоровья цели и замедляют на 30/35/40/45/50% (эффект ослабевает в течение 1.5 сек.).",
+            "details": "Заряды Пожирания увеличивают ширину шипов и урон от максимального запаса здоровья на 0.5% за заряд.\nМаксимальный процентный урон от максимального запаса здоровья против монстров – 80/110/140/170/200.",
+            "markup": "Во время 3 следующих автоатак Чо'Гат выпускает шипы, которые наносят <magicDamage>магический урон в размере <number of=\"FlatDamageCalc\">30/50/70/90/110 (+30% силы умений)</number> ед. плюс <number of=\"MaxHealthPercentCalc\" times=\"100\" unit=\"%\">2.5/2.85/3.2/3.55/3.9% (+0.5% за заряд)</number> от максимального запаса здоровья цели</magicDamage> и <status>замедляют</status> на <number of=\"SlowAmountPercentage\" unit=\"%\">30/35/40/45/50%</number> (эффект ослабевает в течение <number of=\"SlowDuration\">1.5</number> сек.).",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Коэффициент урона от макс. запаса здоровья",
+                    "text": "2.5/2.85/3.2/3.55/3.9%"
+                },
+                {
+                    "name": "Урон монстрам",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "FeastStackMultiplier": [
+                    0.5
+                ],
+                "MaximumAttacks": [
+                    3
+                ],
+                "ModifiedMonsterCap": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCap": [
+                    200
+                ],
+                "PercentHealthDamage": [
+                    2.5,
+                    2.85,
+                    3.2,
+                    3.55,
+                    3.9
+                ],
+                "SlowAmountPercentage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "30/50/70/90/110 (+30% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthPercentCalc": {
+                    "text": "2.5/2.85/3.2/3.55/3.9% (+0.5% за заряд)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.0285,
+                                0.032,
+                                0.0355,
+                                0.039
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5% за заряд",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            32,
+                            44,
+                            56,
+                            68,
+                            80
+                        ],
+                        "SlowAmountPercentage": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "FlatDamageCalc": {
+                            "text": "32/44/56/68/80 (+30% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        32,
+                                        44,
+                                        56,
+                                        68,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% силы умений",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Во время 3 следующих автоатак Чо'Гат выпускает шипы, которые наносят магический урон в размере 32/44/56/68/80 (+30% силы умений) ед. плюс 2.5/2.85/3.2/3.55/3.9% (+0.5% за заряд) от максимального запаса здоровья цели и замедляют на 40/45/50/55/60% (эффект ослабевает в течение 1.5 сек.).",
+                    "markup": "Во время 3 следующих автоатак Чо'Гат выпускает шипы, которые наносят <magicDamage>магический урон в размере <number of=\"FlatDamageCalc\">32/44/56/68/80 (+30% силы умений)</number> ед. плюс <number of=\"MaxHealthPercentCalc\" times=\"100\" unit=\"%\">2.5/2.85/3.2/3.55/3.9% (+0.5% за заряд)</number> от максимального запаса здоровья цели</magicDamage> и <status>замедляют</status> на <number of=\"SlowAmountPercentage\" unit=\"%\">40/45/50/55/60%</number> (эффект ослабевает в течение <number of=\"SlowDuration\">1.5</number> сек.)."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "VorpalSpikesMissle",
+                    "speed": 1475,
+                    "width": 170,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle2",
+                    "speed": 1475,
+                    "width": 185,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle3",
+                    "speed": 1475,
+                    "width": 190,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle4",
+                    "speed": 1475,
+                    "width": 205,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle5",
+                    "speed": 1475,
+                    "width": 220,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle6",
+                    "speed": 1475,
+                    "width": 235,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle7",
+                    "speed": 1475,
+                    "width": 250,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                40
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Feast",
+            "name": "Пожирание",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_feast.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                70,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                175
+            ],
+            "summary": "Чо'Гат пожирает врага, нанося ему большое количество чистого урона. Если цель умирает, Чо'Гат растет, получая прибавку к максимальному запасу здоровья.",
+            "description": "Чо'Гат жадно пожирает противника, нанося 300/475/650 (+50% силы умений) (+10% доп. здоровья) чистого урона чемпионам или 1200 (+50% силы умений) (+10% доп. здоровья) урона миньонам и лесным монстрам. Если цель умирает, Чо'Гат получает заряд, от чего он растет, увеличивая свой максимальный запас здоровья на 80/120/160. Пожирая миньонов и неэпических лесных монстров, можно накопить не более 6 зарядов.",
+            "details": "Текущее количество зарядов за миньонов и неэпических лесных монстров: @f3@/6\nДальность атаки и применения Пожирания Чо'Гата увеличивается в зависимости от количества зарядов:\n4.7/6.2/7.7 дальности атаки за заряд (максимум – 75).\n2.5 дальности применения Пожирания за заряд (максимум – 25).",
+            "markup": "Чо'Гат жадно пожирает противника, нанося <trueDamage><number of=\"RDamage\">300/475/650 (+50% силы умений) (+10% доп. здоровья)</number> чистого урона</trueDamage> чемпионам или <trueDamage><number of=\"RMonsterDamage\">1200 (+50% силы умений) (+10% доп. здоровья)</number></trueDamage> урона миньонам и лесным монстрам. Если цель умирает, Чо'Гат получает заряд, от чего он растет, увеличивая свой <healing>максимальный запас здоровья на <number of=\"RHealthPerStack\">80/120/160</number></healing>. Пожирая миньонов и неэпических лесных монстров, можно накопить не более <number of=\"RMinionMaxStacks\">6</number> зарядов.",
+            "levelUp": [
+                {
+                    "name": "Урон чемпионам",
+                    "text": "300/475/650"
+                },
+                {
+                    "name": "Здоровье за заряд",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Дальность атаки за заряд",
+                    "text": "4.7/6.2/7.7"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "80/70/60"
+                }
+            ],
+            "values": {
+                "AttackRangePerStack": [
+                    4.7,
+                    6.2,
+                    7.7
+                ],
+                "CastRangePerStack": [
+                    2.5
+                ],
+                "MaxBonusAttackRange": [
+                    75
+                ],
+                "MaxBonusCastRange": [
+                    25
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ],
+                "RBaseMonsterDamage": [
+                    1200
+                ],
+                "RHealthPerStack": [
+                    80,
+                    120,
+                    160
+                ],
+                "RMinionMaxStacks": [
+                    6
+                ],
+                "RStoneplateRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BonusAttackRange": {
+                    "text": "4.7/6.2/7.7 за заряд",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "4.7/6.2/7.7 за заряд",
+                            "values": [
+                                4.7,
+                                6.2,
+                                7.7
+                            ]
+                        }
+                    ]
+                },
+                "RDamage": {
+                    "text": "300/475/650 (+50% силы умений) (+10% доп. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% доп. здоровья",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "RMonsterDamage": {
+                    "text": "1200 (+50% силы умений) (+10% доп. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% доп. здоровья",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{9f798bd0}": {
+                    "text": "2.5 за заряд",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "2.5 за заряд",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            300,
+                            450,
+                            600
+                        ]
+                    },
+                    "formulas": {
+                        "RDamage": {
+                            "text": "300/450/600 (+50% силы умений) (+10% доп. здоровья)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        450,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% силы умений",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% доп. здоровья",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Чо'Гат жадно пожирает противника, нанося 300/450/600 (+50% силы умений) (+10% доп. здоровья) чистого урона чемпионам или 1200 (+50% силы умений) (+10% доп. здоровья) урона миньонам и лесным монстрам. Если цель умирает, Чо'Гат получает заряд, от чего он растет, увеличивая свой максимальный запас здоровья на 80/120/160. Пожирая миньонов и неэпических лесных монстров, можно накопить не более 6 зарядов.",
+                    "markup": "Чо'Гат жадно пожирает противника, нанося <trueDamage><number of=\"RDamage\">300/450/600 (+50% силы умений) (+10% доп. здоровья)</number> чистого урона</trueDamage> чемпионам или <trueDamage><number of=\"RMonsterDamage\">1200 (+50% силы умений) (+10% доп. здоровья)</number></trueDamage> урона миньонам и лесным монстрам. Если цель умирает, Чо'Гат получает заряд, от чего он растет, увеличивая свой <healing>максимальный запас здоровья на <number of=\"RHealthPerStack\">80/120/160</number></healing>. Пожирая миньонов и неэпических лесных монстров, можно накопить не более <number of=\"RMinionMaxStacks\">6</number> зарядов."
+                }
+            },
+            "live": [
+                "f3"
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                175
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Живучесть",
+        "Контроль"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02524
+        },
+        {
+            "position": "TOP",
+            "share": 0.01427
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ChogathBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "ChogathCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "ChogathBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

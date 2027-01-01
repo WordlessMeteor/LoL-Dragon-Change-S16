@@ -1,0 +1,1046 @@
+{
+    "id": 904,
+    "alias": "Zaahen",
+    "name": "Заахен",
+    "title": "Неразбиваемый",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/904.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 4.1,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 119,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 55,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZaahenPassive",
+            "name": "Закалка воинственности",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenp.png",
+            "ranks": 1,
+            "cooldown": [
+                100
+            ],
+            "summary": "Попадая по вражеским чемпионам автоатаками и умениями, Заахен получает заряды Решительности. Каждый заряд дает ему дополнительную силу атаки. Когда Заахена переполняет Решительность, бонус к силе атаки повышается, и Заахен может возродиться.",
+            "description": "Заахен получает заряд Решительности, когда поражает вражеского чемпиона автоатакой или умением (максимум – 12 зар.). Заахен получает 1.5–2.8% (Уровень 1–18) силы атаки за заряд.\nКогда Заахена переполняет Решительность, бонус к силе атаки удваивается, а если он должен погибнуть, он входит в стазис на 4 сек., а затем возрождается с 30/45/60/75% (Уровень 1/6/11/16) от максимального запаса здоровья.\nПерезарядка возрождения – 300/240/180/120 (Уровень 1/6/11/16) сек.",
+            "details": "Бойцы в стазисе не могут передвигаться или совершать какие-либо действия, но при этом они неуязвимы и недосягаемы.",
+            "markup": "Заахен получает заряд <keyword>Решительности</keyword>, когда поражает вражеского чемпиона автоатакой или умением (максимум – <number of=\"MaxStacks\">12</number> зар.). Заахен получает <physicalDamage><number of=\"PercentBonusADCalc\" times=\"100\" unit=\"%\">1.5–2.8% (Уровень 1–18)</number> силы атаки</physicalDamage> за заряд.<br><br>Когда Заахена переполняет <keyword>Решительность</keyword>, бонус к <physicalDamage>силе атаки</physicalDamage> удваивается, а если он должен погибнуть, он входит в стазис на <number of=\"ReviveDuration\">4</number> сек., а затем возрождается с <healing><number of=\"RevivePercentCalc\" times=\"100\" unit=\"%\">30/45/60/75% (Уровень 1/6/11/16)</number> от максимального запаса здоровья</healing>.<br><br>Перезарядка возрождения – <number of=\"ReviveCooldownCalc\">300/240/180/120 (Уровень 1/6/11/16)</number> сек.<br>",
+            "values": {
+                "FallOffDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    12
+                ],
+                "MaxStacksMultiplier": [
+                    2
+                ],
+                "NumberOfTicks": [
+                    32
+                ],
+                "PBonusADMax": [
+                    0.028
+                ],
+                "PBonusADMin": [
+                    0.015
+                ],
+                "PercentBonusAD": [
+                    0.025
+                ],
+                "ReviveAdditionalBonusAtThisLevel": [
+                    0.15
+                ],
+                "ReviveBonusPerLevel": [
+                    0
+                ],
+                "ReviveBonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "ReviveDuration": [
+                    4
+                ],
+                "ReviveLevel1Value": [
+                    0.3
+                ],
+                "RevivePercent": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "PercentBonusADCalc": {
+                    "text": "1.5–2.8% (Уровень 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.0157647,
+                                0.0165294,
+                                0.0172941,
+                                0.0180588,
+                                0.0188235,
+                                0.0195882,
+                                0.0203529,
+                                0.0211176,
+                                0.0218824,
+                                0.0226471,
+                                0.0234118,
+                                0.0241765,
+                                0.0249412,
+                                0.0257059,
+                                0.0264706,
+                                0.0272353,
+                                0.028
+                            ]
+                        }
+                    ]
+                },
+                "ReviveCooldownCalc": {
+                    "text": "300/240/180/120 (Уровень 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                300,
+                                300,
+                                300,
+                                300,
+                                300,
+                                240,
+                                240,
+                                240,
+                                240,
+                                240,
+                                180,
+                                180,
+                                180,
+                                180,
+                                180,
+                                120,
+                                120,
+                                120
+                            ]
+                        }
+                    ]
+                },
+                "RevivePercentCalc": {
+                    "text": "30/45/60/75% (Уровень 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.75,
+                                0.75,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PBonusADMax": [
+                            0.01
+                        ],
+                        "PBonusADMin": [
+                            0.01
+                        ],
+                        "ReviveAdditionalBonusAtThisLevel": [
+                            0.05
+                        ],
+                        "ReviveLevel1Value": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "PercentBonusADCalc": {
+                            "text": "1%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        },
+                        "RevivePercentCalc": {
+                            "text": "30/35/40/45% (Уровень 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.45,
+                                        0.45,
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Заахен получает заряд Решительности, когда поражает вражеского чемпиона автоатакой или умением (максимум – 12 зар.). Заахен получает 1% силы атаки за заряд.\nКогда Заахена переполняет Решительность, бонус к силе атаки удваивается, а если он должен погибнуть, он входит в стазис на 4 сек., а затем возрождается с 30/35/40/45% (Уровень 1/6/11/16) от максимального запаса здоровья.\nПерезарядка возрождения – 300/240/180/120 (Уровень 1/6/11/16) сек.",
+                    "markup": "Заахен получает заряд <keyword>Решительности</keyword>, когда поражает вражеского чемпиона автоатакой или умением (максимум – <number of=\"MaxStacks\">12</number> зар.). Заахен получает <physicalDamage><number of=\"PercentBonusADCalc\" times=\"100\" unit=\"%\">1%</number> силы атаки</physicalDamage> за заряд.<br><br>Когда Заахена переполняет <keyword>Решительность</keyword>, бонус к <physicalDamage>силе атаки</physicalDamage> удваивается, а если он должен погибнуть, он входит в стазис на <number of=\"ReviveDuration\">4</number> сек., а затем возрождается с <healing><number of=\"RevivePercentCalc\" times=\"100\" unit=\"%\">30/35/40/45% (Уровень 1/6/11/16)</number> от максимального запаса здоровья</healing>.<br><br>Перезарядка возрождения – <number of=\"ReviveCooldownCalc\">300/240/180/120 (Уровень 1/6/11/16)</number> сек.<br>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ZaahenQ",
+            "name": "Глефа даркинов",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Мана",
+            "range": [
+                25000
+            ],
+            "summary": "При следующей автоатаке Заахен совершает два удара, нанося дополнительный урон и восстанавливая здоровье. Заахен может применить умение повторно – в таком случае следующая автоатака нанесет дополнительный урон и подбросит цель.",
+            "description": "При следующей автоатаке Заахен совершает два удара, дополнительно нанося 15/30/45/60/75 (+20/25/30/35/40% доп. силы атаки) ед. физического урона и восстанавливая 5/6/7/8/9% от максимального запаса здоровья.\nПовторное применение: следующая автоатака Заахена дополнительно наносит 30/60/90/120/150 (+20/25/30/35/40% доп. силы атаки) ед. физического урона и подбрасывает цель на 0.75 сек.",
+            "details": "При поражении целей, не являющихся чемпионами, эффективность лечения уменьшается до 50%.\nДополнительно наносит 100% урона монстрам.",
+            "markup": "При следующей автоатаке Заахен совершает два удара, дополнительно нанося <physicalDamage><number of=\"InitialDamage\">15/30/45/60/75 (+20/25/30/35/40% доп. силы атаки)</number> ед. физического урона</physicalDamage> и восстанавливая <healing><number of=\"HealPercent\" times=\"100\" unit=\"%\">5/6/7/8/9%</number> от максимального запаса здоровья</healing>.<br><br><recast>Повторное применение:</recast> следующая автоатака Заахена дополнительно наносит <physicalDamage><number of=\"SecondHitDamage\">30/60/90/120/150 (+20/25/30/35/40% доп. силы атаки)</number> ед. физического урона</physicalDamage> и <status>подбрасывает</status> цель на <number of=\"KnockUpDuration\">0.75</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "Урон при повторном применении",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Лечение",
+                    "text": "5/6/7/8/9%"
+                },
+                {
+                    "name": "Коэффициент от доп. силы атаки",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "HealPercent": [
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "MinionHealPercent": [
+                    0.5
+                ],
+                "MonsterDamagePercent": [
+                    1
+                ],
+                "Q1BaseDamage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "Q2BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "QBonusRange": [
+                    25
+                ],
+                "QCoeff": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "RecastWindow": [
+                    4
+                ],
+                "TimeBetweenAttacks": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "15/30/45/60/75 (+20/25/30/35/40% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45,
+                                60,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20/25/30/35/40% доп. силы атаки",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamage": {
+                    "text": "30/60/90/120/150 (+20/25/30/35/40% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20/25/30/35/40% доп. силы атаки",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealPercent": [
+                            0.03,
+                            0.04,
+                            0.05,
+                            0.06,
+                            0.07
+                        ],
+                        "QCoeff": [
+                            0.1,
+                            0.175,
+                            0.25,
+                            0.325,
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "15/30/45/60/75 (+10/17.5/25/32.5/40% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        30,
+                                        45,
+                                        60,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10/17.5/25/32.5/40% доп. силы атаки",
+                                    "values": [
+                                        0.1,
+                                        0.175,
+                                        0.25,
+                                        0.325,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondHitDamage": {
+                            "text": "30/60/90/120/150 (+10/17.5/25/32.5/40% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        60,
+                                        90,
+                                        120,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10/17.5/25/32.5/40% доп. силы атаки",
+                                    "values": [
+                                        0.1,
+                                        0.175,
+                                        0.25,
+                                        0.325,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "При следующей автоатаке Заахен совершает два удара, дополнительно нанося 15/30/45/60/75 (+10/17.5/25/32.5/40% доп. силы атаки) ед. физического урона и восстанавливая 3/4/5/6/7% от максимального запаса здоровья.\nПовторное применение: следующая автоатака Заахена дополнительно наносит 30/60/90/120/150 (+10/17.5/25/32.5/40% доп. силы атаки) ед. физического урона и подбрасывает цель на 0.75 сек.",
+                    "markup": "При следующей автоатаке Заахен совершает два удара, дополнительно нанося <physicalDamage><number of=\"InitialDamage\">15/30/45/60/75 (+10/17.5/25/32.5/40% доп. силы атаки)</number> ед. физического урона</physicalDamage> и восстанавливая <healing><number of=\"HealPercent\" times=\"100\" unit=\"%\">3/4/5/6/7%</number> от максимального запаса здоровья</healing>.<br><br><recast>Повторное применение:</recast> следующая автоатака Заахена дополнительно наносит <physicalDamage><number of=\"SecondHitDamage\">30/60/90/120/150 (+10/17.5/25/32.5/40% доп. силы атаки)</number> ед. физического урона</physicalDamage> и <status>подбрасывает</status> цель на <number of=\"KnockUpDuration\">0.75</number> сек."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZaahenW",
+            "name": "Ужасающее возвращение",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Мана",
+            "range": [
+                850
+            ],
+            "summary": "Заахен бьет в указанном направлении, нанося пораженным врагам урон и притягивая их к себе.",
+            "description": "Заахен бьет в указанном направлении, нанося пораженным врагам 40/60/80/100/120 (+50% доп. силы атаки) ед. физического урона, а затем притягивает их к себе, нанося 30/50/70/90/110 (+30% доп. силы атаки) ед. физического урона.",
+            "markup": "Заахен бьет в указанном направлении, нанося пораженным врагам <physicalDamage><number of=\"InitialDamage\">40/60/80/100/120 (+50% доп. силы атаки)</number> ед. физического урона</physicalDamage>, а затем <status>притягивает</status> их к себе, нанося <physicalDamage><number of=\"SecondaryDamage\">30/50/70/90/110 (+30% доп. силы атаки)</number> ед. физического урона</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Урон",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "InitialBaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "MaximumPullDistance": [
+                    225
+                ],
+                "PullSpeed": [
+                    900
+                ],
+                "SecondaryBaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "40/60/80/100/120 (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "30/50/70/90/110 (+30% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% доп. силы атаки",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "ZaahenW",
+                    "speed": 2900,
+                    "width": 70,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZaahenE",
+            "name": "Блестящий наскок",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahene.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                25000
+            ],
+            "summary": "Заахен совершает рывок в указанную точку и рассекает все вокруг себя.",
+            "description": "Заахен совершает рывок и рассекает все вокруг себя, нанося 40/60/80/100/120 (+50% доп. силы атаки) ед. физического урона врагам поблизости.\nВраги, задетые лезвием, вместо этого получают 60/90/120/150/180 (+75% доп. силы атаки) ед. физического урона + магический урон в размере 4/4.5/5/5.5/6% от их максимального запаса здоровья.",
+            "details": "Дополнительно наносит 50 ед. физического урона монстрам.\nЕсли цель – монстр, дополнительный урон, зависящий от максимального запаса здоровья, не может превышать 400 ед.",
+            "markup": "Заахен совершает рывок и рассекает все вокруг себя, нанося <physicalDamage><number of=\"BaseDamageCalc\">40/60/80/100/120 (+50% доп. силы атаки)</number> ед. физического урона</physicalDamage> врагам поблизости.<br><br>Враги, задетые лезвием, вместо этого получают <physicalDamage><number of=\"BonusDamageCalc\">60/90/120/150/180 (+75% доп. силы атаки)</number> ед. физического урона</physicalDamage> <magicDamage>+ магический урон в размере <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6%</number> от их максимального запаса здоровья</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Базовый урон",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Урон от лезвия",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Урон от % здоровья",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "DamageBonusBase": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Damage_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DashDistance": [
+                    350
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MaximumRadius": [
+                    375
+                ],
+                "MinimumRadius": [
+                    200
+                ],
+                "MonsterDamageBonus": [
+                    50
+                ],
+                "MonsterDamageCap": [
+                    400
+                ],
+                "PercentHPDamage": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "SweetSpotDamageMod": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BaseDamageCalc": {
+                    "text": "40/60/80/100/120 (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamageCalc": {
+                    "text": "60/90/120/150/180 (+75% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% доп. силы атаки",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "ZaahenR",
+            "name": "Свирепое избавление",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                600
+            ],
+            "summary": "Заахен взмывает вверх и бьет вниз, нанося врагам урон и восстанавливая здоровье в размере части нанесенного урона.",
+            "description": "Пассивно: Заахен получает 10/20/30% пробивания брони.\nАктивно: Заахен взмывает вверх. Во время применения получаемый им урон уменьшается на 50%.\nЗатем Заахен бьет вниз, нанося 250/400/550 (+200% доп. силы атаки) ед. физического урона и восстанавливая здоровье в размере 33% от урона, нанесенного вражеским чемпионам.",
+            "markup": "<spellPassive>Пассивно</spellPassive>: Заахен получает <armorPen><number of=\"ArmorPen\" times=\"100\" unit=\"%\">10/20/30%</number>  пробивания брони</armorPen>.<br><br><spellActive>Активно</spellActive>: Заахен взмывает вверх. Во время применения получаемый им урон уменьшается на <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number>.<br><br>Затем Заахен бьет вниз, нанося <physicalDamage><number of=\"DamageEndCalc\">250/400/550 (+200% доп. силы атаки)</number> ед. физического урона</physicalDamage> и восстанавливая <healing>здоровье в размере <number of=\"HealPercent\" times=\"100\" unit=\"%\">33%</number> от урона, нанесенного вражеским чемпионам</healing>.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "110/95/80"
+                },
+                {
+                    "name": "Урон",
+                    "text": "250/400/550"
+                },
+                {
+                    "name": "Пробивание брони",
+                    "text": "10/20/30%"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    550
+                ],
+                "ArmorPen": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "BonusADDamageRatio": [
+                    2
+                ],
+                "DamageReduction": [
+                    0.5
+                ],
+                "DashMaxDistance": [
+                    600
+                ],
+                "DashMinDistance": [
+                    10
+                ],
+                "DashSpeed": [
+                    2800
+                ],
+                "EndDamage": [
+                    250,
+                    400,
+                    550
+                ],
+                "HealPercent": [
+                    0.33
+                ]
+            },
+            "formulas": {
+                "DamageEndCalc": {
+                    "text": "250/400/550 (+200% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                400,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% доп. силы атаки",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorPen": [
+                            0.05,
+                            0.15,
+                            0.25
+                        ],
+                        "BonusADDamageRatio": [
+                            1.5
+                        ],
+                        "EndDamage": [
+                            200,
+                            350,
+                            500
+                        ]
+                    },
+                    "formulas": {
+                        "DamageEndCalc": {
+                            "text": "200/350/500 (+150% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        350,
+                                        500
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% доп. силы атаки",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Пассивно: Заахен получает 5/15/25% пробивания брони.\nАктивно: Заахен взмывает вверх. Во время применения получаемый им урон уменьшается на 50%.\nЗатем Заахен бьет вниз, нанося 200/350/500 (+150% доп. силы атаки) ед. физического урона и восстанавливая здоровье в размере 33% от урона, нанесенного вражеским чемпионам.",
+                    "markup": "<spellPassive>Пассивно</spellPassive>: Заахен получает <armorPen><number of=\"ArmorPen\" times=\"100\" unit=\"%\">5/15/25%</number>  пробивания брони</armorPen>.<br><br><spellActive>Активно</spellActive>: Заахен взмывает вверх. Во время применения получаемый им урон уменьшается на <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number>.<br><br>Затем Заахен бьет вниз, нанося <physicalDamage><number of=\"DamageEndCalc\">200/350/500 (+150% доп. силы атаки)</number> ед. физического урона</physicalDamage> и восстанавливая <healing>здоровье в размере <number of=\"HealPercent\" times=\"100\" unit=\"%\">33%</number> от урона, нанесенного вражеским чемпионам</healing>."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "since": "15.23",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02051
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZaahenBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ZaahenCritAttack",
+            "castTime": 0.32,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ZaahenBasicAttack2",
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "extra",
+            "spell": "ZaahenBasicAttack3",
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 20
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

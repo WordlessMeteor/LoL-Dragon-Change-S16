@@ -1,0 +1,1127 @@
+{
+    "id": 50,
+    "alias": "Swain",
+    "name": "Свейн",
+    "title": "Верховный полководец Ноксуса",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/50.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 99,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 34,
+        "magicResistPerLevel": 1.55,
+        "mana": 400,
+        "manaPerLevel": 29,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SwainPassive",
+            "name": "Ненасытная стая",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_p.png",
+            "ranks": 1,
+            "range": [
+                1150
+            ],
+            "description": "Свейн собирает фрагменты душ, когда применяет Око империи и Недвижность, а также когда погибают вражеские чемпионы. Фрагменты душ восстанавливают 6% от максимального запаса здоровья и увеличивают максимальный запас здоровья на 15.\nСобранные фрагменты душ: @f1@\nОбщая прибавка к запасу здоровья: 15 за заряд",
+            "markup": "Свейн собирает <font color='#FF3F3F' size='18'>фрагменты душ</font>, когда применяет <spellName>Око империи</spellName> и <spellName>Недвижность</spellName>, а также когда погибают вражеские чемпионы. <font color='#FF3F3F' size='18'>Фрагменты душ</font> восстанавливают <healing><number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number> от максимального запаса здоровья</healing> и увеличивают <healing>максимальный запас здоровья на <number of=\"HealthIncrement\">15</number></healing>.<br><br>Собранные фрагменты душ: @f1@<br>Общая прибавка к запасу здоровья: <scaleHealth><number of=\"MaxHealthGained\">15 за заряд</number></scaleHealth>",
+            "values": {
+                "HealthIncrement": [
+                    15
+                ],
+                "SoulCollectionRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "MaxHealthGained": {
+                    "text": "15 за заряд",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "15 за заряд",
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealCalculated": {
+                    "text": "600% / 100 макс. здоровья",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "600% / 100 макс. здоровья",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealPercent": {
+                    "text": "6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealthIncrement": [
+                            12
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthGained": {
+                            "text": "12 за заряд",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "12 за заряд",
+                                    "values": [
+                                        12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Свейн собирает фрагменты душ, когда применяет Око империи и Недвижность, а также когда погибают вражеские чемпионы. Фрагменты душ восстанавливают 6% от максимального запаса здоровья и увеличивают максимальный запас здоровья на 12.\nСобранные фрагменты душ: @f1@\nОбщая прибавка к запасу здоровья: 12 за заряд",
+                    "markup": "Свейн собирает <font color='#FF3F3F' size='18'>фрагменты душ</font>, когда применяет <spellName>Око империи</spellName> и <spellName>Недвижность</spellName>, а также когда погибают вражеские чемпионы. <font color='#FF3F3F' size='18'>Фрагменты душ</font> восстанавливают <healing><number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number> от максимального запаса здоровья</healing> и увеличивают <healing>максимальный запас здоровья на <number of=\"HealthIncrement\">12</number></healing>.<br><br>Собранные фрагменты душ: @f1@<br>Общая прибавка к запасу здоровья: <scaleHealth><number of=\"MaxHealthGained\">12 за заряд</number></scaleHealth>"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castRange": [
+                1150
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SwainQ",
+            "name": "Рука смерти",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Мана",
+            "range": [
+                750
+            ],
+            "summary": "Свейн выпускает несколько зарядов мистической энергии, которые проходят сквозь врагов. Пораженные враги получают больше урона за каждый попавший в них заряд.",
+            "description": "Свейн выпускает 5 зарядов мистической энергии, нанося 60/90/120/150/180 (+45% силы умений) магического урона плюс 15/22.5/30/37.5/45 (+11.25% силы умений) магического урона за каждый заряд после первого (максимальный урон – 120/180/240/300/360 (+90% силы умений)).",
+            "markup": "Свейн выпускает 5 зарядов мистической энергии, нанося <magicDamage><number of=\"InitialDamage\">60/90/120/150/180 (+45% силы умений)</number> магического урона</magicDamage> плюс <magicDamage><number of=\"ExtraBoltDamage\">15/22.5/30/37.5/45 (+11.25% силы умений)</number> магического урона</magicDamage> за каждый заряд после первого (максимальный урон – <magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+90% силы умений)</number></magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Урон от заряда",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BoundaryCheckRange": [
+                    725
+                ],
+                "ExtraBoltRatio": [
+                    0.25
+                ],
+                "FirstBoltAPRatio": [
+                    0.45
+                ],
+                "MaxDamageMultiTOOLTIP": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExtraBoltDamage": {
+                    "text": "15/22.5/30/37.5/45 (+11.25% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "11.25% силы умений",
+                            "values": [
+                                0.1125
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+45% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% силы умений",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+90% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% силы умений",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SwainW",
+            "name": "Око империи",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Мана",
+            "range": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "summary": "Свейн создает демонический глаз, который наносит урон и замедляет врагов. Пораженные чемпионы раскрываются и дают Свейну фрагменты души.",
+            "description": "Свейн создает демонический глаз, который раскрывает выбранное место на 1.5 сек., а затем наносит врагам 70/115/160/205/250 (+60% силы умений) магического урона и замедляет их на 50% на 1.5 сек.\nПораженные чемпионы дают Свейну фрагмент души и раскрываются на 6 сек.",
+            "details": "Наносит 35/57.5/80/102.5/125 (+30% силы умений) урона миньонам.",
+            "markup": "Свейн создает демонический глаз, который раскрывает выбранное место на 1.5 сек., а затем наносит врагам <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% силы умений)</number> магического урона</magicDamage> и <status>замедляет</status> их на <number of=\"Slow\" times=\"-100\" unit=\"%\">50%</number> на <number of=\"SlowDuration\">1.5</number> сек.<br><br>Пораженные чемпионы дают Свейну <font color='#FF3F3F' size='18'>фрагмент души</font> и раскрываются на <number of=\"RevealDuration\">6</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Дальность",
+                    "text": "5500/6000/6500/7000/7500"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "EffectRadius": [
+                    325
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RevealDuration": [
+                    6
+                ],
+                "Slow": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    420
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "35/57.5/80/102.5/125 (+30% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                57.5,
+                                80,
+                                102.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "displayRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SwainE",
+            "name": "Недвижность",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                850
+            ],
+            "summary": "Свейн выпускает вперед волну демонической энергии. После этого она возвращается, обездвиживая пораженных врагов. Свейн может подтянуть всех обездвиженных чемпионов к себе. Во время действия Демонического возвышения у этого умения сокращена перезарядка.",
+            "description": "Свейн выпускает волну демонической энергии, которая затем возвращается к нему, взрываясь при столкновении с первым пораженным врагом. При этом она наносит 90/130/170/210/250 (+70% силы умений) магического урона противникам поблизости и обездвиживает их на 1.5 сек.\nОбездвижив чемпиона, Свейн может повторно применить это умение, чтобы подтянуть к себе всех чемпионов, обездвиженных Недвижностью, и вырвать у каждого фрагмент души.",
+            "details": "Недвижность ненадолго дает обзор обездвиженных чемпионов.",
+            "markup": "Свейн выпускает волну демонической энергии, которая затем возвращается к нему, взрываясь при столкновении с первым пораженным врагом. При этом она наносит <magicDamage><number of=\"SecondaryDamage\">90/130/170/210/250 (+70% силы умений)</number> магического урона</magicDamage> противникам поблизости и <status>обездвиживает</status> их на <number of=\"RootDuration\">1.5</number> сек.<br><br><status>Обездвижив</status> чемпиона, Свейн может повторно применить это умение, чтобы подтянуть к себе всех чемпионов, <status>обездвиженных</status> <spellName>Недвижностью</spellName>, и вырвать у каждого <font color='#FF3F3F' size='18'>фрагмент души</font>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "CooldownRefund": [
+                    0.2
+                ],
+                "E2Damage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "E2Ratio": [
+                    0.7
+                ],
+                "ExplosionRadius": [
+                    205
+                ],
+                "PullDistance": [
+                    290
+                ],
+                "RootDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "SecondaryDamage": {
+                    "text": "90/130/170/210/250 (+70% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SwainE2",
+                    "name": "Недвижность",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_e2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "range": [
+                        1150
+                    ],
+                    "description": "Свейн подтягивает к себе всех чемпионов, обездвиженных Недвижностью. При этом он вырывает из каждого фрагмент души.",
+                    "markup": "Свейн подтягивает к себе всех чемпионов, <status>обездвиженных</status> <spellName>Недвижностью</spellName>. При этом он вырывает из каждого <font color='#FF3F3F' size='18'>фрагмент души</font>.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SwainE",
+                            "movement": "accelerating",
+                            "speed": 1125,
+                            "width": 85,
+                            "minSpeed": 1125,
+                            "maxSpeed": 1800,
+                            "acceleration": 1125,
+                            "castRange": [
+                                850
+                            ]
+                        },
+                        {
+                            "spell": "SwainEReturnMissile",
+                            "movement": "accelerating",
+                            "speed": 2000,
+                            "width": 90,
+                            "minSpeed": 2000,
+                            "maxSpeed": 2800,
+                            "acceleration": 2000,
+                            "castRange": [
+                                1600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1150
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SwainE",
+                    "movement": "accelerating",
+                    "speed": 1125,
+                    "width": 85,
+                    "minSpeed": 1125,
+                    "maxSpeed": 1800,
+                    "acceleration": 1125,
+                    "castRange": [
+                        850
+                    ]
+                },
+                {
+                    "spell": "SwainEReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 2000,
+                    "maxSpeed": 2800,
+                    "acceleration": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SwainR",
+            "name": "Демоническое возвышение",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                650
+            ],
+            "summary": "Свейн превращается в демона и вытягивает здоровье из вражеских чемпионов, миньонов и нейтральных монстров поблизости. После этого он может применить Вспышку демона, поразив окружающих врагов разрушительным взрывом и замедлив их. Превращение может длиться, пока Свейн вытягивает здоровье из вражеских чемпионов.",
+            "description": "Свейн превращается в демона, каждую секунду нанося врагам поблизости 15/25/35 (+4% силы умений) магического урона и восстанавливая себе 15/30/45 (+5% силы умений) (+1.5% доп. здоровья) здоровья. Со временем его демоническая энергия иссякает, но он может бесконечно пополнять ее запас, вытягивая здоровье из вражеских чемпионов. Когда Свейн участвует в убийстве чемпиона, запас энергии восстанавливается полностью.\nЧерез 2 сек. и раз в 8 сек. после этого Свейн, превращенный в демона, может применить Вспышку демона, которая наносит врагам 150/250/350 (+40% силы умений) магического урона и замедляет их на 50% (эффект ослабевает в течение 1.5 сек.).",
+            "details": "При поражении целей, не являющихся чемпионами, эффективность лечения составляет 10%.\nСвейн теряет 10 демонической энергии в секунду. Через 5 сек. это значение увеличивается до 15.\nВытягивая здоровье из чемпионов, Свейн восстанавливает 20 демонической энергии в секунду.",
+            "markup": "Свейн превращается в демона, каждую секунду нанося врагам поблизости <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% силы умений)</number> магического урона</magicDamage> и восстанавливая себе <healing><number of=\"HealingCalc\">15/30/45 (+5% силы умений) (+1.5% доп. здоровья)</number> здоровья</healing>. Со временем его демоническая энергия иссякает, но он может бесконечно пополнять ее запас, вытягивая здоровье из вражеских чемпионов. Когда Свейн участвует в убийстве чемпиона, запас энергии восстанавливается полностью.<br><br>Через <number of=\"DemonflareCastDelay\">2</number> сек. и раз в <number of=\"DemonflareCooldownTooltip\">8</number> сек. после этого Свейн, превращенный в демона, может применить <spellName>Вспышку демона</spellName>, которая наносит врагам <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% силы умений)</number> магического урона</magicDamage> и <status>замедляет</status> их на <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number> (эффект ослабевает в течение <number of=\"DemonflareSlowDuration\">1.5</number> сек.).",
+            "levelUp": [
+                {
+                    "name": "Урон от вытягивания",
+                    "text": "15/25/35"
+                },
+                {
+                    "name": "Лечение от вытягивания",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "Урон от Вспышки демона",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "AmpTime": [
+                    5
+                ],
+                "BasePercentHealthSteal": [
+                    0
+                ],
+                "DamageAPRatio": [
+                    0.04
+                ],
+                "DamagePerSecond": [
+                    15,
+                    25,
+                    35
+                ],
+                "DegenAmpAmount": [
+                    15
+                ],
+                "DemonPowerDegen": [
+                    10
+                ],
+                "DemonPowerMax": [
+                    50
+                ],
+                "DemonPowerRegen": [
+                    20
+                ],
+                "DemonflareCastDelay": [
+                    2
+                ],
+                "DemonflareCooldownTooltip": [
+                    8
+                ],
+                "DemonflareDamageBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "DemonflareDamageRatio": [
+                    0.4
+                ],
+                "DemonflareSlowAmount": [
+                    0.5
+                ],
+                "DemonflareSlowDuration": [
+                    1.5
+                ],
+                "DotDuration": [
+                    0
+                ],
+                "HealAPRatio": [
+                    0.05
+                ],
+                "HealHPRatio": [
+                    0.015
+                ],
+                "HealPerSecond": [
+                    15,
+                    30,
+                    45
+                ],
+                "MaxDemonflareCast": [
+                    100
+                ],
+                "MinDamage": [
+                    0
+                ],
+                "MinionMonsterHealReduction": [
+                    0.1
+                ],
+                "TicksPerSecond": [
+                    0
+                ],
+                "TimeBetweenTicks": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "15/25/35 (+4% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% силы умений",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "DemonflareDamageTotal": {
+                    "text": "150/250/350 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "HealingCalc": {
+                    "text": "15/30/45 (+5% силы умений) (+1.5% доп. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% силы умений",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.5% доп. здоровья",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "MinionMonsterHeal": {
+                    "text": "1.5/3/4.5 (+0.5% силы умений) (+0.15% доп. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5,
+                                3,
+                                4.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% силы умений",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.15% доп. здоровья",
+                            "values": [
+                                0.0015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DegenAmpAmount": [
+                            20
+                        ],
+                        "DemonPowerDegen": [
+                            15
+                        ],
+                        "DemonPowerRegen": [
+                            25
+                        ],
+                        "HealHPRatio": [
+                            0.01
+                        ],
+                        "HealPerSecond": [
+                            10,
+                            15,
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingCalc": {
+                            "text": "10/15/20 (+5% силы умений) (+1% доп. здоровья)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% силы умений",
+                                    "values": [
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "1% доп. здоровья",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionMonsterHeal": {
+                            "text": "1/1.5/2 (+0.5% силы умений) (+0.1% доп. здоровья)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.5% силы умений",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.1% доп. здоровья",
+                                    "values": [
+                                        0.001
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Свейн превращается в демона, каждую секунду нанося врагам поблизости 15/25/35 (+4% силы умений) магического урона и восстанавливая себе 10/15/20 (+5% силы умений) (+1% доп. здоровья) здоровья. Со временем его демоническая энергия иссякает, но он может бесконечно пополнять ее запас, вытягивая здоровье из вражеских чемпионов. Когда Свейн участвует в убийстве чемпиона, запас энергии восстанавливается полностью.\nЧерез 2 сек. и раз в 8 сек. после этого Свейн, превращенный в демона, может применить Вспышку демона, которая наносит врагам 150/250/350 (+40% силы умений) магического урона и замедляет их на 50% (эффект ослабевает в течение 1.5 сек.).",
+                    "markup": "Свейн превращается в демона, каждую секунду нанося врагам поблизости <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% силы умений)</number> магического урона</magicDamage> и восстанавливая себе <healing><number of=\"HealingCalc\">10/15/20 (+5% силы умений) (+1% доп. здоровья)</number> здоровья</healing>. Со временем его демоническая энергия иссякает, но он может бесконечно пополнять ее запас, вытягивая здоровье из вражеских чемпионов. Когда Свейн участвует в убийстве чемпиона, запас энергии восстанавливается полностью.<br><br>Через <number of=\"DemonflareCastDelay\">2</number> сек. и раз в <number of=\"DemonflareCooldownTooltip\">8</number> сек. после этого Свейн, превращенный в демона, может применить <spellName>Вспышку демона</spellName>, которая наносит врагам <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% силы умений)</number> магического урона</magicDamage> и <status>замедляет</status> их на <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number> (эффект ослабевает в течение <number of=\"DemonflareSlowDuration\">1.5</number> сек.)."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "SwainRSoulFlare",
+                    "name": "Вспышка демона",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        8
+                    ],
+                    "costText": "Без стоимости",
+                    "range": [
+                        700
+                    ],
+                    "description": "Свейн устраивает разрушительный взрыв, который наносит 150/250/350 (+40% силы умений) магического урона и замедляет врагов на 50% (эффект ослабевает в течение 1.5 сек.).",
+                    "markup": "Свейн устраивает разрушительный взрыв, который наносит <magicDamage><number of=\"SwainR:DemonflareDamageTotal\">150/250/350 (+40% силы умений)</number> магического урона</magicDamage> и <status>замедляет</status> врагов на <number of=\"SwainR:DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number> (эффект ослабевает в течение <number of=\"SwainR:DemonflareSlowDuration\">1.5</number> сек.).",
+                    "formulas": {
+                        "SwainR:DemonflareDamageTotal": {
+                            "text": "150/250/350 (+40% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% силы умений",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowAmount": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowDuration": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        1100
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Боевой маг",
+        "Самолечение"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01639
+        }
+    ],
+    "attack": {
+        "castTime": 0.224,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SwainBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

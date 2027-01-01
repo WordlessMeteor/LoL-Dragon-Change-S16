@@ -1,0 +1,749 @@
+{
+    "id": 60117,
+    "alias": "Jade_Lulu",
+    "name": "Lulu",
+    "title": "La sacerdotessa delle fate",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60117.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16.7,
+        "armorPerLevel": 3.7,
+        "attackDamage": 46.6,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 497,
+        "healthPerLevel": 82,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 255,
+        "manaPerLevel": 55,
+        "manaRegen": 1.1,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LuluPassive",
+            "name": "Pix, compagna fatata",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_pixfaeriecompanion.png",
+            "ranks": 1,
+            "summary": "Pix spara dei dardi magici di energia ogni volta che il campione che sta seguendo attacca un'altra unità. Questi dardi sono guidati, ma possono essere intercettati da altre unità.",
+            "description": "Lulu è aiutata dalla fata Pix. Quando Lulu attacca, Pix spara 3 dardi al bersaglio, infliggendo 9–105 (Livello 1–18) danni magici al primo nemico che colpisce.",
+            "markup": "Lulu è aiutata dalla fata Pix. Quando Lulu attacca, Pix spara 3 dardi al bersaglio, infliggendo <magicDamage><number of=\"TotalDamageCalc\">9–105 (Livello 1–18)</number> danni magici</magicDamage> al primo nemico che colpisce.",
+            "formulas": {
+                "TotalDamageCalc": {
+                    "text": "9–105 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                9,
+                                9,
+                                21,
+                                21,
+                                33,
+                                33,
+                                45,
+                                45,
+                                57,
+                                57,
+                                69,
+                                69,
+                                81,
+                                81,
+                                93,
+                                93,
+                                105,
+                                105
+                            ]
+                        }
+                    ]
+                },
+                "{7816c04b}": {
+                    "text": "3–35 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3,
+                                7,
+                                7,
+                                11,
+                                11,
+                                15,
+                                15,
+                                19,
+                                19,
+                                23,
+                                23,
+                                27,
+                                27,
+                                31,
+                                31,
+                                35,
+                                35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_LuluPassiveMissile",
+                    "movement": "accelerating",
+                    "speed": 900,
+                    "width": 30,
+                    "minSpeed": 900,
+                    "maxSpeed": 2600,
+                    "acceleration": 5200,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_LuluPassiveMissileController",
+                    "speed": 1000,
+                    "width": 1,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LuluQ",
+            "name": "Lancia luccicante",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_glitterbolt.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Pix e Lulu sparano entrambe un dardo di energia magica che rallenta in maniera considerevole tutti i nemici che colpisce. Un nemico può essere colpito da un solo dardo.",
+            "description": "Sia Lulu che Pix sparano un dardo perforante che infligge 80/125/170/215/260 (+50% potere magico) danni magici; i nemici colpiti subiscono un 80% di rallentamento che decade nell'arco di 1/1.25/1.5/1.75/2 secondi.\nUn nemico può essere colpito da un solo dardo.",
+            "markup": "Sia Lulu che Pix sparano un dardo perforante che infligge <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+50% potere magico)</number> danni magici</magicDamage>; i nemici colpiti subiscono un <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">80%</number> di <status>rallentamento</status> che decade nell'arco di <number of=\"SlowDuration\">1/1.25/1.5/1.75/2</number> secondi.<br><br>Un nemico può essere colpito da un solo dardo.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Durata rallentamento",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "SlowAmount": [
+                    -0.8
+                ],
+                "SlowDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuluQMissile",
+                    "speed": 1450,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_LuluQMissileTwo",
+                    "speed": 1450,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LuluW",
+            "name": "Metamorfosi",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_whimsy.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Se lanciata su un alleato, gli conferisce velocità di movimento e potere magico per un breve periodo. Se lanciato su un nemico, lo trasforma in un adorabile animaletto che non può attaccare né usare abilità.",
+            "description": "Al lancio su un alleato: l'alleato bersaglio ottiene 35% velocità di movimento e 20/30/40/50/60 potere magico per 5 secondo/i.\nAl lancio su un nemico: trasforma un campione nemico per 1.5/1.75/2/2.25/2.5 secondo/i, impedendogli di attaccare o lanciare abilità e lo rallenta di 60.",
+            "details": "I bersagli trasformati sono silenziati, disarmati e rallentati di @Effect4Amount*-1@.",
+            "markup": "<mainText>Al lancio su un alleato: l'alleato bersaglio ottiene <speed><number of=\"MSBoost\" times=\"100\" unit=\"%\">35%</number> velocità di movimento</speed> e <magicDamage><number of=\"APBoost\">20/30/40/50/60</number> potere magico</magicDamage> per <number of=\"BuffDuration\">5</number> secondo/i.<br><br>Al lancio su un nemico: <status>trasforma</status> un campione nemico per <number of=\"PolymorphDuration\">1.5/1.75/2/2.25/2.5</number> secondo/i, impedendogli di attaccare o lanciare abilità e lo <status>rallenta</status> di 60.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Potere magico bonus",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Durata trasformazione",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APBoost": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "MSBoost": [
+                    0.35
+                ],
+                "PolymorphDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "{62954ee2}": {
+                    "text": "0.35 (+0.1% potere magico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "0.1% potere magico bonus",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "Effect4Amount"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_LuluWDebuff",
+                    "speed": 2250,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LuluWTwo",
+                    "speed": 2250,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LuluE",
+            "name": "Aiuto, Pix!",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_commandpix.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Se lanciata su un alleato, ordina a Pix di raggiungerlo e proteggerlo. Poi lo segue e sostiene i suoi attacchi. Se lanciata su un nemico, ordina a Pix di saltargli addosso e danneggiarlo. Poi lo segue e ti fornisce visione di quel nemico.",
+            "description": "Al lancio su un alleato: ordina a Pix di seguire e aiutare un alleato ad attaccare invece di Lulu per 6 secondo/i. All'arrivo, Pix protegge da 60/105/150/195/240 (+40% potere magico) danni per 6 secondo/i.\nAl lancio sul nemico: Pix infligge 80/130/180/230/280 (+60% potere magico) danni magici all'unità nemica bersaglio. Pix poi la insegue e conferisce visione su di essa per 6 secondo/i.",
+            "markup": "Al lancio su un alleato: ordina a Pix di seguire e aiutare un alleato ad attaccare invece di Lulu per <number of=\"AllyFollowDuration\">6</number> secondo/i. All'arrivo, Pix <shield>protegge da <number of=\"TotalShield\">60/105/150/195/240 (+40% potere magico)</number> danni</shield> per <number of=\"ShieldDuration\">6</number> secondo/i.<br><br>Al lancio sul nemico: Pix infligge <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+60% potere magico)</number> danni magici</magicDamage> all'unità nemica bersaglio. Pix poi la insegue e conferisce visione su di essa per <number of=\"EnemyFollowDuration\">6</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Quantità scudo",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Danni",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "10"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "AllyFollowDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "BaseShield": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "EnemyFollowDuration": [
+                    6
+                ],
+                "ShieldAPRatio": [
+                    0.4
+                ],
+                "ShieldDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "60/105/150/195/240 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LuluR",
+            "name": "Crescita selvaggia",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_giantgrowth.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Lulu ingigantisce un alleato, lanciando in aria i nemici nelle vicinanze e conferendo al bersaglio una grande quantità di salute bonus. Per i prossimi secondi, quell'alleato ottiene un'aura che rallenta i nemici nelle vicinanze.",
+            "description": "Lulu ingigantisce un suo alleato, lanciando in aria i nemici nelle vicinanze. Per 7 secondo/i, il suo alleato ottiene 300/450/600 (+50% potere magico) salute bonus e i nemici vicini subiscono un 30/45/60% di rallentamento.",
+            "markup": "Lulu ingigantisce un suo alleato, <status>lanciando in aria</status> i nemici nelle vicinanze. Per <number of=\"BuffDuration\">7</number> secondo/i, il suo alleato ottiene <scaleHealth><number of=\"TotalBonusHealth\">300/450/600 (+50% potere magico)</number> salute bonus</scaleHealth> e i nemici vicini subiscono un <number of=\"SlowPercent\" unit=\"%\">30/45/60%</number> di <status>rallentamento</status>.",
+            "levelUp": [
+                {
+                    "name": "Salute bonus",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    400
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "KnockbackDistance": [
+                    275
+                ],
+                "KnockbackDuration": [
+                    1
+                ],
+                "MSMod": [
+                    -0.3,
+                    -0.45,
+                    -0.6
+                ],
+                "SlowPercent": [
+                    30,
+                    45,
+                    60
+                ]
+            },
+            "formulas": {
+                "TotalBonusHealth": {
+                    "text": "300/450/600 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Protezione alleato",
+        "Effetti di controllo"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1450
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LuluBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1450,
+            "missileSpeed": 1450
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LuluCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LuluBasicAttack2",
+            "spellSpeed": 1450,
+            "missileSpeed": 1450
+        },
+        {
+            "kind": "extra",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

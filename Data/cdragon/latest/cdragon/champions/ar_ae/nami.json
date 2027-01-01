@@ -1,0 +1,845 @@
+{
+    "id": 267,
+    "alias": "Nami",
+    "name": "نامي",
+    "title": "مناجية الأمواج",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/267.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 29,
+        "armorPerLevel": 5.2,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.61,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 560,
+        "healthPerLevel": 88,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 365,
+        "manaPerLevel": 43,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NamiPassive",
+            "name": "أمواج متصاعدة",
+            "icon": "game/assets/characters/nami/hud/icons2d/namipassive.png",
+            "ranks": 1,
+            "summary": "عندما تصيب قدرات نامي أبطال الحلفاء، يكسبون سرعة حركة لفترة قصيرة.",
+            "description": "عندما تصيب قدرات نامي أبطال الحلفاء، يكسبون 100 (+25% قوة القدرة) سرعة حركة تتلاشى خلال 1.5 ثوان.",
+            "markup": "عندما تصيب قدرات نامي أبطال الحلفاء، يكسبون <speed><number of=\"TotalMSBonus\">100 (+25% قوة القدرة)</number> سرعة حركة</speed> تتلاشى خلال <number of=\"BuffDuration\">1.5</number> ثوان.",
+            "values": {
+                "BuffDuration": [
+                    1.5
+                ],
+                "FlatMS": [
+                    100
+                ],
+                "UltMult": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalMSBonus": {
+                    "text": "100 (+25% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% قوة القدرة",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NamiQ",
+            "name": "السجن المائي",
+            "icon": "game/assets/characters/nami/hud/icons2d/namiq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                875
+            ],
+            "summary": "ترسل فقاعة نحو منطقة الهدف، مما يلحق الضرر ويصعق كل الأعداء عند الارتطام.",
+            "description": "ترمي نامي فقاعة، فتصعق لمدة 1.5ث وتلحق 90/145/200/255/310 (+50% قوة القدرة) ضرر سحر.",
+            "markup": "ترمي نامي فقاعة، <status>فتصعق</status> لمدة <number of=\"StunDuration\">1.5</number>ث وتلحق <magicDamage><number of=\"TotalDamageTT\">90/145/200/255/310 (+50% قوة القدرة)</number> ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "90/145/200/255/310"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    255,
+                    310
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "90/145/200/255/310 (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                255,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTT": {
+                            "text": "90/145/200/255/310 (+70% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        145,
+                                        200,
+                                        255,
+                                        310
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% قوة القدرة",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ترمي نامي فقاعة، فتصعق لمدة 1.5ث وتلحق 90/145/200/255/310 (+70% قوة القدرة) ضرر سحر.",
+                    "markup": "ترمي نامي فقاعة، <status>فتصعق</status> لمدة <number of=\"StunDuration\">1.5</number>ث وتلحق <magicDamage><number of=\"TotalDamageTT\">90/145/200/255/310 (+70% قوة القدرة)</number> ضرر سحر</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NamiQDummyMissile",
+                    "speed": 100,
+                    "width": 5,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "NamiQMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.7,
+                    "castRange": [
+                        1625
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NamiW",
+            "name": "المد والجزر",
+            "icon": "game/assets/characters/nami/hud/icons2d/namiw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 المانا",
+            "range": [
+                725
+            ],
+            "summary": "تطلق تيارًا مائيًا يرتد ذهابًا وإيابًا بين أبطال الحلفاء والعدو، فيعالج الحلفاء ويلحق الضرر بالأعداء.",
+            "description": "تطلق نامي تيارًا مائيًا يرتد بين أبطال الحلفاء والعدو. يمكنه إصابة كل بطل لمرة واحدة فقط، ويصيب 3 أهداف كحدٍ أقصى.\n• يستعيد 55/80/105/130/155 (+40% قوة القدرة) صحة للحلفاء ويرتد بعدها إلى بطل معادٍ قريب.\n• يلحق 60/95/130/165/200 (+50% قوة القدرة) ضرر سحر بالأعداء ويرتد بعدها إلى بطل حليف في الجوار.\nيتم تعديل قيمتَي الضرر والعلاج بمقدار -20% (+15% / 100 قوة القدرة) كل ارتداد.",
+            "details": "بإمكانه الارتداد على الأعداء المرئيين فقط.",
+            "markup": "تطلق نامي تيارًا مائيًا يرتد بين أبطال الحلفاء والعدو. يمكنه إصابة كل بطل لمرة واحدة فقط، ويصيب <number of=\"MaxTargets\">3</number> أهداف كحدٍ أقصى.<li>يستعيد <healing><number of=\"TotalHeal\">55/80/105/130/155 (+40% قوة القدرة)</number> صحة</healing> للحلفاء ويرتد بعدها إلى بطل معادٍ قريب. <li>يلحق <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء ويرتد بعدها إلى بطل حليف في الجوار.<br>يتم تعديل قيمتَي الضرر والعلاج بمقدار <number of=\"BounceScaling\" times=\"100\" unit=\"%\">-20% (+15% / 100 قوة القدرة)</number> كل ارتداد.",
+            "levelUp": [
+                {
+                    "name": "العلاج",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "BaseHeal": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ],
+                "BounceRatio": [
+                    -20
+                ],
+                "BounceRatioScaling": [
+                    0.15
+                ],
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "HealAPRatio": [
+                    0.4
+                ],
+                "MaxTargets": [
+                    3
+                ]
+            },
+            "formulas": {
+                "BounceScaling": {
+                    "text": "-20% (+15% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% / 100 قوة القدرة",
+                            "values": [
+                                0.0015
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "55/80/105/130/155 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "55/80/105/130/155 (+30% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        80,
+                                        105,
+                                        130,
+                                        155
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% قوة القدرة",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تطلق نامي تيارًا مائيًا يرتد بين أبطال الحلفاء والعدو. يمكنه إصابة كل بطل لمرة واحدة فقط، ويصيب 3 أهداف كحدٍ أقصى.\n• يستعيد 55/80/105/130/155 (+30% قوة القدرة) صحة للحلفاء ويرتد بعدها إلى بطل معادٍ قريب.\n• يلحق 60/95/130/165/200 (+50% قوة القدرة) ضرر سحر بالأعداء ويرتد بعدها إلى بطل حليف في الجوار.\nيتم تعديل قيمتَي الضرر والعلاج بمقدار -20% (+15% / 100 قوة القدرة) كل ارتداد.",
+                    "markup": "تطلق نامي تيارًا مائيًا يرتد بين أبطال الحلفاء والعدو. يمكنه إصابة كل بطل لمرة واحدة فقط، ويصيب <number of=\"MaxTargets\">3</number> أهداف كحدٍ أقصى.<li>يستعيد <healing><number of=\"TotalHeal\">55/80/105/130/155 (+30% قوة القدرة)</number> صحة</healing> للحلفاء ويرتد بعدها إلى بطل معادٍ قريب. <li>يلحق <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء ويرتد بعدها إلى بطل حليف في الجوار.<br>يتم تعديل قيمتَي الضرر والعلاج بمقدار <number of=\"BounceScaling\" times=\"100\" unit=\"%\">-20% (+15% / 100 قوة القدرة)</number> كل ارتداد."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NamiWAlly",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "NamiWEnemy",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "NamiWMissileAlly",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "NamiWMissileEnemy",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NamiE",
+            "name": "مباركة مناجية الأمواج",
+            "icon": "game/assets/characters/nami/hud/icons2d/namie.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 المانا",
+            "range": [
+                800
+            ],
+            "summary": "تعزز بطلًا حليفًا لفترة قصيرة. تلحق هجمات الحليف الأساسية ضرر سحر إضافي وتبطئ الهدف.",
+            "description": "تعمل نامي على تعزيز 3 من هجمات وقدرات البطل الحليف التالية لمدة 6ث، مما يتسبب في إبطاء أهدافه بنسبة 15/20/25/30/35% (+5% / 100 قوة القدرة) لمدة 1ث وإلحاق 20/35/50/65/80 (+20% قوة القدرة) ضرر سحر إضافي.",
+            "details": "يلحق 33–66% (المستوى 1–18) ضررًا بغير الأبطال عند تعزيز قدرات منطقة التأثير.",
+            "markup": "تعمل نامي على تعزيز <number of=\"HitCount\">3</number> من هجمات وقدرات البطل الحليف التالية لمدة <number of=\"BuffDuration\">6</number>ث، مما يتسبب في <status>إبطاء</status> أهدافه بنسبة <number of=\"TotalSlow\" times=\"100\" unit=\"%\">15/20/25/30/35% (+5% / 100 قوة القدرة)</number> لمدة <number of=\"SlowDuration\">1</number>ث وإلحاق <magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+20% قوة القدرة)</number> ضرر سحر إضافي</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BaseSlow": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "DamageRatio": [
+                    0.2
+                ],
+                "HitCount": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowRatio": [
+                    0.05
+                ]
+            },
+            "formulas": {
+                "AoeMod": {
+                    "text": "33–66% (المستوى 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.33,
+                                0.349412,
+                                0.368824,
+                                0.388235,
+                                0.407647,
+                                0.427059,
+                                0.446471,
+                                0.465882,
+                                0.485294,
+                                0.504706,
+                                0.524118,
+                                0.543529,
+                                0.562941,
+                                0.582353,
+                                0.601765,
+                                0.621176,
+                                0.640588,
+                                0.66
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+20% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% قوة القدرة",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "15/20/25/30/35% (+5% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 قوة القدرة",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NamiR",
+            "name": "الموجة العارمة",
+            "icon": "game/assets/characters/nami/hud/icons2d/namir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                2550
+            ],
+            "summary": "تستدعي موجة مد عارمة تطيح بالأعداء إلى الأعلى، وتبطئهم وتلحق بهم الضرر. يكسب الحلفاء المصابون بها ضعف تأثير الأمواج المتصاعدة.",
+            "description": "تستدعي نامي موجة عارمة، فتسبب إطاحة في الهواء لمدة 0.5ث وتأثير إبطاء بنسبة 70%، كما تلحق 150/250/350 (+60% قوة القدرة) ضرر سحر. تزداد مدة الإبطاء حسب المسافة التي تقطعها الموجة، بما يصل إلى 4ث.\nيكسب الحلفاء المصابون بالموجة ضعف تأثير الأمواج المتصاعدة.",
+            "details": "يمتلك تأثير الإبطاء حدًا أدنى للمدة يعادل 2ث.",
+            "markup": "تستدعي نامي موجة عارمة، فتسبب <status>إطاحة في الهواء</status> لمدة 0.5ث وتأثير <status>إبطاء</status> بنسبة <number of=\"SlowAmount\" unit=\"%\">70%</number>، كما تلحق <magicDamage><number of=\"TotalDamage\">150/250/350 (+60% قوة القدرة)</number> ضرر سحر</magicDamage>. تزداد مدة <status>الإبطاء</status> حسب المسافة التي تقطعها الموجة، بما يصل إلى <number of=\"MaxSlowDuration\">4</number>ث.<br><br>يكسب الحلفاء المصابون بالموجة ضعف تأثير <spellName>الأمواج المتصاعدة</spellName>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DistToSlowRatio": [
+                    0.002
+                ],
+                "KnockupDuration": [
+                    0.5
+                ],
+                "MaxSlowDuration": [
+                    4
+                ],
+                "MinSlowDuration": [
+                    2
+                ],
+                "PassiveUpdateAreaLength": [
+                    200
+                ],
+                "SlowAmount": [
+                    70
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "NamiRMissile",
+                    "speed": 850,
+                    "width": 250,
+                    "castRange": [
+                        2750
+                    ]
+                }
+            ],
+            "castRange": [
+                2200
+            ],
+            "displayRange": [
+                2550
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "حماية الحليف",
+        "إعاقة تحكم"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.04646
+        }
+    ],
+    "attack": {
+        "castTime": 0.2795031,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NamiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "NamiCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "NamiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,633 @@
+{
+    "id": 60041,
+    "alias": "Jade_Gangplank",
+    "name": "普朗克",
+    "title": "海洋之灾",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60041.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 23.8,
+        "armorPerLevel": 3.3,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 576,
+        "healthPerLevel": 89,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4399999,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GangplankPassive",
+            "name": "浸酒之刃",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_grogsoakedblade.png",
+            "ranks": 1,
+            "summary": "普朗克的攻击会施加中毒效果，每秒造成魔法伤害，伤害会随等级提升。",
+            "description": "普朗克的普攻会施加中毒效果，在3秒内减缓目标7%移动速度并且每秒造成4–21 (等级 1–18)魔法伤害(最多可叠加4层)。",
+            "markup": "普朗克的普攻会施加中毒效果，在<number of=\"DebuffDuration\">3</number>秒内<status>减缓</status>目标<number of=\"MovementSpeedDebuff\" times=\"100\" unit=\"%\">7%</number>移动速度并且每秒造成<magicDamage><number of=\"TotalDamage\">4–21 (等级 1–18)</number>魔法伤害</magicDamage>(最多可叠加<number of=\"MaxStacksTooltip\">4</number>层)。",
+            "values": {
+                "DebuffDuration": [
+                    3
+                ],
+                "MaxStacksTooltip": [
+                    4
+                ],
+                "MovementSpeedDebuff": [
+                    0.07
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "4–21 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GangplankQ",
+            "name": "枪火谈判",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_parley.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 法力",
+            "range": [
+                625
+            ],
+            "summary": "普朗克用手枪瞄准并射击一个敌方单位。如果枪火谈判击杀了目标，则普朗克获得额外金币，并返还一半法力消耗。",
+            "description": "普朗克朝目标单位开火，造成20/45/70/95/120 (+100% 攻击力)物理伤害。如果枪火谈判击杀了目标，则普朗克获得4/6/8/10/12额外金币，并返还一半法力消耗。\n枪火谈判可造成暴击，并会像近战普攻一样附带攻击特效。\n已掠来的金币总和：@f2@金币",
+            "markup": "普朗克朝目标单位开火，造成<physicalDamage><number of=\"ShotDamage\">20/45/70/95/120 (+100% 攻击力)</number>物理伤害</physicalDamage>。如果<spellName>枪火谈判</spellName>击杀了目标，则普朗克获得<number of=\"GoldGain\">4/6/8/10/12</number>额外金币，并返还一半法力消耗。<br><br><spellName>枪火谈判</spellName>可造成暴击，并会像近战普攻一样附带攻击特效。<br><br><gold>已掠来的金币总和：@f2@金币</gold>",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "额外金币",
+                    "text": "4/6/8/10/12"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "GoldGain": [
+                    4,
+                    6,
+                    8,
+                    10,
+                    12
+                ],
+                "SpellDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ]
+            },
+            "formulas": {
+                "ShotDamage": {
+                    "text": "20/45/70/95/120 (+100% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GangplankQ",
+                    "speed": 2000,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GangplankW",
+            "name": "坏血病疗法",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_removescurvy.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 法力",
+            "range": [
+                20
+            ],
+            "summary": "普朗克吃掉大量柑橘类水果，解除自身所有控制效果并回复生命值。",
+            "description": "普朗克吃掉大量柑橘类水果，解除自身所有控制效果，并回复80/150/220/290/360 (+100% 法术强度)生命值。",
+            "markup": "普朗克吃掉大量柑橘类水果，解除自身所有控制效果，并<healing>回复</healing><number of=\"TotalHeal\">80/150/220/290/360 (+100% 法术强度)</number>生命值。",
+            "levelUp": [
+                {
+                    "name": "治疗效果",
+                    "text": "80/150/220/290/360"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    80,
+                    150,
+                    220,
+                    290,
+                    360
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "80/150/220/290/360 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                150,
+                                220,
+                                290,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GangplankE",
+            "name": "鼓舞士气",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_raisemorale.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                1200
+            ],
+            "summary": "普朗克朝空中鸣枪，为附近友方英雄提升攻击力和移动速度。",
+            "description": "被动：普朗克获得8/10/12/14/16攻击力和3/4/5/6/7%移动速度。\n主动：普朗克朝空中鸣枪，暂时失去被动加成，但获得持续7秒的14/22/30/38/46攻击力和10/14/18/22/26%移动速度。附近友方英雄获得持续7秒的(一半该加成)7/11/15/19/23攻击力和5/7/9/11/13%移动速度。",
+            "markup": "<spellPassive>被动：</spellPassive>普朗克获得<physicalDamage><number of=\"PassiveAD\">8/10/12/14/16</number>攻击力</physicalDamage>和<speed><number of=\"PassiveMS\" times=\"100\" unit=\"%\">3/4/5/6/7%</number>移动速度</speed>。<br><br><spellActive>主动：</spellActive>普朗克朝空中鸣枪，暂时失去被动加成，但获得持续<number of=\"Duration\">7</number>秒的<physicalDamage><number of=\"ActiveAD\">14/22/30/38/46</number>攻击力</physicalDamage>和<speed><number of=\"ActiveMS\" times=\"100\" unit=\"%\">10/14/18/22/26%</number>移动速度</speed>。附近友方英雄获得持续<number of=\"Duration\">7</number>秒的(一半该加成)<physicalDamage><number of=\"{2afc05a4}\">7/11/15/19/23</number>攻击力</physicalDamage>和<speed><number of=\"AllyActiveMS\" times=\"100\" unit=\"%\">5/7/9/11/13%</number>移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "被动攻击力",
+                    "text": "8/10/12/14/16"
+                },
+                {
+                    "name": "被动移动速度",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "主动攻击力",
+                    "text": "14/22/30/38/46"
+                },
+                {
+                    "name": "主动移动速度",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "ActiveAD": [
+                    14,
+                    22,
+                    30,
+                    38,
+                    46
+                ],
+                "ActiveMS": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "AllyActiveMS": [
+                    0.05,
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13
+                ],
+                "AllyShareRatio": [
+                    0.5
+                ],
+                "Duration": [
+                    7
+                ],
+                "PassiveAD": [
+                    8,
+                    10,
+                    12,
+                    14,
+                    16
+                ],
+                "PassiveMS": [
+                    0.03,
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07
+                ]
+            },
+            "formulas": {
+                "{2afc05a4}": {
+                    "text": "7/11/15/19/23",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        }
+                    ]
+                },
+                "{a2a00bc1}": {
+                    "text": "0.05/0.07/0.09/0.11/0.13",
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.07,
+                                0.09,
+                                0.11,
+                                0.13
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GangplankR",
+            "name": "加农炮幕",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_cannonbarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                20000
+            ],
+            "summary": "普朗克命令战舰对地图上的任意区域进行炮击，从而对敌人们造成减速和持续伤害。",
+            "description": "命令普朗克的战舰对目标区域进行持续7秒的炮击，期间使区域内的敌人减速25%。炮弹不断落入该区域，每发炮弹造成75/120/165 (+20% 法术强度)魔法伤害。",
+            "markup": "命令普朗克的战舰对目标区域进行持续<number of=\"Duration\">7</number>秒的炮击，期间使区域内的敌人<status>减速</status><number of=\"Slow\" times=\"100\" unit=\"%\">25%</number>。炮弹不断落入该区域，每发炮弹造成<magicDamage><number of=\"TotalDamage\">75/120/165 (+20% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "75/120/165"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165
+                ],
+                "Duration": [
+                    7
+                ],
+                "Slow": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/120/165 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GangplankR_Ball",
+                    "speed": 500,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "群体效果",
+        "爆发"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

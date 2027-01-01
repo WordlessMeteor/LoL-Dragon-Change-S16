@@ -1,0 +1,1043 @@
+{
+    "id": 33,
+    "alias": "Rammus",
+    "name": "Rammus",
+    "title": "tatuul cu armură",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/33.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.7,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 100,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 310,
+        "manaPerLevel": 33,
+        "manaRegen": 1.57,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RammusP",
+            "name": "Carapace cu țepi",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_scavengearmor.png",
+            "ranks": 1,
+            "summary": "Rammus primește daune bonus din atac, valoare ce crește în funcție de armura și rezistența sa la magie.",
+            "description": "Rammus primește 15% armură (+15% rezistență la magie) daune din atac.",
+            "markup": "Rammus primește <scaleAD><number of=\"TotalDamage\">15% armură (+15% rezistență la magie)</number> daune din atac</scaleAD>.",
+            "values": {
+                "ArmorRatio": [
+                    0.15
+                ],
+                "BaseDamage": [
+                    10
+                ],
+                "MagicResistRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15% armură (+15% rezistență la magie)",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "15% armură",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "15% rezistență la magie",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "PowerBall",
+            "name": "Mingea puterii",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                300
+            ],
+            "summary": "Rammus se năpustește asupra inamicilor sub forma unei mingi, provocând daune și încetinind țintele afectate de impact.",
+            "description": "Rammus se transformă într-o minge, primind 25–39.1% (Nivel 1–18) viteză de mișcare și accelerând până la 150–234.6% (Nivel 1–18) viteză de mișcare de-a lungul a 6 secunde. Rammus se oprește după ce se lovește de un inamic, provocând 80/120/160/200/240 (+100% AP) daune magice, aruncând în spate și încetinind inamicii din apropiere cu 40/50/60/70/80% timp de 1 secundă.\nRefolosire: Rammus încheie această abilitate mai devreme.",
+            "markup": "Rammus se transformă într-o minge, primind <speed><number of=\"MinimumMoveSpeed\" times=\"100\" unit=\"%\">25–39.1% (Nivel 1–18)</number> viteză de mișcare</speed> și accelerând până la <speed><number of=\"MaximumMoveSpeed\" times=\"100\" unit=\"%\">150–234.6% (Nivel 1–18)</number> viteză de mișcare</speed> de-a lungul a <number of=\"RollDuration\">6</number> secunde. Rammus se oprește după ce se lovește de un inamic, provocând <magicDamage><number of=\"PowerBallDamage\">80/120/160/200/240 (+100% AP)</number> daune magice</magicDamage>, <status>aruncând în spate</status> și <status>încetinind</status> inamicii din apropiere cu <number of=\"SlowPercent\" unit=\"%\">40/50/60/70/80%</number> timp de <number of=\"SlowDuration\">1</number> secundă.<br><br><recast>Refolosire</recast>: Rammus încheie această abilitate mai devreme.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "12/10.5/9/7.5/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "HeightVariable": [
+                    25
+                ],
+                "KnockbackDistance": [
+                    125
+                ],
+                "MSMultiplier": [
+                    1
+                ],
+                "QBaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RollDuration": [
+                    6
+                ],
+                "SelfStunTiming": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "StunDuration": [
+                    0.35
+                ],
+                "UnnamedEffectAmount4": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MaximumMoveSpeed": {
+                    "text": "150–234.6% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.54976,
+                                1.59953,
+                                1.64929,
+                                1.69906,
+                                1.74882,
+                                1.79859,
+                                1.84835,
+                                1.89812,
+                                1.94788,
+                                1.99765,
+                                2.04741,
+                                2.09718,
+                                2.14694,
+                                2.19671,
+                                2.24647,
+                                2.29624,
+                                2.346
+                            ]
+                        }
+                    ]
+                },
+                "MinimumMoveSpeed": {
+                    "text": "25–39.1% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.25,
+                                0.258294,
+                                0.266588,
+                                0.274882,
+                                0.283176,
+                                0.291471,
+                                0.299765,
+                                0.308059,
+                                0.316353,
+                                0.324647,
+                                0.332941,
+                                0.341235,
+                                0.349529,
+                                0.357824,
+                                0.366118,
+                                0.374412,
+                                0.382706,
+                                0.391
+                            ]
+                        }
+                    ]
+                },
+                "PowerBallDamage": {
+                    "text": "80/120/160/200/240 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ],
+                        "MSMultiplier": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumMoveSpeed": {
+                            "text": "300–469.2% (Nivel 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        3,
+                                        3.09953,
+                                        3.19906,
+                                        3.29859,
+                                        3.39812,
+                                        3.49765,
+                                        3.59718,
+                                        3.69671,
+                                        3.79624,
+                                        3.89576,
+                                        3.99529,
+                                        4.09482,
+                                        4.19435,
+                                        4.29388,
+                                        4.39341,
+                                        4.49294,
+                                        4.59247,
+                                        4.692
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinimumMoveSpeed": {
+                            "text": "50–78.2% (Nivel 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.5,
+                                        0.516588,
+                                        0.533176,
+                                        0.549765,
+                                        0.566353,
+                                        0.582941,
+                                        0.599529,
+                                        0.616118,
+                                        0.632706,
+                                        0.649294,
+                                        0.665882,
+                                        0.682471,
+                                        0.699059,
+                                        0.715647,
+                                        0.732235,
+                                        0.748824,
+                                        0.765412,
+                                        0.782
+                                    ]
+                                }
+                            ]
+                        },
+                        "PowerBallDamage": {
+                            "text": "80/120/160/200/240 (+150% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% AP",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rammus se transformă într-o minge, primind 50–78.2% (Nivel 1–18) viteză de mișcare și accelerând până la 300–469.2% (Nivel 1–18) viteză de mișcare de-a lungul a 6 secunde. Rammus se oprește după ce se lovește de un inamic, provocând 80/120/160/200/240 (+150% AP) daune magice, aruncând în spate și încetinind inamicii din apropiere cu 40/50/60/70/80% timp de 1 secundă.\nRefolosire: Rammus încheie această abilitate mai devreme.",
+                    "markup": "Rammus se transformă într-o minge, primind <speed><number of=\"MinimumMoveSpeed\" times=\"100\" unit=\"%\">50–78.2% (Nivel 1–18)</number> viteză de mișcare</speed> și accelerând până la <speed><number of=\"MaximumMoveSpeed\" times=\"100\" unit=\"%\">300–469.2% (Nivel 1–18)</number> viteză de mișcare</speed> de-a lungul a <number of=\"RollDuration\">6</number> secunde. Rammus se oprește după ce se lovește de un inamic, provocând <magicDamage><number of=\"PowerBallDamage\">80/120/160/200/240 (+150% AP)</number> daune magice</magicDamage>, <status>aruncând în spate</status> și <status>încetinind</status> inamicii din apropiere cu <number of=\"SlowPercent\" unit=\"%\">40/50/60/70/80%</number> timp de <number of=\"SlowDuration\">1</number> secundă.<br><br><recast>Refolosire</recast>: Rammus încheie această abilitate mai devreme."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                6
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DefensiveBallCurl",
+            "name": "Ghem defensiv",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "range": [
+                300
+            ],
+            "summary": "Rammus adoptă o formă defensivă care îi amplifică armura și rezistența la magie. În plus, dacă e lovit de un atac în acest timp, atacatorul suferă și el o parte din daune.",
+            "description": "Rammus intră într-o formă defensivă pentru 7 secunde, primind 32.5/40.5/49/58/67.5 (+30/35/40/45/50% armură) armură și 26/33.75/42/50.75/60 (+30/35/40/45/50% rezistență la magie) rezistență la magie. În plus, le provoacă 15 (+10% armură) (+10% rezistență la magie) daune magice inamicilor care îl atacă.\nRefolosire: Rammus încheie această abilitate mai devreme.",
+            "markup": "Rammus intră într-o formă defensivă pentru <number of=\"BuffDuration\">7</number> secunde, primind <scaleArmor><number of=\"BonusArmorTooltip\">32.5/40.5/49/58/67.5 (+30/35/40/45/50% armură)</number> armură</scaleArmor> și <scaleMR><number of=\"BonusMRTooltip\">26/33.75/42/50.75/60 (+30/35/40/45/50% rezistență la magie)</number> rezistență la magie</scaleMR>. În plus, le provoacă <magicDamage><number of=\"ReturnDamageCalc\">15 (+10% armură) (+10% rezistență la magie)</number> daune magice</magicDamage> inamicilor care îl atacă.<br><br><recast>Refolosire</recast>: Rammus încheie această abilitate mai devreme.",
+            "levelUp": [
+                {
+                    "name": "Bonus armură",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Bonus rezistență la magie",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Procent armură bonus",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Procent rezistență la magie bonus",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "BonusArmorPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "BonusMRPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "DamageArmorRatio": [
+                    0.1
+                ],
+                "DamageMRRatio": [
+                    0.1
+                ],
+                "FlatBonusArmor": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "FlatBonusMR": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "FlatDamageReturn": [
+                    15
+                ]
+            },
+            "formulas": {
+                "BonusArmorTooltip": {
+                    "text": "32.5/40.5/49/58/67.5 (+30/35/40/45/50% armură)",
+                    "parts": [
+                        {
+                            "values": [
+                                32.5,
+                                40.5,
+                                49,
+                                58,
+                                67.5
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30/35/40/45/50% armură",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BonusMRTooltip": {
+                    "text": "26/33.75/42/50.75/60 (+30/35/40/45/50% rezistență la magie)",
+                    "parts": [
+                        {
+                            "values": [
+                                26,
+                                33.75,
+                                42,
+                                50.75,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "30/35/40/45/50% rezistență la magie",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamageTooltip": {
+                    "text": "15 (+10% armură) (+10% rezistență la magie)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% armură",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "10% rezistență la magie",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ReturnDamageCalc": {
+                    "text": "15 (+10% armură) (+10% rezistență la magie)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% armură",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "10% rezistență la magie",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PuncturingTaunt",
+            "name": "Provocare frenetică",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                325
+            ],
+            "summary": "Rammus provoacă un campion inamic sau un monstru să-l atace.",
+            "description": "Rammus provoacă un campion inamic sau un monstru timp de 1.2/1.4/1.6/1.8/2 secunde. Monștrii suferă 80/100/120/140/160 (+70% AP) daune magice.",
+            "markup": "Rammus <status>provoacă</status> un campion inamic sau un monstru timp de <number of=\"Duration\">1.2/1.4/1.6/1.8/2</number> secunde. Monștrii suferă <magicDamage><number of=\"MonsterDamageCalc\">80/100/120/140/160 (+70% AP)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Durată",
+                    "text": "1.2/1.4/1.6/1.8/2"
+                },
+                {
+                    "name": "Daune împotriva monștrilor",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "Duration": [
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8,
+                    2
+                ],
+                "MonsterDamage": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCalc": {
+                    "text": "80/100/120/140/160 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Duration": [
+                            1.6,
+                            1.8,
+                            2,
+                            2.2,
+                            2.4
+                        ]
+                    },
+                    "description": "Rammus provoacă un campion inamic sau un monstru timp de 1.6/1.8/2/2.2/2.4 secunde. Monștrii suferă 80/100/120/140/160 (+70% AP) daune magice.",
+                    "markup": "Rammus <status>provoacă</status> un campion inamic sau un monstru timp de <number of=\"Duration\">1.6/1.8/2/2.2/2.4</number> secunde. Monștrii suferă <magicDamage><number of=\"MonsterDamageCalc\">80/100/120/140/160 (+70% AP)</number> daune magice</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Tremors2",
+            "name": "Lovitură de deasupra",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                25000
+            ],
+            "summary": "Rammus se propulsează în aer și aterizează într-o zonă țintă, provocând daune magice și încetinind inamicii. Dacă abilitatea este folosită în timp ce Rammus este în ''Mingea puterii'', inamicii din apropierea centrului sunt și aruncați în sus.",
+            "description": "Rammus se propulsează în aer și aterizează într-o zonă, provocând 150/250/350 (+60% AP) daune magice și încetinind inamicii cu 30/40/50% timp de 1.5 secunde. Dacă folosește abilitatea în timpul ''Mingii puterii'', inamicii din centru suferă încă 80/120/160/200/240 (+100% AP) daune magice și sunt aruncați în sus timp de 0.75 secunde.\nApoi, Rammus creează 3 replici în zonă de-a lungul a 3.5 secunde, reaplicând încetinirea.\nRaza acestei abilități crește în funcție de viteza de mișcare a lui Rammus.",
+            "details": "Această abilitate provoacă 200% din daune împotriva turnurilor.",
+            "markup": "Rammus se propulsează în aer și aterizează într-o zonă, provocând <magicDamage><number of=\"InitialDamageCalc\">150/250/350 (+60% AP)</number> daune magice</magicDamage> și <status>încetinind</status> inamicii cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/40/50%</number> timp de <number of=\"SlowDuration\">1.5</number> secunde. Dacă folosește abilitatea în timpul <spellName>''Mingii puterii''</spellName>, inamicii din centru suferă încă <magicDamage><number of=\"PowerBall:PowerBallDamage\">80/120/160/200/240 (+100% AP)</number> daune magice</magicDamage> și sunt <status>aruncați în sus</status> timp de <number of=\"KnockupDuration\">0.75</number> secunde.<br><br>Apoi, Rammus creează <number of=\"NumberOfPulses\">3</number> replici în zonă de-a lungul a <number of=\"BuffDuration\">3.5</number> secunde, reaplicând <status>încetinirea</status>.<br><br>Raza acestei abilități crește în funcție de <speed>viteza de mișcare</speed> a lui Rammus.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseCastRange": [
+                    800
+                ],
+                "BonusDamageMultiplier": [
+                    0
+                ],
+                "BuffDuration": [
+                    3.5
+                ],
+                "DashRangeGrowth": [
+                    1.5
+                ],
+                "DashSpeedGrowth": [
+                    1.1
+                ],
+                "InitialDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "MaxDashSpeed": [
+                    2000
+                ],
+                "MaxRangeForDmgGrowth": [
+                    1700
+                ],
+                "MinDashSpeed": [
+                    900
+                ],
+                "NumberOfPulses": [
+                    3
+                ],
+                "PulseBaseDamage": [
+                    0
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "TremorsAoERange": [
+                    400
+                ],
+                "TremorsKnockupRange": [
+                    200
+                ],
+                "TurretDamageModifier": [
+                    2
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "150/250/350 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxSlow": {
+                    "text": "90/120/150",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                120,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "PowerBall:PowerBallDamage": {
+                    "text": "80/120/160/200/240 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PulseDamageCalc": {
+                    "text": "10% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TooltipMaxDamageCalc": {
+                    "text": "150/250/350 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamageCalc": {
+                            "text": "150/250/350 (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PowerBall:PowerBallDamage": {
+                            "text": "80/120/160/200/240 (+150% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% AP",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rammus se propulsează în aer și aterizează într-o zonă, provocând 150/250/350 (+100% AP) daune magice și încetinind inamicii cu 30/40/50% timp de 1.5 secunde. Dacă folosește abilitatea în timpul ''Mingii puterii'', inamicii din centru suferă încă 80/120/160/200/240 (+150% AP) daune magice și sunt aruncați în sus timp de 0.75 secunde.\nApoi, Rammus creează 3 replici în zonă de-a lungul a 3.5 secunde, reaplicând încetinirea.\nRaza acestei abilități crește în funcție de viteza de mișcare a lui Rammus.",
+                    "markup": "Rammus se propulsează în aer și aterizează într-o zonă, provocând <magicDamage><number of=\"InitialDamageCalc\">150/250/350 (+100% AP)</number> daune magice</magicDamage> și <status>încetinind</status> inamicii cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/40/50%</number> timp de <number of=\"SlowDuration\">1.5</number> secunde. Dacă folosește abilitatea în timpul <spellName>''Mingii puterii''</spellName>, inamicii din centru suferă încă <magicDamage><number of=\"PowerBall:PowerBallDamage\">80/120/160/200/240 (+150% AP)</number> daune magice</magicDamage> și sunt <status>aruncați în sus</status> timp de <number of=\"KnockupDuration\">0.75</number> secunde.<br><br>Apoi, Rammus creează <number of=\"NumberOfPulses\">3</number> replici în zonă de-a lungul a <number of=\"BuffDuration\">3.5</number> secunde, reaplicând <status>încetinirea</status>.<br><br>Raza acestei abilități crește în funcție de <speed>viteza de mișcare</speed> a lui Rammus."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Controlul maselor"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00716
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

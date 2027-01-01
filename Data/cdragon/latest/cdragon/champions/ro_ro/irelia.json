@@ -1,0 +1,1143 @@
+{
+    "id": 39,
+    "alias": "Irelia",
+    "name": "Irelia",
+    "title": "dansatoarea tăișurilor",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/39.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.7,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 200,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 115,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 30,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "IreliaPassive",
+            "name": "Fervoare ioniană",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_passive.png",
+            "ranks": 1,
+            "summary": "Când Irelia își lovește inamicii cu vrăji, primește un bonus cumulativ de viteză de atac. În plus, când atinge numărul maxim de cumuluri, primește și un bonus la daunele la impact.",
+            "description": "Irelia primește un cumul timp de 6 secunde atunci când lovește un inamic cu o abilitate (maximum 4 cumuluri). Primește 10–25% (Nivel 1–18) viteză de atac per cumul. La numărul maxim de cumuluri, atacurile ei provoacă 10–61 (Nivel 1–18) (+20% AD bonus) daune magice bonus.\nDacă atacă un campion, o structură sau un monstru mare, durata cumulurilor se reîmprospătează. Irelia primește un cumul pentru fiecare campion lovit sau dacă lovește cel puțin un inamic non-campion.",
+            "details": "Provoacă 50% daune împotriva structurilor.",
+            "markup": "Irelia primește un cumul timp de <number of=\"BuffDuration\">6</number> secunde atunci când lovește un inamic cu o abilitate (maximum <number of=\"MaxStacks\">4</number> cumuluri). Primește <attackSpeed><number of=\"SingleStackAS\" unit=\"%\">10–25% (Nivel 1–18)</number> viteză de atac</attackSpeed> per cumul. La numărul maxim de cumuluri, atacurile ei provoacă <magicDamage><number of=\"OnHitBonus\">10–61 (Nivel 1–18) (+20% AD bonus)</number> daune magice</magicDamage> bonus.<br><br>Dacă atacă un campion, o structură sau un monstru mare, durata cumulurilor se reîmprospătează. Irelia primește un cumul pentru fiecare campion lovit sau dacă lovește cel puțin un inamic non-campion.",
+            "values": {
+                "BuffDuration": [
+                    6
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "OnHitBaseDamage": [
+                    10
+                ],
+                "OnHitPerLevel": [
+                    3
+                ],
+                "OnHitStructureMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "OnHitBonus": {
+                    "text": "10–61 (Nivel 1–18) (+20% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                13,
+                                16,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                43,
+                                46,
+                                49,
+                                52,
+                                55,
+                                58,
+                                61
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SingleStackAS": {
+                    "text": "10–25 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.8824,
+                                11.7647,
+                                12.6471,
+                                13.5294,
+                                14.4118,
+                                15.2941,
+                                16.1765,
+                                17.0588,
+                                17.9412,
+                                18.8235,
+                                19.7059,
+                                20.5882,
+                                21.4706,
+                                22.3529,
+                                23.2353,
+                                24.1176,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitBaseDamage": [
+                            15
+                        ],
+                        "OnHitPerLevel": [
+                            5
+                        ]
+                    },
+                    "formulas": {
+                        "OnHitBonus": {
+                            "text": "15–100 (Nivel 1–18) (+20% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40,
+                                        45,
+                                        50,
+                                        55,
+                                        60,
+                                        65,
+                                        70,
+                                        75,
+                                        80,
+                                        85,
+                                        90,
+                                        95,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% AD bonus",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Irelia primește un cumul timp de 6 secunde atunci când lovește un inamic cu o abilitate (maximum 4 cumuluri). Primește 10–25% (Nivel 1–18) viteză de atac per cumul. La numărul maxim de cumuluri, atacurile ei provoacă 15–100 (Nivel 1–18) (+20% AD bonus) daune magice bonus.\nDacă atacă un campion, o structură sau un monstru mare, durata cumulurilor se reîmprospătează. Irelia primește un cumul pentru fiecare campion lovit sau dacă lovește cel puțin un inamic non-campion.",
+                    "markup": "Irelia primește un cumul timp de <number of=\"BuffDuration\">6</number> secunde atunci când lovește un inamic cu o abilitate (maximum <number of=\"MaxStacks\">4</number> cumuluri). Primește <attackSpeed><number of=\"SingleStackAS\" unit=\"%\">10–25% (Nivel 1–18)</number> viteză de atac</attackSpeed> per cumul. La numărul maxim de cumuluri, atacurile ei provoacă <magicDamage><number of=\"OnHitBonus\">15–100 (Nivel 1–18) (+20% AD bonus)</number> daune magice</magicDamage> bonus.<br><br>Dacă atacă un campion, o structură sau un monstru mare, durata cumulurilor se reîmprospătează. Irelia primește un cumul pentru fiecare campion lovit sau dacă lovește cel puțin un inamic non-campion."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "IreliaQ",
+            "name": "Atac fulgerător",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                15
+            ],
+            "costText": "15 Mană",
+            "range": [
+                600
+            ],
+            "summary": "Irelia se năpustește înainte, își lovește ținta și se vindecă. Dacă ținta este ''Însemnată'' sau dacă ''Atacul fulgerător'' o ucide, timpul de reactivare al abilității se resetează.",
+            "description": "Irelia se năpustește către un inamic, provocându-i 5/25/45/65/85 (+80% AD) daune fizice și refăcându-și 9/10/11/12/13% AD viață. Dacă inamicul moare sau dacă era ''Instabil'', timpul de reactivare se resetează.\nProvoacă 55–242/75–262/95–282/115–302/135–322 (Nivel 1–18) (+80% AD) daune împotriva minionilor.",
+            "details": "Această abilitate aplică efecte la impact.",
+            "markup": "Irelia se năpustește către un inamic, provocându-i <physicalDamage><number of=\"ChampionDamage\">5/25/45/65/85 (+80% AD)</number> daune fizice</physicalDamage> și refăcându-și <healing><number of=\"HealAmount\">9/10/11/12/13% AD</number> viață</healing>. Dacă inamicul moare sau dacă era <keywordMajor>''Instabil''</keywordMajor>, timpul de reactivare se resetează.<br><br>Provoacă <number of=\"MinionDamage\">55–242/75–262/95–282/115–302/135–322 (Nivel 1–18) (+80% AD)</number> daune împotriva minionilor.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Raport vindecare",
+                    "text": "9/10/11/12/13%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "DashSpeedBonus": [
+                    1400
+                ],
+                "HealTADCoefficient": [
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12,
+                    0.13
+                ]
+            },
+            "formulas": {
+                "ChampionDamage": {
+                    "text": "5/25/45/65/85 (+80% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80% AD",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "9/10/11/12/13% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "9/10/11/12/13% AD",
+                            "values": [
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12,
+                                0.13
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "55–242/75–262/95–282/115–302/135–322 (Nivel 1–18) (+80% AD)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    55,
+                                    66,
+                                    77,
+                                    88,
+                                    99,
+                                    110,
+                                    121,
+                                    132,
+                                    143,
+                                    154,
+                                    165,
+                                    176,
+                                    187,
+                                    198,
+                                    209,
+                                    220,
+                                    231,
+                                    242
+                                ],
+                                [
+                                    75,
+                                    86,
+                                    97,
+                                    108,
+                                    119,
+                                    130,
+                                    141,
+                                    152,
+                                    163,
+                                    174,
+                                    185,
+                                    196,
+                                    207,
+                                    218,
+                                    229,
+                                    240,
+                                    251,
+                                    262
+                                ],
+                                [
+                                    95,
+                                    106,
+                                    117,
+                                    128,
+                                    139,
+                                    150,
+                                    161,
+                                    172,
+                                    183,
+                                    194,
+                                    205,
+                                    216,
+                                    227,
+                                    238,
+                                    249,
+                                    260,
+                                    271,
+                                    282
+                                ],
+                                [
+                                    115,
+                                    126,
+                                    137,
+                                    148,
+                                    159,
+                                    170,
+                                    181,
+                                    192,
+                                    203,
+                                    214,
+                                    225,
+                                    236,
+                                    247,
+                                    258,
+                                    269,
+                                    280,
+                                    291,
+                                    302
+                                ],
+                                [
+                                    135,
+                                    146,
+                                    157,
+                                    168,
+                                    179,
+                                    190,
+                                    201,
+                                    212,
+                                    223,
+                                    234,
+                                    245,
+                                    256,
+                                    267,
+                                    278,
+                                    289,
+                                    300,
+                                    311,
+                                    322
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80% AD",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "IreliaW",
+            "name": "Dansul sfidării",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mană",
+            "range": [
+                825
+            ],
+            "summary": "Irelia pregătește o lovitură ale cărei daune cresc în funcție de durata pregătirii. În timpul încărcării acesteia, Irelia suferă daune fizice reduse.",
+            "description": "Începutul încărcării: Irelia intră într-o postură defensivă timp de maximum 1.5 secunde, nemaiputând acționa, dar reducând daunele fizice suferite cu 40–70% (Nivel 1–18) (+8% / 100 AP) și daunele magice suferite cu 20–35% (Nivel 1–18) (+4% / 100 AP).\nEliberare: Irelia atacă cu tăișurile, provocând 10/20/30/40/50 (+40% AD) (+50% AP) daune fizice, care cresc până la 30/60/90/120/150 (+120% AD) (+150% AP) în funcție de durata încărcării.",
+            "details": "Eliberarea va avea loc automat la sfârșitul încărcării și nu poate fi întreruptă. Provoacă daune maxime după 0.75 secunde.",
+            "markup": "<charge>Începutul încărcării:</charge> Irelia intră într-o postură defensivă timp de maximum <number of=\"MaxDuration\">1.5</number> secunde, nemaiputând acționa, dar reducând daunele fizice suferite cu <number of=\"FinalPhysicalDR\" unit=\"%\">40–70% (Nivel 1–18) (+8% / 100 AP)</number> și daunele magice suferite cu <number of=\"FinalMagicDR\" unit=\"%\">20–35% (Nivel 1–18) (+4% / 100 AP)</number>.<br><br><release>Eliberare:</release> Irelia atacă cu tăișurile, provocând <physicalDamage><number of=\"MinDamageCalc\">10/20/30/40/50 (+40% AD) (+50% AP)</number> daune fizice</physicalDamage>, care cresc până la <physicalDamage><number of=\"MaxDamageCalc\">30/60/90/120/150 (+120% AD) (+150% AP)</number></physicalDamage> în funcție de durata încărcării.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Cost de mană",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BasePhysicalDR": [
+                    50
+                ],
+                "ChargeTimeForMax": [
+                    0.75
+                ],
+                "MRReductionAmount": [
+                    0.5
+                ],
+                "MaxBonusRatio": [
+                    2
+                ],
+                "MaxDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MaxDuration": [
+                    1.5
+                ],
+                "MinDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "FinalMagicDR": {
+                    "text": "20–35 (Nivel 1–18) (+4% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20.8824,
+                                21.7647,
+                                22.6471,
+                                23.5294,
+                                24.4118,
+                                25.2941,
+                                26.1765,
+                                27.0588,
+                                27.9412,
+                                28.8235,
+                                29.7059,
+                                30.5882,
+                                31.4706,
+                                32.3529,
+                                33.2353,
+                                34.1176,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% AP",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "FinalPhysicalDR": {
+                    "text": "40–70 (Nivel 1–18) (+8% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                41.7647,
+                                43.5294,
+                                45.2941,
+                                47.0588,
+                                48.8235,
+                                50.5882,
+                                52.3529,
+                                54.1176,
+                                55.8824,
+                                57.6471,
+                                59.4118,
+                                61.1765,
+                                62.9412,
+                                64.7059,
+                                66.4706,
+                                68.2353,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% AP",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "30/60/90/120/150 (+120% AD) (+150% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageCalc": {
+                    "text": "10/20/30/40/50 (+40% AD) (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% AD",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MRReductionAmount": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "FinalMagicDR": {
+                            "text": "30–52.5 (Nivel 1–18) (+6% AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        31.3235,
+                                        32.6471,
+                                        33.9706,
+                                        35.2941,
+                                        36.6176,
+                                        37.9412,
+                                        39.2647,
+                                        40.5882,
+                                        41.9118,
+                                        43.2353,
+                                        44.5588,
+                                        45.8824,
+                                        47.2059,
+                                        48.5294,
+                                        49.8529,
+                                        51.1765,
+                                        52.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "6% AP",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Începutul încărcării: Irelia intră într-o postură defensivă timp de maximum 1.5 secunde, nemaiputând acționa, dar reducând daunele fizice suferite cu 40–70% (Nivel 1–18) (+8% / 100 AP) și daunele magice suferite cu 30–52.5% (Nivel 1–18) (+6% / 100 AP).\nEliberare: Irelia atacă cu tăișurile, provocând 10/20/30/40/50 (+40% AD) (+50% AP) daune fizice, care cresc până la 30/60/90/120/150 (+120% AD) (+150% AP) în funcție de durata încărcării.",
+                    "markup": "<charge>Începutul încărcării:</charge> Irelia intră într-o postură defensivă timp de maximum <number of=\"MaxDuration\">1.5</number> secunde, nemaiputând acționa, dar reducând daunele fizice suferite cu <number of=\"FinalPhysicalDR\" unit=\"%\">40–70% (Nivel 1–18) (+8% / 100 AP)</number> și daunele magice suferite cu <number of=\"FinalMagicDR\" unit=\"%\">30–52.5% (Nivel 1–18) (+6% / 100 AP)</number>.<br><br><release>Eliberare:</release> Irelia atacă cu tăișurile, provocând <physicalDamage><number of=\"MinDamageCalc\">10/20/30/40/50 (+40% AD) (+50% AP)</number> daune fizice</physicalDamage>, care cresc până la <physicalDamage><number of=\"MaxDamageCalc\">30/60/90/120/150 (+120% AD) (+150% AP)</number></physicalDamage> în funcție de durata încărcării."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.5
+            ],
+            "missiles": [
+                {
+                    "spell": "IreliaW2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.05,
+                    "castRange": [
+                        775
+                    ]
+                }
+            ],
+            "castRange": [
+                775
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "IreliaE",
+            "name": "Duet desăvârșit",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                850
+            ],
+            "summary": "Irelia lansează două tăișuri care se îndreaptă apoi unul către celălalt. Inamicii prinși pe traiectorie suferă daune, sunt amețiți și ''Însemnați''.",
+            "description": "Irelia aruncă un tăiș în pământ și poate refolosi abilitatea timp de maximum 3.5 secunde.\nRefolosire: Irelia aruncă un al doilea tăiș, apoi acestea zboară unul spre celălalt, amețind inamicii timp de 0.75 secunde și provocându-le 70/110/150/190/230 (+100% AP) daune magice. Campionii și monștrii mari din junglă devin ''Instabili'' timp de 5 secunde.",
+            "details": "Irelia va refolosi automat abilitatea în locul în care se află după 3.5 secunde.",
+            "markup": "Irelia aruncă un tăiș în pământ și poate <recast>refolosi</recast> abilitatea timp de maximum <number of=\"BuffDuration\">3.5</number> secunde. <br><br><recast>Refolosire:</recast> Irelia aruncă un al doilea tăiș, apoi acestea zboară unul spre celălalt, <status>amețind</status> inamicii timp de <number of=\"StunDuration\">0.75</number> secunde și provocându-le <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+100% AP)</number> daune magice</magicDamage>. Campionii și monștrii mari din junglă devin <keywordMajor>''Instabili''</keywordMajor> timp de <number of=\"MarkDuration\">5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BuffDuration": [
+                    3.5
+                ],
+                "CDBetweenCast": [
+                    0.25
+                ],
+                "MarkDuration": [
+                    5
+                ],
+                "MaxRange": [
+                    775
+                ],
+                "MinRange": [
+                    50
+                ],
+                "RevTime": [
+                    0.35
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "IreliaEMissile",
+                    "movement": "time",
+                    "width": 90,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "IreliaEParticleMissile",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "IreliaESecondary",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.1,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "IreliaR",
+            "name": "Tăișurile avangardei",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_r.png",
+            "ranks": 3,
+            "cooldown": [
+                125,
+                105,
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                950
+            ],
+            "summary": "Irelia lansează un număr enorm de tăișuri care explodează spre exterior când lovesc un campion inamic. Inamicii loviți de tăișuri suferă daune și sunt ''Însemnați''. Apoi, tăișurile formează un zid care le provoacă daune inamicilor care trec prin el și îi încetinește.",
+            "description": "Irelia lansează o rafală de tăișuri, provocând 125/200/275 (+100% AP) daune magice și însemnând campionii și monștrii mari din junglă cu efectul ''Instabil'' timp de 5 secunde. Rafala explodează într-o cușcă în jurul primului campion lovit timp de 2.5 secunde. Cușca provoacă 125/200/275 (+100% AP) daune magice și încetinește cu 90% timp de 1.5 secunde.",
+            "details": "Când rafala explodează, și inamicii din jur sunt loviți.",
+            "markup": "Irelia lansează o rafală de tăișuri, provocând <magicDamage><number of=\"MissileDamage\">125/200/275 (+100% AP)</number> daune magice</magicDamage> și însemnând campionii și monștrii mari din junglă cu efectul <keywordMajor>''Instabil''</keywordMajor> timp de <number of=\"MarkDuration\">5</number> secunde. Rafala explodează într-o cușcă în jurul primului campion lovit timp de <number of=\"ZoneDuration\">2.5</number> secunde. Cușca provoacă <magicDamage><number of=\"ZoneDamage\">125/200/275 (+100% AP)</number> daune magice</magicDamage> și <status>încetinește</status> cu <number of=\"SlowAmount\" unit=\"%\">90%</number> timp de <number of=\"CCDuration\">1.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Daune zid",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "125/105/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseMissileDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseZoneDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "CooldownAmount": [
+                    0.5,
+                    1,
+                    1.5
+                ],
+                "MarkDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    90
+                ],
+                "ZoneDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "125/200/275 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ZoneDamage": {
+                    "text": "125/200/275 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "CooldownAmount": [
+                            1.5,
+                            2.5,
+                            3.5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "IreliaR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "IreliaR2",
+                    "movement": "time",
+                    "width": 150,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Mobil",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02182
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01328
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "IreliaBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "IreliaCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,663 @@
+{
+    "id": 60031,
+    "alias": "Jade_Chogath",
+    "name": "Cho'Gath",
+    "title": "Der Schrecken der Leere",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60031.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 58.3,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.44,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 520,
+        "healthPerLevel": 80,
+        "healthRegen": 1.67,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 245,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ChogathPassive",
+            "name": "Fleischfresser",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_tailspike.png",
+            "ranks": 1,
+            "summary": "Wenn Cho'Gath eine Einheit tötet, stellt er Leben und Mana wieder her. Die wiederhergestellten Werte erhöhen sich mit Cho'Gaths Stufe.",
+            "description": "Das Töten eines Gegners stellt 20–71 (Stufe 1–18) Leben und 3.5–7.75 (Stufe 1–18) Mana wieder her.",
+            "markup": "Das Töten eines Gegners stellt <healing><number of=\"{c25901d3}\">20–71 (Stufe 1–18)</number> Leben</healing> und <scaleMana><number of=\"{938b1fc2}\">3.5–7.75 (Stufe 1–18)</number> Mana</scaleMana> wieder her.",
+            "formulas": {
+                "{938b1fc2}": {
+                    "text": "3.5–7.75 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3.5,
+                                3.75,
+                                4,
+                                4.25,
+                                4.5,
+                                4.75,
+                                5,
+                                5.25,
+                                5.5,
+                                5.75,
+                                6,
+                                6.25,
+                                6.5,
+                                6.75,
+                                7,
+                                7.25,
+                                7.5,
+                                7.75
+                            ]
+                        }
+                    ]
+                },
+                "{c25901d3}": {
+                    "text": "20–71 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                41,
+                                44,
+                                47,
+                                50,
+                                53,
+                                56,
+                                59,
+                                62,
+                                65,
+                                68,
+                                71
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ChogathQ",
+            "name": "Riss",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_spikeslam.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Reißt den Boden am Zielort auf, schleudert gegnerische Einheiten in die Luft, fügt ihnen Schaden zu und verlangsamt sie.",
+            "description": "Cho'Gath lässt den Boden aufbrechen, schleudert Gegner 1 Sekunde lang in die Luft, verursacht 80/135/190/245/305 (+100% AP) magischen Schaden und verlangsamt sie 3 Sekunden lang um 60%.",
+            "markup": "Cho'Gath lässt den Boden aufbrechen, <status>schleudert</status> Gegner <number of=\"KnockUpDuration\">1</number> Sekunde lang in die Luft, verursacht <magicDamage><number of=\"TotalDamage\">80/135/190/245/305 (+100% AP)</number> magischen Schaden</magicDamage> und <status>verlangsamt</status> sie <number of=\"SlowDuration\">3</number> Sekunden lang um <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/135/190/245/305"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    305
+                ],
+                "KnockUpDuration": [
+                    1
+                ],
+                "KnockupDelay": [
+                    0.625
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/305 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                305
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.672,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ChogathW",
+            "name": "Wilder Schrei",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_feralscream.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Cho'Gath stößt einen schrecklichen Schrei aus, der in einem Kegel magischen Schaden verursacht und Gegner für einige Sekunden verstummen lässt.",
+            "description": "Cho'Gath brüllt, lässt Gegner 1.5/1.75/2/2.25/2.5 Sekunden lang verstummen und verursacht 75/125/175/225/275 (+70% AP) magischen Schaden.",
+            "markup": "Cho'Gath brüllt, lässt Gegner <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number> Sekunden lang <status>verstummen</status> und verursacht <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+70% AP)</number> magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Verstummungsdauer",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.64166665,
+            "castRange": [
+                300
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ChogathE",
+            "name": "Dornentod",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_chitinousexoplates.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "Keine Kosten",
+            "recharge": [
+                6
+            ],
+            "range": [
+                40
+            ],
+            "summary": "Cho'Gaths Angriffe geben passiv tödliche Dornen frei, die allen gegnerischen Einheiten vor ihm Schaden zufügen.",
+            "description": "Aktivierbar: Cho'gaths Angriffe schleudern Dornen, die 20/35/50/65/80 (+30% AP) magischen Schaden verursachen.",
+            "details": "Die Breite von „Dornentod“ erhöht sich mit Cho'gaths Größe.",
+            "markup": "<toggle>Aktivierbar:</toggle> Cho'gaths Angriffe schleudern Dornen, die <magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+30% AP)</number> magischen Schaden</magicDamage> verursachen.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "20/35/50/65/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_ChogathEMissile",
+                    "speed": 1475,
+                    "width": 170,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile2",
+                    "speed": 1475,
+                    "width": 185,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile3",
+                    "speed": 1475,
+                    "width": 190,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile4",
+                    "speed": 1475,
+                    "width": 205,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile5",
+                    "speed": 1475,
+                    "width": 220,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile6",
+                    "speed": 1475,
+                    "width": 235,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                40
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ChogathR",
+            "name": "Fraß",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_feast.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                175
+            ],
+            "summary": "Verschlingt eine gegnerische Einheit und verursacht hohen absoluten Schaden. Wenn das Ziel getötet wird, wächst Cho'Gath und sein maximales Leben erhöht sich (bis zu 6 Steigerungen). Wenn Cho'Gath stirbt, geht die Hälfte der Steigerungen verloren.",
+            "description": "Cho'Gath stürzt sich gefräßig auf einen Gegner. Dabei verursacht er 300/475/650 (+70% AP) absoluten Schaden an Champions und 1000 (+70% AP) an Vasallen oder Dschungelmonstern. Wenn das Ziel dadurch getötet wird, erhält Cho'Gath eine Steigerung, durch die er größer wird und die ihm 90/120/150 maximales Leben gewährt (bis zu 6 Steigerungen). Verliert bei seinem Tod die Hälfte seiner Steigerungen.",
+            "markup": "Cho'Gath stürzt sich gefräßig auf einen Gegner. Dabei verursacht er <trueDamage><number of=\"RDamage\">300/475/650 (+70% AP)</number> absoluten Schaden</trueDamage> an Champions und <trueDamage><number of=\"RMonsterDamage\">1000 (+70% AP)</number></trueDamage> an Vasallen oder Dschungelmonstern. Wenn das Ziel dadurch getötet wird, erhält Cho'Gath eine Steigerung, durch die er größer wird und die ihm <healing><number of=\"RHealthPerStack\">90/120/150</number> maximales Leben</healing> gewährt (bis zu 6 Steigerungen). Verliert bei seinem Tod die Hälfte seiner Steigerungen.",
+            "levelUp": [
+                {
+                    "name": "Schaden an Champions",
+                    "text": "300/475/650"
+                },
+                {
+                    "name": "Leben pro Steigerung",
+                    "text": "90/120/150"
+                }
+            ],
+            "values": {
+                "MaxBonusAttackRange": [
+                    75
+                ],
+                "MaxStacks": [
+                    6
+                ],
+                "RAPRatio": [
+                    0.7
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ],
+                "RBaseMonsterDamage": [
+                    1000
+                ],
+                "RHealthPerStack": [
+                    90,
+                    120,
+                    150
+                ],
+                "RMonsterAPRatio": [
+                    0.7
+                ],
+                "SizePerStack": [
+                    0.07,
+                    0.11,
+                    0.15
+                ]
+            },
+            "formulas": {
+                "RDamage": {
+                    "text": "300/475/650 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "RMonsterDamage": {
+                    "text": "1000 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                175
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Zäh",
+        "Massenkontrolle"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ChogathBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ChogathCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ChogathBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

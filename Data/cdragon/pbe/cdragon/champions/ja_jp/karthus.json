@@ -1,0 +1,641 @@
+{
+    "id": 30,
+    "alias": "Karthus",
+    "name": "カーサス",
+    "title": "死を歌う者",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/30.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 450,
+        "armor": 21,
+        "armorPerLevel": 4.7,
+        "attackDamage": 46,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 467,
+        "manaPerLevel": 31,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KarthusDeathDefied",
+            "name": "怨嗟の叫び",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_passive.png",
+            "ranks": 1,
+            "summary": "カーサスは死亡すると同時に霊体化し、その場でスキルを発動できるようになる。",
+            "description": "倒されてから7秒間、スキルをコスト無しで使用できる。",
+            "markup": "倒されてから<number of=\"PassiveDuration\">7</number>秒間、スキルをコスト無しで使用できる。",
+            "values": {
+                "PassiveDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveDuration": [
+                            5
+                        ]
+                    },
+                    "description": "倒されてから5秒間、スキルをコスト無しで使用できる。",
+                    "markup": "倒されてから<number of=\"PassiveDuration\">5</number>秒間、スキルをコスト無しで使用できる。"
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveDuration": [
+                            5
+                        ]
+                    },
+                    "description": "倒されてから5秒間、スキルをコスト無しで使用できる。",
+                    "markup": "倒されてから<number of=\"PassiveDuration\">5</number>秒間、スキルをコスト無しで使用できる。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KarthusLayWasteA1",
+            "name": "根絶やし",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_q.png",
+            "ranks": 5,
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 マナ",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                1
+            ],
+            "range": [
+                875
+            ],
+            "summary": "指定地点を時間差で爆発させ、周囲の敵にダメージを与える。命中した敵が1体の場合は与えるダメージが増加する。",
+            "description": "魔法のエネルギーを爆発させて40/59/78/97/116 (+35% 魔力)の魔法ダメージを与える。爆発が当たった敵が1体のみだった場合は、代わりに80/118/156/194/232 (+70% 魔力)の魔法ダメージを与える。",
+            "markup": "魔法のエネルギーを爆発させて<magicDamage><number of=\"QDamage\">40/59/78/97/116 (+35% 魔力)</number>の魔法ダメージ</magicDamage>を与える。爆発が当たった敵が1体のみだった場合は、代わりに<magicDamage><number of=\"QSingleTargetDamage\">80/118/156/194/232 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "40/59/78/97/116"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    59,
+                    78,
+                    97,
+                    116
+                ],
+                "MonsterMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "40/59/78/97/116 (+35% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                59,
+                                78,
+                                97,
+                                116
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔力",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QSingleTargetDamage": {
+                    "text": "80/118/156/194/232 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                118,
+                                156,
+                                194,
+                                232
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                875
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KarthusWallOfPain",
+            "name": "嘆きの壁",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 マナ",
+            "range": [
+                1000
+            ],
+            "summary": "エネルギーを搾取する霊的な壁を出現させ、そこを通り抜けた敵の移動速度と魔法防御を一定時間低下させる。",
+            "description": "5秒間持続する壁を出現させる。この壁を通過した敵は5秒間、魔法防御が25%低下し、40/50/60/70/80%のスロウ効果を受ける。この効果は徐々に減衰していく。",
+            "markup": "<number of=\"WallDuration\">5</number>秒間持続する壁を出現させる。この壁を通過した敵は<number of=\"DebuffDuration\">5</number>秒間、<scaleMR>魔法防御が<number of=\"MagicResistShred\" unit=\"%\">25%</number></scaleMR>低下し、<number of=\"SlowPercent\" unit=\"%\">40/50/60/70/80%</number>の<status>スロウ効果</status>を受ける。この効果は徐々に減衰していく。",
+            "levelUp": [
+                {
+                    "name": "壁の幅",
+                    "text": "800/900/1000/1100/1200"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    5
+                ],
+                "MagicResistShred": [
+                    25
+                ],
+                "SlowPercent": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "TT_WallWidth": [
+                    800,
+                    900,
+                    1000,
+                    1100,
+                    1200
+                ],
+                "WallDuration": [
+                    5
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KarthusDefile",
+            "name": "冒涜",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                30,
+                42,
+                54,
+                66,
+                78
+            ],
+            "costText": "毎秒30/42/54/66/78マナ",
+            "range": [
+                550
+            ],
+            "summary": "自動効果として、カーサスが倒した敵から生気を奪いマナを回復する。\n発動すると自身の周囲に倒した獲物の魂を召喚し、範囲内の敵にダメージを与えるがマナを著しく消耗する。",
+            "description": "自動効果: 敵を倒すとマナが10/20/30/40/50回復する。\n発動中: 壊死のオーラを展開し、周囲の敵に毎秒30/50/70/90/110 (+20% 魔力)の魔法ダメージを与える。",
+            "markup": "<spellPassive>自動効果:</spellPassive> 敵を倒すと<scaleMana>マナが<number of=\"ManaRestoreOnKill\">10/20/30/40/50</number></scaleMana>回復する。<br><br><toggle>発動中:</toggle> 壊死のオーラを展開し、周囲の敵に毎秒<magicDamage><number of=\"TotalDPS\">30/50/70/90/110 (+20% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "毎秒ダメージ",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "マナ回復",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "30/42/54/66/78"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.2
+                ],
+                "DamagePerSecond": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "ManaRestoreOnKill": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDPS": {
+                    "text": "30/50/70/90/110 (+20% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{57456bbc}": {
+                    "text": "7.5/12.5/17.5/22.5/27.5 (+5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                12.5,
+                                17.5,
+                                22.5,
+                                27.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KarthusFallenOne",
+            "name": "鎮魂歌",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                10000
+            ],
+            "summary": "3秒間の詠唱後、すべての敵チャンピオンにダメージを与える。",
+            "description": "3秒間詠唱してから、すべての敵チャンピオンに距離に関係なく200/350/500 (+70% 魔力)の魔法ダメージを与える。",
+            "markup": "3秒間詠唱してから、すべての敵チャンピオンに距離に関係なく<magicDamage><number of=\"TotalDamage\">200/350/500 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "200/180/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    200,
+                    350,
+                    500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/350/500 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ],
+                        "BaseDamage": [
+                            350,
+                            550,
+                            750
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "350/550/750 (+90% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        550,
+                                        750
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 魔力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "3秒間詠唱してから、すべての敵チャンピオンに距離に関係なく350/550/750 (+90% 魔力)の魔法ダメージを与える。",
+                    "markup": "3秒間詠唱してから、すべての敵チャンピオンに距離に関係なく<magicDamage><number of=\"TotalDamage\">350/550/750 (+90% 魔力)</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "範囲効果",
+        "サステインダメージ"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00723
+        }
+    ],
+    "attack": {
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KarthusBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "KarthusCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "KarthusBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

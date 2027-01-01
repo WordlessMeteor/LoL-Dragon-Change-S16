@@ -1,0 +1,702 @@
+{
+    "id": 67,
+    "alias": "Vayne",
+    "name": "汎",
+    "title": "暗夜獵人",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/67.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 23,
+        "armorPerLevel": 4.6,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.35,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 98,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.08,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 232,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VaynePassive",
+            "name": "夜之狩獵",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_p.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "汎無情的獵殺邪惡事物，往敵方英雄移動時會增加跑速。",
+            "description": "汎無情地獵殺邪惡事物，往鄰近敵方英雄移動時，增加30跑速。",
+            "markup": "汎無情地獵殺邪惡事物，往鄰近敵方英雄移動時，增加<number of=\"MovementSpeed\">30</number>跑速。",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "VayneTumble",
+            "name": "翻滾瞄準",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 魔力",
+            "range": [
+                300
+            ],
+            "summary": "汎翻滾至指定位置，蓄勢發動下一波攻擊。她下次的攻擊將造成額外傷害。",
+            "description": "汎緊急翻滾一小段距離，並使她的下次普攻造成額外 85/95/105/115/125% 物理攻擊 (+50% 魔法攻擊) 物理傷害。\n此技能會在造成傷害時觸發技能效果。",
+            "markup": "汎緊急翻滾一小段距離，並使她的下次普攻造成額外 <physicalDamage><number of=\"ADRatioBonus\">85/95/105/115/125% 物理攻擊 (+50% 魔法攻擊)</number> 物理傷害</physicalDamage>。<br><br><rules>此技能會在造成傷害時觸發技能效果。</rules>",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "物攻係數百分比",
+                    "text": "85/95/105/115/125%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "CanBonusDamageCrit": [
+                    0
+                ],
+                "Duration": [
+                    3
+                ],
+                "TotalADRatio": [
+                    0.85,
+                    0.95,
+                    1.05,
+                    1.15,
+                    1.25
+                ]
+            },
+            "formulas": {
+                "ADRatioBonus": {
+                    "text": "85/95/105/115/125% 物理攻擊 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "85/95/105/115/125% 物理攻擊",
+                            "values": [
+                                0.85,
+                                0.95,
+                                1.05,
+                                1.15,
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TotalADRatio": [
+                            0.5,
+                            0.6,
+                            0.7,
+                            0.8,
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioBonus": {
+                            "text": "50/60/70/80/90% 物理攻擊 (+50% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "50/60/70/80/90% 物理攻擊",
+                                    "values": [
+                                        0.5,
+                                        0.6,
+                                        0.7,
+                                        0.8,
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔法攻擊",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "汎緊急翻滾一小段距離，並使她的下次普攻造成額外 50/60/70/80/90% 物理攻擊 (+50% 魔法攻擊) 物理傷害。\n此技能會在造成傷害時觸發技能效果。",
+                    "markup": "汎緊急翻滾一小段距離，並使她的下次普攻造成額外 <physicalDamage><number of=\"ADRatioBonus\">50/60/70/80/90% 物理攻擊 (+50% 魔法攻擊)</number> 物理傷害</physicalDamage>。<br><br><rules>此技能會在造成傷害時觸發技能效果。</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VayneSilveredBolts",
+            "name": "神聖銀箭",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_w.png",
+            "ranks": 5,
+            "costText": "被動",
+            "range": [
+                750
+            ],
+            "summary": "汎在箭尖塗上稀有金屬，對所有邪惡的事物有害。對相同目標使用普通攻擊或者是技能三次以後，會造成目標最大生命值一定百分比的真實傷害。",
+            "description": "被動：當對相同的敵人連續三次普攻或施放技能時，造成額外4/5.5/7/8.5/10%最大生命的真實傷害。",
+            "details": "最少造成40/55/70/85/100傷害。\n對野怪造成140/155/170/185/200傷害。",
+            "markup": "<spellPassive>被動</spellPassive>：當對相同的敵人連續三次普攻或施放技能時，造成額外<trueDamage><number of=\"TotalDamage\" times=\"100\" unit=\"%\">4/5.5/7/8.5/10%</number>最大生命的真實傷害</trueDamage>。",
+            "levelUp": [
+                {
+                    "name": "真實傷害%",
+                    "text": "4/5.5/7/8.5/10%"
+                },
+                {
+                    "name": "最小傷害",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "對野怪傷害",
+                    "text": "140/155/170/185/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "DamageFloor": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DamageVsMonsters": [
+                    140,
+                    155,
+                    170,
+                    185,
+                    200
+                ],
+                "DebuffDuration": [
+                    3.5
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.055,
+                    0.07,
+                    0.085,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "4/5.5/7/8.5/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.055,
+                                0.07,
+                                0.085,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHealthRatio": [
+                            0.03,
+                            0.035,
+                            0.04,
+                            0.045,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "3/3.5/4/4.5/5%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045,
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：當對相同的敵人連續三次普攻或施放技能時，造成額外3/3.5/4/4.5/5%最大生命的真實傷害。",
+                    "markup": "<spellPassive>被動</spellPassive>：當對相同的敵人連續三次普攻或施放技能時，造成額外<trueDamage><number of=\"TotalDamage\" times=\"100\" unit=\"%\">3/3.5/4/4.5/5%</number>最大生命的真實傷害</trueDamage>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VayneCondemn",
+            "name": "重型弩箭",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 魔力",
+            "range": [
+                550
+            ],
+            "summary": "汎拿出背後的巨型十字弓，並且對著目標發射巨大的弩箭，造成傷害並且擊退對方。如果目標撞擊到地形物，則受到衝擊產生額外的傷害並且暈眩。",
+            "description": "汎發射巨型弩箭，擊退目標並造成 50/85/120/155/190 (+50% 額外物理攻擊) 物理傷害。如果目標撞擊到地形物，則會承受 75/127.5/180/232.5/285 (+75% 額外物理攻擊) 額外物理傷害並被暈眩1.5 秒。",
+            "markup": "汎發射巨型弩箭，<status>擊退</status>目標並造成 <physicalDamage><number of=\"TotalDamage\">50/85/120/155/190 (+50% 額外物理攻擊)</number> 物理傷害</physicalDamage>。如果目標撞擊到地形物，則會承受 <physicalDamage><number of=\"EmpoweredDamageTT\">75/127.5/180/232.5/285 (+75% 額外物理攻擊)</number></physicalDamage> 額外物理傷害並被<status>暈眩</status><number of=\"StunDuration\">1.5</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "傷害",
+                    "text": "50/85/120/155/190"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "KnockbackDistance": [
+                    475
+                ],
+                "StunDamage": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageTT": {
+                    "text": "75/127.5/180/232.5/285 (+75% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                127.5,
+                                180,
+                                232.5,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 額外物理攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+50% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 額外物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VayneCondemnMissile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VayneInquisition",
+            "name": "死亡通緝",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 魔力",
+            "range": [
+                1
+            ],
+            "summary": "讓自己準備發動追殺，汎增加物理攻擊力，使用翻滾瞄準時附加潛隱效果，減少翻滾瞄準的冷卻時間，並且得到更多的跑速",
+            "description": "汎獲得 35/50/65 物理攻擊，持續 8/10/12 秒，每當一名受到汎傷害的敵方英雄於 3 秒內死亡，死亡通緝的持續時間將延長 4 秒。此外，在持續期間內：\n• 夜之狩獵 將改為提供 90 跑速。\n• 翻滾瞄準 的冷卻時間減少 30/40/50%，並提供 潛隱 效果，持續 1 秒。",
+            "details": "隱形單位只會因防禦塔或真視視野現形。\n這個技能的持續時間無法被提升至超過它的最大持續時間。",
+            "markup": "汎獲得 <physicalDamage><number of=\"BonusAttackDamage\">35/50/65</number> 物理攻擊</physicalDamage>，持續 <number of=\"BaseDuration\">8/10/12</number> 秒，每當一名受到汎傷害的敵方英雄於 <number of=\"DamagedMarkerDuration\">3</number> 秒內死亡，死亡通緝的持續時間將延長 <number of=\"DurationToAdd\">4</number> 秒。此外，在持續期間內：<li><spellName>夜之狩獵</spellName> 將改為提供 <speed><number of=\"MovementSpeed\">90</number> 跑速</speed>。<li> <spellName>翻滾瞄準</spellName> 的冷卻時間減少 <number of=\"TumbleCDReduction\" unit=\"%\">30/40/50%</number>，並提供 <keywordStealth>潛隱</keywordStealth> 效果，持續 <number of=\"TumbleStealthDuration\">1</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "持續時間",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "額外物理攻擊",
+                    "text": "35/50/65"
+                },
+                {
+                    "name": "翻滾瞄準冷卻時間減免",
+                    "text": "30/40/50%"
+                }
+            ],
+            "values": {
+                "BaseDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "BonusAttackDamage": [
+                    35,
+                    50,
+                    65
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "DurationToAdd": [
+                    4
+                ],
+                "MovementSpeed": [
+                    90
+                ],
+                "TumbleCDReduction": [
+                    30,
+                    40,
+                    50
+                ],
+                "TumbleStealthDuration": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusAttackDamage": [
+                            10,
+                            20,
+                            30
+                        ]
+                    },
+                    "description": "汎獲得 10/20/30 物理攻擊，持續 8/10/12 秒，每當一名受到汎傷害的敵方英雄於 3 秒內死亡，死亡通緝的持續時間將延長 4 秒。此外，在持續期間內：\n• 夜之狩獵 將改為提供 90 跑速。\n• 翻滾瞄準 的冷卻時間減少 30/40/50%，並提供 潛隱 效果，持續 1 秒。",
+                    "markup": "汎獲得 <physicalDamage><number of=\"BonusAttackDamage\">10/20/30</number> 物理攻擊</physicalDamage>，持續 <number of=\"BaseDuration\">8/10/12</number> 秒，每當一名受到汎傷害的敵方英雄於 <number of=\"DamagedMarkerDuration\">3</number> 秒內死亡，死亡通緝的持續時間將延長 <number of=\"DurationToAdd\">4</number> 秒。此外，在持續期間內：<li><spellName>夜之狩獵</spellName> 將改為提供 <speed><number of=\"MovementSpeed\">90</number> 跑速</speed>。<li> <spellName>翻滾瞄準</spellName> 的冷卻時間減少 <number of=\"TumbleCDReduction\" unit=\"%\">30/40/50%</number>，並提供 <keywordStealth>潛隱</keywordStealth> 效果，持續 <number of=\"TumbleStealthDuration\">1</number> 秒。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "超級主C",
+        "潛行"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02033
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

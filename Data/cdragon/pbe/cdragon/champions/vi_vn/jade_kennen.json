@@ -1,0 +1,706 @@
+{
+    "id": 60085,
+    "alias": "Jade_Kennen",
+    "name": "Kennen",
+    "title": "Trái Tim Sấm Sét",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60085.png",
+    "resource": "Nội Năng",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 17.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 482,
+        "healthPerLevel": 79,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KennenPassive",
+            "name": "Dấu Ấn Sấm Sét",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_markofstorm.png",
+            "ranks": 1,
+            "summary": "Kennen đánh dấu kẻ địch trúng chiêu của cậu. Khi đã tích đủ ba dấu ấn, mục tiêu sẽ bị làm choáng.",
+            "description": "Các kỹ năng của Kennen sẽ cộng dồn Dấu Ấn Sấm Sét lên kẻ địch trong 6.25 giây. Khi nhận đủ 3 Dấu Ấn Sấm Sét, kẻ địch sẽ bị Làm Choáng trong 1.25 giây và Kennen nhận được 25 Nội Năng.\nNếu cùng một mục tiêu bị Làm Choáng lần nữa với Dấu Ấn Sấm Sét trong vòng 6 giây, mục tiêu đó sẽ bị Làm Choáng trong 0.5 giây.",
+            "markup": "Các kỹ năng của Kennen sẽ cộng dồn <spellName>Dấu Ấn Sấm Sét</spellName> lên kẻ địch trong <number of=\"MarkDuration\">6.25</number> giây. Khi nhận đủ 3 <spellName>Dấu Ấn Sấm Sét</spellName>, kẻ địch sẽ bị <status>Làm Choáng</status> trong <number of=\"StunDuration\">1.25</number> giây và Kennen nhận được <keywordMajor><number of=\"EnergyRestore\">25</number> Nội Năng</keywordMajor>.<br><br>Nếu cùng một mục tiêu bị <status>Làm Choáng</status> lần nữa với <spellName>Dấu Ấn Sấm Sét</spellName> trong vòng <number of=\"DiminishingReturnDuration\">6</number> giây, mục tiêu đó sẽ bị <status>Làm Choáng</status> trong <number of=\"ReducedStunDuration\">0.5</number> giây.",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6.25
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KennenQ",
+            "name": "Phi Tiêu Sét",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_thunderingshuriken.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                65,
+                60,
+                55,
+                50,
+                45
+            ],
+            "costText": "65/60/55/50/45 Nội Năng",
+            "range": [
+                1000
+            ],
+            "summary": "Kennen phóng ám khí vào kẻ địch, gây sát thương và khắc một Dấu Ấn Sấm Sét vào nạn nhân.",
+            "description": "Kennen phóng ra 1 phi tiêu, gây 75/115/155/195/235 (+75% SMPT) sát thương phép lên kẻ địch đầu tiên trúng phải.",
+            "markup": "Kennen phóng ra 1 phi tiêu, gây <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+75% SMPT)</number> sát thương phép</magicDamage> lên kẻ địch đầu tiên trúng phải.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "Tiêu hao Nội Năng",
+                    "text": "65/60/55/50/45"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+75% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SMPT",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenQ",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KennenW",
+            "name": "Giật Sét",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_electricalsurge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Nội Năng",
+            "range": [
+                725
+            ],
+            "summary": "Đòn đánh của Kennen có thể gây thêm sát thương và khắc một Dấu Ấn Sấm Sét lên mục tiêu sau mỗi vài cú đánh, đồng thời cậu có thể kích hoạt kỹ năng này để gây sát thương và khắc thêm một Dấu Ấn Sấm Sét lên những nạn nhân đang bị khắc dấu ấn này.",
+            "description": "Nội tại: Mỗi 5 đòn đánh, Kennen gây 25/40/55/70/85 (+100% SMCK cộng thêm) sát thương phép và đặt một Dấu Ấn Sấm Sét lên mục tiêu.\nKích hoạt: Phóng điện qua tất cả kẻ địch lân cận đang bị ảnh hưởng bởi Dấu Ấn Sấm Sét, gây 65/95/125/155/185 (+55% SMPT) sát thương phép.",
+            "markup": "<spellPassive>Nội tại:</spellPassive> Mỗi <number of=\"PassiveHitsRequired\">5</number> đòn đánh, Kennen gây <magicDamage><number of=\"TotalDamagePassive\">25/40/55/70/85 (+100% SMCK cộng thêm)</number> sát thương phép</magicDamage> và đặt một <spellName>Dấu Ấn Sấm Sét</spellName> lên mục tiêu.<br><br><spellActive>Kích hoạt:</spellActive> Phóng điện qua tất cả kẻ địch lân cận đang bị ảnh hưởng bởi <spellName>Dấu Ấn Sấm Sét</spellName>, gây <magicDamage><number of=\"TotalDamageActive\">65/95/125/155/185 (+55% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương nội tại",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.55
+                ],
+                "BaseDamageActive": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamagePassive": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "PassiveHitsRequired": [
+                    5
+                ],
+                "PassiveOnHitADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "65/95/125/155/185 (+55% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% SMPT",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "25/40/55/70/85 (+100% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenWPassiveProc",
+                    "speed": 1700,
+                    "castRange": [
+                        200
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KennenE",
+            "name": "Tốc Độ Sấm Sét",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lightningrush.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                100,
+                95,
+                90,
+                85,
+                80
+            ],
+            "costText": "100/95/90/85/80 Nội Năng",
+            "range": [
+                170
+            ],
+            "summary": "Kennen biến thành dạng sét, có thể đi xuyên vật thể. Bất kỳ đơn vị địch nào cậu lao qua đều chịu sát thương và nhận một Dấu Ấn Sấm Sét.",
+            "description": "Kennen biến thành một quả cầu sét, tăng 100% Tốc Độ Di Chuyển, gây 85/125/165/205/245 (+60% SMPT) sát thương phép lên bất kỳ kẻ địch nào cậu đi qua, và nhận hiệu ứng Tốc Hành trong 2.2 giây. Ngoài ra, Kennen sẽ tăng 10/20/30/40/50 Giáp và 10/20/30/40/50 Kháng Phép trong 4 giây.\nKennen sẽ được hoàn lại 40 Nội Năng nếu đi xuyên qua một kẻ địch, nhưng chỉ nhận được hiệu ứng này một lần. Kỹ năng này gây một nửa sát thương lên lính (42.5/62.5/82.5/102.5/122.5 (+30% SMPT)).",
+            "details": "Đơn vị đang có hiệu ứng Tốc Hành có thể đi xuyên qua các đơn vị khác.",
+            "markup": "Kennen biến thành một quả cầu sét, tăng <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number> Tốc Độ Di Chuyển</speed>, gây <magicDamage><number of=\"TotalDamage\">85/125/165/205/245 (+60% SMPT)</number> sát thương phép</magicDamage> lên bất kỳ kẻ địch nào cậu đi qua, và nhận hiệu ứng Tốc Hành trong <number of=\"DurationAsBall\">2.2</number> giây. Ngoài ra, Kennen sẽ tăng <scaleArmor><number of=\"Resists\">10/20/30/40/50</number> Giáp</scaleArmor> và <scaleMR><number of=\"Resists\">10/20/30/40/50</number> Kháng Phép</scaleMR> trong <number of=\"ResistancesDuration\">4</number> giây. <br><br>Kennen sẽ được hoàn lại <keywordMajor><number of=\"EnergyRefund\">40</number> Nội Năng</keywordMajor> nếu đi xuyên qua một kẻ địch, nhưng chỉ nhận được hiệu ứng này một lần. Kỹ năng này gây một nửa sát thương lên lính (<magicDamage><number of=\"{341aec2a}\">42.5/62.5/82.5/102.5/122.5 (+30% SMPT)</number></magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "85/125/165/205/245"
+                },
+                {
+                    "name": "Thưởng Phòng Thủ",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Tiêu hao Nội Năng",
+                    "text": "100/95/90/85/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.5
+                ],
+                "DurationAsBall": [
+                    2.2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "ResistancesDuration": [
+                    4
+                ],
+                "Resists": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/125/165/205/245 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{341aec2a}": {
+                    "text": "42.5/62.5/82.5/102.5/122.5 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                42.5,
+                                62.5,
+                                82.5,
+                                102.5,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_KennenECancel",
+                    "name": "Hủy Tốc Độ Sấm Sét",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lrcancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "Hủy Tốc Độ Sấm Sét",
+                    "markup": "Hủy <spellName>Tốc Độ Sấm Sét</spellName>",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KennenR",
+            "name": "Bão Sấm Sét",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_slicingmaelstrom.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "range": [
+                550
+            ],
+            "summary": "Kennen triệu hồi một cơn bão tấn công các tướng địch ngẫu nhiên ở gần, gây sát thương phép.",
+            "description": "Triệu hồi một cơn bão ma thuật trong 3 giây, gây 80/145/210 (+40% SMPT) sát thương phép lên một tướng địch ngẫu nhiên gần Kennen mỗi 0.5/0.4/0.3 giây. Cơn bão này không thể đánh trúng cùng một mục tiêu quá 3 lần.",
+            "markup": "Triệu hồi một cơn bão ma thuật trong <number of=\"Jade_KennenRDuration\">3</number> giây, gây <magicDamage><number of=\"PerTickDamageCalculated\">80/145/210 (+40% SMPT)</number> sát thương phép</magicDamage> lên một tướng địch ngẫu nhiên gần Kennen mỗi <number of=\"Jade_KennenRTickRate\">0.5/0.4/0.3</number> giây. Cơn bão này không thể đánh trúng cùng một mục tiêu quá <number of=\"MaximumHitsPerCast\">3</number> lần.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/145/210"
+                },
+                {
+                    "name": "Thời Gian Giữa Các Lần Kích Hoạt",
+                    "text": "0.5/0.4/0.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    80,
+                    145,
+                    210
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "Jade_KennenRDefenses": [
+                    20,
+                    40,
+                    60
+                ],
+                "Jade_KennenRDuration": [
+                    3
+                ],
+                "Jade_KennenRTickRate": [
+                    0.5,
+                    0.4,
+                    0.3
+                ],
+                "MaximumHitsPerCast": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "80/145/210 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                145,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Dồn Sát Thương",
+        "Hiệu Ứng Diện Rộng"
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

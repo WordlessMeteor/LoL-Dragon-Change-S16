@@ -1,0 +1,1243 @@
+{
+    "id": 800,
+    "alias": "Mel",
+    "name": "Mel",
+    "title": "Odraz duše",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 107,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 455,
+        "manaPerLevel": 38,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.18,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MelPassive",
+            "name": "Spalující bystrost",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_passive.png",
+            "ranks": 1,
+            "summary": "Kdykoliv Mel použije nějakou schopnost, získá k příštímu útoku tři bonusové projektily (maximálně jich může nastřádat devět).\nKdyž Mel způsobí poškození schopností či útokem, aplikuje efekt Ohromení, který se může neomezeně nasčítávat. Pokud Mel zasáhne nepřítele, který na sobě má dostatečný počet Ohromení, stupně se spotřebují a protivník bude popraven.",
+            "description": "Meliny útoky a schopnosti při každém způsobení poškození aplikují a na 5 sek. obnovují stupně efektu Ohromení, ve kterém je uloženo magické poškození ve výši 60/70/80 (+10% SS) bodů plus 3/4/5 (+0.75% SS) body za každý stupeň. Když při další aplikaci efektu toto uložené množství přesáhne protivníkův součet aktuálních štítů a zdraví, bude popraven.\nPoté, co Mel sešle nějakou schopnost, její příští útok vystřelí 3 dodatečné projektily, z nichž každý způsobí 4–30 (Úroveň 1–18) (+4% SS) body magického poškození. Tento efekt se může nasčítávat až do výše 9 dodatečných projektilů.",
+            "details": "Ohromení způsobuje s prvním stupněm při použití proti poskokům 55% poškození.",
+            "markup": "Meliny útoky a schopnosti při každém způsobení poškození aplikují a na <number of=\"OverwhelmDuration\">5</number> sek. obnovují stupně efektu <keywordMajor>Ohromení</keywordMajor>, ve kterém je uloženo <magicDamage>magické poškození ve výši <number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% SS)</number> bodů plus <number of=\"MelR:PassiveStackDamage\">3/4/5 (+0.75% SS)</number> body za každý stupeň</magicDamage>. Když při další aplikaci efektu toto uložené množství přesáhne protivníkův součet aktuálních štítů a zdraví, bude popraven.<br><br>Poté, co Mel sešle nějakou schopnost, její příští útok vystřelí <number of=\"PassiveBonusMissiles\">3</number> dodatečné projektily, z nichž každý způsobí <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Úroveň 1–18) (+4% SS)</number> body magického poškození</magicDamage>. Tento efekt se může nasčítávat až do výše <number of=\"MaxPassiveBonusMissiles\">9</number> dodatečných projektilů.",
+            "values": {
+                "BonusAttackDuration": [
+                    5
+                ],
+                "MaxPassiveBonusMissiles": [
+                    9
+                ],
+                "OverwhelmDuration": [
+                    5
+                ],
+                "PassiveBonusMissiles": [
+                    3
+                ]
+            },
+            "formulas": {
+                "MelR:PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SS",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MelR:PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% SS",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusMissileDamage": {
+                    "text": "4–30 (Úroveň 1–18) (+4% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% SS",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "MelR:PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% SS",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Meliny útoky a schopnosti při každém způsobení poškození aplikují a na 5 sek. obnovují stupně efektu Ohromení, ve kterém je uloženo magické poškození ve výši 60/70/80 (+10% SS) bodů plus 5/6/7 (+0.75% SS) body za každý stupeň. Když při další aplikaci efektu toto uložené množství přesáhne protivníkův součet aktuálních štítů a zdraví, bude popraven.\nPoté, co Mel sešle nějakou schopnost, její příští útok vystřelí 3 dodatečné projektily, z nichž každý způsobí 4–30 (Úroveň 1–18) (+4% SS) body magického poškození. Tento efekt se může nasčítávat až do výše 9 dodatečných projektilů.",
+                    "markup": "Meliny útoky a schopnosti při každém způsobení poškození aplikují a na <number of=\"OverwhelmDuration\">5</number> sek. obnovují stupně efektu <keywordMajor>Ohromení</keywordMajor>, ve kterém je uloženo <magicDamage>magické poškození ve výši <number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% SS)</number> bodů plus <number of=\"MelR:PassiveStackDamage\">5/6/7 (+0.75% SS)</number> body za každý stupeň</magicDamage>. Když při další aplikaci efektu toto uložené množství přesáhne protivníkův součet aktuálních štítů a zdraví, bude popraven.<br><br>Poté, co Mel sešle nějakou schopnost, její příští útok vystřelí <number of=\"PassiveBonusMissiles\">3</number> dodatečné projektily, z nichž každý způsobí <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Úroveň 1–18) (+4% SS)</number> body magického poškození</magicDamage>. Tento efekt se může nasčítávat až do výše <number of=\"MaxPassiveBonusMissiles\">9</number> dodatečných projektilů."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MelPassiveBonusMissileLeft",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelPassiveBonusMissileRight",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MelQ",
+            "name": "Zářivá salva",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Mel vypustí salvu projektilů, které způsobí magické poškození. Zásah nepřátelského šampiona zkracuje přebíjecí dobu této schopnosti.",
+            "description": "Mel vypustí salvu 6/7/8/9/10 projektilů, které explodují v cílovém místě. Při prvním zásahu utrpí nepřítel 60 (+25% SS) bodů magického poškození. Každý následný zásah způsobí 6/11/16/21/26 (+9% SS) bodů magického poškození, a to až do maximální výše 90/126/172/228/294 (+70/79/88/97/106% SS) bodů magického poškození.\nPokud salva alespoň jednou zasáhne nepřátelského šampiona, přebíjecí doba této schopnosti se zkrátí o 0.5–1 (Úroveň 1–18) sek.",
+            "markup": "Mel vypustí salvu <number of=\"Count\">6/7/8/9/10</number> projektilů, které explodují v cílovém místě. Při prvním zásahu utrpí nepřítel <magicDamage><number of=\"InitialDamage\">60 (+25% SS)</number> bodů magického poškození</magicDamage>. Každý následný zásah způsobí <magicDamage><number of=\"{1baafc99}\">6/11/16/21/26 (+9% SS)</number> bodů magického poškození</magicDamage>, a to až do maximální výše <magicDamage><number of=\"TotalDamageTT\">90/126/172/228/294 (+70/79/88/97/106% SS)</number> bodů magického poškození</magicDamage>.<br><br>Pokud salva alespoň jednou zasáhne nepřátelského šampiona, přebíjecí doba této schopnosti se zkrátí o <number of=\"{b7b202ec}\">0.5–1 (Úroveň 1–18)</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Následné poškození",
+                    "text": "6/11/16/21/26"
+                },
+                {
+                    "name": "Počet projektilů",
+                    "text": "6/7/8/9/10"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatioInitial": [
+                    0.25
+                ],
+                "APRatioSubsuquent": [
+                    0.09
+                ],
+                "BaseDamageInitial": [
+                    60
+                ],
+                "BaseDamageSubsequent": [
+                    6,
+                    11,
+                    16,
+                    21,
+                    26
+                ],
+                "Count": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "PostCastTime": [
+                    0.5
+                ],
+                "Radius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60 (+25% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SS",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "90/126/172/228/294 (+70/79/88/97/106% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                126,
+                                172,
+                                228,
+                                294
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/79/88/97/106% SS",
+                            "values": [
+                                0.7,
+                                0.79,
+                                0.88,
+                                0.97,
+                                1.06
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "6/11/16/21/26 (+9% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                11,
+                                16,
+                                21,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% SS",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "{b7b202ec}": {
+                    "text": "0.5–1 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.529412,
+                                0.558824,
+                                0.588235,
+                                0.617647,
+                                0.647059,
+                                0.676471,
+                                0.705882,
+                                0.735294,
+                                0.764706,
+                                0.794118,
+                                0.823529,
+                                0.852941,
+                                0.882353,
+                                0.911765,
+                                0.941176,
+                                0.970588,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "MelQMissile1",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile10",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile2",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile3",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile4",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile5",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile6",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile7",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile8",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile9",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissileBase",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.75,
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MelW",
+            "name": "Odražení",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                28.5,
+                27,
+                25.5,
+                24
+            ],
+            "cost": [
+                100,
+                75,
+                50,
+                25,
+                0
+            ],
+            "costText": "100/75/50/25/0 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Mel vypustí refrakční novu, která zničí nepřátelské projektily, s nimiž se srazí, a oplatí útok magickými střelami.\nNova rovněž poskytne Mel a jejím spojencům štít a zvýší jim rychlost pohybu.",
+            "description": "Mel vypustí refrakční novu, která ničí nepřátelské projektily, s nimiž se srazí, a v odvetě způsobí 35/45/55/65/75 (+10% SS) bodů magického poškození. Každý další odvetný zásah proti stejnému nepříteli způsobí místo toho 5/10/15/20/25 (+5% SS) magic damage.\nNova také Mel a jejím spojencům na 2 sek. poskytne štít o síle 50/90/130/170/210 (+50% SS) bodů a bonus k rychlosti pohybu ve výši 10–30% (Úroveň 1–18) (+4% / 100 SS).",
+            "details": "Proti každému jednotlivému nepříteli nelze provést odvetu více než 7x.",
+            "markup": "Mel vypustí refrakční novu, která ničí nepřátelské projektily, s nimiž se srazí, a v odvetě způsobí <magicDamage><number of=\"InitialDamage\">35/45/55/65/75 (+10% SS)</number> bodů magického poškození</magicDamage>. Každý další odvetný zásah proti stejnému nepříteli způsobí místo toho <magicDamage><number of=\"{1baafc99}\">5/10/15/20/25 (+5% SS)</number> magic damage</magicDamage>.<br>Nova také Mel a jejím spojencům na <number of=\"BuffDuration\">2</number> sek. poskytne <shield>štít o síle <number of=\"TotalShield\">50/90/130/170/210 (+50% SS)</number> bodů</shield> a <speed>bonus k rychlosti pohybu ve výši <number of=\"TotalMS\" times=\"100\" unit=\"%\">10–30% (Úroveň 1–18) (+4% / 100 SS)</number></speed>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "30/28.5/27/25.5/24"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "100/75/50/25/0"
+                },
+                {
+                    "name": "Síla štítu",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Úvodní poškození",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Následné poškození",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamageInitial": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "BaseDamageSubsequent": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseShield": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "MaxRetaliation": [
+                    7
+                ],
+                "Radius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/45/55/65/75 (+10% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SS",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "10–30% (Úroveň 1–18) (+4% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.111765,
+                                0.123529,
+                                0.135294,
+                                0.147059,
+                                0.158824,
+                                0.170588,
+                                0.182353,
+                                0.194118,
+                                0.205882,
+                                0.217647,
+                                0.229412,
+                                0.241176,
+                                0.252941,
+                                0.264706,
+                                0.276471,
+                                0.288235,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 SS",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "50/90/130/170/210 (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "5/10/15/20/25 (+5% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% SS",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MelWAbsorbMis",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis3",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis4",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis5",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "MelE",
+            "name": "Sluneční past",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Mel před sebe vystřelí zářivou kouli, která znehybní nepřátele ve svém středu, okolní jednotky zpomalí a způsobí postupné poškození.",
+            "description": "Mel vystřelí zářivou kouli, která znehybní nepřátele ve svém středu na 0.8/0.85/0.9/0.95/1 až 1.6/1.75/1.9/2.05/2.2 sek. (v závislosti na uražené vzdálenosti) a způsobí jim 60/105/150/195/240 (+70% SS) bodů magického poškození.\nKoule kolem sebe vytvoří nehostinnou oblast, která zpomaluje nepřátele o 20/25/30/35/40% a způsobuje jim 16/28/40/52/64 (+8% SS) bodů magického poškození za sekundu.",
+            "details": "Efekty zpomalení a postupného poškození na nepřátelích přetrvávají ještě chvíli poté, co opustí oblast, kterou koule vytvořila.\nPoskokům je způsobováno o 50% nižší poškození.",
+            "markup": "Mel vystřelí zářivou kouli, která <status>znehybní</status> nepřátele ve svém středu na <number of=\"RootDurationMin\">0.8/0.85/0.9/0.95/1</number> až <number of=\"RootDurationMax\">1.6/1.75/1.9/2.05/2.2</number> sek. (v závislosti na uražené vzdálenosti) a způsobí jim <magicDamage><number of=\"Damage\">60/105/150/195/240 (+70% SS)</number> bodů magického poškození</magicDamage>.<br><br>Koule kolem sebe vytvoří nehostinnou oblast, která <status>zpomaluje</status> nepřátele o <number of=\"AreaSlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> a způsobuje jim <magicDamage><number of=\"AreaDamagePerSecond\">16/28/40/52/64 (+8% SS)</number> bodů magického poškození za sekundu</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Poškození za sekundu",
+                    "text": "16/28/40/52/64"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Maximální trvání znehybnění",
+                    "text": "1.6/1.75/1.9/2.05/2.2"
+                }
+            ],
+            "values": {
+                "AreaAPRatio": [
+                    0.08
+                ],
+                "AreaSlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AreaSlowDuration": [
+                    0.25
+                ],
+                "AreaTicksPerSecond": [
+                    8
+                ],
+                "BaseAreaDamage": [
+                    16,
+                    28,
+                    40,
+                    52,
+                    64
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DoTDuration": [
+                    0.5
+                ],
+                "MaxAreaRadius": [
+                    230
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RootDurationMax": [
+                    1.6,
+                    1.75,
+                    1.9,
+                    2.05,
+                    2.2
+                ],
+                "RootDurationMin": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "TimeToMaxRadius": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AreaDamagePerSecond": {
+                    "text": "16/28/40/52/64 (+8% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                28,
+                                40,
+                                52,
+                                64
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% SS",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "60/105/150/195/240 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MinionModTooltip": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MelE",
+                    "speed": 1100,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MelR",
+            "name": "Zlaté zatmění",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Mel zasáhne všechny nepřátele označené Ohromením bez ohledu na to, jak daleko se od ní nacházejí, a za každý stupeň Ohromení způsobí dodatečné poškození.\nÚrovně Zlatého zatmění zvyšují poškození Ohromením.",
+            "description": "Pasivní efekt: Poškození Ohromením se zvyšuje na 60/70/80 (+10% SS) bodů magického poškození plus 3/4/5 (+0.75% SS) body magického poškození za každý stupeň.\nAktivace: Mel zasáhne svou mocí všechny nepřátele ovlivněné Ohromením, čímž jim způsobí 125/200/275 (+30% SS) bodů magického poškození plus 4/7/10 (+4% SS) body magického poškození za každý stupeň Ohromení.\nSeslání je možné, jen pokud je nějaký nepřátelský šampion pod vlivem Ohromení.",
+            "markup": "<spellPassive>Pasivní efekt</spellPassive>: Poškození <keywordMajor>Ohromením</keywordMajor> se zvyšuje na <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% SS)</number> bodů magického poškození plus <number of=\"PassiveStackDamage\">3/4/5 (+0.75% SS)</number> body magického poškození za každý stupeň</magicDamage>.<br><br><spellActive>Aktivace:</spellActive> Mel zasáhne svou mocí všechny nepřátele ovlivněné <keywordMajor>Ohromením</keywordMajor>, čímž jim způsobí <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% SS)</number> bodů magického poškození plus <number of=\"UltStackDamage\">4/7/10 (+4% SS)</number> body magického poškození za každý stupeň <keywordMajor>Ohromení</keywordMajor></magicDamage>.<br><br><rules>Seslání je možné, jen pokud je nějaký nepřátelský šampion pod vlivem <keywordMajor>Ohromení</keywordMajor>.</rules>",
+            "levelUp": [
+                {
+                    "name": "Konstantní poškození Zlatým zatměním",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Poškození Zlatým zatměním za stupně efektu",
+                    "text": "4/7/10"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Konstantní poškození Ohromením",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "Poškození stupněm Ohromení",
+                    "text": "3/4/5"
+                }
+            ],
+            "values": {
+                "BasePassiveFlatDamage": [
+                    60,
+                    70,
+                    80
+                ],
+                "BasePassiveStackDamage": [
+                    3,
+                    4,
+                    5
+                ],
+                "BaseUltFlatDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseUltStackDamage": [
+                    4,
+                    7,
+                    10
+                ],
+                "DisintegrateDelay": [
+                    0.9
+                ],
+                "FlatMinionMod": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SS",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% SS",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "UltFlatDamage": {
+                    "text": "125/200/275 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "UltStackDamage": {
+                    "text": "4/7/10 (+4% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% SS",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePassiveStackDamage": [
+                            5,
+                            6,
+                            7
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% SS",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Poškození Ohromením se zvyšuje na 60/70/80 (+10% SS) bodů magického poškození plus 5/6/7 (+0.75% SS) body magického poškození za každý stupeň.\nAktivace: Mel zasáhne svou mocí všechny nepřátele ovlivněné Ohromením, čímž jim způsobí 125/200/275 (+30% SS) bodů magického poškození plus 4/7/10 (+4% SS) body magického poškození za každý stupeň Ohromení.\nSeslání je možné, jen pokud je nějaký nepřátelský šampion pod vlivem Ohromení.",
+                    "markup": "<spellPassive>Pasivní efekt</spellPassive>: Poškození <keywordMajor>Ohromením</keywordMajor> se zvyšuje na <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% SS)</number> bodů magického poškození plus <number of=\"PassiveStackDamage\">5/6/7 (+0.75% SS)</number> body magického poškození za každý stupeň</magicDamage>.<br><br><spellActive>Aktivace:</spellActive> Mel zasáhne svou mocí všechny nepřátele ovlivněné <keywordMajor>Ohromením</keywordMajor>, čímž jim způsobí <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% SS)</number> bodů magického poškození plus <number of=\"UltStackDamage\">4/7/10 (+4% SS)</number> body magického poškození za každý stupeň <keywordMajor>Ohromení</keywordMajor></magicDamage>.<br><br><rules>Seslání je možné, jen pokud je nějaký nepřátelský šampion pod vlivem <keywordMajor>Ohromení</keywordMajor>.</rules>"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Dlouhý dosah",
+        "Plošné poškození"
+    ],
+    "since": "15.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01026
+        }
+    ],
+    "attack": {
+        "castTime": 0.2496,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MelBasicAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MelCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

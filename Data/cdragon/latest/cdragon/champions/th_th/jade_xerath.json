@@ -1,0 +1,594 @@
+{
+    "id": 60101,
+    "alias": "Jade_Xerath",
+    "name": "Xerath",
+    "title": "จอมเวทเทพจุติ",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60101.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 15.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.66,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 80,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_XerathPassive",
+            "name": "Ascended Form",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_ascendedform.png",
+            "ranks": 1,
+            "summary": "Xerath ดูดซับพลังเวท ได้รับเกราะตามพลังเวทของเขา",
+            "description": "Xerath ดูดซับพลังเวท มอบเกราะ 15% พลังเวท หน่วยให้กับตัวเอง",
+            "markup": "Xerath ดูดซับพลังเวท มอบ<scaleArmor>เกราะ <number of=\"{62313bea}\">15% พลังเวท</number> หน่วย</scaleArmor>ให้กับตัวเอง",
+            "values": {
+                "ApToArmorConversion": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "{62313bea}": {
+                    "text": "15% พลังเวท",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "15% พลังเวท",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_XerathQ",
+            "name": "Arcanopulse",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_arcanopulse.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 มานา",
+            "recharge": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Xerath ปล่อยลำแสงพลังงานระยะไกล สร้าง⁠ความ⁠เสีย⁠หายแก่ศัตรูทั้งหมดที่โดน",
+            "description": "Xerath ปล่อยลำแสงพลังงานระยะไกล สร้างความเสียหายเวท 75/115/155/195/235 (+60% พลังเวท) หน่วยแก่เป้าหมายทั้งหมดที่โดน",
+            "markup": "Xerath ปล่อยลำแสงพลังงานระยะไกล สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">75/115/155/195/235 (+60% พลังเวท)</number> หน่วย</magicDamage>แก่เป้าหมายทั้งหมดที่โดน",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "DamageDelay": [
+                    1
+                ],
+                "DamageLength": [
+                    500
+                ],
+                "DamageWidth": [
+                    95
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+60% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6,
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_XerathW",
+            "name": "Locus of Power",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_locusofpower.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                16,
+                12,
+                8,
+                4
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "summary": "Xerath ตรึงตัวเองอยู่กับที่ เพิ่มระยะของสกิลทั้งหมดและได้รับโบนัสเจาะเกราะเวท เมื่อเอฟเฟกต์สิ้นสุด Xerath จะได้รับความเร็วเคลื่อนที่เพิ่มขึ้นชั่วครู่",
+            "description": "Xerath ตรึงตัวเองอยู่กับที่เป็นเวลาสูงสุด 8 วินาที เพิ่มระยะของสกิลทั้งหมดและได้รับเจาะเกราะเวท 16/22/28/34/40% สามารถกดใช้ซ้ำหรือเคลื่อนที่เพื่อยกเลิกเอฟเฟกต์ก่อนเวลา\nเมื่อเอฟเฟกต์สิ้นสุด Xerath จะได้รับความเร็วเคลื่อนที่ 35% เป็นเวลา 2 วินาที",
+            "markup": "Xerath ตรึงตัวเองอยู่กับที่เป็นเวลาสูงสุด <number of=\"RootDuration\">8</number> วินาที เพิ่มระยะของสกิลทั้งหมดและได้รับเจาะเกราะเวท <magicPen><number of=\"MagicPenValue\" unit=\"%\">16/22/28/34/40%</number></magicPen> สามารถกดใช้ซ้ำหรือเคลื่อนที่เพื่อยกเลิกเอฟเฟกต์ก่อนเวลา<br><br>เมื่อเอฟเฟกต์สิ้นสุด Xerath จะได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MovementSpeedValue\" times=\"100\" unit=\"%\">35%</number></speed> เป็นเวลา <number of=\"MovementSpeedDuration\">2</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "เจาะเกราะเวท",
+                    "text": "16/22/28/34/40%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "20/16/12/8/4"
+                }
+            ],
+            "values": {
+                "ExtendedERange": [
+                    950
+                ],
+                "ExtendedQRange": [
+                    1600
+                ],
+                "ExtendedRRange": [
+                    1600
+                ],
+                "LockoutTimer": [
+                    0.75
+                ],
+                "MagicPenValue": [
+                    16,
+                    22,
+                    28,
+                    34,
+                    40
+                ],
+                "MaxRangeToAllowForClamping": [
+                    25000
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "MovementSpeedValue": [
+                    0.35
+                ],
+                "RootDuration": [
+                    8
+                ]
+            },
+            "castTime": 0.75,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_XerathE",
+            "name": "Mage Chains",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_magechains.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 มานา",
+            "range": [
+                650
+            ],
+            "summary": "Xerath สร้างความเสียหายแก่ศัตรูและทำเครื่องหมาย Unstable Magic บนตัวพวกเขา สกิลครั้งถัดไปที่ใช้ใส่ศัตรูตัวนี้จะทำให้พวกเขาติดสตัน",
+            "description": "Xerath สร้างความเสียหายเวท 70/120/170/220/270 (+80% พลังเวท) หน่วยแก่ศัตรูและทำเครื่องหมาย Unstable Magic บนตัวพวกเขา สกิลครั้งถัดไปของ Xerath จะสตันเป้าหมายเป็นเวลา 1.5 วินาที",
+            "markup": "Xerath สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">70/120/170/220/270 (+80% พลังเวท)</number> หน่วย</magicDamage>แก่ศัตรูและทำเครื่องหมาย <keywordMajor>Unstable Magic</keywordMajor> บนตัวพวกเขา สกิลครั้งถัดไปของ Xerath จะ<status>สตัน</status>เป้าหมายเป็นเวลา <number of=\"StunDuration\">1.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ApRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_XerathE",
+                    "speed": 2100,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_XerathR",
+            "name": "Arcane Barrage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_arcanebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                70,
+                60
+            ],
+            "cost": [
+                150,
+                180,
+                210
+            ],
+            "costText": "150/180/210 มานา",
+            "range": [
+                1100
+            ],
+            "summary": "Xerath เรียกพลังงานเวทมนตร์ลงมาโจมตี สร้างความเสียหายเวทแก่ศัตรูทั้งหมดในระยะ ร่ายได้สูงสุด 3 ครั้งก่อนจะติดคูลดาวน์",
+            "description": "Xerath เรียกพลังงานเวทมนตร์ลงมาโจมตี สร้างความเสียหายเวท 125/200/275 (+60% พลังเวท) หน่วยแก่ศัตรูทั้งหมดในระยะ ร่ายได้สูงสุด 3 ครั้งก่อนจะติดคูลดาวน์",
+            "markup": "Xerath เรียกพลังงานเวทมนตร์ลงมาโจมตี สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">125/200/275 (+60% พลังเวท)</number> หน่วย</magicDamage>แก่ศัตรูทั้งหมดในระยะ ร่ายได้สูงสุด <number of=\"AvailableCasts\">3</number> ครั้งก่อนจะติดคูลดาวน์",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "80/70/60"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "150/180/210"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "AvailableCasts": [
+                    3
+                ],
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "Radius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "125/200/275 (+60% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ระยะไกล",
+        "โจมตีวงกว้าง"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.433184,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_XerathBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XerathCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XerathBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

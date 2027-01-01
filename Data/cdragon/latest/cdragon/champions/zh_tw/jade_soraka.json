@@ -1,0 +1,585 @@
+{
+    "id": 60016,
+    "alias": "Jade_Soraka",
+    "name": "索拉卡",
+    "title": "眾星之子",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60016.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 15.2,
+        "armorPerLevel": 3.8,
+        "attackDamage": 51.8,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.14,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 44.2,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 71,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SorakaPassive",
+            "name": "聖化",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_consecration.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "使周圍友軍的魔防提升。",
+            "description": "索拉卡賦予自己和鄰近友方英雄16魔防。",
+            "markup": "索拉卡賦予自己和鄰近友方英雄<scaleMR><number of=\"MagicResist\">16</number>魔防</scaleMR>。",
+            "values": {
+                "MagicResist": [
+                    16
+                ]
+            },
+            "castRange": [
+                1000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SorakaQ",
+            "name": "殞星召喚",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_starcall.png",
+            "ranks": 5,
+            "cooldown": [
+                2.5
+            ],
+            "cost": [
+                20,
+                35,
+                50,
+                65,
+                80
+            ],
+            "costText": "20/35/50/65/80 魔力",
+            "range": [
+                625
+            ],
+            "summary": "一陣星雨從天而降，對所有鄰近敵軍造成魔法傷害，並在短時間內降低其魔防。",
+            "description": "索拉卡召喚星辰，對所有鄰近敵軍造成60/85/110/135/160 (+40% 魔法攻擊)魔法傷害，並使其魔防減8/9/10/11/12，持續5秒，最多累加10層。",
+            "markup": "索拉卡召喚星辰，對所有鄰近敵軍造成<magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% 魔法攻擊)</number>魔法傷害</magicDamage>，並使其<scaleMR>魔防</scaleMR>減<number of=\"Shred\" times=\"-1\">8/9/10/11/12</number>，持續<number of=\"DebuffDuration\">5</number>秒，最多累加<number of=\"MaxStacks\">10</number>層。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "魔法防禦減免量",
+                    "text": "8/9/10/11/12"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "20/35/50/65/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DebuffDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "Shred": [
+                    -8,
+                    -9,
+                    -10,
+                    -11,
+                    -12
+                ],
+                "TargetRadius": [
+                    675
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SorakaW",
+            "name": "星界祝福",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_bless.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                80,
+                110,
+                140,
+                170,
+                200
+            ],
+            "costText": "80/110/140/170/200 魔力",
+            "range": [
+                750
+            ],
+            "summary": "索拉卡祝福一名友方單位，使其回復生命並在短時間內提升物防。",
+            "description": "索拉卡為一名友軍恢復70/140/210/280/350 (+45% 魔法攻擊)生命，並賦予其25/50/75/100/125物防，持續5秒。",
+            "markup": "索拉卡為一名友軍恢復<healing><number of=\"TotalHeal\">70/140/210/280/350 (+45% 魔法攻擊)</number>生命</healing>，並賦予其<scaleArmor><number of=\"Armour\">25/50/75/100/125</number>物防</scaleArmor>，持續<number of=\"BuffDuration\">5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "治療",
+                    "text": "70/140/210/280/350"
+                },
+                {
+                    "name": "物理防禦",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "80/110/140/170/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "Armour": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BaseHeal": [
+                    70,
+                    140,
+                    210,
+                    280,
+                    350
+                ],
+                "BuffDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "70/140/210/280/350 (+45% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                140,
+                                210,
+                                280,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔法攻擊",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SorakaE",
+            "name": "魔力灌注",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_wish.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "range": [
+                725
+            ],
+            "summary": "為一名友軍恢復魔力，或對一名敵軍造成傷害並使其短暫沉默。",
+            "description": "為一位友方英雄回復40/80/120/160/200魔力(無法對自己施放)。\n對一名敵軍造成50/100/150/200/250 (+60% 魔法攻擊)魔法傷害並使其沉默1.5/1.75/2/2.25/2.5秒。",
+            "markup": "為一位友方英雄回復<scaleMana><number of=\"Mana\">40/80/120/160/200</number>魔力</scaleMana>(無法對自己施放)。<br><br>對一名敵軍造成<magicDamage><number of=\"TotalDamage\">50/100/150/200/250 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>並使其<status>沉默</status><number of=\"Duration\">1.5/1.75/2/2.25/2.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "魔力回復",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "傷害",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "沉默持續時間",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "Damage": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "Duration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "Mana": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/100/150/200/250 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SorakaR",
+            "name": "祈願",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_purify.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100,
+                175,
+                250
+            ],
+            "costText": "100/175/250 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "索拉卡讓友軍充滿希望能量，立刻回復她與友軍的生命。",
+            "description": "召喚神聖力量，立即使所有友方英雄回復200/320/440 (+70% 魔法攻擊)生命。",
+            "markup": "<mainText>召喚神聖力量，立即使所有友方英雄回復<healing><number of=\"HealingCalc\">200/320/440 (+70% 魔法攻擊)</number>生命</healing>。</mainText>",
+            "levelUp": [
+                {
+                    "name": "治療",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "160/145/130"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "100/175/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseHeal": [
+                    200,
+                    320,
+                    440
+                ]
+            },
+            "formulas": {
+                "HealingCalc": {
+                    "text": "200/320/440 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "團隊守護",
+        "控場"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2992,
+        "missileSpeed": 1000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SorakaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SorakaCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SorakaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

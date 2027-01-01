@@ -1,0 +1,585 @@
+{
+    "id": 60016,
+    "alias": "Jade_Soraka",
+    "name": "소라카",
+    "title": "별의 아이",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60016.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 15.2,
+        "armorPerLevel": 3.8,
+        "attackDamage": 51.8,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.14,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 44.2,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 71,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SorakaPassive",
+            "name": "신성화",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_consecration.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "주변 아군에게 마법 저항력을 부여합니다.",
+            "description": "소라카가 자신과 주변 아군 챔피언에게 16의 마법 저항력을 부여합니다.",
+            "markup": "소라카가 자신과 주변 아군 챔피언에게 <scaleMR><number of=\"MagicResist\">16</number>의 마법 저항력</scaleMR>을 부여합니다.",
+            "values": {
+                "MagicResist": [
+                    16
+                ]
+            },
+            "castRange": [
+                1000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SorakaQ",
+            "name": "별부름",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_starcall.png",
+            "ranks": 5,
+            "cooldown": [
+                2.5
+            ],
+            "cost": [
+                20,
+                35,
+                50,
+                65,
+                80
+            ],
+            "costText": "20/35/50/65/80 마나",
+            "range": [
+                625
+            ],
+            "summary": "하늘에서 떨어지는 별무리가 주변의 모든 적을 타격해 마법 피해를 입히고 잠시 마법 저항력을 감소시킵니다.",
+            "description": "소라카가 별의 힘으로 주변의 모든 적을 타격해, 60/85/110/135/160 (+40% 주문력)의 마법 피해를 입히고 5초 동안 마법 저항력을 8/9/10/11/12만큼 감소시킵니다. (최대 10회 중첩)",
+            "markup": "소라카가 별의 힘으로 주변의 모든 적을 타격해, <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"DebuffDuration\">5</number>초 동안 <scaleMR>마법 저항력</scaleMR>을 <number of=\"Shred\" times=\"-1\">8/9/10/11/12</number>만큼 감소시킵니다. (최대 <number of=\"MaxStacks\">10</number>회 중첩)",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "마법 저항력 감소",
+                    "text": "8/9/10/11/12"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "20/35/50/65/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DebuffDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "Shred": [
+                    -8,
+                    -9,
+                    -10,
+                    -11,
+                    -12
+                ],
+                "TargetRadius": [
+                    675
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SorakaW",
+            "name": "은하의 축복",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_bless.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                80,
+                110,
+                140,
+                170,
+                200
+            ],
+            "costText": "80/110/140/170/200 마나",
+            "range": [
+                750
+            ],
+            "summary": "소라카가 아군 유닛을 축복해, 체력을 회복시키고 잠시 방어력을 부여합니다.",
+            "description": "소라카가 아군의 체력을 70/140/210/280/350 (+45% 주문력) 회복시키고, 5초 동안 25/50/75/100/125의 방어력을 부여합니다.",
+            "markup": "소라카가 아군의 <healing>체력을 <number of=\"TotalHeal\">70/140/210/280/350 (+45% 주문력)</number></healing> 회복시키고, <number of=\"BuffDuration\">5</number>초 동안 <scaleArmor><number of=\"Armour\">25/50/75/100/125</number>의 방어력</scaleArmor>을 부여합니다.",
+            "levelUp": [
+                {
+                    "name": "회복량",
+                    "text": "70/140/210/280/350"
+                },
+                {
+                    "name": "방어력",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "80/110/140/170/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "Armour": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BaseHeal": [
+                    70,
+                    140,
+                    210,
+                    280,
+                    350
+                ],
+                "BuffDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "70/140/210/280/350 (+45% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                140,
+                                210,
+                                280,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 주문력",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SorakaE",
+            "name": "마력 주입",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_wish.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "range": [
+                725
+            ],
+            "summary": "아군의 마나를 회복시키거나, 적에게 피해를 입히고 잠시 침묵시킵니다.",
+            "description": "아군 챔피언에게 사용 시 40/80/120/160/200의 마나를 회복시킵니다. (자기 자신에게는 사용 불가)\n적에게 사용 시 50/100/150/200/250 (+60% 주문력)의 마법 피해를 입히고 1.5/1.75/2/2.25/2.5초 동안 침묵시킵니다.",
+            "markup": "아군 챔피언에게 사용 시 <scaleMana><number of=\"Mana\">40/80/120/160/200</number>의 마나</scaleMana>를 회복시킵니다. (자기 자신에게는 사용 불가)<br><br>적에게 사용 시 <magicDamage><number of=\"TotalDamage\">50/100/150/200/250 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"Duration\">1.5/1.75/2/2.25/2.5</number>초 동안 <status>침묵</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "마나 회복",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "피해량",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "침묵 지속시간",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "Damage": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "Duration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "Mana": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/100/150/200/250 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SorakaR",
+            "name": "기원",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_purify.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100,
+                175,
+                250
+            ],
+            "costText": "100/175/250 마나",
+            "range": [
+                25000
+            ],
+            "summary": "소라카가 아군에게 희망을 불어넣어 자신과 모든 아군 챔피언의 체력을 즉시 회복시킵니다.",
+            "description": "신의 권능을 빌어 모든 아군 챔피언의 체력을 즉시 200/320/440 (+70% 주문력)만큼 회복시킵니다.",
+            "markup": "<mainText>신의 권능을 빌어 모든 아군 챔피언의 체력을 즉시 <healing><number of=\"HealingCalc\">200/320/440 (+70% 주문력)</number></healing>만큼 회복시킵니다.</mainText>",
+            "levelUp": [
+                {
+                    "name": "회복량",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "160/145/130"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "100/175/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseHeal": [
+                    200,
+                    320,
+                    440
+                ]
+            },
+            "formulas": {
+                "HealingCalc": {
+                    "text": "200/320/440 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "아군 보호",
+        "군중 제어"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2992,
+        "missileSpeed": 1000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SorakaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SorakaCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SorakaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

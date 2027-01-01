@@ -1,0 +1,797 @@
+{
+    "id": 79,
+    "alias": "Gragas",
+    "name": "Gragas",
+    "title": "scandalagiul",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/79.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.675,
+        "attackSpeedPerLevel": 2.05,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 115,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 185,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GragasPassive",
+            "name": "Happy Hour",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragaspassiveheal.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "Gragas se vindecă periodic după ce folosește o abilitate.",
+            "description": "Când își folosește o abilitate, Gragas mai ia o dușcă, refăcându-și 5.5% viață maximă viață.",
+            "markup": "Când își folosește o abilitate, Gragas mai ia o dușcă, refăcându-și <healing><number of=\"HealAmount\">5.5% viață maximă</number> viață</healing>.",
+            "values": {
+                "AdditionalBonusAtThisLevel": [
+                    -2
+                ],
+                "BonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "HealRatio": [
+                    0.055
+                ],
+                "Level1Value": [
+                    12
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "5.5% viață maximă",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5.5% viață maximă",
+                            "values": [
+                                0.055
+                            ]
+                        }
+                    ]
+                },
+                "HealCooldown": {
+                    "text": "12/10/8/6 (Nivel 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonusAtThisLevel": [
+                            -1.5
+                        ],
+                        "Level1Value": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "HealCooldown": {
+                            "text": "8/6.5/5/3.5 (Nivel 1/6/11/16)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        3.5,
+                                        3.5,
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GragasQ",
+            "name": "Rostogolirea butoiului",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbarrelroll.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mană",
+            "range": [
+                850
+            ],
+            "summary": "Gragas își rostogolește butoiul până în locația-țintă. Acesta va exploda fie după 4 secunde, fie la reactivare. Puterea exploziei crește în timp. Inamicilor loviți de explozie le scade viteza de mișcare.",
+            "description": "Gragas rostogolește un butoi care explodează după 4 secunde, provocând între 80/120/160/200/240 (+80% AP) daune magice și 120/180/240/300/360 (+120% AP) daune magice și încetinind inamicii cu între 40/45/50/55/60 și 60/67.5/75/82.5/90% timp de 2 secunde. Daunele și încetinirea cresc în funcție de timpul scurs până la explozia butoiului.\nGragas poate refolosi abilitatea pentru a detona butoiul mai devreme.",
+            "details": "Provoacă 70% daune împotriva minionilor.",
+            "markup": "Gragas rostogolește un butoi care explodează după <number of=\"BarrelMaxDuration\">4</number> secunde, provocând între <magicDamage><number of=\"MinDamage\">80/120/160/200/240 (+80% AP)</number> daune magice</magicDamage> și <magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+120% AP)</number> daune magice</magicDamage> și <status>încetinind</status> inamicii cu între <number of=\"SlowPercent\">40/45/50/55/60</number> și <number of=\"SlowPercent\" times=\"1.5\" unit=\"%\">60/67.5/75/82.5/90%</number> timp de <number of=\"SlowDuration\">2</number> secunde. Daunele și <status>încetinirea</status> cresc în funcție de timpul scurs până la explozia butoiului. <br><br>Gragas poate <recast>refolosi</recast> abilitatea pentru a detona butoiul mai devreme.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BarrelCookMaxAmp": [
+                    150
+                ],
+                "BarrelCookMaxTime": [
+                    2
+                ],
+                "BarrelMaxDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "MinionDamageMod": [
+                    70
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+120% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% AP",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "80/120/160/200/240 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasQMissile",
+                    "speed": 1000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GragasW",
+            "name": "Beție turbată",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasdrunkenrage.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mană",
+            "range": [
+                20
+            ],
+            "summary": "Gragas își degustă cea mai recentă băutură timp de 1 secundă. Apoi, devine gălăgios și agresiv, provocându-le daune magice tuturor inamicilor din apropiere cu următorul atac de bază și reducând daunele primite.",
+            "description": "Gragas își degustă băutura, reducând daunele primite cu 10/14/18/22/26% (+4% / 100 AP) timp de 2.5 secunde și îmbunătățind următorul său atac, care le va provoca țintei și inamicilor din jur daune magice suplimentare în valoare de 20/50/80/110/140 (+70% AP) plus 7% din viața maximă.",
+            "details": "Daunele din viața maximă sunt limitate la 300 împotriva monștrilor din junglă.\nProvoacă 50% daune împotriva structurilor.",
+            "markup": "Gragas își degustă băutura, reducând daunele primite cu <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 AP)</number> timp de <number of=\"DefenseDuration\">2.5</number> secunde și îmbunătățind următorul său atac, care le va provoca țintei și inamicilor din jur <magicDamage>daune magice suplimentare în valoare de <number of=\"TotalDamage\">20/50/80/110/140 (+70% AP)</number></magicDamage> plus <magicDamage><number of=\"MaxHPPercentDamage\" unit=\"%\">7%</number> din viața maximă</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Reducere daune",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Daune",
+                    "text": "20/50/80/110/140"
+                }
+            ],
+            "values": {
+                "AttackDuration": [
+                    5
+                ],
+                "AttackRangeBuff": [
+                    50
+                ],
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "BaseDamageAP": [
+                    0.7
+                ],
+                "BaseDamageReduction": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "DamageReductionAP": [
+                    0.04
+                ],
+                "DefenseDuration": [
+                    2.5
+                ],
+                "MaxHPPercentDamage": [
+                    7
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "TurretDamageMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "10/14/18/22/26% (+4% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.14,
+                                0.18,
+                                0.22,
+                                0.26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 AP",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPPercentDamage": [
+                            9
+                        ]
+                    },
+                    "description": "Gragas își degustă băutura, reducând daunele primite cu 10/14/18/22/26% (+4% / 100 AP) timp de 2.5 secunde și îmbunătățind următorul său atac, care le va provoca țintei și inamicilor din jur daune magice suplimentare în valoare de 20/50/80/110/140 (+70% AP) plus 9% din viața maximă.",
+                    "markup": "Gragas își degustă băutura, reducând daunele primite cu <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 AP)</number> timp de <number of=\"DefenseDuration\">2.5</number> secunde și îmbunătățind următorul său atac, care le va provoca țintei și inamicilor din jur <magicDamage>daune magice suplimentare în valoare de <number of=\"TotalDamage\">20/50/80/110/140 (+70% AP)</number></magicDamage> plus <magicDamage><number of=\"MaxHPPercentDamage\" unit=\"%\">9%</number> din viața maximă</magicDamage>."
+                }
+            },
+            "castTime": 0.001,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "GragasE",
+            "name": "Izbitură",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbodyslam.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                600
+            ],
+            "summary": "Gragas dă năvală înainte și se izbește de prima unitate inamică din cale, provocându-le daune tuturor unităților inamice din apropiere și amețindu-le.",
+            "description": "Gragas dă năvală înainte, izbindu-se de primul inamic, aruncând în sus inamicii din apropiere timp de 1 secundă și provocându-le 80/125/170/215/260 (+60% AP) daune magice.\nTimpul de reactivare al acestei abilități este redus cu 40% dacă Gragas se lovește de un inamic.",
+            "markup": "Gragas dă năvală înainte, izbindu-se de primul inamic, <status>aruncând în sus</status> inamicii din apropiere timp de <number of=\"StunDuration\">1</number> secundă și provocându-le <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% AP)</number> daune magice</magicDamage>.<br><br>Timpul de reactivare al acestei abilități este redus cu <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">40%</number> dacă Gragas se lovește de un inamic.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "CooldownRefund": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "ForwardHitbox": [
+                    40
+                ],
+                "HitboxArea": [
+                    180
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas dă năvală înainte, izbindu-se de primul inamic, aruncând în sus inamicii din apropiere timp de 1 secundă și provocându-le 80/125/170/215/260 (+60% AP) daune magice.\nTimpul de reactivare al acestei abilități este redus cu 25% dacă Gragas se lovește de un inamic.",
+                    "markup": "Gragas dă năvală înainte, izbindu-se de primul inamic, <status>aruncând în sus</status> inamicii din apropiere timp de <number of=\"StunDuration\">1</number> secundă și provocându-le <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% AP)</number> daune magice</magicDamage>.<br><br>Timpul de reactivare al acestei abilități este redus cu <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number> dacă Gragas se lovește de un inamic."
+                },
+                "URF": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas dă năvală înainte, izbindu-se de primul inamic, aruncând în sus inamicii din apropiere timp de 1 secundă și provocându-le 80/125/170/215/260 (+60% AP) daune magice.\nTimpul de reactivare al acestei abilități este redus cu 25% dacă Gragas se lovește de un inamic.",
+                    "markup": "Gragas dă năvală înainte, izbindu-se de primul inamic, <status>aruncând în sus</status> inamicii din apropiere timp de <number of=\"StunDuration\">1</number> secundă și provocându-le <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% AP)</number> daune magice</magicDamage>.<br><br>Timpul de reactivare al acestei abilități este redus cu <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number> dacă Gragas se lovește de un inamic."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GragasR",
+            "name": "Butoi exploziv",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasexplosivecask.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                1000
+            ],
+            "summary": "Gragas azvârle butoiul în locația-țintă, provocând daune și proiectând în spate inamicii prinși în zona exploziei.",
+            "description": "Gragas își azvârle butoiul, provocând 200/300/400 (+80% AP) daune magice și aruncând în spate inamicii din zona de impact.",
+            "details": "Inamicii nu pot fi aruncați peste ziduri cu această abilitate.",
+            "markup": "Gragas își azvârle butoiul, provocând <magicDamage><number of=\"DamageDone\">200/300/400 (+80% AP)</number> daune magice</magicDamage> și <status>aruncând în spate</status> inamicii din zona de impact.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockbackDistance": [
+                    900
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "200/300/400 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasRBoom",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Daune pe termen scurt",
+        "Controlul maselor"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01247
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GragasBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GragasCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "GragasBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

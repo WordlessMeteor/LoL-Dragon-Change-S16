@@ -1,0 +1,603 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "Garen",
+    "title": "Demacia'nın Kudreti",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "Metanet",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "Garen bir süre hasar görmez veya rakiplerin yeteneklerinden isabet almazsa, her saniye toplam canının yüzdelik bir kısmını geri kazanır.",
+            "description": "Garen son 9 saniye içinde hasar veya rakip yeteneklerinden isabet almadıysa her saniye 0.5% azami can Can yeniler. Minyon hasarı Metanet etkisini durdurmaz.",
+            "markup": "Garen son <number of=\"DamageTimer\">9</number> saniye içinde hasar veya rakip yeteneklerinden isabet almadıysa her saniye <healing><number of=\"{ee20c691}\">0.5% azami can</number> Can</healing> yeniler. Minyon hasarı <spellName>Metanet</spellName> etkisini durdurmaz.",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% azami can",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% azami can",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "Amansız Hücum",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                300
+            ],
+            "summary": "Garen'in hareket hızında artış meydana gelir ve kendisini etkileyen tüm yavaşlatma etkilerinden kurtulur. Bir sonraki saldırısı rakibinin hayati bir organına denk gelerek ek hasar verir ve rakibi susturur.",
+            "description": "Garen üzerindeki tüm yavaşlatma etkilerinden kurtulur ve 1.5/2.25/3/3.75/4.5 saniyeliğine %35 Hareket Hızı kazanır.\nBir sonraki normal saldırısı 30/55/80/105/130 (+140% SG) Fiziksel Hasar verir ve hedefini 1.5/1.75/2/2.25/2.5 saniyeliğine susturur.",
+            "markup": "Garen üzerindeki tüm yavaşlatma etkilerinden kurtulur ve <number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number> saniyeliğine <speed>%<number of=\"MovementSpeedAmount\" times=\"100\">35</number> Hareket Hızı</speed> kazanır.<br><br>Bir sonraki normal saldırısı <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% SG)</number> Fiziksel Hasar</physicalDamage> verir ve hedefini <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number> saniyeliğine <status>susturur</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Hareket Hızı Süresi",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "Susturma Süresi",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% SG",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "Cesaret",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "Bedelsiz",
+            "summary": "Garen pasif olarak ilave zırh ve büyü direncine bağlı ilave değer kazanır.\nAktif: Garen geçici olarak aldığı hasarı azaltır ve sıvışma kazanır.",
+            "description": "Pasif: Garen ilave zırh ve büyü direnci niteliklerinden %30 İlave Değer kazanır.\nAktif: Garen 2/3/4/5/6 saniyeliğine bir savunma kalkanı kazanarak alınan hasarı %30 azaltır ve %30 Kitle Kontrolü Azaltması sağlar.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Garen ilave <scaleArmor>zırh</scaleArmor> ve <scaleMR>büyü direnci</scaleMR> niteliklerinden %<number of=\"ResistanceScaling\" times=\"100\">30</number> İlave Değer kazanır.<br><br><spellActive>Aktif:</spellActive> Garen <number of=\"BuffDuration\">2/3/4/5/6</number> saniyeliğine bir savunma kalkanı kazanarak alınan hasarı %<number of=\"DamageReduction\" times=\"100\">30</number> azaltır ve %<number of=\"TenacityBonus\" times=\"100\">30</number> Kitle Kontrolü Azaltması sağlar.",
+            "levelUp": [
+                {
+                    "name": "Süre",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "Yargı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                325
+            ],
+            "summary": "Garen kılıcını hızla çevirerek yakındaki rakiplere fiziksel hasar verir.",
+            "description": "Garen, kılıcını 3 saniye boyunca hızla etrafında döndürerek yakındaki rakiplere her saniye 20/45/70/95/120 (+80/90/100/110/120% SG) Fiziksel Hasar verir. (Azami Hasar: 60/135/210/285/360 (+240/270/300/330/360% SG))",
+            "details": "Garen dönerken birimlerin içinden geçebilir ancak bunu yaparken %20 daha yavaş hareket eder.\nYargı saniyede 40/45/50/55/60% SG (+80/90/100/110/120% SG × ilave Kritik Vuruş Hasarı) İlave Hasar verecek şekilde kritik vuruş yapabilir.\nYargı minyonlara ve canavarlara %75 Hasar verir.",
+            "markup": "Garen, kılıcını <number of=\"Duration\">3</number> saniye boyunca hızla etrafında döndürerek yakındaki rakiplere her saniye <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% SG)</number> Fiziksel Hasar</physicalDamage> verir. (Azami Hasar: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% SG)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "Saniye Başına Taban Hasar",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Toplam Saldırı Gücü Oranı",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% SG",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% SG",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% SG (+80/90/100/110/120% SG × ilave Kritik Vuruş Hasarı)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% SG",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% SG × ilave Kritik Vuruş Hasarı",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "Yargı'yı İptal Et",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "Bedelsiz",
+                    "description": "Garen bu yeteneği kullanmayı bırakır.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "Demacia'nın Adaleti",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "Bedelsiz",
+            "summary": "Garen bir rakip şampiyonu infaz etmek için Demacia'dan güç alır.",
+            "description": "Garen rakip bir şampiyonun hayatına son vermek için Demacia'dan güç alarak hedefe 175/350/525 Büyü Hasarı ve eksik olan her 3.5/3/2.5 Can için 1 Hasar daha verir.",
+            "markup": "Garen rakip bir şampiyonun hayatına son vermek için Demacia'dan güç alarak hedefe <magicDamage><number of=\"BaseDamage\">175/350/525</number> Büyü Hasarı</magicDamage> ve eksik olan her <number of=\"ExecuteDamage\">3.5/3/2.5</number> Can için 1 Hasar daha verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Eksik Can Hasarı",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Dayanıklı",
+        "Sürekli Hasar"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

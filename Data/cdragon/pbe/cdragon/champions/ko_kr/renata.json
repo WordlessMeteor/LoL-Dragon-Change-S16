@@ -1,0 +1,880 @@
+{
+    "id": 888,
+    "alias": "Renata",
+    "name": "레나타 글라스크",
+    "title": "화공 남작",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/888.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 545,
+        "healthPerLevel": 94,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenataPassive",
+            "name": "영향력",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_p.png",
+            "ranks": 1,
+            "summary": "레나타의 기본 공격이 추가 피해를 입히고 표식을 남깁니다. 아군은 표식이 남은 적을 공격해 추가 피해를 입힐 수 있습니다.",
+            "description": "레나타의 기본 공격이 적에게 6초 동안 표식을 남깁니다. 대상에게 표식이 없다면 최대 체력의 1–3.3% (레벨 1–18) (+2% / 100 주문력)에 해당하는 마법 피해를 추가로 입힙니다.\n아군 챔피언이 기본 공격 또는 스킬로 대상을 공격하면 표식을 소모해 최대 체력의 1–3.3% (레벨 1–18) (+2% / 100 주문력)에 해당하는 마법 피해를 입힙니다.\n레나타는 한 대상에게만 표식을 남길 수 있습니다.",
+            "markup": "레나타의 기본 공격이 적에게 <number of=\"PassiveDuration\">6</number>초 동안 표식을 남깁니다. 대상에게 표식이 없다면 <magicDamage>최대 체력의 <number of=\"PercentAmpCalcSelf\" times=\"100\" unit=\"%\">1–3.3% (레벨 1–18) (+2% / 100 주문력)</number>에 해당하는 마법 피해</magicDamage>를 추가로 입힙니다.<br><br>아군 챔피언이 기본 공격 또는 스킬로 대상을 공격하면 표식을 소모해 <magicDamage>최대 체력의 <number of=\"PercentAmpCalc\" times=\"100\" unit=\"%\">1–3.3% (레벨 1–18) (+2% / 100 주문력)</number>에 해당하는 마법 피해</magicDamage>를 입힙니다.<br><br><rules>레나타는 한 대상에게만 표식을 남길 수 있습니다.</rules>",
+            "values": {
+                "APToPercentRatio": [
+                    0.0002
+                ],
+                "MonsterDamageCap": [
+                    150
+                ],
+                "PassiveDuration": [
+                    6
+                ],
+                "PercentAmp": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "PercentAmpCalc": {
+                    "text": "1–3.3% (레벨 1–18) (+2% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 주문력",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "PercentAmpCalcSelf": {
+                    "text": "1–3.3% (레벨 1–18) (+2% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 주문력",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "RenataPassiveBasicAttack",
+                    "speed": 1800
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RenataQ",
+            "name": "악수",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 마나",
+            "range": [
+                900
+            ],
+            "summary": "레나타가 미사일을 발사해 처음 적중하는 적을 속박합니다. 스킬을 재사용해 대상을 지정한 방향으로 던질 수 있습니다.",
+            "description": "레나타 글라스크가 의수에서 미사일을 발사해 처음 적중하는 적을 1초간 속박하고 80/125/170/215/260 (+80% 주문력)의 마법 피해를 입힙니다.\n재사용 시: 레나타가 대상을 지정한 방향으로 던져 적중하는 적에게 80/125/170/215/260 (+80% 주문력)의 마법 피해를 입힙니다. 챔피언을 던진 경우 적중하는 적을 0.5초간 기절시킵니다.",
+            "markup": "레나타 글라스크가 의수에서 미사일을 발사해 처음 적중하는 적을 <number of=\"RootDuration\">1</number>초간 <status>속박</status>하고 <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% 주문력)</number></magicDamage>의 <magicDamage>마법 피해</magicDamage>를 입힙니다.<br><br><recast>재사용 시:</recast> 레나타가 대상을 지정한 방향으로 <status>던져</status> 적중하는 적에게 <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 챔피언을 던진 경우 적중하는 적을 <number of=\"StunDuration\">0.5</number>초간 <status>기절</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "PullDistance": [
+                    275
+                ],
+                "RootDuration": [
+                    1
+                ],
+                "SelfSlow": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+90% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 주문력",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "레나타 글라스크가 의수에서 미사일을 발사해 처음 적중하는 적을 1초간 속박하고 80/125/170/215/260 (+90% 주문력)의 마법 피해를 입힙니다.\n재사용 시: 레나타가 대상을 지정한 방향으로 던져 적중하는 적에게 80/125/170/215/260 (+90% 주문력)의 마법 피해를 입힙니다. 챔피언을 던진 경우 적중하는 적을 0.5초간 기절시킵니다.",
+                    "markup": "레나타 글라스크가 의수에서 미사일을 발사해 처음 적중하는 적을 <number of=\"RootDuration\">1</number>초간 <status>속박</status>하고 <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% 주문력)</number></magicDamage>의 <magicDamage>마법 피해</magicDamage>를 입힙니다.<br><br><recast>재사용 시:</recast> 레나타가 대상을 지정한 방향으로 <status>던져</status> 적중하는 적에게 <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 챔피언을 던진 경우 적중하는 적을 <number of=\"StunDuration\">0.5</number>초간 <status>기절</status>시킵니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataQ",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenataW",
+            "name": "긴급 구제",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_w.png",
+            "ranks": 5,
+            "cooldown": [
+                28,
+                27,
+                26,
+                25,
+                24
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 마나",
+            "range": [
+                800
+            ],
+            "summary": "레나타가 아군 챔피언을 강화하고 죽음을 늦춥니다. 해당 아군이 처치에 관여하면 목숨을 건질 수 있습니다.",
+            "description": "레나타가 아군 챔피언을 강화합니다. 강화된 대상은 10/15/20/25/30% (+1% / 100 주문력)의 공격 속도를 얻고 적을 향해 이동할 때 10/12.5/15/17.5/20% (+1% / 100 주문력)의 이동 속도를 얻습니다. 이 효과는 5초에 걸쳐 공격 속도는 20/30/40/50/60% (+2% / 100 주문력), 이동 속도는 20/25/30/35/40% (+2% / 100 주문력)까지 증가합니다. 처치 관여 시 효과 지속시간이 초기화됩니다.\n대상이 죽으면 체력을 완전히 회복한 후 3초에 걸쳐 부식됩니다.\n부식 중에 처치에 관여하면 체력이 최대 체력의 20%가 되고 부식이 중단됩니다.\n부식 중인 챔피언의 죽음은 체력 회복 등의 효과로 늦출 수 있지만, 해당 챔피언이 처치에 관여하지 않는 한 죽음을 막을 수 없습니다. 챔피언의 죽음은 한 번만 늦출 수 있습니다.",
+            "markup": "레나타가 아군 챔피언을 강화합니다. 강화된 대상은 <attackSpeed><number of=\"ASCalc\" times=\"100\" unit=\"%\">10/15/20/25/30% (+1% / 100 주문력)</number>의 공격 속도</attackSpeed>를 얻고 적을 향해 이동할 때 <speed><number of=\"MSCalc\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20% (+1% / 100 주문력)</number>의 이동 속도</speed>를 얻습니다. 이 효과는 <number of=\"Duration\">5</number>초에 걸쳐 <attackSpeed>공격 속도는 <number of=\"FinalASCalc\" times=\"100\" unit=\"%\">20/30/40/50/60% (+2% / 100 주문력)</number></attackSpeed>, <speed>이동 속도는 <number of=\"FinalMSCalc\" times=\"100\" unit=\"%\">20/25/30/35/40% (+2% / 100 주문력)</number></speed>까지 증가합니다. 처치 관여 시 효과 지속시간이 초기화됩니다.<br><br>대상이 죽으면 체력을 완전히 회복한 후 3초에 걸쳐 부식됩니다.<br><br>부식 중에 처치에 관여하면 체력이 <healing>최대 체력의 <number of=\"TriumphPercent\" unit=\"%\">20%</number></healing>가 되고 부식이 중단됩니다.<br><br><rules>부식 중인 챔피언의 죽음은 체력 회복 등의 효과로 늦출 수 있지만, 해당 챔피언이 처치에 관여하지 않는 한 죽음을 막을 수 없습니다. 챔피언의 죽음은 한 번만 늦출 수 있습니다.</rules>",
+            "levelUp": [
+                {
+                    "name": "공격 속도",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "28/27/26/25/24"
+                }
+            ],
+            "values": {
+                "APToPercentRatio": [
+                    0.01
+                ],
+                "BonusAttackSpeed": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusMoveSpeed": [
+                    10,
+                    12.5,
+                    15,
+                    17.5,
+                    20
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStatMultiplier": [
+                    2
+                ],
+                "TagDuration": [
+                    6
+                ],
+                "TicksBeforeDeath": [
+                    10
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "TriumphPercent": [
+                    20
+                ]
+            },
+            "formulas": {
+                "ASCalc": {
+                    "text": "10/15/20/25/30% (+1% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 주문력",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "FinalASCalc": {
+                    "text": "20/30/40/50/60% (+2% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 주문력",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "FinalMSCalc": {
+                    "text": "20/25/30/35/40% (+2% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 주문력",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "MSCalc": {
+                    "text": "10/12.5/15/17.5/20% (+1% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 주문력",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "{85d7d7f0}": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenataE",
+            "name": "충성 고객 우대",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 마나",
+            "range": [
+                800
+            ],
+            "summary": "레나타가 화학공학 미사일 두 발을 발사해 아군에게 보호막을 씌우며 적중하는 적에게 피해를 입히고 둔화시킵니다.",
+            "description": "레나타가 화학공학 미사일 두 발을 발사해 적중하는 적과 주변 적에게 65/95/125/155/185 (+55% 주문력)의 마법 피해를 입히고 2초간 30% 둔화시킵니다. 적중하는 아군에게는 3초간 50/65/80/95/110 (+50% 주문력)의 피해를 흡수하는 보호막을 씌웁니다.",
+            "markup": "레나타가 화학공학 미사일 두 발을 발사해 적중하는 적과 주변 적에게 <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">2</number>초간 30% <status>둔화</status>시킵니다. 적중하는 아군에게는 <number of=\"ShieldDuration\">3</number>초간 <shield><number of=\"ShieldCalc\">50/65/80/95/110 (+50% 주문력)</number>의 피해를 흡수하는 보호막</shield>을 씌웁니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "보호막 흡수량",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "EndAoE": [
+                    225
+                ],
+                "InitialAoE": [
+                    325
+                ],
+                "ShieldAPRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldValue": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    30
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/65/80/95/110 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+55% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 주문력",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{fe737c05}": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldCalc": {
+                            "text": "50/65/80/95/110 (+60% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 주문력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "레나타가 화학공학 미사일 두 발을 발사해 적중하는 적과 주변 적에게 65/95/125/155/185 (+55% 주문력)의 마법 피해를 입히고 2초간 30% 둔화시킵니다. 적중하는 아군에게는 3초간 50/65/80/95/110 (+60% 주문력)의 피해를 흡수하는 보호막을 씌웁니다.",
+                    "markup": "레나타가 화학공학 미사일 두 발을 발사해 적중하는 적과 주변 적에게 <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">2</number>초간 30% <status>둔화</status>시킵니다. 적중하는 아군에게는 <number of=\"ShieldDuration\">3</number>초간 <shield><number of=\"ShieldCalc\">50/65/80/95/110 (+60% 주문력)</number>의 피해를 흡수하는 보호막</shield>을 씌웁니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataE",
+                    "speed": 1450,
+                    "width": 110,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenataR",
+            "name": "적대적 인수",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                2000
+            ],
+            "summary": "레나타가 화학 물질의 파도를 방출해 적중하는 적을 광란 상태에 빠트립니다.",
+            "description": "레나타가 화학 물질의 파도를 방출합니다. 적중당한 적은 1.25/1.75/2.25초간 광란 상태에 빠져 근처 유닛을 기본 공격합니다. (자신의 아군 우선)\n광란 상태에 빠진 적은 공격 속도가 100% 증가합니다.",
+            "markup": "레나타가 화학 물질의 파도를 방출합니다. 적중당한 적은 <number of=\"BerserkDuration\">1.25/1.75/2.25</number>초간 <status>광란</status> 상태에 빠져 근처 유닛을 기본 공격합니다. (자신의 아군 우선)<br><br><status>광란</status> 상태에 빠진 적은 <attackSpeed>공격 속도가 <number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">100%</number></attackSpeed> 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "지속시간",
+                    "text": "1.25/1.75/2.25"
+                }
+            ],
+            "values": {
+                "BerserkDuration": [
+                    1.25,
+                    1.75,
+                    2.25
+                ],
+                "BonusAttackSpeed": [
+                    1
+                ]
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "RenataRMissile",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RenataRMissileSides",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "군중 제어",
+        "아군 보호"
+    ],
+    "since": "12.4",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00932
+        }
+    ],
+    "attack": {
+        "castTime": 0.3008,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenataBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "RenataBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

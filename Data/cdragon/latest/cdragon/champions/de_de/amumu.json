@@ -1,0 +1,631 @@
+{
+    "id": 32,
+    "alias": "Amumu",
+    "name": "Amumu",
+    "title": "die traurige Mumie",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/32.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.736,
+        "attackSpeedPerLevel": 2.18,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 685,
+        "healthPerLevel": 94,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 285,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmumuP",
+            "name": "Verfluchte Berührung",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_passive.png",
+            "ranks": 1,
+            "summary": "Amumus normale Angriffe verfluchen seine Gegner und lassen sie zusätzlichen absoluten Schaden erleiden, wenn sie von magischem Schaden getroffen werden.",
+            "description": "Amumus Angriffe verfluchen seine Gegner 3 Sekunden lang und lassen sie 10% zusätzlichen absoluten Schaden erleiden, wenn sie magischen Schaden nehmen.",
+            "markup": "Amumus Angriffe <keywordMajor>verfluchen</keywordMajor> seine Gegner <number of=\"DebuffDuration\">3</number> Sekunden lang und lassen sie <trueDamage><number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> zusätzlichen absoluten Schaden</trueDamage> erleiden, wenn sie magischen Schaden nehmen.",
+            "values": {
+                "DamageAmp": [
+                    0.1
+                ],
+                "DebuffDuration": [
+                    3
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BandageToss",
+            "name": "Bandagenwurf",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "range": [
+                1100
+            ],
+            "summary": "Amumu schleudert eine klebrige Bandage auf ein Ziel, zieht sich heran, betäubt es und fügt ihm Schaden zu.",
+            "description": "Amumu wirft eine Bandage, zieht sich an den ersten getroffenen Gegner, betäubt ihn 1 Sekunde lang und fügt ihm 70/95/120/145/170 (+85% AP) magischen Schaden zu.\nDiese Fähigkeit hat 2 Aufladungen.",
+            "markup": "Amumu wirft eine Bandage, zieht sich an den ersten getroffenen Gegner, <status>betäubt</status> ihn <number of=\"StunDuration\">1</number> Sekunde lang und fügt ihm <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+85% AP)</number> magischen Schaden</magicDamage> zu.<br><br>Diese Fähigkeit hat 2 Aufladungen.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Wiederaufladungsrate",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+85% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% AP",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SadMummyBandageToss",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuraofDespair",
+            "name": "Verzweiflung",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "8 Mana pro Sekunde",
+            "range": [
+                300
+            ],
+            "summary": "Vom Schmerz überwältigt verlieren nahe Gegner pro Sekunde einen Teil ihres maximalen Lebens. Außerdem werden ihre Flüche erneuert.",
+            "description": "Aktivierbar: Amumu beginnt zu weinen und fügt Gegnern in der Nähe jede Sekunde magischen Schaden in Höhe von 10 plus 1/1.25/1.5/1.75/2% (+0.5% / 100 AP) ihres maximalen Lebens zu. Außerdem erneuert er dabei seinen Fluch.",
+            "markup": "<toggle>Aktivierbar:</toggle> Amumu beginnt zu weinen und fügt Gegnern in der Nähe jede Sekunde <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"BaseDamage\">10</number> plus <number of=\"TotalHealthDamage\" unit=\"%\">1/1.25/1.5/1.75/2% (+0.5% / 100 AP)</number> ihres maximalen Lebens zu. Außerdem erneuert er dabei seinen <keywordMajor>Fluch</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Schaden in Höhe eines Prozentsatzes des Lebens",
+                    "text": "1/1.25/1.5/1.75/2%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.005
+                ],
+                "BaseDamage": [
+                    10
+                ],
+                "HealthDamage": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "1/1.25/1.5/1.75/2 (+0.5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                1,
+                                1.25,
+                                1.5,
+                                1.75,
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% AP",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "{8a96509c}": {
+                    "text": "0.005/0.00625/0.0075/0.00875/0.01 (+0.0025% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005,
+                                0.00625,
+                                0.0075,
+                                0.00875,
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.0025% AP",
+                            "values": [
+                                2.5e-05
+                            ]
+                        }
+                    ]
+                },
+                "{c8e45bc3}": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Tantrum",
+            "name": "Wutanfall",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Verringert dauerhaft den normalen Schaden, den Amumu erleiden würde. Er kann seine Wut entfesseln und an Gegnern in der Nähe Schaden verursachen. Jedes Mal, wenn Amumu getroffen wird, verringert sich die Abklingzeit von „Wutanfall“.",
+            "description": "Passiv: Amumu erleidet um 5/7/9/11/13 (+3% zusätzliche Rüstung) (+3% zusätzliche Magieresistenz) verringerten normalen Schaden. Wenn Amumu von einem Angriff getroffen wird, verringert sich die Abklingzeit dieser Fähigkeit außerdem um 0.75 Sekunden.\nAktiv: Amumu bekommt einen Wutanfall, der Gegnern in der Nähe 65/95/125/155/185 (+50% AP) magischen Schaden zufügt.",
+            "details": "Der Effekt der Schadensverringerung kann den Schaden maximal um 50% verringern.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Amumu erleidet um <number of=\"DamageReduction\">5/7/9/11/13 (+3% zusätzliche Rüstung) (+3% zusätzliche Magieresistenz)</number> verringerten normalen Schaden. Wenn Amumu von einem Angriff getroffen wird, verringert sich die Abklingzeit dieser Fähigkeit außerdem um <number of=\"CDROnHit\">0.75</number> Sekunden.<br><br><spellActive>Aktiv:</spellActive> Amumu bekommt einen Wutanfall, der Gegnern in der Nähe <magicDamage><number of=\"TantrumDamage\">65/95/125/155/185 (+50% AP)</number> magischen Schaden</magicDamage> zufügt.",
+            "levelUp": [
+                {
+                    "name": "Schaden verringert",
+                    "text": "5/7/9/11/13"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "65/95/125/155/185"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamageReduction": [
+                    5,
+                    7,
+                    9,
+                    11,
+                    13
+                ],
+                "CDROnHit": [
+                    0.75
+                ],
+                "FlatDamageReductionMax": [
+                    0.5
+                ],
+                "PassiveScaling": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "5/7/9/11/13 (+3% zusätzliche Rüstung) (+3% zusätzliche Magieresistenz)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                7,
+                                9,
+                                11,
+                                13
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "3% zusätzliche Rüstung",
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "3% zusätzliche Magieresistenz",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "TantrumDamage": {
+                    "text": "65/95/125/155/185 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CurseoftheSadMummy",
+            "name": "Fluch der traurigen Mumie",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                125,
+                100
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Amumu wickelt nahe Gegner in Bandagen, die seinen Fluch übertragen, Schaden zufügen und sie betäuben.",
+            "description": "Amumu wirft seine Bandagen aus, betäubt getroffene Gegner 1.5 Sekunden lang, fügt ihnen 200/300/400 (+80% AP) magischen Schaden zu und belegt sie mit einem Fluch.",
+            "details": "Diese Fähigkeit stößt Gegner um.",
+            "markup": "Amumu wirft seine Bandagen aus, <status>betäubt</status> getroffene Gegner <number of=\"RDuration\">1.5</number> Sekunden lang, fügt ihnen <magicDamage><number of=\"RCalculatedDamage\">200/300/400 (+80% AP)</number> magischen Schaden</magicDamage> zu und belegt sie mit einem <keywordMajor>Fluch</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "150/125/100"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "RCoefficient": [
+                    0.8
+                ],
+                "RDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "200/300/400 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Massenkontrolle",
+        "Initiator"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01064
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmumuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "AmumuCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "AmumuBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

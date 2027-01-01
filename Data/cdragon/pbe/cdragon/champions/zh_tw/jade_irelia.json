@@ -1,0 +1,731 @@
+{
+    "id": 60039,
+    "alias": "Jade_Irelia",
+    "name": "伊瑞莉雅",
+    "title": "刀刃的意志",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60039.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 59.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 515,
+        "healthPerLevel": 90,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 265,
+        "manaPerLevel": 35,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_IreliaPassive",
+            "name": "愛歐尼亞狂熱",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_ionianfervor.png",
+            "ranks": 1,
+            "range": [
+                1350
+            ],
+            "summary": "附近有敵方英雄時，伊瑞莉雅會獲得相應的韌性。",
+            "description": "附近有敵方英雄時，伊瑞莉雅會獲得相應的韌性。\n1名英雄：10%\n2名英雄：25%\n3名英雄：40%",
+            "markup": "附近有敵方英雄時，伊瑞莉雅會獲得相應的<status>韌性</status>。<br><br>1名英雄：<attention><number of=\"OneEnemyValue\" times=\"100\" unit=\"%\">10%</number></attention><br>2名英雄：<attention><number of=\"TwoEnemiesValue\" times=\"100\" unit=\"%\">25%</number></attention><br>3名英雄：<attention><number of=\"ThreeEnemiesValue\" times=\"100\" unit=\"%\">40%</number></attention>",
+            "values": {
+                "OneEnemyValue": [
+                    0.1
+                ],
+                "PassiveRange": [
+                    1400
+                ],
+                "ThreeEnemiesValue": [
+                    0.4
+                ],
+                "TwoEnemiesValue": [
+                    0.25
+                ]
+            },
+            "castRange": [
+                1400
+            ],
+            "displayRange": [
+                1350
+            ],
+            "targeting": "aroundSelf"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_IreliaQ",
+            "name": "利刃衝擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_bladesurge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                620
+            ],
+            "summary": "伊瑞莉雅衝向目標並發動攻擊。若成功擊殺目標，重置利刃衝擊的冷卻時間並返還部分消耗的魔力。",
+            "description": "伊瑞莉雅衝向敵軍，造成20/50/80/110/140 (+100% 物理攻擊)物理傷害並附加命中效果。\n若成功擊殺目標，重置利刃衝擊的冷卻時間並返還35魔力。",
+            "markup": "伊瑞莉雅衝向敵軍，造成<physicalDamage><number of=\"TotalDamage\">20/50/80/110/140 (+100% 物理攻擊)</number>物理傷害</physicalDamage>並附加命中效果。<br><br>若成功擊殺目標，重置利刃衝擊的冷卻時間並返還<scaleMana><number of=\"ManaReturn\">35</number>魔力</scaleMana>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "20/50/80/110/140"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "DashSpeedBonus": [
+                    1400
+                ],
+                "ManaReturn": [
+                    35
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+100% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                620
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_IreliaW",
+            "name": "飛天御劍",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_hitenstyle.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                825
+            ],
+            "summary": "被動：伊瑞莉雅的普攻會回復生命。\n主動：伊瑞莉雅的普攻額外造成真實傷害，且生命回復量提升，持續數秒。",
+            "description": "被動：伊瑞莉雅的普攻會回復5/7/9/11/13生命。\n主動：伊瑞莉雅的普攻造成15/30/45/60/75真實傷害，且回復10/14/18/22/26生命，持續6秒。",
+            "markup": "<spellPassive>被動：</spellPassive>伊瑞莉雅的普攻會<healing>回復<number of=\"Health\">5/7/9/11/13</number>生命</healing>。<br><br><spellActive>主動：</spellActive>伊瑞莉雅的普攻造成<trueDamage><number of=\"Damage\">15/30/45/60/75</number>真實傷害</trueDamage>，且回復<healing><number of=\"HealthRestoreActive\">10/14/18/22/26</number>生命</healing>，持續<number of=\"ActiveDuration\">6</number>秒。",
+            "levelUp": [
+                {
+                    "name": "治療",
+                    "text": "5/7/9/11/13"
+                },
+                {
+                    "name": "主動傷害",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "強化治療",
+                    "text": "10/14/18/22/26"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    6
+                ],
+                "Damage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "Health": [
+                    5,
+                    7,
+                    9,
+                    11,
+                    13
+                ],
+                "HealthRestoreActive": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_IreliaE",
+            "name": "平衡打擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_equilibriumstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                325
+            ],
+            "summary": "伊瑞莉雅的普攻能重整局勢，對目標造成傷害和緩速效果。若目標的生命百分比高於伊瑞莉雅，則改為使其暈眩。",
+            "description": "伊瑞莉雅刺穿目標，造成80/130/180/230/280 (+50% 魔法攻擊)魔法傷害和60%緩速效果，持續1/1.25/1.5/1.75/2秒。\n若目標的生命百分比高於伊瑞莉雅，則改為使其暈眩相同時間。",
+            "markup": "伊瑞莉雅刺穿目標，造成<magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+50% 魔法攻擊)</number>魔法傷害</magicDamage>和<number of=\"SlowAmount\" unit=\"%\">60%</number><status>緩速效果</status>，持續<number of=\"StunDuration\">1/1.25/1.5/1.75/2</number>秒。<br><br>若目標的<scaleHealth>生命百分比</scaleHealth>高於伊瑞莉雅，則改為使其<status>暈眩</status>相同時間。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "緩速持續時間",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    60
+                ],
+                "StunDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_IreliaR",
+            "name": "卓越巨劍",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_transcendentblades.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                60,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                1200
+            ],
+            "summary": "伊瑞莉雅召喚4把靈氣利刃，將其擲出，對沿途敵軍造成傷害並汲取其生命。",
+            "description": "伊瑞莉雅召喚4把靈氣利刃，將其擲出，對沿途敵軍造成80/120/160 (+50% 魔法攻擊) (+60% 額外物理攻擊)物理傷害。對英雄造成傷害時，回復該傷害25%的生命，對其他敵軍則為10%。",
+            "markup": "伊瑞莉雅召喚4把靈氣利刃，將其擲出，對沿途敵軍造成<physicalDamage><number of=\"TotalDamage\">80/120/160 (+50% 魔法攻擊) (+60% 額外物理攻擊)</number>物理傷害</physicalDamage>。對英雄造成傷害時，<healing>回復</healing>該傷害<number of=\"ChampionHealPercent\" unit=\"%\">25%</number>的生命，對其他敵軍則為<number of=\"MinionHealPercent\" unit=\"%\">10%</number>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "70/60/50"
+                }
+            ],
+            "values": {
+                "BaseMissileDamage": [
+                    80,
+                    120,
+                    160
+                ],
+                "ChampionHealPercent": [
+                    25
+                ],
+                "MinionHealPercent": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160 (+50% 魔法攻擊) (+60% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 額外物理攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_IreliaRSpell",
+                    "name": "護劍化形",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/irelia_transcendentbladesready.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "cost": [
+                        100
+                    ],
+                    "costText": "100 魔力",
+                    "recharge": [
+                        -1
+                    ],
+                    "range": [
+                        1200
+                    ],
+                    "summary": "伊瑞莉雅朝指定方向射出大量劍刃，命中敵方英雄後朝周圍散開，對擊中的敵人造成傷害並標記他們。接著劍刃會在地上形成一道劍陣，傷害並緩速所有經過的敵人。",
+                    "description": "伊瑞莉雅發射一道劍刃彈幕，造成125/200/275 (+70% 魔法攻擊)魔法傷害並使英雄與大型野怪陷入不穩狀態，持續5秒。劍刃彈幕會在命中第一位英雄後向外綻開成一座牢籠，持續2.5秒。牢籠會造成125/200/275 (+70% 魔法攻擊)魔法傷害並緩速敵軍90%，持續1.5秒。",
+                    "details": "當劍刃彈幕綻開時，附近的敵人也會被命中。",
+                    "markup": "伊瑞莉雅發射一道劍刃彈幕，造成<magicDamage><number of=\"MissileDamage\">125/200/275 (+70% 魔法攻擊)</number>魔法傷害</magicDamage>並使英雄與大型野怪陷入<keywordMajor>不穩</keywordMajor>狀態，持續<number of=\"MarkDuration\">5</number>秒。劍刃彈幕會在命中第一位英雄後向外綻開成一座牢籠，持續<number of=\"ZoneDuration\">2.5</number>秒。牢籠會造成<magicDamage><number of=\"ZoneDamage\">125/200/275 (+70% 魔法攻擊)</number>魔法傷害</magicDamage>並<status>緩速敵軍</status><number of=\"SlowAmount\" unit=\"%\">90%</number>，持續<number of=\"CCDuration\">1.5</number>秒。",
+                    "levelUp": [
+                        {
+                            "name": "傷害",
+                            "text": "125/200/275"
+                        },
+                        {
+                            "name": "劍陣傷害",
+                            "text": "125/200/275"
+                        },
+                        {
+                            "name": "冷卻時間",
+                            "text": "0.5"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BaseMissileDamage": [
+                            125,
+                            200,
+                            275
+                        ],
+                        "BaseZoneDamage": [
+                            125,
+                            200,
+                            275
+                        ],
+                        "CCDuration": [
+                            1.5
+                        ],
+                        "CooldownAmount": [
+                            0.5,
+                            1,
+                            1.5
+                        ],
+                        "MarkDuration": [
+                            5
+                        ],
+                        "SlowAmount": [
+                            90
+                        ],
+                        "ZoneDuration": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamage": {
+                            "text": "125/200/275 (+70% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 魔法攻擊",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "ZoneDamage": {
+                            "text": "125/200/275 (+70% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 魔法攻擊",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.4,
+                    "missiles": [
+                        {
+                            "spell": "Jade_IreliaR",
+                            "speed": 779,
+                            "width": 120,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "Jade_IreliaRSpell",
+                            "speed": 1600,
+                            "width": 160,
+                            "castRange": [
+                                1200
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1200
+                    ],
+                    "queueThreshold": 0.5,
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_IreliaR",
+                    "speed": 779,
+                    "width": 120,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_IreliaRSpell",
+                    "speed": 1600,
+                    "width": 160,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "高機動性",
+        "決鬥者"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_IreliaBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_IreliaCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

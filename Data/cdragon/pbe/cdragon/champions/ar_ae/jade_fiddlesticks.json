@@ -1,0 +1,687 @@
+{
+    "id": 60009,
+    "alias": "Jade_Fiddlesticks",
+    "name": "فيدل ستيكس",
+    "title": "نذير الهلاك",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60009.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 520,
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 48.575,
+        "attackDamagePerLevel": 2.625,
+        "attackRange": 480,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 80,
+        "healthRegen": 1.04,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 310,
+        "manaPerLevel": 59,
+        "manaRegen": 1.51,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FiddlesticksPassive",
+            "name": "الرهبة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiddlesticks_paranoia.png",
+            "ranks": 1,
+            "range": [
+                800
+            ],
+            "summary": "يمتلك الأعداء القريبون مقاومة سحر مقلصة.",
+            "description": "تمتلك الوحدات المعادية قرب فيدل ستيكس 10 مقاومة سحر مقلصة.",
+            "markup": "تمتلك الوحدات المعادية قرب فيدل ستيكس <scaleMR><number of=\"PassiveMagicResistShred\" times=\"-1\">10</number> مقاومة سحر</scaleMR> مقلصة.",
+            "values": {
+                "PassiveMagicResistShred": [
+                    -10
+                ],
+                "PassiveRange": [
+                    800
+                ]
+            },
+            "castRange": [
+                800
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FiddlesticksQ",
+            "name": "الترويع",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiddlesticks_terrify.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                65,
+                75,
+                85,
+                95,
+                105
+            ],
+            "costText": "65/75/85/95/105 المانا",
+            "range": [
+                575
+            ],
+            "summary": "يصيب وحدة مستهدفة بتأثير الخوف، مما يجعلها تهرب مذعورة لفترة معينة.",
+            "description": "يصيب فيدل ستيكس عدوًا مستهدفًا بتأثير الخوف، مما يجعله يهرب على غير هدى لمدة 1/1.5/2/2.5/3ث.",
+            "markup": "يصيب فيدل ستيكس عدوًا مستهدفًا بتأثير الخوف، مما يجعله <status>يهرب</status> على غير هدى لمدة <number of=\"FearDuration\">1/1.5/2/2.5/3</number>ث.",
+            "levelUp": [
+                {
+                    "name": "المدة",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "FearDuration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                575
+            ],
+            "queueThreshold": 0,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FiddlesticksW",
+            "name": "الاستنزاف",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiddlesticks_conjurescarecrow.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 المانا",
+            "range": [
+                650
+            ],
+            "summary": "يستنزف فيدل ستيكس طاقة الحياة من أحد الأعداء، فيلحق الضرر بهدف مع مرور الوقت ويعالج نفسه.",
+            "description": "يقوم فيدل ستيكس بالتحضير لمدة 5ث ويستنزف عدوًا، فيلحق 60/90/120/150/180 (+45% قوة القدرة) ضرر سحر كل ثانية بالوحدة المستهدفة ويستعيد فيدل ستيكس 60/65/70/75/80% من الضرر على شكل صحة",
+            "markup": "يقوم فيدل ستيكس بالتحضير لمدة <number of=\"DrainDuration\">5</number>ث ويستنزف عدوًا، فيلحق <magicDamage><number of=\"TotalDamagePerSecond\">60/90/120/150/180 (+45% قوة القدرة)</number> ضرر سحر</magicDamage> كل ثانية بالوحدة المستهدفة ويستعيد فيدل ستيكس <healing><number of=\"VampPercentage\" times=\"100\" unit=\"%\">60/65/70/75/80%</number> من الضرر على شكل صحة</healing>",
+            "levelUp": [
+                {
+                    "name": "الضرر كل ثانية",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "80/90/100/110/120"
+                },
+                {
+                    "name": "النسبة المئوية للعلاج",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "DamagePerSecond": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DrainDuration": [
+                    5
+                ],
+                "TicksPerSecond": [
+                    0.5
+                ],
+                "VampPercentage": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamagePerSecond": {
+                    "text": "60/90/120/150/180 (+45% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% قوة القدرة",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{1873d7bd}": {
+                    "text": "30/45/60/75/90 (+22.5% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "22.5% قوة القدرة",
+                            "values": [
+                                0.225
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2
+            ],
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FiddlesticksE",
+            "name": "رياح الظلام",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiddlesticks_darkwind.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                50,
+                70,
+                90,
+                110,
+                130
+            ],
+            "costText": "50/70/90/110/130 المانا",
+            "charges": [
+                -1,
+                -1,
+                -1,
+                -13,
+                -1
+            ],
+            "range": [
+                750
+            ],
+            "summary": "تضرب نفحة من الرياح وحدة معادية، ثم ترتد إلى الوحدات المعادية القريبة، فتلحق الضرر وتتسبب في إسكات الضحايا.",
+            "description": "تضرب نفحة من الرياح هدفًا معاديًا ثم ترتد حتى 5 من المرات إلى الوحدات المعادية القريبة. تلحق 50/75/100/125/150 (+45% قوة القدرة) ضرر سحر وتتسبب في إسكاتها لمدة 1.2ث لكل ضربة.",
+            "details": "يلحق 150% ضرر ضد الأتباع والوحوش المحايدة.",
+            "markup": "تضرب نفحة من الرياح هدفًا معاديًا ثم ترتد حتى <number of=\"MaxBouncesTooltip\">5</number> من المرات إلى الوحدات المعادية القريبة. تلحق <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+45% قوة القدرة)</number> ضرر سحر</magicDamage> وتتسبب في <status>إسكاتها</status> لمدة <number of=\"SilenceDuration\">1.2</number>ث لكل ضربة.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BounceRange": [
+                    600
+                ],
+                "MaxBouncesTooltip": [
+                    5
+                ],
+                "MaxNumberOfBounces": [
+                    4
+                ],
+                "MonsterDamageMod": [
+                    1.5
+                ],
+                "SilenceDuration": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+45% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% قوة القدرة",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "Jade_FiddlesticksE",
+                    "speed": 1100,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_FiddlesticksEMissile",
+                    "speed": 1200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FiddlesticksR",
+            "name": "عاصفة الغربان",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiddlesticks_crowstorm.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                140,
+                130
+            ],
+            "cost": [
+                150,
+                200,
+                250
+            ],
+            "costText": "150/200/250 المانا",
+            "range": [
+                800
+            ],
+            "summary": "يحتشد سرب من الغربان الثائرة حول فيدل ستيكس، فتلحق ضررًا في الثانية بكل الوحدات المعادية في المنطقة.",
+            "description": "يقوم فيدل ستيكس بالتحضير لمدة 1.5ث، ثم ينفذ الانتقال السريع ويطلق العنان لسرب من الغربان، مما يلحق 625/1125/1625 (+225% قوة القدرة) ضرر سحر على مدار 5ث.",
+            "markup": "يقوم فيدل ستيكس بالتحضير لمدة <number of=\"ChannelTime\">1.5</number>ث، ثم ينفذ الانتقال السريع ويطلق العنان لسرب من الغربان، مما يلحق <magicDamage><number of=\"TotalDamage\">625/1125/1625 (+225% قوة القدرة)</number> ضرر سحر</magicDamage> على مدار <number of=\"Duration\">5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر كل ثانية",
+                    "text": "125/225/325"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "150/140/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "ChannelTime": [
+                    1.5
+                ],
+                "DamagePerSecond": [
+                    125,
+                    225,
+                    325
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "APRatioFullDuration": {
+                    "text": "225% قوة القدرة",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "225% قوة القدرة",
+                            "values": [
+                                2.25
+                            ]
+                        }
+                    ]
+                },
+                "APRatioTick": {
+                    "text": "45% قوة القدرة",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "45% قوة القدرة",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "DamageDone": {
+                    "text": "62.5/112.5/162.5 (+22.5% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                62.5,
+                                112.5,
+                                162.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "22.5% قوة القدرة",
+                            "values": [
+                                0.225
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "625/1125/1625 (+225% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                625,
+                                1125,
+                                1625
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "225% قوة القدرة",
+                            "values": [
+                                2.25
+                            ]
+                        }
+                    ]
+                },
+                "{d0d3db7f}": {
+                    "text": "125/225/325 (+45% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                225,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% قوة القدرة",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "علاج ذاتي",
+        "تأثير منطقة"
+    ],
+    "attack": {
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FiddlesticksBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FiddlesticksCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FiddlesticksBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

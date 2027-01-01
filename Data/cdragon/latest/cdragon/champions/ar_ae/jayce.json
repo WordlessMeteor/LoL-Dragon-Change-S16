@@ -1,0 +1,1034 @@
+{
+    "id": 126,
+    "alias": "Jayce",
+    "name": "جايس",
+    "title": "المدافع عن الغد",
+    "roles": [
+        "fighter",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/126.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 200,
+        "armor": 22,
+        "armorPerLevel": 5,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 4.25,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 109,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 375,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JaycePassive",
+            "name": "مكثف الهيكستيك",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycep_melee.png",
+            "ranks": 1,
+            "summary": "عندما يبدل جايس بين سلاحيه، يكسب سرعة حركة لفترة قصيرة.",
+            "description": "بوسع جايس التبديل بين سلاحي القتال القريب والبعيد عبر استخدام مدفع الزئبق \\ مطرقة الزئبق بدءًا من المستوى 1. إن تبديل السلاحين يبدل أيضًا كل قدراته ويمنحه 30 سرعة حركة لمدة 0.75ث.",
+            "markup": "بوسع جايس التبديل بين سلاحي القتال القريب والبعيد عبر استخدام <spellName>مدفع الزئبق \\ مطرقة الزئبق</spellName> بدءًا من المستوى 1. إن تبديل السلاحين يبدل أيضًا كل قدراته ويمنحه <speed><number of=\"FlatMovementSpeed\">30</number> سرعة حركة</speed> لمدة <number of=\"MovementSpeedDuration\">0.75</number>ث.",
+            "values": {
+                "FlatMovementSpeed": [
+                    30
+                ],
+                "MovementSpeedDuration": [
+                    0.75
+                ]
+            },
+            "missiles": [
+                {
+                    "spell": "JaycePassiveRangedAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        485.6
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JayceToTheSkies",
+            "name": "نحو السماء! / الانفجار الصاعق",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                600
+            ],
+            "summary": "وضعية المطرقة: يقفز نحو عدو ليلحق به ضررًا ماديًا ويبطئ الأعداء.\nوضعية المدفع: يطلق كرةً كهربائية تنفجر عند إصابة أحد الأعداء (أو عند بلوغ نهاية طريقها)، حيث تلحق ضررًا ماديًا بجميع الأعداء الذين تصيبهم.",
+            "description": "مطرقة الزئبق: يثب جايس نحو عدو، فيلحق 60/110/160/210/260/310 (+135% ضرر الهجوم الإضافي) ضرر مادي بالأعداء المحيطين، ويتسبب في إبطاء هؤلاء بنسبة 35/40/45/50/55/60% لمدة 2ث.",
+            "details": "تلحق 10 ضرر إضافي ضد وحوش الأدغال.",
+            "markup": "<keywordMajor>مطرقة الزئبق:</keywordMajor> يثب جايس نحو عدو، فيلحق <physicalDamage><number of=\"Damage\">60/110/160/210/260/310 (+135% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بالأعداء المحيطين، ويتسبب في <status>إبطاء</status> هؤلاء بنسبة <number of=\"Slow\" times=\"-100\" unit=\"%\">35/40/45/50/55/60%</number> لمدة <number of=\"SlowDuration\">2</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/110/160/210/260/310"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "16/14/12/10/8/6"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "35/40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "MonsterBonusDamage": [
+                    10
+                ],
+                "Slow": [
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/110/160/210/260/310 (+135% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% ضرر الهجوم الإضافي",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "JayceShockBlast",
+                    "name": "الانفجار الصادم",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        8
+                    ],
+                    "cost": [
+                        55,
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "55/60/65/70/75/80 المانا",
+                    "range": [
+                        1050
+                    ],
+                    "summary": "يطلق كرة كهربائية تنفجر عقب إصابة عدو (أو عند بلوغ نهاية طريقها) لتلحق ضررًا ماديًا بجميع الأعداء الموجودين في منطقة الانفجار.",
+                    "description": "مدفع الزئبق: يطلق جايس كرةً كهربائية، تلحق 80/121/162/203/244/285 (+130% ضرر الهجوم الإضافي) ضرر مادي بأول عدوٍ مصاب وبكافة الأعداء المحيطين به. إن إطلاق أول كرة أثناء بوابة التسارع يزيد من مداها وسرعتها ويرفع الضرر إلى 112/169.4/226.8/284.2/341.6/399 (+182% ضرر الهجوم الإضافي).",
+                    "details": "تلحق 10 ضرر إضافي ضد وحوش الأدغال.",
+                    "markup": "<keywordMajor>مدفع الزئبق</keywordMajor>: يطلق جايس كرةً كهربائية، تلحق <physicalDamage><number of=\"Damage\">80/121/162/203/244/285 (+130% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بأول عدوٍ مصاب وبكافة الأعداء المحيطين به. إن إطلاق أول كرة أثناء <spellName>بوابة التسارع</spellName> يزيد من مداها وسرعتها ويرفع الضرر إلى <physicalDamage><number of=\"EmpoweredDamage\">112/169.4/226.8/284.2/341.6/399 (+182% ضرر الهجوم الإضافي)</number></physicalDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "الضرر",
+                            "text": "80/121/162/203/244/285"
+                        },
+                        {
+                            "name": "تكلفة المانا",
+                            "text": "55/60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ADRatio": [
+                            1.3
+                        ],
+                        "BaseDamage": [
+                            80,
+                            121,
+                            162,
+                            203,
+                            244,
+                            285
+                        ],
+                        "EmpowerMultiplier": [
+                            1.4
+                        ],
+                        "MonsterBonusDamage": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "80/121/162/203/244/285 (+130% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        121,
+                                        162,
+                                        203,
+                                        244,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "130% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "EmpoweredDamage": {
+                            "text": "112/169.4/226.8/284.2/341.6/399 (+182% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        112,
+                                        169.4,
+                                        226.8,
+                                        284.2,
+                                        341.6,
+                                        399
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "182% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        1.82
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.2143,
+                    "missiles": [
+                        {
+                            "spell": "JayceShockBlastMis",
+                            "speed": 1450,
+                            "width": 70,
+                            "castRange": [
+                                1300
+                            ]
+                        },
+                        {
+                            "spell": "JayceShockBlastWallMis",
+                            "speed": 2350,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        1050
+                    ],
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JayceStaticField",
+            "name": "حقل الصواعق / الاندفاع المفرط",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                285
+            ],
+            "summary": "وضعية المطرقة: تأثير كامن: يستعيد المانا مع كل ضربة. تأثير نشط: ينشئ حقل صواعق يلحق الضرر بالأعداء في الجوار لبضعة ثوان.\nوضعية المدفع: يكسب دفقة من الطاقة، مما يزيد من سرعة الهجوم إلى الحد الأقصى خلال بضعة هجمات.",
+            "description": "مطرقة الزئبق - التأثير الكامن: إن الهجمات باستخدام مطرقة جايس تمنح 15/17/19/21/23/25 مانا.\nمطرقة الزئبق - التأثير النشط: ينشئ جايس هالةً كهربائية تلحق 140/200/260/320/380/440 (+100% قوة القدرة) ضرر سحر خلال 4ث.",
+            "details": "مدفع الزئبق يفرط جايس في شحن مدفعه، فيكسب حدًا أقصى من سرعة الهجوم لهجمات 3 التالية. يلحق كل هجوم 70/78/86/94/102/110% ضرر الهجوم ضرر مادي.",
+            "markup": "<keywordMajor>مطرقة الزئبق - التأثير الكامن:</keywordMajor> إن الهجمات باستخدام <keywordMajor>مطرقة</keywordMajor> جايس تمنح <scaleMana><number of=\"ManaGain\">15/17/19/21/23/25</number> مانا</scaleMana>.<br><br><keywordMajor>مطرقة الزئبق - التأثير النشط:</keywordMajor> ينشئ جايس هالةً كهربائية تلحق <magicDamage><number of=\"Damage\">140/200/260/320/380/440 (+100% قوة القدرة)</number> ضرر سحر</magicDamage> خلال <number of=\"Duration\">4</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "140/200/260/320/380/440"
+                },
+                {
+                    "name": "استعادة المانا",
+                    "text": "15/17/19/21/23/25"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    140,
+                    200,
+                    260,
+                    320,
+                    380,
+                    440
+                ],
+                "Duration": [
+                    4
+                ],
+                "ManaGain": [
+                    15,
+                    17,
+                    19,
+                    21,
+                    23,
+                    25
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "140/200/260/320/380/440 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                200,
+                                260,
+                                320,
+                                380,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "JayceHyperCharge",
+                    "name": "الاندفاع المفرط",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        13,
+                        11.4,
+                        9.8,
+                        8.2,
+                        6.6,
+                        5
+                    ],
+                    "cost": [
+                        40
+                    ],
+                    "costText": "40 المانا",
+                    "range": [
+                        50000
+                    ],
+                    "summary": "يكسب دفعة طاقة تزيد سرعة الهجوم إلى الحد الأقصى على مدى بضعة هجمات.",
+                    "description": "مدفع الزئبق يفرط جايس في شحن مدفعه، فيكسب حدًا أقصى من سرعة الهجوم لهجمات 3 التالية. يلحق كل هجوم 70/78/86/94/102/110% ضرر الهجوم ضرر مادي.",
+                    "details": "مطرقة الزئبق - التأثير الكامن: إن الهجمات باستخدام مطرقة جايس تمنح 15/17/19/21/23/25 مانا.\nمطرقة الزئبق - التأثير النشط: ينشئ جايس هالةً كهربائية تلحق 140/200/260/320/380/440 (+100% قوة القدرة) ضرر سحر خلال 4ث.",
+                    "markup": "<keywordMajor>مدفع الزئبق</keywordMajor> يفرط جايس في شحن مدفعه، فيكسب حدًا أقصى من <attackSpeed>سرعة الهجوم</attackSpeed> لهجمات <number of=\"NumAttacks\">3</number> التالية. يلحق كل هجوم <physicalDamage><number of=\"ActualDamage\">70/78/86/94/102/110% ضرر الهجوم</number> ضرر مادي</physicalDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "الضرر لكل طلقة",
+                            "text": "70/78/86/94/102/110%"
+                        },
+                        {
+                            "name": "فترة التبريد",
+                            "text": "13/11.4/9.8/8.2/6.6/5"
+                        }
+                    ],
+                    "values": {
+                        "DamagePerc": [
+                            0.7,
+                            0.78,
+                            0.86,
+                            0.94,
+                            1.02,
+                            1.1
+                        ],
+                        "Duration": [
+                            3.6
+                        ],
+                        "NumAttacks": [
+                            3
+                        ],
+                        "PercentIncreasedAS": [
+                            3.6
+                        ]
+                    },
+                    "formulas": {
+                        "ActualDamage": {
+                            "text": "70/78/86/94/102/110% ضرر الهجوم",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "70/78/86/94/102/110% ضرر الهجوم",
+                                    "values": [
+                                        0.7,
+                                        0.78,
+                                        0.86,
+                                        0.94,
+                                        1.02,
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "URF": {
+                            "values": {
+                                "PercentIncreasedAS": [
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "JayceHyperChargeRangedAttack",
+                            "speed": 1800,
+                            "castRange": [
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                284.6
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        50000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                285
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JayceThunderingBlow",
+            "name": "الضربة الصاعقة / بوابة التسارع",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 المانا",
+            "range": [
+                240
+            ],
+            "summary": "وضعية المطرقة: يلحق ضرر السحر بعدو ويطيح به إلى الخلف لمسافة قصيرة.\nوضعية المدفع: يفتح بوابة تسارع تزيد سرعة حركة جميع الأبطال الحلفاء الذي يمرون عبرها. إذا تم إطلاق الانفجار الصاعق عبر البوابة، تزداد سرعة القذيفة ومداها وضررها.",
+            "description": "هيئة المطرقة: يلوح جايس بمطرقته، مما يتسبب في الإطاحة إلى الخلف بهدفه ويلحق 100% ضرر الهجوم الإضافي بالإضافة إلى 8/10.8/13.6/16.4/19.2/22% من الصحة القصوى على شكل ضرر سحر.",
+            "details": "إن تلويح المطرقة يلحق حدًا أقصاه 200/300/400/500/600/700 ضرر سحر ضد وحوش الأدغال.",
+            "markup": "<keywordMajor>هيئة المطرقة</keywordMajor>: يلوح جايس بمطرقته، مما يتسبب في <status>الإطاحة إلى الخلف</status> بهدفه ويلحق <magicDamage><number of=\"FlatDamage\">100% ضرر الهجوم الإضافي</number> بالإضافة إلى <number of=\"PercHPDamage\" times=\"100\" unit=\"%\">8/10.8/13.6/16.4/19.2/22%</number> من الصحة القصوى على شكل ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "% الصحة القصوى",
+                    "text": "8/10.8/13.6/16.4/19.2/22%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "20/18/16/14/12/10"
+                },
+                {
+                    "name": "سقف ضرر الوحوش",
+                    "text": "200/300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "KnockbackDistance": [
+                    600
+                ],
+                "KnockbackDuration": [
+                    0.35
+                ],
+                "MonsterCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "PercHPDamage": [
+                    0.08,
+                    0.108,
+                    0.136,
+                    0.164,
+                    0.192,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "100% ضرر الهجوم الإضافي",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "JayceAccelerationGate",
+                    "name": "بوابة التسارع",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        16
+                    ],
+                    "cost": [
+                        50
+                    ],
+                    "costText": "50 المانا",
+                    "range": [
+                        685
+                    ],
+                    "summary": "يفتح بوابة تسارع تزيد سرعة حركة جميع الأبطال الحلفاء الذي يمرون عبرها.\nإذا تم إطلاق الانفجار الصاعق عبر البوابة، تزداد سرعة القذيفة ومداها وضررها.",
+                    "description": "مدفع الزئبق: يفتح جايس بوابة تسارع لمدة 4ث، تمنح 35/40/45/50/55/60% سرعة حركة تتلاشى خلال 3ث بالنسبة للأبطال الحلفاء الذين يمرون عبرها.",
+                    "details": "هيئة المطرقة: يلوح جايس بمطرقته، مما يتسبب في الإطاحة إلى الخلف بهدفه ويلحق 100% ضرر الهجوم الإضافي بالإضافة إلى 8/10.8/13.6/16.4/19.2/22% من الصحة القصوى على شكل ضرر سحر.",
+                    "markup": "<keywordMajor>مدفع الزئبق</keywordMajor>: يفتح جايس بوابة تسارع لمدة <number of=\"Duration\">4</number>ث، تمنح <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">35/40/45/50/55/60%</number> سرعة حركة</speed> تتلاشى خلال <number of=\"HasteDuration\">3</number>ث بالنسبة للأبطال الحلفاء الذين يمرون عبرها.",
+                    "levelUp": [
+                        {
+                            "name": "سرعة الحركة",
+                            "text": "35/40/45/50/55/60%"
+                        }
+                    ],
+                    "values": {
+                        "Duration": [
+                            4
+                        ],
+                        "GateVisionSegments": [
+                            10
+                        ],
+                        "GateWidth": [
+                            750
+                        ],
+                        "HasteDuration": [
+                            3
+                        ],
+                        "MovementSpeed": [
+                            0.35,
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ],
+                        "ShockBlastAmp": [
+                            0.4
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        685
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                240
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JayceStanceHtG",
+            "name": "مدفع الزئبق \\ مطرقة الزئبق",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_ranged.png",
+            "ranks": 3,
+            "cooldown": [
+                6
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                600
+            ],
+            "summary": "وضعية المطرقة: تحوِّل مطرقة الزئبق إلى مدفع الزئبق فتكسب قدرات جديدة ومدى أبعد. يقلص الهجوم الأول بهذه الهيئة دروع الهدف ومقاومته للسحر.\nوضعية المدفع: يتحول مدفع الزئبق إلى مطرقة الزئبق فتكسب قدرات جديدة وزيادة في الدروع ومقاومة السحر. يلحق الهجوم الأول بهذه الهيئة المزيد من ضرر السحر.",
+            "description": "مطرقة الزئبق: يحول جايس سلاحه إلى مطرقة الزئبق، فيكسب مدى هجوم وقدرات جديدة. يزيل هجوم جايس التالي 20/25/30/35% (المستوى 1/6/11/16) دروع و مقاومة سحر كل 5ث.",
+            "details": "مدفع الزئبق: يحول جايس سلاحه إلى مطرقة الزئبق، فيصبح سلاح قتال قريب ويكسب قدرات جديدة و 5/12/19/26 (المستوى 1/6/11/16) (+7.5% ضرر الهجوم الإضافي) دروع و مقاومة سحر. يلحق هجوم جايس التالي 25/60/95/130 (المستوى 1/6/11/16) (+30% ضرر الهجوم الإضافي) ضرر سحر إضافي.",
+            "markup": "<keywordMajor>مطرقة الزئبق</keywordMajor>: يحول جايس سلاحه إلى <keywordMajor>مطرقة الزئبق</keywordMajor>، فيكسب مدى هجوم وقدرات جديدة. يزيل هجوم جايس التالي <scaleArmor><number of=\"RangedFormShred\" times=\"100\" unit=\"%\">20/25/30/35% (المستوى 1/6/11/16)</number> دروع</scaleArmor> و <scaleMR>مقاومة سحر</scaleMR> كل <number of=\"ShredDuration\">5</number>ث.",
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "RangedFormRangeIncrease": [
+                    375
+                ],
+                "ShredDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "25/60/95/130 (المستوى 1/6/11/16) (+30% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                95,
+                                95,
+                                95,
+                                95,
+                                95,
+                                130,
+                                130,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RangedFormShred": {
+                    "text": "20/25/30/35% (المستوى 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.35,
+                                0.35,
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "Resists": {
+                    "text": "5/12/19/26 (المستوى 1/6/11/16) (+7.5% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                26,
+                                26,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.075
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "JayceStanceGtH",
+                    "name": "مطرقة الزئبق \\ مدفع الزئبق",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_melee.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "بلا تكاليف",
+                    "range": [
+                        600
+                    ],
+                    "summary": "تحوِّل مدفع الزئبق إلى مطرقة الزئبق، فتكسب قدرات جديدة وزيادة في الدروع ومقاومة السحر. يلحق الهجوم الأول بهذه الهيئة المزيد من ضرر السحر.",
+                    "description": "مدفع الزئبق: يحول جايس سلاحه إلى مطرقة الزئبق، فيصبح سلاح قتال قريب ويكسب قدرات جديدة و 5/12/19/26 (المستوى 1/6/11/16) (+7.5% ضرر الهجوم الإضافي) دروع و مقاومة سحر. يلحق هجوم جايس التالي 25/60/95/130 (المستوى 1/6/11/16) (+30% ضرر الهجوم الإضافي) ضرر سحر إضافي.",
+                    "details": "مطرقة الزئبق: يحول جايس سلاحه إلى مطرقة الزئبق، فيكسب مدى هجوم وقدرات جديدة. يزيل هجوم جايس التالي 20/25/30/35% (المستوى 1/6/11/16) دروع و مقاومة سحر كل 5ث.",
+                    "markup": "<keywordMajor>مدفع الزئبق:</keywordMajor> يحول جايس سلاحه إلى <keywordMajor>مطرقة الزئبق</keywordMajor>، فيصبح سلاح قتال قريب ويكسب قدرات جديدة و <scaleArmor><number of=\"JayceStanceHtG:Resists\">5/12/19/26 (المستوى 1/6/11/16) (+7.5% ضرر الهجوم الإضافي)</number> دروع</scaleArmor> و <scaleMR>مقاومة سحر</scaleMR>. يلحق هجوم جايس التالي <magicDamage><number of=\"JayceStanceHtG:Damage\">25/60/95/130 (المستوى 1/6/11/16) (+30% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage> إضافي.",
+                    "formulas": {
+                        "JayceStanceHtG:Damage": {
+                            "text": "25/60/95/130 (المستوى 1/6/11/16) (+30% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        130,
+                                        130,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "30% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "JayceStanceHtG:Resists": {
+                            "text": "5/12/19/26 (المستوى 1/6/11/16) (+7.5% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        26,
+                                        26,
+                                        26
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7.5% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        600
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "أشكال متغيرة",
+        "بعيد المدى"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02519
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.02272
+        }
+    ],
+    "attack": {
+        "castTime": 0.1443769
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JayceBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "JayceCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

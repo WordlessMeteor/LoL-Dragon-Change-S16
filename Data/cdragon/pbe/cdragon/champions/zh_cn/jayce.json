@@ -1,0 +1,1034 @@
+{
+    "id": 126,
+    "alias": "Jayce",
+    "name": "杰斯",
+    "title": "未来守护者",
+    "roles": [
+        "fighter",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/126.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 200,
+        "armor": 22,
+        "armorPerLevel": 5,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 4.25,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 109,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 375,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JaycePassive",
+            "name": "海克斯科技电容",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycep_melee.png",
+            "ranks": 1,
+            "summary": "每当杰斯切换武器时，他会获得短暂持续的移动速度加成。",
+            "description": "杰斯从1级开始就可以使用墨丘利之炮 / 墨丘利之锤来切换近战和远程武器。切换武器的同时也会切换他的所有技能，并为他提供持续0.75秒的30移动速度。",
+            "markup": "杰斯从1级开始就可以使用<spellName>墨丘利之炮 / 墨丘利之锤</spellName>来切换近战和远程武器。切换武器的同时也会切换他的所有技能，并为他提供持续<number of=\"MovementSpeedDuration\">0.75</number>秒的<speed><number of=\"FlatMovementSpeed\">30</number>移动速度</speed>。",
+            "values": {
+                "FlatMovementSpeed": [
+                    30
+                ],
+                "MovementSpeedDuration": [
+                    0.75
+                ]
+            },
+            "missiles": [
+                {
+                    "spell": "JaycePassiveRangedAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        485.6
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JayceToTheSkies",
+            "name": "苍穹之跃 / 电能震荡",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                600
+            ],
+            "summary": "锤形态：跳向一个敌人，对敌人造成物理伤害和减速效果。\n炮形态：发射一团电球，在命中一名敌人或者到达最大射程后爆炸，对命中的敌人造成物理伤害。",
+            "description": "墨丘利之锤：杰斯跳向一名敌人，对周围的敌人造成60/110/160/210/260/310 (+135% 额外攻击力)物理伤害和持续2秒的35/40/45/50/55/60%减速。",
+            "details": "对野怪造成10额外伤害。",
+            "markup": "<keywordMajor>墨丘利之锤：</keywordMajor>杰斯跳向一名敌人，对周围的敌人造成<physicalDamage><number of=\"Damage\">60/110/160/210/260/310 (+135% 额外攻击力)</number>物理伤害</physicalDamage>和持续<number of=\"SlowDuration\">2</number>秒的<number of=\"Slow\" times=\"-100\" unit=\"%\">35/40/45/50/55/60%</number><status>减速</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/110/160/210/260/310"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "16/14/12/10/8/6"
+                },
+                {
+                    "name": "减速",
+                    "text": "35/40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "MonsterBonusDamage": [
+                    10
+                ],
+                "Slow": [
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/110/160/210/260/310 (+135% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% 额外攻击力",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "JayceShockBlast",
+                    "name": "电能震荡",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        8
+                    ],
+                    "cost": [
+                        55,
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "55/60/65/70/75/80 法力",
+                    "range": [
+                        1050
+                    ],
+                    "summary": "发射一团电球，在命中一名敌人或者到达最大射程后爆炸，对爆炸区域内的所有敌人造成物理伤害。",
+                    "description": "墨丘利之炮：杰斯发射一颗电能球体，对命中的第一个敌人及其周围的所有敌人造成80/121/162/203/244/285 (+130% 额外攻击力)物理伤害。如果球体经过了加速之门则会提升距离和速度，并使伤害上涨至112/169.4/226.8/284.2/341.6/399 (+182% 额外攻击力)。",
+                    "details": "对野怪造成10额外伤害。",
+                    "markup": "<keywordMajor>墨丘利之炮</keywordMajor>：杰斯发射一颗电能球体，对命中的第一个敌人及其周围的所有敌人造成<physicalDamage><number of=\"Damage\">80/121/162/203/244/285 (+130% 额外攻击力)</number>物理伤害</physicalDamage>。如果球体经过了<spellName>加速之门</spellName>则会提升距离和速度，并使伤害上涨至<physicalDamage><number of=\"EmpoweredDamage\">112/169.4/226.8/284.2/341.6/399 (+182% 额外攻击力)</number></physicalDamage>。",
+                    "levelUp": [
+                        {
+                            "name": "伤害",
+                            "text": "80/121/162/203/244/285"
+                        },
+                        {
+                            "name": "法力消耗",
+                            "text": "55/60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ADRatio": [
+                            1.3
+                        ],
+                        "BaseDamage": [
+                            80,
+                            121,
+                            162,
+                            203,
+                            244,
+                            285
+                        ],
+                        "EmpowerMultiplier": [
+                            1.4
+                        ],
+                        "MonsterBonusDamage": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "80/121/162/203/244/285 (+130% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        121,
+                                        162,
+                                        203,
+                                        244,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "130% 额外攻击力",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "EmpoweredDamage": {
+                            "text": "112/169.4/226.8/284.2/341.6/399 (+182% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        112,
+                                        169.4,
+                                        226.8,
+                                        284.2,
+                                        341.6,
+                                        399
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "182% 额外攻击力",
+                                    "values": [
+                                        1.82
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.2143,
+                    "missiles": [
+                        {
+                            "spell": "JayceShockBlastMis",
+                            "speed": 1450,
+                            "width": 70,
+                            "castRange": [
+                                1300
+                            ]
+                        },
+                        {
+                            "spell": "JayceShockBlastWallMis",
+                            "speed": 2350,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        1050
+                    ],
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JayceStaticField",
+            "name": "闪电领域 / 超能电荷",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                285
+            ],
+            "summary": "锤形态：被动：每次攻击回复法力。主动：创造一个闪电领域，在数秒内对附近的敌人造成伤害。\n炮形态：杰斯的活力暴涨，将攻击速度提升至最大值，此效果在若干次攻击后消失。",
+            "description": "墨丘利之锤 - 被动：杰斯的战锤攻击会提供15/17/19/21/23/25法力值。\n墨丘利之锤 - 主动：杰斯创造一个电能光环，在4秒里持续造成共140/200/260/320/380/440 (+100% 法术强度)魔法伤害。",
+            "details": "墨丘利之炮：杰斯过载充能他的加农炮，使他的下3次攻击获得满额攻击速度。这些攻击造成70/78/86/94/102/110% 攻击力物理伤害。",
+            "markup": "<keywordMajor>墨丘利之锤 - 被动：</keywordMajor>杰斯的<keywordMajor>战锤</keywordMajor>攻击会提供<scaleMana><number of=\"ManaGain\">15/17/19/21/23/25</number>法力值</scaleMana>。<br><br><keywordMajor>墨丘利之锤 - 主动：</keywordMajor>杰斯创造一个电能光环，在<number of=\"Duration\">4</number>秒里持续造成共<magicDamage><number of=\"Damage\">140/200/260/320/380/440 (+100% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "140/200/260/320/380/440"
+                },
+                {
+                    "name": "法力回复",
+                    "text": "15/17/19/21/23/25"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    140,
+                    200,
+                    260,
+                    320,
+                    380,
+                    440
+                ],
+                "Duration": [
+                    4
+                ],
+                "ManaGain": [
+                    15,
+                    17,
+                    19,
+                    21,
+                    23,
+                    25
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "140/200/260/320/380/440 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                200,
+                                260,
+                                320,
+                                380,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "JayceHyperCharge",
+                    "name": "超能电荷",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        13,
+                        11.4,
+                        9.8,
+                        8.2,
+                        6.6,
+                        5
+                    ],
+                    "cost": [
+                        40
+                    ],
+                    "costText": "40 法力",
+                    "range": [
+                        50000
+                    ],
+                    "summary": "杰斯的活力暴涨，将攻击速度提升至最大值，此效果在若干次攻击后消失。",
+                    "description": "墨丘利之炮：杰斯过载充能他的加农炮，使他的下3次攻击获得满额攻击速度。这些攻击造成70/78/86/94/102/110% 攻击力物理伤害。",
+                    "details": "墨丘利之锤 - 被动：杰斯的战锤攻击会提供15/17/19/21/23/25法力值。\n墨丘利之锤 - 主动：杰斯创造一个电能光环，在4秒里持续造成共140/200/260/320/380/440 (+100% 法术强度)魔法伤害。",
+                    "markup": "<keywordMajor>墨丘利之炮：</keywordMajor>杰斯过载充能他的加农炮，使他的下<number of=\"NumAttacks\">3</number>次攻击获得满额<attackSpeed>攻击速度</attackSpeed>。这些攻击造成<physicalDamage><number of=\"ActualDamage\">70/78/86/94/102/110% 攻击力</number>物理伤害</physicalDamage>。",
+                    "levelUp": [
+                        {
+                            "name": "每一击的伤害",
+                            "text": "70/78/86/94/102/110%"
+                        },
+                        {
+                            "name": "冷却时间",
+                            "text": "13/11.4/9.8/8.2/6.6/5"
+                        }
+                    ],
+                    "values": {
+                        "DamagePerc": [
+                            0.7,
+                            0.78,
+                            0.86,
+                            0.94,
+                            1.02,
+                            1.1
+                        ],
+                        "Duration": [
+                            3.6
+                        ],
+                        "NumAttacks": [
+                            3
+                        ],
+                        "PercentIncreasedAS": [
+                            3.6
+                        ]
+                    },
+                    "formulas": {
+                        "ActualDamage": {
+                            "text": "70/78/86/94/102/110% 攻击力",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "70/78/86/94/102/110% 攻击力",
+                                    "values": [
+                                        0.7,
+                                        0.78,
+                                        0.86,
+                                        0.94,
+                                        1.02,
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "URF": {
+                            "values": {
+                                "PercentIncreasedAS": [
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "JayceHyperChargeRangedAttack",
+                            "speed": 1800,
+                            "castRange": [
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                284.6
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        50000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                285
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JayceThunderingBlow",
+            "name": "雷霆一击 / 加速之门",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 法力",
+            "range": [
+                240
+            ],
+            "summary": "锤形态：对一个敌人造成魔法伤害，并将目标击退一小段距离。\n炮形态：展开一个加速之门，所有穿过它的友军英雄都会得到移动速度加成。如果电能震荡穿过这个门发射，那么它的弹道速度和射程都会得到提高，并且伤害会提升。",
+            "description": "战锤形态：杰斯挥舞他的战锤，击退他的目标并造成100% 额外攻击力外加8/10.8/13.6/16.4/19.2/22%最大生命值的魔法伤害。",
+            "details": "战锤挥舞对野怪的最大伤害值为200/300/400/500/600/700魔法伤害。",
+            "markup": "<keywordMajor>战锤形态</keywordMajor>：杰斯挥舞他的战锤，<status>击退</status>他的目标并造成<magicDamage><number of=\"FlatDamage\">100% 额外攻击力</number>外加<number of=\"PercHPDamage\" times=\"100\" unit=\"%\">8/10.8/13.6/16.4/19.2/22%</number>最大生命值的魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "最大生命值百分比",
+                    "text": "8/10.8/13.6/16.4/19.2/22%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "20/18/16/14/12/10"
+                },
+                {
+                    "name": "野怪伤害上限",
+                    "text": "200/300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "KnockbackDistance": [
+                    600
+                ],
+                "KnockbackDuration": [
+                    0.35
+                ],
+                "MonsterCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "PercHPDamage": [
+                    0.08,
+                    0.108,
+                    0.136,
+                    0.164,
+                    0.192,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "100% 额外攻击力",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "JayceAccelerationGate",
+                    "name": "加速之门",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        16
+                    ],
+                    "cost": [
+                        50
+                    ],
+                    "costText": "50 法力",
+                    "range": [
+                        685
+                    ],
+                    "summary": "展开一个加速之门，所有穿过它的友军英雄都会得到移动速度加成。\n如果电能震荡穿过这个门发射，那么它的弹道速度和射程都会得到提高，并且伤害会提升。",
+                    "description": "墨丘利之炮：杰斯部署一座持续4秒的加速之门，可在友方英雄穿过它时提供在3秒里持续衰减的35/40/45/50/55/60%移动速度。",
+                    "details": "战锤形态：杰斯挥舞他的战锤，击退他的目标并造成100% 额外攻击力外加8/10.8/13.6/16.4/19.2/22%最大生命值的魔法伤害。",
+                    "markup": "<keywordMajor>墨丘利之炮</keywordMajor>：杰斯部署一座持续<number of=\"Duration\">4</number>秒的加速之门，可在友方英雄穿过它时提供在<number of=\"HasteDuration\">3</number>秒里持续衰减的<speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">35/40/45/50/55/60%</number>移动速度</speed>。",
+                    "levelUp": [
+                        {
+                            "name": "移动速度",
+                            "text": "35/40/45/50/55/60%"
+                        }
+                    ],
+                    "values": {
+                        "Duration": [
+                            4
+                        ],
+                        "GateVisionSegments": [
+                            10
+                        ],
+                        "GateWidth": [
+                            750
+                        ],
+                        "HasteDuration": [
+                            3
+                        ],
+                        "MovementSpeed": [
+                            0.35,
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ],
+                        "ShockBlastAmp": [
+                            0.4
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        685
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                240
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JayceStanceHtG",
+            "name": "墨丘利之炮 / 墨丘利之锤",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_ranged.png",
+            "ranks": 3,
+            "cooldown": [
+                6
+            ],
+            "costText": "无消耗",
+            "range": [
+                600
+            ],
+            "summary": "锤形态：将墨丘利之锤变成墨丘利之炮，获得新的技能和远程攻击能力。切换至这个形态后的第一下攻击将会减少目标的护甲和魔法抗性。\n炮形态：将墨丘利之炮变成墨丘利之锤，获得新的技能和护甲与魔法抗性加成，切换至这个形态后的第一下攻击将会造成额外的魔法伤害。",
+            "description": "墨丘利之锤：杰斯将他的武器变形为墨丘利之炮，获得攻击距离和全新的一套技能。杰斯的下一个攻击移除20/25/30/35% (等级 1/6/11/16)护甲和魔法抗性，持续5秒。",
+            "details": "墨丘利之炮：杰斯将他的武器变形为墨丘利之锤，变为近战距离并且获得全新的一套技能和5/12/19/26 (等级 1/6/11/16) (+7.5% 额外攻击力)护甲与魔法抗性。杰斯的下一个攻击造成额外的25/60/95/130 (等级 1/6/11/16) (+30% 额外攻击力)魔法伤害。",
+            "markup": "<keywordMajor>墨丘利之锤：</keywordMajor>杰斯将他的武器变形为<keywordMajor>墨丘利之炮</keywordMajor>，获得攻击距离和全新的一套技能。杰斯的下一个攻击移除<scaleArmor><number of=\"RangedFormShred\" times=\"100\" unit=\"%\">20/25/30/35% (等级 1/6/11/16)</number>护甲</scaleArmor>和<scaleMR>魔法抗性</scaleMR>，持续<number of=\"ShredDuration\">5</number>秒。",
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "RangedFormRangeIncrease": [
+                    375
+                ],
+                "ShredDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "25/60/95/130 (等级 1/6/11/16) (+30% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                95,
+                                95,
+                                95,
+                                95,
+                                95,
+                                130,
+                                130,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 额外攻击力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RangedFormShred": {
+                    "text": "20/25/30/35% (等级 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.35,
+                                0.35,
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "Resists": {
+                    "text": "5/12/19/26 (等级 1/6/11/16) (+7.5% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                26,
+                                26,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% 额外攻击力",
+                            "values": [
+                                0.075
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "JayceStanceGtH",
+                    "name": "墨丘利之锤 / 墨丘利之炮",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_melee.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "无消耗",
+                    "range": [
+                        600
+                    ],
+                    "summary": "将墨丘利之炮变成墨丘利之锤，获得新的技能，以及护甲和魔法抗性加成。切换至这个形态后的第一下攻击将会造成额外的魔法伤害。",
+                    "description": "墨丘利之炮：杰斯将他的武器变形为墨丘利之锤，变为近战距离并且获得全新的一套技能和5/12/19/26 (等级 1/6/11/16) (+7.5% 额外攻击力)护甲与魔法抗性。杰斯的下一个攻击造成额外的25/60/95/130 (等级 1/6/11/16) (+30% 额外攻击力)魔法伤害。",
+                    "details": "墨丘利之锤：杰斯将他的武器变形为墨丘利之炮，获得攻击距离和全新的一套技能。杰斯的下一个攻击移除20/25/30/35% (等级 1/6/11/16)护甲和魔法抗性，持续5秒。",
+                    "markup": "<keywordMajor>墨丘利之炮：</keywordMajor>杰斯将他的武器变形为<keywordMajor>墨丘利之锤</keywordMajor>，变为近战距离并且获得全新的一套技能和<scaleArmor><number of=\"JayceStanceHtG:Resists\">5/12/19/26 (等级 1/6/11/16) (+7.5% 额外攻击力)</number>护甲</scaleArmor>与<scaleMR>魔法抗性</scaleMR>。杰斯的下一个攻击造成额外的<magicDamage><number of=\"JayceStanceHtG:Damage\">25/60/95/130 (等级 1/6/11/16) (+30% 额外攻击力)</number>魔法伤害</magicDamage>。",
+                    "formulas": {
+                        "JayceStanceHtG:Damage": {
+                            "text": "25/60/95/130 (等级 1/6/11/16) (+30% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        130,
+                                        130,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "30% 额外攻击力",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "JayceStanceHtG:Resists": {
+                            "text": "5/12/19/26 (等级 1/6/11/16) (+7.5% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        26,
+                                        26,
+                                        26
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7.5% 额外攻击力",
+                                    "values": [
+                                        0.075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        600
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "变换形态",
+        "远距离"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02459
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.02148
+        }
+    ],
+    "attack": {
+        "castTime": 0.1443769
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JayceBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "JayceCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

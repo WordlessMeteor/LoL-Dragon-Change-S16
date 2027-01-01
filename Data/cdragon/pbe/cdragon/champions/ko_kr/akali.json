@@ -1,0 +1,1762 @@
+{
+    "id": 84,
+    "alias": "Akali",
+    "name": "아칼리",
+    "title": "섬기는 이 없는 암살자",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/84.png",
+    "resource": "기력",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 119,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 37,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AkaliP",
+            "name": "암살자의 표식",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_p.png",
+            "ranks": 1,
+            "summary": "스킬 공격으로 챔피언에게 피해를 입히면 해당 챔피언의 주변에 원이 생깁니다. 이 원의 경계를 넘어가면 다음 기본 공격의 사거리가 길어지고 추가 피해를 입힙니다.",
+            "description": "아칼리가 적 챔피언에게 스킬을 적중시키면 해당 챔피언 주변에 4초 동안 고리가 나타납니다. 아칼리는 고리를 향해 이동할 때 이동 속도가 30/40/50/60% (레벨 1/6/11/16) 증가합니다. 고리를 넘어가면 다음 기본 공격 시 사거리가 두 배로 증가하며 35–182 (레벨 1–18) (+55% 주문력) (+60% 추가 공격력)의 마법 피해를 추가로 입힙니다.",
+            "details": "아칼리가 고리를 넘어가면 적을 향해 이동할 때 이동 속도가 증가합니다.",
+            "markup": "아칼리가 적 챔피언에게 스킬을 적중시키면 해당 챔피언 주변에 4초 동안 고리가 나타납니다. 아칼리는 고리를 향해 이동할 때 <speed>이동 속도가 <number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (레벨 1/6/11/16)</number></speed> 증가합니다. 고리를 넘어가면 다음 기본 공격 시 사거리가 두 배로 증가하며 <magicDamage><number of=\"Damage\">35–182 (레벨 1–18) (+55% 주문력) (+60% 추가 공격력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다.",
+            "values": {
+                "Level1MS": [
+                    0.3
+                ],
+                "MSAdditionalBonusAtThreshold": [
+                    0.1
+                ],
+                "MSBonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "PassiveAPRatio": [
+                    0.55
+                ],
+                "PassiveBADRatio": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "35–182 (레벨 1–18) (+55% 주문력) (+60% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38,
+                                41,
+                                44,
+                                47,
+                                50,
+                                53,
+                                62,
+                                71,
+                                80,
+                                89,
+                                98,
+                                107,
+                                122,
+                                137,
+                                152,
+                                167,
+                                182
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 주문력",
+                            "values": [
+                                0.55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 추가 공격력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "EnergyRestore": {
+                    "text": "0",
+                    "parts": []
+                },
+                "PassiveSpeedBonus": {
+                    "text": "30/40/50/60% (레벨 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (레벨 1–18) (+65% 주문력) (+60% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 주문력",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 추가 공격력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "아칼리가 적 챔피언에게 스킬을 적중시키면 해당 챔피언 주변에 4초 동안 고리가 나타납니다. 아칼리는 고리를 향해 이동할 때 이동 속도가 30/40/50/60% (레벨 1/6/11/16) 증가합니다. 고리를 넘어가면 다음 기본 공격 시 사거리가 두 배로 증가하며 35–182 (레벨 1–18) (+65% 주문력) (+60% 추가 공격력)의 마법 피해를 추가로 입힙니다.",
+                    "markup": "아칼리가 적 챔피언에게 스킬을 적중시키면 해당 챔피언 주변에 4초 동안 고리가 나타납니다. 아칼리는 고리를 향해 이동할 때 <speed>이동 속도가 <number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (레벨 1/6/11/16)</number></speed> 증가합니다. 고리를 넘어가면 다음 기본 공격 시 사거리가 두 배로 증가하며 <magicDamage><number of=\"Damage\">35–182 (레벨 1–18) (+65% 주문력) (+60% 추가 공격력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다."
+                },
+                "CHERRY": {
+                    "values": {
+                        "Level1MS": [
+                            0.4
+                        ],
+                        "MSAdditionalBonusAtThreshold": [
+                            0.15
+                        ],
+                        "PassiveAPRatio": [
+                            0.65
+                        ],
+                        "PassiveBADRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (레벨 1–18) (+65% 주문력) (+70% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 주문력",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% 추가 공격력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveSpeedBonus": {
+                            "text": "40/55/70/85% (레벨 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.85,
+                                        0.85,
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "아칼리가 적 챔피언에게 스킬을 적중시키면 해당 챔피언 주변에 4초 동안 고리가 나타납니다. 아칼리는 고리를 향해 이동할 때 이동 속도가 40/55/70/85% (레벨 1/6/11/16) 증가합니다. 고리를 넘어가면 다음 기본 공격 시 사거리가 두 배로 증가하며 35–182 (레벨 1–18) (+65% 주문력) (+70% 추가 공격력)의 마법 피해를 추가로 입힙니다.",
+                    "markup": "아칼리가 적 챔피언에게 스킬을 적중시키면 해당 챔피언 주변에 4초 동안 고리가 나타납니다. 아칼리는 고리를 향해 이동할 때 <speed>이동 속도가 <number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">40/55/70/85% (레벨 1/6/11/16)</number></speed> 증가합니다. 고리를 넘어가면 다음 기본 공격 시 사거리가 두 배로 증가하며 <magicDamage><number of=\"Damage\">35–182 (레벨 1–18) (+65% 주문력) (+70% 추가 공격력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (레벨 1–18) (+65% 주문력) (+60% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 주문력",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 추가 공격력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "아칼리가 적 챔피언에게 스킬을 적중시키면 해당 챔피언 주변에 4초 동안 고리가 나타납니다. 아칼리는 고리를 향해 이동할 때 이동 속도가 30/40/50/60% (레벨 1/6/11/16) 증가합니다. 고리를 넘어가면 다음 기본 공격 시 사거리가 두 배로 증가하며 35–182 (레벨 1–18) (+65% 주문력) (+60% 추가 공격력)의 마법 피해를 추가로 입힙니다.",
+                    "markup": "아칼리가 적 챔피언에게 스킬을 적중시키면 해당 챔피언 주변에 4초 동안 고리가 나타납니다. 아칼리는 고리를 향해 이동할 때 <speed>이동 속도가 <number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (레벨 1/6/11/16)</number></speed> 증가합니다. 고리를 넘어가면 다음 기본 공격 시 사거리가 두 배로 증가하며 <magicDamage><number of=\"Damage\">35–182 (레벨 1–18) (+65% 주문력) (+60% 추가 공격력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "AkaliQ",
+            "name": "오연투척검",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_q.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                110,
+                100,
+                90,
+                80,
+                70
+            ],
+            "costText": "110/100/90/80/70 기력",
+            "range": [
+                550
+            ],
+            "summary": "아칼리가 단검 다섯 개를 던져 추가 공격력과 주문력에 비례하여 피해를 입히고 둔화시킵니다.",
+            "description": "아칼리가 단검을 부채꼴 모양으로 던져 45/70/95/120/145 (+65% 공격력) (+60% 주문력)의 마법 피해를 입히고 사거리 끝에 있는 적들을 0.5초 동안 50%만큼 둔화시킵니다.",
+            "markup": "아칼리가 단검을 부채꼴 모양으로 던져 <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% 공격력) (+60% 주문력)</number>의 마법 피해</magicDamage>를 입히고 사거리 끝에 있는 적들을 <number of=\"SlowDuration\">0.5</number>초 동안 <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number>만큼 <status>둔화</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "소모값 기력",
+                    "text": "110/100/90/80/70"
+                },
+                {
+                    "name": "피해량",
+                    "text": "45/70/95/120/145"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamageNamed": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BonusDamageToMinions": [
+                    1
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercentage": [
+                    0.5
+                ],
+                "tADRatio": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+65% 공격력) (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% 공격력",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "45/70/95/120/145 (+65% 공격력) (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% 공격력",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "45/70/95/120/145 (+65% 공격력) (+70% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% 공격력",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 주문력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "45/70/95/120/145 (+65% 공격력) (+70% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% 공격력",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 주문력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "아칼리가 단검을 부채꼴 모양으로 던져 45/70/95/120/145 (+65% 공격력) (+70% 주문력)의 마법 피해를 입히고 사거리 끝에 있는 적들을 0.5초 동안 50%만큼 둔화시킵니다.",
+                    "markup": "아칼리가 단검을 부채꼴 모양으로 던져 <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% 공격력) (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히고 사거리 끝에 있는 적들을 <number of=\"SlowDuration\">0.5</number>초 동안 <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number>만큼 <status>둔화</status>시킵니다."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamageNamed": [
+                            70,
+                            100,
+                            130,
+                            160,
+                            190
+                        ],
+                        "tAD Ratio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/100/130/160/190 (+65% 공격력) (+75% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% 공격력",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% 주문력",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "70/100/130/160/190 (+65% 공격력) (+75% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% 공격력",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% 주문력",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "아칼리가 단검을 부채꼴 모양으로 던져 70/100/130/160/190 (+65% 공격력) (+75% 주문력)의 마법 피해를 입히고 사거리 끝에 있는 적들을 0.5초 동안 50%만큼 둔화시킵니다.",
+                    "markup": "아칼리가 단검을 부채꼴 모양으로 던져 <magicDamage><number of=\"Damage\">70/100/130/160/190 (+65% 공격력) (+75% 주문력)</number>의 마법 피해</magicDamage>를 입히고 사거리 끝에 있는 적들을 <number of=\"SlowDuration\">0.5</number>초 동안 <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number>만큼 <status>둔화</status>시킵니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "45/70/95/120/145 (+65% 공격력) (+70% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% 공격력",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 주문력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "45/70/95/120/145 (+65% 공격력) (+70% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% 공격력",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 주문력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "아칼리가 단검을 부채꼴 모양으로 던져 45/70/95/120/145 (+65% 공격력) (+70% 주문력)의 마법 피해를 입히고 사거리 끝에 있는 적들을 0.5초 동안 50%만큼 둔화시킵니다.",
+                    "markup": "아칼리가 단검을 부채꼴 모양으로 던져 <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% 공격력) (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히고 사거리 끝에 있는 적들을 <number of=\"SlowDuration\">0.5</number>초 동안 <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number>만큼 <status>둔화</status>시킵니다."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "AkaliQSpellPassive",
+                    "name": "암살자의 표식",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "스킬 공격으로 챔피언에게 피해를 입히면 해당 챔피언의 주변에 원이 생깁니다. 이 원의 경계를 넘어가면 다음 기본 공격의 사거리가 길어지고 추가 피해를 입힙니다.",
+                    "description": "아칼리가 적 챔피언에게 스킬을 적중시키면 해당 챔피언 주변에 4초 동안 고리가 나타납니다. 아칼리는 고리를 향해 이동할 때 이동 속도가 40/50/60/70% (레벨 1/6/11/16) 증가합니다. 고리를 넘어가면 다음 기본 공격 시 사거리가 두 배로 증가하며 39–180 (레벨 1–18) (+50% 주문력) (+60% 추가 공격력)의 마법 피해를 추가로 입힙니다.",
+                    "details": "아칼리가 고리를 넘어가면 적을 향해 이동할 때 이동 속도가 증가합니다.",
+                    "markup": "아칼리가 적 챔피언에게 스킬을 적중시키면 해당 챔피언 주변에 4초 동안 고리가 나타납니다. 아칼리는 고리를 향해 이동할 때 <speed>이동 속도가 <number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">40/50/60/70% (레벨 1/6/11/16)</number></speed> 증가합니다. 고리를 넘어가면 다음 기본 공격 시 사거리가 두 배로 증가하며 <magicDamage><number of=\"Damage\">39–180 (레벨 1–18) (+50% 주문력) (+60% 추가 공격력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다.",
+                    "formulas": {
+                        "Damage": {
+                            "text": "39–180 (레벨 1–18) (+50% 주문력) (+60% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        39,
+                                        42,
+                                        45,
+                                        48,
+                                        51,
+                                        54,
+                                        57,
+                                        60,
+                                        69,
+                                        78,
+                                        87,
+                                        96,
+                                        105,
+                                        120,
+                                        135,
+                                        150,
+                                        165,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 주문력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 추가 공격력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "EnergyRestore": {
+                            "text": "10/15/20 (레벨 1/8/13)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        15,
+                                        15,
+                                        15,
+                                        15,
+                                        15,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveSpeedBonus": {
+                            "text": "40/50/60/70% (레벨 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.7,
+                                        0.7,
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "missiles": [
+                        {
+                            "spell": "AkaliQMis",
+                            "speed": 99999,
+                            "width": 10,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis0",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis1",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis2",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis3",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis4",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis5",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        }
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliQMis",
+                    "speed": 99999,
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis0",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis1",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis2",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis3",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis4",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis5",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AkaliW",
+            "name": "황혼의 장막",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "costText": "100의 기력을 회복합니다.",
+            "range": [
+                350
+            ],
+            "summary": "아칼리가 연막을 퍼뜨린 후 이동 속도가 잠시 상승합니다. 연막 안에 있는 동안 아칼리는 투명 상태가 되어 적이 스킬이나 공격 대상으로 지정할 수 없습니다. 아칼리가 공격하거나 스킬을 사용하면 순간적으로 아칼리의 모습이 드러납니다.",
+            "description": "아칼리가 연막탄을 떨어뜨려 5/5.5/6/6.5/7초 동안 지속되는 연막을 생성하고 이동 속도가 30/35/40/45/50% 증가했다가 2초에 걸쳐 원래대로 돌아옵니다.\n황혼의 장막이 활성화된 동안 아칼리의 최대 기력이 100 증가합니다.\n아칼리는 연막 안에서 투명 상태가 됩니다.",
+            "details": "투명 상태의 유닛은 포탑이나 절대 시야로만 모습이 드러납니다.",
+            "markup": "아칼리가 연막탄을 떨어뜨려 <number of=\"BaseDuration\">5/5.5/6/6.5/7</number>초 동안 지속되는 연막을 생성하고 <speed>이동 속도가 <number of=\"MovementSpeed\" unit=\"%\">30/35/40/45/50%</number></speed> 증가했다가 <number of=\"MovementSpeedDuration\">2</number>초에 걸쳐 원래대로 돌아옵니다.<br><br>황혼의 장막이 활성화된 동안 아칼리의 최대 기력이 <number of=\"EnergyRestore\">100</number> 증가합니다.  <br><br>아칼리는 연막 안에서 <keywordStealth>투명</keywordStealth> 상태가 됩니다.",
+            "levelUp": [
+                {
+                    "name": "이동 속도",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "지속시간",
+                    "text": "5/5.5/6/6.5/7"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "BaseDuration": [
+                    5,
+                    5.5,
+                    6,
+                    6.5,
+                    7
+                ],
+                "CherryBonusHaste": [
+                    30
+                ],
+                "CloudRadius": [
+                    140
+                ],
+                "EnergyRestore": [
+                    100
+                ],
+                "MaxDuration": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "MovementSpeed": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "{955fbaa3}": {
+                    "text": "1/0.9/0.825/0.725/0.625 (레벨 1/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.825,
+                                0.825,
+                                0.825,
+                                0.725,
+                                0.725,
+                                0.725,
+                                0.625,
+                                0.625,
+                                0.625
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EnergyRestore": [
+                            200
+                        ],
+                        "MovementSpeed": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "아칼리가 연막탄을 떨어뜨려 5/5.5/6/6.5/7초 동안 지속되는 연막을 생성하고 이동 속도가 40/45/50/55/60% 증가했다가 2초에 걸쳐 원래대로 돌아옵니다.\n황혼의 장막이 활성화된 동안 아칼리의 최대 기력이 200 증가합니다.\n아칼리는 연막 안에서 투명 상태가 됩니다.",
+                    "markup": "아칼리가 연막탄을 떨어뜨려 <number of=\"BaseDuration\">5/5.5/6/6.5/7</number>초 동안 지속되는 연막을 생성하고 <speed>이동 속도가 <number of=\"MovementSpeed\" unit=\"%\">40/45/50/55/60%</number></speed> 증가했다가 <number of=\"MovementSpeedDuration\">2</number>초에 걸쳐 원래대로 돌아옵니다.<br><br>황혼의 장막이 활성화된 동안 아칼리의 최대 기력이 <number of=\"EnergyRestore\">200</number> 증가합니다.  <br><br>아칼리는 연막 안에서 <keywordStealth>투명</keywordStealth> 상태가 됩니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliWSmokeMissile",
+                    "movement": "physics",
+                    "speed": 150,
+                    "width": 205,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeMissileRiver",
+                    "movement": "physics",
+                    "speed": 150,
+                    "width": 205,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeParentRiver",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AkaliE",
+            "name": "표창곡예",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 기력",
+            "range": [
+                825
+            ],
+            "summary": "뒤로 공중제비를 돌며 전방으로 표창을 던져 마법 피해를 입힙니다. 처음으로 적중한 적이나 연막에 표식을 남깁니다. 스킬을 다시 사용하면 표식을 남긴 대상에게 돌진해 추가 피해를 입힙니다.",
+            "description": "아칼리가 뒤로 공중제비를 돌며 표창을 던져 21/42/63/84/105 (+30% 공격력) (+33% 주문력)의 마법 피해를 입히고 표창에 맞은 첫 번째 적이나 연막에 표식을 남깁니다. 한 번 더 재사용하면 표식을 남긴 대상에게 돌진해 49/98/147/196/245 (+70% 공격력) (+77% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "아칼리가 뒤로 공중제비를 돌며 표창을 던져 <magicDamage><number of=\"E1Damage\">21/42/63/84/105 (+30% 공격력) (+33% 주문력)</number>의 마법 피해</magicDamage>를 입히고 표창에 맞은 첫 번째 적이나 연막에 표식을 남깁니다. 한 번 더 <recast>재사용</recast>하면 표식을 남긴 대상에게 돌진해 <magicDamage><number of=\"E2DamageCalc\">49/98/147/196/245 (+70% 공격력) (+77% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "16/14.5/13/11.5/10"
+                },
+                {
+                    "name": "기본 피해량",
+                    "text": "70/140/210/280/350"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    140,
+                    210,
+                    280,
+                    350
+                ],
+                "E1PercentageOfTotal": [
+                    0.3
+                ],
+                "E2PercentageOfTotal": [
+                    0.7
+                ],
+                "SelfKnockbackRange": [
+                    400
+                ],
+                "TotalADRatio": [
+                    1
+                ],
+                "TotalAPRatio": [
+                    1.1
+                ]
+            },
+            "formulas": {
+                "E1Damage": {
+                    "text": "21/42/63/84/105 (+30% 공격력) (+33% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                21,
+                                42,
+                                63,
+                                84,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% 공격력",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33% 주문력",
+                            "values": [
+                                0.33
+                            ]
+                        }
+                    ]
+                },
+                "E2DamageCalc": {
+                    "text": "49/98/147/196/245 (+70% 공격력) (+77% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                49,
+                                98,
+                                147,
+                                196,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% 공격력",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "77% 주문력",
+                            "values": [
+                                0.77
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliEMis",
+                    "speed": 1900,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AkaliR",
+            "name": "무결처형",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                675
+            ],
+            "summary": "아칼리가 지정한 방향으로 도약해 공격이 적중한 적들에게 피해를 입힙니다. 재사용 시: 아칼리가 지정한 방향으로 돌진해 공격이 적중한 모든 적들에게 피해를 입힙니다.",
+            "description": "아칼리가 적 챔피언을 뛰어넘어 경로 내에 있는 모든 적에게 110/220/330 (+30% 주문력) (+50% 추가 공격력)의 마법 피해를 입힙니다.\n2.5초 후 재사용하면 적들을 관통하며 돌진하여 대상이 잃은 체력에 비례해 70/140/210 (+30% 주문력)~210/420/630 (+90% 주문력)의 마법 피해를 입힙니다.",
+            "details": "체력이 30% 이하인 대상에게는 최대 피해를 입힙니다.",
+            "markup": "아칼리가 적 챔피언을 뛰어넘어 경로 내에 있는 모든 적에게 <magicDamage><number of=\"Cast1Damage\">110/220/330 (+30% 주문력) (+50% 추가 공격력)</number>의 마법 피해</magicDamage>를 입힙니다. <br><br><number of=\"CooldownBetweenCasts\">2.5</number>초 후 <recast>재사용</recast>하면 적들을 관통하며 돌진하여 대상이 잃은 체력에 비례해 <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+30% 주문력)</number></magicDamage>~<magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+90% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "최초 피해량",
+                    "text": "110/220/330"
+                },
+                {
+                    "name": "최소 피해량",
+                    "text": "70/140/210"
+                },
+                {
+                    "name": "최대 피해량",
+                    "text": "210/420/630"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    110,
+                    220,
+                    330
+                ],
+                "CooldownBetweenCasts": [
+                    2.5
+                ],
+                "DashDistance": [
+                    715
+                ],
+                "MaxExecuteThreshold": [
+                    0.3
+                ],
+                "R1ADRatio": [
+                    0.5
+                ],
+                "R1APRatio": [
+                    0.3
+                ],
+                "R2APRatio": [
+                    0.3
+                ],
+                "R2BaseDamage": [
+                    70,
+                    140,
+                    210
+                ]
+            },
+            "formulas": {
+                "Cast1Damage": {
+                    "text": "110/220/330 (+30% 주문력) (+50% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                220,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 추가 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Cast2DamageMax": {
+                    "text": "210/420/630 (+90% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                210,
+                                420,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 주문력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Cast2DamageMin": {
+                    "text": "70/140/210 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                140,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% 주문력) (+50% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 추가 공격력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 주문력",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "아칼리가 적 챔피언을 뛰어넘어 경로 내에 있는 모든 적에게 110/220/330 (+40% 주문력) (+50% 추가 공격력)의 마법 피해를 입힙니다.\n2.5초 후 재사용하면 적들을 관통하며 돌진하여 대상이 잃은 체력에 비례해 70/140/210 (+40% 주문력)~210/420/630 (+120% 주문력)의 마법 피해를 입힙니다.",
+                    "markup": "아칼리가 적 챔피언을 뛰어넘어 경로 내에 있는 모든 적에게 <magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% 주문력) (+50% 추가 공격력)</number>의 마법 피해</magicDamage>를 입힙니다. <br><br><number of=\"CooldownBetweenCasts\">2.5</number>초 후 <recast>재사용</recast>하면 적들을 관통하며 돌진하여 대상이 잃은 체력에 비례해 <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% 주문력)</number></magicDamage>~<magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다."
+                },
+                "CHERRY": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% 주문력) (+50% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 추가 공격력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 주문력",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "아칼리가 적 챔피언을 뛰어넘어 경로 내에 있는 모든 적에게 110/220/330 (+40% 주문력) (+50% 추가 공격력)의 마법 피해를 입힙니다.\n2.5초 후 재사용하면 적들을 관통하며 돌진하여 대상이 잃은 체력에 비례해 70/140/210 (+40% 주문력)~210/420/630 (+120% 주문력)의 마법 피해를 입힙니다.",
+                    "markup": "아칼리가 적 챔피언을 뛰어넘어 경로 내에 있는 모든 적에게 <magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% 주문력) (+50% 추가 공격력)</number>의 마법 피해</magicDamage>를 입힙니다. <br><br><number of=\"CooldownBetweenCasts\">2.5</number>초 후 <recast>재사용</recast>하면 적들을 관통하며 돌진하여 대상이 잃은 체력에 비례해 <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% 주문력)</number></magicDamage>~<magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% 주문력) (+50% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 추가 공격력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 주문력",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "아칼리가 적 챔피언을 뛰어넘어 경로 내에 있는 모든 적에게 110/220/330 (+40% 주문력) (+50% 추가 공격력)의 마법 피해를 입힙니다.\n2.5초 후 재사용하면 적들을 관통하며 돌진하여 대상이 잃은 체력에 비례해 70/140/210 (+40% 주문력)~210/420/630 (+120% 주문력)의 마법 피해를 입힙니다.",
+                    "markup": "아칼리가 적 챔피언을 뛰어넘어 경로 내에 있는 모든 적에게 <magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% 주문력) (+50% 추가 공격력)</number>의 마법 피해</magicDamage>를 입힙니다. <br><br><number of=\"CooldownBetweenCasts\">2.5</number>초 후 <recast>재사용</recast>하면 적들을 관통하며 돌진하여 대상이 잃은 체력에 비례해 <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% 주문력)</number></magicDamage>~<magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                675
+            ],
+            "displayRange": [
+                675
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "기동력",
+        "폭발적 피해"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03563
+        },
+        {
+            "position": "TOP",
+            "share": 0.01621
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AkaliBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "AkaliCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AkaliBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

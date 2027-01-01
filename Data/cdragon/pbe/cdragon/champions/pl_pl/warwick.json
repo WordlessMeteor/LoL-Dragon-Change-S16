@@ -1,0 +1,755 @@
+{
+    "id": 19,
+    "alias": "Warwick",
+    "name": "Warwick",
+    "title": "Rozkiełznany Gniew Zaun",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.4,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 99,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "WarwickP",
+            "name": "Wieczny Głód",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickp.png",
+            "ranks": 1,
+            "summary": "Ataki podstawowe Warwicka zadają dodatkowe obrażenia magiczne. Jeśli ma mniej niż połowę zdrowia, zostaje uleczony o wartość dodatkowych obrażeń. Jeśli ma mniej niż 25% zdrowia, efekt leczenia zostaje potrojony.",
+            "description": "Ataki Warwicka zadają dodatkowo 6–55 (Poziom 1–18) (+10% mocy umiejętności) (+15% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych przy trafieniu.\nJeśli Warwick ma mniej niż 50% zdrowia, leczy się również o 100% obrażeń zadawanych przez Wieczny Głód. Jeśli Warwick ma mniej niż 25% zdrowia, leczenie zwiększa się do 250% zadawanych obrażeń.",
+            "markup": "Ataki Warwicka zadają dodatkowo <magicDamage><number of=\"OnHitDamage\">6–55 (Poziom 1–18) (+10% mocy umiejętności) (+15% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage> przy trafieniu.<br><br>Jeśli Warwick ma mniej niż <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> zdrowia, leczy się również o <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> obrażeń zadawanych przez <keywordMajor>Wieczny Głód</keywordMajor></healing>. Jeśli Warwick ma mniej niż <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> zdrowia, leczenie zwiększa się do <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">250%</number> zadawanych obrażeń</healing>.",
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "APRatio": [
+                    0.1
+                ],
+                "EmpoweredHealingRatio": [
+                    2.5
+                ],
+                "EmpoweredHealingThreshold": [
+                    0.25
+                ],
+                "HealingRatio": [
+                    1
+                ],
+                "HealingThreshold": [
+                    0.5
+                ],
+                "HealthRestoreSlushTime": [
+                    1.55
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "6–55 (Poziom 1–18) (+10% mocy umiejętności) (+15% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                8.88235,
+                                11.7647,
+                                14.6471,
+                                17.5294,
+                                20.4118,
+                                23.2941,
+                                26.1765,
+                                29.0588,
+                                31.9412,
+                                34.8235,
+                                37.7059,
+                                40.5882,
+                                43.4706,
+                                46.3529,
+                                49.2353,
+                                52.1176,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% mocy umiejętności",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EmpoweredHealingRatio": [
+                            3
+                        ]
+                    },
+                    "description": "Ataki Warwicka zadają dodatkowo 6–55 (Poziom 1–18) (+10% mocy umiejętności) (+15% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych przy trafieniu.\nJeśli Warwick ma mniej niż 50% zdrowia, leczy się również o 100% obrażeń zadawanych przez Wieczny Głód. Jeśli Warwick ma mniej niż 25% zdrowia, leczenie zwiększa się do 300% zadawanych obrażeń.",
+                    "markup": "Ataki Warwicka zadają dodatkowo <magicDamage><number of=\"OnHitDamage\">6–55 (Poziom 1–18) (+10% mocy umiejętności) (+15% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage> przy trafieniu.<br><br>Jeśli Warwick ma mniej niż <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> zdrowia, leczy się również o <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> obrażeń zadawanych przez <keywordMajor>Wieczny Głód</keywordMajor></healing>. Jeśli Warwick ma mniej niż <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> zdrowia, leczenie zwiększa się do <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">300%</number> zadawanych obrażeń</healing>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "WarwickQ",
+            "name": "Paszcza Bestii",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                365
+            ],
+            "summary": "Warwick rzuca się do przodu i gryzie cel, zadając obrażenia zależne od jego maksymalnego poziomu zdrowia i uzdrawiając się o taką samą wartość.",
+            "description": "Wciśnij: Warwick wykonuje wypad do przodu i gryzie, zadając obrażenia magiczne równe 120% obrażeń od ataku (+100% mocy umiejętności) pkt. plus 6/7/8/9/10% maksymalnego zdrowia celu oraz lecząc się o 25/37.5/50/62.5/75% zadanych obrażeń.\nPrzytrzymaj: Warwick wykonuje wypad i przyczepia się do celu, skacząc na jego plecy. Gdy Warwick jest przyczepiony, podąża za celem. Po puszczeniu zadaje takie same obrażenia i leczy się o taką samą wartość.",
+            "details": "Ta umiejętność nakłada efekty przy trafieniu i przy ataku i nie może trafić krytycznie.\nGdy Warwick jest przyczepiony, ma niewrażliwość na zdolności przemieszczania.",
+            "markup": "<tap>Wciśnij:</tap> Warwick wykonuje wypad do przodu i gryzie, zadając <magicDamage>obrażenia magiczne równe <number of=\"BaseBiteDamage\">120% obrażeń od ataku (+100% mocy umiejętności)</number> pkt. plus <number of=\"TargetPercentHPDamage\" unit=\"%\">6/7/8/9/10%</number> maksymalnego zdrowia celu</magicDamage> oraz <healing>lecząc się o <number of=\"LifestealPercent\" unit=\"%\">25/37.5/50/62.5/75%</number> zadanych obrażeń</healing>.<br><br><hold>Przytrzymaj:</hold> Warwick wykonuje wypad i przyczepia się do celu, skacząc na jego plecy. Gdy Warwick jest przyczepiony, podąża za celem. Po puszczeniu zadaje takie same obrażenia i leczy się o taką samą wartość.",
+            "levelUp": [
+                {
+                    "name": "Leczenie",
+                    "text": "25/37.5/50/62.5/75%"
+                },
+                {
+                    "name": "% obrażeń od zdrowia",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BiteZoneLength": [
+                    450
+                ],
+                "CheatLength": [
+                    200
+                ],
+                "CheatLengthMoveBlock": [
+                    300
+                ],
+                "HPDamageCap": [
+                    150,
+                    165,
+                    180,
+                    195,
+                    210
+                ],
+                "LifestealPercent": [
+                    25,
+                    37.5,
+                    50,
+                    62.5,
+                    75
+                ],
+                "QCastRangeOverride": [
+                    425
+                ],
+                "TargetPercentHPDamage": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "120% obrażeń od ataku (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% obrażeń od ataku",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.5
+            ],
+            "castRange": [
+                365
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "WarwickW",
+            "name": "Krwawe Łowy",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickw.png",
+            "ranks": 5,
+            "cooldown": [
+                80,
+                70,
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                3
+            ],
+            "range": [
+                4000
+            ],
+            "summary": "Warwick wyczuwa wrogów mających mniej niż 50% zdrowia, zyskując prędkość ruchu, gdy zmierza w ich stronę, i prędkość ataku, gdy ich atakuje. Gdy poziom ich zdrowia spadnie poniżej 25%, Warwick wpada w szał i premie się potrajają.",
+            "description": "Biernie: Warwick wyczuwa bohaterów mających mniej niż 50% zdrowia, zyskując 35/42.5/50/57.5/65% prędkości ruchu, gdy zmierza w ich stronę. Zaklęcia i ataki przeciwko wrogom mającym mniej niż 50% zdrowia zapewniają 70/80/90/100/110% prędkości ataku. Efekty wzrastają o 200% przeciwko wrogom mającym mniej niż 25% zdrowia.\nUżycie: Warwick przez chwilę wyczuwa wszystkich wrogów i na 8 sek. zyskuje bierne efekty tej umiejętności przeciwko najbliższemu bohaterowi, bez względu na poziom jego zdrowia. Jeśli nie wykryje żadnego bohatera, czas odnowienia tej umiejętności zostaje skrócony o 30%.",
+            "details": "Warwick może tylko biernie wyczuwać wrogów, których zdrowie spadło poniżej 50% w wyniku walki z jego sojusznikami.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Warwick wyczuwa bohaterów mających mniej niż 50% zdrowia, zyskując <speed><number of=\"PassiveMSBonus\" unit=\"%\">35/42.5/50/57.5/65%</number> prędkości ruchu</speed>, gdy zmierza w ich stronę. Zaklęcia i ataki przeciwko wrogom mającym mniej niż 50% zdrowia zapewniają <speed><number of=\"PassiveASBonus\" unit=\"%\">70/80/90/100/110%</number> prędkości ataku</speed>. Efekty wzrastają o 200% przeciwko wrogom mającym mniej niż 25% zdrowia. <br><br><spellActive>Użycie:</spellActive> Warwick przez chwilę wyczuwa wszystkich wrogów i na 8 sek. zyskuje bierne efekty tej umiejętności przeciwko najbliższemu bohaterowi, bez względu na poziom jego zdrowia. Jeśli nie wykryje żadnego bohatera, czas odnowienia tej umiejętności zostaje skrócony o 30%.",
+            "levelUp": [
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "35/42.5/50/57.5/65%"
+                },
+                {
+                    "name": "Prędkość ataku",
+                    "text": "70/80/90/100/110%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "80/70/60/50/40"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "Duration": [
+                    8
+                ],
+                "FirstHPThreshold": [
+                    0.5
+                ],
+                "MSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "MoveSpeedBonus": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "NoTargetCDReduction": [
+                    0.7
+                ],
+                "PassiveASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "PassiveASDuration": [
+                    1.25
+                ],
+                "PassiveMSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "SecondHPThreshold": [
+                    0.25
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                4000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WarwickE",
+            "name": "Pierwotne Wycie",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwicke.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                375
+            ],
+            "summary": "Warwick otrzymuje mniej obrażeń przez 2,5 sek. Po zakończeniu efektu lub ponownym użyciu wyje, sprawiając, że pobliscy przeciwnicy uciekają przez 1 sek.",
+            "description": "Warwick zyskuje zmniejszenie obrażeń równe 35/40/45/50/55% na 2.75 sek. Po zakończeniu tego efektu Warwick wyje, przestraszając pobliskich wrogów na 1 sek. Warwick może ponownie użyć tej umiejętności, by zakończyć ją wcześniej.",
+            "markup": "Warwick zyskuje zmniejszenie obrażeń równe <number of=\"DRAmount\" unit=\"%\">35/40/45/50/55%</number> na <number of=\"DRDuration\">2.75</number> sek. Po zakończeniu tego efektu Warwick wyje, <status>przestraszając</status> pobliskich wrogów na <number of=\"FearDuration\">1</number> sek. Warwick może <recast>ponownie użyć</recast> tej umiejętności, by zakończyć ją wcześniej.",
+            "levelUp": [
+                {
+                    "name": "Zmniejszenie obrażeń",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "DRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "DRDuration": [
+                    2.75
+                ],
+                "DRDurationTooltipOnly": [
+                    2.5
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "RecastDelay": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DRAmount": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "Warwick zyskuje zmniejszenie obrażeń równe 40/45/50/55/60% na 2.75 sek. Po zakończeniu tego efektu Warwick wyje, przestraszając pobliskich wrogów na 1 sek. Warwick może ponownie użyć tej umiejętności, by zakończyć ją wcześniej.",
+                    "markup": "Warwick zyskuje zmniejszenie obrażeń równe <number of=\"DRAmount\" unit=\"%\">40/45/50/55/60%</number> na <number of=\"DRDuration\">2.75</number> sek. Po zakończeniu tego efektu Warwick wyje, <status>przestraszając</status> pobliskich wrogów na <number of=\"FearDuration\">1</number> sek. Warwick może <recast>ponownie użyć</recast> tej umiejętności, by zakończyć ją wcześniej."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                375
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "WarwickR",
+            "name": "Bezkresna Niewola",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Warwick rzuca się w danym kierunku (odległość skoku skaluje się z jego dodatkową prędkością ruchu) i na 1,5 sek. przygważdża pierwszego bohatera, którego trafi.",
+            "description": "Warwick skacze na ogromną odległość, która zwiększa się wraz z jego prędkością ruchu, a następnie przygważdża pierwszego bohatera na swojej drodze na 1.5 sek. W tym czasie trzykrotnie go atakuje, zadając 175/350/525 (+167% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych. Warwick leczy się o 100% wszystkich zadanych obrażeń podczas przygotowania umiejętności.",
+            "details": "Ta umiejętność nakłada efekty przy trafieniu i przy ataku trzykrotnie w czasie swojego działania oraz nie może trafić krytycznie.\nTa umiejętność powala wrogów.",
+            "markup": "Warwick skacze na ogromną odległość, która zwiększa się wraz z jego <speed>prędkością ruchu</speed>, a następnie <status>przygważdża</status> pierwszego bohatera na swojej drodze na <number of=\"RDuration\">1.5</number> sek. W tym czasie trzykrotnie go atakuje, zadając <magicDamage><number of=\"DamageCumulative\">175/350/525 (+167% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage>. Warwick leczy się o <healing>100% wszystkich zadanych obrażeń</healing> podczas przygotowania umiejętności.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "110/90/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCumulative": {
+                    "text": "175/350/525 (+167% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "167% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Samoleczenie",
+        "Pojedynkowicz"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01581
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

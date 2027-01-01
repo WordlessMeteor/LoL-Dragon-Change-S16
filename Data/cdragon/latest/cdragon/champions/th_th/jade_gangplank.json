@@ -1,0 +1,633 @@
+{
+    "id": 60041,
+    "alias": "Jade_Gangplank",
+    "name": "Gangplank",
+    "title": "หายนะแห่งท้องทะเล",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60041.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 23.8,
+        "armorPerLevel": 3.3,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 576,
+        "healthPerLevel": 89,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4399999,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GangplankPassive",
+            "name": "Grog-Soaked Blade",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_grogsoakedblade.png",
+            "ranks": 1,
+            "summary": "การโจมตีของ Gangplank จะติดพิษที่สร้างความ⁠เสีย⁠หายเวทต่อวินาที โดยจะเพิ่มขึ้นตามเลเวล",
+            "description": "การโจมตีปกติของ Gangplank จะติดพิษ สโลว์ความเร็วเคลื่อนที่ 7% และสร้างความเสียหายเวท 4–21 (เลเวล 1–18) หน่วย ทุกวินาทีเป็นเวลา 3 วินาที (เอฟเฟกต์นี้สแตคได้สูงสุด 4 ครั้ง)",
+            "markup": "การโจมตีปกติของ Gangplank จะติดพิษ <status>สโลว์</status>ความเร็วเคลื่อนที่ <number of=\"MovementSpeedDebuff\" times=\"100\" unit=\"%\">7%</number> และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">4–21 (เลเวล 1–18)</number> หน่วย</magicDamage> ทุกวินาทีเป็นเวลา <number of=\"DebuffDuration\">3</number> วินาที (เอฟเฟกต์นี้สแตคได้สูงสุด <number of=\"MaxStacksTooltip\">4</number> ครั้ง)",
+            "values": {
+                "DebuffDuration": [
+                    3
+                ],
+                "MaxStacksTooltip": [
+                    4
+                ],
+                "MovementSpeedDebuff": [
+                    0.07
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "4–21 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GangplankQ",
+            "name": "Parrrley",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_parley.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 มานา",
+            "range": [
+                625
+            ],
+            "summary": "Gangplank เล็งเป้าและยิงปืนพกใส่ศัตรูหนึ่งตัว หาก Parrrley สังหารเป้าหมายได้ เขาจะได้รับทองเพิ่ม⁠เติมและได้รับมานาคืนครึ่งหนึ่ง",
+            "description": "Gangplank ยิงใส่ยูนิตเป้าหมาย สร้างความเสียหายกายภาพ 20/45/70/95/120 (+100% พลังโจมตี) หน่วย หาก Parrrley สังหารเป้าหมายได้ Gangplank จะได้รับ 4/6/8/10/12 ทองเพิ่มเติมและได้รับมานาคืนครึ่งหนึ่ง\nParrrley สามารถติดคริติคอลและใช้เอฟเฟกต์ On-hit ได้ราวกับเป็นการโจมตีระยะใกล้\nทองที่ปล้นมาได้ทั้งหมด: @f2@ ทอง",
+            "markup": "Gangplank ยิงใส่ยูนิตเป้าหมาย สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"ShotDamage\">20/45/70/95/120 (+100% พลังโจมตี)</number> หน่วย</physicalDamage> หาก <spellName>Parrrley</spellName> สังหารเป้าหมายได้ Gangplank จะได้รับ <number of=\"GoldGain\">4/6/8/10/12</number> ทองเพิ่มเติมและได้รับมานาคืนครึ่งหนึ่ง<br><br><spellName>Parrrley</spellName> สามารถติดคริติคอลและใช้เอฟเฟกต์ On-hit ได้ราวกับเป็นการโจมตีระยะใกล้<br><br><gold>ทองที่ปล้นมาได้ทั้งหมด: @f2@ ทอง</gold>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "ทองพิเศษ",
+                    "text": "4/6/8/10/12"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "GoldGain": [
+                    4,
+                    6,
+                    8,
+                    10,
+                    12
+                ],
+                "SpellDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ]
+            },
+            "formulas": {
+                "ShotDamage": {
+                    "text": "20/45/70/95/120 (+100% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% พลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GangplankQ",
+                    "speed": 2000,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GangplankW",
+            "name": "Remove Scurvy",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_removescurvy.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 มานา",
+            "range": [
+                20
+            ],
+            "summary": "กินผลไม้รสเปรี้ยวจำนวนมากเพื่อลบล้างสถานะผิดปกติทั้งหมดที่ส่งผลต่อเขาและฟื้นฟูพลังชีวิตให้แก่เขา",
+            "description": "กินผลไม้รสเปรี้ยวจำนวนมากเพื่อลบล้างสถานะผิดปกติทั้งหมดที่ส่งผลต่อเขา และฮีลพลังชีวิต 80/150/220/290/360 (+100% พลังเวท) หน่วย",
+            "markup": "กินผลไม้รสเปรี้ยวจำนวนมากเพื่อลบล้างสถานะผิดปกติทั้งหมดที่ส่งผลต่อเขา และ<healing>ฮีล</healing>พลังชีวิต <number of=\"TotalHeal\">80/150/220/290/360 (+100% พลังเวท)</number> หน่วย",
+            "levelUp": [
+                {
+                    "name": "ฮีล",
+                    "text": "80/150/220/290/360"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    80,
+                    150,
+                    220,
+                    290,
+                    360
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "80/150/220/290/360 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                150,
+                                220,
+                                290,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GangplankE",
+            "name": "Raise Morale",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_raisemorale.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 มานา",
+            "range": [
+                1200
+            ],
+            "summary": "Gangplank ยิงปืนขึ้นฟ้าเพื่อเพิ่มพลังโจมตีและความเร็วเคลื่อนที่ให้กับแชมเปี้ยนร่วมทีมใกล้เคียง",
+            "description": "ติดตัว: Gangplank ได้รับพลังโจมตี 8/10/12/14/16 หน่วย และความเร็วเคลื่อนที่ 3/4/5/6/7%\nกดใช้: Gangplank ยิงปืนขึ้นฟ้าซึ่งปิดโบนัสติดตัว แต่จะเพิ่มพลังโจมตี 14/22/30/38/46 หน่วย และความเร็วเคลื่อนที่ 10/14/18/22/26% เป็นเวลา 7 วินาที แชมเปี้ยนร่วมทีมใกล้เคียงได้รับ (ครึ่งหนึ่งของโบนัส) พลังโจมตี 7/11/15/19/23 หน่วย และความเร็วเคลื่อนที่ 5/7/9/11/13% เป็นเวลา 7 วินาที",
+            "markup": "<spellPassive>ติดตัว: </spellPassive>Gangplank ได้รับ<physicalDamage>พลังโจมตี <number of=\"PassiveAD\">8/10/12/14/16</number> หน่วย</physicalDamage> และ<speed>ความเร็วเคลื่อนที่ <number of=\"PassiveMS\" times=\"100\" unit=\"%\">3/4/5/6/7%</number></speed><br><br><spellActive>กดใช้: </spellActive>Gangplank ยิงปืนขึ้นฟ้าซึ่งปิดโบนัสติดตัว แต่จะเพิ่ม<physicalDamage>พลังโจมตี <number of=\"ActiveAD\">14/22/30/38/46</number> หน่วย</physicalDamage> และ<speed>ความเร็วเคลื่อนที่ <number of=\"ActiveMS\" times=\"100\" unit=\"%\">10/14/18/22/26%</number></speed> เป็นเวลา <number of=\"Duration\">7</number> วินาที แชมเปี้ยนร่วมทีมใกล้เคียงได้รับ (ครึ่งหนึ่งของโบนัส) <physicalDamage>พลังโจมตี <number of=\"{2afc05a4}\">7/11/15/19/23</number> หน่วย</physicalDamage> และ<speed>ความเร็วเคลื่อนที่ <number of=\"AllyActiveMS\" times=\"100\" unit=\"%\">5/7/9/11/13%</number></speed> เป็นเวลา <number of=\"Duration\">7</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "พลังโจมตีติดตัว",
+                    "text": "8/10/12/14/16"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่ติดตัว",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "พลังโจมตีแบบกดใช้",
+                    "text": "14/22/30/38/46"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่แบบกดใช้",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "ActiveAD": [
+                    14,
+                    22,
+                    30,
+                    38,
+                    46
+                ],
+                "ActiveMS": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "AllyActiveMS": [
+                    0.05,
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13
+                ],
+                "AllyShareRatio": [
+                    0.5
+                ],
+                "Duration": [
+                    7
+                ],
+                "PassiveAD": [
+                    8,
+                    10,
+                    12,
+                    14,
+                    16
+                ],
+                "PassiveMS": [
+                    0.03,
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07
+                ]
+            },
+            "formulas": {
+                "{2afc05a4}": {
+                    "text": "7/11/15/19/23",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        }
+                    ]
+                },
+                "{a2a00bc1}": {
+                    "text": "0.05/0.07/0.09/0.11/0.13",
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.07,
+                                0.09,
+                                0.11,
+                                0.13
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GangplankR",
+            "name": "Cannon Barrage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_cannonbarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                20000
+            ],
+            "summary": "Gangplank ส่งสัญญาณให้เรือของเขายิงปืนใหญ่ใส่ที่ใดก็ได้ในแผนที่ สโลว์ศัตรูและสร้างความ⁠เสีย⁠หายต่อเนื่อง",
+            "description": "ส่งสัญญาณให้เรือของ Gangplank ยิงปืนใหญ่ใส่พื้นที่เป้าหมายเป็นเวลา 7 วินาที สโลว์ศัตรูในพื้นที่ลง 25% ตลอดช่วงเวลาดังกล่าว กระสุนปืนใหญ่จะตกลงมายังพื้นที่ สร้างความเสียหายเวท 75/120/165 (+20% พลังเวท) หน่วยต่อครั้ง",
+            "markup": "ส่งสัญญาณให้เรือของ Gangplank ยิงปืนใหญ่ใส่พื้นที่เป้าหมายเป็นเวลา <number of=\"Duration\">7</number> วินาที <status>สโลว์</status>ศัตรูในพื้นที่ลง <number of=\"Slow\" times=\"100\" unit=\"%\">25%</number> ตลอดช่วงเวลาดังกล่าว กระสุนปืนใหญ่จะตกลงมายังพื้นที่ สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">75/120/165 (+20% พลังเวท)</number> หน่วย</magicDamage>ต่อครั้ง",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "75/120/165"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165
+                ],
+                "Duration": [
+                    7
+                ],
+                "Slow": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/120/165 (+20% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% พลังเวท",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GangplankR_Ball",
+                    "speed": 500,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "โจมตีวงกว้าง",
+        "ความเสียหายฉับพลัน"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

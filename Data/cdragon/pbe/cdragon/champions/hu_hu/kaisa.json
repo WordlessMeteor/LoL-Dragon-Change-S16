@@ -1,0 +1,1509 @@
+{
+    "id": 145,
+    "alias": "Kaisa",
+    "name": "Kai'Sa",
+    "title": "Az üresség leánya",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/145.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.8,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 102,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 345,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaisaPassive",
+            "name": "Második bőr",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_passive.png",
+            "ranks": 1,
+            "summary": "Kai'Sa alaptámadásai Plazma jelzőket alkalmaznak, amelyek növekvő bónusz varázssebzést okoznak. A szövetségeseid mozgásképtelenséget okozó hatásaikkal halmozhatják a Plazma jelzőket. Kai'Sa képességeinek hatása a megvásárolt tárgyak függvényében változik.",
+            "description": "Kai'Sa támadásai 4 másodpercre Plazma jelzőket alkalmaznak a célpontra, és további 4–30 (Szint 1–18) (+12% varázserő) + jelzőnként 1–8 (Szint 1–18) (+3% varázserő) varázssebzést okoznak. Egy 4 jelzővel megjelölt célpont elleni támadás felemészti a Plazmát, és a hiányzó életerő 15% (+6% / 100 varázserő)-ával egyenlő varázssebzést okoz. A közeli szövetségesek 1 jelzőt alkalmaznak az általuk mozgásképtelenné tett hősökre.\nKai'Sa páncélja a hős értékeitől függően módosítja az alapképességeket.\nIkáthiai zápor: @f1.1@/100 bónusz sebzés\nÜrességnyaláb: @f2.1@/100 varázserő\nTurbófeltöltés: @f3.1@%/100% bónusz támadási sebesség",
+            "details": "A Plazma jelzők felhasználása szörnyeknek legfeljebb 400 varázssebzést okoz.\nA szintlépéssel szerzett sebzés és támadási sebesség az Ikáthiai záport és a Turbófeltöltést is fejleszti.",
+            "markup": "Kai'Sa támadásai <number of=\"PDuration\">4</number> másodpercre <keywordMajor>Plazma</keywordMajor> jelzőket alkalmaznak a célpontra, és további <magicDamage><number of=\"PBaseDamage\">4–30 (Szint 1–18) (+12% varázserő)</number> + jelzőnként <number of=\"PCurrentPerStackDamage\">1–8 (Szint 1–18) (+3% varázserő)</number> varázssebzést</magicDamage> okoznak. Egy <number of=\"PMaxStacks\">4</number> jelzővel megjelölt célpont elleni támadás felemészti a <keywordMajor>Plazmát</keywordMajor>, és <magicDamage>a hiányzó életerő <number of=\"PExecutePercentage\" times=\"100\" unit=\"%\">15% (+6% / 100 varázserő)</number>-ával egyenlő varázssebzést</magicDamage> okoz. A közeli szövetségesek <number of=\"PAllyStacks\">1</number> jelzőt alkalmaznak az általuk <status>mozgásképtelenné</status> tett hősökre.<br><br>Kai'Sa páncélja a hős értékeitől függően módosítja az alapképességeket.<br><spellName>Ikáthiai zápor</spellName>: <physicalDamage>@f1.1@/<number of=\"KaisaQ:ADThreshold\">100</number> bónusz sebzés</physicalDamage><br><spellName>Ürességnyaláb</spellName>: <scaleAP>@f2.1@/<number of=\"KaisaW:APThreshold\">100</number> varázserő</scaleAP><br><spellName>Turbófeltöltés</spellName>: <attackSpeed>@f3.1@%/<number of=\"KaisaE:EvolutionAttackSpeedThreshold\" unit=\"%\">100%</number> bónusz támadási sebesség</attackSpeed>",
+            "values": {
+                "PAPRatioBase": [
+                    0.12
+                ],
+                "PAPRatioPerStack": [
+                    0.03
+                ],
+                "PAllyStacks": [
+                    1
+                ],
+                "PCoefficient": [
+                    0.25
+                ],
+                "PDamageCap": [
+                    400
+                ],
+                "PDuration": [
+                    4
+                ],
+                "PExecuteAPRatio": [
+                    0.0006
+                ],
+                "PExecuteRatio": [
+                    0.15
+                ],
+                "PMaxStacks": [
+                    4
+                ],
+                "PTotalDamageMultiplier_ForModesBalance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "KaisaE:EvolutionAttackSpeedThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "KaisaQ:ADThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "KaisaW:APThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "PBaseDamage": {
+                    "text": "4–30 (Szint 1–18) (+12% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% varázserő",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "PCurrentPerStackDamage": {
+                    "text": "1–8 (Szint 1–18) (+3% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.41176,
+                                1.82353,
+                                2.23529,
+                                2.64706,
+                                3.05882,
+                                3.47059,
+                                3.88235,
+                                4.29412,
+                                4.70588,
+                                5.11765,
+                                5.52941,
+                                5.94118,
+                                6.35294,
+                                6.76471,
+                                7.17647,
+                                7.58824,
+                                8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% varázserő",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "PExecutePercentage": {
+                    "text": "15% (+6% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 varázserő",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1.1",
+                "f2.1",
+                "f3.1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KaisaPAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KaisaQ",
+            "name": "Ikáthiai zápor",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Kai'Sa rakéták sokaságát lövi ki, amelyek közeli ellenfeleket céloznak meg.\nÉlő fegyver: az Ikáthiai zápor még több rakétát lő ki.",
+            "description": "Kai'Sa 6 lövedéket lő ki, amelyek eloszlanak a közeli ellenfelek között, egyenként 35/50/65/80/95 (+15% varázserő) (+55% bónusz sebzés) fizikai sebzést okozva, legfeljebb 78.75/112.5/146.25/180/213.75 (+33.75% varázserő) (+123.75% bónusz sebzés) sebzésig. A hősök és szörnyek elleni lövedéktalálatok további 25% sebzést okoznak.\nFejlesztett: Kai'Sa 12 lövedéket lő ki.\nJelenleg: 100/@f11.1@ bónusz sebzés",
+            "details": "Azok a minionok, akiknek az életereje 35% alatt van, 200% sebzést szenvednek el.",
+            "markup": "Kai'Sa <number of=\"QTotalMissiles2\">6</number> lövedéket lő ki, amelyek eloszlanak a közeli ellenfelek között, egyenként <physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% varázserő) (+55% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okozva, legfeljebb <number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% varázserő) (+123.75% bónusz sebzés)</number> sebzésig. A hősök és szörnyek elleni lövedéktalálatok további <number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number> sebzést okoznak.<br><br><keywordMajor>Fejlesztett</keywordMajor>: Kai'Sa <number of=\"QTotalMissiles7\">12</number> lövedéket lő ki.<br>Jelenleg: <physicalDamage><number of=\"ADThreshold\">100</number>/@f11.1@ bónusz sebzés</physicalDamage>",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Sebzés rakétánként",
+                    "text": "35/50/65/80/95"
+                }
+            ],
+            "values": {
+                "ADThreshold": [
+                    100
+                ],
+                "APRatio": [
+                    0.15
+                ],
+                "BaseDamage": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "BaseDamage1": [
+                    35,
+                    40,
+                    65,
+                    80,
+                    95
+                ],
+                "BonusADRatio": [
+                    0.55
+                ],
+                "ExtraHitReduction": [
+                    0.25
+                ],
+                "MaxDamage": [
+                    78.75,
+                    112.5,
+                    146.25,
+                    180,
+                    213.75
+                ],
+                "MaxDamageEvolved": [
+                    131.25,
+                    187.5,
+                    243.75,
+                    300,
+                    356.25
+                ],
+                "MaxDamageEvolvedNL": [
+                    187.5,
+                    243.75,
+                    300,
+                    356.25,
+                    412.5
+                ],
+                "MaxDamageNL": [
+                    112.5,
+                    146.25,
+                    180,
+                    213.75,
+                    247.5
+                ],
+                "MinionDamageMultiplier": [
+                    2
+                ],
+                "MinionHPThreshold": [
+                    0.35
+                ],
+                "QTotalMissiles2": [
+                    6
+                ],
+                "QTotalMissiles7": [
+                    12
+                ]
+            },
+            "formulas": {
+                "MaxDamageDisplay": {
+                    "text": "78.75/112.5/146.25/180/213.75 (+33.75% varázserő) (+123.75% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                78.75,
+                                112.5,
+                                146.25,
+                                180,
+                                213.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33.75% varázserő",
+                            "values": [
+                                0.3375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "123.75% bónusz sebzés",
+                            "values": [
+                                1.2375
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTotal": {
+                    "text": "78.75/112.5/146.25/180/213.75 (+33.75% varázserő) (+123.75% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                78.75,
+                                112.5,
+                                146.25,
+                                180,
+                                213.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33.75% varázserő",
+                            "values": [
+                                0.3375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "123.75% bónusz sebzés",
+                            "values": [
+                                1.2375
+                            ]
+                        }
+                    ]
+                },
+                "TotalIndividualMissileDamage": {
+                    "text": "35/50/65/80/95 (+15% varázserő) (+55% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% varázserő",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% bónusz sebzés",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{b2bd0d2f}": {
+                    "text": "131.25/187.5/243.75/300/356.25 (+56.25% varázserő) (+206.25% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                131.25,
+                                187.5,
+                                243.75,
+                                300,
+                                356.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "56.25% varázserő",
+                            "values": [
+                                0.5625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "206.25% bónusz sebzés",
+                            "values": [
+                                2.0625
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageDisplay": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% varázserő) (+146.25% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% varázserő",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% bónusz sebzés",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTotal": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% varázserő) (+146.25% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% varázserő",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% bónusz sebzés",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalIndividualMissileDamage": {
+                            "text": "35/50/65/80/95 (+15% varázserő) (+65% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% varázserő",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% bónusz sebzés",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b2bd0d2f}": {
+                            "text": "131.25/187.5/243.75/300/356.25 (+56.25% varázserő) (+243.75% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        131.25,
+                                        187.5,
+                                        243.75,
+                                        300,
+                                        356.25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "56.25% varázserő",
+                                    "values": [
+                                        0.5625
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "243.75% bónusz sebzés",
+                                    "values": [
+                                        2.4375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kai'Sa 6 lövedéket lő ki, amelyek eloszlanak a közeli ellenfelek között, egyenként 35/50/65/80/95 (+15% varázserő) (+65% bónusz sebzés) fizikai sebzést okozva, legfeljebb 78.75/112.5/146.25/180/213.75 (+33.75% varázserő) (+146.25% bónusz sebzés) sebzésig. A hősök és szörnyek elleni lövedéktalálatok további 25% sebzést okoznak.\nFejlesztett: Kai'Sa 12 lövedéket lő ki.\nJelenleg: 100/@f11.1@ bónusz sebzés",
+                    "markup": "Kai'Sa <number of=\"QTotalMissiles2\">6</number> lövedéket lő ki, amelyek eloszlanak a közeli ellenfelek között, egyenként <physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% varázserő) (+65% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okozva, legfeljebb <number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% varázserő) (+146.25% bónusz sebzés)</number> sebzésig. A hősök és szörnyek elleni lövedéktalálatok további <number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number> sebzést okoznak.<br><br><keywordMajor>Fejlesztett</keywordMajor>: Kai'Sa <number of=\"QTotalMissiles7\">12</number> lövedéket lő ki.<br>Jelenleg: <physicalDamage><number of=\"ADThreshold\">100</number>/@f11.1@ bónusz sebzés</physicalDamage>"
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageDisplay": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% varázserő) (+146.25% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% varázserő",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% bónusz sebzés",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTotal": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% varázserő) (+146.25% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% varázserő",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% bónusz sebzés",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalIndividualMissileDamage": {
+                            "text": "35/50/65/80/95 (+15% varázserő) (+65% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% varázserő",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% bónusz sebzés",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b2bd0d2f}": {
+                            "text": "131.25/187.5/243.75/300/356.25 (+56.25% varázserő) (+243.75% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        131.25,
+                                        187.5,
+                                        243.75,
+                                        300,
+                                        356.25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "56.25% varázserő",
+                                    "values": [
+                                        0.5625
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "243.75% bónusz sebzés",
+                                    "values": [
+                                        2.4375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kai'Sa 6 lövedéket lő ki, amelyek eloszlanak a közeli ellenfelek között, egyenként 35/50/65/80/95 (+15% varázserő) (+65% bónusz sebzés) fizikai sebzést okozva, legfeljebb 78.75/112.5/146.25/180/213.75 (+33.75% varázserő) (+146.25% bónusz sebzés) sebzésig. A hősök és szörnyek elleni lövedéktalálatok további 25% sebzést okoznak.\nFejlesztett: Kai'Sa 12 lövedéket lő ki.\nJelenleg: 100/@f11.1@ bónusz sebzés",
+                    "markup": "Kai'Sa <number of=\"QTotalMissiles2\">6</number> lövedéket lő ki, amelyek eloszlanak a közeli ellenfelek között, egyenként <physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% varázserő) (+65% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okozva, legfeljebb <number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% varázserő) (+146.25% bónusz sebzés)</number> sebzésig. A hősök és szörnyek elleni lövedéktalálatok további <number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number> sebzést okoznak.<br><br><keywordMajor>Fejlesztett</keywordMajor>: Kai'Sa <number of=\"QTotalMissiles7\">12</number> lövedéket lő ki.<br>Jelenleg: <physicalDamage><number of=\"ADThreshold\">100</number>/@f11.1@ bónusz sebzés</physicalDamage>"
+                }
+            },
+            "live": [
+                "f11.1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KaisaQLeftMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile5",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile6",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile5",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile6",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KaisaW",
+            "name": "Ürességnyaláb",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18.5,
+                17,
+                15.5,
+                14
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                3000
+            ],
+            "summary": "Kai'Sa kilő egy nagy hatótávolságú lövedéket, amely a passzív képesség jelzőit alkalmazza az ellenfelekre.\nÉlő fegyver: az Ürességnyaláb még több passzív jelzőt alkalmaz a célpontra, és csökken a töltési ideje, ha hősöket talál el.",
+            "description": "Kai'Sa ürességenergiát lő ki, amely 30/55/80/105/130 (+130% sebzés) (+45% varázserő) varázssebzést okoz, 2 Plazma jelzőt alkalmaz, és 4 másodpercre Igazlátással fedi fel az első eltalált ellenfelet.\nFejlesztett: Kai'Sa 3 Plazma jelzőt alkalmaz, és a hősök elleni találat 75%-kal csökkenti a töltési időt.\nJelenleg: 100/@f2.1@ varázserő",
+            "details": "A képesség által alkalmazott Plazma a Második bőr sebzését okozza az ellenfeleknek.",
+            "markup": "Kai'Sa ürességenergiát lő ki, amely <magicDamage><number of=\"TotalDamage\">30/55/80/105/130 (+130% sebzés) (+45% varázserő)</number> varázssebzést</magicDamage> okoz, <number of=\"PassiveStacksToApply4\">2</number> <keywordMajor>Plazma</keywordMajor> jelzőt alkalmaz, és <number of=\"KaisaPassive:PDuration\">4</number> másodpercre <keywordStealth>Igazlátással</keywordStealth> fedi fel az első eltalált ellenfelet.<br><br><keywordMajor>Fejlesztett</keywordMajor>: Kai'Sa <number of=\"PassiveStacksToApply5\">3</number> <keywordMajor>Plazma</keywordMajor> jelzőt alkalmaz, és a hősök elleni találat <number of=\"CDRefund\" unit=\"%\">75%</number>-kal csökkenti a töltési időt.<br>Jelenleg: <scaleAP><number of=\"APThreshold\">100</number>/@f2.1@ varázserő</scaleAP>",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "20/18.5/17/15.5/14"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APThreshold": [
+                    100
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "CDRefund": [
+                    75
+                ],
+                "PassiveStacksToApply4": [
+                    2
+                ],
+                "PassiveStacksToApply5": [
+                    3
+                ]
+            },
+            "formulas": {
+                "KaisaPassive:PDuration": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+130% sebzés) (+45% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "130% sebzés",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% varázserő",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1"
+            ],
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "KaisaW",
+                    "speed": 1750,
+                    "width": 100,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KaisaE",
+            "name": "Turbófeltöltés",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Kai'Sa rövid időre megnöveli a mozgási sebességét, majd a támadási sebességét.\nÉlő fegyver: a Turbófeltöltés ideiglenesen lopakodást is biztosít.",
+            "description": "Kai'Sa 4 másodpercre ürességenergiával tölti fel magát. Ezalatt 55/60/65/70/75% (+55/60/65/70/75% × bónusz támadási sebesség) mozgási sebességre és 40/50/60/70/80% támadási sebességre tesz szert, valamint anyagtalanná válik.\nA támadások 0.5 másodperccel csökkentik a képesség töltési idejét.\nFejlesztett: Kai'Sa emellett 0.5 másodpercre láthatatlanná is válik.\nJelenleg: 100%/@f10.1@% bónusz támadási sebesség",
+            "details": "Az anyagtalanná vált egységek áthaladhatnak más egységeken.\nA lopakodó egységeket csak tornyok vagy az Igazlátás fedheti fel.\nA feltöltési idő a támadási sebességgel arányosan csökken. (Jelenleg: 1.2 (-0.4 × támadási sebesség))",
+            "markup": "Kai'Sa <number of=\"ASDuration\">4</number> másodpercre ürességenergiával tölti fel magát. Ezalatt <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">55/60/65/70/75% (+55/60/65/70/75% × bónusz támadási sebesség)</number> mozgási sebességre</speed> és <attackSpeed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> támadási sebességre</attackSpeed> tesz szert, valamint anyagtalanná válik.<br><br>A támadások <number of=\"CDRefundPerAuto\">0.5</number> másodperccel csökkentik a képesség töltési idejét.<br><br><keywordMajor>Fejlesztett</keywordMajor>: Kai'Sa emellett <number of=\"StealthDuration\">0.5</number> másodpercre <keywordStealth>láthatatlanná</keywordStealth> is válik.<br>Jelenleg: <attackSpeed><number of=\"EvolutionAttackSpeedThreshold\" unit=\"%\">100%</number>/@f10.1@% bónusz támadási sebesség</attackSpeed>",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "16/14.5/13/11.5/10"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "55/60/65/70/75%"
+                },
+                {
+                    "name": "Támadási sebesség",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "ASDuration": [
+                    4
+                ],
+                "AttackSpeedBonus": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "CDRefundPerAuto": [
+                    0.5
+                ],
+                "ChargeDurationSeconds": [
+                    1.2
+                ],
+                "ChargeMSDebuff": [
+                    0.55,
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75
+                ],
+                "EvolutionAttackSpeedThreshold": [
+                    100
+                ],
+                "MinimumChargeDuration": [
+                    0.6
+                ],
+                "StealthDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalCastTime": {
+                    "text": "1.2 (-0.4 × támadási sebesség)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "attack speed",
+                            "text": "-0.4 × támadási sebesség",
+                            "values": [
+                                -0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalMovespeed": {
+                    "text": "55/60/65/70/75% (+55/60/65/70/75% × bónusz támadási sebesség)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.55,
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "55/60/65/70/75% × bónusz támadási sebesség",
+                            "values": [
+                                0.55,
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f10.1"
+            ],
+            "castTime": 1.5,
+            "missiles": [
+                {
+                    "spell": "KaisaEAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack2",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack3",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack4",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack5",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack2",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack3",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack4",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack5",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEPAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KaisaR",
+            "name": "Gyilkos ösztön",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                100,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "Kai'Sa egy ellenséges hős közelébe siet.",
+            "description": "Kai'Sa egy Plazma hatás alatt álló ellenfél közelébe ugrik, és 2 másodpercig egy 100/150/200 (+90/135/180% sebzés) (+120% varázserő) erejű pajzs veszi körül.",
+            "markup": "Kai'Sa egy <keywordMajor>Plazma</keywordMajor> hatás alatt álló ellenfél közelébe ugrik, és <number of=\"RShieldDuration\">2</number> másodpercig egy <shield><number of=\"RCalculatedShieldValue\">100/150/200 (+90/135/180% sebzés) (+120% varázserő)</number> erejű pajzs</shield> veszi körül.",
+            "levelUp": [
+                {
+                    "name": "Hatótáv",
+                    "text": "2000/2500/3000"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "130/100/70"
+                },
+                {
+                    "name": "Pajzs mértéke",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Sebzési arány",
+                    "text": "90/135/180%"
+                }
+            ],
+            "values": {
+                "RAPRatio": [
+                    1.2
+                ],
+                "RBaseValue": [
+                    100,
+                    150,
+                    200
+                ],
+                "RRange": [
+                    2000,
+                    2500,
+                    3000
+                ],
+                "RShieldDuration": [
+                    2
+                ],
+                "RTotalADRatio": [
+                    0.9,
+                    1.35,
+                    1.8
+                ]
+            },
+            "formulas": {
+                "RCalculatedShieldValue": {
+                    "text": "100/150/200 (+90/135/180% sebzés) (+120% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90/135/180% sebzés",
+                            "values": [
+                                0.9,
+                                1.35,
+                                1.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% varázserő",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Lerohanó",
+        "Alaptámadás"
+    ],
+    "since": "8.5",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0878
+        }
+    ],
+    "attack": {
+        "castTime": 0.25012806,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KaisaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.552,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack2",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack3",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack4",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack5",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack2",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack3",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack4",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack5",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaPAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEPAttack",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

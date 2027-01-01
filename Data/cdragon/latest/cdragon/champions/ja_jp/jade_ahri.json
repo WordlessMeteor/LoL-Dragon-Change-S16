@@ -1,0 +1,688 @@
+{
+    "id": 60103,
+    "alias": "Jade_Ahri",
+    "name": "アーリ",
+    "title": "九尾の狐",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60103.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 440,
+        "healthPerLevel": 80,
+        "healthRegen": 0.9,
+        "healthRegenPerLevel": 0.09,
+        "magicResist": 30,
+        "mana": 280,
+        "manaPerLevel": 50,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AhriPassive",
+            "name": "生気吸引",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_souleater.png",
+            "ranks": 1,
+            "summary": "スキルが敵に命中するたびに、「生気吸引」をチャージする。最大スタックに達すると、次のスキルでアーリの体力が回復する。",
+            "description": "スキルが敵に命中するたびに、生気吸引をチャージする(1回のスキル発動での上限は3)。9スタックに到達すると、次のスキルでそれをすべて消費して、敵に命中するごとに3–20 (レベル 1–18) (+9% 魔力)の体力を回復する。",
+            "markup": "スキルが敵に命中するたびに、<spellName>生気吸引</spellName>をチャージする(1回のスキル発動での上限は3)。<number of=\"MaxStacks\">9</number>スタックに到達すると、次のスキルでそれをすべて消費して、敵に命中するごとに<healing><number of=\"{29c2c1eb}\">3–20 (レベル 1–18) (+9% 魔力)</number>の体力</healing>を回復する。",
+            "values": {
+                "HealAPRatio": [
+                    0.09
+                ],
+                "MaxStacks": [
+                    9
+                ]
+            },
+            "formulas": {
+                "{29c2c1eb}": {
+                    "text": "3–20 (レベル 1–18) (+9% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% 魔力",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AhriQ",
+            "name": "幻惑のオーブ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_orbofdeception.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 マナ",
+            "range": [
+                970
+            ],
+            "summary": "往復するオーブを放ち、命中した敵に魔法ダメージを与える。戻る時に与えるダメージは確定ダメージになる。",
+            "description": "往復するオーブを放ち、命中した敵に40/65/90/115/140 (+32.5% 魔力)の魔法ダメージを与える。戻る時に与えるダメージは40/65/90/115/140 (+32.5% 魔力)の確定ダメージになる。",
+            "markup": "往復するオーブを放ち、命中した敵に<magicDamage><number of=\"TotalDamage\">40/65/90/115/140 (+32.5% 魔力)</number>の魔法ダメージ</magicDamage>を与える。戻る時に与えるダメージは<trueDamage><number of=\"TotalDamage\">40/65/90/115/140 (+32.5% 魔力)</number>の確定ダメージ</trueDamage>になる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+32.5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "32.5% 魔力",
+                            "values": [
+                                0.325
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriQ_Missile",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 100,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_AhriQ_Return",
+                    "movement": "accelerating",
+                    "speed": 60,
+                    "width": 100,
+                    "minSpeed": 60,
+                    "maxSpeed": 2600,
+                    "acceleration": 1900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AhriW",
+            "name": "フォックスファイア",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_foxfire.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                700
+            ],
+            "summary": "近くにいる敵を自動的に攻撃する、3つの狐火を放つ。",
+            "description": "近くにいる敵を自動で狙う3つの狐火を放ち、40/65/90/115/140 (+40% 魔力)の魔法ダメージを与える。複数の狐火が1体の敵に当たった場合、2つ目以降はダメージが12/19.5/27/34.5/42 (+12% 魔力)に低下する。",
+            "markup": "近くにいる敵を自動で狙う3つの狐火を放ち、<magicDamage><number of=\"TotalDamage\">40/65/90/115/140 (+40% 魔力)</number>の魔法ダメージ</magicDamage>を与える。複数の狐火が1体の敵に当たった場合、2つ目以降はダメージが<magicDamage><number of=\"HalfDamage\">12/19.5/27/34.5/42 (+12% 魔力)</number></magicDamage>に低下する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "SecondaryHitMod": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "HalfDamage": {
+                    "text": "12/19.5/27/34.5/42 (+12% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                19.5,
+                                27,
+                                34.5,
+                                42
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% 魔力",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriW_Missile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                },
+                {
+                    "spell": "Jade_AhriW_MissileTwo",
+                    "movement": "variable",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AhriE",
+            "name": "チャーム",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_charm.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                65,
+                80,
+                95,
+                110
+            ],
+            "costText": "50/65/80/95/110 マナ",
+            "range": [
+                975
+            ],
+            "summary": "投げキッスを放ち、最初に触れた敵にチャーム効果を与える。数秒間、対象はアーリから受けるダメージが増加する。",
+            "description": "投げキッスを放ち、60/90/120/150/180 (+35% 魔力)の魔法ダメージを与え、最初に触れた敵に1/1.25/1.5/1.75/2秒間チャーム効果を付与する。6秒間、対象はアーリから受けるダメージが20%増加する。",
+            "markup": "投げキッスを放ち、<magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+35% 魔力)</number>の魔法ダメージ</magicDamage>を与え、最初に触れた敵に<number of=\"CharmDuration\">1/1.25/1.5/1.75/2</number>秒間<status>チャーム効果</status>を付与する。<number of=\"DamageAmpDuration\">6</number>秒間、対象はアーリから受けるダメージが<number of=\"DamageAmp\" unit=\"%\">20%</number>増加する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "効果時間",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CharmDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ],
+                "DamageAmp": [
+                    20
+                ],
+                "DamageAmpDuration": [
+                    6
+                ],
+                "SlowPercent": [
+                    -0.65
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+35% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔力",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriE_Missile",
+                    "speed": 1550,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AhriR",
+            "name": "スピリットラッシュ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_spiritrush.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                450
+            ],
+            "summary": "ダッシュしてエネルギーを放ち、周囲にいる敵3体にダメージを与える(チャンピオンを優先)。「スピリットラッシュ」はクールダウンに入るまでの間に、最大3回使用できる。",
+            "description": "すばやくダッシュして周囲の敵(チャンピオン優先)に3個のエネルギーを放つ。エネルギーはそれぞれが70/110/150 (+30% 魔力)の魔法ダメージを与える。スピリットラッシュは10秒以内に最大2回まで再発動できる。",
+            "markup": "すばやくダッシュして周囲の敵(チャンピオン優先)に3個のエネルギーを放つ。エネルギーはそれぞれが<magicDamage><number of=\"TotalDamage\">70/110/150 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<spellName>スピリットラッシュ</spellName>は<number of=\"RecastDuration\">10</number>秒以内に最大2回まで<recast>再発動</recast>できる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/110/150"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150
+                ],
+                "RecastDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriR_Missile",
+                    "speed": 1400,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "機動性",
+        "バースト"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2994012,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AhriBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AhriCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AhriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,650 @@
+{
+    "id": 60072,
+    "alias": "Jade_Skarner",
+    "name": "Skarner",
+    "title": "avangarda de cristal",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60072.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.3,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 536,
+        "healthPerLevel": 96,
+        "healthRegen": 1.67,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 245,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SkarnerPassive",
+            "name": "Energizare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerenergize.png",
+            "ranks": 1,
+            "summary": "Atacurile de bază reduc timpii de reactivare ai tuturor abilităților. Acest efect este mai puternic împotriva campionilor.",
+            "description": "Atacurile de bază reduc timpii de reactivare ai tuturor abilităților cu 0.5 secunde. Reducerea este de 1 secunde atunci când sunt atacați campioni.",
+            "details": "Unde ar trebui să merg? Îmi lipsește călărețul meu yordle...",
+            "markup": "Atacurile de bază reduc timpii de reactivare ai tuturor abilităților cu <number of=\"CooldownReduction\">0.5</number> secunde. Reducerea este de <number of=\"ChampionCooldownReduction\">1</number> secunde atunci când sunt atacați campioni.",
+            "values": {
+                "ChampionCooldownReduction": [
+                    1
+                ],
+                "CooldownReduction": [
+                    0.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SkarnerQ",
+            "name": "Lovitura de cristal",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnervirulentslash.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20,
+                22,
+                24,
+                26,
+                28
+            ],
+            "costText": "20/22/24/26/28 Mană",
+            "range": [
+                325
+            ],
+            "summary": "Skarner se repede cu ghearele asupra inamicilor din apropiere, provocându-le tuturor daune fizice și încărcându-se cu ''Energie cristalină'' pentru câteva secunde dacă lovește o unitate. Dacă folosește din nou ''Lovitura de cristal'' cât timp este alimentat de ''Energia cristalină'', provoacă daune magice bonus și încetinește toate țintele lovite.",
+            "description": "Skarner le provoacă 25/40/55/70/85 (+80% AD bonus) daune fizice tuturor inamicilor din apropiere și se încarcă cu ''Energie cristalină'' timp de 5 secunde dacă lovește o unitate.\nCât timp este încărcat, ''Lovitura de cristal'' a lui Skarner provoacă 24/36/48/60/72 (+40% AP) daune magice bonus și încetinesc țintele cu 25/30/35/40/45% timp de 2 secunde.",
+            "markup": "Skarner le provoacă <physicalDamage><number of=\"TotalBaseDamage\">25/40/55/70/85 (+80% AD bonus)</number> daune fizice</physicalDamage> tuturor inamicilor din apropiere și se încarcă cu <keywordMajor>''Energie cristalină''</keywordMajor> timp de <number of=\"CrystalEnergyDuration\">5</number> secunde dacă lovește o unitate.<br><br>Cât timp este încărcat, <spellName>''Lovitura de cristal''</spellName> a lui Skarner provoacă <magicDamage><number of=\"TotalProcDamage\">24/36/48/60/72 (+40% AP)</number> daune magice bonus</magicDamage> și <status>încetinesc</status> țintele cu <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">25/30/35/40/45%</number> timp de <number of=\"SlowDuration\">2</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Daune bonus",
+                    "text": "24/36/48/60/72"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "20/22/24/26/28"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "CrystalEnergyDuration": [
+                    5
+                ],
+                "ProcDamage": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45
+                ]
+            },
+            "formulas": {
+                "TotalBaseDamage": {
+                    "text": "25/40/55/70/85 (+80% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% AD bonus",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalProcDamage": {
+                    "text": "24/36/48/60/72 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                36,
+                                48,
+                                60,
+                                72
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SkarnerW",
+            "name": "Exoschelet cristalin",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerexoskeleton.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                700
+            ],
+            "summary": "Skarner primește un scut, iar viteza lui de mișcare și viteza lui de atac cresc cât timp scutul rezistă.",
+            "description": "Skarner este protejat de un scut care absoarbe 70/115/160/205/250 (+60% AP) daune și rezistă timp de 6 secunde. Cât timp scutul este activ, Skarner primește 30/35/40/45/50% viteză de atac și 15/17/19/21/23% viteză de mișcare.",
+            "markup": "Skarner este <shield>protejat de un scut</shield> care absoarbe <number of=\"{b7ea64af}\">70/115/160/205/250 (+60% AP)</number> daune și rezistă timp de <number of=\"ShieldDuration\">6</number> secunde. Cât timp scutul este activ, Skarner primește <attackSpeed><number of=\"ASBonus\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> viteză de atac</attackSpeed> și <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">15/17/19/21/23%</number> viteză de mișcare</speed>.",
+            "levelUp": [
+                {
+                    "name": "Valoarea scutului",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "15/17/19/21/23%"
+                },
+                {
+                    "name": "Viteză de atac",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "MSBonus": [
+                    0.15,
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "baseBlockDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "{b7ea64af}": {
+                    "text": "70/115/160/205/250 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SkarnerW",
+                    "speed": 1650,
+                    "width": 200,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SkarnerE",
+            "name": "Fractură",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerfracture.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "range": [
+                800
+            ],
+            "summary": "Skarner invocă o explozie de energie cristalină care provoacă daune inamicilor loviți și îi însemnează. Când lovește inamicii, Skarner consumă însemnul și se vindecă. Și uciderea țintelor va activa vindecarea.",
+            "description": "Skarner le provoacă 80/120/160/200/240 (+70% AP) daune magice inamicilor aflați în linie și îi însemnează timp de 6 secunde.\nLovirea inamicilor va consuma însemnul, vindecându-l pe Skarner în valoare de 30/45/60/75/90 (+30% AP). Și uciderea țintelor va activa vindecarea. (Fiecare activare vindecă cu 50% mai puțin.)",
+            "markup": "Skarner le provoacă <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+70% AP)</number> daune magice</magicDamage> inamicilor aflați în linie și îi însemnează timp de <number of=\"MarkDuration\">6</number> secunde.<br><br>Lovirea inamicilor va consuma însemnul, <healing>vindecându-l</healing> pe Skarner în valoare de <number of=\"TotalHealing\">30/45/60/75/90 (+30% AP)</number>. Și uciderea țintelor va activa vindecarea. (Fiecare activare vindecă cu <number of=\"SubsequentHealMultiplier\" times=\"100\" unit=\"%\">50%</number> mai puțin.)",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Vindecare",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "HealingAmount": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "MarkDuration": [
+                    6
+                ],
+                "MinimumHealingMultiplier": [
+                    0.0625
+                ],
+                "SubsequentHealMultiplier": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "30/45/60/75/90 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SkarnerE_Missile",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SkarnerR",
+            "name": "Străpungere",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerimpale.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                120,
+                110
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Mană",
+            "range": [
+                350
+            ],
+            "summary": "Skarner suprimă un campion inamic și îi provoacă daune magice. În acest timp, Skarner se poate mișca liber, târându-și victima neajutorată după el. La finalul efectului, ținta lui Skarner va suferi daune suplimentare.",
+            "description": "Skarner suprimă un campion inamic timp de 1.75 secunde și îi provoacă 100/150/200 (+50% AP) daune magice. Între timp, Skarner se poate mișca liber și își târăște victima neajutorată după el. Când efectul se încheie, ținta lui Skarner va suferi încă 100/150/200 (+50% AP) daune magice.",
+            "markup": "Skarner <status>suprimă</status> un campion inamic timp de <number of=\"SuppressionDuration\">1.75</number> secunde și îi provoacă <magicDamage><number of=\"{44692fb2}\">100/150/200 (+50% AP)</number> daune magice</magicDamage>. Între timp, Skarner se poate mișca liber și își târăște victima neajutorată după el. Când efectul se încheie, ținta lui Skarner va suferi încă <magicDamage><number of=\"{44692fb2}\">100/150/200 (+50% AP)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "130/120/110"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "SuppressionDuration": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "{44692fb2}": {
+                    "text": "100/150/200 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Controlul maselor",
+        "Inițiator"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SkarnerBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

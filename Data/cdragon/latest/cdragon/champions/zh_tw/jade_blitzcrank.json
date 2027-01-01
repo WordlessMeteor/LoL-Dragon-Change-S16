@@ -1,0 +1,559 @@
+{
+    "id": 60053,
+    "alias": "Jade_Blitzcrank",
+    "name": "布里茨",
+    "title": "蒸汽巨神兵",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60053.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.16,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 95,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_BlitzcrankManaBarrierIcon",
+            "name": "法力屏障",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_manabarrier.png",
+            "ranks": 1,
+            "summary": "布里茨若在生命值低落時受到傷害，會先獲得護盾，護盾值為目前魔力的一定百分比。此效果有冷卻時間。",
+            "description": "布里茨若在生命低於20%時受到傷害，會先獲得護盾，護盾值為目前魔力的50%，持續10秒。法力屏障每隔90秒可觸發一次。",
+            "markup": "布里茨若在生命低於<number of=\"HealthThreshold\" times=\"100\" unit=\"%\">20%</number>時受到傷害，會先獲得<shield>護盾</shield>，護盾值為目前魔力的<number of=\"ManaRatio\" times=\"100\" unit=\"%\">50%</number>，持續<number of=\"ShieldDuration\">10</number>秒。<spellName>法力屏障</spellName>每隔<number of=\"Cooldown\">90</number>秒可觸發一次。",
+            "values": {
+                "Cooldown": [
+                    90
+                ],
+                "HealthThreshold": [
+                    0.2
+                ],
+                "ManaRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "MaxHealthThreshold": {
+                    "text": "20% 最大生命",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "20% 最大生命",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_BlitzcrankRocketGrab",
+            "name": "火箭抓取",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_rocketgrab.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                140
+            ],
+            "costText": "140 魔力",
+            "range": [
+                1025
+            ],
+            "summary": "布里茨發射他的右拳抓取路徑中的目標，造成傷害並且將目標拖引至面前。",
+            "description": "布里茨發射他的右拳，對目標造成60/120/180/240/300 (+100% 魔法攻擊)魔法傷害和暈眩效果，並將目標拖引至面前。",
+            "markup": "布里茨發射他的右拳，對目標造成<magicDamage><number of=\"TotalDamage\">60/120/180/240/300 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>和<status>暈眩</status>效果，並將目標<status>拖引</status>至面前。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/120/180/240/300 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BlitzcrankRocketGrabMissile",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_BlitzcrankOverdrive",
+            "name": "過載運轉",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_overdrive.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 魔力",
+            "range": [
+                1
+            ],
+            "summary": "布里茨使自己超載，大幅提升跑速和攻速。",
+            "description": "布里茨使用超級電池充電，跑速增加16/20/24/28/32%，攻速增加30/38/46/54/62%，持續8秒。",
+            "markup": "布里茨使用超級電池充電，<speed>跑速</speed>增加<number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">16/20/24/28/32%</number>，<attackSpeed>攻速</attackSpeed>增加<number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/38/46/54/62%</number>，持續<number of=\"Duration\">8</number>秒。",
+            "levelUp": [
+                {
+                    "name": "跑速",
+                    "text": "16/20/24/28/32%"
+                },
+                {
+                    "name": "攻擊速度",
+                    "text": "30/38/46/54/62%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ],
+                "Duration": [
+                    8
+                ],
+                "MoveSpeedMod": [
+                    0.16,
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_BlitzcrankPowerFist",
+            "name": "充能一擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_powerfist.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 魔力",
+            "range": [
+                300
+            ],
+            "summary": "布里茨為機械手臂充能，下次普攻造成額外傷害並擊飛目標。",
+            "description": "布里茨為機械手臂充能，下次普攻造成200% 物理攻擊物理傷害，並擊飛目標。",
+            "markup": "布里茨為機械手臂充能，下次普攻造成<physicalDamage><number of=\"TotalDamage\">200% 物理攻擊</number>物理傷害</physicalDamage>，並<status>擊飛</status>目標。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% 物理攻擊",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_BlitzcrankStaticField",
+            "name": "靜電力場",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_staticfield.png",
+            "ranks": 3,
+            "cooldown": [
+                40
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 魔力",
+            "range": [
+                600
+            ],
+            "summary": "被動發出閃電霹靂，對鄰近敵軍造成傷害。此外，布里茨可以發動此技能來傷害鄰近敵軍，並造成短暫的的沉默效果。",
+            "description": "被動：布里茨每2.5秒釋放閃電，隨機命中一位鄰近敵軍，造成100/200/300 (+20% 魔法攻擊)魔法傷害。\n主動：對鄰近敵軍造成150/275/400 (+100% 魔法攻擊)魔法傷害和沉默效果，持續0.5秒。靜電力場冷卻時，不會提供被動效果。",
+            "markup": "<spellPassive>被動：</spellPassive>布里茨每<number of=\"PassiveHitRate\">2.5</number>秒釋放閃電，隨機命中一位鄰近敵軍，造成<magicDamage><number of=\"PassiveDamage\">100/200/300 (+20% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br><spellActive>主動：</spellActive>對鄰近敵軍造成<magicDamage><number of=\"ActiveDamage\">150/275/400 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>和<status>沉默效果</status>，持續<number of=\"SilenceDuration\">0.5</number>秒。靜電力場冷卻時，不會提供被動效果。",
+            "levelUp": [
+                {
+                    "name": "閃電傷害",
+                    "text": "100/200/300"
+                },
+                {
+                    "name": "主動效果基礎傷害",
+                    "text": "150/275/400"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveBaseDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "ActiveRange": [
+                    600
+                ],
+                "PassiveAPRatio": [
+                    0.2
+                ],
+                "PassiveBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "PassiveHitRate": [
+                    2.5
+                ],
+                "SilenceDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "150/275/400 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "100/200/300 (+20% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔法攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "開戰先鋒",
+        "控場"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_BlitzcrankBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_BlitzcrankCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_BlitzcrankBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

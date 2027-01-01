@@ -1,0 +1,755 @@
+{
+    "id": 161,
+    "alias": "Velkoz",
+    "name": "Vel'Koz",
+    "title": "Oko Pustki",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/161.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.1415927,
+        "attackRange": 525,
+        "attackSpeed": 0.643,
+        "attackSpeedPerLevel": 1.59,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 102,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 469,
+        "manaPerLevel": 21,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VelkozPassive",
+            "name": "Dekonstrukcja Organiczna",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_passive.png",
+            "ranks": 1,
+            "summary": "Umiejętności Vel'Koza przy trafieniu nakładają na wrogów Dekonstrukcję Organiczną. Jeżeli uzbierają się 3 ładunki, wróg otrzyma dodatkowe, nieuchronne obrażenia.",
+            "description": "Umiejętności Vel'Koza nakładają ładunki Dekonstrukcji na 7 sek. Gdy na wrogu zbiorą się 3 ładunki, zostają one pochłonięte, by zadać 35–205 (Poziom 1–18) (+65% mocy umiejętności) pkt. obrażeń nieuchronnych.\nAtaki Vel'Koza odświeżają czas trwania Dekonstrukcji, ale nie nakładają dodatkowych ładunków.",
+            "markup": "Umiejętności Vel'Koza nakładają ładunki <keywordMajor>Dekonstrukcji</keywordMajor> na <number of=\"Duration\">7</number> sek. Gdy na wrogu zbiorą się 3 ładunki, zostają one pochłonięte, by zadać <trueDamage><number of=\"TotalDamage\">35–205 (Poziom 1–18) (+65% mocy umiejętności)</number> pkt. obrażeń nieuchronnych</trueDamage>.<br><br>Ataki Vel'Koza odświeżają czas trwania <keywordMajor>Dekonstrukcji</keywordMajor>, ale nie nakładają dodatkowych ładunków.",
+            "values": {
+                "Duration": [
+                    7
+                ],
+                "MaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35–205 (Poziom 1–18) (+65% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                165,
+                                175,
+                                185,
+                                195,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% mocy umiejętności",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VelkozQ",
+            "name": "Rozszczepienie Plazmowe",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Vel'Koz wystrzeliwuje plazmowy pocisk, który rozdziela się na dwie części przy powtórnej aktywacji lub trafieniu wroga. Pocisk przy trafieniu spowalnia i zadaje obrażenia.",
+            "description": "Vel'Koz wystrzeliwuje plazmowy pocisk, który zadaje 80/120/160/200/240 (+90% mocy umiejętności) pkt. obrażeń magicznych i spowalnia o 70% na 1/1.4/1.8/2.2/2.6 sek. Po osiągnięciu maks. dystansu, trafieniu celu lub ponownym użyciu pocisk rozdziela się na dwa pociski pod kątem 90 stopni.\nZabicie jednostki za pomocą tej umiejętności przywraca 20/22.5/25/27.5/30 pkt. many.",
+            "markup": "Vel'Koz wystrzeliwuje plazmowy pocisk, który zadaje <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+90% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalnia</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">70%</number> na <number of=\"SlowDuration\">1/1.4/1.8/2.2/2.6</number> sek. Po osiągnięciu maks. dystansu, trafieniu celu lub <recast>ponownym użyciu</recast> pocisk rozdziela się na dwa pociski pod kątem 90 stopni.<br><br>Zabicie jednostki za pomocą tej umiejętności przywraca <scaleMana><number of=\"TooltipManaRefund\">20/22.5/25/27.5/30</number> pkt. many</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Całkowite obrażenia",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Czas działania spowolnienia",
+                    "text": "1/1.4/1.8/2.2/2.6"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1,
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6
+                ],
+                "SplitTelegraphTime": [
+                    0.25
+                ],
+                "TooltipManaRefund": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+90% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% mocy umiejętności",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "VelkozQSplitActivate",
+                    "name": "Rozszczepienie Plazmowe",
+                    "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_q2.png",
+                    "ranks": 5,
+                    "range": [
+                        300
+                    ],
+                    "summary": "Użyj ponownie, aby rozszczepić pocisk pod kątem 90 stopni.",
+                    "description": "Użyj ponownie, aby rozszczepić pocisk pod kątem 90 stopni.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "VelkozQMissile",
+                            "speed": 1300,
+                            "width": 50,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "VelkozQMissileSplit",
+                            "speed": 2100,
+                            "width": 45,
+                            "castRange": [
+                                1100
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.251,
+            "missiles": [
+                {
+                    "spell": "VelkozQMissile",
+                    "speed": 1300,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "VelkozQMissileSplit",
+                    "speed": 2100,
+                    "width": 45,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VelkozW",
+            "name": "Wyłom Pustki",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                1050
+            ],
+            "summary": "Vel'Koz otwiera szczelinę do Pustki, która zadaje początkowe obrażenia na obszarze wybuchu. Po chwili następuje drugi wybuch.",
+            "description": "Vel'Koz otwiera szczelinę prowadzącą do pustki, zadając 30/50/70/90/110 (+20% mocy umiejętności) pkt. obrażeń magicznych. Następnie szczelina wybucha, zadając 45/75/105/135/165 (+25% mocy umiejętności) pkt. obrażeń magicznych.\nTa umiejętność ma 2 ładunki (18/17/16/15/14 sek. odnowienia).",
+            "markup": "Vel'Koz otwiera szczelinę prowadzącą do pustki, zadając <magicDamage><number of=\"InitialDamage\">30/50/70/90/110 (+20% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Następnie szczelina wybucha, zadając <magicDamage><number of=\"SecondaryDamage\">45/75/105/135/165 (+25% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Ta umiejętność ma 2 ładunki (18/17/16/15/14 sek. odnowienia).",
+            "levelUp": [
+                {
+                    "name": "Obrażenia początkowe",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Obrażenia wtórne",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Czas ładowania",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseInitialDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BaseSecondaryDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "30/50/70/90/110 (+20% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% mocy umiejętności",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "45/75/105/135/165 (+25% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% mocy umiejętności",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "VelkozWMissile",
+                    "speed": 1700,
+                    "width": 87.5,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VelkozE",
+            "name": "Tektoniczne Rozerwanie",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                810
+            ],
+            "summary": "Vel'Koz wywołuje wybuch, który wyrzuca wrogów w powietrze. Przeciwnicy znajdujący się bliżej zostaną dodatkowo nieco odrzuceni.",
+            "description": "Vel'Koz rozrywa pobliski obszar, sprawiając, że teren ten wybucha, podrzucając na 0.75 sek. i zadając 70/100/130/160/190 (+30% mocy umiejętności) pkt. obrażeń magicznych. Wrogowie w pobliżu Vel'Koza zostają odrzuceni zamiast podrzuceni.",
+            "markup": "Vel'Koz rozrywa pobliski obszar, sprawiając, że teren ten wybucha, <status>podrzucając</status> na <number of=\"StunDuration\">0.75</number> sek. i zadając <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Wrogowie w pobliżu Vel'Koza zostają <status>odrzuceni</status> zamiast <status>podrzuceni</status>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MaxDetonationTime": [
+                    0.55
+                ],
+                "MinDetonationTime": [
+                    0.25
+                ],
+                "MoveDistance": [
+                    225
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VelkozEMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                810
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VelkozR",
+            "name": "Promień Dezintegracji Istot Żywych",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1575
+            ],
+            "summary": "Vel'Koz wysyła promień podążający za kursorem przez 2,5 sek. i zadający obrażenia magiczne. Dekonstrukcja Organiczna analizuje wrogich bohaterów, w wyniku czego zamiast magicznych otrzymują oni obrażenia nieuchronne.",
+            "description": "Vel'Koz wyzwala promień energii, który podąża za kursorem, zadaje 450/700/950 (+125% mocy umiejętności) pkt. obrażeń magicznych w ciągu 2,5 sek. i spowalnia o 20%. Zadaje obrażenia nieuchronne wrogom, którzy krótko wcześniej otrzymali obrażenia od umiejętności biernej Dekonstrukcja Organiczna.\nPromień co jakiś czas nakłada na wrogów znajdujących się w nim ładunek Dekonstrukcji.",
+            "markup": "Vel'Koz wyzwala promień energii, który podąża za kursorem, zadaje <magicDamage><number of=\"TotalDamage\">450/700/950 (+125% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> w ciągu 2,5 sek. i <status>spowalnia</status> o 20%. Zadaje <trueDamage>obrażenia nieuchronne</trueDamage> wrogom, którzy krótko wcześniej otrzymali obrażenia od umiejętności biernej <spellName>Dekonstrukcja Organiczna</spellName>.<br><br>Promień co jakiś czas nakłada na wrogów znajdujących się w nim ładunek <keywordMajor>Dekonstrukcji</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Całkowite obrażenia",
+                    "text": "450/700/950"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "PassiveStacksToAddPerTick": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "450/700/950 (+125% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                450,
+                                700,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% mocy umiejętności",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2.6
+            ],
+            "castRange": [
+                1550
+            ],
+            "displayRange": [
+                1575
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Daleki zasięg",
+        "Efekty obszarowe"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01739
+        }
+    ],
+    "attack": {
+        "castTime": 0.31104198
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VelkozBasicAttack",
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "critical",
+            "spell": "VelkozCritAttack",
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "extra",
+            "spell": "VelkozBasicAttack2",
+            "spellSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VelkozBasicAttack3",
+            "spellSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

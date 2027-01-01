@@ -1,0 +1,1100 @@
+{
+    "id": 96,
+    "alias": "KogMaw",
+    "name": "Kog'Maw",
+    "title": "gura abisului",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/96.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 4.45,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 500,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.65,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 635,
+        "healthPerLevel": 99,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 325,
+        "manaPerLevel": 40,
+        "manaRegen": 1.75,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KogMawIcathianSurpriseReady",
+            "name": "Surpriză icathiană",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_icathiansurprise.png",
+            "ranks": 1,
+            "summary": "La 4 secunde după ce a murit, Kog'Maw explodează, provocându-le daune reale inamicilor din jur.",
+            "description": "Timp de 4 secunde după ce moare, Kog'Maw poate continua să se miște, se poate deplasa prin unități și primește 10% viteză de mișcare, valoare ce crește la 50% viteză de mișcare de-a lungul duratei. La final, explodează și le provoacă 140–650 (Nivel 1–18) daune reale inamicilor din apropiere.",
+            "markup": "Timp de <number of=\"TooltipPassiveDuration\">4</number> secunde după ce moare, Kog'Maw poate continua să se miște, se poate deplasa prin unități și primește <speed>10% viteză de mișcare</speed>, valoare ce crește la <speed><number of=\"TooltipPassiveMS\" times=\"100\" unit=\"%\">50%</number> viteză de mișcare</speed> de-a lungul duratei. La final, explodează și le provoacă <trueDamage><number of=\"PassiveDamage\">140–650 (Nivel 1–18)</number> daune reale</trueDamage> inamicilor din apropiere.",
+            "values": {
+                "TooltipPassiveDuration": [
+                    4
+                ],
+                "TooltipPassiveMS": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "140–650 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                140,
+                                170,
+                                200,
+                                230,
+                                260,
+                                290,
+                                320,
+                                350,
+                                380,
+                                410,
+                                440,
+                                470,
+                                500,
+                                530,
+                                560,
+                                590,
+                                620,
+                                650
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KogMawIcathianSurprise",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KogMawQ",
+            "name": "Salivă caustică",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_causticspittle.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "range": [
+                1175
+            ],
+            "summary": "Kog'Maw lansează un proiectil coroziv care provoacă daune magice și diminuează pentru scurt timp armura și rezistența la magie a țintei. În plus, Kog'Maw primește un bonus la viteza de atac.",
+            "description": "Pasivă: Kog'Maw primește 5/10/15/20/25% viteză de atac.\nActivă: Kog'Maw scuipă un proiectil coroziv care îi provoacă 80/125/170/215/260 (+90% AP) daune magice primului inamic lovit și îi reduce cu 16/20/24/28/32% armura și rezistența la magie timp de 4 secunde.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> Kog'Maw primește <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> viteză de atac</attackSpeed>.<br><br><spellActive>Activă:</spellActive> Kog'Maw scuipă un proiectil coroziv care îi provoacă <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% AP)</number> daune magice</magicDamage> primului inamic lovit și îi reduce cu <scaleArmor><number of=\"ShredAmount\" unit=\"%\">16/20/24/28/32%</number> armura</scaleArmor> și <scaleMR>rezistența la magie</scaleMR> timp de <number of=\"ShredDuration\">4</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Viteză de atac",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Daune",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Distrugere armură și rezistență la magie",
+                    "text": "16/20/24/28/32%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "AttackSpeed": [
+                    0.05,
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "ShredAmount": [
+                    16,
+                    20,
+                    24,
+                    28,
+                    32
+                ],
+                "ShredDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShredAmount": [
+                            15,
+                            18,
+                            21,
+                            24,
+                            27
+                        ]
+                    },
+                    "description": "Pasivă: Kog'Maw primește 5/10/15/20/25% viteză de atac.\nActivă: Kog'Maw scuipă un proiectil coroziv care îi provoacă 80/125/170/215/260 (+90% AP) daune magice primului inamic lovit și îi reduce cu 15/18/21/24/27% armura și rezistența la magie timp de 4 secunde.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> Kog'Maw primește <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> viteză de atac</attackSpeed>.<br><br><spellActive>Activă:</spellActive> Kog'Maw scuipă un proiectil coroziv care îi provoacă <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% AP)</number> daune magice</magicDamage> primului inamic lovit și îi reduce cu <scaleArmor><number of=\"ShredAmount\" unit=\"%\">15/18/21/24/27%</number> armura</scaleArmor> și <scaleMR>rezistența la magie</scaleMR> timp de <number of=\"ShredDuration\">4</number> secunde."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "ShredAmount": [
+                            15,
+                            17.5,
+                            20,
+                            22.5,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: Kog'Maw primește 5/10/15/20/25% viteză de atac.\nActivă: Kog'Maw scuipă un proiectil coroziv care îi provoacă 80/125/170/215/260 (+100% AP) daune magice primului inamic lovit și îi reduce cu 15/17.5/20/22.5/25% armura și rezistența la magie timp de 4 secunde.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> Kog'Maw primește <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> viteză de atac</attackSpeed>.<br><br><spellActive>Activă:</spellActive> Kog'Maw scuipă un proiectil coroziv care îi provoacă <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% AP)</number> daune magice</magicDamage> primului inamic lovit și îi reduce cu <scaleArmor><number of=\"ShredAmount\" unit=\"%\">15/17.5/20/22.5/25%</number> armura</scaleArmor> și <scaleMR>rezistența la magie</scaleMR> timp de <number of=\"ShredDuration\">4</number> secunde."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShredAmount": [
+                            15,
+                            18,
+                            21,
+                            24,
+                            27
+                        ]
+                    },
+                    "description": "Pasivă: Kog'Maw primește 5/10/15/20/25% viteză de atac.\nActivă: Kog'Maw scuipă un proiectil coroziv care îi provoacă 80/125/170/215/260 (+90% AP) daune magice primului inamic lovit și îi reduce cu 15/18/21/24/27% armura și rezistența la magie timp de 4 secunde.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> Kog'Maw primește <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> viteză de atac</attackSpeed>.<br><br><spellActive>Activă:</spellActive> Kog'Maw scuipă un proiectil coroziv care îi provoacă <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% AP)</number> daune magice</magicDamage> primului inamic lovit și îi reduce cu <scaleArmor><number of=\"ShredAmount\" unit=\"%\">15/18/21/24/27%</number> armura</scaleArmor> și <scaleMR>rezistența la magie</scaleMR> timp de <number of=\"ShredDuration\">4</number> secunde."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KogMawCausticSpittle",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                },
+                {
+                    "spell": "KogMawQ",
+                    "speed": 1650,
+                    "width": 70,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KogMawQMis",
+                    "speed": 1650,
+                    "width": 70,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KogMawBioArcaneBarrage",
+            "name": "Foc bio-ocult",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_bioarcanebarrage.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "range": [
+                530
+            ],
+            "summary": "Atacurile de bază ale lui Kog'Maw au raza de acțiune mai mare și provoacă daune magice egale cu un procent din viața maximă a țintei la impact.",
+            "description": "Kog'Maw primește 130/150/170/190/210 rază de atac, iar atacurile sale provoacă daune magice suplimentare în valoare de 3/3.75/4.5/5.25/6% (+1.5% / 100 AP) din viața maximă la impact timp de 8 secunde.",
+            "details": "Provoacă maximum 100 daune magice împotriva monștrilor.",
+            "markup": "Kog'Maw primește <number of=\"Range\">130/150/170/190/210</number> rază de atac, iar atacurile sale provoacă <magicDamage>daune magice suplimentare în valoare de <number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">3/3.75/4.5/5.25/6% (+1.5% / 100 AP)</number> din viața maximă</magicDamage>  <OnHit>la impact</OnHit> timp de <number of=\"Duration\">8</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Rază",
+                    "text": "130/150/170/190/210"
+                },
+                {
+                    "name": "Daune din viața maximă",
+                    "text": "3/3.75/4.5/5.25/6%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.015
+                ],
+                "Duration": [
+                    8
+                ],
+                "MaxHealthDamage": [
+                    3,
+                    3.75,
+                    4.5,
+                    5.25,
+                    6
+                ],
+                "MonsterDamageCap": [
+                    100
+                ],
+                "Range": [
+                    130,
+                    150,
+                    170,
+                    190,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "3/3.75/4.5/5.25/6% (+1.5% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.0375,
+                                0.045,
+                                0.0525,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 AP",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2.5,
+                            3,
+                            3.5,
+                            4,
+                            4.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2.5/3/3.5/4/4.5% (+1.5% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.025,
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 AP",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw primește 130/150/170/190/210 rază de atac, iar atacurile sale provoacă daune magice suplimentare în valoare de 2.5/3/3.5/4/4.5% (+1.5% / 100 AP) din viața maximă la impact timp de 8 secunde.",
+                    "markup": "Kog'Maw primește <number of=\"Range\">130/150/170/190/210</number> rază de atac, iar atacurile sale provoacă <magicDamage>daune magice suplimentare în valoare de <number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.5% / 100 AP)</number> din viața maximă</magicDamage>  <OnHit>la impact</OnHit> timp de <number of=\"Duration\">8</number> secunde."
+                },
+                "CHERRY": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2,
+                            2.75,
+                            3.5,
+                            4.25,
+                            5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2/2.75/3.5/4.25/5% (+1.5% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 AP",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw primește 130/150/170/190/210 rază de atac, iar atacurile sale provoacă daune magice suplimentare în valoare de 2/2.75/3.5/4.25/5% (+1.5% / 100 AP) din viața maximă la impact timp de 8 secunde.",
+                    "markup": "Kog'Maw primește <number of=\"Range\">130/150/170/190/210</number> rază de atac, iar atacurile sale provoacă <magicDamage>daune magice suplimentare în valoare de <number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+1.5% / 100 AP)</number> din viața maximă</magicDamage>  <OnHit>la impact</OnHit> timp de <number of=\"Duration\">8</number> secunde."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2.5,
+                            3,
+                            3.5,
+                            4,
+                            4.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2.5/3/3.5/4/4.5% (+1.5% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.025,
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 AP",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw primește 130/150/170/190/210 rază de atac, iar atacurile sale provoacă daune magice suplimentare în valoare de 2.5/3/3.5/4/4.5% (+1.5% / 100 AP) din viața maximă la impact timp de 8 secunde.",
+                    "markup": "Kog'Maw primește <number of=\"Range\">130/150/170/190/210</number> rază de atac, iar atacurile sale provoacă <magicDamage>daune magice suplimentare în valoare de <number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.5% / 100 AP)</number> din viața maximă</magicDamage>  <OnHit>la impact</OnHit> timp de <number of=\"Duration\">8</number> secunde."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KogMawBioArcaneBarrageAttack",
+                    "speed": 1800,
+                    "width": 100,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                530
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KogMawVoidOoze",
+            "name": "Mâzga Vidului",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_voidooze.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                55,
+                70,
+                85,
+                100
+            ],
+            "costText": "40/55/70/85/100 Mană",
+            "range": [
+                1200
+            ],
+            "summary": "Kog'Maw secretă o substanță purulentă care provoacă daune tuturor inamicilor prin care trece și lasă o dâră ce încetinește inamicii pe care îi atinge.",
+            "description": "Kog'Maw scuipă fiere, provocând 70/110/150/190/230 (+65% AP) daune magice și lăsând în urmă o dâră de mâzgă timp de 3 secunde. Inamicii din mâzgă sunt încetiniți cu 40/45/50/55/60%.",
+            "markup": "Kog'Maw scuipă fiere, provocând <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+65% AP)</number> daune magice</magicDamage> și lăsând în urmă o dâră de mâzgă timp de <number of=\"TrailDuration\">3</number> secunde. Inamicii din mâzgă sunt <status>încetiniți</status> cu <number of=\"SlowAmount\" unit=\"%\">40/45/50/55/60%</number>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "40/55/70/85/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "SlowAmount": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "SlowAmount": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw scuipă fiere, provocând 70/110/150/190/230 (+100% AP) daune magice și lăsând în urmă o dâră de mâzgă timp de 3 secunde. Inamicii din mâzgă sunt încetiniți cu 20/30/40/50/60%.",
+                    "markup": "Kog'Maw scuipă fiere, provocând <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+100% AP)</number> daune magice</magicDamage> și lăsând în urmă o dâră de mâzgă timp de <number of=\"TrailDuration\">3</number> secunde. Inamicii din mâzgă sunt <status>încetiniți</status> cu <number of=\"SlowAmount\" unit=\"%\">20/30/40/50/60%</number>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KogMawVoidOozeMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1360
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KogMawLivingArtillery",
+            "name": "Artilerie vie",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_livingartillery.png",
+            "ranks": 3,
+            "cooldown": [
+                2,
+                1.5,
+                1
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "range": [
+                1300,
+                1550,
+                1800
+            ],
+            "summary": "Kog'Maw lansează pe o distanță foarte mare un proiectil care provoacă daune magice (daunele cresc considerabil împotriva inamicilor cu viață puțină) și dezvăluie țintele necamuflate. Dacă folosește ''Artileria vie'' de mai multe ori pe o durată scurtă, costul în mană al fiecărui proiectil crește.",
+            "description": "Kog'Maw trage cu acid într-o zonă, provocând daune magice în valoare de 100/140/180 (+35/40/45% AP) (+75% AD bonus) plus 0.833% pentru fiecare 1% din viața lipsă și dezvăluind inamicii loviți timp de 2 secunde. Inamicii care au sub 40% viață suferă 200/280/360 (+70/80/90% AP) (+150% AD bonus) daune magice.\nLoviturile ulterioare în decurs de 8 secunde costă încă 40 mană (maximum 400 mană).",
+            "markup": "Kog'Maw trage cu acid într-o zonă, provocând <magicDamage>daune magice în valoare de <number of=\"BaseDamageCalc\">100/140/180 (+35/40/45% AP) (+75% AD bonus)</number> plus <number of=\"TooltipMissingHealthDamageAmp\" unit=\"%\">0.833%</number> pentru fiecare 1% din viața lipsă</magicDamage> și dezvăluind inamicii loviți timp de 2 secunde. Inamicii care au sub <healing>40% viață</healing> suferă <magicDamage><number of=\"MaxDamageCalc\">200/280/360 (+70/80/90% AP) (+150% AD bonus)</number> daune magice</magicDamage>.<br><br>Loviturile ulterioare în decurs de <number of=\"ManaCostDuration\">8</number> secunde costă încă <scaleMana><number of=\"BaseCost\">40</number> mană</scaleMana> (maximum <scaleMana><number of=\"ManaCostCap\">400</number> mană</scaleMana>).",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "Rază",
+                    "text": "1300/1550/1800"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "2/1.5/1"
+                },
+                {
+                    "name": "Raport total puterea abilităților",
+                    "text": "35/40/45%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "BaseCost": [
+                    40
+                ],
+                "Damage": [
+                    100,
+                    140,
+                    180
+                ],
+                "FinalDamageMult": [
+                    2
+                ],
+                "ManaCostCap": [
+                    400
+                ],
+                "ManaCostDuration": [
+                    8
+                ],
+                "MaxExtraCost": [
+                    360
+                ],
+                "MidDamageMult": [
+                    1.5
+                ],
+                "Range": [
+                    130,
+                    155,
+                    180
+                ],
+                "TooltipMissingHealthDamageAmp": [
+                    0.83333
+                ],
+                "VisionDebuffDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "BaseDamageCalc": {
+                    "text": "100/140/180 (+35/40/45% AP) (+75% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35/40/45% AP",
+                            "values": [
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% AD bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "200/280/360 (+70/80/90% AP) (+150% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                280,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/80/90% AP",
+                            "values": [
+                                0.7,
+                                0.8,
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% AD bonus",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MidDamageCalc": {
+                    "text": "150/210/270 (+52.5/60/67.5% AP) (+112.5% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                210,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "52.5/60/67.5% AP",
+                            "values": [
+                                0.525,
+                                0.6,
+                                0.675
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "112.5% AD bonus",
+                            "values": [
+                                1.125
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.55,
+                            0.6,
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamageCalc": {
+                            "text": "100/140/180 (+55/60/65% AP) (+75% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55/60/65% AP",
+                                    "values": [
+                                        0.55,
+                                        0.6,
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% AD bonus",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageCalc": {
+                            "text": "200/280/360 (+110/120/130% AP) (+150% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        280,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110/120/130% AP",
+                                    "values": [
+                                        1.1,
+                                        1.2,
+                                        1.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% AD bonus",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MidDamageCalc": {
+                            "text": "150/210/270 (+82.5/90/97.5% AP) (+112.5% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        210,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "82.5/90/97.5% AP",
+                                    "values": [
+                                        0.825,
+                                        0.9,
+                                        0.975
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "112.5% AD bonus",
+                                    "values": [
+                                        1.125
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw trage cu acid într-o zonă, provocând daune magice în valoare de 100/140/180 (+55/60/65% AP) (+75% AD bonus) plus 0.833% pentru fiecare 1% din viața lipsă și dezvăluind inamicii loviți timp de 2 secunde. Inamicii care au sub 40% viață suferă 200/280/360 (+110/120/130% AP) (+150% AD bonus) daune magice.\nLoviturile ulterioare în decurs de 8 secunde costă încă 40 mană (maximum 400 mană).",
+                    "markup": "Kog'Maw trage cu acid într-o zonă, provocând <magicDamage>daune magice în valoare de <number of=\"BaseDamageCalc\">100/140/180 (+55/60/65% AP) (+75% AD bonus)</number> plus <number of=\"TooltipMissingHealthDamageAmp\" unit=\"%\">0.833%</number> pentru fiecare 1% din viața lipsă</magicDamage> și dezvăluind inamicii loviți timp de 2 secunde. Inamicii care au sub <healing>40% viață</healing> suferă <magicDamage><number of=\"MaxDamageCalc\">200/280/360 (+110/120/130% AP) (+150% AD bonus)</number> daune magice</magicDamage>.<br><br>Loviturile ulterioare în decurs de <number of=\"ManaCostDuration\">8</number> secunde costă încă <scaleMana><number of=\"BaseCost\">40</number> mană</scaleMana> (maximum <scaleMana><number of=\"ManaCostCap\">400</number> mană</scaleMana>)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1300,
+                1550,
+                1800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Atacuri automate"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01211
+        }
+    ],
+    "attack": {
+        "castTime": 0.24996002,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KogMawBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "KogMawCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "KogMawBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

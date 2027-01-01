@@ -1,0 +1,964 @@
+{
+    "id": 131,
+    "alias": "Diana",
+    "name": "ديانا",
+    "title": "احتقار القمر",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/131.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 31,
+        "armorPerLevel": 4.2999997,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 109,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 375,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DianaPassive",
+            "name": "نصل القمر الفضي",
+            "icon": "game/assets/characters/diana/hud/icons2d/diana_passive_lunarblade.png",
+            "ranks": 1,
+            "cooldown": [
+                28
+            ],
+            "summary": "يشطر كل ثالث هجوم الأعداء في الجوار لإلحاق ضرر سحر إضافي. بعد إلقاء تعويذة، تكسب ديانا سرعة هجوم لمدة 5 ثواني.",
+            "description": "تكسب ديانا 15–35% (المستوى 1–18) سرعة هجوم، تزداد إلى 45–105% (المستوى 1–18) لمدة 5ث بعد استخدام قدرة ما.\nتشطر كل ضربة ثالثة الأعداء المجاورين لإلحاق زيادة 20–220 (المستوى 1–18) (+50% قوة القدرة) ضرر سحر.",
+            "details": "يلحق نصل القمر الفضي 270% ضررًا بالأبطال.",
+            "markup": "تكسب ديانا <attackSpeed><number of=\"BonusAS\" times=\"100\" unit=\"%\">15–35% (المستوى 1–18)</number> سرعة هجوم</attackSpeed>، تزداد إلى <attackSpeed><number of=\"EmpoweredAS\" times=\"100\" unit=\"%\">45–105% (المستوى 1–18)</number></attackSpeed> لمدة <number of=\"BuffDuration\">5</number>ث بعد استخدام قدرة ما.<br><br>تشطر كل ضربة ثالثة الأعداء المجاورين لإلحاق زيادة <magicDamage><number of=\"CleaveDamage\">20–220 (المستوى 1–18) (+50% قوة القدرة)</number> ضرر سحر</magicDamage>.",
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AttackCount": [
+                    3
+                ],
+                "AttackSpeedValue": [
+                    0.3
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "MonsterMod": [
+                    2.7
+                ]
+            },
+            "formulas": {
+                "BonusAS": {
+                    "text": "15–35% (المستوى 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.161765,
+                                0.173529,
+                                0.185294,
+                                0.197059,
+                                0.208824,
+                                0.220588,
+                                0.232353,
+                                0.244118,
+                                0.255882,
+                                0.267647,
+                                0.279412,
+                                0.291176,
+                                0.302941,
+                                0.314706,
+                                0.326471,
+                                0.338235,
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "CleaveDamage": {
+                    "text": "20–220 (المستوى 1–18) (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                110,
+                                125,
+                                140,
+                                155,
+                                170,
+                                195,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredAS": {
+                    "text": "45–105% (المستوى 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.45,
+                                0.485294,
+                                0.520588,
+                                0.555882,
+                                0.591176,
+                                0.626471,
+                                0.661765,
+                                0.697059,
+                                0.732353,
+                                0.767647,
+                                0.802941,
+                                0.838235,
+                                0.873529,
+                                0.908824,
+                                0.944118,
+                                0.979412,
+                                1.01471,
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "CleaveDamage": {
+                            "text": "20–220 (المستوى 1–18) (+85% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40,
+                                        45,
+                                        55,
+                                        65,
+                                        75,
+                                        85,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        195,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "85% قوة القدرة",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تكسب ديانا 15–35% (المستوى 1–18) سرعة هجوم، تزداد إلى 45–105% (المستوى 1–18) لمدة 5ث بعد استخدام قدرة ما.\nتشطر كل ضربة ثالثة الأعداء المجاورين لإلحاق زيادة 20–220 (المستوى 1–18) (+85% قوة القدرة) ضرر سحر.",
+                    "markup": "تكسب ديانا <attackSpeed><number of=\"BonusAS\" times=\"100\" unit=\"%\">15–35% (المستوى 1–18)</number> سرعة هجوم</attackSpeed>، تزداد إلى <attackSpeed><number of=\"EmpoweredAS\" times=\"100\" unit=\"%\">45–105% (المستوى 1–18)</number></attackSpeed> لمدة <number of=\"BuffDuration\">5</number>ث بعد استخدام قدرة ما.<br><br>تشطر كل ضربة ثالثة الأعداء المجاورين لإلحاق زيادة <magicDamage><number of=\"CleaveDamage\">20–220 (المستوى 1–18) (+85% قوة القدرة)</number> ضرر سحر</magicDamage>."
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "DianaQ",
+            "name": "ضربة الهلال",
+            "icon": "game/assets/characters/diana/hud/icons2d/diana_q_moonsedge.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                900
+            ],
+            "summary": "تطلق عنان صاعقة من الطاقة القمرية ضمن قوس، فتلحق ضرر سحر.\nتضع الأعداء المصابين تحت تأثير ضوء القمر، حيث تكشفهم إن لم يكونوا في متخفين لمدة 3 ثوان.",
+            "description": "تطلق ديانا مسار مقوسًا من الطاقة القمرية، مسببة 70/105/140/175/210 (+70% قوة القدرة) ضرر سحري و معلمة بـ ضوء القمر لمدة 3 ثوان.\nضوء القمر يظهر الأعداء الغير متخفين.",
+            "markup": "تطلق ديانا مسار مقوسًا من الطاقة القمرية، مسببة <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+70% قوة القدرة)</number> ضرر سحري</magicDamage> و معلمة بـ <keywordMajor>ضوء القمر</keywordMajor> لمدة <number of=\"MoonlightDuration\">3</number> ثوان. <br><br><keywordMajor>ضوء القمر</keywordMajor> يظهر الأعداء الغير <keywordStealth>متخفين</keywordStealth>.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "70/105/140/175/210"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MoonlightDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "DianaQInnerMissile",
+                    "movement": "curve",
+                    "speed": 1900,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "DianaQOuterMissile",
+                    "movement": "curve",
+                    "speed": 2100,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DianaOrbs",
+            "name": "الشلال الشاحب",
+            "icon": "game/assets/characters/diana/hud/icons2d/diana_w_lunarshower.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                13.5,
+                12,
+                10.5,
+                9
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 المانا",
+            "range": [
+                800
+            ],
+            "summary": "تنشر ديانا ثلاث كرات في مدار تنفجر لدى ملامسة الأعداء لإلحاق ضرر في منطقة معينة. كما تكسب درعًا مؤقتًا يمتص الضرر. وإن انفجرت كرتها الثالثة، يكسب الدرع قوة إضافية. كما تكسب درعًا مؤقتًا يمتص الضرر. وإن انفجرت كرتها الثالثة، يكسب الدرع قوة إضافية.",
+            "description": "تشكل ديانا ثلاث كرات تدور في مدار لمدة 5ث تنفجر عند التماس، تلحق كلٌ منها 20/32/44/56/68 (+18% قوة القدرة) ضرر سحر، حتى حدٍ أقصاه 60/96/132/168/204 (+54% قوة القدرة) من الضرر.\nتكسب ديانا كذلك 45/60/75/90/105 (+30% قوة القدرة) (+14% الصحة الإضافية) درع لنفس المدة. عند انفجار الكرة الأخيرة، تكسب ديانا 45/60/75/90/105 (+30% قوة القدرة) (+14% الصحة الإضافية) درع إضافي وتجدد مدته.",
+            "markup": "تشكل ديانا ثلاث كرات تدور في مدار لمدة <number of=\"ShieldDuration\">5</number>ث تنفجر عند التماس، تلحق كلٌ منها <magicDamage><number of=\"TotalDamage\">20/32/44/56/68 (+18% قوة القدرة)</number> ضرر سحر</magicDamage>، حتى حدٍ أقصاه <magicDamage><number of=\"TotalMaxDamage\">60/96/132/168/204 (+54% قوة القدرة)</number> من الضرر</magicDamage>.<br><br>تكسب ديانا كذلك <shield><number of=\"ShieldValue\">45/60/75/90/105 (+30% قوة القدرة) (+14% الصحة الإضافية)</number> درع</shield> لنفس المدة. عند انفجار الكرة الأخيرة، تكسب ديانا <shield><number of=\"ShieldValue\">45/60/75/90/105 (+30% قوة القدرة) (+14% الصحة الإضافية)</number> درع</shield> إضافي وتجدد مدته.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "20/32/44/56/68"
+                },
+                {
+                    "name": "مقدار الدرع",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "15/13.5/12/10.5/9"
+                }
+            ],
+            "values": {
+                "OrbAPRatio": [
+                    0.18
+                ],
+                "OrbDamage": [
+                    20,
+                    32,
+                    44,
+                    56,
+                    68
+                ],
+                "ShieldAPRatio": [
+                    0.3
+                ],
+                "ShieldBHPRatio": [
+                    0.14
+                ],
+                "ShieldBase": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "ShieldValue": {
+                    "text": "45/60/75/90/105 (+30% قوة القدرة) (+14% الصحة الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "14% الصحة الإضافية",
+                            "values": [
+                                0.14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/32/44/56/68 (+18% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                32,
+                                44,
+                                56,
+                                68
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "18% قوة القدرة",
+                            "values": [
+                                0.18
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "60/96/132/168/204 (+54% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                96,
+                                132,
+                                168,
+                                204
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "54% قوة القدرة",
+                            "values": [
+                                0.54
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldBase": [
+                            60,
+                            85,
+                            110,
+                            135,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValue": {
+                            "text": "60/85/110/135/160 (+30% قوة القدرة) (+14% الصحة الإضافية)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% قوة القدرة",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "14% الصحة الإضافية",
+                                    "values": [
+                                        0.14
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تشكل ديانا ثلاث كرات تدور في مدار لمدة 5ث تنفجر عند التماس، تلحق كلٌ منها 20/32/44/56/68 (+18% قوة القدرة) ضرر سحر، حتى حدٍ أقصاه 60/96/132/168/204 (+54% قوة القدرة) من الضرر.\nتكسب ديانا كذلك 60/85/110/135/160 (+30% قوة القدرة) (+14% الصحة الإضافية) درع لنفس المدة. عند انفجار الكرة الأخيرة، تكسب ديانا 60/85/110/135/160 (+30% قوة القدرة) (+14% الصحة الإضافية) درع إضافي وتجدد مدته.",
+                    "markup": "تشكل ديانا ثلاث كرات تدور في مدار لمدة <number of=\"ShieldDuration\">5</number>ث تنفجر عند التماس، تلحق كلٌ منها <magicDamage><number of=\"TotalDamage\">20/32/44/56/68 (+18% قوة القدرة)</number> ضرر سحر</magicDamage>، حتى حدٍ أقصاه <magicDamage><number of=\"TotalMaxDamage\">60/96/132/168/204 (+54% قوة القدرة)</number> من الضرر</magicDamage>.<br><br>تكسب ديانا كذلك <shield><number of=\"ShieldValue\">60/85/110/135/160 (+30% قوة القدرة) (+14% الصحة الإضافية)</number> درع</shield> لنفس المدة. عند انفجار الكرة الأخيرة، تكسب ديانا <shield><number of=\"ShieldValue\">60/85/110/135/160 (+30% قوة القدرة) (+14% الصحة الإضافية)</number> درع</shield> إضافي وتجدد مدته."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "DianaOrbsMissile",
+                    "movement": "circle"
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "DianaTeleport",
+            "name": "الاندفاع القمري",
+            "icon": "game/assets/characters/diana/hud/icons2d/diana_e_fasterthanlight.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 المانا",
+            "range": [
+                825
+            ],
+            "summary": "تصبح التجسيد الحي للقمر الساعي للانتقام، فتندفع نحو عدو وتلحق به ضرر سحري.\nلا يمتلك الاندفاع القمري فترة تبريد لدى استخدامه للاندفاع نحو عدو مصاب بضوء القمر. يتم نزع مثبط ضوء القمر من بقية الأعداء بغض النظر عما إذا كانوا مستهدفين بالاندفاع القمري.",
+            "description": "تصبح ديانا القمر المنتقم، وتندفع نحو عدو لإلحاق 50/70/90/110/130 (+60% قوة القدرة) ضرر سحري. إذا كان الهدف مصابًا بـ ضوء القمر، تتجدد فترة تبريد هذه القدرة.",
+            "markup": "تصبح ديانا القمر المنتقم، وتندفع نحو عدو لإلحاق <magicDamage><number of=\"TotalDamage\">50/70/90/110/130 (+60% قوة القدرة)</number> ضرر سحري</magicDamage>. إذا كان الهدف مصابًا بـ <keywordMajor>ضوء القمر</keywordMajor>، تتجدد فترة تبريد هذه القدرة.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "50/70/90/110/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "CDResetTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/70/90/110/130 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DianaR",
+            "name": "سقوط القمر",
+            "icon": "game/assets/characters/diana/hud/icons2d/diana_r_moonfall.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                475
+            ],
+            "summary": "تكشف ديانا كل الأعداء المجاورين وتسحبهم وتبطئهم.\nإذا سحبت ديانا بطلًا معاديًا أو أكثر، يسقط ضوء القمر عليها بعد برهةٍ قصيرة، فيلحق ضرر سحر في منطقة حولها، ويزداد عن كل هدف بعد الهدف الأول المسحوب.",
+            "description": "ديانا تجذب، تبطئ بنسبة 40/50/60%، وتكشف الأعداء القريبين لمدة 2 ثوان.\nإذا أصابت ديانا على الأقل بطل عدو واحد، تستدعي القمر، مسببة 200/300/400 (+60% قوة القدرة) ضرر سحري بالإضافة إلى 35/60/85 (+15% قوة القدرة) لكل بطل مجذوب بعد الأول، حتى أقصى 175/300/425 (+75% قوة القدرة) ضرر إضافي.",
+            "markup": "ديانا <status>تجذب</status>، <status>تبطئ</status> بنسبة <number of=\"SlowTooltip\" unit=\"%\">40/50/60%</number>، وتكشف الأعداء القريبين لمدة <number of=\"SlowDuration\">2</number> ثوان.<br><br>إذا أصابت ديانا على الأقل بطل عدو واحد، تستدعي القمر، مسببة <magicDamage><number of=\"RExplosionDamage\">200/300/400 (+60% قوة القدرة)</number> ضرر سحري</magicDamage> بالإضافة إلى <magicDamage><number of=\"RMultiHitAmplification\">35/60/85 (+15% قوة القدرة)</number></magicDamage> لكل بطل مجذوب بعد الأول، حتى أقصى <magicDamage><number of=\"MaxDamage\">175/300/425 (+75% قوة القدرة)</number> ضرر إضافي</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "100/90/80"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    200,
+                    300,
+                    400
+                ],
+                "Delay": [
+                    1
+                ],
+                "MultihitAmp": [
+                    35,
+                    60,
+                    85
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPotency": [
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "SlowTooltip": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "175/300/425 (+75% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                300,
+                                425
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% قوة القدرة",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "RExplosionDamage": {
+                    "text": "200/300/400 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "RMultiHitAmplification": {
+                    "text": "35/60/85 (+15% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% قوة القدرة",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            350,
+                            550,
+                            750
+                        ]
+                    },
+                    "formulas": {
+                        "RExplosionDamage": {
+                            "text": "350/550/750 (+60% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        550,
+                                        750
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% قوة القدرة",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ديانا تجذب، تبطئ بنسبة 40/50/60%، وتكشف الأعداء القريبين لمدة 2 ثوان.\nإذا أصابت ديانا على الأقل بطل عدو واحد، تستدعي القمر، مسببة 350/550/750 (+60% قوة القدرة) ضرر سحري بالإضافة إلى 35/60/85 (+15% قوة القدرة) لكل بطل مجذوب بعد الأول، حتى أقصى 175/300/425 (+75% قوة القدرة) ضرر إضافي.",
+                    "markup": "ديانا <status>تجذب</status>، <status>تبطئ</status> بنسبة <number of=\"SlowTooltip\" unit=\"%\">40/50/60%</number>، وتكشف الأعداء القريبين لمدة <number of=\"SlowDuration\">2</number> ثوان.<br><br>إذا أصابت ديانا على الأقل بطل عدو واحد، تستدعي القمر، مسببة <magicDamage><number of=\"RExplosionDamage\">350/550/750 (+60% قوة القدرة)</number> ضرر سحري</magicDamage> بالإضافة إلى <magicDamage><number of=\"RMultiHitAmplification\">35/60/85 (+15% قوة القدرة)</number></magicDamage> لكل بطل مجذوب بعد الأول، حتى أقصى <magicDamage><number of=\"MaxDamage\">175/300/425 (+75% قوة القدرة)</number> ضرر إضافي</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "دفقات ضرر",
+        "اندفاع"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01595
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.01571
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DianaBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "DianaBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "DianaBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "DianaBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "DianaBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "DianaBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

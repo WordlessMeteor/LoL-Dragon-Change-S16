@@ -1,0 +1,578 @@
+{
+    "id": 60045,
+    "alias": "Jade_Veigar",
+    "name": "فيغار",
+    "title": "سيد الشر القزم",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60045.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 19.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.65,
+        "attackDamagePerLevel": 2.65,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 437,
+        "healthPerLevel": 82,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 55,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VeigarPassive",
+            "name": "التوازن",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigar_entropy.png",
+            "ranks": 1,
+            "summary": "يزداد تجدد المانا لدى فيغار بناءً على مقدار المانا الناقصة لديه.",
+            "description": "يكسب فيغار ما يصل إلى 100% من تجدد المانا الإضافي بناءً على مقدار المانا الناقصة لديه.",
+            "markup": "يكسب فيغار ما يصل إلى <scaleMana><number of=\"MaximumRegenPercent\" unit=\"%\">100%</number> من تجدد المانا الإضافي</scaleMana> بناءً على مقدار المانا الناقصة لديه.",
+            "values": {
+                "MaximumRegenPercent": [
+                    100
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VeigarBalefulStrike",
+            "name": "الضربة المهلكة",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarbalefulstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 المانا",
+            "range": [
+                650
+            ],
+            "summary": "يطلق طاقة مظلمة على العدو المستهدف ملحقًا ضرر سحر. إذا تم قتل وحدة، يكسب فيغار مقدارًا من قوة القدرة بشكل دائم.",
+            "description": "تأثير نشط: يطلق فيغار طاقة مظلمة نحو العدو المستهدف فيلحق 80/125/170/215/260 (+65% قوة القدرة) ضرر سحر. إذا قتل الهدف، يكسب فيغار 1 قوة قدرة. وتتضاعف هذه الزيادة ضد الأبطال والأتباع الكبار والوحوش الكبيرة.\nتأثير كامن: يكسب فيغار 1/2/3/4/5 قوة قدرة عندما يقتل بطلًا عبر أي مصدر ضرر.\nقوة القدرة الإضافية: +@f1@",
+            "markup": "<spellActive>تأثير نشط: </spellActive>يطلق فيغار طاقة مظلمة نحو العدو المستهدف فيلحق <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+65% قوة القدرة)</number> ضرر سحر</magicDamage>. إذا قتل الهدف، يكسب فيغار <magicDamage><number of=\"APPerStack\">1</number> قوة قدرة</magicDamage>. وتتضاعف هذه الزيادة ضد الأبطال والأتباع الكبار والوحوش الكبيرة.<br><br><spellPassive>تأثير كامن: </spellPassive>يكسب فيغار <magicDamage><number of=\"APPerKill\">1/2/3/4/5</number> قوة قدرة</magicDamage> عندما يقتل بطلًا عبر أي مصدر ضرر.<br><br><magicDamage>قوة القدرة الإضافية: +@f1@</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "قوة القدرة لكل قتل",
+                    "text": "1/2/3/4/5"
+                }
+            ],
+            "values": {
+                "APPerKill": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "APPerStack": [
+                    1
+                ],
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+65% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% قوة القدرة",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarBalefulStrike",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_VeigarBalefulStrikeDisplay",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VeigarDarkMatter",
+            "name": "المادة المظلمة",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigardarkmatter.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 المانا",
+            "range": [
+                950
+            ],
+            "summary": "يستدعي فيغار كتلة هائلة من المادة المظلمة كي تسقط من السماء على الموقع المستهدف، فتلحق ضرر سحر لدى هبوطها.",
+            "description": "بعد 1.2ث، تسقط المادة المظلمة من السماء على الموقع المستهدف، فتلحق 120/170/220/270/320 (+100% قوة القدرة) ضرر سحر.",
+            "markup": "بعد <number of=\"ImpactDelay\">1.2</number>ث، تسقط المادة المظلمة من السماء على الموقع المستهدف، فتلحق <magicDamage><number of=\"TotalDamage\">120/170/220/270/320 (+100% قوة القدرة)</number> ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "120/170/220/270/320"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    120,
+                    170,
+                    220,
+                    270,
+                    320
+                ],
+                "ImpactDelay": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220/270/320 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220,
+                                270,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VeigarEventHorizon",
+            "name": "أفق الحدث",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigareventhorizon.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 المانا",
+            "range": [
+                725
+            ],
+            "summary": "يلوي فيغار حواف الفضاء حول موقع الهدف لمدة 3 ثوان، مما يصعق الأعداء الذين يمرون في نطاقه لفترة قصيرة.",
+            "description": "يلوي فيغار حواف الفضاء حول موقع الهدف لمدة 3ث، مما يصعق الأعداء الذين يمرون في نطاقه لمدة 1.5/1.75/2/2.25/2.5ث.",
+            "details": "لا يمكن صعق الأعداء سوى مرة واحدة مع كل إلقاء لقدرة أفق الحدث.",
+            "markup": "يلوي فيغار حواف الفضاء حول موقع الهدف لمدة <number of=\"CageDuration\">3</number>ث، مما <status>يصعق</status> الأعداء الذين يمرون في نطاقه لمدة <number of=\"StunDuration\">1.5/1.75/2/2.25/2.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "مدة الصعق",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "CageDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VeigarR",
+            "name": "الانفجار الأول",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarprimordialburst.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                125,
+                175,
+                225
+            ],
+            "costText": "125/175/225 المانا",
+            "range": [
+                650
+            ],
+            "summary": "يفجر بطل العدو المستهدف، فيلحق قدرًا أساسيًا كبيرًا من ضرر السحر بالإضافة إلى 80% من قوة قدرة الهدف.",
+            "description": "يفجر فيغار بطلًا معاديًا، فيلحق 250/375/500 (+120% قوة القدرة) بالإضافة إلى 80% من قوة قدرة الهدف على شكل ضرر سحر.",
+            "markup": "يفجر فيغار بطلًا معاديًا، فيلحق <magicDamage><number of=\"MinDamage\">250/375/500 (+120% قوة القدرة)</number> بالإضافة إلى <number of=\"EnemyAPRatio\" times=\"100\" unit=\"%\">80%</number> من قوة قدرة الهدف على شكل ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "250/375/500"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "130/110/90"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "125/175/225"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    250,
+                    375,
+                    500
+                ],
+                "EnemyAPRatio": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinDamage": {
+                    "text": "250/375/500 (+120% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                375,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% قوة القدرة",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarR",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "كاري فائق",
+        "دفقات ضرر"
+    ],
+    "attack": {
+        "castTime": 0.3055,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VeigarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VeigarCritAttack",
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VeigarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

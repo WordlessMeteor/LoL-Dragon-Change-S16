@@ -1,0 +1,750 @@
+{
+    "id": 60105,
+    "alias": "Jade_Fizz",
+    "name": "フィズ",
+    "title": "波間のトリックスター",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60105.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 20.1,
+        "armorPerLevel": 3.4,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 86,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.3100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FizzPassive",
+            "name": "シーファイター",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpassive.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                600
+            ],
+            "summary": "ユニットをすり抜けて移動でき、通常攻撃から受ける物理ダメージが減少する。",
+            "description": "ユニットをすり抜けて移動でき、通常攻撃から受けるダメージが4/6/8/10/12/14 (レベル 1/4/7/10/13/16)減少する。",
+            "markup": "ユニットをすり抜けて移動でき、通常攻撃から受けるダメージが<number of=\"DamageReductionCalc\">4/6/8/10/12/14 (レベル 1/4/7/10/13/16)</number>減少する。",
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4/6/8/10/12/14 (レベル 1/4/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                12,
+                                12,
+                                12,
+                                14,
+                                14,
+                                14
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FizzQ",
+            "name": "ウニトゲストライク",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpiercingstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                550
+            ],
+            "summary": "対象を攻撃しながら走り抜け、魔法ダメージを与えて、通常攻撃時効果を適用する。",
+            "description": "対象に向かって突撃して反対側へ突き抜け、通常攻撃のダメージに加えて10/40/70/100/130 (+40% 魔力)の魔法ダメージを与える。このスキルは通常攻撃時効果を発動させる。",
+            "markup": "対象に向かって突撃して反対側へ突き抜け、通常攻撃のダメージに加えて<magicDamage><number of=\"QDamage\">10/40/70/100/130 (+40% 魔力)</number>の魔法ダメージ</magicDamage>を与える。このスキルは通常攻撃時効果を発動させる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "DashDistance": [
+                    600
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/40/70/100/130 (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FizzW",
+            "name": "シートライデント",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzseastonepassive.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                600
+            ],
+            "summary": "三つ又の槍が相手を引き裂き、対象の減少体力に応じた魔法ダメージを与える。",
+            "description": "自動効果: 通常攻撃で敵を引き裂き、3秒かけて30/40/50/60/70 (+35% 魔力) + 対象の減少体力の4/5/6/7/8%の魔法ダメージを与える(ミニオンに対しては300が上限)。\n発動効果: 5秒間、通常攻撃が命中した敵に追加で10/15/20/25/30 (+20% 魔力)の魔法ダメージを与え、重傷を付与して、対象が受ける体力回復効果を50%低下させる。",
+            "details": "重傷: 受ける回復効果および自動回復効果を低下させる。",
+            "markup": "<spellPassive>自動効果:</spellPassive> 通常攻撃で敵を引き裂き、<number of=\"PassiveDoTDuration\">3</number>秒かけて<magicDamage><number of=\"DoTDamage\">30/40/50/60/70 (+35% 魔力)</number> + 対象の減少体力の<number of=\"MaxHealthScaling\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></magicDamage>の<magicDamage>魔法ダメージ</magicDamage>を与える(ミニオンに対しては<number of=\"MaxMonsterDamage\">300</number>が上限)。<br><br><spellActive>発動効果:</spellActive> <number of=\"ActiveDuration\">5</number>秒間、通常攻撃が命中した敵に追加で<magicDamage><number of=\"ActiveDamage\">10/15/20/25/30 (+20% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<status>重傷</status>を付与して、対象が受ける体力回復効果を<number of=\"GrievousWounds\" times=\"100\" unit=\"%\">50%</number>低下させる。",
+            "levelUp": [
+                {
+                    "name": "自動効果ダメージ",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "減少体力ダメージ",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "発動効果ダメージ",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ActiveDuration": [
+                    5
+                ],
+                "ActiveRatio": [
+                    0.2
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "DoTRatio": [
+                    0.35
+                ],
+                "DotRate": [
+                    0.5
+                ],
+                "GrievousWounds": [
+                    0.5
+                ],
+                "MaxHealthScaling": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxMonsterDamage": [
+                    300
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "WoundsDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "10/15/20/25/30 (+20% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/40/50/60/70 (+35% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔力",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FizzE",
+            "name": "プレイ/トリックスター",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzjump.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 マナ",
+            "range": [
+                400
+            ],
+            "summary": "地面に槍を突き立て飛び上がった後、槍の上に器用に乗って敵から対象指定されなくなる。そこから、その場に着地、または再度ジャンプして別の指定地点に着地し範囲内の敵にダメージを与える。",
+            "description": "カーソルの位置までジャンプして槍の上に飛び乗り、対象指定不可状態になり、その後、地面を強打して周囲の敵に70/120/170/220/270 (+75% 魔力)の魔法ダメージを与え、2秒間、40/45/50/55/60%のスロウ効果を与える。\nフィズが槍の上にいる間にこのスキルを再発動すると、地面を叩きつける代わりに、カーソル方向にもう一度ジャンプして、狭い範囲内の周囲の敵に70/120/170/220/270 (+75% 魔力)の魔法ダメージを与える。",
+            "markup": "カーソルの位置までジャンプして槍の上に飛び乗り、対象指定不可状態になり、その後、地面を強打して周囲の敵に<magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">2</number>秒間、<number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number>の<status>スロウ効果</status>を与える。<br><br>フィズが槍の上にいる間にこのスキルを再発動すると、地面を叩きつける代わりに、カーソル方向にもう一度ジャンプして、狭い範囲内の周囲の敵に<magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "70/120/170/220/270 (+75% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "カーソルの位置までジャンプして槍の上に飛び乗り、対象指定不可状態になり、その後、地面を強打して周囲の敵に70/120/170/220/270 (+75% 魔力)の魔法ダメージを与え、2秒間、50/55/60/65/70%のスロウ効果を与える。\nフィズが槍の上にいる間にこのスキルを再発動すると、地面を叩きつける代わりに、カーソル方向にもう一度ジャンプして、狭い範囲内の周囲の敵に70/120/170/220/270 (+75% 魔力)の魔法ダメージを与える。",
+                    "markup": "カーソルの位置までジャンプして槍の上に飛び乗り、対象指定不可状態になり、その後、地面を強打して周囲の敵に<magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">2</number>秒間、<number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number>の<status>スロウ効果</status>を与える。<br><br>フィズが槍の上にいる間にこのスキルを再発動すると、地面を叩きつける代わりに、カーソル方向にもう一度ジャンプして、狭い範囲内の周囲の敵に<magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% 魔力)</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FizzR",
+            "name": "フィッシング",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzmarinerdoom.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                1275
+            ],
+            "summary": "魔法の魚を放つ。魚は敵にくっつくか、地面の上に残り、チャンピオンにくっつくとスロウ効果を与える。少ししてから地面からサメが飛び出し、魚の周囲にいる敵にダメージを与えて弾き飛ばす。",
+            "description": "指定地点に向かって魔法の魚を放つ。魚は敵チャンピオンにくっつき、1.5秒間、対象に50/60/70%のスロウ効果を与える。魚が敵チャンピオンに当たらなかった場合は、少しの間その場にとどまって、そこを通過した敵チャンピオンにくっつく。\n1.5秒後、地面からサメが飛び出して広い範囲に200/325/450 (+100% 魔力)の魔法ダメージを与え、魚がくっついた対象をノックアップし、それ以外の敵を弾き飛ばし、1.5秒間、命中したすべての敵に50/60/70%のスロウ効果を受ける。",
+            "markup": "指定地点に向かって魔法の魚を放つ。魚は敵チャンピオンにくっつき、<number of=\"SlowDuration\">1.5</number>秒間、対象に<number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number>の<status>スロウ効果</status>を与える。魚が敵チャンピオンに当たらなかった場合は、少しの間その場にとどまって、そこを通過した敵チャンピオンにくっつく。<br><br><number of=\"DetonationTime\">1.5</number>秒後、地面からサメが飛び出して広い範囲に<magicDamage><number of=\"TotalDamage\">200/325/450 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与え、魚がくっついた対象を<status>ノックアップ</status>し、それ以外の敵を<status>弾き飛ばし</status>、<number of=\"SlowDuration\">1.5</number>秒間、命中したすべての敵に<number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number>の<status>スロウ効果</status>を受ける。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "AOESize": [
+                    350
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DetonationTime": [
+                    1.5
+                ],
+                "KnockDistance": [
+                    150
+                ],
+                "KnockModifier": [
+                    150
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SnagDistance": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_FizzRMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1275
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "バースト",
+        "機動性"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzWBasicAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

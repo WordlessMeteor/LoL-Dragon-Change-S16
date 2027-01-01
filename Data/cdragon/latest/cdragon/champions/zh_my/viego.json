@@ -1,0 +1,1001 @@
+{
+    "id": 234,
+    "alias": "Viego",
+    "name": "维尔戈",
+    "title": "殒落王者",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/234.png",
+    "stats": {
+        "acquisitionRange": 775,
+        "armor": 34,
+        "armorPerLevel": 4.6,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4,
+        "attackRange": 200,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViegoPassive",
+            "name": "王权统御",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_passive.png",
+            "ranks": 1,
+            "summary": "倒在维尔戈面前的敌方英雄会变为幽魂。透过攻击一个幽魂，维尔戈可以暂时夺取该英雄躯体的控制权，获得相当于他目标一部分最大生命的治愈效果并获得该英雄的基础技能和道具的使用权。他会将其终极技能替换为他自己终极技能的一次无消耗施法。",
+            "description": "如果敌方英雄在被维尔戈命中后的 3 秒内死亡的话便会转变成幽魂。维尔戈可以攻击幽魂来附身该英雄，回复该英雄 2% (+2% / 100 法术强度) (+2.5% / 100 额外攻击力) (+5% × 额外攻击速度) (+0.4% / 100 额外生命值) 最大生命并获得该英雄非终极技能、攻击和道具的使用权，持续 10 秒。在此期间，他会将该英雄的终极技能替换为他自己终极技能的一次无消耗施法，并在朝着敌方英雄时获得 10% 移动速度。",
+            "details": "在附身期间，维尔戈会保留他的召唤师技能、符文和饰品，并且不能使用主动道具或消耗品。在附身期间，被动道具的冷却时间是共享的。",
+            "markup": "如果敌方英雄在被维尔戈命中后的 <number of=\"TakedownWindow\">3</number> 秒内死亡的话便会转变成幽魂。维尔戈可以攻击幽魂来<keywordMajor>附身</keywordMajor>该英雄，回复<healing>该英雄 <number of=\"PercentHealthHeal\" unit=\"%\">2% (+2% / 100 法术强度) (+2.5% / 100 额外攻击力) (+5% × 额外攻击速度) (+0.4% / 100 额外生命值)</number> 最大生命</healing>并获得该英雄非终极技能、攻击和道具的使用权，持续 <number of=\"TransformDuration\">10</number> 秒。在此期间，他会将该英雄的终极技能替换为他自己终极技能的一次无消耗施法，并在朝着敌方英雄时获得 <speed><number of=\"MoveSpeedPercent\" times=\"100\" unit=\"%\">10%</number> 移动速度</speed>。",
+            "values": {
+                "BaseHealPercent": [
+                    2
+                ],
+                "InvulnTimeWhileAttackingSoul": [
+                    1
+                ],
+                "MoveSpeedPercent": [
+                    0.1
+                ],
+                "SoulDuration": [
+                    8
+                ],
+                "TakedownWindow": [
+                    3
+                ],
+                "TransformDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PercentHealthHeal": {
+                    "text": "2 (+2% 法术强度) (+2.5% 额外攻击力) (+5 × 额外攻击速度) (+0.4% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% 法术强度",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% 额外攻击力",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "5 × 额外攻击速度",
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% 额外生命值",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViegoQ",
+            "name": "殒落王者之剑",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "costText": "无消耗",
+            "range": [
+                600
+            ],
+            "summary": "维尔戈的幽冥之剑在 命中时额外造成当前生命百分比的被动伤害，并对短时间内被他用一个技能命中过的敌人进行两次打击，同时偷取生命。\n维尔戈可以启动这个技能来向前戳刺他的双手巨剑，穿刺他前方的所有敌人。",
+            "description": "被动：维尔戈的普攻造成额外2/3/4/5/6%当前生命值的物理伤害。如果敌人近期被他用一个技能伤害过，那么他对该敌人的第一次攻击会进行两次打击，造成20% 攻击力 (+15% 法术强度)物理伤害并回复150%实际伤害的生命。这些被动加成会在附身期间保留。\n主动：维尔戈向前戳刺，造成25/40/55/70/85 (+70% 攻击力) (+15/24/33/42/51 × 暴击几率) (+42% 攻击力 × 暴击几率)物理伤害。",
+            "details": "未附身敌人时，第二次打击可触发暴击并施加命中效果。攻击野怪时，其回复量降至125%，攻击士兵时，回复量降至100%。\n额外命中伤害可触发暴击，造成3.4/5.1/6.8/8.5/10.2%当前生命值的伤害，最低造成10/15/20/25/30伤害。攻击野怪时造成最多80伤害。\n此技能的施放时间会随着攻击速度的提升而缩短。此伤害会随着暴击机率和暴击伤害而提升，但效能降低为60%。",
+            "markup": "<spellPassive>被动：</spellPassive>维尔戈的普攻造成额外<physicalDamage><number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number>当前生命值的物理伤害</physicalDamage>。如果敌人近期被他用一个技能伤害过，那么他对该敌人的第一次攻击会进行两次打击，造成<physicalDamage><number of=\"SecondAttackDamage\">20% 攻击力 (+15% 法术强度)</number>物理伤害</physicalDamage>并回复<healing><number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number>实际伤害的生命</healing>。这些被动加成会在<keywordMajor>附身</keywordMajor>期间保留。<br><br><spellActive>主动：</spellActive>维尔戈向前戳刺，造成<physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% 攻击力) (+15/24/33/42/51 × 暴击几率) (+42% 攻击力 × 暴击几率)</number>物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "当前生命百分比",
+                    "text": "2/3/4/5/6%"
+                },
+                {
+                    "name": "最小当前生命伤害",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    0.7
+                ],
+                "ActiveCritMod": [
+                    0.6
+                ],
+                "BonusDamageVsMonsters": [
+                    0
+                ],
+                "Damage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "HealModVsChamps": [
+                    1.5
+                ],
+                "HealModVsMinions": [
+                    1
+                ],
+                "HealModVsMonsters": [
+                    1.25
+                ],
+                "HealthCritMod": [
+                    0.7
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MinDamageOnHit": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MonsterCapOnHit": [
+                    80
+                ],
+                "PercentHealthOnHit": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "RectangleRange": [
+                    600
+                ],
+                "RectangleWidth": [
+                    125
+                ],
+                "SecondAttackAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "HealthCritDamage": {
+                    "text": "3.4/5.1/6.8/8.5/10.2%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.006,
+                                0.009,
+                                0.012,
+                                0.015,
+                                0.018
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.8/4.2/5.6/7/8.4%",
+                            "values": [
+                                0.014,
+                                0.021,
+                                0.028,
+                                0.035,
+                                0.042
+                            ]
+                        }
+                    ]
+                },
+                "SecondAttackDamage": {
+                    "text": "20% 攻击力 (+15% 法术强度)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% 攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 法术强度",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+70% 攻击力) (+15/24/33/42/51 × 暴击几率) (+42% 攻击力 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% 攻击力",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-42% 攻击力 × 暴击几率",
+                            "values": [
+                                -0.42
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "84% 攻击力 × 暴击几率",
+                            "values": [
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-15/-24/-33/-42/-51 × 暴击几率",
+                            "values": [
+                                -15,
+                                -24,
+                                -33,
+                                -42,
+                                -51
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "30/48/66/84/102 × 暴击几率",
+                            "values": [
+                                15,
+                                24,
+                                33,
+                                42,
+                                51
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealthOnHit": {
+                    "text": "2/3/4/5/6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondAttackAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "SecondAttackDamage": {
+                            "text": "20% 攻击力 (+30% 法术强度)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "20% 攻击力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 法术强度",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：维尔戈的普攻造成额外2/3/4/5/6%当前生命值的物理伤害。如果敌人近期被他用一个技能伤害过，那么他对该敌人的第一次攻击会进行两次打击，造成20% 攻击力 (+30% 法术强度)物理伤害并回复150%实际伤害的生命。这些被动加成会在附身期间保留。\n主动：维尔戈向前戳刺，造成25/40/55/70/85 (+70% 攻击力) (+15/24/33/42/51 × 暴击几率) (+42% 攻击力 × 暴击几率)物理伤害。",
+                    "markup": "<spellPassive>被动：</spellPassive>维尔戈的普攻造成额外<physicalDamage><number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number>当前生命值的物理伤害</physicalDamage>。如果敌人近期被他用一个技能伤害过，那么他对该敌人的第一次攻击会进行两次打击，造成<physicalDamage><number of=\"SecondAttackDamage\">20% 攻击力 (+30% 法术强度)</number>物理伤害</physicalDamage>并回复<healing><number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number>实际伤害的生命</healing>。这些被动加成会在<keywordMajor>附身</keywordMajor>期间保留。<br><br><spellActive>主动：</spellActive>维尔戈向前戳刺，造成<physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% 攻击力) (+15/24/33/42/51 × 暴击几率) (+42% 攻击力 × 暴击几率)</number>物理伤害</physicalDamage>。"
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViegoW",
+            "name": "冥魂之噬",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "无消耗",
+            "summary": "维尔戈蓄力然后向前冲刺，并释放一个浓缩的黯雾之球，来使命中的第一个敌人晕眩。",
+            "description": "开始蓄力：维尔戈开始聚集黯雾，自身缓速 10%。\n释放：维尔戈向前冲刺并将已聚集的黯雾猛掷出去。对命中的第一个敌人造成 80/135/190/245/300 (+100% 法术强度) 魔法伤害，并根据蓄力时间对其造成 0.25到1.25 秒晕眩 。",
+            "details": "在被打断后，这个技能的冷却时间会被设定为 3 秒。",
+            "markup": "<charge>开始蓄力：</charge>维尔戈开始聚集黯雾，自身<status>缓速</status> <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>。<br><br><release>释放：</release>维尔戈向前冲刺并将已聚集的黯雾猛掷出去。对命中的第一个敌人造成 <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+100% 法术强度)</number> 魔法伤害</magicDamage>，并根据蓄力时间对其造成 <number of=\"StunDuration\">0.25</number>到<number of=\"MaxStunTT\">1.25</number> 秒<status>晕眩</status> 。<br>",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "CDWheninterrupted": [
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DashDistance": [
+                    300
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "MaxBonusMissileRange": [
+                    400
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxStunTT": [
+                    1.25
+                ],
+                "MinMissileRange": [
+                    500
+                ],
+                "SelfSlowPercent": [
+                    0.1
+                ],
+                "StunDuration": [
+                    0.25
+                ],
+                "StunMultPercent": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/135/190/245/300 (+150% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        135,
+                                        190,
+                                        245,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% 法术强度",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "开始蓄力：维尔戈开始聚集黯雾，自身缓速 10%。\n释放：维尔戈向前冲刺并将已聚集的黯雾猛掷出去。对命中的第一个敌人造成 80/135/190/245/300 (+150% 法术强度) 魔法伤害，并根据蓄力时间对其造成 0.25到1.25 秒晕眩 。",
+                    "markup": "<charge>开始蓄力：</charge>维尔戈开始聚集黯雾，自身<status>缓速</status> <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>。<br><br><release>释放：</release>维尔戈向前冲刺并将已聚集的黯雾猛掷出去。对命中的第一个敌人造成 <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+150% 法术强度)</number> 魔法伤害</magicDamage>，并根据蓄力时间对其造成 <number of=\"StunDuration\">0.25</number>到<number of=\"MaxStunTT\">1.25</number> 秒<status>晕眩</status> 。<br>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "ViegoWMis",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViegoE",
+            "name": "幽影之径",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "无消耗",
+            "range": [
+                750
+            ],
+            "summary": "维尔戈号令黯雾去萦绕并笼罩一块地形。维尔戈可以如幽魂一般隐藏在黯雾中，获得伪装状态、移动速度和攻击速度。",
+            "description": "维尔戈向前派遣一个幽鬼去萦绕命中的第一个地形，以黯雾将其笼罩 8 秒。维尔戈在黯雾中时会获得伪装，25/27.5/30/32.5/35% (+4% / 100 法术强度) 移动速度，和 30/35/40/45/50% 攻击速度。",
+            "details": "伪装单位无法被看见，除非进入邻近敌方英雄的视野范围内。\n维尔戈在攻击或使用任一技能时会现形 0.6 秒。",
+            "markup": "维尔戈向前派遣一个幽鬼去萦绕命中的第一个地形，以黯雾将其笼罩 <number of=\"MistDuration\">8</number> 秒。维尔戈在黯雾中时会获得<keywordStealth>伪装</keywordStealth>，<speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+4% / 100 法术强度)</number> 移动速度</speed>，和 <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> 攻击速度</attackSpeed>。",
+            "levelUp": [
+                {
+                    "name": "移动速度",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "CamoRadius": [
+                    450
+                ],
+                "MSAPRatio": [
+                    0.0004
+                ],
+                "MistDuration": [
+                    8
+                ],
+                "MoveSpeed": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "RestealthTime": [
+                    0.6
+                ],
+                "RestealthTimeAfterHittingLargeMonster": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalMovespeed": {
+                    "text": "25/27.5/30/32.5/35% (+4% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.275,
+                                0.3,
+                                0.325,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 法术强度",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSAPRatio": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMovespeed": {
+                            "text": "25/27.5/30/32.5/35% (+5% / 100 法术强度)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 法术强度",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "维尔戈向前派遣一个幽鬼去萦绕命中的第一个地形，以黯雾将其笼罩 8 秒。维尔戈在黯雾中时会获得伪装，25/27.5/30/32.5/35% (+5% / 100 法术强度) 移动速度，和 30/35/40/45/50% 攻击速度。",
+                    "markup": "维尔戈向前派遣一个幽鬼去萦绕命中的第一个地形，以黯雾将其笼罩 <number of=\"MistDuration\">8</number> 秒。维尔戈在黯雾中时会获得<keywordStealth>伪装</keywordStealth>，<speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+5% / 100 法术强度)</number> 移动速度</speed>，和 <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> 攻击速度</attackSpeed>。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ViegoEMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        775
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMis",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwise",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwiseHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViegoR",
+            "name": "破心者",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "无消耗",
+            "range": [
+                500
+            ],
+            "summary": "维尔戈传送到一个附近的地点并在抵达时处决一名敌方英雄，刺穿其心脏并在其周围引发一阵毁灭性的冲击波来击退其友军。",
+            "description": "维尔戈舍弃他当前所附身的任一灵魂并传送。在抵达时，他会攻击当前生命百分比最低的英雄，暂时使其缓速 99% 并造成 120% 攻击力 (+84% 攻击力 × 暴击几率)+12/16/20% (+5% / 100 额外攻击力) 已损失生命的物理伤害。附近的其他敌人会被击退并受到 120% 攻击力 (+84% 攻击力 × 暴击几率) 物理伤害。",
+            "details": "此技能会对主目标施加命中效果，对其他敌人施加技能效果。\n伤害会随着暴击机率和暴击伤害而提升，但效能降低为70%。",
+            "markup": "维尔戈舍弃他当前所<keywordMajor>附身</keywordMajor>的任一灵魂并传送。在抵达时，他会攻击当前生命百分比最低的英雄，暂时使其<status>缓速</status> <number of=\"SlowPercent\" times=\"100\" unit=\"%\">99%</number> 并造成 <physicalDamage><number of=\"TotalDamage\">120% 攻击力 (+84% 攻击力 × 暴击几率)</number>+<number of=\"TotalPercentHealth\" unit=\"%\">12/16/20% (+5% / 100 额外攻击力)</number> 已损失生命的物理伤害</physicalDamage>。附近的其他敌人会被<status>击退</status>并受到 <physicalDamage><number of=\"TotalDamage\">120% 攻击力 (+84% 攻击力 × 暴击几率)</number> 物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "已损失生命伤害",
+                    "text": "12/16/20%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "CritMod": [
+                    0.7
+                ],
+                "KnockbackBonusRange": [
+                    100
+                ],
+                "KnockbackGravity": [
+                    15
+                ],
+                "KnockbackSpeed": [
+                    1000
+                ],
+                "LockoutTime": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    12,
+                    16,
+                    20
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120% 攻击力 (+84% 攻击力 × 暴击几率)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% 攻击力",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-84% 攻击力 × 暴击几率",
+                            "values": [
+                                -0.84
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "168% 攻击力 × 暴击几率",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "12/16/20 (+5% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                16,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% 额外攻击力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6666667,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "变形",
+        "决斗型"
+    ],
+    "since": "11.2",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.04051
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViegoBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

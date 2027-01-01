@@ -1,0 +1,1561 @@
+{
+    "id": 35,
+    "alias": "Shaco",
+    "name": "Shaco",
+    "title": "Tên Hề Quỷ",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/35.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 297,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.07,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ShacoPassive",
+            "name": "Đâm Lén",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_carefulstrikes.png",
+            "ranks": 1,
+            "summary": "Đòn đánh của Shaco và Dao Độc gây thêm sát thương khi tấn công từ phía sau.",
+            "description": "Khi tấn công kẻ địch quay lưng về phía mình:\n• Đòn đánh của Shaco gây thêm 20–35 (Cấp độ 1–18) (+20% SMCK cộng thêm) sát thương vật lý, có thể chí mạng.\n• Dao Độc gây thêm 15–30 (Cấp độ 1–18) (+10% SMPT) (+10% SMCK cộng thêm) sát thương phép, tăng lên thành 22.5–45 (Cấp độ 1–18) (+15% SMPT) (+15% SMCK cộng thêm) sát thương phép nếu kẻ địch dưới 30% Máu.",
+            "markup": "Khi tấn công kẻ địch quay lưng về phía mình:<li>Đòn đánh của Shaco gây thêm <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Cấp độ 1–18) (+20% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>, có thể chí mạng.<li><spellName>Dao Độc</spellName> gây thêm <magicDamage><number of=\"ShivDamage\">15–30 (Cấp độ 1–18) (+10% SMPT) (+10% SMCK cộng thêm)</number> sát thương phép</magicDamage>, tăng lên thành <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Cấp độ 1–18) (+15% SMPT) (+15% SMCK cộng thêm)</number> sát thương phép</magicDamage> nếu kẻ địch dưới 30% Máu.",
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackBonusADRatio": [
+                    0.2
+                ],
+                "CloneMult": [
+                    0.75
+                ],
+                "MonsterCritMod": [
+                    2
+                ],
+                "PerUnitCD": [
+                    3
+                ],
+                "ShivExecuteDamagePercent": [
+                    1.5
+                ],
+                "ShivSlowAmount": [
+                    -0.4
+                ],
+                "ShredDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicAttackDamage": {
+                    "text": "20–35 (Cấp độ 1–18) (+20% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20.8824,
+                                21.7647,
+                                22.6471,
+                                23.5294,
+                                24.4118,
+                                25.2941,
+                                26.1765,
+                                27.0588,
+                                27.9412,
+                                28.8235,
+                                29.7059,
+                                30.5882,
+                                31.4706,
+                                32.3529,
+                                33.2353,
+                                34.1176,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% SMCK cộng thêm",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageTooltip": {
+                    "text": "200% SMCK (+40% SMPT) (+100% SMCK × Sát Thương Chí Mạng cộng thêm)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% SMCK",
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% SMCK × Sát Thương Chí Mạng cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamage": {
+                    "text": "15–30 (Cấp độ 1–18) (+10% SMPT) (+10% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15.8824,
+                                16.7647,
+                                17.6471,
+                                18.5294,
+                                19.4118,
+                                20.2941,
+                                21.1765,
+                                22.0588,
+                                22.9412,
+                                23.8235,
+                                24.7059,
+                                25.5882,
+                                26.4706,
+                                27.3529,
+                                28.2353,
+                                29.1176,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SMPT",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% SMCK cộng thêm",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamageExecute": {
+                    "text": "22.5–45 (Cấp độ 1–18) (+15% SMPT) (+15% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22.5,
+                                23.8235,
+                                25.1471,
+                                26.4706,
+                                27.7941,
+                                29.1176,
+                                30.4412,
+                                31.7647,
+                                33.0882,
+                                34.4118,
+                                35.7353,
+                                37.0588,
+                                38.3824,
+                                39.7059,
+                                41.0294,
+                                42.3529,
+                                43.6765,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SMPT",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% SMCK cộng thêm",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (Cấp độ 1–18) (+40% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% SMCK cộng thêm",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Khi tấn công kẻ địch quay lưng về phía mình:\n• Đòn đánh của Shaco gây thêm 20–35 (Cấp độ 1–18) (+40% SMCK cộng thêm) sát thương vật lý, có thể chí mạng.\n• Dao Độc gây thêm 15–30 (Cấp độ 1–18) (+10% SMPT) (+10% SMCK cộng thêm) sát thương phép, tăng lên thành 22.5–45 (Cấp độ 1–18) (+15% SMPT) (+15% SMCK cộng thêm) sát thương phép nếu kẻ địch dưới 30% Máu.",
+                    "markup": "Khi tấn công kẻ địch quay lưng về phía mình:<li>Đòn đánh của Shaco gây thêm <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Cấp độ 1–18) (+40% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>, có thể chí mạng.<li><spellName>Dao Độc</spellName> gây thêm <magicDamage><number of=\"ShivDamage\">15–30 (Cấp độ 1–18) (+10% SMPT) (+10% SMCK cộng thêm)</number> sát thương phép</magicDamage>, tăng lên thành <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Cấp độ 1–18) (+15% SMPT) (+15% SMCK cộng thêm)</number> sát thương phép</magicDamage> nếu kẻ địch dưới 30% Máu."
+                },
+                "CHERRY": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (Cấp độ 1–18) (+40% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% SMCK cộng thêm",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Khi tấn công kẻ địch quay lưng về phía mình:\n• Đòn đánh của Shaco gây thêm 20–35 (Cấp độ 1–18) (+40% SMCK cộng thêm) sát thương vật lý, có thể chí mạng.\n• Dao Độc gây thêm 15–30 (Cấp độ 1–18) (+10% SMPT) (+10% SMCK cộng thêm) sát thương phép, tăng lên thành 22.5–45 (Cấp độ 1–18) (+15% SMPT) (+15% SMCK cộng thêm) sát thương phép nếu kẻ địch dưới 30% Máu.",
+                    "markup": "Khi tấn công kẻ địch quay lưng về phía mình:<li>Đòn đánh của Shaco gây thêm <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Cấp độ 1–18) (+40% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>, có thể chí mạng.<li><spellName>Dao Độc</spellName> gây thêm <magicDamage><number of=\"ShivDamage\">15–30 (Cấp độ 1–18) (+10% SMPT) (+10% SMCK cộng thêm)</number> sát thương phép</magicDamage>, tăng lên thành <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Cấp độ 1–18) (+15% SMPT) (+15% SMCK cộng thêm)</number> sát thương phép</magicDamage> nếu kẻ địch dưới 30% Máu."
+                },
+                "KIWI": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (Cấp độ 1–18) (+40% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% SMCK cộng thêm",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Khi tấn công kẻ địch quay lưng về phía mình:\n• Đòn đánh của Shaco gây thêm 20–35 (Cấp độ 1–18) (+40% SMCK cộng thêm) sát thương vật lý, có thể chí mạng.\n• Dao Độc gây thêm 15–30 (Cấp độ 1–18) (+10% SMPT) (+10% SMCK cộng thêm) sát thương phép, tăng lên thành 22.5–45 (Cấp độ 1–18) (+15% SMPT) (+15% SMCK cộng thêm) sát thương phép nếu kẻ địch dưới 30% Máu.",
+                    "markup": "Khi tấn công kẻ địch quay lưng về phía mình:<li>Đòn đánh của Shaco gây thêm <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Cấp độ 1–18) (+40% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>, có thể chí mạng.<li><spellName>Dao Độc</spellName> gây thêm <magicDamage><number of=\"ShivDamage\">15–30 (Cấp độ 1–18) (+10% SMPT) (+10% SMCK cộng thêm)</number> sát thương phép</magicDamage>, tăng lên thành <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Cấp độ 1–18) (+15% SMPT) (+15% SMCK cộng thêm)</number> sát thương phép</magicDamage> nếu kẻ địch dưới 30% Máu."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Deceive",
+            "name": "Lừa Gạt",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_maniacalcloak2.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Năng Lượng",
+            "range": [
+                400
+            ],
+            "summary": "Shaco trở nên Vô Hình và dịch chuyển đến chỗ gần đó.\nĐòn đánh đầu tiên trong lúc Vô Hình được cường hóa, gây thêm sát thương và chí mạng nếu đánh từ phía sau.",
+            "description": "Shaco dịch chuyển và trở nên Vô Hình trong 2.5/2.75/3/3.25/3.5 giây. Sử dụng Hộp Hề Ma Quái hoặc Phân Thân sẽ không làm mất Vô Hình.\nĐòn đánh tiếp theo của Shaco khi Vô Hình sẽ gây thêm 25/35/45/55/65 (+60% SMCK cộng thêm) sát thương vật lý. Nếu tấn công từ phía sau, Đòn đánh này sẽ chí mạng, gây thêm 160% sát thương.",
+            "details": "Sát thương cộng thêm ở Đòn đánh có thể chí mạng.\nĐơn vị Vô Hình sẽ không thể bị lộ diện bởi trụ hay Tầm Nhìn Chuẩn.",
+            "markup": "Shaco dịch chuyển và trở nên <keywordStealth>Vô Hình</keywordStealth> trong <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> giây. Sử dụng <spellName>Hộp Hề Ma Quái</spellName> hoặc <spellName>Phân Thân</spellName> sẽ không làm mất <keywordStealth>Vô Hình</keywordStealth>.<br><br>Đòn đánh tiếp theo của Shaco khi <keywordStealth>Vô Hình</keywordStealth> sẽ gây thêm <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+60% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>. Nếu tấn công từ phía sau, Đòn đánh này sẽ chí mạng, gây thêm <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> sát thương.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "Thời gian Tàng Hình",
+                    "text": "2.5/2.75/3/3.25/3.5"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "13/12.5/12/11.5/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "CDRefund": [
+                    2.5
+                ],
+                "ExtraAATime": [
+                    0.25
+                ],
+                "NonCritBackstabMod": [
+                    0.6
+                ],
+                "PseudoCastTime": [
+                    0.125
+                ],
+                "StealthDuration": [
+                    2.5,
+                    2.75,
+                    3,
+                    3.25,
+                    3.5
+                ]
+            },
+            "formulas": {
+                "QCritDamageMod": {
+                    "text": "160%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "120%",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/35/45/55/65 (+60% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% SMCK cộng thêm",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% SMCK cộng thêm",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco dịch chuyển và trở nên Vô Hình trong 2.5/2.75/3/3.25/3.5 giây. Sử dụng Hộp Hề Ma Quái hoặc Phân Thân sẽ không làm mất Vô Hình.\nĐòn đánh tiếp theo của Shaco khi Vô Hình sẽ gây thêm 25/35/45/55/65 (+85% SMCK cộng thêm) sát thương vật lý. Nếu tấn công từ phía sau, Đòn đánh này sẽ chí mạng, gây thêm 160% sát thương.",
+                    "markup": "Shaco dịch chuyển và trở nên <keywordStealth>Vô Hình</keywordStealth> trong <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> giây. Sử dụng <spellName>Hộp Hề Ma Quái</spellName> hoặc <spellName>Phân Thân</spellName> sẽ không làm mất <keywordStealth>Vô Hình</keywordStealth>.<br><br>Đòn đánh tiếp theo của Shaco khi <keywordStealth>Vô Hình</keywordStealth> sẽ gây thêm <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>. Nếu tấn công từ phía sau, Đòn đánh này sẽ chí mạng, gây thêm <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> sát thương."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            45,
+                            65,
+                            85,
+                            105,
+                            125
+                        ],
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "45/65/85/105/125 (+85% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        65,
+                                        85,
+                                        105,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% SMCK cộng thêm",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco dịch chuyển và trở nên Vô Hình trong 2.5/2.75/3/3.25/3.5 giây. Sử dụng Hộp Hề Ma Quái hoặc Phân Thân sẽ không làm mất Vô Hình.\nĐòn đánh tiếp theo của Shaco khi Vô Hình sẽ gây thêm 45/65/85/105/125 (+85% SMCK cộng thêm) sát thương vật lý. Nếu tấn công từ phía sau, Đòn đánh này sẽ chí mạng, gây thêm 160% sát thương.",
+                    "markup": "Shaco dịch chuyển và trở nên <keywordStealth>Vô Hình</keywordStealth> trong <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> giây. Sử dụng <spellName>Hộp Hề Ma Quái</spellName> hoặc <spellName>Phân Thân</spellName> sẽ không làm mất <keywordStealth>Vô Hình</keywordStealth>.<br><br>Đòn đánh tiếp theo của Shaco khi <keywordStealth>Vô Hình</keywordStealth> sẽ gây thêm <physicalDamage><number of=\"TotalDamage\">45/65/85/105/125 (+85% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>. Nếu tấn công từ phía sau, Đòn đánh này sẽ chí mạng, gây thêm <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> sát thương."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% SMCK cộng thêm",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco dịch chuyển và trở nên Vô Hình trong 2.5/2.75/3/3.25/3.5 giây. Sử dụng Hộp Hề Ma Quái hoặc Phân Thân sẽ không làm mất Vô Hình.\nĐòn đánh tiếp theo của Shaco khi Vô Hình sẽ gây thêm 25/35/45/55/65 (+85% SMCK cộng thêm) sát thương vật lý. Nếu tấn công từ phía sau, Đòn đánh này sẽ chí mạng, gây thêm 160% sát thương.",
+                    "markup": "Shaco dịch chuyển và trở nên <keywordStealth>Vô Hình</keywordStealth> trong <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> giây. Sử dụng <spellName>Hộp Hề Ma Quái</spellName> hoặc <spellName>Phân Thân</spellName> sẽ không làm mất <keywordStealth>Vô Hình</keywordStealth>.<br><br>Đòn đánh tiếp theo của Shaco khi <keywordStealth>Vô Hình</keywordStealth> sẽ gây thêm <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>. Nếu tấn công từ phía sau, Đòn đánh này sẽ chí mạng, gây thêm <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> sát thương."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "JackInTheBox",
+            "name": "Hộp Hề Ma Quái",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_deathward.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                65,
+                60,
+                55,
+                50
+            ],
+            "costText": "70/65/60/55/50 Năng Lượng",
+            "range": [
+                500
+            ],
+            "summary": "Shaco tạo một Hộp Hề Ma Quái ẩn. Khi kích hoạt, nó sẽ gây hoảng sợ và tấn công kẻ địch gần đó.",
+            "description": "Shaco tạo ra một hộp bẫy tự tàng hình sau 2 giây và tồn tại trong 40 (+10% SMPT) giây. Nó sẽ kích hoạt khi có kẻ địch lại gần hoặc khi nó bị lộ diện, Hoảng Sợ Tướng địch ở gần trong 0.5/0.75/1/1.25/1.5 giây, hoặc 2 giây nếu là lính hay quái rừng.\nSau khi được kích hoạt, Hộp Hề sẽ tấn công tất cả kẻ địch ở gần trong 5 giây, gây 10/15/20/25/30 (+10% SMPT) sát thương phép, hoặc 25/40/55/70/85 (+15% SMPT) sát thương nếu chỉ tấn công một mục tiêu duy nhất.\nĐòn đánh của Hộp Hề Ma Quái gây thêm 20/35/50/65/80 sát thương lên quái.",
+            "markup": "Shaco tạo ra một hộp bẫy tự tàng hình sau <number of=\"ArmTime\">2</number> giây và tồn tại trong <number of=\"TrapDuration\">40 (+10% SMPT)</number> giây. Nó sẽ kích hoạt khi có kẻ địch lại gần hoặc khi nó bị lộ diện, <status>Hoảng Sợ</status> Tướng địch ở gần trong <number of=\"FearDuration\">0.5/0.75/1/1.25/1.5</number> giây, hoặc <number of=\"MinionFearDuration\">2</number> giây nếu là lính hay quái rừng.<br><br>Sau khi được kích hoạt, Hộp Hề sẽ tấn công tất cả kẻ địch ở gần trong 5 giây, gây <magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% SMPT)</number> sát thương phép</magicDamage>, hoặc <magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% SMPT)</number> sát thương</magicDamage> nếu chỉ tấn công một mục tiêu duy nhất.<br><br>Đòn đánh của Hộp Hề Ma Quái gây thêm <magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage> sát thương lên quái.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Sát thương cộng thêm lên quái",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Thời gian Hoảng Sợ",
+                    "text": "0.5/0.75/1/1.25/1.5"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "70/65/60/55/50"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ArmTime": [
+                    2
+                ],
+                "BoxDuration": [
+                    40
+                ],
+                "FearDuration": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "MinionFearDuration": [
+                    2
+                ],
+                "MonsterBonusDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "STBaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "WAoEAPRatio": [
+                    0.1
+                ],
+                "WSingleTargetAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/15/20/25/30 (+10% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SMPT",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/40/55/70/85 (+15% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SMPT",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TrapDuration": {
+                    "text": "40 (+10% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SMPT",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "FearDuration": [
+                            0.5,
+                            0.625,
+                            0.75,
+                            0.875,
+                            1
+                        ],
+                        "MaxTraps": [
+                            6
+                        ]
+                    },
+                    "description": "Shaco tạo ra một hộp bẫy tự tàng hình sau 2 giây và tồn tại trong 40 (+10% SMPT) giây. Nó sẽ kích hoạt khi có kẻ địch lại gần hoặc khi nó bị lộ diện, Hoảng Sợ Tướng địch ở gần trong 0.5/0.625/0.75/0.875/1 giây, hoặc 2 giây nếu là lính hay quái rừng.\nSau khi được kích hoạt, Hộp Hề sẽ tấn công tất cả kẻ địch ở gần trong 5 giây, gây 10/15/20/25/30 (+10% SMPT) sát thương phép, hoặc 25/40/55/70/85 (+15% SMPT) sát thương nếu chỉ tấn công một mục tiêu duy nhất.\nĐòn đánh của Hộp Hề Ma Quái gây thêm 20/35/50/65/80 sát thương lên quái.",
+                    "markup": "Shaco tạo ra một hộp bẫy tự tàng hình sau <number of=\"ArmTime\">2</number> giây và tồn tại trong <number of=\"TrapDuration\">40 (+10% SMPT)</number> giây. Nó sẽ kích hoạt khi có kẻ địch lại gần hoặc khi nó bị lộ diện, <status>Hoảng Sợ</status> Tướng địch ở gần trong <number of=\"FearDuration\">0.5/0.625/0.75/0.875/1</number> giây, hoặc <number of=\"MinionFearDuration\">2</number> giây nếu là lính hay quái rừng.<br><br>Sau khi được kích hoạt, Hộp Hề sẽ tấn công tất cả kẻ địch ở gần trong 5 giây, gây <magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% SMPT)</number> sát thương phép</magicDamage>, hoặc <magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% SMPT)</number> sát thương</magicDamage> nếu chỉ tấn công một mục tiêu duy nhất.<br><br>Đòn đánh của Hộp Hề Ma Quái gây thêm <magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage> sát thương lên quái."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TwoShivPoison",
+            "name": "Dao Độc",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_incrediblyprecise.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Năng Lượng",
+            "range": [
+                625
+            ],
+            "summary": "Dao của Shaco làm mục tiêu bị nhiễm độc và làm chậm Tốc độ Di chuyển. Hắn có thể ném dao gây sát thương và nhiễm độc mục tiêu. Dao Độc ném ra gây thêm sát thương nếu mục tiêu dưới 30% máu.",
+            "description": "Nội tại: Khi Kỹ năng này đang không Hồi chiêu, Đòn đánh của Shaco Làm Chậm mục tiêu đi 20/22.5/25/27.5/30% trong 2 giây.\nKích hoạt: Shaco ném ra một dao độc, gây 70/95/120/145/170 (+60% SMPT) (+80% SMCK cộng thêm) sát thương phép và Làm Chậm kẻ địch đi 20/22.5/25/27.5/30% trong 3 giây. Nếu mục tiêu có ít hơn 30% Máu, dao độc sẽ gây 105/142.5/180/217.5/255 (+90% SMPT) (+120% SMCK cộng thêm) sát thương.",
+            "markup": "<spellPassive>Nội tại:</spellPassive> Khi Kỹ năng này đang không Hồi chiêu, Đòn đánh của Shaco <status>Làm Chậm</status> mục tiêu đi <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> trong <number of=\"SlowDurationPassive\">2</number> giây.<br><br><spellActive>Kích hoạt:</spellActive> Shaco ném ra một dao độc, gây <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% SMPT) (+80% SMCK cộng thêm)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch đi <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> trong <number of=\"SlowDurationActive\">3</number> giây. Nếu mục tiêu có ít hơn <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> Máu, dao độc sẽ gây <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% SMPT) (+120% SMCK cộng thêm)</number> sát thương</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "ExecuteDamagePercent": [
+                    1.5
+                ],
+                "ExecuteHealthThreshold": [
+                    0.3
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.225,
+                    -0.25,
+                    -0.275,
+                    -0.3
+                ],
+                "SlowDurationActive": [
+                    3
+                ],
+                "SlowDurationPassive": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+60% SMPT) (+80% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% SMCK cộng thêm",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalExecuteDamage": {
+                    "text": "105/142.5/180/217.5/255 (+90% SMPT) (+120% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                105,
+                                142.5,
+                                180,
+                                217.5,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SMPT",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% SMCK cộng thêm",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% SMPT) (+100% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SMPT",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% SMCK cộng thêm",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% SMPT) (+150% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% SMPT",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% SMCK cộng thêm",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nội tại: Khi Kỹ năng này đang không Hồi chiêu, Đòn đánh của Shaco Làm Chậm mục tiêu đi 20/22.5/25/27.5/30% trong 2 giây.\nKích hoạt: Shaco ném ra một dao độc, gây 70/95/120/145/170 (+60% SMPT) (+100% SMCK cộng thêm) sát thương phép và Làm Chậm kẻ địch đi 20/22.5/25/27.5/30% trong 3 giây. Nếu mục tiêu có ít hơn 30% Máu, dao độc sẽ gây 105/142.5/180/217.5/255 (+90% SMPT) (+150% SMCK cộng thêm) sát thương.",
+                    "markup": "<spellPassive>Nội tại:</spellPassive> Khi Kỹ năng này đang không Hồi chiêu, Đòn đánh của Shaco <status>Làm Chậm</status> mục tiêu đi <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> trong <number of=\"SlowDurationPassive\">2</number> giây.<br><br><spellActive>Kích hoạt:</spellActive> Shaco ném ra một dao độc, gây <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% SMPT) (+100% SMCK cộng thêm)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch đi <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> trong <number of=\"SlowDurationActive\">3</number> giây. Nếu mục tiêu có ít hơn <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> Máu, dao độc sẽ gây <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% SMPT) (+150% SMCK cộng thêm)</number> sát thương</magicDamage>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+50% SMPT) (+100% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% SMPT",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% SMCK cộng thêm",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+75% SMPT) (+150% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% SMPT",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% SMCK cộng thêm",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nội tại: Khi Kỹ năng này đang không Hồi chiêu, Đòn đánh của Shaco Làm Chậm mục tiêu đi 20/22.5/25/27.5/30% trong 2 giây.\nKích hoạt: Shaco ném ra một dao độc, gây 70/95/120/145/170 (+50% SMPT) (+100% SMCK cộng thêm) sát thương phép và Làm Chậm kẻ địch đi 20/22.5/25/27.5/30% trong 3 giây. Nếu mục tiêu có ít hơn 30% Máu, dao độc sẽ gây 105/142.5/180/217.5/255 (+75% SMPT) (+150% SMCK cộng thêm) sát thương.",
+                    "markup": "<spellPassive>Nội tại:</spellPassive> Khi Kỹ năng này đang không Hồi chiêu, Đòn đánh của Shaco <status>Làm Chậm</status> mục tiêu đi <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> trong <number of=\"SlowDurationPassive\">2</number> giây.<br><br><spellActive>Kích hoạt:</spellActive> Shaco ném ra một dao độc, gây <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+50% SMPT) (+100% SMCK cộng thêm)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch đi <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> trong <number of=\"SlowDurationActive\">3</number> giây. Nếu mục tiêu có ít hơn <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> Máu, dao độc sẽ gây <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+75% SMPT) (+150% SMCK cộng thêm)</number> sát thương</magicDamage>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% SMPT) (+100% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SMPT",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% SMCK cộng thêm",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% SMPT) (+150% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% SMPT",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% SMCK cộng thêm",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nội tại: Khi Kỹ năng này đang không Hồi chiêu, Đòn đánh của Shaco Làm Chậm mục tiêu đi 20/22.5/25/27.5/30% trong 2 giây.\nKích hoạt: Shaco ném ra một dao độc, gây 70/95/120/145/170 (+60% SMPT) (+100% SMCK cộng thêm) sát thương phép và Làm Chậm kẻ địch đi 20/22.5/25/27.5/30% trong 3 giây. Nếu mục tiêu có ít hơn 30% Máu, dao độc sẽ gây 105/142.5/180/217.5/255 (+90% SMPT) (+150% SMCK cộng thêm) sát thương.",
+                    "markup": "<spellPassive>Nội tại:</spellPassive> Khi Kỹ năng này đang không Hồi chiêu, Đòn đánh của Shaco <status>Làm Chậm</status> mục tiêu đi <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> trong <number of=\"SlowDurationPassive\">2</number> giây.<br><br><spellActive>Kích hoạt:</spellActive> Shaco ném ra một dao độc, gây <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% SMPT) (+100% SMCK cộng thêm)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch đi <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> trong <number of=\"SlowDurationActive\">3</number> giây. Nếu mục tiêu có ít hơn <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> Máu, dao độc sẽ gây <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% SMPT) (+150% SMCK cộng thêm)</number> sát thương</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TwoShivPoison",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HallucinateFull",
+            "name": "Phân Thân",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                200
+            ],
+            "summary": "Shaco tạo ra một phân thân cạnh hắn, có thể tấn công kẻ địch gần đó (gây giảm sát thương lên trụ). Khi chết, nó phát nổ, sinh ra ba Hộp Hề Ma Quái nhỏ và gây sát thương lên kẻ địch gần đó.",
+            "description": "Shaco thoáng biến mất, sau đó xuất hiện trở lại với một phân thân có thể tồn tại trong 18 giây và phát nổ khi bị tiêu diệt, gây 150/225/300 (+70% SMPT) sát thương phép và sinh ra ba Hộp Hề Ma Quái nhỏ ngay lập tức được kích hoạt. Phân thân gây sát thương tương đương 60% lượng của Shaco và chịu thêm 50% sát thương.\nHộp Hề Ma Quái nhỏ gây 10/20/30 (+10% SMPT) sát thương phép, hoặc 25/50/75 (+15% SMPT) sát thương phép nếu chỉ tấn công một kẻ địch, và Hoảng Sợ chúng trong 1 giây.",
+            "details": "Bạn có thể điều khiển phân thân bằng cách sử dụng phím Alt cùng chuột phải, hoặc Tái kích hoạt Kỹ năng này.",
+            "markup": "Shaco thoáng biến mất, sau đó xuất hiện trở lại với một phân thân có thể tồn tại trong <number of=\"CloneLifetime\">18</number> giây và phát nổ khi bị tiêu diệt, gây <magicDamage><number of=\"ExplosionTotalDamage\">150/225/300 (+70% SMPT)</number> sát thương phép</magicDamage> và sinh ra ba <spellName>Hộp Hề Ma Quái</spellName> nhỏ ngay lập tức được kích hoạt. Phân thân gây sát thương tương đương <number of=\"CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number> lượng của Shaco và chịu thêm <number of=\"CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number> sát thương.<br><br><spellName>Hộp Hề Ma Quái</spellName> nhỏ gây <magicDamage><number of=\"AoEDamage\">10/20/30 (+10% SMPT)</number> sát thương phép</magicDamage>, hoặc <magicDamage><number of=\"STDamage\">25/50/75 (+15% SMPT)</number> sát thương phép</magicDamage> nếu chỉ tấn công một kẻ địch, và <status>Hoảng Sợ</status> chúng trong <number of=\"BoxFearDuration\">1</number> giây.<br>",
+            "levelUp": [
+                {
+                    "name": "Sát thương khi chết",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Sát thương Hộp Hề nhỏ",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    20,
+                    30
+                ],
+                "BoxArmTime": [
+                    2
+                ],
+                "BoxFearDuration": [
+                    1
+                ],
+                "BoxLifetime": [
+                    6
+                ],
+                "CloneAADamagePercent": [
+                    0.6
+                ],
+                "CloneIncomingDamagePercent": [
+                    0.5
+                ],
+                "CloneLifetime": [
+                    18
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "STBaseDamage": [
+                    25,
+                    50,
+                    75
+                ],
+                "TeleportRange": [
+                    150
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/20/30 (+10% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SMPT",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ExplosionTotalDamage": {
+                    "text": "150/225/300 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/50/75 (+15% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SMPT",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "HallucinateGuide",
+                    "name": "Điều Khiển: Ảo Ảnh",
+                    "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb_r.png",
+                    "ranks": 3,
+                    "costText": "Không Tiêu hao",
+                    "range": [
+                        20000
+                    ],
+                    "description": "Shaco điều khiển phân thân di chuyển đến điểm chỉ định hoặc tấn công mục tiêu chỉ định.\nPhân thân tồn tại tối đa 18 giây và phát nổ khi chết, gây 150/225/300 (+70% SMPT) sát thương phép lên kẻ địch gần đó và sinh ra ba Hộp Hề Ma Quái nhỏ.\n• Hộp nhỏ gây 10/20/30 (+10% SMPT) sát thương phép, hoặc 25/50/75 (+15% SMPT) sát thương phép nếu chỉ tấn công một mục tiêu và khiến kẻ địch Hoảng Sợ trong 1 giây.\n• Phân thân gây 60% sát thương của Shaco và chịu thêm 50% sát thương.\nPhân thân có thể được điều khiển bằng cách giữ phím Alt và sử dụng chuột phải, hoặc tái kích hoạt kỹ năng.",
+                    "markup": "Shaco điều khiển phân thân di chuyển đến điểm chỉ định hoặc tấn công mục tiêu chỉ định.<br><br>Phân thân tồn tại tối đa <number of=\"HallucinateFull:CloneLifetime\">18</number> giây và phát nổ khi chết, gây <magicDamage><number of=\"HallucinateFull:ExplosionTotalDamage\">150/225/300 (+70% SMPT)</number> sát thương phép</magicDamage> lên kẻ địch gần đó và sinh ra ba <spellName>Hộp Hề Ma Quái</spellName> nhỏ.<ul><li>Hộp nhỏ gây <magicDamage><number of=\"HallucinateFull:AoEDamage\">10/20/30 (+10% SMPT)</number> sát thương phép</magicDamage>, hoặc <magicDamage><number of=\"HallucinateFull:STDamage\">25/50/75 (+15% SMPT)</number> sát thương phép</magicDamage> nếu chỉ tấn công một mục tiêu và khiến kẻ địch <status>Hoảng Sợ</status> trong <number of=\"HallucinateFull:BoxFearDuration\">1</number> giây.</li><li>Phân thân gây <number of=\"HallucinateFull:CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number> sát thương của Shaco và chịu thêm <number of=\"HallucinateFull:CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number> sát thương.</li></ul><br>Phân thân có thể được điều khiển bằng cách giữ phím Alt và sử dụng chuột phải, hoặc tái kích hoạt kỹ năng.",
+                    "formulas": {
+                        "HallucinateFull:AoEDamage": {
+                            "text": "10/20/30 (+10% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% SMPT",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:BoxFearDuration": {
+                            "text": "1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneAADamagePercent": {
+                            "text": "0.6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneIncomingDamagePercent": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneLifetime": {
+                            "text": "18",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:ExplosionTotalDamage": {
+                            "text": "150/225/300 (+70% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% SMPT",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:STDamage": {
+                            "text": "25/50/75 (+15% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% SMPT",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "area",
+                    "isChannel": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Tàng Hình",
+        "Triệu Hồi"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02289
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ShacoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ShacoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShacoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1084 @@
+{
+    "id": 3,
+    "alias": "Galio",
+    "name": "Galio",
+    "title": "Kolos",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/3.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 4.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 126,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 40,
+        "manaRegen": 1.9,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GalioPassive",
+            "name": "Úder kolosu",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_passive.png",
+            "ranks": 1,
+            "summary": "Vždy po několika sekundách Galiův další základní útok způsobí plošné bonusové magické poškození.",
+            "description": "Galiovy útoky mají zvýšenou rychlost útoků a způsobují okolním nepřátelům 15–115 (Úroveň 1–18) (+100% ÚP) (+40% SS) (+60% bonusové odolnosti vůči magii) bodů magického poškození.\nPřebíjecí doba tohoto efektu se zkrátí o 3 sek., kdykoliv Galio zasáhne nepřátelského šampiona nebo epickou příšeru nějakou schopností, a to maximálně jedenkrát za každé seslání.",
+            "markup": "Galiovy útoky mají zvýšenou rychlost útoků a způsobují okolním nepřátelům <magicDamage><number of=\"TotalDamage\">15–115 (Úroveň 1–18) (+100% ÚP) (+40% SS) (+60% bonusové odolnosti vůči magii)</number> bodů magického poškození</magicDamage>. <br><br>Přebíjecí doba tohoto efektu se zkrátí o <number of=\"ChargeRatePerHit\">3</number> sek., kdykoliv Galio zasáhne nepřátelského šampiona nebo epickou příšeru nějakou schopností, a to maximálně jedenkrát za každé seslání.",
+            "values": {
+                "ChargeRatePerHit": [
+                    3
+                ],
+                "PassiveCooldown": [
+                    5
+                ]
+            },
+            "formulas": {
+                "PassiveCooldownModified": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "15–115 (Úroveň 1–18) (+100% ÚP) (+40% SS) (+60% bonusové odolnosti vůči magii)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                20.8824,
+                                26.7647,
+                                32.6471,
+                                38.5294,
+                                44.4118,
+                                50.2941,
+                                56.1765,
+                                62.0588,
+                                67.9412,
+                                73.8235,
+                                79.7059,
+                                85.5882,
+                                91.4706,
+                                97.3529,
+                                103.235,
+                                109.118,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "60% bonusové odolnosti vůči magii",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GalioQ",
+            "name": "Vichry války",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Galio vyšle dva poryvy větru, které se spojí do velkého tornáda způsobujícího poškození rozložené v čase.",
+            "description": "Galio vyšle dva poryvy větru, z nichž každý způsobí 70/105/140/175/210 (+70% SS) bodů magického poškození. Jakmile se spojí, vznikne tornádo, jež po dobu 2 sek. způsobuje magické poškození ve výši 8% (+4% / 100 SS) maximálního zdraví.",
+            "details": "Při použití proti příšerám v džungli nemůže poškození odvislé od procenta zdraví způsobit více než 200 bodů poškození.",
+            "markup": "Galio vyšle dva poryvy větru, z nichž každý způsobí <magicDamage><number of=\"QMissileDamage\">70/105/140/175/210 (+70% SS)</number> bodů magického poškození</magicDamage>. Jakmile se spojí, vznikne tornádo, jež po dobu <number of=\"SuperQDuration\">2</number> sek. způsobuje <magicDamage>magické poškození ve výši <number of=\"PercentSuperQDamageTT\" unit=\"%\">8% (+4% / 100 SS)</number> maximálního zdraví</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození poryvem větru",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "SuperQBasePercentage": [
+                    2
+                ],
+                "SuperQDuration": [
+                    2
+                ],
+                "SuperQMonsterMaxDamage": [
+                    50
+                ],
+                "TornadoTicks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PercentSuperQDamageTT": {
+                    "text": "8 (+4% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% SS",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "QMissileDamage": {
+                    "text": "70/105/140/175/210 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "SuperQMonsterMaxDamageTotal": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "{85f4c0e9}": {
+                    "text": "2 (+1% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% SS",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GalioQMissile",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQMissileR",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQSuper",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 2.1,
+                    "castRange": [
+                        120
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GalioW",
+            "name": "Durandův štít",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                275
+            ],
+            "summary": "Galio si nabíjí obranný postoj, během této doby se může pohybovat jen pomalu. Jakmile nashromážděnou energii uvolní, vyprovokuje okolní nepřátele a způsobí jim poškození.",
+            "description": "Pasivní efekt: Když Galio po dobu 12/11/8 (Úroveň 1/6/11) sek. neutrpí žádné poškození, získá štít proti magickému poškození o síle 8/11/14/17/20% maximálního zdraví bodů.\nZačátek nabíjení: Magické poškození utrpěné Galiem se sníží o 25/30/35/40/45% (+4% / 100 SS) (+1% / 100 bonusového zdraví) (+8% / 100 bonusové odolnosti vůči magii) a fyzické o 12.5/15/17.5/20/22.5% (+2% / 100 SS) (+0.5% / 100 bonusového zdraví) (+4% / 100 bonusové odolnosti vůči magii), zároveň však bude zpomalený o 15%.\nUvolnění: Galio na 0.5–1.5 sek. vyprovokuje nepřátelské šampiony, způsobí jim 20/30/40/50/60 (+30% SS)–60/90/120/150/180 (+90% SS) bodů magického poškození a na 2 sek. si obnoví efekt snižující utrpěné poškození. Trvání provokace, její dosah a způsobované poškození rostou s dobou přípravy.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Když Galio po dobu <number of=\"PassiveShieldOOCTimer\">12/11/8 (Úroveň 1/6/11)</number> sek. neutrpí žádné poškození, získá <shield>štít proti magickému poškození o síle <number of=\"TotalPassiveShield\">8/11/14/17/20% maximálního zdraví</number> bodů</shield>.<br><br><charge>Začátek nabíjení:</charge> Magické poškození utrpěné Galiem se sníží o <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 SS) (+1% / 100 bonusového zdraví) (+8% / 100 bonusové odolnosti vůči magii)</number> a fyzické o <number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 SS) (+0.5% / 100 bonusového zdraví) (+4% / 100 bonusové odolnosti vůči magii)</number>, zároveň však bude <status>zpomalený</status> o <number of=\"SelfSlowPercent\" unit=\"%\">15%</number>.<br><br><release>Uvolnění:</release> Galio na <number of=\"CCDurationMin\">0.5</number>–<number of=\"CCDurationMax\">1.5</number> sek. <status>vyprovokuje</status> nepřátelské šampiony, způsobí jim <magicDamage><number of=\"MinTotalDamage\">20/30/40/50/60 (+30% SS)</number></magicDamage>–<magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"DRLingerDuration\">2</number> sek. si obnoví efekt snižující utrpěné poškození. Trvání provokace, její dosah a způsobované poškození rostou s dobou přípravy.",
+            "levelUp": [
+                {
+                    "name": "Závislost síly štítu",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Snížení magického poškození",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Snížení fyzického poškození",
+                    "text": "12.5/15/17.5/20/22.5%"
+                },
+                {
+                    "name": "Maximální poškození",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "ApRatio": [
+                    0.0004
+                ],
+                "CCDurationMax": [
+                    1.5
+                ],
+                "CCDurationMin": [
+                    0.5
+                ],
+                "DRLingerDuration": [
+                    2
+                ],
+                "DamageReductionBase": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "HpRatio": [
+                    0.0001
+                ],
+                "MRRatio": [
+                    0.0008
+                ],
+                "MaxChargeDuration": [
+                    2
+                ],
+                "MaximumWBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MinimumWBaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "PassiveShieldHealthRatio": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "PhysicalDRPercent": [
+                    0.5
+                ],
+                "SelfSlowPercent": [
+                    15
+                ]
+            },
+            "formulas": {
+                "MagicDamageReduction": {
+                    "text": "25/30/35/40/45% (+4% / 100 SS) (+1% / 100 bonusového zdraví) (+8% / 100 bonusové odolnosti vůči magii)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 SS",
+                            "values": [
+                                0.0004
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% / 100 bonusového zdraví",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "8% / 100 bonusové odolnosti vůči magii",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "MaxTotalDamage": {
+                    "text": "60/90/120/150/180 (+90% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SS",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MinTotalDamage": {
+                    "text": "20/30/40/50/60 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveShieldOOCTimer": {
+                    "text": "12/11/8 (Úroveň 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "PhysicalDamageReduction": {
+                    "text": "12.5/15/17.5/20/22.5% (+2% / 100 SS) (+0.5% / 100 bonusového zdraví) (+4% / 100 bonusové odolnosti vůči magii)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2,
+                                0.225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 SS",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 bonusového zdraví",
+                            "values": [
+                                5e-05
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "4% / 100 bonusové odolnosti vůči magii",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalPassiveShield": {
+                    "text": "8/11/14/17/20% maximálního zdraví",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8/11/14/17/20% maximálního zdraví",
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{7a7521c1}": {
+                    "text": "2500/3000/3500/4000/4500% (+400% / 100 SS) (+100% / 100 bonusového zdraví) (+800% / 100 bonusové odolnosti vůči magii)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "400% / 100 SS",
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "100% / 100 bonusového zdraví",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "800% / 100 bonusové odolnosti vůči magii",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{c9a870dd}": {
+                    "text": "1250/1500/1750/2000/2250% (+200% / 100 SS) (+50% / 100 bonusového zdraví) (+400% / 100 bonusové odolnosti vůči magii)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                12.5,
+                                15,
+                                17.5,
+                                20,
+                                22.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% / 100 SS",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "50% / 100 bonusového zdraví",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "400% / 100 bonusové odolnosti vůči magii",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDurationMax": [
+                            1
+                        ],
+                        "PassiveShieldHealthRatio": [
+                            0.06,
+                            0.07,
+                            0.08,
+                            0.09,
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalPassiveShield": {
+                            "text": "6/7/8/9/10% maximálního zdraví",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "6/7/8/9/10% maximálního zdraví",
+                                    "values": [
+                                        0.06,
+                                        0.07,
+                                        0.08,
+                                        0.09,
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Když Galio po dobu 12/11/8 (Úroveň 1/6/11) sek. neutrpí žádné poškození, získá štít proti magickému poškození o síle 6/7/8/9/10% maximálního zdraví bodů.\nZačátek nabíjení: Magické poškození utrpěné Galiem se sníží o 25/30/35/40/45% (+4% / 100 SS) (+1% / 100 bonusového zdraví) (+8% / 100 bonusové odolnosti vůči magii) a fyzické o 12.5/15/17.5/20/22.5% (+2% / 100 SS) (+0.5% / 100 bonusového zdraví) (+4% / 100 bonusové odolnosti vůči magii), zároveň však bude zpomalený o 15%.\nUvolnění: Galio na 0.5–1 sek. vyprovokuje nepřátelské šampiony, způsobí jim 20/30/40/50/60 (+30% SS)–60/90/120/150/180 (+90% SS) bodů magického poškození a na 2 sek. si obnoví efekt snižující utrpěné poškození. Trvání provokace, její dosah a způsobované poškození rostou s dobou přípravy.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Když Galio po dobu <number of=\"PassiveShieldOOCTimer\">12/11/8 (Úroveň 1/6/11)</number> sek. neutrpí žádné poškození, získá <shield>štít proti magickému poškození o síle <number of=\"TotalPassiveShield\">6/7/8/9/10% maximálního zdraví</number> bodů</shield>.<br><br><charge>Začátek nabíjení:</charge> Magické poškození utrpěné Galiem se sníží o <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 SS) (+1% / 100 bonusového zdraví) (+8% / 100 bonusové odolnosti vůči magii)</number> a fyzické o <number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 SS) (+0.5% / 100 bonusového zdraví) (+4% / 100 bonusové odolnosti vůči magii)</number>, zároveň však bude <status>zpomalený</status> o <number of=\"SelfSlowPercent\" unit=\"%\">15%</number>.<br><br><release>Uvolnění:</release> Galio na <number of=\"CCDurationMin\">0.5</number>–<number of=\"CCDurationMax\">1</number> sek. <status>vyprovokuje</status> nepřátelské šampiony, způsobí jim <magicDamage><number of=\"MinTotalDamage\">20/30/40/50/60 (+30% SS)</number></magicDamage>–<magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"DRLingerDuration\">2</number> sek. si obnoví efekt snižující utrpěné poškození. Trvání provokace, její dosah a způsobované poškození rostou s dobou přípravy."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                275
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GalioE",
+            "name": "Pěst spravedlnosti",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Galio mírně couvne a vyrazí vpřed, přičemž vyhodí do vzduchu prvního nepřátelského šampiona, se kterým se srazí.",
+            "description": "Galio se vrhne kupředu a provede mocný úder, kterým na 0.75 sek. vyhodí do vzduchu prvního zasaženého šampiona a způsobí mu 100/135/170/205/240 (+100% SS) bodů magického poškození. Ostatní nepřátelé, kterými cestou projde, utrpí 80/108/136/164/192 (+80% SS) bodů magického poškození.\nPři srážce s terénem se Galio zastaví.",
+            "markup": "Galio se vrhne kupředu a provede mocný úder, kterým na <number of=\"KnockupDuration\">0.75</number> sek. <status>vyhodí do vzduchu</status> prvního zasaženého šampiona a způsobí mu <magicDamage><number of=\"TotalDamage\">100/135/170/205/240 (+100% SS)</number> bodů magického poškození</magicDamage>. Ostatní nepřátelé, kterými cestou projde, utrpí <magicDamage><number of=\"PVEDamage\">80/108/136/164/192 (+80% SS)</number> bodů magického poškození</magicDamage>.<br><br>Při srážce s terénem se Galio zastaví.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "MinRange": [
+                    250
+                ]
+            },
+            "formulas": {
+                "PVEDamage": {
+                    "text": "80/108/136/164/192 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                108,
+                                136,
+                                164,
+                                192
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+100% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GalioR",
+            "name": "Hrdinský vpád",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                4000,
+                4750,
+                5500
+            ],
+            "summary": "Galio označí pozici spojence jako místo svého dopadu a všem spojencům, kteří se v této oblasti nacházejí, poskytne štít proti magickému poškození. Po krátké prodlevě na dané místo dopadne a vyhodí do vzduchu okolní nepřátele.",
+            "description": "Galio označí pozici spojeneckého šampiona jako místo svého dopadu a všem spojeneckým šampionům v dané oblasti poskytne na 5 sek. štít z pasivní složky Durandova štítu. Poté se Galio rozletí do označené pozice.\nAž dopadne, na 0.75 sek. vyhodí do vzduchu nepřátele v zasažené oblasti a způsobí jim 150/250/350 (+70% SS) (+100% bonusové odolnosti vůči magii) bodů magického poškození.",
+            "markup": "Galio označí pozici spojeneckého šampiona jako místo svého dopadu a všem spojeneckým šampionům v dané oblasti poskytne na <number of=\"TemporaryWShieldDuration\">5</number> sek. <shield>štít</shield> z pasivní složky <spellName>Durandova štítu</spellName>. Poté se Galio rozletí do označené pozice.<br><br>Až dopadne, na <number of=\"StunDurationOuter\">0.75</number> sek. <status>vyhodí do vzduchu</status> nepřátele v zasažené oblasti a způsobí jim <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% SS) (+100% bonusové odolnosti vůči magii)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Dosah",
+                    "text": "4000/4750/5500"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "180/160/140"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDurationOuter": [
+                    0.75
+                ],
+                "TemporaryWShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% SS) (+100% bonusové odolnosti vůči magii)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "100% bonusové odolnosti vůči magii",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            150,
+                            300,
+                            450
+                        ],
+                        "StunDurationOuter": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/300/450 (+70% SS) (+100% bonusové odolnosti vůči magii)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        300,
+                                        450
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% SS",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "100% bonusové odolnosti vůči magii",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Galio označí pozici spojeneckého šampiona jako místo svého dopadu a všem spojeneckým šampionům v dané oblasti poskytne na 5 sek. štít z pasivní složky Durandova štítu. Poté se Galio rozletí do označené pozice.\nAž dopadne, na 1 sek. vyhodí do vzduchu nepřátele v zasažené oblasti a způsobí jim 150/300/450 (+70% SS) (+100% bonusové odolnosti vůči magii) bodů magického poškození.",
+                    "markup": "Galio označí pozici spojeneckého šampiona jako místo svého dopadu a všem spojeneckým šampionům v dané oblasti poskytne na <number of=\"TemporaryWShieldDuration\">5</number> sek. <shield>štít</shield> z pasivní složky <spellName>Durandova štítu</spellName>. Poté se Galio rozletí do označené pozice.<br><br>Až dopadne, na <number of=\"StunDurationOuter\">1</number> sek. <status>vyhodí do vzduchu</status> nepřátele v zasažené oblasti a způsobí jim <magicDamage><number of=\"TotalDamage\">150/300/450 (+70% SS) (+100% bonusové odolnosti vůči magii)</number> bodů magického poškození</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.75
+            ],
+            "castRange": [
+                4000,
+                4750,
+                5500
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Bojový sesilatel",
+        "Omezující efekty"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02274
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

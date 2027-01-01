@@ -1,0 +1,747 @@
+{
+    "id": 60096,
+    "alias": "Jade_KogMaw",
+    "name": "Kog'Maw",
+    "title": "Miệng Của Vực Thẳm",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60096.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 17.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.65,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 524,
+        "healthPerLevel": 84,
+        "healthRegen": 1.11,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KogMawPassive",
+            "name": "Bất Ngờ Từ Icathia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_icathiansurprise.png",
+            "ranks": 1,
+            "summary": "Khi bị hạ gục, Kog'Maw bắt đầu một chuỗi phản ứng bên trong cơ thể khiến nó phát nổ sau vài giây, gây sát thương lên các kẻ địch xung quanh.",
+            "description": "Trong 4 giây sau khi bị hạ gục, Kog'Maw có thể tiếp tục di chuyển, được nhận hiệu ứng Tốc Hành và tăng Tốc Độ Di Chuyển thêm 37.5% trong suốt thời gian này. Khi hết thời gian tác dụng, Kog'Maw phát nổ và gây 125–550 (Cấp độ 1–18) sát thương chuẩn lên kẻ địch ở gần.",
+            "details": "Đơn vị đang có hiệu ứng Bóng Mờ, có thể đi xuyên qua các đơn vị khác.",
+            "markup": "Trong <number of=\"passiveDuration\">4</number> giây sau khi bị hạ gục, Kog'Maw có thể tiếp tục di chuyển, được nhận hiệu ứng Tốc Hành và tăng <speed>Tốc Độ Di Chuyển</speed> thêm <number of=\"TooltipMS\" times=\"100\" unit=\"%\">37.5%</number> trong suốt thời gian này. Khi hết thời gian tác dụng, Kog'Maw phát nổ và gây <trueDamage><number of=\"PassiveDamage\">125–550 (Cấp độ 1–18)</number> sát thương chuẩn</trueDamage> lên kẻ địch ở gần.",
+            "values": {
+                "TooltipMS": [
+                    0.375
+                ],
+                "passiveDuration": [
+                    4
+                ],
+                "scalingMS": [
+                    0.025
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "125–550 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                150,
+                                175,
+                                200,
+                                225,
+                                250,
+                                275,
+                                300,
+                                325,
+                                350,
+                                375,
+                                400,
+                                425,
+                                450,
+                                475,
+                                500,
+                                525,
+                                550
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawPassiveBuff",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KogMawQ",
+            "name": "Phun Axít",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_causticspittle.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                625
+            ],
+            "summary": "Kog'Maw phun ra chất dịch ăn mòn gây sát thương lên mục tiêu và làm giảm Giáp & Kháng Phép của nạn nhân.",
+            "description": "Nội Tại: Kog'Maw nhận 10/15/20/25/30% Tốc Độ Đánh.\nKích Hoạt: Kog'Maw phun ra một tia dung dịch ăn mòn gây 60/110/160/210/260 (+70% SMPT) sát thương phép lên kẻ địch đầu tiên trúng phải, đồng thời làm giảm 5/10/15/20/25 Giáp và Kháng Phép của nạn nhân trong 4 giây.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Kog'Maw nhận <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number> Tốc Độ Đánh</attackSpeed>.<br><br><spellActive>Kích Hoạt:</spellActive> Kog'Maw phun ra một tia dung dịch ăn mòn gây <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% SMPT)</number> sát thương phép</magicDamage> lên kẻ địch đầu tiên trúng phải, đồng thời làm giảm <scaleArmor><number of=\"ArmorShred\">5/10/15/20/25</number> Giáp</scaleArmor> và <scaleMR>Kháng Phép</scaleMR> của nạn nhân trong <number of=\"DebuffDuration\">4</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "% Tốc Độ Đánh",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Giảm Giáp và Kháng Phép",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "ArmorShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MagicShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "PassiveAttackSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawQ",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KogMawW",
+            "name": "Cao Xạ Ma Pháp",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_bioarcanebarrage.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Năng Lượng",
+            "range": [
+                530
+            ],
+            "summary": "Kog'Maw được tăng tầm đánh, và đòn đánh của nó gây sát thương phép tính theo phần trăm Máu tối đa của mục tiêu.",
+            "description": "Kog'Maw được tăng 130/150/170/190/210 Tầm Đánh và Đòn Đánh của nó gây thêm 2/3/4/5/6% (+1% / 100 SMPT) sát thương phép theo Máu tối đa Trên Đòn Đánh trong 8 giây.",
+            "details": "Gây tối đa 100 sát thương phép lên Quái.",
+            "markup": "Kog'Maw được tăng <number of=\"Range\">130/150/170/190/210</number> Tầm Đánh và Đòn Đánh của nó gây thêm <magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2/3/4/5/6% (+1% / 100 SMPT)</number> sát thương phép theo Máu tối đa</magicDamage> <OnHit>Trên Đòn Đánh</OnHit> trong <number of=\"Duration\">8</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Tầm",
+                    "text": "130/150/170/190/210"
+                },
+                {
+                    "name": "Sát thương máu tối đa",
+                    "text": "2/3/4/5/6%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "Duration": [
+                    8
+                ],
+                "MaxHealthDamage": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "MonsterDamageCap": [
+                    100
+                ],
+                "Range": [
+                    130,
+                    150,
+                    170,
+                    190,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "2/3/4/5/6% (+1% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 SMPT",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawWAttack",
+                    "speed": 1800,
+                    "width": 100,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                530
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KogMawE",
+            "name": "Dung Dịch Hư Không",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_voidooze.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Năng Lượng",
+            "range": [
+                1200
+            ],
+            "summary": "Kog'Maw phun một luồng chất độc gây sát thương lên tất cả kẻ địch trúng phải và để lại một vệt dài làm chậm mọi kẻ địch đứng trên đó.",
+            "description": "Kog'Maw phun ra một luồng chất độc, gây 60/110/160/210/260 (+70% SMPT) sát thương phép và để lại một vệt chất nhầy trong 3 giây. Kẻ địch đứng trên vệt nhầy này sẽ bị Làm Chậm đi 20/28/36/44/52%.",
+            "markup": "Kog'Maw phun ra một luồng chất độc, gây <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% SMPT)</number> sát thương phép</magicDamage> và để lại một vệt chất nhầy trong <number of=\"TrailDuration\">3</number> giây. Kẻ địch đứng trên vệt nhầy này sẽ bị <status>Làm Chậm</status> đi <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/28/36/44/52%</number>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "LingeringSlowDuration": [
+                    0.25
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TrailDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawEMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1280
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KogMawR",
+            "name": "Pháo Sinh Học",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_livingartillery.png",
+            "ranks": 3,
+            "cooldown": [
+                2,
+                1.5,
+                1
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Năng Lượng",
+            "range": [
+                1400,
+                1700,
+                2000
+            ],
+            "summary": "Kog'Maw bắn một quả pháo sinh học từ khoảng cách xa, gây sát thương và làm lộ diện mục tiêu. Ngoài ra, bắn Pháo Sinh Học liên tục trong khoảng thời gian ngắn sẽ tiêu hao thêm Năng Lượng.",
+            "description": "Kog'Maw phun axit đi một khoảng cách rất xa, phát nổ gây 80/120/160 (+30% SMPT) (+50% SMCK cộng thêm) sát thương phép trong một khu vực, tăng lên 180/270/360 (+30% SMPT) (+50% SMCK cộng thêm) đối với Tướng. Kẻ địch trúng phải sẽ bị lộ diện trong 4 giây.\nNhững phát bắn pháo tiếp theo trong vòng 6 giây tiêu hao thêm 40 Năng Lượng (tối đa: 400 Năng Lượng).",
+            "markup": "Kog'Maw phun axit đi một khoảng cách rất xa, phát nổ gây <magicDamage><number of=\"TotalDamage\">80/120/160 (+30% SMPT) (+50% SMCK cộng thêm)</number> sát thương phép</magicDamage> trong một khu vực, tăng lên <magicDamage><number of=\"{5d79b569}\">180/270/360 (+30% SMPT) (+50% SMCK cộng thêm)</number></magicDamage> đối với Tướng. Kẻ địch trúng phải sẽ bị lộ diện trong <number of=\"VisionDebuffDuration\">4</number> giây.<br><br>Những phát bắn pháo tiếp theo trong vòng <number of=\"ManaCostDuration\">6</number> giây tiêu hao thêm <scaleMana><number of=\"BaseCost\">40</number> Năng Lượng</scaleMana> (tối đa: <scaleMana><number of=\"ManaCostCap\">400</number> Năng Lượng</scaleMana>).",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Tầm",
+                    "text": "1400/1700/2000"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "2/1.5/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AOERadius": [
+                    240
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseCost": [
+                    40
+                ],
+                "ChampionDamageMultiplier": [
+                    2.25
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160
+                ],
+                "ManaCostCap": [
+                    400
+                ],
+                "ManaCostDuration": [
+                    6
+                ],
+                "MaxExtraCost": [
+                    360
+                ],
+                "Range": [
+                    130,
+                    155,
+                    180
+                ],
+                "VisionDebuffDuration": [
+                    4
+                ],
+                "VisionRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160 (+30% SMPT) (+50% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% SMCK cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{3196f833}": {
+                    "text": "180/270/360",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        }
+                    ]
+                },
+                "{5d79b569}": {
+                    "text": "180/270/360 (+30% SMPT) (+50% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% SMCK cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1400,
+                1700,
+                2000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Chủ Lực Gánh Đội",
+        "Dùng Đòn Đánh Thường"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.24996002,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KogMawBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KogMawCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KogMawBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

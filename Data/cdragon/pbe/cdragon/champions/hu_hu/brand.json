@@ -1,0 +1,915 @@
+{
+    "id": 63,
+    "alias": "Brand",
+    "name": "Brand",
+    "title": "a lángoló bosszú",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/63.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.681,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 105,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 469,
+        "manaPerLevel": 21,
+        "manaRegen": 2.2,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BrandPassive",
+            "name": "Lobogó forróság",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandp.png",
+            "ranks": 1,
+            "summary": "Brand varázslatai lángba borítják a célpontjait, ami 4 másodpercen át sebzést okoz nekik. A hatás legfeljebb 3 alkalommal halmozódik. Ha Brand megöl egy már lángoló ellenfelet, visszakapja az elköltött manát. Ha a Lobogó forróság eléri a maximális számú jelzőt egy hősön vagy egy nagy szörnyön, irányíthatatlanná válik. 2 másodpercen belül robbanást idéz elő, alkalmazza a varázslatok hatásait, és hatalmas sebzést okoz az áldozat körüli területen.",
+            "description": "Brand képességei lángba borítják a célpontot, amely 4 másodperc alatt a maximális életereje 2%-ával egyenlő varázssebzést szenved el. Ha Brand végez egy lángoló célponttal, 20–40 (Szint 1–18) manát nyer vissza. A Lobogó forróság 3 alkalommal halmozódhat.\nAmikor egy hősön vagy nagy dzsungelszörnyön összegyűlik a 3 jelző, a Lobogó forróság 2 másodperc elteltével felrobban, és a maximális életerő 6–12% (Szint 1–18) (+2% / 100 varázserő) részével egyenlő varázssebzést okoz a közeli ellenfeleknek.",
+            "details": "Ez a képesség több sebzést okoz a szörnyeknek (legfeljebb 50 sebzést másodpercenként), ami 80 értékre nő hatalmas dzsungelszörnyek ellen.\nA Lángolás harmadik jelzője által okozott robbanás sebzése legfeljebb 270/355/440/525 (Szint 1/6/11/16) lehet dzsungelszörnyek ellen.",
+            "markup": "Brand képességei <keywordMajor>lángba borítják</keywordMajor> a célpontot, amely 4 másodperc alatt a maximális életereje <magicDamage><number of=\"PercentHealthDamage\" unit=\"%\">2%</number>-ával egyenlő varázssebzést</magicDamage> szenved el. Ha Brand végez egy <keywordMajor>lángoló</keywordMajor> célponttal, <scaleMana><number of=\"ManaRestore\">20–40 (Szint 1–18)</number> manát</scaleMana> nyer vissza. A <keywordMajor>Lobogó forróság</keywordMajor> 3 alkalommal halmozódhat.<br><br>Amikor egy hősön vagy nagy dzsungelszörnyön összegyűlik a 3 jelző, a <keywordMajor>Lobogó forróság</keywordMajor> 2 másodperc elteltével felrobban, és <magicDamage>a maximális életerő <number of=\"ExplosionDamage\" times=\"100\" unit=\"%\">6–12% (Szint 1–18) (+2% / 100 varázserő)</number> részével egyenlő varázssebzést</magicDamage> okoz a közeli ellenfeleknek.",
+            "values": {
+                "EpicMonsterDPSCap": [
+                    80
+                ],
+                "JungleMonsterDPSCap": [
+                    50
+                ],
+                "ManaRestoration": [
+                    20
+                ],
+                "MonsterMod": [
+                    270
+                ],
+                "PercentHealthDamage": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "6–12% (Szint 1–18) (+2% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.06,
+                                0.0635294,
+                                0.0670588,
+                                0.0705882,
+                                0.0741176,
+                                0.0776471,
+                                0.0811765,
+                                0.0847059,
+                                0.0882353,
+                                0.0917647,
+                                0.0952941,
+                                0.0988235,
+                                0.102353,
+                                0.105882,
+                                0.109412,
+                                0.112941,
+                                0.116471,
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 varázserő",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "JungleMonsterExplosionFlatCap": {
+                    "text": "270/355/440/525 (Szint 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                270,
+                                270,
+                                270,
+                                270,
+                                270,
+                                355,
+                                355,
+                                355,
+                                355,
+                                355,
+                                440,
+                                440,
+                                440,
+                                440,
+                                440,
+                                525,
+                                525,
+                                525
+                            ]
+                        }
+                    ]
+                },
+                "ManaRestore": {
+                    "text": "20–40 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                23.33,
+                                23.33,
+                                23.33,
+                                26.66,
+                                26.66,
+                                26.66,
+                                29.99,
+                                29.99,
+                                29.99,
+                                33.32,
+                                33.32,
+                                33.32,
+                                36.653,
+                                36.653,
+                                36.653,
+                                39.983
+                            ]
+                        }
+                    ]
+                },
+                "{4124b2bf}": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "{afbf404a}": {
+                    "text": "12.5",
+                    "parts": [
+                        {
+                            "values": [
+                                12.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHealthDamage": [
+                            1.5
+                        ]
+                    },
+                    "description": "Brand képességei lángba borítják a célpontot, amely 4 másodperc alatt a maximális életereje 1.5%-ával egyenlő varázssebzést szenved el. Ha Brand végez egy lángoló célponttal, 20–40 (Szint 1–18) manát nyer vissza. A Lobogó forróság 3 alkalommal halmozódhat.\nAmikor egy hősön vagy nagy dzsungelszörnyön összegyűlik a 3 jelző, a Lobogó forróság 2 másodperc elteltével felrobban, és a maximális életerő 6–12% (Szint 1–18) (+2% / 100 varázserő) részével egyenlő varázssebzést okoz a közeli ellenfeleknek.",
+                    "markup": "Brand képességei <keywordMajor>lángba borítják</keywordMajor> a célpontot, amely 4 másodperc alatt a maximális életereje <magicDamage><number of=\"PercentHealthDamage\" unit=\"%\">1.5%</number>-ával egyenlő varázssebzést</magicDamage> szenved el. Ha Brand végez egy <keywordMajor>lángoló</keywordMajor> célponttal, <scaleMana><number of=\"ManaRestore\">20–40 (Szint 1–18)</number> manát</scaleMana> nyer vissza. A <keywordMajor>Lobogó forróság</keywordMajor> 3 alkalommal halmozódhat.<br><br>Amikor egy hősön vagy nagy dzsungelszörnyön összegyűlik a 3 jelző, a <keywordMajor>Lobogó forróság</keywordMajor> 2 másodperc elteltével felrobban, és <magicDamage>a maximális életerő <number of=\"ExplosionDamage\" times=\"100\" unit=\"%\">6–12% (Szint 1–18) (+2% / 100 varázserő)</number> részével egyenlő varázssebzést</magicDamage> okoz a közeli ellenfeleknek."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BrandQ",
+            "name": "Tűzlabda",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Brand egy varázssebzést okozó tűzlabdát lő ki. Ha a célpont már lángol, a Tűzlabda elkábítja.",
+            "description": "Brand egy tűzgolyót lő ki, amely 70/100/130/160/190 (+65% varázserő) varázssebzést okoz az első eltalált ellenfélnek.\nHa a célpont már lángol, akkor 1.75 másodpercre elkábítja.",
+            "markup": "Brand egy tűzgolyót lő ki, amely <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek.<br><br>Ha a célpont már <keywordMajor>lángol</keywordMajor>, akkor <number of=\"StunDuration\">1.75</number> másodpercre <status>elkábítja</status>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "SpellBaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "StunDuration": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+65% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% varázserő",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StunDuration": [
+                            1.5
+                        ]
+                    },
+                    "description": "Brand egy tűzgolyót lő ki, amely 70/100/130/160/190 (+65% varázserő) varázssebzést okoz az első eltalált ellenfélnek.\nHa a célpont már lángol, akkor 1.5 másodpercre elkábítja.",
+                    "markup": "Brand egy tűzgolyót lő ki, amely <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek.<br><br>Ha a célpont már <keywordMajor>lángol</keywordMajor>, akkor <number of=\"StunDuration\">1.5</number> másodpercre <status>elkábítja</status>."
+                },
+                "URF": {
+                    "values": {
+                        "StunDuration": [
+                            1
+                        ]
+                    },
+                    "description": "Brand egy tűzgolyót lő ki, amely 70/100/130/160/190 (+65% varázserő) varázssebzést okoz az első eltalált ellenfélnek.\nHa a célpont már lángol, akkor 1 másodpercre elkábítja.",
+                    "markup": "Brand egy tűzgolyót lő ki, amely <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek.<br><br>Ha a célpont már <keywordMajor>lángol</keywordMajor>, akkor <number of=\"StunDuration\">1</number> másodpercre <status>elkábítja</status>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandQMissile",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BrandW",
+            "name": "Lángoszlop",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandw.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Rövid késleltetést követően Brand egy lángoszloppal sújt le a célterületre, varázssebzést okozva az ott tartózkodó ellenséges egységeknek. A már lángoló célpontok 25%-kal nagyobb sebzést szenvednek el.",
+            "description": "Brand egy tűzoszlopot hoz létre, amely 75/120/165/210/255 (+70% varázserő) varázssebzést okoz.\nA Lángoló egységek ehelyett 93.75/150/206.25/262.5/318.75 (+87.5% varázserő) sebzést szenvednek el.",
+            "markup": "Brand egy tűzoszlopot hoz létre, amely <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+70% varázserő)</number> varázssebzést</magicDamage> okoz.<br><br>A <keywordMajor>Lángoló</keywordMajor> egységek ehelyett <magicDamage><number of=\"EmpoweredDamage\">93.75/150/206.25/262.5/318.75 (+87.5% varázserő)</number> sebzést</magicDamage> szenvednek el.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "PDamageBonus": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "93.75/150/206.25/262.5/318.75 (+87.5% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                93.75,
+                                150,
+                                206.25,
+                                262.5,
+                                318.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "87.5% varázserő",
+                            "values": [
+                                0.875
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "87.5/137.5/187.5/237.5/287.5 (+62.5% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        87.5,
+                                        137.5,
+                                        187.5,
+                                        237.5,
+                                        287.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "62.5% varázserő",
+                                    "values": [
+                                        0.625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+50% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% varázserő",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Brand egy tűzoszlopot hoz létre, amely 70/110/150/190/230 (+50% varázserő) varázssebzést okoz.\nA Lángoló egységek ehelyett 87.5/137.5/187.5/237.5/287.5 (+62.5% varázserő) sebzést szenvednek el.",
+                    "markup": "Brand egy tűzoszlopot hoz létre, amely <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% varázserő)</number> varázssebzést</magicDamage> okoz.<br><br>A <keywordMajor>Lángoló</keywordMajor> egységek ehelyett <magicDamage><number of=\"EmpoweredDamage\">87.5/137.5/187.5/237.5/287.5 (+62.5% varázserő)</number> sebzést</magicDamage> szenvednek el."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BrandE",
+            "name": "Tűzvész",
+            "icon": "game/assets/characters/brand/hud/icons2d/brande.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Brand erős mágikus csapást mér a célpontra, amely továbbterjed a közeli ellenfelekre, és varázssebzést okoz. Ha a célpont már lángol, a Tűzvész terjedése megkétszereződik.",
+            "description": "Brand erős mágikus csapást mér a célpontra, amely 55/80/105/130/155 (+60% varázserő) varázssebzést okoz a környező egységeknek.\nHa a célpont már lángol, kétszer távolabbi célpontokra tud továbbterjedni.",
+            "markup": "Brand erős mágikus csapást mér a célpontra, amely <magicDamage><number of=\"EDamageCalc\">55/80/105/130/155 (+60% varázserő)</number> varázssebzést</magicDamage> okoz a környező egységeknek.<br><br>Ha a célpont már <keywordMajor>lángol</keywordMajor>, kétszer távolabbi célpontokra tud továbbterjedni.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "55/80/105/130/155 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.45
+                        ]
+                    },
+                    "formulas": {
+                        "EDamageCalc": {
+                            "text": "55/80/105/130/155 (+45% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        80,
+                                        105,
+                                        130,
+                                        155
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% varázserő",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Brand erős mágikus csapást mér a célpontra, amely 55/80/105/130/155 (+45% varázserő) varázssebzést okoz a környező egységeknek.\nHa a célpont már lángol, kétszer távolabbi célpontokra tud továbbterjedni.",
+                    "markup": "Brand erős mágikus csapást mér a célpontra, amely <magicDamage><number of=\"EDamageCalc\">55/80/105/130/155 (+45% varázserő)</number> varázssebzést</magicDamage> okoz a környező egységeknek.<br><br>Ha a célpont már <keywordMajor>lángol</keywordMajor>, kétszer távolabbi célpontokra tud továbbterjedni."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandEMissile",
+                    "speed": 900,
+                    "castRange": [
+                        675
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BrandR",
+            "name": "Tisztítótűz",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Brand pusztító lángözönt szabadít el, amely legfeljebb 5 alkalommal ugorhat tovább Brandről és a közeli ellenfelekről, és varázssebzést okoz, valahányszor új célpontra ugrik. A lángözön úgy választ célpontot, hogy a Lobogó forróság jelzője minél több hősön elérje a maximumát. Ha a célpont már lángol, a Tisztítótűz rövid időre lelassítja.",
+            "description": "Brand pusztító lángözönt szabadít el, amely legfeljebb 5 alkalommal ugorhat tovább Brandről és a közeli ellenfelekről, és 100/175/250 (+30% varázserő) varázssebzést okoz, valahányszor új célpontra ugrik. A lángözön úgy választ célpontot, hogy a Lobogó forróság jelzője minél több hősön elérje a maximumát.\nHa a célpont már lángol, rövid időre 30/45/60%-kal lelassul.",
+            "markup": "Brand pusztító lángözönt szabadít el, amely legfeljebb 5 alkalommal ugorhat tovább Brandről és a közeli ellenfelekről, és <magicDamage><number of=\"TotalDamage\">100/175/250 (+30% varázserő)</number> varázssebzést</magicDamage> okoz, valahányszor új célpontra ugrik. A lángözön úgy választ célpontot, hogy a <keywordMajor>Lobogó forróság</keywordMajor> jelzője minél több hősön elérje a maximumát.<br><br>Ha a célpont már <keywordMajor>lángol</keywordMajor>, rövid időre <number of=\"SlowAmount\" unit=\"%\">30/45/60%</number>-kal <status>lelassul</status>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés továbbugrásonként",
+                    "text": "100/175/250"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    100,
+                    175,
+                    250
+                ],
+                "SlowAmount": [
+                    30,
+                    45,
+                    60
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/175/250 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                175,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            100,
+                            150,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/150/200 (+20% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% varázserő",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Brand pusztító lángözönt szabadít el, amely legfeljebb 5 alkalommal ugorhat tovább Brandről és a közeli ellenfelekről, és 100/150/200 (+20% varázserő) varázssebzést okoz, valahányszor új célpontra ugrik. A lángözön úgy választ célpontot, hogy a Lobogó forróság jelzője minél több hősön elérje a maximumát.\nHa a célpont már lángol, rövid időre 30/45/60%-kal lelassul.",
+                    "markup": "Brand pusztító lángözönt szabadít el, amely legfeljebb 5 alkalommal ugorhat tovább Brandről és a közeli ellenfelekről, és <magicDamage><number of=\"TotalDamage\">100/150/200 (+20% varázserő)</number> varázssebzést</magicDamage> okoz, valahányszor új célpontra ugrik. A lángözön úgy választ célpontot, hogy a <keywordMajor>Lobogó forróság</keywordMajor> jelzője minél több hősön elérje a maximumát.<br><br>Ha a célpont már <keywordMajor>lángol</keywordMajor>, rövid időre <number of=\"SlowAmount\" unit=\"%\">30/45/60%</number>-kal <status>lelassul</status>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandR",
+                    "movement": "accelerating",
+                    "speed": 1000,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 1000,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "BrandRMissile",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Folyamatos sebzés",
+        "Területre ható képesség"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01123
+        }
+    ],
+    "attack": {
+        "castTime": 0.2753304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BrandBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BrandCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BrandBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

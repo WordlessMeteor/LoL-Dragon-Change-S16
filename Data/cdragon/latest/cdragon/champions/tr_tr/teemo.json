@@ -1,0 +1,1187 @@
+{
+    "id": 17,
+    "alias": "Teemo",
+    "name": "Teemo",
+    "title": "Çevik İzci",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/17.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 24,
+        "armorPerLevel": 4.5,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 615,
+        "healthPerLevel": 104,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 334,
+        "manaPerLevel": 25,
+        "manaRegen": 1.92,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TeemoPassive",
+            "name": "Kaçak Dövüş",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemopassive.png",
+            "ranks": 1,
+            "summary": "Teemo olduğu yerde durur ve kısa bir süre hiçbir şey yapmazsa, belirsiz bir süreliğine görünmez hale gelir. Teemo çalı içinde hareket ederken de görünmez hale gelebilir ve görünmezliğini bozmadan dolaşabilir. Teemo görünmezlikten çıktıktan sonra Şaşırtmaca Avantajı kazanır ve saldırı hızını birkaç saniyeliğine arttırır.",
+            "description": "Teemo 1.5 saniye boyunca hasar almadan hareketsiz durursa hareket edene kadar görünmez hale gelir. Çalı içinde hareket ederken de görünmezliğini koruyabilir.\nTeemo görünmezlikten çıktığında 5 saniyeliğine 20/40/60/80% (Seviye 1/5/10/15) Saldırı Hızı kazanır.",
+            "details": "Görünmez birimler, yalnızca kuleler ve Gerçek Görüş tarafından açığa çıkarılabilir.",
+            "markup": "Teemo <number of=\"StealthCooldownDuration\">1.5</number> saniye boyunca hasar almadan hareketsiz durursa hareket edene kadar <keywordStealth>görünmez</keywordStealth> hale gelir. Çalı içinde hareket ederken de <keywordStealth>görünmezliğini</keywordStealth> koruyabilir.<br><br>Teemo <keywordStealth>görünmezlikten</keywordStealth> çıktığında <number of=\"AttackSpeedDuration\">5</number> saniyeliğine <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">20/40/60/80% (Seviye 1/5/10/15)</number> Saldırı Hızı</attackSpeed> kazanır.",
+            "values": {
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "StealthCooldownDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "20/40/60/80% (Seviye 1/5/10/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "TeemoQ",
+            "name": "Kör Eden Dart",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemoq.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                680
+            ],
+            "summary": "Rakibin görüşünü etkileyen güçlü bir zehirle hedefe hasar verir ve etki süresi boyunca hedefin kör olmasına yol açar.",
+            "description": "Teemo hedefi 2/2.25/2.5/2.75/3 saniyeliğine kör eden ve ona 80/125/170/215/260 (+70% YG) Büyü Hasarı veren bir dart fırlatır.",
+            "details": "Minyonlar ve orman canavarlarının kör olma süresi %200 daha fazladır.",
+            "markup": "Teemo hedefi <number of=\"BlindDuration\">2/2.25/2.5/2.75/3</number> saniyeliğine <status>kör eden</status> ve ona <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% YG)</number> Büyü Hasarı</magicDamage> veren bir dart fırlatır.",
+            "levelUp": [
+                {
+                    "name": "Mana Bedeli",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "Süre",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "MinionMonsterDurationMod": [
+                    2
+                ],
+                "MissChance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{0f87e4ba}": {
+                    "text": "4/4.5/5/5.5/6",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                4.5,
+                                5,
+                                5.5,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BlindDuration": [
+                            1.5,
+                            1.75,
+                            2,
+                            2.25,
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "{0f87e4ba}": {
+                            "text": "3/3.5/4/4.5/5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        3.5,
+                                        4,
+                                        4.5,
+                                        5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo hedefi 1.5/1.75/2/2.25/2.5 saniyeliğine kör eden ve ona 80/125/170/215/260 (+70% YG) Büyü Hasarı veren bir dart fırlatır.",
+                    "markup": "Teemo hedefi <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number> saniyeliğine <status>kör eden</status> ve ona <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% YG)</number> Büyü Hasarı</magicDamage> veren bir dart fırlatır."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TeemoW",
+            "name": "Seri Adım",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemow.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Teemo koşuşturmaya başlar ve rakip bir şampiyon ya da kulenin saldırısına uğrayana kadar hareket hızı pasif olarak artar. Teemo, depara kalkarak kısa süreliğine darbe alsa bile kaybetmeyeceği ilave hareket hızı avantajı elde edebilir.",
+            "description": "Pasif: Teemo son 5 saniye içinde bir şampiyon veya kuleden hasar almamışsa %12/16/20/24/28 Hareket Hızı kazanır.\nAktif: Teemo koşmaya başlayarak 3 saniyeliğine %24/32/40/48/56 Hareket Hızı kazanır. Bu ilave, hasar aldığında kaybolmaz.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Teemo son <number of=\"PassiveCooldownOnDamageTaken\">5</number> saniye içinde bir şampiyon veya kuleden hasar almamışsa <speed>%<number of=\"PassiveMoveSpeedBonus\" times=\"100\">12/16/20/24/28</number> Hareket Hızı</speed> kazanır.<br><br><spellActive>Aktif:</spellActive> Teemo koşmaya başlayarak <number of=\"ActiveMoveSpeedBuffDuration\">3</number> saniyeliğine <speed>%<number of=\"ActiveMoveSpeedBonus\" times=\"100\">24/32/40/48/56</number> Hareket Hızı</speed> kazanır. Bu ilave, hasar aldığında kaybolmaz.",
+            "levelUp": [
+                {
+                    "name": "Pasif Hareket Hızı",
+                    "text": "12/16/20/24/28%"
+                },
+                {
+                    "name": "Aktif Hareket Hızı",
+                    "text": "24/32/40/48/56%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.24,
+                    0.32,
+                    0.4,
+                    0.48,
+                    0.56
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.12,
+                    0.16,
+                    0.2,
+                    0.24,
+                    0.28
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "TeemoE",
+            "name": "Zehirli Atış",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemoe.png",
+            "ranks": 5,
+            "costText": "Pasif",
+            "range": [
+                680
+            ],
+            "summary": "Teemo'nun her saldırısı, isabet halinde hedefi zehirleyerek anında ve sonraki 4 saniye boyunca hasar verir.",
+            "description": "Pasif: Teemo'nun saldırıları isabet halinde hedefi zehirleyerek ona fazladan 9/23/37/51/65 (+30% YG) (+5% ilave SG) Büyü Hasarı artı 4 saniye boyunca 24/48/72/96/120 (+40% YG) (+10% ilave SG) Büyü Hasarı verir.",
+            "details": "Zehir orman canavarlarına %160 Hasar verir.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Teemo'nun saldırıları  <OnHit>isabet halinde</OnHit> hedefi zehirleyerek ona fazladan <magicDamage><number of=\"ImpactCalculatedDamage\">9/23/37/51/65 (+30% YG) (+5% ilave SG)</number> Büyü Hasarı</magicDamage> artı <number of=\"PoisonDuration\">4</number> saniye boyunca <magicDamage><number of=\"TotalDotDamage\">24/48/72/96/120 (+40% YG) (+10% ilave SG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Vuruş Hasarı",
+                    "text": "9/23/37/51/65"
+                },
+                {
+                    "name": "Saniye Başına Hasar",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    9,
+                    23,
+                    37,
+                    51,
+                    65
+                ],
+                "ImpactBonusADRatio": [
+                    0.05
+                ],
+                "MonsterMod": [
+                    1.6
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickBonusADRatio": [
+                    0.025
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "9/23/37/51/65 (+30% YG) (+5% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                9,
+                                23,
+                                37,
+                                51,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% ilave SG",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% YG) (+2.5% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% YG",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% ilave SG",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% YG) (+10% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% ilave SG",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{8b70cfd6}": {
+                    "text": "14.4/36.8/59.2/81.6/104 (+48% YG) (+8% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                14.4,
+                                36.8,
+                                59.2,
+                                81.6,
+                                104
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% YG",
+                            "values": [
+                                0.48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "8% ilave SG",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{938cba49}": {
+                    "text": "9.6/19.2/28.8/38.4/48 (+16% YG) (+4% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                9.6,
+                                19.2,
+                                28.8,
+                                38.4,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% YG",
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% ilave SG",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ImpactBonusADRatio": [
+                            0.1
+                        ],
+                        "TickBonusADRatio": [
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "ImpactCalculatedDamage": {
+                            "text": "9/23/37/51/65 (+30% YG) (+10% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9,
+                                        23,
+                                        37,
+                                        51,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% YG",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% ilave SG",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TickCalculatedDamage": {
+                            "text": "6/12/18/24/30 (+10% YG) (+5% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6,
+                                        12,
+                                        18,
+                                        24,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% YG",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "5% ilave SG",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDotDamage": {
+                            "text": "24/48/72/96/120 (+40% YG) (+20% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        24,
+                                        48,
+                                        72,
+                                        96,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% YG",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% ilave SG",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{8b70cfd6}": {
+                            "text": "14.4/36.8/59.2/81.6/104 (+48% YG) (+16% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14.4,
+                                        36.8,
+                                        59.2,
+                                        81.6,
+                                        104
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "48% YG",
+                                    "values": [
+                                        0.48
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "16% ilave SG",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "{938cba49}": {
+                            "text": "9.6/19.2/28.8/38.4/48 (+16% YG) (+8% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9.6,
+                                        19.2,
+                                        28.8,
+                                        38.4,
+                                        48
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "16% YG",
+                                    "values": [
+                                        0.16
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% ilave SG",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Teemo'nun saldırıları isabet halinde hedefi zehirleyerek ona fazladan 9/23/37/51/65 (+30% YG) (+10% ilave SG) Büyü Hasarı artı 4 saniye boyunca 24/48/72/96/120 (+40% YG) (+20% ilave SG) Büyü Hasarı verir.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Teemo'nun saldırıları  <OnHit>isabet halinde</OnHit> hedefi zehirleyerek ona fazladan <magicDamage><number of=\"ImpactCalculatedDamage\">9/23/37/51/65 (+30% YG) (+10% ilave SG)</number> Büyü Hasarı</magicDamage> artı <number of=\"PoisonDuration\">4</number> saniye boyunca <magicDamage><number of=\"TotalDotDamage\">24/48/72/96/120 (+40% YG) (+20% ilave SG)</number> Büyü Hasarı</magicDamage> verir."
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "TeemoEAttack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "TeemoECrit",
+                    "speed": 1500,
+                    "castRange": [
+                        200
+                    ]
+                },
+                {
+                    "spell": "TeemoEDot",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TeemoR",
+            "name": "Tehlikeli Tuzak",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemor.png",
+            "ranks": 3,
+            "cooldown": [
+                0.25
+            ],
+            "cost": [
+                75,
+                55,
+                35
+            ],
+            "costText": "75/55/35 Mana",
+            "charges": [
+                3,
+                4,
+                5
+            ],
+            "recharge": [
+                35,
+                30,
+                25
+            ],
+            "range": [
+                600,
+                750,
+                900
+            ],
+            "summary": "Teemo, çantasında sakladığı mantarlardan birini kullanarak patlayıcı bir tuzak atar. Bir rakip tuzağa basarsa rakipleri yavaşlatan ve onların zamanla hasar almasına neden olan bir zehir bulutu yayılır. Teemo yerdeki başka bir mantarın üzerine mantar atarsa attığı mantar sekerek ilave menzil kazanır.",
+            "description": "Teemo üstüne basıldığında patlayan bir mantar tuzağı atar. Tuzaklar rakipleri 4 saniye boyunca %30/40/50 yavaşlatır ve onlara 200/325/450 (+50% YG) Büyü Hasarı verir. Rakipler aynı süre boyunca açığa çıkar.\nTuzaklar 5 dakika boyunca varlığını korur ve gizlenir. Başka bir mantarın üstüne atılan mantar, hedef konuma inmeden önce onun üstünden seker. Bu yetenek 3/4/5 yüke sahiptir (35/30/25 saniye yenilenme süresi).",
+            "markup": "Teemo üstüne basıldığında patlayan bir mantar tuzağı atar. Tuzaklar rakipleri <number of=\"DebuffDuration\">4</number> saniye boyunca %<number of=\"SlowAmount\">30/40/50</number> <status>yavaşlatır</status> ve onlara <magicDamage><number of=\"TotalDamage\">200/325/450 (+50% YG)</number> Büyü Hasarı</magicDamage> verir. Rakipler aynı süre boyunca açığa çıkar.<br><br>Tuzaklar <number of=\"MushroomDuration\">5</number> dakika boyunca varlığını korur ve gizlenir. Başka bir mantarın üstüne atılan mantar, hedef konuma inmeden önce onun üstünden seker. Bu yetenek 3/4/5 yüke sahiptir (35/30/25 saniye yenilenme süresi).<br>",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Fırlatma Menzili",
+                    "text": "600/750/900"
+                },
+                {
+                    "name": "Azami Sekme Mesafesi",
+                    "text": "360/440/550"
+                },
+                {
+                    "name": "Azami Kapan Sayısı",
+                    "text": "3/4/5"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "75/55/35"
+                }
+            ],
+            "values": {
+                "APRatioPerTick": [
+                    0.5
+                ],
+                "ArmTime": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "ExplosionRadius": [
+                    450
+                ],
+                "MaxAmmo": [
+                    3,
+                    4,
+                    5
+                ],
+                "MaxBounceDistance": [
+                    360,
+                    440,
+                    550
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "MinTossDistanceBounceThreshold": [
+                    220,
+                    500,
+                    500
+                ],
+                "MushroomDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ],
+                "TriggerRadius": [
+                    160
+                ],
+                "VisionRadius": [
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            180,
+                            290,
+                            400
+                        ],
+                        "MushroomDuration": [
+                            3
+                        ],
+                        "SlowAmount": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "180/290/400 (+40% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        290,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% YG",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo üstüne basıldığında patlayan bir mantar tuzağı atar. Tuzaklar rakipleri 4 saniye boyunca %20 yavaşlatır ve onlara 180/290/400 (+40% YG) Büyü Hasarı verir. Rakipler aynı süre boyunca açığa çıkar.\nTuzaklar 3 dakika boyunca varlığını korur ve gizlenir. Başka bir mantarın üstüne atılan mantar, hedef konuma inmeden önce onun üstünden seker. Bu yetenek 3/4/5 yüke sahiptir (35/30/25 saniye yenilenme süresi).",
+                    "markup": "Teemo üstüne basıldığında patlayan bir mantar tuzağı atar. Tuzaklar rakipleri <number of=\"DebuffDuration\">4</number> saniye boyunca %<number of=\"SlowAmount\">20</number> <status>yavaşlatır</status> ve onlara <magicDamage><number of=\"TotalDamage\">180/290/400 (+40% YG)</number> Büyü Hasarı</magicDamage> verir. Rakipler aynı süre boyunca açığa çıkar.<br><br>Tuzaklar <number of=\"MushroomDuration\">3</number> dakika boyunca varlığını korur ve gizlenir. Başka bir mantarın üstüne atılan mantar, hedef konuma inmeden önce onun üstünden seker. Bu yetenek 3/4/5 yüke sahiptir (35/30/25 saniye yenilenme süresi).<br>"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.45
+                        ],
+                        "BaseDamage": [
+                            150,
+                            250,
+                            350
+                        ],
+                        "SlowAmount": [
+                            20,
+                            30,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/250/350 (+45% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% YG",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo üstüne basıldığında patlayan bir mantar tuzağı atar. Tuzaklar rakipleri 4 saniye boyunca %20/30/40 yavaşlatır ve onlara 150/250/350 (+45% YG) Büyü Hasarı verir. Rakipler aynı süre boyunca açığa çıkar.\nTuzaklar 5 dakika boyunca varlığını korur ve gizlenir. Başka bir mantarın üstüne atılan mantar, hedef konuma inmeden önce onun üstünden seker. Bu yetenek 3/4/5 yüke sahiptir (35/30/25 saniye yenilenme süresi).",
+                    "markup": "Teemo üstüne basıldığında patlayan bir mantar tuzağı atar. Tuzaklar rakipleri <number of=\"DebuffDuration\">4</number> saniye boyunca %<number of=\"SlowAmount\">20/30/40</number> <status>yavaşlatır</status> ve onlara <magicDamage><number of=\"TotalDamage\">150/250/350 (+45% YG)</number> Büyü Hasarı</magicDamage> verir. Rakipler aynı süre boyunca açığa çıkar.<br><br>Tuzaklar <number of=\"MushroomDuration\">5</number> dakika boyunca varlığını korur ve gizlenir. Başka bir mantarın üstüne atılan mantar, hedef konuma inmeden önce onun üstünden seker. Bu yetenek 3/4/5 yüke sahiptir (35/30/25 saniye yenilenme süresi).<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            180,
+                            290,
+                            400
+                        ],
+                        "MushroomDuration": [
+                            3
+                        ],
+                        "SlowAmount": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "180/290/400 (+40% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        290,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% YG",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo üstüne basıldığında patlayan bir mantar tuzağı atar. Tuzaklar rakipleri 4 saniye boyunca %20 yavaşlatır ve onlara 180/290/400 (+40% YG) Büyü Hasarı verir. Rakipler aynı süre boyunca açığa çıkar.\nTuzaklar 3 dakika boyunca varlığını korur ve gizlenir. Başka bir mantarın üstüne atılan mantar, hedef konuma inmeden önce onun üstünden seker. Bu yetenek 3/4/5 yüke sahiptir (35/30/25 saniye yenilenme süresi).",
+                    "markup": "Teemo üstüne basıldığında patlayan bir mantar tuzağı atar. Tuzaklar rakipleri <number of=\"DebuffDuration\">4</number> saniye boyunca %<number of=\"SlowAmount\">20</number> <status>yavaşlatır</status> ve onlara <magicDamage><number of=\"TotalDamage\">180/290/400 (+40% YG)</number> Büyü Hasarı</magicDamage> verir. Rakipler aynı süre boyunca açığa çıkar.<br><br>Tuzaklar <number of=\"MushroomDuration\">3</number> dakika boyunca varlığını korur ve gizlenir. Başka bir mantarın üstüne atılan mantar, hedef konuma inmeden önce onun üstünden seker. Bu yetenek 3/4/5 yüke sahiptir (35/30/25 saniye yenilenme süresi).<br>"
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.45
+                        ],
+                        "BaseDamage": [
+                            200,
+                            300,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "200/300/400 (+45% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        300,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% YG",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo üstüne basıldığında patlayan bir mantar tuzağı atar. Tuzaklar rakipleri 4 saniye boyunca %30/40/50 yavaşlatır ve onlara 200/300/400 (+45% YG) Büyü Hasarı verir. Rakipler aynı süre boyunca açığa çıkar.\nTuzaklar 5 dakika boyunca varlığını korur ve gizlenir. Başka bir mantarın üstüne atılan mantar, hedef konuma inmeden önce onun üstünden seker. Bu yetenek 3/4/5 yüke sahiptir (35/30/25 saniye yenilenme süresi).",
+                    "markup": "Teemo üstüne basıldığında patlayan bir mantar tuzağı atar. Tuzaklar rakipleri <number of=\"DebuffDuration\">4</number> saniye boyunca %<number of=\"SlowAmount\">30/40/50</number> <status>yavaşlatır</status> ve onlara <magicDamage><number of=\"TotalDamage\">200/300/400 (+45% YG)</number> Büyü Hasarı</magicDamage> verir. Rakipler aynı süre boyunca açığa çıkar.<br><br>Tuzaklar <number of=\"MushroomDuration\">5</number> dakika boyunca varlığını korur ve gizlenir. Başka bir mantarın üstüne atılan mantar, hedef konuma inmeden önce onun üstünden seker. Bu yetenek 3/4/5 yüke sahiptir (35/30/25 saniye yenilenme süresi).<br>"
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            12
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TeemoRTrap",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                600,
+                750,
+                900
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Zamanla Hasar",
+        "Görünmezlik"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01998
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

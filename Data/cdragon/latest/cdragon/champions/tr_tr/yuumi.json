@@ -1,0 +1,1414 @@
+{
+    "id": 350,
+    "alias": "Yuumi",
+    "name": "Yuumi",
+    "title": "Sihirli Kedi",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/350.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 425,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 69,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 25,
+        "magicResistPerLevel": 1.1,
+        "mana": 440,
+        "manaPerLevel": 45,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YuumiP",
+            "name": "En İyi Arkedişim",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip2.png",
+            "ranks": 1,
+            "summary": "Yuumi bir şampiyona normal saldırı veya yeteneklerle hasar verdiğinde belli aralıklarla kendi canını ve yapıştığı sonraki takım arkadaşının canını yeniler.\nYuumi yapışık haldeyken takım arkadaşlarıyla özel bir bağ kurar. En güçlü bağa sahip takım arkadaşı Yuumi ona yapışıkken Yuumi'nin yeteneklerini güçlendirir.",
+            "description": "Yuumi, saldırı ve yetenekleri şampiyonlara isabet ettiğinde 20–110 (Seviye 1–18) (+30% YG) Can yeniler. Yuumi 4 saniye içinde bir takım arkadaşına yapışırsa o takım arkadaşı da iyileşir. Bu etki 20–3 (Seviye 1–18) saniyelik bir bekleme süresine sahiptir.\nYuumi, yapıştığı takım arkadaşı bir şampiyon katlettiğinde veya minyon biçtiğinde onunla arkadaşlık kazanır. En çok arkadaşlığa sahip takım arkadaşı Yuumi'nin en iyi arkadaşı olur ve Yuumi ona yapıştığında yetenekleri ilave etkiler kazanır.\nYuumi takım arkadaşına yapışıksa iyileştirme otomatik olarak tetiklenir.",
+            "markup": "Yuumi, saldırı ve yetenekleri şampiyonlara isabet ettiğinde <healing><health><number of=\"HealAmount\">20–110 (Seviye 1–18) (+30% YG)</number> Can</health></healing> yeniler. Yuumi <number of=\"HealDelayTime\">4</number> saniye içinde bir takım arkadaşına <keywordMajor>yapışırsa</keywordMajor> o takım arkadaşı da <heal>iyileşir</heal>. Bu etki <number of=\"PassiveCooldown\">20–3 (Seviye 1–18)</number> saniyelik bir bekleme süresine sahiptir.<br><br>Yuumi, <keywordMajor>yapıştığı</keywordMajor> takım arkadaşı bir şampiyon katlettiğinde veya minyon biçtiğinde onunla <keywordMajor>arkadaşlık</keywordMajor> kazanır. En çok <keywordMajor>arkadaşlığa</keywordMajor> sahip takım arkadaşı Yuumi'nin <keywordMajor>en iyi arkadaşı</keywordMajor> olur ve Yuumi ona <keywordMajor>yapıştığında</keywordMajor> yetenekleri ilave etkiler kazanır. <br><br><rules>Yuumi takım arkadaşına yapışıksa iyileştirme otomatik olarak tetiklenir.</rules>",
+            "values": {
+                "HealDelayTime": [
+                    4
+                ],
+                "MinionKillCompanionship": [
+                    2
+                ],
+                "PityTimer": [
+                    6
+                ],
+                "TakedownCompanionship": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "20–110 (Seviye 1–18) (+30% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                25.2941,
+                                30.5882,
+                                35.8824,
+                                41.1765,
+                                46.4706,
+                                51.7647,
+                                57.0588,
+                                62.3529,
+                                67.6471,
+                                72.9412,
+                                78.2353,
+                                83.5294,
+                                88.8235,
+                                94.1176,
+                                99.4118,
+                                104.706,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "20–3 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                19,
+                                18,
+                                17,
+                                16,
+                                15,
+                                14,
+                                13,
+                                12,
+                                11,
+                                10,
+                                9,
+                                8,
+                                7,
+                                6,
+                                5,
+                                4,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{656dde8a}": {
+                    "text": "50",
+                    "parts": [
+                        {
+                            "values": [
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YuumiPHealMis",
+                    "speed": 1500,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YuumiQ",
+            "name": "Sinsi Atış",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiq.png",
+            "ranks": 6,
+            "cooldown": [
+                6.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "50/55/60/65/70/75 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Yuumi isabet ettiği ilk hedefe hasar veren ve onu yavaşlatan bir atış yapar. Bu atış ilave hasar verir ve hedefe ulaşması en az 1,35 saniye sürerse güçlendirilmiş yavaşlatma uygular. Yuumi en iyi arkadaşının üstündeyken daima güçlendirilmiş yavaşlatma uygular ve takım arkadaşının isabet halinde ilave hasar vermesini sağlar.\nYuumi yapışık haldeyken atışı kısa süreliğine fareyle kontrol edebilir.",
+            "description": "Yuumi isabet ettiği ilk rakibe 60/95/130/165/200/235 (+20% YG) Büyü Hasarı veren serseri bir atış yapar ve hedefi %20 yavaşlatır.\nYuumi yeteneği yapışık haldeyken kullanırsa atış düz bir hat üstünde hızlanmadan önce onu kısa süreliğine fareyle kontrol edebilir. Hızlanmış atış 80/135/190/245/300/355 (+30% YG) Büyü Hasarı verir ve hedefi 2 saniyeliğine %50/53/56/59/62/65 yavaşlatır.\nEn İyi Arkadaş İlavesi: Sinsi Atış daima güçlendirilmiş yavaşlatma uygular ve atışı bir rakip şampiyona isabet ettirmek en iyi arkadaşın 5 saniyeliğine isabet halinde 10/12/14/16/18/20 (+5% YG) Büyü Hasarı vermesini sağlar.\nİsabet halinde verilen ilave hasar, Yuumi'nin takım arkadaşının kritik vuruş ihtimaline bağlı olarak %75 artabilir.",
+            "markup": "Yuumi isabet ettiği ilk rakibe <magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+20% YG)</number> Büyü Hasarı</magicDamage> veren serseri bir atış yapar ve hedefi %<number of=\"SlowAmount\">20</number> <status>yavaşlatır</status>.<br><br>Yuumi yeteneği <keywordMajor>yapışık</keywordMajor> haldeyken kullanırsa atış düz bir hat üstünde hızlanmadan önce onu kısa süreliğine fareyle kontrol edebilir. Hızlanmış atış <magicDamage><number of=\"TotalMissileDamageEmpowered\">80/135/190/245/300/355 (+30% YG)</number> Büyü Hasarı</magicDamage> verir ve hedefi <number of=\"EmpoweredSlowDuration\">2</number> saniyeliğine %<number of=\"EmpoweredSlowAmount\">50/53/56/59/62/65</number> <status>yavaşlatır</status>.<br><br><keywordMajor>En İyi Arkadaş İlavesi:</keywordMajor> <spellName>Sinsi Atış</spellName> daima güçlendirilmiş <status>yavaşlatma</status> uygular ve atışı bir rakip şampiyona isabet ettirmek en iyi arkadaşın <number of=\"BuffDuration\">5</number> saniyeliğine <OnHit>isabet halinde </OnHit> <magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% YG)</number> Büyü Hasarı</magicDamage> vermesini sağlar.<br><br><rules>İsabet halinde verilen ilave hasar, Yuumi'nin takım arkadaşının kritik vuruş ihtimaline bağlı olarak %<number of=\"AllyCritChanceMaxAmp\" times=\"100\">75</number> artabilir.</rules>",
+            "levelUp": [
+                {
+                    "name": "Taban hasar",
+                    "text": "60/95/130/165/200/235"
+                },
+                {
+                    "name": "Güçlendirilmiş Hasar",
+                    "text": "80/135/190/245/300/355"
+                },
+                {
+                    "name": "Güçlendirilmiş Yavaşlatma Miktarı",
+                    "text": "50/53/56/59/62/65%"
+                },
+                {
+                    "name": "İsabet Halinde Hasar",
+                    "text": "10/12/14/16/18/20"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "AfterburnerSpeed": [
+                    950
+                ],
+                "AllyCritChanceMaxAmp": [
+                    0.75
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "EmpoweredAPRatio": [
+                    0.3
+                ],
+                "EmpoweredMissileDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300,
+                    355
+                ],
+                "EmpoweredSlowAmount": [
+                    50,
+                    53,
+                    56,
+                    59,
+                    62,
+                    65
+                ],
+                "EmpoweredSlowDuration": [
+                    2
+                ],
+                "InitialTimeDelay": [
+                    0.2
+                ],
+                "MissileDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200,
+                    235
+                ],
+                "MissileLifetime": [
+                    1.85
+                ],
+                "MissileStartingOffset": [
+                    75
+                ],
+                "OnHitBase": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "SlowAmount": [
+                    20
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "StartingSpeed": [
+                    650
+                ],
+                "TimeToAfterburners": [
+                    1.35
+                ]
+            },
+            "formulas": {
+                "OnHitDamageCalc": {
+                    "text": "10/12/14/16/18/20 (+5% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% YG",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "60/95/130/165/200/235 (+20% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% YG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamageEmpowered": {
+                    "text": "80/135/190/245/300/355 (+30% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300,
+                                355
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.6
+                        ],
+                        "EmpoweredMissileDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMissileDamage": {
+                            "text": "60/95/130/165/200/235 (+40% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% YG",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalMissileDamageEmpowered": {
+                            "text": "100/160/220/280/340/400 (+60% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% YG",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yuumi isabet ettiği ilk rakibe 60/95/130/165/200/235 (+40% YG) Büyü Hasarı veren serseri bir atış yapar ve hedefi %20 yavaşlatır.\nYuumi yeteneği yapışık haldeyken kullanırsa atış düz bir hat üstünde hızlanmadan önce onu kısa süreliğine fareyle kontrol edebilir. Hızlanmış atış 100/160/220/280/340/400 (+60% YG) Büyü Hasarı verir ve hedefi 2 saniyeliğine %50/53/56/59/62/65 yavaşlatır.\nEn İyi Arkadaş İlavesi: Sinsi Atış daima güçlendirilmiş yavaşlatma uygular ve atışı bir rakip şampiyona isabet ettirmek en iyi arkadaşın 5 saniyeliğine isabet halinde 10/12/14/16/18/20 (+5% YG) Büyü Hasarı vermesini sağlar.\nİsabet halinde verilen ilave hasar, Yuumi'nin takım arkadaşının kritik vuruş ihtimaline bağlı olarak %75 artabilir.",
+                    "markup": "Yuumi isabet ettiği ilk rakibe <magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+40% YG)</number> Büyü Hasarı</magicDamage> veren serseri bir atış yapar ve hedefi %<number of=\"SlowAmount\">20</number> <status>yavaşlatır</status>.<br><br>Yuumi yeteneği <keywordMajor>yapışık</keywordMajor> haldeyken kullanırsa atış düz bir hat üstünde hızlanmadan önce onu kısa süreliğine fareyle kontrol edebilir. Hızlanmış atış <magicDamage><number of=\"TotalMissileDamageEmpowered\">100/160/220/280/340/400 (+60% YG)</number> Büyü Hasarı</magicDamage> verir ve hedefi <number of=\"EmpoweredSlowDuration\">2</number> saniyeliğine %<number of=\"EmpoweredSlowAmount\">50/53/56/59/62/65</number> <status>yavaşlatır</status>.<br><br><keywordMajor>En İyi Arkadaş İlavesi:</keywordMajor> <spellName>Sinsi Atış</spellName> daima güçlendirilmiş <status>yavaşlatma</status> uygular ve atışı bir rakip şampiyona isabet ettirmek en iyi arkadaşın <number of=\"BuffDuration\">5</number> saniyeliğine <OnHit>isabet halinde </OnHit> <magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% YG)</number> Büyü Hasarı</magicDamage> vermesini sağlar.<br><br><rules>İsabet halinde verilen ilave hasar, Yuumi'nin takım arkadaşının kritik vuruş ihtimaline bağlı olarak %<number of=\"AllyCritChanceMaxAmp\" times=\"100\">75</number> artabilir.</rules>"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YuumiQRelease",
+                    "name": "Serbest Bırak!",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "charges": [
+                        1
+                    ],
+                    "recharge": [
+                        14,
+                        13,
+                        12,
+                        11,
+                        10
+                    ],
+                    "range": [
+                        25000
+                    ],
+                    "summary": "Atışı kontrol etmeyi bırakır.",
+                    "description": "Bu yeteneği yeniden etkinleştirerek atışın mevcut doğrultusunda ilerlemesini sağlayabilirsin.",
+                    "levelUp": [
+                        {
+                            "name": "Hareket hızı",
+                            "text": "35/40/45/50/55"
+                        },
+                        {
+                            "name": "Asgari taban iyileşme",
+                            "text": "35/45/55/65/75"
+                        },
+                        {
+                            "name": "Cephane yenilenme süresi",
+                            "text": "14/13/12/11/10"
+                        }
+                    ],
+                    "values": {
+                        "HealAmountMin": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ],
+                        "HealAmountMultiplier": [
+                            2
+                        ],
+                        "MSAmount": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ],
+                        "MSDuration": [
+                            2
+                        ],
+                        "MaxHealThreshold": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "MinAmountToHeal": {
+                            "text": "35/45/55/65/75 (+20% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% YG",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "YuumiQCast",
+                            "movement": "guided",
+                            "speed": 100,
+                            "width": 60,
+                            "minSpeed": 50,
+                            "maxSpeed": 1200,
+                            "acceleration": 30,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "YuumiQSkillShot",
+                            "speed": 100,
+                            "width": 35,
+                            "castRange": [
+                                1150
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "YuumiQCast",
+                    "movement": "guided",
+                    "speed": 100,
+                    "width": 60,
+                    "minSpeed": 50,
+                    "maxSpeed": 1200,
+                    "acceleration": 30,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "YuumiQSkillShot",
+                    "speed": 100,
+                    "width": 35,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YuumiW",
+            "name": "Sen ve Ben!",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+            "ranks": 5,
+            "costText": "Bedelsiz",
+            "range": [
+                25000
+            ],
+            "summary": "Yuumi hedef takım arkadaşının üstüne atılarak kuleler dışındaki birimlerce hedef alınamaz hale gelir. En iyi arkadaşının üstündeyken iyileştirme ve kalkan gücü kazanır. Ayrıca takım arkadaşına isabet halinde iyileştirme sağlar.",
+            "description": "Pasif: Yuumi en iyi arkadaşının üstündeyken fazladan %4/5/6/7/8 İyileştirme ve Kalkan Gücü kazanır ve takım arkadaşı isabet halinde 3/4/5/6/7 (+3% YG) Can yeniler.\nAktif: Yuumi bir takım arkadaşının üstüne atılarak ona yapışır. Yuumi yapışık haldeyken arkadaşıyla birlikte hareket eder ve kuleler dışındaki birimlerce hedef alınamaz.\nYuumi'nin üstünde kullanılan hareketsiz bırakma etkileri, bu yeteneği 5 saniyelik bekleme süresine sokar.",
+            "details": "Bu yetenek 10/5/0 (Seviye 1/6/11) saniyelik bir bekleme süresine sahiptir ama Yuumi yapışık haldeyken yeteneği kullanarak takım arkadaşları arasında geçiş yapabilir veya mevcut takım arkadaşından ayrılabilir.\nYuumi'nin yetenekleri, kendi konumu yerine yapışık olduğu takım arkadaşının konumunu kullanır.\nTakım arkadaşı Işınlan kullandığında, Yuumi ondan ayrılır.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Yuumi <keywordMajor>en iyi arkadaşının</keywordMajor> üstündeyken fazladan <keywordMajor>%<number of=\"HealAndShieldPower\" times=\"100\">4/5/6/7/8</number> İyileştirme ve Kalkan Gücü</keywordMajor> kazanır ve takım arkadaşı <OnHit>isabet halinde </OnHit> <healing><number of=\"HealthOnHit\">3/4/5/6/7 (+3% YG)</number> Can</healing> yeniler.<br><br><spellActive>Aktif:</spellActive> Yuumi bir takım arkadaşının üstüne atılarak ona <keywordMajor>yapışır</keywordMajor>. Yuumi <keywordMajor>yapışık</keywordMajor> haldeyken arkadaşıyla birlikte hareket eder ve kuleler dışındaki birimlerce hedef alınamaz.<br><br>Yuumi'nin üstünde kullanılan <status>hareketsiz bırakma</status> etkileri, bu yeteneği <number of=\"CCAttachLockout\">5</number> saniyelik bekleme süresine sokar.",
+            "levelUp": [
+                {
+                    "name": "İsabet Halinde İyileştirme",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "İlave İyileştirme ve Kalkan Gücü",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseHealthOnHit": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "CastForgivenessRange": [
+                    200
+                ],
+                "CastRange": [
+                    700
+                ],
+                "DashSpeed": [
+                    1300,
+                    1350,
+                    1400,
+                    1450,
+                    1500
+                ],
+                "HealAndShieldPower": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxBonusHealShieldPower": [
+                    0.15
+                ],
+                "MinBonusHealShieldPower": [
+                    0.05
+                ]
+            },
+            "formulas": {
+                "AttachCooldown": {
+                    "text": "10/5/0 (Seviye 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    ]
+                },
+                "CCAttachLockout": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealthOnHit": {
+                    "text": "3/4/5/6/7 (+3% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% YG",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "YuumiWAlly",
+                    "name": "Plan Değişikliği",
+                    "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+                    "ranks": 5,
+                    "range": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "summary": "Yuumi bu yeteneği yeniden etkinleştirerek başka bir takım arkadaşına atılabilir veya mevcut takım arkadaşından ayrılabilir.",
+                    "description": "Pasif: Yuumi en iyi arkadaşının üstündeyken iyileştirme ve kalkan gücünü %4/5/6/7/8 arttırır.\nAyrıca en iyi arkadaşı isabet halinde 3/4/5/6/7 (+3% YG) Can yeniler.\nAktif: Yuumi farklı bir takım arkadaşına atılır veya mevcut arkadaşından ayrılır.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Yuumi en iyi arkadaşının üstündeyken <keywordMajor>iyileştirme ve kalkan gücünü</keywordMajor> <keywordMajor>%<number of=\"YuumiW:HealAndShieldPower\" times=\"100\">4/5/6/7/8</number></keywordMajor> arttırır.<br><br>Ayrıca <keywordMajor>en iyi arkadaşı</keywordMajor> isabet halinde <healing><number of=\"YuumiW:HealthOnHit\">3/4/5/6/7 (+3% YG)</number> Can</healing> yeniler.<br><br><spellActive>Aktif:</spellActive> Yuumi farklı bir takım arkadaşına atılır veya mevcut arkadaşından ayrılır.",
+                    "formulas": {
+                        "YuumiW:HealAndShieldPower": {
+                            "text": "0.04/0.05/0.06/0.07/0.08",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04,
+                                        0.05,
+                                        0.06,
+                                        0.07,
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "YuumiW:HealthOnHit": {
+                            "text": "3/4/5/6/7 (+3% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        4,
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% YG",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "targeting": "targetOrLocation"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YuumiE",
+            "name": "Çıldırrr",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                500
+            ],
+            "summary": "Yuumi'ye kalkan sağlar ve hareket hızı ile saldırı hızını arttırır. Yuumi bir takım arkadaşına yapışık haldeyse bu etkiyi ona aktarır.",
+            "description": "Yuumi 3 saniyeliğine 65/90/115/140/165 (+40% YG) Kalkan ve %25/27.5/30/32.5/35 (+8% YG) Saldırı Hızı kazanır. Kalkan etkinken hedef aynı zamanda %20 Hareket Hızı kazanır.\nYuumi yapışık haldeyse bu yetenek takım arkadaşını etkiler ve ona 20/24/28/32/36 Mana sağlar. Bu değer hedefin eksik manasına bağlı olarak en fazla %100 artar.",
+            "markup": "Yuumi <number of=\"MSDuration\">3</number> saniyeliğine <shield><number of=\"TotalShielding\">65/90/115/140/165 (+40% YG)</number> Kalkan</shield> ve <attackSpeed>%<number of=\"TotalAttackSpeed\">25/27.5/30/32.5/35 (+8% YG)</number> Saldırı Hızı</attackSpeed> kazanır. Kalkan etkinken hedef aynı zamanda <speed>%<number of=\"MSAmount\">20</number> Hareket Hızı</speed> kazanır.<br><br>Yuumi <keywordMajor>yapışık</keywordMajor> haldeyse bu yetenek takım arkadaşını etkiler ve ona <magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number> Mana</magicDamage> sağlar. Bu değer hedefin eksik manasına bağlı olarak en fazla %<number of=\"MaxManaPercIncrease\" times=\"100\">100</number> artar.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Saldırı Hızı",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Mana Yenilenmesi",
+                    "text": "20/24/28/32/36"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedAmount": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "BaseShielding": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "MSAmount": [
+                    20
+                ],
+                "MSDuration": [
+                    3
+                ],
+                "ManaRestore": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ],
+                "MaxManaPercIncrease": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalAttackSpeed": {
+                    "text": "25/27.5/30/32.5/35 (+8% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                27.5,
+                                30,
+                                32.5,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% YG",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalShielding": {
+                    "text": "65/90/115/140/165 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "BaseShielding": [
+                            100,
+                            125,
+                            150,
+                            175,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShielding": {
+                            "text": "100/125/150/175/200 (+40% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        125,
+                                        150,
+                                        175,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% YG",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yuumi 3 saniyeliğine 100/125/150/175/200 (+40% YG) Kalkan ve %25/27.5/30/32.5/35 (+8% YG) Saldırı Hızı kazanır. Kalkan etkinken hedef aynı zamanda %20 Hareket Hızı kazanır.\nYuumi yapışık haldeyse bu yetenek takım arkadaşını etkiler ve ona 20/24/28/32/36 Mana sağlar. Bu değer hedefin eksik manasına bağlı olarak en fazla %100 artar.",
+                    "markup": "Yuumi <number of=\"MSDuration\">3</number> saniyeliğine <shield><number of=\"TotalShielding\">100/125/150/175/200 (+40% YG)</number> Kalkan</shield> ve <attackSpeed>%<number of=\"TotalAttackSpeed\">25/27.5/30/32.5/35 (+8% YG)</number> Saldırı Hızı</attackSpeed> kazanır. Kalkan etkinken hedef aynı zamanda <speed>%<number of=\"MSAmount\">20</number> Hareket Hızı</speed> kazanır.<br><br>Yuumi <keywordMajor>yapışık</keywordMajor> haldeyse bu yetenek takım arkadaşını etkiler ve ona <magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number> Mana</magicDamage> sağlar. Bu değer hedefin eksik manasına bağlı olarak en fazla %<number of=\"MaxManaPercIncrease\" times=\"100\">100</number> artar."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "R",
+            "spell": "YuumiR",
+            "name": "Son Sayfa",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Yuumi yoğunlaşarak rakiplere hasar veren ve takım arkadaşlarını iyileştiren beş dalga gönderir. Yuumi yoğunlaşma esnasında hareket edebilir, bir şampiyona yapışabilir ve Çıldırrr yeteneğini kullanabilir. Ayrıca bu yetenek Yuumi en iyi arkadaşının üstündeyken fareyi takip eder.",
+            "description": "Yuumi 3.5 saniyeliğine yoğunlaşarak iki takımı da etkileyen 5 büyülü dalga gönderir. Yuumi, yeteneği yapışık haldeyken kullanırsa dalgaları fareyle yönlendirebilir.\nİsabet alan rakipler 75/125/175 (+25% YG) Büyü Hasarı alır ve 1.25 saniyeliğine %10 yavaşlar. Yavaşlatma etkisi isabet eden dalga başına %10 artar.\nTakım arkadaşları dalga başına 30/50/70 (+12% YG) Can iyileşir. Fazlalık iyileştirme kalkana dönüştürülür.\nEn İyi Arkadaş İlavesi: En iyi arkadaş için iyileştirme artarak 39–57/65–95/91–133 (Seviye 1–18) (+15.6–22.8% (Seviye 1–18) YG) Can olur.\nSen ve Ben! yeteneğini kullanmak dalgaları mevcut yöne doğru sabitler.\nYuumi yoğunlaşma esnasında hareket edebilir ve Çıldırrr yeteneğini kullanabilir.",
+            "details": "İlkinden sonraki atışlar 18.75/31.25/43.75 (+6.25% YG) Büyü Hasarı verir. Tek bir rakibe en fazla 150/250/350 (+50% YG) Büyü Hasarı verilebilir.",
+            "markup": "Yuumi <number of=\"UltDuration\">3.5</number> saniyeliğine yoğunlaşarak iki takımı da etkileyen <number of=\"NumberOfWaves\">5</number> büyülü dalga gönderir. Yuumi, yeteneği <keywordMajor>yapışık haldeyken</keywordMajor> kullanırsa dalgaları fareyle yönlendirebilir.<br><br>İsabet alan rakipler <magicDamage><number of=\"TotalMissileDamage\">75/125/175 (+25% YG)</number> Büyü Hasarı</magicDamage> alır ve <number of=\"CCDuration\">1.25</number> saniyeliğine %<number of=\"BaseSlow\" times=\"-100\">10</number> <status>yavaşlar</status>. Yavaşlatma etkisi isabet eden dalga başına %<number of=\"BonusSlowPerWave\" times=\"-100\">10</number> artar.<br><br>Takım arkadaşları dalga başına <healing><number of=\"TotalHealPerWave\">30/50/70 (+12% YG)</number> Can</healing> iyileşir. Fazlalık iyileştirme <shield>kalkana</shield> dönüştürülür.<br><br><keywordMajor>En İyi Arkadaş İlavesi:</keywordMajor> <keywordMajor>En iyi arkadaş</keywordMajor> için iyileştirme artarak <healing><number of=\"EnhancedHealPerWave\">39–57/65–95/91–133 (Seviye 1–18) (+15.6–22.8% (Seviye 1–18) YG)</number> Can</healing> olur.<br><br><rules><spellName>Sen ve Ben!</spellName> yeteneğini kullanmak dalgaları mevcut yöne doğru sabitler.<br>Yuumi yoğunlaşma esnasında hareket edebilir ve <spellName>Çıldırrr</spellName> yeteneğini kullanabilir.</rules><br>",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Atış başına taban hasar",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Dalga Başına Taban İyileştirme",
+                    "text": "30/50/70"
+                }
+            ],
+            "values": {
+                "BaseHealPerWave": [
+                    30,
+                    50,
+                    70
+                ],
+                "BaseMissileDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "BaseSlow": [
+                    -0.1
+                ],
+                "BonusSlowPerWave": [
+                    -0.1
+                ],
+                "CCDuration": [
+                    1.25
+                ],
+                "DegreesPerTick": [
+                    10
+                ],
+                "MissileSlowPercent": [
+                    -0.4
+                ],
+                "MultiMissileReduction": [
+                    0.25
+                ],
+                "NumberOfWaves": [
+                    5
+                ],
+                "OvershieldBonusDuration": [
+                    1.5
+                ],
+                "SpaceBehindWave": [
+                    200
+                ],
+                "TimeBetweenWaves": [
+                    0.75
+                ],
+                "UltDuration": [
+                    3.5
+                ],
+                "UltLength": [
+                    1300
+                ],
+                "WavesToRoot": [
+                    3
+                ]
+            },
+            "formulas": {
+                "AllyHealingPerc": {
+                    "text": "1.3–1.9 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.35,
+                                1.4,
+                                1.45,
+                                1.5,
+                                1.55,
+                                1.6,
+                                1.65,
+                                1.7,
+                                1.75,
+                                1.8,
+                                1.85,
+                                1.9
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedHealPerWave": {
+                    "text": "39–57/65–95/91–133 (Seviye 1–18) (+15.6–22.8% (Seviye 1–18) YG)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    40.5,
+                                    42,
+                                    43.5,
+                                    45,
+                                    46.5,
+                                    48,
+                                    49.5,
+                                    51,
+                                    52.5,
+                                    54,
+                                    55.5,
+                                    57
+                                ],
+                                [
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    67.5,
+                                    70,
+                                    72.5,
+                                    75,
+                                    77.5,
+                                    80,
+                                    82.5,
+                                    85,
+                                    87.5,
+                                    90,
+                                    92.5,
+                                    95
+                                ],
+                                [
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    94.5,
+                                    98,
+                                    101.5,
+                                    105,
+                                    108.5,
+                                    112,
+                                    115.5,
+                                    119,
+                                    122.5,
+                                    126,
+                                    129.5,
+                                    133
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15.6–22.8% (Seviye 1–18) YG",
+                            "levels": [
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.162,
+                                0.168,
+                                0.174,
+                                0.18,
+                                0.186,
+                                0.192,
+                                0.198,
+                                0.204,
+                                0.21,
+                                0.216,
+                                0.222,
+                                0.228
+                            ]
+                        }
+                    ]
+                },
+                "MultiMissileTotal": {
+                    "text": "18.75/31.25/43.75 (+6.25% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                18.75,
+                                31.25,
+                                43.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6.25% YG",
+                            "values": [
+                                0.0625
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealPerWave": {
+                    "text": "30/50/70 (+12% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% YG",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "75/125/175 (+25% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% YG",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalSingleTargetDamage": {
+                    "text": "150/250/350 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                3.5
+            ],
+            "missiles": [
+                {
+                    "spell": "YuumiRMissile",
+                    "speed": 3000,
+                    "width": 225,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 3
+    },
+    "tags": [
+        "Takım Arkadaşı Koruma",
+        "Alan Etkili"
+    ],
+    "since": "9.10",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02853
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YuumiBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "YuumiCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttackPassive"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

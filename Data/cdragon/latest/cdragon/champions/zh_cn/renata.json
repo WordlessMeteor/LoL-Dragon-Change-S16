@@ -1,0 +1,880 @@
+{
+    "id": 888,
+    "alias": "Renata",
+    "name": "烈娜塔 · 戈拉斯克",
+    "title": "炼金男爵",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/888.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 545,
+        "healthPerLevel": 94,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenataPassive",
+            "name": "物尽其用",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_p.png",
+            "ranks": 1,
+            "summary": "烈娜塔的攻击会造成额外伤害并标记敌人。烈娜塔的队友在对被标记的敌人造成伤害时可以造成额外伤害。",
+            "description": "烈娜塔的攻击会标记敌人6秒，并且会对未被标记的敌人造成1–3.3% (等级 1–18) (+2% / 100 法术强度)最大生命值的魔法伤害。\n友方英雄的攻击或技能会消耗掉这个标记，来造成1–3.3% (等级 1–18) (+2% / 100 法术强度)最大生命值的魔法伤害。\n烈娜塔同一时间只能保留一个目标身上的标记。",
+            "markup": "烈娜塔的攻击会标记敌人<number of=\"PassiveDuration\">6</number>秒，并且会对未被标记的敌人造成<magicDamage><number of=\"PercentAmpCalcSelf\" times=\"100\" unit=\"%\">1–3.3% (等级 1–18) (+2% / 100 法术强度)</number>最大生命值的魔法伤害</magicDamage>。<br><br>友方英雄的攻击或技能会消耗掉这个标记，来造成<magicDamage><number of=\"PercentAmpCalc\" times=\"100\" unit=\"%\">1–3.3% (等级 1–18) (+2% / 100 法术强度)</number>最大生命值的魔法伤害</magicDamage>。<br><br><rules>烈娜塔同一时间只能保留一个目标身上的标记。</rules>",
+            "values": {
+                "APToPercentRatio": [
+                    0.0002
+                ],
+                "MonsterDamageCap": [
+                    150
+                ],
+                "PassiveDuration": [
+                    6
+                ],
+                "PercentAmp": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "PercentAmpCalc": {
+                    "text": "1–3.3% (等级 1–18) (+2% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 法术强度",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "PercentAmpCalcSelf": {
+                    "text": "1–3.3% (等级 1–18) (+2% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 法术强度",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "RenataPassiveBasicAttack",
+                    "speed": 1800
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RenataQ",
+            "name": "铁腕竞合",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 法力",
+            "range": [
+                900
+            ],
+            "summary": "烈娜塔发射一颗飞弹来禁锢命中的第一个敌人，并且可以再次施放这个技能来将该目标朝一个方向投掷。",
+            "description": "烈娜塔发射一颗飞弹来禁锢命中的第一个敌人1秒，并造成80/125/170/215/260 (+80% 法术强度)魔法伤害。\n再次施放：烈娜塔将敌人朝一个方向拉拽，对被其碰到的敌人们造成80/125/170/215/260 (+80% 法术强度)魔法伤害，并且如果被拉拽的敌人是一个英雄，那么还会造成0.5秒晕眩。",
+            "markup": "烈娜塔发射一颗飞弹来<status>禁锢</status>命中的第一个敌人<number of=\"RootDuration\">1</number>秒，并造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% 法术强度)</number></magicDamage><magicDamage>魔法伤害</magicDamage>。<br><br><recast>再次施放：</recast>烈娜塔将敌人朝一个方向<status>拉拽</status>，对被其碰到的敌人们造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% 法术强度)</number>魔法伤害</magicDamage>，并且如果被拉拽的敌人是一个英雄，那么还会造成<number of=\"StunDuration\">0.5</number>秒<status>晕眩</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "PullDistance": [
+                    275
+                ],
+                "RootDuration": [
+                    1
+                ],
+                "SelfSlow": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+90% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 法术强度",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "烈娜塔发射一颗飞弹来禁锢命中的第一个敌人1秒，并造成80/125/170/215/260 (+90% 法术强度)魔法伤害。\n再次施放：烈娜塔将敌人朝一个方向拉拽，对被其碰到的敌人们造成80/125/170/215/260 (+90% 法术强度)魔法伤害，并且如果被拉拽的敌人是一个英雄，那么还会造成0.5秒晕眩。",
+                    "markup": "烈娜塔发射一颗飞弹来<status>禁锢</status>命中的第一个敌人<number of=\"RootDuration\">1</number>秒，并造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% 法术强度)</number></magicDamage><magicDamage>魔法伤害</magicDamage>。<br><br><recast>再次施放：</recast>烈娜塔将敌人朝一个方向<status>拉拽</status>，对被其碰到的敌人们造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% 法术强度)</number>魔法伤害</magicDamage>，并且如果被拉拽的敌人是一个英雄，那么还会造成<number of=\"StunDuration\">0.5</number>秒<status>晕眩</status>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataQ",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenataW",
+            "name": "及时救难",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_w.png",
+            "ranks": 5,
+            "cooldown": [
+                28,
+                27,
+                26,
+                25,
+                24
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 法力",
+            "range": [
+                800
+            ],
+            "summary": "烈娜塔增益一名友方英雄，让其打得更猛，延缓其死亡并且在其参与一次击杀后将其救活。",
+            "description": "烈娜塔为一名友方英雄注入药剂，为其提供10/15/20/25/30% (+1% / 100 法术强度)攻击速度和朝敌人时的10/12.5/15/17.5/20% (+1% / 100 法术强度)移动速度，这个加成会在5秒里持续提升至20/30/40/50/60% (+2% / 100 法术强度)攻击速度和20/25/30/35/40% (+2% / 100 法术强度)移动速度。参与击杀后会刷新这个增益的持续时间。\n如果该友方英雄阵亡，就会带着满额生命值归来，然后这些生命值会在3秒里持续衰减。\n如果该友方英雄在衰减期间参与了一次击杀，那么就会回复至20%最大生命值并停止衰减。\n该英雄在衰减状态下的死亡，可通过治疗或相似效果来延缓，但无法防止，除非该英雄参与了一次击杀。英雄仅可延缓一次死亡。",
+            "markup": "烈娜塔为一名友方英雄注入药剂，为其提供<attackSpeed><number of=\"ASCalc\" times=\"100\" unit=\"%\">10/15/20/25/30% (+1% / 100 法术强度)</number>攻击速度</attackSpeed>和朝敌人时的<speed><number of=\"MSCalc\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20% (+1% / 100 法术强度)</number>移动速度</speed>，这个加成会在<number of=\"Duration\">5</number>秒里持续提升至<attackSpeed><number of=\"FinalASCalc\" times=\"100\" unit=\"%\">20/30/40/50/60% (+2% / 100 法术强度)</number>攻击速度</attackSpeed>和<speed><number of=\"FinalMSCalc\" times=\"100\" unit=\"%\">20/25/30/35/40% (+2% / 100 法术强度)</number>移动速度</speed>。参与击杀后会刷新这个增益的持续时间。<br><br>如果该友方英雄阵亡，就会带着满额生命值归来，然后这些生命值会在3秒里持续衰减。<br><br>如果该友方英雄在衰减期间参与了一次击杀，那么就会回复至<healing><number of=\"TriumphPercent\" unit=\"%\">20%</number>最大生命值</healing>并停止衰减。<br><br><rules>该英雄在衰减状态下的死亡，可通过治疗或相似效果来延缓，但无法防止，除非该英雄参与了一次击杀。英雄仅可延缓一次死亡。</rules>",
+            "levelUp": [
+                {
+                    "name": "攻击速度",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "28/27/26/25/24"
+                }
+            ],
+            "values": {
+                "APToPercentRatio": [
+                    0.01
+                ],
+                "BonusAttackSpeed": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusMoveSpeed": [
+                    10,
+                    12.5,
+                    15,
+                    17.5,
+                    20
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStatMultiplier": [
+                    2
+                ],
+                "TagDuration": [
+                    6
+                ],
+                "TicksBeforeDeath": [
+                    10
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "TriumphPercent": [
+                    20
+                ]
+            },
+            "formulas": {
+                "ASCalc": {
+                    "text": "10/15/20/25/30% (+1% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 法术强度",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "FinalASCalc": {
+                    "text": "20/30/40/50/60% (+2% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 法术强度",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "FinalMSCalc": {
+                    "text": "20/25/30/35/40% (+2% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 法术强度",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "MSCalc": {
+                    "text": "10/12.5/15/17.5/20% (+1% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 法术强度",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "{85d7d7f0}": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenataE",
+            "name": "忠诚激励",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 法力",
+            "range": [
+                800
+            ],
+            "summary": "烈娜塔发射一对炼金科技飞弹，在命中时为友军提供护盾并对敌人造成伤害和减速。",
+            "description": "烈娜塔发射一对炼金科技飞弹，在命中敌人时对该敌人及周围的敌人们造成65/95/125/155/185 (+55% 法术强度)魔法伤害和持续2秒的30%减速。在命中友军时提供持续3秒的50/65/80/95/110 (+50% 法术强度)护盾值。",
+            "markup": "烈娜塔发射一对炼金科技飞弹，在命中敌人时对该敌人及周围的敌人们造成<magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% 法术强度)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDuration\">2</number>秒的30%<status>减速</status>。在命中友军时提供持续<number of=\"ShieldDuration\">3</number>秒的<shield><number of=\"ShieldCalc\">50/65/80/95/110 (+50% 法术强度)</number>护盾值</shield>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "护盾值",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "EndAoE": [
+                    225
+                ],
+                "InitialAoE": [
+                    325
+                ],
+                "ShieldAPRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldValue": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    30
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/65/80/95/110 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+55% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 法术强度",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{fe737c05}": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldCalc": {
+                            "text": "50/65/80/95/110 (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "烈娜塔发射一对炼金科技飞弹，在命中敌人时对该敌人及周围的敌人们造成65/95/125/155/185 (+55% 法术强度)魔法伤害和持续2秒的30%减速。在命中友军时提供持续3秒的50/65/80/95/110 (+60% 法术强度)护盾值。",
+                    "markup": "烈娜塔发射一对炼金科技飞弹，在命中敌人时对该敌人及周围的敌人们造成<magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% 法术强度)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDuration\">2</number>秒的30%<status>减速</status>。在命中友军时提供持续<number of=\"ShieldDuration\">3</number>秒的<shield><number of=\"ShieldCalc\">50/65/80/95/110 (+60% 法术强度)</number>护盾值</shield>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataE",
+                    "speed": 1450,
+                    "width": 110,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenataR",
+            "name": "恶意收购",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                2000
+            ],
+            "summary": "烈娜塔发射一道炼金波纹，使命中的敌人们都陷入狂暴状态。",
+            "description": "烈娜塔发射一道炼金波纹，让命中的敌人们狂暴1.25/1.75/2.25秒，来使他们攻击相距最近的单位并优先以他们的友军为目标。\n在狂暴状态下，敌人们会获得100%攻击速度。",
+            "markup": "烈娜塔发射一道炼金波纹，让命中的敌人们<status>狂暴</status><number of=\"BerserkDuration\">1.25/1.75/2.25</number>秒，来使他们攻击相距最近的单位并优先以他们的友军为目标。<br><br>在<status>狂暴</status>状态下，敌人们会获得<attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">100%</number>攻击速度</attackSpeed>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "持续时间",
+                    "text": "1.25/1.75/2.25"
+                }
+            ],
+            "values": {
+                "BerserkDuration": [
+                    1.25,
+                    1.75,
+                    2.25
+                ],
+                "BonusAttackSpeed": [
+                    1
+                ]
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "RenataRMissile",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RenataRMissileSides",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "控制",
+        "友军保护"
+    ],
+    "since": "12.4",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01027
+        }
+    ],
+    "attack": {
+        "castTime": 0.3008,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenataBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "RenataBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

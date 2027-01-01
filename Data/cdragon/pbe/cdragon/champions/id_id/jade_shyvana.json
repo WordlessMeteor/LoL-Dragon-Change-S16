@@ -1,0 +1,668 @@
+{
+    "id": 60102,
+    "alias": "Jade_Shyvana",
+    "name": "Shyvana",
+    "title": "The Half-Dragon",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60102.png",
+    "resource": "Fury",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25.35,
+        "armorPerLevel": 3.35,
+        "attackDamage": 58.4,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 530,
+        "healthPerLevel": 95,
+        "healthRegen": 1.61,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 100,
+        "moveSpeed": 350,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShyvanaPassive",
+            "name": "Fury of the Dragonborn",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanareinforcedscales.png",
+            "ranks": 1,
+            "summary": "Basic attack Shyvana meningkatkan ability-nya.",
+            "description": "Basic attack Shyvana meningkatkan ability-nya.\nTwin Bite: Mengurangi cooldown sebanyak 0.5 detik.\nBurnout: Memperpanjang durasinya selama 1 detik hingga maksimal 6 detik tambahan.\nFlame Breath: Menghasilkan 15% dari magic damage ability ini ke target yang terkena debuff.\nDragon's Descent: Serangan menghasilkan 2 Fury dan Shyvana mendapatkan 1 Fury setiap 1.5 detik saat dalam human form.",
+            "markup": "Basic attack Shyvana meningkatkan ability-nya.<br><br><spellName>Twin Bite:</spellName> Mengurangi cooldown sebanyak <number of=\"TwinBite_CDR_Reduction\">0.5</number> detik.<br><spellName>Burnout:</spellName> Memperpanjang durasinya selama <number of=\"Burnout_Duration_Increase\">1</number> detik hingga maksimal <number of=\"Burnout_Duration_MaxIncrease\">6</number> detik tambahan.<br><spellName>Flame Breath:</spellName> Menghasilkan <number of=\"Flamebreath_Damage_Percent\" times=\"100\" unit=\"%\">15%</number> dari <magicDamage>magic damage</magicDamage> ability ini ke target yang terkena debuff.<br><spellName>Dragon's Descent:</spellName> Serangan menghasilkan <keywordMajor><number of=\"Ult_Attack_Rage_Generation\">2</number> Fury</keywordMajor> dan Shyvana mendapatkan <keywordMajor><number of=\"Ult_Passive_Rage_Generation\">1</number> Fury</keywordMajor> setiap <number of=\"Ult_Passive_Rage_Generation_Tick\">1.5</number> detik saat dalam human form.",
+            "values": {
+                "Burnout_Duration_Increase": [
+                    1
+                ],
+                "Burnout_Duration_MaxIncrease": [
+                    6
+                ],
+                "Flamebreath_Damage_Percent": [
+                    0.15
+                ],
+                "TwinBite_CDR_Reduction": [
+                    0.5
+                ],
+                "Ult_Attack_Rage_Generation": [
+                    2
+                ],
+                "Ult_Passive_Rage_Generation": [
+                    1
+                ],
+                "Ult_Passive_Rage_Generation_Tick": [
+                    1.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShyvanaQ",
+            "name": "Twin Bite",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanatwinbite.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                25000
+            ],
+            "summary": "Shyvana menyerang dua kali pada serangan berikutnya. Basic attack mengurangi cooldown Twin Bite. Dragon Form: Twin Bite menebas semua unit di depan Shyvana.",
+            "description": "Shyvana menyerang dua kali pada serangan berikutnya, menghasilkan 80/85/90/95/100% AD physical damage pada serangan kedua. Basic attack mengurangi cooldown Twin Bite sebanyak 0.5 detik.\nDragon Form: Twin Bite menebas semua unit di depan Shyvana.",
+            "markup": "Shyvana menyerang dua kali pada serangan berikutnya, menghasilkan <physicalDamage><number of=\"{747d5218}\">80/85/90/95/100% AD</number> physical damage</physicalDamage> pada serangan kedua. Basic attack mengurangi cooldown <spellName>Twin Bite</spellName> sebanyak <number of=\"Cooldown_Reduction\">0.5</number> detik.<br><br><keywordMajor>Dragon Form: </keywordMajor><spellName>Twin Bite</spellName> menebas semua unit di depan Shyvana.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Rasio Total AD",
+                    "text": "80/85/90/95/100%"
+                }
+            ],
+            "values": {
+                "BonusDamage_Ratio": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "Cooldown_Reduction": [
+                    0.5
+                ],
+                "DragonQRadius": [
+                    325
+                ],
+                "EnhanceDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "{747d5218}": {
+                    "text": "80/85/90/95/100% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "80/85/90/95/100% AD",
+                            "values": [
+                                0.8,
+                                0.85,
+                                0.9,
+                                0.95,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShyvanaW",
+            "name": "Burnout",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanascorchedearth.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                350
+            ],
+            "summary": "Shyvana menyelimuti dirinya dengan api, menghasilkan magic damage per detik ke musuh di sekitar dan bergerak lebih cepat untuk sesaat. Movement Speed berkurang selama durasi spell. Basic attack memperpanjang durasi Burnout. Dragon Form: Burnout membakar tanah di bawahnya, musuh yang menginjak tanah bara api menerima damage berkelanjutan.",
+            "description": "Shyvana menghasilkan 25/40/55/70/85 (+20% AD bonus) magic damage per detik pada musuh di sekitar dan bergerak 30/35/40/45/50% lebih cepat selama 3 detik. Bonus Move Speed Shyvana berkurang seiring waktu. Basic attack memperpanjang durasi Burnout selama 1 detik hingga maksimum 6 detik.\nDragon Form: Burnout membakar tanah, terus menghasilkan damage pada musuh yang berdiri di atasnya.",
+            "markup": "Shyvana menghasilkan <magicDamage><number of=\"Damage\">25/40/55/70/85 (+20% AD bonus)</number> magic damage</magicDamage> per detik pada musuh di sekitar dan <speed>bergerak <number of=\"BaseMoveSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number></speed> lebih cepat selama <number of=\"MoveSpeedDuration\">3</number> detik. Bonus <speed>Move Speed</speed> Shyvana berkurang seiring waktu. Basic attack memperpanjang durasi <spellName>Burnout</spellName> selama <number of=\"DurationIncreasePerHit\">1</number> detik hingga maksimum <number of=\"MaxDurationIncrease\">6</number> detik.<br><br><keywordMajor>Dragon Form: </keywordMajor><spellName>Burnout</spellName> membakar tanah, terus menghasilkan damage pada musuh yang berdiri di atasnya.",
+            "levelUp": [
+                {
+                    "name": "Move Speed",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Damage",
+                    "text": "25/40/55/70/85"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BaseMoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "DragonAoEDuration": [
+                    2.5
+                ],
+                "DragonAoETick": [
+                    0.75
+                ],
+                "Duration": [
+                    3
+                ],
+                "DurationIncreasePerHit": [
+                    1
+                ],
+                "MaxDurationIncrease": [
+                    6
+                ],
+                "MoveSpeedDuration": [
+                    3
+                ],
+                "MoveSpeedReductionPerSec": [
+                    0.85
+                ],
+                "Radius": [
+                    325
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "25/40/55/70/85 (+20% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShyvanaE",
+            "name": "Flame Breath",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanaflamebreath.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                925
+            ],
+            "summary": "Shyvana menembakkan fireball yang menghasilkan damage ke semua musuh yang kena dan meninggalkan bara api pada target untuk menandai mereka sebentar. Basic attack pada target yang ditandai menghasilkan sejumlah persen Health maksimum mereka sebagai damage on-hit. Dragon Form: Flame Breath membakar semua unit dalam area kerucut di depannya.",
+            "description": "Shyvana menembakkan fireball yang menghasilkan 80/125/170/215/260 (+60% AP) magic damage pada target yang terkena, menerapkan debuff pada mereka dan mengurangi Armor mereka sebesar 15% selama 4 detik. Basic attack ke target yang terkena debuff menghasilkan 12/18.75/25.5/32.25/39 (+9% AP) magic damage On-Hit.\nDragon Form: Flame Breath menembak dalam area kerucut di depannya.",
+            "markup": "Shyvana menembakkan fireball yang menghasilkan <magicDamage><number of=\"Damage\">80/125/170/215/260 (+60% AP)</number> magic damage</magicDamage> pada target yang terkena, menerapkan debuff pada mereka dan mengurangi <scaleArmor>Armor</scaleArmor> mereka sebesar <number of=\"ArmorShred\" times=\"100\" unit=\"%\">15%</number> selama <number of=\"DebuffDuration\">4</number> detik. Basic attack ke target yang terkena debuff menghasilkan <magicDamage><number of=\"BonusDamage\">12/18.75/25.5/32.25/39 (+9% AP)</number> magic damage</magicDamage> On-Hit.<br><br><keywordMajor>Dragon Form: </keywordMajor><spellName>Flame Breath</spellName> menembak dalam area kerucut di depannya.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Damage",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    0.15
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxDamageToMinions": [
+                    100
+                ],
+                "SeasonOneDamagePercent": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "12/18.75/25.5/32.25/39 (+9% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                18.75,
+                                25.5,
+                                32.25,
+                                39
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% AP",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "80/125/170/215/260 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShyvanaE",
+                    "speed": 1200,
+                    "width": 60,
+                    "castRange": [
+                        925
+                    ]
+                },
+                {
+                    "spell": "Jade_ShyvanaE_Dragon_Missile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        850
+                    ]
+                },
+                {
+                    "spell": "Jade_ShyvanaE_Dragon_Sound_Missile",
+                    "speed": 1700,
+                    "width": 60,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShyvanaR",
+            "name": "Dragon's Descent",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanadragonsdescent.png",
+            "ranks": 3,
+            "costText": "Tanpa Biaya",
+            "range": [
+                950
+            ],
+            "summary": "Shyvana berubah menjadi dragon dan terbang ke lokasi target. Musuh yang ada di sepanjang jalannya menerima damage dan terlempar ke lokasi target. Shyvana mendapatkan Armor dan Magic Resistance secara pasif. Bonus defensif menjadi dua kali lipat saat dalam Dragon Form.",
+            "description": "Aktif: Shyvana berubah menjadi dragon dan terbang ke lokasi target. Musuh yang ada di sepanjang jalannya menerima 200/300/400 (+70% AP) magic damage dan terkena knock ke lokasi target.\nPasif: Shyvana memperkuat sisiknya, meningkatkan Armor dan Magic Resist-nya sebesar 15/20/25. Bonus defensif menjadi dua kali lipat saat dalam Dragon Form.\nSaat dalam Dragon Form, ability Shyvana memiliki efek tambahan.",
+            "markup": "<spellActive>Aktif: </spellActive>Shyvana berubah menjadi dragon dan terbang ke lokasi target. Musuh yang ada di sepanjang jalannya menerima <magicDamage><number of=\"Damage\">200/300/400 (+70% AP)</number> magic damage</magicDamage> dan terkena knock ke lokasi target.<br><br><spellPassive>Pasif:</spellPassive> Shyvana memperkuat sisiknya, meningkatkan <scaleArmor>Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR>-nya sebesar <number of=\"SeasonOne_ArmorMRGain\">15/20/25</number>. Bonus defensif menjadi dua kali lipat saat dalam <keywordMajor>Dragon Form</keywordMajor>.<br><br>Saat dalam <keywordMajor>Dragon Form</keywordMajor>, ability Shyvana memiliki efek tambahan.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Armor dan Magic Resist",
+                    "text": "15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "FuryDrainPerSecond": [
+                    6
+                ],
+                "FuryGainPerHit": [
+                    2
+                ],
+                "Fury_Generation": [
+                    0.66666
+                ],
+                "JumpDampening": [
+                    70
+                ],
+                "JumpDelay": [
+                    0.15
+                ],
+                "JumpForwardMultiplier": [
+                    100
+                ],
+                "JumpGravity": [
+                    10
+                ],
+                "MinCastRange": [
+                    100
+                ],
+                "SeasonOne_ArmorMRGain": [
+                    15,
+                    20,
+                    25
+                ],
+                "TargetMoveGravity": [
+                    10
+                ],
+                "TargetMoveSpeed": [
+                    1000
+                ],
+                "Width": [
+                    200
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/300/400 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "1100",
+                    "parts": [
+                        {
+                            "values": [
+                                1100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShyvanaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShyvanaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShyvanaDragonCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaDragonBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaDragonBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaQAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaQAttackDragon",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

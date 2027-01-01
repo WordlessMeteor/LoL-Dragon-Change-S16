@@ -1,0 +1,787 @@
+{
+    "id": 517,
+    "alias": "Sylas",
+    "name": "Sylas",
+    "title": "el Usurpador",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/517.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 5.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.645,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.645,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 122,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.55,
+        "mana": 400,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SylasPassive",
+            "name": "Ráfaga de Petricita",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasp.png",
+            "ranks": 1,
+            "range": [
+                300
+            ],
+            "summary": "Después de lanzar un hechizo, Sylas almacena una carga de Ráfaga de Petricita. Los ataques básicos de Sylas gastarán una carga y hará girar sus cadenas energizadas a su alrededor, infligiendo daño mágico adicional a los enemigos alcanzados. Mientras Sylas tenga una carga de Ráfaga de Petricita, obtendrá velocidad de ataque.",
+            "description": "Tras usar una habilidad, Sylas obtiene una carga (máx. 3 cargas). Los ataques de Sylas consumen una carga para girar sus cadenas, lo que inflige 130% DA (+30% PH) de daño mágico al objetivo principal y 40% DA (+20% PH) de daño mágico a otros enemigos circundantes.\nSylas obtiene un 125% de Velocidad de Ataque al tener por lo menos una carga.",
+            "details": "Tras usar una habilidad, Sylas obtiene una carga (máx. 3 cargas). Los ataques de Sylas utilizan una carga para hacer girar sus cadenas, lo que inflige 130% DA (+30% PH) de daño mágico al objetivo principal y 40% DA (+20% PH) de daño mágico a otros enemigos a su alrededor.\nMientras tenga al menos una carga, Sylas obtiene un 125% de Velocidad de Ataque.\nCuando están potenciados, los ataques de Sylas ejecutan a los súbditos con poca vida.\nInflige un 115% de daño a monstruos.",
+            "markup": "Tras usar una habilidad, Sylas obtiene una carga (máx. <number of=\"PassiveCharges\">3</number> cargas). Los ataques de Sylas consumen una carga para girar sus cadenas, lo que inflige <magicDamage><number of=\"PassiveDamage\">130% DA (+30% PH)</number> de daño mágico</magicDamage> al objetivo principal y <magicDamage><number of=\"PassiveAoEDamage\">40% DA (+20% PH)</number> de daño mágico</magicDamage> a otros enemigos circundantes.<br><br>Sylas obtiene un <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">125%</number> de Velocidad de Ataque</attackSpeed> al tener por lo menos una carga.",
+            "values": {
+                "AoE": [
+                    300
+                ],
+                "CheatingThreshold": [
+                    25
+                ],
+                "MonsterDamageMulti": [
+                    1.15
+                ],
+                "PassiveAttackSpeed": [
+                    1.25
+                ],
+                "PassiveCharges": [
+                    3
+                ],
+                "PassiveDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PassiveAoEDamage": {
+                    "text": "40% DA (+20% PH)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40% DA",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "130% DA (+30% PH)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "130% DA",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "displayRange": [
+                300
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "SylasQ",
+            "name": "Azote de Cadenas",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Maná",
+            "range": [
+                775
+            ],
+            "summary": "Sylas azota sus cadenas, las cuales se cruzan en la ubicación deseada, infligen daño y ralentizan a los enemigos.\nTras un momento, una energía mágica estallará desde el punto de intersección e infligirá daño.",
+            "description": "Sylas azota sus cadenas, lo que inflige 40/60/80/100/120 (+40% PH) de daño mágico y ralentiza un 15/20/25/30/35% durante 1.5 seg. El lugar en el que las cadenas se cruzan explotará e infligirá 60/115/170/225/280 (+80% PH) de daño mágico adicional.",
+            "details": "La explosión inflige un 40% de daño a súbditos.",
+            "markup": "Sylas azota sus cadenas, lo que inflige <magicDamage><number of=\"Damage\">40/60/80/100/120 (+40% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"SlowAmountCalc\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> durante <number of=\"SlowDuration\">1.5</number> seg. El lugar en el que las cadenas se cruzan explotará e infligirá <magicDamage><number of=\"ExplosionDamage\">60/115/170/225/280 (+80% PH)</number> de daño mágico</magicDamage> adicional.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Daño de explosión",
+                    "text": "60/115/170/225/280"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio1": [
+                    0.4
+                ],
+                "APRatio2": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DetonationDelay": [
+                    0.6
+                ],
+                "ExplosionBaseDamage": [
+                    60,
+                    115,
+                    170,
+                    225,
+                    280
+                ],
+                "MinionMod": [
+                    0.4
+                ],
+                "MonsterMod": [
+                    1
+                ],
+                "Q2AoE": [
+                    180
+                ],
+                "SlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "40/60/80/100/120 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ExplosionDamage": {
+                    "text": "60/115/170/225/280 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                115,
+                                170,
+                                225,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountCalc": {
+                    "text": "15/20/25/30/35%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "SylasQ",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                775
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SylasW",
+            "name": "Matarreyes",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Maná",
+            "summary": "Sylas se desplaza hacia un enemigo para atacarlo con fuerza mágica, lo que inflige daño y lo cura contra campeones enemigos.",
+            "description": "Sylas se desplaza hacia un enemigo para atacarlo con fuerza mágica e inflige 75/110/145/180/215 (+60% PH) de daño mágico. Contra campeones, Sylas restaura de 20/40/60/80/100 (+30% PH) (+5% vida adicional) a 40/80/120/160/200 (+60% PH) (+10% vida adicional) de Vida según su Vida faltante (curación máx. al tener el 40% de Vida o menos).",
+            "markup": "Sylas se desplaza hacia un enemigo para atacarlo con fuerza mágica e inflige <magicDamage><number of=\"MinDamage\">75/110/145/180/215 (+60% PH)</number> de daño mágico</magicDamage>. Contra campeones, Sylas restaura de <healing><number of=\"MinHealing\">20/40/60/80/100 (+30% PH) (+5% vida adicional)</number></healing> a <healing><number of=\"MaxHealing\">40/80/120/160/200 (+60% PH) (+10% vida adicional)</number> de Vida</healing> según su Vida faltante (curación máx. al tener el <number of=\"MaxExecuteThreshold\" times=\"100\" unit=\"%\">40%</number> de Vida o menos).",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "Curación",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "HealMinAPRatio": [
+                    0.3
+                ],
+                "HealMinHPRatio": [
+                    0.05
+                ],
+                "Healing": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "MaxExecuteThreshold": [
+                    0.4
+                ],
+                "MaxHealingPercentAmp": [
+                    2
+                ]
+            },
+            "formulas": {
+                "MaxHealing": {
+                    "text": "40/80/120/160/200 (+60% PH) (+10% vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% vida adicional",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "75/110/145/180/215 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinHealing": {
+                    "text": "20/40/60/80/100 (+30% PH) (+5% vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% vida adicional",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SylasE",
+            "name": "Fuga/Abducción",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylase.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Maná",
+            "summary": "Sylas se desplaza hacia una ubicación. Sylas puede volver a lanzar la habilidad para extender sus cadenas e impulsarse hacia el enemigo alcanzado.",
+            "description": "Sylas se desplaza rápidamente y se prepara para volver a lanzar la habilidad en los próximos 3.5 seg.\nRelanzamiento: Sylas lanza sus cadenas y se impulsa hacia el primer enemigo alcanzado para infligirle 80/130/180/230/280 (+80% PH) de daño mágico y lanzarlo por el aire durante 0.5 seg.",
+            "markup": "Sylas se desplaza rápidamente y se prepara para <recast>volver a lanzar</recast> la habilidad en los próximos 3.5 seg.<br><br><recast>Relanzamiento:</recast> Sylas lanza sus cadenas y se impulsa hacia el primer enemigo alcanzado para infligirle <magicDamage><number of=\"Damage\">80/130/180/230/280 (+80% PH)</number> de daño mágico</magicDamage> y <status>lanzarlo por el aire</status> durante <number of=\"KnockUpDuration\">0.5</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "KnockUpDuration": [
+                    0.5
+                ],
+                "PullDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/130/180/230/280 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SylasE",
+                    "speed": 1600,
+                    "width": 60
+                },
+                {
+                    "spell": "SylasE2",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 60,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SylasR",
+            "name": "Usurpación",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasr.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                55,
+                30
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Maná",
+            "range": [
+                950
+            ],
+            "summary": "Sylas roba la habilidad definitiva del enemigo y la puede lanzar libremente.",
+            "description": "Sylas roba la habilidad definitiva de un campeón enemigo, lo que le permite lanzarla como el enemigo la lanzaría según el nivel de la definitiva de Sylas y sus estadísticas.\nRobar la habilidad de un enemigo genera un enfriamiento sobre él equivalente al 200% (se modifica con la aceleración de habilidad de Sylas) del enfriamiento de la definitiva del enemigo, con un mínimo de 40 seg, durante el que Sylas no podrá robar la definitiva del mismo enemigo.",
+            "details": "Sylas convierte las tasas de daño de ataque no híbridas en tasas de poder de habilidad de la siguiente manera: 0.4 de PH por cada 1 de DA adicional y 0.6 de PH por cada 1 de DA total.",
+            "markup": "Sylas roba la habilidad definitiva de un campeón enemigo, lo que le permite lanzarla como el enemigo la lanzaría según el nivel de la definitiva de Sylas y sus estadísticas.<br><br>Robar la habilidad de un enemigo genera un enfriamiento sobre él equivalente al <number of=\"PerTargetCooldown\" unit=\"%\">200%</number> (se modifica con la aceleración de habilidad de Sylas) del enfriamiento de la definitiva del enemigo, con un mínimo de <number of=\"MinimumEnemyCooldown\">40</number> seg, durante el que Sylas no podrá robar la definitiva del mismo enemigo.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "80/55/30"
+                }
+            ],
+            "values": {
+                "EnemyCooldownPercent": [
+                    2
+                ],
+                "EnemyCooldownTooltip": [
+                    200
+                ],
+                "MinimumEnemyCooldown": [
+                    40
+                ],
+                "UltHoldDuration": [
+                    90
+                ]
+            },
+            "formulas": {
+                "PerTargetCooldown": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SylasR",
+                    "speed": 2200,
+                    "width": 100,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Duelista",
+        "Mago de ataque"
+    ],
+    "since": "9.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03249
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.03007
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SylasBasicAttack",
+            "probability": 1,
+            "castTime": 0.26,
+            "totalTime": 1.55,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SylasCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SylasBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

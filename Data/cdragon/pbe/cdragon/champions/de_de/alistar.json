@@ -1,0 +1,724 @@
+{
+    "id": 12,
+    "alias": "Alistar",
+    "name": "Alistar",
+    "title": "der Minotaurus",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/12.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 40,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 685,
+        "healthPerLevel": 120,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AlistarPassive",
+            "name": "Siegesschrei",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_e.png",
+            "ranks": 1,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                950
+            ],
+            "summary": "Alistar lädt seinen Siegesschrei auf, wenn er gegnerische Champions betäubt, fortschleudert oder Gegner in der Nähe sterben. Sobald er vollständig aufgeladen ist, heilt er sich und alle nahen verbündeten Champions.",
+            "description": "Jedes Mal, wenn Alistar einen gegnerischen Champion betäubt bzw. hochschleudert oder wenn ein Gegner stirbt, erhält Alistar eine Steigerung. Bei 7 Steigerungen brüllt Alistar und stellt bei sich selbst 5% maximales Leben Leben und bei verbündeten Champions in der Nähe 7% maximales Leben Leben wieder her.\nWenn gegnerische Champions und epische Dschungelmonster sterben, wird diese Fähigkeit vollständig gesteigert.",
+            "markup": "Jedes Mal, wenn Alistar einen gegnerischen Champion <status>betäubt</status> bzw. <status>hochschleudert</status> oder wenn ein Gegner stirbt, erhält Alistar eine Steigerung. Bei <number of=\"PassiveMaxStacks\">7</number> Steigerungen brüllt Alistar und stellt bei sich selbst <healing><number of=\"BaseHeal\">5% maximales Leben</number> Leben</healing> und bei verbündeten Champions in der Nähe <healing><number of=\"AllyHeal\">7% maximales Leben</number> Leben</healing> wieder her.<br><br>Wenn gegnerische Champions und epische Dschungelmonster sterben, wird diese Fähigkeit vollständig gesteigert.",
+            "values": {
+                "AlistarPassiveAllyHealRatio": [
+                    1.4
+                ],
+                "AlistarPassiveHealRatio": [
+                    0.05
+                ],
+                "PassiveAllyNumHeal": [
+                    15
+                ],
+                "PassiveCooldown": [
+                    3
+                ],
+                "PassiveMaxStacks": [
+                    7
+                ],
+                "PassiveStacksChampionKill": [
+                    7
+                ]
+            },
+            "formulas": {
+                "AllyHeal": {
+                    "text": "7% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "7% maximales Leben",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                },
+                "BaseHeal": {
+                    "text": "5% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% maximales Leben",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AlistarPassiveHealMis",
+                    "speed": 700,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Pulverize",
+            "name": "Pulverisieren",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                365
+            ],
+            "summary": "Alistar schlägt auf den Boden, verursacht an allen nahen Gegnern Schaden und schleudert sie in die Luft.",
+            "description": "Alistar schlägt auf den Boden, schleudert Gegner 1 Sekunden lang hoch und fügt ihnen 60/100/140/180/220 (+80% AP) magischen Schaden zu.",
+            "markup": "Alistar schlägt auf den Boden, <status>schleudert</status> Gegner <number of=\"KnockupDuration\">1</number> Sekunden lang <status>hoch</status> und fügt ihnen <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+80% AP)</number> magischen Schaden</magicDamage> zu.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AoERadius": [
+                    375
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "KnockupDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/100/140/180/220 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                330
+            ],
+            "displayRange": [
+                365
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Headbutt",
+            "name": "Kopfstoß",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Alistar rammt ein Ziel mit seinem Kopf, wobei er Schaden verursacht und das Ziel zurückstößt.",
+            "description": "Alistar stürmt auf einen Gegner zu und rammt ihn. Dabei fügt er ihm 55/110/165/220/275 (+100% AP) magischen Schaden zu und stößt ihn zurück.",
+            "markup": "Alistar stürmt auf einen Gegner zu und rammt ihn. Dabei fügt er ihm <magicDamage><number of=\"TotalDamage\">55/110/165/220/275 (+100% AP)</number> magischen Schaden</magicDamage> zu und <status>stößt</status> ihn <status>zurück</status>.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "55/110/165/220/275"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "KnockBackDistance": [
+                    700
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/110/165/220/275 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                110,
+                                165,
+                                220,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "StunDuration": [
+                            0
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AlistarE",
+            "name": "Trampeln",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_passive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Alistar trampelt über gegnerische Einheiten, ignoriert die Kollisionsabfrage von Einheiten und erhält 1 Steigerung, wenn er einem gegnerischen Champion Schaden zufügt. Bei vollen Steigerungen verursacht Alistars nächster normaler Angriff gegen einen gegnerischen Champion zusätzlichen magischen Schaden und betäubt ihn.",
+            "description": "Alistar trampelt über den Boden, erhält „Geist“ und fügt Gegnern in der Nähe über 5 Sekunden hinweg 80/110/140/170/200 (+70% AP) magischen Schaden zu. Jedes Beben, das einem Champion Schaden zufügt, gewährt eine Steigerung.\nBei 5 Steigerungen betäubt Alistars nächster Angriff gegen Champions das Ziel 1 Sekunden lang und fügt ihm zusätzlich 20–275 (Stufe 1–18) magischen Schaden zu.",
+            "details": "Einheiten mit „Geist“ können sich durch andere Einheiten hindurchbewegen.",
+            "markup": "Alistar trampelt über den Boden, erhält „Geist“ und fügt Gegnern in der Nähe über <number of=\"Duration\">5</number> Sekunden hinweg <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+70% AP)</number> magischen Schaden</magicDamage> zu. Jedes Beben, das einem Champion Schaden zufügt, gewährt eine Steigerung.<br><br>Bei <number of=\"MaxStacks\">5</number> Steigerungen <status>betäubt</status> Alistars nächster Angriff gegen Champions das Ziel <number of=\"StunDuration\">1</number> Sekunden lang und fügt ihm zusätzlich <magicDamage><number of=\"AttackBonusDamage\">20–275 (Stufe 1–18)</number> magischen Schaden</magicDamage> zu.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "80/110/140/170/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BonusAARange": [
+                    50
+                ],
+                "Duration": [
+                    5
+                ],
+                "FullChargeDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "ProcDamageBase": [
+                    20
+                ],
+                "ProcDamageScale": [
+                    15
+                ],
+                "Radius": [
+                    350
+                ],
+                "StunDuration": [
+                    1
+                ],
+                "TrampleDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ]
+            },
+            "formulas": {
+                "AttackBonusDamage": {
+                    "text": "20–275 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215,
+                                230,
+                                245,
+                                260,
+                                275
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/110/140/170/200 (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        110,
+                                        140,
+                                        170,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Alistar trampelt über den Boden, erhält „Geist“ und fügt Gegnern in der Nähe über 5 Sekunden hinweg 80/110/140/170/200 (+100% AP) magischen Schaden zu. Jedes Beben, das einem Champion Schaden zufügt, gewährt eine Steigerung.\nBei 5 Steigerungen betäubt Alistars nächster Angriff gegen Champions das Ziel 1 Sekunden lang und fügt ihm zusätzlich 20–275 (Stufe 1–18) magischen Schaden zu.",
+                    "markup": "Alistar trampelt über den Boden, erhält „Geist“ und fügt Gegnern in der Nähe über <number of=\"Duration\">5</number> Sekunden hinweg <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+100% AP)</number> magischen Schaden</magicDamage> zu. Jedes Beben, das einem Champion Schaden zufügt, gewährt eine Steigerung.<br><br>Bei <number of=\"MaxStacks\">5</number> Steigerungen <status>betäubt</status> Alistars nächster Angriff gegen Champions das Ziel <number of=\"StunDuration\">1</number> Sekunden lang und fügt ihm zusätzlich <magicDamage><number of=\"AttackBonusDamage\">20–275 (Stufe 1–18)</number> magischen Schaden</magicDamage> zu."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FerociousHowl",
+            "name": "Unbeugsamer Wille",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Alistar stößt ein lautes Gebrüll aus, das alle Massenkontrolleffekte von ihm entfernt und erhaltenen normalen und magischen Schaden während der Wirkungsdauer verringert.",
+            "description": "Alistar entfernt sofort alle kampfunfähig machenden Effekte und erleidet 7 Sekunden lang um 55/65/75% verringerten Schaden.",
+            "markup": "Alistar entfernt sofort alle <status>kampfunfähig</status> machenden Effekte und erleidet <number of=\"RDuration\">7</number> Sekunden lang um <number of=\"RDamageReduction\" unit=\"%\">55/65/75%</number> verringerten Schaden.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Schadensverringerung",
+                    "text": "55/65/75%"
+                }
+            ],
+            "values": {
+                "RDamageReduction": [
+                    55,
+                    65,
+                    75
+                ],
+                "RDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RDamageReduction": [
+                            50,
+                            60,
+                            70
+                        ]
+                    },
+                    "description": "Alistar entfernt sofort alle kampfunfähig machenden Effekte und erleidet 7 Sekunden lang um 50/60/70% verringerten Schaden.",
+                    "markup": "Alistar entfernt sofort alle <status>kampfunfähig</status> machenden Effekte und erleidet <number of=\"RDuration\">7</number> Sekunden lang um <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> verringerten Schaden."
+                },
+                "URF": {
+                    "values": {
+                        "RDuration": [
+                            3.5
+                        ]
+                    },
+                    "description": "Alistar entfernt sofort alle kampfunfähig machenden Effekte und erleidet 3.5 Sekunden lang um 55/65/75% verringerten Schaden.",
+                    "markup": "Alistar entfernt sofort alle <status>kampfunfähig</status> machenden Effekte und erleidet <number of=\"RDuration\">3.5</number> Sekunden lang um <number of=\"RDamageReduction\" unit=\"%\">55/65/75%</number> verringerten Schaden."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Massenkontrolle",
+        "Initiator"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03235
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AlistarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "AlistarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "AlistarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,518 @@
+{
+    "id": 60023,
+    "alias": "Jade_Tryndamere",
+    "name": "Tryndamere",
+    "title": "Barbar Kral",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60023.png",
+    "resource": "Öfke",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 3.1,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 559,
+        "healthPerLevel": 95,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 8,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TryndamerePassive",
+            "name": "Savaş Gazabı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_fury.png",
+            "ranks": 1,
+            "summary": "Tryndamere eksik canına bağlı olarak artacak şekilde ilave kritik vuruş ihtimali kazanır.",
+            "description": "Tryndamere eksik canına bağlı olarak artacak şekilde %10 ila %30 Kritik Vuruş İhtimali kazanır.",
+            "markup": "Tryndamere eksik canına bağlı olarak artacak şekilde %<number of=\"MinimumCrit\">10</number> ila %<number of=\"MaximumCrit\">30</number> Kritik Vuruş İhtimali kazanır.",
+            "values": {
+                "HealthPctForMaxCrit": [
+                    0.05
+                ],
+                "MaximumCrit": [
+                    30
+                ],
+                "MinimumCrit": [
+                    10
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TryndamereQ",
+            "name": "Kan Hırsı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_bloodlust.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "summary": "Tryndamere savaşın ateşiyle coşarak öfke kazanır. Öfke, katlettiği rakip ve gerçekleştirdiği kritik vuruş başına saldırı gücünü ve kritik vuruş hasarını arttırır. Kan Hırsı yeteneğini kullanarak Öfke tüketip kendini iyileştirebilir.",
+            "description": "Pasif: Tryndamere kana susar ve bir rakip katlettiğinde veya kritik vuruş gerçekleştirdiğinde Öfke elde eder. Öfke yükü başına 3 Saldırı Gücü ve %1.5/2.25/3/3.75/4.5 Kritik Vuruş Hasarı kazanır.\nAktif: Tryndamere Öfke yüklerini tüketerek Öfke başına 150% YG artı 10/20/30/40/50 Can yeniler. (Azami İyileştirme: 150% YG (+1000/2000/3000/4000/5000% azami mana))",
+            "details": "Tryndamere halihazırda sahip değilse iki kat Öfke kazanır.",
+            "markup": "<spellPassive>Pasif</spellPassive>: Tryndamere kana susar ve bir rakip katlettiğinde veya kritik vuruş gerçekleştirdiğinde <keywordMajor>Öfke</keywordMajor> elde eder. <keywordMajor>Öfke</keywordMajor> yükü başına <physicalDamage><number of=\"ADPerStack\">3</number> Saldırı Gücü</physicalDamage> ve %<number of=\"CritDamagePerStack\" times=\"100\">1.5/2.25/3/3.75/4.5</number> Kritik Vuruş Hasarı kazanır.<br><br><spellActive>Aktif:</spellActive> Tryndamere <keywordMajor>Öfke</keywordMajor> yüklerini tüketerek <keywordMajor>Öfke</keywordMajor> başına <healing><number of=\"InitialHeal\">150% YG</number> artı <number of=\"HealPerFury\">10/20/30/40/50</number> Can</healing> yeniler. (Azami İyileştirme: <healing><number of=\"{3aa920de}\">150% YG (+1000/2000/3000/4000/5000% azami mana)</number></healing>)",
+            "levelUp": [
+                {
+                    "name": "Kritik Vuruş Hasarı",
+                    "text": "1.5/2.25/3/3.75/4.5%"
+                },
+                {
+                    "name": "Öfke Başına İyileşme",
+                    "text": "10/20/30/40/50"
+                }
+            ],
+            "values": {
+                "ADPerStack": [
+                    3
+                ],
+                "APRatio": [
+                    1.5
+                ],
+                "CritDamagePerStack": [
+                    0.015,
+                    0.0225,
+                    0.03,
+                    0.0375,
+                    0.045
+                ],
+                "HealPerFury": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "OutOfCombatTimer": [
+                    15
+                ]
+            },
+            "formulas": {
+                "InitialHeal": {
+                    "text": "150% YG",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "150% YG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "{3aa920de}": {
+                    "text": "150% YG (+1000/2000/3000/4000/5000% azami mana)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "150% YG",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1000/2000/3000/4000/5000% azami mana",
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TryndamereW",
+            "name": "Alaycı Nara",
+            "icon": "game/assets/ux/jade/s3icons/samesized/48thslave_pacify.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Bedel: 25 Can",
+            "range": [
+                800
+            ],
+            "summary": "Tryndamere yakındaki şampiyonların korkaklıklarıyla alay ederek onların saldırı gücünü azaltır. Arkası Tryndamere'e dönük rakiplerin hareket hızı da azalır.",
+            "description": "Tryndamere yakındaki şampiyonların korkaklıklarıyla alay ederek 4 saniyeliğine onların saldırı gücünü 20/40/60/80/100 azaltır. Arkası Tryndamere'e dönük rakipleri ayrıca %30/37.5/45/52.5/60 yavaşlatır.",
+            "markup": "Tryndamere yakındaki şampiyonların korkaklıklarıyla alay ederek <number of=\"DebuffDuration\">4</number> saniyeliğine onların <physicalDamage>saldırı gücünü</physicalDamage> <number of=\"ADReduction\" times=\"-1\">20/40/60/80/100</number> azaltır. Arkası Tryndamere'e dönük rakipleri ayrıca %<number of=\"SlowPotency\" times=\"-100\">30/37.5/45/52.5/60</number> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Fiziksel Hasar Azaltma",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "30/37.5/45/52.5/60%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -40,
+                    -60,
+                    -80,
+                    -100
+                ],
+                "BaseHealthCost": [
+                    25
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.375,
+                    -0.45,
+                    -0.525,
+                    -0.6
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                800
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TryndamereE",
+            "name": "Biçerdöner",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_slash.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "costText": "Bedel: 40/50/60/70/80 Can",
+            "range": [
+                650
+            ],
+            "summary": "Tryndamere hedef birime doğru atılır ve önüne çıkan rakipleri biçerek onlara hasar verir.",
+            "description": "Tryndamere rakiplerinin içinden dönerek geçer ve yoluna çıkan rakiplere 40/90/140/190/240 (+50% SG) (+100% YG) Büyü Hasarı verir.\nTryndamere her kritik vuruş yaptığında Biçerdöner yeteneğinin bekleme süresi 2 saniye azalır.",
+            "markup": "Tryndamere rakiplerinin içinden dönerek geçer ve yoluna çıkan rakiplere <magicDamage><number of=\"TotalDamage\">40/90/140/190/240 (+50% SG) (+100% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br>Tryndamere her kritik vuruş yaptığında <spellName>Biçerdöner</spellName> yeteneğinin bekleme süresi <number of=\"CooldownRefund\">2</number> saniye azalır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "40/90/140/190/240"
+                },
+                {
+                    "name": "Can Bedeli",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    40,
+                    90,
+                    140,
+                    190,
+                    240
+                ],
+                "BaseHealthCost": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "CooldownRefund": [
+                    2
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "DashSpeed": [
+                    900
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/90/140/190/240 (+50% SG) (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                90,
+                                140,
+                                190,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% SG",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TryndamereUndyingRage",
+            "name": "Ölümsüz Hiddet",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_endlessrage.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "summary": "Tryndamere'in savaş hırsı öylesine güçlenir ki ne kadar yara alırsa alsın katledilemez.",
+            "description": "Tryndamere'in savaş hırsı o kadar artar ki 5 saniyeliğine katledilemez hale gelir ve 4/6/8 Öfke kazanır.",
+            "markup": "Tryndamere'in savaş hırsı o kadar artar ki <number of=\"Duration\">5</number> saniyeliğine katledilemez hale gelir ve <number of=\"FuryGained\">4/6/8</number> <keywordMajor>Öfke</keywordMajor> kazanır.",
+            "levelUp": [
+                {
+                    "name": "Kazanılan Öfke",
+                    "text": "4/6/8"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "FuryGained": [
+                    4,
+                    6,
+                    8
+                ],
+                "HealAtEnd": [
+                    0.05
+                ],
+                "MinimumHealth": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Düellocu",
+        "Normal Saldırı"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1157 @@
+{
+    "id": 80,
+    "alias": "Pantheon",
+    "name": "Pantheon",
+    "title": "der unbeugsame Speer",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/80.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 40,
+        "armorPerLevel": 4.95,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.95,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 109,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 317,
+        "manaPerLevel": 31,
+        "manaRegen": 1.47,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PantheonPassive",
+            "name": "Sterblicher Wille",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_passive.png",
+            "ranks": 1,
+            "summary": "Alle paar Fähigkeiten oder Angriffe wird Pantheons nächste Fähigkeit verstärkt.",
+            "description": "Nach dem Einsatz von 5 Fähigkeiten oder Angriffen verstärkt Pantheon seine nächste Grundfähigkeit.",
+            "markup": "Nach dem Einsatz von <number of=\"ActionsToEmpower\">5</number> Fähigkeiten oder Angriffen verstärkt Pantheon seine nächste Grundfähigkeit.",
+            "values": {
+                "ActionsToEmpower": [
+                    5
+                ],
+                "CritThreshold": [
+                    -1
+                ],
+                "OutOfCombatTimer": [
+                    15
+                ],
+                "PhalanxDuration": [
+                    3
+                ],
+                "QDamageAmp": [
+                    0.4
+                ],
+                "QDamageAmpMelee": [
+                    0.7
+                ],
+                "QExtraAttacks": [
+                    1
+                ]
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "PantheonQ",
+            "name": "Kometenspeer",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.25,
+                9.5,
+                8.75,
+                8
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                575
+            ],
+            "summary": "Pantheon stößt oder wirft seinen Speer in die gewählte Richtung.",
+            "description": "Drücken: Pantheon stößt mit seinem Speer zu und fügt getroffenen Gegnern 70/100/130/160/190 (+115% zusätzlicher Angriffsschaden) normalen Schaden zu. Erstattet 60% der Abklingzeit dieser Fähigkeit zurück.\nHalten: Pantheon schleudert seinen Speer und fügt dem ersten getroffenen Gegner 70/100/130/160/190 (+50% AP) (+115% zusätzlicher Angriffsschaden) normalen Schaden zu. Weitere Ziele erleiden 50% weniger Schaden.\nDiese Fähigkeit ist gegen Gegner mit weniger als 20% Leben verstärkt und verursacht stattdessen 155/230/305/380/455 (+230% zusätzlicher Angriffsschaden) normalen Schaden.\nBonus durch „Sterblicher Wille“: Du verursachst zusätzlich 20–240 (Stufe 1–18) (+115% zusätzlicher Angriffsschaden) normalen Schaden.",
+            "details": "Monster erleiden 80% Schaden.\nVasallen erleiden 70% Schaden.",
+            "markup": "<font color='#FF8C00'>Drücken:</font> Pantheon stößt mit seinem Speer zu und fügt getroffenen Gegnern <physicalDamage><number of=\"TapDamageCalc\">70/100/130/160/190 (+115% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu. Erstattet <number of=\"TapCooldownRefund\" times=\"100\" unit=\"%\">60%</number> der Abklingzeit dieser Fähigkeit zurück.<br><br><font color='#FF8C00'>Halten:</font> Pantheon schleudert seinen Speer und fügt dem ersten getroffenen Gegner <physicalDamage><number of=\"HoldDamageCalc\">70/100/130/160/190 (+50% AP) (+115% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu. Weitere Ziele erleiden <number of=\"DamageFalloff\" times=\"100\" unit=\"%\">50%</number> weniger Schaden. <br><br>Diese Fähigkeit ist gegen Gegner mit weniger als <number of=\"CritHealthThreshold\" times=\"100\" unit=\"%\">20%</number> Leben verstärkt und verursacht stattdessen <physicalDamage><number of=\"ExecuteDamageCalcModified\">155/230/305/380/455 (+230% zusätzlicher Angriffsschaden)</number>  normalen Schaden</physicalDamage>.<br><br><font color='#EDDA74'>Bonus durch „Sterblicher Wille“:</font> Du verursachst zusätzlich <physicalDamage><number of=\"EmpoweredDamageCalc\">20–240 (Stufe 1–18) (+115% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Grundschaden",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Grundwert für Exekutionsschaden",
+                    "text": "155/230/305/380/455"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "11/10.25/9.5/8.75/8"
+                }
+            ],
+            "values": {
+                "CritHealthThreshold": [
+                    0.2
+                ],
+                "DamageFalloff": [
+                    0.5
+                ],
+                "ExecuteBaseDamage": [
+                    155,
+                    230,
+                    305,
+                    380,
+                    455
+                ],
+                "HoldDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "HoldExecuteDamage": [
+                    85,
+                    130,
+                    175,
+                    220,
+                    265
+                ],
+                "HoldRange": [
+                    1200
+                ],
+                "MinTimeHoldCast": [
+                    0.35
+                ],
+                "MinionDamageMod": [
+                    0.7
+                ],
+                "MonsterDamageMod": [
+                    0.8
+                ],
+                "SelfSlow": [
+                    0.1
+                ],
+                "TapCooldownRefund": [
+                    0.6
+                ],
+                "TapDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageCalc": {
+                    "text": "20–240 (Stufe 1–18) (+115% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                32.9412,
+                                45.8824,
+                                58.8235,
+                                71.7647,
+                                84.7059,
+                                97.6471,
+                                110.588,
+                                123.529,
+                                136.471,
+                                149.412,
+                                162.353,
+                                175.294,
+                                188.235,
+                                201.176,
+                                214.118,
+                                227.059,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteDamageCalcModified": {
+                    "text": "155/230/305/380/455 (+230% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                155,
+                                230,
+                                305,
+                                380,
+                                455
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "230% zusätzlicher Angriffsschaden",
+                            "values": [
+                                2.3
+                            ]
+                        }
+                    ]
+                },
+                "HoldDamageCalc": {
+                    "text": "70/100/130/160/190 (+50% AP) (+115% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                },
+                "TapDamageCalc": {
+                    "text": "70/100/130/160/190 (+115% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                },
+                "{6fc04dc0}": {
+                    "text": "85/130/175/220/265 (+115% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                220,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.8
+            ],
+            "missiles": [
+                {
+                    "spell": "PantheonQMissile",
+                    "speed": 2700,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                575
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PantheonW",
+            "name": "Schildsprung",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Pantheon springt zu einem Ziel, fügt ihm Schaden zu und betäubt es.",
+            "description": "Pantheon springt auf sein Ziel, betäubt es 1 Sekunde lang und fügt ihm normalen Schaden in Höhe von 6/6.5/7/7.5/8% (+1.5% / 100 AP) (+0.4% / 100 zusätzliches Leben) des maximalen Lebens zu.\nBonus durch „Sterblicher Wille“: Pantheons nächster Angriff trifft 3-mal und verursacht insgesamt 120–165% (Stufe 1–18) AD normalen Schaden.",
+            "details": "Vasallen und Monster erleiden mindestens 60 und höchstens 150 Schaden.",
+            "markup": "Pantheon springt auf sein Ziel, <status>betäubt</status> es <number of=\"StunDuration\">1</number> Sekunde lang und fügt ihm <physicalDamage>normalen Schaden in Höhe von <number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+1.5% / 100 AP) (+0.4% / 100 zusätzliches Leben)</number> des maximalen Lebens</physicalDamage> zu.<br><br><keywordMajor>Bonus durch „Sterblicher Wille“:</keywordMajor> Pantheons nächster Angriff trifft <number of=\"EmpoweredNumHits\">3</number>-mal und verursacht insgesamt <physicalDamage><number of=\"EmpoweredDamageMultCalcModified\">120–165% (Stufe 1–18) AD</number> normalen Schaden</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Max. Leben %",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    0
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "EmpoweredDamageMult": [
+                    0.6
+                ],
+                "EmpoweredNumHits": [
+                    3
+                ],
+                "MaxHealthDamage": [
+                    0.06,
+                    0.065,
+                    0.07,
+                    0.075,
+                    0.08
+                ],
+                "MaxHealthPer100AP": [
+                    0.00015
+                ],
+                "MonsterDamageCap": [
+                    150
+                ],
+                "MonsterDamageMin": [
+                    60
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "100% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredDamageMultCalcModified": {
+                    "text": "120–165% (Stufe 1–18) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120–165% (Stufe 1–18) AD",
+                            "levels": [
+                                1.2,
+                                1.22647,
+                                1.25294,
+                                1.27941,
+                                1.30588,
+                                1.33235,
+                                1.35882,
+                                1.38529,
+                                1.41176,
+                                1.43824,
+                                1.46471,
+                                1.49118,
+                                1.51765,
+                                1.54412,
+                                1.57059,
+                                1.59706,
+                                1.62353,
+                                1.65
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "6/6.5/7/7.5/8% (+1.5% / 100 AP) (+0.4% / 100 zusätzliches Leben)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 AP",
+                            "values": [
+                                0.00015
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% / 100 zusätzliches Leben",
+                            "values": [
+                                4e-05
+                            ]
+                        }
+                    ]
+                },
+                "{1b016817}": {
+                    "text": "40–55% (Stufe 1–18) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40–55% (Stufe 1–18) AD",
+                            "levels": [
+                                0.4,
+                                0.408824,
+                                0.417647,
+                                0.426471,
+                                0.435294,
+                                0.444118,
+                                0.452941,
+                                0.461765,
+                                0.470588,
+                                0.479412,
+                                0.488235,
+                                0.497059,
+                                0.505882,
+                                0.514706,
+                                0.523529,
+                                0.532353,
+                                0.541176,
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHealthPer100AP": [
+                            0.0002
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthDamageCalc": {
+                            "text": "6/6.5/7/7.5/8% (+2% / 100 AP) (+0.4% / 100 zusätzliches Leben)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06,
+                                        0.065,
+                                        0.07,
+                                        0.075,
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% / 100 AP",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.4% / 100 zusätzliches Leben",
+                                    "values": [
+                                        4e-05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pantheon springt auf sein Ziel, betäubt es 1 Sekunde lang und fügt ihm normalen Schaden in Höhe von 6/6.5/7/7.5/8% (+2% / 100 AP) (+0.4% / 100 zusätzliches Leben) des maximalen Lebens zu.\nBonus durch „Sterblicher Wille“: Pantheons nächster Angriff trifft 3-mal und verursacht insgesamt 120–165% (Stufe 1–18) AD normalen Schaden.",
+                    "markup": "Pantheon springt auf sein Ziel, <status>betäubt</status> es <number of=\"StunDuration\">1</number> Sekunde lang und fügt ihm <physicalDamage>normalen Schaden in Höhe von <number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+2% / 100 AP) (+0.4% / 100 zusätzliches Leben)</number> des maximalen Lebens</physicalDamage> zu.<br><br><keywordMajor>Bonus durch „Sterblicher Wille“:</keywordMajor> Pantheons nächster Angriff trifft <number of=\"EmpoweredNumHits\">3</number>-mal und verursacht insgesamt <physicalDamage><number of=\"EmpoweredDamageMultCalcModified\">120–165% (Stufe 1–18) AD</number> normalen Schaden</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PantheonE",
+            "name": "Ansturm der Ägide",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Pantheon rammt seinen Schild in den Boden, wird gegen frontalen Schaden immun und stößt wiederholt mit seinem Speer zu.",
+            "description": "Pantheon erhebt seinen Schild und nimmt es 1.5 Sekunden lang mit Gegnern aus einer gewählten Richtung auf. Dabei wird er gegen Schaden aus dieser Richtung (ausgenommen Turmschaden) immun und verursacht im Laufe der Dauer 100% AD normalen Schaden. Pantheon kanalisiert und führt dann eine Schildramme aus, die 55/105/155/205/255 (+150% zusätzlicher Angriffsschaden) normalen Schaden verursacht.\nBonus durch „Sterblicher Wille“: Wenn Pantheon eine Schildramme ausführt, erhält er 4 Sekunden lang 5–30 (Stufe 1–18) (+2.5% zusätzliches Leben) Rüstung und 5–30 (Stufe 1–18) (+2.5% zusätzliches Leben) Magieresistenz und 1.5 Sekunden lang 60% Lauftempo.",
+            "details": "Durch Reaktivierung kann die Fähigkeit frühzeitig beendet werden (Pantheon führt mit dem letzten Treffer trotzdem die Schildramme aus).\nVasallen erleiden 50% weniger Schaden.",
+            "markup": "Pantheon erhebt seinen Schild und nimmt es <number of=\"ShieldDuration\">1.5</number> Sekunden lang mit Gegnern aus einer gewählten Richtung auf. Dabei wird er gegen Schaden aus dieser Richtung (ausgenommen Turmschaden) immun und verursacht im Laufe der Dauer <physicalDamage><number of=\"DamageCalc\">100% AD</number> normalen Schaden</physicalDamage>. Pantheon kanalisiert und führt dann eine Schildramme aus, die <physicalDamage><number of=\"ShieldDamageCalc\">55/105/155/205/255 (+150% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht.<br><br><font color='#EDDA74'>Bonus durch „Sterblicher Wille“:</font> Wenn Pantheon eine Schildramme ausführt, erhält er <number of=\"ResistsDuration\">4</number> Sekunden lang <scaleArmor><number of=\"ResistsCalc\">5–30 (Stufe 1–18) (+2.5% zusätzliches Leben)</number> Rüstung</scaleArmor> und <scaleMR><number of=\"ResistsCalc\">5–30 (Stufe 1–18) (+2.5% zusätzliches Leben)</number> Magieresistenz</scaleMR> und <number of=\"SpeedDuration\">1.5</number> Sekunden lang <speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">60%</number> Lauftempo</speed>.<br>",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Schaden durch Schildsprung",
+                    "text": "55/105/155/205/255"
+                }
+            ],
+            "values": {
+                "AttacksPerSecond": [
+                    4
+                ],
+                "MinionDamageReduction": [
+                    0.5
+                ],
+                "RecastLockout": [
+                    0.3
+                ],
+                "ResistsDuration": [
+                    4
+                ],
+                "SelfSlowAmount": [
+                    0
+                ],
+                "ShieldBaseDamage": [
+                    55,
+                    105,
+                    155,
+                    205,
+                    255
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldSwipeRadius": [
+                    375
+                ],
+                "SpearStrikesRadius": [
+                    525
+                ],
+                "SpeedAmount": [
+                    0.6
+                ],
+                "SpeedDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "100% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredDamageCalc": {
+                    "text": "167% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "167% AD",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                },
+                "HealCalc": {
+                    "text": "40–215 (Stufe 1–18) (+150% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                155,
+                                175,
+                                195,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "ResistsCalc": {
+                    "text": "5–30 (Stufe 1–18) (+2.5% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.47059,
+                                7.94118,
+                                9.41176,
+                                10.8824,
+                                12.3529,
+                                13.8235,
+                                15.2941,
+                                16.7647,
+                                18.2353,
+                                19.7059,
+                                21.1765,
+                                22.6471,
+                                24.1176,
+                                25.5882,
+                                27.0588,
+                                28.5294,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% zusätzliches Leben",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "ShieldDamageCalc": {
+                    "text": "55/105/155/205/255 (+150% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                105,
+                                155,
+                                205,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "{e62bc5e9}": {
+                    "text": "16.7% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "16.7% AD",
+                            "values": [
+                                0.167
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.5
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                400
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PantheonR",
+            "name": "Astraler Kollisionskurs",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                165,
+                150
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Pantheon geht in sich, springt in die Luft und landet als Komet am gewählten Zielort.",
+            "description": "Passiv: Pantheon erhält 10/20/30% Rüstungsdurchdringung.\nAktiv: Pantheon sammelt seine Kräfte und springt hoch in die Luft. Er wirft seinen Speer von oben herab, wodurch er in einem kleinen Bereich 70/100/130/160/190 (+50% AP) (+115% zusätzlicher Angriffsschaden) normalen Schaden verursacht und Gegner 2 Sekunden lang um 50% verlangsamt.\nDann schlägt Pantheon als Meteor im Zielbereich auf. Er fügt Gegnern in einer Reihe bis zu 300/500/700 (+100% AP) magischen Schaden zu (am Rand des Bereichs um bis zu 50% verringert).\nNach dieser Fähigkeit ist Sterblicher Wille sofort bereit.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Pantheon erhält <number of=\"ArmorPenetration\" times=\"100\" unit=\"%\">10/20/30%</number> Rüstungsdurchdringung.<br><br><spellActive>Aktiv:</spellActive> Pantheon sammelt seine Kräfte und springt hoch in die Luft. Er wirft seinen Speer von oben herab, wodurch er in einem kleinen Bereich <physicalDamage><number of=\"PantheonQ:HoldDamageCalc\">70/100/130/160/190 (+50% AP) (+115% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht und Gegner <number of=\"SpearSlowDuration\">2</number> Sekunden lang um <number of=\"SpearSlow\" times=\"100\" unit=\"%\">50%</number> <status>verlangsamt</status>. <br><br>Dann schlägt Pantheon als Meteor im Zielbereich auf. Er fügt Gegnern in einer Reihe bis zu <magicDamage><number of=\"DamageCalc\">300/500/700 (+100% AP)</number> magischen Schaden</magicDamage> zu (am Rand des Bereichs um bis zu <number of=\"EdgeDamageReduction\" times=\"100\" unit=\"%\">50%</number> verringert).<br><br>Nach dieser Fähigkeit ist <font color='#EDDA74'>Sterblicher Wille</font> sofort bereit.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "180/165/150"
+                },
+                {
+                    "name": "Rüstungsdurchdringung",
+                    "text": "10/20/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ArmorPenetration": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "BaseDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "CancelCooldown": [
+                    30
+                ],
+                "EdgeDamageReduction": [
+                    0.5
+                ],
+                "Radius": [
+                    450
+                ],
+                "SpearSlow": [
+                    0.5
+                ],
+                "SpearSlowDuration": [
+                    2
+                ],
+                "SweetSpotRadius": [
+                    125
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "300/500/700 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "150/250/350 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PantheonQ:HoldDamageCalc": {
+                    "text": "70/100/130/160/190 (+50% AP) (+115% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "DamageCalc": {
+                            "text": "300/500/700 (+150% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        500,
+                                        700
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% AP",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "150/250/350 (+75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Pantheon erhält 10/20/30% Rüstungsdurchdringung.\nAktiv: Pantheon sammelt seine Kräfte und springt hoch in die Luft. Er wirft seinen Speer von oben herab, wodurch er in einem kleinen Bereich 70/100/130/160/190 (+50% AP) (+115% zusätzlicher Angriffsschaden) normalen Schaden verursacht und Gegner 2 Sekunden lang um 50% verlangsamt.\nDann schlägt Pantheon als Meteor im Zielbereich auf. Er fügt Gegnern in einer Reihe bis zu 300/500/700 (+150% AP) magischen Schaden zu (am Rand des Bereichs um bis zu 50% verringert).\nNach dieser Fähigkeit ist Sterblicher Wille sofort bereit.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Pantheon erhält <number of=\"ArmorPenetration\" times=\"100\" unit=\"%\">10/20/30%</number> Rüstungsdurchdringung.<br><br><spellActive>Aktiv:</spellActive> Pantheon sammelt seine Kräfte und springt hoch in die Luft. Er wirft seinen Speer von oben herab, wodurch er in einem kleinen Bereich <physicalDamage><number of=\"PantheonQ:HoldDamageCalc\">70/100/130/160/190 (+50% AP) (+115% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht und Gegner <number of=\"SpearSlowDuration\">2</number> Sekunden lang um <number of=\"SpearSlow\" times=\"100\" unit=\"%\">50%</number> <status>verlangsamt</status>. <br><br>Dann schlägt Pantheon als Meteor im Zielbereich auf. Er fügt Gegnern in einer Reihe bis zu <magicDamage><number of=\"DamageCalc\">300/500/700 (+150% AP)</number> magischen Schaden</magicDamage> zu (am Rand des Bereichs um bis zu <number of=\"EdgeDamageReduction\" times=\"100\" unit=\"%\">50%</number> verringert).<br><br>Nach dieser Fähigkeit ist <font color='#EDDA74'>Sterblicher Wille</font> sofort bereit."
+                }
+            },
+            "castTime": 0.1,
+            "missiles": [
+                {
+                    "spell": "PantheonRMissile",
+                    "speed": 5000,
+                    "width": 250,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "PantheonRMissile2",
+                    "movement": "accelerating",
+                    "speed": 3400,
+                    "width": 450,
+                    "minSpeed": 180,
+                    "maxSpeed": 4000,
+                    "acceleration": -4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "PantheonRMissile3",
+                    "speed": 14000,
+                    "width": 55,
+                    "castRange": [
+                        3350
+                    ]
+                }
+            ],
+            "castRange": [
+                5500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedArea",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Stürmer",
+        "Duellant"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01846
+        },
+        {
+            "position": "TOP",
+            "share": 0.01613
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PantheonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "PantheonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "PantheonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

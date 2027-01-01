@@ -1,0 +1,797 @@
+{
+    "id": 79,
+    "alias": "Gragas",
+    "name": "Gragas",
+    "title": "a csőcselék felbujtója",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/79.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.675,
+        "attackSpeedPerLevel": 2.05,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 115,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 185,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GragasPassive",
+            "name": "Az öröm órája",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragaspassiveheal.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "Gragas adott időközönként gyógyul a képességei használatakor.",
+            "description": "Amikor Gragas használ egy képességet, bedob egy italt is, amivel 5.5% maximális életerő életerőt tölt vissza.",
+            "markup": "Amikor Gragas használ egy képességet, bedob egy italt is, amivel <healing><number of=\"HealAmount\">5.5% maximális életerő</number> életerőt</healing> tölt vissza.",
+            "values": {
+                "AdditionalBonusAtThisLevel": [
+                    -2
+                ],
+                "BonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "HealRatio": [
+                    0.055
+                ],
+                "Level1Value": [
+                    12
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "5.5% maximális életerő",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5.5% maximális életerő",
+                            "values": [
+                                0.055
+                            ]
+                        }
+                    ]
+                },
+                "HealCooldown": {
+                    "text": "12/10/8/6 (Szint 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonusAtThisLevel": [
+                            -1.5
+                        ],
+                        "Level1Value": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "HealCooldown": {
+                            "text": "8/6.5/5/3.5 (Szint 1/6/11/16)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        3.5,
+                                        3.5,
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GragasQ",
+            "name": "Pezsgőshordó",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbarrelroll.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Gragas a kijelölt helyre gurítja a hordóját, amely külön aktiválásra vagy 4 másodpercen belül magától is felrobban. A robbanás ereje idővel nő. A robbanástól sújtott ellenfelek mozgási sebessége csökken.",
+            "description": "Gragas elgurít egy hordót, amely 4 másodperccel később felrobban, 80/120/160/200/240 (+80% varázserő)–120/180/240/300/360 (+120% varázserő) varázssebzést okozva a közeli ellenfeleknek, és 2 másodpercre 40/45/50/55/60–60/67.5/75/82.5/90%-kal lelassítva őket. A sebzés és a lassítás mértéke a hordó által megtett úttal arányosan növekszik.\nGragas a képességet újraaktiválva idő előtt felrobbanthatja a hordót.",
+            "details": "A minionoknak 70%-os sebzést okoz.",
+            "markup": "Gragas elgurít egy hordót, amely <number of=\"BarrelMaxDuration\">4</number> másodperccel később felrobban, <magicDamage><number of=\"MinDamage\">80/120/160/200/240 (+80% varázserő)</number></magicDamage>–<magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+120% varázserő)</number> varázssebzést</magicDamage> okozva a közeli ellenfeleknek, és <number of=\"SlowDuration\">2</number> másodpercre <number of=\"SlowPercent\">40/45/50/55/60</number>–<number of=\"SlowPercent\" times=\"1.5\" unit=\"%\">60/67.5/75/82.5/90%</number>-kal <status>lelassítva</status> őket. A sebzés és a <status>lassítás</status> mértéke a hordó által megtett úttal arányosan növekszik. <br><br>Gragas a képességet <recast>újraaktiválva</recast> idő előtt felrobbanthatja a hordót.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BarrelCookMaxAmp": [
+                    150
+                ],
+                "BarrelCookMaxTime": [
+                    2
+                ],
+                "BarrelMaxDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "MinionDamageMod": [
+                    70
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+120% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% varázserő",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "80/120/160/200/240 (+80% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasQMissile",
+                    "speed": 1000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GragasW",
+            "name": "Szürkebarát",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasdrunkenrage.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Gragas 1 másodpercig kóstolgatja a legfrissebb főzetét. Ezután féktelenné és harciassá válik, amitől a következő alaptámadása varázssebzést okoz az összes közeli ellenfélnek, az általa elszenvedett sebzés mértéke pedig csökken.",
+            "description": "Gragas megkóstolja a főzetét, ezáltal 10/14/18/22/26% (+4% / 100 varázserő)-kal kevesebb sebzést szenved el 2.5 másodpercig, a következő támadása pedig felerősített lesz, így 20/50/80/110/140 (+70% varázserő) plusz a célpont maximális életerejének 7%-ával egyenlő varázssebzést okoz a célpontnak és az őt körülvevő ellenfeleknek.",
+            "details": "A maximális életerővel arányos sebzés minionok és dzsungelszörnyek ellen legfeljebb 300 lehet.\nÉpítmények ellen 50%-os sebzést okoz.",
+            "markup": "Gragas megkóstolja a főzetét, ezáltal <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 varázserő)</number>-kal kevesebb sebzést szenved el <number of=\"DefenseDuration\">2.5</number> másodpercig, a következő támadása pedig felerősített lesz, így <magicDamage><number of=\"TotalDamage\">20/50/80/110/140 (+70% varázserő)</number></magicDamage> plusz <magicDamage>a célpont maximális életerejének <number of=\"MaxHPPercentDamage\" unit=\"%\">7%</number>-ával egyenlő varázssebzést</magicDamage> okoz a célpontnak és az őt körülvevő ellenfeleknek.",
+            "levelUp": [
+                {
+                    "name": "Sebzéscsökkentés",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "20/50/80/110/140"
+                }
+            ],
+            "values": {
+                "AttackDuration": [
+                    5
+                ],
+                "AttackRangeBuff": [
+                    50
+                ],
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "BaseDamageAP": [
+                    0.7
+                ],
+                "BaseDamageReduction": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "DamageReductionAP": [
+                    0.04
+                ],
+                "DefenseDuration": [
+                    2.5
+                ],
+                "MaxHPPercentDamage": [
+                    7
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "TurretDamageMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "10/14/18/22/26% (+4% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.14,
+                                0.18,
+                                0.22,
+                                0.26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 varázserő",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPPercentDamage": [
+                            9
+                        ]
+                    },
+                    "description": "Gragas megkóstolja a főzetét, ezáltal 10/14/18/22/26% (+4% / 100 varázserő)-kal kevesebb sebzést szenved el 2.5 másodpercig, a következő támadása pedig felerősített lesz, így 20/50/80/110/140 (+70% varázserő) plusz a célpont maximális életerejének 9%-ával egyenlő varázssebzést okoz a célpontnak és az őt körülvevő ellenfeleknek.",
+                    "markup": "Gragas megkóstolja a főzetét, ezáltal <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 varázserő)</number>-kal kevesebb sebzést szenved el <number of=\"DefenseDuration\">2.5</number> másodpercig, a következő támadása pedig felerősített lesz, így <magicDamage><number of=\"TotalDamage\">20/50/80/110/140 (+70% varázserő)</number></magicDamage> plusz <magicDamage>a célpont maximális életerejének <number of=\"MaxHPPercentDamage\" unit=\"%\">9%</number>-ával egyenlő varázssebzést</magicDamage> okoz a célpontnak és az őt körülvevő ellenfeleknek."
+                }
+            },
+            "castTime": 0.001,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "GragasE",
+            "name": "Kicsi a rakás!",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbodyslam.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Gragas a kijelölt pont felé támad, és nekirohan az első ellenfélnek, akivel szembetalálkozik. Ilyenkor megsebzi a közelben tartózkodó összes ellenséges egységet, és elkábítja őket.",
+            "description": "Gragas rohamra indul, és nekiütközik az első ellenséges egységnek. Ekkor 1 másodpercre fellöki a közeli ellenfeleket, és 80/125/170/215/260 (+60% varázserő) varázssebzést okoz nekik.\nA képesség töltési ideje 40%-kal csökken, ha Gragas egy ellenfélnek ütközik.",
+            "markup": "Gragas rohamra indul, és nekiütközik az első ellenséges egységnek. Ekkor <number of=\"StunDuration\">1</number> másodpercre <status>fellöki</status> a közeli ellenfeleket, és <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% varázserő)</number> varázssebzést</magicDamage> okoz nekik.<br><br>A képesség töltési ideje <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">40%</number>-kal csökken, ha Gragas egy ellenfélnek ütközik.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "CooldownRefund": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "ForwardHitbox": [
+                    40
+                ],
+                "HitboxArea": [
+                    180
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas rohamra indul, és nekiütközik az első ellenséges egységnek. Ekkor 1 másodpercre fellöki a közeli ellenfeleket, és 80/125/170/215/260 (+60% varázserő) varázssebzést okoz nekik.\nA képesség töltési ideje 25%-kal csökken, ha Gragas egy ellenfélnek ütközik.",
+                    "markup": "Gragas rohamra indul, és nekiütközik az első ellenséges egységnek. Ekkor <number of=\"StunDuration\">1</number> másodpercre <status>fellöki</status> a közeli ellenfeleket, és <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% varázserő)</number> varázssebzést</magicDamage> okoz nekik.<br><br>A képesség töltési ideje <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number>-kal csökken, ha Gragas egy ellenfélnek ütközik."
+                },
+                "URF": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas rohamra indul, és nekiütközik az első ellenséges egységnek. Ekkor 1 másodpercre fellöki a közeli ellenfeleket, és 80/125/170/215/260 (+60% varázserő) varázssebzést okoz nekik.\nA képesség töltési ideje 25%-kal csökken, ha Gragas egy ellenfélnek ütközik.",
+                    "markup": "Gragas rohamra indul, és nekiütközik az első ellenséges egységnek. Ekkor <number of=\"StunDuration\">1</number> másodpercre <status>fellöki</status> a közeli ellenfeleket, és <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% varázserő)</number> varázssebzést</magicDamage> okoz nekik.<br><br>A képesség töltési ideje <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number>-kal csökken, ha Gragas egy ellenfélnek ütközik."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GragasR",
+            "name": "Robbanékony hordó",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasexplosivecask.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Gragas a megcélzott helyre löki a hordóját, megsebezve és hátralökve a robbanás hatósugarában tartózkodó ellenfeleket.",
+            "description": "Gragas elhajítja a hordóját, amely 200/300/400 (+80% varázserő) varázssebzést okoz a becsapódási területen, és hátralöki az ellenfeleket.",
+            "details": "Az ellenfeleket nem lehet átlökni a falakon ezzel a képességgel.",
+            "markup": "Gragas elhajítja a hordóját, amely <magicDamage><number of=\"DamageDone\">200/300/400 (+80% varázserő)</number> varázssebzést</magicDamage> okoz a becsapódási területen, és <status>hátralöki</status> az ellenfeleket.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockbackDistance": [
+                    900
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "200/300/400 (+80% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasRBoom",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hirtelen sebzés",
+        "Tömegirányítás"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01247
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GragasBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GragasCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "GragasBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

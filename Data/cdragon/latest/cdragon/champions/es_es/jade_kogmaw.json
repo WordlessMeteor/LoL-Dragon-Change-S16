@@ -1,0 +1,747 @@
+{
+    "id": 60096,
+    "alias": "Jade_KogMaw",
+    "name": "Kog'Maw",
+    "title": "La Boca del Abismo",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60096.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 17.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.65,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 524,
+        "healthPerLevel": 84,
+        "healthRegen": 1.11,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KogMawPassive",
+            "name": "Sorpresa de Icathia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_icathiansurprise.png",
+            "ranks": 1,
+            "summary": "Al morir, Kog'Maw empieza una reacción en cadena en su cuerpo que lo hace explotar tras unos segundos, lo que inflige daño a los enemigos cercanos.",
+            "description": "Tras morir, Kog'Maw continúa moviéndose durante 4 s. Además, obtiene Fantasmal y un 37.5% de velocidad de movimiento durante ese tiempo. Al final de la duración, explota e inflige 125–550 (Nivel 1–18) de daño verdadero a los enemigos cercanos.",
+            "details": "Las unidades en estado fantasmal pueden atravesar otras unidades.",
+            "markup": "Tras morir, Kog'Maw continúa moviéndose durante <number of=\"passiveDuration\">4</number> s. Además, obtiene Fantasmal y un <number of=\"TooltipMS\" times=\"100\" unit=\"%\">37.5%</number> de <speed>velocidad de movimiento</speed> durante ese tiempo. Al final de la duración, explota e inflige <trueDamage><number of=\"PassiveDamage\">125–550 (Nivel 1–18)</number> de daño verdadero</trueDamage> a los enemigos cercanos.",
+            "values": {
+                "TooltipMS": [
+                    0.375
+                ],
+                "passiveDuration": [
+                    4
+                ],
+                "scalingMS": [
+                    0.025
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "125–550 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                150,
+                                175,
+                                200,
+                                225,
+                                250,
+                                275,
+                                300,
+                                325,
+                                350,
+                                375,
+                                400,
+                                425,
+                                450,
+                                475,
+                                500,
+                                525,
+                                550
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawPassiveBuff",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KogMawQ",
+            "name": "Baba cáustica",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_causticspittle.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "range": [
+                625
+            ],
+            "summary": "Kog'Maw lanza un proyectil corrosivo que inflige daño a su objetivo y reduce su armadura y resistencia mágica.",
+            "description": "Pasiva: Kog'Maw obtiene un 10/15/20/25/30% de velocidad de ataque.\nActiva: Kog'Maw escupe un proyectil corrosivo que inflige 60/110/160/210/260 (+70% PH) de daño mágico al primer enemigo al que golpea y desgarra un 5/10/15/20/25% de su armadura y resistencia mágica durante 4 s.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Kog'Maw obtiene un <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number> de velocidad de ataque</attackSpeed>.<br><br><spellActive>Activa:</spellActive> Kog'Maw escupe un proyectil corrosivo que inflige <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% PH)</number> de daño mágico</magicDamage> al primer enemigo al que golpea y desgarra un <scaleArmor><number of=\"ArmorShred\" unit=\"%\">5/10/15/20/25%</number> de su armadura</scaleArmor> y <scaleMR>resistencia mágica</scaleMR> durante <number of=\"DebuffDuration\">4</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "% de velocidad de ataque",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Reducción de armadura y resistencia mágica",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "ArmorShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MagicShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "PassiveAttackSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawQ",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KogMawW",
+            "name": "Andanada bioarcana",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_bioarcanebarrage.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "range": [
+                530
+            ],
+            "summary": "Kog'Maw aumenta el alcance de sus ataques, que infligen un porcentaje de la vida máxima del objetivo como daño mágico.",
+            "description": "Kog'Maw obtiene 130/150/170/190/210 de alcance de ataque y sus ataques infligen un 2/3/4/5/6% (+1% / 100 PH) de la vida máxima como daño mágico al impactar durante 8 s.",
+            "details": "Inflige 100 de daño mágico como máximo a monstruos.",
+            "markup": "Kog'Maw obtiene <number of=\"Range\">130/150/170/190/210</number> de alcance de ataque y sus ataques infligen un <magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2/3/4/5/6% (+1% / 100 PH)</number> de la vida máxima como daño mágico</magicDamage> <OnHit>al impactar</OnHit> durante <number of=\"Duration\">8</number> s.",
+            "levelUp": [
+                {
+                    "name": "Alcance",
+                    "text": "130/150/170/190/210"
+                },
+                {
+                    "name": "Daño por vida máxima",
+                    "text": "2/3/4/5/6%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "Duration": [
+                    8
+                ],
+                "MaxHealthDamage": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "MonsterDamageCap": [
+                    100
+                ],
+                "Range": [
+                    130,
+                    150,
+                    170,
+                    190,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "2/3/4/5/6% (+1% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 PH",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawWAttack",
+                    "speed": 1800,
+                    "width": 100,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                530
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KogMawE",
+            "name": "Vacío rezumante",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_voidooze.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Maná",
+            "range": [
+                1200
+            ],
+            "summary": "Kog'Maw lanza un fluido purulento que inflige daño a todos los enemigos a los que atraviesa. Además, deja un rastro que ralentiza a los rivales que lo tocan.",
+            "description": "Kog'Maw escupe bilis, lo que inflige 60/110/160/210/260 (+70% PH) de daño mágico y deja un rastro de lodo durante 3 s. Los enemigos que pisan el lodo se ven ralentizados un 20/28/36/44/52%.",
+            "markup": "Kog'Maw escupe bilis, lo que inflige <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% PH)</number> de daño mágico</magicDamage> y deja un rastro de lodo durante <number of=\"TrailDuration\">3</number> s. Los enemigos que pisan el lodo se ven <status>ralentizados</status> un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/28/36/44/52%</number>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "LingeringSlowDuration": [
+                    0.25
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TrailDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawEMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1280
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KogMawR",
+            "name": "Artillería viviente",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_livingartillery.png",
+            "ranks": 3,
+            "cooldown": [
+                2,
+                1.5,
+                1
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "range": [
+                1400,
+                1700,
+                2000
+            ],
+            "summary": "Kog'Maw dispara un proyectil orgánico a gran distancia, que inflige daño y revela a los objetivos. Además, lanzar múltiples veces Artillería viviente en un breve periodo de tiempo supondrá un coste adicional de maná.",
+            "description": "Kog'Maw dispara ácido a gran distancia, que explota e inflige 80/120/160 (+30% PH) (+50% DA adicional) de daño mágico en un área, que aumenta a 180/270/360 (+30% PH) (+50% DA adicional) contra campeones. Revela a los enemigos golpeados durante 4 s.\nLos disparos de artillería posteriores en un margen de 6 s cuestan 40 de maná adicional (máximo: 400 de maná).",
+            "markup": "Kog'Maw dispara ácido a gran distancia, que explota e inflige <magicDamage><number of=\"TotalDamage\">80/120/160 (+30% PH) (+50% DA adicional)</number> de daño mágico</magicDamage> en un área, que aumenta a <magicDamage><number of=\"{5d79b569}\">180/270/360 (+30% PH) (+50% DA adicional)</number></magicDamage> contra campeones. Revela a los enemigos golpeados durante <number of=\"VisionDebuffDuration\">4</number> s.<br><br>Los disparos de artillería posteriores en un margen de <number of=\"ManaCostDuration\">6</number> s cuestan <scaleMana><number of=\"BaseCost\">40</number> de maná adicional</scaleMana> (máximo: <scaleMana><number of=\"ManaCostCap\">400</number> de maná</scaleMana>).",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Alcance",
+                    "text": "1400/1700/2000"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "2/1.5/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AOERadius": [
+                    240
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseCost": [
+                    40
+                ],
+                "ChampionDamageMultiplier": [
+                    2.25
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160
+                ],
+                "ManaCostCap": [
+                    400
+                ],
+                "ManaCostDuration": [
+                    6
+                ],
+                "MaxExtraCost": [
+                    360
+                ],
+                "Range": [
+                    130,
+                    155,
+                    180
+                ],
+                "VisionDebuffDuration": [
+                    4
+                ],
+                "VisionRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160 (+30% PH) (+50% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% DA adicional",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{3196f833}": {
+                    "text": "180/270/360",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        }
+                    ]
+                },
+                "{5d79b569}": {
+                    "text": "180/270/360 (+30% PH) (+50% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% DA adicional",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1400,
+                1700,
+                2000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hipercarry",
+        "Autoataque"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.24996002,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KogMawBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KogMawCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KogMawBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

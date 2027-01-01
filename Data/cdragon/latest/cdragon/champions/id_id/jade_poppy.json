@@ -1,0 +1,663 @@
+{
+    "id": 60078,
+    "alias": "Jade_Poppy",
+    "name": "Poppy",
+    "title": "The Iron Ambassador",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60078.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 26,
+        "armorPerLevel": 4,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.35,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 504,
+        "healthPerLevel": 81,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 215,
+        "manaPerLevel": 30,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PoppyPassive",
+            "name": "Valiant Fighter",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_valiantfighter.png",
+            "ranks": 1,
+            "summary": "Damage yang diterima Poppy yang melebihi sebagian health saat ini akan dikurangi.",
+            "description": "Poppy tidak akan menyerah tanpa perlawanan. Semua damage yang diterima olehnya melebihi 10% dari health-nya saat ini akan berkurang sebesar 50%. Damage dari bangunan tidak terpengaruh.",
+            "markup": "Poppy tidak akan menyerah tanpa perlawanan. Semua damage yang diterima olehnya melebihi <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">10%</number> dari health-nya saat ini akan berkurang sebesar <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number>. Damage dari bangunan tidak terpengaruh.",
+            "values": {
+                "DamageReduction": [
+                    0.5
+                ],
+                "HealthThreshold": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PoppyQ",
+            "name": "Devastating Blow",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydevastatingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                430
+            ],
+            "summary": "Serangan Poppy berikutnya menghancurkan lawannya, menghasilkan damage bonus berdasarkan health maksimum targetnya.",
+            "description": "Serangan Poppy berikutnya menghasilkan 20/40/60/80/100 (+100% AD) (+60% AP) + magic damage sebesar 8% dari Health maksimum.",
+            "details": "Damage Devastating Blow dibatasi hingga 75/150/225/300/375 (+100% AD) (+60% AP).\nDamage dari Spellblade diubah menjadi magic damage.\nBisa menghasilkan critical strike sebesar 20/40/60/80/100 (+200% AD) (+60% AP) damage (maksimal 75/150/225/300/375 (+200% AD) (+60% AP)).",
+            "markup": "Serangan Poppy berikutnya menghasilkan <magicDamage><number of=\"FlatDamageCalc\">20/40/60/80/100 (+100% AD) (+60% AP)</number> + magic damage sebesar <number of=\"HealthRatio\" times=\"100\" unit=\"%\">8%</number> dari Health maksimum</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage Bonus",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Damage Maksimum",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "HealthDamageCap": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "HealthRatio": [
+                    0.08
+                ],
+                "TotalADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "20/40/60/80/100 (+100% AD) (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "8% health maksimum target",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "8% health maksimum target",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{4703f6f4}": {
+                    "text": "75/150/225/300/375 (+200% AD) (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{c8693ea4}": {
+                    "text": "75/150/225/300/375 (+100% AD) (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{dfd66c3f}": {
+                    "text": "20/40/60/80/100 (+200% AD) (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PoppyW",
+            "name": "Paragon of Demacia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydefenseofdemacia.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "summary": "Pasif: Saat menerima damage dari atau menghasilkan damage dengan basic attack, armor dan damage Poppy meningkat, dan efek ini bisa di-stack. Aktif: Poppy mendapatkan stack maksimum Paragon of Demacia dan movement speed yang meningkat.",
+            "description": "Pasif: Poppy mendapatkan 1.5/2/2.5/3/3.5 Armor dan Attack Damage selama 5 detik setiap kali dia menghasilkan atau menerima Attack damage. Efek ini bisa stack 10 kali.\nAktif: Poppy mendapatkan stack maksimum Paragon of Demacia dan movement speed miliknya meningkat sebesar 17/19/21/23/25% selama 5 detik.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Poppy mendapatkan <number of=\"BonusStats\">1.5/2/2.5/3/3.5</number> <scaleArmor>Armor</scaleArmor> dan <scaleAD>Attack Damage</scaleAD> selama <number of=\"PassiveDuration\">5</number> detik setiap kali dia menghasilkan atau menerima Attack damage. Efek ini bisa stack <number of=\"MaxStacks\">10</number> kali.<br><br><spellActive>Aktif:</spellActive> Poppy mendapatkan stack maksimum Paragon of Demacia dan movement speed miliknya meningkat sebesar <number of=\"Speed\" times=\"100\" unit=\"%\">17/19/21/23/25%</number> selama <number of=\"ActiveDuration\">5</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Armor dan Attack Damage",
+                    "text": "1.5/2/2.5/3/3.5"
+                },
+                {
+                    "name": "Move Speed Maksimum",
+                    "text": "17/19/21/23/25%"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    5
+                ],
+                "BonusStats": [
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveDuration": [
+                    5
+                ],
+                "Speed": [
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PoppyE",
+            "name": "Heroic Charge",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_heroiccharge.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Poppy menerjang musuh dan membawanya lebih jauh. Benturan awal menghasilkan sedikit damage. Jika target bertabrakan dengan medan, mereka akan menerima damage tinggi dan terkena stun.",
+            "description": "Poppy menerjang musuh, menghasilkan 50/75/100/125/150 (+40% AP) magic damage dan membawanya dalam jarak pendek. Jika target bertabrakan dengan medan, mereka menerima 75/125/175/225/275 (+40% AP) magic damage tambahan dan terkena stun selama 1.5 detik.",
+            "markup": "Poppy menerjang musuh, menghasilkan <magicDamage><number of=\"InitialDamageCalc\">50/75/100/125/150 (+40% AP)</number> magic damage</magicDamage> dan membawanya dalam jarak pendek. Jika target bertabrakan dengan medan, mereka menerima <magicDamage><number of=\"{f846fa4d}\">75/125/175/225/275 (+40% AP)</number> magic damage</magicDamage> tambahan dan terkena <status>stun</status> selama <number of=\"StunDuration\">1.5</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage Awal",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Damage Wall",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    1600
+                ],
+                "EnemyPushSpeed": [
+                    1400
+                ],
+                "InitialDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "WallDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "50/75/100/125/150 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{f846fa4d}": {
+                    "text": "75/125/175/225/275 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PoppyR",
+            "name": "Diplomatic Immunity",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_diplomaticimmunity.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Poppy memusatkan fokus pada satu champion musuh, menghasilkan damage yang meningkat kepada target tersebut. Poppy kebal terhadap semua damage dan ability dari musuh selain targetnya.",
+            "description": "Poppy memilih musuh terpentingnya. Selama 6/7/8 detik, Poppy menghasilkan 20/30/40% peningkatan damage pada mereka dan Kebal terhadap semua musuh lainnya.",
+            "markup": "Poppy memilih musuh terpentingnya. Selama <number of=\"Duration\">6/7/8</number> detik, Poppy menghasilkan <number of=\"DamageMulti\" unit=\"%\">20/30/40%</number> peningkatan damage pada mereka dan <status>Kebal</status> terhadap semua musuh lainnya.",
+            "levelUp": [
+                {
+                    "name": "Durasi",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "Damage Bonus",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "DamageMulti": [
+                    20,
+                    30,
+                    40
+                ],
+                "Duration": [
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ]
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Tangguh",
+        "Dive"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1267 @@
+{
+    "id": 203,
+    "alias": "Kindred",
+    "name": "Kindred",
+    "title": "os Caçadores Eternos",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/203.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 4.7,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 104,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KindredPassiveManager",
+            "name": "Marca Familiar",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_passive.png",
+            "ranks": 1,
+            "summary": "Os Kindred marcam alvos para Caçar. Concluir uma Caçada fortalece permanentemente as habilidades básicas deles. A cada 4 caçadas concluídas, o Alcance de Ataque também aumenta.",
+            "description": "Os Kindred podem designar um Campeão para caçar quando você clica sobre a moldura de um inimigo acima do inventário. Eles também designam automaticamente certos monstros da selva para caçar com um ícone no minimapa.\nEliminar um alvo caçado concede aos Kindred uma Marca, fortalecendo-os. Depois de 4 Marcas, os Kindred recebem 75 de Alcance de Ataque. A cada 3 Marcas após a quarta, eles recebem mais 25 de Alcance de Ataque.\nAs Marcas fortalecem as Habilidades básicas dos Kindred:\n• Dança de Flechas concede 5% por acúmulo de Velocidade de Ataque adicional.\n• Frenesi do Lobo causa 1% por acúmulo de dano adicional com base na Vida atual do inimigo.\n• Pesar Crescente causa 0.5% por acúmulo de dano adicional com base na Vida perdida do inimigo.",
+            "details": "Atualmente concedendo @f1@ de Alcance de Ataque.\nAs Marcas de caça dos monstros da selva mudam conforme os Kindred as obtêm, movendo-se cada vez mais a fundo na selva inimiga e ocasionalmente Marcando monstros épicos.",
+            "markup": "Os Kindred podem designar um Campeão para caçar quando você clica sobre a moldura de um inimigo acima do inventário. Eles também designam automaticamente certos monstros da selva para caçar com um ícone no minimapa.<br><br>Eliminar um alvo caçado concede aos Kindred uma <keywordMajor>Marca</keywordMajor>, fortalecendo-os. Depois de <number of=\"InitialMarkThreshold\">4</number> <keywordMajor>Marcas</keywordMajor>, os Kindred recebem <number of=\"{d34fc902}\">75</number> de Alcance de Ataque. A cada <number of=\"AdditionalMarkThreshold\">3</number> <keywordMajor>Marcas</keywordMajor> após a quarta, eles recebem mais <number of=\"RangeIncrease\">25</number> de Alcance de Ataque.<br><br><keywordMajor>As Marcas</keywordMajor> fortalecem as Habilidades básicas dos Kindred:<li><spellName>Dança de Flechas</spellName> concede <attackSpeed><number of=\"QMarkBonus\" times=\"100\" unit=\"%\">5% por acúmulo</number> de Velocidade de Ataque</attackSpeed> adicional.<li><spellName>Frenesi do Lobo</spellName> causa <magicDamage><number of=\"WMarkBonus\" times=\"100\" unit=\"%\">1% por acúmulo</number> de dano adicional com base na Vida atual do inimigo</magicDamage>.<li><spellName>Pesar Crescente</spellName> causa <physicalDamage><number of=\"EMarkBonus\" times=\"100\" unit=\"%\">0.5% por acúmulo</number> de dano adicional com base na Vida perdida do inimigo</physicalDamage>.",
+            "values": {
+                "ASPerMark": [
+                    0.05
+                ],
+                "AdditionalMarkThreshold": [
+                    3
+                ],
+                "BaseHealAmount": [
+                    45
+                ],
+                "EDamagePerMark": [
+                    0.5
+                ],
+                "FirstTierMultiplier": [
+                    3
+                ],
+                "HealAmountPerLevel": [
+                    2
+                ],
+                "InitialMarkThreshold": [
+                    4
+                ],
+                "RangeIncrease": [
+                    25
+                ]
+            },
+            "formulas": {
+                "EMarkBonus": {
+                    "text": "0.5% por acúmulo",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.5% por acúmulo",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "QMarkBonus": {
+                    "text": "5% por acúmulo",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "5% por acúmulo",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "WMarkBonus": {
+                    "text": "1% por acúmulo",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1% por acúmulo",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{d34fc902}": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KindredMonsterBountyLockout",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KindredQ",
+            "name": "Dança de Flechas",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                340
+            ],
+            "summary": "Os Kindred rolam e disparam até três flechas em alvos próximos.",
+            "description": "Os Kindred saltam, disparando uma flecha em até 3 inimigos, causando 40/65/90/115/140 (+75% DdA adicional) de Dano Físico e recebendo 35% (+5% por acúmulo) de Velocidade de Ataque por 4s.\nEnquanto estiver dentro de Frenesi do Lobo, o Tempo de Recarga desta Habilidade é reduzido para 4/3.5/3/2.5/2s.",
+            "details": "A Velocidade de Ataque escala com as Marcas obtidas.",
+            "markup": "Os Kindred saltam, disparando uma flecha em até 3 inimigos, causando <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% DdA adicional)</number> de Dano Físico</physicalDamage> e recebendo <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% por acúmulo)</number> de Velocidade de Ataque</attackSpeed> por <number of=\"BaseASDuration\">4</number>s.<br><br>Enquanto estiver dentro de <spellName>Frenesi do Lobo</spellName>, o Tempo de Recarga desta Habilidade é reduzido para <number of=\"CDNewValue\">4/3.5/3/2.5/2</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Tempo de Recarga de Frenesi do Lobo",
+                    "text": "4/3.5/3/2.5/2"
+                }
+            ],
+            "values": {
+                "BaseASDuration": [
+                    4
+                ],
+                "BaseBonusAS": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "CDNewValue": [
+                    4,
+                    3.5,
+                    3,
+                    2.5,
+                    2
+                ],
+                "DashSpeed": [
+                    500
+                ],
+                "DashSpeedScaling": [
+                    12
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+75% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% DdA adicional",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalQAttackSpeed": {
+                    "text": "35% (+5% por acúmulo)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "5% por acúmulo",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "CDNewValue": [
+                            1.5,
+                            1.25,
+                            1,
+                            0.75,
+                            0.5
+                        ]
+                    },
+                    "description": "Os Kindred saltam, disparando uma flecha em até 3 inimigos, causando 40/65/90/115/140 (+75% DdA adicional) de Dano Físico e recebendo 35% (+5% por acúmulo) de Velocidade de Ataque por 4s.\nEnquanto estiver dentro de Frenesi do Lobo, o Tempo de Recarga desta Habilidade é reduzido para 1.5/1.25/1/0.75/0.5s.",
+                    "markup": "Os Kindred saltam, disparando uma flecha em até 3 inimigos, causando <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% DdA adicional)</number> de Dano Físico</physicalDamage> e recebendo <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% por acúmulo)</number> de Velocidade de Ataque</attackSpeed> por <number of=\"BaseASDuration\">4</number>s.<br><br>Enquanto estiver dentro de <spellName>Frenesi do Lobo</spellName>, o Tempo de Recarga desta Habilidade é reduzido para <number of=\"CDNewValue\">1.5/1.25/1/0.75/0.5</number>s."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredQMissile",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQMissileMinor",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                340
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KindredW",
+            "name": "Frenesi do Lobo",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                560
+            ],
+            "summary": "O Lobo se enraivece e ataca inimigos à sua volta. A Ovelha ganha acúmulos passivamente ao se mover e atacar. Quando totalmente carregado, o próximo ataque da Ovelha recupera Vida.",
+            "description": "Passivo: Os Kindred recebem acúmulos enquanto se movem e Atacam. Com 100 acúmulos, o próximo Ataque restaura até 47–81 (Nível 1–18) de Vida com base na Vida perdida deles.\nAtivo: Os Kindred marcam um território, ordenando ao Lobo que morda o último inimigo que a Ovelha Atacou. As mordidas do Lobo causam 25/30/35/40/45 (+20% PdH) (+20% DdA adicional) mais 1.5% (+1% por acúmulo) da Vida atual do alvo como Dano Mágico.",
+            "details": "O Lobo ataca mais rápido com base na Velocidade de Ataque dos Kindred. Contra monstros da selva, o Lobo causa dano aumentado em 65% e 50% de Lentidão por 2s.",
+            "markup": "<spellPassive>Passivo:</spellPassive> Os Kindred recebem acúmulos enquanto se movem e Atacam. Com 100 acúmulos, o próximo Ataque restaura até <healing><number of=\"AttackHeal\">47–81 (Nível 1–18)</number> de Vida</healing> com base na Vida perdida deles.<br><br><spellActive>Ativo:</spellActive> Os Kindred marcam um território, ordenando ao Lobo que morda o último inimigo que a Ovelha Atacou. As mordidas do Lobo causam <magicDamage><number of=\"BaseWolfDamage\">25/30/35/40/45 (+20% PdH) (+20% DdA adicional)</number></magicDamage> mais <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1.5% (+1% por acúmulo)</number> da Vida atual do alvo como Dano Mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseCurrentHealthDamage": [
+                    1.5
+                ],
+                "CloneADRatio": [
+                    0.2
+                ],
+                "CloneBasePercentDamage": [
+                    0.015
+                ],
+                "CloneDamageFlat": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "ClonePercentDamagePerBounty": [
+                    0.01
+                ],
+                "LambToWolfAttackSpeedConversionPercent": [
+                    0.25
+                ],
+                "MonsterBonusDmg": [
+                    0.65
+                ],
+                "MonsterSlowAmount": [
+                    0.5
+                ],
+                "RingRange": [
+                    800
+                ],
+                "ZoneDuration": [
+                    8.5
+                ]
+            },
+            "formulas": {
+                "AttackHeal": {
+                    "text": "47–81 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                47,
+                                49,
+                                51,
+                                53,
+                                55,
+                                57,
+                                59,
+                                61,
+                                63,
+                                65,
+                                67,
+                                69,
+                                71,
+                                73,
+                                75,
+                                77,
+                                79,
+                                81
+                            ]
+                        }
+                    ]
+                },
+                "BaseWolfDamage": {
+                    "text": "25/30/35/40/45 (+20% PdH) (+20% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PdH",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% DdA adicional",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentWolfDamage": {
+                    "text": "1.5% (+1% por acúmulo)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.015
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1% por acúmulo",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{fe248f68}": {
+                    "text": "150% / 100 Vida atual do alvo (+100% / 100 Vida atual do alvo por acúmulo)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks*target's current health",
+                            "text": "100% / 100 Vida atual do alvo por acúmulo",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "150% / 100 Vida atual do alvo",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CloneADRatio": [
+                            0.1
+                        ],
+                        "CloneBasePercentDamage": [
+                            0.01
+                        ],
+                        "CloneDamageFlat": [
+                            10,
+                            15,
+                            20,
+                            25,
+                            30
+                        ],
+                        "ClonePercentDamagePerBounty": [
+                            0.005
+                        ]
+                    },
+                    "formulas": {
+                        "BaseWolfDamage": {
+                            "text": "10/15/20/25/30 (+20% PdH) (+10% DdA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% PdH",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% DdA adicional",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentWolfDamage": {
+                            "text": "1% (+0.5% por acúmulo)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% por acúmulo",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "{fe248f68}": {
+                            "text": "100% / 100 Vida atual do alvo (+50% / 100 Vida atual do alvo por acúmulo)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "stacks*target's current health",
+                                    "text": "50% / 100 Vida atual do alvo por acúmulo",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "target's current health",
+                                    "text": "100% / 100 Vida atual do alvo",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passivo: Os Kindred recebem acúmulos enquanto se movem e Atacam. Com 100 acúmulos, o próximo Ataque restaura até 47–81 (Nível 1–18) de Vida com base na Vida perdida deles.\nAtivo: Os Kindred marcam um território, ordenando ao Lobo que morda o último inimigo que a Ovelha Atacou. As mordidas do Lobo causam 10/15/20/25/30 (+20% PdH) (+10% DdA adicional) mais 1% (+0.5% por acúmulo) da Vida atual do alvo como Dano Mágico.",
+                    "markup": "<spellPassive>Passivo:</spellPassive> Os Kindred recebem acúmulos enquanto se movem e Atacam. Com 100 acúmulos, o próximo Ataque restaura até <healing><number of=\"AttackHeal\">47–81 (Nível 1–18)</number> de Vida</healing> com base na Vida perdida deles.<br><br><spellActive>Ativo:</spellActive> Os Kindred marcam um território, ordenando ao Lobo que morda o último inimigo que a Ovelha Atacou. As mordidas do Lobo causam <magicDamage><number of=\"BaseWolfDamage\">10/15/20/25/30 (+20% PdH) (+10% DdA adicional)</number></magicDamage> mais <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1% (+0.5% por acúmulo)</number> da Vida atual do alvo como Dano Mágico</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredWPassiveHealMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                560
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KindredEWrapper",
+            "name": "Pesar Crescente",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                500
+            ],
+            "summary": "A Ovelha faz um disparo cuidadoso, reduzindo a velocidade de seu alvo. Se a Ovelha atacar o alvo mais duas vezes, seu próximo ataque fará com que o Lobo salte no inimigo, golpeando-o e causando muito dano.",
+            "description": "Os Kindred enfraquecem um inimigo, causando 30% (+5% / 100 PdH) de Lentidão por 1.5s.\nO terceiro Ataque dos Kindred contra o alvo dentro de 4s envia o Lobo para investir contra o inimigo, causando 80/110/140/170/200 (+100% DdA adicional) (+40/55/70/85/100 × Chance de Acerto Crítico) (+50% DdA adicional × Chance de Acerto Crítico) + 5% (+2.5% × Chance de Acerto Crítico) (+0.5% por acúmulo) (+0.25% × Chance de Acerto Crítico por acúmulo) da Vida perdida como Dano Físico.",
+            "details": "O dano é aumentado pela Chance de Acerto Crítico e Dano de Acerto Crítico com 50% de eficácia.\nO dano com base na Vida perdida é limitado a 200 contra monstros da selva.",
+            "markup": "Os Kindred enfraquecem um inimigo, causando <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 PdH)</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">1.5</number>s.<br><br>O terceiro Ataque dos Kindred contra o alvo dentro de <number of=\"TotalDuration\">4</number>s envia o Lobo para investir contra o inimigo, causando <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% DdA adicional) (+40/55/70/85/100 × Chance de Acerto Crítico) (+50% DdA adicional × Chance de Acerto Crítico)</number></physicalDamage> + <physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">5% (+2.5% × Chance de Acerto Crítico) (+0.5% por acúmulo) (+0.25% × Chance de Acerto Crítico por acúmulo)</number> da Vida perdida como Dano Físico</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "14/12.5/11/9.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BasePercentDamage": [
+                    0.05
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "CritMod": [
+                    0.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "SlowAPRatio": [
+                    0.05
+                ],
+                "SlowAmount": [
+                    30
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "StacksToProc": [
+                    4
+                ],
+                "TotalDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "80/110/140/170/200 (+100% DdA adicional) (+40/55/70/85/100 × Chance de Acerto Crítico) (+50% DdA adicional × Chance de Acerto Crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-50% DdA adicional × Chance de Acerto Crítico",
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "100% DdA adicional × Chance de Acerto Crítico",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-40/-55/-70/-85/-100 × Chance de Acerto Crítico",
+                            "values": [
+                                -40,
+                                -55,
+                                -70,
+                                -85,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "80/110/140/170/200 × Chance de Acerto Crítico",
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "CritDamage": {
+                    "text": "7.5% (+5% × Dano de Acerto Crítico adicional) (+3.75% × Chance de Acerto Crítico) (+0.75% por acúmulo) (+2.5% × Dano de Acerto Crítico adicional × Chance de Acerto Crítico) (+0.5% × Dano de Acerto Crítico adicional por acúmulo) (+0.375% × Chance de Acerto Crítico por acúmulo) (+0.25% × Dano de Acerto Crítico adicional × Chance de Acerto Crítico por acúmulo)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "5% × Dano de Acerto Crítico adicional",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "-2.5% × Dano de Acerto Crítico adicional × Chance de Acerto Crítico",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage",
+                            "text": "5% × Dano de Acerto Crítico adicional × Chance de Acerto Crítico",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage*stacks",
+                            "text": "0.5% × Dano de Acerto Crítico adicional × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*stacks",
+                            "text": "-0.25% × Dano de Acerto Crítico adicional × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*stacks",
+                            "text": "0.5% × Dano de Acerto Crítico adicional por acúmulo",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-3.75% × Chance de Acerto Crítico",
+                            "values": [
+                                -0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "7.5% × Chance de Acerto Crítico",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.75% × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                0.00375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.375% × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                -0.00375
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.75% por acúmulo",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PercentBiteDamage": {
+                    "text": "5% (+2.5% × Chance de Acerto Crítico) (+0.5% por acúmulo) (+0.25% × Chance de Acerto Crítico por acúmulo)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-2.5% × Chance de Acerto Crítico",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "5% × Chance de Acerto Crítico",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.5% × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.25% × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5% por acúmulo",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "30 (+5% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% PdH",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentDamage": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "CritDamage": {
+                            "text": "3% (+2% × Dano de Acerto Crítico adicional) (+1.5% × Chance de Acerto Crítico) (+0.75% por acúmulo) (+1% × Dano de Acerto Crítico adicional × Chance de Acerto Crítico) (+0.5% × Dano de Acerto Crítico adicional por acúmulo) (+0.375% × Chance de Acerto Crítico por acúmulo) (+0.25% × Dano de Acerto Crítico adicional × Chance de Acerto Crítico por acúmulo)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "2% × Dano de Acerto Crítico adicional",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance",
+                                    "text": "-1% × Dano de Acerto Crítico adicional × Chance de Acerto Crítico",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage",
+                                    "text": "2% × Dano de Acerto Crítico adicional × Chance de Acerto Crítico",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage*stacks",
+                                    "text": "0.5% × Dano de Acerto Crítico adicional × Chance de Acerto Crítico por acúmulo",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*stacks",
+                                    "text": "-0.25% × Dano de Acerto Crítico adicional × Chance de Acerto Crítico por acúmulo",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*stacks",
+                                    "text": "0.5% × Dano de Acerto Crítico adicional por acúmulo",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1.5% × Chance de Acerto Crítico",
+                                    "values": [
+                                        -0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "3% × Chance de Acerto Crítico",
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.75% × Chance de Acerto Crítico por acúmulo",
+                                    "values": [
+                                        0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.375% × Chance de Acerto Crítico por acúmulo",
+                                    "values": [
+                                        -0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.75% por acúmulo",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentBiteDamage": {
+                            "text": "2% (+1% × Chance de Acerto Crítico) (+0.5% por acúmulo) (+0.25% × Chance de Acerto Crítico por acúmulo)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1% × Chance de Acerto Crítico",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "2% × Chance de Acerto Crítico",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.5% × Chance de Acerto Crítico por acúmulo",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.25% × Chance de Acerto Crítico por acúmulo",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% por acúmulo",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Os Kindred enfraquecem um inimigo, causando 30% (+5% / 100 PdH) de Lentidão por 1.5s.\nO terceiro Ataque dos Kindred contra o alvo dentro de 4s envia o Lobo para investir contra o inimigo, causando 80/110/140/170/200 (+100% DdA adicional) (+40/55/70/85/100 × Chance de Acerto Crítico) (+50% DdA adicional × Chance de Acerto Crítico) + 2% (+1% × Chance de Acerto Crítico) (+0.5% por acúmulo) (+0.25% × Chance de Acerto Crítico por acúmulo) da Vida perdida como Dano Físico.",
+                    "markup": "Os Kindred enfraquecem um inimigo, causando <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 PdH)</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">1.5</number>s.<br><br>O terceiro Ataque dos Kindred contra o alvo dentro de <number of=\"TotalDuration\">4</number>s envia o Lobo para investir contra o inimigo, causando <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% DdA adicional) (+40/55/70/85/100 × Chance de Acerto Crítico) (+50% DdA adicional × Chance de Acerto Crítico)</number></physicalDamage> + <physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">2% (+1% × Chance de Acerto Crítico) (+0.5% por acúmulo) (+0.25% × Chance de Acerto Crítico por acúmulo)</number> da Vida perdida como Dano Físico</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredE",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredESpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredEWolfMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KindredR",
+            "name": "Refúgio da Ovelha",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                500
+            ],
+            "summary": "A Ovelha concede refúgio contra a morte para todos os seres vivos em uma área. Até que seu efeito acabe, nada pode morrer. No fim de sua duração, as unidades são curadas.",
+            "description": "Os Kindred abençoam o terreno por 4s, impedindo que qualquer unidade (seja ela aliada, inimiga ou neutra) seja abatida enquanto permanecer ali. Ao atingir 10% de Vida, as unidades não podem sofrer dano ou ser curadas enquanto permanecerem na área.\nQuando a bênção termina, todas as unidades dentro dela se curam em 225/300/375 de Vida.",
+            "markup": "Os Kindred abençoam o terreno por <number of=\"BuffDuration\">4</number>s, impedindo que qualquer unidade (seja ela aliada, inimiga ou neutra) seja abatida enquanto permanecer ali. Ao atingir 10% de Vida, as unidades não podem sofrer dano ou ser curadas enquanto permanecerem na área.<br><br>Quando a bênção termina, todas as unidades dentro dela se curam em <healing><number of=\"HealFlat\">225/300/375</number> de Vida</healing>.",
+            "levelUp": [
+                {
+                    "name": "Cura",
+                    "text": "225/300/375"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    530
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "HealFlat": [
+                    225,
+                    300,
+                    375
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredRSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Ataque automático",
+        "Mobilidade"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01277
+        }
+    ],
+    "attack": {
+        "castTime": 0.28070176,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KindredBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KindredCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,637 @@
+{
+    "id": 60067,
+    "alias": "Jade_Vayne",
+    "name": "Вейн",
+    "title": "Ночная охотница",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60067.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 16.7,
+        "armorPerLevel": 3.4,
+        "attackDamage": 53.25,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 442,
+        "healthPerLevel": 83,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VaynePassive",
+            "name": "Ночная охотница",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_nighthunter.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "Вейн безжалостно охотится на злодеев. Двигаясь в сторону вражеских чемпионов, она получает доп. скорость передвижения.",
+            "description": "Вейн безжалостно охотится на злодеев. Двигаясь в сторону вражеских чемпионов, она получает 30 скорости передвижения.",
+            "markup": "Вейн безжалостно охотится на злодеев. Двигаясь в сторону вражеских чемпионов, она получает <speed><number of=\"MovementSpeed\">30</number> скорости передвижения</speed>.",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VayneQ",
+            "name": "Кувырок",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_tumble.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Мана",
+            "range": [
+                300
+            ],
+            "summary": "Вейн совершает кувырок, чтобы занять более удобную позицию для выстрела. Ее следующая автоатака наносит доп. урон.",
+            "description": "Вейн совершает кувырок. Следующая автоатака в пределах 7 сек. дополнительно наносит 30/35/40/45/50% силы атаки ед. физ. урона.",
+            "markup": "Вейн совершает кувырок. Следующая автоатака в пределах <number of=\"BuffDuration\">7</number> сек. дополнительно наносит <physicalDamage><number of=\"{7f17b837}\">30/35/40/45/50% силы атаки</number> ед. физ. урона</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "Коэффициент урона от силы атаки",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "Cooldown": [
+                    6,
+                    5,
+                    4,
+                    3,
+                    2
+                ],
+                "ScalingDamage": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "scalingDamageUlt": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "500 (+100% скорости передвижения)",
+                    "parts": [
+                        {
+                            "values": [
+                                500
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% скорости передвижения",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{7f17b837}": {
+                    "text": "30/35/40/45/50% силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30/35/40/45/50% силы атаки",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_Attack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VayneW",
+            "name": "Серебряные стрелы",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_silveredbolts.png",
+            "ranks": 5,
+            "costText": "Пассивно",
+            "range": [
+                750
+            ],
+            "summary": "Вейн использует в наконечниках своих стрел редкий металл, ядовитый для всего зла. Каждая 3-я автоатака или применение умения против одной и той же цели наносит той доп. чистый урон, зависящий от ее макс. здоровья.",
+            "description": "Каждая 3-я автоатака или применение умения против одной и той же цели дополнительно наносит ей чистый урон в размере 20/30/40/50/60 ед. плюс 4/5/6/7/8% от макс. здоровья врага (не более 200 ед. урона монстрам).",
+            "markup": "Каждая 3-я автоатака или применение умения против одной и той же цели дополнительно наносит ей <trueDamage>чистый урон</trueDamage> в размере <number of=\"BaseDamage\">20/30/40/50/60</number> ед. плюс <number of=\"MaxHealthRatio\" times=\"100\" unit=\"%\">4/5/6/7/8%</number> от макс. здоровья врага (не более <number of=\"MonsterDamageCap\">200</number> ед. урона монстрам).",
+            "levelUp": [
+                {
+                    "name": "Базовый урон",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Коэффициент урона от макс. запаса здоровья",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MonsterDamageCap": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/30/40/50/60 (+4/5/6/7/8% макс. здоровья цели)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "4/5/6/7/8% макс. здоровья цели",
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VayneE",
+            "name": "Приговор",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_condemn.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Мана",
+            "range": [
+                550
+            ],
+            "summary": "Вейн достает тяжелый арбалет и стреляет огромным болтом, отбрасывающим цель и наносящим ей урон. Врезавшись в препятствие, цель будет пригвождена к нему, получая доп. урон и оглушаясь.",
+            "description": "Стреляет болтом, наносящим 45/80/115/150/185 (+50% доп. силы атаки) ед. физ. урона и отбрасывающим цель. Столкнувшись с препятствием, цель дополнительно получает 45/80/115/150/185 (+50% доп. силы атаки) ед. физ. урона и оглушается на 1.5 сек.",
+            "markup": "Стреляет болтом, наносящим <physicalDamage><number of=\"TotalDamage\">45/80/115/150/185 (+50% доп. силы атаки)</number> ед. физ. урона</physicalDamage> и отбрасывающим цель. Столкнувшись с препятствием, цель дополнительно получает <physicalDamage><number of=\"{d1c3872a}\">45/80/115/150/185 (+50% доп. силы атаки)</number> ед. физ. урона</physicalDamage> и <status>оглушается</status> на <number of=\"StunDuration\">1.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Базовый урон",
+                    "text": "45/80/115/150/185"
+                }
+            ],
+            "values": {
+                "FirstHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "SecondHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "45/80/115/150/185 (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{d1c3872a}": {
+                    "text": "45/80/115/150/185 (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneE_Missile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VayneR",
+            "name": "Последняя битва",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_inquisition.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Мана",
+            "range": [
+                1
+            ],
+            "summary": "Вейн готовится к страшному противостоянию, получая больше силы атаки, невидимость во время кувырков и существенно больший бонус к скорости передвижения от Ночной охотницы.",
+            "description": "Вейн готовится к страшному противостоянию, получая 25/40/55 доп. силы атаки на 8/10/12 сек. Во время действия Кувырок дает невидимость на 1 сек., а доп. скорость передвижения от Ночной охотницы растет до 90.",
+            "details": "Невидимых бойцов могут раскрыть только башни или истинное видение.",
+            "markup": "Вейн готовится к страшному противостоянию, получая <physicalDamage><number of=\"ADMod\">25/40/55</number> доп. силы атаки</physicalDamage> на <number of=\"Duration\">8/10/12</number> сек. Во время действия Кувырок дает <keywordStealth>невидимость</keywordStealth> на <number of=\"InvisibilityDuration\">1</number> сек., а доп. <speed>скорость передвижения</speed> от <spellName>Ночной охотницы</spellName> растет до <number of=\"UltimateMovementSpeed\">90</number>.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Продолжительность",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "Сила атаки",
+                    "text": "25/40/55"
+                }
+            ],
+            "values": {
+                "ADMod": [
+                    25,
+                    40,
+                    55
+                ],
+                "Duration": [
+                    8,
+                    10,
+                    12
+                ],
+                "InvisibilityDuration": [
+                    1
+                ],
+                "UltimateMovementSpeed": [
+                    90
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_VayneR_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Гиперкэрри",
+        "Невидимость"
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

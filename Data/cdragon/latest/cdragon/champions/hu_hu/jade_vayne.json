@@ -1,0 +1,642 @@
+{
+    "id": 60067,
+    "alias": "Jade_Vayne",
+    "name": "Vayne",
+    "title": "Az éji vadász",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60067.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 16.7,
+        "armorPerLevel": 3.4,
+        "attackDamage": 53.25,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 442,
+        "healthPerLevel": 83,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VaynePassive",
+            "name": "Az éji vadász",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_nighthunter.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "Vayne könyörtelenül vadászik a gonosztevőkre. Ha a közelben tartózkodó ellenséges hősök felé halad, bónusz mozgási sebességet nyer.",
+            "description": "Vayne könyörtelenül vadászik a gonosztevőkre. Ha a közelben tartózkodó ellenséges hősök felé halad, 30 egységnyi mozgási sebességet nyer.",
+            "markup": "Vayne könyörtelenül vadászik a gonosztevőkre. Ha a közelben tartózkodó ellenséges hősök felé halad, <speed><number of=\"MovementSpeed\">30</number> egységnyi mozgási sebességet</speed> nyer.",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VayneQ",
+            "name": "Bukfenc",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_tumble.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Vayne bukfencezik, így manőverezve a következő lövéshez szükséges pozícióba. A következő támadása bónusz sebzést okoz.",
+            "description": "Rövid távolságra bukfencezik. 7 másodpercen belül a következő alaptámadás 30/35/40/45/50% sebzés bónusz fizikai sebzést okoz.",
+            "markup": "Rövid távolságra bukfencezik. <number of=\"BuffDuration\">7</number> másodpercen belül a következő alaptámadás <physicalDamage><number of=\"{7f17b837}\">30/35/40/45/50% sebzés</number> bónusz fizikai sebzést</physicalDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "Sebzési arány",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "Cooldown": [
+                    6,
+                    5,
+                    4,
+                    3,
+                    2
+                ],
+                "ScalingDamage": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "scalingDamageUlt": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "500 (+100% mozgási sebesség)",
+                    "parts": [
+                        {
+                            "values": [
+                                500
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% mozgási sebesség",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{7f17b837}": {
+                    "text": "30/35/40/45/50% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30/35/40/45/50% sebzés",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_Attack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VayneW",
+            "name": "Ezüst nyilak",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_silveredbolts.png",
+            "ranks": 5,
+            "costText": "Passzív",
+            "range": [
+                750
+            ],
+            "summary": "Vayne egy ritka fémmel vonja be nyilai hegyét, amely mérgező a gonosz lények számára. Az ugyanazon célpont ellen bevetett minden harmadik támadás vagy képesség a célpont maximális életerejével arányos bónusz tényleges sebzést okoz.",
+            "description": "Az ugyanazon ellenfél elleni harmadik egymást követő támadás vagy képesség 20/30/40/50/60 plusz az ellenfél maximális életerejének 4/5/6/7/8%-ával egyenlő bónusz tényleges sebzést okoz. (Szörnyek ellen legfeljebb 200 sebzést okozhat.)",
+            "markup": "Az ugyanazon ellenfél elleni harmadik egymást követő támadás vagy képesség <number of=\"BaseDamage\">20/30/40/50/60</number> plusz az ellenfél maximális életerejének <number of=\"MaxHealthRatio\" times=\"100\" unit=\"%\">4/5/6/7/8%</number>-ával egyenlő bónusz <trueDamage>tényleges sebzést</trueDamage> okoz. (Szörnyek ellen legfeljebb <number of=\"MonsterDamageCap\">200</number> sebzést okozhat.)",
+            "levelUp": [
+                {
+                    "name": "Alapsebzés",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Max. életerővel arányos sebzés",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MonsterDamageCap": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/30/40/50/60 (+4/5/6/7/8% célpont maximális életereje)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "4/5/6/7/8% célpont maximális életereje",
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VayneE",
+            "name": "Megbélyegzés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_condemn.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Vayne levesz egy nehéz számszeríjat a hátáról, és egy hatalmas nyílvesszőt lő ellenfele irányába, amely sebzést okoz annak, és hátralöki. Ha az ellenfél tereptárgynak ütközik, felnyársalja a nyílvessző, így elkábul, és bónusz sebzést szenved el.",
+            "description": "Kilő egy lövedéket, amely 45/80/115/150/185 (+50% bónusz sebzés) fizikai sebzést okoz, és hátralöki az ellenfelet. A tereptárgynak ütköző ellenfelek 45/80/115/150/185 (+50% bónusz sebzés) további fizikai sebzést szenvednek el, és 1.5 másodpercre elkábulnak.",
+            "markup": "Kilő egy lövedéket, amely <physicalDamage><number of=\"TotalDamage\">45/80/115/150/185 (+50% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és hátralöki az ellenfelet. A tereptárgynak ütköző ellenfelek <physicalDamage><number of=\"{d1c3872a}\">45/80/115/150/185 (+50% bónusz sebzés)</number> további fizikai sebzést</physicalDamage> szenvednek el, és <number of=\"StunDuration\">1.5</number> másodpercre <status>elkábulnak</status>.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Alapsebzés",
+                    "text": "45/80/115/150/185"
+                }
+            ],
+            "values": {
+                "FirstHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "SecondHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "45/80/115/150/185 (+50% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bónusz sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{d1c3872a}": {
+                    "text": "45/80/115/150/185 (+50% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bónusz sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneE_Missile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VayneR",
+            "name": "Végső óra",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_inquisition.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Egy hősies ütközetre készülve Vayne sebzése megnő, a Bukfenc képesség használata alatt láthatatlan lesz, és az Éji vadásztól jelentősen megnövelt bónuszt kap a mozgási sebességére.",
+            "description": "Egy hősies ütközetre készülve Vayne 8/10/12 másodpercre 25/40/55 bónusz sebzésre tesz szert. Amíg a képesség aktív, a Bukfenc 1 másodpercig lopakodást biztosít, az Éji vadász képességből nyert bónusz mozgási sebesség pedig 90 lesz.",
+            "details": "A lopakodó egységeket csak tornyok vagy az Igazlátás fedheti fel.",
+            "markup": "Egy hősies ütközetre készülve Vayne <number of=\"Duration\">8/10/12</number> másodpercre <physicalDamage><number of=\"ADMod\">25/40/55</number> bónusz sebzésre</physicalDamage> tesz szert. Amíg a képesség aktív, a Bukfenc <number of=\"InvisibilityDuration\">1</number> másodpercig <keywordStealth>lopakodást</keywordStealth> biztosít, az <spellName>Éji vadász</spellName> képességből nyert bónusz <speed>mozgási sebesség</speed> pedig <number of=\"UltimateMovementSpeed\">90</number> lesz.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Időtartam",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "25/40/55"
+                }
+            ],
+            "values": {
+                "ADMod": [
+                    25,
+                    40,
+                    55
+                ],
+                "Duration": [
+                    8,
+                    10,
+                    12
+                ],
+                "InvisibilityDuration": [
+                    1
+                ],
+                "UltimateMovementSpeed": [
+                    90
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_VayneR_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Szuperlövész",
+        "Láthatatlanság"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

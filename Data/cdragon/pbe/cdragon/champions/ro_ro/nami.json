@@ -1,0 +1,845 @@
+{
+    "id": 267,
+    "alias": "Nami",
+    "name": "Nami",
+    "title": "aleasa mării",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/267.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 29,
+        "armorPerLevel": 5.2,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.61,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 560,
+        "healthPerLevel": 88,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 365,
+        "manaPerLevel": 43,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NamiPassive",
+            "name": "Maree dezlănțuită",
+            "icon": "game/assets/characters/nami/hud/icons2d/namipassive.png",
+            "ranks": 1,
+            "summary": "Atunci când abilitățile lui Nami lovesc campioni aliați, aceștia primesc un bonus scurt la viteza de mișcare.",
+            "description": "Atunci când abilitățile lui Nami lovesc campioni aliați, aceștia primesc un bonus de 100 (+25% AP) la viteza de mișcare, valoare ce scade de-a lungul a 1.5 secunde.",
+            "markup": "Atunci când abilitățile lui Nami lovesc campioni aliați, aceștia primesc un bonus de <speed><number of=\"TotalMSBonus\">100 (+25% AP)</number> la viteza de mișcare</speed>, valoare ce scade de-a lungul a <number of=\"BuffDuration\">1.5</number> secunde.",
+            "values": {
+                "BuffDuration": [
+                    1.5
+                ],
+                "FlatMS": [
+                    100
+                ],
+                "UltMult": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalMSBonus": {
+                    "text": "100 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NamiQ",
+            "name": "Închisoare acvatică",
+            "icon": "game/assets/characters/nami/hud/icons2d/namiq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                875
+            ],
+            "summary": "Trimite spre zona-țintă o bulă care provoacă daune și amețește toți inamicii la impact.",
+            "description": "Nami lansează un balon care amețește inamicii timp de 1.5 secunde și le provoacă 90/145/200/255/310 (+50% AP) daune magice.",
+            "markup": "Nami lansează un balon care <status>amețește</status> inamicii timp de <number of=\"StunDuration\">1.5</number> secunde și le provoacă <magicDamage><number of=\"TotalDamageTT\">90/145/200/255/310 (+50% AP)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "90/145/200/255/310"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    255,
+                    310
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "90/145/200/255/310 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                255,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTT": {
+                            "text": "90/145/200/255/310 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        145,
+                                        200,
+                                        255,
+                                        310
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nami lansează un balon care amețește inamicii timp de 1.5 secunde și le provoacă 90/145/200/255/310 (+70% AP) daune magice.",
+                    "markup": "Nami lansează un balon care <status>amețește</status> inamicii timp de <number of=\"StunDuration\">1.5</number> secunde și le provoacă <magicDamage><number of=\"TotalDamageTT\">90/145/200/255/310 (+70% AP)</number> daune magice</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NamiQDummyMissile",
+                    "speed": 100,
+                    "width": 5,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "NamiQMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.7,
+                    "castRange": [
+                        1625
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NamiW",
+            "name": "Flux și reflux",
+            "icon": "game/assets/characters/nami/hud/icons2d/namiw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mană",
+            "range": [
+                725
+            ],
+            "summary": "Dezlănțuie un torent de apă ce ricoșează de la campionii aliați la cei inamici, vindecând aliații și provocându-le daune inamicilor.",
+            "description": "Nami dezlănțuie un torent de apă care ricoșează de la campionii aliați la cei inamici. Fiecare campion poate fi lovit o singură dată. Torentul lovește cel mult 3 ținte.\n• Le reface 55/80/105/130/155 (+40% AP) viață aliaților și ricoșează spre un campion inamic din apropiere.\n• Le provoacă 60/95/130/165/200 (+50% AP) daune magice inamicilor și ricoșează spre un campion aliat din apropiere.\nValoarea daunelor și a vindecării se modifică cu -20% (+15% / 100 AP) după fiecare ricoșeu.",
+            "details": "Poate ricoșa numai spre inamici vizibili.",
+            "markup": "Nami dezlănțuie un torent de apă care ricoșează de la campionii aliați la cei inamici. Fiecare campion poate fi lovit o singură dată. Torentul lovește cel mult <number of=\"MaxTargets\">3</number> ținte.<li>Le reface <healing><number of=\"TotalHeal\">55/80/105/130/155 (+40% AP)</number> viață</healing> aliaților și ricoșează spre un campion inamic din apropiere. <li>Le provoacă <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% AP)</number> daune magice</magicDamage> inamicilor și ricoșează spre un campion aliat din apropiere.<br>Valoarea daunelor și a vindecării se modifică cu <number of=\"BounceScaling\" times=\"100\" unit=\"%\">-20% (+15% / 100 AP)</number> după fiecare ricoșeu.",
+            "levelUp": [
+                {
+                    "name": "Vindecare",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Daune",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "BaseHeal": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ],
+                "BounceRatio": [
+                    -20
+                ],
+                "BounceRatioScaling": [
+                    0.15
+                ],
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "HealAPRatio": [
+                    0.4
+                ],
+                "MaxTargets": [
+                    3
+                ]
+            },
+            "formulas": {
+                "BounceScaling": {
+                    "text": "-20% (+15% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% / 100 AP",
+                            "values": [
+                                0.0015
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "55/80/105/130/155 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "55/80/105/130/155 (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        80,
+                                        105,
+                                        130,
+                                        155
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nami dezlănțuie un torent de apă care ricoșează de la campionii aliați la cei inamici. Fiecare campion poate fi lovit o singură dată. Torentul lovește cel mult 3 ținte.\n• Le reface 55/80/105/130/155 (+30% AP) viață aliaților și ricoșează spre un campion inamic din apropiere.\n• Le provoacă 60/95/130/165/200 (+50% AP) daune magice inamicilor și ricoșează spre un campion aliat din apropiere.\nValoarea daunelor și a vindecării se modifică cu -20% (+15% / 100 AP) după fiecare ricoșeu.",
+                    "markup": "Nami dezlănțuie un torent de apă care ricoșează de la campionii aliați la cei inamici. Fiecare campion poate fi lovit o singură dată. Torentul lovește cel mult <number of=\"MaxTargets\">3</number> ținte.<li>Le reface <healing><number of=\"TotalHeal\">55/80/105/130/155 (+30% AP)</number> viață</healing> aliaților și ricoșează spre un campion inamic din apropiere. <li>Le provoacă <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% AP)</number> daune magice</magicDamage> inamicilor și ricoșează spre un campion aliat din apropiere.<br>Valoarea daunelor și a vindecării se modifică cu <number of=\"BounceScaling\" times=\"100\" unit=\"%\">-20% (+15% / 100 AP)</number> după fiecare ricoșeu."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NamiWAlly",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "NamiWEnemy",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "NamiWMissileAlly",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "NamiWMissileEnemy",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NamiE",
+            "name": "Binecuvântarea Alesei Mării",
+            "icon": "game/assets/characters/nami/hud/icons2d/namie.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mană",
+            "range": [
+                800
+            ],
+            "summary": "Oferă pentru o scurtă perioadă de timp putere sporită unui campion aliat. Atacurile de bază și vrăjile aliatului provoacă daune magice bonus și încetinesc ținta.",
+            "description": "Nami îmbunătățește următoarele 3 atacuri și abilități ale unui campion aliat timp de 6 secunde. Acestea vor încetini țintele cu 15/20/25/30/35% (+5% / 100 AP) timp de 1 secunde și vor provoca 20/35/50/65/80 (+20% AP) daune magice suplimentare.",
+            "details": "Provoacă 33–66% (Nivel 1–18) daune împotriva non-campionilor când îmbunătățește abilități AoE.",
+            "markup": "Nami îmbunătățește următoarele <number of=\"HitCount\">3</number> atacuri și abilități ale unui campion aliat timp de <number of=\"BuffDuration\">6</number> secunde. Acestea vor <status>încetini</status> țintele cu <number of=\"TotalSlow\" times=\"100\" unit=\"%\">15/20/25/30/35% (+5% / 100 AP)</number> timp de <number of=\"SlowDuration\">1</number> secunde și vor provoca <magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+20% AP)</number> daune magice</magicDamage> suplimentare.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BaseSlow": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "DamageRatio": [
+                    0.2
+                ],
+                "HitCount": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowRatio": [
+                    0.05
+                ]
+            },
+            "formulas": {
+                "AoeMod": {
+                    "text": "33–66% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.33,
+                                0.349412,
+                                0.368824,
+                                0.388235,
+                                0.407647,
+                                0.427059,
+                                0.446471,
+                                0.465882,
+                                0.485294,
+                                0.504706,
+                                0.524118,
+                                0.543529,
+                                0.562941,
+                                0.582353,
+                                0.601765,
+                                0.621176,
+                                0.640588,
+                                0.66
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "15/20/25/30/35% (+5% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 AP",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NamiR",
+            "name": "Val mareic",
+            "icon": "game/assets/characters/nami/hud/icons2d/namir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                2550
+            ],
+            "summary": "Invocă un val mareic uriaș care aruncă inamicii în sus, încetinindu-i și provocându-le daune. Aliații loviți primesc de două ori efectul ''Mareei dezlănțuite''.",
+            "description": "Nami invocă un val mareic, aruncând în sus inamicii timp de 0,5 secunde, încetinindu-i cu 70% și provocându-le 150/250/350 (+60% AP) daune magice. Durata încetinirii crește în funcție de distanța parcursă de val, până la cel mult 4 secunde.\nAliații loviți de val primesc un efect de două ori mai puternic din ''Mareea dezlănțuită''.",
+            "details": "Încetinirea are o durată minimă de 2 secunde.",
+            "markup": "Nami invocă un val mareic, <status>aruncând în sus</status> inamicii timp de 0,5 secunde, <status>încetinindu-i</status> cu <number of=\"SlowAmount\" unit=\"%\">70%</number> și provocându-le <magicDamage><number of=\"TotalDamage\">150/250/350 (+60% AP)</number> daune magice</magicDamage>. Durata <status>încetinirii</status> crește în funcție de distanța parcursă de val, până la cel mult <number of=\"MaxSlowDuration\">4</number> secunde.<br><br>Aliații loviți de val primesc un efect de două ori mai puternic din <spellName>''Mareea dezlănțuită''</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DistToSlowRatio": [
+                    0.002
+                ],
+                "KnockupDuration": [
+                    0.5
+                ],
+                "MaxSlowDuration": [
+                    4
+                ],
+                "MinSlowDuration": [
+                    2
+                ],
+                "PassiveUpdateAreaLength": [
+                    200
+                ],
+                "SlowAmount": [
+                    70
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "NamiRMissile",
+                    "speed": 850,
+                    "width": 250,
+                    "castRange": [
+                        2750
+                    ]
+                }
+            ],
+            "castRange": [
+                2200
+            ],
+            "displayRange": [
+                2550
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Protecție aliați",
+        "Controlul maselor"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.05332
+        }
+    ],
+    "attack": {
+        "castTime": 0.2795031,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NamiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "NamiCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "NamiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,859 @@
+{
+    "id": 113,
+    "alias": "Sejuani",
+    "name": "史瓦妮",
+    "title": "北境之怒",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/113.png",
+    "resource": "魔力",
+    "stats": {
+        "armor": 34,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SejuaniPassive",
+            "name": "北境之怒",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_passive.png",
+            "ranks": 1,
+            "summary": "脫離戰鬥後，史瓦妮將獲得霜凍護甲，其會賦予史瓦妮物理防禦、魔法防禦及免疫緩速，受到傷害後此效果會繼續存在一段時間。史瓦妮可以粉碎暈眩敵人身上的寒霜並造成大量魔法傷害。",
+            "description": "如果史瓦妮持續 12–6 (等級 1–18) 秒未承受來自英雄或大型野怪的傷害，她將變為免疫緩速並獲得 10 (+75% 額外物理防禦) 物理防禦及 10 (+75% 額外魔法防禦) 魔法防禦。\n史瓦妮對被她暈眩的敵人的首次普攻將造成額外 10% 最大生命魔法傷害。",
+            "details": "對史詩級野怪的百分比生命傷害上限為 250。\n承受來自英雄或大型野怪的傷害後，防禦效果將持續留存 3 秒。",
+            "markup": "如果史瓦妮持續 <number of=\"FrostArmorOOC\">12–6 (等級 1–18)</number> 秒未承受來自英雄或大型野怪的傷害，她將變為免疫<status>緩速</status>並獲得 <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% 額外物理防禦)</number> 物理防禦</scaleArmor>及 <scaleMR><number of=\"TotalMRTooltip\">10 (+75% 額外魔法防禦)</number> 魔法防禦</scaleMR>。<br><br>史瓦妮對被她<status>暈眩</status>的敵人的首次普攻將造成額外 <magicDamage><number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">10%</number> 最大生命魔法傷害</magicDamage>。",
+            "values": {
+                "BonusArmorBase": [
+                    10
+                ],
+                "BonusArmorRatio": [
+                    0.75
+                ],
+                "BonusMRBase": [
+                    10
+                ],
+                "BonusMRRatio": [
+                    0.75
+                ],
+                "EpicMonsterCap": [
+                    250
+                ],
+                "FrostArmorDuration": [
+                    3
+                ],
+                "PercentHPDamageBase": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "FrostArmorOOC": {
+                    "text": "12–6 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                11.6471,
+                                11.2941,
+                                10.9412,
+                                10.5882,
+                                10.2353,
+                                9.88235,
+                                9.52941,
+                                9.17647,
+                                8.82353,
+                                8.47059,
+                                8.11765,
+                                7.76471,
+                                7.41176,
+                                7.05882,
+                                6.70588,
+                                6.35294,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalArmorTooltip": {
+                    "text": "10 (+75% 額外物理防禦)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "75% 額外物理防禦",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalMRTooltip": {
+                    "text": "10 (+75% 額外魔法防禦)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "75% 額外魔法防禦",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHPDamageBase": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHPDamage": {
+                            "text": "12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "如果史瓦妮持續 12–6 (等級 1–18) 秒未承受來自英雄或大型野怪的傷害，她將變為免疫緩速並獲得 10 (+75% 額外物理防禦) 物理防禦及 10 (+75% 額外魔法防禦) 魔法防禦。\n史瓦妮對被她暈眩的敵人的首次普攻將造成額外 12% 最大生命魔法傷害。",
+                    "markup": "如果史瓦妮持續 <number of=\"FrostArmorOOC\">12–6 (等級 1–18)</number> 秒未承受來自英雄或大型野怪的傷害，她將變為免疫<status>緩速</status>並獲得 <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% 額外物理防禦)</number> 物理防禦</scaleArmor>及 <scaleMR><number of=\"TotalMRTooltip\">10 (+75% 額外魔法防禦)</number> 魔法防禦</scaleMR>。<br><br>史瓦妮對被她<status>暈眩</status>的敵人的首次普攻將造成額外 <magicDamage><number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">12%</number> 最大生命魔法傷害</magicDamage>。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SejuaniQ",
+            "name": "極地衝刺",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_q.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                650
+            ],
+            "summary": "史瓦妮向前衝刺，將敵人擊飛至空中，衝刺過程中若撞上敵方英雄則停止前進。",
+            "description": "史瓦妮向前衝刺，對敵人造成90/140/190/240/290 (+75% 魔法攻擊)魔法傷害並擊飛敵人0.5秒。衝刺會在命中敵方英雄後停止。",
+            "markup": "史瓦妮向前衝刺，對敵人造成<magicDamage><number of=\"TotalDamageTooltip\">90/140/190/240/290 (+75% 魔法攻擊)</number>魔法傷害</magicDamage>並<status>擊</status><status>飛</status>敵人<number of=\"KnockupDurationTOOLTIPONLY\">0.5</number>秒。衝刺會在命中敵方英雄後停止。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "90/140/190/240/290"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    140,
+                    190,
+                    240,
+                    290
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "KnockupDurationTOOLTIPONLY": [
+                    0.5
+                ],
+                "MaxTravelDistance": [
+                    625
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "90/140/190/240/290 (+75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                140,
+                                190,
+                                240,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔法攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            110,
+                            170,
+                            230,
+                            290,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "110/170/230/290/350 (+110% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        170,
+                                        230,
+                                        290,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% 魔法攻擊",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "史瓦妮向前衝刺，對敵人造成110/170/230/290/350 (+110% 魔法攻擊)魔法傷害並擊飛敵人0.5秒。衝刺會在命中敵方英雄後停止。",
+                    "markup": "史瓦妮向前衝刺，對敵人造成<magicDamage><number of=\"TotalDamageTooltip\">110/170/230/290/350 (+110% 魔法攻擊)</number>魔法傷害</magicDamage>並<status>擊</status><status>飛</status>敵人<number of=\"KnockupDurationTOOLTIPONLY\">0.5</number>秒。衝刺會在命中敵方英雄後停止。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SejuaniW",
+            "name": "凜冬狂怒",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                600
+            ],
+            "summary": "史瓦妮揮舞她的冰星錘兩次，對目標造成傷害及緩速，並附加寒霜層數。",
+            "description": "史瓦妮揮舞她的冰星錘，造成 5/15/25/35/45 (+30% 魔法攻擊) (+4% 最大生命) 物理傷害並擊退士兵和野怪。接著她會猛力揮動武器，造成 5/25/45/65/85 (+60% 魔法攻擊) (+8% 最大生命) 物理傷害 並暫時使目標緩速。\n兩段揮擊都會施加永恆凍土效果。",
+            "details": "史瓦妮揮舞她的冰星錘，造成 5/15/25/35/45 (+30% 魔法攻擊) (+4% 最大生命) 物理傷害並擊退士兵和野怪。接著她會猛力揮動武器，造成 5/25/45/65/85 (+60% 魔法攻擊) (+8% 最大生命) 物理傷害 並暫時使目標緩速 75%，持續 0.25 秒。\n兩段揮擊都會施加永恆凍土效果。",
+            "markup": "史瓦妮揮舞她的冰星錘，造成 <physicalDamage><number of=\"FirstHitDamageTooltip\">5/15/25/35/45 (+30% 魔法攻擊) (+4% 最大生命)</number> 物理傷害</physicalDamage>並<status>擊退</status>士兵和野怪。接著她會猛力揮動武器，造成 <physicalDamage><number of=\"SecondHitDamageTooltip\">5/25/45/65/85 (+60% 魔法攻擊) (+8% 最大生命)</number> 物理傷害</physicalDamage> 並暫時使目標<status>緩速</status>。<br><br>兩段揮擊都會施加<spellName>永恆凍土</spellName>效果。",
+            "levelUp": [
+                {
+                    "name": "第一下傷害",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "第二下傷害",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatioOne": [
+                    0.3
+                ],
+                "APRatioTwo": [
+                    0.6
+                ],
+                "BaseDamageOne": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BaseDamageTwo": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "HPRatioOne": [
+                    0.04
+                ],
+                "HPRatioTwo": [
+                    0.08
+                ],
+                "SlowAmount": [
+                    0.75
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "FirstHitDamageTooltip": {
+                    "text": "5/15/25/35/45 (+30% 魔法攻擊) (+4% 最大生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% 最大生命",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamageTooltip": {
+                    "text": "5/25/45/65/85 (+60% 魔法攻擊) (+8% 最大生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8% 最大生命",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SejuaniE",
+            "name": "永恆凍土",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_e.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 魔力",
+            "range": [
+                560
+            ],
+            "summary": "史瓦妮冰凍並暈眩一名身上帶有最大寒霜層數的敵方英雄。",
+            "description": "被動：鄰近近戰友方英雄的普攻會在敵方英雄與野怪身上附加一層堆層。\n主動：史瓦妮對身上有4層堆層的目標敵軍造成55/105/155/205/255 (+70% 魔法攻擊)魔法傷害，並暈眩目標1秒。",
+            "details": "被史瓦妮暈眩的英雄在8秒內不會獲得堆層。\n被此技能暈眩的敵軍會被略微擊退。\n永恆凍土將會指定最靠近你的游標的有效敵軍（以英雄為優先）。\n此技能會擊倒敵軍。",
+            "markup": "<spellPassive>被動：</spellPassive>鄰近近戰友方英雄的普攻會在敵方英雄與野怪身上附加一層堆層。<br><br><spellPassive>主動：</spellPassive>史瓦妮對身上有4層堆層的目標敵軍造成<magicDamage><number of=\"TotalDamage\">55/105/155/205/255 (+70% 魔法攻擊)</number>魔法傷害</magicDamage>，並<status>暈眩</status>目標<number of=\"CCDuration\">1</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "55/105/155/205/255"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AuraRange": [
+                    1100
+                ],
+                "BaseDamage": [
+                    55,
+                    105,
+                    155,
+                    205,
+                    255
+                ],
+                "CCDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerChampionCD": [
+                    8
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/105/155/205/255 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                105,
+                                155,
+                                205,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerChampionCD": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SejuaniE2",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SejuaniEPassiveMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                560
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SejuaniR",
+            "name": "冰河籠牢",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1300
+            ],
+            "summary": "史瓦妮擲出她的冰星錘，冰凍並暈眩首位被擊中的敵方英雄，並且創造一道冰之風暴，緩速範圍內其他敵人。",
+            "description": "史瓦妮擲出手中的冰星錘，暈眩並揭露首位命中的敵方英雄視野，持續1秒，並造成125/150/175 (+40% 魔法攻擊)魔法傷害。\n如果冰星錘移動了相當於至少25%範圍的距離，就會轉而暈眩並揭露敵人1.5秒。它接著也會創造一道冰之風暴，對附近敵人造成80%的緩速，持續2秒。所有被影響的敵人會承受200/300/400 (+80% 魔法攻擊)魔法傷害。",
+            "details": "被暈眩的敵人會立刻受到傷害，而冰之風暴內的敵人會在風暴結束後受到傷害。風暴內的敵人還會被緩速額外 1 秒。",
+            "markup": "史瓦妮擲出手中的冰星錘，<status>暈眩</status>並揭露首位命中的敵方英雄視野，持續<number of=\"BaseStunDuration\">1</number>秒，並造成<magicDamage><number of=\"MinorDamageTooltip\">125/150/175 (+40% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br>如果冰星錘移動了相當於至少25%範圍的距離，就會轉而<status>暈眩</status>並揭露敵人<number of=\"EmpoweredStunDuration\">1.5</number>秒。它接著也會創造一道冰之風暴，對附近敵人造成<number of=\"ExplosionSlowAmount\" unit=\"%\">80%</number>的<status>緩速</status>，持續<number of=\"ZoneDuration\">2</number>秒。所有被影響的敵人會承受<magicDamage><number of=\"TotalDamageTooltip\">200/300/400 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "最小傷害",
+                    "text": "125/150/175"
+                },
+                {
+                    "name": "最大傷害",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    150,
+                    175
+                ],
+                "BaseStunDuration": [
+                    1
+                ],
+                "EmpoweredBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "EmpoweredStunDuration": [
+                    1.5
+                ],
+                "ExplosionSlowAmount": [
+                    80
+                ],
+                "ExplosionSlowDuration": [
+                    1
+                ],
+                "ZoneDuration": [
+                    2
+                ],
+                "ZoneSlowAmount": [
+                    30
+                ]
+            },
+            "formulas": {
+                "MinorDamageTooltip": {
+                    "text": "125/150/175 (+40% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                150,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "200/300/400 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SejuaniRMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "控場",
+        "開戰先鋒"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01148
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SejuaniBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "SejuaniCritAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

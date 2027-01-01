@@ -1,0 +1,996 @@
+{
+    "id": 40,
+    "alias": "Janna",
+    "name": "Janna",
+    "title": "Szał Burzy",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/40.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 28,
+        "armorPerLevel": 4.5,
+        "attackDamage": 47,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 360,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TailwindSelf",
+            "name": "Pomyślne Wiatry",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannap.png",
+            "ranks": 1,
+            "range": [
+                1200
+            ],
+            "summary": "Sojusznicy Janny zyskują prędkość ruchu, gdy poruszają się w jej kierunku.\nJanna zadaje obrażenia magiczne przy trafieniu oraz Zefirem równe części dodatkowej prędkości ruchu.",
+            "description": "Sojuszniczy bohaterowie zyskują 6% prędkości ruchu, gdy poruszają się w kierunku Janny.\nJanna zadaje 30% dodatkowej prędkości ruchu pkt. dodatkowych obrażeń magicznych przy trafieniu oraz Zefirem.",
+            "markup": "Sojuszniczy bohaterowie zyskują <speed><number of=\"MSPercentAlly\" times=\"100\" unit=\"%\">6%</number> prędkości ruchu</speed>, gdy poruszają się w kierunku Janny.<br><br>Janna zadaje <magicDamage><number of=\"BonusDamage\">30% dodatkowej prędkości ruchu</number> pkt. dodatkowych obrażeń magicznych</magicDamage>  <OnHit>przy trafieniu</OnHit> oraz <keywordMajor>Zefirem</keywordMajor>.",
+            "values": {
+                "MSBonusMagicDamage": [
+                    0.3
+                ],
+                "MSPercentAlly": [
+                    0.06
+                ],
+                "MSPercentSelf": [
+                    0
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30% dodatkowej prędkości ruchu",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "30% dodatkowej prędkości ruchu",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MSToOnHitConversionRate": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSBonusMagicDamage": [
+                            0.4
+                        ],
+                        "MSPercentAlly": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "40% dodatkowej prędkości ruchu",
+                            "parts": [
+                                {
+                                    "by": "bonus move speed",
+                                    "text": "40% dodatkowej prędkości ruchu",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "MSToOnHitConversionRate": {
+                            "text": "40%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sojuszniczy bohaterowie zyskują 8% prędkości ruchu, gdy poruszają się w kierunku Janny.\nJanna zadaje 40% dodatkowej prędkości ruchu pkt. dodatkowych obrażeń magicznych przy trafieniu oraz Zefirem.",
+                    "markup": "Sojuszniczy bohaterowie zyskują <speed><number of=\"MSPercentAlly\" times=\"100\" unit=\"%\">8%</number> prędkości ruchu</speed>, gdy poruszają się w kierunku Janny.<br><br>Janna zadaje <magicDamage><number of=\"BonusDamage\">40% dodatkowej prędkości ruchu</number> pkt. dodatkowych obrażeń magicznych</magicDamage>  <OnHit>przy trafieniu</OnHit> oraz <keywordMajor>Zefirem</keywordMajor>."
+                }
+            },
+            "castRange": [
+                1200
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "HowlingGale",
+            "name": "Wyjąca Wichura",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Manipulując ciśnieniem i temperaturą w wybranym miejscu, Janna może stworzyć małe tornado, które rośnie wraz z upływem czasu. Kolejna aktywacja zaklęcia uwalnia tornado. Po uwolnieniu przemieszcza się ono w kierunku, w którym zostało rzucone, podrzucając wrogów na swojej drodze i zadając im obrażenia.",
+            "description": "Janna przyzywa tornado, które rośnie w siłę przez 3 sek., po czym rusza w wybraną stronę. Zadaje 55/90/125/160/195 (+50% mocy umiejętności)-85/135/185/235/285 (+80% mocy umiejętności) pkt. obrażeń magicznych i podrzuca na 0.5-1.25 sek. Odległość, obrażenia i czas działania podrzucenia zwiększają się wraz z rozmiarem tornada. Janna może ponownie użyć tej umiejętności, by wysłać tornado wcześniej.",
+            "details": "Zadaje dodatkowo 10/15/20/25/30 (+10% mocy umiejętności) pkt. obrażeń magicznych, podrzuca na dodatkowe 0.25 sek. i leci 20% dalej z każdą sekundą rośnięcia, przy czym zawsze dociera do celu w 1.25 sek.",
+            "markup": "Janna przyzywa tornado, które rośnie w siłę przez <number of=\"MaxDuration\">3</number> sek., po czym rusza w wybraną stronę. Zadaje <magicDamage><number of=\"MinimumDamage\">55/90/125/160/195 (+50% mocy umiejętności)</number>-<number of=\"MaxDamage\">85/135/185/235/285 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>podrzuca</status> na <number of=\"BaseKnockup\">0.5</number>-<number of=\"MaxKnockup\">1.25</number> sek. Odległość, obrażenia i czas działania <status>podrzucenia</status> zwiększają się wraz z rozmiarem tornada. Janna może <recast>ponownie użyć</recast> tej umiejętności, by wysłać tornado wcześniej.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "55/90/125/160/195"
+                },
+                {
+                    "name": "Obrażenia na sekundę ładowania",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "BaseKnockup": [
+                    0.5
+                ],
+                "BaseRange": [
+                    1100
+                ],
+                "BonusDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusRatio": [
+                    0.1
+                ],
+                "ChargeDistancePercent": [
+                    20
+                ],
+                "ChargeKnockup": [
+                    0.25
+                ],
+                "MaxDuration": [
+                    3
+                ],
+                "MinDamage": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "MinimumRatio": [
+                    0.5
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "MissileTravelTime": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "ExtraDamagePerSecondCharged": {
+                    "text": "10/15/20/25/30 (+10% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% mocy umiejętności",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "85/135/185/235/285 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                135,
+                                185,
+                                235,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "MaxKnockup": {
+                    "text": "1.25",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "MinimumDamage": {
+                    "text": "55/90/125/160/195 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamage": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "BonusRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "ExtraDamagePerSecondCharged": {
+                            "text": "20/25/30/35/40 (+20% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% mocy umiejętności",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "115/165/215/265/315 (+110% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        115,
+                                        165,
+                                        215,
+                                        265,
+                                        315
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% mocy umiejętności",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Janna przyzywa tornado, które rośnie w siłę przez 3 sek., po czym rusza w wybraną stronę. Zadaje 55/90/125/160/195 (+50% mocy umiejętności)-115/165/215/265/315 (+110% mocy umiejętności) pkt. obrażeń magicznych i podrzuca na 0.5-1.25 sek. Odległość, obrażenia i czas działania podrzucenia zwiększają się wraz z rozmiarem tornada. Janna może ponownie użyć tej umiejętności, by wysłać tornado wcześniej.",
+                    "markup": "Janna przyzywa tornado, które rośnie w siłę przez <number of=\"MaxDuration\">3</number> sek., po czym rusza w wybraną stronę. Zadaje <magicDamage><number of=\"MinimumDamage\">55/90/125/160/195 (+50% mocy umiejętności)</number>-<number of=\"MaxDamage\">115/165/215/265/315 (+110% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>podrzuca</status> na <number of=\"BaseKnockup\">0.5</number>-<number of=\"MaxKnockup\">1.25</number> sek. Odległość, obrażenia i czas działania <status>podrzucenia</status> zwiększają się wraz z rozmiarem tornada. Janna może <recast>ponownie użyć</recast> tej umiejętności, by wysłać tornado wcześniej."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "HowlingGaleSpell",
+                    "speed": 667.667,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "isChannel": true
+        },
+        {
+            "slot": "W",
+            "spell": "SowTheWind",
+            "name": "Zefir",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                -1
+            ],
+            "summary": "Janna przywołuje żywiołaka powietrza, który biernie zwiększa jej prędkość ruchu i pozwala na przenikanie przez jednostki. Może też aktywować tę umiejętność, aby zadać obrażenia i spowolnić wroga.",
+            "description": "Biernie: Janna zyskuje 6/7/8/9/10% (+2% / 100 mocy umiejętności) jedn. prędkości ruchu i przenikanie.\nUżycie: Żywiołak Janny uderza we wroga, spowalniając go o 20/24/28/32/36% (+6% / 100 mocy umiejętności) jedn. na 2 sek. i zadając 55/85/115/145/175 (+50% mocy umiejętności) pkt. + 30% dodatkowej prędkości ruchu pkt. obrażeń magicznych.",
+            "details": "Przenikanie pozwala na unikanie zderzania się z innymi jednostkami.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Janna zyskuje <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">6/7/8/9/10% (+2% / 100 mocy umiejętności)</number> jedn. prędkości ruchu</speed> i przenikanie.<br><br><spellActive>Użycie:</spellActive> Żywiołak Janny uderza we wroga, <status>spowalniając</status> go o <number of=\"TotalSlow\" times=\"100\" unit=\"%\">20/24/28/32/36% (+6% / 100 mocy umiejętności)</number> jedn. na <number of=\"SlowDuration\">2</number> sek. i zadając <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% mocy umiejętności)</number> pkt. + <number of=\"TailwindSelf:BonusDamage\">30% dodatkowej prędkości ruchu</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "Bierna prędkość ruchu",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "MSAPRatio": [
+                    0.0002
+                ],
+                "MSPercent": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "SlowAPRatio": [
+                    0.06
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ]
+            },
+            "formulas": {
+                "TailwindSelf:BonusDamage": {
+                    "text": "30% dodatkowej prędkości ruchu",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "30% dodatkowej prędkości ruchu",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "6/7/8/9/10% (+2% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 mocy umiejętności",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "20/24/28/32/36% (+6% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 mocy umiejętności",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "TailwindSelf:BonusDamage": {
+                            "text": "40% dodatkowej prędkości ruchu",
+                            "parts": [
+                                {
+                                    "by": "bonus move speed",
+                                    "text": "40% dodatkowej prędkości ruchu",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Biernie: Janna zyskuje 6/7/8/9/10% (+2% / 100 mocy umiejętności) jedn. prędkości ruchu i przenikanie.\nUżycie: Żywiołak Janny uderza we wroga, spowalniając go o 20/24/28/32/36% (+6% / 100 mocy umiejętności) jedn. na 2 sek. i zadając 55/85/115/145/175 (+50% mocy umiejętności) pkt. + 40% dodatkowej prędkości ruchu pkt. obrażeń magicznych.",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Janna zyskuje <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">6/7/8/9/10% (+2% / 100 mocy umiejętności)</number> jedn. prędkości ruchu</speed> i przenikanie.<br><br><spellActive>Użycie:</spellActive> Żywiołak Janny uderza we wroga, <status>spowalniając</status> go o <number of=\"TotalSlow\" times=\"100\" unit=\"%\">20/24/28/32/36% (+6% / 100 mocy umiejętności)</number> jedn. na <number of=\"SlowDuration\">2</number> sek. i zadając <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% mocy umiejętności)</number> pkt. + <number of=\"TailwindSelf:BonusDamage\">40% dodatkowej prędkości ruchu</number> pkt. obrażeń magicznych</magicDamage>."
+                }
+            },
+            "castTime": 0.245,
+            "missiles": [
+                {
+                    "spell": "SowTheWind",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                -1
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EyeOfTheStorm",
+            "name": "Oko Cyklonu",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannae.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Janna przywołuje ochronną wichurę, która osłania sojuszniczego bohatera bądź wieżę i zwiększa ich obrażenia od ataku.",
+            "description": "Janna zapewnia sojuszniczemu bohaterowi lub wieży 80/120/160/200/240 (+55% mocy umiejętności) pkt. tarczy na 4 sek. Po osłonięciu otrzymują 10/15/20/25/30 (+10% mocy umiejętności) pkt. obrażeń od ataku.\nJanna odzyskuje 20% czasu odnowienia, gdy spowolni ruch wrogiego bohatera umiejętnością.",
+            "markup": "Janna zapewnia sojuszniczemu bohaterowi lub wieży <shield><number of=\"TotalShield\">80/120/160/200/240 (+55% mocy umiejętności)</number> pkt. tarczy</shield> na <number of=\"ShieldDuration\">4</number> sek. Po osłonięciu otrzymują <scaleAD><number of=\"TotalAD\">10/15/20/25/30 (+10% mocy umiejętności)</number> pkt. obrażeń od ataku</scaleAD>.<br><br>Janna odzyskuje <number of=\"ECDRefundforCC\" times=\"100\" unit=\"%\">20%</number> czasu odnowienia, gdy spowolni ruch wrogiego bohatera umiejętnością.",
+            "levelUp": [
+                {
+                    "name": "Wytrzymałość tarczy",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Obrażenia od ataku",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADAPRatio": [
+                    0.1
+                ],
+                "BaseShield": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "DecayGracePeriod": [
+                    4
+                ],
+                "ECDRefundforCC": [
+                    0.2
+                ],
+                "EmpowerDuration": [
+                    5
+                ],
+                "EmpowerPercent": [
+                    0
+                ],
+                "ShieldAPRatio": [
+                    0.55
+                ],
+                "ShieldDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalAD": {
+                    "text": "10/15/20/25/30 (+10% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% mocy umiejętności",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/120/160/200/240 (+55% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% mocy umiejętności",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ReapTheWhirlwind",
+            "name": "Monsun",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannar.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Janna rozpętuje wokół siebie magiczną burzę, odrzucając wrogów. Po uspokojeniu się nawałnicy, kiedy zaklęcie jest aktywne, kojące wiatry leczą pobliskich sojuszników.",
+            "description": "Janna przyzywa magiczny monsun, odrzucając pobliskich wrogów i lecząc pobliskich sojuszników o 300/450/600 (+150% mocy umiejętności) pkt. zdrowia w ciągu 3 sek. Poruszenie się lub użycie umiejętności zakończy monsun wcześniej.",
+            "details": "Wrogowie nie mogą zostać odrzuceni przez ściany.",
+            "markup": "Janna przyzywa magiczny monsun, <status>odrzucając</status> pobliskich wrogów i lecząc pobliskich sojuszników o <healing><number of=\"TotalHeal\">300/450/600 (+150% mocy umiejętności)</number> pkt. zdrowia</healing> w ciągu <number of=\"Duration\">3</number> sek. Poruszenie się lub użycie umiejętności zakończy monsun wcześniej.",
+            "levelUp": [
+                {
+                    "name": "Leczenie na sekundę",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "HealBasePerSecond": [
+                    100,
+                    150,
+                    200
+                ],
+                "KnockbackBaseRange": [
+                    875
+                ],
+                "KnockbackDuration": [
+                    0.5
+                ],
+                "KnockbackGravity": [
+                    10
+                ],
+                "KnockbackSpeed": [
+                    1200
+                ],
+                "MaxKnockback": [
+                    875
+                ],
+                "Range": [
+                    700
+                ]
+            },
+            "formulas": {
+                "HealPerSecond": {
+                    "text": "100/150/200 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "300/450/600 (+150% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% mocy umiejętności",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.001,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Kontrola tłumu",
+        "Ochrona sojusznika"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01818
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JannaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "JannaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "JannaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

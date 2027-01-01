@@ -1,0 +1,859 @@
+{
+    "id": 113,
+    "alias": "Sejuani",
+    "name": "Sejuani",
+    "title": "Zuřivost severu",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/113.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 34,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SejuaniPassive",
+            "name": "Zuřivost Severu",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_passive.png",
+            "ranks": 1,
+            "summary": "Pokud není Sejuani v boji, získá Ledovou zbroj, která jí poskytuje bonus k brnění a odolnosti vůči magii a také imunitu vůči zpomalení. Ledová zbroj přetrvá krátce poté, co Sejuani utrpí poškození. Když Sejuani poškodí omráčeného nepřítele, rozbije ledovou krustu a způsobí mu výrazné magické poškození.",
+            "description": "Když Sejuani neutrpí po dobu 12–6 (Úroveň 1–18) sek. žádné poškození od šampionů nebo velkých příšer v džungli, stane se imunní vůči zpomalení a získá 10 (+75% bonusového brnění) bodů k brnění a 10 (+75% bonusové odolnosti vůči magii) bodů k odolnosti vůči magii.\nSejuanin první útok proti nepřátelům, které omráčila, jim způsobí dodatečné magické poškození ve výši 10% maximálního zdraví.",
+            "details": "Poškození odvislé od zdraví nemůže v případě epických příšer v džungli přesáhnout 250 bodů.\nObranný efekt působí ještě 3 sek. poté, co Sejuani utrpí poškození od šampiona nebo velké příšery v džungli.",
+            "markup": "Když Sejuani neutrpí po dobu <number of=\"FrostArmorOOC\">12–6 (Úroveň 1–18)</number> sek. žádné poškození od šampionů nebo velkých příšer v džungli, stane se imunní vůči <status>zpomalení</status> a získá <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% bonusového brnění)</number> bodů k brnění</scaleArmor> a <scaleMR><number of=\"TotalMRTooltip\">10 (+75% bonusové odolnosti vůči magii)</number> bodů k odolnosti vůči magii</scaleMR>.<br><br>Sejuanin první útok proti nepřátelům, které <status>omráčila</status>, jim způsobí dodatečné <magicDamage>magické poškození ve výši <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">10%</number> maximálního zdraví</magicDamage>.",
+            "values": {
+                "BonusArmorBase": [
+                    10
+                ],
+                "BonusArmorRatio": [
+                    0.75
+                ],
+                "BonusMRBase": [
+                    10
+                ],
+                "BonusMRRatio": [
+                    0.75
+                ],
+                "EpicMonsterCap": [
+                    250
+                ],
+                "FrostArmorDuration": [
+                    3
+                ],
+                "PercentHPDamageBase": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "FrostArmorOOC": {
+                    "text": "12–6 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                11.6471,
+                                11.2941,
+                                10.9412,
+                                10.5882,
+                                10.2353,
+                                9.88235,
+                                9.52941,
+                                9.17647,
+                                8.82353,
+                                8.47059,
+                                8.11765,
+                                7.76471,
+                                7.41176,
+                                7.05882,
+                                6.70588,
+                                6.35294,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalArmorTooltip": {
+                    "text": "10 (+75% bonusového brnění)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "75% bonusového brnění",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalMRTooltip": {
+                    "text": "10 (+75% bonusové odolnosti vůči magii)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "75% bonusové odolnosti vůči magii",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHPDamageBase": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHPDamage": {
+                            "text": "12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Když Sejuani neutrpí po dobu 12–6 (Úroveň 1–18) sek. žádné poškození od šampionů nebo velkých příšer v džungli, stane se imunní vůči zpomalení a získá 10 (+75% bonusového brnění) bodů k brnění a 10 (+75% bonusové odolnosti vůči magii) bodů k odolnosti vůči magii.\nSejuanin první útok proti nepřátelům, které omráčila, jim způsobí dodatečné magické poškození ve výši 12% maximálního zdraví.",
+                    "markup": "Když Sejuani neutrpí po dobu <number of=\"FrostArmorOOC\">12–6 (Úroveň 1–18)</number> sek. žádné poškození od šampionů nebo velkých příšer v džungli, stane se imunní vůči <status>zpomalení</status> a získá <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% bonusového brnění)</number> bodů k brnění</scaleArmor> a <scaleMR><number of=\"TotalMRTooltip\">10 (+75% bonusové odolnosti vůči magii)</number> bodů k odolnosti vůči magii</scaleMR>.<br><br>Sejuanin první útok proti nepřátelům, které <status>omráčila</status>, jim způsobí dodatečné <magicDamage>magické poškození ve výši <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">12%</number> maximálního zdraví</magicDamage>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SejuaniQ",
+            "name": "Arktický útok",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_q.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Sejuani vyrazí kupředu a zasažené nepřátele vyhodí do vzduchu. Výpad skončí, jakmile se srazí s nepřátelským šampionem.",
+            "description": "Sejuani vyrazí vpřed, způsobí nepřátelům 90/140/190/240/290 (+75% SS) bodů magického poškození a na 0.5 sek. je vyhodí do vzduchu. Výpad skončí, jakmile se Sejuani srazí s nepřátelským šampionem.",
+            "markup": "Sejuani vyrazí vpřed, způsobí nepřátelům <magicDamage><number of=\"TotalDamageTooltip\">90/140/190/240/290 (+75% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"KnockupDurationTOOLTIPONLY\">0.5</number> sek. je <status>vyhodí</status> <status>do vzduchu</status>. Výpad skončí, jakmile se Sejuani srazí s nepřátelským šampionem.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "90/140/190/240/290"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    140,
+                    190,
+                    240,
+                    290
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "KnockupDurationTOOLTIPONLY": [
+                    0.5
+                ],
+                "MaxTravelDistance": [
+                    625
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "90/140/190/240/290 (+75% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                140,
+                                190,
+                                240,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SS",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            110,
+                            170,
+                            230,
+                            290,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "110/170/230/290/350 (+110% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        170,
+                                        230,
+                                        290,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% SS",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sejuani vyrazí vpřed, způsobí nepřátelům 110/170/230/290/350 (+110% SS) bodů magického poškození a na 0.5 sek. je vyhodí do vzduchu. Výpad skončí, jakmile se Sejuani srazí s nepřátelským šampionem.",
+                    "markup": "Sejuani vyrazí vpřed, způsobí nepřátelům <magicDamage><number of=\"TotalDamageTooltip\">110/170/230/290/350 (+110% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"KnockupDurationTOOLTIPONLY\">0.5</number> sek. je <status>vyhodí</status> <status>do vzduchu</status>. Výpad skončí, jakmile se Sejuani srazí s nepřátelským šampionem."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SejuaniW",
+            "name": "Hněv zimy",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Sejuani máchne dvakrát svým řemdihem, čímž způsobí poškození, zpomalí nepřátele a umístí na ně stupně Mrazu.",
+            "description": "Sejuani máchne svým řemdihem, čímž způsobí 5/15/25/35/45 (+30% SS) (+4% maximálního zdraví) bodů fyzického poškození a poskoky a příšery v džungli navíc odhodí zpět. Poté udeří ještě jednou, způsobí tak 5/25/45/65/85 (+60% SS) (+8% maximálního zdraví) bodů fyzického poškození a zasažené cíle na chvíli zpomalí.\nObě máchnutí aplikují stupně Permafrostu.",
+            "details": "Sejuani máchne svým řemdihem, čímž způsobí 5/15/25/35/45 (+30% SS) (+4% maximálního zdraví) bodů fyzického poškození a poskoky a příšery v džungli navíc odhodí zpět. Poté udeří ještě jednou, způsobí tak 5/25/45/65/85 (+60% SS) (+8% maximálního zdraví) bodů fyzického poškození a zasažené cíle na 0.25 sek. zpomalí o 75%.\nObě máchnutí aplikují stupně Permafrostu.",
+            "markup": "Sejuani máchne svým řemdihem, čímž způsobí <physicalDamage><number of=\"FirstHitDamageTooltip\">5/15/25/35/45 (+30% SS) (+4% maximálního zdraví)</number> bodů fyzického poškození</physicalDamage> a poskoky a příšery v džungli navíc <status>odhodí zpět</status>. Poté udeří ještě jednou, způsobí tak <physicalDamage><number of=\"SecondHitDamageTooltip\">5/25/45/65/85 (+60% SS) (+8% maximálního zdraví)</number> bodů fyzického poškození</physicalDamage> a zasažené cíle na chvíli <status>zpomalí</status>.<br><br>Obě máchnutí aplikují stupně <spellName>Permafrostu</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Poškození prvním zásahem",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Poškození druhým zásahem",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatioOne": [
+                    0.3
+                ],
+                "APRatioTwo": [
+                    0.6
+                ],
+                "BaseDamageOne": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BaseDamageTwo": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "HPRatioOne": [
+                    0.04
+                ],
+                "HPRatioTwo": [
+                    0.08
+                ],
+                "SlowAmount": [
+                    0.75
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "FirstHitDamageTooltip": {
+                    "text": "5/15/25/35/45 (+30% SS) (+4% maximálního zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% maximálního zdraví",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamageTooltip": {
+                    "text": "5/25/45/65/85 (+60% SS) (+8% maximálního zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8% maximálního zdraví",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SejuaniE",
+            "name": "Permafrost",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_e.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                560
+            ],
+            "summary": "Sejuani zmrazí a omráčí nepřátelského šampiona, na kterém se nachází maximální počet stupňů Mrazu.",
+            "description": "Pasivní efekt: Útoky okolních kontaktních spojeneckých šampionů umisťují na šampiony a příšery v džungli stupeň efektu.\nAktivace: Zaměřenému nepříteli s nasčítanými 4 stupni efektu způsobí Sejuani 55/105/155/205/255 (+70% SS) bodů magického poškození a na 1 sek. ho omráčí.",
+            "details": "Na šampionech, které Sejuani omráčila, nelze po dobu 8 sek. nasčítávat nové stupně efektu.\nNepřátelé, které tato schopnost omráčila, jsou mírně odhozeni zpět.\nPermafrost zaměřuje nejbližšího platného nepřítele v okolí tvého kurzoru (přednost dává šampionům).\nTato schopnost sráží nepřátele k zemi.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Útoky okolních kontaktních spojeneckých šampionů umisťují na šampiony a příšery v džungli stupeň efektu.<br><br><spellPassive>Aktivace:</spellPassive> Zaměřenému nepříteli s nasčítanými 4 stupni efektu způsobí Sejuani <magicDamage><number of=\"TotalDamage\">55/105/155/205/255 (+70% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"CCDuration\">1</number> sek. ho <status>omráčí</status>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "55/105/155/205/255"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AuraRange": [
+                    1100
+                ],
+                "BaseDamage": [
+                    55,
+                    105,
+                    155,
+                    205,
+                    255
+                ],
+                "CCDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerChampionCD": [
+                    8
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/105/155/205/255 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                105,
+                                155,
+                                205,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerChampionCD": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SejuaniE2",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SejuaniEPassiveMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                560
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SejuaniR",
+            "name": "Ledovcové sevření",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Sejuani hodí své bolaso, které zmrazí a omráčí prvního zasaženého šampiona a vytvoří ledovou bouři, jež zpomalí ostatní nepřátele.",
+            "description": "Sejuani hodí své bolaso z pravého ledu, na 1 sek. omráčí a odhalí prvního zasaženého nepřátelského šampiona a způsobí mu 125/150/175 (+40% SS) bodů magického poškození.\nPokud bolaso urazilo vzdálenost o délce alespoň 25 % maximálního dosahu, trvá omráčení a odhalení 1.5 sek. Následně vytvoří ledovou bouři, která na 2 sek. zpomaluje okolní nepřátele o 80%. Všichni zasažení nepřátelé utrpí 200/300/400 (+80% SS) bodů magického poškození.",
+            "details": "Omráčený protivník utrpí poškození okamžitě, nepřátelé v bouři po jejím skončení. Nepřátelé v bouři jsou navíc zpomalení o 1 sekundu déle.",
+            "markup": "Sejuani hodí své bolaso z pravého ledu, na <number of=\"BaseStunDuration\">1</number> sek. <status>omráčí</status> a odhalí prvního zasaženého nepřátelského šampiona a způsobí mu <magicDamage><number of=\"MinorDamageTooltip\">125/150/175 (+40% SS)</number> bodů magického poškození</magicDamage>.<br><br>Pokud bolaso urazilo vzdálenost o délce alespoň 25 % maximálního dosahu, trvá <status>omráčení</status> a odhalení <number of=\"EmpoweredStunDuration\">1.5</number> sek. Následně vytvoří ledovou bouři, která na <number of=\"ZoneDuration\">2</number> sek. <status>zpomaluje</status> okolní nepřátele o <number of=\"ExplosionSlowAmount\" unit=\"%\">80%</number>. Všichni zasažení nepřátelé utrpí <magicDamage><number of=\"TotalDamageTooltip\">200/300/400 (+80% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Minimální poškození",
+                    "text": "125/150/175"
+                },
+                {
+                    "name": "Maximální poškození",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    150,
+                    175
+                ],
+                "BaseStunDuration": [
+                    1
+                ],
+                "EmpoweredBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "EmpoweredStunDuration": [
+                    1.5
+                ],
+                "ExplosionSlowAmount": [
+                    80
+                ],
+                "ExplosionSlowDuration": [
+                    1
+                ],
+                "ZoneDuration": [
+                    2
+                ],
+                "ZoneSlowAmount": [
+                    30
+                ]
+            },
+            "formulas": {
+                "MinorDamageTooltip": {
+                    "text": "125/150/175 (+40% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                150,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "200/300/400 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SejuaniRMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Omezující efekty",
+        "Zahajovač bojů"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01108
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SejuaniBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "SejuaniCritAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

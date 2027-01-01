@@ -1,0 +1,1131 @@
+{
+    "id": 876,
+    "alias": "Lillia",
+    "name": "Lillia",
+    "title": "a félénk virág",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/876.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 325,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 605,
+        "healthPerLevel": 105,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "mana": 410,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 330,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LilliaP",
+            "name": "Álombot",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_passive.png",
+            "ranks": 1,
+            "summary": "A képességek folyamatos, a célpont maximális életerejével arányos bónusz sebzést okoznak hősöknek és szörnyeknek.",
+            "description": "Lillia képességei Álomport szórnak a célpontra, amely 3 másodperc alatt a maximális életerejük 5% (+1.25% / 100 varázserő)-val egyenlő varázssebzést okoz. Ha a célpont egy hatalmas dzsungelszörny, Lillia 39 (+15% varázserő) életerőt nyer vissza az időtartam alatt, hősök esetében pedig 6–90 (Szint 1–18) (+30% varázserő) életerőt.",
+            "details": "Az Álompor az időtartama során legfeljebb 70–180 (Szint 1–18) sebzést okoz a dzsungelbeli szörnyeknek.\nAz Álompor 15%-os hatékonysággal gyógyít az elsőt követő, azonos típusú célpontok után.\nAz Álompor egyszerre csak egy dzsungelszörny után ad gyógyítást.",
+            "markup": "Lillia képességei <keywordMajor>Álomport</keywordMajor> szórnak a célpontra, amely <number of=\"Duration\">3</number> másodperc alatt a maximális életerejük <magicDamage><number of=\"DotPercentTooltip\" times=\"100\" unit=\"%\">5% (+1.25% / 100 varázserő)</number>-val egyenlő varázssebzést</magicDamage> okoz. Ha a célpont egy hatalmas dzsungelszörny, Lillia <healing><number of=\"MonsterHealTT\">39 (+15% varázserő)</number> életerőt</healing> nyer vissza az időtartam alatt, hősök esetében pedig <healing><number of=\"ChampionHealTT\">6–90 (Szint 1–18) (+30% varázserő)</number> életerőt</healing>.",
+            "values": {
+                "ChampionHealingPercent": [
+                    1
+                ],
+                "DotDamagePercent": [
+                    5
+                ],
+                "DotTicks": [
+                    6
+                ],
+                "Duration": [
+                    3
+                ],
+                "LargeMonsterHealMod": [
+                    1.5
+                ],
+                "MonsterHealingPercent": [
+                    0.25
+                ],
+                "MultiHealMod": [
+                    0.15
+                ],
+                "SmallMonsterHealMod": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "1–15 (Szint 1–18) (+5% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.59294,
+                                2.21471,
+                                2.86529,
+                                3.54471,
+                                4.25294,
+                                4.99,
+                                5.75588,
+                                6.55059,
+                                7.37412,
+                                8.22647,
+                                9.10765,
+                                10.0176,
+                                10.9565,
+                                11.9241,
+                                12.9206,
+                                13.9459,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% varázserő",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "ChampionHealTT": {
+                    "text": "6–90 (Szint 1–18) (+30% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                9.55765,
+                                13.2882,
+                                17.1918,
+                                21.2682,
+                                25.5176,
+                                29.94,
+                                34.5353,
+                                39.3035,
+                                44.2447,
+                                49.3588,
+                                54.6459,
+                                60.1059,
+                                65.7388,
+                                71.5447,
+                                77.5235,
+                                83.6753,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DotPercentTooltip": {
+                    "text": "5% (+1.25% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.25% / 100 varázserő",
+                            "values": [
+                                0.000125
+                            ]
+                        }
+                    ]
+                },
+                "DotPercentTotal": {
+                    "text": "500% (+125% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% / 100 varázserő",
+                            "values": [
+                                0.0125
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "70–180 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                76.4706,
+                                82.9412,
+                                89.4118,
+                                95.8824,
+                                102.353,
+                                108.824,
+                                115.294,
+                                121.765,
+                                128.235,
+                                134.706,
+                                141.176,
+                                147.647,
+                                154.118,
+                                160.588,
+                                167.059,
+                                173.529,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealTT": {
+                    "text": "39 (+15% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                39
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% varázserő",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{395ffd44}": {
+                    "text": "1.63 (+0.625% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.625
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.625% varázserő",
+                            "values": [
+                                0.00625
+                            ]
+                        }
+                    ]
+                },
+                "{7969ffc2}": {
+                    "text": "9.75 (+3.75% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.75% varázserő",
+                            "values": [
+                                0.0375
+                            ]
+                        }
+                    ]
+                },
+                "{b5d0316f}": {
+                    "text": "6.5 (+2.5% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                6.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% varázserő",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DotDamagePercent": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "DotPercentTooltip": {
+                            "text": "3% (+1.25% / 100 varázserő)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.25% / 100 varázserő",
+                                    "values": [
+                                        0.000125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DotPercentTotal": {
+                            "text": "300% (+125% / 100 varázserő)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "125% / 100 varázserő",
+                                    "values": [
+                                        0.0125
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lillia képességei Álomport szórnak a célpontra, amely 3 másodperc alatt a maximális életerejük 3% (+1.25% / 100 varázserő)-val egyenlő varázssebzést okoz. Ha a célpont egy hatalmas dzsungelszörny, Lillia 39 (+15% varázserő) életerőt nyer vissza az időtartam alatt, hősök esetében pedig 6–90 (Szint 1–18) (+30% varázserő) életerőt.",
+                    "markup": "Lillia képességei <keywordMajor>Álomport</keywordMajor> szórnak a célpontra, amely <number of=\"Duration\">3</number> másodperc alatt a maximális életerejük <magicDamage><number of=\"DotPercentTooltip\" times=\"100\" unit=\"%\">3% (+1.25% / 100 varázserő)</number>-val egyenlő varázssebzést</magicDamage> okoz. Ha a célpont egy hatalmas dzsungelszörny, Lillia <healing><number of=\"MonsterHealTT\">39 (+15% varázserő)</number> életerőt</healing> nyer vissza az időtartam alatt, hősök esetében pedig <healing><number of=\"ChampionHealTT\">6–90 (Szint 1–18) (+30% varázserő)</number> életerőt</healing>."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "LilliaQ",
+            "name": "Kivirágzó csapás",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Lillia passzívan halmozódó bónuszt kap a mozgási sebességére, amikor varázslataival eltalál egy ellenfelet. A képességet aktiválva varázssebzést okoz a közeli ellenfeleknek, és további tényleges sebzést a hatóterület szélén lévőknek.",
+            "description": "Passzív: a Lillia képességeivel elért találatok 6.5 másodpercre 3/4/5/6/7% (+3% / 100 varázserő) mozgási sebességet biztosítanak. A hatás legfeljebb 4 alkalommal halmozódhat.\nAktív: Lillia megpörgeti füstölőjét, amivel 35/45/55/65/75 (+35% varázserő) varázssebzést okoz, és további 35/45/55/65/75 (+35% varázserő) tényleges sebzést a hatóterület szélén lévőknek.",
+            "markup": "<spellPassive>Passzív:</spellPassive> a Lillia képességeivel elért találatok <number of=\"PranceDuration\">6.5</number> másodpercre <speed><number of=\"PranceSpeed\" times=\"100\" unit=\"%\">3/4/5/6/7% (+3% / 100 varázserő)</number> mozgási sebességet</speed> biztosítanak. A hatás legfeljebb <number of=\"PranceMaxStacks\">4</number> alkalommal halmozódhat.<br><br><spellActive>Aktív:</spellActive> Lillia megpörgeti füstölőjét, amivel <magicDamage><number of=\"TotalDamage\">35/45/55/65/75 (+35% varázserő)</number> varázssebzést</magicDamage> okoz, és további <trueDamage><number of=\"BonusTrueDamage\">35/45/55/65/75 (+35% varázserő)</number> tényleges sebzést</trueDamage> a hatóterület szélén lévőknek.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "6/5.5/5/4.5/4"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "Varázssebzés",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Tényleges sebzés",
+                    "text": "35/45/55/65/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "CAST_VARS": [
+                    0
+                ],
+                "FlatDamageBase": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "FlatDamageTrue": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "MaximumRadius": [
+                    485
+                ],
+                "MinimumRadius": [
+                    225
+                ],
+                "MinionDamageMod": [
+                    1
+                ],
+                "PRANCE_VARS": [
+                    0
+                ],
+                "PranceBonusPerStack": [
+                    0.03,
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "PranceDuration": [
+                    6.5
+                ],
+                "PranceFalloffTime": [
+                    1
+                ],
+                "PranceMaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusTrueDamage": {
+                    "text": "35/45/55/65/75 (+35% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% varázserő",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "PranceSpeed": {
+                    "text": "3/4/5/6/7% (+3% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 varázserő",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "35/45/55/65/75 (+35% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% varázserő",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.3
+                        ],
+                        "PranceBonusPerStack": [
+                            0.02,
+                            0.03,
+                            0.04,
+                            0.05,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "BonusTrueDamage": {
+                            "text": "35/45/55/65/75 (+30% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% varázserő",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "PranceSpeed": {
+                            "text": "2/3/4/5/6% (+3% / 100 varázserő)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.03,
+                                        0.04,
+                                        0.05,
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 varázserő",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "35/45/55/65/75 (+30% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% varázserő",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: a Lillia képességeivel elért találatok 6.5 másodpercre 2/3/4/5/6% (+3% / 100 varázserő) mozgási sebességet biztosítanak. A hatás legfeljebb 4 alkalommal halmozódhat.\nAktív: Lillia megpörgeti füstölőjét, amivel 35/45/55/65/75 (+30% varázserő) varázssebzést okoz, és további 35/45/55/65/75 (+30% varázserő) tényleges sebzést a hatóterület szélén lévőknek.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> a Lillia képességeivel elért találatok <number of=\"PranceDuration\">6.5</number> másodpercre <speed><number of=\"PranceSpeed\" times=\"100\" unit=\"%\">2/3/4/5/6% (+3% / 100 varázserő)</number> mozgási sebességet</speed> biztosítanak. A hatás legfeljebb <number of=\"PranceMaxStacks\">4</number> alkalommal halmozódhat.<br><br><spellActive>Aktív:</spellActive> Lillia megpörgeti füstölőjét, amivel <magicDamage><number of=\"TotalDamage\">35/45/55/65/75 (+30% varázserő)</number> varázssebzést</magicDamage> okoz, és további <trueDamage><number of=\"BonusTrueDamage\">35/45/55/65/75 (+30% varázserő)</number> tényleges sebzést</trueDamage> a hatóterület szélén lévőknek."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LilliaW",
+            "name": "Ííí! Vigyázz!",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Lillia sebzést okoz egy közeli területen, és megnövelt sebzést a terület közepén.",
+            "description": "Lillia hatalmas csapásra készül, amely 80/100/120/140/160 (+35% varázserő) varázssebzést okoz. A középen lévő ellenfelek 240/300/360/420/480 (+105% varázserő) sebzést szenvednek el.",
+            "details": "Lillia ezzel a képességgel nem rohamozhat keresztül tereptárgyakon.\nMinionoknak 50%-kal kevesebb sebzést okoz.",
+            "markup": "Lillia hatalmas csapásra készül, amely <magicDamage><number of=\"FlatDamage\">80/100/120/140/160 (+35% varázserő)</number> varázssebzést</magicDamage> okoz. A középen lévő ellenfelek <magicDamage><number of=\"FlatDamageSweetSpot\">240/300/360/420/480 (+105% varázserő)</number> sebzést</magicDamage> szenvednek el.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/100/120/140/160"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AnimRangeCutoff": [
+                    300
+                ],
+                "FlatDamageBase": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ],
+                "LandingOffset": [
+                    150
+                ],
+                "MaxSpeed": [
+                    500
+                ],
+                "MaximumCastTime": [
+                    0.75
+                ],
+                "MaximumDistance": [
+                    700
+                ],
+                "MinimumCastTime": [
+                    0.6
+                ],
+                "MinimumDistance": [
+                    500
+                ],
+                "MinimumRadius": [
+                    250
+                ],
+                "MinionDamageMod": [
+                    0.5
+                ],
+                "SweetSpotBonus": [
+                    3
+                ],
+                "SweetSpotRadius": [
+                    65
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "80/100/120/140/160 (+35% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% varázserő",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamageSweetSpot": {
+                    "text": "240/300/360/420/480 (+105% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                300,
+                                360,
+                                420,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% varázserő",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LilliaE",
+            "name": "Örvénymag",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Lillia elhajít egy magot, amely megsebzi és lelassítja az eltalált ellenfelet. Ha nem talál el senkit, tovább gurul, amíg falnak vagy ellenfélnek nem ütközik.",
+            "description": "Lillia elhajít egy örvénymagot, amely 60/85/110/135/160 (+50% varázserő) varázssebzést okoz a földet érés helyén, valamint felfedi és 3 másodpercre 40%-kal lelassítja az eltalált ellenfeleket. Ha az örvénymag célt téveszt, tovább gurul, amíg egy ellenfélnek vagy tereptárgynak nem ütközik.",
+            "markup": "Lillia elhajít egy örvénymagot, amely <magicDamage><number of=\"ImpactDamageTotal\">60/85/110/135/160 (+50% varázserő)</number> varázssebzést</magicDamage> okoz a földet érés helyén, valamint felfedi és <number of=\"SlowDuration\">3</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>-kal <status>lelassítja</status> az eltalált ellenfeleket. Ha az örvénymag célt téveszt, tovább gurul, amíg egy ellenfélnek vagy tereptárgynak nem ütközik.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AnimCutoffRange": [
+                    350
+                ],
+                "BounceRange": [
+                    25000
+                ],
+                "HitboxLength": [
+                    200
+                ],
+                "HitboxWidth": [
+                    350
+                ],
+                "ImpactDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "ImpactRangeCheck": [
+                    115
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ImpactDamageTotal": {
+                    "text": "60/85/110/135/160 (+50% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "LilliaE",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LilliaERollingMissile",
+                    "speed": 1150,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LilliaR",
+            "name": "Andalító altató",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1600
+            ],
+            "summary": "Az Álompor hatása alatt álló összes ellenfél Álmossá válik, majd álomba merül. Az idő előtt felébresztett ellenfelek bónusz sebzést szenvednek el.",
+            "description": "Lillia az Álompor hatása alatt álló összes ellenfelet 1.5 másodpercre Álmossá teszi. Ezt követően 2.5/2.75/3 másodpercre Alvó állapotba kerülnek.\nHa valaki sebzéssel ébreszti fel őket, további 100/150/200 (+40% varázserő) varázssebzést szenvednek el.",
+            "details": "Az Álmos egységek lelassulnak az időtartam során, majd azt követően Alvó állapotba kerülnek.\nAlvó állapotban nem tudnak mozogni vagy cselekedni, amíg egy ellenfél nem folyamatos sebzése fel nem ébreszti őket.",
+            "markup": "Lillia az <keywordMajor>Álompor</keywordMajor> hatása alatt álló összes ellenfelet <number of=\"DrowsyDuration\">1.5</number> másodpercre <status>Álmossá</status> teszi. Ezt követően <number of=\"SleepDuration\">2.5/2.75/3</number> másodpercre <status>Alvó</status> állapotba kerülnek.<br><br>Ha valaki sebzéssel ébreszti fel őket, további <magicDamage><number of=\"TotalDamage\">100/150/200 (+40% varázserő)</number> varázssebzést</magicDamage> szenvednek el.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "Megszakítás sebzése",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Időtartam",
+                    "text": "2.5/2.75/3"
+                }
+            ],
+            "values": {
+                "BreakDamageBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "DrowsyDuration": [
+                    1.5
+                ],
+                "ImpactDamage": [
+                    25
+                ],
+                "InitialSlow": [
+                    -0.1
+                ],
+                "SleepDuration": [
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "SlowIncrement": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "LilliaR",
+                    "movement": "time",
+                    "width": 100,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        1600
+                    ]
+                },
+                {
+                    "spell": "LilliaRExpungeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        19500
+                    ]
+                },
+                {
+                    "spell": "LilliaRExpungeMissileTwo",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        19500
+                    ]
+                }
+            ],
+            "castRange": [
+                1600
+            ],
+            "displayRange": [
+                1600
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Mobil",
+        "Folyamatos sebzés"
+    ],
+    "since": "10.15",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0239
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LilliaBasicAttack1",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.7,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LilliaCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.7,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LilliaBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LilliaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

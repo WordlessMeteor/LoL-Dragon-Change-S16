@@ -1,0 +1,646 @@
+{
+    "id": 60029,
+    "alias": "Jade_Twitch",
+    "name": "图奇",
+    "title": "瘟疫之源",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60029.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 21,
+        "armorPerLevel": 3,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 455,
+        "healthPerLevel": 81,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 120,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TwitchPassive",
+            "name": "致命印记",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_deadlyvenom_temp.png",
+            "ranks": 1,
+            "summary": "图奇的普通攻击会感染目标，持续造成额外伤害。",
+            "description": "图奇的普通攻击会使目标感染毒液，在6秒持续时间里每秒造成2/4/6/8 (等级 1/6/11/16)伤害，最多可叠加6层。",
+            "markup": "<mainText>图奇的普通攻击会使目标感染毒液，在<number of=\"Duration\">6</number>秒持续时间里每秒造成<trueDamage><number of=\"DamagePerSecond\">2/4/6/8 (等级 1/6/11/16)</number>伤害</trueDamage>，最多可叠加<number of=\"MaxStacks\">6</number>层。</mainText>",
+            "values": {
+                "Duration": [
+                    6
+                ],
+                "MaxStacks": [
+                    6
+                ]
+            },
+            "formulas": {
+                "DamageMaxTotal": {
+                    "text": "72/144/216/288 (等级 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                72,
+                                72,
+                                72,
+                                72,
+                                72,
+                                144,
+                                144,
+                                144,
+                                144,
+                                144,
+                                216,
+                                216,
+                                216,
+                                216,
+                                216,
+                                288,
+                                288,
+                                288
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "2/4/6/8 (等级 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecondMax": {
+                    "text": "12/24/36/48 (等级 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                24,
+                                24,
+                                24,
+                                24,
+                                24,
+                                36,
+                                36,
+                                36,
+                                36,
+                                36,
+                                48,
+                                48,
+                                48
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TwitchQ",
+            "name": "隐秘伏击",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_alterego.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 法力",
+            "range": [
+                20
+            ],
+            "summary": "图奇在短时间内隐身，隐身期间获得移动速度。脱离隐身状态时，图奇获得短时间内持续的攻击速度。",
+            "description": "在未承受伤害1.25秒之后，或在3秒之后，图奇进入持续4/5/6/7/8秒的隐形状态，从而获得20%移动速度。\n脱离隐形状态之后，图奇获得持续5秒的30/40/50/60/70%攻击速度。",
+            "markup": "在未承受伤害<number of=\"MaxFadeTime\">1.25</number>秒之后，或在<number of=\"MaxDelayTime\">3</number>秒之后，图奇进入持续<number of=\"StealthDuration\">4/5/6/7/8</number>秒的<keywordStealth>隐形</keywordStealth>状态，从而获得<speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20%</number>移动速度</speed>。<br><br>脱离<keywordStealth>隐形</keywordStealth>状态之后，图奇获得持续<number of=\"AttackSpeedDuration\">5</number>秒的<attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/40/50/60/70%</number>攻击速度</attackSpeed>。",
+            "levelUp": [
+                {
+                    "name": "隐身持续时间",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "AttackSpeedMod": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxDelayTime": [
+                    3
+                ],
+                "MaxFadeTime": [
+                    1.25
+                ],
+                "MoveSpeedMod": [
+                    0.2
+                ],
+                "StealthDuration": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TwitchW",
+            "name": "剧毒之桶",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_venomcask.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 法力",
+            "range": [
+                950
+            ],
+            "summary": "图奇扔出一个会爆炸的毒性之桶，从而对区域内的敌人施加死亡毒液并造成减速效果。",
+            "description": "图奇扔出一个会爆炸的毒性之桶，从而对区域内的敌人施加2层死亡毒液并造成持续3秒的25/30/35/40/45%减速效果。",
+            "markup": "图奇扔出一个会爆炸的毒性之桶，从而对区域内的敌人施加<number of=\"StacksAdded\">2</number>层<keywordMajor>死亡毒液</keywordMajor>并造成持续<number of=\"Duration\">3</number>秒的<number of=\"BaseSlowAmount\" unit=\"%\">25/30/35/40/45%</number><status>减速</status>效果。",
+            "levelUp": [
+                {
+                    "name": "移动减速",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    275
+                ],
+                "BaseSlowAmount": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "Duration": [
+                    3
+                ],
+                "StacksAdded": [
+                    2
+                ]
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TwitchWMissile",
+                    "speed": 1300,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TwitchE",
+            "name": "毁灭印记",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_expunge_old.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 法力",
+            "range": [
+                1200
+            ],
+            "summary": "附近所有敌人会将图奇的毒液从他们的身体中排出，每层可造成伤害。",
+            "description": "图奇对附近感染了死亡毒液的所有敌人造成20/35/50/65/80物理伤害，外加每层死亡毒液15/20/25/30/35 (+20% 法术强度) (+25% 额外攻击力)伤害。",
+            "markup": "图奇对附近感染了死亡毒液的所有敌人造成<physicalDamage><number of=\"BaseDamage\">20/35/50/65/80</number>物理伤害</physicalDamage>，外加每层<keywordMajor>死亡毒液</keywordMajor><physicalDamage><number of=\"{b8a38f76}\">15/20/25/30/35 (+20% 法术强度) (+25% 额外攻击力)</number></physicalDamage>伤害。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "每层伤害",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatioPerStack": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BasePhysicalDamagePerStack": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "MaxStacks": [
+                    6
+                ],
+                "bADRatioPerStack": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "{b8a38f76}": {
+                    "text": "15/20/25/30/35 (+20% 法术强度) (+25% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% 额外攻击力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TwitchR",
+            "name": "火力全开",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_clone.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 法力",
+            "range": [
+                1200
+            ],
+            "summary": "图奇闭上双眼扣下扳机，快速向前方射出强力贯穿弩箭。",
+            "description": "7秒持续时间里，图奇获得300攻击距离和20/28/36攻击力，并且他的普通攻击附带贯穿效果，对后续目标造成的伤害减少20%，最低减少至40%。",
+            "markup": "<number of=\"Duration\">7</number>秒持续时间里，图奇获得<number of=\"BonusRange\">300</number>攻击距离和<physicalDamage><number of=\"BonusAD\">20/28/36</number>攻击力</physicalDamage>，并且他的普通攻击附带贯穿效果，对后续目标造成的伤害减少<number of=\"FallOffDamage\" times=\"100\" unit=\"%\">20%</number>，最低减少至<number of=\"MinimumFallOffDamage\" times=\"100\" unit=\"%\">40%</number>。",
+            "levelUp": [
+                {
+                    "name": "攻击力",
+                    "text": "20/28/36"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "100/125/150"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "BonusAD": [
+                    20,
+                    28,
+                    36
+                ],
+                "BonusRange": [
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "FallOffDamage": [
+                    0.2
+                ],
+                "MinimumFallOffDamage": [
+                    0.4
+                ],
+                "OvershootMin": [
+                    250
+                ],
+                "OvershootMult": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_TwitchR_Attack",
+                    "speed": 4000,
+                    "width": 60,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "大后期",
+        "潜行"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3068632,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TwitchBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TwitchCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwitchBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwitchBasicAttack3",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

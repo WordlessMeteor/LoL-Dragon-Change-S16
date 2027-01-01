@@ -1,0 +1,664 @@
+{
+    "id": 60028,
+    "alias": "Jade_Evelynn",
+    "name": "إيفلين",
+    "title": "صانعة الأرامل",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60028.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 20,
+        "armorPerLevel": 4,
+        "attackDamage": 51.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 90,
+        "healthRegen": 1.89,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 45,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_EvelynnPassive",
+            "name": "السير عبر الظلال",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_shadowwalk.png",
+            "ranks": 1,
+            "summary": "عندما تكون إيفلين خارج القتال، تدخل في طور التمويه، ولا يمكن رؤيتها إلا من طرف أبطال العدو القريبين أو عبر الرؤية الحقيقية. أثناء تخفيها، تُجدد المانا بسرعة.",
+            "description": "تتسلل إيفلين مختبئة في الظلام، فتكسب التمويه وتجدد 0.8% المانا القصوى مانا كل ثانية.\nيؤدي إلقاء التعويذات أو تلقي الضرر أو إلحاق الضرر إلى إزالة التمويه لمدة 6ث.",
+            "details": "لا يمكن رؤية الوحدات المموهة إلا إذا كان بطل عدو معين داخل نطاق رصدها.",
+            "markup": "تتسلل إيفلين مختبئة في الظلام، فتكسب <keywordStealth>التمويه</keywordStealth> وتجدد <scaleMana><number of=\"{1200d33e}\">0.8% المانا القصوى</number> مانا</scaleMana> كل ثانية.<br><br>يؤدي إلقاء التعويذات أو تلقي الضرر أو إلحاق الضرر إلى إزالة <keywordStealth>التمويه</keywordStealth> لمدة <number of=\"StealthLockoutTimer\">6</number>ث.",
+            "values": {
+                "ManaRegenRatio": [
+                    0.8
+                ],
+                "StealthLockoutTimer": [
+                    6
+                ]
+            },
+            "formulas": {
+                "{1200d33e}": {
+                    "text": "0.8% المانا القصوى",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "0.8% المانا القصوى",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EvelynnQ",
+            "name": "شوكة الكراهية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_onlyhelltopay.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                16,
+                22,
+                28,
+                34,
+                40
+            ],
+            "costText": "16/22/28/34/40 المانا",
+            "range": [
+                525
+            ],
+            "summary": "تطلق إيفلين خطًا من الأشواك عبر عدو، فيلحق الضرر بكل الأعداء في طريقه.",
+            "description": "تطلق إيفلين خطًا من الأشواك عبر عدو قريب، فيلحق 40/60/80/100/120 (+45% قوة القدرة) (+50% ضرر الهجوم الإضافي) ضرر سحر بكل الأعداء في طريقه.\nتمنح شوكة الكراهية الأولوية للأهداف التي هاجمتها إيفلين مؤخرًا.",
+            "markup": "تطلق إيفلين خطًا من الأشواك عبر عدو قريب، فيلحق <magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+45% قوة القدرة) (+50% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage> بكل الأعداء في طريقه.<br><br>تمنح <spellName>شوكة الكراهية</spellName> الأولوية للأهداف التي هاجمتها إيفلين مؤخرًا.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+45% قوة القدرة) (+50% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% قوة القدرة",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_EvelynnQMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 2000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                525
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EvelynnW",
+            "name": "الجنون المظلم",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_readytobetray.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "summary": "تزيد إيفلين سرعة حركتها تلقائيًا عند إصابة الأبطال المعادين بتعويذاتها. عند التفعيل، تتحرر إيفلين من تأثيرات الإبطاء التي تخضع لها وتكسب دفعةً هائلةً من سرعة الحركة لمدة قصيرة.",
+            "description": "تأثير كامن: تؤدي إصابة إيفلين للأبطال المعادين بتعويذاتها إلى منحها 4/8/12/16/20 سرعة حركة لمدة 3ث (يتكدس التأثير إلى حدٍ أقصاه 4 من المرات).\nتأثير نشط: تزيل إيفلين جميع تأثيرات الإبطاء عنها وتكسب 30/40/50/60/70% سرعة حركة لمدة 3ث.\nتؤدي الإطاحة بالأبطال إلى تجديد فترة تبريد الجنون المظلم.",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> تؤدي إصابة إيفلين للأبطال المعادين بتعويذاتها إلى منحها <speed><number of=\"PassiveMS\">4/8/12/16/20</number> سرعة حركة</speed> لمدة <number of=\"PassiveDuration\">3</number>ث (يتكدس التأثير إلى حدٍ أقصاه <number of=\"MaxPassiveStacks\">4</number> من المرات).<br><br><spellActive>تأثير نشط:</spellActive> تزيل إيفلين جميع تأثيرات الإبطاء عنها وتكسب <speed><number of=\"ActiveMS\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> سرعة حركة</speed> لمدة <number of=\"ActiveDuration\">3</number>ث.<br><br>تؤدي الإطاحة بالأبطال إلى تجديد فترة تبريد <spellName>الجنون المظلم</spellName>.",
+            "levelUp": [
+                {
+                    "name": "سرعة حركة كامنة",
+                    "text": "4/8/12/16/20"
+                },
+                {
+                    "name": "سرعة حركة نشطة",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    3
+                ],
+                "ActiveMS": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxPassiveStacks": [
+                    4
+                ],
+                "PassiveDuration": [
+                    3
+                ],
+                "PassiveMS": [
+                    4,
+                    8,
+                    12,
+                    16,
+                    20
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EvelynnE",
+            "name": "التخريب",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_ravage.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 المانا",
+            "range": [
+                225
+            ],
+            "summary": "تمزق إيفلين هدفها مرتين، فتلحق ضررًا مع كل إصابة. تكسب بعدها زيادة سرعة هجوم لمدة قصيرة.",
+            "description": "تمزق إيفلين هدفًا 2 من المرات، فتلحق 70/110/150/190/230 (+100% قوة القدرة) (+100% ضرر الهجوم الإضافي) ضرر سحر إجمالي. ثم تكسب إيفلين 60/75/90/105/120% سرعة هجوم لمدة 3ث.",
+            "markup": "تمزق إيفلين هدفًا <number of=\"NumberOfStrikes\">2</number> من المرات، فتلحق <magicDamage><number of=\"TotalDamageTooltip\">70/110/150/190/230 (+100% قوة القدرة) (+100% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage> إجمالي. ثم تكسب إيفلين <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">60/75/90/105/120%</number> سرعة هجوم</attackSpeed> لمدة <number of=\"AttackSpeedDuration\">3</number>ث.",
+            "levelUp": [
+                {
+                    "name": "ضرر لكل ضربة",
+                    "text": "35/55/75/95/115"
+                },
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "DamagePerStrike": [
+                    35,
+                    55,
+                    75,
+                    95,
+                    115
+                ],
+                "NumberOfStrikes": [
+                    2
+                ],
+                "TooltipADRatio": [
+                    1
+                ],
+                "TooltipAPRatio": [
+                    1
+                ],
+                "TooltipDamageMax": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "70/110/150/190/230 (+100% قوة القدرة) (+100% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{bc63ae25}": {
+                    "text": "35/55/75/95/115 (+50% قوة القدرة) (+50% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                55,
+                                75,
+                                95,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                225
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EvelynnR",
+            "name": "حضن الآلام",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_agonysembrace.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                120,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                650
+            ],
+            "summary": "تستدعي إيفلين أشواكًا من الأرض لإلحاق الضرر بالأعداء في المنطقة وإبطائهم. ثم تكسب درعًا بناءً على عدد الأبطال المعادين الذين أصابتهم.",
+            "description": "يخضع أعداء إيفلين في المنطقة المستهدفة إلى الاختراق، مما يلحق 15/20/25% (+1% / 100 قوة القدرة) من الصحة الحالية على شكل ضرر سحر وكذلك يبطئهم بنسبة 30/50/70% لمدة 2ث.\nتمتص إيفلين ألمهم، فتكسب 150/225/300 درع صحة لقاء كل بطل معاد مصاب، ويدوم الدرع 6ث كحدٍ أقصى.",
+            "markup": "يخضع أعداء إيفلين في المنطقة المستهدفة إلى الاختراق، مما يلحق <magicDamage><number of=\"TotalDamage\" unit=\"%\">15/20/25% (+1% / 100 قوة القدرة)</number> من الصحة الحالية على شكل ضرر سحر</magicDamage> وكذلك <status>يبطئهم</status> بنسبة <number of=\"Slow\" times=\"100\" unit=\"%\">30/50/70%</number> لمدة <number of=\"SlowDuration\">2</number>ث.<br><br>تمتص إيفلين ألمهم، فتكسب <shield><number of=\"ShieldAmount\">150/225/300</number> درع صحة</shield> لقاء كل بطل معاد مصاب، ويدوم الدرع <number of=\"ShieldDuration\">6</number>ث كحدٍ أقصى.",
+            "levelUp": [
+                {
+                    "name": "نسبة من الصحة الحالية",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "30/50/70%"
+                },
+                {
+                    "name": "مقدار الدرع",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "150/120/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    15,
+                    20,
+                    25
+                ],
+                "ShieldAmount": [
+                    150,
+                    225,
+                    300
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "Slow": [
+                    0.3,
+                    0.5,
+                    0.7
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/20/25 (+1% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% قوة القدرة",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnRShield_FakeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        9999
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "تخفي",
+        "دفقات ضرر"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

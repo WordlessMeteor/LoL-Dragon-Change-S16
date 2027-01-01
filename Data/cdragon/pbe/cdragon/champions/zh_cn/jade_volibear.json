@@ -1,0 +1,784 @@
+{
+    "id": 60106,
+    "alias": "Jade_Volibear",
+    "name": "沃利贝尔",
+    "title": "雷霆咆哮",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60106.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.65789473,
+        "attackSpeedPerLevel": 2.67,
+        "attackSpeedRatio": 0.65789473,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 526,
+        "healthPerLevel": 86,
+        "healthRegen": 1.53,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 30,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VolibearP",
+            "name": "风暴的抉择",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearpassive.png",
+            "ranks": 1,
+            "summary": "在生命值较低时受到伤害后，会回复生命值。",
+            "description": "当沃利贝尔生命值低于30%时，他会在6秒内回复30% 最大生命值生命值。这个效果有120秒冷却时间。",
+            "markup": "当沃利贝尔<healing>生命值低于<number of=\"HealthThreshold\" times=\"100\" unit=\"%\">30%</number></healing>时，他会在<number of=\"Duration\">6</number>秒内回复<healing><number of=\"TotalHeal\">30% 最大生命值</number>生命值</healing>。这个效果有<number of=\"Cooldown\">120</number>秒冷却时间。",
+            "values": {
+                "Cooldown": [
+                    120
+                ],
+                "Duration": [
+                    6
+                ],
+                "HatredDamageMultiplier": [
+                    1.01
+                ],
+                "HatredKillGold": [
+                    11
+                ],
+                "HealthThreshold": [
+                    0.3
+                ],
+                "MaxHealthHealRatio": [
+                    0.3
+                ],
+                "RivalScanRange": [
+                    25000
+                ],
+                "ZileanKillGold": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "30% 最大生命值",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "30% 最大生命值",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{ee20c691}": {
+                    "text": "5% 最大生命值",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% 最大生命值",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VolibearQ",
+            "name": "滚滚雷霆",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                300
+            ],
+            "summary": "获得移动速度加成，并在下次攻击时将敌人抛至身后。",
+            "description": "沃利贝尔四肢着地，追猎敌人，获得持续4秒的15%移动速度。朝敌方英雄移动时，此移动速度加成提升至30/35/40/45/50%。\n在此期间，沃利贝尔的下一次攻击会造成30/60/90/120/150 (+100% 攻击力)物理伤害，并将目标抛至身后。",
+            "markup": "沃利贝尔四肢着地，追猎敌人，获得持续<number of=\"Duration\">4</number>秒的<speed><number of=\"BaseMoveSpeed\" times=\"100\" unit=\"%\">15%</number>移动速度</speed>。朝敌方英雄移动时，此移动速度加成提升至<speed><number of=\"ChaseMoveSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number></speed>。<br><br>在此期间，沃利贝尔的下一次攻击会造成<physicalDamage><number of=\"TotalAttackDamage\">30/60/90/120/150 (+100% 攻击力)</number>物理伤害</physicalDamage>，并将目标抛至身后。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "追击移动速度",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "AssistDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseMoveSpeed": [
+                    0.15
+                ],
+                "ChaseMemoryDuration": [
+                    1.5
+                ],
+                "ChaseMoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "ChaseRange": [
+                    2000
+                ],
+                "CooldownAfterBuff": [
+                    12,
+                    11,
+                    10,
+                    9,
+                    8
+                ],
+                "Duration": [
+                    4
+                ],
+                "FlipArcDistance": [
+                    70
+                ],
+                "FlipDistance": [
+                    400
+                ],
+                "FlipDuration": [
+                    0.5
+                ],
+                "FlipGravity": [
+                    60
+                ],
+                "FlipSpeed": [
+                    150
+                ],
+                "PreAttackLockDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritMultiplier": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackDamage": {
+                    "text": "30/60/90/120/150 (+100% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/60/90/120/150",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{a53a3886}": {
+                    "text": "12/11/10/9/8",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                11,
+                                10,
+                                9,
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VolibearW",
+            "name": "狂野怒意",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearw.png",
+            "ranks": 5,
+            "cooldown": [
+                18
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 法力",
+            "range": [
+                350
+            ],
+            "summary": "攻击会提供攻击速度加成。叠满层数后，沃利贝尔可以撕咬一名敌人，造成伤害。目标的生命值越低，受到的伤害越高。",
+            "description": "被动：沃利贝尔每次攻击都会获得8/11/14/17/20%攻击速度，最多叠加3层，总计获得24/33/42/51/60%攻击速度。\n主动： 当沃利贝尔拥有3层狂野怒意时，他可以撕咬一名敌人，造成80/125/170/215/260 (+15% 额外生命值)物理伤害，该伤害会随目标已损失的生命值提高，最多造成160/250/340/430/520 (+30% 额外生命值)物理伤害。",
+            "markup": "<spellPassive>被动：</spellPassive>沃利贝尔每次攻击都会获得<attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">8/11/14/17/20%</number>攻击速度</attackSpeed>，最多叠加<number of=\"MaxStacks\">3</number>层，总计获得<attackSpeed><number of=\"{ce39a9a4}\" times=\"100\" unit=\"%\">24/33/42/51/60%</number>攻击速度</attackSpeed>。<br><br><spellActive>主动：</spellActive> 当沃利贝尔拥有<number of=\"MaxStacks\">3</number>层<spellName>狂野怒意</spellName>时，他可以撕咬一名敌人，造成<physicalDamage><number of=\"{f9940c9e}\">80/125/170/215/260 (+15% 额外生命值)</number>物理伤害</physicalDamage>，该伤害会随目标已损失的生命值提高，最多造成<physicalDamage><number of=\"MaximumDamage\">160/250/340/430/520 (+30% 额外生命值)</number>物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "每层攻击速度",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "伤害",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BonusHealthRatio": [
+                    0.15
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "StackDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "MaximumDamage": {
+                    "text": "160/250/340/430/520 (+30% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                160,
+                                250,
+                                340,
+                                430,
+                                520
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "30% 额外生命值",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+15% 额外生命值) (+80/125/170/215/260 × 目标已损失生命值 (%)) (+15% 额外生命值 × 目标已损失生命值 (%))",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% 额外生命值",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus health*target's missing health share",
+                            "text": "15% 额外生命值 × 目标已损失生命值 (%)",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "target's missing health share",
+                            "text": "80/125/170/215/260 × 目标已损失生命值 (%)",
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        }
+                    ]
+                },
+                "{ce39a9a4}": {
+                    "text": "24/33/42/51/60%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.33,
+                                0.42,
+                                0.51,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f9940c9e}": {
+                    "text": "80/125/170/215/260 (+15% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% 额外生命值",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VolibearE",
+            "name": "至尊咆哮",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibeare.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 法力",
+            "range": [
+                425
+            ],
+            "summary": "对附近的敌人造成伤害和减速，并恐惧小兵和野怪。",
+            "description": "沃利贝尔放声咆哮，对附近敌人造成60/105/150/195/240 (+60% 法术强度)魔法伤害和持续3秒的30/35/40/45/50%减速。小兵和野怪同样会被恐惧。",
+            "markup": "沃利贝尔放声咆哮，对附近敌人造成<magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+60% 法术强度)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDuration\">3</number>秒的<number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number><status>减速</status>。小兵和野怪同样会被<status>恐惧</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "减速",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "FearDuration": [
+                    3
+                ],
+                "NonChampionExtraSlow": [
+                    0.49
+                ],
+                "Radius": [
+                    425
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VolibearR",
+            "name": "雷霆怒爪",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "summary": "普通攻击会触发连锁闪电，对多个敌人造成伤害。",
+            "description": "沃利贝尔引导风暴的能量，持续12秒。在此期间，他的普通攻击额外造成75/115/155 (+30% 法术强度)魔法伤害，并使闪电弹射至附近的4名敌人。",
+            "markup": "沃利贝尔引导风暴的能量，持续<number of=\"Duration\">12</number>秒。在此期间，他的普通攻击额外造成<magicDamage><number of=\"TotalDamage\">75/115/155 (+30% 法术强度)</number>魔法伤害</magicDamage>，并使闪电弹射至附近的<number of=\"ChainTargets\">4</number>名敌人。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "75/115/155"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155
+                ],
+                "BounceRevealRadius": [
+                    10
+                ],
+                "CasterRevealRadius": [
+                    250
+                ],
+                "ChainMarkerDuration": [
+                    0.25
+                ],
+                "ChainRange": [
+                    500
+                ],
+                "ChainTargets": [
+                    4
+                ],
+                "Duration": [
+                    12
+                ],
+                "RevealDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "单挑",
+        "耐久"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VolibearBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VolibearCritAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VolibearBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

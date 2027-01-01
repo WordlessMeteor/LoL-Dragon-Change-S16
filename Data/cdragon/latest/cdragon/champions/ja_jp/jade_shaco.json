@@ -1,0 +1,741 @@
+{
+    "id": 60035,
+    "alias": "Jade_Shaco",
+    "name": "シャコ",
+    "title": "悪魔の道化師",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60035.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 525,
+        "healthPerLevel": 84,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 40,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 350,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShacoPassive",
+            "name": "バックスタブ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_carefulstrikes.png",
+            "ranks": 1,
+            "summary": "背後から攻撃すると、通常攻撃とスキルが追加ダメージを与える。",
+            "description": "背後から攻撃すると、通常攻撃とスキルが20%の追加ダメージを与える。",
+            "markup": "背後から攻撃すると、通常攻撃とスキルが<number of=\"BonusDamagePercent\" times=\"100\" unit=\"%\">20%</number>の追加ダメージを与える。",
+            "values": {
+                "BonusDamagePercent": [
+                    0.2
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShacoDeceive",
+            "name": "幻惑",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_maniacalcloak2.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "costText": "90/80/70/60/50 マナ",
+            "range": [
+                400
+            ],
+            "summary": "インビジブル状態になり、指定地点に瞬間移動する。次の通常攻撃は必ずクリティカルになる。",
+            "description": "近くの地点にテレポートして3.5秒間インビジブル状態になる。\n6秒以内に行う次の通常攻撃がクリティカルになり、140/160/180/200/220%のダメージを与える。",
+            "details": "インビジブル状態のユニットは、タワーまたは真の視界によってのみ可視化される。",
+            "markup": "近くの地点にテレポートして<number of=\"StealthDuration\">3.5</number>秒間<keywordStealth>インビジブル</keywordStealth>状態になる。<br><br><number of=\"EnhancedAttackDuration\">6</number>秒以内に行う次の通常攻撃がクリティカルになり、<number of=\"{80835cbf}\" times=\"100\" unit=\"%\">140/160/180/200/220%</number>のダメージを与える。<br>",
+            "levelUp": [
+                {
+                    "name": "クリティカルダメージ",
+                    "text": "140/160/180/200/220%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "90/80/70/60/50"
+                }
+            ],
+            "values": {
+                "CritDamageBonus": [
+                    -0.6,
+                    -0.4,
+                    -0.2,
+                    0,
+                    0.2
+                ],
+                "CritDamageBonusLevelUpTooltip": [
+                    140,
+                    160,
+                    180,
+                    200,
+                    220
+                ],
+                "EnhancedAttackDuration": [
+                    6
+                ],
+                "StealthDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "{80835cbf}": {
+                    "text": "140/160/180/200/220%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.6,
+                                -0.4,
+                                -0.2,
+                                0,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShacoJackInTheBox",
+            "name": "びっくり箱",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_deathward.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                425
+            ],
+            "summary": "指定位置に、生きた「びっくり箱」を設置する。「びっくり箱」はインビジブル状態になって待機し、敵が近づくと周囲のユニットにフィアー効果を与えて攻撃する。",
+            "description": "トラップを設置する。トラップは2秒後にインビジブル状態になり、その後60秒間持続する。敵が近づくとトラップが発動し、周囲の敵に0.5/0.75/1/1.25/1.5秒間フィアー効果を与える。\nトラップは発動すると5秒間、周囲の敵に弾を発射して35/50/65/80/95 (+20% 魔力)の魔法ダメージを与える。",
+            "markup": "トラップを設置する。トラップは<number of=\"StealthTImer\">2</number>秒後に<keywordStealth>インビジブル状態</keywordStealth>になり、その後<number of=\"TrapDuration\">60</number>秒間持続する。敵が近づくとトラップが発動し、周囲の敵に<number of=\"FearDuration\">0.5/0.75/1/1.25/1.5</number>秒間<status>フィアー効果</status>を与える。<br><br>トラップは発動すると<number of=\"TrapTriggeredLifetime\">5</number>秒間、周囲の敵に弾を発射して<magicDamage><number of=\"{77ed806c}\">35/50/65/80/95 (+20% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "35/50/65/80/95"
+                },
+                {
+                    "name": "フィアー効果時間",
+                    "text": "0.5/0.75/1/1.25/1.5"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BoxAPScaling_Jade": [
+                    0.2
+                ],
+                "BoxBaseDamage_Jade": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "BoxBonusHP": [
+                    0,
+                    100,
+                    200,
+                    300,
+                    400
+                ],
+                "FearDuration": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "StealthTImer": [
+                    2
+                ],
+                "TrapDuration": [
+                    60
+                ],
+                "TrapTriggeredLifetime": [
+                    5
+                ]
+            },
+            "formulas": {
+                "{77ed806c}": {
+                    "text": "35/50/65/80/95 (+20% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShacoBoxSpell",
+                    "speed": 1500,
+                    "castRange": [
+                        450
+                    ]
+                }
+            ],
+            "castRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShacoTwoShivPoison",
+            "name": "ポイズンダガー",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_incrediblyprecise.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                625
+            ],
+            "summary": "自動効果で通常攻撃時にナイフが対象に毒を与え、スロウ効果を付与する。ミニオンに対しては命中率を低下させる。ナイフを投げて対象にダメージと毒を与える。",
+            "description": "自動効果: このスキルが使用可能な間は、通常攻撃が対象に2秒間、10/15/20/25/30%のスロウ効果を付与する。さらに、2秒間、ミニオンの攻撃命中率を20/22.5/25/27.5/30%低下させる。\n発動効果: ナイフを投げて、対象の敵に50/90/130/170/210 (+100% 魔力) (+100% 増加攻撃力)の魔法ダメージを与え、3秒間10/15/20/25/30%のスロウ効果を付与する。",
+            "markup": "<spellPassive>自動効果:</spellPassive> このスキルが使用可能な間は、通常攻撃が対象に<number of=\"SlowDurationPassive\">2</number>秒間、<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">10/15/20/25/30%</number>の<status>スロウ効果</status>を付与する。さらに、<number of=\"SlowDurationPassive\">2</number>秒間、ミニオンの攻撃命中率を<number of=\"MissChance\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number>低下させる。<br><br><spellActive>発動効果:</spellActive> ナイフを投げて、対象の敵に<magicDamage><number of=\"TotalDamage\">50/90/130/170/210 (+100% 魔力) (+100% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDurationActive\">3</number>秒間<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">10/15/20/25/30%</number>の<status>スロウ効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "ナイフのダメージ",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "命中率低下",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "MissChance": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "SlowAmount": [
+                    -0.1,
+                    -0.15,
+                    -0.2,
+                    -0.25,
+                    -0.3
+                ],
+                "SlowDurationActive": [
+                    3
+                ],
+                "SlowDurationPassive": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/90/130/170/210 (+100% 魔力) (+100% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShacoTwoShivPoison",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShacoHallucinateFull",
+            "name": "ハルシネイト",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_hallucinogenbomb.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                200
+            ],
+            "summary": "分身が生成され周囲の敵を攻撃する。分身は倒されると爆発して、周囲の敵にダメージを与える。",
+            "description": "少しの間、姿を消してから、最大18秒間持続する分身とともに出現する。分身はシャコの攻撃力の75%にあたるダメージを与え、受けるダメージは50%増加する。\n分身は倒されると爆発して、周囲の敵に300/450/600 (+100% 魔力)の魔法ダメージを与える。",
+            "details": "分身は、Altキーを押しながらマウスを右クリックするか、このスキルを再発動することで操作可能。",
+            "markup": "少しの間、姿を消してから、最大<number of=\"CloneLifetime\">18</number>秒間持続する分身とともに出現する。分身はシャコの攻撃力の<number of=\"CloneAADamagePercent\" times=\"100\" unit=\"%\">75%</number>にあたるダメージを与え、受けるダメージは<number of=\"{76c2c8d6}\" times=\"100\" unit=\"%\">50%</number>増加する。<br><br>分身は倒されると爆発して、周囲の敵に<magicDamage><number of=\"ExplosionTotalDamage\">300/450/600 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "自爆ダメージ",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "CloneAADamagePercent": [
+                    0.75
+                ],
+                "CloneIncomingDamagePercent": [
+                    1.5
+                ],
+                "CloneLifetime": [
+                    18
+                ],
+                "ExplosionBaseDamage": [
+                    300,
+                    450,
+                    600
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "TeleportRange": [
+                    150
+                ]
+            },
+            "formulas": {
+                "ExplosionTotalDamage": {
+                    "text": "300/450/600 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{76c2c8d6}": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_ShacoHallucinateGuide",
+                    "name": "ハルシネイト ガイド",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/shaco_hallucinogenbomb_r.png",
+                    "ranks": 3,
+                    "costText": "コスト無し",
+                    "range": [
+                        20000
+                    ],
+                    "description": "分身に指示を出し、指定した地点への移動、または指定した敵への攻撃を行わせる。\n分身は体力が尽きるか18秒経過すると自爆し、周囲の敵に300/450/600 (+100% 魔力)の魔法ダメージを与える。\n分身はシャコの攻撃力の75%にあたるダメージを与え、受けるダメージは150%増加する。\n分身は、Altキーを押しながらマウスの右ボタンをクリックすることで操作することもできる。",
+                    "markup": "分身に指示を出し、指定した地点への移動、または指定した敵への攻撃を行わせる。<br><br>分身は体力が尽きるか<number of=\"Jade_ShacoHallucinateFull:CloneLifetime\">18</number>秒経過すると自爆し、周囲の敵に<magicDamage><number of=\"Jade_ShacoHallucinateFull:ExplosionTotalDamage\">300/450/600 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>分身はシャコの攻撃力の<number of=\"Jade_ShacoHallucinateFull:CloneAADamagePercent\" times=\"100\" unit=\"%\">75%</number>にあたるダメージを与え、受けるダメージは<number of=\"Jade_ShacoHallucinateFull:CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">150%</number>増加する。<br><br>分身は、Altキーを押しながらマウスの右ボタンをクリックすることで操作することもできる。",
+                    "formulas": {
+                        "Jade_ShacoHallucinateFull:CloneAADamagePercent": {
+                            "text": "0.75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:CloneIncomingDamagePercent": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:CloneLifetime": {
+                            "text": "18",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:ExplosionTotalDamage": {
+                            "text": "300/450/600 (+100% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        450,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 魔力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "area",
+                    "isChannel": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "ステルス",
+        "召喚"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShacoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShacoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShacoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

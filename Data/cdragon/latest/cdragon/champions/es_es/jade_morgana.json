@@ -1,0 +1,642 @@
+{
+    "id": 60025,
+    "alias": "Jade_Morgana",
+    "name": "Morgana",
+    "title": "El Ángel Caído",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60025.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 55.08,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 425,
+        "attackSpeed": 0.579,
+        "attackSpeedPerLevel": 1.53,
+        "attackSpeedRatio": 0.579,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 489,
+        "healthPerLevel": 86,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MorganaPassive",
+            "name": "Absorbealmas",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_empathize.png",
+            "ranks": 1,
+            "summary": "Morgana dispone de succión de hechizo y se cura siempre que inflige daño con sus hechizos.",
+            "description": "Obtiene un 10/15/20% (Nivel 1/7/13) de succión de hechizo adicional.",
+            "markup": "<mainText>Obtiene un <number of=\"{149ecef1}\" unit=\"%\">10/15/20% (Nivel 1/7/13)</number> de succión de hechizo adicional.</mainText>",
+            "values": {
+                "BaseVampPercent": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{149ecef1}": {
+                    "text": "10/15/20 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "{5d3d6dea}": {
+                    "text": "0.1/0.15/0.2 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MorganaQ",
+            "name": "Hechizo oscuro",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_darkbinding.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Maná",
+            "range": [
+                1175
+            ],
+            "summary": "Morgana libera una esfera de magia oscura. Al entrar en contacto con una unidad enemiga, la esfera le inflige daño mágico y la atrapa durante un tiempo.",
+            "description": "Dispara un rayo de energía oscura, lo que enraíza al primer enemigo golpeado durante 2/2.25/2.5/2.75/3 s e inflige 80/135/190/245/300 (+90% PH) de daño mágico.",
+            "markup": "<mainText>Dispara un rayo de energía oscura, lo que <status>enraíza</status> al primer enemigo golpeado durante <number of=\"RootDuration\">2/2.25/2.5/2.75/3</number> s e inflige <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+90% PH)</number> de daño mágico</magicDamage></mainText>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Duración del enraizamiento",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "Coste de maná",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "RootDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MorganaQ",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1175
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MorganaW",
+            "name": "Tierra maldita",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_tormentedsoil.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                80,
+                100,
+                120,
+                140,
+                160
+            ],
+            "costText": "80/100/120/140/160 Maná",
+            "range": [
+                900
+            ],
+            "summary": "Infecta la zona profanando el suelo, lo que hace que las unidades enemigas que se encuentren en dicha zona pierdan resistencia mágica y reciban daño de forma continuada.",
+            "description": "Maldice una zona durante 5 s. A los enemigos que permanezcan sobre la zona maldita les inflige 25/40/55/70/85 (+20% PH) de daño mágico, además de reducirles la resistencia mágica en 4/5/6/7/8 cada segundo.",
+            "markup": "<mainText>Maldice una zona durante <number of=\"Duration\">5</number> s. A los enemigos que permanezcan sobre la zona maldita les inflige <magicDamage><number of=\"TotalDamage\">25/40/55/70/85 (+20% PH)</number> de daño mágico</magicDamage>, además de reducirles la <scaleMR>resistencia mágica</scaleMR> en <number of=\"MRShredTooltip\">4/5/6/7/8</number> cada segundo.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daño por segundo",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Reducción de resistencia mágica",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Coste de maná",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "BaseAPRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "Duration": [
+                    5
+                ],
+                "MRShred": [
+                    -4,
+                    -5,
+                    -6,
+                    -7,
+                    -8
+                ]
+            },
+            "formulas": {
+                "MRShredTooltip": {
+                    "text": "4/5/6/7/8",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                5,
+                                6,
+                                7,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+20% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MorganaE",
+            "name": "Escudo negro",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_blackshield.png",
+            "ranks": 5,
+            "cooldown": [
+                23,
+                21,
+                19,
+                17,
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "range": [
+                750
+            ],
+            "summary": "Crea una barrera protectora alrededor de un campeón aliado que absorbe daño mágico e inhabilita hasta que la barrera se disipa o es atravesada.",
+            "description": "Otorga un escudo a un campeón aliado durante 5 s. El escudo absorbe 100/150/200/250/300 (+70% PH) de daño mágico e impide que se apliquen inhabilitaciones hasta que desaparezca.",
+            "markup": "<mainText>Otorga un escudo a un campeón aliado durante <number of=\"ShieldDuration\">5</number> s. El escudo absorbe <shield><number of=\"TotalShieldStrength\">100/150/200/250/300 (+70% PH)</number></shield> de <magicDamage>daño mágico</magicDamage> e impide que se apliquen <status>inhabilitaciones</status> hasta que desaparezca.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Vida del escudo",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "23/21/19/17/15"
+                }
+            ],
+            "values": {
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldStrength": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ]
+            },
+            "formulas": {
+                "TotalShieldStrength": {
+                    "text": "100/150/200/250/300 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MorganaR",
+            "name": "Grilletes del alma",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_purgatory.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                625
+            ],
+            "summary": "Lanza cadenas de energía sobre los campeones enemigos cercanos, lo que les inflige un daño inicial y reduce su velocidad de movimiento. El daño se repite varios segundos después, y el enemigo queda aturdido si sigue cerca de Morgana.",
+            "description": "Unas cadenas oscuras se aferran a los campeones enemigos cercanos, les infligen 175/250/325 (+70% PH) de daño mágico y los ralentizan un 20%. Tras 3 s, reciben 175/250/325 (+70% PH) de daño mágico adicional y quedan aturdidos durante 1.5 s.\nLos campeones enemigos pueden romper las cadenas si se alejan de Morgana.",
+            "markup": "Unas cadenas oscuras se aferran a los campeones enemigos cercanos, les infligen <magicDamage><number of=\"TotalDamage\">175/250/325 (+70% PH)</number> de daño mágico</magicDamage> y los <status>ralentizan</status> un <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20%</number>. Tras <number of=\"ChainDuration\">3</number> s, reciben <magicDamage><number of=\"TotalDamage\">175/250/325 (+70% PH)</number> de daño mágico</magicDamage> adicional y quedan aturdidos durante <number of=\"StunDuration\">1.5</number> s.<br><br>Los campeones enemigos pueden romper las cadenas si se alejan de Morgana.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "175/250/325"
+                }
+            ],
+            "values": {
+                "ChainDuration": [
+                    3
+                ],
+                "Damage": [
+                    175,
+                    250,
+                    325
+                ],
+                "SlowPercent": [
+                    -0.2
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "175/250/325 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                250,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Control de adversario",
+        "Protección aliada"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2417962,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MorganaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MorganaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MorganaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

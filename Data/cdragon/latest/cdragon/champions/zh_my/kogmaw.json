@@ -1,0 +1,1100 @@
+{
+    "id": 96,
+    "alias": "KogMaw",
+    "name": "寇格魔",
+    "title": "深渊巨口",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/96.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 4.45,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 500,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.65,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 635,
+        "healthPerLevel": 99,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 325,
+        "manaPerLevel": 40,
+        "manaRegen": 1.75,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KogMawIcathianSurpriseReady",
+            "name": "来自伊卡西亚的惊喜",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_icathiansurprise.png",
+            "ranks": 1,
+            "summary": "在死亡后 4 秒，寇格魔会爆炸，对周围敌人造成真实伤害。",
+            "description": "在阵亡后的4秒里，寇格魔可以继续移动，穿过单位，并获得10%的移动速度，在此期间提升至50%移动速度。持续时间结束时，他会爆炸并对附近敌人造成140–650 (等级 1–18)真实伤害。",
+            "markup": "在阵亡后的<number of=\"TooltipPassiveDuration\">4</number>秒里，寇格魔可以继续移动，穿过单位，并获得<speed>10%的移动速度</speed>，在此期间提升至<speed><number of=\"TooltipPassiveMS\" times=\"100\" unit=\"%\">50%</number>移动速度</speed>。持续时间结束时，他会爆炸并对附近敌人造成<trueDamage><number of=\"PassiveDamage\">140–650 (等级 1–18)</number>真实伤害</trueDamage>。",
+            "values": {
+                "TooltipPassiveDuration": [
+                    4
+                ],
+                "TooltipPassiveMS": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "140–650 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                140,
+                                170,
+                                200,
+                                230,
+                                260,
+                                290,
+                                320,
+                                350,
+                                380,
+                                410,
+                                440,
+                                470,
+                                500,
+                                530,
+                                560,
+                                590,
+                                620,
+                                650
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KogMawIcathianSurprise",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KogMawQ",
+            "name": "腐蚀唾液",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_causticspittle.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                1175
+            ],
+            "summary": "寇格魔发射一团腐蚀性的唾沫，造成魔法伤害并且在一段时间内降低目标物理防御和魔法防御。寇格魔也会增加额外的攻击速度。",
+            "description": "被动：寇格魔获得5/10/15/20/25%攻击速度。\n主动：寇格魔抛射出一团腐蚀性的唾沫，对首个命中的敌人造成80/125/170/215/260 (+90% 法术强度)魔法伤害，并削减16/20/24/28/32%物理防御和魔法防御，持续4秒。",
+            "markup": "<spellPassive>被动：</spellPassive>寇格魔获得<attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number>攻击速度</attackSpeed>。<br><br><spellActive>主动：</spellActive>寇格魔抛射出一团腐蚀性的唾沫，对首个命中的敌人造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% 法术强度)</number>魔法伤害</magicDamage>，并削减<scaleArmor><number of=\"ShredAmount\" unit=\"%\">16/20/24/28/32%</number>物理防御</scaleArmor>和<scaleMR>魔法防御</scaleMR>，持续<number of=\"ShredDuration\">4</number>秒。",
+            "levelUp": [
+                {
+                    "name": "攻击速度",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "伤害",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "削弱双防",
+                    "text": "16/20/24/28/32%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "AttackSpeed": [
+                    0.05,
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "ShredAmount": [
+                    16,
+                    20,
+                    24,
+                    28,
+                    32
+                ],
+                "ShredDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShredAmount": [
+                            15,
+                            18,
+                            21,
+                            24,
+                            27
+                        ]
+                    },
+                    "description": "被动：寇格魔获得5/10/15/20/25%攻击速度。\n主动：寇格魔抛射出一团腐蚀性的唾沫，对首个命中的敌人造成80/125/170/215/260 (+90% 法术强度)魔法伤害，并削减15/18/21/24/27%物理防御和魔法防御，持续4秒。",
+                    "markup": "<spellPassive>被动：</spellPassive>寇格魔获得<attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number>攻击速度</attackSpeed>。<br><br><spellActive>主动：</spellActive>寇格魔抛射出一团腐蚀性的唾沫，对首个命中的敌人造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% 法术强度)</number>魔法伤害</magicDamage>，并削减<scaleArmor><number of=\"ShredAmount\" unit=\"%\">15/18/21/24/27%</number>物理防御</scaleArmor>和<scaleMR>魔法防御</scaleMR>，持续<number of=\"ShredDuration\">4</number>秒。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "ShredAmount": [
+                            15,
+                            17.5,
+                            20,
+                            22.5,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+100% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 法术强度",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：寇格魔获得5/10/15/20/25%攻击速度。\n主动：寇格魔抛射出一团腐蚀性的唾沫，对首个命中的敌人造成80/125/170/215/260 (+100% 法术强度)魔法伤害，并削减15/17.5/20/22.5/25%物理防御和魔法防御，持续4秒。",
+                    "markup": "<spellPassive>被动：</spellPassive>寇格魔获得<attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number>攻击速度</attackSpeed>。<br><br><spellActive>主动：</spellActive>寇格魔抛射出一团腐蚀性的唾沫，对首个命中的敌人造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% 法术强度)</number>魔法伤害</magicDamage>，并削减<scaleArmor><number of=\"ShredAmount\" unit=\"%\">15/17.5/20/22.5/25%</number>物理防御</scaleArmor>和<scaleMR>魔法防御</scaleMR>，持续<number of=\"ShredDuration\">4</number>秒。"
+                },
+                "KIWI": {
+                    "values": {
+                        "ShredAmount": [
+                            15,
+                            18,
+                            21,
+                            24,
+                            27
+                        ]
+                    },
+                    "description": "被动：寇格魔获得5/10/15/20/25%攻击速度。\n主动：寇格魔抛射出一团腐蚀性的唾沫，对首个命中的敌人造成80/125/170/215/260 (+90% 法术强度)魔法伤害，并削减15/18/21/24/27%物理防御和魔法防御，持续4秒。",
+                    "markup": "<spellPassive>被动：</spellPassive>寇格魔获得<attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number>攻击速度</attackSpeed>。<br><br><spellActive>主动：</spellActive>寇格魔抛射出一团腐蚀性的唾沫，对首个命中的敌人造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% 法术强度)</number>魔法伤害</magicDamage>，并削减<scaleArmor><number of=\"ShredAmount\" unit=\"%\">15/18/21/24/27%</number>物理防御</scaleArmor>和<scaleMR>魔法防御</scaleMR>，持续<number of=\"ShredDuration\">4</number>秒。"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KogMawCausticSpittle",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                },
+                {
+                    "spell": "KogMawQ",
+                    "speed": 1650,
+                    "width": 70,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KogMawQMis",
+                    "speed": 1650,
+                    "width": 70,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KogMawBioArcaneBarrage",
+            "name": "生化弹幕",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_bioarcanebarrage.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                530
+            ],
+            "summary": "寇格魔的射程得到了提升，并能造成目标最大生命值一定百分比的魔法伤害命中效果。",
+            "description": "寇格魔获得130/150/170/190/210攻击距离，且普攻会造成额外3/3.75/4.5/5.25/6% (+1.5% / 100 法术强度)最大生命值的魔法伤害命中效果，持续8秒。",
+            "details": "对野怪最多可造成100魔法伤害。",
+            "markup": "寇格魔获得<number of=\"Range\">130/150/170/190/210</number>攻击距离，且普攻会造成额外<magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">3/3.75/4.5/5.25/6% (+1.5% / 100 法术强度)</number>最大生命值的魔法伤害</magicDamage><OnHit>命中效果</OnHit>，持续<number of=\"Duration\">8</number>秒。",
+            "levelUp": [
+                {
+                    "name": "距离",
+                    "text": "130/150/170/190/210"
+                },
+                {
+                    "name": "最大生命伤害",
+                    "text": "3/3.75/4.5/5.25/6%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.015
+                ],
+                "Duration": [
+                    8
+                ],
+                "MaxHealthDamage": [
+                    3,
+                    3.75,
+                    4.5,
+                    5.25,
+                    6
+                ],
+                "MonsterDamageCap": [
+                    100
+                ],
+                "Range": [
+                    130,
+                    150,
+                    170,
+                    190,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "3/3.75/4.5/5.25/6% (+1.5% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.0375,
+                                0.045,
+                                0.0525,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 法术强度",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2.5,
+                            3,
+                            3.5,
+                            4,
+                            4.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2.5/3/3.5/4/4.5% (+1.5% / 100 法术强度)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.025,
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 法术强度",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "寇格魔获得130/150/170/190/210攻击距离，且普攻会造成额外2.5/3/3.5/4/4.5% (+1.5% / 100 法术强度)最大生命值的魔法伤害命中效果，持续8秒。",
+                    "markup": "寇格魔获得<number of=\"Range\">130/150/170/190/210</number>攻击距离，且普攻会造成额外<magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.5% / 100 法术强度)</number>最大生命值的魔法伤害</magicDamage><OnHit>命中效果</OnHit>，持续<number of=\"Duration\">8</number>秒。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2,
+                            2.75,
+                            3.5,
+                            4.25,
+                            5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2/2.75/3.5/4.25/5% (+1.5% / 100 法术强度)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 法术强度",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "寇格魔获得130/150/170/190/210攻击距离，且普攻会造成额外2/2.75/3.5/4.25/5% (+1.5% / 100 法术强度)最大生命值的魔法伤害命中效果，持续8秒。",
+                    "markup": "寇格魔获得<number of=\"Range\">130/150/170/190/210</number>攻击距离，且普攻会造成额外<magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+1.5% / 100 法术强度)</number>最大生命值的魔法伤害</magicDamage><OnHit>命中效果</OnHit>，持续<number of=\"Duration\">8</number>秒。"
+                },
+                "KIWI": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2.5,
+                            3,
+                            3.5,
+                            4,
+                            4.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2.5/3/3.5/4/4.5% (+1.5% / 100 法术强度)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.025,
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 法术强度",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "寇格魔获得130/150/170/190/210攻击距离，且普攻会造成额外2.5/3/3.5/4/4.5% (+1.5% / 100 法术强度)最大生命值的魔法伤害命中效果，持续8秒。",
+                    "markup": "寇格魔获得<number of=\"Range\">130/150/170/190/210</number>攻击距离，且普攻会造成额外<magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.5% / 100 法术强度)</number>最大生命值的魔法伤害</magicDamage><OnHit>命中效果</OnHit>，持续<number of=\"Duration\">8</number>秒。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KogMawBioArcaneBarrageAttack",
+                    "speed": 1800,
+                    "width": 100,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                530
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KogMawVoidOoze",
+            "name": "虚空淤泥",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_voidooze.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                55,
+                70,
+                85,
+                100
+            ],
+            "costText": "40/55/70/85/100 魔力",
+            "range": [
+                1200
+            ],
+            "summary": "寇格魔抛射出一团特殊的分泌物，对经过上面的敌方单位造成伤害，而停留在上面的敌方单位产生减速效果并留下踪迹。",
+            "description": "寇格魔吐出一口胆汁，造成70/110/150/190/230 (+65% 法术强度)魔法伤害并留下一摊淤泥，持续3秒。留在淤泥上的敌人将减速40/45/50/55/60%。",
+            "markup": "寇格魔吐出一口胆汁，造成<magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+65% 法术强度)</number>魔法伤害</magicDamage>并留下一摊淤泥，持续<number of=\"TrailDuration\">3</number>秒。留在淤泥上的敌人将<status>减速</status><number of=\"SlowAmount\" unit=\"%\">40/45/50/55/60%</number>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "缓速",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "40/55/70/85/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "SlowAmount": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+65% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 法术强度",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "SlowAmount": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+100% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 法术强度",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "寇格魔吐出一口胆汁，造成70/110/150/190/230 (+100% 法术强度)魔法伤害并留下一摊淤泥，持续3秒。留在淤泥上的敌人将减速20/30/40/50/60%。",
+                    "markup": "寇格魔吐出一口胆汁，造成<magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+100% 法术强度)</number>魔法伤害</magicDamage>并留下一摊淤泥，持续<number of=\"TrailDuration\">3</number>秒。留在淤泥上的敌人将<status>减速</status><number of=\"SlowAmount\" unit=\"%\">20/30/40/50/60%</number>。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KogMawVoidOozeMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1360
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KogMawLivingArtillery",
+            "name": "生化巨炮",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_livingartillery.png",
+            "ranks": 3,
+            "cooldown": [
+                2,
+                1.5,
+                1
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                1300,
+                1550,
+                1800
+            ],
+            "summary": "寇格魔发射一枚射程极远的炮弹，对目标造成魔法伤害（对低生命的敌人特别有效）并使非潜行目标现形。此外，在短时间内连续使用生化巨炮，将消耗额外的魔力。",
+            "description": "寇格魔向目标区域射出酸液，造成 100/140/180 (+35/40/45% 法术强度) (+75% 额外攻击力) 加上每 1% 失去生命 0.833% 的魔法伤害 并揭露命中的敌人 2 秒。低于 40% 生命 的敌人则受到 200/280/360 (+70/80/90% 法术强度) (+150% 额外攻击力) 魔法伤害。\n在 8 秒内连续施放的射击将消耗额外 40 魔力（最大： 400 魔力）。",
+            "markup": "寇格魔向目标区域射出酸液，造成 <magicDamage><number of=\"BaseDamageCalc\">100/140/180 (+35/40/45% 法术强度) (+75% 额外攻击力)</number> 加上每 1% 失去生命 <number of=\"TooltipMissingHealthDamageAmp\" unit=\"%\">0.833%</number> 的魔法伤害</magicDamage> 并揭露命中的敌人 2 秒。低于 <healing>40% 生命</healing> 的敌人则受到 <magicDamage><number of=\"MaxDamageCalc\">200/280/360 (+70/80/90% 法术强度) (+150% 额外攻击力)</number> 魔法伤害</magicDamage>。<br><br>在 <number of=\"ManaCostDuration\">8</number> 秒内连续施放的射击将消耗额外 <scaleMana><number of=\"BaseCost\">40</number> 魔力</scaleMana>（最大： <scaleMana><number of=\"ManaCostCap\">400</number> 魔力</scaleMana>）。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "距离",
+                    "text": "1300/1550/1800"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "2/1.5/1"
+                },
+                {
+                    "name": "总魔法攻击系数",
+                    "text": "35/40/45%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "BaseCost": [
+                    40
+                ],
+                "Damage": [
+                    100,
+                    140,
+                    180
+                ],
+                "FinalDamageMult": [
+                    2
+                ],
+                "ManaCostCap": [
+                    400
+                ],
+                "ManaCostDuration": [
+                    8
+                ],
+                "MaxExtraCost": [
+                    360
+                ],
+                "MidDamageMult": [
+                    1.5
+                ],
+                "Range": [
+                    130,
+                    155,
+                    180
+                ],
+                "TooltipMissingHealthDamageAmp": [
+                    0.83333
+                ],
+                "VisionDebuffDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "BaseDamageCalc": {
+                    "text": "100/140/180 (+35/40/45% 法术强度) (+75% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35/40/45% 法术强度",
+                            "values": [
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 额外攻击力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "200/280/360 (+70/80/90% 法术强度) (+150% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                280,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/80/90% 法术强度",
+                            "values": [
+                                0.7,
+                                0.8,
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 额外攻击力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MidDamageCalc": {
+                    "text": "150/210/270 (+52.5/60/67.5% 法术强度) (+112.5% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                210,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "52.5/60/67.5% 法术强度",
+                            "values": [
+                                0.525,
+                                0.6,
+                                0.675
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "112.5% 额外攻击力",
+                            "values": [
+                                1.125
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.55,
+                            0.6,
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamageCalc": {
+                            "text": "100/140/180 (+55/60/65% 法术强度) (+75% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55/60/65% 法术强度",
+                                    "values": [
+                                        0.55,
+                                        0.6,
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% 额外攻击力",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageCalc": {
+                            "text": "200/280/360 (+110/120/130% 法术强度) (+150% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        280,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110/120/130% 法术强度",
+                                    "values": [
+                                        1.1,
+                                        1.2,
+                                        1.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% 额外攻击力",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MidDamageCalc": {
+                            "text": "150/210/270 (+82.5/90/97.5% 法术强度) (+112.5% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        210,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "82.5/90/97.5% 法术强度",
+                                    "values": [
+                                        0.825,
+                                        0.9,
+                                        0.975
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "112.5% 额外攻击力",
+                                    "values": [
+                                        1.125
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "寇格魔向目标区域射出酸液，造成 100/140/180 (+55/60/65% 法术强度) (+75% 额外攻击力) 加上每 1% 失去生命 0.833% 的魔法伤害 并揭露命中的敌人 2 秒。低于 40% 生命 的敌人则受到 200/280/360 (+110/120/130% 法术强度) (+150% 额外攻击力) 魔法伤害。\n在 8 秒内连续施放的射击将消耗额外 40 魔力（最大： 400 魔力）。",
+                    "markup": "寇格魔向目标区域射出酸液，造成 <magicDamage><number of=\"BaseDamageCalc\">100/140/180 (+55/60/65% 法术强度) (+75% 额外攻击力)</number> 加上每 1% 失去生命 <number of=\"TooltipMissingHealthDamageAmp\" unit=\"%\">0.833%</number> 的魔法伤害</magicDamage> 并揭露命中的敌人 2 秒。低于 <healing>40% 生命</healing> 的敌人则受到 <magicDamage><number of=\"MaxDamageCalc\">200/280/360 (+110/120/130% 法术强度) (+150% 额外攻击力)</number> 魔法伤害</magicDamage>。<br><br>在 <number of=\"ManaCostDuration\">8</number> 秒内连续施放的射击将消耗额外 <scaleMana><number of=\"BaseCost\">40</number> 魔力</scaleMana>（最大： <scaleMana><number of=\"ManaCostCap\">400</number> 魔力</scaleMana>）。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1300,
+                1550,
+                1800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "超强输出",
+        "自动普攻"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01211
+        }
+    ],
+    "attack": {
+        "castTime": 0.24996002,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KogMawBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "KogMawCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "KogMawBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

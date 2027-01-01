@@ -1,0 +1,685 @@
+{
+    "id": 60075,
+    "alias": "Jade_Nasus",
+    "name": "Νάσους",
+    "title": "Ο Φύλακας της Άμμου",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60075.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 56.8,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.48,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 500,
+        "healthPerLevel": 90,
+        "healthRegen": 1.6800001,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 245,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NasusPassive",
+            "name": "Θεριστής Ψυχών",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_souleater.png",
+            "ranks": 1,
+            "summary": "Ο Νάσους απορροφά την πνευματική ενέργεια των εχθρών, κερδίζοντας παραπάνω Αρπαγή Ζωής.",
+            "description": "Ο Νάσους αποστραγγίζει την πνευματική ενέργεια των εχθρών του, αποκτώντας επιπλέον 10/15/20% (Επίπεδο 1/6/11) Αρπαγή Ζωής.",
+            "markup": "Ο Νάσους αποστραγγίζει την πνευματική ενέργεια των εχθρών του, αποκτώντας επιπλέον <number of=\"LifeSteal\" times=\"100\" unit=\"%\">10/15/20% (Επίπεδο 1/6/11)</number> Αρπαγή Ζωής.",
+            "formulas": {
+                "LifeSteal": {
+                    "text": "10/15/20% (Επίπεδο 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NasusQ",
+            "name": "Χτύπημα Απορρόφησης",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_siphoningstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Μάνα",
+            "range": [
+                255
+            ],
+            "summary": "Ο Νάσους χτυπά τον αντίπαλό του προκαλώντας του ζημιά, ενώ αυξάνει τη δύναμη των μελλοντικών Χτυπημάτων Απορρόφησης αν σκοτώσει το στόχο του.",
+            "description": "Η επόμενη επίθεση του Νάσους προκαλεί 30/50/70/90/110 (+100% Ζημιάς Επίθεσης) (+1 ανά στοίβα) Σωματική Ζημιά. Όταν σκοτώνεται ένας εχθρός με αυτή την επίθεση, η ζημιά της αυξάνεται μόνιμα κατά 3, ενώ αυξάνεται και σε 6 εναντίον Ηρώων, μεγάλων υπηρετών και μεγάλων τεράτων.",
+            "markup": "Η επόμενη επίθεση του Νάσους προκαλεί <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% Ζημιάς Επίθεσης) (+1 ανά στοίβα)</number> Σωματική Ζημιά</physicalDamage>. Όταν σκοτώνεται ένας εχθρός με αυτή την επίθεση, η ζημιά της αυξάνεται μόνιμα κατά <number of=\"BasicStacks\">3</number>, ενώ αυξάνεται και σε <number of=\"BigStacks\">6</number> εναντίον Ηρώων, μεγάλων υπηρετών και μεγάλων τεράτων.",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BasicStacks": [
+                    3
+                ],
+                "BigStacks": [
+                    6
+                ],
+                "BonusDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/50/70/90/110 (+100% Ζημιάς Επίθεσης) (+1 ανά στοίβα)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 ανά στοίβα",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{d7740e71}": {
+                    "text": "60/100/140/180/220 (+200% Ζημιάς Επίθεσης) (+1 ανά στοίβα)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "60/100/140/180/220",
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 ανά στοίβα",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                255
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NasusW",
+            "name": "Σάπισμα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_wither.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                700
+            ],
+            "summary": "Ο Νάσους γερνά τον στόχο του και μειώνει την Ταχύτητα Κίνησης και Επίθεσής του με την πάροδο του χρόνου.",
+            "description": "Ο Νάσους προκαλεί τη γήρανση του στοχευμένου Ήρωα για 5 δευτ. Αρχικά, Επιβραδύνει την Ταχύτητα Κίνησής του κατά 35%, ποσοστό που αυξάνεται σε 47/59/71/83/95%, και την Ταχύτητα Επίθεσής του κατά 17.5%, ποσοστό που αυξάνεται σε 23.5/29.5/35.5/41.5/47.5% για τη διάρκεια της επίδρασης.",
+            "markup": "<mainText>Ο Νάσους προκαλεί τη γήρανση του στοχευμένου Ήρωα για <number of=\"Duration\">5</number> δευτ. Αρχικά, <status>Επιβραδύνει</status> την Ταχύτητα Κίνησής του κατά <number of=\"SlowBase\" unit=\"%\">35%</number>, ποσοστό που αυξάνεται σε <number of=\"MaxSlowTooltipOnly\" unit=\"%\">47/59/71/83/95%</number>, και την Ταχύτητα Επίθεσής του κατά <number of=\"{e98773b5}\" unit=\"%\">17.5%</number>, ποσοστό που αυξάνεται σε <number of=\"{99eb5a88}\" unit=\"%\">23.5/29.5/35.5/41.5/47.5%</number> για τη διάρκεια της επίδρασης.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Μέγιστη Επιβράδυνση",
+                    "text": "47/59/71/83/95%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "AttackSpeedSlowMult": [
+                    0.5
+                ],
+                "BBASpeedMod": [
+                    -0.175
+                ],
+                "BBBonusASpeedMod": [
+                    -0.015,
+                    -0.03,
+                    -0.045,
+                    -0.06,
+                    -0.075
+                ],
+                "BBBonusSpeedMod": [
+                    -0.03,
+                    -0.06,
+                    -0.09,
+                    -0.12,
+                    -0.15
+                ],
+                "BBSpeedMod": [
+                    -0.35
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxSlowTooltipOnly": [
+                    47,
+                    59,
+                    71,
+                    83,
+                    95
+                ],
+                "SlowBase": [
+                    35
+                ]
+            },
+            "formulas": {
+                "{99eb5a88}": {
+                    "text": "23.5/29.5/35.5/41.5/47.5",
+                    "parts": [
+                        {
+                            "values": [
+                                23.5,
+                                29.5,
+                                35.5,
+                                41.5,
+                                47.5
+                            ]
+                        }
+                    ]
+                },
+                "{e98773b5}": {
+                    "text": "17.5",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NasusE",
+            "name": "Πνευματική φωτιά",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_spiritfire.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 Μάνα",
+            "range": [
+                650
+            ],
+            "summary": "Ο Νάσους εξαπολύει ένα πνεύμα φωτιάς σε μια τοποθεσία προκαλώντας ζημιά, ενώ μειώνει και την Θωράκιση των εχθρών που στέκονται πάνω του.",
+            "description": "Ο Νάσους εξαπολύει ένα πνεύμα φωτιάς σε μια στοχευμένη τοποθεσία προκαλώντας 55/95/135/175/215 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά στην αρχή.\nΓια τα επόμενα 5 δευτ., η Θωράκιση των εχθρών στην περιοχή μειώνεται κατά 20/25/30/35/40, ενώ δέχονται 11/19/27/35/43 (+12% μπόνους Ισχύος Ικανότητας) επιπλέον Μαγική Ζημιά κάθε δευτερόλεπτο.",
+            "markup": "<mainText>Ο Νάσους εξαπολύει ένα πνεύμα φωτιάς σε μια στοχευμένη τοποθεσία προκαλώντας <magicDamage><number of=\"InitialDamage\">55/95/135/175/215 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> στην αρχή.<br><br>Για τα επόμενα <number of=\"Duration\">5</number> δευτ., η <status>Θωράκιση των εχθρών στην περιοχή μειώνεται</status> κατά <number of=\"TotalArmorShred\">20/25/30/35/40</number>, ενώ δέχονται <magicDamage><number of=\"{8ceed52a}\">11/19/27/35/43 (+12% μπόνους Ισχύος Ικανότητας)</number> επιπλέον Μαγική Ζημιά</magicDamage> κάθε δευτερόλεπτο.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Αρχική ζημιά",
+                    "text": "55/95/135/175/215"
+                },
+                {
+                    "name": "Ζημιά ανά δευτερόλεπτο",
+                    "text": "11/19/27/35/43"
+                },
+                {
+                    "name": "Μείωση Θωράκισης",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "InitialDamages": [
+                    55,
+                    95,
+                    135,
+                    175,
+                    215
+                ],
+                "TickDamage": [
+                    11,
+                    19,
+                    27,
+                    35,
+                    43
+                ],
+                "TotalArmorShred": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "55/95/135/175/215 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                135,
+                                175,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "55/95/135/175/215 (+60% μπόνους Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                135,
+                                175,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "60% μπόνους Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{8ceed52a}": {
+                    "text": "11/19/27/35/43 (+12% μπόνους Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                11,
+                                19,
+                                27,
+                                35,
+                                43
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "12% μπόνους Ισχύος Ικανότητας",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NasusR",
+            "name": "Οργή της Άμμου",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_avatarofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "summary": "Ο Νάσους εξαπολύει μια πανίσχυρη αμμοθύελλα που χτυπά αλύπητα τους κοντινούς εχθρούς. Ενώ μαίνεται η θύελλα, αποκτά επιπλέον Ζωή, Εμβέλεια Επίθεσης, εμβέλειες χρήσης και απορροφά τη μέγιστη Ζωή των κοντινών εχθρών, την οποία μετατρέπει σε μπόνους ζημιά για όσο διαρκεί η ικανότητα.",
+            "description": "Ο Νάσους ενδυναμώνεται μέσα στην αμμοθύελλα για 15 δευτερόλεπτα. Η μέγιστη Ζωή του αυξάνεται κατά 300/450/600, η Εμβέλεια Επίθεσης κατά 50 και οι Εμβέλειες Χρήσης των ικανοτήτων του κατά 100.\nΕνώ μαίνεται η θύελλα, προκαλεί Μαγική Ζημιά ίση με το 3/4/5% (+1% / 100 Ισχύος Ικανότητας) της Μέγιστης Ζωής του εχθρού (έως 240 ζημιά ανά δευτερόλεπτο) και μετατρέπει το 5% σε μπόνους Ζημιά Επίθεσης.",
+            "markup": "Ο Νάσους ενδυναμώνεται μέσα στην αμμοθύελλα για <number of=\"Duration\">15</number> δευτερόλεπτα. Η <scaleHealth>μέγιστη Ζωή του αυξάνεται κατά <number of=\"BonusHealth\">300/450/600</number></scaleHealth>, η Εμβέλεια Επίθεσης κατά <number of=\"AttackRangeIncrease\">50</number> και οι Εμβέλειες Χρήσης των ικανοτήτων του κατά 100.<br><br>Ενώ μαίνεται η θύελλα, προκαλεί <magicDamage>Μαγική Ζημιά ίση με το <number of=\"DamageCalc\" times=\"100\" unit=\"%\">3/4/5% (+1% / 100 Ισχύος Ικανότητας)</number> της Μέγιστης Ζωής του εχθρού</magicDamage> (έως <number of=\"MaxDamageCap\">240</number> ζημιά ανά δευτερόλεπτο) και μετατρέπει το <number of=\"DamageToAD\" times=\"100\" unit=\"%\">5%</number> σε μπόνους <physicalDamage>Ζημιά Επίθεσης</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Μπόνους Ζωή",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "% Μέγιστης Ζωής",
+                    "text": "3/4/5%"
+                }
+            ],
+            "values": {
+                "AOEDamagePercent": [
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "DamageToAD": [
+                    0.05
+                ],
+                "Duration": [
+                    15
+                ],
+                "MaxDamageCap": [
+                    240
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "3/4/5% (+1% / 100 Ισχύος Ικανότητας)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 Ισχύος Ικανότητας",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Ανθεκτικότητα",
+        "Σούπερ Carry"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NasusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NasusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NasusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

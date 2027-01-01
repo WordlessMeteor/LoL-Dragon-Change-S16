@@ -1,0 +1,641 @@
+{
+    "id": 60024,
+    "alias": "Jade_Jax",
+    "name": "Jax",
+    "title": "เทพศาสตราวุธ",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60024.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.5,
+        "armorPerLevel": 3.2,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 83,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 265,
+        "manaPerLevel": 35,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 350,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JaxPassive",
+            "name": "Equipment Mastery",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_masterofarms.png",
+            "ranks": 1,
+            "summary": "Jax ได้รับโบนัสพลังชีวิตตามโบนัสพลังโจมตีและพลังเวทจากไอเทม",
+            "description": "Jax ได้รับพลังชีวิตสูงสุด 3 หน่วยต่อโบนัสพลังโจมตีหนึ่งหน่วย และได้รับพลังชีวิตสูงสุด 2 หน่วยต่อโบนัสพลังเวทหนึ่งหน่วยจากไอเทม\nโบนัสปัจจุบัน: พลังชีวิตสูงสุด @f1.0@ หน่วย",
+            "markup": "Jax ได้รับ<healing>พลังชีวิตสูงสุด <number of=\"HealthPerAD\">3</number> หน่วย</healing>ต่อโบนัสพลังโจมตีหนึ่งหน่วย และได้รับ<healing>พลังชีวิตสูงสุด <number of=\"HealthPerAP\">2</number> หน่วย</healing>ต่อโบนัสพลังเวทหนึ่งหน่วยจากไอเทม<br><br>โบนัสปัจจุบัน: <healing>พลังชีวิตสูงสุด @f1.0@ หน่วย</healing>",
+            "values": {
+                "HealthPerAD": [
+                    3
+                ],
+                "HealthPerAP": [
+                    2
+                ]
+            },
+            "live": [
+                "f1.0"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JaxQ",
+            "name": "Leap Strike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_relentlessassault.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                14,
+                11,
+                8,
+                5
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 มานา",
+            "range": [
+                700
+            ],
+            "summary": "Jax กระโดดและโจมตี",
+            "description": "Jax กระโดดไปหาเป้าหมาย สร้างความเสียหายเวท 50/75/100/125/150 (+80% พลังเวท) (+100% โบนัสพลังโจมตี) หน่วยหากเป้าหมายเป็นศัตรู",
+            "markup": "Jax กระโดดไปหาเป้าหมาย สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">50/75/100/125/150 (+80% พลังเวท) (+100% โบนัสพลังโจมตี)</number> หน่วย</magicDamage>หากเป้าหมายเป็นศัตรู",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "17/14/11/8/5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+80% พลังเวท) (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JaxW",
+            "name": "Empower",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_empower.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 มานา",
+            "range": [
+                300
+            ],
+            "summary": "การโจมตีครั้งถัดไปหรือ Leap Strike ของ Jax จะเป็นการสร้างโบนัสความเสียหาย และสร้างความเสียหายให้กับศัตรูใกล้เคียง",
+            "description": "Jax ชาร์จพลังใส่อาวุธของเขา ทำให้การโจมตีปกติหรือ Leap Strike ครั้งถัดไป จะสร้างความเสียหายเวทเพิ่มเติม 40/60/80/100/120 (+20% พลังเวท) (+20% โบนัสพลังโจมตี) หน่วยให้กับเป้าหมายและศัตรูใกล้เคียง",
+            "markup": "Jax ชาร์จพลังใส่อาวุธของเขา ทำให้การโจมตีปกติหรือ Leap Strike ครั้งถัดไป จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"TotalDamage\">40/60/80/100/120 (+20% พลังเวท) (+20% โบนัสพลังโจมตี)</number> หน่วย</magicDamage>ให้กับเป้าหมายและศัตรูใกล้เคียง",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.2
+                ],
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "40/60/80/100/120 (+20% พลังเวท) (+20% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% พลังเวท",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% โบนัสพลังโจมตี",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+20% พลังเวท) (+20% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% พลังเวท",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% โบนัสพลังโจมตี",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JaxE",
+            "name": "Counter Strike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_disarm.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 มานา",
+            "range": [
+                300
+            ],
+            "summary": "Jax เข้าสู่กระบวนท่าเชิงรับ หลบหลีกการโจมตีปกติที่เข้ามาทั้งหมด และลดความเสียหายจากสกิลวงกว้าง จากนั้นเขาจะสตันและสร้างความเสียหายแก่ศัตรูโดยรอบ",
+            "description": "Jax เข้าสู่กระบวนท่าเชิงรับได้สูงสุด 2 วินาที หลบการโจมตีปกติและลดความเสียหายจากสกิลวงกว้างลง 25% สกิลนี้จะกดใช้ซ้ำโดยอัตโนมัติเมื่อหมดเวลา\nกดใช้ซ้ำ: Jax สร้างความเสียหายกายภาพ 50/75/100/125/150 (+50% โบนัสพลังโจมตี) หน่วย และสตันศัตรูใกล้เคียงเป็นเวลา 1 วินาที\nความเสียหายนี้จะเพิ่มขึ้น 20% ตามจำนวนการโจมตีที่ Jax หลบได้ สูงสุดที่ 100/150/200/250/300 (+100% โบนัสพลังโจมตี) หน่วย",
+            "markup": "Jax เข้าสู่กระบวนท่าเชิงรับได้สูงสุด <number of=\"DodgeDuration\">2</number> วินาที หลบการโจมตีปกติและลดความเสียหายจากสกิลวงกว้างลง <number of=\"AoEDamageReduction\" unit=\"%\">25%</number> สกิลนี้จะ<recast>กดใช้ซ้ำ</recast>โดยอัตโนมัติเมื่อหมดเวลา<br><br><recast>กดใช้ซ้ำ</recast>: Jax สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">50/75/100/125/150 (+50% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และ<status>สตัน</status>ศัตรูใกล้เคียงเป็นเวลา <number of=\"StunDuration\">1</number> วินาที <br><br>ความเสียหายนี้จะเพิ่มขึ้น <number of=\"PercentIncreasedPerDodge\" times=\"100\" unit=\"%\">20%</number> ตามจำนวนการโจมตีที่ Jax หลบได้ สูงสุดที่ <physicalDamage><number of=\"MaxDamage\">100/150/200/250/300 (+100% โบนัสพลังโจมตี)</number></physicalDamage> หน่วย",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AoEDamageReduction": [
+                    25
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "DamageRadius": [
+                    375
+                ],
+                "DodgeDuration": [
+                    2
+                ],
+                "MaxDodgesForDamageIncrease": [
+                    5
+                ],
+                "PercentIncreasedPerDodge": [
+                    0.2
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "100/150/200/250/300 (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+50% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% โบนัสพลังโจมตี",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JaxR",
+            "name": "Relentless Assault",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_coupdegrace.png",
+            "ranks": 3,
+            "costText": "ติดตัว",
+            "summary": "Jax ได้รับความเร็วโจมตีเมื่อเขาโจมตี การโจมตีติดต่อกันครบทุก ๆ สามครั้งจะสร้างโบนัสความเสียหาย",
+            "description": "ติดตัว: Jax ได้รับความเร็วโจมตี 6/10/14% จากการโจมตีแต่ละครั้ง สแตคได้สูงสุด 10 ครั้ง การโจมตีติดต่อกันครบทุกสามครั้งจะสร้างความเสียหายเวทเพิ่มเติม 140/170/200 (+70% พลังเวท) หน่วย",
+            "markup": "<spellPassive>ติดตัว</spellPassive>: Jax ได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">6/10/14%</number></attackSpeed> จากการโจมตีแต่ละครั้ง สแตคได้สูงสุด <number of=\"MaxStacks\">10</number> ครั้ง การโจมตีติดต่อกันครบทุกสามครั้งจะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"OnHitDamage\">140/170/200 (+70% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเร็วโจมตี",
+                    "text": "6/10/14%"
+                },
+                {
+                    "name": "ความเสียหายจากเอฟเฟกต์ติดตัว",
+                    "text": "140/170/200"
+                }
+            ],
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.06,
+                    0.1,
+                    0.14
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveAPRatio": [
+                    0.7
+                ],
+                "PassiveBaseDamage": [
+                    140,
+                    170,
+                    200
+                ],
+                "PassiveFallOffTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "140/170/200 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "นักดวล",
+        "โจมตีปกติ"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JaxBasicAttack",
+            "probability": 1,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JaxCritAttack",
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower2",
+            "spellSpeed": 400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

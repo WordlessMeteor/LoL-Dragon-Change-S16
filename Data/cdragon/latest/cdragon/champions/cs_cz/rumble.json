@@ -1,0 +1,943 @@
+{
+    "id": 68,
+    "alias": "Rumble",
+    "name": "Rumble",
+    "title": "Sestrojený postrach",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/68.png",
+    "resource": "Horko",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.85,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.55,
+        "mana": 150,
+        "moveSpeed": 345,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RumbleHeatSystem",
+            "name": "Titán ze smetiště",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_junkyardtitan1.png",
+            "ranks": 1,
+            "summary": "Každé kouzlo, které Rumble sešle, zvyšuje jeho hodnotu horka. Jakmile dosáhne 50 % horka, ocitne se na rizikové úrovni, která všem jeho základním schopnostem přidává bonusové účinky. Když dosáhne hranice 100 %, začne se přehřívat. Získá tím bonus k rychlosti útoků a jeho základní útoky způsobují bonusové poškození, po dobu několika sekund však nemůže sesílat žádná kouzla.",
+            "description": "Rumblovy schopnosti vytvářejí jednotky horka. Po nashromáždění více než 50 jednotek horka se ocitne na rizikové úrovni a jeho základní schopnosti budou mít bonusové efekty. Když dosáhne 150 jednotek horka, na 4 sek. se přehřeje.\nPo dobu přehřátí je Rumble umlčený, získává však 30–100% (Úroveň 1–18) k rychlosti útoků a jeho útoky způsobují dodatečné magické poškození ve výši 5–40 (Úroveň 1–18) (+25% SS) bodů plus 4% maximálního zdraví.\nPoškození odvíjející se od procenta zdraví může příšerám způsobit maximálně 90–175 (Úroveň 1–18) bodů poškození.",
+            "markup": "Rumblovy schopnosti vytvářejí jednotky <keywordMajor>horka</keywordMajor>. Po nashromáždění více než <keywordMajor><number of=\"DangerZoneHeat\">50</number> jednotek horka</keywordMajor> se ocitne na <keywordMajor>rizikové úrovni</keywordMajor> a jeho základní schopnosti budou mít bonusové efekty. Když dosáhne <keywordMajor><number of=\"OverheatingHeat\">150</number> jednotek horka</keywordMajor>, na <number of=\"OverheatDuration\">4</number> sek. se přehřeje. <br><br>Po dobu přehřátí je Rumble <status>umlčený</status>, získává však <attackSpeed><number of=\"OverheatAS\" times=\"100\" unit=\"%\">30–100% (Úroveň 1–18)</number> k rychlosti útoků</attackSpeed> a jeho útoky způsobují dodatečné <magicDamage>magické poškození ve výši <number of=\"TotalBaseDamage\">5–40 (Úroveň 1–18) (+25% SS)</number> bodů plus <number of=\"OverheatPercBonusDamage\" times=\"100\" unit=\"%\">4%</number> maximálního zdraví</magicDamage>.<br><br><rules>Poškození odvíjející se od procenta zdraví může příšerám způsobit maximálně <number of=\"MonsterCapScaling\">90–175 (Úroveň 1–18)</number> bodů poškození. </rules>",
+            "values": {
+                "DangerZoneHeat": [
+                    50
+                ],
+                "HeatDecayPerS": [
+                    -10
+                ],
+                "MonsterCap": [
+                    80
+                ],
+                "OverheatDuration": [
+                    4
+                ],
+                "OverheatPercBonusDamage": [
+                    0.04
+                ],
+                "OverheatingHeat": [
+                    150
+                ]
+            },
+            "formulas": {
+                "MonsterCapScaling": {
+                    "text": "90–175 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                93.6,
+                                97.375,
+                                101.325,
+                                105.45,
+                                109.75,
+                                114.225,
+                                118.875,
+                                123.7,
+                                128.7,
+                                133.875,
+                                139.225,
+                                144.75,
+                                150.45,
+                                156.325,
+                                162.375,
+                                168.6,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "OverheatAS": {
+                    "text": "30–100% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.329647,
+                                0.360735,
+                                0.393265,
+                                0.427235,
+                                0.462647,
+                                0.4995,
+                                0.537794,
+                                0.577529,
+                                0.618706,
+                                0.661324,
+                                0.705382,
+                                0.750882,
+                                0.797824,
+                                0.846206,
+                                0.896029,
+                                0.947294,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalBaseDamage": {
+                    "text": "5–40 (Úroveň 1–18) (+25% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.05882,
+                                9.11765,
+                                11.1765,
+                                13.2353,
+                                15.2941,
+                                17.3529,
+                                19.4118,
+                                21.4706,
+                                23.5294,
+                                25.5882,
+                                27.6471,
+                                29.7059,
+                                31.7647,
+                                33.8235,
+                                35.8824,
+                                37.9412,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SS",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RumbleFlameThrower",
+            "name": "Plamenomet",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_flamespitter.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 bodů horka",
+            "range": [
+                600
+            ],
+            "summary": "Rumble zapálí protivníky, které má před sebou. Na 3 sekundy tak způsobí magické poškození každému v kuželové výseči. Míra poškození je větší, pokud je množství horka na rizikové úrovni.",
+            "description": "Rumble zažehne svůj plamenomet a během 3 sek. jím způsobí magické poškození ve výši 50/75/100/125/150 (+105% SS) bodů plus 6/6.5/7/7.5/8% maximálního zdraví, vůči poskokům se tato hodnota snižuje na 70%.\nRiziková úroveň: Poškození se zvýší na 75/112.5/150/187.5/225 (+157.5% SS) bodů plus 9/9.75/10.5/11.25/12% maximálního zdraví.\nPoškození odvíjející se od procenta zdraví může příšerám způsobit maximálně 65–300 (Úroveň 1–18) bodů poškození.",
+            "markup": "Rumble zažehne svůj plamenomet a během <number of=\"FlamespitterDuration\">3</number> sek. jím způsobí <magicDamage>magické poškození ve výši <number of=\"FlatDamage\">50/75/100/125/150 (+105% SS)</number> bodů plus <number of=\"HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8%</number> maximálního zdraví</magicDamage>, vůči poskokům se tato hodnota snižuje na <attention><number of=\"MinionMod\" times=\"100\" unit=\"%\">70%</number></attention>.<br><br><keywordMajor>Riziková úroveň:</keywordMajor> Poškození se zvýší na <magicDamage><number of=\"EmpoweredDamage\">75/112.5/150/187.5/225 (+157.5% SS)</number> bodů plus <number of=\"EmpoweredHealth\" times=\"100\" unit=\"%\">9/9.75/10.5/11.25/12%</number> maximálního zdraví</magicDamage>.<br><br><rules>Poškození odvíjející se od procenta zdraví může příšerám způsobit maximálně <number of=\"MonsterCap\">65–300 (Úroveň 1–18)</number> bodů poškození. </rules>",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "% maximálního zdraví",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BurnDuration": [
+                    0.6
+                ],
+                "DebuffTicks": [
+                    3
+                ],
+                "FlamespitterDuration": [
+                    3
+                ],
+                "HealthDamage": [
+                    0.06,
+                    0.065,
+                    0.07,
+                    0.075,
+                    0.08
+                ],
+                "InitialHeatCost": [
+                    20
+                ],
+                "MinionMod": [
+                    0.7
+                ],
+                "OverheatMulti": [
+                    1.5
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TotalTicks": [
+                    12
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "75/112.5/150/187.5/225 (+157.5% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "157.5% SS",
+                            "values": [
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredHealth": {
+                    "text": "9/9.75/10.5/11.25/12%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09,
+                                0.0975,
+                                0.105,
+                                0.1125,
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamage": {
+                    "text": "50/75/100/125/150 (+105% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% SS",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "35/52.5/70/87.5/105 (+73.5% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                52.5,
+                                70,
+                                87.5,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "73.5% SS",
+                            "values": [
+                                0.735
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "65–300 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                74.9529,
+                                85.3897,
+                                96.3103,
+                                107.715,
+                                119.603,
+                                131.975,
+                                144.831,
+                                158.171,
+                                171.994,
+                                186.301,
+                                201.093,
+                                216.368,
+                                232.126,
+                                248.369,
+                                265.096,
+                                282.306,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RumbleShield",
+            "name": "Štít ze šrotu",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_scrapshield.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 bodů horka",
+            "range": [
+                20
+            ],
+            "summary": "Rumble aktivuje štít, který jej chrání před poškozením a na krátkou dobu jej výrazně zrychluje. Síla štítu a míra zrychlení jsou větší, pokud je množství horka na rizikové úrovni.",
+            "description": "Rumble před sebe vyhodí bariéru, která mu na 1.5 sek. poskytne štít o síle 25/55/85/115/145 (+30% SS) (+4% maximálního zdraví) bodů a na 1 sek. 10/15/20/25/30% k rychlosti pohybu.\nRiziková úroveň: Bariéra poskytuje štít o síle 37.5/82.5/127.5/172.5/217.5 (+45% SS) (+6% maximálního zdraví) bodů a 15/22.5/30/37.5/45% k rychlosti pohybu.",
+            "markup": "Rumble před sebe vyhodí bariéru, která mu na <number of=\"ShieldDuration\">1.5</number> sek. poskytne <shield>štít o síle <number of=\"TotalShield\">25/55/85/115/145 (+30% SS) (+4% maximálního zdraví)</number> bodů</shield> a na <number of=\"MoveSpeedDuration\">1</number> sek. <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number> k rychlosti pohybu</speed>.<br><br><keywordMajor>Riziková úroveň:</keywordMajor> Bariéra poskytuje <shield>štít o síle <number of=\"EmpoweredShield\">37.5/82.5/127.5/172.5/217.5 (+45% SS) (+6% maximálního zdraví)</number> bodů</shield> a <speed><number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">15/22.5/30/37.5/45%</number> k rychlosti pohybu</speed>.",
+            "levelUp": [
+                {
+                    "name": "Síla štítu",
+                    "text": "25/55/85/115/145"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "10/15/20/25/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseShield": [
+                    25,
+                    55,
+                    85,
+                    115,
+                    145
+                ],
+                "HealthShield": [
+                    0.04
+                ],
+                "HeatCost": [
+                    20
+                ],
+                "MoveSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "15/22.5/30/37.5/45%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.225,
+                                0.3,
+                                0.375,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredShield": {
+                    "text": "37.5/82.5/127.5/172.5/217.5 (+45% SS) (+6% maximálního zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                37.5,
+                                82.5,
+                                127.5,
+                                172.5,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SS",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% maximálního zdraví",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "25/55/85/115/145 (+30% SS) (+4% maximálního zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                55,
+                                85,
+                                115,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% maximálního zdraví",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RumbleGrenade",
+            "name": "Elektrická harpuna",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_electroharpoon.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 bodů horka",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                6
+            ],
+            "range": [
+                850
+            ],
+            "summary": "Rumble vystřelí harpunu, která zasáhne cíl elektrickým proudem. Způsobí mu tak magické poškození a sníží mu rychlost pohybu a hodnotu odolnosti vůči magii. Rumble u sebe může mít až 2 harpuny najednou. Míra poškození a zpomalení je větší, pokud je množství horka na rizikové úrovni.",
+            "description": "Rumble vystřelí elektrickou harpunu, která cíli způsobí 55/80/105/130/155 (+50% SS) bodů magického poškození, na 2 sek. jej zpomalí o 15/20/25/30/35% a na 4 sek. mu sníží hodnotu odolnosti vůči magii o 10/12/14/16/18%.\nPokud zasáhne nepřítele, který byl touto schopností již zpomalený, zvýší se síla zpomalení na 30/40/50/60/70% a odolnost vůči magii se sníží o 20/24/28/32/36%.\nRiziková úroveň: Harpuna způsobí 82.5/120/157.5/195/232.5 (+75% SS) bodů magického poškození a míra zpomalení a snížení odolnosti vůči magii vzroste o 50 %.",
+            "markup": "Rumble vystřelí elektrickou harpunu, která cíli způsobí <magicDamage><number of=\"TotalDamage\">55/80/105/130/155 (+50% SS)</number> bodů magického poškození</magicDamage>, na <number of=\"SlowDuration\">2</number> sek. jej <status>zpomalí</status> o <number of=\"BaseSlowAmount\" unit=\"%\">15/20/25/30/35%</number> a na <number of=\"ShredDuration\">4</number> sek. mu sníží hodnotu <scaleMR>odolnosti vůči magii</scaleMR> o <number of=\"PercMagicPen\" times=\"100\" unit=\"%\">10/12/14/16/18%</number>.<br><br>Pokud zasáhne nepřítele, který byl touto schopností již <status>zpomalený</status>, zvýší se síla <status>zpomalení</status> na <number of=\"EmpoweredSlowAmount\" unit=\"%\">30/40/50/60/70%</number> a <scaleMR>odolnost vůči magii</scaleMR> se sníží o <number of=\"EnhancedMagicPen\" times=\"100\" unit=\"%\">20/24/28/32/36%</number>.<br><br><keywordMajor>Riziková úroveň:</keywordMajor> Harpuna způsobí <magicDamage><number of=\"EmpDamage\">82.5/120/157.5/195/232.5 (+75% SS)</number> bodů magického poškození</magicDamage> a míra <status>zpomalení</status> a snížení <scaleMR>odolnosti vůči magii</scaleMR> vzroste o 50 %.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Snížení odolnosti vůči magii",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ],
+                "BaseSlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "EmpoweredSlowAmount": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "EnhancedMagicPen": [
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36
+                ],
+                "FirstCastHeatCost": [
+                    20
+                ],
+                "PercMagicPen": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "SecondCastHeatCost": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "EmpDamage": {
+                    "text": "82.5/120/157.5/195/232.5 (+75% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                82.5,
+                                120,
+                                157.5,
+                                195,
+                                232.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SS",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/80/105/130/155 (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RumbleGrenadeMissile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "RumbleGrenadeMissileDangerZone",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RumbleCarpetBomb",
+            "name": "Vyrovnávač",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                105,
+                80
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                1750
+            ],
+            "summary": "Rumble vystřelí několik raket, které vytvoří ohnivou stěnu, jež poškozuje a zpomaluje nepřátele.",
+            "description": "Rumble vystřelí řadu raket a vytvoří tak na 4.5 sek. hořící pás země, který zpomaluje nepřátele o 35% a způsobuje jim 120/200/280 (+48% SS) bodů magického poškození za sekundu.\nRumble může směr tohoto pásu ovládat kliknutím a potažením během sesílání schopnosti.",
+            "markup": "Rumble vystřelí řadu raket a vytvoří tak na <number of=\"TrailDuration\">4.5</number> sek. hořící pás země, který <status>zpomaluje</status> nepřátele o <number of=\"SlowAmount\" unit=\"%\">35%</number> a způsobuje jim <magicDamage><number of=\"DamagePerSecond\">120/200/280 (+48% SS)</number> bodů magického poškození</magicDamage> za sekundu.<br><br>Rumble může směr tohoto pásu ovládat kliknutím a potažením během sesílání schopnosti.",
+            "levelUp": [
+                {
+                    "name": "Poškození za sekundu",
+                    "text": "120/200/280"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "130/105/80"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    120,
+                    200,
+                    280
+                ],
+                "BurnLingerTime": [
+                    1
+                ],
+                "MaxBurnSeconds": [
+                    5
+                ],
+                "NumMissiles": [
+                    6
+                ],
+                "SlowAmount": [
+                    35
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "120/200/280 (+48% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% SS",
+                            "values": [
+                                0.48
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "540/900/1260 (+216% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                540,
+                                900,
+                                1260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "216% SS",
+                            "values": [
+                                2.16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RumbleCarpetBombMissile",
+                    "speed": 1600,
+                    "width": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1700
+            ],
+            "displayRange": [
+                1750
+            ],
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Postupné poškození",
+        "Bojový sesilatel"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0074
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RumbleBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RumbleCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RumbleBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

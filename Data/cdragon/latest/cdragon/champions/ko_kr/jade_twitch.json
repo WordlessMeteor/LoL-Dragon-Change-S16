@@ -1,0 +1,646 @@
+{
+    "id": 60029,
+    "alias": "Jade_Twitch",
+    "name": "트위치",
+    "title": "역병 쥐",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60029.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 21,
+        "armorPerLevel": 3,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 455,
+        "healthPerLevel": 81,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 120,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TwitchPassive",
+            "name": "맹독",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_deadlyvenom_temp.png",
+            "ranks": 1,
+            "summary": "트위치의 기본 공격이 대상을 중독시켜, 지속적으로 추가 피해를 입힙니다.",
+            "description": "트위치의 기본 공격을 받은 대상은 중독되어, 6초간 초당 2/4/6/8 (레벨 1/6/11/16)의 피해를 받습니다. (최대 6회 중첩)",
+            "markup": "<mainText>트위치의 기본 공격을 받은 대상은 중독되어, <number of=\"Duration\">6</number>초간 <trueDamage>초당 <number of=\"DamagePerSecond\">2/4/6/8 (레벨 1/6/11/16)</number>의 피해</trueDamage>를 받습니다. (최대 <number of=\"MaxStacks\">6</number>회 중첩)</mainText>",
+            "values": {
+                "Duration": [
+                    6
+                ],
+                "MaxStacks": [
+                    6
+                ]
+            },
+            "formulas": {
+                "DamageMaxTotal": {
+                    "text": "72/144/216/288 (레벨 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                72,
+                                72,
+                                72,
+                                72,
+                                72,
+                                144,
+                                144,
+                                144,
+                                144,
+                                144,
+                                216,
+                                216,
+                                216,
+                                216,
+                                216,
+                                288,
+                                288,
+                                288
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "2/4/6/8 (레벨 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecondMax": {
+                    "text": "12/24/36/48 (레벨 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                24,
+                                24,
+                                24,
+                                24,
+                                24,
+                                36,
+                                36,
+                                36,
+                                36,
+                                36,
+                                48,
+                                48,
+                                48
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TwitchQ",
+            "name": "매복",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_alterego.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 마나",
+            "range": [
+                20
+            ],
+            "summary": "트위치가 몇 초 동안 투명해지고 이동 속도가 증가합니다. 투명 상태에서 벗어나면 공격 속도를 얻습니다.",
+            "description": "트위치가 1.25초 동안 피해를 받지 않거나, 3초가 경과하면 4/5/6/7/8초간 투명 상태가 되고 이동 속도가 20% 증가합니다.\n투명 상태에서 벗어나면 5초간 30/40/50/60/70%의 공격 속도를 얻습니다.",
+            "markup": "트위치가 <number of=\"MaxFadeTime\">1.25</number>초 동안 피해를 받지 않거나, <number of=\"MaxDelayTime\">3</number>초가 경과하면 <number of=\"StealthDuration\">4/5/6/7/8</number>초간 <keywordStealth>투명</keywordStealth> 상태가 되고 <speed>이동 속도가 <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20%</number></speed> 증가합니다.<br><br><keywordStealth>투명</keywordStealth> 상태에서 벗어나면 <number of=\"AttackSpeedDuration\">5</number>초간 <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/40/50/60/70%</number>의 공격 속도</attackSpeed>를 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "투명 지속시간",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "AttackSpeedMod": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxDelayTime": [
+                    3
+                ],
+                "MaxFadeTime": [
+                    1.25
+                ],
+                "MoveSpeedMod": [
+                    0.2
+                ],
+                "StealthDuration": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TwitchW",
+            "name": "독약 병",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_venomcask.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 마나",
+            "range": [
+                950
+            ],
+            "summary": "트위치가 폭발하는 독약 병을 던져, 범위 내의 적에게 맹독을 적용하고 둔화시킵니다.",
+            "description": "트위치가 폭발하는 독약 병을 던져, 적에게 2회의 맹독 중첩을 적용하고 3초 동안 25/30/35/40/45% 둔화시킵니다.",
+            "markup": "트위치가 폭발하는 독약 병을 던져, 적에게 <number of=\"StacksAdded\">2</number>회의 <keywordMajor>맹독</keywordMajor> 중첩을 적용하고 <number of=\"Duration\">3</number>초 동안 <number of=\"BaseSlowAmount\" unit=\"%\">25/30/35/40/45%</number> <status>둔화</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "이동속도 감소량",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    275
+                ],
+                "BaseSlowAmount": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "Duration": [
+                    3
+                ],
+                "StacksAdded": [
+                    2
+                ]
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TwitchWMissile",
+                    "speed": 1300,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TwitchE",
+            "name": "말살",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_expunge_old.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 마나",
+            "range": [
+                1200
+            ],
+            "summary": "트위치가 주변의 모든 적이 몸에서 맹독을 분출하게 해, 중첩 수에 비례하는 피해를 입힙니다.",
+            "description": "트위치가 주변의 중첩이 남은 모든 적에게 20/35/50/65/80+맹독 중첩당 15/20/25/30/35 (+20% 주문력) (+25% 추가 공격력)의 물리 피해를 입힙니다.",
+            "markup": "트위치가 주변의 중첩이 남은 모든 적에게 <physicalDamage><number of=\"BaseDamage\">20/35/50/65/80</number></physicalDamage>+<keywordMajor>맹독</keywordMajor> 중첩당 <physicalDamage><number of=\"{b8a38f76}\">15/20/25/30/35 (+20% 주문력) (+25% 추가 공격력)</number></physicalDamage>의 물리 피해를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "중첩 당 피해량",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatioPerStack": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BasePhysicalDamagePerStack": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "MaxStacks": [
+                    6
+                ],
+                "bADRatioPerStack": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "{b8a38f76}": {
+                    "text": "15/20/25/30/35 (+20% 주문력) (+25% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 주문력",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% 추가 공격력",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TwitchR",
+            "name": "무차별 난사",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_clone.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 마나",
+            "range": [
+                1200
+            ],
+            "summary": "트위치가 눈을 감은 채 석궁을 발사해 전방에 강력한 관통 화살을 퍼붓습니다.",
+            "description": "트위치가 7초 동안 300의 공격 사거리, 20/28/36의 공격력을 얻습니다. 그동안 기본 공격 시 관통 화살을 발사하여, 대상을 추가로 맞힐 때마다 20%씩 감소한 피해를 입힙니다. (최소 40%)",
+            "markup": "트위치가 <number of=\"Duration\">7</number>초 동안 <number of=\"BonusRange\">300</number>의 공격 사거리, <physicalDamage><number of=\"BonusAD\">20/28/36</number>의 공격력</physicalDamage>을 얻습니다. 그동안 기본 공격 시 관통 화살을 발사하여, 대상을 추가로 맞힐 때마다 <number of=\"FallOffDamage\" times=\"100\" unit=\"%\">20%</number>씩 감소한 피해를 입힙니다. (최소 <number of=\"MinimumFallOffDamage\" times=\"100\" unit=\"%\">40%</number>)",
+            "levelUp": [
+                {
+                    "name": "공격력",
+                    "text": "20/28/36"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "100/125/150"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "BonusAD": [
+                    20,
+                    28,
+                    36
+                ],
+                "BonusRange": [
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "FallOffDamage": [
+                    0.2
+                ],
+                "MinimumFallOffDamage": [
+                    0.4
+                ],
+                "OvershootMin": [
+                    250
+                ],
+                "OvershootMult": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_TwitchR_Attack",
+                    "speed": 4000,
+                    "width": 60,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "하이퍼캐리",
+        "은신"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3068632,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TwitchBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TwitchCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwitchBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwitchBasicAttack3",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

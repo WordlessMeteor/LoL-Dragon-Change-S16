@@ -1,0 +1,1165 @@
+{
+    "id": 875,
+    "alias": "Sett",
+    "name": "セト",
+    "title": "ザ・ボス",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/875.png",
+    "resource": "闘魂",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.7,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 4,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 114,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SettPassive",
+            "name": "ファイティングスピリット",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_p.png",
+            "ranks": 1,
+            "summary": "通常攻撃で左右のパンチを交互に繰り出す。右のパンチの方が少し強く、速い。また、セトは負けず嫌いで、減少体力に応じて体力自動回復が増加する。",
+            "description": "通常攻撃で左右のパンチを交互に繰り出す。右パンチは左パンチに続いて素早く放たれ、追加で5–90 (レベル 1–18) (+55% 増加攻撃力)の物理ダメージを与える。\n減少体力5%ごとに体力自動回復が0.15/0.5/1/2 (レベル 1/6/11/16)増加する。",
+            "details": "左パンチから2秒以内に右パンチを出さないと、再び左パンチに戻る。右パンチの攻撃速度は左パンチの8倍になる。",
+            "markup": "通常攻撃で左右のパンチを交互に繰り出す。右パンチは左パンチに続いて素早く放たれ、追加で<physicalDamage><number of=\"RightPunchBonus\">5–90 (レベル 1–18) (+55% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<br><br>減少体力<number of=\"MissingHealthUnit\" times=\"500\" unit=\"%\">5%</number>ごとに<healing>体力自動回復が<number of=\"tooltipregenpermissinghealthcalc\">0.15/0.5/1/2 (レベル 1/6/11/16)</number></healing>増加する。",
+            "values": {
+                "AttackSpeed": [
+                    1.5
+                ],
+                "GrabDuration": [
+                    2
+                ],
+                "HookDamagePercentFinal": [
+                    1.5
+                ],
+                "JabDamagePercent": [
+                    1
+                ],
+                "LockoutTimer": [
+                    10
+                ],
+                "MarkerDuration": [
+                    3
+                ],
+                "MaxHPOnHit": [
+                    0.06
+                ],
+                "MissingHealthUnit": [
+                    0.01
+                ],
+                "NumHits": [
+                    2
+                ],
+                "PassiveHealthThreshold": [
+                    0.75
+                ],
+                "PassiveHealthThresholdAmp": [
+                    0.02
+                ],
+                "SelfSlowPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "HealingCalc": {
+                    "text": "0.4–2.1% (レベル 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.004,
+                                0.005,
+                                0.006,
+                                0.007,
+                                0.008,
+                                0.009,
+                                0.01,
+                                0.011,
+                                0.012,
+                                0.013,
+                                0.014,
+                                0.015,
+                                0.016,
+                                0.017,
+                                0.018,
+                                0.019,
+                                0.02,
+                                0.021
+                            ]
+                        }
+                    ]
+                },
+                "RightPunchBonus": {
+                    "text": "5–90 (レベル 1–18) (+55% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% 増加攻撃力",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "tooltipregenpermissinghealthcalc": {
+                    "text": "0.15/0.5/1/2 (レベル 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{7733e08c}": {
+                    "text": "0.03/0.1/0.2/0.4 (レベル 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.4,
+                                0.4,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{a156fbdc}": {
+                    "text": "120/130/140/150% (レベル 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                1.2,
+                                1.2,
+                                1.2,
+                                1.2,
+                                1.2,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MissingHealthUnit": [
+                            0.02
+                        ]
+                    },
+                    "description": "通常攻撃で左右のパンチを交互に繰り出す。右パンチは左パンチに続いて素早く放たれ、追加で5–90 (レベル 1–18) (+55% 増加攻撃力)の物理ダメージを与える。\n減少体力10%ごとに体力自動回復が0.15/0.5/1/2 (レベル 1/6/11/16)増加する。",
+                    "markup": "通常攻撃で左右のパンチを交互に繰り出す。右パンチは左パンチに続いて素早く放たれ、追加で<physicalDamage><number of=\"RightPunchBonus\">5–90 (レベル 1–18) (+55% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<br><br>減少体力<number of=\"MissingHealthUnit\" times=\"500\" unit=\"%\">10%</number>ごとに<healing>体力自動回復が<number of=\"tooltipregenpermissinghealthcalc\">0.15/0.5/1/2 (レベル 1/6/11/16)</number></healing>増加する。"
+                },
+                "KIWI": {
+                    "values": {
+                        "MissingHealthUnit": [
+                            0.02
+                        ]
+                    },
+                    "description": "通常攻撃で左右のパンチを交互に繰り出す。右パンチは左パンチに続いて素早く放たれ、追加で5–90 (レベル 1–18) (+55% 増加攻撃力)の物理ダメージを与える。\n減少体力10%ごとに体力自動回復が0.15/0.5/1/2 (レベル 1/6/11/16)増加する。",
+                    "markup": "通常攻撃で左右のパンチを交互に繰り出す。右パンチは左パンチに続いて素早く放たれ、追加で<physicalDamage><number of=\"RightPunchBonus\">5–90 (レベル 1–18) (+55% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<br><br>減少体力<number of=\"MissingHealthUnit\" times=\"500\" unit=\"%\">10%</number>ごとに<healing>体力自動回復が<number of=\"tooltipregenpermissinghealthcalc\">0.15/0.5/1/2 (レベル 1/6/11/16)</number></healing>増加する。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SettQ",
+            "name": "ナックルダウン",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "costText": "コスト無し",
+            "summary": "次の2回の通常攻撃が対象の最大体力に応じた追加ダメージを与える。また、敵チャンピオンに向かう際は移動速度が増加する。",
+            "description": "戦いを求めて、1.5秒間敵チャンピオンに向かう際の移動速度が30%増加する。\nさらに、次の2回の通常攻撃が追加で10/20/30/40/50(+最大体力の1% (+1/1.5/2/2.5/3% / 100 攻撃力))にあたる物理ダメージを与えるようになる。",
+            "details": "この通常攻撃は常に左右のパンチで行われる。モンスターに対するダメージは1回のパンチで400が上限。",
+            "markup": "戦いを求めて、<number of=\"MSDuration\">1.5</number>秒間敵チャンピオンに向かう際の<speed>移動速度が<number of=\"MSAmount\" times=\"100\" unit=\"%\">30%</number></speed>増加する。<br><br>さらに、次の2回の通常攻撃が追加で<physicalDamage><number of=\"BaseDamage\">10/20/30/40/50</number>(+最大体力の<number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">1% (+1/1.5/2/2.5/3% / 100 攻撃力)</number>)にあたる物理ダメージ</physicalDamage>を与えるようになる。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "基本ダメージ",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "最大体力割合ダメージ(攻撃力100ごと)",
+                    "text": "1/1.5/2/2.5/3%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "AdrenalineDecayLockTimer": [
+                    1
+                ],
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealthCost": [
+                    20
+                ],
+                "Duration": [
+                    4
+                ],
+                "EnemyMaxHealthDamage": [
+                    0.01
+                ],
+                "HealthCost": [
+                    0.1
+                ],
+                "MSAmount": [
+                    0.3
+                ],
+                "MSDuration": [
+                    1.5
+                ],
+                "MaxHealthTADRatio": [
+                    0.0001,
+                    0.00015,
+                    0.0002,
+                    0.00025,
+                    0.0003
+                ],
+                "MaxHealthTADRatioTOOLTIP": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "MonsterCap": [
+                    400
+                ],
+                "QMinimumDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "StackCount": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BonusEnemyMaxHealthDamage": {
+                    "text": "1/1.5/2/2.5/3%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01,
+                                0.015,
+                                0.02,
+                                0.025,
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "1% (+1/1.5/2/2.5/3% / 100 攻撃力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "1/1.5/2/2.5/3% / 100 攻撃力",
+                            "values": [
+                                0.0001,
+                                0.00015,
+                                0.0002,
+                                0.00025,
+                                0.0003
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SettW",
+            "name": "ヘイメイカー",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "costText": "コスト無し",
+            "range": [
+                25000
+            ],
+            "summary": "自動効果により、受けたダメージを「闘魂」として蓄える。発動するとすべての「闘魂」を消費してシールドを獲得し、パンチして一定範囲内の中心にいる敵には確定ダメージ、端にいる敵には物理ダメージを与える。",
+            "description": "自動効果: 被ダメージの100%を「闘魂」として獲得する(最大50% 最大体力)。「闘魂」はダメージを受けてから4秒後に急速に減衰する。\n発動効果: すべての「闘魂」を消費して、消費した「闘魂」の100%に当たるシールドを獲得する。このシールドは3秒かけて減衰する。その後、強烈なパンチをお見舞いし、中心部にいる敵に80/100/120/140/160(+消費した「闘魂」の25% (+25% / 100 増加攻撃力))の確定ダメージを与える(最大@f1@ダメージ)。中心部にいなかった敵には、代わりに物理ダメージを与える。",
+            "markup": "<spellPassive>自動効果:</spellPassive> 被ダメージの<number of=\"DamageStored\" times=\"100\" unit=\"%\">100%</number>を<keywordMajor>「闘魂」</keywordMajor>として獲得する(最大<keywordMajor><number of=\"MaxGrit\">50% 最大体力</number></keywordMajor>)。<keywordMajor>「闘魂」</keywordMajor>はダメージを受けてから<number of=\"AdrenalineStorageWindow\">4</number>秒後に急速に減衰する。<br><br><spellActive>発動効果:</spellActive> すべての<keywordMajor>「闘魂」</keywordMajor>を消費して、<shield>消費した「闘魂」の<number of=\"ShieldConversion\" times=\"100\" unit=\"%\">100%</number>に当たるシールド</shield>を獲得する。このシールドは<number of=\"ShieldMaxDuration\">3</number>秒かけて減衰する。その後、強烈なパンチをお見舞いし、中心部にいる敵に<trueDamage><number of=\"DamageCalc\">80/100/120/140/160</number>(+消費した「闘魂」の<number of=\"DamageConversion\" times=\"100\" unit=\"%\">25% (+25% / 100 増加攻撃力)</number>)の確定ダメージ</trueDamage>を与える(最大<trueDamage>@f1@ダメージ</trueDamage>)。中心部にいなかった敵には、代わりに<physicalDamage>物理ダメージ</physicalDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "基本ダメージ",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "AdrenalineStorageWindow": [
+                    4
+                ],
+                "BaseDamage": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ],
+                "CDRefund": [
+                    0
+                ],
+                "DamageAmp": [
+                    1
+                ],
+                "DamageConversionBase": [
+                    0.25
+                ],
+                "DamageStored": [
+                    1
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "EnrageADMult": [
+                    0.1
+                ],
+                "EnrageArmorPen": [
+                    0.5
+                ],
+                "EnrageDuration": [
+                    6
+                ],
+                "EnrageHealingMult": [
+                    0.5
+                ],
+                "GreyHealthDuration": [
+                    3
+                ],
+                "LockTime": [
+                    2
+                ],
+                "MSDuration": [
+                    2
+                ],
+                "MovementSpeed": [
+                    0.5
+                ],
+                "ResourceDecayRate": [
+                    0.3
+                ],
+                "ShieldConversion": [
+                    1
+                ],
+                "ShieldDecayDelay": [
+                    0.75
+                ],
+                "ShieldMaxDuration": [
+                    3
+                ],
+                "StoredHealth": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/100/120/140/160",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        }
+                    ]
+                },
+                "DamageConversion": {
+                    "text": "25% (+25% / 100 増加攻撃力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% / 100 増加攻撃力",
+                            "values": [
+                                0.0025
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "12.5% 最大体力 (+5% 増加攻撃力 × 最大体力)",
+                    "parts": [
+                        {
+                            "by": "bonus ad*health",
+                            "text": "5% 増加攻撃力 × 最大体力",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.5% 最大体力",
+                            "values": [
+                                0.125
+                            ]
+                        }
+                    ]
+                },
+                "MaxGrit": {
+                    "text": "50% 最大体力",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "50% 最大体力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "DamageConversionBase": [
+                            0.2
+                        ],
+                        "StoredHealth": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "DamageConversion": {
+                            "text": "20% (+25% / 100 増加攻撃力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "25% / 100 増加攻撃力",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "7% 最大体力 (+3.5% 増加攻撃力 × 最大体力)",
+                            "parts": [
+                                {
+                                    "by": "bonus ad*health",
+                                    "text": "3.5% 増加攻撃力 × 最大体力",
+                                    "values": [
+                                        0.035
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "7% 最大体力",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxGrit": {
+                            "text": "35% 最大体力",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "35% 最大体力",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 被ダメージの100%を「闘魂」として獲得する(最大35% 最大体力)。「闘魂」はダメージを受けてから4秒後に急速に減衰する。\n発動効果: すべての「闘魂」を消費して、消費した「闘魂」の100%に当たるシールドを獲得する。このシールドは3秒かけて減衰する。その後、強烈なパンチをお見舞いし、中心部にいる敵に80/100/120/140/160(+消費した「闘魂」の20% (+25% / 100 増加攻撃力))の確定ダメージを与える(最大@f1@ダメージ)。中心部にいなかった敵には、代わりに物理ダメージを与える。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> 被ダメージの<number of=\"DamageStored\" times=\"100\" unit=\"%\">100%</number>を<keywordMajor>「闘魂」</keywordMajor>として獲得する(最大<keywordMajor><number of=\"MaxGrit\">35% 最大体力</number></keywordMajor>)。<keywordMajor>「闘魂」</keywordMajor>はダメージを受けてから<number of=\"AdrenalineStorageWindow\">4</number>秒後に急速に減衰する。<br><br><spellActive>発動効果:</spellActive> すべての<keywordMajor>「闘魂」</keywordMajor>を消費して、<shield>消費した「闘魂」の<number of=\"ShieldConversion\" times=\"100\" unit=\"%\">100%</number>に当たるシールド</shield>を獲得する。このシールドは<number of=\"ShieldMaxDuration\">3</number>秒かけて減衰する。その後、強烈なパンチをお見舞いし、中心部にいる敵に<trueDamage><number of=\"DamageCalc\">80/100/120/140/160</number>(+消費した「闘魂」の<number of=\"DamageConversion\" times=\"100\" unit=\"%\">20% (+25% / 100 増加攻撃力)</number>)の確定ダメージ</trueDamage>を与える(最大<trueDamage>@f1@ダメージ</trueDamage>)。中心部にいなかった敵には、代わりに<physicalDamage>物理ダメージ</physicalDamage>を与える。"
+                },
+                "KIWI": {
+                    "values": {
+                        "DamageConversionBase": [
+                            0.2
+                        ],
+                        "StoredHealth": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "DamageConversion": {
+                            "text": "20% (+25% / 100 増加攻撃力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "25% / 100 増加攻撃力",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "7% 最大体力 (+3.5% 増加攻撃力 × 最大体力)",
+                            "parts": [
+                                {
+                                    "by": "bonus ad*health",
+                                    "text": "3.5% 増加攻撃力 × 最大体力",
+                                    "values": [
+                                        0.035
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "7% 最大体力",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxGrit": {
+                            "text": "35% 最大体力",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "35% 最大体力",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 被ダメージの100%を「闘魂」として獲得する(最大35% 最大体力)。「闘魂」はダメージを受けてから4秒後に急速に減衰する。\n発動効果: すべての「闘魂」を消費して、消費した「闘魂」の100%に当たるシールドを獲得する。このシールドは3秒かけて減衰する。その後、強烈なパンチをお見舞いし、中心部にいる敵に80/100/120/140/160(+消費した「闘魂」の20% (+25% / 100 増加攻撃力))の確定ダメージを与える(最大@f1@ダメージ)。中心部にいなかった敵には、代わりに物理ダメージを与える。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> 被ダメージの<number of=\"DamageStored\" times=\"100\" unit=\"%\">100%</number>を<keywordMajor>「闘魂」</keywordMajor>として獲得する(最大<keywordMajor><number of=\"MaxGrit\">35% 最大体力</number></keywordMajor>)。<keywordMajor>「闘魂」</keywordMajor>はダメージを受けてから<number of=\"AdrenalineStorageWindow\">4</number>秒後に急速に減衰する。<br><br><spellActive>発動効果:</spellActive> すべての<keywordMajor>「闘魂」</keywordMajor>を消費して、<shield>消費した「闘魂」の<number of=\"ShieldConversion\" times=\"100\" unit=\"%\">100%</number>に当たるシールド</shield>を獲得する。このシールドは<number of=\"ShieldMaxDuration\">3</number>秒かけて減衰する。その後、強烈なパンチをお見舞いし、中心部にいる敵に<trueDamage><number of=\"DamageCalc\">80/100/120/140/160</number>(+消費した「闘魂」の<number of=\"DamageConversion\" times=\"100\" unit=\"%\">20% (+25% / 100 増加攻撃力)</number>)の確定ダメージ</trueDamage>を与える(最大<trueDamage>@f1@ダメージ</trueDamage>)。中心部にいなかった敵には、代わりに<physicalDamage>物理ダメージ</physicalDamage>を与える。"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SettE",
+            "name": "フェイスブレイカー",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "costText": "コスト無し",
+            "range": [
+                490
+            ],
+            "summary": "自身の両側にいるすべての敵を引き寄せ、ダメージを与えてスタンさせる。敵が片側のみにいた場合はスタンの代わりにスロウ効果を与える。",
+            "description": "自身の左右にいる敵同士をぶつけて50/70/90/110/130 (+60% 攻撃力)の物理ダメージを与え、0.5秒間70%のスロウ効果を与える。左右両側でそれぞれ1体以上の敵をつかむと、すべての敵を1秒間スタンさせる。",
+            "details": "モンスターには125–250 (レベル 1–18)の追加ダメージを与える。",
+            "markup": "自身の左右にいる敵同士をぶつけて<physicalDamage><number of=\"DamageCalc\">50/70/90/110/130 (+60% 攻撃力)</number>の物理ダメージ</physicalDamage>を与え、<number of=\"SlowDuration\">0.5</number>秒間<number of=\"SlowAmount\" times=\"100\" unit=\"%\">70%</number>の<status>スロウ効果</status>を与える。左右両側でそれぞれ1体以上の敵をつかむと、すべての敵を<number of=\"StunDuration\">1</number>秒間<status>スタン</status>させる。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "16/14.5/13/11.5/10"
+                },
+                {
+                    "name": "基本ダメージ",
+                    "text": "50/70/90/110/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "Duration": [
+                    0.25
+                ],
+                "LeapDistance": [
+                    250
+                ],
+                "MaxHealthDamage": [
+                    0.1
+                ],
+                "MonsterDamage": [
+                    150,
+                    175,
+                    200,
+                    225,
+                    250
+                ],
+                "SingleBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "SlowAmount": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1
+                ],
+                "ThrowRange": [
+                    500
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "50/70/90/110/130 (+60% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% 攻撃力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonus": {
+                    "text": "125–250 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                132.353,
+                                139.706,
+                                147.059,
+                                154.412,
+                                161.765,
+                                169.118,
+                                176.471,
+                                183.824,
+                                191.176,
+                                198.529,
+                                205.882,
+                                213.235,
+                                220.588,
+                                227.941,
+                                235.294,
+                                242.647,
+                                250
+                            ]
+                        }
+                    ]
+                },
+                "tooltipadratio_e": {
+                    "text": "60% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60% 攻撃力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                490
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SettR",
+            "name": "ショーストッパー",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "コスト無し",
+            "summary": "敵チャンピオンを担いでジャンプして移動後に地面に叩きつけ、着地時に周囲のすべての敵にダメージとスロウ効果を与える。",
+            "description": "敵チャンピオンを掴んでサプレッション効果を与えながら前方に運び、地面に叩きつける。叩きつけた際に周囲の敵に200/300/400 (+120% 増加攻撃力)(+掴んだ敵の増加体力の40/50/60%)の物理ダメージを与え、1秒間、99%のスロウ効果を付与する。叩きつけた位置から離れているほど、敵が受けるダメージは低下する。",
+            "markup": "敵チャンピオンを掴んで<status>サプレッション効果</status>を与えながら前方に運び、地面に叩きつける。叩きつけた際に周囲の敵に<physicalDamage><number of=\"DamageCalc\">200/300/400 (+120% 増加攻撃力)</number>(+掴んだ敵の増加体力の<number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">40/50/60%</number>)の物理ダメージ</physicalDamage>を与え、<number of=\"SlowDuration\">1</number>秒間、<number of=\"SlowAmount\" times=\"100\" unit=\"%\">99%</number>の<status>スロウ効果</status>を付与する。叩きつけた位置から離れているほど、敵が受けるダメージは低下する。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "増加体力ダメージ",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "基本ダメージ",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "CarryDistancePerStack": [
+                    200
+                ],
+                "CraterDuration": [
+                    10
+                ],
+                "CraterEdgeDamageReduction": [
+                    0.5
+                ],
+                "CraterMaxHaste": [
+                    0.6
+                ],
+                "CraterMaxSlow": [
+                    0.99
+                ],
+                "CraterRadius": [
+                    600
+                ],
+                "CraterSweetSpotRadius": [
+                    125
+                ],
+                "DelayBeforeDecay": [
+                    3
+                ],
+                "DistancePastFirstHit": [
+                    600
+                ],
+                "DistanceToFirstHit": [
+                    400
+                ],
+                "GrabDuration": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "MaxPassiveStacks": [
+                    4
+                ],
+                "MoveSpeedBonus": [
+                    800
+                ],
+                "ResistAmount": [
+                    0
+                ],
+                "ResistDuration": [
+                    6
+                ],
+                "SlowAmount": [
+                    0.99
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/300/400 (+120% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% 増加攻撃力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "40/50/60%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "tooltipadratio_r": {
+                    "text": "100% 増加攻撃力",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "デュエリスト",
+        "耐久性"
+    ],
+    "since": "10.1",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02957
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SettBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.75,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "SettCritAttack",
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "SettCritAttack2",
+            "spellSpeed": 20
+        },
+        {
+            "kind": "extra",
+            "spell": "SettBasicAttack2",
+            "spellSpeed": 20
+        },
+        {
+            "kind": "extra",
+            "spell": "SettBasicAttack3",
+            "spellSpeed": 20
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

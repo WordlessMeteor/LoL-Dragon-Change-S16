@@ -1,0 +1,1157 @@
+{
+    "id": 80,
+    "alias": "Pantheon",
+    "name": "潘森",
+    "title": "不屈之枪",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/80.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 40,
+        "armorPerLevel": 4.95,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.95,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 109,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 317,
+        "manaPerLevel": 31,
+        "manaRegen": 1.47,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PantheonPassive",
+            "name": "矢志不退",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_passive.png",
+            "ranks": 1,
+            "summary": "在数次技能或攻击后，潘森的下一个技能会得到强化。",
+            "description": "在使用5次技能或攻击后，潘森会强化他的下一个基础技能。",
+            "markup": "在使用<number of=\"ActionsToEmpower\">5</number>次技能或攻击后，潘森会强化他的下一个基础技能。",
+            "values": {
+                "ActionsToEmpower": [
+                    5
+                ],
+                "CritThreshold": [
+                    -1
+                ],
+                "OutOfCombatTimer": [
+                    15
+                ],
+                "PhalanxDuration": [
+                    3
+                ],
+                "QDamageAmp": [
+                    0.4
+                ],
+                "QDamageAmpMelee": [
+                    0.7
+                ],
+                "QExtraAttacks": [
+                    1
+                ]
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "PantheonQ",
+            "name": "贯星长枪",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.25,
+                9.5,
+                8.75,
+                8
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 法力",
+            "range": [
+                575
+            ],
+            "summary": "潘森朝着选定方向刺出或投掷他的长枪。",
+            "description": "秒放：潘森刺出他的长枪，对命中的敌人们造成70/100/130/160/190 (+115% 额外攻击力)物理伤害。返还这个技能60%的冷却时间。\n蓄力：潘森挥出他的长枪，对命中的首个敌人造成70/100/130/160/190 (+50% 法术强度) (+115% 额外攻击力)物理伤害并对后续目标造成的伤害减少50%。\n这个技能在对抗低于20%生命值的敌人时会获得强化，造成155/230/305/380/455 (+230% 额外攻击力)物理伤害作为替代。\n矢志不退加成：造成额外的20–240 (等级 1–18) (+115% 额外攻击力)物理伤害。",
+            "details": "对野怪造成80%伤害。\n对小兵造成70%伤害。",
+            "markup": "<font color='#FF8C00'>秒放：</font>潘森刺出他的长枪，对命中的敌人们造成<physicalDamage><number of=\"TapDamageCalc\">70/100/130/160/190 (+115% 额外攻击力)</number>物理伤害</physicalDamage>。返还这个技能<number of=\"TapCooldownRefund\" times=\"100\" unit=\"%\">60%</number>的冷却时间。<br><br><font color='#FF8C00'>蓄力：</font>潘森挥出他的长枪，对命中的首个敌人造成<physicalDamage><number of=\"HoldDamageCalc\">70/100/130/160/190 (+50% 法术强度) (+115% 额外攻击力)</number>物理伤害</physicalDamage>并对后续目标造成的伤害减少<number of=\"DamageFalloff\" times=\"100\" unit=\"%\">50%</number>。<br><br>这个技能在对抗低于<number of=\"CritHealthThreshold\" times=\"100\" unit=\"%\">20%</number>生命值的敌人时会获得强化，造成<physicalDamage><number of=\"ExecuteDamageCalcModified\">155/230/305/380/455 (+230% 额外攻击力)</number>物理伤害</physicalDamage>作为替代。<br><br><font color='#EDDA74'>矢志不退加成：</font>造成额外的<physicalDamage><number of=\"EmpoweredDamageCalc\">20–240 (等级 1–18) (+115% 额外攻击力)</number>物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "处决基础伤害",
+                    "text": "155/230/305/380/455"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "11/10.25/9.5/8.75/8"
+                }
+            ],
+            "values": {
+                "CritHealthThreshold": [
+                    0.2
+                ],
+                "DamageFalloff": [
+                    0.5
+                ],
+                "ExecuteBaseDamage": [
+                    155,
+                    230,
+                    305,
+                    380,
+                    455
+                ],
+                "HoldDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "HoldExecuteDamage": [
+                    85,
+                    130,
+                    175,
+                    220,
+                    265
+                ],
+                "HoldRange": [
+                    1200
+                ],
+                "MinTimeHoldCast": [
+                    0.35
+                ],
+                "MinionDamageMod": [
+                    0.7
+                ],
+                "MonsterDamageMod": [
+                    0.8
+                ],
+                "SelfSlow": [
+                    0.1
+                ],
+                "TapCooldownRefund": [
+                    0.6
+                ],
+                "TapDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageCalc": {
+                    "text": "20–240 (等级 1–18) (+115% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                32.9412,
+                                45.8824,
+                                58.8235,
+                                71.7647,
+                                84.7059,
+                                97.6471,
+                                110.588,
+                                123.529,
+                                136.471,
+                                149.412,
+                                162.353,
+                                175.294,
+                                188.235,
+                                201.176,
+                                214.118,
+                                227.059,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% 额外攻击力",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteDamageCalcModified": {
+                    "text": "155/230/305/380/455 (+230% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                155,
+                                230,
+                                305,
+                                380,
+                                455
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "230% 额外攻击力",
+                            "values": [
+                                2.3
+                            ]
+                        }
+                    ]
+                },
+                "HoldDamageCalc": {
+                    "text": "70/100/130/160/190 (+50% 法术强度) (+115% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% 额外攻击力",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                },
+                "TapDamageCalc": {
+                    "text": "70/100/130/160/190 (+115% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% 额外攻击力",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                },
+                "{6fc04dc0}": {
+                    "text": "85/130/175/220/265 (+115% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                220,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% 额外攻击力",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.8
+            ],
+            "missiles": [
+                {
+                    "spell": "PantheonQMissile",
+                    "speed": 2700,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                575
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PantheonW",
+            "name": "斗盾跃击",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 法力",
+            "range": [
+                600
+            ],
+            "summary": "潘森跃向一个目标，对其造成伤害和晕眩。",
+            "description": "潘森跃向他的目标，晕眩1秒并造成6/6.5/7/7.5/8% (+1.5% / 100 法术强度) (+0.4% / 100 额外生命值)最大生命值物理伤害。\n矢志不退加成：潘森的下一次攻击会打击3次，总共造成120–165% (等级 1–18) 攻击力物理伤害。",
+            "details": "对小兵和野怪的最小伤害为60，最大伤害为150。",
+            "markup": "潘森跃向他的目标，<status>晕眩</status><number of=\"StunDuration\">1</number>秒并造成<physicalDamage><number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+1.5% / 100 法术强度) (+0.4% / 100 额外生命值)</number>最大生命值物理伤害</physicalDamage>。<br><br><keywordMajor>矢志不退加成：</keywordMajor>潘森的下一次攻击会打击<number of=\"EmpoweredNumHits\">3</number>次，总共造成<physicalDamage><number of=\"EmpoweredDamageMultCalcModified\">120–165% (等级 1–18) 攻击力</number>物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "最大生命值",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    0
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "EmpoweredDamageMult": [
+                    0.6
+                ],
+                "EmpoweredNumHits": [
+                    3
+                ],
+                "MaxHealthDamage": [
+                    0.06,
+                    0.065,
+                    0.07,
+                    0.075,
+                    0.08
+                ],
+                "MaxHealthPer100AP": [
+                    0.00015
+                ],
+                "MonsterDamageCap": [
+                    150
+                ],
+                "MonsterDamageMin": [
+                    60
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "100% 法术强度",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredDamageMultCalcModified": {
+                    "text": "120–165% (等级 1–18) 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120–165% (等级 1–18) 攻击力",
+                            "levels": [
+                                1.2,
+                                1.22647,
+                                1.25294,
+                                1.27941,
+                                1.30588,
+                                1.33235,
+                                1.35882,
+                                1.38529,
+                                1.41176,
+                                1.43824,
+                                1.46471,
+                                1.49118,
+                                1.51765,
+                                1.54412,
+                                1.57059,
+                                1.59706,
+                                1.62353,
+                                1.65
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "6/6.5/7/7.5/8% (+1.5% / 100 法术强度) (+0.4% / 100 额外生命值)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 法术强度",
+                            "values": [
+                                0.00015
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% / 100 额外生命值",
+                            "values": [
+                                4e-05
+                            ]
+                        }
+                    ]
+                },
+                "{1b016817}": {
+                    "text": "40–55% (等级 1–18) 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40–55% (等级 1–18) 攻击力",
+                            "levels": [
+                                0.4,
+                                0.408824,
+                                0.417647,
+                                0.426471,
+                                0.435294,
+                                0.444118,
+                                0.452941,
+                                0.461765,
+                                0.470588,
+                                0.479412,
+                                0.488235,
+                                0.497059,
+                                0.505882,
+                                0.514706,
+                                0.523529,
+                                0.532353,
+                                0.541176,
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHealthPer100AP": [
+                            0.0002
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthDamageCalc": {
+                            "text": "6/6.5/7/7.5/8% (+2% / 100 法术强度) (+0.4% / 100 额外生命值)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06,
+                                        0.065,
+                                        0.07,
+                                        0.075,
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% / 100 法术强度",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.4% / 100 额外生命值",
+                                    "values": [
+                                        4e-05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "潘森跃向他的目标，晕眩1秒并造成6/6.5/7/7.5/8% (+2% / 100 法术强度) (+0.4% / 100 额外生命值)最大生命值物理伤害。\n矢志不退加成：潘森的下一次攻击会打击3次，总共造成120–165% (等级 1–18) 攻击力物理伤害。",
+                    "markup": "潘森跃向他的目标，<status>晕眩</status><number of=\"StunDuration\">1</number>秒并造成<physicalDamage><number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+2% / 100 法术强度) (+0.4% / 100 额外生命值)</number>最大生命值物理伤害</physicalDamage>。<br><br><keywordMajor>矢志不退加成：</keywordMajor>潘森的下一次攻击会打击<number of=\"EmpoweredNumHits\">3</number>次，总共造成<physicalDamage><number of=\"EmpoweredDamageMultCalcModified\">120–165% (等级 1–18) 攻击力</number>物理伤害</physicalDamage>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PantheonE",
+            "name": "神佑枪阵",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 法力",
+            "range": [
+                400
+            ],
+            "summary": "潘森架起他的圣盾，变得免疫来自前方的伤害，并快速地用他的长枪戳刺。",
+            "description": "潘森架起他的圣盾并与选定方向上的敌人交战1.5秒，变得免疫来自所选方向的伤害(防御塔除外)并在持续期间造成100% 攻击力物理伤害。在引导之后，潘森会用他的圣盾进行猛击，造成55/105/155/205/255 (+150% 额外攻击力)物理伤害。\n矢志不退加成：当潘森猛击他的圣盾时，获得持续4秒的5–30 (等级 1–18) (+2.5% 额外生命值)护甲和5–30 (等级 1–18) (+2.5% 额外生命值)魔法抗性，以及持续1.5秒的60%移动速度。",
+            "details": "再次施放以提前结束(潘森仍然会用他的圣盾猛击来作为最后一击)。\n对小兵的伤害降低50%。",
+            "markup": "潘森架起他的圣盾并与选定方向上的敌人交战<number of=\"ShieldDuration\">1.5</number>秒，变得免疫来自所选方向的伤害(防御塔除外)并在持续期间造成<physicalDamage><number of=\"DamageCalc\">100% 攻击力</number>物理伤害</physicalDamage>。在引导之后，潘森会用他的圣盾进行猛击，造成<physicalDamage><number of=\"ShieldDamageCalc\">55/105/155/205/255 (+150% 额外攻击力)</number>物理伤害</physicalDamage>。<br><br><font color='#EDDA74'>矢志不退加成：</font>当潘森猛击他的圣盾时，获得持续<number of=\"ResistsDuration\">4</number>秒的<scaleArmor><number of=\"ResistsCalc\">5–30 (等级 1–18) (+2.5% 额外生命值)</number>护甲</scaleArmor>和<scaleMR><number of=\"ResistsCalc\">5–30 (等级 1–18) (+2.5% 额外生命值)</number>魔法抗性</scaleMR>，以及持续<number of=\"SpeedDuration\">1.5</number>秒的<speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">60%</number>移动速度</speed>。<br>",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "圣盾猛击伤害",
+                    "text": "55/105/155/205/255"
+                }
+            ],
+            "values": {
+                "AttacksPerSecond": [
+                    4
+                ],
+                "MinionDamageReduction": [
+                    0.5
+                ],
+                "RecastLockout": [
+                    0.3
+                ],
+                "ResistsDuration": [
+                    4
+                ],
+                "SelfSlowAmount": [
+                    0
+                ],
+                "ShieldBaseDamage": [
+                    55,
+                    105,
+                    155,
+                    205,
+                    255
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldSwipeRadius": [
+                    375
+                ],
+                "SpearStrikesRadius": [
+                    525
+                ],
+                "SpeedAmount": [
+                    0.6
+                ],
+                "SpeedDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "100% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredDamageCalc": {
+                    "text": "167% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "167% 攻击力",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                },
+                "HealCalc": {
+                    "text": "40–215 (等级 1–18) (+150% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                155,
+                                175,
+                                195,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 额外攻击力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "ResistsCalc": {
+                    "text": "5–30 (等级 1–18) (+2.5% 额外生命值)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.47059,
+                                7.94118,
+                                9.41176,
+                                10.8824,
+                                12.3529,
+                                13.8235,
+                                15.2941,
+                                16.7647,
+                                18.2353,
+                                19.7059,
+                                21.1765,
+                                22.6471,
+                                24.1176,
+                                25.5882,
+                                27.0588,
+                                28.5294,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% 额外生命值",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "ShieldDamageCalc": {
+                    "text": "55/105/155/205/255 (+150% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                105,
+                                155,
+                                205,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 额外攻击力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "{e62bc5e9}": {
+                    "text": "16.7% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "16.7% 攻击力",
+                            "values": [
+                                0.167
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.5
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                400
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PantheonR",
+            "name": "大荒星陨",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                165,
+                150
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                5500
+            ],
+            "summary": "潘森屏气凝神然后跃至空中， 随后如流星一般落到选定的位置上。",
+            "description": "被动：潘森获得10/20/30%护甲穿透。\n主动：潘森聚集他的力量以跃至空中。他会从天上掷出他的长枪，在小范围内造成70/100/130/160/190 (+50% 法术强度) (+115% 额外攻击力)物理伤害和持续2秒的50%减速。\n潘森随后会如陨石一般落向目标区域。对一条直线上的敌人最多造成300/500/700 (+100% 法术强度)魔法伤害(最多降低至50%伤害，极小值出现于区域的边缘)。\n这个技能会立刻使矢志不退准备就绪。",
+            "markup": "<spellPassive>被动：</spellPassive>潘森获得<number of=\"ArmorPenetration\" times=\"100\" unit=\"%\">10/20/30%</number>护甲穿透。<br><br><spellActive>主动：</spellActive>潘森聚集他的力量以跃至空中。他会从天上掷出他的长枪，在小范围内造成<physicalDamage><number of=\"PantheonQ:HoldDamageCalc\">70/100/130/160/190 (+50% 法术强度) (+115% 额外攻击力)</number>物理伤害</physicalDamage>和持续<number of=\"SpearSlowDuration\">2</number>秒的<number of=\"SpearSlow\" times=\"100\" unit=\"%\">50%</number><status>减速</status>。<br><br>潘森随后会如陨石一般落向目标区域。对一条直线上的敌人最多造成<magicDamage><number of=\"DamageCalc\">300/500/700 (+100% 法术强度)</number>魔法伤害</magicDamage>(最多降低至<number of=\"EdgeDamageReduction\" times=\"100\" unit=\"%\">50%</number>伤害，极小值出现于区域的边缘)。<br><br>这个技能会立刻使<font color='#EDDA74'>矢志不退</font>准备就绪。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "180/165/150"
+                },
+                {
+                    "name": "护甲穿透",
+                    "text": "10/20/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ArmorPenetration": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "BaseDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "CancelCooldown": [
+                    30
+                ],
+                "EdgeDamageReduction": [
+                    0.5
+                ],
+                "Radius": [
+                    450
+                ],
+                "SpearSlow": [
+                    0.5
+                ],
+                "SpearSlowDuration": [
+                    2
+                ],
+                "SweetSpotRadius": [
+                    125
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "300/500/700 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "150/250/350 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PantheonQ:HoldDamageCalc": {
+                    "text": "70/100/130/160/190 (+50% 法术强度) (+115% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% 额外攻击力",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "DamageCalc": {
+                            "text": "300/500/700 (+150% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        500,
+                                        700
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% 法术强度",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "150/250/350 (+75% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% 法术强度",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：潘森获得10/20/30%护甲穿透。\n主动：潘森聚集他的力量以跃至空中。他会从天上掷出他的长枪，在小范围内造成70/100/130/160/190 (+50% 法术强度) (+115% 额外攻击力)物理伤害和持续2秒的50%减速。\n潘森随后会如陨石一般落向目标区域。对一条直线上的敌人最多造成300/500/700 (+150% 法术强度)魔法伤害(最多降低至50%伤害，极小值出现于区域的边缘)。\n这个技能会立刻使矢志不退准备就绪。",
+                    "markup": "<spellPassive>被动：</spellPassive>潘森获得<number of=\"ArmorPenetration\" times=\"100\" unit=\"%\">10/20/30%</number>护甲穿透。<br><br><spellActive>主动：</spellActive>潘森聚集他的力量以跃至空中。他会从天上掷出他的长枪，在小范围内造成<physicalDamage><number of=\"PantheonQ:HoldDamageCalc\">70/100/130/160/190 (+50% 法术强度) (+115% 额外攻击力)</number>物理伤害</physicalDamage>和持续<number of=\"SpearSlowDuration\">2</number>秒的<number of=\"SpearSlow\" times=\"100\" unit=\"%\">50%</number><status>减速</status>。<br><br>潘森随后会如陨石一般落向目标区域。对一条直线上的敌人最多造成<magicDamage><number of=\"DamageCalc\">300/500/700 (+150% 法术强度)</number>魔法伤害</magicDamage>(最多降低至<number of=\"EdgeDamageReduction\" times=\"100\" unit=\"%\">50%</number>伤害，极小值出现于区域的边缘)。<br><br>这个技能会立刻使<font color='#EDDA74'>矢志不退</font>准备就绪。"
+                }
+            },
+            "castTime": 0.1,
+            "missiles": [
+                {
+                    "spell": "PantheonRMissile",
+                    "speed": 5000,
+                    "width": 250,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "PantheonRMissile2",
+                    "movement": "accelerating",
+                    "speed": 3400,
+                    "width": 450,
+                    "minSpeed": 180,
+                    "maxSpeed": 4000,
+                    "acceleration": -4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "PantheonRMissile3",
+                    "speed": 14000,
+                    "width": 55,
+                    "castRange": [
+                        3350
+                    ]
+                }
+            ],
+            "castRange": [
+                5500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedArea",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "陷阵",
+        "单挑"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01846
+        },
+        {
+            "position": "TOP",
+            "share": 0.01613
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PantheonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "PantheonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "PantheonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

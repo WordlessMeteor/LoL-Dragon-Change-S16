@@ -1,0 +1,1021 @@
+{
+    "id": 28,
+    "alias": "Evelynn",
+    "name": "Evelynn",
+    "title": "Náruč utrpení",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/28.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 642,
+        "healthPerLevel": 98,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 315,
+        "manaPerLevel": 42,
+        "manaRegen": 1.622,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EvelynnPassive",
+            "name": "Démonický stín",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_passive.png",
+            "ranks": 1,
+            "summary": "Když Evelynn nebojuje, vstoupí do Démonického stínu. Démonický stín Evelynn léčí, pokud má málo zdraví, a od 6. úrovně jí navíc poskytuje kamufláž.",
+            "description": "Pokud Evelynn během 4 sek. nezaútočí ani nepoužije žádnou schopnost, obklopí se Démonickým stínem. Jestliže má méně než 250–590 (Úroveň 1–18) (+250% SS) zdraví, obnovuje jí Démonický stín 15–150 (Úroveň 1–18) zdraví za sekundu. Od 6. úrovně dál jí navíc poskytuje kamufláž.\nUtrpí-li poškození od šampiona nebo věže, na 1.5 sek. tím o Démonický stín přijde.",
+            "details": "Zakamuflované jednotky nelze spatřit, dokud do jejich detekčního okruhu nevstoupí nepřátelský šampion.",
+            "markup": "Pokud Evelynn během <number of=\"DemonShadeTimer\">4</number> sek. nezaútočí ani nepoužije žádnou schopnost, obklopí se <keywordMajor>Démonickým stínem</keywordMajor>. Jestliže má méně než <healing><number of=\"HealingThresholdTOOLTIP\">250–590 (Úroveň 1–18) (+250% SS)</number> zdraví</healing>, obnovuje jí <keywordMajor>Démonický stín</keywordMajor> <healing><number of=\"HealPerSecondTOOLTIP\">15–150 (Úroveň 1–18)</number> zdraví za sekundu</healing>. Od 6. úrovně dál jí navíc poskytuje <keywordStealth>kamufláž</keywordStealth>.<br><br>Utrpí-li poškození od šampiona nebo věže, na <number of=\"StealthDropTimer\">1.5</number> sek. tím o <keywordMajor>Démonický stín</keywordMajor> přijde.",
+            "values": {
+                "DemonShadeTimer": [
+                    4
+                ],
+                "StealthDropTimer": [
+                    1.5
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HealPerSecondTOOLTIP": {
+                    "text": "15–150 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                22.9412,
+                                30.8824,
+                                38.8235,
+                                46.7647,
+                                54.7059,
+                                62.6471,
+                                70.5882,
+                                78.5294,
+                                86.4706,
+                                94.4118,
+                                102.353,
+                                110.294,
+                                118.235,
+                                126.176,
+                                134.118,
+                                142.059,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "HealingThresholdTOOLTIP": {
+                    "text": "250–590 (Úroveň 1–18) (+250% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                270,
+                                290,
+                                310,
+                                330,
+                                350,
+                                370,
+                                390,
+                                410,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                550,
+                                570,
+                                590
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% SS",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EvelynnQ",
+            "name": "Osten nenávisti",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Evelynn máchne svým šlahounem a způsobí poškození první zasažené jednotce. Poté může několikrát vystřelit řadu bodáků na okolní nepřátele.",
+            "description": "Evelynn zaútočí svým šlahounem, prvnímu zasaženému nepříteli způsobí 25/30/35/40/45 (+25% SS) bodů magického poškození a následující 3 Evelynniny útoky nebo schopnosti proti této jednotce budou způsobovat dodatečných 15/25/35/45/55 (+25% SS) bodů magického poškození. Evelynn může tuto schopnost až 3x opětovně seslat.\nOpětovné seslání: Evelynn vystřelí skrz nejbližšího nepřítele ostny, jež všem zasaženým nepřátelům způsobí 25/30/35/40/45 (+25% SS) bodů magického poškození.",
+            "details": "Ostny se primárně zaměřují na cíl, na nějž Evelynn právě útočí.",
+            "markup": "Evelynn zaútočí svým šlahounem, prvnímu zasaženému nepříteli způsobí <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% SS)</number> bodů magického poškození</magicDamage> a následující 3 Evelynniny útoky nebo schopnosti proti této jednotce budou způsobovat dodatečných <magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% SS)</number> bodů magického poškození</magicDamage>. Evelynn může tuto schopnost až <number of=\"QStackCount\">3</number>x <recast>opětovně seslat</recast>.<br><br><recast>Opětovné seslání:</recast> Evelynn vystřelí skrz nejbližšího nepřítele ostny, jež všem zasaženým nepřátelům způsobí <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození šlahounem a ostny",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Bonusové poškození",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BonusDamageAPRatio": [
+                    0.25
+                ],
+                "BonusDamageBase": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "CooldownRefund": [
+                    0.5
+                ],
+                "FakeCD": [
+                    4
+                ],
+                "HateSpikeAPRatio": [
+                    0.25
+                ],
+                "HateSpikeBaseDamage": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "MissileBaseDamage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MonsterPercentRefund": [
+                    0
+                ],
+                "QStackCount": [
+                    3
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "25/30/35/40/45 (+25% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SS",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "15/25/35/45/55 (+25% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SS",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamageAPRatio": [
+                            0.4
+                        ],
+                        "BonusDamageBase": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "HateSpikeAPRatio": [
+                            0.35
+                        ],
+                        "HateSpikeBaseDamage": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamage": {
+                            "text": "35/45/55/65/75 (+35% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% SS",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalBonusDamage": {
+                            "text": "20/30/40/50/60 (+40% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% SS",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Evelynn zaútočí svým šlahounem, prvnímu zasaženému nepříteli způsobí 35/45/55/65/75 (+35% SS) bodů magického poškození a následující 3 Evelynniny útoky nebo schopnosti proti této jednotce budou způsobovat dodatečných 20/30/40/50/60 (+40% SS) bodů magického poškození. Evelynn může tuto schopnost až 3x opětovně seslat.\nOpětovné seslání: Evelynn vystřelí skrz nejbližšího nepřítele ostny, jež všem zasaženým nepřátelům způsobí 35/45/55/65/75 (+35% SS) bodů magického poškození.",
+                    "markup": "Evelynn zaútočí svým šlahounem, prvnímu zasaženému nepříteli způsobí <magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% SS)</number> bodů magického poškození</magicDamage> a následující 3 Evelynniny útoky nebo schopnosti proti této jednotce budou způsobovat dodatečných <magicDamage><number of=\"TotalBonusDamage\">20/30/40/50/60 (+40% SS)</number> bodů magického poškození</magicDamage>. Evelynn může tuto schopnost až <number of=\"QStackCount\">3</number>x <recast>opětovně seslat</recast>.<br><br><recast>Opětovné seslání:</recast> Evelynn vystřelí skrz nejbližšího nepřítele ostny, jež všem zasaženým nepřátelům způsobí <magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% SS)</number> bodů magického poškození</magicDamage>."
+                },
+                "URF": {
+                    "values": {
+                        "QStackCount": [
+                            10
+                        ]
+                    },
+                    "description": "Evelynn zaútočí svým šlahounem, prvnímu zasaženému nepříteli způsobí 25/30/35/40/45 (+25% SS) bodů magického poškození a následující 3 Evelynniny útoky nebo schopnosti proti této jednotce budou způsobovat dodatečných 15/25/35/45/55 (+25% SS) bodů magického poškození. Evelynn může tuto schopnost až 10x opětovně seslat.\nOpětovné seslání: Evelynn vystřelí skrz nejbližšího nepřítele ostny, jež všem zasaženým nepřátelům způsobí 25/30/35/40/45 (+25% SS) bodů magického poškození.",
+                    "markup": "Evelynn zaútočí svým šlahounem, prvnímu zasaženému nepříteli způsobí <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% SS)</number> bodů magického poškození</magicDamage> a následující 3 Evelynniny útoky nebo schopnosti proti této jednotce budou způsobovat dodatečných <magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% SS)</number> bodů magického poškození</magicDamage>. Evelynn může tuto schopnost až <number of=\"QStackCount\">10</number>x <recast>opětovně seslat</recast>.<br><br><recast>Opětovné seslání:</recast> Evelynn vystřelí skrz nejbližšího nepřítele ostny, jež všem zasaženým nepřátelům způsobí <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% SS)</number> bodů magického poškození</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "EvelynnQDebuffCircleMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "EvelynnQLineMissile",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 3000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EvelynnW",
+            "name": "Vábení",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "summary": "Evelynn prokleje svůj cíl a způsobí, že její další útok nebo kouzlo po krátké prodlevě cíl okouzlí a sníží mu hodnotu odolnosti vůči magii.",
+            "description": "Evelynn na 5 sekund označí zvoleného šampiona nebo příšeru. Pokud Evelynn zasáhne cíl útokem nebo některou schopností, zruší označení, získá zpět zdroje spotřebované na jeho seslání a na 0.75 sek. cíl zpomalí o 45%.\nPokud označení trvalo alespoň 2,5 sekundy, jeho zrušení má dodatečné efekty:\n• Proti šampionům: Cíl bude na 1.25/1.5/1.75/2/2.25 sek. okouzlený a na dobu 4 sek. přijde o 35/37.5/40/42.5/45% odolnosti vůči magii.\n• Proti příšerám: Cíl bude na 3/3.25/3.5/3.75/4 sek. okouzlený a utrpí 250/300/350/400/450 (+60% SS) bodů magického poškození.",
+            "details": "Použitím této schopnosti nevystoupí Evelynn z Démonického stínu.",
+            "markup": "Evelynn na 5 sekund označí zvoleného šampiona nebo příšeru. Pokud Evelynn zasáhne cíl útokem nebo některou schopností, zruší označení, získá zpět zdroje spotřebované na jeho seslání a na <number of=\"SlowDuration\">0.75</number> sek. cíl <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number>.<br><br>Pokud označení trvalo alespoň 2,5 sekundy, jeho zrušení má dodatečné efekty:<li>Proti šampionům: Cíl bude na <number of=\"CharmDuration\">1.25/1.5/1.75/2/2.25</number> sek. <status>okouzlený</status> a na dobu <number of=\"ShredDuration\">4</number> sek. přijde o <scaleMR><number of=\"MRShred\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number> odolnosti vůči magii</scaleMR>.<li>Proti příšerám: Cíl bude na <number of=\"MonsterCharm\">3/3.25/3.5/3.75/4</number> sek. <status>okouzlený</status> a utrpí <magicDamage><number of=\"MonsterDamageTotalTOOLTIP\">250/300/350/400/450 (+60% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Trvání Okouzlení",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Trvání okouzlení příšer",
+                    "text": "3/3.25/3.5/3.75/4"
+                },
+                {
+                    "name": "Snížení odolnosti vůči magii",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "Poškození příšerám",
+                    "text": "250/300/350/400/450"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Dosah",
+                    "text": "1200/1300/1400/1500/1600"
+                }
+            ],
+            "values": {
+                "ActualCD": [
+                    15,
+                    14,
+                    13,
+                    12,
+                    11
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CharmDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "MRShred": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MonsterCharm": [
+                    3,
+                    3.25,
+                    3.5,
+                    3.75,
+                    4
+                ],
+                "MonsterDamage": [
+                    250,
+                    300,
+                    350,
+                    400,
+                    450
+                ],
+                "MonsterExtraCharm": [
+                    2
+                ],
+                "NonCharmSlowDuration": [
+                    1.5
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowAmount": [
+                    0.45
+                ],
+                "SlowDuration": [
+                    0.75
+                ],
+                "SlowDuringCharm": [
+                    -0.45
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MonsterDamageTotalTOOLTIP": {
+                    "text": "250/300/350/400/450 (+60% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                300,
+                                350,
+                                400,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "EvelynnWMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EvelynnE",
+            "name": "Švihnutí",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                210
+            ],
+            "summary": "Evelynn švihne po cíli svým šlahounem a způsobí mu poškození. Následně se jí na krátkou dobu zvýší rychlost pohybu.",
+            "description": "Evelynn švihne po nepříteli a způsobí mu magické poškození ve výši 60/90/120/150/180 bodů plus 3% (+1.5% / 100 SS) maximálního zdraví. Evelynn na 2 sek. získá 30/35/40/45/50% k rychlosti pohybu.\nVstoupením do Démonického stínu se přebíjecí doba této schopnosti obnoví a její účinek se posílí. Když je tato schopnost posílená, vrhne se Evelynn ke svému cíli a způsobí magické poškození ve výši 80/120/160/200/240 bodů plus 4% (+2.5% / 100 SS) maximálního zdraví svému cíli a každému, kým prošla.",
+            "details": "Tato schopnost aplikuje zásahové efekty na zaměřeného nepřítele.",
+            "markup": "Evelynn švihne po nepříteli a způsobí mu <magicDamage>magické poškození ve výši <number of=\"BaseDamage\">60/90/120/150/180</number> bodů plus <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">3% (+1.5% / 100 SS)</number> maximálního zdraví</magicDamage>. Evelynn na <number of=\"SpeedDuration\">2</number> sek. získá <speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> k rychlosti pohybu</speed>.<br><br>Vstoupením do <keywordMajor>Démonického stínu</keywordMajor> se přebíjecí doba této schopnosti obnoví a její účinek se posílí. Když je tato schopnost posílená, vrhne se Evelynn ke svému cíli a způsobí <magicDamage>magické poškození ve výši <number of=\"EmpoweredDamage\">80/120/160/200/240</number> bodů plus <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">4% (+2.5% / 100 SS)</number> maximálního zdraví</magicDamage> svému cíli a každému, kým prošla.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Posílené poškození",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BasePercentHealth": [
+                    3
+                ],
+                "EmpoweredDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "EmpoweredPercentHealth": [
+                    4
+                ],
+                "MSDuration": [
+                    2
+                ],
+                "MonsterCap": [
+                    450
+                ],
+                "MonsterDamageCamp": [
+                    450
+                ],
+                "MoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedDuration": [
+                    2
+                ],
+                "TOOLTIP_ONLY": [
+                    0
+                ]
+            },
+            "formulas": {
+                "PercentHealthBaseTOOLTIP": {
+                    "text": "3% (+1.5% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 SS",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthEmpoweredTOOLTIP": {
+                    "text": "4% (+2.5% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% / 100 SS",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentHealth": [
+                            4
+                        ],
+                        "EmpoweredPercentHealth": [
+                            6
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHealthBaseTOOLTIP": {
+                            "text": "4% (+1.5% / 100 SS)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 SS",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthEmpoweredTOOLTIP": {
+                            "text": "6% (+2.5% / 100 SS)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2.5% / 100 SS",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Evelynn švihne po nepříteli a způsobí mu magické poškození ve výši 60/90/120/150/180 bodů plus 4% (+1.5% / 100 SS) maximálního zdraví. Evelynn na 2 sek. získá 30/35/40/45/50% k rychlosti pohybu.\nVstoupením do Démonického stínu se přebíjecí doba této schopnosti obnoví a její účinek se posílí. Když je tato schopnost posílená, vrhne se Evelynn ke svému cíli a způsobí magické poškození ve výši 80/120/160/200/240 bodů plus 6% (+2.5% / 100 SS) maximálního zdraví svému cíli a každému, kým prošla.",
+                    "markup": "Evelynn švihne po nepříteli a způsobí mu <magicDamage>magické poškození ve výši <number of=\"BaseDamage\">60/90/120/150/180</number> bodů plus <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">4% (+1.5% / 100 SS)</number> maximálního zdraví</magicDamage>. Evelynn na <number of=\"SpeedDuration\">2</number> sek. získá <speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> k rychlosti pohybu</speed>.<br><br>Vstoupením do <keywordMajor>Démonického stínu</keywordMajor> se přebíjecí doba této schopnosti obnoví a její účinek se posílí. Když je tato schopnost posílená, vrhne se Evelynn ke svému cíli a způsobí <magicDamage>magické poškození ve výši <number of=\"EmpoweredDamage\">80/120/160/200/240</number> bodů plus <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">6% (+2.5% / 100 SS)</number> maximálního zdraví</magicDamage> svému cíli a každému, kým prošla."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                210
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EvelynnR",
+            "name": "Poslední pohlazení",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Evelynn se na chvíli stane nezaměřitelnou, vyšle silný úder do oblasti před sebe a následně se přenese daleko vzad.",
+            "description": "Evelynn uvolní svou démonickou energii, způsobí výrazné poškození, stane se nezaměřitelnou a teleportuje se zpět. Svým útokem způsobí 125/250/375 (+75% SS) bodů magického poškození, u nepřátel s méně než 30 % zdraví se tato hodnota zvyšuje na 300/600/900 (+180% SS) bodů. Po seslání se Démonickému stínu spustí přebíjecí doba dlouhá 1,25 sekundy.",
+            "details": "Nezaměřitelné jednotky nemohou být ovlivněny nepřátelskými útoky či schopnostmi, které je nezasáhly již dříve.",
+            "markup": "Evelynn uvolní svou démonickou energii, způsobí výrazné poškození, stane se nezaměřitelnou a teleportuje se zpět. Svým útokem způsobí <magicDamage><number of=\"Damage\">125/250/375 (+75% SS)</number> bodů magického poškození</magicDamage>, u nepřátel s méně než <healing>30 % zdraví</healing> se tato hodnota zvyšuje na <magicDamage><number of=\"CritDamage\">300/600/900 (+180% SS)</number></magicDamage> bodů. Po seslání se Démonickému stínu spustí přebíjecí doba dlouhá 1,25 sekundy.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "125/250/375"
+                },
+                {
+                    "name": "Posílené poškození",
+                    "text": "300/600/900"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    250,
+                    375
+                ],
+                "CritBonus": [
+                    1.4
+                ],
+                "CritMultiplier": [
+                    2.4
+                ],
+                "CritTreshold": [
+                    0.3
+                ],
+                "PassiveReset": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "300/600/900 (+180% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                600,
+                                900
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "180% SS",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "125/250/375 (+75% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                250,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SS",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "EvelynnRTrail",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Neviditelnost",
+        "Nárazové poškození"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01668
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

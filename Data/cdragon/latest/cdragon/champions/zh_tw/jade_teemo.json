@@ -1,0 +1,647 @@
+{
+    "id": 60017,
+    "alias": "Jade_Teemo",
+    "name": "提摩",
+    "title": "迅捷斥候",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60017.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 21.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 47.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 82,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TeemoPassive",
+            "name": "偽裝",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_camouflage.png",
+            "ranks": 1,
+            "summary": "若提摩在短時間內站立不動，便會進入無限期的隱形狀態。解除隱形效果後，提摩獲得「出奇制勝」效果，在數秒內提高攻速。",
+            "description": "若提摩站著不動2秒且未受到傷害，便會進入隱形狀態，直到再次移動。\n離開此隱形狀態時，提摩會增加40%攻速，持續3秒。",
+            "details": "若提摩站著不動2秒且未受到傷害，便會進入隱形狀態，直到再次移動為止。\n離開此隱形狀態時，提摩增加40%攻速，持續3秒。\n隱形單位只會因防禦塔或真視視野現形。",
+            "markup": "若提摩站著不動<number of=\"StealthCooldownDuration\">2</number>秒且未受到傷害，便會進入<keywordStealth>隱形</keywordStealth>狀態，直到再次移動。<br><br>離開此<keywordStealth>隱形</keywordStealth>狀態時，提摩會增加<attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">40%</number>攻速</attackSpeed>，持續<number of=\"AttackSpeedDuration\">3</number>秒。",
+            "values": {
+                "AttackSpeedBonus": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "StealthCooldownDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TeemoQ",
+            "name": "致盲吹箭",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_tranquilizingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 魔力",
+            "range": [
+                680
+            ],
+            "summary": "使用劇烈毒液讓敵軍視力受損，造成傷害和短暫的致盲效果。",
+            "description": "造成80/125/170/215/260 (+70% 魔法攻擊)魔法傷害及持續1.5/1.75/2/2.25/2.5秒的致盲效果。",
+            "markup": "<mainText>造成<magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% 魔法攻擊)</number>魔法傷害</magicDamage>及持續<number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number>秒的<status>致盲</status>效果。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "持續時間",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TeemoW",
+            "name": "衝刺",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_movequick.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "summary": "提摩衝刺，被動地增加跑速；被敵方英雄或防禦塔攻擊後解除。提摩可以透過衝刺來獲得額外跑速，且短時間內不會因被擊中而中止加速效果。",
+            "description": "被動：提摩的跑速提升10/14/18/22/26%，若5秒內受到敵方英雄或防禦塔的傷害，效果便會消失。\n主動：提摩衝刺，獲得20/28/36/44/52%跑速，持續3秒。此加成效果不會因遭受攻擊而消失。",
+            "markup": "<mainText><spellPassive>被動：</spellPassive>提摩的<speed>跑速</speed>提升<number of=\"PassiveMoveSpeedBonus\" times=\"100\" unit=\"%\">10/14/18/22/26%</number>，若<number of=\"PassiveCooldownOnDamageTaken\">5</number>秒內受到敵方英雄或防禦塔的傷害，效果便會消失。<br><br><spellActive>主動：</spellActive>提摩衝刺，獲得<speed><number of=\"ActiveMoveSpeedBonus\" times=\"100\" unit=\"%\">20/28/36/44/52%</number>跑速</speed>，持續<number of=\"ActiveMoveSpeedBuffDuration\">3</number>秒。此加成效果不會因遭受攻擊而消失。</mainText>",
+            "levelUp": [
+                {
+                    "name": "被動跑速",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "主動跑速",
+                    "text": "20/28/36/44/52%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TeemoE",
+            "name": "劇毒射擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_poisoneddart.png",
+            "ranks": 5,
+            "range": [
+                680
+            ],
+            "summary": "提摩每次普攻都會讓目標中毒，造成即時傷害和持續傷害。",
+            "description": "提摩的普攻會讓目標中毒，命中時造成10/20/30/40/50 (+30% 魔法攻擊)魔法傷害，之後每秒造成6/12/18/24/30 (+10% 魔法攻擊)魔法傷害，持續4秒。",
+            "markup": "提摩的普攻會讓目標中毒，命中時造成<magicDamage><number of=\"ImpactCalculatedDamage\">10/20/30/40/50 (+30% 魔法攻擊)</number>魔法傷害</magicDamage>，之後每秒造成<magicDamage><number of=\"TickCalculatedDamage\">6/12/18/24/30 (+10% 魔法攻擊)</number>魔法傷害</magicDamage>，持續<number of=\"PoisonDuration\">4</number>秒。",
+            "levelUp": [
+                {
+                    "name": "命中傷害",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "每秒造成傷害",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "MonsterMod": [
+                    1.45
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "10/20/30/40/50 (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Attack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Crit",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TeemoR",
+            "name": "毒性陷阱",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_archersmark.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                75,
+                100,
+                125
+            ],
+            "costText": "75/100/125 魔力",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                35,
+                31,
+                27
+            ],
+            "range": [
+                230
+            ],
+            "summary": "提摩使用背包中的蘑菇設置一個會爆炸的劇毒陷阱。如果敵軍踩到陷阱，陷阱會釋放出一團毒霧，對敵軍造成緩速與持續傷害。",
+            "description": "提摩種植一個蘑菇陷阱，敵軍踩到時會引爆。陷阱會使目標緩速30/40/50%，並在4秒內造成200/325/450 (+50% 魔法攻擊)魔法傷害。踩到的敵軍會被揭露，持續時間與緩速時間相同。\n陷阱持續10分鐘，並處於隱形狀態。此技能有3次充能(充能時間35/31/27秒)。",
+            "markup": "提摩種植一個蘑菇陷阱，敵軍踩到時會引爆。陷阱會使目標<status>緩速</status><number of=\"SlowAmount\" unit=\"%\">30/40/50%</number>，並在<number of=\"DebuffDuration\">4</number>秒內造成<magicDamage><number of=\"TotalDamage\">200/325/450 (+50% 魔法攻擊)</number>魔法傷害</magicDamage>。踩到的敵軍會被揭露，持續時間與緩速時間相同。<br><br>陷阱持續<number of=\"MushroomDuration\">10</number>分鐘，並處於隱形狀態。此技能有3次充能(充能時間35/31/27秒)。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "緩速",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "75/100/125"
+                },
+                {
+                    "name": "填充時間",
+                    "text": "35/31/27"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxAmmo": [
+                    3
+                ],
+                "MushroomDuration": [
+                    10
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                230
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "持續傷害",
+        "潛行"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1300
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1300
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

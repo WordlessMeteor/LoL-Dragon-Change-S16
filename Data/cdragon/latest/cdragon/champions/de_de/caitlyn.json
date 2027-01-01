@@ -1,0 +1,987 @@
+{
+    "id": 51,
+    "alias": "Caitlyn",
+    "name": "Caitlyn",
+    "title": "der Sheriff von Piltover",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/51.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 650,
+        "attackSpeed": 0.681,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 107,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 315,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CaitlynPassive",
+            "name": "Kopfschuss",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynp.png",
+            "ranks": 1,
+            "summary": "Alle paar normalen Angriffe sowie alle Angriffe auf Ziele, die in einer Falle oder einem Netz gefangen sind, ermöglichen Caitlyn einen Kopfschuss, der zusätzlichen Schaden zufügt und mit ihrer Chance auf kritische Treffer skaliert. Bei Zielen, die in einer Falle oder einem Netz gefangen sind, verdoppelt sich Caitlyns Reichweite für „Kopfschuss“.",
+            "description": "Bei jedem 5. Angriff erzielt Caitlyn einen Kopfschuss. Angriffe aus hohem Gras werden für die Vorbereitung eines Kopfschusses 2-fach gewertet.\nKopfschüsse verursachen zusätzlich 60/70/80% (Stufe 1/7/13) AD (+80% AD × Chance auf kritische Treffer) normalen Schaden. Sie haben doppelte Reichweite gegen Gegner, die von Kaliber 90-Netz und Yordle-Schlagfalle betroffen sind. Kopfschüsse gegen Gegner, die von Yordle-Schlagfalle getroffen wurden, verursachen weitere 35/80/125/170/215 (+30% zusätzlicher Angriffsschaden) normalen Schaden.",
+            "details": "Der Schaden von Kopfschuss skaliert mit Caitlyns Stufe, ihrer Chance auf kritische Treffer und ihrem kritischen Trefferschaden.\nKopfschüsse fügen Einheiten, die keine Champions sind, zusätzlich 50/40/30% (Stufe 1/7/13) AD normalen Schaden zu.\nDer erhöhte Schaden gegen Ziele in Fallen skaliert mit dem Rang von Yordle-Schlagfalle.",
+            "markup": "Bei jedem <number of=\"AttacksPerHeadshot\">5</number>. Angriff erzielt Caitlyn einen <keywordMajor>Kopfschuss</keywordMajor>. Angriffe aus hohem Gras werden für die Vorbereitung eines <keywordMajor>Kopfschusses</keywordMajor> <number of=\"BrushAttackTotal\">2</number>-fach gewertet.<br><br><keywordMajor>Kopfschüsse</keywordMajor> verursachen zusätzlich <physicalDamage><number of=\"HeadShotBonusDamage\">60/70/80% (Stufe 1/7/13) AD (+80% AD × Chance auf kritische Treffer)</number> normalen Schaden</physicalDamage>. Sie haben doppelte Reichweite gegen Gegner, die von <spellName>Kaliber 90-Netz</spellName> und <spellName>Yordle-Schlagfalle</spellName> betroffen sind. <keywordMajor>Kopfschüsse</keywordMajor> gegen Gegner, die von <spellName>Yordle-Schlagfalle</spellName> getroffen wurden, verursachen weitere <physicalDamage><number of=\"CaitlynW:HeadShotBonusDamage\">35/80/125/170/215 (+30% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>.",
+            "values": {
+                "AttacksPerHeadshot": [
+                    5
+                ],
+                "BrushStackBonus": [
+                    1
+                ],
+                "CriticalStrikeScaling": [
+                    0.8
+                ],
+                "TowerCap": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "BrushAttackTotal": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "CaitlynW:HeadShotBonusDamage": {
+                    "text": "35/80/125/170/215 (+30% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                80,
+                                125,
+                                170,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HeadShotBonusDamage": {
+                    "text": "60/70/80% (Stufe 1/7/13) AD (+80% AD × Chance auf kritische Treffer)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/70/80% (Stufe 1/7/13) AD",
+                            "levels": [
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-80% AD × Chance auf kritische Treffer",
+                            "values": [
+                                -0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "160% AD × Chance auf kritische Treffer",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "HeadShotMinionBonusDamage": {
+                    "text": "50/40/30% (Stufe 1/7/13) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/40/30% (Stufe 1/7/13) AD",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{42962485}": {
+                    "text": "110% AD (+80% AD × Chance auf kritische Treffer)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110% AD",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-80% AD × Chance auf kritische Treffer",
+                            "values": [
+                                -0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "160% AD × Chance auf kritische Treffer",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "CaitlynPassiveMissile",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "CaitlynQ",
+            "name": "Piltover-Friedensstifter",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Caitlyn legt ihr Gewehr 1 Sekunde lang an und feuert einen durchdringenden Schuss ab, der normalen Schaden verursacht (weitere von „Piltover-Friedensstifter“ getroffene Gegner erleiden weniger Schaden).",
+            "description": "Caitlyn legt ihr Gewehr an und feuert einen durchdringenden Schuss ab, der 50/95/140/185/230 (+125/145/165/185/205% AD) normalen Schaden verursacht. Sobald das erste Ziel getroffen wurde, breitet sich das Geschoss aus und verursacht 30/57/84/111/138 (+75/87/99/111/123% AD) normalen Schaden.\nVon Yordle-Schlagfalle aufgedeckte Gegner erleiden immer den vollen Schaden.",
+            "markup": "Caitlyn legt ihr Gewehr an und feuert einen durchdringenden Schuss ab, der <physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/145/165/185/205% AD)</number> normalen Schaden</physicalDamage> verursacht. Sobald das erste Ziel getroffen wurde, breitet sich das Geschoss aus und verursacht <physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/87/99/111/123% AD)</number> normalen Schaden</physicalDamage>.<br><br>Von <spellName>Yordle-Schlagfalle</spellName> aufgedeckte Gegner erleiden immer den vollen Schaden.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "50/95/140/185/230"
+                },
+                {
+                    "name": "Skalierung mit Gesamtangriffsschaden",
+                    "text": "125/145/165/185/205%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    95,
+                    140,
+                    185,
+                    230
+                ],
+                "SecondaryMult": [
+                    0.6
+                ],
+                "tADRatio": [
+                    1.25,
+                    1.45,
+                    1.65,
+                    1.85,
+                    2.05
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/95/140/185/230 (+125/145/165/185/205% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                95,
+                                140,
+                                185,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "125/145/165/185/205% AD",
+                            "values": [
+                                1.25,
+                                1.45,
+                                1.65,
+                                1.85,
+                                2.05
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "30/57/84/111/138 (+75/87/99/111/123% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                57,
+                                84,
+                                111,
+                                138
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75/87/99/111/123% AD",
+                            "values": [
+                                0.75,
+                                0.87,
+                                0.99,
+                                1.11,
+                                1.23
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "tADRatio": [
+                            1.25,
+                            1.4,
+                            1.55,
+                            1.7,
+                            1.85
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "50/95/140/185/230 (+125/140/155/170/185% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "125/140/155/170/185% AD",
+                                    "values": [
+                                        1.25,
+                                        1.4,
+                                        1.55,
+                                        1.7,
+                                        1.85
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryDamage": {
+                            "text": "30/57/84/111/138 (+75/84/93/102/111% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        57,
+                                        84,
+                                        111,
+                                        138
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "75/84/93/102/111% AD",
+                                    "values": [
+                                        0.75,
+                                        0.84,
+                                        0.93,
+                                        1.02,
+                                        1.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Caitlyn legt ihr Gewehr an und feuert einen durchdringenden Schuss ab, der 50/95/140/185/230 (+125/140/155/170/185% AD) normalen Schaden verursacht. Sobald das erste Ziel getroffen wurde, breitet sich das Geschoss aus und verursacht 30/57/84/111/138 (+75/84/93/102/111% AD) normalen Schaden.\nVon Yordle-Schlagfalle aufgedeckte Gegner erleiden immer den vollen Schaden.",
+                    "markup": "Caitlyn legt ihr Gewehr an und feuert einen durchdringenden Schuss ab, der <physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/140/155/170/185% AD)</number> normalen Schaden</physicalDamage> verursacht. Sobald das erste Ziel getroffen wurde, breitet sich das Geschoss aus und verursacht <physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/84/93/102/111% AD)</number> normalen Schaden</physicalDamage>.<br><br>Von <spellName>Yordle-Schlagfalle</spellName> aufgedeckte Gegner erleiden immer den vollen Schaden."
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatio": [
+                            1.25,
+                            1.4,
+                            1.55,
+                            1.7,
+                            1.85
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "50/95/140/185/230 (+125/140/155/170/185% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "125/140/155/170/185% AD",
+                                    "values": [
+                                        1.25,
+                                        1.4,
+                                        1.55,
+                                        1.7,
+                                        1.85
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryDamage": {
+                            "text": "30/57/84/111/138 (+75/84/93/102/111% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        57,
+                                        84,
+                                        111,
+                                        138
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "75/84/93/102/111% AD",
+                                    "values": [
+                                        0.75,
+                                        0.84,
+                                        0.93,
+                                        1.02,
+                                        1.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Caitlyn legt ihr Gewehr an und feuert einen durchdringenden Schuss ab, der 50/95/140/185/230 (+125/140/155/170/185% AD) normalen Schaden verursacht. Sobald das erste Ziel getroffen wurde, breitet sich das Geschoss aus und verursacht 30/57/84/111/138 (+75/84/93/102/111% AD) normalen Schaden.\nVon Yordle-Schlagfalle aufgedeckte Gegner erleiden immer den vollen Schaden.",
+                    "markup": "Caitlyn legt ihr Gewehr an und feuert einen durchdringenden Schuss ab, der <physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/140/155/170/185% AD)</number> normalen Schaden</physicalDamage> verursacht. Sobald das erste Ziel getroffen wurde, breitet sich das Geschoss aus und verursacht <physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/84/93/102/111% AD)</number> normalen Schaden</physicalDamage>.<br><br>Von <spellName>Yordle-Schlagfalle</spellName> aufgedeckte Gegner erleiden immer den vollen Schaden."
+                }
+            },
+            "castTime": 0.625,
+            "missiles": [
+                {
+                    "spell": "CaitlynQ",
+                    "speed": 2200,
+                    "width": 60,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "CaitlynQ2",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CaitlynW",
+            "name": "Yordle-Schlagfalle",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynw.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                26,
+                22,
+                18,
+                14,
+                10
+            ],
+            "range": [
+                800
+            ],
+            "summary": "Caitlyn platziert eine Falle. Wenn ein gegnerischer Champion die Falle auslöst, wird er 1,5 Sekunden aufgedeckt und bewegungsunfähig gemacht. Caitlyn erhält dabei die Chance auf einen verstärkten Kopfschuss.",
+            "description": "Caitlyn legt eine Falle, die den ersten Champion, der auf sie tritt, 1.5 Sekunden lang festhält. Zusätzlich erhält Caitlyn 3 Sekunden lang absolute Sicht auf diesen Champion. Fallen bleiben 30/35/40/45/50 Sekunden lang bestehen. Es können bis zu 3/3/4/4/5 Fallen gleichzeitig aktiv sein. Diese Fähigkeit hat 3/3/4/4/5 Aufladungen (26/22/18/14/10 Sekunden Aufladungszeit).\nZiele, die durch diese Fähigkeit festgehalten werden, erleiden zusätzlich 35/80/125/170/215 (+30% zusätzlicher Angriffsschaden) normalen Schaden durch Kopfschuss.",
+            "markup": "Caitlyn legt eine Falle, die den ersten Champion, der auf sie tritt, <number of=\"RootDuration\">1.5</number> Sekunden lang <status>festhält</status>. Zusätzlich erhält Caitlyn 3 Sekunden lang <keywordStealth>absolute Sicht</keywordStealth> auf diesen Champion. Fallen bleiben <number of=\"TrapDuration\">30/35/40/45/50</number> Sekunden lang bestehen. Es können bis zu <number of=\"MaximumTraps\">3/3/4/4/5</number> Fallen gleichzeitig aktiv sein. Diese Fähigkeit hat <number of=\"MaximumCharges\">3/3/4/4/5</number> Aufladungen (26/22/18/14/10 Sekunden Aufladungszeit).<br><br>Ziele, die durch diese Fähigkeit festgehalten werden, erleiden zusätzlich <physicalDamage><number of=\"HeadShotBonusDamage\">35/80/125/170/215 (+30% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> durch <keywordMajor>Kopfschuss</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Kopfschuss: Zusätzlicher Schaden an Zielen in Fallen",
+                    "text": "35/80/125/170/215"
+                },
+                {
+                    "name": "Wiederaufladungsrate",
+                    "text": "26/22/18/14/10"
+                },
+                {
+                    "name": "Maximale Fallenanzahl",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "Fallenbestandsdauer",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    35,
+                    80,
+                    125,
+                    170,
+                    215
+                ],
+                "MaximumCharges": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MaximumTraps": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "TrapDuration": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ]
+            },
+            "formulas": {
+                "HeadShotBonusDamage": {
+                    "text": "35/80/125/170/215 (+30% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                80,
+                                125,
+                                170,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CaitlynE",
+            "name": "Kaliber 90-Netz",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlyne.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Caitlyn feuert ein schweres Netz, das ihr Ziel verlangsamt und sie zurückstößt.",
+            "description": "Caitlyn feuert ein Netz ab und wird dadurch zurückgestoßen. Das Netz verlangsamt das erste getroffene Ziel 1 Sekunde lang um 50% und fügt ihm 80/130/180/230/280 (+80% AP) magischen Schaden zu.",
+            "markup": "Caitlyn feuert ein Netz ab und wird dadurch zurückgestoßen. Das Netz <status>verlangsamt</status> das erste getroffene Ziel <number of=\"SlowDuration\">1</number> Sekunde lang um <number of=\"SlowAmount\" unit=\"%\">50%</number> und fügt ihm <magicDamage><number of=\"NetDamage\">80/130/180/230/280 (+80% AP)</number> magischen Schaden</magicDamage> zu.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    50
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "NetDamage": {
+                    "text": "80/130/180/230/280 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "CaitlynEMissile",
+                    "speed": 1600,
+                    "width": 70,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CaitlynR",
+            "name": "Ass im Ärmel",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynr.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3500
+            ],
+            "summary": "Caitlyn nimmt sich die Zeit für einen perfekten Schuss, wonach sie an einem einzigen Ziel gewaltigen Schaden auf sehr große Distanz anrichtet. Gegnerische Champions können die Kugel für ihre Verbündeten abfangen.",
+            "description": "Caitlyn hält kurz inne und kanalisiert, um das Ziel ins Visier zu nehmen. Der daraus resultierende Schuss verursacht 300/475/650 (+100% zusätzlicher Angriffsschaden) (+90/142.5/195 × Chance auf kritische Treffer) (+30% zusätzlicher Angriffsschaden × Chance auf kritische Treffer) normalen Schaden, aber gegnerische Champions können die Kugel abfangen. Diese Fähigkeit gewährt während der Kanalisierung absolute Sicht auf das Ziel.\nDer Schaden skaliert mit Caitlyns Chance auf kritische Treffer und kritischem Trefferschaden.",
+            "markup": "Caitlyn hält kurz inne und kanalisiert, um das Ziel ins Visier zu nehmen. Der daraus resultierende Schuss verursacht <physicalDamage><number of=\"RTotalDamage\">300/475/650 (+100% zusätzlicher Angriffsschaden) (+90/142.5/195 × Chance auf kritische Treffer) (+30% zusätzlicher Angriffsschaden × Chance auf kritische Treffer)</number> normalen Schaden</physicalDamage>, aber gegnerische Champions können die Kugel abfangen. Diese Fähigkeit gewährt während der Kanalisierung <keywordStealth>absolute Sicht</keywordStealth> auf das Ziel.<br><br><rules>Der Schaden skaliert mit Caitlyns Chance auf kritische Treffer und kritischem Trefferschaden.</rules>",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "300/475/650"
+                }
+            ],
+            "values": {
+                "CriticalStrikeModifier": [
+                    0.3
+                ],
+                "RADRatio": [
+                    1
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ]
+            },
+            "formulas": {
+                "RTotalDamage": {
+                    "text": "300/475/650 (+100% zusätzlicher Angriffsschaden) (+90/142.5/195 × Chance auf kritische Treffer) (+30% zusätzlicher Angriffsschaden × Chance auf kritische Treffer)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-30% zusätzlicher Angriffsschaden × Chance auf kritische Treffer",
+                            "values": [
+                                -0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "60% zusätzlicher Angriffsschaden × Chance auf kritische Treffer",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-90/-142.5/-195 × Chance auf kritische Treffer",
+                            "values": [
+                                -90,
+                                -142.5,
+                                -195
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "180/285/390 × Chance auf kritische Treffer",
+                            "values": [
+                                90,
+                                142.5,
+                                195
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "CaitlynRMissile",
+                    "speed": 3200,
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3500
+            ],
+            "isChannel": true,
+            "canCancelChannel": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Normaler Angriff",
+        "Burst"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.05929
+        }
+    ],
+    "attack": {
+        "castTime": 0.26003426,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CaitlynBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "CaitlynCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

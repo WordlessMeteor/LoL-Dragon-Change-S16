@@ -1,0 +1,848 @@
+{
+    "id": 893,
+    "alias": "Aurora",
+    "name": "Aurora",
+    "title": "แม่มดทะลุมิติ",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/893.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.5,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 607,
+        "healthPerLevel": 110,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AuroraPassive",
+            "name": "Spirit Abjuration",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorapassive.png",
+            "ranks": 1,
+            "summary": "สกิลและการโจมตีปกติของ Aurora จะปัดเป่าวิญญาณออกจากศัตรูที่เธอสร้างความเสียหาย วิญญาณที่ถูกปลดปล่อยจะติดตาม Aurora และฮีลพลังชีวิตเธอ",
+            "description": "การสร้างความเสียหายให้กับศัตรู 3 ครั้งด้วยสกิลหรือการโจมตีปกติจะปัดเป่าวิญญาณออกจากศัตรู สร้างความเสียหายเวทจากพลังชีวิตสูงสุด 1% (+2.7% / 100 พลังเวท) และหากศัตรูดังกล่าวเป็นแชมเปี้ยน จะทำการปลดปล่อยวิญญาณที่จะติดตาม Aurora เป็นเวลา 4 วินาที พร้อมทั้งฮีลเธอ 3–20 (เลเวล 1–18) (+2% พลังเวท) หน่วยในทุก ๆ วินาที",
+            "details": "การสร้างความเสียหายให้กับศัตรู 3 ครั้งด้วยสกิลหรือการโจมตีปกติจะปัดเป่าวิญญาณออกจากศัตรู สร้างความเสียหายเวทจากพลังชีวิตสูงสุด 1% (+2.7% / 100 พลังเวท) และหากศัตรูดังกล่าวเป็นแชมเปี้ยน จะทำการปลดปล่อยวิญญาณที่ติดตาม Aurora เป็นเวลา 4 วินาที พร้อมทั้งฮีลเธอ 3–20 (เลเวล 1–18) (+2% พลังเวท) หน่วย ในทุก ๆ วินาที\nเมื่อเป้าหมายเป็นมอนสเตอร์ ความเสียหายเวทจากพลังชีวิตสูงสุดจะจำกัดไว้ที่ 100-270 หน่วย ขึ้นอยู่กับเลเวลของ Aurora",
+            "markup": "การสร้างความเสียหายให้กับศัตรู 3 ครั้งด้วยสกิลหรือการโจมตีปกติจะปัดเป่าวิญญาณออกจากศัตรู สร้าง<magicDamage>ความเสียหายเวทจากพลังชีวิตสูงสุด <number of=\"ProcDamage\" times=\"100\" unit=\"%\">1% (+2.7% / 100 พลังเวท)</number></magicDamage> และหากศัตรูดังกล่าวเป็นแชมเปี้ยน จะทำการปลดปล่อยวิญญาณที่จะติดตาม Aurora เป็นเวลา <number of=\"SpiritModeDuration\">4</number> วินาที พร้อมทั้งฮีลเธอ <healing><number of=\"HealCalc\">3–20 (เลเวล 1–18) (+2% พลังเวท)</number> หน่วย</healing>ในทุก ๆ วินาที",
+            "values": {
+                "BaseHPDamage": [
+                    0.01
+                ],
+                "BonusMsIncrease": [
+                    0.02
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MSIncrease": [
+                    5
+                ],
+                "MonsterMaxDamage": [
+                    90
+                ],
+                "SpiritModeDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusMSCalc": {
+                    "text": "2% (+1.5% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 พลังเวท",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "CooldownDuration": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealCalc": {
+                    "text": "3–20 (เลเวล 1–18) (+2% พลังเวท)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% พลังเวท",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedCalc": {
+                    "text": "5–8.6% (เลเวล 1–18) (+3% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.054,
+                                0.056,
+                                0.058,
+                                0.06,
+                                0.062,
+                                0.064,
+                                0.066,
+                                0.068,
+                                0.07,
+                                0.072,
+                                0.074,
+                                0.076,
+                                0.078,
+                                0.08,
+                                0.082,
+                                0.084,
+                                0.086
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 พลังเวท",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "ProcDamage": {
+                    "text": "1% (+2.7% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.7% / 100 พลังเวท",
+                            "values": [
+                                0.00027
+                            ]
+                        }
+                    ]
+                },
+                "{394d1781}": {
+                    "text": "100–270 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270
+                            ]
+                        }
+                    ]
+                },
+                "{406b6e3e}": {
+                    "text": "1% พลังชีวิตสูงสุดของเป้าหมาย (+0.027% พลังเวท × พลังชีวิตสูงสุดของเป้าหมาย)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "0.027% พลังเวท × พลังชีวิตสูงสุดของเป้าหมาย",
+                            "values": [
+                                0.00027
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1% พลังชีวิตสูงสุดของเป้าหมาย",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AuroraQ",
+            "name": "Twofold Hex",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraq.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 มานา",
+            "range": [
+                900
+            ],
+            "summary": "Aurora ปล่อยลูกพลังที่จะสาปศัตรูตัวใดก็ตามที่โดน จากนั้นเธอสามารถกดใช้สกิลซ้ำอีกครั้งเพื่อดึงพลังงานคำสาปกลับมาหาตัวเอง สร้างความเสียหายแก่ศัตรูทุกตัวในระหว่างทาง",
+            "description": "ยิงคลื่นพลังงานที่เปี่ยมด้วยคำสาป สร้างความเสียหายเวท 45/70/95/120/145 (+40% พลังเวท) หน่วย ให้กับศัตรูและสาปพวกมัน 3.5 วินาที\nกดใช้ซ้ำ: ชะล้างคำสาปและดึงพลังงานวิญญาณบางส่วนของศัตรูกลับมาหา Aurora สร้างความเสียหายเวทได้สูงสุด 67.5/105/142.5/180/217.5 (+60% พลังเวท) หน่วย ตามพลังชีวิตที่หายไปให้กับศัตรูที่ถูกพลังดังกล่าววิ่งผ่าน ความเสียหายหลังจากที่โดนศัตรูตัวแรกจะลดลงเหลือ 20%\nหากคำสาปหมดเวลาลง Aurora จะกดใช้ซ้ำสกิลนี้โดยอัตโนมัติ",
+            "details": "การร่ายสกิลซ้ำจะสร้างความเสียหาย 40% ให้กับมินเนี่ยนและมอนสเตอร์",
+            "markup": "ยิงคลื่นพลังงานที่เปี่ยมด้วยคำสาป สร้าง<magicDamage>ความเสียหายเวท <number of=\"Damage\">45/70/95/120/145 (+40% พลังเวท)</number> หน่วย</magicDamage> ให้กับศัตรูและสาปพวกมัน <number of=\"MarkDuration\">3.5</number> วินาที<br><br><recast>กดใช้ซ้ำ:</recast> ชะล้างคำสาปและดึงพลังงานวิญญาณบางส่วนของศัตรูกลับมาหา Aurora สร้าง<magicDamage>ความเสียหายเวทได้สูงสุด <number of=\"Q2DamageMax\">67.5/105/142.5/180/217.5 (+60% พลังเวท)</number> หน่วย</magicDamage> ตามพลังชีวิตที่หายไปให้กับศัตรูที่ถูกพลังดังกล่าววิ่งผ่าน ความเสียหายหลังจากที่โดนศัตรูตัวแรกจะลดลงเหลือ 20%<br><br>หากคำสาปหมดเวลาลง Aurora จะ<recast>กดใช้ซ้ำ</recast>สกิลนี้โดยอัตโนมัติ",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "DamageReduction": [
+                    0.2
+                ],
+                "MarkDuration": [
+                    3.5
+                ],
+                "MinionDamageReduction": [
+                    0.1
+                ],
+                "MissingHealthPercentMod": [
+                    0.5
+                ],
+                "Q2BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "Q2MinionMod": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+40% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% พลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Q2DamageMax": {
+                    "text": "67.5/105/142.5/180/217.5 (+60% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                67.5,
+                                105,
+                                142.5,
+                                180,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f7c018c7}": {
+                    "text": "45/70/95/120/145 (+40% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% พลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AuroraQ",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "AuroraQReturnMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuroraW",
+            "name": "Across the Veil",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 มานา",
+            "range": [
+                700
+            ],
+            "summary": "Aurora กระโดดไปยังทิศทางที่กำหนด เข้าสู่โลกแห่งวิญญาณเมื่อตกถึงพื้น ได้รับสถานะล่องหน และได้รับความเร็วเคลื่อนที่เป็นเวลาชั่วครู่",
+            "description": "กระโดดไปยังทิศทางที่กำหนด เมื่อตกถึงพื้น จะเข้าสู่โลกแห่งวิญญาณ ได้รับสถานะล่องหนเป็นเวลา 1/1.15/1.3/1.45/1.6 วินาที และเข้าสู่ Realm Hopper ได้รับความเร็วเคลื่อนที่ 20/25/30/35/40%\nการโค่นล้มศัตรูจะรีเซ็ตคูลดาวน์ของสกิลนี้",
+            "markup": "กระโดดไปยังทิศทางที่กำหนด เมื่อตกถึงพื้น จะเข้าสู่โลกแห่งวิญญาณ ได้รับสถานะ<keywordStealth>ล่องหน</keywordStealth>เป็นเวลา <number of=\"InvisDuration\">1/1.15/1.3/1.45/1.6</number> วินาที และเข้าสู่ <keywordMajor>Realm Hopper</keywordMajor> ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MoveSpeedBonus\" unit=\"%\">20/25/30/35/40%</number></speed><br><br>การโค่นล้มศัตรูจะรีเซ็ตคูลดาวน์ของสกิลนี้",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "ระยะเวลา",
+                    "text": "1/1.15/1.3/1.45/1.6"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DashBonusSpeed": [
+                    350
+                ],
+                "InvisDuration": [
+                    1,
+                    1.15,
+                    1.3,
+                    1.45,
+                    1.6
+                ],
+                "JumpDistance": [
+                    300
+                ],
+                "MoveSpeedBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WallCheatDistance": [
+                    450
+                ]
+            },
+            "castTime": 0,
+            "displayRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AuroraE",
+            "name": "The Weirding",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorae.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 มานา",
+            "range": [
+                825
+            ],
+            "summary": "Aurora ผสานโลกทั้งสองเข้าด้วยกัน ปล่อยคลื่นเวทมนตร์วิญญาณที่จะสร้างความเสียหายและสโลว์ศัตรู จากนั้นเธอจะกระโดดถอยหลังมาอยู่ในระยะปลอดภัย",
+            "description": "ผสานโลกทั้งสองเข้าด้วยกัน ปล่อยคลื่นพลังเวทมนตร์วิญญาณที่จะสร้างความเสียหายเวท 80/120/160/200/240 (+70% พลังเวท) หน่วยให้กับศัตรูเป็นวงกว้าง และสโลว์พวกเขา 80% ที่จะค่อย ๆ ลดลงในเวลา 1 วินาที\nAurora จะกระโดดถอยหลังออกมาในระยะสั้น ๆ หลังจากร่ายสกิลนี้",
+            "markup": "ผสานโลกทั้งสองเข้าด้วยกัน ปล่อยคลื่นพลังเวทมนตร์วิญญาณที่จะสร้าง<magicDamage>ความเสียหายเวท <number of=\"DamageCalc\">80/120/160/200/240 (+70% พลังเวท)</number> หน่วย</magicDamage>ให้กับศัตรูเป็นวงกว้าง และ<status>สโลว์</status>พวกเขา <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">80%</number> ที่จะค่อย ๆ ลดลงในเวลา <number of=\"SlowDuration\">1</number> วินาที <br><br>Aurora จะกระโดดถอยหลังออกมาในระยะสั้น ๆ หลังจากร่ายสกิลนี้<br>",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "AoELength": [
+                    825
+                ],
+                "AoEWidth": [
+                    175
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "SelfKnockBackDistance": [
+                    250
+                ],
+                "SlowDecay": [
+                    0.85
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160/200/240 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AuroraR",
+            "name": "Between Worlds",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorar.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                250
+            ],
+            "summary": "Aurora กระโดดไปยังทิศทางที่กำหนด ปลดปล่อยคลื่นพลังงานที่จะสร้างความเสียหายและสโลว์ศัตรูที่โดน หลังจากนั้นเธอจะสร้างพื้นที่ขึ้นมาสโลว์ศัตรูไว้ด้านใน และทำให้ Aurora สามารถเทเลพอร์ตจากด้านหนึ่งไปยังอีกด้านหนึ่งของพื้นที่ได้",
+            "description": "กระโดดไปยังทิศทางที่กำหนด เมื่อลงถึงพื้น Aurora จะหลอมรวมมิติเข้าด้วยกัน ปลดปล่อยคลื่นพลังงานวิญญาณสร้างความเสียหายเวท 175/275/375 (+70% พลังเวท) หน่วย และสโลว์ศัตรูที่โดน 30% เป็นเวลา 2 วินาที\nพื้นที่หลอมรวมจะคงอยู่เป็นเวลา 3/3.5/4 วินาที และมอบสถานะ Realm Hopper ให้กับ Aurora เป็นเวลา 3/3.5/4 วินาที ซึ่งทำให้เธอกระโดดจากขอบหนึ่งของพื้นที่ไปยังอีกฝั่งได้\nศัตรูที่พยายามจะเข้าและออกจากพื้นที่จะถูกสโลว์ 50% เป็นเวลา 1.5/1.75/2 วินาที\nAurora สามารถกดใช้ซ้ำเพื่อปิดใช้งานสกิลก่อนกำหนด",
+            "markup": "กระโดดไปยังทิศทางที่กำหนด เมื่อลงถึงพื้น Aurora จะหลอมรวมมิติเข้าด้วยกัน ปลดปล่อยคลื่นพลังงานวิญญาณสร้าง<magicDamage>ความเสียหายเวท <number of=\"DamageCalc\">175/275/375 (+70% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status>ศัตรูที่โดน <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number> เป็นเวลา 2 วินาที<br><br>พื้นที่หลอมรวมจะคงอยู่เป็นเวลา <number of=\"AreaDuration\">3/3.5/4</number> วินาที และมอบสถานะ <keywordMajor>Realm Hopper</keywordMajor> ให้กับ Aurora เป็นเวลา <number of=\"AreaDuration\">3/3.5/4</number> วินาที ซึ่งทำให้เธอกระโดดจากขอบหนึ่งของพื้นที่ไปยังอีกฝั่งได้<br><br>ศัตรูที่พยายามจะเข้าและออกจากพื้นที่จะถูก<status>สโลว์</status> <number of=\"ExitSlowPercent\" times=\"-100\" unit=\"%\">50%</number> เป็นเวลา <number of=\"StunDuration\">1.5/1.75/2</number> วินาที<br><br>Aurora สามารถ<recast>กดใช้ซ้ำ</recast>เพื่อปิดใช้งานสกิลก่อนกำหนด",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "175/275/375"
+                },
+                {
+                    "name": "ระยะเวลา",
+                    "text": "3/3.5/4"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    700
+                ],
+                "AreaDuration": [
+                    3,
+                    3.5,
+                    4
+                ],
+                "BaseDamage": [
+                    175,
+                    275,
+                    375
+                ],
+                "ExitBaseDamage": [
+                    50,
+                    100,
+                    150
+                ],
+                "ExitSlowPercent": [
+                    -0.5
+                ],
+                "JumpMaxDistance": [
+                    250
+                ],
+                "JumpMinDistance": [
+                    25
+                ],
+                "MSMultiplier": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "175/275/375 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                275,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AuroraRMissile",
+                    "speed": 700,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "ความเสียหายฉับพลัน",
+        "ซ่อนเร้น"
+    ],
+    "since": "14.14",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01254
+        }
+    ],
+    "attack": {
+        "castTime": 0.3002021,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AuroraBasicAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AuroraCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AuroraBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

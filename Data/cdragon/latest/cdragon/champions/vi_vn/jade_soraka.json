@@ -1,0 +1,585 @@
+{
+    "id": 60016,
+    "alias": "Jade_Soraka",
+    "name": "Soraka",
+    "title": "Tinh Nữ",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60016.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 15.2,
+        "armorPerLevel": 3.8,
+        "attackDamage": 51.8,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.14,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 44.2,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 71,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SorakaPassive",
+            "name": "Ban Phước",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_consecration.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "Tăng Kháng Phép của các đồng minh xung quanh.",
+            "description": "Soraka ban cho bản thân và các tướng đồng minh xunh quanh 16 Kháng Phép.",
+            "markup": "Soraka ban cho bản thân và các tướng đồng minh xunh quanh <scaleMR><number of=\"MagicResist\">16</number> Kháng Phép</scaleMR>.",
+            "values": {
+                "MagicResist": [
+                    16
+                ]
+            },
+            "castRange": [
+                1000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SorakaQ",
+            "name": "Vẫn Tinh",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_starcall.png",
+            "ranks": 5,
+            "cooldown": [
+                2.5
+            ],
+            "cost": [
+                20,
+                35,
+                50,
+                65,
+                80
+            ],
+            "costText": "20/35/50/65/80 Năng Lượng",
+            "range": [
+                625
+            ],
+            "summary": "Một cơn mưa sao rơi xuống từ bầu trời tấn công tất cả kẻ địch ở gần, gây sát thương phép và giảm Kháng Phép của chúng trong một khoảng thời gian ngắn.",
+            "description": "Soraka triệu hồi tinh tú tấn công tất cả kẻ địch xung quanh, gây 60/85/110/135/160 (+40% SMPT) sát thương phép và giảm Kháng Phép của chúng đi 8/9/10/11/12 trong 5 giây, cộng dồn tối đa 10 lần.",
+            "markup": "Soraka triệu hồi tinh tú tấn công tất cả kẻ địch xung quanh, gây <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% SMPT)</number> sát thương phép</magicDamage> và giảm <scaleMR>Kháng Phép</scaleMR> của chúng đi <number of=\"Shred\" times=\"-1\">8/9/10/11/12</number> trong <number of=\"DebuffDuration\">5</number> giây, cộng dồn tối đa <number of=\"MaxStacks\">10</number> lần.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Giảm Kháng Phép",
+                    "text": "8/9/10/11/12"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "20/35/50/65/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DebuffDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "Shred": [
+                    -8,
+                    -9,
+                    -10,
+                    -11,
+                    -12
+                ],
+                "TargetRadius": [
+                    675
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SorakaW",
+            "name": "Tinh Tú Ban Phước",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_bless.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                80,
+                110,
+                140,
+                170,
+                200
+            ],
+            "costText": "80/110/140/170/200 Năng Lượng",
+            "range": [
+                750
+            ],
+            "summary": "Soraka ban phước cho một đơn vị đồng minh, hồi máu và tăng Giáp trong một thời gian ngắn.",
+            "description": "Soraka hồi phục 70/140/210/280/350 (+45% SMPT) Máu cho một đồng minh và tăng cho đồng minh đó 25/50/75/100/125 Giáp trong 5 giây.",
+            "markup": "Soraka hồi phục <healing><number of=\"TotalHeal\">70/140/210/280/350 (+45% SMPT)</number> Máu</healing> cho một đồng minh và tăng cho đồng minh đó <scaleArmor><number of=\"Armour\">25/50/75/100/125</number> Giáp</scaleArmor> trong <number of=\"BuffDuration\">5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Hồi Máu",
+                    "text": "70/140/210/280/350"
+                },
+                {
+                    "name": "Giáp",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "80/110/140/170/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "Armour": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BaseHeal": [
+                    70,
+                    140,
+                    210,
+                    280,
+                    350
+                ],
+                "BuffDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "70/140/210/280/350 (+45% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                140,
+                                210,
+                                280,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SMPT",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SorakaE",
+            "name": "Trợ Lực",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_wish.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "range": [
+                725
+            ],
+            "summary": "Hồi Năng Lượng cho một đồng minh, hoặc gây sát thương lên một kẻ địch và làm câm lặng chúng trong một khoảng thời gian ngắn.",
+            "description": "Chỉ định một tướng đồng minh để hồi 40/80/120/160/200 Năng Lượng (không thể sử dụng lên bản thân).\nChỉ định một kẻ địch để gây 50/100/150/200/250 (+60% SMPT) sát thương phép và làm Câm Lặng chúng trong 1.5/1.75/2/2.25/2.5 giây.",
+            "markup": "Chỉ định một tướng đồng minh để hồi <scaleMana><number of=\"Mana\">40/80/120/160/200</number> Năng Lượng</scaleMana> (không thể sử dụng lên bản thân).<br><br>Chỉ định một kẻ địch để gây <magicDamage><number of=\"TotalDamage\">50/100/150/200/250 (+60% SMPT)</number> sát thương phép</magicDamage> và làm <status>Câm Lặng</status> chúng trong <number of=\"Duration\">1.5/1.75/2/2.25/2.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Năng lượng Phục hồi",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "Thời gian Câm lặng",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "Damage": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "Duration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "Mana": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/100/150/200/250 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SorakaR",
+            "name": "Nguyện Ước",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_purify.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100,
+                175,
+                250
+            ],
+            "costText": "100/175/250 Năng Lượng",
+            "range": [
+                25000
+            ],
+            "summary": "Soraka mang lại hi vọng cho đồng đội của mình bằng cách lập tức hồi máu cho bản thân và tất cả tướng đồng minh.",
+            "description": "Kêu gọi sức mạnh thần thánh để lập tức hồi 200/320/440 (+70% SMPT) Máu cho tất cả Tướng đồng minh.",
+            "markup": "<mainText>Kêu gọi sức mạnh thần thánh để lập tức hồi <healing><number of=\"HealingCalc\">200/320/440 (+70% SMPT)</number> Máu</healing> cho tất cả Tướng đồng minh.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Hồi Máu",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "160/145/130"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "100/175/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseHeal": [
+                    200,
+                    320,
+                    440
+                ]
+            },
+            "formulas": {
+                "HealingCalc": {
+                    "text": "200/320/440 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Bảo Hộ Đồng Đội",
+        "Khống Chế"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2992,
+        "missileSpeed": 1000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SorakaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SorakaCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SorakaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

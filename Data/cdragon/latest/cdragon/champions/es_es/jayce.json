@@ -1,0 +1,1034 @@
+{
+    "id": 126,
+    "alias": "Jayce",
+    "name": "Jayce",
+    "title": "El Defensor del Mañana",
+    "roles": [
+        "fighter",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/126.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 200,
+        "armor": 22,
+        "armorPerLevel": 5,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 4.25,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 109,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 375,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JaycePassive",
+            "name": "Condensador hextech",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycep_melee.png",
+            "ranks": 1,
+            "summary": "Cuando Jayce cambia de arma, obtiene velocidad de movimiento durante un breve periodo de tiempo.",
+            "description": "Jayce puede alternar entre su arma cuerpo a cuerpo y su arma a distancia utilizando Cañón de mercurio / Martillo de mercurio a partir del nivel 1. Cambiar de arma también cambia todas sus habilidades y le otorga 30 de velocidad de movimiento durante 0.75 s.",
+            "markup": "Jayce puede alternar entre su arma cuerpo a cuerpo y su arma a distancia utilizando <spellName>Cañón de mercurio / Martillo de mercurio</spellName> a partir del nivel 1. Cambiar de arma también cambia todas sus habilidades y le otorga <speed><number of=\"FlatMovementSpeed\">30</number> de velocidad de movimiento</speed> durante <number of=\"MovementSpeedDuration\">0.75</number> s.",
+            "values": {
+                "FlatMovementSpeed": [
+                    30
+                ],
+                "MovementSpeedDuration": [
+                    0.75
+                ]
+            },
+            "missiles": [
+                {
+                    "spell": "JaycePassiveRangedAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        485.6
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JayceToTheSkies",
+            "name": "¡Hacia los cielos! / Explosión eléctrica",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Posición de Martillo: Salta a una zona, infligiendo daño físico y ralentizando a los enemigos.\nPosición de Cañón: Lanza un orbe de electricidad que detona al golpear a un enemigo o llegar a su alcance máximo, infligiendo daño físico a todos los enemigos alcanzados.",
+            "description": "Martillo de mercurio: Jayce salta hacia un enemigo, lo que inflige 60/110/160/210/260/310 (+135% DA adicional) de daño físico a los enemigos cercanos y los ralentiza un 35/40/45/50/55/60% durante 2 s.",
+            "details": "Inflige 10 de daño adicional a monstruos de la jungla.",
+            "markup": "<keywordMajor>Martillo de mercurio:</keywordMajor> Jayce salta hacia un enemigo, lo que inflige <physicalDamage><number of=\"Damage\">60/110/160/210/260/310 (+135% DA adicional)</number> de daño físico</physicalDamage> a los enemigos cercanos y los <status>ralentiza</status> un <number of=\"Slow\" times=\"-100\" unit=\"%\">35/40/45/50/55/60%</number> durante <number of=\"SlowDuration\">2</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/110/160/210/260/310"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "16/14/12/10/8/6"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "35/40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "MonsterBonusDamage": [
+                    10
+                ],
+                "Slow": [
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/110/160/210/260/310 (+135% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% DA adicional",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "JayceShockBlast",
+                    "name": "Explosión eléctrica",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        8
+                    ],
+                    "cost": [
+                        55,
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "55/60/65/70/75/80 Maná",
+                    "range": [
+                        1050
+                    ],
+                    "summary": "Lanza un orbe de electricidad que detona al golpear a un enemigo o llegar a su alcance máximo, infligiendo daño físico a todos los enemigos en la zona de la explosión.",
+                    "description": "Cañón de mercurio: Jayce lanza un orbe de electricidad que inflige 80/121/162/203/244/285 (+130% DA adicional) de daño físico al primer enemigo alcanzado y a todos los enemigos cercanos. Disparar el orbe a través de Portal de aceleración aumenta el alcance y la velocidad, y el daño a 112/169.4/226.8/284.2/341.6/399 (+182% DA adicional).",
+                    "details": "Inflige 10 de daño adicional a monstruos de la jungla.",
+                    "markup": "<keywordMajor>Cañón de mercurio:</keywordMajor> Jayce lanza un orbe de electricidad que inflige <physicalDamage><number of=\"Damage\">80/121/162/203/244/285 (+130% DA adicional)</number> de daño físico</physicalDamage> al primer enemigo alcanzado y a todos los enemigos cercanos. Disparar el orbe a través de <spellName>Portal de aceleración</spellName> aumenta el alcance y la velocidad, y el daño a <physicalDamage><number of=\"EmpoweredDamage\">112/169.4/226.8/284.2/341.6/399 (+182% DA adicional)</number></physicalDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Daño",
+                            "text": "80/121/162/203/244/285"
+                        },
+                        {
+                            "name": "Coste de Maná",
+                            "text": "55/60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ADRatio": [
+                            1.3
+                        ],
+                        "BaseDamage": [
+                            80,
+                            121,
+                            162,
+                            203,
+                            244,
+                            285
+                        ],
+                        "EmpowerMultiplier": [
+                            1.4
+                        ],
+                        "MonsterBonusDamage": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "80/121/162/203/244/285 (+130% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        121,
+                                        162,
+                                        203,
+                                        244,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "130% DA adicional",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "EmpoweredDamage": {
+                            "text": "112/169.4/226.8/284.2/341.6/399 (+182% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        112,
+                                        169.4,
+                                        226.8,
+                                        284.2,
+                                        341.6,
+                                        399
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "182% DA adicional",
+                                    "values": [
+                                        1.82
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.2143,
+                    "missiles": [
+                        {
+                            "spell": "JayceShockBlastMis",
+                            "speed": 1450,
+                            "width": 70,
+                            "castRange": [
+                                1300
+                            ]
+                        },
+                        {
+                            "spell": "JayceShockBlastWallMis",
+                            "speed": 2350,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        1050
+                    ],
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JayceStaticField",
+            "name": "Campo de rayos / Hipercarga",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "range": [
+                285
+            ],
+            "summary": "Posición de Martillo: Pasiva: Restaura maná por cada golpe. Activa: Crea un campo de rayos que daña a los enemigos cercanos durante varios segundos.\nPosición de Cañón: Obtiene un impulso de energía y aumenta al máximo la velocidad de ataque durante varios ataques.",
+            "description": "Martillo de mercurio - Pasiva: Los ataques de Jayce con el Martillo otorgan 15/17/19/21/23/25 de maná.\nMartillo de mercurio - Activa: Jayce crea un aura eléctrica que inflige 140/200/260/320/380/440 (+100% PH) de daño mágico a lo largo de 4 s.",
+            "details": "Cañón de mercurio: Jayce sobrecarga su cañón y obtiene velocidad de ataque máxima para sus próximos 3 ataques. Estos ataques infligen 70/78/86/94/102/110% DA de daño físico.",
+            "markup": "<keywordMajor>Martillo de mercurio - Pasiva:</keywordMajor> Los ataques de Jayce con el <keywordMajor>Martillo</keywordMajor> otorgan <scaleMana><number of=\"ManaGain\">15/17/19/21/23/25</number> de maná</scaleMana>.<br><br><keywordMajor>Martillo de mercurio - Activa:</keywordMajor> Jayce crea un aura eléctrica que inflige <magicDamage><number of=\"Damage\">140/200/260/320/380/440 (+100% PH)</number> de daño mágico</magicDamage> a lo largo de <number of=\"Duration\">4</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "140/200/260/320/380/440"
+                },
+                {
+                    "name": "Restauración de maná",
+                    "text": "15/17/19/21/23/25"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    140,
+                    200,
+                    260,
+                    320,
+                    380,
+                    440
+                ],
+                "Duration": [
+                    4
+                ],
+                "ManaGain": [
+                    15,
+                    17,
+                    19,
+                    21,
+                    23,
+                    25
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "140/200/260/320/380/440 (+100% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                200,
+                                260,
+                                320,
+                                380,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "JayceHyperCharge",
+                    "name": "Hipercarga",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        13,
+                        11.4,
+                        9.8,
+                        8.2,
+                        6.6,
+                        5
+                    ],
+                    "cost": [
+                        40
+                    ],
+                    "costText": "40 Maná",
+                    "range": [
+                        50000
+                    ],
+                    "summary": "Obtiene un impulso de energía y aumenta al máximo la velocidad de ataque durante varios ataques.",
+                    "description": "Cañón de mercurio: Jayce sobrecarga su cañón y obtiene velocidad de ataque máxima para sus próximos 3 ataques. Estos ataques infligen 70/78/86/94/102/110% DA de daño físico.",
+                    "details": "Martillo de mercurio - Pasiva: Los ataques de Jayce con el Martillo otorgan 15/17/19/21/23/25 de maná.\nMartillo de mercurio - Activa: Jayce crea un aura eléctrica que inflige 140/200/260/320/380/440 (+100% PH) de daño mágico a lo largo de 4 s.",
+                    "markup": "<keywordMajor>Cañón de mercurio:</keywordMajor> Jayce sobrecarga su cañón y obtiene <attackSpeed>velocidad de ataque</attackSpeed> máxima para sus próximos <number of=\"NumAttacks\">3</number> ataques. Estos ataques infligen <physicalDamage><number of=\"ActualDamage\">70/78/86/94/102/110% DA</number> de daño físico</physicalDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Daño por disparo",
+                            "text": "70/78/86/94/102/110%"
+                        },
+                        {
+                            "name": "Enfriamiento",
+                            "text": "13/11.4/9.8/8.2/6.6/5"
+                        }
+                    ],
+                    "values": {
+                        "DamagePerc": [
+                            0.7,
+                            0.78,
+                            0.86,
+                            0.94,
+                            1.02,
+                            1.1
+                        ],
+                        "Duration": [
+                            3.6
+                        ],
+                        "NumAttacks": [
+                            3
+                        ],
+                        "PercentIncreasedAS": [
+                            3.6
+                        ]
+                    },
+                    "formulas": {
+                        "ActualDamage": {
+                            "text": "70/78/86/94/102/110% DA",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "70/78/86/94/102/110% DA",
+                                    "values": [
+                                        0.7,
+                                        0.78,
+                                        0.86,
+                                        0.94,
+                                        1.02,
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "URF": {
+                            "values": {
+                                "PercentIncreasedAS": [
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "JayceHyperChargeRangedAttack",
+                            "speed": 1800,
+                            "castRange": [
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                284.6
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        50000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                285
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JayceThunderingBlow",
+            "name": "Golpe tormentoso / Portal de aceleración",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Maná",
+            "range": [
+                240
+            ],
+            "summary": "Posición de martillo: Inflige daño mágico y desplaza levemente a un enemigo.\nPosición de cañón: Lanza un Portal de aceleración que aumenta la velocidad de movimiento de todos los campeones aliados que lo atraviesen. Si se lanza Explosión eléctrica a través del portal, la velocidad, daño y alcance del proyectil aumentarán.",
+            "description": "Posición de martillo: Jayce golpea con su martillo, empuja hacia atrás a su objetivo e inflige 100% DA adicional más un 8/10.8/13.6/16.4/19.2/22% de la vida máxima del objetivo como daño mágico.",
+            "details": "El golpe del martillo inflige un máximo de 200/300/400/500/600/700 de daño mágico contra monstruos de la jungla.",
+            "markup": "<keywordMajor>Posición de martillo:</keywordMajor> Jayce golpea con su martillo, <status>empuja hacia atrás</status> a su objetivo e inflige <magicDamage><number of=\"FlatDamage\">100% DA adicional</number> más un <number of=\"PercHPDamage\" times=\"100\" unit=\"%\">8/10.8/13.6/16.4/19.2/22%</number> de la vida máxima del objetivo como daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "% de la vida máxima",
+                    "text": "8/10.8/13.6/16.4/19.2/22%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "20/18/16/14/12/10"
+                },
+                {
+                    "name": "Límite del daño a monstruos",
+                    "text": "200/300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "KnockbackDistance": [
+                    600
+                ],
+                "KnockbackDuration": [
+                    0.35
+                ],
+                "MonsterCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "PercHPDamage": [
+                    0.08,
+                    0.108,
+                    0.136,
+                    0.164,
+                    0.192,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "100% DA adicional",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "JayceAccelerationGate",
+                    "name": "Portal de aceleración",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        16
+                    ],
+                    "cost": [
+                        50
+                    ],
+                    "costText": "50 Maná",
+                    "range": [
+                        685
+                    ],
+                    "summary": "Lanza un Portal de aceleración que aumenta la velocidad de movimiento de todos los campeones aliados que lo traspasen.\nSi se lanza Explosión eléctrica a través del portal, la velocidad, daño y alcance del proyectil aumentarán.",
+                    "description": "Cañón de mercurio: Jayce despliega un Portal de aceleración durante 4 s que otorga un 35/40/45/50/55/60% de velocidad de movimiento, que disminuye a lo largo de 3 s, a los campeones aliados que lo atraviesen.",
+                    "details": "Posición de martillo: Jayce golpea con su martillo, empuja hacia atrás a su objetivo e inflige 100% DA adicional más un 8/10.8/13.6/16.4/19.2/22% de la vida máxima del objetivo como daño mágico.",
+                    "markup": "<keywordMajor>Cañón de mercurio</keywordMajor>: Jayce despliega un Portal de aceleración durante <number of=\"Duration\">4</number> s que otorga un <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">35/40/45/50/55/60%</number> de velocidad de movimiento</speed>, que disminuye a lo largo de <number of=\"HasteDuration\">3</number> s, a los campeones aliados que lo atraviesen.",
+                    "levelUp": [
+                        {
+                            "name": "Velocidad de movimiento",
+                            "text": "35/40/45/50/55/60%"
+                        }
+                    ],
+                    "values": {
+                        "Duration": [
+                            4
+                        ],
+                        "GateVisionSegments": [
+                            10
+                        ],
+                        "GateWidth": [
+                            750
+                        ],
+                        "HasteDuration": [
+                            3
+                        ],
+                        "MovementSpeed": [
+                            0.35,
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ],
+                        "ShockBlastAmp": [
+                            0.4
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        685
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                240
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JayceStanceHtG",
+            "name": "Cañón de mercurio / Martillo de mercurio",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_ranged.png",
+            "ranks": 3,
+            "cooldown": [
+                6
+            ],
+            "costText": "Sin coste",
+            "range": [
+                600
+            ],
+            "summary": "Posición de Martillo: Se transforma en el Cañón de mercurio, con nuevas habilidades y mayor alcance. Su primer ataque reduce la armadura y la resistencia mágica del objetivo.\nPosición de Cañón: Se transforma en el Martillo de mercurio, con nuevas habilidades y un aumento de sus defensas. Su primer ataque inflige daño mágico adicional.",
+            "description": "Martillo de mercurio: Jayce transforma su arma en el Cañón de mercurio, obtiene alcance de ataque y nuevas habilidades. El siguiente ataque de Jayce elimina un 20/25/30/35% (Nivel 1/6/11/16) de armadura y resistencia mágica durante 5 s.",
+            "details": "Cañón de mercurio: Jayce transforma su arma en el Martillo de mercurio, pasa a ser un campeón cuerpo a cuerpo y obtiene nuevas habilidades. Además obtiene 5/12/19/26 (Nivel 1/6/11/16) (+7.5% DA adicional) de armadura y resistencia mágica. El siguiente ataque de Jayce inflige 25/60/95/130 (Nivel 1/6/11/16) (+30% DA adicional) de daño mágico adicional.",
+            "markup": "<keywordMajor>Martillo de mercurio:</keywordMajor> Jayce transforma su arma en el <keywordMajor>Cañón de mercurio</keywordMajor>, obtiene alcance de ataque y nuevas habilidades. El siguiente ataque de Jayce elimina un <scaleArmor><number of=\"RangedFormShred\" times=\"100\" unit=\"%\">20/25/30/35% (Nivel 1/6/11/16)</number> de armadura</scaleArmor> y <scaleMR>resistencia mágica</scaleMR> durante <number of=\"ShredDuration\">5</number> s.",
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "RangedFormRangeIncrease": [
+                    375
+                ],
+                "ShredDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "25/60/95/130 (Nivel 1/6/11/16) (+30% DA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                95,
+                                95,
+                                95,
+                                95,
+                                95,
+                                130,
+                                130,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% DA adicional",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RangedFormShred": {
+                    "text": "20/25/30/35% (Nivel 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.35,
+                                0.35,
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "Resists": {
+                    "text": "5/12/19/26 (Nivel 1/6/11/16) (+7.5% DA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                26,
+                                26,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% DA adicional",
+                            "values": [
+                                0.075
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "JayceStanceGtH",
+                    "name": "Martillo de mercurio / Cañón de mercurio",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_melee.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "Sin coste",
+                    "range": [
+                        600
+                    ],
+                    "summary": "Transforma el Cañón de mercurio en el Martillo de mercurio, por lo que obtiene nuevas habilidades y aumenta la armadura y la resistencia mágica. El primer ataque con esta forma inflige daño mágico adicional.",
+                    "description": "Cañón de mercurio: Jayce transforma su arma en el Martillo de mercurio, pasa a ser un campeón cuerpo a cuerpo y obtiene nuevas habilidades. Además obtiene 5/12/19/26 (Nivel 1/6/11/16) (+7.5% DA adicional) de armadura y resistencia mágica. El siguiente ataque de Jayce inflige 25/60/95/130 (Nivel 1/6/11/16) (+30% DA adicional) de daño mágico adicional.",
+                    "details": "Martillo de mercurio: Jayce transforma su arma en el Cañón de mercurio, obtiene alcance de ataque y nuevas habilidades. El siguiente ataque de Jayce elimina un 20/25/30/35% (Nivel 1/6/11/16) de armadura y resistencia mágica durante 5 s.",
+                    "markup": "<keywordMajor>Cañón de mercurio:</keywordMajor> Jayce transforma su arma en el <keywordMajor>Martillo de mercurio</keywordMajor>, pasa a ser un campeón cuerpo a cuerpo y obtiene nuevas habilidades. Además obtiene <scaleArmor><number of=\"JayceStanceHtG:Resists\">5/12/19/26 (Nivel 1/6/11/16) (+7.5% DA adicional)</number> de armadura</scaleArmor> y <scaleMR>resistencia mágica</scaleMR>. El siguiente ataque de Jayce inflige <magicDamage><number of=\"JayceStanceHtG:Damage\">25/60/95/130 (Nivel 1/6/11/16) (+30% DA adicional)</number> de daño mágico</magicDamage> adicional.",
+                    "formulas": {
+                        "JayceStanceHtG:Damage": {
+                            "text": "25/60/95/130 (Nivel 1/6/11/16) (+30% DA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        130,
+                                        130,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "30% DA adicional",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "JayceStanceHtG:Resists": {
+                            "text": "5/12/19/26 (Nivel 1/6/11/16) (+7.5% DA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        26,
+                                        26,
+                                        26
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7.5% DA adicional",
+                                    "values": [
+                                        0.075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        600
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Cambiaformas",
+        "Gran alcance"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02519
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.02272
+        }
+    ],
+    "attack": {
+        "castTime": 0.1443769
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JayceBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "JayceCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

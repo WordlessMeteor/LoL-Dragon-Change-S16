@@ -1,0 +1,903 @@
+{
+    "id": 64,
+    "alias": "LeeSin",
+    "name": "Lee Sin",
+    "title": "a világtalan szerzetes",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/64.png",
+    "resource": "Energia",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 108,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeeSinPassive",
+            "name": "Ökölzápor",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinp.png",
+            "ranks": 1,
+            "summary": "Miután Lee Sin használta egy képességét, a következő 2 alaptámadására bónusz támadási sebességet kap, és energiát nyer vissza velük.",
+            "description": "Lee Sin képességei +40% támadási sebességet biztosítanak neki a következő két támadás idejére. Az első támadás 20/30/40 (Szint 1/7/13) energiát tölt vissza, a második pedig 10/15/20 (Szint 1/7/13) energiát.",
+            "markup": "Lee Sin képességei +<attackSpeed><number of=\"PassiveAS\" unit=\"%\">40%</number> támadási sebességet</attackSpeed> biztosítanak neki a következő két támadás idejére. Az első támadás <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (Szint 1/7/13)</number> energiát</keywordMajor> tölt vissza, a második pedig <keywordMajor><number of=\"EnergyReturn\">10/15/20 (Szint 1/7/13)</number> energiát</keywordMajor>.",
+            "values": {
+                "FirstHitEnergyMult": [
+                    2
+                ],
+                "PassiveAS": [
+                    40
+                ]
+            },
+            "formulas": {
+                "EnergyReturn": {
+                    "text": "10/15/20 (Szint 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TTFirstHitEnergy": {
+                    "text": "20/30/40 (Szint 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "PassiveAS": [
+                            50
+                        ]
+                    },
+                    "description": "Lee Sin képességei +50% támadási sebességet biztosítanak neki a következő két támadás idejére. Az első támadás 20/30/40 (Szint 1/7/13) energiát tölt vissza, a második pedig 10/15/20 (Szint 1/7/13) energiát.",
+                    "markup": "Lee Sin képességei +<attackSpeed><number of=\"PassiveAS\" unit=\"%\">50%</number> támadási sebességet</attackSpeed> biztosítanak neki a következő két támadás idejére. Az első támadás <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (Szint 1/7/13)</number> energiát</keywordMajor> tölt vissza, a második pedig <keywordMajor><number of=\"EnergyReturn\">10/15/20 (Szint 1/7/13)</number> energiát</keywordMajor>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeeSinQOne",
+            "name": "Hanghullám / Rezonáns csapás",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinq1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energia",
+            "range": [
+                1100
+            ],
+            "summary": "Hanghullám: Lee Sin disszonáns hanghullámot bocsát ki, amely felfedi az ellenséget, és fizikai sebzést okoz az első ellenfélnek, akit elér. Ha a Hanghullám eltalál valakit, Lee Sin 3 másodpercre képessé válik a Rezonáns csapás használatára.\nRezonáns csapás: Lee Sin lerohanja a Hanghullámmal eltalált ellenfelet, és az ellenség hiányzó életerejével arányos fizikai sebzést okoz neki.",
+            "description": "Lee Sin egy hanghullámot bocsát ki, amely Igazlátással felfedi az első eltalált ellenfelet, 60/90/120/150/180 (+90% bónusz sebzés) fizikai sebzést okoz neki, és lehetővé teszi, hogy Lee Sin a következő 3 másodpercben újraaktiválja a képességet.\nÚjraaktiválás: Lee Sin lerohanja a hanghullámmal eltalált ellenfelet, és az ellenség hiányzó életerejével arányosan 60/90/120/150/180 (+90% bónusz sebzés)–120/180/240/300/360 (+180% bónusz sebzés) fizikai sebzést okoz.",
+            "markup": "Lee Sin egy hanghullámot bocsát ki, amely <keywordStealth>Igazlátással</keywordStealth> felfedi az első eltalált ellenfelet, <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz neki, és lehetővé teszi, hogy Lee Sin a következő <number of=\"ReactivateTime\">3</number> másodpercben <recast>újraaktiválja</recast> a képességet.<br><br><recast>Újraaktiválás:</recast> Lee Sin lerohanja a hanghullámmal eltalált ellenfelet, és az ellenség hiányzó életerejével arányosan <physicalDamage><number of=\"RecastDamage\">60/90/120/150/180 (+90% bónusz sebzés)</number>–<number of=\"EmpoweredDamage\">120/180/240/300/360 (+180% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Hanghullám sebzése",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Rezonáns csapás minimális sebzése",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Rezonáns csapás maximális sebzése",
+                    "text": "120/180/240/300/360"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "CherryBonusHaste": [
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "Q1ADRatio": [
+                    0.9
+                ],
+                "Q1BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2ADRatio": [
+                    0.9
+                ],
+                "Q2BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2MaxMissingHealthMod": [
+                    1
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "120/180/240/300/360 (+180% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% bónusz sebzés",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+90% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bónusz sebzés",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "60/90/120/150/180 (+90% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bónusz sebzés",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "Q2BaseDamage": [
+                            80,
+                            120,
+                            160,
+                            200,
+                            240
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "160/240/320/400/480 (+180% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        160,
+                                        240,
+                                        320,
+                                        400,
+                                        480
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "180% bónusz sebzés",
+                                    "values": [
+                                        1.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecastDamage": {
+                            "text": "80/120/160/200/240 (+90% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% bónusz sebzés",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin egy hanghullámot bocsát ki, amely Igazlátással felfedi az első eltalált ellenfelet, 60/90/120/150/180 (+90% bónusz sebzés) fizikai sebzést okoz neki, és lehetővé teszi, hogy Lee Sin a következő 3 másodpercben újraaktiválja a képességet.\nÚjraaktiválás: Lee Sin lerohanja a hanghullámmal eltalált ellenfelet, és az ellenség hiányzó életerejével arányosan 80/120/160/200/240 (+90% bónusz sebzés)–160/240/320/400/480 (+180% bónusz sebzés) fizikai sebzést okoz.",
+                    "markup": "Lee Sin egy hanghullámot bocsát ki, amely <keywordStealth>Igazlátással</keywordStealth> felfedi az első eltalált ellenfelet, <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz neki, és lehetővé teszi, hogy Lee Sin a következő <number of=\"ReactivateTime\">3</number> másodpercben <recast>újraaktiválja</recast> a képességet.<br><br><recast>Újraaktiválás:</recast> Lee Sin lerohanja a hanghullámmal eltalált ellenfelet, és az ellenség hiányzó életerejével arányosan <physicalDamage><number of=\"RecastDamage\">80/120/160/200/240 (+90% bónusz sebzés)</number>–<number of=\"EmpoweredDamage\">160/240/320/400/480 (+180% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeeSinWOne",
+            "name": "Oltalom / Vasakarat",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinw1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energia",
+            "range": [
+                700
+            ],
+            "summary": "Oltalom: Lee Sin a kijelölt szövetségeséhez siet, és védelmet biztosít magának a sebzések ellen. Ha a szövetséges egy hős, ő is részesül a védelemből. Az Oltalom alkalmazása után Lee Sin képessé válik a Vasakarat használatára.\nVasakarat: Lee Sin alapos kiképzése lehetővé teszi a számára, hogy fejlődjön a harcban. Lee Sin életvarázsra tesz szert.",
+            "description": "Lee Sin egy szövetségeshez vagy egy őrszemhez siet. Ha a célpont egy hős, Lee Sin 2 másodpercre egy 60/105/150/195/240 (+80% varázserő) erejű pajzsot von maga és a szövetségese köré. Lee Sin 3 másodpercig újraaktiválhatja a képességet.\nÚjraaktiválás: Lee Sin 4 másodpercre 10/14/18/22/26% életvarázst kap.",
+            "markup": "Lee Sin egy szövetségeshez vagy egy őrszemhez siet. Ha a célpont egy hős, Lee Sin <number of=\"ShieldDuration\">2</number> másodpercre egy <shield><number of=\"ShieldAmount\">60/105/150/195/240 (+80% varázserő)</number> erejű pajzsot</shield> von maga és a szövetségese köré. Lee Sin <number of=\"W1ReactivateTime\">3</number> másodpercig <recast>újraaktiválhatja</recast> a képességet.<br><br><recast>Újraaktiválás:</recast> Lee Sin <number of=\"LifestealAndSpellVampTime\">4</number> másodpercre <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> életvarázst kap.",
+            "levelUp": [
+                {
+                    "name": "Oltalom pajzs elnyelőképessége",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Vasakarat százalékos életvarázsa",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "LifestealAndSpellVampTime": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldValue": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "W1CooldownRecovered": [
+                    0.5
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "60/105/150/195/240 (+80% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "LifestealAndSpellVamp": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ],
+                        "ShieldValue": [
+                            70,
+                            140,
+                            210,
+                            280,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "70/140/210/280/350 (+80% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210,
+                                        280,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% varázserő",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin egy szövetségeshez vagy egy őrszemhez siet. Ha a célpont egy hős, Lee Sin 2 másodpercre egy 70/140/210/280/350 (+80% varázserő) erejű pajzsot von maga és a szövetségese köré. Lee Sin 3 másodpercig újraaktiválhatja a képességet.\nÚjraaktiválás: Lee Sin 4 másodpercre 15/20/25/30/35% életvarázst kap.",
+                    "markup": "Lee Sin egy szövetségeshez vagy egy őrszemhez siet. Ha a célpont egy hős, Lee Sin <number of=\"ShieldDuration\">2</number> másodpercre egy <shield><number of=\"ShieldAmount\">70/140/210/280/350 (+80% varázserő)</number> erejű pajzsot</shield> von maga és a szövetségese köré. Lee Sin <number of=\"W1ReactivateTime\">3</number> másodpercig <recast>újraaktiválhatja</recast> a képességet.<br><br><recast>Újraaktiválás:</recast> Lee Sin <number of=\"LifestealAndSpellVampTime\">4</number> másodpercre <number of=\"LifestealAndSpellVamp\" unit=\"%\">15/20/25/30/35%</number> életvarázst kap."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldValue": [
+                            140,
+                            200,
+                            260,
+                            320,
+                            380
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "140/200/260/320/380 (+80% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        200,
+                                        260,
+                                        320,
+                                        380
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% varázserő",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin egy szövetségeshez vagy egy őrszemhez siet. Ha a célpont egy hős, Lee Sin 2 másodpercre egy 140/200/260/320/380 (+80% varázserő) erejű pajzsot von maga és a szövetségese köré. Lee Sin 3 másodpercig újraaktiválhatja a képességet.\nÚjraaktiválás: Lee Sin 4 másodpercre 10/14/18/22/26% életvarázst kap.",
+                    "markup": "Lee Sin egy szövetségeshez vagy egy őrszemhez siet. Ha a célpont egy hős, Lee Sin <number of=\"ShieldDuration\">2</number> másodpercre egy <shield><number of=\"ShieldAmount\">140/200/260/320/380 (+80% varázserő)</number> erejű pajzsot</shield> von maga és a szövetségese köré. Lee Sin <number of=\"W1ReactivateTime\">3</number> másodpercig <recast>újraaktiválhatja</recast> a képességet.<br><br><recast>Újraaktiválás:</recast> Lee Sin <number of=\"LifestealAndSpellVampTime\">4</number> másodpercre <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> életvarázst kap."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeeSinEOne",
+            "name": "Vihar / Bénítás",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesine1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energia",
+            "range": [
+                450
+            ],
+            "summary": "Vihar: Lee Sin a földre mért csapással egy lökéshullámot indít el, amely varázssebzést okoz, és felfedi az eltalált ellenséges egységeket. Ha a Vihar eltalál egy ellenfelet, Lee Sin képessé válik a Bénítás használatára.\nBénítás: Lee Sin lebénítja a Viharral megsebzett közeli ellenfeleit, és lecsökkenti a mozgási sebességüket. A mozgási sebesség a hatás ideje alatt fokozatosan tér vissza.",
+            "description": "Lee Sin a földre mért csapással egy lökéshullámot indít el, amely 35/60/85/110/135 (+90% sebzés) varázssebzést okoz, és 4 másodpercre felfedi az eltalált ellenséges egységeket. Ha a képesség eltalál egy ellenfelet, Lee Sin 3 másodpercig újraaktiválhatja.\nMásodik aktiválás: Lee Sin 35/45/55/65/75%-kal lelassítja a lökéshullámmal eltalált közeli ellenfeleket (a hatás 4 másodperc alatt fokozatosan megszűnik).",
+            "markup": "Lee Sin a földre mért csapással egy lökéshullámot indít el, amely <magicDamage><number of=\"InitialDamage\">35/60/85/110/135 (+90% sebzés)</number> varázssebzést</magicDamage> okoz, és <number of=\"SlowDuration\">4</number> másodpercre felfedi az eltalált ellenséges egységeket. Ha a képesség eltalál egy ellenfelet, Lee Sin <number of=\"ReactivateTime\">3</number> másodpercig <recast>újraaktiválhatja</recast>.<br><br><recast>Második aktiválás:</recast> Lee Sin <number of=\"SlowAmount\" unit=\"%\">35/45/55/65/75%</number>-kal <status>lelassítja</status> a lökéshullámmal eltalált közeli ellenfeleket (a hatás <number of=\"SlowDuration\">4</number> másodperc alatt fokozatosan megszűnik).",
+            "levelUp": [
+                {
+                    "name": "Vihar sebzése",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "Bénítás lassítása",
+                    "text": "35/45/55/65/75%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/60/85/110/135 (+90% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% sebzés",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "E1Damage": [
+                            55,
+                            90,
+                            125,
+                            160,
+                            195
+                        ],
+                        "SlowAmount": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "55/90/125/160/195 (+90% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        90,
+                                        125,
+                                        160,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "90% sebzés",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin a földre mért csapással egy lökéshullámot indít el, amely 55/90/125/160/195 (+90% sebzés) varázssebzést okoz, és 4 másodpercre felfedi az eltalált ellenséges egységeket. Ha a képesség eltalál egy ellenfelet, Lee Sin 3 másodpercig újraaktiválhatja.\nMásodik aktiválás: Lee Sin 40/50/60/70/80%-kal lelassítja a lökéshullámmal eltalált közeli ellenfeleket (a hatás 4 másodperc alatt fokozatosan megszűnik).",
+                    "markup": "Lee Sin a földre mért csapással egy lökéshullámot indít el, amely <magicDamage><number of=\"InitialDamage\">55/90/125/160/195 (+90% sebzés)</number> varázssebzést</magicDamage> okoz, és <number of=\"SlowDuration\">4</number> másodpercre felfedi az eltalált ellenséges egységeket. Ha a képesség eltalál egy ellenfelet, Lee Sin <number of=\"ReactivateTime\">3</number> másodpercig <recast>újraaktiválhatja</recast>.<br><br><recast>Második aktiválás:</recast> Lee Sin <number of=\"SlowAmount\" unit=\"%\">40/50/60/70/80%</number>-kal <status>lelassítja</status> a lökéshullámmal eltalált közeli ellenfeleket (a hatás <number of=\"SlowDuration\">4</number> másodperc alatt fokozatosan megszűnik)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeeSinR",
+            "name": "A sárkány dühe",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                85,
+                60
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                375
+            ],
+            "summary": "Lee Sin egy erőteljes forgórúgással hátralöki a célpontját, amivel fizikai sebzést okoz neki és mindenkinek, akivel ellenfele összeütközik. A célponttal összeütköző ellenségek egy rövid időre a levegőbe repülnek. Ezt a technikát Jesse Perringtől tanulta, bár Lee Sin nem rúgja ki a játékosokat a térképről.",
+            "description": "Lee Sin egy erőteljes forgórúgással hátralök egy ellenséges hőst, és 150/350/550 (+200% bónusz sebzés) fizikai sebzést okoz neki.\nAz áldozattal ütköző ellenfeleket rövid időre fellöki, és 150/350/550 (+200% bónusz sebzés) plusz az elrúgott hős bónusz életerejének 12/15/18%-ával egyenlő fizikai sebzést szenvednek el.",
+            "details": "A célpont a varázslás ideje alatt mozgásképtelen.",
+            "markup": "Lee Sin egy erőteljes forgórúgással <status>hátralök</status> egy ellenséges hőst, és <physicalDamage><number of=\"Damage\">150/350/550 (+200% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz neki.<br><br>Az áldozattal ütköző ellenfeleket rövid időre <status>fellöki</status>, és <physicalDamage><number of=\"Damage\">150/350/550 (+200% bónusz sebzés)</number> plusz az elrúgott hős bónusz életerejének <number of=\"PercentHPCarryThrough\" unit=\"%\">12/15/18%</number>-ával egyenlő fizikai sebzést</physicalDamage> szenvednek el.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "150/350/550"
+                },
+                {
+                    "name": "Bónusz életerővel arányos sebzés",
+                    "text": "12/15/18%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "110/85/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    350,
+                    550
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/350/550 (+200% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                350,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% bónusz sebzés",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Párbajhős"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0645
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

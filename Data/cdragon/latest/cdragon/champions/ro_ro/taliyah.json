@@ -1,0 +1,923 @@
+{
+    "id": 163,
+    "alias": "Taliyah",
+    "name": "Taliyah",
+    "title": "țesătoarea pietrelor",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/163.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 18,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 470,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaliyahPassive",
+            "name": "Valuri de piatră",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_passive.png",
+            "ranks": 1,
+            "summary": "Taliyah câștigă viteză de mișcare atunci când se deplasează pe lângă pereți.",
+            "description": "Taliyah primește 10/15/25/40% (Nivel 1/9/12/15) viteză de mișcare când se află în afara luptei, dacă a fost în apropierea unui zid în ultimele 3 secunde.",
+            "markup": "Taliyah primește <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10/15/25/40% (Nivel 1/9/12/15)</number> viteză de mișcare</speed> când se află în afara luptei, dacă a fost în apropierea unui zid în ultimele <number of=\"FallOffTime\">3</number> secunde.",
+            "values": {
+                "FallOffTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalMS": {
+                    "text": "10/15/25/40% (Nivel 1/9/12/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaliyahQ",
+            "name": "Așchii de piatră",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mană",
+            "range": [
+                1000
+            ],
+            "summary": "Taliyah lansează pietre într-o direcție-țintă. În acest timp, se poate mișca liber, creând pământ modificat sub ea. Dacă Taliyah folosește ''Așchii de piatră'' pe pământ modificat, îl consumă pentru a arunca un bolovan mai puternic, care încetinește inamicii.",
+            "description": "Taliyah aruncă 5 pietre, fiecare provocând 55/72.5/90/107.5/125 (+50% AP) daune magice într-o zonă din jurul primului inamic lovit și modificând pământul din acea zonă. Loviturile ulterioare împotriva aceluiași inamic provoacă cu 60% mai puține daune.\nFolosirile asupra pământului modificat costă 10 mană, au un timp de reactivare cu 50% mai mic, consumă pământul modificat și aruncă un bolovan care încetinește inamicii loviți cu 20/25/30/35/40% timp de 1.5 secunde, provocându-i 99/130.5/162/193.5/225 (+90% AP) daune magice țintei principale. Monștrii loviți de bolovan sunt amețiți timp de 3 secunde.",
+            "details": "Taliyah se poate mișca și poate folosi alte abilități în timp ce aruncă pietre.\nFolosirea acestei abilități deasupra pământului modificat nu îi poate reduce timpul de reactivare la mai puțin de 0.75 secunde.\nDaune totale împotriva unei singure ținte: 143/188.5/234/279.5/325 (+130% AP)\nFiecare piatră provoacă încă 20/25/30/35/40 daune împotriva monștrilor.",
+            "markup": "Taliyah aruncă 5 pietre, fiecare provocând <magicDamage><number of=\"RockDamage\">55/72.5/90/107.5/125 (+50% AP)</number> daune magice</magicDamage> într-o zonă din jurul primului inamic lovit și modificând pământul din acea zonă. Loviturile ulterioare împotriva aceluiași inamic provoacă cu <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number> mai puține daune.<br><br>Folosirile asupra pământului modificat costă <number of=\"BigRockManaCost\">10</number> mană, au un timp de reactivare cu <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number> mai mic, consumă pământul modificat și aruncă un bolovan care <status>încetinește</status> inamicii loviți cu <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> timp de <number of=\"SlowDuration\">1.5</number> secunde, provocându-i <magicDamage><number of=\"BigRockDamage\">99/130.5/162/193.5/225 (+90% AP)</number> daune magice</magicDamage> țintei principale. Monștrii loviți de bolovan sunt <status>amețiți</status> timp de <number of=\"MonsterStunDuration\">3</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "55/72.5/90/107.5/125"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Daune împotriva monștrilor",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AoERadius": [
+                    175
+                ],
+                "AoERadiusBig": [
+                    225
+                ],
+                "BaseDamage": [
+                    55,
+                    72.5,
+                    90,
+                    107.5,
+                    125
+                ],
+                "BigRockDamageMult": [
+                    1.8
+                ],
+                "BigRockManaCost": [
+                    10
+                ],
+                "ExtraMissileReducedDamagePercent": [
+                    60
+                ],
+                "GroundExhaustDuration": [
+                    30
+                ],
+                "GroundExhaustRadius": [
+                    400
+                ],
+                "MinimumWorkedGroundCD": [
+                    0.75
+                ],
+                "MinionExecuteThreshold": [
+                    0
+                ],
+                "MonsterBonusFlatDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "MonsterStunDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercent": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WorkedGroundCDR": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BigRockDamage": {
+                    "text": "99/130.5/162/193.5/225 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                99,
+                                130.5,
+                                162,
+                                193.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTooltip": {
+                    "text": "143/188.5/234/279.5/325 (+130% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                143,
+                                188.5,
+                                234,
+                                279.5,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% AP",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "RockDamage": {
+                    "text": "55/72.5/90/107.5/125 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                72.5,
+                                90,
+                                107.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusFlatMonsterDamage": {
+                    "text": "20/25/30/35/40",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "{c363b92e}": {
+                    "text": "36/45/54/63/72",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                45,
+                                54,
+                                63,
+                                72
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "BigRockDamage": {
+                            "text": "126/162/198/234/270 (+108% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        126,
+                                        162,
+                                        198,
+                                        234,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108% AP",
+                                    "values": [
+                                        1.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTooltip": {
+                            "text": "182/234/286/338/390 (+156% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        182,
+                                        234,
+                                        286,
+                                        338,
+                                        390
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "156% AP",
+                                    "values": [
+                                        1.56
+                                    ]
+                                }
+                            ]
+                        },
+                        "RockDamage": {
+                            "text": "70/90/110/130/150 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Taliyah aruncă 5 pietre, fiecare provocând 70/90/110/130/150 (+60% AP) daune magice într-o zonă din jurul primului inamic lovit și modificând pământul din acea zonă. Loviturile ulterioare împotriva aceluiași inamic provoacă cu 60% mai puține daune.\nFolosirile asupra pământului modificat costă 10 mană, au un timp de reactivare cu 50% mai mic, consumă pământul modificat și aruncă un bolovan care încetinește inamicii loviți cu 20/25/30/35/40% timp de 1.5 secunde, provocându-i 126/162/198/234/270 (+108% AP) daune magice țintei principale. Monștrii loviți de bolovan sunt amețiți timp de 3 secunde.",
+                    "markup": "Taliyah aruncă 5 pietre, fiecare provocând <magicDamage><number of=\"RockDamage\">70/90/110/130/150 (+60% AP)</number> daune magice</magicDamage> într-o zonă din jurul primului inamic lovit și modificând pământul din acea zonă. Loviturile ulterioare împotriva aceluiași inamic provoacă cu <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number> mai puține daune.<br><br>Folosirile asupra pământului modificat costă <number of=\"BigRockManaCost\">10</number> mană, au un timp de reactivare cu <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number> mai mic, consumă pământul modificat și aruncă un bolovan care <status>încetinește</status> inamicii loviți cu <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> timp de <number of=\"SlowDuration\">1.5</number> secunde, provocându-i <magicDamage><number of=\"BigRockDamage\">126/162/198/234/270 (+108% AP)</number> daune magice</magicDamage> țintei principale. Monștrii loviți de bolovan sunt <status>amețiți</status> timp de <number of=\"MonsterStunDuration\">3</number> secunde."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahQMis",
+                    "movement": "accelerating",
+                    "speed": 3600,
+                    "width": 100,
+                    "minSpeed": 1500,
+                    "maxSpeed": 3600,
+                    "acceleration": -5000,
+                    "castRange": [
+                        4000
+                    ]
+                },
+                {
+                    "spell": "TaliyahQMisBig",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaliyahWVC",
+            "name": "Erupție seismică",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 Mană",
+            "range": [
+                900
+            ],
+            "summary": "Taliyah provoacă erupția unei zone de pământ, aruncându-și inamicii în direcția aleasă.",
+            "description": "Taliyah cutremură pământul, aruncând inamicii dintr-o zonă în direcția aleasă.",
+            "markup": "Taliyah cutremură pământul, <status>aruncând</status> inamicii dintr-o zonă în direcția aleasă.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "14/12.5/11/9.5/8"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "40/30/20/10/0"
+                }
+            ],
+            "values": {
+                "KnockupDelay": [
+                    0.5
+                ],
+                "ThrowDistance": [
+                    400
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaliyahE",
+            "name": "Pământ descoperit",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mană",
+            "range": [
+                950
+            ],
+            "summary": "Taliyah creează un câmp minat care încetinește. Dacă inamicii fug sau sunt aruncați prin el, minele explodează, amețindu-i.",
+            "description": "Taliyah împrăștie pietre într-o zonă, încetinind inamicii loviți cu 20% și provocându-le 70/115/160/205/250 (+70% AP) daune magice. Pietrele se detonează în cazul inamicilor care fug sau sunt aruncați prin ele, amețindu-i pentru durata rămasă a mișcării + 0.75 secunde și provocându-le 30/45/60/75/90 (+30% AP) daune magice.",
+            "details": "Durata amețirii nu poate depăși 2 secunde. Fiecare inamic poate fi amețit o singură dată per folosire. Monștrii sunt mereu amețiți pe durata maximă.\nPietrele de după cea dintâi provoacă cu 25% mai puține daune.\nDaune maxime din detonare: 75/112.5/150/187.5/225 (+75% AP)\nAceastă abilitate le provoacă 225% daune monștrilor.",
+            "markup": "Taliyah împrăștie pietre într-o zonă, <status>încetinind</status> inamicii loviți cu <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20%</number> și provocându-le <magicDamage><number of=\"ScatterDamage\">70/115/160/205/250 (+70% AP)</number> daune magice</magicDamage>. Pietrele se detonează în cazul inamicilor care fug sau sunt <status>aruncați</status> prin ele, <status>amețindu-i</status> pentru durata rămasă a mișcării + <number of=\"StunDuration\">0.75</number> secunde și provocându-le <magicDamage><number of=\"DetonationDamage\">30/45/60/75/90 (+30% AP)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Daune detonare",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseDetonationDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "DelayBetweenRows": [
+                    0.17
+                ],
+                "MaxStunDuration": [
+                    2
+                ],
+                "MineDamageFalloff": [
+                    0.25
+                ],
+                "MineLifetime": [
+                    4
+                ],
+                "MineRadius": [
+                    85
+                ],
+                "MonsterModPercent": [
+                    2.25
+                ],
+                "SlowPercent": [
+                    0.2
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "DetonationDamage": {
+                    "text": "30/45/60/75/90 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxDetonationDamageTooltip": {
+                    "text": "75/112.5/150/187.5/225 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ScatterDamage": {
+                    "text": "70/115/160/205/250 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahESoundBlowupMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "TaliyahESoundMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaliyahR",
+            "name": "Zidul țesătoarei",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                2500,
+                4500,
+                6500
+            ],
+            "summary": "Taliyah creează un perete foarte lung, pe care poate face surfing.",
+            "description": "Taliyah creează un zid masiv din pământ timp de 4 secunde. Dacă refolosește imediat abilitatea, va călători de-a lungul zidului în timp ce acesta se formează. Dacă se mișcă sau este imobilizată, călătoria se încheie.\nAceastă abilitate nu poate fi folosită dacă Taliyah a suferit daune din partea campionilor sau structurilor în ultimele 3 secunde.",
+            "details": "După ce zidul este format complet, Taliyah poate refolosi abilitatea pentru a-l distruge mai devreme.",
+            "markup": "Taliyah creează un zid masiv din pământ timp de <number of=\"WallDuration\">4</number> secunde. Dacă <recast>refolosește</recast> imediat abilitatea, va călători de-a lungul zidului în timp ce acesta se formează. Dacă se mișcă sau este imobilizată, călătoria se încheie.<br><br>Această abilitate nu poate fi folosită dacă Taliyah a suferit daune din partea campionilor sau structurilor în ultimele <number of=\"DamageLockoutTime\">3</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Lungime zid",
+                    "text": "2500/4500/6500"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "DCapPassive": [
+                    0.1
+                ],
+                "DamageLockoutTime": [
+                    3
+                ],
+                "ManaCost": [
+                    100
+                ],
+                "MaxJumpRange": [
+                    700
+                ],
+                "MaxJumpRangeOverWalls": [
+                    1000
+                ],
+                "MinJumpRange": [
+                    150
+                ],
+                "MissileSpeed": [
+                    2000
+                ],
+                "WallDuration": [
+                    4
+                ],
+                "WallLength": [
+                    2500,
+                    4500,
+                    6500
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageLockoutTime": [
+                            1
+                        ]
+                    },
+                    "description": "Taliyah creează un zid masiv din pământ timp de 4 secunde. Dacă refolosește imediat abilitatea, va călători de-a lungul zidului în timp ce acesta se formează. Dacă se mișcă sau este imobilizată, călătoria se încheie.\nAceastă abilitate nu poate fi folosită dacă Taliyah a suferit daune din partea campionilor sau structurilor în ultimele 1 secunde.",
+                    "markup": "Taliyah creează un zid masiv din pământ timp de <number of=\"WallDuration\">4</number> secunde. Dacă <recast>refolosește</recast> imediat abilitatea, va călători de-a lungul zidului în timp ce acesta se formează. Dacă se mișcă sau este imobilizată, călătoria se încheie.<br><br>Această abilitate nu poate fi folosită dacă Taliyah a suferit daune din partea campionilor sau structurilor în ultimele <number of=\"DamageLockoutTime\">1</number> secunde."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "TaliyahRBlowUpSoundMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRNoClick",
+                    "speed": 2000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRPreMis",
+                    "speed": 1400,
+                    "width": 115,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                2500,
+                4500,
+                6500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Controlul maselor",
+        "AoE"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01289
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01136
+        }
+    ],
+    "attack": {
+        "castTime": 0.2453774,
+        "missileSpeed": 2100
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaliyahBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2100,
+            "missileSpeed": 2100
+        },
+        {
+            "kind": "critical",
+            "spell": "TaliyahCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1223 @@
+{
+    "id": 233,
+    "alias": "Briar",
+    "name": "Briar",
+    "title": "foamea stăpânită",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/233.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4.5,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.669,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 95,
+        "healthRegen": 0,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BriarP",
+            "name": "Blestemul stacojiu",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarp.png",
+            "ranks": 1,
+            "summary": "Atacurile și abilitățile lui Briar aplică cumuluri de sângerare care o vindecă în funcție de cantitatea de daune provocate. Permanent flămândă, vindecările ei devin mai eficiente în funcție de viața lipsă, dar nu are regenerare nativă a vieții.",
+            "description": "Atacurile și abilitățile lui Briar fac ținta să sângereze timp de 5 secunde, iar efectul se cumulează de maximum 5 ori. Sângerarea provoacă 10–50 (Nivel 1–18) (+50% AD bonus)-20–100 (Nivel 1–18) (+100% AD bonus) daune fizice în funcție de numărul de cumuluri și îi vindecă lui Briar 25% din daunele nediminuate.\nBriar se vindecă cu 40% (+2.5% / 100 viață bonus) mai mult, în funcție de viața lipsă. Briar nu are regenerare de bază a vieții, iar abilitățile ei consumă 5% din viața actuală atunci când sunt folosite.",
+            "details": "Briar se vindecă în valoare de 125% din restul de daune ale sângerării atunci când moare un inamic care sângerează.",
+            "markup": "Atacurile și abilitățile lui Briar fac ținta să sângereze timp de <number of=\"BleedDuration\">5</number> secunde, iar efectul se cumulează de maximum <number of=\"MaxBleedStacks\">5</number> ori. Sângerarea provoacă <physicalDamage><number of=\"BleedDamageOverDurationTooltip\">10–50 (Nivel 1–18) (+50% AD bonus)</number>-<number of=\"BleedMaxDamageOverDurationTooltip\">20–100 (Nivel 1–18) (+100% AD bonus)</number> daune fizice</physicalDamage> în funcție de numărul de cumuluri și îi <healing>vindecă lui Briar <number of=\"HealPercent\" times=\"100\" unit=\"%\">25%</number> din daunele nediminuate</healing>.<br><br>Briar se <healing>vindecă</healing> cu <health><number of=\"TotalHealPerMissingHPPercentTooltip\" unit=\"%\">40% (+2.5% / 100 viață bonus)</number></health> mai mult, în funcție de viața lipsă. Briar nu are regenerare de bază a vieții, iar abilitățile ei consumă <font color='#CC3300'><number of=\"CurrentHealthPercentCost\" times=\"100\" unit=\"%\">5%</number> din viața actuală</font> atunci când sunt folosite.<br>",
+            "values": {
+                "BleedDuration": [
+                    5
+                ],
+                "BleedPercentAdd": [
+                    0.25
+                ],
+                "BleedTickRate": [
+                    0.5
+                ],
+                "CurrentHealthPercentCost": [
+                    0.05
+                ],
+                "HealPercent": [
+                    0.25
+                ],
+                "HealShieldPerMissingHPPercent": [
+                    0.4
+                ],
+                "MaxBleedStacks": [
+                    5
+                ],
+                "PercentOfBleedHealedOnKill": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "BleedDamageOverDurationTooltip": {
+                    "text": "10–50 (Nivel 1–18) (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BleedMaxDamageOverDurationTooltip": {
+                    "text": "20–100 (Nivel 1–18) (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                24.7059,
+                                29.4118,
+                                34.1176,
+                                38.8235,
+                                43.5294,
+                                48.2353,
+                                52.9412,
+                                57.6471,
+                                62.3529,
+                                67.0588,
+                                71.7647,
+                                76.4706,
+                                81.1765,
+                                85.8824,
+                                90.5882,
+                                95.2941,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealPerMissingHPPercentTooltip": {
+                    "text": "40 (+2.5% viață bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% viață bonus",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "{15da76ad}": {
+                    "text": "2–10 (Nivel 1–18) (+10% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2.47059,
+                                2.94118,
+                                3.41176,
+                                3.88235,
+                                4.35294,
+                                4.82353,
+                                5.29412,
+                                5.76471,
+                                6.23529,
+                                6.70588,
+                                7.17647,
+                                7.64706,
+                                8.11765,
+                                8.58824,
+                                9.05882,
+                                9.52941,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% AD bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b38f3487}": {
+                    "text": "0.4 (+0.025% viață bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.025% viață bonus",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                },
+                "{f06e5a79}": {
+                    "text": "6–30 (Nivel 1–18) (+30% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                7.41176,
+                                8.82353,
+                                10.2353,
+                                11.6471,
+                                13.0588,
+                                14.4706,
+                                15.8824,
+                                17.2941,
+                                18.7059,
+                                20.1176,
+                                21.5294,
+                                22.9412,
+                                24.3529,
+                                25.7647,
+                                27.1765,
+                                28.5882,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% AD bonus",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealShieldPerMissingHPPercent": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealPerMissingHPPercentTooltip": {
+                            "text": "35 (+2.5% viață bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "2.5% viață bonus",
+                                    "values": [
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b38f3487}": {
+                            "text": "0.35 (+0.025% viață bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.025% viață bonus",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Atacurile și abilitățile lui Briar fac ținta să sângereze timp de 5 secunde, iar efectul se cumulează de maximum 5 ori. Sângerarea provoacă 10–50 (Nivel 1–18) (+50% AD bonus)-20–100 (Nivel 1–18) (+100% AD bonus) daune fizice în funcție de numărul de cumuluri și îi vindecă lui Briar 25% din daunele nediminuate.\nBriar se vindecă cu 35% (+2.5% / 100 viață bonus) mai mult, în funcție de viața lipsă. Briar nu are regenerare de bază a vieții, iar abilitățile ei consumă 5% din viața actuală atunci când sunt folosite.",
+                    "markup": "Atacurile și abilitățile lui Briar fac ținta să sângereze timp de <number of=\"BleedDuration\">5</number> secunde, iar efectul se cumulează de maximum <number of=\"MaxBleedStacks\">5</number> ori. Sângerarea provoacă <physicalDamage><number of=\"BleedDamageOverDurationTooltip\">10–50 (Nivel 1–18) (+50% AD bonus)</number>-<number of=\"BleedMaxDamageOverDurationTooltip\">20–100 (Nivel 1–18) (+100% AD bonus)</number> daune fizice</physicalDamage> în funcție de numărul de cumuluri și îi <healing>vindecă lui Briar <number of=\"HealPercent\" times=\"100\" unit=\"%\">25%</number> din daunele nediminuate</healing>.<br><br>Briar se <healing>vindecă</healing> cu <health><number of=\"TotalHealPerMissingHPPercentTooltip\" unit=\"%\">35% (+2.5% / 100 viață bonus)</number></health> mai mult, în funcție de viața lipsă. Briar nu are regenerare de bază a vieții, iar abilitățile ei consumă <font color='#CC3300'><number of=\"CurrentHealthPercentCost\" times=\"100\" unit=\"%\">5%</number> din viața actuală</font> atunci când sunt folosite.<br>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BriarQ",
+            "name": "Cu capul înainte",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Costă 5% din viața actuală",
+            "range": [
+                475
+            ],
+            "summary": "Briar sare asupra unei unități și lovește inamicii cu ''Roata durerii'', amețindu-i și reducându-le armura.",
+            "description": "Briar sare asupra unei ținte, amețind-o timp de 0.85 secunde, provocându-i 60/85/110/135/160 (+60% AP) (+60% AD bonus) daune fizice și reducându-i armura și rezistența la magie cu 10/12.5/15/17.5/20% timp de 5 secunde.\nBriar va înceta să le mai dea prioritate campionilor dacă își folosește această abilitate asupra unui minion sau a unui monstru în timpul abilității ''Frenezia sângelui''.",
+            "details": "Această abilitate aplică efecte la impact.",
+            "markup": "Briar sare asupra unei ținte, <status>amețind-o</status> timp de <number of=\"StunDuration\">0.85</number> secunde, provocându-i <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% AP) (+60% AD bonus)</number> daune fizice</physicalDamage> și reducându-i <scaleArmor>armura</scaleArmor> și <scaleMR>rezistența la magie</scaleMR> cu <number of=\"ShredPercent\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number> timp de <number of=\"ShredDuration\">5</number> secunde.<br><br><rules>Briar va înceta să le mai dea prioritate campionilor dacă își folosește această abilitate asupra unui minion sau a unui monstru în timpul abilității <keywordMajor>''Frenezia sângelui''</keywordMajor>.</rules>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Distrugere armură și rezistență la magie",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DashSpeedBase": [
+                    600
+                ],
+                "ExtraDashSpeedBasedOnDistance": [
+                    300
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "ShredPercent": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "StunDuration": [
+                    0.85
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% AP) (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShredPercent": [
+                            0.08,
+                            0.1,
+                            0.12,
+                            0.14,
+                            0.16
+                        ],
+                        "StunDuration": [
+                            0.5
+                        ]
+                    },
+                    "description": "Briar sare asupra unei ținte, amețind-o timp de 0.5 secunde, provocându-i 60/85/110/135/160 (+60% AP) (+60% AD bonus) daune fizice și reducându-i armura și rezistența la magie cu 8/10/12/14/16% timp de 5 secunde.\nBriar va înceta să le mai dea prioritate campionilor dacă își folosește această abilitate asupra unui minion sau a unui monstru în timpul abilității ''Frenezia sângelui''.",
+                    "markup": "Briar sare asupra unei ținte, <status>amețind-o</status> timp de <number of=\"StunDuration\">0.5</number> secunde, provocându-i <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% AP) (+60% AD bonus)</number> daune fizice</physicalDamage> și reducându-i <scaleArmor>armura</scaleArmor> și <scaleMR>rezistența la magie</scaleMR> cu <number of=\"ShredPercent\" times=\"100\" unit=\"%\">8/10/12/14/16%</number> timp de <number of=\"ShredDuration\">5</number> secunde.<br><br><rules>Briar va înceta să le mai dea prioritate campionilor dacă își folosește această abilitate asupra unui minion sau a unui monstru în timpul abilității <keywordMajor>''Frenezia sângelui''</keywordMajor>.</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BriarW",
+            "name": "Frenezia sângelui / Doar o gustărică",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "costText": "Costă 5% din viața actuală",
+            "range": [
+                350
+            ],
+            "summary": "Briar sare înainte și își frânge stâlpul infamiei, lăsându-se cuprinsă de o frenezie a sângelui care o face să urmărească neîncetat cel mai apropiat inamic (țintind cu prioritate campionii). Pe durata freneziei, primește un bonus la viteza de atac și viteza de mișcare, iar atacurile ei provoacă daune într-o zonă din jurul țintei sale.\nBriar poate reactiva această abilitate pe durata freneziei, ca să ia o MUȘCĂTURĂ din ținta ei în timpul următorului atac, provocând daune suplimentare în funcție de viața lipsă a țintei și vindecându-se în funcție de daunele provocate.",
+            "description": "Briar sare și intră în ''Frenezia sângelui'', auto-provocându-se spre cel mai apropiat inamic (țintind cu prioritate campionii) timp de 5 secunde. Frenezia îi mărește cu 55/65/75/85/95% viteza de atac și cu 24/33/42/51/60% viteza de mișcare, iar atacurile ei provoacă 60/70/80/90/100% AD daune fizice împotriva inamicilor din jurul țintei.\nBriar poate refolosi această abilitate pentru a-și îmbunătăți următorul atac. Acesta provoacă 5/20/35/50/65 (+105% AD) + 9% (+2.5% / 100 AD bonus) daune fizice în funcție de viața lipsă și o vindecă pe Briar cu 5% viață maximă + 24/28/32/36/40% din daunele provocate..",
+            "details": "Mușcătura provoacă cu 10% mai multe daune împotriva minionilor și monștrilor (maximum 400 daune în funcție de viața lipsă).\nAceastă abilitate nu elimină și nu înlocuiește ''Frenezia sângelui'' îmbunătățită din ''Moarte sigură''..",
+            "markup": "Briar sare și intră în <keywordMajor>''Frenezia sângelui''</keywordMajor>, auto-provocându-se spre cel mai apropiat inamic (țintind cu prioritate campionii) timp de <number of=\"BerserkDuration\">5</number> secunde. <keywordMajor>Frenezia</keywordMajor> îi mărește cu <attackSpeed><number of=\"BerserkAS\" times=\"100\" unit=\"%\">55/65/75/85/95%</number> viteza de atac</attackSpeed> și cu <speed><number of=\"BerserkMS\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> viteza de mișcare</speed>, iar atacurile ei provoacă <physicalDamage><number of=\"TotalAoEDamage\">60/70/80/90/100% AD</number> daune fizice</physicalDamage> împotriva inamicilor din jurul țintei.<br><br>Briar poate <recast>refolosi</recast> această abilitate pentru a-și îmbunătăți următorul atac. Acesta provoacă <physicalDamage><number of=\"TotalAttackBonusDamage\">5/20/35/50/65 (+105% AD)</number> + <number of=\"TotalAttackPercentMissingHealth\" unit=\"%\">9% (+2.5% / 100 AD bonus)</number> daune fizice în funcție de viața lipsă</physicalDamage> și o <healing>vindecă pe Briar cu <number of=\"AttackMaxHPHeal\">5% viață maximă</number> + <number of=\"AttackHealPercent\" times=\"100\" unit=\"%\">24/28/32/36/40%</number> din daunele provocate.</healing>.<br>",
+            "levelUp": [
+                {
+                    "name": "Viteză de atac",
+                    "text": "55/65/75/85/95%"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "24/33/42/51/60%"
+                },
+                {
+                    "name": "Raport AD daune în zonă",
+                    "text": "60/70/80/90/100%"
+                },
+                {
+                    "name": "Daune",
+                    "text": "5/20/35/50/65"
+                },
+                {
+                    "name": "Vindecare",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AoEAttackDamagePercent": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "AoEAttackRadius": [
+                    275
+                ],
+                "AttackBonusDamage": [
+                    5,
+                    20,
+                    35,
+                    50,
+                    65
+                ],
+                "AttackHealPercent": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ],
+                "AttackPercentMissingHealth": [
+                    9
+                ],
+                "BerserkAS": [
+                    0.55,
+                    0.65,
+                    0.75,
+                    0.85,
+                    0.95
+                ],
+                "BerserkDuration": [
+                    5
+                ],
+                "BerserkMS": [
+                    0.24,
+                    0.33,
+                    0.42,
+                    0.51,
+                    0.6
+                ],
+                "DashSpeed": [
+                    1200
+                ],
+                "MaxDashDistance": [
+                    300
+                ],
+                "MaxMonsterDamage": [
+                    400
+                ],
+                "MaxRangeOverWalls": [
+                    650
+                ],
+                "MinDashDistance": [
+                    75
+                ],
+                "MonsterAndMinionPercentMod": [
+                    0.1
+                ],
+                "TauntRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "AttackMaxHPHeal": {
+                    "text": "5% viață maximă",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% viață maximă",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalAoEDamage": {
+                    "text": "60/70/80/90/100% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/70/80/90/100% AD",
+                            "values": [
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.9,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackBonusDamage": {
+                    "text": "5/20/35/50/65 (+105% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                20,
+                                35,
+                                50,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% AD",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackPercentMissingHealth": {
+                    "text": "9 (+2.5% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% AD bonus",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BerserkAS": [
+                            0.5,
+                            0.6,
+                            0.7,
+                            0.8,
+                            0.9
+                        ]
+                    },
+                    "description": "Briar sare și intră în ''Frenezia sângelui'', auto-provocându-se spre cel mai apropiat inamic (țintind cu prioritate campionii) timp de 5 secunde. Frenezia îi mărește cu 50/60/70/80/90% viteza de atac și cu 24/33/42/51/60% viteza de mișcare, iar atacurile ei provoacă 60/70/80/90/100% AD daune fizice împotriva inamicilor din jurul țintei.\nBriar poate refolosi această abilitate pentru a-și îmbunătăți următorul atac. Acesta provoacă 5/20/35/50/65 (+105% AD) + 9% (+2.5% / 100 AD bonus) daune fizice în funcție de viața lipsă și o vindecă pe Briar cu 5% viață maximă + 24/28/32/36/40% din daunele provocate..",
+                    "markup": "Briar sare și intră în <keywordMajor>''Frenezia sângelui''</keywordMajor>, auto-provocându-se spre cel mai apropiat inamic (țintind cu prioritate campionii) timp de <number of=\"BerserkDuration\">5</number> secunde. <keywordMajor>Frenezia</keywordMajor> îi mărește cu <attackSpeed><number of=\"BerserkAS\" times=\"100\" unit=\"%\">50/60/70/80/90%</number> viteza de atac</attackSpeed> și cu <speed><number of=\"BerserkMS\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> viteza de mișcare</speed>, iar atacurile ei provoacă <physicalDamage><number of=\"TotalAoEDamage\">60/70/80/90/100% AD</number> daune fizice</physicalDamage> împotriva inamicilor din jurul țintei.<br><br>Briar poate <recast>refolosi</recast> această abilitate pentru a-și îmbunătăți următorul atac. Acesta provoacă <physicalDamage><number of=\"TotalAttackBonusDamage\">5/20/35/50/65 (+105% AD)</number> + <number of=\"TotalAttackPercentMissingHealth\" unit=\"%\">9% (+2.5% / 100 AD bonus)</number> daune fizice în funcție de viața lipsă</physicalDamage> și o <healing>vindecă pe Briar cu <number of=\"AttackMaxHPHeal\">5% viață maximă</number> + <number of=\"AttackHealPercent\" times=\"100\" unit=\"%\">24/28/32/36/40%</number> din daunele provocate.</healing>.<br>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BriarE",
+            "name": "Urlet terifiant",
+            "icon": "game/assets/characters/briar/hud/icons2d/briare.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "costText": "Costă 5% din viața actuală",
+            "summary": "Briar se concentrează din nou, eliminând ''Frenezia sângelui'' și canalizându-și energia într-un țipăt puternic, care încetinește inamicii și le provoacă daune. În timp ce încarcă această abilitate, suferă daune reduse și își vindecă o parte din viața maximă. urlet încărcat complet aruncă inamicii în spate, provocându-le daune suplimentare și amețindu-i pe cei care se izbesc de un zid.",
+            "description": "Începutul încărcării: Briar îndepărtează frenezia sângelui și acumulează energie, reducând daunele primite cu 35% și refăcându-și 10/11.5/13/14.5/16% viață maximă viață de-a lungul unei secunde.\nDupă pregătire: Briar scoate un urlet teribil care provoacă până la 80/115/150/185/220 (+100% AP) (+100% AD bonus) daune magice în funcție de timpul încărcării și încetinește cu 80% timp de 0.5 secunde. Când este încărcată complet, abilitatea îi aruncă în spate pe inamici, provocându-le 120/185/250/315/380 (+240% AP) (+200% AD bonus) daune magice celor care se izbesc de un zid și amețindu-i timp de 1.5 secunde.",
+            "markup": "<charge>Începutul încărcării:</charge> Briar îndepărtează <keywordMajor>frenezia sângelui</keywordMajor> și acumulează energie, reducând daunele primite cu <number of=\"DRPercent\" unit=\"%\">35%</number> și refăcându-și <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% viață maximă</number> viață</healing> de-a lungul unei secunde.<br><br><release>După pregătire:</release> Briar scoate un urlet teribil care provoacă până la <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% AP) (+100% AD bonus)</number> daune magice</magicDamage> în funcție de timpul încărcării și <status>încetinește</status> cu <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> timp de <number of=\"SlowDuration\">0.5</number> secunde. Când este încărcată complet, abilitatea îi <status>aruncă în spate</status> pe inamici, provocându-le <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% AP) (+200% AD bonus)</number> daune magice</magicDamage> celor care se izbesc de un zid și <status>amețindu-i</status> timp de <number of=\"WallStunDuration\">1.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Daune suplimentare",
+                    "text": "120/185/250/315/380"
+                },
+                {
+                    "name": "Raport vindecare",
+                    "text": "10/11.5/13/14.5/16%"
+                }
+            ],
+            "values": {
+                "DRPercent": [
+                    35
+                ],
+                "HealHPPercent": [
+                    0.1,
+                    0.115,
+                    0.13,
+                    0.145,
+                    0.16
+                ],
+                "KnockbackDistance": [
+                    575
+                ],
+                "MaxBaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "MaxMissileRange": [
+                    600
+                ],
+                "MinMissileRange": [
+                    400
+                ],
+                "RKnockTowardsSpeed": [
+                    1800
+                ],
+                "RKnockupDuration": [
+                    0.5
+                ],
+                "RKnockupHeight": [
+                    2
+                ],
+                "RectangleDistanceBehindCaster": [
+                    100
+                ],
+                "RectangleDistanceInFrontOfCaster": [
+                    10
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ],
+                "WallHitBaseDamage": [
+                    120,
+                    185,
+                    250,
+                    315,
+                    380
+                ],
+                "WallStunDuration": [
+                    1.5
+                ],
+                "Width": [
+                    380
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/115/150/185/220 (+100% AP) (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PercentMaxHPHeal": {
+                    "text": "10/11.5/13/14.5/16% viață maximă",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10/11.5/13/14.5/16% viață maximă",
+                            "values": [
+                                0.1,
+                                0.115,
+                                0.13,
+                                0.145,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "WallHitDamage": {
+                    "text": "120/185/250/315/380 (+240% AP) (+200% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                185,
+                                250,
+                                315,
+                                380
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "240% AP",
+                            "values": [
+                                2.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% AD bonus",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "DRPercent": [
+                            55
+                        ]
+                    },
+                    "description": "Începutul încărcării: Briar îndepărtează frenezia sângelui și acumulează energie, reducând daunele primite cu 55% și refăcându-și 10/11.5/13/14.5/16% viață maximă viață de-a lungul unei secunde.\nDupă pregătire: Briar scoate un urlet teribil care provoacă până la 80/115/150/185/220 (+100% AP) (+100% AD bonus) daune magice în funcție de timpul încărcării și încetinește cu 80% timp de 0.5 secunde. Când este încărcată complet, abilitatea îi aruncă în spate pe inamici, provocându-le 120/185/250/315/380 (+240% AP) (+200% AD bonus) daune magice celor care se izbesc de un zid și amețindu-i timp de 1.5 secunde.",
+                    "markup": "<charge>Începutul încărcării:</charge> Briar îndepărtează <keywordMajor>frenezia sângelui</keywordMajor> și acumulează energie, reducând daunele primite cu <number of=\"DRPercent\" unit=\"%\">55%</number> și refăcându-și <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% viață maximă</number> viață</healing> de-a lungul unei secunde.<br><br><release>După pregătire:</release> Briar scoate un urlet teribil care provoacă până la <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% AP) (+100% AD bonus)</number> daune magice</magicDamage> în funcție de timpul încărcării și <status>încetinește</status> cu <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> timp de <number of=\"SlowDuration\">0.5</number> secunde. Când este încărcată complet, abilitatea îi <status>aruncă în spate</status> pe inamici, provocându-le <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% AP) (+200% AD bonus)</number> daune magice</magicDamage> celor care se izbesc de un zid și <status>amețindu-i</status> timp de <number of=\"WallStunDuration\">1.5</number> secunde."
+                },
+                "KIWI": {
+                    "values": {
+                        "DRPercent": [
+                            55
+                        ]
+                    },
+                    "description": "Începutul încărcării: Briar îndepărtează frenezia sângelui și acumulează energie, reducând daunele primite cu 55% și refăcându-și 10/11.5/13/14.5/16% viață maximă viață de-a lungul unei secunde.\nDupă pregătire: Briar scoate un urlet teribil care provoacă până la 80/115/150/185/220 (+100% AP) (+100% AD bonus) daune magice în funcție de timpul încărcării și încetinește cu 80% timp de 0.5 secunde. Când este încărcată complet, abilitatea îi aruncă în spate pe inamici, provocându-le 120/185/250/315/380 (+240% AP) (+200% AD bonus) daune magice celor care se izbesc de un zid și amețindu-i timp de 1.5 secunde.",
+                    "markup": "<charge>Începutul încărcării:</charge> Briar îndepărtează <keywordMajor>frenezia sângelui</keywordMajor> și acumulează energie, reducând daunele primite cu <number of=\"DRPercent\" unit=\"%\">55%</number> și refăcându-și <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% viață maximă</number> viață</healing> de-a lungul unei secunde.<br><br><release>După pregătire:</release> Briar scoate un urlet teribil care provoacă până la <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% AP) (+100% AD bonus)</number> daune magice</magicDamage> în funcție de timpul încărcării și <status>încetinește</status> cu <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> timp de <number of=\"SlowDuration\">0.5</number> secunde. Când este încărcată complet, abilitatea îi <status>aruncă în spate</status> pe inamici, provocându-le <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% AP) (+200% AD bonus)</number> daune magice</magicDamage> celor care se izbesc de un zid și <status>amețindu-i</status> timp de <number of=\"WallStunDuration\">1.5</number> secunde."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "BriarEMis",
+                    "speed": 1900,
+                    "width": 190,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BriarEMisStrong",
+                    "speed": 1900,
+                    "width": 190,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BriarR",
+            "name": "Moarte sigură",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Costă 5% din viața actuală",
+            "range": [
+                12000
+            ],
+            "summary": "își aruncă hemolitul de pe stâlpul infamiei, însemnându-l pe primul campion lovit drept prada ei. Apoi, se îndreaptă imediat spre acesta, terifiindu-i pe ceilalți inamici din jur când ajunge la țintă și intră într-o stare de hemomanie completă. Își va urmări prada până la moarte, primind bonusurile din ''Frenezia sângelui'', precum și armură, rezistență la magie, furt de viață și viteză de mișcare în plus.",
+            "description": "Briar își aruncă hemolitul de pe stâlpul infamiei și zboară spre locația primului campion lovit de acesta, însemnându-l drept prada ei. Când ajunge la destinație, le provoacă 150/250/350 (+130% AP) daune magice tuturor unităților din apropiere și îi pune pe fugă pe inamicii care nu sunt prada ei timp de 1.5 secunde. Apoi, intră într-o Frenezie a sângelui amplificată și își urmărește prada până la moarte. În acest timp, primește 20% AD armură și rezistență la magie, 10/15/20% furt de viață, și 10/20/30% viteză de mișcare suplimentară.",
+            "details": "La impact, hemolitul întrerupe abilitățile cu timp de pregătire. Briar are ''viziune supranaturală'' asupra prăzii sale.",
+            "markup": "Briar își aruncă hemolitul de pe stâlpul infamiei și zboară spre locația primului campion lovit de acesta, însemnându-l drept prada ei. Când ajunge la destinație, le provoacă <magicDamage><number of=\"Damage\">150/250/350 (+130% AP)</number> daune magice</magicDamage> tuturor unităților din apropiere și îi pune pe <status>fugă</status> pe inamicii care nu sunt prada ei timp de <number of=\"FearDuration\">1.5</number> secunde. Apoi, intră într-o <keywordMajor>Frenezie a sângelui</keywordMajor> amplificată și își urmărește prada până la moarte. În acest timp, primește <number of=\"TotalResists\">20% AD</number> <scaleArmor>armură</scaleArmor> și <scaleMR>rezistență la magie</scaleMR>, <number of=\"LifestealPercent\" times=\"100\" unit=\"%\">10/15/20%</number> furt de viață, și <speed><number of=\"ExtraMoveSpeedPercent\" times=\"100\" unit=\"%\">10/20/30%</number> viteză de mișcare</speed> suplimentară.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Furt de viață",
+                    "text": "10/15/20%"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    575
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "ExtraMoveSpeedPercent": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "FearDuration": [
+                    1.5
+                ],
+                "FleeSlowPercent": [
+                    0.35
+                ],
+                "HuntDuration": [
+                    25000
+                ],
+                "IdealDashTime": [
+                    0.5
+                ],
+                "LifestealPercent": [
+                    0.1,
+                    0.15,
+                    0.2
+                ],
+                "MaxDashSpeed": [
+                    5000
+                ],
+                "MinDashSpeed": [
+                    2500
+                ],
+                "ResistADRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+130% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% AP",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalResists": {
+                    "text": "20% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            150,
+                            275,
+                            400
+                        ],
+                        "ResistADRatio": [
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "150/275/400 (+130% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        275,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% AP",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalResists": {
+                            "text": "10% AD",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "10% AD",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Briar își aruncă hemolitul de pe stâlpul infamiei și zboară spre locația primului campion lovit de acesta, însemnându-l drept prada ei. Când ajunge la destinație, le provoacă 150/275/400 (+130% AP) daune magice tuturor unităților din apropiere și îi pune pe fugă pe inamicii care nu sunt prada ei timp de 1.5 secunde. Apoi, intră într-o Frenezie a sângelui amplificată și își urmărește prada până la moarte. În acest timp, primește 10% AD armură și rezistență la magie, 10/15/20% furt de viață, și 10/20/30% viteză de mișcare suplimentară.",
+                    "markup": "Briar își aruncă hemolitul de pe stâlpul infamiei și zboară spre locația primului campion lovit de acesta, însemnându-l drept prada ei. Când ajunge la destinație, le provoacă <magicDamage><number of=\"Damage\">150/275/400 (+130% AP)</number> daune magice</magicDamage> tuturor unităților din apropiere și îi pune pe <status>fugă</status> pe inamicii care nu sunt prada ei timp de <number of=\"FearDuration\">1.5</number> secunde. Apoi, intră într-o <keywordMajor>Frenezie a sângelui</keywordMajor> amplificată și își urmărește prada până la moarte. În acest timp, primește <number of=\"TotalResists\">10% AD</number> <scaleArmor>armură</scaleArmor> și <scaleMR>rezistență la magie</scaleMR>, <number of=\"LifestealPercent\" times=\"100\" unit=\"%\">10/15/20%</number> furt de viață, și <speed><number of=\"ExtraMoveSpeedPercent\" times=\"100\" unit=\"%\">10/20/30%</number> viteză de mișcare</speed> suplimentară."
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "BriarR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        12000
+                    ]
+                }
+            ],
+            "castRange": [
+                12000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Auto-vindecare",
+        "Înaintare"
+    ],
+    "since": "13.18",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02104
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BriarBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.553,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "BriarCritAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "BriarCritAttackFrenzy",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack5",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack6",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

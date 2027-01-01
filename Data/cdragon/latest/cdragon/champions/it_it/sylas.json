@@ -1,0 +1,787 @@
+{
+    "id": 517,
+    "alias": "Sylas",
+    "name": "Sylas",
+    "title": "il rivoluzionario scatenato",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/517.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 5.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.645,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.645,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 122,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.55,
+        "mana": 400,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SylasPassive",
+            "name": "Raffica di petricite",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasp.png",
+            "ranks": 1,
+            "range": [
+                300
+            ],
+            "summary": "Dopo aver lanciato un'abilità, Sylas aggiunge una carica di Raffica di petricite. Gli attacchi base di Sylas spendono una carica e gli avvolgono intorno le catene energizzate, infliggendo danni magici bonus ai nemici colpiti. Finché Sylas ha una carica di Raffica di petricite, ottiene velocità d'attacco.",
+            "description": "Dopo aver usato un'abilità, Sylas ottiene una carica (massimo 3 cariche). Gli attacchi di Sylas consumano una carica per roteare le sue catene, infliggendo 130% attacco fisico (+30% potere magico) danni magici al bersaglio principale e 40% attacco fisico (+20% potere magico) danni magici agli altri nemici vicini.\nFinché ha almeno una carica, Sylas ottiene il 125% di velocità d'attacco.",
+            "details": "Dopo aver usato un'abilità, Sylas ottiene una carica (massimo 3 cariche). Gli attacchi di Sylas consumano una carica per roteare le sue catene, infliggendo 130% attacco fisico (+30% potere magico) danni magici al bersaglio principale e 40% attacco fisico (+20% potere magico) danni magici agli altri nemici vicini.\nFinché ha almeno una carica, Sylas ottiene 125% velocità d'attacco.\nSe potenziati, gli attacchi di Sylas giustiziano i minion con poca salute.\nInfligge un 115% di danni ai mostri.",
+            "markup": "Dopo aver usato un'abilità, Sylas ottiene una carica (massimo <number of=\"PassiveCharges\">3</number> cariche). Gli attacchi di Sylas consumano una carica per roteare le sue catene, infliggendo <magicDamage><number of=\"PassiveDamage\">130% attacco fisico (+30% potere magico)</number> danni magici</magicDamage> al bersaglio principale e <magicDamage><number of=\"PassiveAoEDamage\">40% attacco fisico (+20% potere magico)</number> danni magici</magicDamage> agli altri nemici vicini.<br><br>Finché ha almeno una carica, Sylas ottiene il <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">125%</number> di velocità d'attacco</attackSpeed>.",
+            "values": {
+                "AoE": [
+                    300
+                ],
+                "CheatingThreshold": [
+                    25
+                ],
+                "MonsterDamageMulti": [
+                    1.15
+                ],
+                "PassiveAttackSpeed": [
+                    1.25
+                ],
+                "PassiveCharges": [
+                    3
+                ],
+                "PassiveDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PassiveAoEDamage": {
+                    "text": "40% attacco fisico (+20% potere magico)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40% attacco fisico",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "130% attacco fisico (+30% potere magico)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "130% attacco fisico",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "displayRange": [
+                300
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "SylasQ",
+            "name": "Catene a frusta",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                775
+            ],
+            "summary": "Sylas scaglia le sue catene che si intersecano nella posizione del bersaglio infliggendo danni ai nemici e rallentandoli.\nDopo un ritardo, l'energia magica esplode nel punto di intersezione infliggendo danni.",
+            "description": "Sylas scaglia le sue catene, infliggendo 40/60/80/100/120 (+40% potere magico) danni magici e rallentando i nemici di 15/20/25/30/35% per 1.5 secondi. Il punto in cui le catene si incrociano esplode, infliggendo altri 60/115/170/225/280 (+80% potere magico) danni magici.",
+            "details": "L'esplosione infligge 40% danni ai minion.",
+            "markup": "Sylas scaglia le sue catene, infliggendo <magicDamage><number of=\"Damage\">40/60/80/100/120 (+40% potere magico)</number> danni magici</magicDamage> e <status>rallentando</status> i nemici di <number of=\"SlowAmountCalc\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> per <number of=\"SlowDuration\">1.5</number> secondi. Il punto in cui le catene si incrociano esplode, infliggendo altri <magicDamage><number of=\"ExplosionDamage\">60/115/170/225/280 (+80% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Danni da esplosione",
+                    "text": "60/115/170/225/280"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio1": [
+                    0.4
+                ],
+                "APRatio2": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DetonationDelay": [
+                    0.6
+                ],
+                "ExplosionBaseDamage": [
+                    60,
+                    115,
+                    170,
+                    225,
+                    280
+                ],
+                "MinionMod": [
+                    0.4
+                ],
+                "MonsterMod": [
+                    1
+                ],
+                "Q2AoE": [
+                    180
+                ],
+                "SlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "40/60/80/100/120 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ExplosionDamage": {
+                    "text": "60/115/170/225/280 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                115,
+                                170,
+                                225,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountCalc": {
+                    "text": "15/20/25/30/35%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "SylasQ",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                775
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SylasW",
+            "name": "Regicidio",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "summary": "Sylas balza addosso a un nemico con forza magica, infliggendo danni e curandosi contro i campioni nemici.",
+            "description": "Sylas balza addosso a un nemico con forza magica, infliggendo 75/110/145/180/215 (+60% potere magico) danni magici. Contro i campioni, Sylas recupera da 20/40/60/80/100 (+30% potere magico) (+5% salute bonus) a 40/80/120/160/200 (+60% potere magico) (+10% salute bonus) salute in base alla sua salute mancante (guarigione massima a 40% salute o meno).",
+            "markup": "Sylas balza addosso a un nemico con forza magica, infliggendo <magicDamage><number of=\"MinDamage\">75/110/145/180/215 (+60% potere magico)</number> danni magici</magicDamage>. Contro i campioni, Sylas recupera da <healing><number of=\"MinHealing\">20/40/60/80/100 (+30% potere magico) (+5% salute bonus)</number></healing> a <healing><number of=\"MaxHealing\">40/80/120/160/200 (+60% potere magico) (+10% salute bonus)</number> salute</healing> in base alla sua salute mancante (guarigione massima a <number of=\"MaxExecuteThreshold\" times=\"100\" unit=\"%\">40%</number> salute o meno).",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "Guarigione",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "HealMinAPRatio": [
+                    0.3
+                ],
+                "HealMinHPRatio": [
+                    0.05
+                ],
+                "Healing": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "MaxExecuteThreshold": [
+                    0.4
+                ],
+                "MaxHealingPercentAmp": [
+                    2
+                ]
+            },
+            "formulas": {
+                "MaxHealing": {
+                    "text": "40/80/120/160/200 (+60% potere magico) (+10% salute bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% salute bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "75/110/145/180/215 (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinHealing": {
+                    "text": "20/40/60/80/100 (+30% potere magico) (+5% salute bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% salute bonus",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SylasE",
+            "name": "Latitanza/Rapimento",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylase.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "summary": "Sylas scatta in un punto. Può lanciare nuovamente l'abilità per scagliare le sue catene, tirandosi verso il nemico che colpisce.",
+            "description": "Sylas scatta rapidamente e si prepara a rilanciare questa abilità per 3,5 secondi.\nRilancio: Sylas lancia le sue catene, tirandosi verso il primo nemico colpito, infliggendogli 80/130/180/230/280 (+80% potere magico) danni magici e lanciandolo in aria per 0.5 secondi.",
+            "markup": "Sylas scatta rapidamente e si prepara a <recast>rilanciare</recast> questa abilità per 3,5 secondi.<br><br><recast>Rilancio:</recast> Sylas lancia le sue catene, tirandosi verso il primo nemico colpito, infliggendogli <magicDamage><number of=\"Damage\">80/130/180/230/280 (+80% potere magico)</number> danni magici</magicDamage> e <status>lanciandolo in aria</status> per <number of=\"KnockUpDuration\">0.5</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "KnockUpDuration": [
+                    0.5
+                ],
+                "PullDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/130/180/230/280 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SylasE",
+                    "speed": 1600,
+                    "width": 60
+                },
+                {
+                    "spell": "SylasE2",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 60,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SylasR",
+            "name": "Violazione",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasr.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                55,
+                30
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Sylas ruba la suprema del nemico e può utilizzarla liberamente.",
+            "description": "Sylas ruba da un campione nemico e può lanciare una copia della sua suprema, in base al livello della propria suprema e usando le proprie statistiche.\nRubare da un nemico lo fa entrare in una ricarica del 200% (modificata dalla velocità abilità di Sylas) della ricarica della suprema del nemico, per un minimo di 40 secondi, durante la quale Sylas non può più rubare dallo stesso bersaglio.",
+            "details": "Sylas converte i rapporti di attacco fisico non ibridi in rapporti di potere magico, ottenendo rispettivamente 0,4 potere magico: 1 attacco fisico bonus e 0,6 potere magico: 1 attacco fisico totale.",
+            "markup": "Sylas ruba da un campione nemico e può lanciare una copia della sua suprema, in base al livello della propria suprema e usando le proprie statistiche.<br><br>Rubare da un nemico lo fa entrare in una ricarica del <number of=\"PerTargetCooldown\" unit=\"%\">200%</number> (modificata dalla velocità abilità di Sylas) della ricarica della suprema del nemico, per un minimo di <number of=\"MinimumEnemyCooldown\">40</number> secondi, durante la quale Sylas non può più rubare dallo stesso bersaglio.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "80/55/30"
+                }
+            ],
+            "values": {
+                "EnemyCooldownPercent": [
+                    2
+                ],
+                "EnemyCooldownTooltip": [
+                    200
+                ],
+                "MinimumEnemyCooldown": [
+                    40
+                ],
+                "UltHoldDuration": [
+                    90
+                ]
+            },
+            "formulas": {
+                "PerTargetCooldown": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SylasR",
+                    "speed": 2200,
+                    "width": 100,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Duellante",
+        "Mago da battaglia"
+    ],
+    "since": "9.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03196
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.02926
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SylasBasicAttack",
+            "probability": 1,
+            "castTime": 0.26,
+            "totalTime": 1.55,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SylasCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SylasBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

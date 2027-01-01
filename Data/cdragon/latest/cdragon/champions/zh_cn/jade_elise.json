@@ -1,0 +1,1155 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "伊莉丝",
+    "title": "蜘蛛女皇",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "蜘蛛女皇",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "人类形态：伊莉丝的技能命中敌人时，会为她储备休眠的小蜘蛛。蜘蛛形态：攻击会造成额外魔法伤害，小蜘蛛也会一同攻击。",
+            "description": "人类形态：技能命中敌人时，会储备一只休眠的小蜘蛛，最多可储备2/3/4/5只。\n蜘蛛形态：攻击会造成10/20/30/40 (+30% 法术强度)额外魔法伤害，并且小蜘蛛会攻击附近的敌人，每只造成10/20/30/40 (+10% 法术强度)物理伤害。",
+            "details": "小蜘蛛拥有90–260 (等级 1–18) 生命值、30/50/70/90护甲、 50/70/90/110魔法抗性，并且仅承受75%的范围伤害。",
+            "markup": "<keywordMajor>人类形态</keywordMajor>：技能命中敌人时，会储备一只休眠的<keywordMajor>小蜘蛛</keywordMajor>，最多可储备<scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus>只。<br><br><keywordMajor>蜘蛛形态</keywordMajor>：攻击会造成<magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% 法术强度)</number>额外魔法伤害</magicDamage>，并且<keywordMajor>小蜘蛛</keywordMajor>会攻击附近的敌人，每只造成<physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% 法术强度)</number>物理伤害</physicalDamage>。",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "神经毒素 / 剧毒之蜇",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 法力",
+            "range": [
+                615
+            ],
+            "summary": "人类形态：根据目标的当前生命值造成伤害，目标当前生命值越高，伤害越高。蜘蛛形态：扑向一名敌人并造成伤害，目标已损失的生命值越多，伤害越高。",
+            "description": "人类形态：喷吐神经毒素，造成40/80/120/160/200+8% (+3% / 100 法术强度)目标当前生命值的魔法伤害。对野怪造成的生命值百分比伤害上限为60/120/180/240/300。",
+            "details": "蜘蛛形态：扑向一名敌人，造成60/110/160/210/260+8% (+3% / 100 法术强度)目标已损失生命值的魔法伤害。对野怪造成的生命值百分比伤害上限为60/120/180/240/300。",
+            "markup": "<keywordMajor>人类形态</keywordMajor>：喷吐神经毒素，造成<magicDamage><number of=\"BaseDamage\">40/80/120/160/200</number>+<number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 法术强度)</number>目标当前生命值的魔法伤害</magicDamage>。对野怪造成的生命值百分比伤害上限为<scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus>。",
+            "levelUp": [
+                {
+                    "name": "神经毒素 伤害",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "神经毒素 对野怪伤害上限",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "剧毒之蜇 伤害",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "剧毒之蜇 对野怪伤害上限",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 法术强度",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% 目标当前生命值) (+0.03% 法术强度 × 目标当前生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% 法术强度 × 目标当前生命值",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% 目标当前生命值",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "剧毒之蜇 / 神经毒素",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "伊莉丝扑向一名敌人，敌人已损失的生命值越多，造成的伤害越高。",
+                    "description": "蜘蛛形态：扑向一名敌人，造成60/110/160/210/260+8% (+3% / 100 法术强度)目标已损失生命值的魔法伤害。对野怪造成的生命值百分比伤害上限为60/120/180/240/300。",
+                    "details": "人类形态：喷吐神经毒素，造成40/80/120/160/200+8% (+3% / 100 法术强度)目标当前生命值的魔法伤害。对野怪造成的生命值百分比伤害上限为60/120/180/240/300。",
+                    "markup": "<keywordMajor>蜘蛛形态</keywordMajor>：扑向一名敌人，造成<magicDamage><number of=\"BaseDamage\">60/110/160/210/260</number>+<number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 法术强度)</number>目标已损失生命值的魔法伤害</magicDamage>。对野怪造成的生命值百分比伤害上限为<scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus>。",
+                    "levelUp": [
+                        {
+                            "name": "神经毒素 伤害",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "神经毒素 对野怪伤害上限",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "法力消耗",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "剧毒之蜇 伤害",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "剧毒之蜇 对野怪伤害上限",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 法术强度)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 法术强度",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% 目标已损失生命值) (+0.03% 法术强度 × 目标已损失生命值)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% 法术强度 × 目标已损失生命值",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% 目标已损失生命值",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "自爆蜘蛛 / 掠行狂暴",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 法力",
+            "range": [
+                950
+            ],
+            "summary": "释放一只自爆型小蜘蛛，追击附近的敌人。",
+            "description": "人类形态：召唤一只自爆型小蜘蛛，追击附近的敌人，并在接触敌人或3秒后爆炸，造成75/125/175/225/275 (+80% 法术强度)魔法伤害。",
+            "details": "蜘蛛形态 被动： 小蜘蛛获得5/10/15/20/25%攻击速度。\n主动： 伊莉丝和她的小蜘蛛获得60/80/100/120/140%攻击速度，持续3 秒。狂暴期间，伊莉丝和小蜘蛛的每次攻击都会为伊莉丝治疗4 (+4% 法术强度)生命值。",
+            "markup": "<keywordMajor>人类形态</keywordMajor>：召唤一只自爆型小蜘蛛，追击附近的敌人，并在接触敌人或<number of=\"TimeToExplode\">3</number>秒后爆炸，造成<magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "自爆蜘蛛 造成伤害",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "自爆蜘蛛 法力消耗",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "小蜘蛛 被动攻击速度",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "掠行狂暴 攻击速度",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "掠行狂暴",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "小蜘蛛会被动获得攻击速度加成。主动施放后，伊莉丝和小蜘蛛的攻击速度提升，并且每次攻击都会为伊莉丝治疗生命值。",
+                    "description": "蜘蛛形态 被动： 小蜘蛛获得5/10/15/20/25%攻击速度。\n主动： 伊莉丝和她的小蜘蛛获得60/80/100/120/140%攻击速度，持续3 秒。狂暴期间，伊莉丝和小蜘蛛的每次攻击都会为伊莉丝治疗4 (+4% 法术强度)生命值。",
+                    "details": "人类形态：召唤一只自爆型小蜘蛛，追击附近的敌人，并在接触敌人或3秒后爆炸，造成75/125/175/225/275 (+80% 法术强度)魔法伤害。",
+                    "markup": "<keywordMajor>蜘蛛形态</keywordMajor> <spellPassive>被动：</spellPassive> <keywordMajor>小蜘蛛</keywordMajor>获得<attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number>攻击速度</attackSpeed>。<br><br><spellActive>主动：</spellActive> 伊莉丝和她的<keywordMajor>小蜘蛛</keywordMajor>获得<attackSpeed><number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number>攻击速度</attackSpeed>，持续<number of=\"SpiderWDuration\">3</number> 秒。狂暴期间，伊莉丝和小蜘蛛的每次攻击都会为伊莉丝治疗<healing><number of=\"TotalHealing\">4 (+4% 法术强度)</number>生命值</healing>。",
+                    "levelUp": [
+                        {
+                            "name": "自爆蜘蛛 造成伤害",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "自爆蜘蛛 法力消耗",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "小蜘蛛 被动攻击速度",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "掠行狂暴 攻击速度",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% 法术强度",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "结茧 / 盘丝",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 法力",
+            "range": [
+                1075
+            ],
+            "summary": "发射一颗蜘蛛茧，晕眩命中的第一个敌人；如果这名敌人不处于可见状态，则将其显形。",
+            "description": "人类形态：发射一颗蜘蛛茧，可晕眩目标1.5秒并使其显形。",
+            "details": "结茧不会使隐身单位显形。",
+            "markup": "<keywordMajor>人类形态</keywordMajor>：发射一颗蜘蛛茧，可<status>晕眩</status>目标<number of=\"HumanEDuration\">1.5</number>秒并使其<status>显形</status>。",
+            "levelUp": [
+                {
+                    "name": "结茧 冷却时间",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "盘丝 冷却时间",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "盘丝 / 结茧",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "伊莉丝带着小蜘蛛升至空中，进入不可被选取状态，随后降落至一名敌人身边。",
+                    "description": "蜘蛛形态：伊莉丝带小蜘蛛升至空中，进入不可被选取状态，并获得附近敌人的视野。再次施放：选择一名敌人，降落至其身边。",
+                    "details": "人类形态：发射一颗蜘蛛茧，可晕眩目标1.5秒并使其显形。",
+                    "markup": "<keywordMajor>蜘蛛形态</keywordMajor>：伊莉丝带<keywordMajor>小蜘蛛</keywordMajor>升至空中，进入不可被选取状态，并获得附近敌人的视野。<recast>再次施放</recast>：选择一名敌人，降落至其身边。",
+                    "levelUp": [
+                        {
+                            "name": "结茧 冷却时间",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "盘丝 冷却时间",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "蜘蛛形态",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "伊莉丝变身为蜘蛛形态，获得近战攻击、移动速度加成和新技能，并召唤休眠中的小蜘蛛。",
+            "description": "伊莉丝变为蜘蛛形态，转为近战攻击，每次攻击附带10/20/30/40 (+30% 法术强度)额外魔法伤害，并召唤休眠中的小蜘蛛，每只小蜘蛛的攻击会造成10/20/30/40 (+10% 法术强度)物理伤害。",
+            "details": "伊莉丝变回人类形态。小蜘蛛进入休眠状态。",
+            "markup": "伊莉丝变为<keywordMajor>蜘蛛形态</keywordMajor>，转为近战攻击，每次攻击附带<magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% 法术强度)</number>额外魔法伤害</magicDamage>，并召唤休眠中的<keywordMajor>小蜘蛛</keywordMajor>，每只小蜘蛛的攻击会造成<physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% 法术强度)</number>物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "蜘蛛形态 攻击力",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "小蜘蛛 攻击力",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "小蜘蛛 最大数量",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "小蜘蛛 护甲",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "小蜘蛛 魔法抗性",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "人类形态",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "伊莉丝变回人类形态，并让小蜘蛛进入休眠状态，等待下次变身时召唤。",
+                    "description": "伊莉丝变回人类形态。小蜘蛛进入休眠状态。",
+                    "details": "伊莉丝变为蜘蛛形态，转为近战攻击，每次攻击附带10/20/30/40 (+30% 法术强度)额外魔法伤害，并召唤休眠中的小蜘蛛，每只小蜘蛛的攻击会造成10/20/30/40 (+10% 法术强度)物理伤害。",
+                    "markup": "伊莉丝变回<keywordMajor>人类形态</keywordMajor>。<keywordMajor>小蜘蛛</keywordMajor>进入休眠状态。",
+                    "levelUp": [
+                        {
+                            "name": "蜘蛛形态 攻击力",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "小蜘蛛 攻击力",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "小蜘蛛 最大数量",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "小蜘蛛 护甲",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "小蜘蛛 魔法抗性",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "变换形态",
+        "爆发"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

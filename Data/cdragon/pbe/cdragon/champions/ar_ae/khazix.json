@@ -1,0 +1,884 @@
+{
+    "id": 121,
+    "alias": "Khazix",
+    "name": "كازيكس",
+    "title": "ناهب الفويد",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/121.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 643,
+        "healthPerLevel": 99,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 327,
+        "manaPerLevel": 40,
+        "manaRegen": 1.518,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KhazixPassive",
+            "name": "الخطر الكامن",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_p.png",
+            "ranks": 1,
+            "summary": "يتم وسم الأعداء المجاورين المعزولين عن حلفائهم. تمتلك قدرات كازيكس تفاعلات مع الأهداف المعزولة.\nعندما لا يكون كازيكس مرئيًا من قبل فريق العدو، يكسب الخطر الكامن، مما يجعل هجومه الأساسي التالي على بطل للعدو يلحق ضرر سحر إضافي ويبطئه لبضع ثوان.",
+            "description": "عندما يكون كازيكس مخفيًا عن عيون فريق العدو، فإن هجومه التالي ضد بطل ما يلحق 22–141 (المستوى 1–18) (+50% ضرر الهجوم الإضافي) ضرر سحر و يبطئه بنسبة 25% لمدة 2ث.\nيصبح الأعداء الذين ليس لديهم حلفاء في الجوار معزولين.",
+            "markup": "عندما يكون كازيكس مخفيًا عن عيون فريق العدو، فإن هجومه التالي ضد بطل ما يلحق <magicDamage><number of=\"TotalDamage\">22–141 (المستوى 1–18) (+50% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage> و <status>يبطئه</status> بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number> لمدة <number of=\"SlowDuration\">2</number>ث.<br><br>يصبح الأعداء الذين ليس لديهم حلفاء في الجوار <keywordMajor>معزولين</keywordMajor>.",
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "IsolationRange": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "22–141 (المستوى 1–18) (+50% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                29,
+                                36,
+                                43,
+                                50,
+                                57,
+                                64,
+                                71,
+                                78,
+                                85,
+                                92,
+                                99,
+                                106,
+                                113,
+                                120,
+                                127,
+                                134,
+                                141
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.55
+                        ],
+                        "SlowAmount": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "22–141 (المستوى 1–18) (+55% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        22,
+                                        29,
+                                        36,
+                                        43,
+                                        50,
+                                        57,
+                                        64,
+                                        71,
+                                        78,
+                                        85,
+                                        92,
+                                        99,
+                                        106,
+                                        113,
+                                        120,
+                                        127,
+                                        134,
+                                        141
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "عندما يكون كازيكس مخفيًا عن عيون فريق العدو، فإن هجومه التالي ضد بطل ما يلحق 22–141 (المستوى 1–18) (+55% ضرر الهجوم الإضافي) ضرر سحر و يبطئه بنسبة 35% لمدة 2ث.\nيصبح الأعداء الذين ليس لديهم حلفاء في الجوار معزولين.",
+                    "markup": "عندما يكون كازيكس مخفيًا عن عيون فريق العدو، فإن هجومه التالي ضد بطل ما يلحق <magicDamage><number of=\"TotalDamage\">22–141 (المستوى 1–18) (+55% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage> و <status>يبطئه</status> بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number> لمدة <number of=\"SlowDuration\">2</number>ث.<br><br>يصبح الأعداء الذين ليس لديهم حلفاء في الجوار <keywordMajor>معزولين</keywordMajor>."
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "KhazixQ",
+            "name": "تذوق طعم خوفهم",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 المانا",
+            "range": [
+                325
+            ],
+            "summary": "تلحق الضرر المادي بالهدف. ويزداد الضرر على الأهداف المعزولة. إذا اختار تطوير مخالب الحاصد، يسترد هذا نسبة من فترة التبريد ضد الأهداف المعزولة. كما يكسب كازيكس نطاقًا أكبر لهجماته الأساسية وقدرة \"تذوق طعم خوفهم\".",
+            "description": "ينقض كازيكس نحو عدو قريب ويلحق 80/105/130/155/180 (+105% ضرر الهجوم الإضافي) ضرر مادي. يلحق هذا 168/220.5/273/325.5/378 (+220.5% ضرر الهجوم الإضافي) الضرر بدلًا من ذلك إلى الأعداء المعزولين من حلفاءهم.",
+            "details": "القدرة المتطورة - التأثير الكامن: يزيد كازيكس مدى هذه القدرة وويزيد من هجماته.\nالقدرة المتطورة - التأثير النشط: ينقض كازيكس بمخالبه المحسّنة ويلحق 80/105/130/155/180 (+105% ضرر الهجوم الإضافي) الضرر. أما ضد الأهداف المعزولة فتلحق 168/220.5/273/325.5/378 (+220.5% ضرر الهجوم الإضافي) الضرر بلًا من ذلك وتخفض فترة التبريد بنسبة 45%.",
+            "markup": "ينقض كازيكس نحو عدو قريب ويلحق <physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+105% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage>. يلحق هذا <physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+220.5% ضرر الهجوم الإضافي)</number> الضرر</physicalDamage> بدلًا من ذلك إلى الأعداء <keywordMajor>المعزولين</keywordMajor> من حلفاءهم.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/105/130/155/180"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    1.05
+                ],
+                "EvolutionIsolationCDRPercentage": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/105/130/155/180 (+105% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "105% ضرر الهجوم الإضافي",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "IsoDamage": {
+                    "text": "168/220.5/273/325.5/378 (+220.5% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                168,
+                                220.5,
+                                273,
+                                325.5,
+                                378
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "220.5% ضرر الهجوم الإضافي",
+                            "values": [
+                                2.205
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ],
+                        "EvolutionIsolationCDRPercentage": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/105/130/155/180 (+115% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        105,
+                                        130,
+                                        155,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "IsoDamage": {
+                            "text": "168/220.5/273/325.5/378 (+241.5% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        168,
+                                        220.5,
+                                        273,
+                                        325.5,
+                                        378
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "241.5% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        2.415
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ينقض كازيكس نحو عدو قريب ويلحق 80/105/130/155/180 (+115% ضرر الهجوم الإضافي) ضرر مادي. يلحق هذا 168/220.5/273/325.5/378 (+241.5% ضرر الهجوم الإضافي) الضرر بدلًا من ذلك إلى الأعداء المعزولين من حلفاءهم.",
+                    "markup": "ينقض كازيكس نحو عدو قريب ويلحق <physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+115% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage>. يلحق هذا <physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+241.5% ضرر الهجوم الإضافي)</number> الضرر</physicalDamage> بدلًا من ذلك إلى الأعداء <keywordMajor>المعزولين</keywordMajor> من حلفاءهم."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KhazixW",
+            "name": "مسمار الفويد",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "يطلق كازيكس مسامير متفجرة تلحق الضرر المادي بالأعداء الذين تصيبهم. يعالَج كازيكس أيضًا إذا تواجد ضمن نطاق الانفجار. إذا اختار تطوير رفوف المسامير، يصبح مسمار الفويد قادرًا على إطلاق ثلاث مسامير ضمن مخروط، فتبطئ الأعداء المصابين بها، وتكشف أبطال العدو المصابين لمدة ثانيتين. يتم إبطاء الأهداف المعزولة بشكل إضافي.",
+            "description": "يطلق كازيكس مسمارًا لإلحاق 75/105/135/165/195 (+100% ضرر الهجوم الإضافي) ضرر مادي بأول عدو مصاب في منطقة صغيرة. إذا كان كازيكس في داخل المنطقة، يستعيد 55/75/95/115/135 (+50% قوة القدرة) الصحة",
+            "details": "القدرة المتطورة: يطلق كازيكس 3 مسامير، يلحق كل منها 75/105/135/165/195 (+100% ضرر الهجوم الإضافي) ضرر مادي بأول هدف مصاب في منطقة معينة ويكشفه و يبطئه بنسبة 40% لمدة 2.25ث. يستعيد كازيكس 55/75/95/115/135 (+50% قوة القدرة) الصحة إذا كان موجود داخل الانفجار. الأعداء المعزولون يتعرضون لـ الإبطاء بمقدار 60% بدلًا من ذلك.",
+            "markup": "يطلق كازيكس مسمارًا لإلحاق <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بأول عدو مصاب في منطقة صغيرة. إذا كان كازيكس في داخل المنطقة، يستعيد <healing><number of=\"HealAmount\">55/75/95/115/135 (+50% قوة القدرة)</number> الصحة</healing>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "75/105/135/165/195"
+                },
+                {
+                    "name": "العلاج",
+                    "text": "55/75/95/115/135"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    55,
+                    75,
+                    95,
+                    115,
+                    135
+                ],
+                "HealAPRatio": [
+                    0.5
+                ],
+                "IsolatedSlowDuration": [
+                    2.25
+                ],
+                "IsolatedSlowPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.25
+                ],
+                "SlowPercentage": [
+                    40
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "75/105/135/165/195 (+100% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "55/75/95/115/135 (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                75,
+                                95,
+                                115,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseHeal": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "HealAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HealAmount": {
+                            "text": "70/110/150/190/230 (+100% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% قوة القدرة",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يطلق كازيكس مسمارًا لإلحاق 75/105/135/165/195 (+100% ضرر الهجوم الإضافي) ضرر مادي بأول عدو مصاب في منطقة صغيرة. إذا كان كازيكس في داخل المنطقة، يستعيد 70/110/150/190/230 (+100% قوة القدرة) الصحة",
+                    "markup": "يطلق كازيكس مسمارًا لإلحاق <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بأول عدو مصاب في منطقة صغيرة. إذا كان كازيكس في داخل المنطقة، يستعيد <healing><number of=\"HealAmount\">70/110/150/190/230 (+100% قوة القدرة)</number> الصحة</healing>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KhazixWMissile",
+                    "speed": 1700,
+                    "width": 70,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KhazixE",
+            "name": "الوثبة",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                700
+            ],
+            "summary": "يقفز كازيكس نحو منطقة، فيلحق ضررًا ماديًا عقب هبوطه. وإن اختار تطوير الأجنحة، يزداد نطاق القفز وتتم إعادة ضبط فترة التبريد لدى قتل الأبطال أو المساعدة في قتلهم.",
+            "description": "يقفز كازيكس فيلحق 65/100/135/170/205 (+40% ضرر الهجوم الإضافي) الضرر المادي عند هبوطه.",
+            "details": "القدرة المتطورة: يقفز كازيكس لمسافة أبعد فيلحق 65/100/135/170/205 (+40% ضرر الهجوم الإضافي) الضرر المادي عند هبوطه. تتجدد فترة تبريد هذه القدرة مع الإطاحة بالأبطال.",
+            "markup": "يقفز كازيكس فيلحق <physicalDamage><number of=\"TotalDamage\">65/100/135/170/205 (+40% ضرر الهجوم الإضافي)</number> الضرر المادي</physicalDamage> عند هبوطه.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "65/100/135/170/205"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    65,
+                    100,
+                    135,
+                    170,
+                    205
+                ],
+                "EvolvedLeapRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "65/100/135/170/205 (+40% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                100,
+                                135,
+                                170,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KhazixEInvisMissile",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KhazixR",
+            "name": "هجوم الفويد",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                25000
+            ],
+            "summary": "يسمح كل تصنيف لكازيكس بتطوير إحدى قدراته، حيث يمنحها تأثيرًا إضافيًا فريدًا. عند التفعيل، يصبح كازيكس مخفي، مما يفعل تأثير الخطر الكامن ويزيد سرعة الحركة. وإن اختار تطوير العباءة المكيفة، يكسب تأثير هجوم الفويد طور مخفي أطول مدة، واستخدامًا إضافيًا.",
+            "description": "تأثير نشط: يصبح كازيكس مخفيًا لمدة 1.25ث ويكسب 40% سرعة حركة. يمكن لكازيكس إعادة إلقاء هذه القدرة مرة واحدة خلال 12ث.\nتأثير كامن: تسمح ترقية هذه القدرة لكازيكس بـ تطوير إحدى قدراته، حيث يمنحها تأثيرًا إضافيًا.\n• تذوق طعم خوفهم: تكسب مدى قدرة، ومدى هجوم، وتخفض فترة التبريد بنسبة 45% ضد الأهداف المعزولة.\n• مسمار الفويد: تطلق 3 مسامير و تبطئ بنسبة 40%، فيزداد ضد الأهداف المعزولة.\n• الوثبة: زادت المدى وجددت فترة التبريد الإطاحة بالبطل.\n• هجوم الفويد: غير المرئي تستمر لمدة 2ث وتكسب إعادة إلقاء ثاني.",
+            "details": "لا يمكن الكشف عن الوحدات الخفية إلا عبر أبراج الحماية أو الرؤية الحقيقية.",
+            "markup": "<spellActive>تأثير نشط:</spellActive> يصبح كازيكس <keywordStealth>مخفيًا</keywordStealth> لمدة <number of=\"StealthDuration\">1.25</number>ث ويكسب <speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number> سرعة حركة</speed>. يمكن لكازيكس <recast>إعادة إلقاء</recast> هذه القدرة مرة واحدة خلال <number of=\"RecastWindow\">12</number>ث.<br><br><spellPassive>تأثير كامن:</spellPassive> تسمح ترقية هذه القدرة لكازيكس بـ <evolve>تطوير</evolve> إحدى قدراته، حيث يمنحها تأثيرًا إضافيًا.<li><spellName>تذوق طعم خوفهم:</spellName> تكسب مدى قدرة، ومدى هجوم، وتخفض فترة التبريد بنسبة 45% ضد الأهداف <keywordMajor>المعزولة</keywordMajor>.<li><spellName>مسمار الفويد:</spellName> تطلق 3 مسامير و <status>تبطئ</status> بنسبة 40%، فيزداد ضد الأهداف <keywordMajor>المعزولة</keywordMajor>.<li><spellName>الوثبة:</spellName> زادت المدى وجددت فترة التبريد الإطاحة بالبطل.<li><spellName>هجوم الفويد:</spellName> <keywordStealth>غير المرئي</keywordStealth> تستمر لمدة <number of=\"EvolvedStealthDuration\">2</number>ث وتكسب <recast>إعادة إلقاء</recast> ثاني.",
+            "levelUp": [
+                {
+                    "name": "التطورات المتاحة",
+                    "text": "1/2/3"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "BonusMovementSpeedPercent": [
+                    0.4
+                ],
+                "EvolutionsAvailable": [
+                    1,
+                    2,
+                    3
+                ],
+                "EvolvedNumberOfCasts": [
+                    3
+                ],
+                "EvolvedStealthDuration": [
+                    2
+                ],
+                "NumberOfCasts": [
+                    2
+                ],
+                "RecastCD": [
+                    2
+                ],
+                "RecastWindow": [
+                    12
+                ],
+                "StealthDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EvolvedNumberOfCasts": [
+                            4
+                        ],
+                        "EvolvedStealthDuration": [
+                            3
+                        ],
+                        "RecastWindow": [
+                            18
+                        ]
+                    },
+                    "description": "تأثير نشط: يصبح كازيكس مخفيًا لمدة 1.25ث ويكسب 40% سرعة حركة. يمكن لكازيكس إعادة إلقاء هذه القدرة مرة واحدة خلال 18ث.\nتأثير كامن: تسمح ترقية هذه القدرة لكازيكس بـ تطوير إحدى قدراته، حيث يمنحها تأثيرًا إضافيًا.\n• تذوق طعم خوفهم: تكسب مدى قدرة، ومدى هجوم، وتخفض فترة التبريد بنسبة 45% ضد الأهداف المعزولة.\n• مسمار الفويد: تطلق 3 مسامير و تبطئ بنسبة 40%، فيزداد ضد الأهداف المعزولة.\n• الوثبة: زادت المدى وجددت فترة التبريد الإطاحة بالبطل.\n• هجوم الفويد: غير المرئي تستمر لمدة 3ث وتكسب إعادة إلقاء ثاني.",
+                    "markup": "<spellActive>تأثير نشط:</spellActive> يصبح كازيكس <keywordStealth>مخفيًا</keywordStealth> لمدة <number of=\"StealthDuration\">1.25</number>ث ويكسب <speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number> سرعة حركة</speed>. يمكن لكازيكس <recast>إعادة إلقاء</recast> هذه القدرة مرة واحدة خلال <number of=\"RecastWindow\">18</number>ث.<br><br><spellPassive>تأثير كامن:</spellPassive> تسمح ترقية هذه القدرة لكازيكس بـ <evolve>تطوير</evolve> إحدى قدراته، حيث يمنحها تأثيرًا إضافيًا.<li><spellName>تذوق طعم خوفهم:</spellName> تكسب مدى قدرة، ومدى هجوم، وتخفض فترة التبريد بنسبة 45% ضد الأهداف <keywordMajor>المعزولة</keywordMajor>.<li><spellName>مسمار الفويد:</spellName> تطلق 3 مسامير و <status>تبطئ</status> بنسبة 40%، فيزداد ضد الأهداف <keywordMajor>المعزولة</keywordMajor>.<li><spellName>الوثبة:</spellName> زادت المدى وجددت فترة التبريد الإطاحة بالبطل.<li><spellName>هجوم الفويد:</spellName> <keywordStealth>غير المرئي</keywordStealth> تستمر لمدة <number of=\"EvolvedStealthDuration\">3</number>ث وتكسب <recast>إعادة إلقاء</recast> ثاني."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "دفقات ضرر",
+        "تخفي"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02645
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KhazixBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "KhazixCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "KhazixBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

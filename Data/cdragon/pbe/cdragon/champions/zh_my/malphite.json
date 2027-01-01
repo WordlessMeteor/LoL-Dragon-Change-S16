@@ -1,0 +1,887 @@
+{
+    "id": 54,
+    "alias": "Malphite",
+    "name": "墨菲特",
+    "title": "幻石碎片",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/54.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 40,
+        "armorPerLevel": 4.95,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 4,
+        "attackRange": 125,
+        "attackSpeed": 0.736,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 665,
+        "healthPerLevel": 104,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.46,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MalphiteShield",
+            "name": "花岗岩护盾",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_passive.png",
+            "ranks": 1,
+            "summary": "墨菲特被岩石护盾保护，最多吸收最大生命 10% 的伤害，若数秒内未受到攻击，护盾将重置。",
+            "description": "在未受到伤害 8/7/6 (等级 1/7/13) 秒后，墨菲特为自身提供 10% 最大生命值 护盾。",
+            "markup": "在未受到伤害 <number of=\"PassiveCooldown\">8/7/6 (等级 1/7/13)</number> 秒后，墨菲特为自身提供 <shield><number of=\"TotalShield\">10% 最大生命值</number> 护盾</shield>。",
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "8/7/6 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "10% 最大生命值",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% 最大生命值",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SeismicShard",
+            "name": "地震碎片",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                625
+            ],
+            "summary": "墨菲特将一块岩石碎片从地下射向敌人，对其造成伤害并偷取其移动速度 3 秒。",
+            "description": "墨菲特朝一名敌人投掷一块大地碎片，造成70/120/170/220/270 (+60% 法术强度)魔法伤害和20/25/30/35/40%减速效果，持续3秒。墨菲特还会窃取相当于减速幅度的移动速度，持续3秒。",
+            "markup": "墨菲特朝一名敌人投掷一块大地碎片，造成<magicDamage><number of=\"QDamageCalc\">70/120/170/220/270 (+60% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"SpeedSteal\" unit=\"%\">20/25/30/35/40%</number><status>减速</status>效果，持续<number of=\"SlowDuration\">3</number>秒。墨菲特还会窃取相当于<status>减速</status>幅度的<speed>移动速度</speed>，持续<number of=\"SlowDuration\">3</number>秒。",
+            "levelUp": [
+                {
+                    "name": "魔力 消耗",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "伤害",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "缓速",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SpeedSteal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/120/170/220/270 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            150,
+                            200,
+                            250,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "QDamageCalc": {
+                            "text": "100/150/200/250/300 (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "墨菲特朝一名敌人投掷一块大地碎片，造成100/150/200/250/300 (+60% 法术强度)魔法伤害和20/25/30/35/40%减速效果，持续3秒。墨菲特还会窃取相当于减速幅度的移动速度，持续3秒。",
+                    "markup": "墨菲特朝一名敌人投掷一块大地碎片，造成<magicDamage><number of=\"QDamageCalc\">100/150/200/250/300 (+60% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"SpeedSteal\" unit=\"%\">20/25/30/35/40%</number><status>减速</status>效果，持续<number of=\"SlowDuration\">3</number>秒。墨菲特还会窃取相当于<status>减速</status>幅度的<speed>移动速度</speed>，持续<number of=\"SlowDuration\">3</number>秒。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SeismicShard",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "minSpeed": 1200,
+                    "maxSpeed": 1200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Obduracy",
+            "name": "震雷之击",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 魔力",
+            "summary": "墨菲特用一种会产生音爆的力量来进行攻击。在接下来的几秒内，他的攻击将在他的前方产生余震。",
+            "description": "被动：墨菲特获得10/15/20/25/30%物理防御（@f1@）。花岗岩护盾激活期间，此效果提升至30/45/60/75/90%（@f2@）。\n主动：墨菲特的下一次普攻会造成额外30/40/50/60/70 (+20% 法术强度) (+15% 护甲)物理伤害，并朝目标方向制造一道余震，造成15/25/35/45/55 (+30% 法术强度) (+15% 护甲)物理伤害 命中效果。他的普攻会在接下来的5秒内持续触发余震命中效果。",
+            "details": "对野怪造成180%伤害。",
+            "markup": "<spellPassive>被动：</spellPassive>墨菲特获得<scaleArmor><number of=\"BonusArmorPassive\" times=\"100\" unit=\"%\">10/15/20/25/30%</number>物理防御（@f1@）</scaleArmor>。<spellName>花岗岩护盾</spellName>激活期间，此效果提升至<scaleArmor><number of=\"BonusArmorPassive\" times=\"300\" unit=\"%\">30/45/60/75/90%</number>（@f2@）</scaleArmor>。<br><br><spellPassive>主动：</spellPassive>墨菲特的下一次普攻会造成额外<physicalDamage><number of=\"TotalBonusDamage\">30/40/50/60/70 (+20% 法术强度) (+15% 护甲)</number>物理伤害</physicalDamage>，并朝目标方向制造一道余震，造成<physicalDamage><number of=\"ThunderclapSplash\">15/25/35/45/55 (+30% 法术强度) (+15% 护甲)</number>物理伤害</physicalDamage> <OnHit>命中效果</OnHit>。他的普攻会在接下来的<number of=\"ThunderclapBuffDuration\">5</number>秒内持续触发余震<OnHit>命中效果</OnHit>。",
+            "levelUp": [
+                {
+                    "name": "魔力 消耗",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "物理防御",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "伤害",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "余震溅射伤害",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BonusArmorPassive": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "BonusArmorPassiveMultiplier": [
+                    3
+                ],
+                "MonsterDamageMod": [
+                    1.8
+                ],
+                "ThunderClapSplashRange": [
+                    400
+                ],
+                "ThunderclapBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "ThunderclapBaseDamageAPRatio": [
+                    0.2
+                ],
+                "ThunderclapBaseDamageArmorRatio": [
+                    0.15
+                ],
+                "ThunderclapBuffDuration": [
+                    5
+                ],
+                "ThunderclapSlowDamage": [
+                    2
+                ],
+                "ThunderclapSplashAP": [
+                    0.3
+                ],
+                "ThunderclapSplashArmor": [
+                    0.15
+                ],
+                "ThunderclapSplashDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "ThunderclapSplash": {
+                    "text": "15/25/35/45/55 (+30% 法术强度) (+15% 护甲)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "15% 护甲",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "30/40/50/60/70 (+20% 法术强度) (+15% 护甲)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "15% 护甲",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{185669f9}": {
+                    "text": "60/80/100/120/140 (+40% 法术强度) (+30% 护甲)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30% 护甲",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{71941255}": {
+                    "text": "0.3/0.45/0.6/0.75/0.9",
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75,
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusArmorPassive": [
+                            0.15,
+                            0.2,
+                            0.25,
+                            0.3,
+                            0.35
+                        ],
+                        "ThunderclapBaseDamageAPRatio": [
+                            0.3
+                        ],
+                        "ThunderclapSplashAP": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "ThunderclapSplash": {
+                            "text": "15/25/35/45/55 (+40% 法术强度) (+15% 护甲)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        25,
+                                        35,
+                                        45,
+                                        55
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "armor",
+                                    "text": "15% 护甲",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalBonusDamage": {
+                            "text": "30/40/50/60/70 (+30% 法术强度) (+15% 护甲)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        40,
+                                        50,
+                                        60,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 法术强度",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "armor",
+                                    "text": "15% 护甲",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{185669f9}": {
+                            "text": "60/80/100/120/140 (+60% 法术强度) (+30% 护甲)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "armor",
+                                    "text": "30% 护甲",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "{71941255}": {
+                            "text": "0.45/0.6/0.75/0.9/1.05",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.45,
+                                        0.6,
+                                        0.75,
+                                        0.9,
+                                        1.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：墨菲特获得15/20/25/30/35%物理防御（@f1@）。花岗岩护盾激活期间，此效果提升至45/60/75/90/105%（@f2@）。\n主动：墨菲特的下一次普攻会造成额外30/40/50/60/70 (+30% 法术强度) (+15% 护甲)物理伤害，并朝目标方向制造一道余震，造成15/25/35/45/55 (+40% 法术强度) (+15% 护甲)物理伤害 命中效果。他的普攻会在接下来的5秒内持续触发余震命中效果。",
+                    "markup": "<spellPassive>被动：</spellPassive>墨菲特获得<scaleArmor><number of=\"BonusArmorPassive\" times=\"100\" unit=\"%\">15/20/25/30/35%</number>物理防御（@f1@）</scaleArmor>。<spellName>花岗岩护盾</spellName>激活期间，此效果提升至<scaleArmor><number of=\"BonusArmorPassive\" times=\"300\" unit=\"%\">45/60/75/90/105%</number>（@f2@）</scaleArmor>。<br><br><spellPassive>主动：</spellPassive>墨菲特的下一次普攻会造成额外<physicalDamage><number of=\"TotalBonusDamage\">30/40/50/60/70 (+30% 法术强度) (+15% 护甲)</number>物理伤害</physicalDamage>，并朝目标方向制造一道余震，造成<physicalDamage><number of=\"ThunderclapSplash\">15/25/35/45/55 (+40% 法术强度) (+15% 护甲)</number>物理伤害</physicalDamage> <OnHit>命中效果</OnHit>。他的普攻会在接下来的<number of=\"ThunderclapBuffDuration\">5</number>秒内持续触发余震<OnHit>命中效果</OnHit>。"
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Landslide",
+            "name": "大地震颤",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_e.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "summary": "墨菲特重击地面，放出冲击波对目标造成墨菲特物理防御比例的魔法伤害，同时短暂降低敌人的攻速。",
+            "description": "墨菲特重击地面，造成 60/95/130/165/200 (+60% 法术强度) (+40% 护甲) 魔法伤害并降低其 30/35/40/45/50% 攻击速度，持续 3 秒。",
+            "markup": "墨菲特重击地面，造成 <magicDamage><number of=\"EDamageCalc\">60/95/130/165/200 (+60% 法术强度) (+40% 护甲)</number> 魔法伤害</magicDamage>并降低其 <number of=\"ASReduction\" unit=\"%\">30/35/40/45/50%</number> <attackSpeed>攻击速度</attackSpeed>，持续 <number of=\"Duration\">3</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "攻速减少",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ASReduction": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/95/130/165/200 (+60% 法术强度) (+40% 护甲)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "40% 护甲",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UFSlash",
+            "name": "势不可挡",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "墨菲特自身高速冲向一个区域，对区域内的敌人们造成伤害和击飞效果。",
+            "description": "墨菲特以山崩之力冲撞，进行无法阻挡的冲刺。在冲刺结束时，墨菲特会将敌人击飞 1.5 秒，并造成 200/300/400 (+90% 法术强度) 魔法伤害。",
+            "markup": "墨菲特以山崩之力冲撞，进行无法阻挡的冲刺。在冲刺结束时，墨菲特会将敌人<status>击飞</status> <number of=\"KnockupDuration\">1.5</number> 秒，并造成 <magicDamage><number of=\"TotalDamage\">200/300/400 (+90% 法术强度)</number> 魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "伤害",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "发动者",
+        "控制型"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03237
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MalphiteBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "MalphiteCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "MalphiteBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

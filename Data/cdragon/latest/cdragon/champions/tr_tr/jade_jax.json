@@ -1,0 +1,641 @@
+{
+    "id": 60024,
+    "alias": "Jade_Jax",
+    "name": "Jax",
+    "title": "Silah Ustası",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60024.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.5,
+        "armorPerLevel": 3.2,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 83,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 265,
+        "manaPerLevel": 35,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 350,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JaxPassive",
+            "name": "Ekipman Ustalığı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_masterofarms.png",
+            "ranks": 1,
+            "summary": "Jax eşyalardan elde ettiği ilave saldırı gücü ve yetenek gücüne bağlı olarak ilave can kazanır.",
+            "description": "Jax eşyalardan elde ettiği her ilave saldırı gücü başına 3 Azami Can ve her ilave yetenek gücü başına 2 Azami Can kazanır.\nMevcut İlave: @f1.0@ Azami Can.",
+            "markup": "Jax eşyalardan elde ettiği her ilave saldırı gücü başına <healing><number of=\"HealthPerAD\">3</number> Azami Can</healing> ve her ilave yetenek gücü başına <healing><number of=\"HealthPerAP\">2</number> Azami Can</healing> kazanır.<br><br>Mevcut İlave: <healing>@f1.0@ Azami Can</healing>.",
+            "values": {
+                "HealthPerAD": [
+                    3
+                ],
+                "HealthPerAP": [
+                    2
+                ]
+            },
+            "live": [
+                "f1.0"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JaxQ",
+            "name": "Sıçrama Saldırısı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_relentlessassault.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                14,
+                11,
+                8,
+                5
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Jax sıçrar ve saldırır.",
+            "description": "Jax hedef birimin üzerine sıçrar ve eğer bu bir rakipse 50/75/100/125/150 (+80% YG) (+100% ilave SG) Büyü Hasarı verir.",
+            "markup": "Jax hedef birimin üzerine sıçrar ve eğer bu bir rakipse <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+80% YG) (+100% ilave SG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "17/14/11/8/5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+80% YG) (+100% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JaxW",
+            "name": "Güçlendir",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_empower.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Jax'in sonraki saldırısı veya Sıçrama Saldırısı ilave hasar verir ve yakındaki rakiplere de hasar verir.",
+            "description": "Jax silahını enerjiyle doldurur ve bir sonraki normal saldırısı ya da Sıçrama Saldırısı'nın hedefine ve yakındaki rakiplere fazladan 40/60/80/100/120 (+20% YG) (+20% ilave SG) Büyü Hasarı vermesini sağlar.",
+            "markup": "Jax silahını enerjiyle doldurur ve bir sonraki normal saldırısı ya da Sıçrama Saldırısı'nın hedefine ve yakındaki rakiplere fazladan <magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+20% YG) (+20% ilave SG)</number> Büyü Hasarı</magicDamage> vermesini sağlar.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.2
+                ],
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "40/60/80/100/120 (+20% YG) (+20% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% YG",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% ilave SG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+20% YG) (+20% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% YG",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% ilave SG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JaxE",
+            "name": "Karşı Saldırı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_disarm.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Jax bir savunma duruşuna geçerek gelen tüm normal saldırılardan kaçınır ve alan etkili yeteneklerden daha az hasar alır. Ardından çevresindeki rakipleri sersemletir ve onlara hasar verir.",
+            "description": "Jax 2 saniyeye kadar sürebilen bir savunma duruşuna geçerek gelen tüm saldırılardan kaçınır ve alan etkili yeteneklerden %25 daha az hasar alır. Bu yetenek sürenin sonunda otomatik olarak yeniden kullanılır.\nYeniden Kullanım: Jax 50/75/100/125/150 (+50% ilave SG) Fiziksel Hasar verir ve yakındaki rakipleri 1 saniyeliğine sersemletir.\nBu hasar en fazla 100/150/200/250/300 (+100% ilave SG) olacak şekilde kaçınılan saldırı başına %20 artar.",
+            "markup": "Jax <number of=\"DodgeDuration\">2</number> saniyeye kadar sürebilen bir savunma duruşuna geçerek gelen tüm saldırılardan kaçınır ve alan etkili yeteneklerden %<number of=\"AoEDamageReduction\">25</number> daha az hasar alır. Bu yetenek sürenin sonunda otomatik olarak <recast>yeniden kullanılır</recast>.<br><br><recast>Yeniden Kullanım</recast>: Jax <physicalDamage><number of=\"TotalDamage\">50/75/100/125/150 (+50% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir ve yakındaki rakipleri <number of=\"StunDuration\">1</number> saniyeliğine <status>sersemletir</status>.<br><br>Bu hasar en fazla <physicalDamage><number of=\"MaxDamage\">100/150/200/250/300 (+100% ilave SG)</number></physicalDamage> olacak şekilde kaçınılan saldırı başına %<number of=\"PercentIncreasedPerDodge\" times=\"100\">20</number> artar.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AoEDamageReduction": [
+                    25
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "DamageRadius": [
+                    375
+                ],
+                "DodgeDuration": [
+                    2
+                ],
+                "MaxDodgesForDamageIncrease": [
+                    5
+                ],
+                "PercentIncreasedPerDodge": [
+                    0.2
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "100/150/200/250/300 (+100% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+50% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ilave SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JaxR",
+            "name": "Amansız Saldırı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_coupdegrace.png",
+            "ranks": 3,
+            "costText": "Pasif",
+            "summary": "Jax saldırdığında saldırı hızı kazanır. Peş peşe gerçekleştirdiği her üçüncü saldırı ilave hasar verir.",
+            "description": "Pasif: Jax her saldırıda en fazla 10 kez birikecek şekilde %6/10/14 Saldırı Hızı kazanır. Peş peşe gerçekleştirdiği her üçüncü saldırı fazladan 140/170/200 (+70% YG) Büyü Hasarı verir.",
+            "markup": "<spellPassive>Pasif</spellPassive>: Jax her saldırıda en fazla <number of=\"MaxStacks\">10</number> kez birikecek şekilde <attackSpeed>%<number of=\"AttackSpeedPerStack\" times=\"100\">6/10/14</number> Saldırı Hızı</attackSpeed> kazanır. Peş peşe gerçekleştirdiği her üçüncü saldırı fazladan <magicDamage><number of=\"OnHitDamage\">140/170/200 (+70% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Saldırı Hızı",
+                    "text": "6/10/14%"
+                },
+                {
+                    "name": "Pasif Hasarı",
+                    "text": "140/170/200"
+                }
+            ],
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.06,
+                    0.1,
+                    0.14
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveAPRatio": [
+                    0.7
+                ],
+                "PassiveBaseDamage": [
+                    140,
+                    170,
+                    200
+                ],
+                "PassiveFallOffTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "140/170/200 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Düellocu",
+        "Normal Saldırı"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JaxBasicAttack",
+            "probability": 1,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JaxCritAttack",
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower2",
+            "spellSpeed": 400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

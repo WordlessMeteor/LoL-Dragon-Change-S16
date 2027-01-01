@@ -1,0 +1,693 @@
+{
+    "id": 75,
+    "alias": "Nasus",
+    "name": "ناسوس",
+    "title": "خازن الرمال",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/75.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 34,
+        "armorPerLevel": 4.7,
+        "attackDamage": 67,
+        "attackDamagePerLevel": 4,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.48,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 104,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 326,
+        "manaPerLevel": 62,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NasusPassive",
+            "name": "آكل الروح",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_passive.png",
+            "ranks": 1,
+            "summary": "يستنزف ناسوس طاقة خصمه الروحية، مما يمنحه سرقة صحة إضافية.",
+            "description": "يمتلك ناسوس 10/15/20% (المستوى 1/7/13) سرقة صحة إضافية.",
+            "markup": "يمتلك ناسوس <number of=\"LifestealTooltip\" unit=\"%\">10/15/20% (المستوى 1/7/13)</number> سرقة صحة إضافية.",
+            "formulas": {
+                "LifestealTooltip": {
+                    "text": "10/15/20 (المستوى 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NasusQ",
+            "name": "الضربة الماصة",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7.5,
+                6.5,
+                5.5,
+                4.5,
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 المانا",
+            "range": [
+                255
+            ],
+            "summary": "يضرب ناسوس خصمه، فيلحق به الضرر ويزيد قوة ضرباته الماصة التالية إذا قتل هدفه.",
+            "description": "يلحق هجوم ناسوس التالي 30/50/70/90/110 (+100% ضرر الهجوم) (+1 لكل تكدس) ضرر مادي. يزيد قتل العدو بهذا الهجوم الضرر بشكل دائم إلى 4، ويزداد إلى 10 ضد الأبطال والأتباع الكبار ووحوش الأدغال الكبيرة.",
+            "details": "تفعّل هذه القدرة تأثيرات التعويذة عند إلحاق الضرر.\nتستطيع هذه القدرة أن تحقق ضربة حرجة بمقدار 60/100/140/180/220 (+200% ضرر الهجوم) (+1 لكل تكدس) ضرر مادي.",
+            "markup": "يلحق هجوم ناسوس التالي <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% ضرر الهجوم) (+1 لكل تكدس)</number> ضرر مادي</physicalDamage>. يزيد قتل العدو بهذا الهجوم الضرر بشكل دائم إلى <number of=\"BasicStacks\">4</number>، ويزداد إلى <number of=\"BigStacks\">10</number> ضد الأبطال والأتباع الكبار ووحوش الأدغال الكبيرة.",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "7.5/6.5/5.5/4.5/3.5"
+                }
+            ],
+            "values": {
+                "BasicStacks": [
+                    4
+                ],
+                "BigStacks": [
+                    10
+                ],
+                "BonusDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "BuffDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "60/100/140/180/220 (+200% ضرر الهجوم) (+1 لكل تكدس)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "60/100/140/180/220",
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 لكل تكدس",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70/90/110 (+100% ضرر الهجوم) (+1 لكل تكدس)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 لكل تكدس",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "يلحق هجوم ناسوس التالي 30/50/70/90/110 (+100% ضرر الهجوم) (+1 لكل تكدس) ضرر مادي. يزيد قتل العدو بهذا الهجوم الضرر بشكل دائم إلى 6، ويزداد إلى 24 ضد الأبطال والأتباع الكبار ووحوش الأدغال الكبيرة.",
+                    "markup": "يلحق هجوم ناسوس التالي <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% ضرر الهجوم) (+1 لكل تكدس)</number> ضرر مادي</physicalDamage>. يزيد قتل العدو بهذا الهجوم الضرر بشكل دائم إلى <number of=\"BasicStacks\">6</number>، ويزداد إلى <number of=\"BigStacks\">24</number> ضد الأبطال والأتباع الكبار ووحوش الأدغال الكبيرة."
+                },
+                "KIWI": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "يلحق هجوم ناسوس التالي 30/50/70/90/110 (+100% ضرر الهجوم) (+1 لكل تكدس) ضرر مادي. يزيد قتل العدو بهذا الهجوم الضرر بشكل دائم إلى 6، ويزداد إلى 24 ضد الأبطال والأتباع الكبار ووحوش الأدغال الكبيرة.",
+                    "markup": "يلحق هجوم ناسوس التالي <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% ضرر الهجوم) (+1 لكل تكدس)</number> ضرر مادي</physicalDamage>. يزيد قتل العدو بهذا الهجوم الضرر بشكل دائم إلى <number of=\"BasicStacks\">6</number>، ويزداد إلى <number of=\"BigStacks\">24</number> ضد الأبطال والأتباع الكبار ووحوش الأدغال الكبيرة."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                255
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NasusW",
+            "name": "ذبول",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 المانا",
+            "range": [
+                700
+            ],
+            "summary": "يصيب ناسوس بطلًا معاديًا بالشيخوخة، فينقص سرعتي حركته وهجومه بمرور الوقت.",
+            "description": "يصيب ناسوس بطلًا بالشيخوخة، فيسبب له الإبطاء بنسبة 35%، وتزداد إلى 47/59/71/83/95% خلال 5 ثوان. يتم تخفيض سرعة هجومه أيضًا بنسبة 75% من الإبطاء.",
+            "markup": "يصيب ناسوس بطلًا بالشيخوخة، فيسبب له <status>الإبطاء</status> بنسبة <number of=\"SlowBase\" unit=\"%\">35%</number>، وتزداد إلى <number of=\"MaxSlowTooltipOnly\" unit=\"%\">47/59/71/83/95%</number> خلال <number of=\"Duration\">5</number> ثوان. يتم تخفيض <attackSpeed>سرعة هجومه</attackSpeed> أيضًا بنسبة <number of=\"AttackSpeedSlowMult\" times=\"100\" unit=\"%\">75%</number> من <status>الإبطاء</status>.",
+            "levelUp": [
+                {
+                    "name": "الحد الأقصى للإبطاء",
+                    "text": "47/59/71/83/95%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "AttackSpeedSlowMult": [
+                    0.75
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxSlowTooltipOnly": [
+                    47,
+                    59,
+                    71,
+                    83,
+                    95
+                ],
+                "SlowBase": [
+                    35
+                ],
+                "SlowPerTick": [
+                    3,
+                    6,
+                    9,
+                    12,
+                    15
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NasusE",
+            "name": "نار الروح",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 المانا",
+            "range": [
+                650
+            ],
+            "summary": "يطلق ناسوس وهج روح على موقع معين، فيلحق الضرر بالأعداء المتواجدين داخل نطاقه ويقلص دروعهم.",
+            "description": "يشعل ناسوس وهج روح فيلحق 50/80/110/140/170 (+60% قوة القدرة) ضرر سحر. يفقد الأعداء في المنطقة 30/35/40/45/50% دروع ويتلقون 50/80/110/140/170 (+60% قوة القدرة) ضرر سحر لمدة 5ث.",
+            "markup": "يشعل ناسوس وهج روح فيلحق <magicDamage><number of=\"InitialDamage\">50/80/110/140/170 (+60% قوة القدرة)</number> ضرر سحر</magicDamage>. يفقد الأعداء في المنطقة <scaleArmor><number of=\"ArmorShredPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> دروع</scaleArmor> ويتلقون <magicDamage><number of=\"TotalDotDamage\">50/80/110/140/170 (+60% قوة القدرة)</number> ضرر سحر</magicDamage> لمدة <number of=\"Duration\">5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر المبدئي",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "الضرر كل ثانية",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "% تقليص الدروع",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "ArmorShredPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "DamagePerTick": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "Duration": [
+                    5
+                ],
+                "InitialHitDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "50/80/110/140/170 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NasusR",
+            "name": "الرمال العاصفة",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "summary": "يطلق ناسوس عاصفة رمال جبارة تضرب الأعداء المحيطين. ومع اشتداد العاصفة، يكسب زيادة في الصحة، ومدى الهجوم، ويلحق الضرر بالأعداء المحيطين، ويمتلك فترة تبريد مقلصة للضربة الماصة، كما يكسب زيادة في الدروع ومقاومة السحر.",
+            "description": "يصبح ناسوس معزز القوة في عاصفة الرمال لمدة 15 ثانية، مما يزيد صحته القصوى بمقدار 300/450/600 و دروعه و مقاومة سحره بمقدار 40/55/70.\nومع اشتداد العاصفة، يتلقى الأعداء في الجوار 3/4/5% (+1% / 100 قوة القدرة) من صحتهم القصوى كضرر سحر كل ثانية، وتمتلك الضربة الماصة 50% فترة تبريد مقلصة.",
+            "details": "تلحق العاصفة حدًا أقصى من 240 الضرر كل ثانية..",
+            "markup": "يصبح ناسوس معزز القوة في عاصفة الرمال لمدة 15 ثانية، مما يزيد <healing>صحته القصوى بمقدار <number of=\"BonusHealth\">300/450/600</number></healing> و <scaleArmor>دروعه</scaleArmor> و <scaleMR>مقاومة سحره</scaleMR> بمقدار <number of=\"InitialResistGain\">40/55/70</number>.<br><br>ومع اشتداد العاصفة، يتلقى الأعداء في الجوار <magicDamage><number of=\"DamageCalc\" times=\"100\" unit=\"%\">3/4/5% (+1% / 100 قوة القدرة)</number> من صحتهم القصوى كضرر سحر</magicDamage> كل ثانية، وتمتلك <spellName>الضربة الماصة</spellName> <number of=\"QCDR\" times=\"100\" unit=\"%\">50%</number> فترة تبريد مقلصة.",
+            "levelUp": [
+                {
+                    "name": "الصحة الإضافية",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "% الصحة القصوى",
+                    "text": "3/4/5%"
+                },
+                {
+                    "name": "الدروع الإضافية ومقاومة السحر الإضافية",
+                    "text": "40/55/70"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AOEDamagePercent": [
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseAoERadius": [
+                    376
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "Duration": [
+                    15
+                ],
+                "InitialResistGain": [
+                    40,
+                    55,
+                    70
+                ],
+                "MaxDamageCap": [
+                    240
+                ],
+                "MinAoERadius": [
+                    400
+                ],
+                "QCDR": [
+                    0.5
+                ],
+                "SizeIncreasePercent": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "3/4/5% (+1% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 قوة القدرة",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "قوة تحمل",
+        "كاري فائق"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01634
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NasusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "NasusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NasusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

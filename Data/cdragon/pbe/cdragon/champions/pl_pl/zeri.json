@@ -1,0 +1,1515 @@
+{
+    "id": 221,
+    "alias": "Zeri",
+    "name": "Zeri",
+    "title": "Iskierka Zaun",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/221.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 40,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 110,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 250,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZeriPassive",
+            "name": "Żywa Bateria",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriqpassivecharged.png",
+            "ranks": 1,
+            "summary": "Ataki Zeri zadają obrażenia magiczne i są traktowane jak umiejętności. Poruszanie się i rzucanie Szybkiej Serii magazynuje energię z Iskropaku Zeri. Przy pełnym naładowaniu jej kolejny atak zadaje obrażenia dodatkowe.",
+            "description": "Ataki Zeri są traktowane jak umiejętności i można je ładować, poruszając się lub używając umiejętności Szybka Seria. Nienaładowane ataki zużywają niewielką ilość naładowania, zadają 10–25 (Poziom 1–18) (+3% mocy umiejętności) pkt. obrażeń magicznych i wykańczają wrogów poniżej 70–160 (Poziom 1–18) (+20% mocy umiejętności) pkt. zdrowia. W pełni naładowany atak zadaje obrażenia magiczne w wysokości 75–160 (Poziom 1–18) (+110% mocy umiejętności) pkt. + 1–11% (Poziom 1–18) maks. zdrowia i pochłania wszystkie ładunki.",
+            "details": "Obrażenia procenta zdrowia przeciwko potworom z dżungli są ograniczone do 300 pkt.",
+            "markup": "Ataki Zeri są traktowane jak umiejętności i można je ładować, poruszając się lub używając umiejętności <spellName>Szybka Seria</spellName>. Nienaładowane ataki zużywają niewielką ilość naładowania, zadają <magicDamage><number of=\"ZeriQ:MinDamage\">10–25 (Poziom 1–18) (+3% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <danger>wykańczają</danger> wrogów poniżej <attention><number of=\"ZeriQ:PassiveExecuteThreshold\">70–160 (Poziom 1–18) (+20% mocy umiejętności)</number> pkt. zdrowia</attention>. W pełni naładowany atak zadaje obrażenia magiczne w wysokości <magicDamage><number of=\"ZeriQ:PassiveMaxDamage\">75–160 (Poziom 1–18) (+110% mocy umiejętności)</number> pkt. + <number of=\"ZeriQ:PassiveMaxChargePercentHealth\" times=\"100\" unit=\"%\">1–11% (Poziom 1–18)</number> maks. zdrowia</magicDamage> i pochłania wszystkie ładunki.",
+            "values": {
+                "ChampHitHasteDuration": [
+                    1.5
+                ],
+                "EnergizedDuration": [
+                    2
+                ],
+                "HastePercent": [
+                    0.1
+                ],
+                "PercentShieldSteal": [
+                    0.45
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PassiveAttackSpeed": {
+                    "text": "0.2/0.25/0.3 (Poziom 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:MinDamage": {
+                    "text": "10–25 (Poziom 1–18) (+3% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% mocy umiejętności",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveExecuteThreshold": {
+                    "text": "70–160 (Poziom 1–18) (+20% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% mocy umiejętności",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxDamage": {
+                    "text": "75–160 (Poziom 1–18) (+110% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% mocy umiejętności",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriPShieldMissile",
+                    "movement": "time",
+                    "travelTime": 0.3,
+                    "castRange": [
+                        80000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "ZeriQ",
+            "name": "Szybka Seria",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriq.png",
+            "ranks": 5,
+            "costText": "Darmowa",
+            "range": [
+                700
+            ],
+            "summary": "Szybka Seria generuje 7 cykli, które zadają obrażenia od ataku pierwszemu trafionemu wrogowi. Ta umiejętność jest traktowana jak atak.",
+            "description": "Zeri wystrzeliwuje serię 7 pocisków, które zadają 22/26/30/34/38 (+102/104/106/108/110% obrażeń od ataku) pkt. obrażeń fizycznych pierwszemu trafionemu wrogowi. Ta umiejętność jest traktowana jak atak.",
+            "details": "Ta umiejętność może nakładać trafienie krytyczne i efekty przy trafieniu raz na dany cel oraz trafiać wszystko to, co zwykły atak. Czas odnowienia i rzucania umiejętności skalują się w dół wraz z prędkością ataku (maksymalna liczba ataków na sekundę: 1.5). 60% nadmiarowej prędkości ataku zmienia się w obrażenia od ataku.",
+            "markup": "Zeri wystrzeliwuje serię <number of=\"NumberOfMissiles\">7</number> pocisków, które zadają <physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+102/104/106/108/110% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> pierwszemu trafionemu wrogowi. Ta umiejętność jest traktowana jak atak.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "22/26/30/34/38"
+                },
+                {
+                    "name": "Całkowity współczynnik obrażeń od ataku",
+                    "text": "102/104/106/108/110%"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    1.02,
+                    1.04,
+                    1.06,
+                    1.08,
+                    1.1
+                ],
+                "ActivePercentDamageToTowers": [
+                    1
+                ],
+                "AttackSpeedCap": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    22,
+                    26,
+                    30,
+                    34,
+                    38
+                ],
+                "ChargeDistanceMultiplier": [
+                    0.025
+                ],
+                "ChargePerAttack": [
+                    10
+                ],
+                "EnergizedMissiles": [
+                    3
+                ],
+                "ExcessAttackSpeedToADMult": [
+                    0.6
+                ],
+                "MaxPercentHealthToMonsters": [
+                    300
+                ],
+                "MinCooldown": [
+                    0.5
+                ],
+                "NumberOfMissiles": [
+                    7
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "ActiveDamageThatCanCrit": {
+                    "text": "22/26/30/34/38 (+102/104/106/108/110% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                26,
+                                30,
+                                34,
+                                38
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "102/104/106/108/110% obrażeń od ataku",
+                            "values": [
+                                1.02,
+                                1.04,
+                                1.06,
+                                1.08,
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "CurrentCritDamage": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "10–25 (Poziom 1–18) (+3% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% mocy umiejętności",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "PassiveExecuteThreshold": {
+                    "text": "70–160 (Poziom 1–18) (+20% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% mocy umiejętności",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxDamage": {
+                    "text": "75–160 (Poziom 1–18) (+110% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% mocy umiejętności",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveADRatio": [
+                            1.07,
+                            1.09,
+                            1.11,
+                            1.13,
+                            1.15
+                        ],
+                        "ExcessAttackSpeedToADMult": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamageThatCanCrit": {
+                            "text": "22/26/30/34/38 (+107/109/111/113/115% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        26,
+                                        30,
+                                        34,
+                                        38
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "107/109/111/113/115% obrażeń od ataku",
+                                    "values": [
+                                        1.07,
+                                        1.09,
+                                        1.11,
+                                        1.13,
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri wystrzeliwuje serię 7 pocisków, które zadają 22/26/30/34/38 (+107/109/111/113/115% obrażeń od ataku) pkt. obrażeń fizycznych pierwszemu trafionemu wrogowi. Ta umiejętność jest traktowana jak atak.",
+                    "markup": "Zeri wystrzeliwuje serię <number of=\"NumberOfMissiles\">7</number> pocisków, które zadają <physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+107/109/111/113/115% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> pierwszemu trafionemu wrogowi. Ta umiejętność jest traktowana jak atak."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriQMis",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpowered",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierce",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        825
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierce",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZeriW",
+            "name": "Laserowy Wstrząs",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Zeri wystrzeliwuje impuls elektryczny, który spowalnia pierwszego trafionego wroga i zadaje mu obrażenia. Jeśli impuls trafi w ścianę, zmienia się w wiązkę laserową dalekiego zasięgu.",
+            "description": "Zeri wystrzeliwuje elektryczny impuls, który zadaje 30/70/110/150/190 (+100% obrażeń od ataku) (+50% mocy umiejętności) pkt. obrażeń fizycznych pierwszemu trafionemu wrogowi i spowalnia go o 30/35/40/45/50% na 2 sek.\nJeśli impuls trafi w teren, zmienia się w wiązkę laserową, która wywołuje te same efekty na określonym obszarze oraz trafia krytycznie bohaterów i potwory, zadając im 45/105/165/225/285 (+150% obrażeń od ataku) (+75% mocy umiejętności) pkt. obrażeń fizycznych.",
+            "details": "Czas rzucenia tej umiejętności skaluje się w dół wraz z prędkością ataku.\nWzmocnione obrażenia skalują się z obrażeniami trafienia krytycznego z 50% skuteczności.",
+            "markup": "Zeri wystrzeliwuje elektryczny impuls, który zadaje <physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% obrażeń od ataku) (+50% mocy umiejętności)</number> pkt. obrażeń fizycznych</physicalDamage> pierwszemu trafionemu wrogowi i <status>spowalnia</status> go o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> na <number of=\"SlowDuration\">2</number> sek.<br><br>Jeśli impuls trafi w teren, zmienia się w wiązkę laserową, która wywołuje te same efekty na określonym obszarze oraz trafia krytycznie bohaterów i potwory, zadając im <physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% obrażeń od ataku) (+75% mocy umiejętności)</number> pkt. obrażeń fizycznych</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "30/70/110/150/190"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "ASpeedCastTimeScalarPerHundrethSecond": [
+                    0.09
+                ],
+                "BaseCastTime": [
+                    0.55
+                ],
+                "BeamCastTime": [
+                    0.85
+                ],
+                "BeamWidth": [
+                    200
+                ],
+                "CriticalEffectiveness": [
+                    0.5
+                ],
+                "Damage": [
+                    30,
+                    70,
+                    110,
+                    150,
+                    190
+                ],
+                "MinCastTime": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "WallBeamRange": [
+                    1500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/70/110/150/190 (+100% obrażeń od ataku) (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                70,
+                                110,
+                                150,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "WallDamage": {
+                    "text": "45/105/165/225/285 (+150% obrażeń od ataku) (+75% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% obrażeń od ataku",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% obrażeń od ataku",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% mocy umiejętności",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap*crit damage",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "30/70/110/150/190",
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "30/70/110/150/190 (+100% obrażeń od ataku) (+100% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        70,
+                                        110,
+                                        150,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% obrażeń od ataku",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% mocy umiejętności",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "WallDamage": {
+                            "text": "45/105/165/225/285 (+150% obrażeń od ataku) (+150% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% obrażeń od ataku",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "100% obrażeń od ataku",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% mocy umiejętności",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit damage",
+                                    "text": "100% mocy umiejętności",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "30/70/110/150/190",
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri wystrzeliwuje elektryczny impuls, który zadaje 30/70/110/150/190 (+100% obrażeń od ataku) (+100% mocy umiejętności) pkt. obrażeń fizycznych pierwszemu trafionemu wrogowi i spowalnia go o 30/35/40/45/50% na 2 sek.\nJeśli impuls trafi w teren, zmienia się w wiązkę laserową, która wywołuje te same efekty na określonym obszarze oraz trafia krytycznie bohaterów i potwory, zadając im 45/105/165/225/285 (+150% obrażeń od ataku) (+150% mocy umiejętności) pkt. obrażeń fizycznych.",
+                    "markup": "Zeri wystrzeliwuje elektryczny impuls, który zadaje <physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% obrażeń od ataku) (+100% mocy umiejętności)</number> pkt. obrażeń fizycznych</physicalDamage> pierwszemu trafionemu wrogowi i <status>spowalnia</status> go o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> na <number of=\"SlowDuration\">2</number> sek.<br><br>Jeśli impuls trafi w teren, zmienia się w wiązkę laserową, która wywołuje te same efekty na określonym obszarze oraz trafia krytycznie bohaterów i potwory, zadając im <physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% obrażeń od ataku) (+150% mocy umiejętności)</number> pkt. obrażeń fizycznych</physicalDamage>."
+                }
+            },
+            "castTime": 0.55,
+            "missiles": [
+                {
+                    "spell": "ZeriW",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "wallDetection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZeriE",
+            "name": "Iskrząca Moc",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerie.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "cost": [
+                90,
+                85,
+                80,
+                75,
+                70
+            ],
+            "costText": "90/85/80/75/70 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Zeri doskakuje na krótki dystans i ładuje Szybką Serię, aby przebijać wrogów. W czasie tego ruchu przeskoczy i prześlizgnie się nad każdym napotkanym elementem terenu.",
+            "description": "Zeri doskakuje na krótki dystans, przeskakując nad każdym napotkanym elementem terenu, co znacznie zwiększa zasięg jej doskoku. Przez kolejne 5 sek. pociski umiejętności Szybka Seria przebijają wrogów, zadając 80/85/90/95/100% obrażeń kolejnym wrogom i dodatkowe 22/24/26/28/30 (+20% mocy umiejętności) (+22/24/26/28/30 × szansa na trafienie krytyczne) (+20% mocy umiejętności × szansa na trafienie krytyczne) pkt. obrażeń magicznych przy trafieniu pierwszemu trafionemu celowi.\nTrafienie wroga atakiem skraca czas odnowienia tej umiejętności o 0.5 sek. Trafienie krytyczne skróci czas odnowienia o 1.5 sek.",
+            "details": "Obrażenia przy trafieniu są zwiększone przez szansę na trafienie krytyczne Zeri i jej obrażenia trafienia krytycznego ze skutecznością 100%.\nPrzebicie może trafiać krytycznie, ale nie nakłada efektów przy trafieniu.",
+            "markup": "Zeri doskakuje na krótki dystans, przeskakując nad każdym napotkanym elementem terenu, co znacznie zwiększa zasięg jej doskoku. Przez kolejne <number of=\"BuffDuration\">5</number> sek. pociski umiejętności <spellName>Szybka Seria</spellName> przebijają wrogów, zadając <number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number> obrażeń kolejnym wrogom i dodatkowe <magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+20% mocy umiejętności) (+22/24/26/28/30 × szansa na trafienie krytyczne) (+20% mocy umiejętności × szansa na trafienie krytyczne)</number> pkt. obrażeń magicznych</magicDamage> przy trafieniu pierwszemu trafionemu celowi. <br><br>Trafienie wroga atakiem skraca czas odnowienia tej umiejętności o <number of=\"CDReductionPerHit\">0.5</number> sek. Trafienie krytyczne skróci czas odnowienia o <number of=\"CritCDReductionPerHit\">1.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia procentowe",
+                    "text": "80/85/90/95/100%"
+                },
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "24/22.5/21/19.5/18"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "90/85/80/75/70"
+                }
+            ],
+            "values": {
+                "BonusAPRatio": [
+                    0.2
+                ],
+                "BonusDamageBase": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CDReductionModNonChamp": [
+                    1
+                ],
+                "CDReductionPerHit": [
+                    0.5
+                ],
+                "CritCDReductionPerHit": [
+                    1.5
+                ],
+                "CritScalingMod": [
+                    1
+                ],
+                "IndicatorRevealTime": [
+                    0.75
+                ],
+                "MaxDistance": [
+                    300
+                ],
+                "MaxDistanceOverWalls": [
+                    3000
+                ],
+                "MediumHopAnimCutoff": [
+                    550
+                ],
+                "NumberOfPierceShots": [
+                    3
+                ],
+                "PenDamagePercent": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "RevealRangeOverWalls": [
+                    1500
+                ],
+                "ShortHopAnimCutoff": [
+                    250
+                ]
+            },
+            "formulas": {
+                "BonusDamageTotal": {
+                    "text": "22/24/26/28/30 (+20% mocy umiejętności) (+22/24/26/28/30 × szansa na trafienie krytyczne) (+20% mocy umiejętności × szansa na trafienie krytyczne)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% mocy umiejętności",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-20% mocy umiejętności × szansa na trafienie krytyczne",
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "40% mocy umiejętności × szansa na trafienie krytyczne",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22/-24/-26/-28/-30 × szansa na trafienie krytyczne",
+                            "values": [
+                                -22,
+                                -24,
+                                -26,
+                                -28,
+                                -30
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44/48/52/56/60 × szansa na trafienie krytyczne",
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "600 (+100% prędkości ruchu)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% prędkości ruchu",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{93e3e1a0}": {
+                    "text": "600 (+100% prędkości ruchu)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% prędkości ruchu",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusAPRatio": [
+                            0.3
+                        ],
+                        "CDReductionPerHit": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamageTotal": {
+                            "text": "22/24/26/28/30 (+30% mocy umiejętności) (+22/24/26/28/30 × szansa na trafienie krytyczne) (+30% mocy umiejętności × szansa na trafienie krytyczne)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% mocy umiejętności",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-30% mocy umiejętności × szansa na trafienie krytyczne",
+                                    "values": [
+                                        -0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "60% mocy umiejętności × szansa na trafienie krytyczne",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22/-24/-26/-28/-30 × szansa na trafienie krytyczne",
+                                    "values": [
+                                        -22,
+                                        -24,
+                                        -26,
+                                        -28,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "44/48/52/56/60 × szansa na trafienie krytyczne",
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri doskakuje na krótki dystans, przeskakując nad każdym napotkanym elementem terenu, co znacznie zwiększa zasięg jej doskoku. Przez kolejne 5 sek. pociski umiejętności Szybka Seria przebijają wrogów, zadając 80/85/90/95/100% obrażeń kolejnym wrogom i dodatkowe 22/24/26/28/30 (+30% mocy umiejętności) (+22/24/26/28/30 × szansa na trafienie krytyczne) (+30% mocy umiejętności × szansa na trafienie krytyczne) pkt. obrażeń magicznych przy trafieniu pierwszemu trafionemu celowi.\nTrafienie wroga atakiem skraca czas odnowienia tej umiejętności o 1 sek. Trafienie krytyczne skróci czas odnowienia o 1.5 sek.",
+                    "markup": "Zeri doskakuje na krótki dystans, przeskakując nad każdym napotkanym elementem terenu, co znacznie zwiększa zasięg jej doskoku. Przez kolejne <number of=\"BuffDuration\">5</number> sek. pociski umiejętności <spellName>Szybka Seria</spellName> przebijają wrogów, zadając <number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number> obrażeń kolejnym wrogom i dodatkowe <magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+30% mocy umiejętności) (+22/24/26/28/30 × szansa na trafienie krytyczne) (+30% mocy umiejętności × szansa na trafienie krytyczne)</number> pkt. obrażeń magicznych</magicDamage> przy trafieniu pierwszemu trafionemu celowi. <br><br>Trafienie wroga atakiem skraca czas odnowienia tej umiejętności o <number of=\"CDReductionPerHit\">1</number> sek. Trafienie krytyczne skróci czas odnowienia o <number of=\"CritCDReductionPerHit\">1.5</number> sek."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "wallDetection",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ZeriR",
+            "name": "Piorunujący Strzał",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerir.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                75,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Zeri uwalnia kumulację elektryczności i się przeładowuje, zyskując premię do obrażeń i kumulującą się prędkość ruchu, która się regeneruje i wzmacnia przy każdym trafieniu wrogiego bohatera. Podczas przeładowania Szybka Seria zmienia się w szybszy potrójny wystrzał, który tworzy łańcuch wyładowań pomiędzy wrogami.",
+            "description": "Zeri uwalnia kumulację elektryczności, zadając 150/250/350 (+110% mocy umiejętności) (+60% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych pobliskim wrogom. Jeśli trafi wrogiego bohatera, Zeri zyskuje 30% prędkości ataku i 15% prędkości ruchu na 5 sek. Trafienie wrogiego bohatera atakiem lub umiejętnością wydłuża czas trwania tej umiejętności oraz dodaje ładunek przeładowania na 2.5 sek. Trafienia krytyczne dodają 2 dodatkowe ładunki. Każdy ładunek zapewnia 1.5% prędkości ruchu.\nW czasie trwania tego efektu Szybka Seria staje się szybszym potrójnym strzałem, który łańcuchowo zadaje 40% obrażeń od ataku pkt. obrażeń fizycznych pobliskim wrogom.",
+            "details": "Prędkość ataku zwiększa także maksymalną prędkość ataku Zeri. Łańcuch piorunów może trafiać krytycznie, ale nie nakłada efektów przy trafieniu. Nienaładowane ataki nie kumulują się ani nie odświeżają tej umiejętności.\nWydłużenie czasu działania tej umiejętności nie może przekroczyć podstawowego czasu jej działania, który wynosi 5 sek.",
+            "markup": "Zeri uwalnia kumulację elektryczności, zadając <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% mocy umiejętności) (+60% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage> pobliskim wrogom. Jeśli trafi wrogiego bohatera, Zeri zyskuje <attackSpeed><number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number> prędkości ataku</attackSpeed> i <speed><number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">15%</number> prędkości ruchu</speed> na <number of=\"RDuration\">5</number> sek. Trafienie wrogiego bohatera atakiem lub umiejętnością wydłuża czas trwania tej umiejętności oraz dodaje ładunek przeładowania na <number of=\"MaxHyperchargeDuration\">2.5</number> sek. Trafienia krytyczne dodają 2 dodatkowe ładunki. Każdy ładunek zapewnia <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">1.5%</number> prędkości ruchu</speed>.<br><br>W czasie trwania tego efektu <spellName>Szybka Seria</spellName> staje się szybszym potrójnym strzałem, który łańcuchowo zadaje <physicalDamage><number of=\"ChainPhysicalDamage\">40% obrażeń od ataku</number> pkt. obrażeń fizycznych</physicalDamage> pobliskim wrogom.<br><br>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "1.5%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "80/75/70"
+                }
+            ],
+            "values": {
+                "ActiveDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "BaseASPercent": [
+                    0.3
+                ],
+                "BaseBonusMS": [
+                    0.15
+                ],
+                "BonusMagicDamage": [
+                    5,
+                    10,
+                    15
+                ],
+                "ChainADRatio": [
+                    0.4
+                ],
+                "DurationIncreasePerHit": [
+                    2.5
+                ],
+                "MSPercent": [
+                    0.015
+                ],
+                "MaxChainTargets": [
+                    5
+                ],
+                "MaxHyperchargeDuration": [
+                    2.5
+                ],
+                "MaxStacks": [
+                    100000
+                ],
+                "NovaRange": [
+                    825
+                ],
+                "RDuration": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ],
+                "StacksPerHit": [
+                    0
+                ]
+            },
+            "formulas": {
+                "ChainPhysicalDamage": {
+                    "text": "40% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40% obrażeń od ataku",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalActiveDamage": {
+                    "text": "150/250/350 (+110% mocy umiejętności) (+60% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% mocy umiejętności",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "5/10/15 (+15% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% mocy umiejętności",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseBonusMS": [
+                            0.2
+                        ],
+                        "MSPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "Zeri uwalnia kumulację elektryczności, zadając 150/250/350 (+110% mocy umiejętności) (+60% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych pobliskim wrogom. Jeśli trafi wrogiego bohatera, Zeri zyskuje 30% prędkości ataku i 20% prędkości ruchu na 5 sek. Trafienie wrogiego bohatera atakiem lub umiejętnością wydłuża czas trwania tej umiejętności oraz dodaje ładunek przeładowania na 2.5 sek. Trafienia krytyczne dodają 2 dodatkowe ładunki. Każdy ładunek zapewnia 2% prędkości ruchu.\nW czasie trwania tego efektu Szybka Seria staje się szybszym potrójnym strzałem, który łańcuchowo zadaje 40% obrażeń od ataku pkt. obrażeń fizycznych pobliskim wrogom.",
+                    "markup": "Zeri uwalnia kumulację elektryczności, zadając <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% mocy umiejętności) (+60% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage> pobliskim wrogom. Jeśli trafi wrogiego bohatera, Zeri zyskuje <attackSpeed><number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number> prędkości ataku</attackSpeed> i <speed><number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">20%</number> prędkości ruchu</speed> na <number of=\"RDuration\">5</number> sek. Trafienie wrogiego bohatera atakiem lub umiejętnością wydłuża czas trwania tej umiejętności oraz dodaje ładunek przeładowania na <number of=\"MaxHyperchargeDuration\">2.5</number> sek. Trafienia krytyczne dodają 2 dodatkowe ładunki. Każdy ładunek zapewnia <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">2%</number> prędkości ruchu</speed>.<br><br>W czasie trwania tego efektu <spellName>Szybka Seria</spellName> staje się szybszym potrójnym strzałem, który łańcuchowo zadaje <physicalDamage><number of=\"ChainPhysicalDamage\">40% obrażeń od ataku</number> pkt. obrażeń fizycznych</physicalDamage> pobliskim wrogom.<br><br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3
+    },
+    "tags": [
+        "Mobilny",
+        "Obrażenia eksplozywne"
+    ],
+    "since": "12.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02488
+        }
+    ],
+    "attack": {
+        "castTime": 0.237462
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "critical",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

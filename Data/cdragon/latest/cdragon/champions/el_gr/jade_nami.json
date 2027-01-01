@@ -1,0 +1,685 @@
+{
+    "id": 60267,
+    "alias": "Jade_Nami",
+    "name": "Νάμι",
+    "title": "Η Εκλεκτή της Παλίρροιας",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60267.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 17,
+        "armorPerLevel": 4,
+        "attackDamage": 51.1,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.61,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 439,
+        "healthPerLevel": 74,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 348,
+        "manaPerLevel": 43,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NamiPassive",
+            "name": "Ορμητική Παλίρροια",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namipassive.png",
+            "ranks": 1,
+            "summary": "Όταν οι ικανότητες της Νάμι επηρεάζουν σύμμαχους Ήρωες, οι Ήρωες αυτοί αποκτούν αυξημένη Ταχύτητα Κίνησης για μικρό χρονικό διάστημα.",
+            "description": "Όταν οι ικανότητες της Νάμι χτυπούν σύμμαχους Ήρωες, οι Ήρωες αυτοί αποκτούν 40 Ταχύτητα Κίνησης για 1.5 δευτ.",
+            "markup": "Όταν οι ικανότητες της Νάμι χτυπούν σύμμαχους Ήρωες, οι Ήρωες αυτοί αποκτούν <speed><number of=\"FlatMS\">40</number> Ταχύτητα Κίνησης</speed> για <number of=\"BuffDuration\">1.5</number> δευτ.",
+            "values": {
+                "BuffDuration": [
+                    1.5
+                ],
+                "FlatMS": [
+                    40
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NamiQ",
+            "name": "Υδάτινη Φυλακή",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namiq.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Μάνα",
+            "range": [
+                875
+            ],
+            "summary": "Στέλνει μια φυσαλίδα σε μια στοχευμένη περιοχή, η οποία προκαλεί ζημιά και ακινητοποιεί όλους τους εχθρούς κατά την πρόσκρουση.",
+            "description": "Εκτοξεύει μια φούσκα προς μια στοχευμένη περιοχή, η οποία προκαλεί 90/145/200/255/310 (+100% Ισχύος Ικανότητας) Μαγική Ζημιά στους εχθρούς και τους Ακινητοποιεί για 1.5 δευτ.",
+            "markup": "Εκτοξεύει μια φούσκα προς μια στοχευμένη περιοχή, η οποία προκαλεί <magicDamage><number of=\"TotalDamageTT\">90/145/200/255/310 (+100% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> στους εχθρούς και τους Ακινητοποιεί για <number of=\"StunDuration\">1.5</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "90/145/200/255/310"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    255,
+                    310
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "90/145/200/255/310 (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                255,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiQDummyMissile",
+                    "speed": 100,
+                    "width": 5,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiQMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.7,
+                    "castRange": [
+                        1625
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NamiW",
+            "name": "Παλίρροια και Άμπωτη",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namiw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 Μάνα",
+            "range": [
+                725
+            ],
+            "summary": "Εξαπολύει ένα χείμαρρο νερού που αναπηδά μεταξύ των συμμάχων και των αντιπάλων ηρώων, θεραπεύοντας τους συμμάχους και προκαλώντας ζημιά στους εχθρούς.",
+            "description": "Εξαπολύει ένα χείμαρρο νερού που αναπηδά μεταξύ συμμάχων και εχθρών.\nΌταν χτυπάει σύμμαχο: Θεραπεύει 65/95/125/155/185 (+30% Ισχύος Ικανότητας) ζωή και αναπηδά σε έναν κοντινό αντίπαλο Ήρωα.\nΌταν χτυπάει εχθρό: Προκαλεί 70/110/150/190/230 (+50% Ισχύος Ικανότητας) Μαγική Ζημιά και αναπηδά σε έναν κοντινό σύμμαχο Ήρωα.\nΑναπηδά σε κάθε στόχο μόνο μία φορά και χτυπά έως και 3 στόχους. Η ζημιά μειώνεται κατά 15% και η Θεραπεία μειώνεται κατά 15% με κάθε αναπήδηση.",
+            "markup": "Εξαπολύει ένα χείμαρρο νερού που αναπηδά μεταξύ συμμάχων και εχθρών.<br><br><font color='#CCFF99'>Όταν χτυπάει σύμμαχο: </font><healing>Θεραπεύει <number of=\"TotalHeal\">65/95/125/155/185 (+30% Ισχύος Ικανότητας)</number> ζωή</healing> και αναπηδά σε έναν κοντινό αντίπαλο Ήρωα.<br><br><font color='#FF9999'>Όταν χτυπάει εχθρό: </font>Προκαλεί <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και αναπηδά σε έναν κοντινό σύμμαχο Ήρωα.<br><br>Αναπηδά σε κάθε στόχο μόνο μία φορά και χτυπά έως και <number of=\"MaxTargets\">3</number> στόχους. Η ζημιά μειώνεται κατά <number of=\"BounceScaling\" times=\"100\" unit=\"%\">15%</number> και η Θεραπεία μειώνεται κατά <number of=\"HealBounceScaling\" times=\"100\" unit=\"%\">15%</number> με κάθε αναπήδηση.",
+            "levelUp": [
+                {
+                    "name": "Θεραπεία",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Ζημιά",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BaseHeal": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BounceScaling": [
+                    0.15
+                ],
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "HealAPRatio": [
+                    0.3
+                ],
+                "HealBounceScaling": [
+                    0.15
+                ],
+                "MaxTargets": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "65/95/125/155/185 (+30% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiWAlly",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWEnemy",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWMissileAlly",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWMissileEnemy",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NamiE",
+            "name": "Ευλογία της Εκλεκτής της Παλίρροιας",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namie.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Μάνα",
+            "range": [
+                800
+            ],
+            "summary": "Ενισχύει έναν σύμμαχο Ήρωα για σύντομο χρονικό διάστημα. Οι βασικές επιθέσεις και ικανότητες του συμμάχου προκαλούν μπόνους Μαγική Ζημιά και επιβραδύνουν τον στόχο του.",
+            "description": "Ενισχύει έναν σύμμαχο Ήρωα για 6 δευτερόλεπτα ή 3 βασικές επιθέσεις. Οι βασικές επιθέσεις του συμμάχου προκαλούν 25/40/55/70/85 (+20% Ισχύος Ικανότητας) μπόνους Μαγική Ζημιά και Επιβραδύνουν τον στόχο κατά 15/20/25/30/35% για 1 δευτ.",
+            "markup": "Ενισχύει έναν σύμμαχο Ήρωα για <number of=\"BuffDuration\">6</number> δευτερόλεπτα ή <number of=\"HitCount\">3</number> βασικές επιθέσεις. Οι βασικές επιθέσεις του συμμάχου προκαλούν <magicDamage><number of=\"TotalDamage\">25/40/55/70/85 (+20% Ισχύος Ικανότητας)</number> μπόνους Μαγική Ζημιά</magicDamage> και <status>Επιβραδύνουν</status> τον στόχο κατά <number of=\"BaseSlow\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> για <number of=\"SlowDuration\">1</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BaseSlow": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "DamageRatio": [
+                    0.2
+                ],
+                "HitCount": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+20% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% Ισχύος Ικανότητας",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NamiR",
+            "name": "Παλιρροϊκό Κύμα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                2550
+            ],
+            "summary": "Καλεί ένα πελώριο Παλιρροϊκό Κύμα που υψώνει στον αέρα, επιβραδύνει και προκαλεί ζημιά στους εχθρούς.",
+            "description": "Καλεί ένα Παλιρροϊκό Κύμα από τη θέση της Νάμι.\nΤο Παλιρροϊκό Κύμα Εκτοξεύει στον αέρα τους εχθρούς και τους Επιβραδύνει κατά 50/60/70%, προκαλώντας 150/250/350 (+70% Ισχύος Ικανότητας) Μαγική Ζημιά. Η διάρκεια της Επιβράδυνσης αυξάνεται ανάλογα με την απόσταση που καλύπτει το Παλιρροϊκό Κύμα, με ελάχιστη διάρκεια 2 δευτ. και μέγιστη διάρκεια 4 δευτ.",
+            "markup": "Καλεί ένα <spellName>Παλιρροϊκό Κύμα</spellName> από τη θέση της Νάμι. <br><br>Το <spellName>Παλιρροϊκό Κύμα</spellName> <status>Εκτοξεύει στον αέρα</status> τους εχθρούς και τους <status>Επιβραδύνει</status> κατά <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number>, προκαλώντας <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>. Η διάρκεια της <status>Επιβράδυνσης</status> αυξάνεται ανάλογα με την απόσταση που καλύπτει το <spellName>Παλιρροϊκό Κύμα</spellName>, με ελάχιστη διάρκεια <number of=\"MinSlowDuration\">2</number> δευτ. και μέγιστη διάρκεια <number of=\"MaxSlowDuration\">4</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "50/60/70%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DistToSlowRatio": [
+                    0.002
+                ],
+                "KnockupDuration": [
+                    0.5
+                ],
+                "MaxSlowDuration": [
+                    4
+                ],
+                "MinSlowDuration": [
+                    2
+                ],
+                "PassiveUpdateAreaLength": [
+                    200
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% Ισχύος Ικανότητας",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiRMissile",
+                    "speed": 850,
+                    "width": 250,
+                    "castRange": [
+                        2750
+                    ]
+                }
+            ],
+            "castRange": [
+                2200
+            ],
+            "displayRange": [
+                2550
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Προστασία συμμάχου",
+        "Καταστολή Πλήθους"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2795031,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NamiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NamiCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NamiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

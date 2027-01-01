@@ -1,0 +1,683 @@
+{
+    "id": 60103,
+    "alias": "Jade_Ahri",
+    "name": "Ари",
+    "title": "Девятихвостая лиса",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60103.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 440,
+        "healthPerLevel": 80,
+        "healthRegen": 0.9,
+        "healthRegenPerLevel": 0.09,
+        "magicResist": 30,
+        "mana": 280,
+        "manaPerLevel": 50,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AhriPassive",
+            "name": "Похищение сущности",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_souleater.png",
+            "ranks": 1,
+            "summary": "Получает заряд Похищения сущности, поражая врага умением. После накопления макс. зар. следующее умение восстанавливает здоровье Ари.",
+            "description": "Поражая врагов умениями, Ари получает заряд Похищения сущности (макс. 3 за умение). После накопления 9 зар. ее следующее умение поглощает заряды, восстанавливая 3–20 (Уровень 1–18) (+9% силы умений) здоровья за пораженного врага.",
+            "markup": "Поражая врагов умениями, Ари получает заряд <spellName>Похищения сущности</spellName> (макс. 3 за умение). После накопления <number of=\"MaxStacks\">9</number> зар. ее следующее умение поглощает заряды, восстанавливая <healing><number of=\"{29c2c1eb}\">3–20 (Уровень 1–18) (+9% силы умений)</number> здоровья</healing> за пораженного врага.",
+            "values": {
+                "HealAPRatio": [
+                    0.09
+                ],
+                "MaxStacks": [
+                    9
+                ]
+            },
+            "formulas": {
+                "{29c2c1eb}": {
+                    "text": "3–20 (Уровень 1–18) (+9% силы умений)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% силы умений",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AhriQ",
+            "name": "Сфера обмана",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_orbofdeception.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Мана",
+            "range": [
+                970
+            ],
+            "summary": "Ари выпускает сферу, наносящую маг. урон всем врагам на пути, пока летит вперед, и чистый урон по пути назад.",
+            "description": "Ари выпускает сферу, наносящую 40/65/90/115/140 (+32.5% силы умений) ед. маг. урона всем врагам на пути, пока летит от Ари, и 40/65/90/115/140 (+32.5% силы умений) ед. чистого урона по пути назад.",
+            "markup": "Ари выпускает сферу, наносящую <magicDamage><number of=\"TotalDamage\">40/65/90/115/140 (+32.5% силы умений)</number> ед. маг. урона</magicDamage> всем врагам на пути, пока летит от Ари, и <trueDamage><number of=\"TotalDamage\">40/65/90/115/140 (+32.5% силы умений)</number> ед. чистого урона</trueDamage> по пути назад.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+32.5% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "32.5% силы умений",
+                            "values": [
+                                0.325
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriQ_Missile",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 100,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_AhriQ_Return",
+                    "movement": "accelerating",
+                    "speed": 60,
+                    "width": 100,
+                    "minSpeed": 60,
+                    "maxSpeed": 2600,
+                    "acceleration": 1900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AhriW",
+            "name": "Лисий огонь",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_foxfire.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Мана",
+            "range": [
+                700
+            ],
+            "summary": "Ари выпускает 3 огонька, нацеливающихся на ближайших врагов и атакующих их.",
+            "description": "Ари выпускает 3 огонька, стремящиеся к ближайшим врагам и наносящие им 40/65/90/115/140 (+40% силы умений) ед. маг. урона (все огоньки после первого наносят 12/19.5/27/34.5/42 (+12% силы умений) ед. урона).",
+            "markup": "Ари выпускает 3 огонька, стремящиеся к ближайшим врагам и наносящие им <magicDamage><number of=\"TotalDamage\">40/65/90/115/140 (+40% силы умений)</number> ед. маг. урона</magicDamage> (все огоньки после первого наносят <magicDamage><number of=\"HalfDamage\">12/19.5/27/34.5/42 (+12% силы умений)</number> ед. урона</magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "SecondaryHitMod": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "HalfDamage": {
+                    "text": "12/19.5/27/34.5/42 (+12% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                19.5,
+                                27,
+                                34.5,
+                                42
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% силы умений",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriW_Missile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                },
+                {
+                    "spell": "Jade_AhriW_MissileTwo",
+                    "movement": "variable",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AhriE",
+            "name": "Очарование",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_charm.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                65,
+                80,
+                95,
+                110
+            ],
+            "costText": "50/65/80/95/110 Мана",
+            "range": [
+                975
+            ],
+            "summary": "Ари посылает воздушный поцелуй, наносящий урон и очаровывающий первого пораженного врага. Цель ненадолго получает больше урона от Ари.",
+            "description": "Ари посылает воздушный поцелуй, наносящий 60/90/120/150/180 (+35% силы умений) ед. маг. урона и очаровывающий первого пораженного врага на 1/1.25/1.5/1.75/2 сек. Цель получает на 20% больше урона от Ари в течение 6 сек.",
+            "markup": "Ари посылает воздушный поцелуй, наносящий <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+35% силы умений)</number> ед. маг. урона</magicDamage> и <status>очаровывающий</status> первого пораженного врага на <number of=\"CharmDuration\">1/1.25/1.5/1.75/2</number> сек. Цель получает на <number of=\"DamageAmp\" unit=\"%\">20%</number> больше урона от Ари в течение <number of=\"DamageAmpDuration\">6</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Продолжительность",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CharmDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ],
+                "DamageAmp": [
+                    20
+                ],
+                "DamageAmpDuration": [
+                    6
+                ],
+                "SlowPercent": [
+                    -0.65
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+35% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% силы умений",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriE_Missile",
+                    "speed": 1550,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AhriR",
+            "name": "Призрачный рывок",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_spiritrush.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                450
+            ],
+            "summary": "Ари совершает рывок вперед и стреляет молниями душ, нанося урон 3 ближайшим врагам (приоритет чемпионам). Призрачный рывок можно использовать до 3 р. до перезарядки умения.",
+            "description": "Ари проворно совершает рывок, поражая молниями душ 3 ближайших врагов (приоритет чемпионам). Каждая наносит 70/110/150 (+30% силы умений) ед. маг. урона. Призрачный рывок можно применять повторно до 2 р. в течение 10 сек.",
+            "markup": "Ари проворно совершает рывок, поражая молниями душ 3 ближайших врагов (приоритет чемпионам). Каждая наносит <magicDamage><number of=\"TotalDamage\">70/110/150 (+30% силы умений)</number> ед. маг. урона</magicDamage>. <spellName>Призрачный рывок</spellName> можно <recast>применять повторно</recast> до 2 р. в течение <number of=\"RecastDuration\">10</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/110/150"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150
+                ],
+                "RecastDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150 (+30% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriR_Missile",
+                    "speed": 1400,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Подвижность",
+        "Взрывной"
+    ],
+    "attack": {
+        "castTime": 0.2994012,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AhriBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AhriCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AhriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

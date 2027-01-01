@@ -1,0 +1,741 @@
+{
+    "id": 60035,
+    "alias": "Jade_Shaco",
+    "name": "Shaco",
+    "title": "Tên Hề Quỷ",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60035.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 525,
+        "healthPerLevel": 84,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 40,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 350,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShacoPassive",
+            "name": "Đâm Lén",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_carefulstrikes.png",
+            "ranks": 1,
+            "summary": "Đòn Đánh và kỹ năng của Shaco gây thêm sát thương khi tấn công từ phía sau.",
+            "description": "Các đòn Đánh và kỹ năng của Shaco gây thêm 20% sát thương khi tấn công từ phía sau.",
+            "markup": "Các đòn Đánh và kỹ năng của Shaco gây thêm <number of=\"BonusDamagePercent\" times=\"100\" unit=\"%\">20%</number> sát thương khi tấn công từ phía sau.",
+            "values": {
+                "BonusDamagePercent": [
+                    0.2
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShacoDeceive",
+            "name": "Lừa Gạt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_maniacalcloak2.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "costText": "90/80/70/60/50 Năng Lượng",
+            "range": [
+                400
+            ],
+            "summary": "Shaco trở nên tàng hình và dịch chuyển đến vị trí mục tiêu. Đòn đánh tiếp theo của hắn chắc chắn sẽ chí mạng.",
+            "description": "Shaco dịch chuyển đến vị trí gần đó và trở nên Tàng Hình trong 3.5 giây.\nĐòn đánh thường tiếp theo của hắn trong 6 giây tới sẽ chí mạng, gây 140/160/180/200/220% sát thương.",
+            "details": "Đơn vị Vô Hình sẽ không thể bị lộ diện bởi trụ hay Tầm Nhìn Chuẩn.",
+            "markup": "Shaco dịch chuyển đến vị trí gần đó và trở nên <keywordStealth>Tàng Hình</keywordStealth> trong <number of=\"StealthDuration\">3.5</number> giây.<br><br>Đòn đánh thường tiếp theo của hắn trong <number of=\"EnhancedAttackDuration\">6</number> giây tới sẽ chí mạng, gây <number of=\"{80835cbf}\" times=\"100\" unit=\"%\">140/160/180/200/220%</number> sát thương.<br>",
+            "levelUp": [
+                {
+                    "name": "Sát thương chí mạng",
+                    "text": "140/160/180/200/220%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "90/80/70/60/50"
+                }
+            ],
+            "values": {
+                "CritDamageBonus": [
+                    -0.6,
+                    -0.4,
+                    -0.2,
+                    0,
+                    0.2
+                ],
+                "CritDamageBonusLevelUpTooltip": [
+                    140,
+                    160,
+                    180,
+                    200,
+                    220
+                ],
+                "EnhancedAttackDuration": [
+                    6
+                ],
+                "StealthDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "{80835cbf}": {
+                    "text": "140/160/180/200/220%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.6,
+                                -0.4,
+                                -0.2,
+                                0,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShacoJackInTheBox",
+            "name": "Hộp Hề Ma Quái",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_deathward.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "range": [
+                425
+            ],
+            "summary": "Shaco tạo ra một Hộp Hề Ma Quái sống động tại vị trí mục tiêu, hộp hề sẽ chờ đợi, tàng hình, gây Hoảng Sợ lên các đơn vị ở gần và tấn công chúng khi có kẻ đến gần.",
+            "description": "Shaco tạo ra một hộp bẫy tự Tàng Hình sau 2 giây và tồn tại trong 60 giây. Nó kích hoạt khi có kẻ địch đến gần, gây Hoảng Sợ những kẻ địch ở gần trong 0.5/0.75/1/1.25/1.5 giây.\nKhi được kích hoạt, bẫy sẽ tấn công những kẻ địch ở gần trong 5 giây, gây 35/50/65/80/95 (+20% SMPT) sát thương phép.",
+            "markup": "Shaco tạo ra một hộp bẫy tự <keywordStealth>Tàng Hình</keywordStealth> sau <number of=\"StealthTImer\">2</number> giây và tồn tại trong <number of=\"TrapDuration\">60</number> giây. Nó kích hoạt khi có kẻ địch đến gần, gây <status>Hoảng Sợ</status> những kẻ địch ở gần trong <number of=\"FearDuration\">0.5/0.75/1/1.25/1.5</number> giây.<br><br>Khi được kích hoạt, bẫy sẽ tấn công những kẻ địch ở gần trong <number of=\"TrapTriggeredLifetime\">5</number> giây, gây <magicDamage><number of=\"{77ed806c}\">35/50/65/80/95 (+20% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "35/50/65/80/95"
+                },
+                {
+                    "name": "Thời gian Hoảng Sợ",
+                    "text": "0.5/0.75/1/1.25/1.5"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BoxAPScaling_Jade": [
+                    0.2
+                ],
+                "BoxBaseDamage_Jade": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "BoxBonusHP": [
+                    0,
+                    100,
+                    200,
+                    300,
+                    400
+                ],
+                "FearDuration": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "StealthTImer": [
+                    2
+                ],
+                "TrapDuration": [
+                    60
+                ],
+                "TrapTriggeredLifetime": [
+                    5
+                ]
+            },
+            "formulas": {
+                "{77ed806c}": {
+                    "text": "35/50/65/80/95 (+20% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShacoBoxSpell",
+                    "speed": 1500,
+                    "castRange": [
+                        450
+                    ]
+                }
+            ],
+            "castRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShacoTwoShivPoison",
+            "name": "Dao Độc",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_incrediblyprecise.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "range": [
+                625
+            ],
+            "summary": "Dao của Shaco có nội tại đầu độc các mục tiêu khi trúng đòn, làm chậm chúng và áp dụng một xác suất đánh trượt lên lính. Hắn có thể phóng Dao của mình để gây sát thương và đầu độc mục tiêu.",
+            "description": "Nội Tại: Khi Kỹ Năng này đang sẵn sàng, Đòn Đánh của Shaco Làm Chậm mục tiêu đi 10/15/20/25/30% trong 2 giây. Đồng thời giảm cơ hội đánh trúng của lính đi 20/22.5/25/27.5/30% trong 2 giây.\nKích Hoạt: Shaco phóng một lưỡi dao, gây 50/90/130/170/210 (+100% SMPT) (+100% SMCK cộng thêm) sát thương phép lên kẻ địch mục tiêu và Làm Chậm 10/15/20/25/30% trong 3 giây.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Khi Kỹ Năng này đang sẵn sàng, Đòn Đánh của Shaco <status>Làm Chậm</status> mục tiêu đi <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">10/15/20/25/30%</number> trong <number of=\"SlowDurationPassive\">2</number> giây. Đồng thời giảm cơ hội đánh trúng của lính đi <number of=\"MissChance\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> trong <number of=\"SlowDurationPassive\">2</number> giây.<br><br><spellActive>Kích Hoạt:</spellActive> Shaco phóng một lưỡi dao, gây <magicDamage><number of=\"TotalDamage\">50/90/130/170/210 (+100% SMPT) (+100% SMCK cộng thêm)</number> sát thương phép</magicDamage> lên kẻ địch mục tiêu và <status>Làm Chậm</status> <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">10/15/20/25/30%</number> trong <number of=\"SlowDurationActive\">3</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Dao",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Xác Suất Đánh Trượt",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "MissChance": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "SlowAmount": [
+                    -0.1,
+                    -0.15,
+                    -0.2,
+                    -0.25,
+                    -0.3
+                ],
+                "SlowDurationActive": [
+                    3
+                ],
+                "SlowDurationPassive": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/90/130/170/210 (+100% SMPT) (+100% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShacoTwoShivPoison",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShacoHallucinateFull",
+            "name": "Phân Thân",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_hallucinogenbomb.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                200
+            ],
+            "summary": "Shaco tạo ra một ảo ảnh của chính mình ở gần hắn, ảo ảnh có thể tấn công những kẻ địch ở gần. Khi bị tiêu diệt, nó phát nổ, gây sát thương lên những kẻ địch ở gần.",
+            "description": "Shaco biến mất trong chốc lát và xuất hiện lại cùng một phân thân tồn tại trong tối đa 18 giây. Phân thân gây 75% sát thương của Shaco và chịu thêm 50% sát thương.\nKhi bị tiêu diệt, phân thân phát nổ, gây 300/450/600 (+100% SMPT) sát thương phép lên những kẻ địch ở gần.",
+            "details": "Bạn có thể điều khiển phân thân bằng cách sử dụng phím Alt cùng chuột phải, hoặc Tái Kích Hoạt Kỹ Năng này.",
+            "markup": "Shaco biến mất trong chốc lát và xuất hiện lại cùng một phân thân tồn tại trong tối đa <number of=\"CloneLifetime\">18</number> giây. Phân thân gây <number of=\"CloneAADamagePercent\" times=\"100\" unit=\"%\">75%</number> sát thương của Shaco và chịu thêm <number of=\"{76c2c8d6}\" times=\"100\" unit=\"%\">50%</number> sát thương.<br><br>Khi bị tiêu diệt, phân thân phát nổ, gây <magicDamage><number of=\"ExplosionTotalDamage\">300/450/600 (+100% SMPT)</number> sát thương phép</magicDamage> lên những kẻ địch ở gần.",
+            "levelUp": [
+                {
+                    "name": "Sát thương khi chết",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "CloneAADamagePercent": [
+                    0.75
+                ],
+                "CloneIncomingDamagePercent": [
+                    1.5
+                ],
+                "CloneLifetime": [
+                    18
+                ],
+                "ExplosionBaseDamage": [
+                    300,
+                    450,
+                    600
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "TeleportRange": [
+                    150
+                ]
+            },
+            "formulas": {
+                "ExplosionTotalDamage": {
+                    "text": "300/450/600 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{76c2c8d6}": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_ShacoHallucinateGuide",
+                    "name": "Hướng Dẫn Phân Thân",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/shaco_hallucinogenbomb_r.png",
+                    "ranks": 3,
+                    "costText": "Không Tiêu hao",
+                    "range": [
+                        20000
+                    ],
+                    "description": "Shaco ra lệnh cho phân thân di chuyển đến vị trí chỉ định hoặc tấn công kẻ địch mục tiêu.\nPhân thân này tồn tại tối đa 18 giây và sẽ phát nổ khi bị tiêu diệt, gây 300/450/600 (+100% SMPT) sát thương phép lên kẻ địch xung quanh.\nPhân thân gây 75% sát thương của Shaco và nhận thêm 150% sát thương.\nCó thể điều khiển phân thân bằng cách giữ phím Alt và sử dụng chuột phải.",
+                    "markup": "Shaco ra lệnh cho phân thân di chuyển đến vị trí chỉ định hoặc tấn công kẻ địch mục tiêu.<br><br>Phân thân này tồn tại tối đa <number of=\"Jade_ShacoHallucinateFull:CloneLifetime\">18</number> giây và sẽ phát nổ khi bị tiêu diệt, gây <magicDamage><number of=\"Jade_ShacoHallucinateFull:ExplosionTotalDamage\">300/450/600 (+100% SMPT)</number> sát thương phép</magicDamage> lên kẻ địch xung quanh.<br><br>Phân thân gây <number of=\"Jade_ShacoHallucinateFull:CloneAADamagePercent\" times=\"100\" unit=\"%\">75%</number> sát thương của Shaco và nhận thêm <number of=\"Jade_ShacoHallucinateFull:CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">150%</number> sát thương.<br><br>Có thể điều khiển phân thân bằng cách giữ phím Alt và sử dụng chuột phải.",
+                    "formulas": {
+                        "Jade_ShacoHallucinateFull:CloneAADamagePercent": {
+                            "text": "0.75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:CloneIncomingDamagePercent": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:CloneLifetime": {
+                            "text": "18",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:ExplosionTotalDamage": {
+                            "text": "300/450/600 (+100% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        450,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% SMPT",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "area",
+                    "isChannel": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Tàng Hình",
+        "Triệu Hồi"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShacoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShacoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShacoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

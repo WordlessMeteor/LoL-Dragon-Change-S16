@@ -1,0 +1,804 @@
+{
+    "id": 86,
+    "alias": "Garen",
+    "name": "Garen",
+    "title": "Potęga Demacii",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/86.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.65,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 690,
+        "healthPerLevel": 98,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "moveSpeed": 340,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GarenPassive",
+            "name": "Wytrwałość",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_passive.png",
+            "ranks": 1,
+            "summary": "Jeśli Garen przez pewien czas nie otrzyma obrażeń od wrogów i nie zostanie trafiony ich umiejętnościami, zaczyna regenerować pewien procent całkowitego zdrowia co sekundę.",
+            "description": "Garen regeneruje 1.5–10.1% (Poziom 1–18) maks. zdrowia co 5 sek., jeśli nie otrzymał obrażeń lub nie został trafiony wrogimi umiejętnościami przez ostatnie 8 sek.",
+            "details": "Obrażenia od stworów i niepotężnych potworów z dżungli nie przerywają regeneracji.",
+            "markup": "Garen regeneruje <healing><number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (Poziom 1–18)</number> maks. zdrowia</healing> co 5 sek., jeśli nie otrzymał obrażeń lub nie został trafiony wrogimi umiejętnościami przez ostatnie <number of=\"DamageTimer\">8</number> sek.",
+            "values": {
+                "DamageTimer": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RegenCalc": {
+                    "text": "1.5–10.1% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023,
+                                0.025,
+                                0.033,
+                                0.041,
+                                0.049,
+                                0.057,
+                                0.065,
+                                0.073,
+                                0.081,
+                                0.085,
+                                0.089,
+                                0.093,
+                                0.097,
+                                0.101
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageTimer": [
+                            4
+                        ]
+                    },
+                    "description": "Garen regeneruje 1.5–10.1% (Poziom 1–18) maks. zdrowia co 5 sek., jeśli nie otrzymał obrażeń lub nie został trafiony wrogimi umiejętnościami przez ostatnie 4 sek.",
+                    "markup": "Garen regeneruje <healing><number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (Poziom 1–18)</number> maks. zdrowia</healing> co 5 sek., jeśli nie otrzymał obrażeń lub nie został trafiony wrogimi umiejętnościami przez ostatnie <number of=\"DamageTimer\">4</number> sek."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GarenQ",
+            "name": "Rozstrzygające Uderzenie",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Darmowa",
+            "range": [
+                300
+            ],
+            "summary": "Garen zyskuje krótkotrwałą premię do prędkości ruchu i uwalnia się od efektów spowalniających, a jego następny atak trafia w czuły punkt, zadając dodatkowe obrażenia i uciszając wroga.",
+            "description": "Garen uwalnia się od efektów spowalniających i zyskuje 35% prędkości ruchu na 1.4/1.95/2.5/3.05/3.6 sek.\nJego następny atak uciszy na 1.5 sek. i zada 30/60/90/120/150 (+150% obrażeń od ataku) pkt. obrażeń fizycznych.",
+            "details": "Wzmocniony atak wygasa po 4.5 sek.\nTa umiejętność aktywuje efekty zaklęć podczas zadawania obrażeń.",
+            "markup": "Garen uwalnia się od efektów <status>spowalniających</status> i zyskuje <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> prędkości ruchu</speed> na <number of=\"MovementSpeedDuration\">1.4/1.95/2.5/3.05/3.6</number> sek.<br><br>Jego następny atak <status>uciszy</status> na <number of=\"SilenceDuration\">1.5</number> sek. i zada <physicalDamage><number of=\"TotalDamage\">30/60/90/120/150 (+150% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Czas działania premii do prędkości ruchu",
+                    "text": "1.4/1.95/2.5/3.05/3.6"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.4,
+                    1.95,
+                    2.5,
+                    3.05,
+                    3.6
+                ],
+                "SilenceDuration": [
+                    1.5
+                ],
+                "tADRatio": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+150% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% obrażeń od ataku",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GarenW",
+            "name": "Odwaga",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19.5,
+                17,
+                14.5,
+                12
+            ],
+            "costText": "Darmowa",
+            "summary": "Garen biernie zwiększa swój pancerz i odporność na magię, gdy zabija wrogów. Może także aktywować tę umiejętność i na krótką chwilę zapewnić sobie ogromny przyrost nieustępliwości i tarczę, po czym otrzyma mniejszą premię do redukcji obrażeń na dłuższy czas.",
+            "description": "Biernie: Garen ma 0.2 za ładunek pkt. dodatkowego pancerza i 0.2 za ładunek pkt. dodatkowej odporności na magię. Zabijanie jednostek przyznaje na stałe 0.2 pkt. pancerza i odporności na magię, maksymalnie do 30 pkt.\nUżycie: Garen zbiera odwagę na 4 sek., zmniejszając otrzymywane obrażenia o 25/29/33/37/41%. Zyskuje również 65/85/105/125/145 (+18% dodatkowego zdrowia) pkt. tarczy i 60% nieustępliwości na 0.75 sek.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Garen ma <scaleArmor><number of=\"ResistsForTooltip\">0.2 za ładunek</number> pkt. dodatkowego pancerza</scaleArmor> i <scaleMR><number of=\"ResistsForTooltip\">0.2 za ładunek</number> pkt. dodatkowej odporności na magię</scaleMR>. Zabijanie jednostek przyznaje na stałe <attention><number of=\"ResistGainOnKillTooltip\">0.2</number> pkt. pancerza i odporności na magię</attention>, maksymalnie do <attention><number of=\"ResistMax\">30</number> pkt.</attention><br><br><spellActive>Użycie:</spellActive> Garen zbiera odwagę na <number of=\"DRDuration\">4</number> sek., zmniejszając otrzymywane obrażenia o <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Zyskuje również <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% dodatkowego zdrowia)</number> pkt. tarczy</shield> i <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> nieustępliwości</slow> na <number of=\"UpfrontDuration\">0.75</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Wytrzymałość tarczy",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "Zmniejszenie obrażeń",
+                    "text": "25/29/33/37/41%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "22/19.5/17/14.5/12"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "BuffCounterPerKill": [
+                    1
+                ],
+                "DRDuration": [
+                    4
+                ],
+                "DRPercent": [
+                    0.25,
+                    0.29,
+                    0.33,
+                    0.37,
+                    0.41
+                ],
+                "EpicMonsterStacks": [
+                    1
+                ],
+                "LargeMonsterStacks": [
+                    1
+                ],
+                "NormalResistKillValue": [
+                    0
+                ],
+                "ResistGainOnKill": [
+                    0.2
+                ],
+                "ResistGainOnKillTooltip": [
+                    0.2
+                ],
+                "ResistMax": [
+                    30
+                ],
+                "ShieldHealthRatio": [
+                    0.18
+                ],
+                "UpfrontDuration": [
+                    0.75
+                ],
+                "UpfrontTenacity": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "ResistsForTooltip": {
+                    "text": "0.2 za ładunek",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.2 za ładunek",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "65/85/105/125/145 (+18% dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "18% dodatkowego zdrowia",
+                            "values": [
+                                0.18
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.4
+                        ]
+                    },
+                    "description": "Biernie: Garen ma 0.2 za ładunek pkt. dodatkowego pancerza i 0.2 za ładunek pkt. dodatkowej odporności na magię. Zabijanie jednostek przyznaje na stałe 0.4 pkt. pancerza i odporności na magię, maksymalnie do 30 pkt.\nUżycie: Garen zbiera odwagę na 4 sek., zmniejszając otrzymywane obrażenia o 25/29/33/37/41%. Zyskuje również 65/85/105/125/145 (+18% dodatkowego zdrowia) pkt. tarczy i 60% nieustępliwości na 0.75 sek.",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Garen ma <scaleArmor><number of=\"ResistsForTooltip\">0.2 za ładunek</number> pkt. dodatkowego pancerza</scaleArmor> i <scaleMR><number of=\"ResistsForTooltip\">0.2 za ładunek</number> pkt. dodatkowej odporności na magię</scaleMR>. Zabijanie jednostek przyznaje na stałe <attention><number of=\"ResistGainOnKillTooltip\">0.4</number> pkt. pancerza i odporności na magię</attention>, maksymalnie do <attention><number of=\"ResistMax\">30</number> pkt.</attention><br><br><spellActive>Użycie:</spellActive> Garen zbiera odwagę na <number of=\"DRDuration\">4</number> sek., zmniejszając otrzymywane obrażenia o <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Zyskuje również <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% dodatkowego zdrowia)</number> pkt. tarczy</shield> i <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> nieustępliwości</slow> na <number of=\"UpfrontDuration\">0.75</number> sek."
+                },
+                "CHERRY": {
+                    "values": {
+                        "ResistGainOnKill": [
+                            0.5
+                        ],
+                        "ResistGainOnKillTooltip": [
+                            0.5
+                        ],
+                        "ResistMax": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "ResistsForTooltip": {
+                            "text": "0.5 za ładunek",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5 za ładunek",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Biernie: Garen ma 0.5 za ładunek pkt. dodatkowego pancerza i 0.5 za ładunek pkt. dodatkowej odporności na magię. Zabijanie jednostek przyznaje na stałe 0.5 pkt. pancerza i odporności na magię, maksymalnie do 60 pkt.\nUżycie: Garen zbiera odwagę na 4 sek., zmniejszając otrzymywane obrażenia o 25/29/33/37/41%. Zyskuje również 65/85/105/125/145 (+18% dodatkowego zdrowia) pkt. tarczy i 60% nieustępliwości na 0.75 sek.",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Garen ma <scaleArmor><number of=\"ResistsForTooltip\">0.5 za ładunek</number> pkt. dodatkowego pancerza</scaleArmor> i <scaleMR><number of=\"ResistsForTooltip\">0.5 za ładunek</number> pkt. dodatkowej odporności na magię</scaleMR>. Zabijanie jednostek przyznaje na stałe <attention><number of=\"ResistGainOnKillTooltip\">0.5</number> pkt. pancerza i odporności na magię</attention>, maksymalnie do <attention><number of=\"ResistMax\">60</number> pkt.</attention><br><br><spellActive>Użycie:</spellActive> Garen zbiera odwagę na <number of=\"DRDuration\">4</number> sek., zmniejszając otrzymywane obrażenia o <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Zyskuje również <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% dodatkowego zdrowia)</number> pkt. tarczy</shield> i <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> nieustępliwości</slow> na <number of=\"UpfrontDuration\">0.75</number> sek."
+                },
+                "KIWI": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.75
+                        ],
+                        "ShieldHealthRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "65/85/105/125/145 (+20% dodatkowego zdrowia)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "20% dodatkowego zdrowia",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Biernie: Garen ma 0.2 za ładunek pkt. dodatkowego pancerza i 0.2 za ładunek pkt. dodatkowej odporności na magię. Zabijanie jednostek przyznaje na stałe 0.75 pkt. pancerza i odporności na magię, maksymalnie do 30 pkt.\nUżycie: Garen zbiera odwagę na 4 sek., zmniejszając otrzymywane obrażenia o 25/29/33/37/41%. Zyskuje również 65/85/105/125/145 (+20% dodatkowego zdrowia) pkt. tarczy i 60% nieustępliwości na 0.75 sek.",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Garen ma <scaleArmor><number of=\"ResistsForTooltip\">0.2 za ładunek</number> pkt. dodatkowego pancerza</scaleArmor> i <scaleMR><number of=\"ResistsForTooltip\">0.2 za ładunek</number> pkt. dodatkowej odporności na magię</scaleMR>. Zabijanie jednostek przyznaje na stałe <attention><number of=\"ResistGainOnKillTooltip\">0.75</number> pkt. pancerza i odporności na magię</attention>, maksymalnie do <attention><number of=\"ResistMax\">30</number> pkt.</attention><br><br><spellActive>Użycie:</spellActive> Garen zbiera odwagę na <number of=\"DRDuration\">4</number> sek., zmniejszając otrzymywane obrażenia o <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Zyskuje również <shield><number of=\"TotalShield\">65/85/105/125/145 (+20% dodatkowego zdrowia)</number> pkt. tarczy</shield> i <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> nieustępliwości</slow> na <number of=\"UpfrontDuration\">0.75</number> sek."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GarenE",
+            "name": "Osąd",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "Darmowa",
+            "range": [
+                325
+            ],
+            "summary": "Garen szybko obraca się wraz ze swoim mieczem i zadaje obrażenia fizyczne pobliskim wrogom.",
+            "description": "Garen szybko obraca się wraz ze swoim mieczem przez 3 sek., zadając 4/7/10/13/16 (+38/40/42/44/46% obrażeń od ataku) (+2.5% dodatkowego zdrowia) pkt. obrażeń fizycznych @f1@ razy w trakcie działania umiejętności. Najbliższy wróg otrzymuje o 25% więcej obrażeń. Bohaterowie trafieni 6 ciosami tracą 25% pancerza na 6 sek.\nPonowne użycie: Garen kończy tę umiejętność wcześniej.",
+            "details": "Zyskuje jedno trafienie za każde 25% prędkości ataku z przedmiotów i poziomów.\nMoże trafić krytycznie, zadając 5.2/9.1/13/16.9/20.8 (+49.4/52/54.6/57.2/59.8% obrażeń od ataku) (+3.25% dodatkowego zdrowia) pkt. obrażeń fizycznych.",
+            "markup": "Garen szybko obraca się wraz ze swoim mieczem przez <number of=\"Duration\">3</number> sek., zadając <physicalDamage><number of=\"TotalDamage\">4/7/10/13/16 (+38/40/42/44/46% obrażeń od ataku) (+2.5% dodatkowego zdrowia)</number> pkt. obrażeń fizycznych</physicalDamage> @f1@ razy w trakcie działania umiejętności. Najbliższy wróg otrzymuje o <physicalDamage><number of=\"NearestEnemyBonus\" times=\"100\" unit=\"%\">25%</number> więcej obrażeń</physicalDamage>. Bohaterowie trafieni <number of=\"StacksToShred\">6</number> ciosami tracą <scaleArmor><number of=\"ShredAmount\" times=\"100\" unit=\"%\">25%</number> pancerza</scaleArmor> na <number of=\"ShredDuration\">6</number> sek.<br><br><recast>Ponowne użycie</recast>: Garen kończy tę umiejętność wcześniej.",
+            "levelUp": [
+                {
+                    "name": "Podstawowe obrażenia każdego młyńca",
+                    "text": "4/7/10/13/16"
+                },
+                {
+                    "name": "Skalowanie obrażeń od ataku na każdy obrót",
+                    "text": "38/40/42/44/46%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "9/8.25/7.5/6.75/6"
+                }
+            ],
+            "values": {
+                "ADRatioPerTick": [
+                    0.38,
+                    0.4,
+                    0.42,
+                    0.44,
+                    0.46
+                ],
+                "ASPerTick": [
+                    0.25
+                ],
+                "BaseDamagePerTick": [
+                    4,
+                    7,
+                    10,
+                    13,
+                    16
+                ],
+                "CritMod": [
+                    0.3
+                ],
+                "Duration": [
+                    3
+                ],
+                "NearestEnemyBonus": [
+                    0.25
+                ],
+                "NumTicks": [
+                    7
+                ],
+                "ShredAmount": [
+                    0.25
+                ],
+                "ShredDuration": [
+                    6
+                ],
+                "StacksToShred": [
+                    6
+                ]
+            },
+            "formulas": {
+                "CriticalDamage": {
+                    "text": "5.2/9.1/13/16.9/20.8 (+49.4/52/54.6/57.2/59.8% obrażeń od ataku) (+3.25% dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                2.8,
+                                4.9,
+                                7,
+                                9.1,
+                                11.2
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "26.6/28/29.4/30.8/32.2% obrażeń od ataku",
+                            "values": [
+                                0.266,
+                                0.28,
+                                0.294,
+                                0.308,
+                                0.322
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "22.8/24/25.2/26.4/27.6% obrażeń od ataku",
+                            "values": [
+                                0.114,
+                                0.12,
+                                0.126,
+                                0.132,
+                                0.138
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.75% dodatkowego zdrowia",
+                            "values": [
+                                0.0175
+                            ]
+                        },
+                        {
+                            "by": "bonus health*crit damage",
+                            "text": "1.5% dodatkowego zdrowia",
+                            "values": [
+                                0.0075
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.4/4.2/6/7.8/9.6",
+                            "values": [
+                                1.2,
+                                2.1,
+                                3,
+                                3.9,
+                                4.8
+                            ]
+                        }
+                    ]
+                },
+                "NumberOfStrikes": {
+                    "text": "7",
+                    "parts": [
+                        {
+                            "values": [
+                                7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "4/7/10/13/16 (+38/40/42/44/46% obrażeń od ataku) (+2.5% dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10,
+                                13,
+                                16
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "38/40/42/44/46% obrażeń od ataku",
+                            "values": [
+                                0.38,
+                                0.4,
+                                0.42,
+                                0.44,
+                                0.46
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% dodatkowego zdrowia",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "GarenECancel",
+                    "name": "Anuluj Osąd",
+                    "icon": "game/assets/characters/garen/hud/icons2d/garen_e2.png",
+                    "ranks": 5,
+                    "costText": "Darmowa",
+                    "description": "Garen przestaje używać tej umiejętności.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GarenR",
+            "name": "Demaciańska Sprawiedliwość",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Darmowa",
+            "summary": "Garen przywołuje potęgę Demacii w celu pokonania wrogiego bohatera.",
+            "description": "Garen przywołuje potęgę Demacii, by pokonać wrogiego bohatera, zadając obrażenia nieuchronne równe 125/200/275 pkt. plus 25/30/35% brakującego zdrowia celu.",
+            "markup": "Garen przywołuje potęgę Demacii, by pokonać wrogiego bohatera, zadając <trueDamage>obrażenia nieuchronne równe <number of=\"BaseDamage\">125/200/275</number> pkt. plus <number of=\"ExecuteDamage\" times=\"100\" unit=\"%\">25/30/35%</number> brakującego zdrowia celu</trueDamage>.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Obrażenia procentowe od brakującego zdrowia",
+                    "text": "25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "ExecuteDamage": [
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Wytrzymały",
+        "Obrażenia ciągłe"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03787
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,656 @@
+{
+    "id": 60050,
+    "alias": "Jade_Swain",
+    "name": "سواين",
+    "title": "أستاذ التخطيط",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60050.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 16,
+        "armorPerLevel": 4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 463,
+        "healthPerLevel": 78,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SwainPassive",
+            "name": "القتل المنعش",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaincarrionrenewal.png",
+            "ranks": 1,
+            "summary": "يجدد سواين مانا كلما قتل وحدة. يزداد هذا المقدار مع كل مستوى.",
+            "description": "يستعيد سواين 10–27 (المستوى 1–18) مانا كلما قتل وحدة.",
+            "markup": "يستعيد سواين <scaleMana><number of=\"ManaRestore\">10–27 (المستوى 1–18)</number> مانا</scaleMana> كلما قتل وحدة.",
+            "formulas": {
+                "ManaRestore": {
+                    "text": "10–27 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25,
+                                26,
+                                27
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SwainQ",
+            "name": "الإنهاك",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaindecrepify.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 المانا",
+            "range": [
+                625
+            ],
+            "summary": "يرسل سواين غرابه لإعاقة عدو. خلال الثواني القليلة التالية، يتلقى الهدف ضررًا بمرور الوقت ويتم إبطاؤه.",
+            "description": "يرسل سواين غرابه لإعاقة عدو. خلال الثواني الـ 3 التالية، يتلقى الهدف 25/40/55/70/85 (+30% قوة القدرة) ضرر سحر كل ثانية (الحد الأقصى: 75/120/165/210/255 (+90% قوة القدرة) ضرر) ويتم إبطاؤه بنسبة 20/25/30/35/40%.",
+            "markup": "<mainText>يرسل سواين غرابه لإعاقة عدو. خلال الثواني الـ <number of=\"Duration\">3</number> التالية، يتلقى الهدف <magicDamage><number of=\"DamagePerSecond\">25/40/55/70/85 (+30% قوة القدرة)</number> ضرر سحر</magicDamage> كل ثانية (الحد الأقصى: <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+90% قوة القدرة)</number> ضرر</magicDamage>) ويتم <status>إبطاؤه</status> بنسبة <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "Duration": [
+                    3
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "25/40/55/70/85 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+90% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% قوة القدرة",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SwainW",
+            "name": "الحركة ممنوعة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainnevermove.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 المانا",
+            "range": [
+                900
+            ],
+            "summary": "يقوم سواين بوسم منطقة مستهدفة. بعد مهلة قصيرة، تقبض مخالب قوية على وحدات العدو، لتلحق بها الضرر وتثبتها.",
+            "description": "يقوم سواين بوسم منطقة مستهدفة. بعد مهلة قصيرة، تقبض مخالب على وحدات العدو، فتلحق 80/120/160/200/240 (+70% قوة القدرة) ضرر سحر بها كما تثبتها لمدة 2ث.",
+            "markup": "<mainText>يقوم سواين بوسم منطقة مستهدفة. بعد مهلة قصيرة، تقبض مخالب على وحدات العدو، فتلحق <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+70% قوة القدرة)</number> ضرر سحر</magicDamage> بها كما <status>تثبتها</status> لمدة <number of=\"RootDuration\">2</number>ث.</mainText>",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RootDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SwainE",
+            "name": "العذاب",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaintorment.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 المانا",
+            "range": [
+                625
+            ],
+            "summary": "يصيب سواين هدفه بلعنة، فيلحق به ضررًا بمرور الوقت ويتسبب في تلقيه ضررًا إضافيًا من هجمات سواين.",
+            "description": "يصيب سواين هدفه بلعنة تلحق 75/115/155/195/235 (+80% قوة القدرة) ضرر سحر على مدار 4ث. خلال هذه اللعنة، يتلقى الهدف ضررًا إضافيًا بنسبة 8/11/14/17/20% من هجمات سواين.",
+            "markup": "<mainText>يصيب سواين هدفه بلعنة تلحق <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> على مدار <number of=\"Duration\">4</number>ث. خلال هذه اللعنة، يتلقى الهدف ضررًا إضافيًا بنسبة <number of=\"TTAmp\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> من هجمات سواين.</mainText>",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "تضخيم الضرر",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "DoTDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "Duration": [
+                    4
+                ],
+                "TTAmp": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainE",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SwainR",
+            "name": "السرب المفترس",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainravenousflock.png",
+            "ranks": 3,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 المانا",
+            "range": [
+                625
+            ],
+            "summary": "يبث سواين الرعب في نفوس أعدائه عبر التحول مؤقتًا إلى هيئة غراب. خلال هذا الوقت، تهاجم الغربان الأعداء القريبين. يلحق كل غراب ضررًا ويعالج سواين بناءً على الضرر الملحق.",
+            "description": "التفعيل: يتحول سواين إلى هيئة غراب. خلال هذا الوقت، يهاجم ما يصل إلى 3 من الغربان الصغيرة الأعداء المجاورين كل 1ث، مع إعطاء الأولوية للأبطال. يلحق كل غراب 50/70/90 (+20% قوة القدرة) ضرر سحر كما يعالج سواين بنسبة 75% من الضرر الملحق بالأبطال، و 25% بالأتباع.\nتزداد تكلفة استمرار السرب المفترس بمقدار 5/6/7 مانا كل 1ث.",
+            "markup": "<mainText><toggle>التفعيل: </toggle>يتحول سواين إلى هيئة غراب. خلال هذا الوقت، يهاجم ما يصل إلى <number of=\"MaxRavens\">3</number> من الغربان الصغيرة الأعداء المجاورين كل <number of=\"TickInterval\">1</number>ث، مع إعطاء الأولوية للأبطال. يلحق كل غراب <magicDamage><number of=\"TotalDamage\">50/70/90 (+20% قوة القدرة)</number> ضرر سحر</magicDamage> كما <healing>يعالج</healing> سواين بنسبة <healing><number of=\"ChampionHealPercent\" times=\"100\" unit=\"%\">75%</number></healing> من الضرر الملحق بالأبطال، و <healing><number of=\"MinionHealPercent\" times=\"100\" unit=\"%\">25%</number></healing> بالأتباع.<br><br>تزداد تكلفة استمرار السرب المفترس بمقدار <scaleMana><number of=\"ManaCostInc\">5/6/7</number> مانا</scaleMana> كل <number of=\"TickInterval\">1</number>ث.</mainText>",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "50/70/90"
+                },
+                {
+                    "name": "تكلفة المانا لكل ثانية",
+                    "text": "5/6/7"
+                }
+            ],
+            "values": {
+                "ChampionHealPercent": [
+                    0.75
+                ],
+                "Damage": [
+                    50,
+                    70,
+                    90
+                ],
+                "ManaCost": [
+                    30,
+                    32,
+                    34
+                ],
+                "ManaCostInc": [
+                    5,
+                    6,
+                    7
+                ],
+                "MaxRavens": [
+                    3
+                ],
+                "MinionHealPercent": [
+                    0.25
+                ],
+                "TickInterval": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/70/90 (+20% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% قوة القدرة",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainR_HealTorment",
+                    "speed": 1000,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_SwainR_Nuke",
+                    "speed": 900,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                625
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "مشعوذ قتال",
+        "علاج ذاتي"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attack": {
+        "castTime": 0.20266667,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SwainCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

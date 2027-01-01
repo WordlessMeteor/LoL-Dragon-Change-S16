@@ -1,0 +1,1001 @@
+{
+    "id": 234,
+    "alias": "Viego",
+    "name": "Viego",
+    "title": "Hắc Diệt Đế Vương",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/234.png",
+    "stats": {
+        "acquisitionRange": 775,
+        "armor": 34,
+        "armorPerLevel": 4.6,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4,
+        "attackRange": 200,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViegoPassive",
+            "name": "Thống Trị Tối Cao",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_passive.png",
+            "ranks": 1,
+            "summary": "Kẻ địch gục ngã dưới chân Viego sẽ trở thành những hồn ma. Khi tấn công một hồn ma, Viego sẽ tạm thời chiếm hữu thể xác của kẻ địch bị hạ gục, hồi máu bằng một phần máu tối đa của mục tiêu đó, được sử dụng các kỹ năng cơ bản cũng như sở hữu trang bị của chúng. Chiêu cuối của kẻ địch sẽ được thay thế bằng một lần sử dụng miễn phí chiêu cuối của Viego.",
+            "description": "Linh hồn của tướng địch bị hạ gục sau khi nhận sát thương từ Viego trong vòng 3 giây sẽ trở thành hồn ma. Viego có thể Tấn công hồn ma để Chiếm Hữu thể xác, hồi lại 2% (+2% / 100 SMPT) (+2.5% / 100 SMCK cộng thêm) (+5% × Tốc Độ Đánh cộng thêm) (+0.4% / 100 Máu cộng thêm) Máu tối đa của kẻ địch và được sử dụng các Kỹ năng cơ bản, Đòn đánh, và trang bị của chúng trong 10 giây. Trong thời gian này, chiêu cuối của mục tiêu sẽ được thay thế bằng một lần sử dụng miễn phí chiêu cuối của Viego và cho 10 Tốc độ Di chuyển về phía tướng địch.",
+            "details": "Viego giữ phép bổ trợ, ngọc, cùng phụ kiện trong thời gian Chiếm Hữu và không thể sử dụng các trang bị tiêu thụ hoặc kích hoạt. Hồi chiêu Nội Tại của trang bị được đồng bộ trong suốt các quá trình Chiếm Hữu.",
+            "markup": "Linh hồn của tướng địch bị hạ gục sau khi nhận sát thương từ Viego trong vòng <number of=\"TakedownWindow\">3</number> giây sẽ trở thành hồn ma. Viego có thể Tấn công hồn ma để <keywordMajor>Chiếm Hữu</keywordMajor> thể xác, hồi lại <healing><number of=\"PercentHealthHeal\" unit=\"%\">2% (+2% / 100 SMPT) (+2.5% / 100 SMCK cộng thêm) (+5% × Tốc Độ Đánh cộng thêm) (+0.4% / 100 Máu cộng thêm)</number> Máu tối đa của kẻ địch</healing> và được sử dụng các Kỹ năng cơ bản, Đòn đánh, và trang bị của chúng trong <number of=\"TransformDuration\">10</number> giây. Trong thời gian này, chiêu cuối của mục tiêu sẽ được thay thế bằng một lần sử dụng miễn phí chiêu cuối của Viego và cho <speed><number of=\"MoveSpeedPercent\" times=\"100\">10</number> Tốc độ Di chuyển</speed> về phía tướng địch.",
+            "values": {
+                "BaseHealPercent": [
+                    2
+                ],
+                "InvulnTimeWhileAttackingSoul": [
+                    1
+                ],
+                "MoveSpeedPercent": [
+                    0.1
+                ],
+                "SoulDuration": [
+                    8
+                ],
+                "TakedownWindow": [
+                    3
+                ],
+                "TransformDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PercentHealthHeal": {
+                    "text": "2 (+2% SMPT) (+2.5% SMCK cộng thêm) (+5 × Tốc Độ Đánh cộng thêm) (+0.4% Máu cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% SMPT",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% SMCK cộng thêm",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "5 × Tốc Độ Đánh cộng thêm",
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% Máu cộng thêm",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViegoQ",
+            "name": "Lưỡi Gươm Suy Vong",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                600
+            ],
+            "summary": "Lưỡi gươm ma quái của Viego gây sát thương cộng thêm theo phần trăm máu hiện tại của kẻ địch Trên Đòn Đánh, và tấn công hai lần đối với những kẻ địch vừa trúng Kỹ Năng của gã, đồng thời Hút Máu.\nViego có thể kích hoạt Kỹ Năng này để đâm thanh cự kiếm của mình, gây sát thương lên kẻ địch phía trước mặt.",
+            "description": "Nội Tại: Đòn Đánh của Viego gây thêm 2/3/4/5/6% sát thương vật lý theo Máu hiện tại. Đòn đánh đầu tiên của hắn lên kẻ địch vừa chịu sát thương từ Kỹ Năng sẽ đánh thêm lần thứ hai, gây 20% SMCK (+15% SMPT) sát thương vật lý và hồi lại lượng Máu tương đương 150% sát thương gây ra. Hiệu ứng này được giữ lại trong thời gian Chiếm Hữu.\nKích hoạt: Viego đâm về phía trước, gây 25/40/55/70/85 (+70% SMCK) (+15/24/33/42/51 × Tỉ Lệ Chí Mạng) (+42% SMCK × Tỉ Lệ Chí Mạng) sát thương vật lý.",
+            "details": "Đòn đánh thứ hai có thể Chí Mạng và áp dụng hiệu ứng Trên Đòn Đánh khi không Chiếm Hữu kẻ địch. Hồi máu giảm còn 125% khi tấn công quái rừng và 100% khi tấn công lính.\nSát thương cộng thêm Trên Đòn Đánh có thể chí mạng gây sát thương tương đương 3.4/5.1/6.8/8.5/10.2% Máu hiện tại và gây tối thiểu 10/15/20/25/30 sát thương. Gây tối đa 80 sát thương lên quái rừng.\nThời gian thi triển của Kỹ Năng này được giảm với Tốc Độ Đánh. Sát thương tăng theo Tỉ Lệ Chí Mạng và Sát Thương Chí Mạng với 60% hiệu lực.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Đòn Đánh của Viego gây thêm <physicalDamage><number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> sát thương vật lý theo Máu hiện tại</physicalDamage>. Đòn đánh đầu tiên của hắn lên kẻ địch vừa chịu sát thương từ Kỹ Năng sẽ đánh thêm lần thứ hai, gây <physicalDamage><number of=\"SecondAttackDamage\">20% SMCK (+15% SMPT)</number> sát thương vật lý</physicalDamage> và hồi lại <healing>lượng Máu tương đương <number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> sát thương gây ra</healing>. Hiệu ứng này được giữ lại trong thời gian <keywordMajor>Chiếm Hữu</keywordMajor>.<br><br><spellActive>Kích hoạt:</spellActive> Viego đâm về phía trước, gây <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% SMCK) (+15/24/33/42/51 × Tỉ Lệ Chí Mạng) (+42% SMCK × Tỉ Lệ Chí Mạng)</number> sát thương vật lý</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "% Máu Hiện tại",
+                    "text": "2/3/4/5/6%"
+                },
+                {
+                    "name": "Sát Thương Theo Phần Trăm Máu Tối Thiểu",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    0.7
+                ],
+                "ActiveCritMod": [
+                    0.6
+                ],
+                "BonusDamageVsMonsters": [
+                    0
+                ],
+                "Damage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "HealModVsChamps": [
+                    1.5
+                ],
+                "HealModVsMinions": [
+                    1
+                ],
+                "HealModVsMonsters": [
+                    1.25
+                ],
+                "HealthCritMod": [
+                    0.7
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MinDamageOnHit": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MonsterCapOnHit": [
+                    80
+                ],
+                "PercentHealthOnHit": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "RectangleRange": [
+                    600
+                ],
+                "RectangleWidth": [
+                    125
+                ],
+                "SecondAttackAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "HealthCritDamage": {
+                    "text": "3.4/5.1/6.8/8.5/10.2%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.006,
+                                0.009,
+                                0.012,
+                                0.015,
+                                0.018
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.8/4.2/5.6/7/8.4%",
+                            "values": [
+                                0.014,
+                                0.021,
+                                0.028,
+                                0.035,
+                                0.042
+                            ]
+                        }
+                    ]
+                },
+                "SecondAttackDamage": {
+                    "text": "20% SMCK (+15% SMPT)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% SMCK",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SMPT",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+70% SMCK) (+15/24/33/42/51 × Tỉ Lệ Chí Mạng) (+42% SMCK × Tỉ Lệ Chí Mạng)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% SMCK",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-42% SMCK × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -0.42
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "84% SMCK × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-15/-24/-33/-42/-51 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -15,
+                                -24,
+                                -33,
+                                -42,
+                                -51
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "30/48/66/84/102 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                15,
+                                24,
+                                33,
+                                42,
+                                51
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealthOnHit": {
+                    "text": "2/3/4/5/6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondAttackAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "SecondAttackDamage": {
+                            "text": "20% SMCK (+30% SMPT)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "20% SMCK",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SMPT",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nội Tại: Đòn Đánh của Viego gây thêm 2/3/4/5/6% sát thương vật lý theo Máu hiện tại. Đòn đánh đầu tiên của hắn lên kẻ địch vừa chịu sát thương từ Kỹ Năng sẽ đánh thêm lần thứ hai, gây 20% SMCK (+30% SMPT) sát thương vật lý và hồi lại lượng Máu tương đương 150% sát thương gây ra. Hiệu ứng này được giữ lại trong thời gian Chiếm Hữu.\nKích hoạt: Viego đâm về phía trước, gây 25/40/55/70/85 (+70% SMCK) (+15/24/33/42/51 × Tỉ Lệ Chí Mạng) (+42% SMCK × Tỉ Lệ Chí Mạng) sát thương vật lý.",
+                    "markup": "<spellPassive>Nội Tại:</spellPassive> Đòn Đánh của Viego gây thêm <physicalDamage><number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> sát thương vật lý theo Máu hiện tại</physicalDamage>. Đòn đánh đầu tiên của hắn lên kẻ địch vừa chịu sát thương từ Kỹ Năng sẽ đánh thêm lần thứ hai, gây <physicalDamage><number of=\"SecondAttackDamage\">20% SMCK (+30% SMPT)</number> sát thương vật lý</physicalDamage> và hồi lại <healing>lượng Máu tương đương <number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> sát thương gây ra</healing>. Hiệu ứng này được giữ lại trong thời gian <keywordMajor>Chiếm Hữu</keywordMajor>.<br><br><spellActive>Kích hoạt:</spellActive> Viego đâm về phía trước, gây <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% SMCK) (+15/24/33/42/51 × Tỉ Lệ Chí Mạng) (+42% SMCK × Tỉ Lệ Chí Mạng)</number> sát thương vật lý</physicalDamage>."
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViegoW",
+            "name": "Móng Vuốt Hắc Ám",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Không Tiêu hao",
+            "summary": "Viego vận sức trước khi lướt về phía trước, phóng thích một Màn Sương Đen dày đặc làm choáng kẻ địch đầu tiên trúng chiêu.",
+            "description": "Bắt đầu Tụ lực: Viego bắt đầu tích tụ Màn Sương, Làm Chậm bản thân đi 10%.\nThả: Viego lướt về phía trước và ném Màn Sương đã tích tụ. Gây 80/135/190/245/300 (+100% SMPT) sát thương phép và Làm Choáng kẻ địch đầu tiên trúng phải trong 0.25 đến 1.25 giây dựa trên thời gian tụ lực.",
+            "details": "Hồi chiêu của Kỹ năng này sẽ chỉ còn 3 giây khi bị ngắt chiêu.",
+            "markup": "<charge>Bắt đầu Tụ lực:</charge> Viego bắt đầu tích tụ Màn Sương, <status>Làm Chậm</status> bản thân đi <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>Thả:</release> Viego lướt về phía trước và ném Màn Sương đã tích tụ. Gây <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+100% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Choáng</status> kẻ địch đầu tiên trúng phải trong <number of=\"StunDuration\">0.25</number> đến <number of=\"MaxStunTT\">1.25</number> giây dựa trên thời gian tụ lực.<br>",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "CDWheninterrupted": [
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DashDistance": [
+                    300
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "MaxBonusMissileRange": [
+                    400
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxStunTT": [
+                    1.25
+                ],
+                "MinMissileRange": [
+                    500
+                ],
+                "SelfSlowPercent": [
+                    0.1
+                ],
+                "StunDuration": [
+                    0.25
+                ],
+                "StunMultPercent": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/135/190/245/300 (+150% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        135,
+                                        190,
+                                        245,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% SMPT",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bắt đầu Tụ lực: Viego bắt đầu tích tụ Màn Sương, Làm Chậm bản thân đi 10%.\nThả: Viego lướt về phía trước và ném Màn Sương đã tích tụ. Gây 80/135/190/245/300 (+150% SMPT) sát thương phép và Làm Choáng kẻ địch đầu tiên trúng phải trong 0.25 đến 1.25 giây dựa trên thời gian tụ lực.",
+                    "markup": "<charge>Bắt đầu Tụ lực:</charge> Viego bắt đầu tích tụ Màn Sương, <status>Làm Chậm</status> bản thân đi <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>Thả:</release> Viego lướt về phía trước và ném Màn Sương đã tích tụ. Gây <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+150% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Choáng</status> kẻ địch đầu tiên trúng phải trong <number of=\"StunDuration\">0.25</number> đến <number of=\"MaxStunTT\">1.25</number> giây dựa trên thời gian tụ lực.<br>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "ViegoWMis",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViegoE",
+            "name": "Lãnh Thổ Sương Đen",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                750
+            ],
+            "summary": "Viego hạ lệnh cho Màn Sương Đen ám ảnh và bao bọc một mảng địa hình. Viego có thể ẩn nấp trong Màn Sương như một bóng ma, nhận được Ngụy Trang, tốc độ di chuyển, và tốc độ đánh.",
+            "description": "Viego thả ra một bóng ma ám ảnh địa hình đầu tiên chạm đến, bao bọc nó với Sương Đen trong 8 giây. Viego được Ngụy Trang, tăng 25/27.5/30/32.5/35% (+4% / 100 SMPT) Tốc độ Di chuyển, và 30/35/40/45/50% Tốc độ Đánh khi ở bên trong Màn Sương.",
+            "details": "Đơn vị Ngụy Trang sẽ không thể bị nhìn thấy trừ khi có một tướng địch ở trong tầm cảnh báo.\nViego sẽ lộ diện trong 0.6 giây mỗi khi tấn công hoặc sử dụng Kỹ năng.",
+            "markup": "Viego thả ra một bóng ma ám ảnh địa hình đầu tiên chạm đến, bao bọc nó với Sương Đen trong <number of=\"MistDuration\">8</number> giây. Viego được <keywordStealth>Ngụy Trang</keywordStealth>, tăng <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+4% / 100 SMPT)</number> Tốc độ Di chuyển</speed>, và <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> Tốc độ Đánh</attackSpeed> khi ở bên trong Màn Sương.",
+            "levelUp": [
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "CamoRadius": [
+                    450
+                ],
+                "MSAPRatio": [
+                    0.0004
+                ],
+                "MistDuration": [
+                    8
+                ],
+                "MoveSpeed": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "RestealthTime": [
+                    0.6
+                ],
+                "RestealthTimeAfterHittingLargeMonster": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalMovespeed": {
+                    "text": "25/27.5/30/32.5/35% (+4% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.275,
+                                0.3,
+                                0.325,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 SMPT",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSAPRatio": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMovespeed": {
+                            "text": "25/27.5/30/32.5/35% (+5% / 100 SMPT)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 SMPT",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Viego thả ra một bóng ma ám ảnh địa hình đầu tiên chạm đến, bao bọc nó với Sương Đen trong 8 giây. Viego được Ngụy Trang, tăng 25/27.5/30/32.5/35% (+5% / 100 SMPT) Tốc độ Di chuyển, và 30/35/40/45/50% Tốc độ Đánh khi ở bên trong Màn Sương.",
+                    "markup": "Viego thả ra một bóng ma ám ảnh địa hình đầu tiên chạm đến, bao bọc nó với Sương Đen trong <number of=\"MistDuration\">8</number> giây. Viego được <keywordStealth>Ngụy Trang</keywordStealth>, tăng <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+5% / 100 SMPT)</number> Tốc độ Di chuyển</speed>, và <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> Tốc độ Đánh</attackSpeed> khi ở bên trong Màn Sương."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ViegoEMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        775
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMis",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwise",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwiseHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViegoR",
+            "name": "Tuyệt Mệnh",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                500
+            ],
+            "summary": "Viego dịch chuyển đến một vị trí gần đó và gây sát thương kết liễu một tướng địch ở điểm đến, giải phóng một đợt sóng năng lượng hủy diệt đồng thời hất văng các đồng minh của chúng đang ở gần ra xung quanh.",
+            "description": "Viego thoát khỏi linh hồn đang Chiếm Hữu và dịch chuyển. Tại điểm đến, hắn Tấn công kẻ địch đang có phần trăm Máu thấp nhất, thoáng Làm Chậm 99% và gây sát thương vật lý tương đương 120% SMCK (+84% SMCK × Tỉ Lệ Chí Mạng) + 12/16/20% (+5% / 100 SMCK cộng thêm) Máu đã mất của chúng. Những kẻ địch khác gần đó bị Hất Văng và nhận 120% SMCK (+84% SMCK × Tỉ Lệ Chí Mạng) sát thương vật lý.",
+            "details": "Kỹ Năng này gây các hiệu ứng trên đòn đánh lên mục tiêu chính và các hiệu ứng kỹ năng lên những mục tiêu phụ.\nSát thương tăng theo Tỉ Lệ & Sát Thương Chí Mạng với 70% hiệu lực.",
+            "markup": "Viego thoát khỏi linh hồn đang <keywordMajor>Chiếm Hữu</keywordMajor> và dịch chuyển. Tại điểm đến, hắn Tấn công kẻ địch đang có phần trăm Máu thấp nhất, thoáng <status>Làm Chậm</status> <number of=\"SlowPercent\" times=\"100\" unit=\"%\">99%</number> và gây <physicalDamage>sát thương vật lý tương đương <number of=\"TotalDamage\">120% SMCK (+84% SMCK × Tỉ Lệ Chí Mạng)</number> + <number of=\"TotalPercentHealth\" unit=\"%\">12/16/20% (+5% / 100 SMCK cộng thêm)</number> Máu đã mất</physicalDamage> của chúng. Những kẻ địch khác gần đó bị <status>Hất Văng</status> và nhận <physicalDamage><number of=\"TotalDamage\">120% SMCK (+84% SMCK × Tỉ Lệ Chí Mạng)</number> sát thương vật lý</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương máu đã mất",
+                    "text": "12/16/20%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "CritMod": [
+                    0.7
+                ],
+                "KnockbackBonusRange": [
+                    100
+                ],
+                "KnockbackGravity": [
+                    15
+                ],
+                "KnockbackSpeed": [
+                    1000
+                ],
+                "LockoutTime": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    12,
+                    16,
+                    20
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120% SMCK (+84% SMCK × Tỉ Lệ Chí Mạng)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% SMCK",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-84% SMCK × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -0.84
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "168% SMCK × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "12/16/20 (+5% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                16,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% SMCK cộng thêm",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6666667,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hóa Hình",
+        "Song Đấu"
+    ],
+    "since": "11.2",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.04051
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViegoBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

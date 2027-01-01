@@ -1,0 +1,712 @@
+{
+    "id": 23,
+    "alias": "Tryndamere",
+    "name": "Tryndamere",
+    "title": "El Rey Bárbaro",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+    "resource": "Furia",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.8,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.725,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 696,
+        "healthPerLevel": 108,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TryndamerePassive",
+            "name": "Furia de batalla",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_passive.png",
+            "ranks": 1,
+            "description": "Los ataques de Tryndamere le otorgan 5 de furia o 10 de furia por impacto crítico y 10 de furia por matar a una unidad. Al estar 8 s fuera de combate, Tryndamere pierde 5 de furia cada segundo.\nCada punto de furia otorga un 0.5% de probabilidad de impacto crítico.",
+            "markup": "Los ataques de Tryndamere le otorgan <keywordMajor>5 de furia</keywordMajor> o <keywordMajor>10 de furia</keywordMajor> por impacto crítico y <keywordMajor>10 de furia</keywordMajor> por matar a una unidad. Al estar 8 s fuera de combate, Tryndamere pierde <keywordMajor>5 de furia</keywordMajor> cada segundo.<br><br>Cada punto de <keywordMajor>furia</keywordMajor> otorga un <number of=\"PassiveCritConversionTooltip\" unit=\"%\">0.5%</number> de probabilidad de impacto crítico.",
+            "values": {
+                "CherryFuryModifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveCritConversionTooltip": {
+                    "text": "0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{dc63b617}": {
+                    "text": "0.005",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TryndamereQ",
+            "name": "Sed de sangre",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "Sin coste",
+            "summary": "A Tryndamere le encanta la emoción del combate y, cuanto más herido está, más aumenta su daño de ataque. Puede lanzar Sed de sangre para consumir su furia y curarse.",
+            "description": "Pasiva: Tryndamere, sediento de sangre, obtiene 20/35/50/65/80 de daño de ataque según la vida que le falte.\nActiva: Tryndamere consume su Furia para restaurar 30/40/50/60/70 (+30% PH) + 0.5/0.95/1.4/1.85/2.3 (+1.2% PH) de vida por Furia (máximo: 30/40/50/60/70 (+30% PH) (+50/95/140/185/230% maná máximo) (+1.2% PH × maná máximo)).",
+            "details": "El máximo de daño de ataque se obtiene con un 10% de vida restante.",
+            "markup": "<spellPassive>Pasiva</spellPassive>: Tryndamere, sediento de sangre, obtiene <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> de daño de ataque</scaleAD> según la vida que le falte.<br><br><spellActive>Activa:</spellActive> Tryndamere consume su <keywordMajor>Furia</keywordMajor> para restaurar <healing><number of=\"BaseHeal\">30/40/50/60/70 (+30% PH)</number> + <number of=\"HealPerFury\">0.5/0.95/1.4/1.85/2.3 (+1.2% PH)</number> de vida por Furia (máximo: <number of=\"MaximumHeal\">30/40/50/60/70 (+30% PH) (+50/95/140/185/230% maná máximo) (+1.2% PH × maná máximo)</number>).</healing>",
+            "levelUp": [
+                {
+                    "name": "Daño máximo",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Curación",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Curación por furia",
+                    "text": "0.5/0.95/1.4/1.85/2.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "APRatioPerFury": [
+                    0.012
+                ],
+                "BaseHealing": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BonusHealPerFury": [
+                    0.5,
+                    0.95,
+                    1.4,
+                    1.85,
+                    2.3
+                ],
+                "MaximumBonusAD": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "RemainingHealthThreshold": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "BaseHeal": {
+                    "text": "30/40/50/60/70 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HealPerFury": {
+                    "text": "0.5/0.95/1.4/1.85/2.3 (+1.2% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.2% PH",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "MaximumHeal": {
+                    "text": "30/40/50/60/70 (+30% PH) (+50/95/140/185/230% maná máximo) (+1.2% PH × maná máximo)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap*mana",
+                            "text": "1.2% PH × maná máximo",
+                            "values": [
+                                0.012
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "50/95/140/185/230% maná máximo",
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "APRatioPerFury": [
+                            0.02
+                        ],
+                        "BaseHealing": [
+                            60,
+                            80,
+                            100,
+                            120,
+                            140
+                        ],
+                        "BonusHealPerFury": [
+                            1,
+                            1.75,
+                            2.5,
+                            3.25,
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHeal": {
+                            "text": "60/80/100/120/140 (+50% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealPerFury": {
+                            "text": "1/1.75/2.5/3.25/4 (+2% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% PH",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaximumHeal": {
+                            "text": "60/80/100/120/140 (+50% PH) (+100/175/250/325/400% maná máximo) (+2% PH × maná máximo)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*mana",
+                                    "text": "2% PH × maná máximo",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "100/175/250/325/400% maná máximo",
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Tryndamere, sediento de sangre, obtiene 20/35/50/65/80 de daño de ataque según la vida que le falte.\nActiva: Tryndamere consume su Furia para restaurar 60/80/100/120/140 (+50% PH) + 1/1.75/2.5/3.25/4 (+2% PH) de vida por Furia (máximo: 60/80/100/120/140 (+50% PH) (+100/175/250/325/400% maná máximo) (+2% PH × maná máximo)).",
+                    "markup": "<spellPassive>Pasiva</spellPassive>: Tryndamere, sediento de sangre, obtiene <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> de daño de ataque</scaleAD> según la vida que le falte.<br><br><spellActive>Activa:</spellActive> Tryndamere consume su <keywordMajor>Furia</keywordMajor> para restaurar <healing><number of=\"BaseHeal\">60/80/100/120/140 (+50% PH)</number> + <number of=\"HealPerFury\">1/1.75/2.5/3.25/4 (+2% PH)</number> de vida por Furia (máximo: <number of=\"MaximumHeal\">60/80/100/120/140 (+50% PH) (+100/175/250/325/400% maná máximo) (+2% PH × maná máximo)</number>).</healing>"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TryndamereW",
+            "name": "Grito de mofa",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Sin coste",
+            "range": [
+                850
+            ],
+            "summary": "Tryndamere profiere un grito insultante que reduce el daño de ataque de los campeones circundantes. Además, los enemigos de espaldas a Tryndamere ven reducida su velocidad de movimiento.",
+            "description": "Tryndamere pronuncia insultos que reducen el daño de ataque de los campeones en 20/35/50/65/80 durante 4 s y los ralentiza un 30/35/40/45/50% mientras se acobardan ante él durante 3.25 s.",
+            "markup": "Tryndamere pronuncia insultos que reducen el daño de ataque de los campeones en <number of=\"ADReduction\" times=\"-1\">20/35/50/65/80</number> durante <number of=\"ReductionDuration\">4</number> s y los <status>ralentiza</status> un <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> mientras se acobardan ante él durante <number of=\"SlowDuration\">3.25</number> s.",
+            "levelUp": [
+                {
+                    "name": "Reducción de daño físico",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -35,
+                    -50,
+                    -65,
+                    -80
+                ],
+                "ReductionDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    3.25
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                850
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TryndamereE",
+            "name": "Cuchillada giratoria",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Sin coste",
+            "range": [
+                650
+            ],
+            "summary": "Tryndamere se abre paso hacia una unidad e inflige daño a todos los enemigos en su camino.",
+            "description": "Tryndamere gira a través de sus enemigos, lo que inflige 80/120/160/200/240 (+80% PH) (+100% DA adicional) de daño físico y genera 2 de Furia por cada enemigo golpeado, que aumenta hasta 5 de Furia contra campeones enemigos.\nEl enfriamiento de la habilidad se reduce en 0.75 s cuando Tryndamere asesta un impacto crítico y se reduce en 1.5 s cuando lo hace contra un campeón.",
+            "markup": "Tryndamere gira a través de sus enemigos, lo que inflige <physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% PH) (+100% DA adicional)</number> de daño físico</physicalDamage> y genera <keywordMajor><number of=\"NonChampFuryGain\">2</number> de Furia</keywordMajor> por cada enemigo golpeado, que aumenta hasta <keywordMajor><number of=\"ChampFuryGain\">5</number> de Furia</keywordMajor> contra campeones enemigos.<br><br>El enfriamiento de la habilidad se reduce en <number of=\"NonChampCDRefund\">0.75</number> s cuando Tryndamere asesta un impacto crítico y se reduce en <number of=\"ChampCDRefund\">1.5</number> s cuando lo hace contra un campeón.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "ChampCDRefund": [
+                    1.5
+                ],
+                "ChampFuryGain": [
+                    5
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "NonChampCDRefund": [
+                    0.75
+                ],
+                "NonChampFuryGain": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% PH) (+100% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UndyingRage",
+            "name": "Furia inmortal",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Sin coste",
+            "summary": "La pasión por la batalla de Tryndamere aumenta tanto que no puede morir, no importa las heridas que sufra.",
+            "description": "Tryndamere se vuelve completamente inmune a la muerte durante 5 s, lo que impide que su vida baje de 30/50/70 y le otorga al instante 50/75/100 de Furia.",
+            "details": "Esta habilidad se puede usar aunque esté bajo los efectos de alguna inhabilitación.",
+            "markup": "Tryndamere se vuelve completamente inmune a la muerte durante <number of=\"TryndRDuration\">5</number> s, lo que impide que su vida baje de <number of=\"TryndRMinHealth\">30/50/70</number> y le otorga al instante <keywordMajor><number of=\"TryndRFuryGain\">50/75/100</number> de Furia</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Vida mínima",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Furia ganada",
+                    "text": "50/75/100"
+                }
+            ],
+            "values": {
+                "TryndRDuration": [
+                    5
+                ],
+                "TryndRFuryGain": [
+                    50,
+                    75,
+                    100
+                ],
+                "TryndRMinHealth": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duelista",
+        "Autoataque"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01379
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,859 @@
+{
+    "id": 113,
+    "alias": "Sejuani",
+    "name": "Sejuani",
+    "title": "Furia del nord",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/113.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 34,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SejuaniPassive",
+            "name": "Furia del nord",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_passive.png",
+            "ranks": 1,
+            "summary": "Quando rimane abbastanza a lungo fuori dai combattimenti, Sejuani ottiene Armatura glaciale, che conferisce armatura e resistenza magica e immunità ai rallentamenti. Armatura glaciale rimane per un breve periodo dopo che Sejuani ha subito danni. Sejuani può danneggiare un nemico stordito per frantumarlo, infliggendo danni magici ingenti.",
+            "description": "Dopo non aver subito danni da campioni o mostri grandi della giungla per 12–6 (Livello 1–18) secondi, Sejuani diventa immune ai rallentamenti e ottiene 10 (+75% armatura bonus) armatura e 10 (+75% resistenza magica bonus) resistenza magica.\nIl primo attacco di Sejuani contro i nemici che ha stordito infligge danni magici aggiuntivi pari al 10% della loro salute massima.",
+            "details": "Il limite di danni percentuali sulla salute inflitti ai mostri epici della giungla è 250.\nL'effetto difensivo persiste per 3 secondi dopo aver subito danni da campioni o mostri grandi della giungla.",
+            "markup": "Dopo non aver subito danni da campioni o mostri grandi della giungla per <number of=\"FrostArmorOOC\">12–6 (Livello 1–18)</number> secondi, Sejuani diventa immune ai <status>rallentamenti</status> e ottiene <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% armatura bonus)</number> armatura</scaleArmor> e <scaleMR><number of=\"TotalMRTooltip\">10 (+75% resistenza magica bonus)</number> resistenza magica</scaleMR>.<br><br>Il primo attacco di Sejuani contro i nemici che ha <status>stordito</status> infligge <magicDamage>danni magici aggiuntivi pari al <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">10%</number> della loro salute massima</magicDamage>.",
+            "values": {
+                "BonusArmorBase": [
+                    10
+                ],
+                "BonusArmorRatio": [
+                    0.75
+                ],
+                "BonusMRBase": [
+                    10
+                ],
+                "BonusMRRatio": [
+                    0.75
+                ],
+                "EpicMonsterCap": [
+                    250
+                ],
+                "FrostArmorDuration": [
+                    3
+                ],
+                "PercentHPDamageBase": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "FrostArmorOOC": {
+                    "text": "12–6 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                11.6471,
+                                11.2941,
+                                10.9412,
+                                10.5882,
+                                10.2353,
+                                9.88235,
+                                9.52941,
+                                9.17647,
+                                8.82353,
+                                8.47059,
+                                8.11765,
+                                7.76471,
+                                7.41176,
+                                7.05882,
+                                6.70588,
+                                6.35294,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalArmorTooltip": {
+                    "text": "10 (+75% armatura bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "75% armatura bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalMRTooltip": {
+                    "text": "10 (+75% resistenza magica bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "75% resistenza magica bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHPDamageBase": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHPDamage": {
+                            "text": "12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Dopo non aver subito danni da campioni o mostri grandi della giungla per 12–6 (Livello 1–18) secondi, Sejuani diventa immune ai rallentamenti e ottiene 10 (+75% armatura bonus) armatura e 10 (+75% resistenza magica bonus) resistenza magica.\nIl primo attacco di Sejuani contro i nemici che ha stordito infligge danni magici aggiuntivi pari al 12% della loro salute massima.",
+                    "markup": "Dopo non aver subito danni da campioni o mostri grandi della giungla per <number of=\"FrostArmorOOC\">12–6 (Livello 1–18)</number> secondi, Sejuani diventa immune ai <status>rallentamenti</status> e ottiene <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% armatura bonus)</number> armatura</scaleArmor> e <scaleMR><number of=\"TotalMRTooltip\">10 (+75% resistenza magica bonus)</number> resistenza magica</scaleMR>.<br><br>Il primo attacco di Sejuani contro i nemici che ha <status>stordito</status> infligge <magicDamage>danni magici aggiuntivi pari al <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">12%</number> della loro salute massima</magicDamage>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SejuaniQ",
+            "name": "Assalto artico",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_q.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Sejuani carica in avanti, lanciando in aria i nemici. La carica si ferma dopo aver colpito un campione nemico.",
+            "description": "Sejuani parte alla carica, infliggendo 90/140/190/240/290 (+75% potere magico) danni magici ai nemici e lanciandoli in aria per 0.5 secondi. La carica si ferma dopo aver colpito un campione nemico.",
+            "markup": "Sejuani parte alla carica, infliggendo <magicDamage><number of=\"TotalDamageTooltip\">90/140/190/240/290 (+75% potere magico)</number> danni magici</magicDamage> ai nemici e <status>lanciandoli</status> <status>in aria</status> per <number of=\"KnockupDurationTOOLTIPONLY\">0.5</number> secondi. La carica si ferma dopo aver colpito un campione nemico.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "90/140/190/240/290"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    140,
+                    190,
+                    240,
+                    290
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "KnockupDurationTOOLTIPONLY": [
+                    0.5
+                ],
+                "MaxTravelDistance": [
+                    625
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "90/140/190/240/290 (+75% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                140,
+                                190,
+                                240,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% potere magico",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            110,
+                            170,
+                            230,
+                            290,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "110/170/230/290/350 (+110% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        170,
+                                        230,
+                                        290,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% potere magico",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sejuani parte alla carica, infliggendo 110/170/230/290/350 (+110% potere magico) danni magici ai nemici e lanciandoli in aria per 0.5 secondi. La carica si ferma dopo aver colpito un campione nemico.",
+                    "markup": "Sejuani parte alla carica, infliggendo <magicDamage><number of=\"TotalDamageTooltip\">110/170/230/290/350 (+110% potere magico)</number> danni magici</magicDamage> ai nemici e <status>lanciandoli</status> <status>in aria</status> per <number of=\"KnockupDurationTOOLTIPONLY\">0.5</number> secondi. La carica si ferma dopo aver colpito un campione nemico."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SejuaniW",
+            "name": "Rabbia dell'inverno",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Sejuani colpisce due volte con la sua mazza, infliggendo danni, rallentando i nemici e applicando cariche di Congelamento.",
+            "description": "Sejuani fa roteare il suo flagello, infliggendo 5/15/25/35/45 (+30% potere magico) (+4% salute massima) danni fisici e respingendo minion e mostri della giungla. Poi attacca di nuovo, infliggendo 5/25/45/65/85 (+60% potere magico) (+8% salute massima) danni fisici e rallentando per breve tempo i bersagli.\nEntrambi i colpi applicano cariche di Permafrost.",
+            "details": "Sejuani fa roteare il suo flagello, infliggendo 5/15/25/35/45 (+30% potere magico) (+4% salute massima) danni fisici e respingendo minion e mostri della giungla. Poi attacca di nuovo, infliggendo 5/25/45/65/85 (+60% potere magico) (+8% salute massima) danni fisici e rallentando i bersagli del 75% per 0.25 secondi.\nEntrambi i colpi applicano cariche di Permafrost.",
+            "markup": "Sejuani fa roteare il suo flagello, infliggendo <physicalDamage><number of=\"FirstHitDamageTooltip\">5/15/25/35/45 (+30% potere magico) (+4% salute massima)</number> danni fisici</physicalDamage> e <status>respingendo</status> minion e mostri della giungla. Poi attacca di nuovo, infliggendo <physicalDamage><number of=\"SecondHitDamageTooltip\">5/25/45/65/85 (+60% potere magico) (+8% salute massima)</number> danni fisici</physicalDamage> e <status>rallentando</status> per breve tempo i bersagli.<br><br>Entrambi i colpi applicano cariche di <spellName>Permafrost</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Danni primo colpo",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Danni secondo colpo",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatioOne": [
+                    0.3
+                ],
+                "APRatioTwo": [
+                    0.6
+                ],
+                "BaseDamageOne": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BaseDamageTwo": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "HPRatioOne": [
+                    0.04
+                ],
+                "HPRatioTwo": [
+                    0.08
+                ],
+                "SlowAmount": [
+                    0.75
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "FirstHitDamageTooltip": {
+                    "text": "5/15/25/35/45 (+30% potere magico) (+4% salute massima)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% salute massima",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamageTooltip": {
+                    "text": "5/25/45/65/85 (+60% potere magico) (+8% salute massima)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8% salute massima",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SejuaniE",
+            "name": "Permafrost",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_e.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                560
+            ],
+            "summary": "Sejuani congela e stordisce un campione nemico che ha il massimo di cariche di Congelamento.",
+            "description": "Passiva: gli attacchi dei campioni da mischia alleati nelle vicinanze applicano una carica a campioni e mostri della giungla.\nAttiva: Sejuani infligge 55/105/155/205/255 (+70% potere magico) danni magici al nemico bersaglio con 4 cariche e lo stordisce per 1 secondo.",
+            "details": "I campioni storditi da Sejuani non possono ottenere cariche per 8 secondi.\nI nemici storditi da questa abilità vengono respinti brevemente.\nPermafrost bersaglia il nemico valido più vicino al cursore (dando la priorità ai campioni).\nQuesta abilità abbatte i nemici.",
+            "markup": "<spellPassive>Passiva:</spellPassive> gli attacchi dei campioni da mischia alleati nelle vicinanze applicano una carica a campioni e mostri della giungla.<br><br><spellPassive>Attiva:</spellPassive> Sejuani infligge <magicDamage><number of=\"TotalDamage\">55/105/155/205/255 (+70% potere magico)</number> danni magici</magicDamage> al nemico bersaglio con 4 cariche e lo <status>stordisce</status> per <number of=\"CCDuration\">1</number> secondo.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "55/105/155/205/255"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AuraRange": [
+                    1100
+                ],
+                "BaseDamage": [
+                    55,
+                    105,
+                    155,
+                    205,
+                    255
+                ],
+                "CCDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerChampionCD": [
+                    8
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/105/155/205/255 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                105,
+                                155,
+                                205,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerChampionCD": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SejuaniE2",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SejuaniEPassiveMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                560
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SejuaniR",
+            "name": "Prigione glaciale",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Sejuani lancia la sua bola, che congela e stordisce il primo campione colpito e crea una tempesta di ghiaccio che rallenta gli altri nemici.",
+            "description": "Sejuani lancia la sua bola di Vero Ghiaccio, stordendo e rivelando il primo campione nemico colpito per 1 secondo e infliggendogli 125/150/175 (+40% potere magico) danni magici.\nSe la bola percorre almeno il 25% della sua gittata, invece, stordisce e rivela per 1.5 secondo/i. Inoltre, crea una tempesta glaciale che rallenta i nemici circostanti di un 80% per 2 secondo/i. Tutti i nemici colpiti subiscono 200/300/400 (+80% potere magico) danni magici.",
+            "details": "Il nemico stordito subisce danni immediati, mentre quelli dentro la tempesta subiscono danni quando questa termina. I nemici all'interno della tempesta sono inoltre rallentati per 1 secondo in più.",
+            "markup": "Sejuani lancia la sua bola di Vero Ghiaccio, <status>stordendo</status> e rivelando il primo campione nemico colpito per <number of=\"BaseStunDuration\">1</number> secondo e infliggendogli <magicDamage><number of=\"MinorDamageTooltip\">125/150/175 (+40% potere magico)</number> danni magici</magicDamage>.<br><br>Se la bola percorre almeno il 25% della sua gittata, invece, <status>stordisce</status> e rivela per <number of=\"EmpoweredStunDuration\">1.5</number> secondo/i. Inoltre, crea una tempesta glaciale che <status>rallenta</status> i nemici circostanti di un <number of=\"ExplosionSlowAmount\" unit=\"%\">80%</number> per <number of=\"ZoneDuration\">2</number> secondo/i. Tutti i nemici colpiti subiscono <magicDamage><number of=\"TotalDamageTooltip\">200/300/400 (+80% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni minimi",
+                    "text": "125/150/175"
+                },
+                {
+                    "name": "Danni massimi",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    150,
+                    175
+                ],
+                "BaseStunDuration": [
+                    1
+                ],
+                "EmpoweredBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "EmpoweredStunDuration": [
+                    1.5
+                ],
+                "ExplosionSlowAmount": [
+                    80
+                ],
+                "ExplosionSlowDuration": [
+                    1
+                ],
+                "ZoneDuration": [
+                    2
+                ],
+                "ZoneSlowAmount": [
+                    30
+                ]
+            },
+            "formulas": {
+                "MinorDamageTooltip": {
+                    "text": "125/150/175 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                150,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "200/300/400 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SejuaniRMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Effetti di controllo",
+        "Iniziatore"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01148
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SejuaniBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "SejuaniCritAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,696 @@
+{
+    "id": 60083,
+    "alias": "Jade_Yorick",
+    "name": "Yorick",
+    "title": "O Coveiro",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60083.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 506,
+        "healthPerLevel": 85,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 35,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_YorickPassive",
+            "name": "Pacto Profano",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickunholycovenant.png",
+            "ranks": 1,
+            "summary": "Yorick sofre dano reduzido e seus Ataques básicos causam dano adicional para cada invocação ativa. Enquanto isso, os atributos dos carniçais de Yorick escalam com o Dano de Ataque e a Vida dele.",
+            "description": "As Habilidades básicas de Yorick conjuram Carniçais que têm 35% DdA de Dano de Ataque, 35% Vida máxima de Vida e 0/40/90/150 (Nível 1/6/9/12) de Velocidade de Movimento adicional.\nYorick sofre dano reduzido em 5% e seus Ataques básicos causam mais 5% de dano para cada Carniçal invocado ativo.",
+            "details": "Carniçais perdem 20% da Vida máxima por segundo.\nCarniçais sofrem 50% de dano de Habilidades de área de ação.\nCarniçais são imunes a Lentidão.",
+            "markup": "As Habilidades básicas de Yorick conjuram <keywordMajor>Carniçais</keywordMajor> que têm <physicalDamage><number of=\"{6a50b248}\">35% DdA</number> de Dano de Ataque</physicalDamage>, <scaleHealth><number of=\"{1b1dbaeb}\">35% Vida máxima</number> de Vida</scaleHealth> e <speed><number of=\"{72c6b852}\">0/40/90/150 (Nível 1/6/9/12)</number> de Velocidade de Movimento</speed> adicional.<br><br>Yorick sofre dano reduzido em <number of=\"PassiveDamageReductionPerGhoul\" times=\"100\" unit=\"%\">5%</number> e seus Ataques básicos causam mais <number of=\"PassiveDamageAmpPerGhoul\" times=\"100\" unit=\"%\">5%</number> de dano para cada <keywordMajor>Carniçal</keywordMajor> invocado ativo.",
+            "values": {
+                "GhoulAoEDamageTaken": [
+                    0.5
+                ],
+                "MaxHealthLossPerSec": [
+                    0.2
+                ],
+                "PassiveDamageAmpPerGhoul": [
+                    0.05
+                ],
+                "PassiveDamageReductionPerGhoul": [
+                    0.05
+                ],
+                "PassiveGhouHPScaling": [
+                    0.35
+                ],
+                "PassiveGhoulADScaling": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{1b1dbaeb}": {
+                    "text": "35% Vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "35% Vida máxima",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{6a50b248}": {
+                    "text": "35% DdA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "35% DdA",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{72c6b852}": {
+                    "text": "0/40/90/150 (Nível 1/6/9/12)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40,
+                                40,
+                                40,
+                                90,
+                                90,
+                                90,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_YorickQ",
+            "name": "Presságio de Guerra",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofwar.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "O próximo Ataque de Yorick causará Dano adicional e invocará um Carniçal Fantasmagórico que causa dano adicional e se move mais rápido que os outros. Enquanto o Carniçal Fantasmagórico está vivo, Yorick também se move mais rápido.",
+            "description": "O próximo Ataque de Yorick causará 30/60/90/120/150 (+120% DdA) de Dano Físico e invocará um Carniçal Fantasmagórico por até 5s.\nCarniçais Fantasmagóricos recebem 8/16/24/32/40 de Dano de Ataque adicional e 15/20/25/30/35% de Velocidade de Movimento adicional. Enquanto o carniçal está ativo, Yorick também recebe 15/20/25/30/35% de Velocidade de Movimento.",
+            "details": "30/60/90/120/150 (+240% DdA) de Dano Físico causado em um Acerto Crítico",
+            "markup": "O próximo Ataque de Yorick causará <scaleAD><number of=\"TotalDamageTooltip\">30/60/90/120/150 (+120% DdA)</number> de Dano Físico</scaleAD> e invocará um <keywordMajor>Carniçal Fantasmagórico</keywordMajor> por até <number of=\"GhoulTime\">5</number>s.<br><br><keywordMajor>Carniçais Fantasmagóricos</keywordMajor> recebem <scaleAD><number of=\"BaseSpectralAD\">8/16/24/32/40</number> de Dano de Ataque</scaleAD> adicional e <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> de Velocidade de Movimento</speed> adicional. Enquanto o carniçal está ativo, Yorick também recebe <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> de Velocidade de Movimento</speed>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Dano de Ataque Espectral",
+                    "text": "8/16/24/32/40"
+                },
+                {
+                    "name": "Velocidade de Movimento",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ADCritRatio": [
+                    2.4
+                ],
+                "ADRatio": [
+                    1.2
+                ],
+                "AttackBuffDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseSpectralAD": [
+                    8,
+                    16,
+                    24,
+                    32,
+                    40
+                ],
+                "GhoulArmorMRPerLevelQ": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedBuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "30/60/90/120/150 (+120% DdA)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% DdA",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{1108d49a}": {
+                    "text": "120% DdA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% DdA",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{c5cc5337}": {
+                    "text": "30/60/90/120/150 (+240% DdA)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240% DdA",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                },
+                "{cc480f56}": {
+                    "text": "240% DdA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "240% DdA",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_YorickW",
+            "name": "Presságio de Pestilência",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofpestilence.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick invoca um Carniçal Pútrido que emite uma explosão violenta, causando dano e Lentidão a inimigos próximos. O Carniçal Pútrido causa Lentidão a inimigos próximos.",
+            "description": "Yorick causa uma explosão violenta que causa 60/95/130/165/200 (+100% PdH) de Dano Mágico e 20/25/30/35/40% de Lentidão por 1.5s aos inimigos na área, além de conjurar um Carniçal Pútrido por 5s.\nCarniçais Pútridos causam 10/12.5/15/17.5/20% de Lentidão a inimigos próximos.",
+            "markup": "Yorick causa uma explosão violenta que causa <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"ActiveSlow\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> de <status>Lentidão</status> por <number of=\"ActiveSlowDuration\">1.5</number>s aos inimigos na área, além de conjurar um <keywordMajor>Carniçal Pútrido</keywordMajor> por <number of=\"GhoulTime\">5</number>s.<br><br><keywordMajor>Carniçais Pútridos</keywordMajor> causam <number of=\"PersistentSlow\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number> de <status>Lentidão</status> a inimigos próximos.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Lentidão Inicial",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Lentidão Persistente",
+                    "text": "10/12.5/15/17.5/20%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ActiveSlow": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ActiveSlowDuration": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "DamageRadius": [
+                    250
+                ],
+                "GhoulArmorMRPerLevelW": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "PersistentSlow": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "PersistentSlowDuration": [
+                    1
+                ],
+                "PersistentSlowRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PdH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_YorickE",
+            "name": "Presságio de Fome",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenoffamine.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick drena a vida do alvo e invoca um Carniçal Voraz que cura Yorick com base no dano causado.",
+            "description": "Yorick causa 55/85/115/145/175 (+100% DdA adicional) de Dano Mágico e se cura em até 40% do dano causado. Um Carniçal Voraz é invocado atrás do alvo por até 5s.\nCarniçais Vorazes curam Yorick em 40% do dano que causam. A cura tem 50% de eficácia contra tropas.",
+            "markup": "Yorick causa <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+100% DdA adicional)</number> de Dano Mágico</magicDamage> e se <healing>cura</healing> em até <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> do dano causado. Um <keywordMajor>Carniçal Voraz</keywordMajor> é invocado atrás do alvo por até <number of=\"GhoulTime\">5</number>s.<br><br><keywordMajor>Carniçais Vorazes</keywordMajor> curam Yorick em <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> do dano que causam. A cura tem <number of=\"MinionHealEffectiveness\" times=\"100\" unit=\"%\">50%</number> de eficácia contra tropas.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "HealingPercentage": [
+                    0.4
+                ],
+                "MinionHealEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+100% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_YorickR",
+            "name": "Presságio de Morte",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Yorick conjura um revenã à imagem de um de seus aliados. Se o aliado morrer enquanto o revenã estiver vivo, ele se sacrificará para reanimar o aliado e dar a ele tempo para se vingar.",
+            "description": "Yorick conjura um revenã à imagem de um Campeão aliado, que causa 45/60/75% do Dano de Ataque do alvo aliado e dura 10s. Se o aliado morrer enquanto o revenã estiver vivo, ele se sacrificará para reanimar o aliado por até 10s.\nÉ possível controlar o revenã segurando a tecla Alt em conjunto com o botão direito do mouse ou reativando esta Habilidade.",
+            "markup": "Yorick conjura um revenã à imagem de um Campeão aliado, que causa <scaleAD><number of=\"DamagePercent\" times=\"100\" unit=\"%\">45/60/75%</number> do Dano de Ataque do alvo aliado</scaleAD> e dura <number of=\"CloneDuration\">10</number>s. Se o aliado morrer enquanto o revenã estiver vivo, ele se sacrificará para reanimar o aliado por até <number of=\"ReviveDuration\">10</number>s.<br><br>É possível controlar o revenã segurando a tecla Alt em conjunto com o botão direito do mouse ou reativando esta Habilidade.",
+            "levelUp": [
+                {
+                    "name": "Porcentagem de dano",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "CloneDuration": [
+                    10
+                ],
+                "DamagePercent": [
+                    0.45,
+                    0.6,
+                    0.75
+                ],
+                "ReviveDuration": [
+                    10
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Invocar",
+        "Duelista"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,553 @@
+{
+    "id": 60002,
+    "alias": "Jade_Olaf",
+    "name": "Olaf",
+    "title": "นักรบคลั่ง",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60002.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 3,
+        "attackDamage": 57.6,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 534,
+        "healthPerLevel": 93,
+        "healthRegen": 1.58,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 45,
+        "manaRegen": 1.415,
+        "manaRegenPerLevel": 0.115,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_OlafPassive",
+            "name": "Berserker Rage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olaf_passive.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "ความเร็วโจมตีของ Olaf จะเพิ่มขึ้นตามพลังชีวิตที่ลดลง",
+            "description": "Olaf เพิ่มความเร็วโจมตีได้มากสุด 100% ตามพลังชีวิตที่หายไปของเขา",
+            "markup": "Olaf เพิ่ม<attackSpeed>ความเร็วโจมตีได้มากสุด <number of=\"AttackSpeedPerMissingHPPerc\" times=\"10000\" unit=\"%\">100%</number></attackSpeed> ตามพลังชีวิตที่หายไปของเขา",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.01
+                ]
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_OlafQ",
+            "name": "Undertow",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafaxethrow.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "Olaf ขว้างขวานไปยังพื้นที่เป้าหมาย สร้างความเสียหายแก่ยูนิตที่โดนขวานลอยผ่าน และลดความเร็วเคลื่อนที่ หาก Olaf ไปหยิบขวาน คูลดาวน์ของสกิลนี้จะลดลง",
+            "description": "Olaf ขว้างขวานไปยังพื้นที่เป้าหมาย สร้างความเสียหายกายภาพ 80/125/170/215/260 (+100% โบนัสพลังโจมตี) หน่วยแก่ยูนิตที่โดนขวานลอยผ่าน และสโลว์พวกเขา 24/28/32/36/40% ในช่วงเวลา 2.5 วินาที\nหาก Olaf ไปหยิบขวาน คูลดาวน์ของสกิลนี้จะลดลง 4.5 วินาที",
+            "markup": "Olaf ขว้างขวานไปยังพื้นที่เป้าหมาย สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">80/125/170/215/260 (+100% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>แก่ยูนิตที่โดนขวานลอยผ่าน และ<status>สโลว์</status>พวกเขา <number of=\"SlowAmount\" times=\"100\" unit=\"%\">24/28/32/36/40%</number> ในช่วงเวลา <number of=\"DebuffDuration\">2.5</number> วินาที <br><br>หาก Olaf ไปหยิบขวาน คูลดาวน์ของสกิลนี้จะลดลง <number of=\"CooldownRefund\">4.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "CooldownRefund": [
+                    4.5
+                ],
+                "DebuffDuration": [
+                    2.5
+                ],
+                "MinCastRange": [
+                    250
+                ],
+                "SlowAmount": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_OlafQThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_OlafQThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_OlafW",
+            "name": "Vicious Strikes",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafviciousstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 มานา",
+            "range": [
+                700
+            ],
+            "summary": "พลังโจมตีของ Olaf จะเพิ่มขึ้นตามพลังชีวิตของเขา และเขาจะได้รับดูดเลือดและดูดเลือดเวทอย่างมหาศาล",
+            "description": "Olaf ได้รับพลังโจมตี 10/17/24/31/38 (+1% พลังชีวิตสูงสุด) หน่วย ดูดเลือดและดูดเลือดเวท 9/12/15/18/21% เป็นเวลา 6 วินาที",
+            "markup": "Olaf ได้รับ<physicalDamage>พลังโจมตี <number of=\"{5a63f2d3}\">10/17/24/31/38 (+1% พลังชีวิตสูงสุด)</number> หน่วย</physicalDamage> ดูดเลือดและดูดเลือดเวท <number of=\"LifeStealAmount\" times=\"100\" unit=\"%\">9/12/15/18/21%</number> เป็นเวลา <number of=\"Duration\">6</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "พลังโจมตี",
+                    "text": "10/17/24/31/38"
+                },
+                {
+                    "name": "ดูดเลือด/ดูดเลือดเวทเป็นเปอร์เซ็นต์",
+                    "text": "9/12/15/18/21%"
+                }
+            ],
+            "values": {
+                "AttackDamage": [
+                    10,
+                    17,
+                    24,
+                    31,
+                    38
+                ],
+                "Duration": [
+                    6
+                ],
+                "HealthPercent": [
+                    0.01
+                ],
+                "LifeStealAmount": [
+                    0.09,
+                    0.12,
+                    0.15,
+                    0.18,
+                    0.21
+                ]
+            },
+            "formulas": {
+                "{5a63f2d3}": {
+                    "text": "10/17/24/31/38 (+1% พลังชีวิตสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                17,
+                                24,
+                                31,
+                                38
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_OlafE",
+            "name": "Reckless Swing",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafrecklessswing.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "ใช้พลังชีวิต 40/64/88/112/136 หน่วย",
+            "range": [
+                325
+            ],
+            "summary": "Olaf โจมตีอย่างรุนแรง สร้างความเสียหายจริงใส่เป้าหมายและตัวเขาเอง",
+            "description": "Olaf ใช้ขวานฟาดใส่เป้าหมายอย่างรุนแรง สร้างความเสียหายจริง 100/160/220/280/340 หน่วย",
+            "markup": "Olaf ใช้ขวานฟาดใส่เป้าหมายอย่างรุนแรง สร้าง<trueDamage>ความเสียหายจริง <number of=\"TotalDamage\">100/160/220/280/340</number> หน่วย</trueDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "100/160/220/280/340"
+                },
+                {
+                    "name": "พลังชีวิตที่ใช้",
+                    "text": "40/64/88/112/136"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    160,
+                    220,
+                    280,
+                    340
+                ],
+                "BaseHealthCost": [
+                    40,
+                    64,
+                    88,
+                    112,
+                    136
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/160/220/280/340",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                160,
+                                220,
+                                280,
+                                340
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_OlafR",
+            "name": "Ragnarok",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafragnarok.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                100,
+                75,
+                50
+            ],
+            "costText": "100/75/50 มานา",
+            "summary": "Olaf ต้านทานสกิลหยุดการเคลื่อนที่ชั่วคราว และได้รับโบนัสเกราะ ต้านทานเวท และโจมตีจุดตายเพิ่มขึ้น",
+            "description": "กดใช้: Olaf ลบล้างเอฟเฟกต์หยุดการเคลื่อนที่และถูกจำกัดทั้งหมดออกจากตัวเอง และจะป้องกันเอฟเฟกต์เหล่านั้นเป็นเวลา 6 วินาที ในระหว่างนี้ Olaf จะได้รับเกราะ 30/45/60 หน่วย และต้านทานเวท 30/45/60 หน่วย\nติดตัว: Olaf ได้รับโจมตีจุดตายเพิ่มเติม 10/20/30 หน่วย",
+            "markup": "<spellActive>กดใช้:</spellActive> Olaf ลบล้างเอฟเฟกต์<status>หยุดการเคลื่อนที่</status>และ<status>ถูกจำกัด</status>ทั้งหมดออกจากตัวเอง และจะป้องกันเอฟเฟกต์เหล่านั้นเป็นเวลา <number of=\"Duration\">6</number> วินาที ในระหว่างนี้ Olaf จะได้รับ<scaleArmor>เกราะ <number of=\"Resists\">30/45/60</number> หน่วย</scaleArmor> และ<scaleMR>ต้านทานเวท <number of=\"Resists\">30/45/60</number> หน่วย</scaleMR><br><br><spellPassive>ติดตัว:</spellPassive> Olaf ได้รับโจมตีจุดตายเพิ่มเติม <number of=\"ArmorPen\">10/20/30</number> หน่วย",
+            "levelUp": [
+                {
+                    "name": "เกราะและต้านทานเวท",
+                    "text": "30/45/60"
+                },
+                {
+                    "name": "โจมตีจุดตาย",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "ArmorPen": [
+                    10,
+                    20,
+                    30
+                ],
+                "Duration": [
+                    6
+                ],
+                "Resists": [
+                    30,
+                    45,
+                    60
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "นักดวล",
+        "ฟื้นฟูตนเอง"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

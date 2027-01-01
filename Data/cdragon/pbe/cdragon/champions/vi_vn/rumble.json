@@ -1,0 +1,943 @@
+{
+    "id": 68,
+    "alias": "Rumble",
+    "name": "Rumble",
+    "title": "Hiểm Họa Cơ Khí",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/68.png",
+    "resource": "Nhiệt",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.85,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.55,
+        "mana": 150,
+        "moveSpeed": 345,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RumbleHeatSystem",
+            "name": "Khổng Lồ Bãi Rác",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_junkyardtitan1.png",
+            "ranks": 1,
+            "summary": "Mỗi kĩ năng Rumble sử dụng sẽ tăng cho hắn thanh Nhiệt. Khi đạt đến 50% Nhiệt hắn sẽ tiến vào Ngưỡng Báo Động, khiến tất cả kĩ năng cơ bản của hắn được tăng cường. Khi đạt đến 100% nhiệt, hắn Quá Tải, tăng cho hắn Tốc độ Đánh và các đòn đánh cơ bản gây thêm sát thương, nhưng bù lại không thể sử dụng kĩ năng trong vài giây.",
+            "description": "Kỹ năng của Rumble sẽ tạo ra Nhiệt. Khi vượt quá 50 Nhiệt, Ngưỡng Báo Động sẽ kích hoạt, giúp các Kỹ Năng cơ bản có thêm hiệu ứng. Khi đạt 150 Nhiệt, hắn trở nên quá tải trong 4 giây.\nKhi quá tải, Rumble tự Câm Lặng bản thân, nhưng nhận được 30–100% (Cấp độ 1–18) Tốc Độ Đánh và khiến Đòn Đánh gây thêm sát thương phép tương đương 5–40 (Cấp độ 1–18) (+25% SMPT) + 4% Máu tối đa.\nSát thương theo phần trăm bị giới hạn ở 90–175 (Cấp độ 1–18) đối với Quái.",
+            "markup": "Kỹ năng của Rumble sẽ tạo ra <keywordMajor>Nhiệt</keywordMajor>. Khi vượt quá <keywordMajor><number of=\"DangerZoneHeat\">50</number> Nhiệt</keywordMajor>, <keywordMajor>Ngưỡng Báo Động</keywordMajor> sẽ kích hoạt, giúp các Kỹ Năng cơ bản có thêm hiệu ứng. Khi đạt <keywordMajor><number of=\"OverheatingHeat\">150</number> Nhiệt</keywordMajor>, hắn trở nên quá tải trong <number of=\"OverheatDuration\">4</number> giây. <br><br>Khi quá tải, Rumble tự <status>Câm Lặng</status> bản thân, nhưng nhận được <attackSpeed><number of=\"OverheatAS\" times=\"100\" unit=\"%\">30–100% (Cấp độ 1–18)</number> Tốc Độ Đánh</attackSpeed> và khiến Đòn Đánh gây thêm sát thương phép tương đương <magicDamage><number of=\"TotalBaseDamage\">5–40 (Cấp độ 1–18) (+25% SMPT)</number> + <number of=\"OverheatPercBonusDamage\" times=\"100\" unit=\"%\">4%</number> Máu tối đa</magicDamage>.<br><br><rules>Sát thương theo phần trăm bị giới hạn ở <number of=\"MonsterCapScaling\">90–175 (Cấp độ 1–18)</number> đối với Quái. </rules>",
+            "values": {
+                "DangerZoneHeat": [
+                    50
+                ],
+                "HeatDecayPerS": [
+                    -10
+                ],
+                "MonsterCap": [
+                    80
+                ],
+                "OverheatDuration": [
+                    4
+                ],
+                "OverheatPercBonusDamage": [
+                    0.04
+                ],
+                "OverheatingHeat": [
+                    150
+                ]
+            },
+            "formulas": {
+                "MonsterCapScaling": {
+                    "text": "90–175 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                93.6,
+                                97.375,
+                                101.325,
+                                105.45,
+                                109.75,
+                                114.225,
+                                118.875,
+                                123.7,
+                                128.7,
+                                133.875,
+                                139.225,
+                                144.75,
+                                150.45,
+                                156.325,
+                                162.375,
+                                168.6,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "OverheatAS": {
+                    "text": "30–100% (Cấp độ 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.329647,
+                                0.360735,
+                                0.393265,
+                                0.427235,
+                                0.462647,
+                                0.4995,
+                                0.537794,
+                                0.577529,
+                                0.618706,
+                                0.661324,
+                                0.705382,
+                                0.750882,
+                                0.797824,
+                                0.846206,
+                                0.896029,
+                                0.947294,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalBaseDamage": {
+                    "text": "5–40 (Cấp độ 1–18) (+25% SMPT)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.05882,
+                                9.11765,
+                                11.1765,
+                                13.2353,
+                                15.2941,
+                                17.3529,
+                                19.4118,
+                                21.4706,
+                                23.5294,
+                                25.5882,
+                                27.6471,
+                                29.7059,
+                                31.7647,
+                                33.8235,
+                                35.8824,
+                                37.9412,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SMPT",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RumbleFlameThrower",
+            "name": "Súng Phun Lửa",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_flamespitter.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Nhiệt",
+            "range": [
+                600
+            ],
+            "summary": "Rumble đốt cháy các kẻ địch trước mặt hắn, gây sát thương phép theo hình nón trong 3 giây. Khi đang trong Ngưỡng Báo Động sát thương sẽ được gia tăng.",
+            "description": "Rumble kích hoạt súng phun lửa của mình, gây sát thương phép tương đương 50/75/100/125/150 (+105% SMPT) + 6/6.5/7/7.5/8% Máu tối đa trong 3 giây, giảm xuống còn 70% đối với lính.\nNgưỡng Báo Động: Lượng sát thương phép sẽ tăng tương đương 75/112.5/150/187.5/225 (+157.5% SMPT) + 9/9.75/10.5/11.25/12% Máu tối đa.\nSát thương theo phần trăm bị giới hạn ở 65–300 (Cấp độ 1–18) đối với Quái.",
+            "markup": "Rumble kích hoạt súng phun lửa của mình, gây sát thương phép tương đương <magicDamage><number of=\"FlatDamage\">50/75/100/125/150 (+105% SMPT)</number> + <number of=\"HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8%</number> Máu tối đa</magicDamage> trong <number of=\"FlamespitterDuration\">3</number> giây, giảm xuống còn <attention><number of=\"MinionMod\" times=\"100\" unit=\"%\">70%</number></attention> đối với lính.<br><br><keywordMajor>Ngưỡng Báo Động:</keywordMajor> Lượng sát thương phép sẽ tăng tương đương <magicDamage><number of=\"EmpoweredDamage\">75/112.5/150/187.5/225 (+157.5% SMPT)</number> + <number of=\"EmpoweredHealth\" times=\"100\" unit=\"%\">9/9.75/10.5/11.25/12%</number> Máu tối đa</magicDamage>.<br><br><rules>Sát thương theo phần trăm bị giới hạn ở <number of=\"MonsterCap\">65–300 (Cấp độ 1–18)</number> đối với Quái. </rules>",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "% Máu Tối đa",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BurnDuration": [
+                    0.6
+                ],
+                "DebuffTicks": [
+                    3
+                ],
+                "FlamespitterDuration": [
+                    3
+                ],
+                "HealthDamage": [
+                    0.06,
+                    0.065,
+                    0.07,
+                    0.075,
+                    0.08
+                ],
+                "InitialHeatCost": [
+                    20
+                ],
+                "MinionMod": [
+                    0.7
+                ],
+                "OverheatMulti": [
+                    1.5
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TotalTicks": [
+                    12
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "75/112.5/150/187.5/225 (+157.5% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "157.5% SMPT",
+                            "values": [
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredHealth": {
+                    "text": "9/9.75/10.5/11.25/12%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09,
+                                0.0975,
+                                0.105,
+                                0.1125,
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamage": {
+                    "text": "50/75/100/125/150 (+105% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% SMPT",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "35/52.5/70/87.5/105 (+73.5% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                52.5,
+                                70,
+                                87.5,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "73.5% SMPT",
+                            "values": [
+                                0.735
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "65–300 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                74.9529,
+                                85.3897,
+                                96.3103,
+                                107.715,
+                                119.603,
+                                131.975,
+                                144.831,
+                                158.171,
+                                171.994,
+                                186.301,
+                                201.093,
+                                216.368,
+                                232.126,
+                                248.369,
+                                265.096,
+                                282.306,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RumbleShield",
+            "name": "Khiên Phế Liệu",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_scrapshield.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Nhiệt",
+            "range": [
+                20
+            ],
+            "summary": "Rumble dựng lên một tấm khiên, bảo vệ hắn khỏi sát thương và cho hắn tăng nhanh tốc độ. Khi trong Ngưỡng Báo Động, độ bền tấm khiên và tốc độ sẽ tăng thêm.",
+            "description": "Rumble dựng lên một lớp bảo vệ, nhận 25/55/85/115/145 (+30% SMPT) (+4% Máu tối đa) Lá Chắn trong 1.5 giây và 10/15/20/25/30% Tốc Độ Di Chuyển trong 1 giây.\nNgưỡng Báo Động: Giá trị của lớp bảo vệ tăng lên thành 37.5/82.5/127.5/172.5/217.5 (+45% SMPT) (+6% Máu tối đa) Lá Chắn và 15/22.5/30/37.5/45% Tốc Độ Di Chuyển.",
+            "markup": "Rumble dựng lên một lớp bảo vệ, nhận <shield><number of=\"TotalShield\">25/55/85/115/145 (+30% SMPT) (+4% Máu tối đa)</number> Lá Chắn</shield> trong <number of=\"ShieldDuration\">1.5</number> giây và <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number> Tốc Độ Di Chuyển</speed> trong <number of=\"MoveSpeedDuration\">1</number> giây.<br><br><keywordMajor>Ngưỡng Báo Động:</keywordMajor> Giá trị của lớp bảo vệ tăng lên thành <shield><number of=\"EmpoweredShield\">37.5/82.5/127.5/172.5/217.5 (+45% SMPT) (+6% Máu tối đa)</number> Lá Chắn</shield> và <speed><number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">15/22.5/30/37.5/45%</number> Tốc Độ Di Chuyển</speed>.",
+            "levelUp": [
+                {
+                    "name": "Lá chắn",
+                    "text": "25/55/85/115/145"
+                },
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "10/15/20/25/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseShield": [
+                    25,
+                    55,
+                    85,
+                    115,
+                    145
+                ],
+                "HealthShield": [
+                    0.04
+                ],
+                "HeatCost": [
+                    20
+                ],
+                "MoveSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "15/22.5/30/37.5/45%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.225,
+                                0.3,
+                                0.375,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredShield": {
+                    "text": "37.5/82.5/127.5/172.5/217.5 (+45% SMPT) (+6% Máu tối đa)",
+                    "parts": [
+                        {
+                            "values": [
+                                37.5,
+                                82.5,
+                                127.5,
+                                172.5,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SMPT",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% Máu tối đa",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "25/55/85/115/145 (+30% SMPT) (+4% Máu tối đa)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                55,
+                                85,
+                                115,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% Máu tối đa",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RumbleGrenade",
+            "name": "Lao Móc Điện",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_electroharpoon.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Nhiệt",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                6
+            ],
+            "range": [
+                850
+            ],
+            "summary": "Rumble bắn lao móc điện vào mục tiêu, gây sát thương phép và làm chậm Tốc độ Di chuyển, và giảm Kháng Phép. Rumble có thể mang 2 lao móc cùng lúc. Khi đạt Ngưỡng Báo Động, sát thương và làm chậm được tăng thêm.",
+            "description": "Rumble bắn ra lao móc tích điện, gây 55/80/105/130/155 (+50% SMPT) sát thương phép, Làm Chậm kẻ địch đi 15/20/25/30/35% trong vòng 2 giây, đồng thời giảm Kháng Phép của kẻ địch đi 10/12/14/16/18% trong 4 giây.\nSử dụng trúng kẻ địch đã bị Làm Chậm bởi Kỹ Năng này sẽ tăng lượng Làm Chậm lên 30/40/50/60/70% và giảm Kháng Phép đi 20/24/28/32/36%.\nNgưỡng Báo Động: Móc điện sẽ gây 82.5/120/157.5/195/232.5 (+75% SMPT) sát thương phép, lượng Làm Chậm và giảm Kháng Phép cũng được tăng thêm 50%.",
+            "markup": "Rumble bắn ra lao móc tích điện, gây <magicDamage><number of=\"TotalDamage\">55/80/105/130/155 (+50% SMPT)</number> sát thương phép</magicDamage>, <status>Làm Chậm</status> kẻ địch đi <number of=\"BaseSlowAmount\" unit=\"%\">15/20/25/30/35%</number> trong vòng <number of=\"SlowDuration\">2</number> giây, đồng thời giảm <scaleMR>Kháng Phép</scaleMR> của kẻ địch đi <number of=\"PercMagicPen\" times=\"100\" unit=\"%\">10/12/14/16/18%</number> trong <number of=\"ShredDuration\">4</number> giây.<br><br>Sử dụng trúng kẻ địch đã bị <status>Làm Chậm</status> bởi Kỹ Năng này sẽ tăng lượng <status>Làm Chậm</status> lên <number of=\"EmpoweredSlowAmount\" unit=\"%\">30/40/50/60/70%</number> và giảm <scaleMR>Kháng Phép</scaleMR> đi <number of=\"EnhancedMagicPen\" times=\"100\" unit=\"%\">20/24/28/32/36%</number>.<br><br><keywordMajor>Ngưỡng Báo Động:</keywordMajor> Móc điện sẽ gây <magicDamage><number of=\"EmpDamage\">82.5/120/157.5/195/232.5 (+75% SMPT)</number> sát thương phép</magicDamage>, lượng <status>Làm Chậm</status> và giảm <scaleMR>Kháng Phép</scaleMR> cũng được tăng thêm 50%.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Giảm Kháng Phép",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ],
+                "BaseSlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "EmpoweredSlowAmount": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "EnhancedMagicPen": [
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36
+                ],
+                "FirstCastHeatCost": [
+                    20
+                ],
+                "PercMagicPen": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "SecondCastHeatCost": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "EmpDamage": {
+                    "text": "82.5/120/157.5/195/232.5 (+75% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                82.5,
+                                120,
+                                157.5,
+                                195,
+                                232.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SMPT",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/80/105/130/155 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RumbleGrenadeMissile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "RumbleGrenadeMissileDangerZone",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RumbleCarpetBomb",
+            "name": "Mưa Tên Lửa",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                105,
+                80
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                1750
+            ],
+            "summary": "Rumble khai hỏa một loạt tên lửa, tạo ra một thảm lửa gây sát thương và làm chậm các kẻ địch trúng phải.",
+            "description": "Rumble phóng hỏa tiễn theo đường thẳng, tạo ra 1 thảm lửa trong 4.5 giây, Làm Chậm kẻ địch đi 35% và gây 120/200/280 (+48% SMPT) sát thương phép mỗi giây.\nRumble có thể kiểm soát hướng của thảm lửa bằng cách nhấn và kéo chuột khi đang thi triển Kỹ Năng này.",
+            "markup": "Rumble phóng hỏa tiễn theo đường thẳng, tạo ra 1 thảm lửa trong <number of=\"TrailDuration\">4.5</number> giây, <status>Làm Chậm</status> kẻ địch đi <number of=\"SlowAmount\" unit=\"%\">35%</number> và gây <magicDamage><number of=\"DamagePerSecond\">120/200/280 (+48% SMPT)</number> sát thương phép</magicDamage> mỗi giây.<br><br>Rumble có thể kiểm soát hướng của thảm lửa bằng cách nhấn và kéo chuột khi đang thi triển Kỹ Năng này.",
+            "levelUp": [
+                {
+                    "name": "Sát thương mỗi giây",
+                    "text": "120/200/280"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "130/105/80"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    120,
+                    200,
+                    280
+                ],
+                "BurnLingerTime": [
+                    1
+                ],
+                "MaxBurnSeconds": [
+                    5
+                ],
+                "NumMissiles": [
+                    6
+                ],
+                "SlowAmount": [
+                    35
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "120/200/280 (+48% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% SMPT",
+                            "values": [
+                                0.48
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "540/900/1260 (+216% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                540,
+                                900,
+                                1260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "216% SMPT",
+                            "values": [
+                                2.16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RumbleCarpetBombMissile",
+                    "speed": 1600,
+                    "width": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1700
+            ],
+            "displayRange": [
+                1750
+            ],
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Sát Thương Theo Thời Gian",
+        "Pháp Sư Chiến Đấu"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00759
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RumbleBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RumbleCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RumbleBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

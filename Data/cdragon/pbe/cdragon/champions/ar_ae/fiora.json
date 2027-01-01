@@ -1,0 +1,838 @@
+{
+    "id": 114,
+    "alias": "Fiora",
+    "name": "فيورا",
+    "title": "المبارزة المهيبة",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/114.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FioraPassive",
+            "name": "رقصة المبارزة",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_p.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "كشفت فيورا مؤشرًا حيويًا لدى هذا البطل. إذا أصابت المؤشر الحيوي، فهي تستعيد صحة وتكسب سرعة حركة.",
+            "description": "تحدد فيورا المؤشرات الحيوية لدى الأبطال المعادين. تلحق إصابة هذا المؤشر الحيوي بهجوم أو قدرة 3% (+4% / 100 ضرر الهجوم الإضافي) ضرر حقيقي إضافي متناسب مع الصحة القصوى وتمنح فيورا 30/40/50% سرعة حركة تتلاشى خلال 2ث، وتستعيد 35–100 (المستوى 1–18) صحة.\nتكشف فيورا عن مؤشر حيوي جديد بعد 15 ثانية أو بعد إصابة أحد المؤشرات.",
+            "markup": "تحدد فيورا <keywordMajor>المؤشرات الحيوية</keywordMajor> لدى الأبطال المعادين. تلحق إصابة هذا <keywordMajor>المؤشر الحيوي</keywordMajor> بهجوم أو قدرة <trueDamage><number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">3% (+4% / 100 ضرر الهجوم الإضافي)</number> ضرر حقيقي إضافي متناسب مع الصحة القصوى</trueDamage> وتمنح فيورا <speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number> سرعة حركة</speed> تتلاشى خلال <number of=\"MovementSpeedDuration\">2</number>ث، وتستعيد <healing><number of=\"PassiveHealAmount\">35–100 (المستوى 1–18)</number> صحة</healing>.<br><br>تكشف فيورا عن <keywordMajor>مؤشر حيوي</keywordMajor> جديد بعد 15 ثانية أو بعد إصابة أحد المؤشرات.",
+            "values": {
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "PassiveDamageADRatio": [
+                    0.0004
+                ],
+                "PassiveDamageBase": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "FioraR:PercentMS": {
+                    "text": "0.3/0.4/0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamageTotal": {
+                    "text": "3% (+4% / 100 ضرر الهجوم الإضافي)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 ضرر الهجوم الإضافي",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealAmount": {
+                    "text": "35–100 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.8235,
+                                42.6471,
+                                46.4706,
+                                50.2941,
+                                54.1176,
+                                57.9412,
+                                61.7647,
+                                65.5882,
+                                69.4118,
+                                73.2353,
+                                77.0588,
+                                80.8824,
+                                84.7059,
+                                88.5294,
+                                92.3529,
+                                96.1765,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "RDamageTotal": {
+                    "text": "12% (+16% / 100 ضرر الهجوم الإضافي)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 ضرر الهجوم الإضافي",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveDamageADRatio": [
+                            0.0002
+                        ],
+                        "PassiveDamageBase": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveDamageTotal": {
+                            "text": "2% (+2% / 100 ضرر الهجوم الإضافي)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "RDamageTotal": {
+                            "text": "8% (+8% / 100 ضرر الهجوم الإضافي)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تحدد فيورا المؤشرات الحيوية لدى الأبطال المعادين. تلحق إصابة هذا المؤشر الحيوي بهجوم أو قدرة 2% (+2% / 100 ضرر الهجوم الإضافي) ضرر حقيقي إضافي متناسب مع الصحة القصوى وتمنح فيورا 30/40/50% سرعة حركة تتلاشى خلال 2ث، وتستعيد 35–100 (المستوى 1–18) صحة.\nتكشف فيورا عن مؤشر حيوي جديد بعد 15 ثانية أو بعد إصابة أحد المؤشرات.",
+                    "markup": "تحدد فيورا <keywordMajor>المؤشرات الحيوية</keywordMajor> لدى الأبطال المعادين. تلحق إصابة هذا <keywordMajor>المؤشر الحيوي</keywordMajor> بهجوم أو قدرة <trueDamage><number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">2% (+2% / 100 ضرر الهجوم الإضافي)</number> ضرر حقيقي إضافي متناسب مع الصحة القصوى</trueDamage> وتمنح فيورا <speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number> سرعة حركة</speed> تتلاشى خلال <number of=\"MovementSpeedDuration\">2</number>ث، وتستعيد <healing><number of=\"PassiveHealAmount\">35–100 (المستوى 1–18)</number> صحة</healing>.<br><br>تكشف فيورا عن <keywordMajor>مؤشر حيوي</keywordMajor> جديد بعد 15 ثانية أو بعد إصابة أحد المؤشرات."
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "FioraQ",
+            "name": "الاندفاع",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_q.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 المانا",
+            "summary": "تندفع فيورا في اتجاه معين وتطعن عدوًا قريباً لتلحق به ضررًا ماديًا وتطبق تأثيرات لدى الإصابة.",
+            "description": "تندفع فيورا في اتجاه معين وتطعن أقرب عدو أو كاشف أو بناء لتلحق به 70/80/90/100/110 (+90/95/100/105/110% ضرر الهجوم الإضافي) ضرر مادي. ستعطي الضربة الأولوية لاستهداف المؤشرات الحيوية والأعداء الذين ستقتلهم.\nإذا ضربت فيورا العدو، تتقلص فترة تبريد هذه القدرة بنسبة 50%.",
+            "details": "تطبق هذه الضربة تأثيرات لدى الإصابة.",
+            "markup": "تندفع فيورا في اتجاه معين وتطعن أقرب عدو أو كاشف أو بناء لتلحق به <physicalDamage><number of=\"TotalDamage\">70/80/90/100/110 (+90/95/100/105/110% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage>. ستعطي الضربة الأولوية لاستهداف <keywordMajor>المؤشرات الحيوية</keywordMajor> والأعداء الذين ستقتلهم.<br><br>إذا ضربت فيورا العدو، تتقلص فترة تبريد هذه القدرة بنسبة <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "معدل ضرر الهجوم الإضافي",
+                    "text": "90/95/100/105/110%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "CDRefundPercent": [
+                    0.5
+                ],
+                "Damage": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "bADRatio": [
+                    0.9,
+                    0.95,
+                    1,
+                    1.05,
+                    1.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/80/90/100/110 (+90/95/100/105/110% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                80,
+                                90,
+                                100,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90/95/100/105/110% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.9,
+                                0.95,
+                                1,
+                                1.05,
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            55,
+                            65,
+                            75,
+                            85,
+                            95
+                        ],
+                        "bADRatio": [
+                            0.7,
+                            0.75,
+                            0.8,
+                            0.85,
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/65/75/85/95 (+70/75/80/85/90% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        65,
+                                        75,
+                                        85,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70/75/80/85/90% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.7,
+                                        0.75,
+                                        0.8,
+                                        0.85,
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تندفع فيورا في اتجاه معين وتطعن أقرب عدو أو كاشف أو بناء لتلحق به 55/65/75/85/95 (+70/75/80/85/90% ضرر الهجوم الإضافي) ضرر مادي. ستعطي الضربة الأولوية لاستهداف المؤشرات الحيوية والأعداء الذين ستقتلهم.\nإذا ضربت فيورا العدو، تتقلص فترة تبريد هذه القدرة بنسبة 50%.",
+                    "markup": "تندفع فيورا في اتجاه معين وتطعن أقرب عدو أو كاشف أو بناء لتلحق به <physicalDamage><number of=\"TotalDamage\">55/65/75/85/95 (+70/75/80/85/90% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage>. ستعطي الضربة الأولوية لاستهداف <keywordMajor>المؤشرات الحيوية</keywordMajor> والأعداء الذين ستقتلهم.<br><br>إذا ضربت فيورا العدو، تتقلص فترة تبريد هذه القدرة بنسبة <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FioraW",
+            "name": "الهجوم المضاد",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_w.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                750
+            ],
+            "summary": "تتفادى فيورا كل الضرر والمعطلات المتلقاة لفترة وجيزة، ثم توجه طعنة في اتجاه معين. تبطئ هذه الطعنة أول بطل معاد تصيبه، أو تصعقه إذا قامت فيورا بصد تأثير شل الحركة بواسطة هذه القدرة.",
+            "description": "تتفادى فيورا كل ما تتلقاه من ضرر ومؤثرات تعطيل ومؤثرات السلبية لمدة 0.75ث، ثم توجه طعنة. تلحق الطعنة 110/150/190/230/270 (+100% قوة القدرة) ضرر سحر بأول بطل مصاب وتسبب إبطاء سرعة الحركة بنسبة 50% وسرعة الهجوم بنسبة 25% لمدة 2ث. إذا تفادت فيورا تأثير شل الحركة، يخضع العدو المطعون لتأثير الصعق بدلًا عن الإبطاء.",
+            "markup": "تتفادى فيورا كل ما تتلقاه من ضرر ومؤثرات تعطيل ومؤثرات السلبية لمدة <number of=\"ParryDuration\">0.75</number>ث، ثم توجه طعنة. تلحق الطعنة <magicDamage><number of=\"StabDamage\">110/150/190/230/270 (+100% قوة القدرة)</number> ضرر سحر</magicDamage> بأول بطل مصاب وتسبب <status>إبطاء</status> <speed>سرعة الحركة</speed> بنسبة <number of=\"MSSlowPercent\" times=\"-100\" unit=\"%\">50%</number><attackSpeed> وسرعة الهجوم بنسبة <number of=\"AttackSlowPercent\" times=\"-100\" unit=\"%\">25%</number></attackSpeed> لمدة <number of=\"CCDuration\">2</number>ث. إذا تفادت فيورا تأثير <status>شل الحركة</status>، يخضع العدو المطعون لتأثير <status>الصعق</status> بدلًا عن <status>الإبطاء</status>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "110/150/190/230/270"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "AttackSlowPercent": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    110,
+                    150,
+                    190,
+                    230,
+                    270
+                ],
+                "BigBlockPercent": [
+                    0.15
+                ],
+                "CCDuration": [
+                    2
+                ],
+                "MSSlowPercent": [
+                    -0.5
+                ],
+                "ParryDuration": [
+                    0.75
+                ],
+                "SmallBlockPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "StabDamage": {
+                    "text": "110/150/190/230/270 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "FioraWMissile",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                },
+                {
+                    "spell": "FioraWMissile2",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FioraE",
+            "name": "مهارة المبارزة",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                425
+            ],
+            "summary": "تتمتع فيورا بسرعة هجوم إضافية في الهجمتين التاليتين. يبطئ الهجوم الأول الهدف، أما الثاني فيوجه إليه ضربة حرجة.",
+            "description": "تكسب فيورا 50/60/70/80/90% سرعة هجوم خلال هجوميها التاليين. يؤدي الهجوم الأول إلى الإبطاء بنسبة 30% لمدة 1ث. يحقق الهجوم الثاني دائمًا ضربة حرجة بنسبة 160/170/180/190/200% ضرر.",
+            "markup": "تكسب فيورا <attackSpeed><number of=\"ASPercent\" times=\"100\" unit=\"%\">50/60/70/80/90%</number> سرعة هجوم</attackSpeed> خلال هجوميها التاليين. يؤدي الهجوم الأول إلى <status>الإبطاء</status> بنسبة <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number> لمدة <number of=\"SlowDuration\">1</number>ث. يحقق الهجوم الثاني دائمًا ضربة حرجة بنسبة <physicalDamage><number of=\"AttackTwoPercentTAD\" times=\"100\" unit=\"%\">160/170/180/190/200%</number> ضرر</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "ضرر الضربة الحرجة",
+                    "text": "160/170/180/190/200%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "50/60/70/80/90%"
+                }
+            ],
+            "values": {
+                "ASPercent": [
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9
+                ],
+                "AttackOnePercentTAD": [
+                    1
+                ],
+                "AttackTwoPercentTAD": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FioraR",
+            "name": "التحدي الأكبر",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                500
+            ],
+            "summary": "تكشف فيورا جميع المؤشرات الحيوية الأربعة على بطل معاد وتكسب سرعة حركة حين تكون قربه. إذا أصابت فيورا المؤشرات الحيوية الأربعة كلها، أو إذا مات الهدف بعد إصابتها لمؤشر واحد على الأقل، تعالج فيورا وحلفاؤها في المنطقة خلال الثواني القليلة التالية.",
+            "description": "تأثير كامن: رقصة المبارزة يرتفع مقدار الزيادة في سرعة الحركة إلى 30/40/50%.\nتأثير نشط: تكشف فيورا جميع المؤشرات الحيوية الأربعة لدى بطل، لحد أقصى 12% (+16% / 100 ضرر الهجوم الإضافي) من الصحة القصوى على شكل ضرر حقيقي و تكسب من تعويذة رقصة المبارزة سرعة حركة إضافية حين تكون قرب الهدف.\nإذا أصابت فيورا جميع المؤشرات الحيوية الأربعة خلال 8ث، أو إذا مات الهدف بعد إصابتها لمؤشر واحد على الأقل، تستعيد فيورا 80/105/130 (+70% ضرر الهجوم الإضافي) صحة كل ثانية للأبطال الحلفاء حولها لمدة 5ث.",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> <spellName>رقصة المبارزة</spellName> يرتفع مقدار الزيادة في <speed>سرعة الحركة</speed> إلى <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>.<br><br><spellActive>تأثير نشط:</spellActive> تكشف فيورا جميع <keywordMajor>المؤشرات الحيوية</keywordMajor> الأربعة لدى بطل، لحد أقصى <trueDamage><number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">12% (+16% / 100 ضرر الهجوم الإضافي)</number> من الصحة القصوى على شكل ضرر حقيقي</trueDamage> و تكسب من تعويذة <spellName>رقصة المبارزة</spellName> <speed>سرعة حركة</speed> إضافية حين تكون قرب الهدف.<br><br>إذا أصابت فيورا جميع <keywordMajor>المؤشرات الحيوية</keywordMajor> الأربعة خلال <number of=\"MarkDuration\">8</number>ث، أو إذا مات الهدف بعد إصابتها لمؤشر واحد على الأقل، تستعيد فيورا <healing><number of=\"HealPerSecondCalc\">80/105/130 (+70% ضرر الهجوم الإضافي)</number> صحة كل ثانية</healing> للأبطال الحلفاء حولها لمدة <number of=\"HealDuration\">5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "110/90/70"
+                },
+                {
+                    "name": "سرعة حركة المبارزة",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "العلاج كل ثانية",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "HealDuration": [
+                    5
+                ],
+                "HealDurationExtension": [
+                    1
+                ],
+                "HealPerSecond": [
+                    80,
+                    105,
+                    130
+                ],
+                "HealRingRadius": [
+                    600
+                ],
+                "MSRingRadius": [
+                    500
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinHealDuration": [
+                    0
+                ],
+                "PassiveAS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "PercentMS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "Ratio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "FioraPassive:RDamageTotal": {
+                    "text": "12% (+16% / 100 ضرر الهجوم الإضافي)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 ضرر الهجوم الإضافي",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                },
+                "HealPerSecondCalc": {
+                    "text": "80/105/130 (+70% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "FioraPassive:RDamageTotal": {
+                            "text": "8% (+8% / 100 ضرر الهجوم الإضافي)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تأثير كامن: رقصة المبارزة يرتفع مقدار الزيادة في سرعة الحركة إلى 30/40/50%.\nتأثير نشط: تكشف فيورا جميع المؤشرات الحيوية الأربعة لدى بطل، لحد أقصى 8% (+8% / 100 ضرر الهجوم الإضافي) من الصحة القصوى على شكل ضرر حقيقي و تكسب من تعويذة رقصة المبارزة سرعة حركة إضافية حين تكون قرب الهدف.\nإذا أصابت فيورا جميع المؤشرات الحيوية الأربعة خلال 8ث، أو إذا مات الهدف بعد إصابتها لمؤشر واحد على الأقل، تستعيد فيورا 80/105/130 (+70% ضرر الهجوم الإضافي) صحة كل ثانية للأبطال الحلفاء حولها لمدة 5ث.",
+                    "markup": "<spellPassive>تأثير كامن:</spellPassive> <spellName>رقصة المبارزة</spellName> يرتفع مقدار الزيادة في <speed>سرعة الحركة</speed> إلى <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>.<br><br><spellActive>تأثير نشط:</spellActive> تكشف فيورا جميع <keywordMajor>المؤشرات الحيوية</keywordMajor> الأربعة لدى بطل، لحد أقصى <trueDamage><number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">8% (+8% / 100 ضرر الهجوم الإضافي)</number> من الصحة القصوى على شكل ضرر حقيقي</trueDamage> و تكسب من تعويذة <spellName>رقصة المبارزة</spellName> <speed>سرعة حركة</speed> إضافية حين تكون قرب الهدف.<br><br>إذا أصابت فيورا جميع <keywordMajor>المؤشرات الحيوية</keywordMajor> الأربعة خلال <number of=\"MarkDuration\">8</number>ث، أو إذا مات الهدف بعد إصابتها لمؤشر واحد على الأقل، تستعيد فيورا <healing><number of=\"HealPerSecondCalc\">80/105/130 (+70% ضرر الهجوم الإضافي)</number> صحة كل ثانية</healing> للأبطال الحلفاء حولها لمدة <number of=\"HealDuration\">5</number>ث."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "فئة مبارز",
+        "حركة رشيقة"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02277
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

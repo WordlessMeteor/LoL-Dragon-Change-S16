@@ -1,0 +1,1146 @@
+{
+    "id": 200,
+    "alias": "Belveth",
+    "name": "Bel'Veth",
+    "title": "Hiçlik'in İmparatoriçesi",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/200.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 28,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 1.5,
+        "attackRange": 150,
+        "attackSpeed": 0.67,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 105,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BelvethPassive",
+            "name": "Mor Ölüm",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belveth_passive.png",
+            "ranks": 1,
+            "summary": "Bel'Veth büyük minyonları veya canavarları ve şampiyonları alt ettikten sonra kalıcı saldırı hızı yükleri kazanır. Ayrıca bir yetenek kullandıktan sonra geçici olarak ilave saldırı hızı da kazanır.",
+            "description": "Bel'Veth bir yetenek kullandıktan sonra hayalet etkisi elde eder ve 3 saniye boyunca 20% Saldırı Hızı kazanır.\nBel'Veth alt ettiği büyük minyon ve canavar başına 1 Lavanta yükü, şampiyon ve destansı canavar başınaysa 2 Lavanta yükü kazanır. Her yük kalıcı olarak %0.1–2 (Seviye 1–18) Saldırı Hızı kazandırır.\nToplam İlave Saldırı Hızı: %0.1–2 (Seviye 1–18)/yük",
+            "details": "Bel'Veth seviye atladığında saldırı hızı kazanmaz ve bir saldırı hızı sınırı yoktur.\nHayalet etkisine sahip birimler, diğer birimlerin içinden geçebilir.",
+            "markup": "Bel'Veth bir yetenek kullandıktan sonra hayalet etkisi elde eder ve <number of=\"SheenDuration\">3</number> saniye boyunca <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> Saldırı Hızı</attackSpeed> kazanır.<br><br>Bel'Veth alt ettiği büyük minyon ve canavar başına <keywordMajor><number of=\"MonsterStacks\">1</number> Lavanta</keywordMajor> yükü, şampiyon ve destansı canavar başınaysa <keywordMajor><number of=\"ChampionStacks\">2</number> Lavanta</keywordMajor> yükü kazanır. Her yük kalıcı olarak <attackSpeed>%<number of=\"AttackSpeedPerStack\">0.1–2 (Seviye 1–18)</number> Saldırı Hızı</attackSpeed> kazandırır.<br><br>Toplam İlave <attackSpeed>Saldırı Hızı</attackSpeed>: <attackSpeed>%<number of=\"TotalAttackSpeedFromStacks\">0.1–2 (Seviye 1–18)/yük</number></attackSpeed>",
+            "values": {
+                "ARAMBonusStacks": [
+                    1
+                ],
+                "ASPerStackInitialBonusPerLevel": [
+                    0.05
+                ],
+                "ASPerStackLevel11BonusPerLevel": [
+                    0.15
+                ],
+                "ASPerStackLevel1Value": [
+                    0.1
+                ],
+                "ASPerStackLevel6BonusPerLevel": [
+                    0.1
+                ],
+                "AdditionalBonusAtThisLevel": [
+                    0
+                ],
+                "AttackADRatio": [
+                    1
+                ],
+                "BaronBuffDuration": [
+                    180
+                ],
+                "BrawlBonusStacks": [
+                    2
+                ],
+                "ChampionStacks": [
+                    2
+                ],
+                "MonsterStacks": [
+                    1
+                ],
+                "OnHitRatio": [
+                    1
+                ],
+                "SheenDuration": [
+                    3
+                ],
+                "SheenNumberOfAttacks": [
+                    2
+                ],
+                "TakedownDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AttackSpeedPerStack": {
+                    "text": "0.1–2 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "SheenSpeedPerStack": {
+                    "text": "20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackSpeedFromStacks": {
+                    "text": "0.1–2 (Seviye 1–18)/yük",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.1–2 (Seviye 1–18)/yük",
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ASPerStackLevel11BonusPerLevel": [
+                            0.1
+                        ],
+                        "ASPerStackLevel6BonusPerLevel": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "AttackSpeedPerStack": {
+                            "text": "0.1–1.5 (Seviye 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalAttackSpeedFromStacks": {
+                            "text": "0.1–1.5 (Seviye 1–18)/yük",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.1–1.5 (Seviye 1–18)/yük",
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bel'Veth bir yetenek kullandıktan sonra hayalet etkisi elde eder ve 3 saniye boyunca 20% Saldırı Hızı kazanır.\nBel'Veth alt ettiği büyük minyon ve canavar başına 1 Lavanta yükü, şampiyon ve destansı canavar başınaysa 2 Lavanta yükü kazanır. Her yük kalıcı olarak %0.1–1.5 (Seviye 1–18) Saldırı Hızı kazandırır.\nToplam İlave Saldırı Hızı: %0.1–1.5 (Seviye 1–18)/yük",
+                    "markup": "Bel'Veth bir yetenek kullandıktan sonra hayalet etkisi elde eder ve <number of=\"SheenDuration\">3</number> saniye boyunca <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> Saldırı Hızı</attackSpeed> kazanır.<br><br>Bel'Veth alt ettiği büyük minyon ve canavar başına <keywordMajor><number of=\"MonsterStacks\">1</number> Lavanta</keywordMajor> yükü, şampiyon ve destansı canavar başınaysa <keywordMajor><number of=\"ChampionStacks\">2</number> Lavanta</keywordMajor> yükü kazanır. Her yük kalıcı olarak <attackSpeed>%<number of=\"AttackSpeedPerStack\">0.1–1.5 (Seviye 1–18)</number> Saldırı Hızı</attackSpeed> kazandırır.<br><br>Toplam İlave <attackSpeed>Saldırı Hızı</attackSpeed>: <attackSpeed>%<number of=\"TotalAttackSpeedFromStacks\">0.1–1.5 (Seviye 1–18)/yük</number></attackSpeed>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "BelvethPassiveMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "BelvethQ",
+            "name": "Hiçlik Akını",
+            "icon": "game/assets/characters/belveth/hud/icons2d/bv_q_1.png",
+            "ranks": 5,
+            "cooldown": [
+                4,
+                3.25,
+                2.5,
+                1.75,
+                1
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                450
+            ],
+            "summary": "Bel'Veth seçili yönde atılır ve deşip geçtiği tüm rakiplere hasar verir.",
+            "description": "Bel'Veth atılarak deşip geçtiği rakiplere 12/14/16/18/20 (+105% SG) Fiziksel Hasar verir.\nAtılma yönlerinin her birinin @f1@ saniyelik özel bir bekleme süresi vardır ve bu süre saldırı hızına bağlı olarak azalır.",
+            "details": "İsabet etkilerini isabet alan ilk hedefe uygular.\nHer %1 Saldırı Hızı bu yeteneğin yön başına bekleme süresi için 0.2 Yetenek Hızına eşdeğerdir.\nBel'Veth canavarlara fazladan 70 Fiziksel Hasar verir.",
+            "markup": "Bel'Veth atılarak deşip geçtiği rakiplere <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+105% SG)</number> Fiziksel Hasar</physicalDamage> verir.<br><br>Atılma yönlerinin her birinin @f1@ saniyelik özel bir bekleme süresi vardır ve bu süre <attackSpeed>saldırı hızına</attackSpeed> bağlı olarak azalır.<br>",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "Yön Başına Bekleme Süresi",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "4/3.25/2.5/1.75/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "AttackSpeed": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    2
+                ],
+                "BaseDashSpeed": [
+                    850
+                ],
+                "BaseHealthSteal": [
+                    0.01,
+                    0.02,
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "CDReduction": [
+                    0.5
+                ],
+                "Damage": [
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "DashDistance": [
+                    400
+                ],
+                "MaxDistanceOverWalls": [
+                    625
+                ],
+                "MinonMod": [
+                    1
+                ],
+                "MonsterMod": [
+                    70
+                ],
+                "NumberOfAttacks": [
+                    2
+                ],
+                "PerSideCDAttackSpeedMultiplier": [
+                    0.2
+                ],
+                "PerSideCooldown": [
+                    16,
+                    15,
+                    14,
+                    13,
+                    12
+                ],
+                "RiftDashSpeed": [
+                    1500
+                ],
+                "SpeedDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "12/14/16/18/20 (+105% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% SG",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{290ee56e}": {
+                    "text": "100% × Saldırı Hızı",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "100% × Saldırı Hızı",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "12/14/16/18/20 (+95% SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        14,
+                                        16,
+                                        18,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "95% SG",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bel'Veth atılarak deşip geçtiği rakiplere 12/14/16/18/20 (+95% SG) Fiziksel Hasar verir.\nAtılma yönlerinin her birinin @f1@ saniyelik özel bir bekleme süresi vardır ve bu süre saldırı hızına bağlı olarak azalır.",
+                    "markup": "Bel'Veth atılarak deşip geçtiği rakiplere <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+95% SG)</number> Fiziksel Hasar</physicalDamage> verir.<br><br>Atılma yönlerinin her birinin @f1@ saniyelik özel bir bekleme süresi vardır ve bu süre <attackSpeed>saldırı hızına</attackSpeed> bağlı olarak azalır.<br>"
+                },
+                "URF": {
+                    "values": {
+                        "PerSideCooldown": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation"
+        },
+        {
+            "slot": "W",
+            "spell": "BelvethW",
+            "name": "Gökte ve Yerde",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                715
+            ],
+            "summary": "Bel'Veth kuyruğunu yere savurarak rakiplere hasar verir, onları havaya savurur ve yavaşlatır.",
+            "description": "Bel'Veth kuyruğunu savurarak 80/140/200/260/320 (+150% ilave YG) Büyü Hasarı verir, rakiplerini 0.6/0.7/0.8/0.9/1 saniyeliğine havaya savurur ve 2 saniyeliğine %30 yavaşlatır. Bir şampiyon isabet almışsa Hiçlik Akını'nın o yöndeki bekleme süresi sıfırlanır.",
+            "markup": "Bel'Veth kuyruğunu savurarak <magicDamage><number of=\"Damage\">80/140/200/260/320 (+150% ilave YG)</number> Büyü Hasarı</magicDamage> verir, rakiplerini <number of=\"Duration\">0.6/0.7/0.8/0.9/1</number> saniyeliğine <status>havaya savurur</status> ve <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"SlowPercent\" times=\"100\">30</number> <status>yavaşlatır</status>. Bir şampiyon isabet almışsa <spellName>Hiçlik Akını</spellName>'nın o yöndeki bekleme süresi sıfırlanır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Havaya Savurma Süresi",
+                    "text": "0.6/0.7/0.8/0.9/1"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "Duration": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+150% ilave YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "150% ilave YG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BelvethW",
+                    "speed": 300000,
+                    "width": 100,
+                    "castRange": [
+                        715
+                    ]
+                }
+            ],
+            "castRange": [
+                715
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BelvethE",
+            "name": "Asil Girdap",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethe.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                500
+            ],
+            "summary": "Bel'Veth sabitlenip yoğunlaşarak etrafına saldırmaya başlar ve bu sırada en düşük cana sahip rakibi hedef alır. Ayrıca can çalma ve hasar azaltma kazanır.",
+            "description": "Bel'Veth yoğunlaşıp %20/30/40/50/60 Hasar Azaltma ve 20/25/30/35/40% Can Çalma kazanarak 1.5 saniye boyunca @f2.0@ defa saldırır (saldırı sayısı saldırı hızına bağlı olarak artar). Her bir saldırı en düşük cana sahip rakibi hedef alır ve hedefin eksik canına bağlı olarak 10/12/14/16/18 (+12% SG) ila 20/24/28/32/36 (+24% SG) Fiziksel Hasar verir.\nBaşka bir yetenek kullanmak veya bu yeteneği yeniden kullanmak onu erken sonlandırır.",
+            "details": "Bu yetenekle gerçekleştirilen saldırılar canavarlara %200 Hasar verir ve isabet etkilerini hedefin eksik canına bağlı olarak %12 ila %24 verimlilikle uygular.",
+            "markup": "Bel'Veth yoğunlaşıp %<number of=\"DRPercent\" times=\"100\">20/30/40/50/60</number> Hasar Azaltma ve <number of=\"TotalLifesteal\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> Can Çalma kazanarak <number of=\"TotalDuration\">1.5</number> saniye boyunca @f2.0@ defa saldırır (saldırı sayısı <attackSpeed>saldırı hızına</attackSpeed> bağlı olarak artar). Her bir saldırı en düşük cana sahip rakibi hedef alır ve hedefin eksik canına bağlı olarak <physicalDamage><number of=\"DamagePerStrike\">10/12/14/16/18 (+12% SG)</number></physicalDamage> ila <physicalDamage><number of=\"MaxDamagePerStrikeTooltip\">20/24/28/32/36 (+24% SG)</number> Fiziksel Hasar</physicalDamage> verir.<br><br>Başka bir yetenek kullanmak veya bu yeteneği <recast>yeniden kullanmak</recast> onu erken sonlandırır.<br>",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "10/12/14/16/18"
+                },
+                {
+                    "name": "Hasar Azaltma",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Can Çalma",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "24/21/18/15/12"
+                }
+            ],
+            "values": {
+                "AttackSpeedMult": [
+                    8
+                ],
+                "BonusLifeSteal": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "DRPercent": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "DamagePerHit": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18
+                ],
+                "MissingHealthMult": [
+                    1
+                ],
+                "MonsterMod": [
+                    2
+                ],
+                "NumberOfStrikes": [
+                    6
+                ],
+                "OnHitRatio": [
+                    0.12
+                ],
+                "TotalDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamagePerStrike": {
+                    "text": "10/12/14/16/18 (+12% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% SG",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerStrikeTooltip": {
+                    "text": "20/24/28/32/36 (+24% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "24% SG",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalLifesteal": {
+                    "text": "20/25/30/35/40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalStrikes": {
+                    "text": "6 (+2.4 × ilave Saldırı Hızı)",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "2.4 × ilave Saldırı Hızı",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitRatio": [
+                            0.08
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f2.0"
+            ],
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "self",
+            "isChannel": true
+        },
+        {
+            "slot": "R",
+            "spell": "BelvethR",
+            "name": "Ebedi Şölen",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethr.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                450
+            ],
+            "summary": "Bel'Veth, Hiçlik Mercanı kalıntılarını tüketerek Gerçek Suret'ine bürünür ve azami canını, saldırı menzilini ve saldırı hızını arttırır. Destansı Hiçlik canavarlarının Hiçlik Mercanı kalıntılarını tüketmek ona bir Hiçlik Yüzgeçlisi çağırma gücü kazandırır.",
+            "description": "Pasif: Saldırılar sınırsız kez birikecek şekilde fazladan 2/4/6 (+3% ilave SG) Gerçek Hasar verir. Alt edilen şampiyonlar ve destansı canavarlar arkalarında bir Hiçlik Mercanı bırakır.\nAktif: Bel'Veth bir Hiçlik Mercanı tüketerek 1 Lavanta yükü kazanır ve Gerçek Suret'ine bürünür. Destansı Hiçlik canavarlarından çıkan Hiçlik Mercanları, yakında biçilen minyonları Hiçlik Yüzgeçlilerine dönüştürür. Bel'Veth yeteneğini kullanırken yakınındaki rakipleri yavaşlatır ve daha sonra etrafına bir patlama saçarak 150/200/250 (+150% YG) + eksik canının %20 kadarına eşdeğer miktarda gerçek hasar verir.\nBel'Veth Gerçek Suret'ine bürünmüşken 100/250/400 (+150% YG) (+150% ilave SG) Azami Can, 25/75/125 Saldırı Menzili ve %6/13/20 Toplam Saldırı Hızı kazanır. Ayrıca bu sırada Hiçlik Akını yeteneği duvarların içinden geçebilir.\nGerçek Suret 45 saniye sürer. Bu süre 40 Lavanta yüküne ulaştığında artarak 90 saniye olur. 80 Lavanta yüküne ulaştığında ise Gerçek Suret katledilene dek sürer.",
+            "details": "Hiçlik Yüzgeçlileri %20/45/70 Can ve %110 Saldırı Gücüne sahip minyon koridorları sayılır.\nBel'Veth bir Hiçlik Mercanı tüketirken yavaşlatma etkisi artarak %99 olur.\nPasifi destansı canavarlara en fazla 16/32/48 (+24% ilave SG) Gerçek Hasar verir.\nBel'Veth Gerçek Suret'ine bürünmüşken Hiçlik Mercanı tüketmek bu biçimin süresini yeniler ve 100/250/400 Can yeniler.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Saldırılar sınırsız kez birikecek şekilde fazladan <trueDamage><number of=\"FinalOnHitDamage\">2/4/6 (+3% ilave SG)</number> Gerçek Hasar</trueDamage> verir. Alt edilen şampiyonlar ve destansı canavarlar arkalarında bir Hiçlik Mercanı bırakır.<br><br><spellActive>Aktif:</spellActive> Bel'Veth bir Hiçlik Mercanı tüketerek <keywordMajor><number of=\"PassiveStacksOnDevour\">1</number> Lavanta</keywordMajor> yükü kazanır ve Gerçek Suret'ine bürünür. Destansı Hiçlik canavarlarından çıkan Hiçlik Mercanları, yakında biçilen minyonları Hiçlik Yüzgeçlilerine dönüştürür. Bel'Veth yeteneğini kullanırken yakınındaki rakipleri <status>yavaşlatır</status> ve daha sonra etrafına bir patlama saçarak <trueDamage><number of=\"TotalExplosionDamage\">150/200/250 (+150% YG)</number> + eksik canının %<number of=\"MissingHealthDamage\" times=\"100\">20</number> kadarına eşdeğer miktarda gerçek hasar</trueDamage> verir.<br><br>Bel'Veth Gerçek Suret'ine bürünmüşken <healing><number of=\"MaxHealthOnDevour\">100/250/400 (+150% YG) (+150% ilave SG)</number> Azami Can</healing>, <number of=\"BonusAARange\">25/75/125</number> Saldırı Menzili ve <attackSpeed>%<number of=\"TotalASMod\" times=\"100\">6/13/20</number> Toplam Saldırı Hızı</attackSpeed> kazanır. Ayrıca bu sırada <spellName>Hiçlik Akını</spellName> yeteneği duvarların içinden geçebilir.<br><br><rules>Gerçek Suret <number of=\"SteroidDuration\">45</number> saniye sürer. Bu süre <keywordMajor><number of=\"StackThresholdForUpgrade\">40</number> Lavanta</keywordMajor> yüküne ulaştığında artarak <number of=\"SteroidDurationUpgrade\">90</number> saniye olur. <keywordMajor><number of=\"StackThresholdForPermanent\">80</number> Lavanta</keywordMajor> yüküne ulaştığında ise Gerçek Suret katledilene dek sürer.</rules><br><br><br>",
+            "levelUp": [
+                {
+                    "name": "İsabet Halinde Hasar",
+                    "text": "2/4/6"
+                },
+                {
+                    "name": "Patlama Hasarı",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "İlave Can",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "Saldırı Hızı",
+                    "text": "6/13/20%"
+                },
+                {
+                    "name": "Menzil",
+                    "text": "25/75/125"
+                },
+                {
+                    "name": "Hiçlik Yüzgeçlisi Canı",
+                    "text": "20/45/70%"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    500
+                ],
+                "BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "BaseMaxHealth": [
+                    100,
+                    250,
+                    400
+                ],
+                "BonusAARange": [
+                    25,
+                    75,
+                    125
+                ],
+                "CorpseDuration": [
+                    15
+                ],
+                "MaxEpicMonsterStacks": [
+                    8
+                ],
+                "MaxExecuteVsMonsters": [
+                    1500
+                ],
+                "MeleeVoidlingSkinScaleMod": [
+                    0.15
+                ],
+                "MinionRadius": [
+                    1000
+                ],
+                "MissingHealthDamage": [
+                    0.2
+                ],
+                "OOCMS": [
+                    0
+                ],
+                "OnHitDamage": [
+                    2,
+                    4,
+                    6
+                ],
+                "PassiveStacksOnDevour": [
+                    1
+                ],
+                "RPassiveStackDuration": [
+                    5
+                ],
+                "SizeIncreasePercent": [
+                    0.05,
+                    0.13,
+                    0.21
+                ],
+                "StackThresholdForPermanent": [
+                    80
+                ],
+                "StackThresholdForUpgrade": [
+                    40
+                ],
+                "SteroidDuration": [
+                    45
+                ],
+                "SteroidDurationUpgrade": [
+                    90
+                ],
+                "TotalASMod": [
+                    0.06,
+                    0.13,
+                    0.2
+                ],
+                "VoidDuration": [
+                    180
+                ],
+                "VoidlingADScale": [
+                    1.1
+                ],
+                "VoidlingHPScale": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "VoidlingMovementSpeedMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "FinalOnHitDamage": {
+                    "text": "2/4/6 (+3% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                4,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% ilave SG",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthOnDevour": {
+                    "text": "100/250/400 (+150% YG) (+150% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                250,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% YG",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% ilave SG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxMonsterOnHitTooltip": {
+                    "text": "16/32/48 (+24% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                32,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "24% ilave SG",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalExplosionDamage": {
+                    "text": "150/200/250 (+150% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% YG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Normal Saldırı",
+        "Hareketli"
+    ],
+    "since": "12.11",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01453
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BelvethBasicAttack",
+            "probability": 1,
+            "castTime": 0.22,
+            "totalTime": 1.493,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "BelvethBasicAttack2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

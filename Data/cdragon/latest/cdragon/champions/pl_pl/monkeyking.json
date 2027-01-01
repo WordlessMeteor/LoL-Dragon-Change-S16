@@ -1,0 +1,966 @@
+{
+    "id": 62,
+    "alias": "MonkeyKing",
+    "name": "Wukong",
+    "title": "Małpi Król",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/62.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 4.7,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 175,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 99,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 65,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MonkeyKingPassive",
+            "name": "Kamienna Skóra",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingstoneskin.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "summary": "Wukong zyskuje kumulującą się premię do pancerza i regeneracji zdrowia podczas walki z bohaterami i potworami.",
+            "description": "Wukong zyskuje 4.5–10 (Poziom 1–18) pkt. pancerza i regeneruje 0.35% maks. zdrowia co 5 sek. Te premie są zwiększane o 100% na 5 sek., ilekroć on lub jego klon trafią wrogiego bohatera bądź potwora z dżungli atakiem albo umiejętnością. Efekt ten kumuluje się do 5 razy.",
+            "markup": "Wukong zyskuje <scaleArmor><number of=\"BonusArmor\">4.5–10 (Poziom 1–18)</number> pkt. pancerza</scaleArmor> i regeneruje <healing><number of=\"HealthPercentPer5\" times=\"100\" unit=\"%\">0.35%</number> maks. zdrowia co 5 sek.</healing> Te premie są zwiększane o <number of=\"StackMultiplier\" times=\"100\" unit=\"%\">100%</number> na <number of=\"StackDuration\">5</number> sek., ilekroć on lub jego <keywordMajor>klon</keywordMajor> trafią wrogiego bohatera bądź potwora z dżungli atakiem albo umiejętnością. Efekt ten kumuluje się do <number of=\"MaxStacks\">5</number> razy.",
+            "values": {
+                "CombatDuration": [
+                    3
+                ],
+                "FallOffRate": [
+                    1
+                ],
+                "HealthPercentPer5": [
+                    0.0035
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ],
+                "StackMultiplier": [
+                    1
+                ],
+                "TooltipMaxHealthPercentPer5": [
+                    2.1
+                ],
+                "TooltipMult": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "4.5–10 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4.5,
+                                4.82353,
+                                5.14706,
+                                5.47059,
+                                5.79412,
+                                6.11765,
+                                6.44118,
+                                6.76471,
+                                7.08824,
+                                7.41176,
+                                7.73529,
+                                8.05882,
+                                8.38235,
+                                8.70588,
+                                9.02941,
+                                9.35294,
+                                9.67647,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "TooltipMaxArmor": {
+                    "text": "27–60 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                27,
+                                28.9412,
+                                30.8824,
+                                32.8235,
+                                34.7647,
+                                36.7059,
+                                38.6471,
+                                40.5882,
+                                42.5294,
+                                44.4706,
+                                46.4118,
+                                48.3529,
+                                50.2941,
+                                52.2353,
+                                54.1765,
+                                56.1176,
+                                58.0588,
+                                60
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MonkeyKingDoubleAttack",
+            "name": "Miażdżący Cios",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingcrushingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "summary": "Następny atak Wukonga ma zwiększony zasięg, zadaje dodatkowe obrażenia i na kilka sekund osłabia pancerz celu.",
+            "description": "Następny atak Wukonga i jego klona zyskuje 135/145/155/165/175 jedn. zasięgu, zadaje dodatkowo 20/45/70/95/120 (+50% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i osłabia pancerz o 10/15/20/25/30% na 3 sek.\nCzas odnowienia tej umiejętności jest skracany o 0.5 sek., ilekroć Wukong lub jego klon trafią wroga atakiem bądź umiejętnością.\nTa umiejętność aktywuje efekty zaklęć podczas zadawania obrażeń.",
+            "markup": "Następny atak Wukonga i jego <keywordMajor>klona</keywordMajor> zyskuje <number of=\"AttackRangeBonus\">135/145/155/165/175</number> jedn. zasięgu, zadaje dodatkowo <physicalDamage><number of=\"BonusDamageTT\">20/45/70/95/120 (+50% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i osłabia <scaleArmor>pancerz o <number of=\"ArmorShredPercent\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></scaleArmor> na <number of=\"ShredDuration\">3</number> sek.<br><br>Czas odnowienia tej umiejętności jest skracany o <number of=\"CooldownDecrease\">0.5</number> sek., ilekroć Wukong lub jego <keywordMajor>klon</keywordMajor> trafią wroga atakiem bądź umiejętnością.<br><br><rules>Ta umiejętność aktywuje efekty zaklęć podczas zadawania obrażeń.</rules>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Procent redukcji pancerza",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Zasięg",
+                    "text": "135/145/155/165/175"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "ArmorShredPercent": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "AttackRangeBonus": [
+                    135,
+                    145,
+                    155,
+                    165,
+                    175
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "CooldownDecrease": [
+                    0.5
+                ],
+                "ShredDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "BonusDamageTT": {
+                    "text": "20/45/70/95/120 (+50% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+50% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.35
+                        ],
+                        "BaseDamage": [
+                            10,
+                            30,
+                            50,
+                            70,
+                            90
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamageTT": {
+                            "text": "10/30/50/70/90 (+35% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        30,
+                                        50,
+                                        70,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "10/30/50/70/90 (+35% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        30,
+                                        50,
+                                        70,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Następny atak Wukonga i jego klona zyskuje 135/145/155/165/175 jedn. zasięgu, zadaje dodatkowo 10/30/50/70/90 (+35% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i osłabia pancerz o 10/15/20/25/30% na 3 sek.\nCzas odnowienia tej umiejętności jest skracany o 0.5 sek., ilekroć Wukong lub jego klon trafią wroga atakiem bądź umiejętnością.\nTa umiejętność aktywuje efekty zaklęć podczas zadawania obrażeń.",
+                    "markup": "Następny atak Wukonga i jego <keywordMajor>klona</keywordMajor> zyskuje <number of=\"AttackRangeBonus\">135/145/155/165/175</number> jedn. zasięgu, zadaje dodatkowo <physicalDamage><number of=\"BonusDamageTT\">10/30/50/70/90 (+35% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i osłabia <scaleArmor>pancerz o <number of=\"ArmorShredPercent\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></scaleArmor> na <number of=\"ShredDuration\">3</number> sek.<br><br>Czas odnowienia tej umiejętności jest skracany o <number of=\"CooldownDecrease\">0.5</number> sek., ilekroć Wukong lub jego <keywordMajor>klon</keywordMajor> trafią wroga atakiem bądź umiejętnością.<br><br><rules>Ta umiejętność aktywuje efekty zaklęć podczas zadawania obrażeń.</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MonkeyKingDecoy",
+            "name": "Wojowniczy Żartowniś",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingdecoy.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 Mana",
+            "range": [
+                275
+            ],
+            "summary": "Wukong staje się niewidzialny i doskakuje w wybranym kierunku, pozostawiając za sobą klona, który będzie atakował pobliskich wrogów.",
+            "description": "Wukong doskakuje i staje się niewidzialny na 1 sek., pozostawiając za sobą nieruchomego klona na 4 sek.\nKlon atakuje pobliskich wrogów, których Wukong niedawno zaatakował, i będzie naśladował superumiejętność Wukonga, zadając 35/40/45/50/55% obrażeń, jakie Wukong zadałby normalnie.",
+            "details": "Niewidzialne jednostki mogą zostać ujawnione tylko przez wieże lub prawdziwe widzenie.",
+            "markup": "Wukong doskakuje i staje się <keywordStealth>niewidzialny</keywordStealth> na <number of=\"StealthDuration\">1</number> sek., pozostawiając za sobą nieruchomego <keywordMajor>klona</keywordMajor> na <number of=\"CloneDuration\">4</number> sek.<br><br><keywordMajor>Klon</keywordMajor> atakuje pobliskich wrogów, których Wukong niedawno zaatakował, i będzie naśladował superumiejętność Wukonga, zadając <number of=\"CloneDamageMod\" times=\"100\" unit=\"%\">35/40/45/50/55%</number> obrażeń, jakie Wukong zadałby normalnie.",
+            "levelUp": [
+                {
+                    "name": "Procent obrażeń",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/55/50/45/40"
+                }
+            ],
+            "values": {
+                "CloneDamageMod": [
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55
+                ],
+                "CloneDuration": [
+                    4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MinRange": [
+                    100
+                ],
+                "RangeClamp": [
+                    300
+                ],
+                "StealthDuration": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                275
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MonkeyKingNimbus",
+            "name": "Cios Nimbu",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingnimbusstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.25,
+                8.5,
+                7.75,
+                7
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Wukong doskakuje do wybranego wroga i tworzy miraże, które atakują wrogów w pobliżu jego celu i zadają obrażenia każdemu trafionemu wrogowi.",
+            "description": "Wukong doskakuje do wroga i tworzy klony doskakujące do 2 dodatkowych wrogów w pobliżu. Każdy trafiony wróg otrzymuje 80/120/160/200/240 (+100% mocy umiejętności) pkt. obrażeń magicznych. Wukong i jego klon zyskują 40/45/50/55/60% prędkości ataku na 5 sek.",
+            "markup": "Wukong doskakuje do wroga i tworzy <keywordMajor>klony</keywordMajor> doskakujące do <number of=\"ExtraTargets\">2</number> dodatkowych wrogów w pobliżu. Każdy trafiony wróg otrzymuje <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Wukong i jego <keywordMajor>klon</keywordMajor> zyskują <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> prędkości ataku</attackSpeed> na <number of=\"AttackSpeedDuration\">5</number> sek.<br><br>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Prędkość ataku",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9.25/8.5/7.75/7"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "EndPointOffsetDistance": [
+                    75
+                ],
+                "ExtraTargetRange": [
+                    700
+                ],
+                "ExtraTargets": [
+                    2
+                ],
+                "MonsterDamageRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageMonsters": {
+                    "text": "80/120/160/200/240 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.2,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MonkeyKingSpinToWin",
+            "name": "Cyklon",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingcyclone.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                120,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                315
+            ],
+            "summary": "Wukong wydłuża swój kostur i wiruje z nim, zyskując prędkość ruchu.\nTrafieni wrogowie otrzymują obrażenia i zostają podrzuceni.",
+            "description": "Wukong zyskuje 20% prędkości ruchu i wiruje swoim kosturem przez 2 sek., podrzucając pobliskich wrogów na 0.6 sek. i zadając im obrażenia fizyczne równe 275% obrażeń od ataku pkt. plus 8/12/16% ich maks. zdrowia.\nTa umiejętność może zostać użyta ponownie w ciągu 8 sek., zanim zacznie się odnawiać.",
+            "details": "Zadaje maksymalnie 400/800/1200 (Poziom 1/11/16) pkt. obrażeń potworom z dżungli przez 2 sek.",
+            "markup": "Wukong zyskuje <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">20%</number> prędkości ruchu</speed> i wiruje swoim kosturem przez <number of=\"SpinDuration\">2</number> sek., <status>podrzucając</status> pobliskich wrogów na <number of=\"KnockupDuration\">0.6</number> sek. i zadając im <physicalDamage>obrażenia fizyczne równe <number of=\"TotalDamageTT\">275% obrażeń od ataku</number> pkt. plus <number of=\"PercentHPDamageTT\" times=\"100\" unit=\"%\">8/12/16%</number> ich maks. zdrowia</physicalDamage>.<br><br>Ta umiejętność może zostać użyta ponownie w ciągu <number of=\"RecastWindow\">8</number> sek., zanim zacznie się odnawiać.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia od maksymalnego zdrowia",
+                    "text": "8/12/16%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "130/120/110"
+                }
+            ],
+            "values": {
+                "ADRatioPerSecond": [
+                    1.375
+                ],
+                "BasePercentMaxHPDmgPerSec": [
+                    0.04,
+                    0.06,
+                    0.08
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "LockoutTimeBetweenCasts": [
+                    1
+                ],
+                "MoveSpeed": [
+                    0.2
+                ],
+                "RecastWindow": [
+                    8
+                ],
+                "SecondsPerTick": [
+                    0.25
+                ],
+                "SpinDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "DamagePerSecondTotal": {
+                    "text": "137.5% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "137.5% obrażeń od ataku",
+                            "values": [
+                                1.375
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "200/400/600 (Poziom 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                600,
+                                600,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCapTT": {
+                    "text": "400/800/1200 (Poziom 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                1200,
+                                1200,
+                                1200
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamageTT": {
+                    "text": "8/12/16%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.12,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "275% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "275% obrażeń od ataku",
+                            "values": [
+                                2.75
+                            ]
+                        }
+                    ]
+                },
+                "{26c20668}": {
+                    "text": "4/6/8%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatioPerSecond": [
+                            1.1
+                        ],
+                        "BasePercentMaxHPDmgPerSec": [
+                            0.03,
+                            0.045,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecondTotal": {
+                            "text": "110% obrażeń od ataku",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "110% obrażeń od ataku",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHPDamageTT": {
+                            "text": "6/9/12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06,
+                                        0.09,
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTT": {
+                            "text": "220% obrażeń od ataku",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "220% obrażeń od ataku",
+                                    "values": [
+                                        2.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{26c20668}": {
+                            "text": "3/4.5/6%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.045,
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Wukong zyskuje 20% prędkości ruchu i wiruje swoim kosturem przez 2 sek., podrzucając pobliskich wrogów na 0.6 sek. i zadając im obrażenia fizyczne równe 220% obrażeń od ataku pkt. plus 6/9/12% ich maks. zdrowia.\nTa umiejętność może zostać użyta ponownie w ciągu 8 sek., zanim zacznie się odnawiać.",
+                    "markup": "Wukong zyskuje <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">20%</number> prędkości ruchu</speed> i wiruje swoim kosturem przez <number of=\"SpinDuration\">2</number> sek., <status>podrzucając</status> pobliskich wrogów na <number of=\"KnockupDuration\">0.6</number> sek. i zadając im <physicalDamage>obrażenia fizyczne równe <number of=\"TotalDamageTT\">220% obrażeń od ataku</number> pkt. plus <number of=\"PercentHPDamageTT\" times=\"100\" unit=\"%\">6/9/12%</number> ich maks. zdrowia</physicalDamage>.<br><br>Ta umiejętność może zostać użyta ponownie w ciągu <number of=\"RecastWindow\">8</number> sek., zanim zacznie się odnawiać."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                315
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Szturm",
+        "Efekty obszarowe"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03213
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MonkeyKingBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "MonkeyKingCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MonkeyKingBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

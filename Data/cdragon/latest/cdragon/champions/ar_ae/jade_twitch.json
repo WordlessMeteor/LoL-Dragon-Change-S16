@@ -1,0 +1,646 @@
+{
+    "id": 60029,
+    "alias": "Jade_Twitch",
+    "name": "تويتش",
+    "title": "فأر الطاعون",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60029.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 21,
+        "armorPerLevel": 3,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 455,
+        "healthPerLevel": 81,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 120,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TwitchPassive",
+            "name": "السم المميت",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_deadlyvenom_temp.png",
+            "ranks": 1,
+            "summary": "تصيب هجمات تويتش الأساسية الهدف بالعدوى، فتلحق به ضررًا إضافيًا بمرور الوقت.",
+            "description": "تصيب هجمات تويتش الأساسية الهدف بالعدوى، فتلحق 2/4/6/8 (المستوى 1/6/11/16) ضرر في الثانية لمدة 6ث، ويتكدس التأثير حتى 6 من المرات.",
+            "markup": "<mainText>تصيب هجمات تويتش الأساسية الهدف بالعدوى، فتلحق <trueDamage><number of=\"DamagePerSecond\">2/4/6/8 (المستوى 1/6/11/16)</number> ضرر في الثانية</trueDamage> لمدة <number of=\"Duration\">6</number>ث، ويتكدس التأثير حتى <number of=\"MaxStacks\">6</number> من المرات.</mainText>",
+            "values": {
+                "Duration": [
+                    6
+                ],
+                "MaxStacks": [
+                    6
+                ]
+            },
+            "formulas": {
+                "DamageMaxTotal": {
+                    "text": "72/144/216/288 (المستوى 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                72,
+                                72,
+                                72,
+                                72,
+                                72,
+                                144,
+                                144,
+                                144,
+                                144,
+                                144,
+                                216,
+                                216,
+                                216,
+                                216,
+                                216,
+                                288,
+                                288,
+                                288
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "2/4/6/8 (المستوى 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecondMax": {
+                    "text": "12/24/36/48 (المستوى 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                24,
+                                24,
+                                24,
+                                24,
+                                24,
+                                36,
+                                36,
+                                36,
+                                36,
+                                36,
+                                48,
+                                48,
+                                48
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TwitchQ",
+            "name": "الكمين",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_alterego.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                20
+            ],
+            "summary": "يصبح تويتش متخفيًا لعدة ثوانٍ، فيكسب سرعة حركة. ثم يكسب سرعة هجوم بعد خروجه من طور غير المرئي.",
+            "description": "بعد 1.25ث من عدم تلقي الضرر أو بعد 3ث، يصبح تويتش غير مرئي لمدة 4/5/6/7/8ث، فيكسب 20% سرعة حركة.\nيكسب تويتش 30/40/50/60/70% سرعة هجوم لمدة 5ث بعد الخروج من طور غير المرئي.",
+            "markup": "بعد <number of=\"MaxFadeTime\">1.25</number>ث من عدم تلقي الضرر أو بعد <number of=\"MaxDelayTime\">3</number>ث، يصبح تويتش <keywordStealth>غير مرئي</keywordStealth> لمدة <number of=\"StealthDuration\">4/5/6/7/8</number>ث، فيكسب <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20%</number> سرعة حركة</speed>.<br><br>يكسب تويتش <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> سرعة هجوم</attackSpeed> لمدة <number of=\"AttackSpeedDuration\">5</number>ث بعد الخروج من طور <keywordStealth>غير المرئي</keywordStealth>.",
+            "levelUp": [
+                {
+                    "name": "فترة التخفي",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "AttackSpeedMod": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxDelayTime": [
+                    3
+                ],
+                "MaxFadeTime": [
+                    1.25
+                ],
+                "MoveSpeedMod": [
+                    0.2
+                ],
+                "StealthDuration": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TwitchW",
+            "name": "برميل السم",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_venomcask.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                950
+            ],
+            "summary": "يقذف تويتش برميل سم ينفجر، مما يطبق تأثير السم المميت ويبطئ الأهداف في المنطقة.",
+            "description": "يقذف تويتش برميلًا متفجرًا من السم، مما يطبق 2 من تكدسات السم المميت وكذلك يبطئ الأعداء بنسبة 25/30/35/40/45% لمدة 3ث.",
+            "markup": "يقذف تويتش برميلًا متفجرًا من السم، مما يطبق <number of=\"StacksAdded\">2</number> من تكدسات <keywordMajor>السم المميت</keywordMajor> وكذلك <status>يبطئ</status> الأعداء بنسبة <number of=\"BaseSlowAmount\" unit=\"%\">25/30/35/40/45%</number> لمدة <number of=\"Duration\">3</number>ث.",
+            "levelUp": [
+                {
+                    "name": "إبطاء سرعة الحركة",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    275
+                ],
+                "BaseSlowAmount": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "Duration": [
+                    3
+                ],
+                "StacksAdded": [
+                    2
+                ]
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TwitchWMissile",
+                    "speed": 1300,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TwitchE",
+            "name": "الاستخراج",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_expunge_old.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 المانا",
+            "range": [
+                1200
+            ],
+            "summary": "تفرز أجسام الأعداء سموم تويتش الفتاكة، مما يلحق ضررًا مقابل كل تكدس.",
+            "description": "يلحق تويتش 20/35/50/65/80 ضرر مادي بالإضافة إلى 15/20/25/30/35 (+20% قوة القدرة) (+25% ضرر الهجوم الإضافي) لكل تكدس من السم المميت بجميع الأعداء القريبين الموسومين.",
+            "markup": "يلحق تويتش <physicalDamage><number of=\"BaseDamage\">20/35/50/65/80</number> ضرر مادي</physicalDamage> بالإضافة إلى <physicalDamage><number of=\"{b8a38f76}\">15/20/25/30/35 (+20% قوة القدرة) (+25% ضرر الهجوم الإضافي)</number></physicalDamage> لكل تكدس من <keywordMajor>السم المميت</keywordMajor> بجميع الأعداء القريبين الموسومين.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "الضرر لكل تكدس",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatioPerStack": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BasePhysicalDamagePerStack": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "MaxStacks": [
+                    6
+                ],
+                "bADRatioPerStack": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "{b8a38f76}": {
+                    "text": "15/20/25/30/35 (+20% قوة القدرة) (+25% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% قوة القدرة",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TwitchR",
+            "name": "وابل السهام",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_clone.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 المانا",
+            "range": [
+                1200
+            ],
+            "summary": "يغلق تويتش عينيه ويستخدم قوسه، مطلقًا وابلًا سريعًا من السهام الخارقة القوية أمامه.",
+            "description": "لمدة 7ث، يكسب تويتش 300 مدى هجوم و 20/28/36 ضرر هجوم وتصبح هجماته الأساسية صواعق مخترقة تلحق 20% ضرر أقل بالأهداف اللاحقة، مع حد أدنى بنسبة 40% ضرر.",
+            "markup": "لمدة <number of=\"Duration\">7</number>ث، يكسب تويتش <number of=\"BonusRange\">300</number> مدى هجوم و <physicalDamage><number of=\"BonusAD\">20/28/36</number> ضرر هجوم</physicalDamage> وتصبح هجماته الأساسية صواعق مخترقة تلحق <number of=\"FallOffDamage\" times=\"100\" unit=\"%\">20%</number> ضرر أقل بالأهداف اللاحقة، مع حد أدنى بنسبة <number of=\"MinimumFallOffDamage\" times=\"100\" unit=\"%\">40%</number> ضرر.",
+            "levelUp": [
+                {
+                    "name": "ضرر الهجوم",
+                    "text": "20/28/36"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "100/125/150"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "BonusAD": [
+                    20,
+                    28,
+                    36
+                ],
+                "BonusRange": [
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "FallOffDamage": [
+                    0.2
+                ],
+                "MinimumFallOffDamage": [
+                    0.4
+                ],
+                "OvershootMin": [
+                    250
+                ],
+                "OvershootMult": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_TwitchR_Attack",
+                    "speed": 4000,
+                    "width": 60,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "كاري فائق",
+        "تخفي"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3068632,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TwitchBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TwitchCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwitchBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwitchBasicAttack3",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

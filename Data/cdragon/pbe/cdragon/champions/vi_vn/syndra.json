@@ -1,0 +1,1125 @@
+{
+    "id": 134,
+    "alias": "Syndra",
+    "name": "Syndra",
+    "title": "Nữ Chúa Bóng Tối",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/134.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 25,
+        "armorPerLevel": 4,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 583,
+        "healthPerLevel": 100,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 480,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SyndraPassive",
+            "name": "Tối Thượng",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_p1.png",
+            "ranks": 1,
+            "summary": "Syndra thu thập các Mảnh Vụn Quyền Năng của cô khi lên cấp và gây sát thương lên kẻ địch, thứ sẽ giúp nâng cấp các kỹ năng của cô.\nQuả Cầu Bóng Tối: Syndra có thể giữ thêm một tích trữ kỹ năng\nÝ Lực: Gây thêm sát thương chuẩn.\nQuét Tan Kẻ Yếu: Tăng độ rộng kỹ năng và làm chậm tất cả mục tiêu\nBùng Nổ Sức Mạnh: Kết liễu kẻ địch thấp máu",
+            "description": "Syndra có thể thu thập tối đa 120 Mảnh Vụn Quyền Năng. Những mảnh vụn này sẽ cường hóa Kỹ Năng của Syndra và hồi lại 20–199 (Cấp độ 1–18) năng lượng mỗi khi cô thu thập nó từ kẻ địch.\nSyndra thu thập Mảnh Vụn Quyền Năng từ các thứ sau:\n• 1/2/3 (Cấp độ 1/11/18) Mảnh Vụn khi gây sát thương lên kẻ địch với hai Kỹ Năng trong vòng 4 giây (8 giây hồi lại)\n• 5 Mảnh Vụn khi nâng Kỹ Năng\n• 1 Mảnh Vụn khi hạ lính to\nKhi thu thập đủ 120 Mảnh Vụn Quyền Năng, Syndra được tăng 15% Sức Mạnh Phép Thuật.",
+            "markup": "Syndra có thể thu thập tối đa <number of=\"MaxStackAmount\">120</number> <evolve>Mảnh Vụn Quyền Năng</evolve>. Những mảnh vụn này sẽ cường hóa Kỹ Năng của Syndra và hồi lại <scaleMana><number of=\"ManaPerProc\">20–199 (Cấp độ 1–18)</number> năng lượng</scaleMana> mỗi khi cô thu thập nó từ kẻ địch.<br><br>Syndra thu thập <evolve>Mảnh Vụn Quyền Năng</evolve> từ các thứ sau:<li><evolve><number of=\"StacksPerProc\">1/2/3 (Cấp độ 1/11/18)</number> Mảnh Vụn</evolve> khi gây sát thương lên kẻ địch với hai Kỹ Năng trong vòng <number of=\"MarkDuration\">4</number> giây (<number of=\"PassiveMarkCooldown\">8</number> giây hồi lại)<li><evolve><number of=\"PassiveStacksPerLevel\">5</number> Mảnh Vụn</evolve> khi nâng Kỹ Năng<li><evolve><number of=\"StackPerSiege\">1</number> Mảnh Vụn</evolve> khi hạ lính to<br><br>Khi thu thập đủ <number of=\"MaxStackAmount\">120</number> <evolve>Mảnh Vụn Quyền Năng</evolve>, Syndra được tăng <scaleAP><number of=\"CapstoneAPPerc\" times=\"100\" unit=\"%\">15%</number> Sức Mạnh Phép Thuật</scaleAP>.<br>",
+            "values": {
+                "CapstoneAPPerc": [
+                    0.15
+                ],
+                "EUpgradeThreshold": [
+                    80
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxStackAmount": [
+                    120
+                ],
+                "PassiveMarkCooldown": [
+                    8
+                ],
+                "PassiveStacksPerLevel": [
+                    5
+                ],
+                "Q1UpgradeThreshold": [
+                    40
+                ],
+                "RUpgradeThreshold": [
+                    100
+                ],
+                "StackPerSiege": [
+                    1
+                ],
+                "WUpgradeThreshold": [
+                    60
+                ]
+            },
+            "formulas": {
+                "ManaPerProc": {
+                    "text": "20–199 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                46,
+                                52,
+                                58,
+                                64,
+                                79,
+                                94,
+                                109,
+                                124,
+                                139,
+                                159,
+                                179,
+                                199
+                            ]
+                        }
+                    ]
+                },
+                "StacksPerProc": {
+                    "text": "1/2/3 (Cấp độ 1/11/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SyndraPassiveMissile",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SyndraQ",
+            "name": "Quả Cầu Bóng Tối",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Năng Lượng",
+            "range": [
+                800
+            ],
+            "summary": "Syndra tạo ra một Quả Cầu Bóng Tối gây sát thương phép. Quả cầu sẽ vẫn nằm yên ở vị trí đó và có thể bị thao túng bởi những sức mạnh khác của cô.",
+            "description": "Syndra tạo ra một Quả Cầu Bóng Tối, gây 90/125/160/195/230 (+70% SMPT) sát thương phép. Quả Cầu Bóng Tối vẫn sẽ còn tồn tại trong 6 giây và có thể được sử dụng bởi các Kỹ năng khác của Syndra.\n40 Mảnh Vụn Quyền Năng: Syndra có thể tích trữ 2 Quả Cầu Bóng Tối.",
+            "details": "Kỹ năng này có thể thi triển khi di chuyển.",
+            "markup": "Syndra tạo ra một <keywordMajor>Quả Cầu Bóng Tối</keywordMajor>, gây <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% SMPT)</number> sát thương phép</magicDamage>. <keywordMajor>Quả Cầu Bóng Tối</keywordMajor> vẫn sẽ còn tồn tại trong <number of=\"SphereDuration\">6</number> giây và có thể được sử dụng bởi các Kỹ năng khác của Syndra.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> Mảnh Vụn Quyền Năng</evolve>: Syndra có thể tích trữ <number of=\"Upgrade1MaxAmmo\">2</number> <keywordMajor>Quả Cầu Bóng Tối</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "90/125/160/195/230"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    125,
+                    160,
+                    195,
+                    230
+                ],
+                "SphereDuration": [
+                    6
+                ],
+                "Upgrade1MaxAmmo": [
+                    2
+                ],
+                "Upgrade2MaxAmmo": [
+                    3
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:Q1UpgradeThreshold": {
+                    "text": "40",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/125/160/195/230 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                125,
+                                160,
+                                195,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% SMPT",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Syndra tạo ra một Quả Cầu Bóng Tối, gây 100/145/190/235/280 (+70% SMPT) sát thương phép. Quả Cầu Bóng Tối vẫn sẽ còn tồn tại trong 6 giây và có thể được sử dụng bởi các Kỹ năng khác của Syndra.\n40 Mảnh Vụn Quyền Năng: Syndra có thể tích trữ 2 Quả Cầu Bóng Tối.",
+                    "markup": "Syndra tạo ra một <keywordMajor>Quả Cầu Bóng Tối</keywordMajor>, gây <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% SMPT)</number> sát thương phép</magicDamage>. <keywordMajor>Quả Cầu Bóng Tối</keywordMajor> vẫn sẽ còn tồn tại trong <number of=\"SphereDuration\">6</number> giây và có thể được sử dụng bởi các Kỹ năng khác của Syndra.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> Mảnh Vụn Quyền Năng</evolve>: Syndra có thể tích trữ <number of=\"Upgrade1MaxAmmo\">2</number> <keywordMajor>Quả Cầu Bóng Tối</keywordMajor>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% SMPT",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Syndra tạo ra một Quả Cầu Bóng Tối, gây 100/145/190/235/280 (+70% SMPT) sát thương phép. Quả Cầu Bóng Tối vẫn sẽ còn tồn tại trong 6 giây và có thể được sử dụng bởi các Kỹ năng khác của Syndra.\n40 Mảnh Vụn Quyền Năng: Syndra có thể tích trữ 2 Quả Cầu Bóng Tối.",
+                    "markup": "Syndra tạo ra một <keywordMajor>Quả Cầu Bóng Tối</keywordMajor>, gây <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% SMPT)</number> sát thương phép</magicDamage>. <keywordMajor>Quả Cầu Bóng Tối</keywordMajor> vẫn sẽ còn tồn tại trong <number of=\"SphereDuration\">6</number> giây và có thể được sử dụng bởi các Kỹ năng khác của Syndra.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> Mảnh Vụn Quyền Năng</evolve>: Syndra có thể tích trữ <number of=\"Upgrade1MaxAmmo\">2</number> <keywordMajor>Quả Cầu Bóng Tối</keywordMajor>."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "SyndraQUpgrade",
+                    "name": "Quả Cầu Bóng Tối",
+                    "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        1.25
+                    ],
+                    "cost": [
+                        40,
+                        45,
+                        50,
+                        55,
+                        60
+                    ],
+                    "costText": "40/45/50/55/60 Năng Lượng",
+                    "charges": [
+                        2
+                    ],
+                    "recharge": [
+                        7
+                    ],
+                    "range": [
+                        800
+                    ],
+                    "summary": "Syndra tạo ra một Quả Cầu Bóng Tối gây sát thương phép. Quả cầu sẽ vẫn nằm yên ở vị trí đó và có thể bị thao túng bởi những sức mạnh khác của cô.",
+                    "description": "Syndra tạo ra một Quả Cầu Bóng Tối, gây 90/125/160/195/230 (+70% SMPT) sát thương phép. Quả Cầu vẫn sẽ còn tồn tại trong 6 giây và có thể được sử dụng bởi các Kỹ năng khác của Syndra.\n40 Mảnh Vụn Quyền Năng: Syndra có thể tích trữ 2 Quả Cầu Bóng Tối.\nSyndra hồi lại một tích trữ Quả Cầu Bóng Tối mỗi 7 giây (được giảm bởi Điểm Hồi Kỹ Năng).",
+                    "details": "Kỹ năng này có thể thi triển khi di chuyển.",
+                    "markup": "Syndra tạo ra một <keywordMajor>Quả Cầu Bóng Tối</keywordMajor>, gây <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% SMPT)</number> sát thương phép</magicDamage>. <keywordMajor>Quả Cầu</keywordMajor> vẫn sẽ còn tồn tại trong <number of=\"SyndraQ:SphereDuration\">6</number> giây và có thể được sử dụng bởi các Kỹ năng khác của Syndra.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> Mảnh Vụn Quyền Năng</evolve>: Syndra có thể tích trữ <number of=\"Upgrade1MaxAmmo\">2</number> <keywordMajor>Quả Cầu Bóng Tối</keywordMajor>.<br><br><rules>Syndra hồi lại một tích trữ <keywordMajor>Quả Cầu Bóng Tối</keywordMajor> mỗi 7 giây (được giảm bởi Điểm Hồi Kỹ Năng).</rules>",
+                    "levelUp": [
+                        {
+                            "name": "Tiêu hao Năng Lượng",
+                            "text": "40/45/50/55/60"
+                        },
+                        {
+                            "name": "Sát thương",
+                            "text": "90/125/160/195/230"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "Upgrade1MaxAmmo": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "SyndraPassive:Q1UpgradeThreshold": {
+                            "text": "40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "SyndraQ:SphereDuration": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+70% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% SMPT",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SyndraQSpell",
+                            "movement": "time",
+                            "width": 10,
+                            "travelTime": 0.6,
+                            "castRange": [
+                                1100
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "displayRange": [
+                        800
+                    ],
+                    "targeting": "clampedArea",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraQSpell",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 0.6,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SyndraW",
+            "name": "Ý Lực",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Năng Lượng",
+            "range": [
+                925
+            ],
+            "summary": "Syndra thu vào rồi quẳng đi một Quả cầu Bóng Tối, hoặc lính địch, gây sát thương phép và làm chậm Tốc độ Di chuyển của những nạn nhân trúng phải.",
+            "description": "Syndra gắp Quả Cầu Bóng Tối, lính địch, hoặc quái thường trong rừng. Cô kéo chúng theo mình và có thể Tái kích hoạt trong vòng tối đa 5 giây.\nTái kích hoạt: Syndra tung mục tiêu vừa gắp, gây 70/100/130/160/190 (+65% SMPT) sát thương phép và Làm Chậm kẻ địch đi 25% trong @f2@ giây.\n60 Mảnh Vụn Quyền Năng: Kỹ năng này gây thêm 12% (+2% / 100 SMPT) sát thương chuẩn.",
+            "details": "Nếu như không có mục tiêu nào được chọn, Syndra sẽ gắp Quả Cầu Bống Tối gần nhất.\nKỹ năng này có thể thi triển khi di chuyển.",
+            "markup": "Syndra gắp <keywordMajor>Quả Cầu Bóng Tối</keywordMajor>, lính địch, hoặc quái thường trong rừng. Cô kéo chúng theo mình và có thể <recast>Tái kích hoạt</recast> trong vòng tối đa 5 giây.<br><br><recast>Tái kích hoạt</recast>: Syndra tung mục tiêu vừa gắp, gây <magicDamage><number of=\"ThrowDamage\">70/100/130/160/190 (+65% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch đi <number of=\"TotalSlowAmount\" unit=\"%\">25%</number> trong @f2@ giây.<br><br><evolve><number of=\"SyndraPassive:WUpgradeThreshold\">60</number> Mảnh Vụn Quyền Năng</evolve>: Kỹ năng này gây thêm <trueDamage><number of=\"TOOLTIPONLYPassiveBonusPercent\" times=\"100\" unit=\"%\">12% (+2% / 100 SMPT)</number> sát thương chuẩn</trueDamage>.<br>",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "BaseSlow": [
+                    25
+                ],
+                "ExtraSpherePickupRadius": [
+                    450
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveBonusDamage": {
+                    "text": "8.4/12/15.6/19.2/22.8 (+9.2/9.8/10.4/11/11.6% SMPT) (+0.013% SMPT × SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                8.4,
+                                12,
+                                15.6,
+                                19.2,
+                                22.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9.2/9.8/10.4/11/11.6% SMPT",
+                            "values": [
+                                0.092,
+                                0.098,
+                                0.104,
+                                0.11,
+                                0.116
+                            ]
+                        },
+                        {
+                            "by": "ap*ap",
+                            "text": "0.013% SMPT × SMPT",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:WUpgradeThreshold": {
+                    "text": "60",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TOOLTIPONLYPassiveBonusPercent": {
+                    "text": "12% (+2% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 SMPT",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "ThrowDamage": {
+                    "text": "70/100/130/160/190 (+65% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% SMPT",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraWCDTimer",
+                    "speed": 100,
+                    "width": 120,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "SyndraWCast",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "SyndraWDebuff",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SyndraE",
+            "name": "Quét Tan Kẻ Yếu",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                650
+            ],
+            "summary": "Syndra hất văng kẻ địch và các Quả Cầu Bóng Tối đi gây sát thương phép. Ngoài ra các nạn nhân bị Quả Cầu Bóng Tối va phải sẽ bị choáng.",
+            "description": "Syndra phóng ra làn sóng năng lượng Đẩy Lùi kẻ địch và các Quả Cầu Bóng Tối, gây 60/95/130/165/200 (+60% SMPT) sát thương phép.\nQuả Cầu Bóng Tối bị đẩy đi sẽ Làm Choáng kẻ địch trúng phải trong 1.25 giây và khiến chúng chịu 60/95/130/165/200 (+60% SMPT) sát thương phép.\n80 Mảnh Vụn Quyền Năng: Kỹ năng này được tăng độ rộng và Làm Chậm kẻ địch đi 70% trong 1.25 giây.",
+            "details": "Kẻ địch chỉ có thể nhận sát thương và bị Đẩy Lùi một lần mỗi kỹ năng.",
+            "markup": "Syndra phóng ra làn sóng năng lượng <status>Đẩy Lùi</status> kẻ địch và các <keywordMajor>Quả Cầu Bóng Tối</keywordMajor>, gây <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% SMPT)</number> sát thương phép</magicDamage>.<br><br><keywordMajor>Quả Cầu Bóng Tối</keywordMajor> bị đẩy đi sẽ <status>Làm Choáng</status> kẻ địch trúng phải trong <number of=\"StunDuration\">1.25</number> giây và khiến chúng chịu <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% SMPT)</number> sát thương phép</magicDamage>.<br><br><evolve><number of=\"SyndraPassive:EUpgradeThreshold\">80</number> Mảnh Vụn Quyền Năng</evolve>: Kỹ năng này được tăng độ rộng và <status>Làm Chậm</status> kẻ địch đi <status><number of=\"UpgradedSlowAmount\" times=\"100\" unit=\"%\">70%</number></status> trong <number of=\"UpgradedSlowDuration\">1.25</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "ConeAngle": [
+                    56
+                ],
+                "StunDuration": [
+                    1.25
+                ],
+                "UpgradedConeAngle": [
+                    84
+                ],
+                "UpgradedSlowAmount": [
+                    0.7
+                ],
+                "UpgradedSlowDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:EUpgradeThreshold": {
+                    "text": "80",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SyndraE5Sound",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEDebuff",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile2",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile3",
+                    "speed": 1100,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraESound",
+                    "speed": 1500,
+                    "width": 300,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraESphereMissile",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SyndraR",
+            "name": "Bùng Nổ Sức Mạnh",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                675
+            ],
+            "summary": "Syndra oanh tạc một tướng địch với tất cả những Quả Cầu Bóng Tối của cô.",
+            "description": "Nội Tại: Quả Cầu Bóng Tối nhận thêm 10 Điểm Hồi Kỹ Năng với mỗi cấp của Bùng Nổ Sức Mạnh.\nSyndra lấy hết sức mạnh kinh hoàng của ả, bắn ra 3 Quả Cầu Bóng Tối đang xoay quanh bản thân, cộng thêm tối đa 4 quả cầu ở gần vào một tướng địch. Mỗi Quả Cầu Bóng Tối gây 80/120/160 (+20% SMPT) sát thương phép (tối đa 560/840/1120 (+140% SMPT) sát thương phép).\n100 Mảnh Vụn Quyền Năng: Kỹ Năng này sẽ hành quyết những kẻ địch còn dưới 15% Máu.",
+            "markup": "<spellPassive>Nội Tại</spellPassive>: <spellName>Quả Cầu Bóng Tối</spellName> nhận thêm <number of=\"QHastePerRank\">10</number> Điểm Hồi Kỹ Năng với mỗi cấp của <spellName>Bùng Nổ Sức Mạnh</spellName>.<br><br>Syndra lấy hết sức mạnh kinh hoàng của ả, bắn ra 3 <keywordMajor>Quả Cầu Bóng Tối</keywordMajor> đang xoay quanh bản thân, cộng thêm tối đa 4 quả cầu ở gần vào một tướng địch. Mỗi <keywordMajor>Quả Cầu Bóng Tối</keywordMajor> gây <magicDamage><number of=\"DamageCalc\">80/120/160 (+20% SMPT)</number> sát thương phép</magicDamage> (tối đa <magicDamage><number of=\"MaxDamageCalc\">560/840/1120 (+140% SMPT)</number> sát thương phép</magicDamage>).<br><br><evolve><number of=\"SyndraPassive:RUpgradeThreshold\">100</number> Mảnh Vụn Quyền Năng</evolve>: Kỹ Năng này sẽ <danger>hành quyết</danger> những kẻ địch còn dưới <number of=\"UpgradeExecuteThreshold\" times=\"100\" unit=\"%\">15%</number> Máu.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Điểm Hồi Kỹ Năng Quả Cầu Bóng Tối",
+                    "text": "10/20/30"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "DamagePerSphere": [
+                    80,
+                    120,
+                    160
+                ],
+                "MaxSpheresToUse": [
+                    7
+                ],
+                "MinSpheresToUse": [
+                    3
+                ],
+                "QHastePerRank": [
+                    10
+                ],
+                "TOOLTIPONLYTotalQHaste": [
+                    10,
+                    20,
+                    30
+                ],
+                "UpgradeExecuteThreshold": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160 (+20% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "560/840/1120 (+140% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                560,
+                                840,
+                                1120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "140% SMPT",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageCalc": {
+                    "text": "240/360/480 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                360,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:RUpgradeThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraRSpell",
+                    "movement": "accelerating",
+                    "speed": 1,
+                    "minSpeed": 1,
+                    "maxSpeed": 10000,
+                    "acceleration": 7500,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Dồn Sát Thương",
+        "Tấn Công Tầm Xa"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03112
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SyndraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SyndraCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "SyndraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

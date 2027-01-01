@@ -1,0 +1,774 @@
+{
+    "id": 60074,
+    "alias": "Jade_Heimerdinger",
+    "name": "Heimerdinger",
+    "title": "Inventeur réputé",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60074.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 14,
+        "armorPerLevel": 3,
+        "attackDamage": 52.24,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.21,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 425,
+        "healthPerLevel": 75,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 65,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 325,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_HeimerdingerPassive",
+            "name": "Bots de réparation techmaturgique",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_techmaturgicalrepairbots.png",
+            "ranks": 1,
+            "range": [
+                900
+            ],
+            "summary": "Heimerdinger augmente la régénération des PV des tourelles et des champions alliés proches.",
+            "description": "Heimerdinger, les champions alliés et les tourelles à proximité gagnent 10/15/20/25 (Niveau 1/6/11/15) de régénération de PV toutes les 5 sec.",
+            "markup": "Heimerdinger, les champions alliés et les tourelles à proximité gagnent <healing><number of=\"{926618a6}\">10/15/20/25 (Niveau 1/6/11/15)</number> de régénération de PV</healing> toutes les 5 sec.",
+            "formulas": {
+                "HealthRegen": {
+                    "text": "2/3/4/5 (Niveau 1/6/11/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                4,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5,
+                                5,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "{926618a6}": {
+                    "text": "10/15/20/25 (Niveau 1/6/11/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                25,
+                                25,
+                                25,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                900
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_HeimerdingerQ",
+            "name": "Tourelle H-28G Évolution",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_h28gevolutionturret.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "charges": [
+                1,
+                1,
+                2,
+                2,
+                2
+            ],
+            "recharge": [
+                25
+            ],
+            "range": [
+                350
+            ],
+            "summary": "Heimerdinger déploie une tourelle mitrailleuse. Les tourelles gagnent des compétences à mesure que la compétence de Heimerdinger est améliorée. (Les tourelles infligent la moitié des dégâts aux tourelles.)",
+            "description": "Heimerdinger construit une Tourelle mitrailleuse qui inflige 30/38/46/54/62 (+20% AP) pts de dégâts magiques par attaque. Les tourelles gagnent 50% de vitesse d'attaque pendant les 6 premières secondes après avoir été placées. Cette compétence a 1/1/2/2/2 charges (25 sec de rechargement).\nChaque rang de cette compétence octroie une amélioration supplémentaire :\nRang 2 : les attaques des tourelles réduisent l'armure et la résistance magique de la cible de 1 (max 50)\nRang 3 : le nombre maximal de tourelles est augmenté et il passe à 2\nRang 4 : les tourelles gagnent 125 PV bonus\nRang 5 : les attaques des tourelles infligent 40% de dégâts de zone",
+            "details": "Inflige 0.5% de dégâts aux tourelles.",
+            "markup": "Heimerdinger construit une Tourelle mitrailleuse qui inflige <magicDamage><number of=\"BonusDamage\">30/38/46/54/62 (+20% AP)</number> pts de dégâts magiques</magicDamage> par attaque. Les tourelles gagnent <attackSpeed><number of=\"TurretBonusAttackSpeed\" times=\"100\" unit=\"%\">50%</number> de vitesse d'attaque</attackSpeed> pendant les <number of=\"AttackSpeedDuration\">6</number> premières secondes après avoir été placées. Cette compétence a 1/1/2/2/2 charges (25 sec de rechargement).<br><br>Chaque rang de cette compétence octroie une amélioration supplémentaire :<br><attention>Rang 2 :</attention> les attaques des tourelles réduisent l'armure et la résistance magique de la cible de <number of=\"Level2ResistShred\">1</number> (max <number of=\"MaxShredCapTooltip\">50</number>)<br><attention>Rang 3 :</attention> le nombre maximal de tourelles est augmenté et il passe à 2<br><attention>Rang 4 :</attention> les tourelles gagnent <scaleHealth><number of=\"Level4HPTooltip\">125</number> PV</scaleHealth> bonus<br><attention>Rang 5 :</attention> les attaques des tourelles infligent <number of=\"AoEDamageMod\" times=\"100\" unit=\"%\">40%</number> de dégâts de zone",
+            "levelUp": [
+                {
+                    "name": "Dégâts de base",
+                    "text": "30/38/46/54/62"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AoEDamageMod": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    30,
+                    38,
+                    46,
+                    54,
+                    62
+                ],
+                "DamageToTurretsMod": [
+                    0.5
+                ],
+                "Level2ResistShred": [
+                    1
+                ],
+                "Level4BonusHP": [
+                    0,
+                    0,
+                    0,
+                    125,
+                    125
+                ],
+                "Level4HPTooltip": [
+                    125
+                ],
+                "MaxShredCapTooltip": [
+                    50
+                ],
+                "TurretBonusAttackSpeed": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30/38/46/54/62 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                38,
+                                46,
+                                54,
+                                62
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Health": {
+                    "text": "275–530/275–530/275–530/400–655/400–655 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    275,
+                                    290,
+                                    305,
+                                    320,
+                                    335,
+                                    350,
+                                    365,
+                                    380,
+                                    395,
+                                    410,
+                                    425,
+                                    440,
+                                    455,
+                                    470,
+                                    485,
+                                    500,
+                                    515,
+                                    530
+                                ],
+                                [
+                                    275,
+                                    290,
+                                    305,
+                                    320,
+                                    335,
+                                    350,
+                                    365,
+                                    380,
+                                    395,
+                                    410,
+                                    425,
+                                    440,
+                                    455,
+                                    470,
+                                    485,
+                                    500,
+                                    515,
+                                    530
+                                ],
+                                [
+                                    275,
+                                    290,
+                                    305,
+                                    320,
+                                    335,
+                                    350,
+                                    365,
+                                    380,
+                                    395,
+                                    410,
+                                    425,
+                                    440,
+                                    455,
+                                    470,
+                                    485,
+                                    500,
+                                    515,
+                                    530
+                                ],
+                                [
+                                    400,
+                                    415,
+                                    430,
+                                    445,
+                                    460,
+                                    475,
+                                    490,
+                                    505,
+                                    520,
+                                    535,
+                                    550,
+                                    565,
+                                    580,
+                                    595,
+                                    610,
+                                    625,
+                                    640,
+                                    655
+                                ],
+                                [
+                                    400,
+                                    415,
+                                    430,
+                                    445,
+                                    460,
+                                    475,
+                                    490,
+                                    505,
+                                    520,
+                                    535,
+                                    550,
+                                    565,
+                                    580,
+                                    595,
+                                    610,
+                                    625,
+                                    640,
+                                    655
+                                ]
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_HeimerdingerW",
+            "name": "Micro-roquettes Hextech",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_hextechmicrorockets.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Heimerdinger lance des roquettes à longue portée qui touchent les ennemis les plus proches de lui.",
+            "description": "Heimerdinger tire 3 micro-roquettes à tête chercheuse sur des ennemis (max 1 roquette par personne), touchant les cibles les plus proches de lui. Chaque roquette inflige 70/120/170/220/270 (+55% AP) pts de dégâts magiques.",
+            "markup": "Heimerdinger tire <number of=\"MaxTargets\">3</number> micro-roquettes à tête chercheuse sur des ennemis (max 1 roquette par personne), touchant les cibles les plus proches de lui. Chaque roquette inflige <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+55% AP)</number> pts de dégâts magiques</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts de base",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "60/75/90/105/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "MaxTargets": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_HeimerdingerW_Missile",
+                    "movement": "accelerating",
+                    "speed": 500,
+                    "minSpeed": 500,
+                    "maxSpeed": 4000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_HeimerdingerE",
+            "name": "Grenades assommantes CH-1",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_ch1concussiongrenade.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                920
+            ],
+            "summary": "Heimerdinger lance une grenade vers l'endroit ciblé, infligeant des dégâts aux unités ennemies. Cela étourdit aussi les unités touchées directement et aveugle les unités proches.",
+            "description": "Heimerdinger lance une grenade, infligeant 80/135/190/245/300 (+60% AP) pts de dégâts magiques aux unités ennemies et les aveugle pendant 1/1.5/2/2.5/3 sec. Les ennemis touchés directement sont étourdis pendant 1.5 sec.",
+            "markup": "Heimerdinger lance une grenade, infligeant <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+60% AP)</number> pts de dégâts magiques</magicDamage> aux unités ennemies et les <status>aveugle</status> pendant <number of=\"BlindDuration\">1/1.5/2/2.5/3</number> sec.  Les ennemis touchés directement sont <status>étourdis</status> pendant <number of=\"StunDuration\">1.5</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts de base",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Durée de l'aveuglement",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "80/90/100/110/120"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BlindDuration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_HeimerdingerE_Spell",
+                    "speed": 750,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_HeimerdingerE_Upgrade",
+                    "speed": 1000,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                920
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_HeimerdingerR",
+            "name": "AMÉLIORATION !",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_upgrade.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Passif/Actif : la réduction des délais de récupération augmente de manière passive. Lorsque cette compétence est active, elle prodigue des soins à toutes les tourelles Évolution actives et leur permet de tirer des projectiles de givre, qui réduisent la vitesse de déplacement, pendant un court instant.",
+            "description": "Passif : 10/15/20% de réduction du délai de récupération.\nActif : toutes les compétences d'Heimerdinger et les tourelles sont renforcées pendant la durée de cette compétence.\nTourelles H-28G Évolution : toutes les tourelles sont entièrement soignées. Chaque attaque applique 20/25/30% de ralentissement.\nMicro-roquettes Hextech : tire 5 roquettes.\nGrenade assommante CH-1 : se déplace 33% plus vite.",
+            "markup": "<spellPassive>Passif : </spellPassive><number of=\"CooldownBonus\" times=\"-100\" unit=\"%\">10/15/20%</number> de réduction du délai de récupération.<br><br><spellActive>Actif : </spellActive>toutes les compétences d'Heimerdinger et les tourelles sont renforcées pendant la durée de cette compétence.<br><br><spellName>Tourelles H-28G Évolution :</spellName> toutes les tourelles sont entièrement <healing>soignées</healing>. Chaque attaque applique <status><number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">20/25/30%</number> de ralentissement</status>.<br><spellName>Micro-roquettes Hextech :</spellName> tire <number of=\"WMaxMissiles\">5</number> roquettes.<br><spellName>Grenade assommante CH-1 :</spellName> se déplace 33% plus vite.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "120/105/90"
+                },
+                {
+                    "name": "Réduction du délai de récupération",
+                    "text": "10/15/20%"
+                },
+                {
+                    "name": "Ralentissement",
+                    "text": "20/25/30%"
+                }
+            ],
+            "values": {
+                "CooldownBonus": [
+                    -0.1,
+                    -0.15,
+                    -0.2
+                ],
+                "MovementSpeedMod": [
+                    -0.2,
+                    -0.25,
+                    -0.3
+                ],
+                "WMaxMissiles": [
+                    5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Invocation",
+        "Dégâts réguliers"
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

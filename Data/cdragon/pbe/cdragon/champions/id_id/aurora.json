@@ -1,0 +1,848 @@
+{
+    "id": 893,
+    "alias": "Aurora",
+    "name": "Aurora",
+    "title": "the Witch between Worlds",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/893.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.5,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 607,
+        "healthPerLevel": 110,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AuroraPassive",
+            "name": "Spirit Abjuration",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorapassive.png",
+            "ranks": 1,
+            "summary": "Spell dan serangan Aurora mengusir spirit dari musuh yang terkena damage-nya. Spirit yang terusir akan mengikuti Aurora dan memberikan heal kepadanya.",
+            "description": "Memberikan damage ke musuh sebanyak 3 kali dengan Ability atau Serangan akan mengusir mereka, menghasilkan 1% (+2.7% / 100 AP) magic damage Health maksimum dan, jika musuh itu champion, membebaskan spirit yang mengikuti Aurora selama 4 detik, memulihkan Health-nya sebesar 3–20 (Level 1–18) (+2% AP) setiap detik.",
+            "details": "Magic damage health maksimum dibatasi hingga 100–270 melawan Monster, sesuai dengan level Aurora.",
+            "markup": "Memberikan damage ke musuh sebanyak 3 kali dengan Ability atau Serangan akan mengusir mereka, menghasilkan <magicDamage><number of=\"ProcDamage\" times=\"100\" unit=\"%\">1% (+2.7% / 100 AP)</number> magic damage Health maksimum</magicDamage> dan, jika musuh itu champion, membebaskan spirit yang mengikuti Aurora selama <number of=\"SpiritModeDuration\">4</number> detik, memulihkan Health-nya sebesar <healing><number of=\"HealCalc\">3–20 (Level 1–18) (+2% AP)</number></healing> setiap detik.",
+            "values": {
+                "BaseHPDamage": [
+                    0.01
+                ],
+                "BonusMsIncrease": [
+                    0.02
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MSIncrease": [
+                    5
+                ],
+                "MonsterMaxDamage": [
+                    90
+                ],
+                "SpiritModeDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusMSCalc": {
+                    "text": "2% (+1.5% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 AP",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "CooldownDuration": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealCalc": {
+                    "text": "3–20 (Level 1–18) (+2% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% AP",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedCalc": {
+                    "text": "5–8.6% (Level 1–18) (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.054,
+                                0.056,
+                                0.058,
+                                0.06,
+                                0.062,
+                                0.064,
+                                0.066,
+                                0.068,
+                                0.07,
+                                0.072,
+                                0.074,
+                                0.076,
+                                0.078,
+                                0.08,
+                                0.082,
+                                0.084,
+                                0.086
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "ProcDamage": {
+                    "text": "1% (+2.7% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.7% / 100 AP",
+                            "values": [
+                                0.00027
+                            ]
+                        }
+                    ]
+                },
+                "{394d1781}": {
+                    "text": "100–270 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270
+                            ]
+                        }
+                    ]
+                },
+                "{406b6e3e}": {
+                    "text": "1% health maksimum target (+0.027% AP × health maksimum target)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "0.027% AP × health maksimum target",
+                            "values": [
+                                0.00027
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1% health maksimum target",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AuroraQ",
+            "name": "Twofold Hex",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraq.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Aurora menembakkan misil yang mengutuk musuh yang terkena. Lalu, dia bisa recast ability ini untuk menarik curse aktif ke arahnya, memberikan damage ke musuh yang terkena di sepanjang jalurnya.",
+            "description": "Menembakkan energi curse ke arah tertentu, menghasilkan 45/70/95/120/145 (+40% AP) magic damage ke musuh dan curse mereka selama 3.5 detik.\nRecast: Akhiri curse, tarik sebagian spirit musuh ke Aurora, menghasilkan hingga 67.5/105/142.5/180/217.5 (+60% AP) magic damage ke musuh yang dilewati berdasarkan Health mereka yang hilang. Damage setelah serangan pertama dikurangi menjadi 20%.\nJika durasinya berakhir, Aurora akan otomatis Recast Ability ini.",
+            "details": "Recast menghasilkan 40% damage ke minion dan monster.",
+            "markup": "Menembakkan energi curse ke arah tertentu, menghasilkan <magicDamage><number of=\"Damage\">45/70/95/120/145 (+40% AP)</number> magic damage</magicDamage> ke musuh dan curse mereka selama <number of=\"MarkDuration\">3.5</number> detik.<br><br><recast>Recast:</recast> Akhiri curse, tarik sebagian spirit musuh ke Aurora, menghasilkan hingga <magicDamage><number of=\"Q2DamageMax\">67.5/105/142.5/180/217.5 (+60% AP)</number> magic damage</magicDamage> ke musuh yang dilewati berdasarkan Health mereka yang hilang. Damage setelah serangan pertama dikurangi menjadi 20%.<br><br>Jika durasinya berakhir, Aurora akan otomatis <recast>Recast</recast> Ability ini.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "DamageReduction": [
+                    0.2
+                ],
+                "MarkDuration": [
+                    3.5
+                ],
+                "MinionDamageReduction": [
+                    0.1
+                ],
+                "MissingHealthPercentMod": [
+                    0.5
+                ],
+                "Q2BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "Q2MinionMod": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Q2DamageMax": {
+                    "text": "67.5/105/142.5/180/217.5 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                67.5,
+                                105,
+                                142.5,
+                                180,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f7c018c7}": {
+                    "text": "45/70/95/120/145 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AuroraQ",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "AuroraQReturnMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuroraW",
+            "name": "Across the Veil",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Aurora melompat ke arah yang dipilih, memasuki dunia roh saat mendarat, menjadi invisible, dan mendapatkan Move Speed selama beberapa saat.",
+            "description": "Melompat ke suatu arah. Saat mendarat, memasuki dunia spirit, menjadi Invisible selama 1/1.15/1.3/1.45/1.6 detik dan memasuki Realm Hopper, mendapatkan 20/25/30/35/40% Move Speed.\nMelakukan takedown ke champion musuh akan mereset Cooldown Ability ini.",
+            "markup": "Melompat ke suatu arah. Saat mendarat, memasuki dunia spirit, menjadi <keywordStealth>Invisible</keywordStealth> selama <number of=\"InvisDuration\">1/1.15/1.3/1.45/1.6</number> detik dan memasuki <keywordMajor>Realm Hopper</keywordMajor>, mendapatkan <speed><number of=\"MoveSpeedBonus\" unit=\"%\">20/25/30/35/40%</number> Move Speed</speed>.<br><br>Melakukan takedown ke champion musuh akan mereset Cooldown Ability ini.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Durasi",
+                    "text": "1/1.15/1.3/1.45/1.6"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DashBonusSpeed": [
+                    350
+                ],
+                "InvisDuration": [
+                    1,
+                    1.15,
+                    1.3,
+                    1.45,
+                    1.6
+                ],
+                "JumpDistance": [
+                    300
+                ],
+                "MoveSpeedBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WallCheatDistance": [
+                    450
+                ]
+            },
+            "castTime": 0,
+            "displayRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AuroraE",
+            "name": "The Weirding",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorae.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Aurora menyatukan dunia roh, mengirimkan ledakan sihir spirit yang memberikan damage dan slow ke musuh, lalu Aurora sedikit melompat mundur ke tempat aman.",
+            "description": "Menyatukan dunia roh, mengirimkan ledakan sihir spirit yang menghasilkan 80/120/160/200/240 (+70% AP) magic damage ke musuh di area tersebut dan efek Slow kepadanya sebesar 80% yang berkurang selama 1 detik.\nAurora melompat mundur sedikit setelah casting.",
+            "markup": "Menyatukan dunia roh, mengirimkan ledakan sihir spirit yang menghasilkan <magicDamage><number of=\"DamageCalc\">80/120/160/200/240 (+70% AP)</number> magic damage</magicDamage> ke musuh di area tersebut dan efek <status>Slow</status> kepadanya sebesar <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">80%</number> yang berkurang selama <number of=\"SlowDuration\">1</number> detik.<br><br>Aurora melompat mundur sedikit setelah casting.<br>",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Damage",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "AoELength": [
+                    825
+                ],
+                "AoEWidth": [
+                    175
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "SelfKnockBackDistance": [
+                    250
+                ],
+                "SlowDecay": [
+                    0.85
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160/200/240 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AuroraR",
+            "name": "Between Worlds",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorar.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Aurora melompat ke arah yang dipilih, melepaskan shockwave yang memberikan damage dan efek slow ke musuh yang terkena. Lalu, dia menciptakan area yang memperlambat musuh di dalamnya dan memungkinkan Aurora berteleportasi dari satu sisi area ke sisi lainnya.",
+            "description": "Melompat ke suatu arah. Saat mendarat, Aurora akan menyatukan alam, mengirimkan gelombang energi roh yang menghasilkan 175/275/375 (+70% AP) magic damage dan menerapkan efek Slow pada musuh yang terkena sebesar 30% selama 2 detik.\nArea yang disatukan akan tetap aktif selama 3/3.5/4 detik, memberikan Realm Hopper kepada Aurora selama 3/3.5/4 detik, dan membuatnya bisa melompat dari satu tepi area ke tepi area lainnya.\nMusuh yang mencoba memasuki atau meninggalkan area tersebut akan terkena Slow sebesar 50% selama 1.5/1.75/2 detik.\nAurora bisa Recast Ability ini untuk menghentikan efeknya lebih awal.",
+            "markup": "Melompat ke suatu arah. Saat mendarat, Aurora akan menyatukan alam, mengirimkan gelombang energi roh yang menghasilkan <magicDamage><number of=\"DamageCalc\">175/275/375 (+70% AP)</number> magic damage</magicDamage> dan menerapkan efek <status>Slow</status> pada musuh yang terkena sebesar <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number> selama 2 detik.<br><br>Area yang disatukan akan tetap aktif selama <number of=\"AreaDuration\">3/3.5/4</number> detik, memberikan <keywordMajor>Realm Hopper</keywordMajor> kepada Aurora selama <number of=\"AreaDuration\">3/3.5/4</number> detik, dan membuatnya bisa melompat dari satu tepi area ke tepi area lainnya.<br><br>Musuh yang mencoba memasuki atau meninggalkan area tersebut akan terkena <status>Slow</status> sebesar <number of=\"ExitSlowPercent\" times=\"-100\" unit=\"%\">50%</number> selama <number of=\"StunDuration\">1.5/1.75/2</number> detik.<br><br>Aurora bisa <recast>Recast</recast> Ability ini untuk menghentikan efeknya lebih awal.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "Damage",
+                    "text": "175/275/375"
+                },
+                {
+                    "name": "Durasi",
+                    "text": "3/3.5/4"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    700
+                ],
+                "AreaDuration": [
+                    3,
+                    3.5,
+                    4
+                ],
+                "BaseDamage": [
+                    175,
+                    275,
+                    375
+                ],
+                "ExitBaseDamage": [
+                    50,
+                    100,
+                    150
+                ],
+                "ExitSlowPercent": [
+                    -0.5
+                ],
+                "JumpMaxDistance": [
+                    250
+                ],
+                "JumpMinDistance": [
+                    25
+                ],
+                "MSMultiplier": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "175/275/375 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                275,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AuroraRMissile",
+                    "speed": 700,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Burst",
+        "Stealth"
+    ],
+    "since": "14.14",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01304
+        }
+    ],
+    "attack": {
+        "castTime": 0.3002021,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AuroraBasicAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AuroraCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AuroraBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

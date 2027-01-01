@@ -1,0 +1,664 @@
+{
+    "id": 60027,
+    "alias": "Jade_Singed",
+    "name": "سينجد",
+    "title": "الكيميائي المجنون",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60027.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 300,
+        "armor": 25.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 60.025,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.613,
+        "attackSpeedPerLevel": 1.81,
+        "attackSpeedRatio": 0.613,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 487,
+        "healthPerLevel": 82,
+        "healthRegen": 1.53,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 260,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4300001,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SingedP",
+            "name": "المتراس المعزّز",
+            "icon": "game/assets/ux/jade/s3icons/samesized/singed_empoweredbulwark.png",
+            "ranks": 1,
+            "range": [
+                225
+            ],
+            "summary": "تزداد صحة سينجد بناءً على المانا القصوى لديه.",
+            "description": "يكسب سينجد 25% المانا القصوى صحة إضافية.",
+            "markup": "يكسب سينجد <healing><number of=\"BonusHealth\">25% المانا القصوى</number> صحة إضافية</healing>.",
+            "values": {
+                "PassiveHealthPerMana": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "BonusHealth": {
+                    "text": "25% المانا القصوى",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "25% المانا القصوى",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SingedPoisonTrail",
+            "name": "الأثر المسموم",
+            "icon": "game/assets/ux/jade/s3icons/samesized/singed_acidspray.png",
+            "ranks": 5,
+            "cost": [
+                13
+            ],
+            "costText": "13 المانا",
+            "range": [
+                20
+            ],
+            "summary": "يترك سينجد خلفه أثرًا من السم، فيلحق الضرر بالأعداء العالقين على الأثر.",
+            "description": "تفعيل/تعطيل: يترك سينجد أثرًا مسمومًا يلحق 22/34/46/58/70 (+30% قوة القدرة) ضرر سحر كل ثانية.",
+            "markup": "<toggle>تفعيل/تعطيل: </toggle>يترك سينجد أثرًا مسمومًا يلحق <magicDamage><number of=\"DamagePerSecond\">22/34/46/58/70 (+30% قوة القدرة)</number> ضرر سحر</magicDamage> كل ثانية.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "22/34/46/58/70"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.3
+                ],
+                "BaseDamagePerSecond": [
+                    22,
+                    34,
+                    46,
+                    58,
+                    70
+                ],
+                "CloudDuration": [
+                    3.25
+                ],
+                "MaxLingerTicks": [
+                    8
+                ],
+                "PoisonDuration": [
+                    2
+                ],
+                "TicksPerSecond": [
+                    1
+                ],
+                "ToggleCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ApproximateTotalDamageTooltip": {
+                    "text": "104.5/161.5/218.5/275.5/332.5 (+142.5% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                104.5,
+                                161.5,
+                                218.5,
+                                275.5,
+                                332.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "142.5% قوة القدرة",
+                            "values": [
+                                1.425
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "22/34/46/58/70 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                34,
+                                46,
+                                58,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.325
+                        ],
+                        "BaseDamagePerSecond": [
+                            15,
+                            22.5,
+                            30,
+                            37.5,
+                            45
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "71.25/106.88/142.5/178.13/213.75 (+154.38% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.25,
+                                        106.875,
+                                        142.5,
+                                        178.125,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "154.38% قوة القدرة",
+                                    "values": [
+                                        1.54375
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "15/22.5/30/37.5/45 (+32.5% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        22.5,
+                                        30,
+                                        37.5,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "32.5% قوة القدرة",
+                                    "values": [
+                                        0.325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تفعيل/تعطيل: يترك سينجد أثرًا مسمومًا يلحق 15/22.5/30/37.5/45 (+32.5% قوة القدرة) ضرر سحر كل ثانية.",
+                    "markup": "<toggle>تفعيل/تعطيل: </toggle>يترك سينجد أثرًا مسمومًا يلحق <magicDamage><number of=\"DamagePerSecond\">15/22.5/30/37.5/45 (+32.5% قوة القدرة)</number> ضرر سحر</magicDamage> كل ثانية."
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.375
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "104.5/161.5/218.5/275.5/332.5 (+178.13% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        104.5,
+                                        161.5,
+                                        218.5,
+                                        275.5,
+                                        332.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "178.13% قوة القدرة",
+                                    "values": [
+                                        1.78125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "22/34/46/58/70 (+37.5% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        34,
+                                        46,
+                                        58,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "37.5% قوة القدرة",
+                                    "values": [
+                                        0.375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تفعيل/تعطيل: يترك سينجد أثرًا مسمومًا يلحق 22/34/46/58/70 (+37.5% قوة القدرة) ضرر سحر كل ثانية.",
+                    "markup": "<toggle>تفعيل/تعطيل: </toggle>يترك سينجد أثرًا مسمومًا يلحق <magicDamage><number of=\"DamagePerSecond\">22/34/46/58/70 (+37.5% قوة القدرة)</number> ضرر سحر</magicDamage> كل ثانية."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SingedMegaAdhesive",
+            "name": "اللاصق الشديد",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chemman_megaadhesive.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "يرمي قارورة من اللاصق الشديد على الأرض، مما يبطئ من يسير عليه من الأعداء.",
+            "description": "يترك منطقة لزجة على الأرض لمدة 5ث، مما يبطئ الأعداء في المنطقة بنسبة 35/45/55/65/75% (يستمر التأثير لمدة 1ث بعد مغادرة المنطقة).",
+            "markup": "يترك منطقة لزجة على الأرض لمدة <number of=\"WDuration\">5</number>ث، مما <status>يبطئ</status> الأعداء في المنطقة بنسبة <number of=\"SlowPercent\" unit=\"%\">35/45/55/65/75%</number> (يستمر التأثير لمدة <number of=\"SlowDuration\">1</number>ث بعد مغادرة المنطقة).",
+            "levelUp": [
+                {
+                    "name": "الإبطاء",
+                    "text": "35/45/55/65/75%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "DelayExecute": [
+                    0.375
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "WDuration": [
+                    5
+                ],
+                "WRadius": [
+                    265
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SingedFling",
+            "name": "الرمي",
+            "icon": "game/assets/ux/jade/s3icons/samesized/singed_fling.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                100,
+                110,
+                120,
+                130,
+                140
+            ],
+            "costText": "100/110/120/130/140 المانا",
+            "range": [
+                125
+            ],
+            "summary": "يلحق الضرر بالوحدة المعادية المستهدفة، ويرمي بها في الهواء خلف سينجد.",
+            "description": "يرمي سينجد عدوًا من فوق كتفه، فيلحق 80/125/170/215/260 (+75% قوة القدرة) ضرر سحر.",
+            "markup": "يرمي سينجد عدوًا من فوق كتفه، فيلحق <magicDamage><number of=\"Damage\">80/125/170/215/260 (+75% قوة القدرة)</number> ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "تكلفة المانا",
+                    "text": "100/110/120/130/140"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/125/170/215/260 (+75% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% قوة القدرة",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                125
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SingedInsanityPotion",
+            "name": "ترياق الجنون",
+            "icon": "game/assets/ux/jade/s3icons/samesized/singed_chemicalrage.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 المانا",
+            "range": [
+                20
+            ],
+            "summary": "يشرب سينجد شرابًا كيميائيًا قوي التأثير يمنحه إحصاءات قتالية معززة.",
+            "description": "يشرب سينجد شرابًا كيميائيًا قوي التأثير يمنحه 35/50/65 قوة القدرة والدروع ومقاومة السحر وسرعة الحركة وتجدد الصحة وتجدد المانا لمدة 25ث.",
+            "markup": "يشرب سينجد شرابًا كيميائيًا قوي التأثير يمنحه <magicDamage><number of=\"StatAmount\">35/50/65</number> قوة القدرة</magicDamage> و<scaleArmor>الدروع</scaleArmor> و<scaleMR>مقاومة السحر</scaleMR> و<speed>سرعة الحركة</speed> و<healing>تجدد الصحة</healing> و<scaleMana>تجدد المانا</scaleMana> لمدة <number of=\"Duration\">25</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الإحصاءات الإضافية",
+                    "text": "35/50/65"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    25
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    1
+                ],
+                "StatAmount": [
+                    35,
+                    50,
+                    65
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StatAmount": [
+                            30,
+                            55,
+                            80
+                        ]
+                    },
+                    "description": "يشرب سينجد شرابًا كيميائيًا قوي التأثير يمنحه 30/55/80 قوة القدرة والدروع ومقاومة السحر وسرعة الحركة وتجدد الصحة وتجدد المانا لمدة 25ث.",
+                    "markup": "يشرب سينجد شرابًا كيميائيًا قوي التأثير يمنحه <magicDamage><number of=\"StatAmount\">30/55/80</number> قوة القدرة</magicDamage> و<scaleArmor>الدروع</scaleArmor> و<scaleMR>مقاومة السحر</scaleMR> و<speed>سرعة الحركة</speed> و<healing>تجدد الصحة</healing> و<scaleMana>تجدد المانا</scaleMana> لمدة <number of=\"Duration\">25</number>ث."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "مشعوذ قتال",
+        "ضرر بمرور الوقت"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SingedBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 700
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SingedCritAttack",
+            "spellSpeed": 700
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SingedBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

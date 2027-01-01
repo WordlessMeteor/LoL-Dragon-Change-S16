@@ -1,0 +1,800 @@
+{
+    "id": 60037,
+    "alias": "Jade_Sona",
+    "name": "Sona",
+    "title": "Virtuose de la harpe",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60037.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 15.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 450,
+        "healthPerLevel": 70,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 310,
+        "manaPerLevel": 45,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SonaPassive",
+            "name": "Accord de puissance",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_powerchordcharged.png",
+            "ranks": 1,
+            "summary": "Après un certain nombre de compétences, la prochaine attaque de Sona inflige des dégâts magiques bonus et réduit les dégâts infligés par sa cible pendant quelques secondes.",
+            "description": "Après avoir lancé 3 compétences, la prochaine attaque de Sona inflige 36–240 (Niveau 1–18) pts de dégâts magiques bonus et réduit les dégâts infligés par sa cible de 30% pendant 3 sec.\nLes halos sont encore actifs pendant 2 sec après la désactivation.",
+            "markup": "Après avoir lancé <number of=\"PowerChordPassiveCountMax\">3</number> compétences, la prochaine attaque de Sona inflige <magicDamage><number of=\"PowerChordDamage\">36–240 (Niveau 1–18)</number> pts de dégâts magiques</magicDamage> bonus et réduit les dégâts infligés par sa cible de <number of=\"DamageDebuff\" unit=\"%\">30%</number> pendant <number of=\"DebuffDuration\">3</number> sec.<br><br><keywordMajor>Les halos</keywordMajor> sont encore actifs pendant <number of=\"AuraPersistDuration\">2</number> sec après la désactivation.",
+            "values": {
+                "AuraPersistDuration": [
+                    2
+                ],
+                "DamageDebuff": [
+                    30
+                ],
+                "DebuffDuration": [
+                    3
+                ],
+                "GlobalCooldown": [
+                    2
+                ],
+                "PowerChordPassiveCountMax": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PowerChordDamage": {
+                    "text": "36–240 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                36,
+                                48,
+                                60,
+                                72,
+                                84,
+                                96,
+                                108,
+                                120,
+                                132,
+                                144,
+                                156,
+                                168,
+                                180,
+                                192,
+                                204,
+                                216,
+                                228,
+                                240
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_SonaPassive_Missile",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SonaQ",
+            "name": "Hymne à la bravoure",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_hymnofvalor.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Sona joue l'Hymne à la bravoure, conférant aux champions alliés à proximité un bonus de dégâts et de puissance. De plus, lancer cette compétence envoie des ondes sonores, qui infligent des dégâts magiques aux deux champions ennemis ou monstres les plus proches.",
+            "description": "Halo persistant : octroie aux champions alliés proches 6/8/10/12/14 dégâts d'attaque et puissance.\nActif : inflige 60/110/160/210/260 (+50% AP) pts de dégâts magiques aux 2 ennemis les plus proches (priorité aux champions).",
+            "markup": "<keywordMajor>Halo persistant :</keywordMajor> octroie aux champions alliés proches <number of=\"APADBoost\">6/8/10/12/14</number> <physicalDamage>dégâts d'attaque</physicalDamage> et <magicDamage>puissance</magicDamage>.<br><br><spellActive>Actif :</spellActive> inflige <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+50% AP)</number> pts de dégâts magiques</magicDamage> aux <number of=\"EnemiesToHit\">2</number> ennemis les plus proches (priorité aux champions).",
+            "levelUp": [
+                {
+                    "name": "Dégâts/puissance du halo",
+                    "text": "6/8/10/12/14"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APADBoost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "DamageMissile": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "EnemiesToHit": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaQ_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaQ_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaQ_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SonaW",
+            "name": "Aria de persévérance",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_ariaofperseverance.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Sona joue l'Aria de persévérance, octroyant aux champions alliés à proximité de l'armure et de la résistance magique bonus. De plus, lancer cette compétence joue des mélodies protectrices, soignant Sona ainsi qu'un allié blessé proche.",
+            "description": "Halo persistant : octroie 8/12/16/20/24 armure et résistance magique aux champions alliés proches.\nActif : cette compétence soigne Sona et le champion allié le plus gravement blessé à proximité en leur rendant 30/55/80/105/130 (+50% AP) PV.",
+            "markup": "<keywordMajor>Halo persistant :</keywordMajor> octroie <number of=\"ARMRBoost\">8/12/16/20/24</number> <scaleArmor>armure</scaleArmor> et <scaleMR>résistance magique</scaleMR> aux champions alliés proches.<br><br><spellActive>Actif :</spellActive> cette compétence soigne Sona et le champion allié le plus gravement blessé à proximité en leur rendant <healing><number of=\"Healing\">30/55/80/105/130 (+50% AP)</number> PV</healing>.",
+            "levelUp": [
+                {
+                    "name": "Résistances du halo",
+                    "text": "8/12/16/20/24"
+                },
+                {
+                    "name": "Soins",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "ARMRBoost": [
+                    8,
+                    12,
+                    16,
+                    20,
+                    24
+                ],
+                "Heal": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ]
+            },
+            "formulas": {
+                "Healing": {
+                    "text": "30/55/80/105/130 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_SonaW_Aura",
+                    "name": "Aria de persévérance",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/sona_ariaofperseverancegold.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        7
+                    ],
+                    "cost": [
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "60/65/70/75/80 Mana",
+                    "range": [
+                        1000
+                    ],
+                    "summary": "Sona joue l'Aria de persévérance, octroyant aux champions alliés à proximité de l'armure et de la résistance magique bonus. De plus, lancer cette compétence joue des mélodies protectrices, soignant Sona ainsi qu'un allié blessé proche.",
+                    "description": "Halo persistant : octroie 3/6/9/12/15 armure et résistance magique aux champions alliés proches.\nActif : cette compétence soigne Sona et le champion allié le plus gravement blessé à proximité en leur rendant 40/60/80/100/120 (+25% AP) PV.",
+                    "markup": "<keywordMajor>Halo persistant :</keywordMajor> octroie <number of=\"ARMRBoost\">3/6/9/12/15</number> <scaleArmor>armure</scaleArmor> et <scaleMR>résistance magique</scaleMR> aux champions alliés proches.<br><br><spellActive>Actif :</spellActive> cette compétence soigne Sona et le champion allié le plus gravement blessé à proximité en leur rendant <healing><number of=\"Healing\">40/60/80/100/120 (+25% AP)</number> PV</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "Résistances du halo",
+                            "text": "3/6/9/12/15"
+                        },
+                        {
+                            "name": "Armure et résistance magique",
+                            "text": "3/6/9/12/15"
+                        },
+                        {
+                            "name": "Soins",
+                            "text": "40/60/80/100/120"
+                        },
+                        {
+                            "name": "Coût en Mana",
+                            "text": "60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ARMRBoost": [
+                            3,
+                            6,
+                            9,
+                            12,
+                            15
+                        ],
+                        "Heal": [
+                            40,
+                            60,
+                            80,
+                            100,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "Healing": {
+                            "text": "40/60/80/100/120 (+25% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% AP",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "Jade_SonaW_Attack",
+                            "speed": 1500,
+                            "castRange": [
+                                550
+                            ]
+                        },
+                        {
+                            "spell": "Jade_SonaW_AttackUpgrade",
+                            "speed": 1500,
+                            "castRange": [
+                                550
+                            ]
+                        },
+                        {
+                            "spell": "Jade_SonaW_Missile",
+                            "speed": 1300,
+                            "castRange": [
+                                10000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaW_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaW_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaW_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SonaE",
+            "name": "Mélodie de vélocité",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_songofdiscord.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Sona joue la Mélodie de vélocité, ce qui confère aux alliés proches un bonus en vitesse de déplacement. De plus, lancer cette compétence renforce les alliés à proximité grâce à un bonus en vitesse de déplacement.",
+            "description": "Halo persistant : vous octroyez 8/11/14/17/20 vitesse de déplacement aux alliés proches.\nActif : vous octroyez 6/8/10/12/14% de vitesse de déplacement aux alliés proches pendant 1.5 sec.",
+            "markup": "<keywordMajor>Halo persistant : </keywordMajor>vous octroyez <speed><number of=\"MSBoost\">8/11/14/17/20</number> vitesse de déplacement</speed> aux alliés proches.<br><br><spellActive>Actif :</spellActive> vous octroyez <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">6/8/10/12/14%</number> de vitesse de déplacement</speed> aux alliés proches pendant <number of=\"ActiveSpeedDuration\">1.5</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Vitesse de déplacement du halo",
+                    "text": "8/11/14/17/20"
+                },
+                {
+                    "name": "Vitesse de déplacement",
+                    "text": "6/8/10/12/14%"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "ActiveSpeedDuration": [
+                    1.5
+                ],
+                "MSBoost": [
+                    8,
+                    11,
+                    14,
+                    17,
+                    20
+                ],
+                "MoveSpeedMod": [
+                    0.06,
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaE_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaE_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaE_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SonaR",
+            "name": "Crescendo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_crescendo.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                150,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Sona joue son accord ultime, forçant les champions ennemis à danser et leur infligeant des dégâts magiques.",
+            "description": "Sona joue un accord irrésistible, infligeant 150/250/350 (+70% AP) pts de dégâts magiques et forçant les champions ennemis à danser pendant 1.5 sec.",
+            "markup": "Sona joue un accord irrésistible, infligeant <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% AP)</number> pts de dégâts magiques</magicDamage> et forçant les champions ennemis à <status>danser</status> pendant <number of=\"StunDuration\">1.5</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "170/150/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaR",
+                    "speed": 2400,
+                    "width": 170,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaRDamage",
+                    "speed": 2400,
+                    "width": 170,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Protection d'allié",
+        "Contrôle de foule"
+    ],
+    "attack": {
+        "castTime": 0.26680326,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SonaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

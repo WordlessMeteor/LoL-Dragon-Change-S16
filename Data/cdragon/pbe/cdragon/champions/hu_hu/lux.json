@@ -1,0 +1,862 @@
+{
+    "id": 99,
+    "alias": "Lux",
+    "name": "Lux",
+    "title": "a fény úrnője",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/99.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.2,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 99,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 440,
+        "manaPerLevel": 23.5,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LuxIlluminationPassive",
+            "name": "Megvilágítás",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxilluminatingfraulein.png",
+            "ranks": 1,
+            "summary": "Lux támadó varázslatai néhány másodpercre energiával töltik fel az áldozatot. Lux következő támadása begyújtja az energiát, (Lux szintjétől függő mértékű) bónusz varázssebzést okozva ezzel a célpontnak.",
+            "description": "Lux sebzést okozó képességei 6 másodpercre megjelölik az ellenfeleket. Lux támadásai felhasználják a jelet, 30–200 (Szint 1–18) (+35% varázserő) varázssebzést okozva.\nA Végső szikra felhasználja az eltalált ellenfeleken lévő jeleket, és frissíti őket.",
+            "markup": "Lux sebzést okozó képességei <number of=\"DebuffDuration\">6</number> másodpercre megjelölik az ellenfeleket. Lux támadásai felhasználják a jelet, <magicDamage><number of=\"TotalDamage\">30–200 (Szint 1–18) (+35% varázserő)</number> varázssebzést</magicDamage> okozva.<br><br>A <spellName>Végső szikra</spellName> felhasználja az eltalált ellenfeleken lévő jeleket, és frissíti őket.",
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "DebuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–200 (Szint 1–18) (+35% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% varázserő",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "30–200 (Szint 1–18) (+50% varázserő)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% varázserő",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux sebzést okozó képességei 6 másodpercre megjelölik az ellenfeleket. Lux támadásai felhasználják a jelet, 30–200 (Szint 1–18) (+50% varázserő) varázssebzést okozva.\nA Végső szikra felhasználja az eltalált ellenfeleken lévő jeleket, és frissíti őket.",
+                    "markup": "Lux sebzést okozó képességei <number of=\"DebuffDuration\">6</number> másodpercre megjelölik az ellenfeleket. Lux támadásai felhasználják a jelet, <magicDamage><number of=\"TotalDamage\">30–200 (Szint 1–18) (+50% varázserő)</number> varázssebzést</magicDamage> okozva.<br><br>A <spellName>Végső szikra</spellName> felhasználja az eltalált ellenfeleken lévő jeleket, és frissíti őket."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LuxLightBinding",
+            "name": "Fénycsapda",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxcrashingblitz2.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1175
+            ],
+            "summary": "Lux egy fénygömböt lő ki, ami megsebez és megbéklyóz legfeljebb két ellenséges egységet.",
+            "description": "Lux egy fénygömböt lő ki, amellyel az első két ellenfelet 2 másodpercre mozgásképtelenné teszi, és mindkettőnek 80/120/160/200/240 (+75% varázserő) varázssebzést okoz.",
+            "markup": "Lux egy fénygömböt lő ki, amellyel az első két ellenfelet <number of=\"RootDuration\">2</number> másodpercre <status>mozgásképtelenné teszi</status>, és mindkettőnek <magicDamage><number of=\"TotalDamageTT\">80/120/160/200/240 (+75% varázserő)</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RootDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "80/120/160/200/240 (+75% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% varázserő",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "BaseDamage": [
+                            110,
+                            150,
+                            190,
+                            230,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTT": {
+                            "text": "110/150/190/230/270 (+65% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        150,
+                                        190,
+                                        230,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% varázserő",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux egy fénygömböt lő ki, amellyel az első két ellenfelet 2 másodpercre mozgásképtelenné teszi, és mindkettőnek 110/150/190/230/270 (+65% varázserő) varázssebzést okoz.",
+                    "markup": "Lux egy fénygömböt lő ki, amellyel az első két ellenfelet <number of=\"RootDuration\">2</number> másodpercre <status>mozgásképtelenné teszi</status>, és mindkettőnek <magicDamage><number of=\"TotalDamageTT\">110/150/190/230/270 (+65% varázserő)</number> varázssebzést</magicDamage> okoz."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxLightBindingDummy",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "LuxLightBindingMis",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LuxPrismaticWave",
+            "name": "Spektrumpajzs",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxprismawrap.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Lux eldobja a pálcáját, és meghajlítja a fényt minden szövetséges körül, akit eltalál, ezzel védve őket az ellenség sebzésétől.",
+            "description": "Lux elhajítja pálcáját, amely 2.5 másodpercre 40/55/70/85/100 (+40% varázserő) pajzsot biztosít azoknak a szövetségeseknek, akiken áthalad. Ezután visszatér, és közben ugyanazt a pajzsot biztosítja.",
+            "details": "A Pajzs mindkét példánya halmozódhat.",
+            "markup": "Lux elhajítja pálcáját, amely <number of=\"ShieldDuration\">2.5</number> másodpercre <shield><number of=\"TotalShieldTT\">40/55/70/85/100 (+40% varázserő)</number> pajzsot</shield> biztosít azoknak a szövetségeseknek, akiken áthalad. Ezután visszatér, és közben ugyanazt a <shield>pajzsot</shield> biztosítja.",
+            "levelUp": [
+                {
+                    "name": "Pajzserő",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseShieldAmount": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalShieldTT": {
+                    "text": "40/55/70/85/100 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.45
+                        ],
+                        "BaseShieldAmount": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShieldTT": {
+                            "text": "60/90/120/150/180 (+45% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% varázserő",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux elhajítja pálcáját, amely 2.5 másodpercre 60/90/120/150/180 (+45% varázserő) pajzsot biztosít azoknak a szövetségeseknek, akiken áthalad. Ezután visszatér, és közben ugyanazt a pajzsot biztosítja.",
+                    "markup": "Lux elhajítja pálcáját, amely <number of=\"ShieldDuration\">2.5</number> másodpercre <shield><number of=\"TotalShieldTT\">60/90/120/150/180 (+45% varázserő)</number> pajzsot</shield> biztosít azoknak a szövetségeseknek, akiken áthalad. Ezután visszatér, és közben ugyanazt a <shield>pajzsot</shield> biztosítja."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxPrismaticWaveMissile",
+                    "movement": "accelerating",
+                    "speed": 2200,
+                    "width": 110,
+                    "minSpeed": 500,
+                    "maxSpeed": 2200,
+                    "acceleration": -2300,
+                    "castRange": [
+                        1175
+                    ]
+                },
+                {
+                    "spell": "LuxPrismaticWaveReturn",
+                    "movement": "accelerating",
+                    "speed": 50,
+                    "width": 110,
+                    "minSpeed": 50,
+                    "maxSpeed": 2400,
+                    "acceleration": 1800,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LuxPrismaticWaveReturnDead",
+                    "movement": "accelerating",
+                    "speed": 50,
+                    "width": 110,
+                    "minSpeed": 50,
+                    "maxSpeed": 2400,
+                    "acceleration": 1800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LuxLightStrikeKugel",
+            "name": "Térgörbítés",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxlightstrikekugel.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Csavart fényből álló anomáliát bocsát egy területre, ami lassítja a közelben tartózkodó ellenségeket. Lux a zóna felrobbantásával sebzést okozhat a hatótávon belül lévő ellenségeknek.",
+            "description": "Lux egy fényzónát hoz létre, amely 25/30/35/40/45%-kal lelassítja az ellenfeleket, és felfedi a területet. 5 másodperc elteltével vagy a képesség újraaktiválásakor felrobban, 65/115/165/215/265 (+80% varázserő) varázssebzést okozva, valamint további 1 másodpercre lelassítva az ellenfeleket.",
+            "markup": "Lux egy fényzónát hoz létre, amely <number of=\"SlowPercent\" unit=\"%\">25/30/35/40/45%</number>-kal <status>lelassítja</status> az ellenfeleket, és felfedi a területet. <number of=\"SlowZoneDuration\">5</number> másodperc elteltével vagy a képesség <recast>újraaktiválásakor</recast> felrobban, <magicDamage><number of=\"TotalDamageTT\">65/115/165/215/265 (+80% varázserő)</number> varázssebzést</magicDamage> okozva, valamint további <number of=\"SlowLingerDuration\">1</number> másodpercre <status>lelassítva</status> az ellenfeleket.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "65/115/165/215/265"
+                },
+                {
+                    "name": "Mozgás lassítása",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    115,
+                    165,
+                    215,
+                    265
+                ],
+                "SlowLingerDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "SlowZoneDuration": [
+                    5
+                ],
+                "VisionRadius": [
+                    650
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "65/115/165/215/265 (+80% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                115,
+                                165,
+                                215,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{ee9714e4}": {
+                    "text": "-0.25/-0.3/-0.35/-0.4/-0.45",
+                    "parts": [
+                        {
+                            "values": [
+                                -0.25,
+                                -0.3,
+                                -0.35,
+                                -0.4,
+                                -0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowPercent": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ]
+                    },
+                    "formulas": {
+                        "{ee9714e4}": {
+                            "text": "-0.35/-0.4/-0.45/-0.5/-0.55",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -0.35,
+                                        -0.4,
+                                        -0.45,
+                                        -0.5,
+                                        -0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux egy fényzónát hoz létre, amely 35/40/45/50/55%-kal lelassítja az ellenfeleket, és felfedi a területet. 5 másodperc elteltével vagy a képesség újraaktiválásakor felrobban, 65/115/165/215/265 (+80% varázserő) varázssebzést okozva, valamint további 1 másodpercre lelassítva az ellenfeleket.",
+                    "markup": "Lux egy fényzónát hoz létre, amely <number of=\"SlowPercent\" unit=\"%\">35/40/45/50/55%</number>-kal <status>lelassítja</status> az ellenfeleket, és felfedi a területet. <number of=\"SlowZoneDuration\">5</number> másodperc elteltével vagy a képesség <recast>újraaktiválásakor</recast> felrobban, <magicDamage><number of=\"TotalDamageTT\">65/115/165/215/265 (+80% varázserő)</number> varázssebzést</magicDamage> okozva, valamint további <number of=\"SlowLingerDuration\">1</number> másodpercre <status>lelassítva</status> az ellenfeleket."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxLightStrikeKugel",
+                    "speed": 1200,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LuxR",
+            "name": "Végső szikra",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxfinalefunkeln.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3340
+            ],
+            "summary": "Energiagyűjtést követően Lux egy fénynyalábot lő ki, amely sebzést okoz minden célpontnak a területen belül. Ezenfelül kiváltja Lux passzív képességének hatását, és megújítja a Megvilágítás gyengítő hatás időtartamát.",
+            "description": "Lux egy vakító fénysugarat lő ki, amely egy vonalban minden ellenfélnek 300/400/500 (+120% varázserő) varázssebzést okoz.",
+            "markup": "Lux egy vakító fénysugarat lő ki, amely egy vonalban minden ellenfélnek <magicDamage><number of=\"TotalDamage\">300/400/500 (+120% varázserő)</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "60/50/40"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    300,
+                    400,
+                    500
+                ],
+                "ResetAssistWindow": [
+                    1.75
+                ],
+                "ResetPercent": [
+                    0.3,
+                    0.4,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "300/400/500 (+120% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% varázserő",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3340
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Hirtelen sebzés",
+        "Hosszú hatótávú"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03346
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01984
+        }
+    ],
+    "attack": {
+        "castTime": 0.23355755,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LuxBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "LuxCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "LuxBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

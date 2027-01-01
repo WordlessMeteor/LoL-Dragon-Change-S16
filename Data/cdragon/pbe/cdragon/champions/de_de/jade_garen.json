@@ -1,0 +1,603 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "Garen",
+    "title": "Die Macht von Demacia",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "Beharrlichkeit",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "Wenn Garen in letzter Zeit keinen Schaden erlitten hat und nicht von gegnerischen Fähigkeiten getroffen wurde, so regeneriert er jede Sekunde einen Prozentsatz seines maximalen Lebens.",
+            "description": "Wenn Garen innerhalb der letzten 9 Sekunden keinen Schaden erlitten und nicht von gegnerischen Fähigkeiten getroffen wurde, stellt er jede Sekunde 0.5% maximales Leben wieder her. Schaden durch Vasallen beeinträchtigt Beharrlichkeit nicht.",
+            "markup": "Wenn Garen innerhalb der letzten <number of=\"DamageTimer\">9</number> Sekunden keinen Schaden erlitten und nicht von gegnerischen Fähigkeiten getroffen wurde, <healing>stellt er jede Sekunde <number of=\"{ee20c691}\">0.5% maximales Leben</number> wieder her</healing>. Schaden durch Vasallen beeinträchtigt <spellName>Beharrlichkeit</spellName> nicht.",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% maximales Leben",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "Entscheidender Schlag",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                300
+            ],
+            "summary": "Garen erhält einen Lauftemposchub und befreit sich von allen Verlangsamungen. Sein nächster Angriff trifft den Gegner an einer empfindlichen Stelle, verursacht zusätzlichen Schaden und lässt das Ziel verstummen.",
+            "description": "Garen befreit sich von allen Verlangsamungen und erhält 1.5/2.25/3/3.75/4.5 Sekunden lang 35% Lauftempo.\nSein nächster normaler Angriff verursacht 30/55/80/105/130 (+140% AD) normalen Schaden und lässt sein Ziel 1.5/1.75/2/2.25/2.5 Sekunden lang verstummen.",
+            "markup": "Garen befreit sich von allen Verlangsamungen und erhält <number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number> Sekunden lang <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> Lauftempo</speed>.<br><br>Sein nächster normaler Angriff verursacht <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% AD)</number> normalen Schaden</physicalDamage> und lässt sein Ziel <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number> Sekunden lang <status>verstummen</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Lauftempodauer",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "Verstummungsdauer",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% AD",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "Mut",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "Keine Kosten",
+            "summary": "Garen erhält passiv zusätzliche Werte durch zusätzliche Rüstung und Magieresistenz.\nAktiv: Garen verringert vorübergehend eingehenden Schaden und erhält Zähigkeit.",
+            "description": "Passiv: Garen erhält 30% zusätzlichen Wert aus zusätzlicher Rüstung und Magieresistenz.\nAktiv: Garen erhält die nächsten 2/3/4/5/6 Sekunden lang einen defensiven Schild, der erlittenen Schaden um 30% verringert und Massenkontrolle um 30% reduziert.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Garen erhält <number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number> zusätzlichen Wert aus zusätzlicher <scaleArmor>Rüstung</scaleArmor> und <scaleMR>Magieresistenz</scaleMR>.<br><br><spellActive>Aktiv: </spellActive>Garen erhält die nächsten <number of=\"BuffDuration\">2/3/4/5/6</number> Sekunden lang einen defensiven Schild, der erlittenen Schaden um <number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number> verringert und Massenkontrolle um <number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number> reduziert.",
+            "levelUp": [
+                {
+                    "name": "Dauer",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "Richten",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                325
+            ],
+            "summary": "Garen lässt sein Schwert schnell um seinen Körper herumwirbeln und fügt nahen Gegnern normalen Schaden zu.",
+            "description": "Garen lässt sein Schwert 3 Sekunden lang schnell um seinen Körper herumwirbeln und fügt nahen Gegnern jede Sekunde 20/45/70/95/120 (+80/90/100/110/120% AD) normalen Schaden zu. (Maximaler Schaden: 60/135/210/285/360 (+240/270/300/330/360% AD))",
+            "details": "Garen kann sich durch Einheiten bewegen, während er sich dreht, ist dabei aber um 20% langsamer.\nRichten kann kritisch treffen und dabei 40/45/50/55/60% AD (+80/90/100/110/120% AD × zusätzlicher kritischer Schaden) zusätzlichen Schaden pro Sekunde verursachen.\nRichten verursacht 75% Schaden an Vasallen und Monstern.",
+            "markup": "Garen lässt sein Schwert <number of=\"Duration\">3</number> Sekunden lang schnell um seinen Körper herumwirbeln und fügt nahen Gegnern jede Sekunde <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% AD)</number> normalen Schaden</physicalDamage> zu. (Maximaler Schaden: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% AD)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "Grundschaden pro Sekunde",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Skalierung des gesamten Angriffsschadens",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% AD",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% AD",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% AD (+80/90/100/110/120% AD × zusätzlicher kritischer Schaden)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% AD",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% AD × zusätzlicher kritischer Schaden",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "Richten abbrechen",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "Keine Kosten",
+                    "description": "Garen beendet diese Fähigkeit.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "Demacianische Gerechtigkeit",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "Keine Kosten",
+            "summary": "Garen beschwört die Macht von Demacia herauf und versucht, den gegnerischen Champion hinzurichten.",
+            "description": "Garen ruft die Macht von Demacia an, um zu versuchen, einen gegnerischen Champion hinzurichten, wodurch 175/350/525 magischer Schaden plus 1 Schaden für jeweils 3.5/3/2.5 des fehlenden Lebens verursacht wird.",
+            "markup": "Garen ruft die Macht von Demacia an, um zu versuchen, einen gegnerischen Champion hinzurichten, wodurch <magicDamage><number of=\"BaseDamage\">175/350/525</number> magischer Schaden</magicDamage> plus 1 Schaden für jeweils <number of=\"ExecuteDamage\">3.5/3/2.5</number> des fehlenden Lebens verursacht wird.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Schaden abhängig vom fehlenden Leben",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Zäh",
+        "Kontinuierlicher Schaden"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

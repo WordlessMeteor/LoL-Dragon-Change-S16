@@ -1,0 +1,742 @@
+{
+    "id": 60096,
+    "alias": "Jade_KogMaw",
+    "name": "Κογκ'Μο",
+    "title": "Το Στόμα της Αβύσσου",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60096.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 17.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.65,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 524,
+        "healthPerLevel": 84,
+        "healthRegen": 1.11,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KogMawPassive",
+            "name": "Ικαθιανή Έκπληξη",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_icathiansurprise.png",
+            "ranks": 1,
+            "summary": "Μόλις πεθάνει, ο Κογκ'Μο ξεκινά μια αλυσιδωτή αντίδραση στο σώμα του που τον κάνει να ανατιναχθεί μετά από λίγα δευτερόλεπτα, προκαλώντας ζημιά στους γύρω εχθρούς.",
+            "description": "Για 4 δευτερόλεπτα μετά τον θάνατό του, ο Κογκ'Μο μπορεί να συνεχίσει να κινείται, γίνεται Φάντασμα και η Ταχύτητα Κίνησής του αυξάνεται κατά 37.5% για τη διάρκεια της επίδρασης. Μετά το πέρας της διάρκειας, ανατινάζεται και προκαλεί 125–550 (Επίπεδο 1–18) Πραγματική Ζημιά στους κοντινούς εχθρούς.",
+            "details": "Οι μονάδες με την επίδραση Φάντασμα σας επιτρέπουν να περνάτε μέσα από άλλες μονάδες.",
+            "markup": "Για <number of=\"passiveDuration\">4</number> δευτερόλεπτα μετά τον θάνατό του, ο Κογκ'Μο μπορεί να συνεχίσει να κινείται, γίνεται Φάντασμα και η <speed>Ταχύτητα Κίνησής</speed> του αυξάνεται κατά <number of=\"TooltipMS\" times=\"100\" unit=\"%\">37.5%</number> για τη διάρκεια της επίδρασης. Μετά το πέρας της διάρκειας, ανατινάζεται και προκαλεί <trueDamage><number of=\"PassiveDamage\">125–550 (Επίπεδο 1–18)</number> Πραγματική Ζημιά</trueDamage> στους κοντινούς εχθρούς.",
+            "values": {
+                "TooltipMS": [
+                    0.375
+                ],
+                "passiveDuration": [
+                    4
+                ],
+                "scalingMS": [
+                    0.025
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "125–550 (Επίπεδο 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                150,
+                                175,
+                                200,
+                                225,
+                                250,
+                                275,
+                                300,
+                                325,
+                                350,
+                                375,
+                                400,
+                                425,
+                                450,
+                                475,
+                                500,
+                                525,
+                                550
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawPassiveBuff",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KogMawQ",
+            "name": "Καυστικό Φτύσιμο",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_causticspittle.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Μάνα",
+            "range": [
+                625
+            ],
+            "summary": "Ο Κογκ'Μο εκτοξεύει ένα διαβρωτικό βλήμα που προκαλεί ζημιά στον στόχο του και μειώνει τη Θωράκιση και την Αντίσταση Μαγείας του.",
+            "description": "Παθητική: Ο Κογκ'Μο αποκτά 10/15/20/25/30% Ταχύτητα Επίθεσης.\nΕνεργή: Ο Κογκ'Μο ξερνάει ένα διαβρωτικό βλήμα που προκαλεί 60/110/160/210/260 (+70% Ισχύος Ικανότητας) Μαγική Ζημιά στον πρώτο εχθρό που θα χτυπήσει και μειώνει κατά 5/10/15/20/25 τη Θωράκιση και την Αντίσταση Μαγείας για 4 δευτ.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Ο Κογκ'Μο αποκτά <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number> Ταχύτητα Επίθεσης</attackSpeed>.<br><br><spellActive>Ενεργή:</spellActive> Ο Κογκ'Μο ξερνάει ένα διαβρωτικό βλήμα που προκαλεί <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> στον πρώτο εχθρό που θα χτυπήσει και μειώνει κατά <scaleArmor><number of=\"ArmorShred\">5/10/15/20/25</number> τη Θωράκιση</scaleArmor> και την <scaleMR>Αντίσταση Μαγείας</scaleMR> για <number of=\"DebuffDuration\">4</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Ποσοστό Ταχύτητας Επίθεσης",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Μείωση Θωράκισης και Αντίστασης Μαγείας",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "ArmorShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MagicShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "PassiveAttackSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% Ισχύος Ικανότητας",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawQ",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KogMawW",
+            "name": "Βιο-μαγική Ομοβροντία",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_bioarcanebarrage.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Μάνα",
+            "range": [
+                530
+            ],
+            "summary": "Οι επιθέσεις του Κογκ'Μο αποκτούν μεγαλύτερη εμβέλεια και προκαλούν Μαγική Ζημιά ίση με ένα ποσοστό της μέγιστης Ζωής του στόχου.",
+            "description": "Ο Κογκ'Μο αποκτά 130/150/170/190/210 Εμβέλεια Επίθεσης και οι επιθέσεις του προκαλούν επιπλέον Μαγική Ζημιά ίση με το 2/3/4/5/6% (+1% / 100 Ισχύος Ικανότητας) της μέγιστης Ζωής κατά το χτύπημα για 8 δευτ.",
+            "details": "Προκαλεί έως 100 Μαγική Ζημιά σε τέρατα.",
+            "markup": "Ο Κογκ'Μο αποκτά <number of=\"Range\">130/150/170/190/210</number> Εμβέλεια Επίθεσης και οι επιθέσεις του προκαλούν επιπλέον <magicDamage>Μαγική Ζημιά ίση με το <number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2/3/4/5/6% (+1% / 100 Ισχύος Ικανότητας)</number> της μέγιστης Ζωής</magicDamage> <OnHit>κατά το χτύπημα</OnHit> για <number of=\"Duration\">8</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Εμβέλεια",
+                    "text": "130/150/170/190/210"
+                },
+                {
+                    "name": "Ζημιά βάσει μέγιστης Ζωής",
+                    "text": "2/3/4/5/6%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "Duration": [
+                    8
+                ],
+                "MaxHealthDamage": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "MonsterDamageCap": [
+                    100
+                ],
+                "Range": [
+                    130,
+                    150,
+                    170,
+                    190,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "2/3/4/5/6% (+1% / 100 Ισχύος Ικανότητας)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 Ισχύος Ικανότητας",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawWAttack",
+                    "speed": 1800,
+                    "width": 100,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                530
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KogMawE",
+            "name": "Γλίτσα του Κενού",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_voidooze.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Μάνα",
+            "range": [
+                1200
+            ],
+            "summary": "Ο Κογκ'Μο εξαπολύει μια περίεργη ουσία που προκαλεί ζημιά στους εχθρούς που χτυπά, ενώ αφήνει πίσω της ένα ίχνος που επιβραδύνει τους εχθρούς που στέκονται πάνω του.",
+            "description": "Ο Κογκ'Μο φτύνει χολή, προκαλώντας 60/110/160/210/260 (+70% Ισχύος Ικανότητας) Μαγική Ζημιά και αφήνοντας ένα ίχνος γλίτσας για 3 δευτ. Οι εχθροί που βρίσκονται στη γλίτσα Επιβραδύνονται κατά 20/28/36/44/52%",
+            "markup": "Ο Κογκ'Μο φτύνει χολή, προκαλώντας <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και αφήνοντας ένα ίχνος γλίτσας για <number of=\"TrailDuration\">3</number> δευτ. Οι εχθροί που βρίσκονται στη γλίτσα <status>Επιβραδύνονται</status> κατά <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/28/36/44/52%</number>",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "LingeringSlowDuration": [
+                    0.25
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TrailDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% Ισχύος Ικανότητας",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawEMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1280
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KogMawR",
+            "name": "Ζωντανό Πυροβολικό",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_livingartillery.png",
+            "ranks": 3,
+            "cooldown": [
+                2,
+                1.5,
+                1
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Μάνα",
+            "range": [
+                1400,
+                1700,
+                2000
+            ],
+            "summary": "Ο Κογκ'Μο εξαπολύει μια ζωντανή οβίδα πυροβολικού σε μεγάλη απόσταση που προκαλεί ζημιά και αποκαλύπτει στόχους. Επιπλέον, η χρήση πολλών Ζωντανών οβίδων πυροβολικού σε σύντομο χρονικό διάστημα κοστίζει επιπλέον Μάνα.",
+            "description": "Ο Κογκ'Μο εκτοξεύει οξύ σε μεγάλη απόσταση που εκρήγνυται και προκαλεί 80/120/160 (+30% Ισχύος Ικανότητας) (+50% μπόνους Ζημιάς Επίθεσης) Μαγική Ζημιά σε μια περιοχή, η οποία αυξάνεται σε 180/270/360 (+30% Ισχύος Ικανότητας) (+50% μπόνους Ζημιάς Επίθεσης) εναντίον Ηρώων. Οι εχθροί που χτυπά αποκαλύπτονται για 4 δευτ.\nΟι διαδοχικές βολές πυροβολικού εντός 6 δευτ. κοστίζουν 40 επιπλέον Μάνα (έως 400 Μάνα).",
+            "markup": "Ο Κογκ'Μο εκτοξεύει οξύ σε μεγάλη απόσταση που εκρήγνυται και προκαλεί <magicDamage><number of=\"TotalDamage\">80/120/160 (+30% Ισχύος Ικανότητας) (+50% μπόνους Ζημιάς Επίθεσης)</number> Μαγική Ζημιά</magicDamage> σε μια περιοχή, η οποία αυξάνεται σε <magicDamage><number of=\"{5d79b569}\">180/270/360 (+30% Ισχύος Ικανότητας) (+50% μπόνους Ζημιάς Επίθεσης)</number></magicDamage> εναντίον Ηρώων. Οι εχθροί που χτυπά αποκαλύπτονται για <number of=\"VisionDebuffDuration\">4</number> δευτ.<br><br>Οι διαδοχικές βολές πυροβολικού εντός <number of=\"ManaCostDuration\">6</number> δευτ. κοστίζουν <scaleMana><number of=\"BaseCost\">40</number> επιπλέον Μάνα</scaleMana> (έως <scaleMana><number of=\"ManaCostCap\">400</number> Μάνα</scaleMana>).",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Εμβέλεια",
+                    "text": "1400/1700/2000"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "2/1.5/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AOERadius": [
+                    240
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseCost": [
+                    40
+                ],
+                "ChampionDamageMultiplier": [
+                    2.25
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160
+                ],
+                "ManaCostCap": [
+                    400
+                ],
+                "ManaCostDuration": [
+                    6
+                ],
+                "MaxExtraCost": [
+                    360
+                ],
+                "Range": [
+                    130,
+                    155,
+                    180
+                ],
+                "VisionDebuffDuration": [
+                    4
+                ],
+                "VisionRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160 (+30% Ισχύος Ικανότητας) (+50% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{3196f833}": {
+                    "text": "180/270/360",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        }
+                    ]
+                },
+                "{5d79b569}": {
+                    "text": "180/270/360 (+30% Ισχύος Ικανότητας) (+50% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1400,
+                1700,
+                2000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Σούπερ Carry",
+        "Αυτόματες Επιθέσεις"
+    ],
+    "attack": {
+        "castTime": 0.24996002,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KogMawBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KogMawCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KogMawBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1046 @@
+{
+    "id": 904,
+    "alias": "Zaahen",
+    "name": "자헨",
+    "title": "저물지 않는 자",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/904.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 4.1,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 119,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 55,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZaahenPassive",
+            "name": "전쟁 단련",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenp.png",
+            "ranks": 1,
+            "cooldown": [
+                100
+            ],
+            "summary": "적 챔피언에게 기본 공격 및 스킬 적중 시 결심 중첩이 쌓이며, 자헨이 중첩당 추가 공격력을 얻습니다. 결심이 가득 차면 자헨이 얻는 추가 공격력이 증가하고 부활할 수 있습니다.",
+            "description": "적 챔피언에게 기본 공격 또는 스킬 적중 시 자헨이 결심 중첩을 1 얻습니다. 최대 12회 중첩되며, 중첩당 공격력이 1.5–2.8% (레벨 1–18) 증가합니다.\n결심이 가득 차면 기본 지속 효과 추가 공격력이 두 배가 되며, 사망하게 될 경우 대신 4초 동안 경직된 다음 최대 체력의 30/45/60/75% (레벨 1/6/11/16)에 해당하는 체력과 함께 부활합니다.\n자헨의 부활에는 300/240/180/120 (레벨 1/6/11/16)초의 재사용 대기시간이 적용됩니다.",
+            "details": "경직 상태에 빠진 유닛은 움직이거나 행동할 수 없으며 대상으로 지정할 수 없는 무적 상태가 됩니다.",
+            "markup": "적 챔피언에게 기본 공격 또는 스킬 적중 시 자헨이 <keyword>결심</keyword> 중첩을 1 얻습니다. 최대 <number of=\"MaxStacks\">12</number>회 중첩되며, 중첩당 <physicalDamage>공격력이 <number of=\"PercentBonusADCalc\" times=\"100\" unit=\"%\">1.5–2.8% (레벨 1–18)</number></physicalDamage> 증가합니다.<br><br><keyword>결심</keyword>이 가득 차면 기본 지속 효과 추가 <physicalDamage>공격력</physicalDamage>이 두 배가 되며, 사망하게 될 경우 대신 <number of=\"ReviveDuration\">4</number>초 동안 경직된 다음 <healing>최대 체력의 <number of=\"RevivePercentCalc\" times=\"100\" unit=\"%\">30/45/60/75% (레벨 1/6/11/16)</number></healing>에 해당하는 체력과 함께 부활합니다.<br><br>자헨의 부활에는 <number of=\"ReviveCooldownCalc\">300/240/180/120 (레벨 1/6/11/16)</number>초의 재사용 대기시간이 적용됩니다.<br>",
+            "values": {
+                "FallOffDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    12
+                ],
+                "MaxStacksMultiplier": [
+                    2
+                ],
+                "NumberOfTicks": [
+                    32
+                ],
+                "PBonusADMax": [
+                    0.028
+                ],
+                "PBonusADMin": [
+                    0.015
+                ],
+                "PercentBonusAD": [
+                    0.025
+                ],
+                "ReviveAdditionalBonusAtThisLevel": [
+                    0.15
+                ],
+                "ReviveBonusPerLevel": [
+                    0
+                ],
+                "ReviveBonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "ReviveDuration": [
+                    4
+                ],
+                "ReviveLevel1Value": [
+                    0.3
+                ],
+                "RevivePercent": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "PercentBonusADCalc": {
+                    "text": "1.5–2.8% (레벨 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.0157647,
+                                0.0165294,
+                                0.0172941,
+                                0.0180588,
+                                0.0188235,
+                                0.0195882,
+                                0.0203529,
+                                0.0211176,
+                                0.0218824,
+                                0.0226471,
+                                0.0234118,
+                                0.0241765,
+                                0.0249412,
+                                0.0257059,
+                                0.0264706,
+                                0.0272353,
+                                0.028
+                            ]
+                        }
+                    ]
+                },
+                "ReviveCooldownCalc": {
+                    "text": "300/240/180/120 (레벨 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                300,
+                                300,
+                                300,
+                                300,
+                                300,
+                                240,
+                                240,
+                                240,
+                                240,
+                                240,
+                                180,
+                                180,
+                                180,
+                                180,
+                                180,
+                                120,
+                                120,
+                                120
+                            ]
+                        }
+                    ]
+                },
+                "RevivePercentCalc": {
+                    "text": "30/45/60/75% (레벨 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.75,
+                                0.75,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PBonusADMax": [
+                            0.01
+                        ],
+                        "PBonusADMin": [
+                            0.01
+                        ],
+                        "ReviveAdditionalBonusAtThisLevel": [
+                            0.05
+                        ],
+                        "ReviveLevel1Value": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "PercentBonusADCalc": {
+                            "text": "1%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        },
+                        "RevivePercentCalc": {
+                            "text": "30/35/40/45% (레벨 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.45,
+                                        0.45,
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "적 챔피언에게 기본 공격 또는 스킬 적중 시 자헨이 결심 중첩을 1 얻습니다. 최대 12회 중첩되며, 중첩당 공격력이 1% 증가합니다.\n결심이 가득 차면 기본 지속 효과 추가 공격력이 두 배가 되며, 사망하게 될 경우 대신 4초 동안 경직된 다음 최대 체력의 30/35/40/45% (레벨 1/6/11/16)에 해당하는 체력과 함께 부활합니다.\n자헨의 부활에는 300/240/180/120 (레벨 1/6/11/16)초의 재사용 대기시간이 적용됩니다.",
+                    "markup": "적 챔피언에게 기본 공격 또는 스킬 적중 시 자헨이 <keyword>결심</keyword> 중첩을 1 얻습니다. 최대 <number of=\"MaxStacks\">12</number>회 중첩되며, 중첩당 <physicalDamage>공격력이 <number of=\"PercentBonusADCalc\" times=\"100\" unit=\"%\">1%</number></physicalDamage> 증가합니다.<br><br><keyword>결심</keyword>이 가득 차면 기본 지속 효과 추가 <physicalDamage>공격력</physicalDamage>이 두 배가 되며, 사망하게 될 경우 대신 <number of=\"ReviveDuration\">4</number>초 동안 경직된 다음 <healing>최대 체력의 <number of=\"RevivePercentCalc\" times=\"100\" unit=\"%\">30/35/40/45% (레벨 1/6/11/16)</number></healing>에 해당하는 체력과 함께 부활합니다.<br><br>자헨의 부활에는 <number of=\"ReviveCooldownCalc\">300/240/180/120 (레벨 1/6/11/16)</number>초의 재사용 대기시간이 적용됩니다.<br>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ZaahenQ",
+            "name": "다르킨의 글레이브",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 마나",
+            "range": [
+                25000
+            ],
+            "summary": "자헨이 다음 기본 공격 시 두 번 공격하며 추가 피해를 입히고 체력을 회복합니다. 자헨은 이 스킬을 다시 사용해 다음 기본 공격 시 대상에게 추가 피해를 입히고 공중에 띄울 수 있습니다.",
+            "description": "자헨이 다음 기본 공격 시 두 번 공격하며 15/30/45/60/75 (+20/25/30/35/40% 추가 공격력)의 추가 물리 피해를 입히고 최대 체력의 5/6/7/8/9%만큼 체력을 회복합니다.\n재사용 시: 다음 기본 공격 시 대상에게 30/60/90/120/150 (+20/25/30/35/40% 추가 공격력)의 추가 물리 피해를 입히고 0.75초 동안 공중에 띄웁니다.",
+            "details": "대상이 챔피언이 아닐 경우 체력 회복량이 50%로 감소합니다.\n몬스터에게는 100%의 추가 피해를 입힙니다.",
+            "markup": "자헨이 다음 기본 공격 시 두 번 공격하며 <physicalDamage><number of=\"InitialDamage\">15/30/45/60/75 (+20/25/30/35/40% 추가 공격력)</number>의 추가 물리 피해</physicalDamage>를 입히고 <healing>최대 체력의 <number of=\"HealPercent\" times=\"100\" unit=\"%\">5/6/7/8/9%</number></healing>만큼 체력을 회복합니다.<br><br><recast>재사용 시:</recast> 다음 기본 공격 시 대상에게 <physicalDamage><number of=\"SecondHitDamage\">30/60/90/120/150 (+20/25/30/35/40% 추가 공격력)</number>의 추가 물리 피해</physicalDamage>를 입히고 <number of=\"KnockUpDuration\">0.75</number>초 동안 <status>공중에 띄웁니다</status>.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "재사용 피해량",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "회복 %",
+                    "text": "5/6/7/8/9%"
+                },
+                {
+                    "name": "추가 공격력 %",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "HealPercent": [
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "MinionHealPercent": [
+                    0.5
+                ],
+                "MonsterDamagePercent": [
+                    1
+                ],
+                "Q1BaseDamage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "Q2BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "QBonusRange": [
+                    25
+                ],
+                "QCoeff": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "RecastWindow": [
+                    4
+                ],
+                "TimeBetweenAttacks": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "15/30/45/60/75 (+20/25/30/35/40% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45,
+                                60,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20/25/30/35/40% 추가 공격력",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamage": {
+                    "text": "30/60/90/120/150 (+20/25/30/35/40% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20/25/30/35/40% 추가 공격력",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealPercent": [
+                            0.03,
+                            0.04,
+                            0.05,
+                            0.06,
+                            0.07
+                        ],
+                        "QCoeff": [
+                            0.1,
+                            0.175,
+                            0.25,
+                            0.325,
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "15/30/45/60/75 (+10/17.5/25/32.5/40% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        30,
+                                        45,
+                                        60,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10/17.5/25/32.5/40% 추가 공격력",
+                                    "values": [
+                                        0.1,
+                                        0.175,
+                                        0.25,
+                                        0.325,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondHitDamage": {
+                            "text": "30/60/90/120/150 (+10/17.5/25/32.5/40% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        60,
+                                        90,
+                                        120,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10/17.5/25/32.5/40% 추가 공격력",
+                                    "values": [
+                                        0.1,
+                                        0.175,
+                                        0.25,
+                                        0.325,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "자헨이 다음 기본 공격 시 두 번 공격하며 15/30/45/60/75 (+10/17.5/25/32.5/40% 추가 공격력)의 추가 물리 피해를 입히고 최대 체력의 3/4/5/6/7%만큼 체력을 회복합니다.\n재사용 시: 다음 기본 공격 시 대상에게 30/60/90/120/150 (+10/17.5/25/32.5/40% 추가 공격력)의 추가 물리 피해를 입히고 0.75초 동안 공중에 띄웁니다.",
+                    "markup": "자헨이 다음 기본 공격 시 두 번 공격하며 <physicalDamage><number of=\"InitialDamage\">15/30/45/60/75 (+10/17.5/25/32.5/40% 추가 공격력)</number>의 추가 물리 피해</physicalDamage>를 입히고 <healing>최대 체력의 <number of=\"HealPercent\" times=\"100\" unit=\"%\">3/4/5/6/7%</number></healing>만큼 체력을 회복합니다.<br><br><recast>재사용 시:</recast> 다음 기본 공격 시 대상에게 <physicalDamage><number of=\"SecondHitDamage\">30/60/90/120/150 (+10/17.5/25/32.5/40% 추가 공격력)</number>의 추가 물리 피해</physicalDamage>를 입히고 <number of=\"KnockUpDuration\">0.75</number>초 동안 <status>공중에 띄웁니다</status>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZaahenW",
+            "name": "공포의 귀환",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 마나",
+            "range": [
+                850
+            ],
+            "summary": "자헨이 지정한 방향으로 내질러 적중한 적에게 피해를 입히고 끌어당깁니다.",
+            "description": "자헨이 지정한 방향으로 내질러 적중한 적에게 40/60/80/100/120 (+50% 추가 공격력)의 물리 피해를 입히고 끌어당겨 30/50/70/90/110 (+30% 추가 공격력)의 물리 피해를 입힙니다.",
+            "markup": "자헨이 지정한 방향으로 내질러 적중한 적에게 <physicalDamage><number of=\"InitialDamage\">40/60/80/100/120 (+50% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <status>끌어당겨</status> <physicalDamage><number of=\"SecondaryDamage\">30/50/70/90/110 (+30% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "피해량",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "InitialBaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "MaximumPullDistance": [
+                    225
+                ],
+                "PullSpeed": [
+                    900
+                ],
+                "SecondaryBaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "40/60/80/100/120 (+50% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 추가 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "30/50/70/90/110 (+30% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 추가 공격력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "ZaahenW",
+                    "speed": 2900,
+                    "width": 70,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZaahenE",
+            "name": "찬란한 쇄도",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahene.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                25000
+            ],
+            "summary": "자헨이 지정한 위치로 돌진하고 주변을 가릅니다.",
+            "description": "자헨이 돌진한 후 주변을 가르며 근처 적에게 40/60/80/100/120 (+50% 추가 공격력)의 물리 피해를 입힙니다.\n가르기 범위 가장자리에 있는 적은 대신 60/90/120/150/180 (+75% 추가 공격력)의 물리 피해와 대상 최대 체력의 4/4.5/5/5.5/6%에 해당하는 마법 피해를 입습니다.",
+            "details": "몬스터에게는 50의 추가 물리 피해를 입힙니다.\n추가 최대 체력 비례 피해량은 몬스터를 상대로 최대 400입니다.",
+            "markup": "자헨이 돌진한 후 주변을 가르며 근처 적에게 <physicalDamage><number of=\"BaseDamageCalc\">40/60/80/100/120 (+50% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>가르기 범위 가장자리에 있는 적은 대신 <physicalDamage><number of=\"BonusDamageCalc\">60/90/120/150/180 (+75% 추가 공격력)</number>의 물리 피해</physicalDamage>와 <magicDamage>대상 최대 체력의 <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6%</number>에 해당하는 마법 피해</magicDamage>를 입습니다.",
+            "levelUp": [
+                {
+                    "name": "기본 피해량",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "가장자리 피해량",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "% 체력 비례 피해량",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "DamageBonusBase": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Damage_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DashDistance": [
+                    350
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MaximumRadius": [
+                    375
+                ],
+                "MinimumRadius": [
+                    200
+                ],
+                "MonsterDamageBonus": [
+                    50
+                ],
+                "MonsterDamageCap": [
+                    400
+                ],
+                "PercentHPDamage": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "SweetSpotDamageMod": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BaseDamageCalc": {
+                    "text": "40/60/80/100/120 (+50% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 추가 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamageCalc": {
+                    "text": "60/90/120/150/180 (+75% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 추가 공격력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "ZaahenR",
+            "name": "단호한 판결",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                600
+            ],
+            "summary": "자헨이 날아오른 후 아래로 내려찍으며 적에게 피해를 입히고 입힌 피해량의 일부만큼 체력을 회복합니다.",
+            "description": "기본 지속 효과: 자헨의 방어구 관통력이 10/20/30% 증가합니다.\n사용 시: 자헨이 날아오릅니다. 스킬을 사용하는 동안 받는 피해량이 50% 감소합니다.\n자헨이 아래로 내려찍으며 250/400/550 (+200% 추가 공격력)의 물리 피해를 입히고 적 챔피언에게 입힌 피해량의 33%만큼 체력을 회복합니다.",
+            "markup": "<spellPassive>기본 지속 효과</spellPassive>: 자헨의 <armorPen>방어구 관통력이 <number of=\"ArmorPen\" times=\"100\" unit=\"%\">10/20/30%</number></armorPen> 증가합니다.<br><br><spellActive>사용 시</spellActive>: 자헨이 날아오릅니다. 스킬을 사용하는 동안 받는 피해량이 <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number> 감소합니다.<br><br>자헨이 아래로 내려찍으며 <physicalDamage><number of=\"DamageEndCalc\">250/400/550 (+200% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <healing>적 챔피언에게 입힌 피해량의 <number of=\"HealPercent\" times=\"100\" unit=\"%\">33%</number>만큼 체력을 회복</healing>합니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "110/95/80"
+                },
+                {
+                    "name": "피해량",
+                    "text": "250/400/550"
+                },
+                {
+                    "name": "방어구 관통력",
+                    "text": "10/20/30%"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    550
+                ],
+                "ArmorPen": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "BonusADDamageRatio": [
+                    2
+                ],
+                "DamageReduction": [
+                    0.5
+                ],
+                "DashMaxDistance": [
+                    600
+                ],
+                "DashMinDistance": [
+                    10
+                ],
+                "DashSpeed": [
+                    2800
+                ],
+                "EndDamage": [
+                    250,
+                    400,
+                    550
+                ],
+                "HealPercent": [
+                    0.33
+                ]
+            },
+            "formulas": {
+                "DamageEndCalc": {
+                    "text": "250/400/550 (+200% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                400,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% 추가 공격력",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorPen": [
+                            0.05,
+                            0.15,
+                            0.25
+                        ],
+                        "BonusADDamageRatio": [
+                            1.5
+                        ],
+                        "EndDamage": [
+                            200,
+                            350,
+                            500
+                        ]
+                    },
+                    "formulas": {
+                        "DamageEndCalc": {
+                            "text": "200/350/500 (+150% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        350,
+                                        500
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% 추가 공격력",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 자헨의 방어구 관통력이 5/15/25% 증가합니다.\n사용 시: 자헨이 날아오릅니다. 스킬을 사용하는 동안 받는 피해량이 50% 감소합니다.\n자헨이 아래로 내려찍으며 200/350/500 (+150% 추가 공격력)의 물리 피해를 입히고 적 챔피언에게 입힌 피해량의 33%만큼 체력을 회복합니다.",
+                    "markup": "<spellPassive>기본 지속 효과</spellPassive>: 자헨의 <armorPen>방어구 관통력이 <number of=\"ArmorPen\" times=\"100\" unit=\"%\">5/15/25%</number></armorPen> 증가합니다.<br><br><spellActive>사용 시</spellActive>: 자헨이 날아오릅니다. 스킬을 사용하는 동안 받는 피해량이 <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number> 감소합니다.<br><br>자헨이 아래로 내려찍으며 <physicalDamage><number of=\"DamageEndCalc\">200/350/500 (+150% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <healing>적 챔피언에게 입힌 피해량의 <number of=\"HealPercent\" times=\"100\" unit=\"%\">33%</number>만큼 체력을 회복</healing>합니다."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "since": "15.23",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02051
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZaahenBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ZaahenCritAttack",
+            "castTime": 0.32,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ZaahenBasicAttack2",
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "extra",
+            "spell": "ZaahenBasicAttack3",
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 20
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

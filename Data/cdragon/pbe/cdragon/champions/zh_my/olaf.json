@@ -1,0 +1,808 @@
+{
+    "id": 2,
+    "alias": "Olaf",
+    "name": "欧拉夫",
+    "title": "狂战士",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/2.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.7,
+        "attackRange": 125,
+        "attackSpeed": 0.72,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 119,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 316,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OlafBerzerkerRage",
+            "name": "狂战之怒",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafp.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "欧拉夫根据他的失去生命获得攻速及普攻吸血。",
+            "description": "欧拉夫获得最多 50–100% (等级 1–18) 攻速及 8–25% (等级 1–18) 普攻吸血，幅度根据他的失去生命而定。",
+            "details": "在 30% 时达到上限",
+            "markup": "欧拉夫获得最多 <attackSpeed><number of=\"MaxAttackSpeed\" times=\"100\" unit=\"%\">50–100% (等级 1–18)</number> 攻速</attackSpeed>及 <number of=\"MaxLifeSteal\" times=\"100\" unit=\"%\">8–25% (等级 1–18)</number> 普攻吸血，幅度根据他的失去生命而定。",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.009
+                ],
+                "MaxStatsThreshold": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxAttackSpeed": {
+                    "text": "50–100% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.521176,
+                                0.543382,
+                                0.566618,
+                                0.590882,
+                                0.616176,
+                                0.6425,
+                                0.669853,
+                                0.698235,
+                                0.727647,
+                                0.758088,
+                                0.789559,
+                                0.822059,
+                                0.855588,
+                                0.890147,
+                                0.925735,
+                                0.962353,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaxLifeSteal": {
+                    "text": "8–25% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.0872,
+                                0.09475,
+                                0.10265,
+                                0.1109,
+                                0.1195,
+                                0.12845,
+                                0.13775,
+                                0.1474,
+                                0.1574,
+                                0.16775,
+                                0.17845,
+                                0.1895,
+                                0.2009,
+                                0.21265,
+                                0.22475,
+                                0.2372,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "OlafAxeThrowCast",
+            "name": "逆流投掷",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafq.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "欧拉夫向指定地点的地面掷出一把斧头，对沿途穿过的敌人造成伤害，并降低他们的物理防御及移动速度。如果欧拉夫捡起斧头，则该技能的冷却时间将被重置。",
+            "description": "欧拉夫投掷一把斧头，造成70/120/170/220/270 (+100% 额外攻击力)物理伤害和30/35/40/45/50%减速效果，持续3秒（基于冲刺距离）。被击中的英雄会损失20%物理防御，持续4秒。\n如果欧拉夫捡起斧头，那么这个技能的冷却时间会缩短至2.5秒，如果在斧头扔出2.5秒后捡起斧头，则完全返还冷却时间。",
+            "details": "对野怪造成20/45/70/95/120额外伤害。",
+            "markup": "欧拉夫投掷一把斧头，造成<physicalDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% 额外攻击力)</number>物理伤害</physicalDamage>和<number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number><status>减速</status>效果，持续<number of=\"MaxSlowDuration\">3</number>秒（基于冲刺距离）。被击中的英雄会损失<scaleArmor><number of=\"ShredAmount\" times=\"100\" unit=\"%\">20%</number>物理防御</scaleArmor>，持续<number of=\"DebuffDuration\">4</number>秒。<br><br>如果欧拉夫捡起斧头，那么这个技能的冷却时间会缩短至<number of=\"TooltipCDRefund\">2.5</number>秒，如果在斧头扔出<number of=\"TooltipCDRefund\">2.5</number>秒后捡起斧头，则完全返还冷却时间。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "缓速",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "对野怪伤害",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxSlowDistance": [
+                    800
+                ],
+                "MaxSlowDuration": [
+                    3
+                ],
+                "MinSlowDistance": [
+                    400
+                ],
+                "MinSlowDuration": [
+                    1
+                ],
+                "MinimumCooldown": [
+                    2.5
+                ],
+                "MinimumRange": [
+                    425
+                ],
+                "MonsterDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "ShredAmount": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TooltipCDRefund": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "OlafAxeThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "OlafAxeThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OlafFrenziedStrikes",
+            "name": "坚持到底",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafw.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                700
+            ],
+            "summary": "欧拉夫提升攻速，并获得一个护盾。",
+            "description": "欧拉夫获得 40/50/60/70/80% 攻速，持续 5 秒。同时也会获得 10/40/70/100/130 加上 17.5% 失去生命的护盾（低于 30% 生命时会达到获得上限 10/40/70/100/130 (+12.25% 最大生命值) 护盾），持续 2.5 秒。",
+            "markup": "欧拉夫获得 <attackSpeed><number of=\"Attackspeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> 攻速</attackSpeed>，持续 <number of=\"Duration\">5</number> 秒。同时也会获得 <shield><number of=\"BaseShield\">10/40/70/100/130</number> 加上 <number of=\"ShieldPercMissingHP\" times=\"100\" unit=\"%\">17.5%</number> 失去生命的护盾（低于 <number of=\"ThresholdForMax\" times=\"100\" unit=\"%\">30%</number> 生命时会达到获得上限 <number of=\"MaxShieldCalc\">10/40/70/100/130 (+12.25% 最大生命值)</number> 护盾）</shield>，持续 <number of=\"ShieldDuration\">2.5</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "攻击速度",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "基础护盾量",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "Attackspeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "BaseShield": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "Duration": [
+                    5
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldPercMissingHP": [
+                    0.175
+                ],
+                "ThresholdForMax": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxShieldCalc": {
+                    "text": "10/40/70/100/130 (+12.25% 最大生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.25% 最大生命值",
+                            "values": [
+                                0.1225
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "10/40/70/100/130 (+17.5% 已损失生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "missing health",
+                            "text": "17.5% 已损失生命值",
+                            "values": [
+                                0.175
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OlafRecklessStrike",
+            "name": "鲁莽挥击",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafe.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "消耗28/46/64/82/100 (+20% 攻击力)生命值",
+            "range": [
+                325
+            ],
+            "summary": "欧拉夫以破釜沉舟之势发动进攻，在对他的目标造成真实伤害（不受防御属性减免）的同时，自己也会因反噬而受到伤害。但如果因此击杀目标，则不消耗欧拉夫的生命。",
+            "description": "欧拉夫猛挥双斧，造成70/115/160/205/250 (+50% 攻击力)真实伤害。如果该敌人死亡，那么会返还此技能的消耗。\n攻击会使这个技能的冷却时间缩短1秒，攻击野怪时缩短至2秒。",
+            "details": "释放时间与额外攻速成正比。",
+            "markup": "欧拉夫猛挥双斧，造成<trueDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% 攻击力)</number>真实伤害</trueDamage>。如果该敌人死亡，那么会返还此技能的消耗。<br><br>攻击会使这个技能的冷却时间缩短1秒，攻击野怪时缩短至2秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseHealthCost": [
+                    28,
+                    46,
+                    64,
+                    82,
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    125
+                ],
+                "Cast_Time_Base": [
+                    0.25
+                ],
+                "Cast_Time_Min": [
+                    0.175
+                ],
+                "ChampionRefresh": [
+                    1
+                ],
+                "HealthCostADRatio": [
+                    0.2
+                ],
+                "HealthCostPercent": [
+                    0.4
+                ],
+                "MonsterRefresh": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthCostCalc": {
+                    "text": "28/46/64/82/100 (+20% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% 攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+50% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% 攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{fcf1daee}": {
+                    "text": "28/46/64/82/100 (+20% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% 攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OlafRagnarok",
+            "name": "诸神黄昏",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "summary": "欧拉夫被动式的获得物理防御及魔法防御提升。他可以启动此技能，变得对行动限制效果免疫，并藉由不断普攻来延长持续时间。",
+            "description": "被动：欧拉夫获得 10/15/20 物理防御及 10/15/20 魔法防御。\n主动：欧拉夫净化身上所有定身及无法行动效果，并持续免疫这些效果 3 秒。技能发动期间，欧拉夫获得 10/20/30 (+25% 攻击力) 物理攻击。以普攻或鲁莽挥击命中一名敌方英雄会延长持续时间 2.5 秒。\n此外，欧拉夫获得朝向敌方英雄移动时的 20/45/70% 移动速度，持续 1 秒。",
+            "markup": "<spellPassive>被动：</spellPassive>欧拉夫获得 <scaleArmor><number of=\"Resists\">10/15/20</number> 物理防御</scaleArmor>及 <scaleMR><number of=\"Resists\">10/15/20</number> 魔法防御</scaleMR>。<br><br><spellActive>主动：</spellActive>欧拉夫净化身上所有<status>定身</status>及<status>无法行动</status>效果，并持续免疫这些效果 <number of=\"Duration\">3</number> 秒。技能发动期间，欧拉夫获得 <scaleAD><number of=\"AD\">10/20/30 (+25% 攻击力)</number> 物理攻击</scaleAD>。以普攻或<spellName>鲁莽挥击</spellName>命中一名敌方英雄会延长持续时间 <number of=\"DurationExtension\">2.5</number> 秒。<br><br>此外，欧拉夫获得朝向敌方英雄移动时的 <speed><number of=\"Haste\" times=\"100\" unit=\"%\">20/45/70%</number> 移动速度</speed>，持续 <number of=\"HasteDuration\">1</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "物理防御和魔法防御",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "物理攻击",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "20/45/70"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "DurationExtension": [
+                    2.5
+                ],
+                "FlatAD": [
+                    10,
+                    20,
+                    30
+                ],
+                "Haste": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "PercentTotalADAmp": [
+                    0.25
+                ],
+                "Resists": [
+                    10,
+                    15,
+                    20
+                ]
+            },
+            "formulas": {
+                "AD": {
+                    "text": "10/20/30 (+25% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% 攻击力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OlafRagnarokPassiveBuff",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "决斗型",
+        "自我治疗"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

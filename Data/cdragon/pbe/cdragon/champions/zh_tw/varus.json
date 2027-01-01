@@ -1,0 +1,1162 @@
+{
+    "id": 110,
+    "alias": "Varus",
+    "name": "法洛士",
+    "title": "懲戒之箭",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 575,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 105,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VarusPassive",
+            "name": "復仇怒火",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuspassive.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "擊殺敵軍或助攻時，法洛士會暫時增加物理攻擊與魔法攻擊。若目標是英雄，則增加的幅度會更大。",
+            "description": "每當法洛士擊殺一名敵軍，便提升10/15/20% (等級 1/7/13)攻速、14 × 額外攻擊速度物理攻擊和14 × 額外攻擊速度魔法攻擊，持續5/7/9/11 (等級 1/6/11/16)秒。\n若參與擊殺英雄，則改為提升30%攻速(可突破攻速上限)、42 × 額外攻擊速度物理攻擊和42 × 額外攻擊速度魔法攻擊。",
+            "markup": "每當法洛士擊殺一名敵軍，便提升<attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (等級 1/7/13)</number>攻速</attackSpeed>、<scaleAD><number of=\"MinionAD\">14 × 額外攻擊速度</number>物理攻擊</scaleAD>和<scaleAP><number of=\"MinionAP\">14 × 額外攻擊速度</number>魔法攻擊</scaleAP>，持續<number of=\"ASDuration\">5/7/9/11 (等級 1/6/11/16)</number>秒。<br><br>若參與擊殺英雄，則改為提升<attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number>攻速</attackSpeed>(可突破攻速上限)、<scaleAD><number of=\"ChampionAD\">42 × 額外攻擊速度</number>物理攻擊</scaleAD>和<scaleAP><number of=\"ChampionAP\">42 × 額外攻擊速度</number>魔法攻擊</scaleAP>。",
+            "values": {
+                "AStoADChampion": [
+                    42
+                ],
+                "AStoADMinion": [
+                    14
+                ],
+                "AStoAPChampion": [
+                    42
+                ],
+                "AStoAPMinion": [
+                    14
+                ],
+                "NewASCap": [
+                    3.33
+                ],
+                "PassiveAS": [
+                    0.3
+                ],
+                "PassiveASMinion": [
+                    0.1
+                ],
+                "PassiveASRatio": [
+                    0.4
+                ],
+                "PassiveASRatioMinion": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ASDuration": {
+                    "text": "5/7/9/11 (等級 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                9,
+                                9,
+                                9,
+                                9,
+                                9,
+                                11,
+                                11,
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAD": {
+                    "text": "42 × 額外攻擊速度",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × 額外攻擊速度",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAP": {
+                    "text": "42 × 額外攻擊速度",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × 額外攻擊速度",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAS": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionAD": {
+                    "text": "14 × 額外攻擊速度",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × 額外攻擊速度",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAP": {
+                    "text": "14 × 額外攻擊速度",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × 額外攻擊速度",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAS": {
+                    "text": "10/15/20% (等級 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AStoADChampion": [
+                            30
+                        ],
+                        "AStoADMinion": [
+                            15
+                        ],
+                        "AStoAPChampion": [
+                            30
+                        ],
+                        "AStoAPMinion": [
+                            15
+                        ],
+                        "NewASCap": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionAD": {
+                            "text": "30 × 額外攻擊速度",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × 額外攻擊速度",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChampionAP": {
+                            "text": "30 × 額外攻擊速度",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × 額外攻擊速度",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAD": {
+                            "text": "15 × 額外攻擊速度",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × 額外攻擊速度",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAP": {
+                            "text": "15 × 額外攻擊速度",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × 額外攻擊速度",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "每當法洛士擊殺一名敵軍，便提升10/15/20% (等級 1/7/13)攻速、15 × 額外攻擊速度物理攻擊和15 × 額外攻擊速度魔法攻擊，持續5/7/9/11 (等級 1/6/11/16)秒。\n若參與擊殺英雄，則改為提升30%攻速(可突破攻速上限)、30 × 額外攻擊速度物理攻擊和30 × 額外攻擊速度魔法攻擊。",
+                    "markup": "每當法洛士擊殺一名敵軍，便提升<attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (等級 1/7/13)</number>攻速</attackSpeed>、<scaleAD><number of=\"MinionAD\">15 × 額外攻擊速度</number>物理攻擊</scaleAD>和<scaleAP><number of=\"MinionAP\">15 × 額外攻擊速度</number>魔法攻擊</scaleAP>，持續<number of=\"ASDuration\">5/7/9/11 (等級 1/6/11/16)</number>秒。<br><br>若參與擊殺英雄，則改為提升<attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number>攻速</attackSpeed>(可突破攻速上限)、<scaleAD><number of=\"ChampionAD\">30 × 額外攻擊速度</number>物理攻擊</scaleAD>和<scaleAP><number of=\"ChampionAP\">30 × 額外攻擊速度</number>魔法攻擊</scaleAP>。"
+                },
+                "KIWI": {
+                    "values": {
+                        "NewASCap": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castRange": [
+                650
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "VarusQ",
+            "name": "破甲箭",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusq.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                925
+            ],
+            "summary": "法洛士匯聚能量射出一發極強力的箭擊，根據聚氣的時間來決定額外增加的射程與傷害。",
+            "description": "開始蓄力：法洛士拉滿弓預備下一次射擊，使自身緩速20%。4秒後，若沒有將箭射出，法洛士會取消此技能並返還50%魔力消耗。\n放箭：法洛士將箭射出，造成50/100/150/200/250 (+80% 額外物理攻擊)物理傷害，每命中一位敵軍便會降低15% (最低降為33%)。根據蓄力時間，傷害和衰竭的觸發效果最多提升70% (最高85/170/255/340/425 (+136% 額外物理攻擊)物理傷害)。",
+            "markup": "<attention>開始蓄力：</attention>法洛士拉滿弓預備下一次射擊，使自身<status>緩速</status><number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>。<number of=\"MaxChannelDuration\">4</number>秒後，若沒有將箭射出，法洛士會取消此技能並返還<number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>魔力消耗。<br><br><attention>放箭：</attention>法洛士將箭射出，造成<physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+80% 額外物理攻擊)</number>物理傷害</physicalDamage>，每命中一位敵軍便會降低<number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> (最低降為<number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>)。根據蓄力時間，傷害和<keywordMajor>衰竭</keywordMajor>的觸發效果最多提升<number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> (最高<physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+136% 額外物理攻擊)</number>物理傷害</physicalDamage>)。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamageMin": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "CDRefund": [
+                    3
+                ],
+                "FalloffPercent": [
+                    0.15
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "MaxChannelAmp": [
+                    0.7
+                ],
+                "MaxChannelDuration": [
+                    4
+                ],
+                "MinDamagePercent": [
+                    0.33
+                ],
+                "MoveSpeedMod": [
+                    -0.2
+                ],
+                "tADRatioMin": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamageMax": {
+                    "text": "85/170/255/340/425 (+136% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                170,
+                                255,
+                                340,
+                                425
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "136% 額外物理攻擊",
+                            "values": [
+                                1.36
+                            ]
+                        }
+                    ]
+                },
+                "{b3ef3984}": {
+                    "text": "50/100/150/200/250 (+80% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 額外物理攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% 額外物理攻擊",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 額外物理攻擊",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "開始蓄力：法洛士拉滿弓預備下一次射擊，使自身緩速20%。4秒後，若沒有將箭射出，法洛士會取消此技能並返還50%魔力消耗。\n放箭：法洛士將箭射出，造成50/100/150/200/250 (+90% 額外物理攻擊)物理傷害，每命中一位敵軍便會降低15% (最低降為33%)。根據蓄力時間，傷害和衰竭的觸發效果最多提升70% (最高85/170/255/340/425 (+153% 額外物理攻擊)物理傷害)。",
+                    "markup": "<attention>開始蓄力：</attention>法洛士拉滿弓預備下一次射擊，使自身<status>緩速</status><number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>。<number of=\"MaxChannelDuration\">4</number>秒後，若沒有將箭射出，法洛士會取消此技能並返還<number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>魔力消耗。<br><br><attention>放箭：</attention>法洛士將箭射出，造成<physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% 額外物理攻擊)</number>物理傷害</physicalDamage>，每命中一位敵軍便會降低<number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> (最低降為<number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>)。根據蓄力時間，傷害和<keywordMajor>衰竭</keywordMajor>的觸發效果最多提升<number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> (最高<physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% 額外物理攻擊)</number>物理傷害</physicalDamage>)。"
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% 額外物理攻擊",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 額外物理攻擊",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "開始蓄力：法洛士拉滿弓預備下一次射擊，使自身緩速20%。4秒後，若沒有將箭射出，法洛士會取消此技能並返還50%魔力消耗。\n放箭：法洛士將箭射出，造成50/100/150/200/250 (+90% 額外物理攻擊)物理傷害，每命中一位敵軍便會降低15% (最低降為33%)。根據蓄力時間，傷害和衰竭的觸發效果最多提升70% (最高85/170/255/340/425 (+153% 額外物理攻擊)物理傷害)。",
+                    "markup": "<attention>開始蓄力：</attention>法洛士拉滿弓預備下一次射擊，使自身<status>緩速</status><number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>。<number of=\"MaxChannelDuration\">4</number>秒後，若沒有將箭射出，法洛士會取消此技能並返還<number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>魔力消耗。<br><br><attention>放箭：</attention>法洛士將箭射出，造成<physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% 額外物理攻擊)</number>物理傷害</physicalDamage>，每命中一位敵軍便會降低<number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> (最低降為<number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>)。根據蓄力時間，傷害和<keywordMajor>衰竭</keywordMajor>的觸發效果最多提升<number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> (最高<physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% 額外物理攻擊)</number>物理傷害</physicalDamage>)。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VarusW",
+            "name": "荒蕪箭袋",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusw.png",
+            "ranks": 5,
+            "cooldown": [
+                40
+            ],
+            "costText": "無消耗",
+            "range": [
+                750
+            ],
+            "summary": "被動：法洛士的普攻額外造成魔法傷害並附加衰竭效果。法洛士的其他技能可觸發衰竭效果，根據目標的最大生命造成魔法傷害。主動：法洛士強化他下一次的破甲箭。",
+            "description": "被動：法洛士的普攻造成額外4/10/16/22/28 (+30% 魔法攻擊) (+20% 額外物理攻擊)魔法傷害，並附加一層衰竭，持續6秒(最多3層)。\n法洛士的其他技能可引爆衰竭堆層，每層造成2.5/3/3.5/4/4.5% (+1.4% / 100 魔法攻擊)最大生命的魔法傷害(最高7.5/9/10.5/12/13.5% (+4.2% / 100 魔法攻擊)最大生命的傷害)。引爆英雄以及史詩級野怪的衰竭堆層時，還會縮短基礎技能的冷卻時間，每層縮短11%最大冷卻時間。\n主動：法洛士的下一個破甲箭造成額外6/7/8/9/10%已損失生命的魔法傷害，傷害會根據蓄力時間提升，最多增加10.2/11.9/13.6/15.3/17%已損失生命的傷害。",
+            "details": "來自衰竭觸發的被動傷害，每層對野怪的最大值為120傷害。",
+            "markup": "<spellPassive>被動：</spellPassive>法洛士的普攻造成額外<magicDamage><number of=\"OnHitDamage\">4/10/16/22/28 (+30% 魔法攻擊) (+20% 額外物理攻擊)</number>魔法傷害</magicDamage>，並附加一層<keywordMajor>衰竭</keywordMajor>，持續<number of=\"DebuffDuration\">6</number>秒(最多<number of=\"MaxStacks\">3</number>層)。<br><br>法洛士的其他技能可引爆<keywordMajor>衰竭</keywordMajor>堆層，每層造成<magicDamage><number of=\"PercentHPPerStack\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.4% / 100 魔法攻擊)</number>最大生命的魔法傷害</magicDamage>(最高<magicDamage><number of=\"MaxPercentHPPerStack\" times=\"100\" unit=\"%\">7.5/9/10.5/12/13.5% (+4.2% / 100 魔法攻擊)</number>最大生命的傷害</magicDamage>)。引爆英雄以及史詩級野怪的<keywordMajor>衰竭</keywordMajor>堆層時，還會縮短基礎技能的冷卻時間，每層縮短<number of=\"CDRPerBlightStack\" times=\"100\" unit=\"%\">11%</number>最大冷卻時間。<br><br><spellActive>主動：</spellActive>法洛士的下一個<spellName>破甲箭</spellName>造成額外<magicDamage><number of=\"QEmpowerPercentHP\" times=\"100\" unit=\"%\">6/7/8/9/10%</number>已損失生命的魔法傷害</magicDamage>，傷害會根據蓄力時間提升，最多增加<magicDamage><number of=\"MaxQEmpowerPercentHP\" times=\"100\" unit=\"%\">10.2/11.9/13.6/15.3/17%</number>已損失生命的傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "普攻附加的傷害",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "最大生命傷害",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "已損失生命傷害",
+                    "text": "6/7/8/9/10%"
+                }
+            ],
+            "values": {
+                "BasePercentHPPerStack": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "CDRPerBlightStack": [
+                    0.11
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "MaxMonsterDamage": [
+                    120
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "OnHitADRatio": [
+                    0.2
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "QEmpowerMonsterCap": [
+                    360
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxChargeHPDamage": [
+                    1.7
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ],
+                "VarusWOnHitDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "WQHealthDamage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "MaxPercentHPPerStack": {
+                    "text": "7.5/9/10.5/12/13.5% (+4.2% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075,
+                                0.09,
+                                0.105,
+                                0.12,
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.2% / 100 魔法攻擊",
+                            "values": [
+                                0.00042
+                            ]
+                        }
+                    ]
+                },
+                "MaxQEmpowerPercentHP": {
+                    "text": "10.2/11.9/13.6/15.3/17%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.102,
+                                0.119,
+                                0.136,
+                                0.153,
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "4/10/16/22/28 (+30% 魔法攻擊) (+20% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 額外物理攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPPerStack": {
+                    "text": "2.5/3/3.5/4/4.5% (+1.4% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.4% / 100 魔法攻擊",
+                            "values": [
+                                0.00014
+                            ]
+                        }
+                    ]
+                },
+                "QEmpowerPercentHP": {
+                    "text": "6/7/8/9/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VarusE",
+            "name": "腐敗箭雨",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuse.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 魔力",
+            "range": [
+                925
+            ],
+            "summary": "法洛士對目標地點施放箭雨，造成物理傷害並褻瀆該區域。遭受污染的區域將會降低敵人的跑速、自我治療與生命恢復能力。",
+            "description": "法洛士發射一陣箭雨，造成60/90/120/150/180 (+90% 額外物理攻擊)物理傷害，並汙染目標區域4秒，緩速敵軍30/35/40/45/50%，並附加40%重創效果。",
+            "details": "重創會降低治療效果和生命回復的效果。",
+            "markup": "法洛士發射一陣箭雨，造成<physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+90% 額外物理攻擊)</number>物理傷害</physicalDamage>，並汙染目標區域<number of=\"GroundDuration\">4</number>秒，<status>緩速</status>敵軍<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>，並附加<number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>重創效果。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "緩速",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    300
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BonusADRatio": [
+                    0.9
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    0.5
+                ],
+                "GroundDuration": [
+                    4
+                ],
+                "SlowPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+90% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 額外物理攻擊",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/90/120/150/180 (+110% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% 額外物理攻擊",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "法洛士發射一陣箭雨，造成60/90/120/150/180 (+110% 額外物理攻擊)物理傷害，並汙染目標區域4秒，緩速敵軍30/35/40/45/50%，並附加40%重創效果。",
+                    "markup": "法洛士發射一陣箭雨，造成<physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+110% 額外物理攻擊)</number>物理傷害</physicalDamage>，並汙染目標區域<number of=\"GroundDuration\">4</number>秒，<status>緩速</status>敵軍<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>，並附加<number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>重創效果。"
+                }
+            },
+            "castTime": 0.2419,
+            "missiles": [
+                {
+                    "spell": "VarusEMissileDummy",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "VarusEMissileDummyMedium",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VarusR",
+            "name": "墮落連鎖",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1300
+            ],
+            "summary": "法洛士發射出捲鬚般的墮落能量，纏繞住首個命中的敵方英雄，使其受到硬控場效果影響，此效果同時再擴散至周圍尚未受到感染的英雄。",
+            "description": "法洛士發射扭曲的墮落能量，定身首位命中的英雄2秒，並造成150/250/350 (+100% 魔法攻擊)魔法傷害。遭定身的敵軍會在持續時間內獲得3層衰竭。\n墮落能量會從目標擴散到未受感染的敵方英雄。若受到感染，他們會受到相同的傷害並遭定身。",
+            "markup": "法洛士發射扭曲的墮落能量，<status>定身</status>首位命中的英雄<number of=\"RootDuration\">2</number>秒，並造成<magicDamage><number of=\"TotalDamage\">150/250/350 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>。遭<status>定身</status>的敵軍會在持續時間內獲得<number of=\"PassiveStacks\">3</number>層<keywordMajor>衰竭</keywordMajor>。<br><br>墮落能量會從目標擴散到未受感染的敵方英雄。若受到感染，他們會受到相同的傷害並遭<status>定身</status>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "PassiveStacks": [
+                    3
+                ],
+                "PassiveStacksAdded": [
+                    3
+                ],
+                "RootDuration": [
+                    2
+                ],
+                "TimeBetweenStackAddition": [
+                    0.5
+                ],
+                "VarusRLeashTimer": [
+                    1.75
+                ],
+                "VarusRTargetAcquisitionRange": [
+                    650
+                ],
+                "VarusRTargetLeashRange": [
+                    600
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "遠距攻擊",
+        "普攻"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01852
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VarusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VarusCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

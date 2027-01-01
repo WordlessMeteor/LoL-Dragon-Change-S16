@@ -1,0 +1,625 @@
+{
+    "id": 60013,
+    "alias": "Jade_Ryze",
+    "name": "雷兹",
+    "title": "符文法师",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60013.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 18.9,
+        "armorPerLevel": 3.9,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.112,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 86,
+        "healthRegen": 0.98,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 55,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RyzePassive",
+            "name": "奥术专精",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_spellstrike.png",
+            "ranks": 1,
+            "summary": "雷兹的技能会缩短其它技能的冷却时间。",
+            "description": "雷兹的技能会使其它技能的冷却时间缩短1秒。",
+            "markup": "雷兹的技能会使其它技能的冷却时间缩短<number of=\"CooldownPerSpell\">1</number>秒。",
+            "values": {
+                "CooldownPerSpell": [
+                    1
+                ]
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RyzeQ",
+            "name": "超负荷",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_overload.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                600
+            ],
+            "summary": "被动：雷兹永久获得冷却时间减免。\n主动：雷兹释放一颗能量球，对目标造成魔法伤害。",
+            "description": "被动：雷兹永久获得2/4/6/8/10%冷却时间减免。\n主动：雷兹释放一颗能量球，对目标造成60/85/110/135/160 (+40% 法术强度) (+6.5% 最大法力值)魔法伤害。",
+            "markup": "<spellPassive>被动</spellPassive>：雷兹永久获得<number of=\"PassiveCooldown\" times=\"100\" unit=\"%\">2/4/6/8/10%</number>冷却时间减免。<br><br><spellActive>主动</spellActive>：雷兹释放一颗能量球，对目标造成<magicDamage><number of=\"DamageCalc\">60/85/110/135/160 (+40% 法术强度) (+6.5% 最大法力值)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "冷却时间减免",
+                    "text": "2/4/6/8/10%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "PassiveCooldown": [
+                    0.02,
+                    0.04,
+                    0.06,
+                    0.08,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/85/110/135/160 (+40% 法术强度) (+6.5% 最大法力值)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "6.5% 最大法力值",
+                            "values": [
+                                0.065
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_RyzeQ",
+                    "speed": 1400,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RyzeW",
+            "name": "符文禁锢",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_poweroverwhelming.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                615
+            ],
+            "summary": "雷兹用魔法禁锢一名敌人，使其定身并造成魔法伤害。",
+            "description": "雷兹用魔法禁锢一名敌人，使其定身0.75/1/1.25/1.5/1.75秒并造成60/95/130/165/200 (+60% 法术强度) (+4.5% 最大法力值)魔法伤害。",
+            "markup": "雷兹用魔法禁锢一名敌人，使其<status>定身</status><number of=\"CCDuration\">0.75/1/1.25/1.5/1.75</number>秒并造成<magicDamage><number of=\"DamageCalc\">60/95/130/165/200 (+60% 法术强度) (+4.5% 最大法力值)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "束缚持续时间",
+                    "text": "0.75/1/1.25/1.5/1.75"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "CCDuration": [
+                    0.75,
+                    1,
+                    1.25,
+                    1.5,
+                    1.75
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/95/130/165/200 (+60% 法术强度) (+4.5% 最大法力值)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "4.5% 最大法力值",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RyzeE",
+            "name": "法术涌动",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_lightningflux.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                615
+            ],
+            "summary": "雷兹释放一束紊乱的魔法能量，可在敌人之间弹跳，造成魔法伤害并削减其魔法防御。",
+            "description": "雷兹释放一束紊乱的魔法能量，最多可在自身或敌人之间弹跳5次，对敌人造成50/70/90/110/130 (+35% 法术强度) (+1% 最大法力值)魔法伤害并削减其12/15/18/21/24魔法防御。",
+            "markup": "雷兹释放一束紊乱的魔法能量，最多可在自身或敌人之间弹跳<number of=\"MaximumHits\">5</number>次，对敌人造成<magicDamage><number of=\"DamageCalc\">50/70/90/110/130 (+35% 法术强度) (+1% 最大法力值)</number>魔法伤害</magicDamage>并削减其<number of=\"ResistShred\">12/15/18/21/24</number><scaleMR>魔法防御</scaleMR>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "魔法防御减免量",
+                    "text": "12/15/18/21/24"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "BounceRadius": [
+                    400
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaximumHits": [
+                    5
+                ],
+                "ResistShred": [
+                    12,
+                    15,
+                    18,
+                    21,
+                    24
+                ],
+                "UltDamageRadius": [
+                    375
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "50/70/90/110/130 (+35% 法术强度) (+1% 最大法力值)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 法术强度",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% 最大法力值",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_RyzeE",
+                    "speed": 1000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_RyzeEMissile",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RyzeR",
+            "name": "孤注一掷",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_desperatepower.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                60,
+                50
+            ],
+            "costText": "无消耗",
+            "range": [
+                3000
+            ],
+            "summary": "雷兹短暂释放全部潜能，使所有技能都会造成范围伤害，并在短时间内获得技能吸血和移动速度。",
+            "description": "雷兹短暂释放全部潜能，使所有技能都会造成50%范围伤害，并获得15/20/25%技能吸血和60/70/80移动速度，持续5/6/7秒。",
+            "markup": "雷兹短暂释放全部潜能，使所有技能都会造成<magicDamage><number of=\"AreaDamageMod\" times=\"100\" unit=\"%\">50%</number>范围伤害</magicDamage>，并获得<healing><number of=\"SpellVamp\" times=\"100\" unit=\"%\">15/20/25%</number>技能吸血</healing>和<speed><number of=\"MovementSpeed\">60/70/80</number>移动速度</speed>，持续<number of=\"Duration\">5/6/7</number>秒。",
+            "levelUp": [
+                {
+                    "name": "技能吸血",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "持续时间",
+                    "text": "5/6/7"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "70/60/50"
+                }
+            ],
+            "values": {
+                "AreaDamageMod": [
+                    0.5
+                ],
+                "DamageRadius": [
+                    300
+                ],
+                "Duration": [
+                    5,
+                    6,
+                    7
+                ],
+                "MovementSpeed": [
+                    60,
+                    70,
+                    80
+                ],
+                "SpellVamp": [
+                    0.15,
+                    0.2,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "self"
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "全武装机兵",
+        "持续伤害"
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RyzeBasicAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack2",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack3",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack4",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

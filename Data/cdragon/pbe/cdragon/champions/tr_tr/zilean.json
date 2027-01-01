@@ -1,0 +1,737 @@
+{
+    "id": 26,
+    "alias": "Zilean",
+    "name": "Zilean",
+    "title": "Zaman Bekçisi",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/26.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 24,
+        "armorPerLevel": 5,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 574,
+        "healthPerLevel": 96,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 452,
+        "manaPerLevel": 50,
+        "manaRegen": 2.27,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 185,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeightenedLearning",
+            "name": "Zaman Kumbarası",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_passive.png",
+            "ranks": 1,
+            "range": [
+                825
+            ],
+            "summary": "Zilean zamanı deneyim olarak biriktirir ve onu takım arkadaşlarına aktarabilir. Takım arkadaşlarından birinin seviyesini tamamlamaya yetecek kadar deneyim biriktirdiğinde, takım arkadaşına sağ tıklayarak bunu aktarabilir. Zilean da aynı miktarda deneyim kazanır.",
+            "description": "Zilean, zamanı dönüştürerek her 5 saniyede bir 2/3.5/5/6 (Seviye 1/6/11/16) Deneyim biriktirir. Zilean takım arkadaşlarından birinin seviyesini tamamlamaya yetecek kadar deneyim biriktirdiğinde ona sağ tıklayarak bunu aktarabilir. Bu durumda kendisi de aynı miktarda deneyim kazanır. Bu etki 120 saniyelik bir bekleme süresine sahiptir.",
+            "details": "Aktarılan Toplam: 1/yük Deneyim\nDeneyim çatışmadayken aktarılamaz.",
+            "markup": "Zilean, zamanı dönüştürerek her 5 saniyede bir <number of=\"XPPer5\">2/3.5/5/6 (Seviye 1/6/11/16)</number> Deneyim biriktirir. Zilean takım arkadaşlarından birinin seviyesini tamamlamaya yetecek kadar deneyim biriktirdiğinde ona sağ tıklayarak bunu aktarabilir. Bu durumda kendisi de aynı miktarda deneyim kazanır. Bu etki <number of=\"PassiveCooldown\">120</number> saniyelik bir bekleme süresine sahiptir.",
+            "values": {
+                "GamemodeInteger": [
+                    1
+                ],
+                "PassiveCooldown": [
+                    120
+                ]
+            },
+            "formulas": {
+                "TotalXP": {
+                    "text": "1/yük",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1/yük",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "XPPer5": {
+                    "text": "2/3.5/5/6 (Seviye 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "{e359ec0d}": {
+                    "text": "0.8/1.4/2/2.4 (Seviye 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2.4,
+                                2.4,
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveCooldown": [
+                            90
+                        ]
+                    },
+                    "description": "Zilean, zamanı dönüştürerek her 5 saniyede bir 2/3.5/5/6 (Seviye 1/6/11/16) Deneyim biriktirir. Zilean takım arkadaşlarından birinin seviyesini tamamlamaya yetecek kadar deneyim biriktirdiğinde ona sağ tıklayarak bunu aktarabilir. Bu durumda kendisi de aynı miktarda deneyim kazanır. Bu etki 90 saniyelik bir bekleme süresine sahiptir.",
+                    "markup": "Zilean, zamanı dönüştürerek her 5 saniyede bir <number of=\"XPPer5\">2/3.5/5/6 (Seviye 1/6/11/16)</number> Deneyim biriktirir. Zilean takım arkadaşlarından birinin seviyesini tamamlamaya yetecek kadar deneyim biriktirdiğinde ona sağ tıklayarak bunu aktarabilir. Bu durumda kendisi de aynı miktarda deneyim kazanır. Bu etki <number of=\"PassiveCooldown\">90</number> saniyelik bir bekleme süresine sahiptir."
+                },
+                "CHERRY": {
+                    "values": {
+                        "GainLevelsEveryXRounds": [
+                            3
+                        ],
+                        "GamemodeInteger": [
+                            2
+                        ],
+                        "PassiveCooldown": [
+                            90
+                        ]
+                    },
+                    "description": "Zilean, zamanı dönüştürerek hem her 5 saniyede bir 2/3.5/5/6 (Seviye 1/6/11/16) Deneyim hem de her 3 turda fazladan bir seviye değerinde deneyim biriktirir. Zilean takım arkadaşlarından birinin seviyesini tamamlamaya yetecek kadar deneyim biriktirdiğinde ona sağ tıklayarak bunu aktarabilir. Bu durumda kendisi de aynı miktarda deneyim kazanır. Bu etki 90 saniyelik bir bekleme süresine sahiptir.",
+                    "markup": "Zilean, zamanı dönüştürerek hem her 5 saniyede bir <number of=\"XPPer5\">2/3.5/5/6 (Seviye 1/6/11/16)</number> Deneyim hem de her <number of=\"GainLevelsEveryXRounds\">3</number> turda fazladan bir seviye değerinde deneyim biriktirir. Zilean takım arkadaşlarından birinin seviyesini tamamlamaya yetecek kadar deneyim biriktirdiğinde ona sağ tıklayarak bunu aktarabilir. Bu durumda kendisi de aynı miktarda deneyim kazanır. Bu etki <number of=\"PassiveCooldown\">90</number> saniyelik bir bekleme süresine sahiptir."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveCooldown": [
+                            90
+                        ]
+                    },
+                    "description": "Zilean, zamanı dönüştürerek her 5 saniyede bir 2/3.5/5/6 (Seviye 1/6/11/16) Deneyim biriktirir. Zilean takım arkadaşlarından birinin seviyesini tamamlamaya yetecek kadar deneyim biriktirdiğinde ona sağ tıklayarak bunu aktarabilir. Bu durumda kendisi de aynı miktarda deneyim kazanır. Bu etki 90 saniyelik bir bekleme süresine sahiptir.",
+                    "markup": "Zilean, zamanı dönüştürerek her 5 saniyede bir <number of=\"XPPer5\">2/3.5/5/6 (Seviye 1/6/11/16)</number> Deneyim biriktirir. Zilean takım arkadaşlarından birinin seviyesini tamamlamaya yetecek kadar deneyim biriktirdiğinde ona sağ tıklayarak bunu aktarabilir. Bu durumda kendisi de aynı miktarda deneyim kazanır. Bu etki <number of=\"PassiveCooldown\">90</number> saniyelik bir bekleme süresine sahiptir."
+                }
+            },
+            "castRange": [
+                825
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "ZileanQ",
+            "name": "Saatli Bomba",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Hedef bölgeye doğru fırlattığı bomba, yakınından geçen birimlere yapışır (Şampiyonlara öncelik verir). Bomba 3 saniye sonra patlayarak alan etkili hasar verir. Yerleştirilen Saatli Bomba, başka bir Saatli Bomba tarafından erken patlatılırsa, ek olarak rakipleri sersemletir.",
+            "description": "Zilean çevresindeki küçük alana giren ilk birime yapışan bir saatli bomba fırlatır. Bomba 3 saniyenin ardından patlayarak 75/115/165/230/300 (+90% YG) Büyü Hasarı verir.\nÜstünde bomba olan bir birime ikinci bir bomba fırlatmak, ilk bombayı anında patlatır ve patlamanın içinde kalan rakipleri 1.1/1.2/1.3/1.4/1.5 saniyeliğine sersemletir.",
+            "details": "Bomba, zaten üstünde bir bomba olan şampiyonlara ve birimlere yapışmaya öncelik verir.",
+            "markup": "Zilean çevresindeki küçük alana giren ilk birime yapışan bir saatli bomba fırlatır. Bomba <number of=\"FuseDuration\">3</number> saniyenin ardından patlayarak <magicDamage><number of=\"TotalDamage\">75/115/165/230/300 (+90% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br>Üstünde bomba olan bir birime ikinci bir bomba fırlatmak, ilk bombayı anında patlatır ve patlamanın içinde kalan rakipleri <number of=\"StunDuration\">1.1/1.2/1.3/1.4/1.5</number> saniyeliğine <status>sersemletir</status>.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "75/115/165/230/300"
+                },
+                {
+                    "name": "Sersemletme Süresi",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BombBaseDamage": [
+                    75,
+                    115,
+                    165,
+                    230,
+                    300
+                ],
+                "FuseDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/165/230/300 (+90% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                165,
+                                230,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% YG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "ZileanQAttachMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQAttachMissileMinion",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQAttachMissileShort",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQAttachMissileTall",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.45,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZileanW",
+            "name": "Başa Sar",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Zilean diğer temel yeteneklerinin bekleme sürelerini azaltarak kendini önündeki çatışmalara hazırlayabilir.",
+            "description": "Zilean zamanı geri sararak diğer temel yeteneklerinin bekleme sürelerini 10 saniye azaltır.",
+            "markup": "Zilean zamanı geri sararak diğer temel yeteneklerinin bekleme sürelerini <number of=\"CooldownReduction\">10</number> saniye azaltır.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "CooldownReduction": [
+                    10
+                ],
+                "ManaCost": [
+                    35
+                ],
+                "UNUSED": [
+                    0
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TimeWarp",
+            "name": "Zamanı Bük",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_e.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Zilean herhangi bir birimin etrafında zamanı bükerek kısa süreliğine rakiplerin hareket hızını azaltır veya takım arkadaşlarının hareket hızını arttırır.",
+            "description": "Zilean 2.5 saniyeliğine bir rakip şampiyonu %40/55/70/85/99 yavaşlatır veya bir takım arkadaşına %40/55/70/85/99 Hareket Hızı kazandırır.",
+            "markup": "Zilean <number of=\"Duration\">2.5</number> saniyeliğine bir rakip şampiyonu %<number of=\"SpeedAmount\">40/55/70/85/99</number> <status>yavaşlatır</status> veya bir takım arkadaşına <speed>%<number of=\"SpeedAmount\">40/55/70/85/99</number> Hareket Hızı</speed> kazandırır.",
+            "levelUp": [
+                {
+                    "name": "Yavaşlatma",
+                    "text": "40/55/70/85/99%"
+                },
+                {
+                    "name": "Hareket Hızı",
+                    "text": "40/55/70/85/99%"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5
+                ],
+                "SpeedAmount": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    99
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ChronoShift",
+            "name": "Zaman Kayması",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                125,
+                150,
+                175
+            ],
+            "costText": "125/150/175 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Zilean dost bir şampiyonun üzerine koruyucu bir zaman rünü işler ve ölümcül hasar alması halinde, zamanda geri dönmesini sağlar.",
+            "description": "Zilean bir takım arkadaşına 5 saniyeliğine koruyucu bir zaman rünü verir. Hedef katledilirse, rün zamanı geri sararken ona 3 saniyeliğine zamanı durdurma etkisi uygular. Daha sonra bu takım arkadaşı dirilir ve 600/850/1100 (+200% YG) Can yeniler.",
+            "details": "Zamanı durdurma etkisi uygulanan birimler hareket edemez, yetenek kullanamaz, hasar görmez ve hedef alınamaz.",
+            "markup": "Zilean bir takım arkadaşına <number of=\"RDuration\">5</number> saniyeliğine koruyucu bir zaman rünü verir. Hedef katledilirse, rün zamanı geri sararken ona <number of=\"ReviveStateDuration\">3</number> saniyeliğine zamanı durdurma etkisi uygular. Daha sonra bu takım arkadaşı dirilir ve <healing><number of=\"RTotalHeal\">600/850/1100 (+200% YG)</number> Can</healing> yeniler.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "125/150/175"
+                },
+                {
+                    "name": "İyileştirme",
+                    "text": "600/850/1100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "RBaseHeal": [
+                    600,
+                    850,
+                    1100
+                ],
+                "RDuration": [
+                    5
+                ],
+                "ReviveStateDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "RTotalHeal": {
+                    "text": "600/850/1100 (+200% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                600,
+                                850,
+                                1100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% YG",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "RTotalHeal": {
+                            "text": "600/850/1100 (+250% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        600,
+                                        850,
+                                        1100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "250% YG",
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zilean bir takım arkadaşına 5 saniyeliğine koruyucu bir zaman rünü verir. Hedef katledilirse, rün zamanı geri sararken ona 3 saniyeliğine zamanı durdurma etkisi uygular. Daha sonra bu takım arkadaşı dirilir ve 600/850/1100 (+250% YG) Can yeniler.",
+                    "markup": "Zilean bir takım arkadaşına <number of=\"RDuration\">5</number> saniyeliğine koruyucu bir zaman rünü verir. Hedef katledilirse, rün zamanı geri sararken ona <number of=\"ReviveStateDuration\">3</number> saniyeliğine zamanı durdurma etkisi uygular. Daha sonra bu takım arkadaşı dirilir ve <healing><number of=\"RTotalHeal\">600/850/1100 (+250% YG)</number> Can</healing> yeniler."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "RTotalHeal": {
+                            "text": "600/850/1100 (+250% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        600,
+                                        850,
+                                        1100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "250% YG",
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zilean bir takım arkadaşına 5 saniyeliğine koruyucu bir zaman rünü verir. Hedef katledilirse, rün zamanı geri sararken ona 3 saniyeliğine zamanı durdurma etkisi uygular. Daha sonra bu takım arkadaşı dirilir ve 600/850/1100 (+250% YG) Can yeniler.",
+                    "markup": "Zilean bir takım arkadaşına <number of=\"RDuration\">5</number> saniyeliğine koruyucu bir zaman rünü verir. Hedef katledilirse, rün zamanı geri sararken ona <number of=\"ReviveStateDuration\">3</number> saniyeliğine zamanı durdurma etkisi uygular. Daha sonra bu takım arkadaşı dirilir ve <healing><number of=\"RTotalHeal\">600/850/1100 (+250% YG)</number> Can</healing> yeniler."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Kitle Kontrolü",
+        "Takım Arkadaşı Koruma"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01423
+        }
+    ],
+    "attack": {
+        "castTime": 0.27355623,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZileanBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "ZileanCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "ZileanBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

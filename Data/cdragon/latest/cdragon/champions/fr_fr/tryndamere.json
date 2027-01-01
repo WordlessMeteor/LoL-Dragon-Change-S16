@@ -1,0 +1,712 @@
+{
+    "id": 23,
+    "alias": "Tryndamere",
+    "name": "Tryndamere",
+    "title": "Roi barbare",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+    "resource": "Fureur",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.8,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.725,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 696,
+        "healthPerLevel": 108,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TryndamerePassive",
+            "name": "Vague de violence",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_passive.png",
+            "ranks": 1,
+            "description": "Les attaques de Tryndamere lui octroient 5 pts de Fureur ou 10 pts de Fureur pour un coup critique et 10 pts de Fureur quand il tue une unité. Après 8 sec sans combattre, Tryndamere perd 5 pts de Fureur par seconde.\nChaque point de Fureur octroie +0.5% de chances de coup critique.",
+            "markup": "Les attaques de Tryndamere lui octroient <keywordMajor>5 pts de Fureur</keywordMajor> ou <keywordMajor>10 pts de Fureur</keywordMajor> pour un coup critique et <keywordMajor>10 pts de Fureur</keywordMajor> quand il tue une unité. Après 8 sec sans combattre, Tryndamere perd <keywordMajor>5 pts de Fureur</keywordMajor> par seconde.<br><br>Chaque point de <keywordMajor>Fureur</keywordMajor> octroie +<number of=\"PassiveCritConversionTooltip\" unit=\"%\">0.5%</number> de chances de coup critique.",
+            "values": {
+                "CherryFuryModifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveCritConversionTooltip": {
+                    "text": "0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{dc63b617}": {
+                    "text": "0.005",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TryndamereQ",
+            "name": "Soif de sang",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "Pas de coût",
+            "summary": "Tryndamere s'épanouit lors des combats, ce qui accroît ses dégâts d'attaque au fur et à mesure qu'il subit des blessures. Il peut lancer Soif de sang pour consommer sa Fureur et se soigner.",
+            "description": "Passive : Tryndamere a soif de sang, ce qui augmente de 20/35/50/65/80 ses dégâts d'attaque en fonction de ses PV manquants.\nActive : Tryndamere consomme sa Fureur, récupérant 30/40/50/60/70 (+30% AP) PV plus 0.5/0.95/1.4/1.85/2.3 (+1.2% AP) PV par point de Fureur (max : 30/40/50/60/70 (+30% AP) (+50/95/140/185/230% PM max) (+1.2% AP × PM max)).",
+            "details": "Les dégâts d'attaque maximums sont atteints lorsque vous tombez sous 10% de PV restants.",
+            "markup": "<spellPassive>Passive :</spellPassive> Tryndamere a soif de sang, ce qui augmente de <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> ses dégâts d'attaque</scaleAD> en fonction de ses PV manquants.<br><br><spellActive>Active :</spellActive> Tryndamere consomme sa <keywordMajor>Fureur</keywordMajor>, <healing>récupérant <number of=\"BaseHeal\">30/40/50/60/70 (+30% AP)</number> PV plus <number of=\"HealPerFury\">0.5/0.95/1.4/1.85/2.3 (+1.2% AP)</number> PV par point de Fureur (max : <number of=\"MaximumHeal\">30/40/50/60/70 (+30% AP) (+50/95/140/185/230% PM max) (+1.2% AP × PM max)</number>)</healing>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts maximum",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Soins",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "PV rendus par point de Fureur",
+                    "text": "0.5/0.95/1.4/1.85/2.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "APRatioPerFury": [
+                    0.012
+                ],
+                "BaseHealing": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BonusHealPerFury": [
+                    0.5,
+                    0.95,
+                    1.4,
+                    1.85,
+                    2.3
+                ],
+                "MaximumBonusAD": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "RemainingHealthThreshold": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "BaseHeal": {
+                    "text": "30/40/50/60/70 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HealPerFury": {
+                    "text": "0.5/0.95/1.4/1.85/2.3 (+1.2% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.2% AP",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "MaximumHeal": {
+                    "text": "30/40/50/60/70 (+30% AP) (+50/95/140/185/230% PM max) (+1.2% AP × PM max)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap*mana",
+                            "text": "1.2% AP × PM max",
+                            "values": [
+                                0.012
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "50/95/140/185/230% PM max",
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "APRatioPerFury": [
+                            0.02
+                        ],
+                        "BaseHealing": [
+                            60,
+                            80,
+                            100,
+                            120,
+                            140
+                        ],
+                        "BonusHealPerFury": [
+                            1,
+                            1.75,
+                            2.5,
+                            3.25,
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHeal": {
+                            "text": "60/80/100/120/140 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealPerFury": {
+                            "text": "1/1.75/2.5/3.25/4 (+2% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% AP",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaximumHeal": {
+                            "text": "60/80/100/120/140 (+50% AP) (+100/175/250/325/400% PM max) (+2% AP × PM max)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*mana",
+                                    "text": "2% AP × PM max",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "100/175/250/325/400% PM max",
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive : Tryndamere a soif de sang, ce qui augmente de 20/35/50/65/80 ses dégâts d'attaque en fonction de ses PV manquants.\nActive : Tryndamere consomme sa Fureur, récupérant 60/80/100/120/140 (+50% AP) PV plus 1/1.75/2.5/3.25/4 (+2% AP) PV par point de Fureur (max : 60/80/100/120/140 (+50% AP) (+100/175/250/325/400% PM max) (+2% AP × PM max)).",
+                    "markup": "<spellPassive>Passive :</spellPassive> Tryndamere a soif de sang, ce qui augmente de <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> ses dégâts d'attaque</scaleAD> en fonction de ses PV manquants.<br><br><spellActive>Active :</spellActive> Tryndamere consomme sa <keywordMajor>Fureur</keywordMajor>, <healing>récupérant <number of=\"BaseHeal\">60/80/100/120/140 (+50% AP)</number> PV plus <number of=\"HealPerFury\">1/1.75/2.5/3.25/4 (+2% AP)</number> PV par point de Fureur (max : <number of=\"MaximumHeal\">60/80/100/120/140 (+50% AP) (+100/175/250/325/400% PM max) (+2% AP × PM max)</number>)</healing>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TryndamereW",
+            "name": "Moquerie",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                850
+            ],
+            "summary": "Tryndamere lance un hurlement, réduisant les dégâts d'attaque des champions proches. De plus, les ennemis ayant le dos tourné voient leur vitesse de déplacement être réduite.",
+            "description": "Tryndamere lance des insultes, réduisant les dégâts d'attaque des champions de 20/35/50/65/80 pendant 4 sec, et ralentissant les ennemis de 30/35/40/45/50% pendant qu'ils se cachent de lui pendant 3.25 sec.",
+            "markup": "Tryndamere lance des insultes, réduisant les dégâts d'attaque des champions de <number of=\"ADReduction\" times=\"-1\">20/35/50/65/80</number> pendant <number of=\"ReductionDuration\">4</number> sec, et <status>ralentissant</status> les ennemis de <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> pendant qu'ils se cachent de lui pendant <number of=\"SlowDuration\">3.25</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Réduction des dégâts physiques",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Ralentissement",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -35,
+                    -50,
+                    -65,
+                    -80
+                ],
+                "ReductionDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    3.25
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                850
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TryndamereE",
+            "name": "Balafre",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                650
+            ],
+            "summary": "Tryndamere lance un coup de taille vers une unité ciblée, infligeant des dégâts aux ennemis sur son chemin.",
+            "description": "Tryndamere tourbillonne à travers ses ennemis, infligeant 80/120/160/200/240 (+80% AP) (+100% dégâts d'attaque supplémentaires) pts de dégâts physiques et générant 2 pts de Fureur par ennemi touché (5 pts de Fureur contre les champions).\nLe délai de récupération de cette compétence est réduit de 0.75 sec quand Tryndamere inflige un coup critique et de 1.5 sec quand il inflige un coup critique à un champion.",
+            "markup": "Tryndamere tourbillonne à travers ses ennemis, infligeant <physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% AP) (+100% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> et générant <keywordMajor><number of=\"NonChampFuryGain\">2</number> pts de Fureur</keywordMajor> par ennemi touché (<keywordMajor><number of=\"ChampFuryGain\">5</number> pts de Fureur</keywordMajor> contre les champions).<br><br>Le délai de récupération de cette compétence est réduit de <number of=\"NonChampCDRefund\">0.75</number> sec quand Tryndamere inflige un coup critique et de <number of=\"ChampCDRefund\">1.5</number> sec quand il inflige un coup critique à un champion.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "ChampCDRefund": [
+                    1.5
+                ],
+                "ChampFuryGain": [
+                    5
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "NonChampCDRefund": [
+                    0.75
+                ],
+                "NonChampFuryGain": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% AP) (+100% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UndyingRage",
+            "name": "Rage inépuisable",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Pas de coût",
+            "summary": "La soif de combattre de Tryndamere devient si puissante qu'il ne peut pas mourir, quelles que soient les blessures qu'il subit.",
+            "description": "Tryndamere devient immortel pendant 5 sec et conserve au moins 30/50/70 PV tout en gagnant instantanément 50/75/100 pts de Fureur.",
+            "details": "Cette compétence est utilisable même quand vous êtes entravé.",
+            "markup": "Tryndamere devient immortel pendant <number of=\"TryndRDuration\">5</number> sec et conserve au moins <number of=\"TryndRMinHealth\">30/50/70</number> PV tout en gagnant instantanément <keywordMajor><number of=\"TryndRFuryGain\">50/75/100</number> pts de Fureur</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "PV minimum",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Points de Fureur gagnés",
+                    "text": "50/75/100"
+                }
+            ],
+            "values": {
+                "TryndRDuration": [
+                    5
+                ],
+                "TryndRFuryGain": [
+                    50,
+                    75,
+                    100
+                ],
+                "TryndRMinHealth": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duelliste",
+        "Attaque auto"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01379
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

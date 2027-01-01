@@ -1,0 +1,688 @@
+{
+    "id": 59,
+    "alias": "JarvanIV",
+    "name": "IV. Jarvan",
+    "title": "Demacia eszménye",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/59.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.6,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 104,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 55,
+        "manaRegen": 1.3,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JarvanIVMartialCadence",
+            "name": "Hadi ritmus",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivp.png",
+            "ranks": 1,
+            "summary": "Jarvan adott célpont elleni első alaptámadása a célpont aktuális életerejével arányos bónusz fizikai sebzést okoz. Ez a hatás ugyanazon az ellenfélen néhány másodpercig nem ismétlődhet meg.",
+            "description": "Jarvan támadásai a célpont aktuális életerejének 8%-ával egyenlő további fizikai sebzést okoznak. A hatásnak 6/5/4/3 (Szint 1/6/11/16) másodperces töltési ideje van célpontonként.",
+            "details": "Legalább 20 és legfeljebb 400 sebzést okoz a nem hős típusú egységeknek.",
+            "markup": "Jarvan támadásai <physicalDamage>a célpont aktuális életerejének <number of=\"TooltipCurrentHealthDamage\" times=\"100\" unit=\"%\">8%</number>-ával egyenlő további fizikai sebzést</physicalDamage> okoznak. A hatásnak <number of=\"TooltipCooldown\">6/5/4/3 (Szint 1/6/11/16)</number> másodperces töltési ideje van célpontonként.",
+            "values": {
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ],
+                "TooltipCurrentHealthDamage": [
+                    0.08
+                ]
+            },
+            "formulas": {
+                "TooltipCooldown": {
+                    "text": "6/5/4/3 (Szint 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "JarvanIVDragonStrike",
+            "name": "Sárkányvágás",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                770
+            ],
+            "summary": "IV. Jarvan előredöf a lándzsájával, amivel fizikai sebzést okoz az útjába eső ellenfeleknek, és csökkenti a páncéljukat. Emellett a lándzsa a Demacia büszkeségéhez húzza Jarvant, aki a levegőbe löki az elébe kerülő ellenfeleket.",
+            "description": "Jarvan meghosszabbítja a lándzsáját, 90/130/170/210/250 (+145% bónusz sebzés) fizikai sebzést okoz minden eltalált ellenfélnek, és 3 másodpercre eltávolít róluk 10/14/18/22/26% páncélt.\nHa a lándzsa érintkezik a Demacia büszkesége lobogójával, Jarvan odahúzza magát, 0,75 másodpercre fellökve minden útjába eső ellenfelet.",
+            "details": "Jarvan ezt mozgásképtelen állapotban is megteheti.",
+            "markup": "Jarvan meghosszabbítja a lándzsáját, <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+145% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz minden eltalált ellenfélnek, és 3 másodpercre eltávolít róluk <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> páncélt</scaleArmor>.<br><br>Ha a lándzsa érintkezik a <spellName>Demacia büszkesége</spellName> lobogójával, Jarvan odahúzza magát, 0,75 másodpercre <status>fellökve</status> minden útjába eső ellenfelet.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Páncélcsökkentés",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseARShred": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+145% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "145% bónusz sebzés",
+                            "values": [
+                                1.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+145% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "145% bónusz sebzés",
+                                    "values": [
+                                        1.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jarvan meghosszabbítja a lándzsáját, 70/110/150/190/230 (+145% bónusz sebzés) fizikai sebzést okoz minden eltalált ellenfélnek, és 3 másodpercre eltávolít róluk 10/14/18/22/26% páncélt.\nHa a lándzsa érintkezik a Demacia büszkesége lobogójával, Jarvan odahúzza magát, 0,75 másodpercre fellökve minden útjába eső ellenfelet.",
+                    "markup": "Jarvan meghosszabbítja a lándzsáját, <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+145% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz minden eltalált ellenfélnek, és 3 másodpercre eltávolít róluk <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> páncélt</scaleArmor>.<br><br>Ha a lándzsa érintkezik a <spellName>Demacia büszkesége</spellName> lobogójával, Jarvan odahúzza magát, 0,75 másodpercre <status>fellökve</status> minden útjába eső ellenfelet."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JarvanIVGoldenAegis",
+            "name": "Aranykor védelme",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                625
+            ],
+            "summary": "IV. Jarvan Demacia ősi királyaitól kér oltalmat, akik megvédik őt a sérülésektől és lassítják a közelében lévő ellenségeket.",
+            "description": "Jarvan megidéz egy égiszt, 2 másodpercre 15/20/25/30/35%-kal lelassítja a közeli ellenfeleket, és 60/80/100/120/140 (+70% bónusz sebzés) pajzsot kap, amely minden eltalált ellenfél után 1.3% maximális életerő ponttal növekszik.",
+            "markup": "Jarvan megidéz egy égiszt, 2 másodpercre <number of=\"BaseSlowAmount\" times=\"100\" unit=\"%\">15/20/25/30/35%</number>-kal <status>lelassítja</status> a közeli ellenfeleket, és <shield><number of=\"TotalShield\">60/80/100/120/140 (+70% bónusz sebzés)</number> pajzsot</shield> kap, amely minden eltalált ellenfél után <shield><number of=\"BonusShield\">1.3% maximális életerő</number></shield> ponttal növekszik.",
+            "levelUp": [
+                {
+                    "name": "Pajzs mértéke",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseSlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "BonusShield": {
+                    "text": "1.3% maximális életerő",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1.3% maximális életerő",
+                            "values": [
+                                0.013
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "60/80/100/120/140 (+70% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% bónusz sebzés",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JarvanIVDemacianStandard",
+            "name": "Demacia büszkesége",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                860
+            ],
+            "summary": "IV. Jarvan Demacia büszkeségét hordozza, ami passzívan bónusz támadási sebességet biztosít neki. A Demacia büszkesége képesség aktiválása lehetővé teszi IV. Jarvan számára, hogy elhelyezzen egy demaciai lobogót, amely a becsapódásakor varázssebzést okoz, és megnöveli a közelben tartózkodó szövetséges hősök támadási sebességét.",
+            "description": "Passzív: Jarvan 20/22.5/25/27.5/30% támadási sebességre tesz szert.\nAktív: Jarvan a kijelölt helyre dobja lobogóját, amivel 80/120/160/200/240 (+80% varázserő) varázssebzést okoz. A lobogó közelében a szövetségesek 8 másodpercre 20/22.5/25/27.5/30% támadási sebességre tesznek szert.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Jarvan <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> támadási sebességre</attackSpeed> tesz szert.<br><br><spellActive>Aktív:</spellActive> Jarvan a kijelölt helyre dobja lobogóját, amivel <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% varázserő)</number> varázssebzést</magicDamage> okoz. A lobogó közelében a szövetségesek 8 másodpercre <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> támadási sebességre</attackSpeed> tesznek szert.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Passzív támadási sebesség",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Aktív támadási sebesség",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseAuraAS": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "EBehindJarvanCheck": [
+                    400
+                ],
+                "EDashSpeed": [
+                    1400
+                ],
+                "EKnockUpAoE": [
+                    180
+                ],
+                "PermanentAttackSpeed": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+140% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% varázserő",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: Jarvan 20/22.5/25/27.5/30% támadási sebességre tesz szert.\nAktív: Jarvan a kijelölt helyre dobja lobogóját, amivel 80/120/160/200/240 (+140% varázserő) varázssebzést okoz. A lobogó közelében a szövetségesek 8 másodpercre 20/22.5/25/27.5/30% támadási sebességre tesznek szert.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> Jarvan <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> támadási sebességre</attackSpeed> tesz szert.<br><br><spellActive>Aktív:</spellActive> Jarvan a kijelölt helyre dobja lobogóját, amivel <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+140% varázserő)</number> varázssebzést</magicDamage> okoz. A lobogó közelében a szövetségesek 8 másodpercre <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> támadási sebességre</attackSpeed> tesznek szert."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JarvanIVCataclysm",
+            "name": "Kataklizma",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "IV. Jarvan bátran a csata sűrűjébe veti magát, de olyan erővel, hogy a becsapódás helyén egy küzdőtér formálódik, ami őt és a célpontját veszi körbe. A becsapódás pillanatában a közelben tartózkodó ellenfelek sebzést szenvednek el.",
+            "description": "Jarvan hősiesen egy ellenséges hőshöz ugrik, 200/325/450 (+180% bónusz sebzés) fizikai sebzést okoz neki és a közeli ellenfeleknek, majd 3.5 másodpercre egy áthatolhatatlan arénát hoz létre maguk körül.\nA képesség újraaktiválásával a tereptárgy összeomlik.",
+            "markup": "Jarvan hősiesen egy ellenséges hőshöz ugrik, <physicalDamage><number of=\"DamageCalc\">200/325/450 (+180% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz neki és a közeli ellenfeleknek, majd <number of=\"WallDuration\">3.5</number> másodpercre egy áthatolhatatlan arénát hoz létre maguk körül.<br><br>A képesség <recast>újraaktiválásával</recast> a tereptárgy összeomlik.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+180% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% bónusz sebzés",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Lerohanó",
+        "Tömegirányítás"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03683
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

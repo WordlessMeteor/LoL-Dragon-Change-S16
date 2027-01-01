@@ -1,0 +1,890 @@
+{
+    "id": 15,
+    "alias": "Sivir",
+    "name": "Sivir",
+    "title": "Pani Wojny",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/15.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 104,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 160,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SivirPassive",
+            "name": "Zwinne Kroki",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_passive.png",
+            "ranks": 1,
+            "summary": "Sivir otrzymuje krótkotrwałą premię do prędkości ruchu, kiedy atakuje wrogiego bohatera.",
+            "description": "Trafianie wrogich bohaterów atakami i umiejętnościami zapewnia Sivir premię 55/60/65/70/75 (Poziom 1/6/11/16/18) zanikających jedn. prędkości ruchu na 1.5 sek.",
+            "markup": "Trafianie wrogich bohaterów atakami i umiejętnościami zapewnia Sivir premię <speed><number of=\"FlatMS\">55/60/65/70/75 (Poziom 1/6/11/16/18)</number> zanikających jedn. prędkości ruchu</speed> na <number of=\"HasteDuration\">1.5</number> sek.<br>",
+            "values": {
+                "HasteDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatMS": {
+                    "text": "55/60/65/70/75 (Poziom 1/6/11/16/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                65,
+                                65,
+                                65,
+                                65,
+                                65,
+                                70,
+                                70,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SivirQ",
+            "name": "Ostrze-Bumerang",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Sivir rzuca swą bronią niczym bumerangiem, który w trakcie lotu do celu i z powrotem zadaje obrażenia.",
+            "description": "Sivir ciska bronią niczym bumerangiem, zadając 60/85/110/135/160 (+60% mocy umiejętności) (+70% dodatkowych obrażeń od ataku) (+24/34/44/54/64 × szansa na trafienie krytyczne) (+24% mocy umiejętności × szansa na trafienie krytyczne) (+28% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne) pkt. obrażeń wszystkim wrogom, przez których ten przeleci. Trafianie jednostek niebędących bohaterami zmniejsza obrażenia zadawane każdemu kolejnemu celowi, ale nie mogą one spaść poniżej 40%.",
+            "details": "Zmniejszenie obrażeń resetuje się po rozpoczęciu drogi powrotnej.\nObrażenia skalują się z szansą i obrażeniami trafienia krytycznego z 40% skuteczności.\nCzas rzucenia jest skracany przez prędkość ataku.",
+            "markup": "Sivir ciska bronią niczym bumerangiem, zadając <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% mocy umiejętności) (+70% dodatkowych obrażeń od ataku) (+24/34/44/54/64 × szansa na trafienie krytyczne) (+24% mocy umiejętności × szansa na trafienie krytyczne) (+28% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne)</number> pkt. obrażeń</physicalDamage> wszystkim wrogom, przez których ten przeleci. Trafianie jednostek niebędących bohaterami zmniejsza obrażenia zadawane każdemu kolejnemu celowi, ale nie mogą one spaść poniżej <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Koszt many",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "CritRatio": [
+                    0.4
+                ],
+                "FallOffMinimum": [
+                    0.4
+                ],
+                "FallOffRatio": [
+                    0.15
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.5
+                ],
+                "QBaseCastTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritScaling": {
+                    "text": "40% × szansa na trafienie krytyczne",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "40% × szansa na trafienie krytyczne",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PreCritDamage": {
+                    "text": "60/85/110/135/160 (+60% mocy umiejętności) (+70% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% mocy umiejętności) (+70% dodatkowych obrażeń od ataku) (+24/34/44/54/64 × szansa na trafienie krytyczne) (+24% mocy umiejętności × szansa na trafienie krytyczne) (+28% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-24% mocy umiejętności × szansa na trafienie krytyczne",
+                            "values": [
+                                -0.24
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "48% mocy umiejętności × szansa na trafienie krytyczne",
+                            "values": [
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-28% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                -0.28
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "56% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-24/-34/-44/-54/-64 × szansa na trafienie krytyczne",
+                            "values": [
+                                -24,
+                                -34,
+                                -44,
+                                -54,
+                                -64
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "48/68/88/108/128 × szansa na trafienie krytyczne",
+                            "values": [
+                                24,
+                                34,
+                                44,
+                                54,
+                                64
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/85/110/135/160 (+80% mocy umiejętności) (+70% dodatkowych obrażeń od ataku) (+24/34/44/54/64 × szansa na trafienie krytyczne) (+32% mocy umiejętności × szansa na trafienie krytyczne) (+28% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% mocy umiejętności",
+                                    "values": [
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-32% mocy umiejętności × szansa na trafienie krytyczne",
+                                    "values": [
+                                        -0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "64% mocy umiejętności × szansa na trafienie krytyczne",
+                                    "values": [
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-28% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne",
+                                    "values": [
+                                        -0.28
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "56% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne",
+                                    "values": [
+                                        0.28
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-24/-34/-44/-54/-64 × szansa na trafienie krytyczne",
+                                    "values": [
+                                        -24,
+                                        -34,
+                                        -44,
+                                        -54,
+                                        -64
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "48/68/88/108/128 × szansa na trafienie krytyczne",
+                                    "values": [
+                                        24,
+                                        34,
+                                        44,
+                                        54,
+                                        64
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir ciska bronią niczym bumerangiem, zadając 60/85/110/135/160 (+80% mocy umiejętności) (+70% dodatkowych obrażeń od ataku) (+24/34/44/54/64 × szansa na trafienie krytyczne) (+32% mocy umiejętności × szansa na trafienie krytyczne) (+28% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne) pkt. obrażeń wszystkim wrogom, przez których ten przeleci. Trafianie jednostek niebędących bohaterami zmniejsza obrażenia zadawane każdemu kolejnemu celowi, ale nie mogą one spaść poniżej 40%.",
+                    "markup": "Sivir ciska bronią niczym bumerangiem, zadając <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+80% mocy umiejętności) (+70% dodatkowych obrażeń od ataku) (+24/34/44/54/64 × szansa na trafienie krytyczne) (+32% mocy umiejętności × szansa na trafienie krytyczne) (+28% dodatkowych obrażeń od ataku × szansa na trafienie krytyczne)</number> pkt. obrażeń</physicalDamage> wszystkim wrogom, przez których ten przeleci. Trafianie jednostek niebędących bohaterami zmniejsza obrażenia zadawane każdemu kolejnemu celowi, ale nie mogą one spaść poniżej <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SivirQMissile",
+                    "speed": 1450,
+                    "width": 90,
+                    "castRange": [
+                        1250
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SivirW",
+            "name": "Rykoszet",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Następnych kilka podstawowych ataków Sivir zyska dodatkową prędkość ataku i odbije się między celami, z każdym odbiciem zadając coraz mniejsze obrażenia.",
+            "description": "Przez kolejne 4 sek. Sivir zyskuje 20/25/30/35/40% prędkości ataku, a jej ataki podstawowe zostają wzmocnione i mogą odbić się oraz trafić pobliskich wrogów, zadając im 40/42.5/45/47.5/50% obrażeń od ataku pkt. obrażeń fizycznych z każdym odbiciem (maksymalna liczba odbić: 8).\nJeśli atak trafi krytycznie, odbicie też wywoła trafienie krytyczne.",
+            "details": "Dla odbić priorytetem są nowe cele. Dopiero potem powracają do tych już trafionych. Każdy cel może zostać trafiony do dwóch razy.\nOdbicia zadają 65% obrażeń stworom.\nTa umiejętność wykańcza stwory z niskim zdrowiem.",
+            "markup": "Przez kolejne <number of=\"BuffDuration\">4</number> sek. Sivir zyskuje <attackSpeed><number of=\"RicochetAttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> prędkości ataku</attackSpeed>, a jej ataki podstawowe zostają wzmocnione i mogą odbić się oraz trafić pobliskich wrogów, zadając im <physicalDamage><number of=\"BounceDamage\">40/42.5/45/47.5/50% obrażeń od ataku</number> pkt. obrażeń fizycznych</physicalDamage> z każdym odbiciem (maksymalna liczba odbić: <number of=\"MaxBounces\">8</number>).<br><br>Jeśli atak trafi krytycznie, odbicie też wywoła trafienie krytyczne.",
+            "levelUp": [
+                {
+                    "name": "Prędkość ataku",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Całkowity współczynnik obrażeń od ataku",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "BounceADRatio": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "BounceAttacks": [
+                    3
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "MaxBounces": [
+                    8
+                ],
+                "MinionDamageMod": [
+                    0.65
+                ],
+                "RicochetAttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BounceDamage": {
+                    "text": "40/42.5/45/47.5/50% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/42.5/45/47.5/50% obrażeń od ataku",
+                            "values": [
+                                0.4,
+                                0.425,
+                                0.45,
+                                0.475,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FirstTargetDamage": {
+                    "text": "100% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "420/440/460/480/500% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "420/440/460/480/500% obrażeń od ataku",
+                            "values": [
+                                4.2,
+                                4.4,
+                                4.6,
+                                4.8,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "SivirE",
+            "name": "Tarcza Magii",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Tworzy magiczną barierę, która blokuje wrogą umiejętność użytą na Sivir. Otrzymuje zdrowie i przypływ prędkości ruchu, jeśli zaklęcie zostanie zablokowane.",
+            "description": "Sivir tworzy na 1.5 sek. magiczną barierę blokującą następną użytą na niej wrogą umiejętność. Jeśli umiejętność zostanie zablokowana, Sivir odzyskuje 60/65/70/75/80% obrażeń od ataku (+50% mocy umiejętności) pkt. zdrowia i aktywuje Zwinne Kroki.",
+            "details": "Tarcza blokuje zarówno umiejętności bohaterów, jak i przedmiotów.",
+            "markup": "Sivir tworzy na <number of=\"SpellShieldDuration\">1.5</number> sek. magiczną barierę blokującą następną użytą na niej wrogą umiejętność. Jeśli umiejętność zostanie zablokowana, Sivir odzyskuje <healing><number of=\"TotalHeal\">60/65/70/75/80% obrażeń od ataku (+50% mocy umiejętności)</number> pkt. zdrowia</healing> i aktywuje Zwinne Kroki.",
+            "levelUp": [
+                {
+                    "name": "Całkowity współczynnik obrażeń od ataku",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "24/22.5/21/19.5/18"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.5
+                ],
+                "HealRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "SpellShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "60/65/70/75/80% obrażeń od ataku (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/65/70/75/80% obrażeń od ataku",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "60/65/70/75/80% obrażeń od ataku (+120% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "60/65/70/75/80% obrażeń od ataku",
+                                    "values": [
+                                        0.6,
+                                        0.65,
+                                        0.7,
+                                        0.75,
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% mocy umiejętności",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir tworzy na 1.5 sek. magiczną barierę blokującą następną użytą na niej wrogą umiejętność. Jeśli umiejętność zostanie zablokowana, Sivir odzyskuje 60/65/70/75/80% obrażeń od ataku (+120% mocy umiejętności) pkt. zdrowia i aktywuje Zwinne Kroki.",
+                    "markup": "Sivir tworzy na <number of=\"SpellShieldDuration\">1.5</number> sek. magiczną barierę blokującą następną użytą na niej wrogą umiejętność. Jeśli umiejętność zostanie zablokowana, Sivir odzyskuje <healing><number of=\"TotalHeal\">60/65/70/75/80% obrażeń od ataku (+120% mocy umiejętności)</number> pkt. zdrowia</healing> i aktywuje Zwinne Kroki."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SivirR",
+            "name": "Wielkie Łowy",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Sivir prowadzi sojuszników do boju, na pewien czas zwiększając ich prędkość ruchu. Dodatkowo ataki Sivir skracają czasy odnowienia jej umiejętności.",
+            "description": "Sivir zwołuje pobliskich sojuszników, przyznając im 20/25/30% prędkości ruchu przez 8/10/12 sek.\nPodczas Wielkich Łowów ataki przeciwko bohaterom skracają czas odnowienia podstawowych umiejętności Sivir o 0.5 sek.\nUdział w zabójstwie wrogów, którym niedawno zadano obrażenia, odświeża czas trwania łowów.",
+            "markup": "Sivir zwołuje pobliskich sojuszników, przyznając im <speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">20/25/30%</number> prędkości ruchu</speed> przez <number of=\"UltDuration\">8/10/12</number> sek.<br><br>Podczas Wielkich Łowów ataki przeciwko bohaterom skracają czas odnowienia podstawowych umiejętności Sivir o <number of=\"AttackCooldownRefund\">0.5</number> sek.<br><br>Udział w zabójstwie wrogów, którym niedawno zadano obrażenia, odświeża czas trwania łowów.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Maks. prędkość ruchu",
+                    "text": "20/25/30%"
+                },
+                {
+                    "name": "Czas działania",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "AttackCooldownRefund": [
+                    0.5
+                ],
+                "AuraRange": [
+                    1000
+                ],
+                "BuffExtension": [
+                    8,
+                    10,
+                    12
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "HuntAttackSpeed": [
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "MaxMS": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MaxMSDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "MinMS": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "UltDuration": [
+                    8,
+                    10,
+                    12
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Efekty obszarowe",
+        "Atak podstawowy"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02147
+        }
+    ],
+    "attack": {
+        "castTime": 0.192,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SivirBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SivirCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack4"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

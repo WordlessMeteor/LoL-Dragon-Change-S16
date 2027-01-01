@@ -1,0 +1,827 @@
+{
+    "id": 119,
+    "alias": "Draven",
+    "name": "Дрейвен",
+    "title": "Блистательный палач",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/119.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 29,
+        "armorPerLevel": 4.5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 550,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 675,
+        "healthPerLevel": 104,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 361,
+        "manaPerLevel": 39,
+        "manaRegen": 1.61,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 330,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DravenPassive",
+            "name": "Лига Дрейвена",
+            "icon": "game/assets/characters/draven/hud/icons2d/draven_passive.png",
+            "ranks": 1,
+            "summary": "Дрейвен получает Обожание своих поклонников, когда ловит Вращающийся топор или убивает миньона или монстра, либо разрушает башню. Убийства вражеских чемпионов приносят Дрейвену награду в золоте, тем большую, чем больше Обожания у него есть.",
+            "description": "Дрейвен получает заряды (1), когда убивает бойца, не являющегося чемпионом, уничтожает башню или ловит Вращающийся топор.\nДрейвен получает 25 золота плюс еще 2 золота за заряд, когда убивает чемпиона. Умирая, Дрейвен теряет 50% зарядов.\nВсего золота получено: 1 за заряд\nНаибольшая награда: 1 за заряд",
+            "markup": "Дрейвен получает заряды (<number of=\"StackGain\">1</number>), когда убивает бойца, не являющегося чемпионом, уничтожает башню или ловит <keywordMajor>Вращающийся топор</keywordMajor>.<br><br>Дрейвен получает <number of=\"PassiveGoldBase\">25</number> золота плюс еще <number of=\"PassiveGoldPerStack\">2</number> золота за заряд, когда убивает чемпиона. Умирая, Дрейвен теряет <number of=\"PercentOfStacksLost\" unit=\"%\">50%</number> зарядов.<br><br>Всего золота получено: <statTracking><number of=\"DravenPassiveGoldEarned\">1 за заряд</number></statTracking><br>Наибольшая награда: <statTracking><number of=\"DravenPassiveHighestBounty\">1 за заряд</number></statTracking>",
+            "values": {
+                "CherryStackMultiplier": [
+                    5
+                ],
+                "CherryStacksPerRoundBeforeMultiplier": [
+                    10
+                ],
+                "PassiveGoldBase": [
+                    25
+                ],
+                "PassiveGoldPerStack": [
+                    2
+                ],
+                "PercentOfStacksLost": [
+                    50
+                ],
+                "StackGain": [
+                    1
+                ],
+                "StackGainEnemy": [
+                    10
+                ]
+            },
+            "formulas": {
+                "DravenPassiveGoldEarned": {
+                    "text": "1 за заряд",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 за заряд",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "DravenPassiveHighestBounty": {
+                    "text": "1 за заряд",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 за заряд",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveGoldBase": [
+                            40
+                        ],
+                        "PercentOfStacksLost": [
+                            30
+                        ]
+                    },
+                    "description": "Дрейвен получает заряды (1), когда убивает бойца, не являющегося чемпионом, уничтожает башню или ловит Вращающийся топор.\nДрейвен получает 40 золота плюс еще 2 золота за заряд, когда убивает чемпиона. Умирая, Дрейвен теряет 30% зарядов.\nВсего золота получено: 1 за заряд\nНаибольшая награда: 1 за заряд",
+                    "markup": "Дрейвен получает заряды (<number of=\"StackGain\">1</number>), когда убивает бойца, не являющегося чемпионом, уничтожает башню или ловит <keywordMajor>Вращающийся топор</keywordMajor>.<br><br>Дрейвен получает <number of=\"PassiveGoldBase\">40</number> золота плюс еще <number of=\"PassiveGoldPerStack\">2</number> золота за заряд, когда убивает чемпиона. Умирая, Дрейвен теряет <number of=\"PercentOfStacksLost\" unit=\"%\">30%</number> зарядов.<br><br>Всего золота получено: <statTracking><number of=\"DravenPassiveGoldEarned\">1 за заряд</number></statTracking><br>Наибольшая награда: <statTracking><number of=\"DravenPassiveHighestBounty\">1 за заряд</number></statTracking>"
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveGoldBase": [
+                            40
+                        ],
+                        "PercentOfStacksLost": [
+                            30
+                        ]
+                    },
+                    "description": "Дрейвен получает заряды (1), когда убивает бойца, не являющегося чемпионом, уничтожает башню или ловит Вращающийся топор.\nДрейвен получает 40 золота плюс еще 2 золота за заряд, когда убивает чемпиона. Умирая, Дрейвен теряет 30% зарядов.\nВсего золота получено: 1 за заряд\nНаибольшая награда: 1 за заряд",
+                    "markup": "Дрейвен получает заряды (<number of=\"StackGain\">1</number>), когда убивает бойца, не являющегося чемпионом, уничтожает башню или ловит <keywordMajor>Вращающийся топор</keywordMajor>.<br><br>Дрейвен получает <number of=\"PassiveGoldBase\">40</number> золота плюс еще <number of=\"PassiveGoldPerStack\">2</number> золота за заряд, когда убивает чемпиона. Умирая, Дрейвен теряет <number of=\"PercentOfStacksLost\" unit=\"%\">30%</number> зарядов.<br><br>Всего золота получено: <statTracking><number of=\"DravenPassiveGoldEarned\">1 за заряд</number></statTracking><br>Наибольшая награда: <statTracking><number of=\"DravenPassiveHighestBounty\">1 за заряд</number></statTracking>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "DravenSpinning",
+            "name": "Вращающийся топор",
+            "icon": "game/assets/characters/draven/hud/icons2d/draven_spinningaxe.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Мана",
+            "range": [
+                300
+            ],
+            "summary": "При следующей автоатаке Дрейвен бросает топор и наносит дополнительный физический урон врагу. Брошенный топор рикошетит от цели и подлетает высоко в воздух. Если Дрейвен ловит его, то снова использует при автоатаке. Дрейвен может использовать до двух топоров одновременно.",
+            "description": "Дрейвен подготавливает Вращающийся топор, и его следующая автоатака дополнительно наносит 40/45/50/55/60 (+75/85/95/105/115% доп. силы атаки) физического урона. Брошенный топор рикошетит от цели и подлетает в воздух. Если Дрейвен ловит его, он подготавливает еще один Вращающийся топор.\nДрейвен может иметь до двух Вращающихся топоров одновременно.",
+            "details": "Дрейвен лишается Вращающихся топоров, если не атакует в течение 6 сек. Когда Дрейвен атакует башни или строения, его Вращающиеся топоры не отскакивают.",
+            "markup": "Дрейвен подготавливает <keywordMajor>Вращающийся топор</keywordMajor>, и его следующая автоатака дополнительно наносит <physicalDamage><number of=\"TotalDamage\">40/45/50/55/60 (+75/85/95/105/115% доп. силы атаки)</number> физического урона</physicalDamage>. Брошенный топор рикошетит от цели и подлетает в воздух. Если Дрейвен ловит его, он подготавливает еще один <keywordMajor>Вращающийся топор</keywordMajor>.<br><br>Дрейвен может иметь до двух <keywordMajor>Вращающихся топоров</keywordMajor> одновременно.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Дополнительная сила атаки",
+                    "text": "0.75/0.85/0.95/1.05/1.15%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADScaling": [
+                    0.75,
+                    0.85,
+                    0.95,
+                    1.05,
+                    1.15
+                ],
+                "AxeDuration": [
+                    5.75
+                ],
+                "BaseDamage": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ],
+                "DurationTOOLTIP": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/45/50/55/60 (+75/85/95/105/115% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                45,
+                                50,
+                                55,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75/85/95/105/115% доп. силы атаки",
+                            "values": [
+                                0.75,
+                                0.85,
+                                0.95,
+                                1.05,
+                                1.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADScaling": [
+                            0.7,
+                            0.8,
+                            0.9,
+                            1,
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "40/45/50/55/60 (+70/80/90/100/110% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        45,
+                                        50,
+                                        55,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70/80/90/100/110% доп. силы атаки",
+                                    "values": [
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Дрейвен подготавливает Вращающийся топор, и его следующая автоатака дополнительно наносит 40/45/50/55/60 (+70/80/90/100/110% доп. силы атаки) физического урона. Брошенный топор рикошетит от цели и подлетает в воздух. Если Дрейвен ловит его, он подготавливает еще один Вращающийся топор.\nДрейвен может иметь до двух Вращающихся топоров одновременно.",
+                    "markup": "Дрейвен подготавливает <keywordMajor>Вращающийся топор</keywordMajor>, и его следующая автоатака дополнительно наносит <physicalDamage><number of=\"TotalDamage\">40/45/50/55/60 (+70/80/90/100/110% доп. силы атаки)</number> физического урона</physicalDamage>. Брошенный топор рикошетит от цели и подлетает в воздух. Если Дрейвен ловит его, он подготавливает еще один <keywordMajor>Вращающийся топор</keywordMajor>.<br><br>Дрейвен может иметь до двух <keywordMajor>Вращающихся топоров</keywordMajor> одновременно."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "DravenSpinningAttack",
+                    "speed": 1700,
+                    "castRange": [
+                        387.5
+                    ]
+                },
+                {
+                    "spell": "DravenSpinningAttack2",
+                    "speed": 1700,
+                    "castRange": [
+                        387.5
+                    ]
+                },
+                {
+                    "spell": "DravenSpinningAttack2Crit",
+                    "speed": 1700,
+                    "castRange": [
+                        387.5
+                    ]
+                },
+                {
+                    "spell": "DravenSpinningAttackCrit",
+                    "speed": 1700,
+                    "castRange": [
+                        387.5
+                    ]
+                },
+                {
+                    "spell": "DravenSpinningReturn",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 1.2,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "DravenSpinningReturnCatch",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.8666,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "DravenSpinningReturnLeftAxe",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 1.2,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DravenFury",
+            "name": "Прилив крови",
+            "icon": "game/assets/characters/draven/hud/icons2d/draven_bloodrage.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                35,
+                30,
+                25,
+                20
+            ],
+            "costText": "40/35/30/25/20 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Дрейвен увеличивает скорость передвижения (ускорение быстро уменьшается в течение действия умения) и скорость атаки. Подхват Вращающегося топора обнуляет время перезарядки умения.",
+            "description": "Дрейвен получает призрачность, 50/55/60/65/70% скорости передвижения (бонус снижается в течение 1.5 сек.) и 20/25/30/35/40% скорости атаки на 3 сек.\nКогда Дрейвен ловит Вращающийся топор, перезарядка этого умения сбрасывается.",
+            "details": "Призрачность позволяет проходить сквозь других бойцов.",
+            "markup": "Дрейвен получает призрачность, <speed><number of=\"Temp_MSMod\" unit=\"%\">50/55/60/65/70%</number> скорости передвижения</speed> (бонус снижается в течение <number of=\"Temp_MSDuration\">1.5</number> сек.) и <attackSpeed><number of=\"Temp_AS\" unit=\"%\">20/25/30/35/40%</number> скорости атаки</attackSpeed> на <number of=\"Temp_ASDuration\">3</number> сек.<br><br>Когда Дрейвен ловит <keywordMajor>Вращающийся топор</keywordMajor>, перезарядка этого умения сбрасывается.",
+            "levelUp": [
+                {
+                    "name": "Скорость передвижения",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Скорость атаки",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "40/35/30/25/20"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "MoveSpeed": [
+                    0.5,
+                    0.55,
+                    0.6,
+                    0.65,
+                    0.7
+                ],
+                "MoveSpeedDuration": [
+                    1.5
+                ],
+                "Temp_AS": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "Temp_ASDuration": [
+                    3
+                ],
+                "Temp_MSDecay": [
+                    -0.062,
+                    -0.069,
+                    -0.075,
+                    -0.081,
+                    -0.087
+                ],
+                "Temp_MSDuration": [
+                    1.5
+                ],
+                "Temp_MSMod": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "DravenDoubleShot",
+            "name": "Расходимся!",
+            "icon": "game/assets/characters/draven/hud/icons2d/draven_twinaxe.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Мана",
+            "range": [
+                1050
+            ],
+            "summary": "Дрейвен бросает свои топоры, которые наносят физический урон, отбрасывают в сторону и замедляют всех врагов на своем пути.",
+            "description": "Дрейвен бросает свои топоры боком, нанося 75/110/145/180/215 (+50% доп. силы атаки) ед. физ. урона врагам, а также отбрасывая их и замедляя на 20/25/30/35/40% на 2 сек.",
+            "markup": "Дрейвен бросает свои топоры боком, нанося <physicalDamage><number of=\"TotalDamage\">75/110/145/180/215 (+50% доп. силы атаки)</number> ед. физ. урона</physicalDamage> врагам, а также <status>отбрасывая</status> их и <status>замедляя</status> на <number of=\"SlowAmount\" unit=\"%\">20/25/30/35/40%</number> на <number of=\"SlowDuration\">2</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "KnockbackDuration": [
+                    0.5
+                ],
+                "SlowAmount": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/110/145/180/215 (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "DravenDoubleShotMissile",
+                    "speed": 1400,
+                    "width": 130,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DravenRCast",
+            "name": "Кружащаяся смерть",
+            "icon": "game/assets/characters/draven/hud/icons2d/draven_whirlingdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                20000
+            ],
+            "summary": "Дрейвен с силой швыряет два массивных топора, которые наносят физический урон всем врагам на своем пути. Топоры меняют направление движения на обратное и возвращаются к Дрейвену после поражения вражеского чемпиона. Дрейвен может активировать умение повторно, чтобы заставить их вернуться раньше. Топоры наносят меньше урона каждому последующему врагу (при смене направления уменьшение урона сбрасывается). Если у врага остается меньше здоровья, чем текущее количество зарядов Обожания, Дрейвен добивает его.",
+            "description": "Дрейвен кидает два больших топора, которые наносят 200/300/400 (+110/130/150% доп. силы атаки) физического урона. При поражении вражеского чемпиона или повторном применении умения топоры разворачиваются и возвращаются к Дрейвену. Топоры наносят на 5% меньше урона за каждого пораженного врага (минимальный урон - 50%).\nЕсли после поражения умением Кружащаяся смерть у вражеского чемпиона остается меньше здоровья, чем 100% от текущего количества зарядов умения Лига Дрейвена (1 за заряд), Дрейвен добивает его.",
+            "details": "Когда топоры разворачиваются, уменьшение урона сбрасывается.\nКружащиеся добивания от Лиги Дрейвена: @f1@",
+            "markup": "Дрейвен кидает два больших топора, которые наносят <physicalDamage><number of=\"RCalculatedDamage\">200/300/400 (+110/130/150% доп. силы атаки)</number> физического урона</physicalDamage>. При поражении вражеского чемпиона или <recast>повторном применении</recast> умения топоры разворачиваются и возвращаются к Дрейвену. Топоры наносят на <number of=\"RDamageReductionPerHit\" times=\"100\" unit=\"%\">5%</number> меньше урона за каждого пораженного врага (минимальный урон - <number of=\"RMinDamagePercent\" unit=\"%\">50%</number>).<br><br>Если после поражения умением <keywordMajor>Кружащаяся смерть</keywordMajor> у вражеского чемпиона остается меньше здоровья, чем <number of=\"RPassiveStacksCoefficient\" times=\"100\" unit=\"%\">100%</number> от текущего количества зарядов умения <keywordMajor>Лига Дрейвена</keywordMajor> (<number of=\"RPassiveTrueDamage\">1 за заряд</number>), Дрейвен добивает его.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "100/90/80"
+                },
+                {
+                    "name": "Коэффициент от доп. силы атаки",
+                    "text": "110/130/150%"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RCoefficient": [
+                    1.1,
+                    1.3,
+                    1.5
+                ],
+                "RDamageReductionPerHit": [
+                    0.05
+                ],
+                "RMinDamagePercent": [
+                    50
+                ],
+                "RPassiveStacksCoefficient": [
+                    1
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "200/300/400 (+110/130/150% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110/130/150% доп. силы атаки",
+                            "values": [
+                                1.1,
+                                1.3,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "RPassiveTrueDamage": {
+                    "text": "1 за заряд",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 за заряд",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "DravenR",
+                    "movement": "slowing",
+                    "speed": 2000,
+                    "width": 160,
+                    "minSpeed": 2000,
+                    "maxSpeed": 2000,
+                    "acceleration": 4500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Автоатаки",
+        "Взрывной"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02019
+        }
+    ],
+    "attack": {
+        "castTime": 0.22996159,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DravenBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.23,
+            "totalTime": 1.473,
+            "spellSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "DravenCritAttack",
+            "spellSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "DravenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "DravenAttackP_L",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "DravenAttackP_R",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

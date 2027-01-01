@@ -1,0 +1,1223 @@
+{
+    "id": 233,
+    "alias": "Briar",
+    "name": "Briar",
+    "title": "Faim insatiable",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/233.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4.5,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.669,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 95,
+        "healthRegen": 0,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BriarP",
+            "name": "Malédiction écarlate",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarp.png",
+            "ranks": 1,
+            "summary": "Les attaques et compétences de Briar infligent un saignement cumulable qui la soigne d'une partie des dégâts qu'il inflige. Du fait de sa faim permanente, Briar manque de régénération naturelle des PV, mais moins elle a de PV, plus ses soins sont renforcés.",
+            "description": "Les attaques et les compétences de Briar infligent un saignement pendant 5 sec (cumulable 5 fois). Le saignement inflige 10–50 (Niveau 1–18) (+50% dégâts d'attaque supplémentaires) à 20–100 (Niveau 1–18) (+100% dégâts d'attaque supplémentaires) pts de dégâts physiques en fonction du nombre d'effets cumulés et rend des PV à Briar qui sont équivalents à 25% des dégâts avant mitigation.\nBriar augmente ses soins de jusqu'à 40% (+2.5% / 100 PV supplémentaires) en fonction de ses PV manquants. Briar n'a aucune régénération de base des PV et lancer ses compétences lui coûte 5% de ses PV actuels.",
+            "details": "À la mort d'un ennemi qui saigne, Briar récupère des PV équivalents à 125% des dégâts de saignement restants.",
+            "markup": "Les attaques et les compétences de Briar infligent un saignement pendant <number of=\"BleedDuration\">5</number> sec (cumulable <number of=\"MaxBleedStacks\">5</number> fois). Le saignement inflige <physicalDamage><number of=\"BleedDamageOverDurationTooltip\">10–50 (Niveau 1–18) (+50% dégâts d'attaque supplémentaires)</number> à <number of=\"BleedMaxDamageOverDurationTooltip\">20–100 (Niveau 1–18) (+100% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> en fonction du nombre d'effets cumulés et <healing>rend des PV à Briar qui sont équivalents à <number of=\"HealPercent\" times=\"100\" unit=\"%\">25%</number> des dégâts avant mitigation</healing>.<br><br>Briar augmente ses <healing>soins</healing> de jusqu'à <health><number of=\"TotalHealPerMissingHPPercentTooltip\" unit=\"%\">40% (+2.5% / 100 PV supplémentaires)</number></health> en fonction de ses PV manquants. Briar n'a aucune régénération de base des PV et lancer ses compétences lui coûte <font color='#CC3300'><number of=\"CurrentHealthPercentCost\" times=\"100\" unit=\"%\">5%</number> de ses PV actuels</font>.<br>",
+            "values": {
+                "BleedDuration": [
+                    5
+                ],
+                "BleedPercentAdd": [
+                    0.25
+                ],
+                "BleedTickRate": [
+                    0.5
+                ],
+                "CurrentHealthPercentCost": [
+                    0.05
+                ],
+                "HealPercent": [
+                    0.25
+                ],
+                "HealShieldPerMissingHPPercent": [
+                    0.4
+                ],
+                "MaxBleedStacks": [
+                    5
+                ],
+                "PercentOfBleedHealedOnKill": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "BleedDamageOverDurationTooltip": {
+                    "text": "10–50 (Niveau 1–18) (+50% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BleedMaxDamageOverDurationTooltip": {
+                    "text": "20–100 (Niveau 1–18) (+100% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                24.7059,
+                                29.4118,
+                                34.1176,
+                                38.8235,
+                                43.5294,
+                                48.2353,
+                                52.9412,
+                                57.6471,
+                                62.3529,
+                                67.0588,
+                                71.7647,
+                                76.4706,
+                                81.1765,
+                                85.8824,
+                                90.5882,
+                                95.2941,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealPerMissingHPPercentTooltip": {
+                    "text": "40 (+2.5% PV supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% PV supplémentaires",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "{15da76ad}": {
+                    "text": "2–10 (Niveau 1–18) (+10% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2.47059,
+                                2.94118,
+                                3.41176,
+                                3.88235,
+                                4.35294,
+                                4.82353,
+                                5.29412,
+                                5.76471,
+                                6.23529,
+                                6.70588,
+                                7.17647,
+                                7.64706,
+                                8.11765,
+                                8.58824,
+                                9.05882,
+                                9.52941,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b38f3487}": {
+                    "text": "0.4 (+0.025% PV supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.025% PV supplémentaires",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                },
+                "{f06e5a79}": {
+                    "text": "6–30 (Niveau 1–18) (+30% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                7.41176,
+                                8.82353,
+                                10.2353,
+                                11.6471,
+                                13.0588,
+                                14.4706,
+                                15.8824,
+                                17.2941,
+                                18.7059,
+                                20.1176,
+                                21.5294,
+                                22.9412,
+                                24.3529,
+                                25.7647,
+                                27.1765,
+                                28.5882,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealShieldPerMissingHPPercent": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealPerMissingHPPercentTooltip": {
+                            "text": "35 (+2.5% PV supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "2.5% PV supplémentaires",
+                                    "values": [
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b38f3487}": {
+                            "text": "0.35 (+0.025% PV supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.025% PV supplémentaires",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Les attaques et les compétences de Briar infligent un saignement pendant 5 sec (cumulable 5 fois). Le saignement inflige 10–50 (Niveau 1–18) (+50% dégâts d'attaque supplémentaires) à 20–100 (Niveau 1–18) (+100% dégâts d'attaque supplémentaires) pts de dégâts physiques en fonction du nombre d'effets cumulés et rend des PV à Briar qui sont équivalents à 25% des dégâts avant mitigation.\nBriar augmente ses soins de jusqu'à 35% (+2.5% / 100 PV supplémentaires) en fonction de ses PV manquants. Briar n'a aucune régénération de base des PV et lancer ses compétences lui coûte 5% de ses PV actuels.",
+                    "markup": "Les attaques et les compétences de Briar infligent un saignement pendant <number of=\"BleedDuration\">5</number> sec (cumulable <number of=\"MaxBleedStacks\">5</number> fois). Le saignement inflige <physicalDamage><number of=\"BleedDamageOverDurationTooltip\">10–50 (Niveau 1–18) (+50% dégâts d'attaque supplémentaires)</number> à <number of=\"BleedMaxDamageOverDurationTooltip\">20–100 (Niveau 1–18) (+100% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> en fonction du nombre d'effets cumulés et <healing>rend des PV à Briar qui sont équivalents à <number of=\"HealPercent\" times=\"100\" unit=\"%\">25%</number> des dégâts avant mitigation</healing>.<br><br>Briar augmente ses <healing>soins</healing> de jusqu'à <health><number of=\"TotalHealPerMissingHPPercentTooltip\" unit=\"%\">35% (+2.5% / 100 PV supplémentaires)</number></health> en fonction de ses PV manquants. Briar n'a aucune régénération de base des PV et lancer ses compétences lui coûte <font color='#CC3300'><number of=\"CurrentHealthPercentCost\" times=\"100\" unit=\"%\">5%</number> de ses PV actuels</font>.<br>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BriarQ",
+            "name": "À table !",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Coûte 5% des PV actuels.",
+            "range": [
+                475
+            ],
+            "summary": "Briar bondit sur une unité, et frappe les ennemis avec un méchant coup de pied, les étourdissant et brisant leur armure.",
+            "description": "Briar bondit sur une cible, l'étourdissant pendant 0.85 sec, lui infligeant 60/85/110/135/160 (+60% AP) (+60% dégâts d'attaque supplémentaires) pts de dégâts physiques et réduisant son armure et sa résistance magique de 10/12.5/15/17.5/20% pendant 5 sec.\nSous l'effet de Folie sanguinaire, Briar ne priorise plus les champions si la compétence vise un sbire ou un monstre.",
+            "details": "Cette compétence applique les effets à l'impact.",
+            "markup": "Briar bondit sur une cible, l'<status>étourdissant</status> pendant <number of=\"StunDuration\">0.85</number> sec, lui infligeant <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% AP) (+60% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> et réduisant son <scaleArmor>armure</scaleArmor> et sa <scaleMR>résistance magique</scaleMR> de <number of=\"ShredPercent\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number> pendant <number of=\"ShredDuration\">5</number> sec.<br><br><rules>Sous l'effet de <keywordMajor>Folie sanguinaire</keywordMajor>, Briar ne priorise plus les champions si la compétence vise un sbire ou un monstre.</rules>",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Réduction d'armure et de résistance magique",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DashSpeedBase": [
+                    600
+                ],
+                "ExtraDashSpeedBasedOnDistance": [
+                    300
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "ShredPercent": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "StunDuration": [
+                    0.85
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% AP) (+60% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShredPercent": [
+                            0.08,
+                            0.1,
+                            0.12,
+                            0.14,
+                            0.16
+                        ],
+                        "StunDuration": [
+                            0.5
+                        ]
+                    },
+                    "description": "Briar bondit sur une cible, l'étourdissant pendant 0.5 sec, lui infligeant 60/85/110/135/160 (+60% AP) (+60% dégâts d'attaque supplémentaires) pts de dégâts physiques et réduisant son armure et sa résistance magique de 8/10/12/14/16% pendant 5 sec.\nSous l'effet de Folie sanguinaire, Briar ne priorise plus les champions si la compétence vise un sbire ou un monstre.",
+                    "markup": "Briar bondit sur une cible, l'<status>étourdissant</status> pendant <number of=\"StunDuration\">0.5</number> sec, lui infligeant <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% AP) (+60% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> et réduisant son <scaleArmor>armure</scaleArmor> et sa <scaleMR>résistance magique</scaleMR> de <number of=\"ShredPercent\" times=\"100\" unit=\"%\">8/10/12/14/16%</number> pendant <number of=\"ShredDuration\">5</number> sec.<br><br><rules>Sous l'effet de <keywordMajor>Folie sanguinaire</keywordMajor>, Briar ne priorise plus les champions si la compétence vise un sbire ou un monstre.</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BriarW",
+            "name": "Folie sanguinaire / Juste un croc",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "costText": "Coûte 5% des PV actuels.",
+            "range": [
+                350
+            ],
+            "summary": "Briar bondit en avant et fait éclater son pilori. Elle succombe à la Folie sanguinaire et poursuit sans relâche l'ennemi le plus proche (en priorisant les champions). Sous l'effet de la frénésie, ses vitesses de déplacement et d'attaque augmentent et ses attaques infligent des dégâts de zone autour de sa cible.\nBriar peut réactiver la compétence pour prendre un CROC sur sa cible à sa prochaine attaque, ce qui inflige des dégâts supplémentaires en fonction des PV manquants et soigne Briar proportionnellement aux dégâts qu'elle inflige.",
+            "description": "Briar bondit et entre dans une Folie sanguinaire. Elle applique une provocation sur elle-même contre l'ennemi le plus proche pendant 5 sec, en priorisant les champions. Tant qu'elle est dans une Folie sanguinaire, elle gagne +55/65/75/85/95% de vitesse d'attaque et +24/33/42/51/60% de vitesse de déplacement, et ses attaques infligent 60/70/80/90/100% AD pts de dégâts physiques aux ennemis autour de sa cible.\nBriar peut relancer cette compétence pour renforcer sa prochaine attaque. Cela inflige 5/20/35/50/65 (+105% AD) + 9% (+2.5% / 100 dégâts d'attaque supplémentaires) des PV manquants en dégâts physiques et rend à Briar des PV équivalents à 5% PV max + 24/28/32/36/40% des dégâts infligés.",
+            "details": "La morsure inflige 10% de dégâts augmentés aux sbires et aux monstres (max 400 des PV manquants en dégâts).\nCette compétence ne supprime et ne remplace pas la Folie sanguinaire renforcée de Vol mortel.",
+            "markup": "Briar bondit et entre dans une <keywordMajor>Folie sanguinaire</keywordMajor>. Elle applique une provocation sur elle-même contre l'ennemi le plus proche pendant <number of=\"BerserkDuration\">5</number> sec, en priorisant les champions. Tant qu'elle est dans une <keywordMajor>Folie sanguinaire</keywordMajor>, elle gagne <attackSpeed>+<number of=\"BerserkAS\" times=\"100\" unit=\"%\">55/65/75/85/95%</number> de vitesse d'attaque</attackSpeed> et <speed>+<number of=\"BerserkMS\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> de vitesse de déplacement</speed>, et ses attaques infligent <physicalDamage><number of=\"TotalAoEDamage\">60/70/80/90/100% AD</number> pts de dégâts physiques</physicalDamage> aux ennemis autour de sa cible.<br><br>Briar peut <recast>relancer</recast> cette compétence pour renforcer sa prochaine attaque. Cela inflige <physicalDamage><number of=\"TotalAttackBonusDamage\">5/20/35/50/65 (+105% AD)</number> + <number of=\"TotalAttackPercentMissingHealth\" unit=\"%\">9% (+2.5% / 100 dégâts d'attaque supplémentaires)</number> des PV manquants en dégâts physiques</physicalDamage> et <healing>rend à Briar des PV équivalents à <number of=\"AttackMaxHPHeal\">5% PV max</number> + <number of=\"AttackHealPercent\" times=\"100\" unit=\"%\">24/28/32/36/40%</number> des dégâts infligés</healing>.<br>",
+            "levelUp": [
+                {
+                    "name": "Vitesse d'attaque",
+                    "text": "55/65/75/85/95%"
+                },
+                {
+                    "name": "Vitesse de déplacement",
+                    "text": "24/33/42/51/60%"
+                },
+                {
+                    "name": "Ratio des dégâts de zone en fonction des dégâts d'attaque",
+                    "text": "60/70/80/90/100%"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "5/20/35/50/65"
+                },
+                {
+                    "name": "Soins",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AoEAttackDamagePercent": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "AoEAttackRadius": [
+                    275
+                ],
+                "AttackBonusDamage": [
+                    5,
+                    20,
+                    35,
+                    50,
+                    65
+                ],
+                "AttackHealPercent": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ],
+                "AttackPercentMissingHealth": [
+                    9
+                ],
+                "BerserkAS": [
+                    0.55,
+                    0.65,
+                    0.75,
+                    0.85,
+                    0.95
+                ],
+                "BerserkDuration": [
+                    5
+                ],
+                "BerserkMS": [
+                    0.24,
+                    0.33,
+                    0.42,
+                    0.51,
+                    0.6
+                ],
+                "DashSpeed": [
+                    1200
+                ],
+                "MaxDashDistance": [
+                    300
+                ],
+                "MaxMonsterDamage": [
+                    400
+                ],
+                "MaxRangeOverWalls": [
+                    650
+                ],
+                "MinDashDistance": [
+                    75
+                ],
+                "MonsterAndMinionPercentMod": [
+                    0.1
+                ],
+                "TauntRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "AttackMaxHPHeal": {
+                    "text": "5% PV max",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% PV max",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalAoEDamage": {
+                    "text": "60/70/80/90/100% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/70/80/90/100% AD",
+                            "values": [
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.9,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackBonusDamage": {
+                    "text": "5/20/35/50/65 (+105% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                20,
+                                35,
+                                50,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% AD",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackPercentMissingHealth": {
+                    "text": "9 (+2.5% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BerserkAS": [
+                            0.5,
+                            0.6,
+                            0.7,
+                            0.8,
+                            0.9
+                        ]
+                    },
+                    "description": "Briar bondit et entre dans une Folie sanguinaire. Elle applique une provocation sur elle-même contre l'ennemi le plus proche pendant 5 sec, en priorisant les champions. Tant qu'elle est dans une Folie sanguinaire, elle gagne +50/60/70/80/90% de vitesse d'attaque et +24/33/42/51/60% de vitesse de déplacement, et ses attaques infligent 60/70/80/90/100% AD pts de dégâts physiques aux ennemis autour de sa cible.\nBriar peut relancer cette compétence pour renforcer sa prochaine attaque. Cela inflige 5/20/35/50/65 (+105% AD) + 9% (+2.5% / 100 dégâts d'attaque supplémentaires) des PV manquants en dégâts physiques et rend à Briar des PV équivalents à 5% PV max + 24/28/32/36/40% des dégâts infligés.",
+                    "markup": "Briar bondit et entre dans une <keywordMajor>Folie sanguinaire</keywordMajor>. Elle applique une provocation sur elle-même contre l'ennemi le plus proche pendant <number of=\"BerserkDuration\">5</number> sec, en priorisant les champions. Tant qu'elle est dans une <keywordMajor>Folie sanguinaire</keywordMajor>, elle gagne <attackSpeed>+<number of=\"BerserkAS\" times=\"100\" unit=\"%\">50/60/70/80/90%</number> de vitesse d'attaque</attackSpeed> et <speed>+<number of=\"BerserkMS\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> de vitesse de déplacement</speed>, et ses attaques infligent <physicalDamage><number of=\"TotalAoEDamage\">60/70/80/90/100% AD</number> pts de dégâts physiques</physicalDamage> aux ennemis autour de sa cible.<br><br>Briar peut <recast>relancer</recast> cette compétence pour renforcer sa prochaine attaque. Cela inflige <physicalDamage><number of=\"TotalAttackBonusDamage\">5/20/35/50/65 (+105% AD)</number> + <number of=\"TotalAttackPercentMissingHealth\" unit=\"%\">9% (+2.5% / 100 dégâts d'attaque supplémentaires)</number> des PV manquants en dégâts physiques</physicalDamage> et <healing>rend à Briar des PV équivalents à <number of=\"AttackMaxHPHeal\">5% PV max</number> + <number of=\"AttackHealPercent\" times=\"100\" unit=\"%\">24/28/32/36/40%</number> des dégâts infligés</healing>.<br>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BriarE",
+            "name": "Cri sanglant",
+            "icon": "game/assets/characters/briar/hud/icons2d/briare.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "costText": "Coûte 5% des PV actuels.",
+            "summary": "Briar récupère ses esprits, se libère de la Folie sanguinaire et canalise son énergie dans un puissant cri qui inflige des dégâts et ralentit les ennemis. Lorsqu'elle charge son cri, les dégâts qu'elle subit sont réduits et elle se soigne d'une partie de ses PV max. Un cri entièrement chargé repousse les ennemis, inflige des dégâts supplémentaires et étourdit ceux qui touchent un mur.",
+            "description": "Début de la charge : Briar sort de sa Folie sanguinaire et rassemble de l'énergie, ce qui réduit les dégâts qu'elle subit de 35% et lui rend 10/11.5/13/14.5/16% PV max PV en 1 sec.\nRelâchement : Briar pousse un cri qui inflige jusqu'à 80/115/150/185/220 (+100% AP) (+100% dégâts d'attaque supplémentaires) pts de dégâts magiques aux ennemis en fonction de la durée de la charge et les ralentit de 80% pendant 0.5 sec. Lorsque le cri est entièrement chargé, il repousse les ennemis, infligeant 120/185/250/315/380 (+240% AP) (+200% dégâts d'attaque supplémentaires) pts de dégâts magiques à ceux qui touchent un mur et les étourdissant pendant 1.5 sec.",
+            "markup": "<charge>Début de la charge</charge> : Briar sort de sa <keywordMajor>Folie sanguinaire</keywordMajor> et rassemble de l'énergie, ce qui réduit les dégâts qu'elle subit de <number of=\"DRPercent\" unit=\"%\">35%</number> et lui rend <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% PV max</number> PV</healing> en 1 sec.<br><br><release>Relâchement</release> : Briar pousse un cri qui inflige jusqu'à <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% AP) (+100% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> aux ennemis en fonction de la durée de la charge et les <status>ralentit</status> de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> pendant <number of=\"SlowDuration\">0.5</number> sec. Lorsque le cri est entièrement chargé, il <status>repousse</status> les ennemis, infligeant <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% AP) (+200% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> à ceux qui touchent un mur et les <status>étourdissant</status> pendant <number of=\"WallStunDuration\">1.5</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Dégâts supplémentaires",
+                    "text": "120/185/250/315/380"
+                },
+                {
+                    "name": "Ratio de soins",
+                    "text": "10/11.5/13/14.5/16%"
+                }
+            ],
+            "values": {
+                "DRPercent": [
+                    35
+                ],
+                "HealHPPercent": [
+                    0.1,
+                    0.115,
+                    0.13,
+                    0.145,
+                    0.16
+                ],
+                "KnockbackDistance": [
+                    575
+                ],
+                "MaxBaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "MaxMissileRange": [
+                    600
+                ],
+                "MinMissileRange": [
+                    400
+                ],
+                "RKnockTowardsSpeed": [
+                    1800
+                ],
+                "RKnockupDuration": [
+                    0.5
+                ],
+                "RKnockupHeight": [
+                    2
+                ],
+                "RectangleDistanceBehindCaster": [
+                    100
+                ],
+                "RectangleDistanceInFrontOfCaster": [
+                    10
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ],
+                "WallHitBaseDamage": [
+                    120,
+                    185,
+                    250,
+                    315,
+                    380
+                ],
+                "WallStunDuration": [
+                    1.5
+                ],
+                "Width": [
+                    380
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/115/150/185/220 (+100% AP) (+100% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PercentMaxHPHeal": {
+                    "text": "10/11.5/13/14.5/16% PV max",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10/11.5/13/14.5/16% PV max",
+                            "values": [
+                                0.1,
+                                0.115,
+                                0.13,
+                                0.145,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "WallHitDamage": {
+                    "text": "120/185/250/315/380 (+240% AP) (+200% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                185,
+                                250,
+                                315,
+                                380
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "240% AP",
+                            "values": [
+                                2.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% dégâts d'attaque supplémentaires",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "DRPercent": [
+                            55
+                        ]
+                    },
+                    "description": "Début de la charge : Briar sort de sa Folie sanguinaire et rassemble de l'énergie, ce qui réduit les dégâts qu'elle subit de 55% et lui rend 10/11.5/13/14.5/16% PV max PV en 1 sec.\nRelâchement : Briar pousse un cri qui inflige jusqu'à 80/115/150/185/220 (+100% AP) (+100% dégâts d'attaque supplémentaires) pts de dégâts magiques aux ennemis en fonction de la durée de la charge et les ralentit de 80% pendant 0.5 sec. Lorsque le cri est entièrement chargé, il repousse les ennemis, infligeant 120/185/250/315/380 (+240% AP) (+200% dégâts d'attaque supplémentaires) pts de dégâts magiques à ceux qui touchent un mur et les étourdissant pendant 1.5 sec.",
+                    "markup": "<charge>Début de la charge</charge> : Briar sort de sa <keywordMajor>Folie sanguinaire</keywordMajor> et rassemble de l'énergie, ce qui réduit les dégâts qu'elle subit de <number of=\"DRPercent\" unit=\"%\">55%</number> et lui rend <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% PV max</number> PV</healing> en 1 sec.<br><br><release>Relâchement</release> : Briar pousse un cri qui inflige jusqu'à <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% AP) (+100% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> aux ennemis en fonction de la durée de la charge et les <status>ralentit</status> de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> pendant <number of=\"SlowDuration\">0.5</number> sec. Lorsque le cri est entièrement chargé, il <status>repousse</status> les ennemis, infligeant <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% AP) (+200% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> à ceux qui touchent un mur et les <status>étourdissant</status> pendant <number of=\"WallStunDuration\">1.5</number> sec."
+                },
+                "KIWI": {
+                    "values": {
+                        "DRPercent": [
+                            55
+                        ]
+                    },
+                    "description": "Début de la charge : Briar sort de sa Folie sanguinaire et rassemble de l'énergie, ce qui réduit les dégâts qu'elle subit de 55% et lui rend 10/11.5/13/14.5/16% PV max PV en 1 sec.\nRelâchement : Briar pousse un cri qui inflige jusqu'à 80/115/150/185/220 (+100% AP) (+100% dégâts d'attaque supplémentaires) pts de dégâts magiques aux ennemis en fonction de la durée de la charge et les ralentit de 80% pendant 0.5 sec. Lorsque le cri est entièrement chargé, il repousse les ennemis, infligeant 120/185/250/315/380 (+240% AP) (+200% dégâts d'attaque supplémentaires) pts de dégâts magiques à ceux qui touchent un mur et les étourdissant pendant 1.5 sec.",
+                    "markup": "<charge>Début de la charge</charge> : Briar sort de sa <keywordMajor>Folie sanguinaire</keywordMajor> et rassemble de l'énergie, ce qui réduit les dégâts qu'elle subit de <number of=\"DRPercent\" unit=\"%\">55%</number> et lui rend <healing><number of=\"PercentMaxHPHeal\">10/11.5/13/14.5/16% PV max</number> PV</healing> en 1 sec.<br><br><release>Relâchement</release> : Briar pousse un cri qui inflige jusqu'à <magicDamage><number of=\"Damage\">80/115/150/185/220 (+100% AP) (+100% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> aux ennemis en fonction de la durée de la charge et les <status>ralentit</status> de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> pendant <number of=\"SlowDuration\">0.5</number> sec. Lorsque le cri est entièrement chargé, il <status>repousse</status> les ennemis, infligeant <magicDamage><number of=\"WallHitDamage\">120/185/250/315/380 (+240% AP) (+200% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> à ceux qui touchent un mur et les <status>étourdissant</status> pendant <number of=\"WallStunDuration\">1.5</number> sec."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "BriarEMis",
+                    "speed": 1900,
+                    "width": 190,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BriarEMisStrong",
+                    "speed": 1900,
+                    "width": 190,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BriarR",
+            "name": "Vol mortel",
+            "icon": "game/assets/characters/briar/hud/icons2d/briarr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Coûte 5% des PV actuels.",
+            "range": [
+                12000
+            ],
+            "summary": "Briar lance l'hémolithe de son pilori à travers la carte, marquant le premier champion ennemi touché comme sa proie. Briar vole jusqu'à lui, effrayant les autres ennemis proches à son arrivée, et entre dans un état d'hémomanie complète. Elle pourchasse sa proie jusqu'à la mort. Elle gagne les avantages de Folie sanguinaire ainsi que de l'armure, de la résistance magique, du vol de vie et de la vitesse de déplacement supplémentaires.",
+            "description": "Briar lance l'hémolithe de son pilori à travers la carte et s'envole jusqu'au premier ennemi touché par la gemme, le marquant comme sa proie. Lorsqu'elle atterrit, elle inflige 150/250/350 (+130% AP) pts de dégâts magiques à tout ce qui l'entoure et oblige les ennemis qui ne sont pas sa proie à fuir pendant 1.5 sec. Elle rentre ensuite dans une Folie sanguinaire et pourchasse sa proie jusqu'à la mort. Pendant la durée de l'effet, elle gagne +20% AD armure et résistance magique, +10/15/20% de vol de vie et +10/20/30% de vitesse de déplacement bonus.",
+            "details": "Lorsque l'hémolithe frappe un ennemi, elle interrompt toute compétence canalisée. Briar gagne une vision pure de sa proie.",
+            "markup": "Briar lance l'hémolithe de son pilori à travers la carte et s'envole jusqu'au premier ennemi touché par la gemme, le marquant comme sa proie. Lorsqu'elle atterrit, elle inflige <magicDamage><number of=\"Damage\">150/250/350 (+130% AP)</number> pts de dégâts magiques</magicDamage> à tout ce qui l'entoure et oblige les ennemis qui ne sont pas sa proie à <status>fuir</status> pendant <number of=\"FearDuration\">1.5</number> sec. Elle rentre ensuite dans une <keywordMajor>Folie sanguinaire</keywordMajor> et pourchasse sa proie jusqu'à la mort. Pendant la durée de l'effet, elle gagne +<number of=\"TotalResists\">20% AD</number> <scaleArmor>armure</scaleArmor> et <scaleMR>résistance magique</scaleMR>, +<number of=\"LifestealPercent\" times=\"100\" unit=\"%\">10/15/20%</number> de vol de vie et <speed>+<number of=\"ExtraMoveSpeedPercent\" times=\"100\" unit=\"%\">10/20/30%</number> de vitesse de déplacement</speed> bonus.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Vol de vie",
+                    "text": "10/15/20%"
+                },
+                {
+                    "name": "Vitesse de déplacement",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    575
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "ExtraMoveSpeedPercent": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "FearDuration": [
+                    1.5
+                ],
+                "FleeSlowPercent": [
+                    0.35
+                ],
+                "HuntDuration": [
+                    25000
+                ],
+                "IdealDashTime": [
+                    0.5
+                ],
+                "LifestealPercent": [
+                    0.1,
+                    0.15,
+                    0.2
+                ],
+                "MaxDashSpeed": [
+                    5000
+                ],
+                "MinDashSpeed": [
+                    2500
+                ],
+                "ResistADRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+130% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% AP",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalResists": {
+                    "text": "20% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            150,
+                            275,
+                            400
+                        ],
+                        "ResistADRatio": [
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "150/275/400 (+130% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        275,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% AP",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalResists": {
+                            "text": "10% AD",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "10% AD",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Briar lance l'hémolithe de son pilori à travers la carte et s'envole jusqu'au premier ennemi touché par la gemme, le marquant comme sa proie. Lorsqu'elle atterrit, elle inflige 150/275/400 (+130% AP) pts de dégâts magiques à tout ce qui l'entoure et oblige les ennemis qui ne sont pas sa proie à fuir pendant 1.5 sec. Elle rentre ensuite dans une Folie sanguinaire et pourchasse sa proie jusqu'à la mort. Pendant la durée de l'effet, elle gagne +10% AD armure et résistance magique, +10/15/20% de vol de vie et +10/20/30% de vitesse de déplacement bonus.",
+                    "markup": "Briar lance l'hémolithe de son pilori à travers la carte et s'envole jusqu'au premier ennemi touché par la gemme, le marquant comme sa proie. Lorsqu'elle atterrit, elle inflige <magicDamage><number of=\"Damage\">150/275/400 (+130% AP)</number> pts de dégâts magiques</magicDamage> à tout ce qui l'entoure et oblige les ennemis qui ne sont pas sa proie à <status>fuir</status> pendant <number of=\"FearDuration\">1.5</number> sec. Elle rentre ensuite dans une <keywordMajor>Folie sanguinaire</keywordMajor> et pourchasse sa proie jusqu'à la mort. Pendant la durée de l'effet, elle gagne +<number of=\"TotalResists\">10% AD</number> <scaleArmor>armure</scaleArmor> et <scaleMR>résistance magique</scaleMR>, +<number of=\"LifestealPercent\" times=\"100\" unit=\"%\">10/15/20%</number> de vol de vie et <speed>+<number of=\"ExtraMoveSpeedPercent\" times=\"100\" unit=\"%\">10/20/30%</number> de vitesse de déplacement</speed> bonus."
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "BriarR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        12000
+                    ]
+                }
+            ],
+            "castRange": [
+                12000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Soins personnels",
+        "Dive"
+    ],
+    "since": "13.18",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01926
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BriarBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.553,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "BriarCritAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "BriarCritAttackFrenzy",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack5",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttack6",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BriarBasicAttackFrenzy3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

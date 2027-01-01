@@ -1,0 +1,1556 @@
+{
+    "id": 20,
+    "alias": "Nunu",
+    "name": "Nunu & Willump",
+    "title": "the Boy and His Yeti",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/20.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 29,
+        "armorPerLevel": 4.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 90,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 42,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NunuPassive",
+            "name": "Call of the Freljord",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunupassive.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Nunu meningkatkan attack speed dan Move Speed Willump serta sekutu di sekitar, dan juga menyebabkan basic attack Willump menghasilkan damage ke musuh di sekitar target.",
+            "description": "Saat Nunu dan Willump memberikan damage ke champion, monster jungle besar, atau bangunan, mereka dan sekutu di sekitar mendapatkan 20% Attack Speed dan 10% Move Speed selama 4 detik.\nSerangan Willump memberikan tambahan 30% AD physical damage ke musuh lain di sekitar saat ia memiliki buff ini.",
+            "details": "Range buff ditingkatkan terhadap champion dan bangunan.\nDurasinya bisa menambah stack, tetapi efeknya hanya bisa terjadi sekali setiap 10 detik per target.\nBuff akan menargetkan champion yang akan paling banyak mendapat manfaat.",
+            "markup": "Saat Nunu dan Willump memberikan damage ke champion, monster jungle besar, atau bangunan, mereka dan sekutu di sekitar mendapatkan <attackSpeed><number of=\"ASIncrease\" times=\"100\" unit=\"%\">20%</number> Attack Speed</attackSpeed> dan <speed><number of=\"MSIncrease\" times=\"100\" unit=\"%\">10%</number> Move Speed</speed> selama 4 detik.<br><br>Serangan Willump memberikan tambahan <physicalDamage><number of=\"CleaveDamage\">30% AD</number> physical damage</physicalDamage> ke musuh lain di sekitar saat ia memiliki buff ini.",
+            "values": {
+                "ADRatioForAOE": [
+                    0.3
+                ],
+                "ASIncrease": [
+                    0.2
+                ],
+                "BloodBoilBaseDuration": [
+                    4
+                ],
+                "LargeRadius": [
+                    1000
+                ],
+                "MSIncrease": [
+                    0.1
+                ],
+                "MonsterRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "CleaveDamage": {
+                    "text": "30% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% AD",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "NunuPBloodBoilMissile",
+                    "speed": 1250,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "NunuQ",
+            "name": "Consume",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunuq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                125
+            ],
+            "summary": "Willump menggigit minion, monster, atau champion musuh, menghasilkan damage dan memberi dirinya heal.",
+            "description": "Nunu meminta Willump untuk menggigit musuh, menghasilkan 400/600/800/1000/1200 true damage dan memulihkan 65/95/125/155/185 (+90% AP) (+10% health bonus) Health saat digunakan melawan minion atau monster jungle. Terhadap champion, ia malah menghasilkan 60/100/140/180/220 (+65% AP) (+5% health bonus) magic damage dan memulihkan 39/57/75/93/111 (+54% AP) (+6% health bonus) Health.\nHeal-nya akan ditingkatkan sebesar 50% saat Health Nunu dan Willump di bawah 50%.",
+            "markup": "Nunu meminta Willump untuk menggigit musuh, menghasilkan <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> true damage</trueDamage> dan memulihkan <healing><number of=\"MonsterHealing\">65/95/125/155/185 (+90% AP) (+10% health bonus)</number> Health</healing> saat digunakan melawan minion atau monster jungle. Terhadap champion, ia malah menghasilkan <magicDamage><number of=\"TotalChampionDamage\">60/100/140/180/220 (+65% AP) (+5% health bonus)</number> magic damage</magicDamage> dan memulihkan <healing><number of=\"ChampionHealing\">39/57/75/93/111 (+54% AP) (+6% health bonus)</number> Health</healing>.<br><br><healing>Heal</healing>-nya akan ditingkatkan sebesar <number of=\"LowHealthHealingScalar\" times=\"100\" unit=\"%\">50%</number> saat Health Nunu dan Willump di bawah <number of=\"LowHealthThreshhold\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Damage Monster",
+                    "text": "400/600/800/1000/1200"
+                },
+                {
+                    "name": "Damage Champion",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Heal",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseHealing": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BonusMaxHPDamage": [
+                    0.05
+                ],
+                "ChampDamageAPRatio": [
+                    0.65
+                ],
+                "ChampionDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "ChampionHealingScalar": [
+                    0.6
+                ],
+                "LowHealthHealingScalar": [
+                    0.5
+                ],
+                "LowHealthThreshhold": [
+                    0.5
+                ],
+                "MonsterHealingAPRatio": [
+                    0.9
+                ],
+                "MonsterMinionDamage": [
+                    400,
+                    600,
+                    800,
+                    1000,
+                    1200
+                ],
+                "PercentageOfBonusHP": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "ChampionHealing": {
+                    "text": "39/57/75/93/111 (+54% AP) (+6% health bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                39,
+                                57,
+                                75,
+                                93,
+                                111
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "54% AP",
+                            "values": [
+                                0.54
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "6% health bonus",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealing": {
+                    "text": "65/95/125/155/185 (+90% AP) (+10% health bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% health bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalChampionDamage": {
+                    "text": "60/100/140/180/220 (+65% AP) (+5% health bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% health bonus",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MonsterHealingAPRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionHealing": {
+                            "text": "39/57/75/93/111 (+66% AP) (+6% health bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        39,
+                                        57,
+                                        75,
+                                        93,
+                                        111
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66% AP",
+                                    "values": [
+                                        0.66
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "6% health bonus",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterHealing": {
+                            "text": "65/95/125/155/185 (+110% AP) (+10% health bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        95,
+                                        125,
+                                        155,
+                                        185
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% AP",
+                                    "values": [
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% health bonus",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu meminta Willump untuk menggigit musuh, menghasilkan 400/600/800/1000/1200 true damage dan memulihkan 65/95/125/155/185 (+110% AP) (+10% health bonus) Health saat digunakan melawan minion atau monster jungle. Terhadap champion, ia malah menghasilkan 60/100/140/180/220 (+65% AP) (+5% health bonus) magic damage dan memulihkan 39/57/75/93/111 (+66% AP) (+6% health bonus) Health.\nHeal-nya akan ditingkatkan sebesar 50% saat Health Nunu dan Willump di bawah 50%.",
+                    "markup": "Nunu meminta Willump untuk menggigit musuh, menghasilkan <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> true damage</trueDamage> dan memulihkan <healing><number of=\"MonsterHealing\">65/95/125/155/185 (+110% AP) (+10% health bonus)</number> Health</healing> saat digunakan melawan minion atau monster jungle. Terhadap champion, ia malah menghasilkan <magicDamage><number of=\"TotalChampionDamage\">60/100/140/180/220 (+65% AP) (+5% health bonus)</number> magic damage</magicDamage> dan memulihkan <healing><number of=\"ChampionHealing\">39/57/75/93/111 (+66% AP) (+6% health bonus)</number> Health</healing>.<br><br><healing>Heal</healing>-nya akan ditingkatkan sebesar <number of=\"LowHealthHealingScalar\" times=\"100\" unit=\"%\">50%</number> saat Health Nunu dan Willump di bawah <number of=\"LowHealthThreshhold\" times=\"100\" unit=\"%\">50%</number>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseHealing": [
+                            85,
+                            135,
+                            185,
+                            235,
+                            285
+                        ],
+                        "BonusMaxHPDamage": [
+                            0.07
+                        ],
+                        "ChampDamageAPRatio": [
+                            0.7
+                        ],
+                        "ChampionDamage": [
+                            120,
+                            180,
+                            240,
+                            300,
+                            360
+                        ],
+                        "ChampionHealingScalar": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionHealing": {
+                            "text": "85/135/185/235/285 (+90% AP) (+10% health bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        135,
+                                        185,
+                                        235,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% health bonus",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterHealing": {
+                            "text": "85/135/185/235/285 (+90% AP) (+10% health bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        135,
+                                        185,
+                                        235,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% health bonus",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalChampionDamage": {
+                            "text": "120/180/240/300/360 (+70% AP) (+7% health bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        180,
+                                        240,
+                                        300,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "7% health bonus",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu meminta Willump untuk menggigit musuh, menghasilkan 400/600/800/1000/1200 true damage dan memulihkan 85/135/185/235/285 (+90% AP) (+10% health bonus) Health saat digunakan melawan minion atau monster jungle. Terhadap champion, ia malah menghasilkan 120/180/240/300/360 (+70% AP) (+7% health bonus) magic damage dan memulihkan 85/135/185/235/285 (+90% AP) (+10% health bonus) Health.\nHeal-nya akan ditingkatkan sebesar 50% saat Health Nunu dan Willump di bawah 50%.",
+                    "markup": "Nunu meminta Willump untuk menggigit musuh, menghasilkan <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> true damage</trueDamage> dan memulihkan <healing><number of=\"MonsterHealing\">85/135/185/235/285 (+90% AP) (+10% health bonus)</number> Health</healing> saat digunakan melawan minion atau monster jungle. Terhadap champion, ia malah menghasilkan <magicDamage><number of=\"TotalChampionDamage\">120/180/240/300/360 (+70% AP) (+7% health bonus)</number> magic damage</magicDamage> dan memulihkan <healing><number of=\"ChampionHealing\">85/135/185/235/285 (+90% AP) (+10% health bonus)</number> Health</healing>.<br><br><healing>Heal</healing>-nya akan ditingkatkan sebesar <number of=\"LowHealthHealingScalar\" times=\"100\" unit=\"%\">50%</number> saat Health Nunu dan Willump di bawah <number of=\"LowHealthThreshhold\" times=\"100\" unit=\"%\">50%</number>."
+                },
+                "KIWI": {
+                    "values": {
+                        "MonsterHealingAPRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionHealing": {
+                            "text": "39/57/75/93/111 (+66% AP) (+6% health bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        39,
+                                        57,
+                                        75,
+                                        93,
+                                        111
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66% AP",
+                                    "values": [
+                                        0.66
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "6% health bonus",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterHealing": {
+                            "text": "65/95/125/155/185 (+110% AP) (+10% health bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        95,
+                                        125,
+                                        155,
+                                        185
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% AP",
+                                    "values": [
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% health bonus",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu meminta Willump untuk menggigit musuh, menghasilkan 400/600/800/1000/1200 true damage dan memulihkan 65/95/125/155/185 (+110% AP) (+10% health bonus) Health saat digunakan melawan minion atau monster jungle. Terhadap champion, ia malah menghasilkan 60/100/140/180/220 (+65% AP) (+5% health bonus) magic damage dan memulihkan 39/57/75/93/111 (+66% AP) (+6% health bonus) Health.\nHeal-nya akan ditingkatkan sebesar 50% saat Health Nunu dan Willump di bawah 50%.",
+                    "markup": "Nunu meminta Willump untuk menggigit musuh, menghasilkan <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> true damage</trueDamage> dan memulihkan <healing><number of=\"MonsterHealing\">65/95/125/155/185 (+110% AP) (+10% health bonus)</number> Health</healing> saat digunakan melawan minion atau monster jungle. Terhadap champion, ia malah menghasilkan <magicDamage><number of=\"TotalChampionDamage\">60/100/140/180/220 (+65% AP) (+5% health bonus)</number> magic damage</magicDamage> dan memulihkan <healing><number of=\"ChampionHealing\">39/57/75/93/111 (+66% AP) (+6% health bonus)</number> Health</healing>.<br><br><healing>Heal</healing>-nya akan ditingkatkan sebesar <number of=\"LowHealthHealingScalar\" times=\"100\" unit=\"%\">50%</number> saat Health Nunu dan Willump di bawah <number of=\"LowHealthThreshhold\" times=\"100\" unit=\"%\">50%</number>."
+                }
+            },
+            "castTime": 0.3,
+            "castRange": [
+                125
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NunuW",
+            "name": "Biggest Snowball Ever!",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunuw1.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                7500
+            ],
+            "summary": "Willump membuat bola salju yang terus membesar dan bertambah cepat saat dia menggelindingkannya. Bola salju ini menghasilkan damage dan menerapkan knock up ke musuh.",
+            "description": "Nunu dan Willump membuat bola salju yang terus membesar dan bertambah cepat saat mereka menggelindingkannya. Bola salju tersebut berputar lebih lambat saat mereka menggelindingkannya, tetapi dapat meningkatkan kecepatan putarnya dengan menahan putarannya.\nBola salju tersebut memberikan antara 59.94/74.93/89.91/104.9/119.88 (+49.95% AP) hingga 180/225/270/315/360 (+150% AP) magic damage, serta Knock Up antara 0.5 hingga 1.25 detik saat bertabrakan dengan champion, monster besar, atau dinding. Nilai ini meningkat seiring dengan jarak gelinding.\nNunu dan Willump bisa Recast untuk melepaskan bola salju lebih awal.",
+            "markup": "Nunu dan Willump membuat bola salju yang terus membesar dan bertambah cepat saat mereka menggelindingkannya. Bola salju tersebut berputar lebih lambat saat mereka menggelindingkannya, tetapi dapat meningkatkan kecepatan putarnya dengan menahan putarannya.<br><br>Bola salju tersebut memberikan antara <magicDamage><number of=\"NoImpactSnowballDamage\">59.94/74.93/89.91/104.9/119.88 (+49.95% AP)</number></magicDamage> hingga <magicDamage><number of=\"MaximumSnowballDamage\">180/225/270/315/360 (+150% AP)</number> magic damage</magicDamage>, serta <status>Knock Up</status> antara <number of=\"BaseKnockupDuration\">0.5</number> hingga <number of=\"MaximumStunDuration\">1.25</number> detik saat bertabrakan dengan champion, monster besar, atau dinding. Nilai ini meningkat seiring dengan jarak gelinding.<br><br>Nunu dan Willump bisa <recast>Recast</recast> untuk melepaskan bola salju lebih awal.",
+            "levelUp": [
+                {
+                    "name": "Damage Dasar",
+                    "text": "180/225/270/315/360"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AdditionalKnockupOverTime": [
+                    0.25
+                ],
+                "AdditionalSpeedCapPerLevel": [
+                    10
+                ],
+                "AdditionalSpeedPerLevel": [
+                    10
+                ],
+                "AdditionalStartingSpeed": [
+                    75
+                ],
+                "AdditionalStunDurationOverTime": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    180,
+                    225,
+                    270,
+                    315,
+                    360
+                ],
+                "BaseKnockupDuration": [
+                    0.5
+                ],
+                "InitialCastRadiusScalar": [
+                    2.5
+                ],
+                "LargeSnowballMissileWidth": [
+                    200
+                ],
+                "LargeSnowballTime": [
+                    5
+                ],
+                "MaxDamageScalar": [
+                    1
+                ],
+                "MaxDamageTime": [
+                    5
+                ],
+                "MaxDuration": [
+                    10
+                ],
+                "MaximumAPRatio": [
+                    1.5
+                ],
+                "MaximumSnowballRadius": [
+                    200
+                ],
+                "MaximumSnowballRollDistance": [
+                    1750
+                ],
+                "MediumSnowballMissileWidth": [
+                    137.5
+                ],
+                "MediumSnowballTime": [
+                    2.5
+                ],
+                "MinimumSnowballMissileSpeed": [
+                    350
+                ],
+                "MinimumSnowballRadius": [
+                    75
+                ],
+                "MinimumSnowballRollDistance": [
+                    750
+                ],
+                "MonsterCollisionRadiusScalar": [
+                    1.25
+                ],
+                "MonsterImpactRadiusScalar": [
+                    1.75
+                ],
+                "NoImpactDamageScalar": [
+                    0.333
+                ],
+                "SlowAmount": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SmallSnowballMissileWidth": [
+                    75
+                ],
+                "TurnRateMultTime1": [
+                    1
+                ],
+                "TurnRateMultTime2": [
+                    2
+                ],
+                "TurnRateMultTime3": [
+                    3
+                ],
+                "TurnRateMultiplier1": [
+                    1.75
+                ],
+                "TurnRateMultiplier2": [
+                    2.5
+                ],
+                "TurnRateMultiplier3": [
+                    3.25
+                ],
+                "WalkDistanceAfterThrow": [
+                    350
+                ]
+            },
+            "formulas": {
+                "MaximumSnowballDamage": {
+                    "text": "180/225/270/315/360 (+150% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                225,
+                                270,
+                                315,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MaximumStunDuration": {
+                    "text": "1.25",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "NoImpactSnowballDamage": {
+                    "text": "59.94/74.93/89.91/104.9/119.88 (+49.95% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                59.94,
+                                74.925,
+                                89.91,
+                                104.895,
+                                119.88
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "49.95% AP",
+                            "values": [
+                                0.4995
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaximumAPRatio": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumSnowballDamage": {
+                            "text": "180/225/270/315/360 (+200% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        225,
+                                        270,
+                                        315,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% AP",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "NoImpactSnowballDamage": {
+                            "text": "59.94/74.93/89.91/104.9/119.88 (+66.6% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        59.94,
+                                        74.925,
+                                        89.91,
+                                        104.895,
+                                        119.88
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66.6% AP",
+                                    "values": [
+                                        0.666
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu dan Willump membuat bola salju yang terus membesar dan bertambah cepat saat mereka menggelindingkannya. Bola salju tersebut berputar lebih lambat saat mereka menggelindingkannya, tetapi dapat meningkatkan kecepatan putarnya dengan menahan putarannya.\nBola salju tersebut memberikan antara 59.94/74.93/89.91/104.9/119.88 (+66.6% AP) hingga 180/225/270/315/360 (+200% AP) magic damage, serta Knock Up antara 0.5 hingga 1.25 detik saat bertabrakan dengan champion, monster besar, atau dinding. Nilai ini meningkat seiring dengan jarak gelinding.\nNunu dan Willump bisa Recast untuk melepaskan bola salju lebih awal.",
+                    "markup": "Nunu dan Willump membuat bola salju yang terus membesar dan bertambah cepat saat mereka menggelindingkannya. Bola salju tersebut berputar lebih lambat saat mereka menggelindingkannya, tetapi dapat meningkatkan kecepatan putarnya dengan menahan putarannya.<br><br>Bola salju tersebut memberikan antara <magicDamage><number of=\"NoImpactSnowballDamage\">59.94/74.93/89.91/104.9/119.88 (+66.6% AP)</number></magicDamage> hingga <magicDamage><number of=\"MaximumSnowballDamage\">180/225/270/315/360 (+200% AP)</number> magic damage</magicDamage>, serta <status>Knock Up</status> antara <number of=\"BaseKnockupDuration\">0.5</number> hingga <number of=\"MaximumStunDuration\">1.25</number> detik saat bertabrakan dengan champion, monster besar, atau dinding. Nilai ini meningkat seiring dengan jarak gelinding.<br><br>Nunu dan Willump bisa <recast>Recast</recast> untuk melepaskan bola salju lebih awal."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            215,
+                            260,
+                            305,
+                            350,
+                            395
+                        ],
+                        "MaximumAPRatio": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumSnowballDamage": {
+                            "text": "215/260/305/350/395 (+250% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        215,
+                                        260,
+                                        305,
+                                        350,
+                                        395
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "250% AP",
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "NoImpactSnowballDamage": {
+                            "text": "71.6/86.58/101.57/116.55/131.54 (+83.25% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.595,
+                                        86.58,
+                                        101.565,
+                                        116.55,
+                                        131.535
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "83.25% AP",
+                                    "values": [
+                                        0.8325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu dan Willump membuat bola salju yang terus membesar dan bertambah cepat saat mereka menggelindingkannya. Bola salju tersebut berputar lebih lambat saat mereka menggelindingkannya, tetapi dapat meningkatkan kecepatan putarnya dengan menahan putarannya.\nBola salju tersebut memberikan antara 71.6/86.58/101.57/116.55/131.54 (+83.25% AP) hingga 215/260/305/350/395 (+250% AP) magic damage, serta Knock Up antara 0.5 hingga 1.25 detik saat bertabrakan dengan champion, monster besar, atau dinding. Nilai ini meningkat seiring dengan jarak gelinding.\nNunu dan Willump bisa Recast untuk melepaskan bola salju lebih awal.",
+                    "markup": "Nunu dan Willump membuat bola salju yang terus membesar dan bertambah cepat saat mereka menggelindingkannya. Bola salju tersebut berputar lebih lambat saat mereka menggelindingkannya, tetapi dapat meningkatkan kecepatan putarnya dengan menahan putarannya.<br><br>Bola salju tersebut memberikan antara <magicDamage><number of=\"NoImpactSnowballDamage\">71.6/86.58/101.57/116.55/131.54 (+83.25% AP)</number></magicDamage> hingga <magicDamage><number of=\"MaximumSnowballDamage\">215/260/305/350/395 (+250% AP)</number> magic damage</magicDamage>, serta <status>Knock Up</status> antara <number of=\"BaseKnockupDuration\">0.5</number> hingga <number of=\"MaximumStunDuration\">1.25</number> detik saat bertabrakan dengan champion, monster besar, atau dinding. Nilai ini meningkat seiring dengan jarak gelinding.<br><br>Nunu dan Willump bisa <recast>Recast</recast> untuk melepaskan bola salju lebih awal."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaximumAPRatio": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumSnowballDamage": {
+                            "text": "180/225/270/315/360 (+200% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        225,
+                                        270,
+                                        315,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% AP",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "NoImpactSnowballDamage": {
+                            "text": "59.94/74.93/89.91/104.9/119.88 (+66.6% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        59.94,
+                                        74.925,
+                                        89.91,
+                                        104.895,
+                                        119.88
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66.6% AP",
+                                    "values": [
+                                        0.666
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu dan Willump membuat bola salju yang terus membesar dan bertambah cepat saat mereka menggelindingkannya. Bola salju tersebut berputar lebih lambat saat mereka menggelindingkannya, tetapi dapat meningkatkan kecepatan putarnya dengan menahan putarannya.\nBola salju tersebut memberikan antara 59.94/74.93/89.91/104.9/119.88 (+66.6% AP) hingga 180/225/270/315/360 (+200% AP) magic damage, serta Knock Up antara 0.5 hingga 1.25 detik saat bertabrakan dengan champion, monster besar, atau dinding. Nilai ini meningkat seiring dengan jarak gelinding.\nNunu dan Willump bisa Recast untuk melepaskan bola salju lebih awal.",
+                    "markup": "Nunu dan Willump membuat bola salju yang terus membesar dan bertambah cepat saat mereka menggelindingkannya. Bola salju tersebut berputar lebih lambat saat mereka menggelindingkannya, tetapi dapat meningkatkan kecepatan putarnya dengan menahan putarannya.<br><br>Bola salju tersebut memberikan antara <magicDamage><number of=\"NoImpactSnowballDamage\">59.94/74.93/89.91/104.9/119.88 (+66.6% AP)</number></magicDamage> hingga <magicDamage><number of=\"MaximumSnowballDamage\">180/225/270/315/360 (+200% AP)</number> magic damage</magicDamage>, serta <status>Knock Up</status> antara <number of=\"BaseKnockupDuration\">0.5</number> hingga <number of=\"MaximumStunDuration\">1.25</number> detik saat bertabrakan dengan champion, monster besar, atau dinding. Nilai ini meningkat seiring dengan jarak gelinding.<br><br>Nunu dan Willump bisa <recast>Recast</recast> untuk melepaskan bola salju lebih awal."
+                }
+            },
+            "castTime": 0.125,
+            "channel": [
+                10
+            ],
+            "missiles": [
+                {
+                    "spell": "NunuWCircleMissile2",
+                    "movement": "circle",
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "NunuWSnowballMissile",
+                    "speed": 50,
+                    "width": 137.5,
+                    "castRange": [
+                        9999
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                7500
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NunuE",
+            "name": "Snowball Barrage",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunue.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Nunu melemparkan beberapa bola salju yang menghasilkan damage ke musuh. Setelah selesai, Willump menerapkan root pada champion atau monster besar yang terkena bola salju.",
+            "description": "Nunu melemparkan tiga bola salju, menghasilkan 15/22.5/30/37.5/45 (+12% AP) magic damage per bola salju dan menerapkan efek Slow ke musuh yang terkena oleh tiga bola salju sebesar 30/35/40/45/50% selama 1 detik. Nunu bisa Recast ini hingga dua kali lagi.\nSetelah 3 detik, Nunu menerapkan Root ke semua musuh di sekitar yang telah terkena Slow oleh bola salju selama 0.5–1.5 (Level 1–18) detik dan menghasilkan tambahan 20/30/40/50/60 (+80% AP) magic damage.",
+            "details": "Nunu hanya bisa menerapkan efek Slow ke setiap musuh sekali saja dengan Ability ini.",
+            "markup": "Nunu melemparkan tiga bola salju, menghasilkan <magicDamage><number of=\"TotalSnowballDamage\">15/22.5/30/37.5/45 (+12% AP)</number> magic damage</magicDamage> per bola salju dan menerapkan efek <status>Slow</status> ke musuh yang terkena oleh tiga bola salju sebesar <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> selama <number of=\"SlowDuration\">1</number> detik. Nunu bisa <recast>Recast</recast> ini hingga dua kali lagi.<br><br>Setelah <number of=\"TotalSpellDuration\">3</number> detik, Nunu menerapkan <status>Root</status> ke semua musuh di sekitar yang telah terkena <status>Slow</status> oleh bola salju selama <number of=\"RootDuration\">0.5–1.5 (Level 1–18)</number> detik dan menghasilkan tambahan <magicDamage><number of=\"TotalRootDamage\">20/30/40/50/60 (+80% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Movement Slow",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Biaya Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "DelayBetweenSnowballs": [
+                    0.15
+                ],
+                "RootDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "SlowAmount": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SplashConeAngle": [
+                    22.5
+                ],
+                "SplashConeLength": [
+                    225
+                ],
+                "TotalSpellDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "RootDuration": {
+                    "text": "0.5–1.5 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.558824,
+                                0.617647,
+                                0.676471,
+                                0.735294,
+                                0.794118,
+                                0.852941,
+                                0.911765,
+                                0.970588,
+                                1.02941,
+                                1.08824,
+                                1.14706,
+                                1.20588,
+                                1.26471,
+                                1.32353,
+                                1.38235,
+                                1.44118,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalRootDamage": {
+                    "text": "20/30/40/50/60 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalSnowballDamage": {
+                    "text": "15/22.5/30/37.5/45 (+12% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% AP",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "NunuESnowballBurstFire",
+                    "name": "Snowball Barrage",
+                    "icon": "game/assets/characters/nunu/hud/icons2d/nunue.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.9
+                    ],
+                    "range": [
+                        625
+                    ],
+                    "summary": "Nunu melemparkan beberapa bola salju yang menghasilkan damage ke musuh. Setelah selesai, Willump menerapkan root pada champion atau monster besar yang terkena bola salju.",
+                    "description": "Snowball Fight!",
+                    "levelUp": [
+                        {
+                            "name": "Cooldown",
+                            "text": "0.9"
+                        }
+                    ],
+                    "values": {
+                        "MaxBursts": [
+                            3
+                        ]
+                    },
+                    "modes": {
+                        "URF": {
+                            "values": {
+                                "MaxBursts": [
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "NunuESnowballMissile",
+                            "speed": 2000,
+                            "width": 40,
+                            "castRange": [
+                                700
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        700
+                    ],
+                    "displayRange": [
+                        625
+                    ],
+                    "queueThreshold": 0.3,
+                    "targeting": "location",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NunuESnowballMissile",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "R",
+            "spell": "NunuR",
+            "name": "Absolute Zero",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunu_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Nunu & Willump menciptakan badai salju yang sangat kuat dalam 1 area yang menerapkan slow pada musuh dan menghasilkan damage besar setelah selesai.",
+            "description": "Nunu dan Willump melakukan channel badai salju yang kuat selama hingga 3 detik. Musuh di dalam terkena Slow sebesar 50%, meningkat jadi 95% selama durasi. Nunu dan Willump juga mendapatkan 65/75/85 (+150% AP) (+30/40/50% health bonus) Shield selama durasi tersebut sebelum berkurang selama 3 detik setelahnya.\nSaat badai salju berakhir, badai itu meledak, menghasilkan hingga 750/1100/1450 (+300% AP) magic damage berdasarkan waktu channel. Nunu dan Willump bisa Recast untuk mengakhiri badai salju lebih awal.",
+            "markup": "Nunu dan Willump melakukan channel badai salju yang kuat selama hingga <number of=\"ChannelDuration\">3</number> detik. Musuh di dalam terkena <status>Slow</status> sebesar <number of=\"SlowStartAmount\" times=\"-100\" unit=\"%\">50%</number>, meningkat jadi <number of=\"MaxSlowAmount\" times=\"-100\" unit=\"%\">95%</number> selama durasi. Nunu dan Willump juga mendapatkan <shield><number of=\"TotalShieldAmount\">65/75/85 (+150% AP) (+30/40/50% health bonus)</number> Shield</shield> selama durasi tersebut sebelum berkurang selama <number of=\"ShieldDecayDuration\">3</number> detik setelahnya.<br><br>Saat badai salju berakhir, badai itu meledak, menghasilkan hingga <magicDamage><number of=\"MaximumDamage\">750/1100/1450 (+300% AP)</number> magic damage</magicDamage> berdasarkan waktu channel. Nunu dan Willump bisa <recast>Recast</recast> untuk mengakhiri badai salju lebih awal.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "750/1100/1450"
+                },
+                {
+                    "name": "Jumlah Shield",
+                    "text": "65/75/85"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    750,
+                    1100,
+                    1450
+                ],
+                "BaseShieldAmount": [
+                    65,
+                    75,
+                    85
+                ],
+                "ChannelDuration": [
+                    3
+                ],
+                "MaxShieldDuration": [
+                    6
+                ],
+                "MaxSlowAmount": [
+                    -0.95
+                ],
+                "ShieldBonusHealthPercent": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "ShieldDecayDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowStartAmount": [
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "MaximumDamage": {
+                    "text": "750/1100/1450 (+300% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                750,
+                                1100,
+                                1450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "300% AP",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "375/550/725 (+150% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                375,
+                                550,
+                                725
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldAmount": {
+                    "text": "65/75/85 (+150% AP) (+30/40/50% health bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                75,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "30/40/50% health bonus",
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            750,
+                            1100,
+                            1450
+                        ],
+                        "BaseShieldAmount": [
+                            85,
+                            95,
+                            105
+                        ],
+                        "ShieldBonusHealthPercent": [
+                            0.4,
+                            0.5,
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShieldAmount": {
+                            "text": "85/95/105 (+150% AP) (+40/50/60% health bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        95,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% AP",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "40/50/60% health bonus",
+                                    "values": [
+                                        0.4,
+                                        0.5,
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu dan Willump melakukan channel badai salju yang kuat selama hingga 3 detik. Musuh di dalam terkena Slow sebesar 50%, meningkat jadi 95% selama durasi. Nunu dan Willump juga mendapatkan 85/95/105 (+150% AP) (+40/50/60% health bonus) Shield selama durasi tersebut sebelum berkurang selama 3 detik setelahnya.\nSaat badai salju berakhir, badai itu meledak, menghasilkan hingga 750/1100/1450 (+300% AP) magic damage berdasarkan waktu channel. Nunu dan Willump bisa Recast untuk mengakhiri badai salju lebih awal.",
+                    "markup": "Nunu dan Willump melakukan channel badai salju yang kuat selama hingga <number of=\"ChannelDuration\">3</number> detik. Musuh di dalam terkena <status>Slow</status> sebesar <number of=\"SlowStartAmount\" times=\"-100\" unit=\"%\">50%</number>, meningkat jadi <number of=\"MaxSlowAmount\" times=\"-100\" unit=\"%\">95%</number> selama durasi. Nunu dan Willump juga mendapatkan <shield><number of=\"TotalShieldAmount\">85/95/105 (+150% AP) (+40/50/60% health bonus)</number> Shield</shield> selama durasi tersebut sebelum berkurang selama <number of=\"ShieldDecayDuration\">3</number> detik setelahnya.<br><br>Saat badai salju berakhir, badai itu meledak, menghasilkan hingga <magicDamage><number of=\"MaximumDamage\">750/1100/1450 (+300% AP)</number> magic damage</magicDamage> berdasarkan waktu channel. Nunu dan Willump bisa <recast>Recast</recast> untuk mengakhiri badai salju lebih awal."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Initiator",
+        "Battlecaster"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0113
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NunuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "NunuCritAttack",
+            "probability": 1
+        },
+        {
+            "kind": "extra",
+            "spell": "NunuBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "NunuBloodBoilAttack1",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NunuBloodBoilAttack2",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

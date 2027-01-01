@@ -1,0 +1,809 @@
+{
+    "id": 61,
+    "alias": "Orianna",
+    "name": "Орианна",
+    "title": "Заводная леди",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/61.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 20,
+        "armorPerLevel": 4.2,
+        "attackDamage": 44,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 565,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 26,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OriannaP",
+            "name": "Пружинный механизм",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannap.png",
+            "ranks": 1,
+            "summary": "Автоатаки Орианны наносят дополнительный магический урон. Чем больше Орианна атакует одну и ту же цель, тем сильнее увеличивается этот урон.",
+            "description": "Для своих умений Орианна использует шар. Шар автоматически возвращается к ней, если она слишком далеко от него отходит.\nАвтоатаки Орианны дополнительно наносят 10–50 (Уровень 1–18) (+15% силы умений) магического урона. Последующие автоатаки против одной и той же цели в течение 4 сек. дополнительно наносят 1.5–7.5 (Уровень 1–18) (+2.25% силы умений) магического урона (максимальное увеличение - 3–15 (Уровень 1–18) (+4.5% силы умений) урона).",
+            "markup": "Для своих умений Орианна использует <keywordMajor>шар</keywordMajor>. <keywordMajor>Шар</keywordMajor> автоматически возвращается к ней, если она слишком далеко от него отходит.<br><br>Автоатаки Орианны дополнительно наносят <magicDamage><number of=\"TotalDamage\">10–50 (Уровень 1–18) (+15% силы умений)</number> магического урона</magicDamage>. Последующие автоатаки против одной и той же цели в течение <number of=\"StackDuration\">4</number> сек. дополнительно наносят <magicDamage><number of=\"StackDamage\">1.5–7.5 (Уровень 1–18) (+2.25% силы умений)</number> магического урона</magicDamage> (максимальное увеличение - <magicDamage><number of=\"StackDamageMax\">3–15 (Уровень 1–18) (+4.5% силы умений)</number> урона</magicDamage>).",
+            "values": {
+                "APRatio": [
+                    0.15
+                ],
+                "StackCount": [
+                    2
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackMult": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "StackDamage": {
+                    "text": "1.5–7.5 (Уровень 1–18) (+2.25% силы умений)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.85294,
+                                2.20588,
+                                2.55882,
+                                2.91176,
+                                3.26471,
+                                3.61765,
+                                3.97059,
+                                4.32353,
+                                4.67647,
+                                5.02941,
+                                5.38235,
+                                5.73529,
+                                6.08824,
+                                6.44118,
+                                6.79412,
+                                7.14706,
+                                7.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.25% силы умений",
+                            "values": [
+                                0.0225
+                            ]
+                        }
+                    ]
+                },
+                "StackDamageMax": {
+                    "text": "3–15 (Уровень 1–18) (+4.5% силы умений)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.70588,
+                                4.41176,
+                                5.11765,
+                                5.82353,
+                                6.52941,
+                                7.23529,
+                                7.94118,
+                                8.64706,
+                                9.35294,
+                                10.0588,
+                                10.7647,
+                                11.4706,
+                                12.1765,
+                                12.8824,
+                                13.5882,
+                                14.2941,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.5% силы умений",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "10–50 (Уровень 1–18) (+15% силы умений)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% силы умений",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "OrianaIzunaCommand",
+            "name": "Приказ: Атака",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Мана",
+            "range": [
+                815
+            ],
+            "summary": "Орианна приказывает шару отправиться в указанную точку и оставаться там. Во время полета шар наносит магический урон всем врагам на своем пути (каждой последующей цели наносится меньше урона).",
+            "description": "Орианна приказывает своему шару переместиться в выбранное место. Он наносит 60/90/120/150/180 (+60% силы умений) ед. маг. урона врагам, которых задевает, и врагам вблизи конечной точки.\nПосле 1-го касания шар наносит врагам 42/63/84/105/126 (+42% силы умений) ед. маг. урона.",
+            "markup": "Орианна приказывает своему <keywordMajor>шару</keywordMajor> переместиться в выбранное место. Он наносит <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+60% силы умений)</number> ед. маг. урона</magicDamage> врагам, которых задевает, и врагам вблизи конечной точки.<br><br>После 1-го касания шар наносит врагам <magicDamage><number of=\"ReducedDamage\">42/63/84/105/126 (+42% силы умений)</number> ед. маг. урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ReducedDamagePercent": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "42/63/84/105/126 (+42% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                63,
+                                84,
+                                105,
+                                126
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42% силы умений",
+                            "values": [
+                                0.42
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaIzuna",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "displayRange": [
+                815
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OrianaDissonanceCommand",
+            "name": "Приказ: Диссонанс",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Мана",
+            "range": [
+                225
+            ],
+            "summary": "Орианна приказывает своему шару выпустить импульс энергии, который наносит магический урон всем врагам вокруг и оставляет после себя поле, ускоряющее союзников и замедляющее врагов.",
+            "description": "Орианна приказывает своему шару выпустить импульс энергии, который наносит 70/110/150/190/230 (+85% силы умений) магического урона окружающим врагам.\nИмпульс на 3 сек. оставляет после себя энергетическое поле, замедляющее врагов на 20/25/30/35/40% и увеличивающее скорость передвижения союзников на 20/25/30/35/40% (эффект ослабевает в течение 2 сек.).",
+            "markup": "Орианна приказывает своему <keywordMajor>шару</keywordMajor> выпустить импульс энергии, который наносит <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+85% силы умений)</number> магического урона</magicDamage> окружающим врагам.<br><br>Импульс на <number of=\"FieldDuration\">3</number> сек. оставляет после себя энергетическое поле, <status>замедляющее</status> врагов на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> и увеличивающее <speed>скорость передвижения союзников на <number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></speed> (эффект ослабевает в течение <number of=\"SlowAndHasteDuration\">2</number> сек.).",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "FieldDuration": [
+                    3
+                ],
+                "HasteAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAndHasteDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+85% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% силы умений",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+60% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% силы умений",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Орианна приказывает своему шару выпустить импульс энергии, который наносит 70/110/150/190/230 (+60% силы умений) магического урона окружающим врагам.\nИмпульс на 3 сек. оставляет после себя энергетическое поле, замедляющее врагов на 20/25/30/35/40% и увеличивающее скорость передвижения союзников на 20/25/30/35/40% (эффект ослабевает в течение 2 сек.).",
+                    "markup": "Орианна приказывает своему <keywordMajor>шару</keywordMajor> выпустить импульс энергии, который наносит <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% силы умений)</number> магического урона</magicDamage> окружающим врагам.<br><br>Импульс на <number of=\"FieldDuration\">3</number> сек. оставляет после себя энергетическое поле, <status>замедляющее</status> врагов на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> и увеличивающее <speed>скорость передвижения союзников на <number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></speed> (эффект ослабевает в течение <number of=\"SlowAndHasteDuration\">2</number> сек.)."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OrianaRedactCommand",
+            "name": "Приказ: Защита",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannae.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Мана",
+            "range": [
+                1095
+            ],
+            "summary": "Орианна приказывает своему шару отправиться к союзному чемпиону и сопровождать его. Во время полета шар наносит магический урон всем врагам на своем пути, а по прибытии накладывает на цель щит. Кроме того, броня и сопротивление магии чемпиона, которого сопровождает шар, увеличиваются.",
+            "description": "Пассивно: шар дает 6/12/18/24/30 брони и 6/12/18/24/30 сопр. магии сопровождаемому чемпиону.\nАктивно: Орианна приказывает своему шару отправиться к союзному чемпиону и сопровождать его. По прибытии шар накладывает на цель щит прочностью 55/90/125/160/195 (+45% силы умений) на 2.5 сек. В полете шар наносит всем врагам на пути 60/90/120/150/180 (+30% силы умений) ед. маг. урона.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> <keywordMajor>шар</keywordMajor> дает <scaleArmor><number of=\"DefenseBonus\">6/12/18/24/30</number> брони</scaleArmor> и <scaleMR><number of=\"DefenseBonus\">6/12/18/24/30</number> сопр. магии</scaleMR> сопровождаемому чемпиону.<br><br><spellActive>Активно:</spellActive> Орианна приказывает своему <keywordMajor>шару</keywordMajor> отправиться к союзному чемпиону и сопровождать его. По прибытии <keywordMajor>шар</keywordMajor> накладывает на цель <shield>щит прочностью <number of=\"TotalShieldTooltip\">55/90/125/160/195 (+45% силы умений)</number></shield> на <number of=\"ShieldDuration\">2.5</number> сек. В полете <keywordMajor>шар</keywordMajor> наносит всем врагам на пути <magicDamage><number of=\"TotalDamageTooltip\">60/90/120/150/180 (+30% силы умений)</number> ед. маг. урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Базовое увеличение брони",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Увеличение сопротивления магии",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Прочность щита",
+                    "text": "55/90/125/160/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DefenseBonus": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "ShieldAmount": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/90/120/150/180 (+30% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldTooltip": {
+                    "text": "55/90/125/160/195 (+45% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% силы умений",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaRedact",
+                    "speed": 1850,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1120
+            ],
+            "displayRange": [
+                1095
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OrianaDetonateCommand",
+            "name": "Приказ: Ударная волна",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannar.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                410
+            ],
+            "summary": "Орианна приказывает своему шару создать ударную волну, которая после небольшой задержки поражает всех врагов вокруг, нанося им магический урон и притягивая их по направлению к шару.",
+            "description": "Орианна приказывает своему шару создать ударную волну, которая наносит 225/350/475 (+110% силы умений) магического урона окружающим врагам и притягивает их в сторону шара.",
+            "markup": "Орианна приказывает своему <keywordMajor>шару</keywordMajor> создать ударную волну, которая наносит <magicDamage><number of=\"TotalDamage\">225/350/475 (+110% силы умений)</number> магического урона</magicDamage> окружающим врагам и <status>притягивает</status> их в сторону <keywordMajor>шара</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "225/350/475"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    415
+                ],
+                "Damage": [
+                    225,
+                    350,
+                    475
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "225/350/475 (+110% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                350,
+                                475
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% силы умений",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                410
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "УпП",
+        "Дальнобойность"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02247
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OriannaBasicAttack",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "OriannaCritAttack",
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

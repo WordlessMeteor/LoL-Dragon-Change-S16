@@ -1,0 +1,554 @@
+{
+    "id": 60033,
+    "alias": "Jade_Rammus",
+    "name": "Ράμους",
+    "title": "Ο Θωρακισμένος",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60033.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.8,
+        "attackDamage": 53.5,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 86,
+        "healthRegen": 1.51,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 288,
+        "manaPerLevel": 33,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RammusPassive",
+            "name": "Κέλυφος με Καρφιά",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scavengearmor.png",
+            "ranks": 1,
+            "summary": "Όσο σκληραίνει το κέλυφός του, ο Ράμους προκαλεί περισσότερη ζημιά και μετατρέπει το ένα μέρος της Θωράκισής του σε Ζημιά Επίθεσης.",
+            "description": "Ο Ράμους μετατρέπει το 25% της Θωράκισής του σε Ζημιά Επίθεσης.\nΜπόνους Ζημιά Επίθεσης: @f1@:",
+            "markup": "Ο Ράμους μετατρέπει το <number of=\"ArmorRatio\" times=\"100\" unit=\"%\">25%</number> της Θωράκισής του σε <physicalDamage>Ζημιά Επίθεσης</physicalDamage>.<br><br><physicalDamage>Μπόνους Ζημιά Επίθεσης: @f1@</physicalDamage>:",
+            "values": {
+                "ArmorRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "DamageIncrease": {
+                    "text": "25% Θωράκισης",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "25% Θωράκισης",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RammusQ",
+            "name": "Μπάλα Επίθεσης",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Μάνα",
+            "range": [
+                300
+            ],
+            "summary": "Ο Ράμους κινείται γρήγορα με τη μορφή μπάλας προς τους εχθρούς του και τους προκαλεί ζημιά, ενώ επιβραδύνει τους στόχους που επηρεάζονται από τη σύγκρουση.",
+            "description": "Ο Ράμους επιταχύνει σε μορφή μπάλας για 7 δευτ. προς τους εχθρούς του, προκαλώντας 100/150/200/250/300 (+100% Ισχύος Ικανότητας) Μαγική Ζημιά σε κοντινούς εχθρούς κατά την πρόσκρουση και Επιβραδύνοντάς τους κατά 20/25/30/35/40% για 3 δευτ.\nΧρησιμοποιήστε ξανά την ικανότητα για να καταργήσετε αυτή την επίδραση.",
+            "details": "ok",
+            "markup": "Ο Ράμους επιταχύνει σε μορφή μπάλας για <number of=\"Duration\">7</number> δευτ. προς τους εχθρούς του, προκαλώντας <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε κοντινούς εχθρούς κατά την πρόσκρουση και <status>Επιβραδύνοντάς</status> τους κατά <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number> για <number of=\"SlowDuration\">3</number> δευτ.<br><br><recast>Χρησιμοποιήστε ξανά</recast> την ικανότητα για να καταργήσετε αυτή την επίδραση.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AOEDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "MoveSpeedMod": [
+                    0.03
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                8
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RammusW",
+            "name": "Αμυντική Συσπείρωση",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Μάνα",
+            "range": [
+                300
+            ],
+            "summary": "Ο Ράμους κινείται αμυντικά, αυξάνοντας σημαντικά την Θωράκιση και την Αντίσταση Μαγείας, ενώ παράλληλα προκαλεί ζημιά σε κάθε επίθεση.",
+            "description": "Ο Ράμους παίρνει αμυντική στάση για 6 δευτ., αυξάνοντας τη Θωράκιση και την Αντίσταση Μαγείας του κατά 40/60/80/100/120 και επιστρέφοντας 15/25/35/45/55 (+10% Θωράκισης) Μαγική Ζημιά στους επιτιθέμενους.\nΧρησιμοποιήστε ξανά την ικανότητα για να καταργήσετε αυτή την επίδραση.",
+            "details": "ok",
+            "markup": "Ο Ράμους παίρνει αμυντική στάση για <number of=\"Duration\">6</number> δευτ., αυξάνοντας τη <scaleArmor>Θωράκιση</scaleArmor> και την <scaleMR>Αντίσταση Μαγείας</scaleMR> του κατά <number of=\"Armour\">40/60/80/100/120</number> και επιστρέφοντας <magicDamage><number of=\"TotalDamage\">15/25/35/45/55 (+10% Θωράκισης)</number> Μαγική Ζημιά</magicDamage> στους επιτιθέμενους.<br><br><recast>Χρησιμοποιήστε ξανά</recast> την ικανότητα για να καταργήσετε αυτή την επίδραση.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά επιστροφής",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Επιπλέον Θωράκιση",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Επιπλέον Αντίσταση Μαγείας",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "Armour": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "Duration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/25/35/45/55 (+10% Θωράκισης)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% Θωράκισης",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RammusE",
+            "name": "Εμπαιγμός Διάτρησης",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Μάνα",
+            "range": [
+                325
+            ],
+            "summary": "Ο Ράμους προκαλεί έναν αντίπαλο Ήρωα ή ένα τέρας για να τον αναγκάσει σε μια απρόσεκτη επίθεση εναντίον του σκληρού κελύφους του, μειώνοντας προσωρινά την Θωράκιση του θύματος.",
+            "description": "Ο Ράμους Προκαλεί τον αντίπαλο Ήρωα ή τέρας και κάνει τον στόχο του να επιτεθεί απρόσεκτα, μειώνοντας τη Θωράκισή του κατά 10/15/20/25/30 και αναγκάζοντάς τον να επιτεθεί στον Ράμους για 1/1.5/2/2.5/3 δευτ.",
+            "details": "ok",
+            "markup": "<mainText>Ο Ράμους <status>Προκαλεί</status> τον αντίπαλο Ήρωα ή τέρας και κάνει τον στόχο του να επιτεθεί απρόσεκτα, μειώνοντας τη Θωράκισή του κατά <number of=\"ArmourReduction\" times=\"-1\">10/15/20/25/30</number> και αναγκάζοντάς τον να επιτεθεί στον Ράμους για <number of=\"Duration\">1/1.5/2/2.5/3</number> δευτ.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Διάρκεια",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Μείωση Θωράκισης",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "Duration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RammusR",
+            "name": "Δονήσεις",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Μάνα",
+            "range": [
+                25000
+            ],
+            "summary": "Ο Ράμους δημιουργεί κύματα καταστροφής μέσα από το έδαφος, προκαλώντας ζημιά σε μονάδες και κτίρια που βρίσκονται κοντά του.",
+            "description": "Ο Ράμους δημιουργεί δονήσεις στο έδαφος που πατάει, προκαλώντας 65/130/195 (+30% Ισχύος Ικανότητας) Μαγική Ζημιά κάθε δευτ. σε κοντινές μονάδες και κτίρια για 8 δευτ.",
+            "details": "ok",
+            "markup": "Ο Ράμους δημιουργεί δονήσεις στο έδαφος που πατάει, προκαλώντας <magicDamage><number of=\"TotalDamage\">65/130/195 (+30% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> κάθε δευτ. σε κοντινές μονάδες και κτίρια για <number of=\"Duration\">8</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "65/130/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    130,
+                    195
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/130/195 (+30% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                130,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Κινητικότητα",
+        "Καταστολή Πλήθους"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

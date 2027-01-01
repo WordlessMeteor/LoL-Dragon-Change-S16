@@ -1,0 +1,808 @@
+{
+    "id": 2,
+    "alias": "Olaf",
+    "name": "Olaf",
+    "title": "Nájezdník",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/2.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.7,
+        "attackRange": 125,
+        "attackSpeed": 0.72,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 119,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 316,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OlafBerzerkerRage",
+            "name": "Zběsilý hněv",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafp.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "Olaf získává bonus k rychlosti útoků a léčení útoky, jehož výše se odvíjí od jeho chybějícího zdraví.",
+            "description": "V závislosti na svém chybějícím zdraví získá Olaf až 50–100% (Úroveň 1–18) k rychlosti útoků a 8–25% (Úroveň 1–18) k léčení útoky.",
+            "details": "Maximální hodnoty dosáhne při 30 % zdraví.",
+            "markup": "V závislosti na svém chybějícím zdraví získá Olaf až <attackSpeed><number of=\"MaxAttackSpeed\" times=\"100\" unit=\"%\">50–100% (Úroveň 1–18)</number> k rychlosti útoků</attackSpeed> a <number of=\"MaxLifeSteal\" times=\"100\" unit=\"%\">8–25% (Úroveň 1–18)</number> k léčení útoky.",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.009
+                ],
+                "MaxStatsThreshold": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxAttackSpeed": {
+                    "text": "50–100% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.521176,
+                                0.543382,
+                                0.566618,
+                                0.590882,
+                                0.616176,
+                                0.6425,
+                                0.669853,
+                                0.698235,
+                                0.727647,
+                                0.758088,
+                                0.789559,
+                                0.822059,
+                                0.855588,
+                                0.890147,
+                                0.925735,
+                                0.962353,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaxLifeSteal": {
+                    "text": "8–25% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.0872,
+                                0.09475,
+                                0.10265,
+                                0.1109,
+                                0.1195,
+                                0.12845,
+                                0.13775,
+                                0.1474,
+                                0.1574,
+                                0.16775,
+                                0.17845,
+                                0.1895,
+                                0.2009,
+                                0.21265,
+                                0.22475,
+                                0.2372,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "OlafAxeThrowCast",
+            "name": "Vrhnout sekeru",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafq.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Olaf hodí na označenou pozici sekeru. Všem nepřátelům, které přitom zasáhne, způsobí poškození a sníží jim hodnoty brnění a rychlosti pohybu. Když Olaf sekeru opět zvedne, přebíjecí doba této schopnosti se resetuje.",
+            "description": "Olaf hodí sekeru, která zasaženému nepříteli způsobí 70/120/170/220/270 (+100% bonusového ÚP) bodů fyzického poškození a zpomalí ho o 30/35/40/45/50% až na 3 sek. (v závislosti na uražené vzdálenosti). Zasažení šampioni přijdou na 4 sek. o 20% brnění.\nPokud Olaf sekeru zvedne, zkrátí se přebíjecí doba této schopnosti na 2.5 sek., nebo se zcela navrátí, pokud už uběhlo 2.5 sek.",
+            "details": "Příšerám tato schopnost způsobuje 20/45/70/95/120 bodů bonusového poškození.",
+            "markup": "Olaf hodí sekeru, která zasaženému nepříteli způsobí <physicalDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a <status>zpomalí</status> ho o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> až na <number of=\"MaxSlowDuration\">3</number> sek. (v závislosti na uražené vzdálenosti). Zasažení šampioni přijdou na <number of=\"DebuffDuration\">4</number> sek. o <scaleArmor><number of=\"ShredAmount\" times=\"100\" unit=\"%\">20%</number> brnění</scaleArmor>.<br><br>Pokud Olaf sekeru zvedne, zkrátí se přebíjecí doba této schopnosti na <number of=\"TooltipCDRefund\">2.5</number> sek., nebo se zcela navrátí, pokud už uběhlo <number of=\"TooltipCDRefund\">2.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Poškození příšerám",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxSlowDistance": [
+                    800
+                ],
+                "MaxSlowDuration": [
+                    3
+                ],
+                "MinSlowDistance": [
+                    400
+                ],
+                "MinSlowDuration": [
+                    1
+                ],
+                "MinimumCooldown": [
+                    2.5
+                ],
+                "MinimumRange": [
+                    425
+                ],
+                "MonsterDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "ShredAmount": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TooltipCDRefund": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+100% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "OlafAxeThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "OlafAxeThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OlafFrenziedStrikes",
+            "name": "Bojový zápal",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafw.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Olafovi se zvýší rychlost útoků a získá štít.",
+            "description": "Olaf získá na 5 sek. 40/50/60/70/80% k rychlosti útoků a štít o síle 10/40/70/100/130 bodů plus 17.5% chybějícího zdraví (maximální síla štítu je 10/40/70/100/130 (+12.25% maximálního zdraví) bodů při méně než 30% zdraví), který působí 2.5 sek.",
+            "markup": "Olaf získá na <number of=\"Duration\">5</number> sek. <attackSpeed><number of=\"Attackspeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> k rychlosti útoků</attackSpeed> a <shield>štít o síle <number of=\"BaseShield\">10/40/70/100/130</number> bodů plus <number of=\"ShieldPercMissingHP\" times=\"100\" unit=\"%\">17.5%</number> chybějícího zdraví (maximální síla štítu je <number of=\"MaxShieldCalc\">10/40/70/100/130 (+12.25% maximálního zdraví)</number> bodů při méně než <number of=\"ThresholdForMax\" times=\"100\" unit=\"%\">30%</number> zdraví)</shield>, který působí <number of=\"ShieldDuration\">2.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Rychlost útoků",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Základní štít",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "Attackspeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "BaseShield": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "Duration": [
+                    5
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldPercMissingHP": [
+                    0.175
+                ],
+                "ThresholdForMax": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxShieldCalc": {
+                    "text": "10/40/70/100/130 (+12.25% maximálního zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.25% maximálního zdraví",
+                            "values": [
+                                0.1225
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "10/40/70/100/130 (+17.5% chybějícího zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "missing health",
+                            "text": "17.5% chybějícího zdraví",
+                            "values": [
+                                0.175
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OlafRecklessStrike",
+            "name": "Zběsilá rána",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafe.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Seslání stojí 28/46/64/82/100 (+20% ÚP) zdraví",
+            "range": [
+                325
+            ],
+            "summary": "Olaf útočí takovou silou, že cíli i sobě způsobuje přímé poškození. Pokud svůj cíl zničí, vrátí se mu cena zdraví.",
+            "description": "Olaf zuřivě máchne svými sekerami a způsobí 70/115/160/205/250 (+50% ÚP) bodů přímého poškození. Pokud nepřítel zemře, vrátí se schopnosti cena spotřebovaná na její seslání.\nÚtoky zkracují přebíjecí dobu této schopnosti o 1 sek., při útočení na příšery se tato hodnota zvyšuje na 2 sek.",
+            "details": "Doba pro seslání se zkracuje v závislosti na bonusové rychlosti útoků.",
+            "markup": "Olaf zuřivě máchne svými sekerami a způsobí <trueDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% ÚP)</number> bodů přímého poškození</trueDamage>. Pokud nepřítel zemře, vrátí se schopnosti cena spotřebovaná na její seslání.<br><br>Útoky zkracují přebíjecí dobu této schopnosti o 1 sek., při útočení na příšery se tato hodnota zvyšuje na 2 sek.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseHealthCost": [
+                    28,
+                    46,
+                    64,
+                    82,
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    125
+                ],
+                "Cast_Time_Base": [
+                    0.25
+                ],
+                "Cast_Time_Min": [
+                    0.175
+                ],
+                "ChampionRefresh": [
+                    1
+                ],
+                "HealthCostADRatio": [
+                    0.2
+                ],
+                "HealthCostPercent": [
+                    0.4
+                ],
+                "MonsterRefresh": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthCostCalc": {
+                    "text": "28/46/64/82/100 (+20% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% ÚP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+50% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{fcf1daee}": {
+                    "text": "28/46/64/82/100 (+20% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% ÚP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OlafRagnarok",
+            "name": "Ragnarok",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Olaf pasivně získává bonus k brnění a odolnosti vůči magii. Aktivací této schopnosti se stane imunním vůči omezujícím efektům, dokud bude sám útočit.",
+            "description": "Pasivní efekt: Olaf získá 10/15/20 k brnění a 10/15/20 k odolnosti vůči magii.\nAktivace: Olaf se zbaví všech znehybňujících a omezujících efektů a po dobu 3 sek. bude vůči nim zcela imunní. Když je schopnost aktivní, získává Olaf 10/20/30 (+25% ÚP) k útočnému poškození. Při zasažení šampiona útokem nebo Zběsilou ránou se prodlouží trvání o 2.5 sek.\nOlaf navíc na 1 sek. získá 20/45/70% k rychlosti pohybu při přesunu směrem k nepřátelským šampionům.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Olaf získá <scaleArmor><number of=\"Resists\">10/15/20</number> k brnění</scaleArmor> a <scaleMR><number of=\"Resists\">10/15/20</number> k odolnosti vůči magii</scaleMR>.<br><br><spellActive>Aktivace:</spellActive> Olaf se zbaví všech <status>znehybňujících</status> a <status>omezujících</status> efektů a po dobu <number of=\"Duration\">3</number> sek. bude vůči nim zcela imunní. Když je schopnost aktivní, získává Olaf <scaleAD><number of=\"AD\">10/20/30 (+25% ÚP)</number> k útočnému poškození</scaleAD>. Při zasažení šampiona útokem nebo <spellName>Zběsilou ránou</spellName> se prodlouží trvání o <number of=\"DurationExtension\">2.5</number> sek.<br><br>Olaf navíc na <number of=\"HasteDuration\">1</number> sek. získá <speed><number of=\"Haste\" times=\"100\" unit=\"%\">20/45/70%</number> k rychlosti pohybu</speed> při přesunu směrem k nepřátelským šampionům.",
+            "levelUp": [
+                {
+                    "name": "Brnění a odolnost vůči magii",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "Útočné poškození",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "20/45/70"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "DurationExtension": [
+                    2.5
+                ],
+                "FlatAD": [
+                    10,
+                    20,
+                    30
+                ],
+                "Haste": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "PercentTotalADAmp": [
+                    0.25
+                ],
+                "Resists": [
+                    10,
+                    15,
+                    20
+                ]
+            },
+            "formulas": {
+                "AD": {
+                    "text": "10/20/30 (+25% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% ÚP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OlafRagnarokPassiveBuff",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Duelista",
+        "Léčení sebe"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

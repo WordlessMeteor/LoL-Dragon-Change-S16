@@ -1,0 +1,1146 @@
+{
+    "id": 200,
+    "alias": "Belveth",
+    "name": "Bel'Veth",
+    "title": "Nữ Chúa Hư Không",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/200.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 28,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 1.5,
+        "attackRange": 150,
+        "attackSpeed": 0.67,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 105,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BelvethPassive",
+            "name": "Sắc Tím Đồng Hóa",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belveth_passive.png",
+            "ranks": 1,
+            "summary": "Bel'Veth nhận cộng dồn tốc độ đánh vĩnh viễn khi hạ lính to, quái to hoặc tướng. Ả cũng nhận thêm tốc độ đánh tạm thời sau khi sử dụng kỹ năng.",
+            "description": "Sau khi sử dụng một Kỹ Năng, Bel'Veth nhận hiệu ứng Đi Xuyên Vật Thể và nhận thêm 20% Tốc Độ Đánh trong 3 giây.\nBel'veth nhận 1 cộng dồn Tím Oải Hương khi hạ gục lính lớn và quái lớn, và 2 cộng dồn Tím Oải Hương khi hạ gục tướng và quái khủng. Mỗi cộng dồn sẽ vĩnh viễn tăng 0.1–2% (Cấp độ 1–18) Tốc Độ Đánh.\nTổng Tốc Độ Đánh cộng thêm: 0.1–2% (Cấp độ 1–18) mỗi cộng dồn",
+            "details": "Bel'Veth không được tăng Tốc Độ Đánh khi lên cấp và không có giới hạn Tốc Độ Đánh.\nĐơn vị đang có hiệu ứng Bóng Mờ, có thể đi xuyên qua các đơn vị khác.",
+            "markup": "Sau khi sử dụng một Kỹ Năng, Bel'Veth nhận hiệu ứng Đi Xuyên Vật Thể và nhận thêm <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> Tốc Độ Đánh</attackSpeed> trong <number of=\"SheenDuration\">3</number> giây.<br><br>Bel'veth nhận <keywordMajor><number of=\"MonsterStacks\">1</number> cộng dồn Tím Oải Hương</keywordMajor> khi hạ gục lính lớn và quái lớn, và <keywordMajor><number of=\"ChampionStacks\">2</number> cộng dồn Tím Oải Hương</keywordMajor> khi hạ gục tướng và quái khủng. Mỗi cộng dồn sẽ vĩnh viễn tăng <attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–2% (Cấp độ 1–18)</number> Tốc Độ Đánh</attackSpeed>.<br><br>Tổng <attackSpeed>Tốc Độ Đánh</attackSpeed> cộng thêm: <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–2% (Cấp độ 1–18) mỗi cộng dồn</number></attackSpeed>",
+            "values": {
+                "ARAMBonusStacks": [
+                    1
+                ],
+                "ASPerStackInitialBonusPerLevel": [
+                    0.05
+                ],
+                "ASPerStackLevel11BonusPerLevel": [
+                    0.15
+                ],
+                "ASPerStackLevel1Value": [
+                    0.1
+                ],
+                "ASPerStackLevel6BonusPerLevel": [
+                    0.1
+                ],
+                "AdditionalBonusAtThisLevel": [
+                    0
+                ],
+                "AttackADRatio": [
+                    1
+                ],
+                "BaronBuffDuration": [
+                    180
+                ],
+                "BrawlBonusStacks": [
+                    2
+                ],
+                "ChampionStacks": [
+                    2
+                ],
+                "MonsterStacks": [
+                    1
+                ],
+                "OnHitRatio": [
+                    1
+                ],
+                "SheenDuration": [
+                    3
+                ],
+                "SheenNumberOfAttacks": [
+                    2
+                ],
+                "TakedownDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AttackSpeedPerStack": {
+                    "text": "0.1–2 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "SheenSpeedPerStack": {
+                    "text": "20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackSpeedFromStacks": {
+                    "text": "0.1–2 (Cấp độ 1–18) mỗi cộng dồn",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.1–2 (Cấp độ 1–18) mỗi cộng dồn",
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ASPerStackLevel11BonusPerLevel": [
+                            0.1
+                        ],
+                        "ASPerStackLevel6BonusPerLevel": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "AttackSpeedPerStack": {
+                            "text": "0.1–1.5 (Cấp độ 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalAttackSpeedFromStacks": {
+                            "text": "0.1–1.5 (Cấp độ 1–18) mỗi cộng dồn",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.1–1.5 (Cấp độ 1–18) mỗi cộng dồn",
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sau khi sử dụng một Kỹ Năng, Bel'Veth nhận hiệu ứng Đi Xuyên Vật Thể và nhận thêm 20% Tốc Độ Đánh trong 3 giây.\nBel'veth nhận 1 cộng dồn Tím Oải Hương khi hạ gục lính lớn và quái lớn, và 2 cộng dồn Tím Oải Hương khi hạ gục tướng và quái khủng. Mỗi cộng dồn sẽ vĩnh viễn tăng 0.1–1.5% (Cấp độ 1–18) Tốc Độ Đánh.\nTổng Tốc Độ Đánh cộng thêm: 0.1–1.5% (Cấp độ 1–18) mỗi cộng dồn",
+                    "markup": "Sau khi sử dụng một Kỹ Năng, Bel'Veth nhận hiệu ứng Đi Xuyên Vật Thể và nhận thêm <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> Tốc Độ Đánh</attackSpeed> trong <number of=\"SheenDuration\">3</number> giây.<br><br>Bel'veth nhận <keywordMajor><number of=\"MonsterStacks\">1</number> cộng dồn Tím Oải Hương</keywordMajor> khi hạ gục lính lớn và quái lớn, và <keywordMajor><number of=\"ChampionStacks\">2</number> cộng dồn Tím Oải Hương</keywordMajor> khi hạ gục tướng và quái khủng. Mỗi cộng dồn sẽ vĩnh viễn tăng <attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–1.5% (Cấp độ 1–18)</number> Tốc Độ Đánh</attackSpeed>.<br><br>Tổng <attackSpeed>Tốc Độ Đánh</attackSpeed> cộng thêm: <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–1.5% (Cấp độ 1–18) mỗi cộng dồn</number></attackSpeed>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "BelvethPassiveMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "BelvethQ",
+            "name": "Cú Lướt Hư Không",
+            "icon": "game/assets/characters/belveth/hud/icons2d/bv_q_1.png",
+            "ranks": 5,
+            "cooldown": [
+                4,
+                3.25,
+                2.5,
+                1.75,
+                1
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                450
+            ],
+            "summary": "Bel'Veth lướt theo một hướng chỉ định và gây sát thương lên tất cả các kẻ địch ả lướt qua.",
+            "description": "Bel'Veth lướt đi, gây 12/14/16/18/20 (+105% SMCK) sát thương vật lý lên kẻ địch ả lướt qua.\nMỗi hướng đều có Hồi Chiêu độc lập là @f1@ giây, và được giảm bởi chỉ số Tốc Độ Đánh.",
+            "details": "Áp dụng Hiệu Ứng Đòn Đánh lên mục tiêu đầu tiêu trúng chiêu.\nMỗi 1% Tốc Độ Đánh tương đương với 0.2 Điểm Hồi Kỹ Năng cho Hồi Chiêu mỗi hướng của Kỹ Năng này.\nBel'Veth gây thêm 70 sát thương vật lý lên quái.",
+            "markup": "Bel'Veth lướt đi, gây <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+105% SMCK)</number> sát thương vật lý</physicalDamage> lên kẻ địch ả lướt qua.<br><br>Mỗi hướng đều có Hồi Chiêu độc lập là @f1@ giây, và được giảm bởi chỉ số <attackSpeed>Tốc Độ Đánh</attackSpeed>.<br>",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "Hồi Chiêu Mỗi Hướng",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "4/3.25/2.5/1.75/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "AttackSpeed": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    2
+                ],
+                "BaseDashSpeed": [
+                    850
+                ],
+                "BaseHealthSteal": [
+                    0.01,
+                    0.02,
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "CDReduction": [
+                    0.5
+                ],
+                "Damage": [
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "DashDistance": [
+                    400
+                ],
+                "MaxDistanceOverWalls": [
+                    625
+                ],
+                "MinonMod": [
+                    1
+                ],
+                "MonsterMod": [
+                    70
+                ],
+                "NumberOfAttacks": [
+                    2
+                ],
+                "PerSideCDAttackSpeedMultiplier": [
+                    0.2
+                ],
+                "PerSideCooldown": [
+                    16,
+                    15,
+                    14,
+                    13,
+                    12
+                ],
+                "RiftDashSpeed": [
+                    1500
+                ],
+                "SpeedDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "12/14/16/18/20 (+105% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% SMCK",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{290ee56e}": {
+                    "text": "100% × Tốc Độ Đánh",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "100% × Tốc Độ Đánh",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "12/14/16/18/20 (+95% SMCK)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        14,
+                                        16,
+                                        18,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "95% SMCK",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bel'Veth lướt đi, gây 12/14/16/18/20 (+95% SMCK) sát thương vật lý lên kẻ địch ả lướt qua.\nMỗi hướng đều có Hồi Chiêu độc lập là @f1@ giây, và được giảm bởi chỉ số Tốc Độ Đánh.",
+                    "markup": "Bel'Veth lướt đi, gây <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+95% SMCK)</number> sát thương vật lý</physicalDamage> lên kẻ địch ả lướt qua.<br><br>Mỗi hướng đều có Hồi Chiêu độc lập là @f1@ giây, và được giảm bởi chỉ số <attackSpeed>Tốc Độ Đánh</attackSpeed>.<br>"
+                },
+                "URF": {
+                    "values": {
+                        "PerSideCooldown": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation"
+        },
+        {
+            "slot": "W",
+            "spell": "BelvethW",
+            "name": "Khe Nứt Dị Giới",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                715
+            ],
+            "summary": "Bel'Veth dậm mạnh đuôi xuống đất tạo ra một vết nứt, gây sát thương, hất tung và làm chậm kẻ địch.",
+            "description": "Bel'Veth dậm mạnh đuôi xuống đất tạo ra một vết nứt, gây 80/140/200/260/320 (+150% SMPT cộng thêm) sát thương phép, Hất Tung kẻ địch trong 0.6/0.7/0.8/0.9/1 giây, và Làm Chậm chúng đi 30% trong 2 giây. Nếu trúng tướng địch, Hồi Chiêu của Cú Lướt Hư Không ở hướng đó sẽ được tái tạo lại.",
+            "markup": "Bel'Veth dậm mạnh đuôi xuống đất tạo ra một vết nứt, gây <magicDamage><number of=\"Damage\">80/140/200/260/320 (+150% SMPT cộng thêm)</number> sát thương phép</magicDamage>, <status>Hất Tung</status> kẻ địch trong <number of=\"Duration\">0.6/0.7/0.8/0.9/1</number> giây, và <status>Làm Chậm</status> chúng đi <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30%</number> trong <number of=\"SlowDuration\">2</number> giây. Nếu trúng tướng địch, Hồi Chiêu của <spellName>Cú Lướt Hư Không</spellName> ở hướng đó sẽ được tái tạo lại.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Thời gian Hất tung",
+                    "text": "0.6/0.7/0.8/0.9/1"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "Duration": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+150% SMPT cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "150% SMPT cộng thêm",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BelvethW",
+                    "speed": 300000,
+                    "width": 100,
+                    "castRange": [
+                        715
+                    ]
+                }
+            ],
+            "castRange": [
+                715
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BelvethE",
+            "name": "Uy Quyền Nữ Chúa",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethe.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                500
+            ],
+            "summary": "Bel'Veth tự trói bản thân mình tại chỗ, vận sức tạo ra một cơn bão những nhát xiên liên tục nhắm vào mục tiêu thấp máu nhất, đồng thời cho bản thân ả thêm hút máu và giảm sát thương nhận vào.",
+            "description": "Bel'Veth vận sức và liên tục có những nhát xiên ra xung quanh, nhận 20/30/40/50/60% Giảm Sát Thương, 20/25/30/35/40% Hút Máu, và Tấn Công @f2.0@ lần trong vòng 1.5 giây với số lần Tấn Công tăng lên theo Tốc Độ Đánh của ả. Những đòn đánh sẽ nhắm đến kẻ địch thấp máu nhất, gây 10/12/14/16/18 (+12% SMCK) đến 20/24/28/32/36 (+24% SMCK) sát thương vật lý dựa trên số Máu đã mất của mục tiêu.\nSử dụng Kỹ Năng khác hoặc Tái Kích Hoạt sẽ kết thúc sớm Kỹ Năng này.",
+            "details": "Đòn Đánh từ Kỹ Năng này gây 200% sát thương lên quái và áp dụng Hiệu Ứng Đòn Đánh với 12% đến 24% hiệu quả dựa trên lượng Máu đã mất của mục tiêu.",
+            "markup": "Bel'Veth vận sức và liên tục có những nhát xiên ra xung quanh, nhận <number of=\"DRPercent\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> Giảm Sát Thương, <number of=\"TotalLifesteal\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> Hút Máu, và Tấn Công @f2.0@ lần trong vòng <number of=\"TotalDuration\">1.5</number> giây với số lần Tấn Công tăng lên theo <attackSpeed>Tốc Độ Đánh</attackSpeed> của ả. Những đòn đánh sẽ nhắm đến kẻ địch thấp máu nhất, gây <physicalDamage><number of=\"DamagePerStrike\">10/12/14/16/18 (+12% SMCK)</number></physicalDamage> đến <physicalDamage><number of=\"MaxDamagePerStrikeTooltip\">20/24/28/32/36 (+24% SMCK)</number> sát thương vật lý</physicalDamage> dựa trên số Máu đã mất của mục tiêu.<br><br>Sử dụng Kỹ Năng khác hoặc <recast>Tái Kích Hoạt</recast> sẽ kết thúc sớm Kỹ Năng này.<br>",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "10/12/14/16/18"
+                },
+                {
+                    "name": "Giảm Sát thương",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Hút Máu",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "24/21/18/15/12"
+                }
+            ],
+            "values": {
+                "AttackSpeedMult": [
+                    8
+                ],
+                "BonusLifeSteal": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "DRPercent": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "DamagePerHit": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18
+                ],
+                "MissingHealthMult": [
+                    1
+                ],
+                "MonsterMod": [
+                    2
+                ],
+                "NumberOfStrikes": [
+                    6
+                ],
+                "OnHitRatio": [
+                    0.12
+                ],
+                "TotalDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamagePerStrike": {
+                    "text": "10/12/14/16/18 (+12% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% SMCK",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerStrikeTooltip": {
+                    "text": "20/24/28/32/36 (+24% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "24% SMCK",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalLifesteal": {
+                    "text": "20/25/30/35/40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalStrikes": {
+                    "text": "6 (+2.4 × Tốc Độ Đánh cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "2.4 × Tốc Độ Đánh cộng thêm",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitRatio": [
+                            0.08
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f2.0"
+            ],
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "self",
+            "isChannel": true
+        },
+        {
+            "slot": "R",
+            "spell": "BelvethR",
+            "name": "Chân Diện Hư Vô",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethr.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                450
+            ],
+            "summary": "Bel'Veth nuốt chửng một vết tích san hô Hư Không, biến đổi thành hình dạng thực sự của ả và được nhận thêm máu tối đa, tầm đánh và tốc độ đánh. Tiêu thụ vết tích san hô Hư Không của một quái khủng Hư Không sẽ cho khả năng triệu hồi lũ cá hư không.",
+            "description": "Nội Tại: Đòn đánh gây thêm 2/4/6 (+3% SMCK cộng thêm) sát thương chuẩn, cộng dồn vô hạn. Hạ gục tướng địch và quái khủng sẽ để lại một mảnh San Hô Hư Không.\nKích hoạt: Bel'Veth tiêu thụ một San Hô Hư Không, nhận 1 cộng dồn Tím Oải Hương và kích hoạt hình dạng thật của ả. San Hô Hư Không từ các quái khủng hư không khiến lính hy sinh gần đó biến thành Cá Hư Không. Trong khi thi triển, Bel'Veth Làm Chậm các kẻ địch xung quanh trước khi phát nổ, gây 150/200/250 (+150% SMPT) + 20% sát thương chuẩn dựa trên Máu đã mất.\nỞ hình dạng thật, Bel'Veth nhận thêm 100/250/400 (+150% SMPT) (+150% SMCK cộng thêm) Máu tối đa, 25/75/125 Tầm Đánh, 6/13/20% Tổng Tốc Độ Đánh, và Cú Lướt Hư Không có thể lướt xuyên tường.\nHình dạng thật tồn tại trong 45 giây, tăng thêm 90 giây khi đạt 40 cộng dồn Tím Oải Hương. Ở 80 cộng dồn Tím Oải Hương, dạng thật sẽ tồn tại cho đến khi hy sinh.",
+            "details": "Cá Hư Không được xem như một lính ở đường với 20/45/70% Máu và 110% Sức Mạnh Công Kích.\nHiệu ứng Làm Chậm tăng dần đến 99% khi Bel'Veth hấp thụ Vết Tích Hư Không.\nNội tại gây tối đa 16/32/48 (+24% SMCK cộng thêm) sát thương chuẩn lên quái khủng.\nKhi đang ở chân dạng của mình, hấp thụ Vết Tích Hư Không sẽ tái tạo thời gian hiệu lực và hồi cho ả 100/250/400 Máu.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Đòn đánh gây thêm <trueDamage><number of=\"FinalOnHitDamage\">2/4/6 (+3% SMCK cộng thêm)</number> sát thương chuẩn</trueDamage>, cộng dồn vô hạn. Hạ gục tướng địch và quái khủng sẽ để lại một mảnh San Hô Hư Không.<br><br><spellActive>Kích hoạt:</spellActive> Bel'Veth tiêu thụ một San Hô Hư Không, nhận <keywordMajor><number of=\"PassiveStacksOnDevour\">1</number> cộng dồn Tím Oải Hương</keywordMajor> và kích hoạt hình dạng thật của ả. San Hô Hư Không từ các quái khủng hư không khiến lính hy sinh gần đó biến thành Cá Hư Không. Trong khi thi triển, Bel'Veth <status>Làm Chậm</status> các kẻ địch xung quanh trước khi phát nổ, gây <trueDamage><number of=\"TotalExplosionDamage\">150/200/250 (+150% SMPT)</number> + <number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">20%</number> sát thương chuẩn dựa trên Máu đã mất</trueDamage>.<br><br>Ở hình dạng thật, Bel'Veth nhận thêm <healing><number of=\"MaxHealthOnDevour\">100/250/400 (+150% SMPT) (+150% SMCK cộng thêm)</number> Máu tối đa</healing>, <number of=\"BonusAARange\">25/75/125</number> Tầm Đánh, <attackSpeed><number of=\"TotalASMod\" times=\"100\" unit=\"%\">6/13/20%</number> Tổng Tốc Độ Đánh</attackSpeed>, và <spellName>Cú Lướt Hư Không</spellName> có thể lướt xuyên tường.<br><br><rules>Hình dạng thật tồn tại trong <number of=\"SteroidDuration\">45</number> giây, tăng thêm <number of=\"SteroidDurationUpgrade\">90</number> giây khi đạt <keywordMajor><number of=\"StackThresholdForUpgrade\">40</number> cộng dồn Tím Oải Hương</keywordMajor>. Ở <keywordMajor><number of=\"StackThresholdForPermanent\">80</number> cộng dồn Tím Oải Hương</keywordMajor>, dạng thật sẽ tồn tại cho đến khi hy sinh.</rules><br><br><br>",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Trên Đòn Đánh",
+                    "text": "2/4/6"
+                },
+                {
+                    "name": "Sát Thương Kích Nổ",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "Máu Cộng Thêm",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "6/13/20%"
+                },
+                {
+                    "name": "Tầm",
+                    "text": "25/75/125"
+                },
+                {
+                    "name": "Máu Cá Hư Không",
+                    "text": "20/45/70%"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    500
+                ],
+                "BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "BaseMaxHealth": [
+                    100,
+                    250,
+                    400
+                ],
+                "BonusAARange": [
+                    25,
+                    75,
+                    125
+                ],
+                "CorpseDuration": [
+                    15
+                ],
+                "MaxEpicMonsterStacks": [
+                    8
+                ],
+                "MaxExecuteVsMonsters": [
+                    1500
+                ],
+                "MeleeVoidlingSkinScaleMod": [
+                    0.15
+                ],
+                "MinionRadius": [
+                    1000
+                ],
+                "MissingHealthDamage": [
+                    0.2
+                ],
+                "OOCMS": [
+                    0
+                ],
+                "OnHitDamage": [
+                    2,
+                    4,
+                    6
+                ],
+                "PassiveStacksOnDevour": [
+                    1
+                ],
+                "RPassiveStackDuration": [
+                    5
+                ],
+                "SizeIncreasePercent": [
+                    0.05,
+                    0.13,
+                    0.21
+                ],
+                "StackThresholdForPermanent": [
+                    80
+                ],
+                "StackThresholdForUpgrade": [
+                    40
+                ],
+                "SteroidDuration": [
+                    45
+                ],
+                "SteroidDurationUpgrade": [
+                    90
+                ],
+                "TotalASMod": [
+                    0.06,
+                    0.13,
+                    0.2
+                ],
+                "VoidDuration": [
+                    180
+                ],
+                "VoidlingADScale": [
+                    1.1
+                ],
+                "VoidlingHPScale": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "VoidlingMovementSpeedMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "FinalOnHitDamage": {
+                    "text": "2/4/6 (+3% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                4,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% SMCK cộng thêm",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthOnDevour": {
+                    "text": "100/250/400 (+150% SMPT) (+150% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                250,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% SMPT",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% SMCK cộng thêm",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxMonsterOnHitTooltip": {
+                    "text": "16/32/48 (+24% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                32,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "24% SMCK cộng thêm",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalExplosionDamage": {
+                    "text": "150/200/250 (+150% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% SMPT",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Dùng Đòn Đánh Thường",
+        "Cơ Động"
+    ],
+    "since": "12.11",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01355
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BelvethBasicAttack",
+            "probability": 1,
+            "castTime": 0.22,
+            "totalTime": 1.493,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "BelvethBasicAttack2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

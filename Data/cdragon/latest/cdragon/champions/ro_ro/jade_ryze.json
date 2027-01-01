@@ -1,0 +1,630 @@
+{
+    "id": 60013,
+    "alias": "Jade_Ryze",
+    "name": "Ryze",
+    "title": "magul solitar",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60013.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 18.9,
+        "armorPerLevel": 3.9,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.112,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 86,
+        "healthRegen": 0.98,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 55,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RyzePassive",
+            "name": "Măiestrie ocultă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_spellstrike.png",
+            "ranks": 1,
+            "summary": "Abilitățile lui Ryze reduc timpii de reactivare ai tuturor celorlalte abilități.",
+            "description": "Abilitățile lui Ryze reduc timpii de reactivare ai tuturor celorlalte abilități cu 1 secundă.",
+            "markup": "Abilitățile lui Ryze reduc timpii de reactivare ai tuturor celorlalte abilități cu <number of=\"CooldownPerSpell\">1</number> secundă.",
+            "values": {
+                "CooldownPerSpell": [
+                    1
+                ]
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RyzeQ",
+            "name": "Supraîncărcare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_overload.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                600
+            ],
+            "summary": "Pasivă: Ryze primește permanent reducerea timpilor de reactivare.\nActivă: Ryze eliberează o sferă de energie, care îi provoacă daune magice țintei sale.",
+            "description": "Pasivă: Ryze primește permanent 2/4/6/8/10% reducerea timpilor de reactivare.\nActivă: Ryze eliberează un sferă de energie, care îi provoacă 60/85/110/135/160 (+40% AP) (+6.5% mană maximă) daune magice țintei sale.",
+            "markup": "<spellPassive>Pasivă</spellPassive>: Ryze primește permanent <number of=\"PassiveCooldown\" times=\"100\" unit=\"%\">2/4/6/8/10%</number> reducerea timpilor de reactivare.<br><br><spellActive>Activă</spellActive>: Ryze eliberează un sferă de energie, care îi provoacă <magicDamage><number of=\"DamageCalc\">60/85/110/135/160 (+40% AP) (+6.5% mană maximă)</number> daune magice</magicDamage> țintei sale.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Reducerea timpilor de reactivare",
+                    "text": "2/4/6/8/10%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "PassiveCooldown": [
+                    0.02,
+                    0.04,
+                    0.06,
+                    0.08,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/85/110/135/160 (+40% AP) (+6.5% mană maximă)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "6.5% mană maximă",
+                            "values": [
+                                0.065
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_RyzeQ",
+                    "speed": 1400,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RyzeW",
+            "name": "Închisoarea runelor",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_poweroverwhelming.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mană",
+            "range": [
+                615
+            ],
+            "summary": "Ryze închide prin magie un inamic, țintuindu-l și provocându-i daune magice.",
+            "description": "Ryze închide prin magic un inamic, țintuindu-l timp de 0.75/1/1.25/1.5/1.75 secunde și provocându-i 60/95/130/165/200 (+60% AP) (+4.5% mană maximă) daune magice.",
+            "markup": "Ryze închide prin magic un inamic, <status>țintuindu-l</status> timp de <number of=\"CCDuration\">0.75/1/1.25/1.5/1.75</number> secunde și provocându-i <magicDamage><number of=\"DamageCalc\">60/95/130/165/200 (+60% AP) (+4.5% mană maximă)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Durată țintuire",
+                    "text": "0.75/1/1.25/1.5/1.75"
+                },
+                {
+                    "name": "Cost de mană",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "CCDuration": [
+                    0.75,
+                    1,
+                    1.25,
+                    1.5,
+                    1.75
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/95/130/165/200 (+60% AP) (+4.5% mană maximă)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "4.5% mană maximă",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RyzeE",
+            "name": "Flux de vrajă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_lightningflux.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mană",
+            "range": [
+                615
+            ],
+            "summary": "Ryze lansează un fulger haotic de magie care poate ricoșa între inamici, provocându-le daune magice și reducându-le rezistența la magie.",
+            "description": "Ryze lansează un fulger haotic de magie care poate ricoșa între inamici și el însuși de până la 5 ori, provocându-le 50/70/90/110/130 (+35% AP) (+1% mană maximă) daune magice inamicilor și reducându-le rezistența la magie cu 12/15/18/21/24.",
+            "markup": "Ryze lansează un fulger haotic de magie care poate ricoșa între inamici și el însuși de până la <number of=\"MaximumHits\">5</number> ori, provocându-le <magicDamage><number of=\"DamageCalc\">50/70/90/110/130 (+35% AP) (+1% mană maximă)</number> daune magice</magicDamage> inamicilor și reducându-le <scaleMR>rezistența la magie</scaleMR> cu <number of=\"ResistShred\">12/15/18/21/24</number>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Reducere rezistență la magie",
+                    "text": "12/15/18/21/24"
+                },
+                {
+                    "name": "Cost de mană",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "BounceRadius": [
+                    400
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaximumHits": [
+                    5
+                ],
+                "ResistShred": [
+                    12,
+                    15,
+                    18,
+                    21,
+                    24
+                ],
+                "UltDamageRadius": [
+                    375
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "50/70/90/110/130 (+35% AP) (+1% mană maximă)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% mană maximă",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_RyzeE",
+                    "speed": 1000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_RyzeEMissile",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RyzeR",
+            "name": "Putere înverșunată",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_desperatepower.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                60,
+                50
+            ],
+            "costText": "Fără cost",
+            "range": [
+                3000
+            ],
+            "summary": "Ryze își folosește temporar toată puterea, provocând daune AoE cu toate abilitățile și primind vampirism magic și viteză de mișcare pentru o perioadă scurtă.",
+            "description": "Ryze își folosește temporar toată puterea, provocând daune AoE în valoare de 50% cu toate abilitățile și primind 15/20/25% vampirism magic și 60/70/80 viteză de mișcare timp de 5/6/7 secunde.",
+            "markup": "Ryze își folosește temporar toată puterea, provocând <magicDamage>daune AoE în valoare de <number of=\"AreaDamageMod\" times=\"100\" unit=\"%\">50%</number></magicDamage> cu toate abilitățile și primind <healing><number of=\"SpellVamp\" times=\"100\" unit=\"%\">15/20/25%</number> vampirism magic</healing> și <speed><number of=\"MovementSpeed\">60/70/80</number> viteză de mișcare</speed> timp de <number of=\"Duration\">5/6/7</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Vampirism magic",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "Durată",
+                    "text": "5/6/7"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "70/60/50"
+                }
+            ],
+            "values": {
+                "AreaDamageMod": [
+                    0.5
+                ],
+                "DamageRadius": [
+                    300
+                ],
+                "Duration": [
+                    5,
+                    6,
+                    7
+                ],
+                "MovementSpeed": [
+                    60,
+                    70,
+                    80
+                ],
+                "SpellVamp": [
+                    0.15,
+                    0.2,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "self"
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Mag de bătălie",
+        "Daune susținute"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RyzeBasicAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack2",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack3",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack4",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

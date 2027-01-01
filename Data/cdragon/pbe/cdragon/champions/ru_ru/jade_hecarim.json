@@ -1,0 +1,1060 @@
+{
+    "id": 60120,
+    "alias": "Jade_Hecarim",
+    "name": "Гекарим",
+    "title": "Призрак войны",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60120.png",
+    "resource": "Мана",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 535,
+        "healthPerLevel": 95,
+        "healthRegen": 1.75,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 40,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_HecarimPassive",
+            "name": "Тропа войны",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_passive.png",
+            "ranks": 1,
+            "summary": "Сила атаки Гекарима растет на долю от его доп. скорости передвижения.",
+            "description": "Гекарим получает Призрачность и 10–25% (Уровень 1–18) доп. скорости передвижения силы атаки.",
+            "details": "Призрачность позволяет проходить сквозь других бойцов.",
+            "markup": "Гекарим получает <status>Призрачность</status> и <physicalDamage><number of=\"BonusAD\">10–25% (Уровень 1–18) доп. скорости передвижения</number> силы атаки</physicalDamage>.",
+            "formulas": {
+                "ADPercent": {
+                    "text": "10–25% (Уровень 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.125,
+                                0.125,
+                                0.125,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.175,
+                                0.175,
+                                0.175,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.225,
+                                0.225,
+                                0.225,
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "BonusAD": {
+                    "text": "10–25% (Уровень 1–18) доп. скорости передвижения",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "10–25% (Уровень 1–18) доп. скорости передвижения",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.125,
+                                0.125,
+                                0.125,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.175,
+                                0.175,
+                                0.175,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.225,
+                                0.225,
+                                0.225,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_HecarimQ",
+            "name": "Буйство",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_rampage.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                24,
+                28,
+                32,
+                36,
+                40
+            ],
+            "costText": "24/28/32/36/40 Мана",
+            "range": [
+                350
+            ],
+            "summary": "Гекарим рассекает ближайших врагов, нанося физ. урон.",
+            "description": "Гекарим рассекает ближайших врагов, нанося 60/95/130/165/200 (+60% доп. силы атаки) ед. физ. урона.\nЕсли Гекарим поразил такой атакой хотя бы 1 врага, он получает заряд Буйства, на короткое время снижая баз. перезарядку этого умения на 1 сек. Эффект суммируется до 2 р.",
+            "details": "66% урона миньонам и монстрам",
+            "markup": "Гекарим рассекает ближайших врагов, нанося <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% доп. силы атаки)</number> ед. физ. урона</physicalDamage>.<br><br>Если Гекарим поразил такой атакой хотя бы 1 врага, он получает заряд <spellName>Буйства</spellName>, на короткое время снижая баз. перезарядку этого умения на <number of=\"RampageCooldownReduction\">1</number> сек. Эффект суммируется до <attention><number of=\"MaxStacks\">2</number></attention> р.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Затраты маны",
+                    "text": "24/28/32/36/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "BaseDamageBonusAD": [
+                    0.6
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "MaxStacks": [
+                    2
+                ],
+                "MinionDamageRatio": [
+                    0.66
+                ],
+                "RampageBonusRatio": [
+                    0
+                ],
+                "RampageCooldownReduction": [
+                    1
+                ],
+                "RampageDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "39.6/62.7/85.8/108.9/132 (+39.6% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                39.6,
+                                62.7,
+                                85.8,
+                                108.9,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "39.6% доп. силы атаки",
+                            "values": [
+                                0.396
+                            ]
+                        }
+                    ]
+                },
+                "RampageBonusDamagePerc": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+60% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% доп. силы атаки",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            95,
+                            120,
+                            145,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "MinionDamage": {
+                            "text": "46.2/62.7/79.2/95.7/112.2 (+39.6% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        46.2,
+                                        62.7,
+                                        79.2,
+                                        95.7,
+                                        112.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "39.6% доп. силы атаки",
+                                    "values": [
+                                        0.396
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% доп. силы атаки",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Гекарим рассекает ближайших врагов, нанося 70/95/120/145/170 (+60% доп. силы атаки) ед. физ. урона.\nЕсли Гекарим поразил такой атакой хотя бы 1 врага, он получает заряд Буйства, на короткое время снижая баз. перезарядку этого умения на 1 сек. Эффект суммируется до 2 р.",
+                    "markup": "Гекарим рассекает ближайших врагов, нанося <physicalDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% доп. силы атаки)</number> ед. физ. урона</physicalDamage>.<br><br>Если Гекарим поразил такой атакой хотя бы 1 врага, он получает заряд <spellName>Буйства</spellName>, на короткое время снижая баз. перезарядку этого умения на <number of=\"RampageCooldownReduction\">1</number> сек. Эффект суммируется до <attention><number of=\"MaxStacks\">2</number></attention> р."
+                },
+                "URF": {
+                    "values": {
+                        "RampageCooldownReduction": [
+                            0
+                        ]
+                    },
+                    "description": "Гекарим рассекает ближайших врагов, нанося 60/95/130/165/200 (+60% доп. силы атаки) ед. физ. урона.\nЕсли Гекарим поразил такой атакой хотя бы 1 врага, он получает заряд Буйства, на короткое время снижая баз. перезарядку этого умения на 0 сек. Эффект суммируется до 2 р.",
+                    "markup": "Гекарим рассекает ближайших врагов, нанося <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% доп. силы атаки)</number> ед. физ. урона</physicalDamage>.<br><br>Если Гекарим поразил такой атакой хотя бы 1 врага, он получает заряд <spellName>Буйства</spellName>, на короткое время снижая баз. перезарядку этого умения на <number of=\"RampageCooldownReduction\">0</number> сек. Эффект суммируется до <attention><number of=\"MaxStacks\">2</number></attention> р."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_HecarimW",
+            "name": "Аура ужаса",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_spiritofdread.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Мана",
+            "range": [
+                525
+            ],
+            "summary": "Гекарим в течение короткого времени наносит маг. урон врагам поблизости. Он получает здоровье в размере доли от любого нанесенного этим врагам урона.",
+            "description": "Гекарим наносит 80/120/160/200/240 (+80% силы умений) ед. маг. урона в течение 4 сек. всем ближайшим врагам. Он восстанавливает себе здоровье в размере 10/15/20/25/30% урона, полученного этими врагами из любого источника.",
+            "details": "Гекарим восстанавливает не более 60/90/120/150/180 здоровья от миньонов и монстров.",
+            "markup": "Гекарим наносит <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% силы умений)</number> ед. маг. урона</magicDamage> в течение <number of=\"BuffDuration\">4</number> сек. всем ближайшим врагам. Он <healing>восстанавливает себе здоровье</healing> в размере <attention><number of=\"DamageLeechPerc\" unit=\"%\">10/15/20/25/30%</number></attention> урона, полученного этими врагами из любого источника.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Максимальное восстановление здоровья",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageLeechPerc": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "HealBonusADRatio": [
+                    0
+                ],
+                "MinionHealCap": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "NonSelfLeechRatio": [
+                    1
+                ],
+                "ResistAmount": [
+                    0
+                ],
+                "TickTime": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AllyTooltipLeachValue": {
+                    "text": "10/15/20/25/30",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "LeechAmount": {
+                    "text": "10/15/20/25/30",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "DamageLeechPerc": [
+                            35
+                        ],
+                        "HealBonusADRatio": [
+                            0.03
+                        ]
+                    },
+                    "formulas": {
+                        "AllyTooltipLeachValue": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeechAmount": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+120% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% силы умений",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Гекарим наносит 80/120/160/200/240 (+120% силы умений) ед. маг. урона в течение 4 сек. всем ближайшим врагам. Он восстанавливает себе здоровье в размере 35% урона, полученного этими врагами из любого источника.",
+                    "markup": "Гекарим наносит <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+120% силы умений)</number> ед. маг. урона</magicDamage> в течение <number of=\"BuffDuration\">4</number> сек. всем ближайшим врагам. Он <healing>восстанавливает себе здоровье</healing> в размере <attention><number of=\"DamageLeechPerc\" unit=\"%\">35%</number></attention> урона, полученного этими врагами из любого источника."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_HecarimE",
+            "name": "Разрушительный рывок",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_devastingcharge.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Мана",
+            "range": [
+                300
+            ],
+            "summary": "Гекарим ускоряется в течение некоторого времени. Его следующая автоатака отбрасывает цель, нанося ей доп. физ. урон, зависящий от пройденного после активации умения расстояния.",
+            "description": "В течение 4 сек. Гекарим постепенно ускоряется (на 25–75%). Его следующая атака отбрасывает цель, нанося ей 40/75/110/145/180 (+50% доп. силы атаки)–80/150/220/290/360 (+100% доп. силы атаки) ед. физ. урона (зависит от расстояния, преодоленного в ходе действия Разрушительного рывка).",
+            "markup": "В течение <number of=\"Duration\">4</number> сек. Гекарим постепенно <speed>ускоряется</speed> (на <number of=\"MinMoveSpeed\" times=\"100\">25</number>–<number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">75%</number>). Его следующая атака <status>отбрасывает</status> цель, нанося ей <physicalDamage><number of=\"MinDamage\">40/75/110/145/180 (+50% доп. силы атаки)</number>–<number of=\"MaxDamage\">80/150/220/290/360 (+100% доп. силы атаки)</number> ед. физ. урона</physicalDamage> (зависит от расстояния, преодоленного в ходе действия <spellName>Разрушительного рывка</spellName>).",
+            "levelUp": [
+                {
+                    "name": "Минимальный урон",
+                    "text": "40/75/110/145/180"
+                },
+                {
+                    "name": "Максимальный урон",
+                    "text": "80/150/220/290/360"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "DistanceToMaxDamage": [
+                    1200
+                ],
+                "Duration": [
+                    4
+                ],
+                "Knockback": [
+                    300
+                ],
+                "MaxBaseDamage": [
+                    80,
+                    150,
+                    220,
+                    290,
+                    360
+                ],
+                "MaxMoveSpeed": [
+                    0.75
+                ],
+                "MinBaseDamage": [
+                    40,
+                    75,
+                    110,
+                    145,
+                    180
+                ],
+                "MinMoveSpeed": [
+                    0.25
+                ],
+                "TimeToMaxMoveSpeed": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "80/150/220/290/360 (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                150,
+                                220,
+                                290,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "40/75/110/145/180 (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                75,
+                                110,
+                                145,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.6
+                        ],
+                        "MaxBaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ],
+                        "MinBaseDamage": [
+                            50,
+                            65,
+                            80,
+                            95,
+                            110
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "100/130/160/190/220 (+120% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% доп. силы атаки",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "50/65/80/95/110 (+60% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% доп. силы атаки",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "В течение 4 сек. Гекарим постепенно ускоряется (на 25–75%). Его следующая атака отбрасывает цель, нанося ей 50/65/80/95/110 (+60% доп. силы атаки)–100/130/160/190/220 (+120% доп. силы атаки) ед. физ. урона (зависит от расстояния, преодоленного в ходе действия Разрушительного рывка).",
+                    "markup": "В течение <number of=\"Duration\">4</number> сек. Гекарим постепенно <speed>ускоряется</speed> (на <number of=\"MinMoveSpeed\" times=\"100\">25</number>–<number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">75%</number>). Его следующая атака <status>отбрасывает</status> цель, нанося ей <physicalDamage><number of=\"MinDamage\">50/65/80/95/110 (+60% доп. силы атаки)</number>–<number of=\"MaxDamage\">100/130/160/190/220 (+120% доп. силы атаки)</number> ед. физ. урона</physicalDamage> (зависит от расстояния, преодоленного в ходе действия <spellName>Разрушительного рывка</spellName>)."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_HecarimR",
+            "name": "Натиск теней",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_onslaughtofshadows.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                50000
+            ],
+            "summary": "Гекарим призывает призрачных всадников и устремляется вперед, нанося маг. урон на прямой линии. В конечной точке пути возникает ударная волна, заставляющая врагов поблизости бежать в ужасе.",
+            "description": "Гекарим призывает призрачных всадников и устремляется вперед, нанося 150/250/350 (+100% силы умений) ед. маг. урона всем встречным врагам.\nВ конечной точке пути Гекарима возникает ударная волна, устрашающая врагов поблизости на 1 сек.",
+            "details": "Сам Гекарим продвинется только до указанной точки. Всадники всегда проходят полный путь.",
+            "markup": "Гекарим призывает призрачных всадников и устремляется вперед, нанося <magicDamage><number of=\"TotalDamage\">150/250/350 (+100% силы умений)</number> ед. маг. урона</magicDamage> всем встречным врагам.<br><br>В конечной точке пути Гекарима возникает ударная волна, <status>устрашающая</status> врагов поблизости на <number of=\"FearDuration\">1</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DashSpeed": [
+                    1100
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "MaxDashRange": [
+                    1000
+                ],
+                "RangeForMaxFearDuration": [
+                    950
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/250/350 (+130% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% силы умений",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Гекарим призывает призрачных всадников и устремляется вперед, нанося 150/250/350 (+130% силы умений) ед. маг. урона всем встречным врагам.\nВ конечной точке пути Гекарима возникает ударная волна, устрашающая врагов поблизости на 1 сек.",
+                    "markup": "Гекарим призывает призрачных всадников и устремляется вперед, нанося <magicDamage><number of=\"TotalDamage\">150/250/350 (+130% силы умений)</number> ед. маг. урона</magicDamage> всем встречным врагам.<br><br>В конечной точке пути Гекарима возникает ударная волна, <status>устрашающая</status> врагов поблизости на <number of=\"FearDuration\">1</number> сек."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_HecarimRMissile",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileGrab",
+                    "speed": 1200,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileGrabEmpty",
+                    "speed": 1200,
+                    "width": 180,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4Audio",
+                    "speed": 1100,
+                    "width": 280,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4C",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4L1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4L2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4R1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4R2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                50000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Подвижность",
+        "Дайв"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_HecarimBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_HecarimCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_HecarimBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

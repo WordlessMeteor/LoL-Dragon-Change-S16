@@ -1,0 +1,689 @@
+{
+    "id": 60104,
+    "alias": "Jade_Graves",
+    "name": "Γκρέιβς",
+    "title": "Ο Παράνομος",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60104.png",
+    "resource": "Μάνα",
+    "stats": {
+        "armor": 22.2,
+        "armorPerLevel": 3.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 494,
+        "healthPerLevel": 84,
+        "healthRegen": 1.24,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GravesPassive",
+            "name": "Αληθινό Θράσος",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravestruegrit.png",
+            "ranks": 1,
+            "summary": "Ο Γκρέιβς αποκτά Θωράκιση και Αντίσταση Μαγείας που αυξάνεται όσο παραμένει σε κατάσταση μάχης.",
+            "description": "Ο Γκρέιβς αποκτά 1/2/3 (Επίπεδο 1/7/13) μπόνους Θωράκιση και Αντίσταση Μαγείας για κάθε δευτ. που παραμένει σε κατάσταση μάχης (συσσωρεύεται έως 10 φορές).\nΟ Γκρέιβς θεωρείται ότι βρίσκεται σε κατάσταση μάχης, αν έχει προκαλέσει ή δεχτεί ζημιά τα τελευταία 3 δευτερόλεπτα.",
+            "markup": "Ο Γκρέιβς αποκτά <number of=\"{90aa99bc}\">1/2/3 (Επίπεδο 1/7/13)</number> μπόνους <scaleArmor>Θωράκιση</scaleArmor> και <scaleMR>Αντίσταση Μαγείας</scaleMR> για κάθε δευτ. που παραμένει σε κατάσταση μάχης (συσσωρεύεται έως <number of=\"PassiveMaxStacks\">10</number> φορές).<br><br>Ο Γκρέιβς θεωρείται ότι βρίσκεται σε κατάσταση μάχης, αν έχει προκαλέσει ή δεχτεί ζημιά τα τελευταία <number of=\"BuffDuration\">3</number> δευτερόλεπτα.",
+            "values": {
+                "BuffDuration": [
+                    3
+                ],
+                "PassiveMaxStacks": [
+                    10
+                ]
+            },
+            "formulas": {
+                "{90aa99bc}": {
+                    "text": "1/2/3 (Επίπεδο 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GravesQ",
+            "name": "Σκάγια",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravesbuckshot.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Μάνα",
+            "range": [
+                925
+            ],
+            "summary": "Ο Γκρέιβς ρίχνει τρεις σφαίρες σε έναν κώνο, προκαλώντας ζημιά σε όλους τους στόχους που βρεθούν μπροστά τους.",
+            "description": "Ρίχνει τρεις σφαίρες σε κωνική διάταξη. Κάθε σφαίρα προκαλεί 60/95/130/165/200 (+80% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά σε όλους τους εχθρούς που συναντά. Οι εχθροί που τραυματίζονται από πολλές σφαίρες δέχονται 21/33.25/45.5/57.75/70 (+28% μπόνους Ζημιάς Επίθεσης) ζημιά από κάθε επιπλέον σφαίρα.",
+            "details": "«Τανγκ! Τανγκ! Τανγκ! ΜΠΑΜ!»",
+            "markup": "Ρίχνει τρεις σφαίρες σε κωνική διάταξη. Κάθε σφαίρα προκαλεί <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+80% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> σε όλους τους εχθρούς που συναντά. Οι εχθροί που τραυματίζονται από πολλές σφαίρες δέχονται <physicalDamage><number of=\"ReducedDamage\">21/33.25/45.5/57.75/70 (+28% μπόνους Ζημιάς Επίθεσης)</number> ζημιά</physicalDamage> από κάθε επιπλέον σφαίρα.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "FirstADRatio": [
+                    0.8
+                ],
+                "MultiHitPenalty": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "21/33.25/45.5/57.75/70 (+28% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                21,
+                                33.25,
+                                45.5,
+                                57.75,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "28% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.28
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+80% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesQ_Attack",
+                    "speed": 2000,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesQ_SoundMissile",
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GravesW",
+            "name": "Καπνογόνο",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravessmokegrenade.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Μάνα",
+            "range": [
+                950
+            ],
+            "summary": "Ο Γκρέιβς ρίχνει ένα καπνογόνο στην περιοχή που στοχεύει, δημιουργώντας ένα σύννεφο καπνού. Οι εχθροί μέσα στο σύννεφο καπνού έχουν περιορισμένο οπτικό πεδίο και Ταχύτητα Κίνησης.",
+            "description": "Προκαλεί 60/110/160/210/260 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά κατά την πρόσκρουση και δημιουργεί ένα σύννεφο καπνού που διαρκεί 4 δευτερόλεπτα. Οι εχθροί που βρίσκονται μέσα στο σύννεφο Επιβραδύνονται κατά 15/20/25/30/35% και το οπτικό τους πεδίο μειώνεται.",
+            "markup": "Προκαλεί <magicDamage><number of=\"ImpactDamage\">60/110/160/210/260 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> κατά την πρόσκρουση και δημιουργεί ένα σύννεφο καπνού που διαρκεί <number of=\"SmokeDuration\">4</number> δευτερόλεπτα. Οι εχθροί που βρίσκονται μέσα στο σύννεφο <status>Επιβραδύνονται</status> κατά <number of=\"MovementSpeedMod\" times=\"-1\" unit=\"%\">15/20/25/30/35%</number> και το οπτικό τους πεδίο μειώνεται.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Ποσό Επιβράδυνσης",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "MovementSpeedMod": [
+                    -15,
+                    -20,
+                    -25,
+                    -30,
+                    -35
+                ],
+                "SmokeBombSlowTime": [
+                    0.5
+                ],
+                "SmokeDuration": [
+                    4
+                ],
+                "SmokeRadius": [
+                    300
+                ]
+            },
+            "formulas": {
+                "ImpactDamage": {
+                    "text": "60/110/160/210/260 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesW_Boom",
+                    "speed": 1500,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GravesE",
+            "name": "Γρήγορο Πιστόλι",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravesquickdraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Μάνα",
+            "range": [
+                425
+            ],
+            "summary": "Ο Γκρέιβς ορμάει μπροστά και αυξάνει την Ταχύτητα Επίθεσής του για λίγα δευτερόλεπτα. Όταν χτυπάει εχθρούς με βασικές επιθέσεις, μειώνεται ο Χρόνος Επαναφόρτισης αυτής της ικανότητας.",
+            "description": "Ορμάει μπροστά και αυξάνει την Ταχύτητά Επίθεσής του κατά 30/40/50/60/70% για 4 δευτερόλεπτα. Οι βασικές επιθέσεις μειώνουν το Χρόνο Επαναφόρτισης του Γρήγορου Πιστολιού κατά 1 δευτ.",
+            "markup": "Ορμάει μπροστά και αυξάνει την <attackSpeed>Ταχύτητά Επίθεσής του κατά <number of=\"ASIncrease\" times=\"100\" unit=\"%\">30/40/50/60/70%</number></attackSpeed> για <number of=\"BuffDuration\">4</number> δευτερόλεπτα. Οι βασικές επιθέσεις μειώνουν το Χρόνο Επαναφόρτισης του <spellName>Γρήγορου Πιστολιού</spellName> κατά <number of=\"CooldownPerHit\">1</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ταχύτητα Επίθεσης",
+                    "text": "30/40/50/60/70%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "ASIncrease": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CooldownPerHit": [
+                    1
+                ],
+                "DashMovespeed": [
+                    850
+                ],
+                "MaxDistance": [
+                    425
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GravesR",
+            "name": "Παράπλευρες Απώλειες",
+            "icon": "game/assets/ux/jade/s3icons/samesized/graveshighnoon.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                1000
+            ],
+            "summary": "Ο Γκρέιβς εκτοξεύει ένα εκρηκτικό βλήμα που προκαλεί μεγάλη ζημιά στις μονάδες που χτυπά ή διαπερνά. Αφού πετύχει έναν Ήρωα ή όταν φτάσει στο τέλος της εμβέλειάς του, το βλήμα ανατινάζεται και προκαλεί ζημιά σε κωνική περιοχή.",
+            "description": "Εκτοξεύει ένα εκρηκτικό βλήμα που προκαλεί 250/350/450 (+140% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά στους εχθρούς που χτυπά ή διαπερνά. Αφού πετύχει έναν αντίπαλο Ήρωα ή αφού φτάσει στο τέλος της εμβέλειάς του, το βλήμα ανατινάζεται και προκαλεί 140/230/320 (+100% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά σε κωνική περιοχή.",
+            "markup": "Εκτοξεύει ένα εκρηκτικό βλήμα που προκαλεί <physicalDamage><number of=\"Damage\">250/350/450 (+140% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> στους εχθρούς που χτυπά ή διαπερνά. Αφού πετύχει έναν αντίπαλο Ήρωα ή αφού φτάσει στο τέλος της εμβέλειάς του, το βλήμα ανατινάζεται και προκαλεί <physicalDamage><number of=\"FalloffDamage\">140/230/320 (+100% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> σε κωνική περιοχή.",
+            "levelUp": [
+                {
+                    "name": "Κύρια ζημιά",
+                    "text": "250/350/450"
+                },
+                {
+                    "name": "Ζημιά κώνου",
+                    "text": "140/230/320"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "BulletADRatio": [
+                    1.4
+                ],
+                "ConeADRatio": [
+                    1
+                ],
+                "RBaseDamage": [
+                    250,
+                    350,
+                    450
+                ],
+                "RFalloffDamage": [
+                    140,
+                    230,
+                    320
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "250/350/450 (+140% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                350,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "FalloffDamage": {
+                    "text": "140/230/320 (+100% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                230,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesR_FxMissile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesR_FxMissile2",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesR_Shot",
+                    "speed": 2100,
+                    "width": 100,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Άμεση Ζημιά",
+        "Αυτόματες Επιθέσεις"
+    ],
+    "attack": {
+        "castTime": 0.2,
+        "missileSpeed": 3000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GravesBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GravesCritAttack",
+            "spellSpeed": 3400,
+            "missileSpeed": 3400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GravesBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

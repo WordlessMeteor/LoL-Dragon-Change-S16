@@ -1,0 +1,971 @@
+{
+    "id": 777,
+    "alias": "Yone",
+    "name": "Yone",
+    "title": "el Imborrable",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/777.png",
+    "resource": "Flujo",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.6,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 500,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YonePassive",
+            "name": "Camino del Cazador",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonepassive.png",
+            "ranks": 1,
+            "summary": "Yone inflige daño mágico con cada segundo ataque. Además, su probabilidad de golpe crítico aumenta.",
+            "description": "Acero y Espíritu: Yone utiliza dos espadas, lo que ocasiona que cada segundo ataque inflija un 50% de daño mágico.\nIntención: La Probabilidad de Golpe Crítico de Yone aumenta un 100%, pero su daño de golpe crítico se reduce a 200%. Obtienes 0.5 de Daño de Ataque adicional por cada 1% de Probabilidad de Golpe Crítico por arriba del 100%.",
+            "details": "La Intención se calcula tras otros efectos modificadores de probabilidad de golpe crítico.\nEfecto adicional actual: @f2@% de Probabilidad de Golpe Crítico, @f3@ de Daño de Ataque adicional.",
+            "markup": "<spellPassive>Acero y Espíritu:</spellPassive> Yone utiliza dos espadas, lo que ocasiona que cada segundo ataque inflija un <magicDamage><number of=\"MagicDamageSplit\" times=\"100\" unit=\"%\">50%</number> de daño mágico</magicDamage>.<br><br><spellPassive>Intención:</spellPassive> La Probabilidad de Golpe Crítico de Yone aumenta un <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>, pero su daño de golpe crítico se reduce a <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Obtienes <physicalDamage><number of=\"YoneCritToAD\" times=\"0.01\">0.5</number> de Daño de Ataque adicional</physicalDamage> por cada 1% de Probabilidad de Golpe Crítico por arriba del 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "MagicDamageSplit": [
+                    0.5
+                ],
+                "YoneCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YoneQ",
+            "name": "Acero Letal",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoneq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Sin costo",
+            "range": [
+                450
+            ],
+            "summary": "Ataca hacia adelante y daña a todos los enemigos en una línea.\nAl impacto, otorga acumulaciones de Tormenta Creciente durante unos segundos. Al tener 2 acumulaciones, Acero Letal desplaza a Yone hacia delante con una ráfaga de viento que lanza a los enemigos por el aire.",
+            "description": "Yone arremete hacia adelante e inflige 25/50/75/100/125 (+105% DA) de daño físico.\nAl impacto, otorga una acumulación durante 6 seg. Al tener 2 acumulaciones, esta habilidad hace que Yone se desplace hacia adelante con una ráfaga de viento que lanza por el aire a los enemigos durante 0.75 seg y les inflige 25/50/75/100/125 (+105% DA) de daño físico.",
+            "details": "Esta habilidad actúa como un ataque: puede realizar golpes críticos por 25/50/75/100/125 (+210% DA) de daño físico, aplica efectos al impacto y robo de vida contra el primer enemigo alcanzado, se puede interrumpir con control de masas y su enfriamiento y tiempo de lanzamiento se reducen con velocidad de ataque.",
+            "markup": "Yone arremete hacia adelante e inflige <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% DA)</number> de daño físico</physicalDamage>.<br><br>Al impacto, otorga una acumulación durante <number of=\"BuffDuration\">6</number> seg. Al tener 2 acumulaciones, esta habilidad hace que Yone se desplace hacia adelante con una ráfaga de viento que <status>lanza por el aire</status> a los enemigos durante <number of=\"Q3KnockupDuration\">0.75</number> seg y les inflige <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% DA)</number> de daño físico</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Q3AoESize": [
+                    100
+                ],
+                "Q3DashSpeed": [
+                    1500
+                ],
+                "Q3KnockupDuration": [
+                    0.75
+                ],
+                "Q3KnockupHeight": [
+                    0.5
+                ],
+                "Q3MaxDistance": [
+                    450
+                ],
+                "Q3MinDistance": [
+                    450
+                ],
+                "QAttackSpeedCDMax": [
+                    0.66667
+                ],
+                "QAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "QBaseCastTime": [
+                    0.35
+                ],
+                "Width": [
+                    80
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "25/50/75/100/125 (+105% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% DA",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "25/50/75/100/125 (+210% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% DA",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "YoneQ3Missile",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YoneW",
+            "name": "Cercenamiento Espiritual",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonew.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Sin costo",
+            "range": [
+                700
+            ],
+            "summary": "Yone hace un corte hacia adelante e inflige daño a todos los enemigos en un cono. Yone recibe un escudo; el valor aumenta según la cantidad de campeones alcanzados con el ataque.\nEl enfriamiento y tiempo de lanzamiento de Cercenamiento Espiritual progresan con la velocidad de ataque.",
+            "description": "Yone hace un corte hacia adelante e inflige 5/10/15/20/25 + un 4/4.5/5/5.5/6% de la Vida Máxima como daño físico y 5/10/15/20/25 + un 4/4.5/5/5.5/6% de la Vida Máxima como daño mágico.\nSi el ataque de Yone alcanza a un enemigo, obtiene un escudo de 40–90 (Nivel 1–18) (+65% DA adicional) de daño durante 1.5 seg. La cantidad de escudo aumenta por cada campeón alcanzado.",
+            "details": "El escudo aumenta en un 100% al impactar al primer campeón y un 50% a los campeones alcanzados subsequentemente.\nEl enfriamiento y el tiempo de lanzamiento de esta habilidad se reducen según la velocidad de ataque.\n30–400 (Nivel 1–18) de daño mínimo total contra súbditos.",
+            "markup": "Yone hace un corte hacia adelante e inflige <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + un <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> de la Vida Máxima como daño físico</physicalDamage> y <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + un <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> de la Vida Máxima como daño mágico</magicDamage>.<br><br>Si el ataque de Yone alcanza a un enemigo, obtiene un escudo de <shield><number of=\"WShield\">40–90 (Nivel 1–18) (+65% DA adicional)</number> de daño</shield> durante <number of=\"ShieldDuration\">1.5</number> seg. La cantidad de <shield>escudo</shield> aumenta por cada campeón alcanzado.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Daño total de vida máxima",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealing": [
+                    0
+                ],
+                "BaseShield": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "ConeWidth": [
+                    40
+                ],
+                "FirstChampShieldMultiplier": [
+                    1
+                ],
+                "HealthStealMultiplier": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ],
+                "MinionMod": [
+                    0.25
+                ],
+                "SecondChampShieldMultiplier": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldbADRatio": [
+                    0.65
+                ],
+                "WAttackSpeedCDMax": [
+                    0.57142
+                ],
+                "WAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "WAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "WAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "WBaseCastTime": [
+                    0.5
+                ],
+                "WCritMultiplier": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinimumDamageMinions": {
+                    "text": "30–400 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                240,
+                                280,
+                                320,
+                                360,
+                                400
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150–320 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270,
+                                280,
+                                290,
+                                300,
+                                310,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "WDamage": {
+                    "text": "10/20/30/40/50 (+100% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "WShield": {
+                    "text": "40–90 (Nivel 1–18) (+65% DA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                42.9412,
+                                45.8824,
+                                48.8235,
+                                51.7647,
+                                54.7059,
+                                57.6471,
+                                60.5882,
+                                63.5294,
+                                66.4706,
+                                69.4118,
+                                72.3529,
+                                75.2941,
+                                78.2353,
+                                81.1765,
+                                84.1176,
+                                87.0588,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% DA adicional",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "{8dfeb810}": {
+                    "text": "20–100% (Nivel 1–18) DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20–100% (Nivel 1–18) DA",
+                            "levels": [
+                                0.2,
+                                0.247059,
+                                0.294118,
+                                0.341176,
+                                0.388235,
+                                0.435294,
+                                0.482353,
+                                0.529412,
+                                0.576471,
+                                0.623529,
+                                0.670588,
+                                0.717647,
+                                0.764706,
+                                0.811765,
+                                0.858824,
+                                0.905882,
+                                0.952941,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldbADRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "WShield": {
+                            "text": "40–90 (Nivel 1–18) (+75% DA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        42.9412,
+                                        45.8824,
+                                        48.8235,
+                                        51.7647,
+                                        54.7059,
+                                        57.6471,
+                                        60.5882,
+                                        63.5294,
+                                        66.4706,
+                                        69.4118,
+                                        72.3529,
+                                        75.2941,
+                                        78.2353,
+                                        81.1765,
+                                        84.1176,
+                                        87.0588,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% DA adicional",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yone hace un corte hacia adelante e inflige 5/10/15/20/25 + un 4/4.5/5/5.5/6% de la Vida Máxima como daño físico y 5/10/15/20/25 + un 4/4.5/5/5.5/6% de la Vida Máxima como daño mágico.\nSi el ataque de Yone alcanza a un enemigo, obtiene un escudo de 40–90 (Nivel 1–18) (+75% DA adicional) de daño durante 1.5 seg. La cantidad de escudo aumenta por cada campeón alcanzado.",
+                    "markup": "Yone hace un corte hacia adelante e inflige <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + un <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> de la Vida Máxima como daño físico</physicalDamage> y <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + un <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> de la Vida Máxima como daño mágico</magicDamage>.<br><br>Si el ataque de Yone alcanza a un enemigo, obtiene un escudo de <shield><number of=\"WShield\">40–90 (Nivel 1–18) (+75% DA adicional)</number> de daño</shield> durante <number of=\"ShieldDuration\">1.5</number> seg. La cantidad de <shield>escudo</shield> aumenta por cada campeón alcanzado."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YoneE",
+            "name": "Alma Desatada",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonee.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "costText": "Sin costo",
+            "range": [
+                25000
+            ],
+            "summary": "El espíritu de Yone se desprende de su cuerpo, lo que le otorga velocidad de movimiento. Al finalizar esta habilidad, el espíritu de Yone regresa a su cuerpo y repite un porcentaje del daño que infligió como espíritu.",
+            "description": "Yone entra en forma espiritual durante 5 seg. Deja atrás su cuerpo mientras dure el efecto y obtiene de entre 10% a 30% de Velocidad de Movimiento en aumento.\nCuando la forma espiritual termina, Yone regresa a su cuerpo y repite un 25/27.5/30/32.5/35% de todo el daño que infligió por ataques y habilidades a campeones durante este tiempo. Puedes relanzar esta habilidad mientras estás en forma espiritual.\nRelanzamiento: Termina antes el efecto de la forma espiritual.",
+            "details": "Yone no puede volver a la normalidad si está afectado por control de masas.",
+            "markup": "Yone entra en forma espiritual durante <number of=\"ReturnTimer\">5</number> seg. Deja atrás su cuerpo mientras dure el efecto y obtiene de entre <speed><number of=\"StartingMS\" times=\"100\" unit=\"%\">10%</number></speed> a <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30%</number> de Velocidad de Movimiento en aumento</speed>. <br><br>Cuando la forma espiritual termina, Yone regresa a su cuerpo y repite un <number of=\"DeathmarkPercent\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35%</number> de todo el daño que infligió por ataques y habilidades a campeones durante este tiempo. Puedes <recast>relanzar</recast> esta habilidad mientras estás en forma espiritual.<br><br><recast>Relanzamiento: </recast>Termina antes el efecto de la forma espiritual.",
+            "levelUp": [
+                {
+                    "name": "Daño repetido",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "DeathmarkBase": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "DeathmarkPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "EDashRange": [
+                    300
+                ],
+                "EDashSpeed": [
+                    1200
+                ],
+                "MissingHealthPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "MovementSpeed": [
+                    0.3
+                ],
+                "OnHitIncrease": [
+                    0.25
+                ],
+                "RecastLockout": [
+                    0.5
+                ],
+                "ReturnTimer": [
+                    5
+                ],
+                "StartingMS": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{df232269}": {
+                    "text": "20/35/50/65/80 (+25% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% DA",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "YoneR",
+            "name": "Destino Sellado",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoner.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Sin costo",
+            "range": [
+                1000
+            ],
+            "summary": "Yone se desplaza detrás del último campeón en una línea con un corte tan poderoso que atrae a todos los enemigos hacia él.",
+            "description": "Yone ataca a todos los enemigos en el camino para infligir 100/200/300 (+40% DA adicional) de daño físico, 100/200/300 (+40% DA adicional) de daño mágico y se teletransporta detrás del último campeón alcanzado para lanzar a las víctimas hacia Yone.",
+            "details": "Si no alcanza a ningún campeón enemigo, Yone se desplazará hacia el alcance máximo.",
+            "markup": "Yone ataca a todos los enemigos en el camino para infligir <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+40% DA adicional)</number> de daño físico</physicalDamage>, <magicDamage><number of=\"TooltipDamage\">100/200/300 (+40% DA adicional)</number> de daño mágico</magicDamage> y se teletransporta detrás del último campeón alcanzado para <status>lanzar</status> a las víctimas hacia Yone.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "BlinkDistanceBehindTarget": [
+                    200
+                ],
+                "RKnockTowardsDampener": [
+                    0.8
+                ],
+                "RKnockTowardsSpeed": [
+                    3000
+                ],
+                "RKnockupDuration": [
+                    0.75
+                ],
+                "RKnockupHeight": [
+                    0.5
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+80% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% DA adicional",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TooltipDamage": {
+                    "text": "100/200/300 (+40% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% DA adicional",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "200/400/600 (+100% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% DA adicional",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipDamage": {
+                            "text": "100/200/300 (+50% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% DA adicional",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yone ataca a todos los enemigos en el camino para infligir 100/200/300 (+50% DA adicional) de daño físico, 100/200/300 (+50% DA adicional) de daño mágico y se teletransporta detrás del último campeón alcanzado para lanzar a las víctimas hacia Yone.",
+                    "markup": "Yone ataca a todos los enemigos en el camino para infligir <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+50% DA adicional)</number> de daño físico</physicalDamage>, <magicDamage><number of=\"TooltipDamage\">100/200/300 (+50% DA adicional)</number> de daño mágico</magicDamage> y se teletransporta detrás del último campeón alcanzado para <status>lanzar</status> a las víctimas hacia Yone."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Móvil",
+        "Duelista"
+    ],
+    "since": "10.16",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03627
+        },
+        {
+            "position": "TOP",
+            "share": 0.03587
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YoneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

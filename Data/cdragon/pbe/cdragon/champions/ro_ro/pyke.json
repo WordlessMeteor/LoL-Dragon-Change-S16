@@ -1,0 +1,1017 @@
+{
+    "id": 555,
+    "alias": "Pyke",
+    "name": "Pyke",
+    "title": "spintecătorul de pe docuri",
+    "roles": [
+        "support",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/555.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 150,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 415,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PykePassive",
+            "name": "Darul sufletelor înecate",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykepassive.png",
+            "ranks": 1,
+            "description": "Pyke stochează 9% (+20% / 100 letalitate) din daunele suferite din partea campionilor, valoare ce crește la 40% (+40% / 100 letalitate) când în apropiere se află mai mult de un inamic. Pyke poate stoca maximum 80 (+800% AD bonus) daune. Cât timp nu este văzut de inamici, își regenerează rapid daunele stocate.\nÎn plus, Pyke transformă toate creșterile vieții maxime în daune din atac cu un raport de 14 viață la 1 daune din atac.",
+            "details": "Daune bonus din atac: @f1@ daune din atac",
+            "markup": "Pyke stochează <number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">9% (+20% / 100 letalitate)</number> din daunele suferite din partea campionilor, valoare ce crește la <number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">40% (+40% / 100 letalitate)</number> când în apropiere se află mai mult de un inamic. Pyke poate stoca maximum <number of=\"DamageStorageMax\">80 (+800% AD bonus)</number> daune. Cât timp <unique>nu este văzut</unique> de inamici, își regenerează rapid daunele stocate.<br><br>În plus, Pyke transformă toate creșterile vieții maxime în daune din atac cu un raport de <healing>14 viață</healing> la <physicalDamage>1 daune din atac</physicalDamage>.",
+            "values": {
+                "AdditionalBonus": [
+                    0.4
+                ],
+                "AmmoCooldown": [
+                    30
+                ],
+                "BonusADGain": [
+                    0
+                ],
+                "BonusDamagePercent": [
+                    0
+                ],
+                "BonusDamagePercentPerLevel": [
+                    0
+                ],
+                "CooldownPerChamp": [
+                    1
+                ],
+                "DamageStoreMaxBonusADRatio": [
+                    8
+                ],
+                "HPPerBAD": [
+                    14
+                ],
+                "OneEnemy": [
+                    0.09
+                ]
+            },
+            "formulas": {
+                "AdditionalBonusCalc": {
+                    "text": "40% (+40% / 100 letalitate)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "40% / 100 letalitate",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                },
+                "DamageStorageMax": {
+                    "text": "80 (+800% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "800% AD bonus",
+                            "values": [
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "OneEnemyCalc": {
+                    "text": "9% (+20% / 100 letalitate)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "20% / 100 letalitate",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonus": [
+                            0.6
+                        ],
+                        "OneEnemy": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalBonusCalc": {
+                            "text": "60% (+40% / 100 letalitate)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "40% / 100 letalitate",
+                                    "values": [
+                                        0.004
+                                    ]
+                                }
+                            ]
+                        },
+                        "OneEnemyCalc": {
+                            "text": "30% (+20% / 100 letalitate)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "20% / 100 letalitate",
+                                    "values": [
+                                        0.002
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pyke stochează 30% (+20% / 100 letalitate) din daunele suferite din partea campionilor, valoare ce crește la 60% (+40% / 100 letalitate) când în apropiere se află mai mult de un inamic. Pyke poate stoca maximum 80 (+800% AD bonus) daune. Cât timp nu este văzut de inamici, își regenerează rapid daunele stocate.\nÎn plus, Pyke transformă toate creșterile vieții maxime în daune din atac cu un raport de 14 viață la 1 daune din atac.",
+                    "markup": "Pyke stochează <number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">30% (+20% / 100 letalitate)</number> din daunele suferite din partea campionilor, valoare ce crește la <number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">60% (+40% / 100 letalitate)</number> când în apropiere se află mai mult de un inamic. Pyke poate stoca maximum <number of=\"DamageStorageMax\">80 (+800% AD bonus)</number> daune. Cât timp <unique>nu este văzut</unique> de inamici, își regenerează rapid daunele stocate.<br><br>În plus, Pyke transformă toate creșterile vieții maxime în daune din atac cu un raport de <healing>14 viață</healing> la <physicalDamage>1 daune din atac</physicalDamage>."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PykeQ",
+            "name": "Harpon de os",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykeq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mană",
+            "summary": "Pyke poate înjunghia un inamic din fața sa sau poate trage un inamic spre el.",
+            "description": "Când apeși tasta: Pyke lovește, provocându-i 100/150/200/250/300 (+75% AD bonus) daune fizice primului inamic lovit, țintind cu prioritate campionii. Apoi, acesta este încetinit cu 90% timp de 1 secundă.\nCând o ții apăsată: Pyke își aruncă harponul, provocându-i 100/150/200/250/300 (+75% AD bonus) daune fizice primului inamic lovit și trăgându-l spre el. Apoi, acesta este încetinit cu 90% timp de 1 secundă.\nDacă Pyke lovește un campion inamic sau dacă pregătirea nu se încheie cu succes, 75% din costul de mană este rambursat.",
+            "markup": "<tap>Când apeși tasta:</tap> Pyke lovește, provocându-i <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% AD bonus)</number> daune fizice</physicalDamage> primului inamic lovit, țintind cu prioritate campionii. Apoi, acesta este <status>încetinit</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> timp de <number of=\"SlowDuration\">1</number> secundă.<br><br><hold>Când o ții apăsată: </hold>Pyke își aruncă harponul, provocându-i <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% AD bonus)</number> daune fizice</physicalDamage> primului inamic lovit și <status>trăgându-l</status> spre el. Apoi, acesta este <status>încetinit</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> timp de <number of=\"SlowDuration\">1</number> secundă.<br><br>Dacă Pyke lovește un campion inamic sau dacă pregătirea nu se încheie cu succes, <number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number> din costul de mană este rambursat.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "ChargeTimeToGetMaxRange": [
+                    1
+                ],
+                "ManaRefund": [
+                    0.75
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxRangeDistance": [
+                    1100
+                ],
+                "MinChargeTime": [
+                    0.5
+                ],
+                "MinRangeDistance": [
+                    500
+                ],
+                "PullDistance": [
+                    500
+                ],
+                "SelfSlow": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.9
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+75% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% AD bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            120,
+                            175,
+                            230,
+                            285,
+                            340
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "120/175/230/285/340 (+75% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        175,
+                                        230,
+                                        285,
+                                        340
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% AD bonus",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Când apeși tasta: Pyke lovește, provocându-i 120/175/230/285/340 (+75% AD bonus) daune fizice primului inamic lovit, țintind cu prioritate campionii. Apoi, acesta este încetinit cu 90% timp de 1 secundă.\nCând o ții apăsată: Pyke își aruncă harponul, provocându-i 120/175/230/285/340 (+75% AD bonus) daune fizice primului inamic lovit și trăgându-l spre el. Apoi, acesta este încetinit cu 90% timp de 1 secundă.\nDacă Pyke lovește un campion inamic sau dacă pregătirea nu se încheie cu succes, 75% din costul de mană este rambursat.",
+                    "markup": "<tap>Când apeși tasta:</tap> Pyke lovește, provocându-i <physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% AD bonus)</number> daune fizice</physicalDamage> primului inamic lovit, țintind cu prioritate campionii. Apoi, acesta este <status>încetinit</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> timp de <number of=\"SlowDuration\">1</number> secundă.<br><br><hold>Când o ții apăsată: </hold>Pyke își aruncă harponul, provocându-i <physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% AD bonus)</number> daune fizice</physicalDamage> primului inamic lovit și <status>trăgându-l</status> spre el. Apoi, acesta este <status>încetinit</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> timp de <number of=\"SlowDuration\">1</number> secundă.<br><br>Dacă Pyke lovește un campion inamic sau dacă pregătirea nu se încheie cu succes, <number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number> din costul de mană este rambursat."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "PykeQRange",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PykeW",
+            "name": "Marea spiritelor",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykew.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mană",
+            "range": [
+                600
+            ],
+            "summary": "Pyke se camuflează și primește un bonus semnificativ la viteza de mișcare, care scade în timp.",
+            "description": "Pyke se camuflează și primește 45% (+200% / 100 letalitate) viteză de mișcare, valoare ce scade de-a lungul a 5 secunde.",
+            "details": "Viteza de mișcare crește în funcție de letalitate.\nUnitățile camuflate nu pot fi văzute decât dacă un campion inamic se află în raza lor de detecție.",
+            "markup": "Pyke se <keywordStealth>camuflează</keywordStealth> și primește <speed><number of=\"MoveSpeed\" unit=\"%\">45% (+200% / 100 letalitate)</number> viteză de mișcare</speed>, valoare ce scade de-a lungul a <number of=\"CamoDuration\">5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseHealCap": [
+                    80
+                ],
+                "BaseMoveSpeed": [
+                    45
+                ],
+                "CamoDuration": [
+                    5
+                ],
+                "CooldownPerChamp": [
+                    0
+                ],
+                "HealADRatio": [
+                    8
+                ],
+                "HealRampBase": [
+                    0.01
+                ],
+                "HealRampPerTick": [
+                    1.15
+                ],
+                "MaxHPHealCap": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "45 (+200% letalitate)",
+                    "parts": [
+                        {
+                            "values": [
+                                45
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "200% letalitate",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{601654a1}": {
+                    "text": "25–50% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.25,
+                                0.28,
+                                0.31,
+                                0.33,
+                                0.35,
+                                0.37,
+                                0.39,
+                                0.4,
+                                0.41,
+                                0.42,
+                                0.43,
+                                0.44,
+                                0.45,
+                                0.46,
+                                0.47,
+                                0.48,
+                                0.49,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "PykeE",
+            "name": "Flux fantomatic",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykee.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "range": [
+                550
+            ],
+            "summary": "Pyke se năpustește și lasă în urmă o fantomă care va reveni apoi la el, amețind campionii inamici din calea ei.",
+            "description": "Pyke se năpustește, lăsând în urmă o fantomă înecată care se întoarce la el după scurt timp. Fantoma amețește inamicii timp de 1.25 (+1% letalitate) secunde și le provoacă 100/150/200/250/300 (+100% AD bonus) daune fizice campionilor.",
+            "details": "Durata amețirii crește în funcție de letalitate.",
+            "markup": "Pyke se năpustește, lăsând în urmă o fantomă înecată care se întoarce la el după scurt timp. Fantoma <status>amețește</status> inamicii timp de <number of=\"StunDuration\">1.25 (+1% letalitate)</number> secunde și le provoacă <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% AD bonus)</number> daune fizice</physicalDamage> campionilor.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BaseStunDuration": [
+                    1.25
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "ELethalityRatio": [
+                    0.01
+                ],
+                "StunDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.25 (+1% letalitate)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "1% letalitate",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.275,
+            "missiles": [
+                {
+                    "spell": "PykeEMissile",
+                    "speed": 3000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PykeR",
+            "name": "Moartea din adâncuri",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pyker.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                750
+            ],
+            "summary": "Pyke se deplasează instantaneu și execută inamicii cu viață scăzută, putând apoi să refolosească vraja și să îi ofere aur suplimentar unui aliat care a participat.",
+            "description": "Pyke se teleportează și lovește campionii inamici dintr-o zonă în formă de X, executându-i pe cei cu mai puțin de 250–550 (Nivel 1–18) (+80% AD bonus) (+150% letalitate) viață. Campionii care au peste acel prag și non-campionii suferă daune fizice egale cu 50% din acea valoare (125–275 (Nivel 1–18) (+40% AD bonus) (+75% letalitate)).\nCând un campion inamic moare în interiorul zonei în formă de X, Pyke poate refolosi abilitatea gratuit în decurs de 20 secunde. Dacă a executat acel campion, ultimul aliat care a participat la ucidere va primi și el aur. Dacă nu l-a executat, va primi aceeași cantitate de aur ca și cum ar fi făcut-o.",
+            "details": "Aur total împărțit cu aliații: @f9@\nAur total păstrat: @f10@",
+            "markup": "Pyke se teleportează și lovește campionii inamici dintr-o zonă în formă de X, <danger>executându-i</danger> pe cei cu mai puțin de <scaleAD><number of=\"RDamage\">250–550 (Nivel 1–18) (+80% AD bonus) (+150% letalitate)</number></scaleAD> viață. Campionii care au peste acel prag și non-campionii suferă daune fizice egale cu <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number> din acea valoare (<physicalDamage><number of=\"ReducedDamageFinal\">125–275 (Nivel 1–18) (+40% AD bonus) (+75% letalitate)</number></physicalDamage>). <br><br>Când un campion inamic moare în interiorul zonei în formă de X, Pyke poate <recast>refolosi</recast> abilitatea gratuit în decurs de <number of=\"RRecastDuration\">20</number> secunde. Dacă a executat acel campion, ultimul aliat care a participat la ucidere va primi și el aur. Dacă nu l-a executat, va primi aceeași cantitate de aur ca și cum ar fi făcut-o.<br>",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "DamageCap": [
+                    0.5
+                ],
+                "RRecastDuration": [
+                    20
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "RADDamage": {
+                    "text": "80% AD bonus",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "80% AD bonus",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "RBaseDamage": {
+                    "text": "250–550 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        }
+                    ]
+                },
+                "RDamage": {
+                    "text": "250–550 (Nivel 1–18) (+80% AD bonus) (+150% letalitate)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% AD bonus",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "150% letalitate",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "RLethalityDamage": {
+                    "text": "150% letalitate",
+                    "parts": [
+                        {
+                            "by": "lethality",
+                            "text": "150% letalitate",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "ReducedDamageFinal": {
+                    "text": "125–275 (Nivel 1–18) (+40% AD bonus) (+75% letalitate)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                145,
+                                165,
+                                185,
+                                200,
+                                215,
+                                225,
+                                235,
+                                245,
+                                255,
+                                265,
+                                270,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% AD bonus",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "75% letalitate",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ReducedDamage": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ReducedDamageFinal": {
+                            "text": "150–330 (Nivel 1–18) (+48% AD bonus) (+90% letalitate)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        174,
+                                        198,
+                                        222,
+                                        240,
+                                        258,
+                                        270,
+                                        282,
+                                        294,
+                                        306,
+                                        318,
+                                        324,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "48% AD bonus",
+                                    "values": [
+                                        0.48
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "90% letalitate",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pyke se teleportează și lovește campionii inamici dintr-o zonă în formă de X, executându-i pe cei cu mai puțin de 250–550 (Nivel 1–18) (+80% AD bonus) (+150% letalitate) viață. Campionii care au peste acel prag și non-campionii suferă daune fizice egale cu 60% din acea valoare (150–330 (Nivel 1–18) (+48% AD bonus) (+90% letalitate)).\nCând un campion inamic moare în interiorul zonei în formă de X, Pyke poate refolosi abilitatea gratuit în decurs de 20 secunde. Dacă a executat acel campion, ultimul aliat care a participat la ucidere va primi și el aur. Dacă nu l-a executat, va primi aceeași cantitate de aur ca și cum ar fi făcut-o.",
+                    "markup": "Pyke se teleportează și lovește campionii inamici dintr-o zonă în formă de X, <danger>executându-i</danger> pe cei cu mai puțin de <scaleAD><number of=\"RDamage\">250–550 (Nivel 1–18) (+80% AD bonus) (+150% letalitate)</number></scaleAD> viață. Campionii care au peste acel prag și non-campionii suferă daune fizice egale cu <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">60%</number> din acea valoare (<physicalDamage><number of=\"ReducedDamageFinal\">150–330 (Nivel 1–18) (+48% AD bonus) (+90% letalitate)</number></physicalDamage>). <br><br>Când un campion inamic moare în interiorul zonei în formă de X, Pyke poate <recast>refolosi</recast> abilitatea gratuit în decurs de <number of=\"RRecastDuration\">20</number> secunde. Dacă a executat acel campion, ultimul aliat care a participat la ucidere va primi și el aur. Dacă nu l-a executat, va primi aceeași cantitate de aur ca și cum ar fi făcut-o.<br>"
+                }
+            },
+            "live": [
+                "f9",
+                "f10"
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "PykeRSpellPassive",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "PykeRTrail",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Camuflare"
+    ],
+    "since": "8.11",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03045
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PykeBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "PykeCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "PykeBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

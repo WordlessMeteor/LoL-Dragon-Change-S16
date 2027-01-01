@@ -1,0 +1,616 @@
+{
+    "id": 25,
+    "alias": "Morgana",
+    "name": "Morgana",
+    "title": "the Fallen",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/25.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.53,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 104,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.08,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 340,
+        "manaPerLevel": 60,
+        "manaRegen": 2.2,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MorganaPassive",
+            "name": "Soul Siphon",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_empathize.png",
+            "ranks": 1,
+            "summary": "Morgana menguras roh dari musuhnya, melakukan heal saat dia menghasilkan damage pada champion, minion besar, serta monster jungle sedang dan besar.",
+            "description": "Morgana melakukan Heal sebesar 18% dari damage yang dihasilkan oleh Ability-nya ke champion, minion besar, serta monster jungle sedang dan besar.",
+            "markup": "Morgana melakukan <healing>Heal sebesar <number of=\"HealPercent\" unit=\"%\">18%</number></healing> dari damage yang dihasilkan oleh Ability-nya ke champion, minion besar, serta monster jungle sedang dan besar.",
+            "values": {
+                "HealPercent": [
+                    18
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MorganaQ",
+            "name": "Dark Binding",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_darkbinding.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Morgana mengikat musuh dengan sihir hitam, memaksa mereka untuk merasakan sakit yang mereka sebabkan dan menghasilkan magic damage.",
+            "description": "Morgana melemparkan ledakan starfire yang menerapkan Root ke musuh pertama yang terkena selama 2/2.25/2.5/2.75/3 detik dan menghasilkan 80/135/190/245/300 (+90% AP) magic damage.",
+            "markup": "Morgana melemparkan ledakan starfire yang menerapkan <status>Root</status> ke musuh pertama yang terkena selama <number of=\"RootDuration\">2/2.25/2.5/2.75/3</number> detik dan menghasilkan <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+90% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Durasi Root",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "RootDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MorganaQ",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MorganaW",
+            "name": "Tormented Shadow",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_tormentedsoil.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Morgana mengeluarkan bayangan terkutuk di suatu area, menghasilkan damage pada musuh yang berani berdiri di lingkaran gelapnya. Mereka menerima magic damage berkelanjutan, yang makin besar jika health mereka makin rendah.",
+            "description": "Morgana membakar tanah selama 5 detik, menghasilkan 18/31/44/57/70 (+20% AP) magic damage per detik, meningkat hingga 36/62/88/114/140 (+40% AP) berdasarkan Health yang hilang dari target.\nCooldown Ability ini berkurang sebesar 5% setiap kali Morgana diberikan heal oleh Soul Siphon.",
+            "details": "Ability ini memberikan 170% damage ke monster jungle.",
+            "markup": "Morgana membakar tanah selama <number of=\"WDuration\">5</number> detik, menghasilkan <magicDamage><number of=\"TotalMinDamage\">18/31/44/57/70 (+20% AP)</number> magic damage</magicDamage> per detik, meningkat hingga <magicDamage><number of=\"TotalMaxDamage\">36/62/88/114/140 (+40% AP)</number></magicDamage> berdasarkan Health yang hilang dari target.<br><br>Cooldown Ability ini berkurang sebesar <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">5%</number> setiap kali Morgana diberikan heal oleh <spellName>Soul Siphon</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Damage Per Detik",
+                    "text": "18/31/44/57/70"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "BaseAPRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    18,
+                    31,
+                    44,
+                    57,
+                    70
+                ],
+                "CDRefundPercent": [
+                    0.05
+                ],
+                "MissingHealthAmpPercent": [
+                    1
+                ],
+                "MonsterMod": [
+                    170
+                ],
+                "TickRate": [
+                    0.5
+                ],
+                "WDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalMaxDamage": {
+                    "text": "36/62/88/114/140 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                62,
+                                88,
+                                114,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalMinDamage": {
+                    "text": "18/31/44/57/70 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                18,
+                                31,
+                                44,
+                                57,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MorganaE",
+            "name": "Black Shield",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_blackshield.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23.5,
+                21,
+                18.5,
+                16
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Morgana melindungi sekutu dengan barrier pelindung starfire, yang menyerap magic damage dan efek disable sampai barrier ini retak.",
+            "description": "Morgana memberi champion sekutu 100/155/210/265/320 (+70% AP) Magic Shield selama 5 detik. Shield tersebut mencegah efek Disable dan Immobilize sampai shield pecah.",
+            "markup": "Morgana memberi champion sekutu <shield><number of=\"TotalShieldStrength\">100/155/210/265/320 (+70% AP)</number> Magic Shield</shield> selama <number of=\"ShieldDuration\">5</number> detik. Shield tersebut mencegah efek <status>Disable</status> dan <status>Immobilize</status> sampai shield pecah.",
+            "levelUp": [
+                {
+                    "name": "Jumlah Shield",
+                    "text": "100/155/210/265/320"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "26/23.5/21/18.5/16"
+                }
+            ],
+            "values": {
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldStrength": [
+                    100,
+                    155,
+                    210,
+                    265,
+                    320
+                ]
+            },
+            "formulas": {
+                "TotalShieldStrength": {
+                    "text": "100/155/210/265/320 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                155,
+                                210,
+                                265,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MorganaR",
+            "name": "Soul Shackles",
+            "icon": "game/assets/characters/morgana/hud/icons2d/fallenangel_purgatory.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Morgana melepaskan kekuatan penuh Celestial-nya saat dia merentangkan sayapnya dan melayang di atas tanah. Dia melecutkan rantai kesakitan yang gelap ke champion musuh di sekitar, dan mendapatkan Move Speed. Rantai tersebut memberikan efek slow serta menghasilkan damage awal dan, setelah jeda, memberikan efek stun ke mereka yang tidak mampu memutusnya.",
+            "description": "Morgana merantai dirinya ke Champion musuh di sekitar, memberikan 200/275/350 (+80% AP) magic damage dan efek Slow ke mereka sebesar 20%. Setelah 3 detik, musuh yang tidak dapat memutuskan rantai akan menerima tambahan 200/275/350 (+80% AP) magic damage dan terkena Stun selama 1.5/1.75/2 detik.\nSaat cast Ability ini, Morgana mendapatkan 20/40/60% Move Speed.",
+            "details": "Morgana mendapatkan True Sight dari semua musuh yang terkena Ability ini.",
+            "markup": "Morgana merantai dirinya ke Champion musuh di sekitar, memberikan <magicDamage><number of=\"TotalDamage\">200/275/350 (+80% AP)</number> magic damage</magicDamage> dan efek <status>Slow</status> ke mereka sebesar <number of=\"SlowPercent\" unit=\"%\">20%</number>. Setelah <number of=\"ChainDuration\">3</number> detik, musuh yang tidak dapat memutuskan rantai akan menerima tambahan <magicDamage><number of=\"TotalDamage\">200/275/350 (+80% AP)</number> magic damage</magicDamage> dan terkena <status>Stun</status> selama <number of=\"StunDuration\">1.5/1.75/2</number> detik.<br><br>Saat cast Ability ini, Morgana mendapatkan <speed><number of=\"HastePercent\" unit=\"%\">20/40/60%</number> Move Speed</speed>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "200/275/350"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "20/40/60%"
+                },
+                {
+                    "name": "Durasi Stun",
+                    "text": "1.5/1.75/2"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ChainDuration": [
+                    3
+                ],
+                "Damage": [
+                    200,
+                    275,
+                    350
+                ],
+                "HastePercent": [
+                    20,
+                    40,
+                    60
+                ],
+                "SlowPercent": [
+                    20
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/275/350 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                275,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Crowd Control",
+        "Ally Protection"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02164
+        }
+    ],
+    "attack": {
+        "castTime": 0.224,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MorganaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MorganaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "MorganaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

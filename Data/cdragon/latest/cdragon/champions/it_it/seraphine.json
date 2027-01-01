@@ -1,0 +1,948 @@
+{
+    "id": 147,
+    "alias": "Seraphine",
+    "name": "Seraphine",
+    "title": "la cantante sognatrice",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/147.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 95,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 360,
+        "manaPerLevel": 40,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SeraphinePassive",
+            "name": "Presenza scenica",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_passive.png",
+            "ranks": 1,
+            "range": [
+                800
+            ],
+            "summary": "Ogni terza abilità base viene lanciata due volte da Seraphine. Inoltre, lanciare abilità vicino agli alleati le conferisce danni magici bonus e gittata al suo prossimo attacco base.",
+            "description": "Ogni terza abilità base lanciata da Seraphine riecheggia e viene lanciata automaticamente una seconda volta.\nInoltre, Seraphine trae ispirazione dalla musica nei suoi alleati e crea una Nota per ogni alleato vicino quando lancia un'abilità. Per ogni Nota, gli attacchi di Seraphine ottengono 25 gittata d'attacco e infliggono ulteriori 4–25 (Livello 1–18) (+4% potere magico) danni magici, consumando le Note.",
+            "details": "Ogni terza abilità base lanciata da Seraphine riecheggia e viene lanciata automaticamente una seconda volta.\nInoltre, Seraphine trae ispirazione dalla musica nei suoi alleati e crea una Nota su ogni alleato vicino quando lancia un'abilità (le Note durano 6 secondi e sono cumulabili fino a 4 per alleato). Per ogni Nota, gli attacchi base di Seraphine ottengono 25 gittata d'attacco e infliggono ulteriori 4–25 (Livello 1–18) (+4% potere magico) danni magici, consumando le Note.\nLe Note degli alleati infliggono 25% danni.",
+            "markup": "Ogni terza abilità base lanciata da Seraphine riecheggia e viene lanciata automaticamente una seconda volta.<br><br>Inoltre, Seraphine trae ispirazione dalla musica nei suoi alleati e crea una <keywordMajor>Nota</keywordMajor> per ogni alleato vicino quando lancia un'abilità. Per ogni <keywordMajor>Nota</keywordMajor>, gli attacchi di Seraphine ottengono <number of=\"BonusAARange\">25</number> gittata d'attacco e infliggono ulteriori <magicDamage><number of=\"AutoDamage\">4–25 (Livello 1–18) (+4% potere magico)</number> danni magici</magicDamage>, consumando le <keywordMajor>Note</keywordMajor>.",
+            "values": {
+                "AllyNoteDamagePercent": [
+                    0.25
+                ],
+                "AutoAPRatio": [
+                    0.075
+                ],
+                "BonusAARange": [
+                    25
+                ],
+                "DelayBetweenNoteCasts": [
+                    0.075
+                ],
+                "DelayBetweenNoteCastsDecayRate": [
+                    0.95
+                ],
+                "EchoCastDelay": [
+                    0.01
+                ],
+                "MaxNotes": [
+                    4
+                ],
+                "MinionDamageMultiplier": [
+                    1
+                ],
+                "NoteAPRatio": [
+                    0.04
+                ],
+                "NoteDuration": [
+                    6
+                ],
+                "NoteRadius": [
+                    100
+                ]
+            },
+            "formulas": {
+                "AutoDamage": {
+                    "text": "4–25 (Livello 1–18) (+4% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.23529,
+                                6.47059,
+                                7.70588,
+                                8.94118,
+                                10.1765,
+                                11.4118,
+                                12.6471,
+                                13.8824,
+                                15.1176,
+                                16.3529,
+                                17.5882,
+                                18.8235,
+                                20.0588,
+                                21.2941,
+                                22.5294,
+                                23.7647,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% potere magico",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                800
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SeraphineQ",
+            "name": "Nota acuta",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Seraphine infligge danni in un'area.",
+            "description": "Seraphine emette una nota pura, infliggendo 60/85/110/135/160 (+40% potere magico) danni magici, aumentati contro i campioni e i mostri in base alla percentuale di salute mancante del bersaglio, fino a 105/148.75/192.5/236.25/280 (+70% potere magico) danni sotto 25% salute.",
+            "markup": "Seraphine emette una nota pura, infliggendo <magicDamage><number of=\"ExplosionDamage\">60/85/110/135/160 (+40% potere magico)</number> danni magici</magicDamage>, aumentati contro i campioni e i mostri in base alla percentuale di salute mancante del bersaglio, fino a <magicDamage><number of=\"TotalEmpoweredDamage\">105/148.75/192.5/236.25/280 (+70% potere magico)</number> danni</magicDamage> sotto <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">25%</number> salute.",
+            "levelUp": [
+                {
+                    "name": "Danni iniziali",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DamageAmp": [
+                    75
+                ],
+                "ExecuteThreshold": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "60/85/110/135/160 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "105/148.75/192.5/236.25/280 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                105,
+                                148.75,
+                                192.5,
+                                236.25,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ExplosionDamage": {
+                            "text": "60/85/110/135/160 (+50% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% potere magico",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "105/148.75/192.5/236.25/280 (+87.5% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        148.75,
+                                        192.5,
+                                        236.25,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "87.5% potere magico",
+                                    "values": [
+                                        0.875
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Seraphine emette una nota pura, infliggendo 60/85/110/135/160 (+50% potere magico) danni magici, aumentati contro i campioni e i mostri in base alla percentuale di salute mancante del bersaglio, fino a 105/148.75/192.5/236.25/280 (+87.5% potere magico) danni sotto 25% salute.",
+                    "markup": "Seraphine emette una nota pura, infliggendo <magicDamage><number of=\"ExplosionDamage\">60/85/110/135/160 (+50% potere magico)</number> danni magici</magicDamage>, aumentati contro i campioni e i mostri in base alla percentuale di salute mancante del bersaglio, fino a <magicDamage><number of=\"TotalEmpoweredDamage\">105/148.75/192.5/236.25/280 (+87.5% potere magico)</number> danni</magicDamage> sotto <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">25%</number> salute."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SeraphineQInitialMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SeraphineQSecondaryMissile",
+                    "speed": 600,
+                    "width": 50,
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SeraphineW",
+            "name": "Surround",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                22
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Seraphine ripara e velocizza gli alleati vicini. Se è già riparata, cura anche gli alleati vicini.",
+            "description": "Seraphine coinvolge i campioni alleati vicini in una canzone, conferendo loro 8% (+0.8% / 100 potere magico) velocità di movimento, a se stessa 20% (+2% / 100 potere magico) velocità di movimento decrescente e a entrambi uno scudo da 60/80/100/120/140 (+20% potere magico) per 2.5 secondi.\nSe Seraphine è già protetta, raduna i suoi alleati e ripristina 8/10/12/14/16% della loro salute mancante dopo un ritardo di 2.5 secondo/i.",
+            "details": "Questa abilità cura una sola volta anche se viene lanciata due volte.",
+            "markup": "Seraphine coinvolge i campioni alleati vicini in una canzone, conferendo loro <speed><number of=\"HasteValueAllies\" times=\"100\" unit=\"%\">8% (+0.8% / 100 potere magico)</number> velocità di movimento</speed>, a se stessa <speed><number of=\"WMSBonusTotal\" times=\"100\" unit=\"%\">20% (+2% / 100 potere magico)</number> velocità di movimento decrescente</speed> e a entrambi uno <shield>scudo da <number of=\"ShieldValueSeraphine\">60/80/100/120/140 (+20% potere magico)</number></shield> per <number of=\"ShieldDuration\">2.5</number> secondi.<br><br>Se Seraphine è già <shield>protetta</shield>, raduna i suoi alleati e ripristina <healing><number of=\"WMissingHPHeal\" unit=\"%\">8/10/12/14/16%</number> della loro salute mancante</healing> dopo un ritardo di <number of=\"WHealSplitDelay\">2.5</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Quantità scudo",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Percentuale guarita",
+                    "text": "8/10/12/14/16"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "HasteValueForAllies": [
+                    0.4
+                ],
+                "ShieldAPRatio": [
+                    0.2
+                ],
+                "ShieldAmpForSeraphine": [
+                    1
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldStrength": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "WHealSplitDelay": [
+                    2.5
+                ],
+                "WMSBonus": [
+                    0.2
+                ],
+                "WMSBonusAPRatio": [
+                    0.0002
+                ],
+                "WMissingHPBase": [
+                    8,
+                    10,
+                    12,
+                    14,
+                    16
+                ],
+                "WMissingHPPer100AP": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HasteValueAllies": {
+                    "text": "8% (+0.8% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.8% / 100 potere magico",
+                            "values": [
+                                8e-05
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValueSeraphine": {
+                    "text": "60/80/100/120/140 (+20% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldStrength": {
+                    "text": "60/80/100/120/140 (+20% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "WMSBonusTotal": {
+                    "text": "20% (+2% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 potere magico",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "WMissingHPHeal": {
+                    "text": "8/10/12/14/16",
+                    "parts": [
+                        {
+                            "values": [
+                                8,
+                                10,
+                                12,
+                                14,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValueSeraphine": {
+                            "text": "60/80/100/120/140 (+15% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% potere magico",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalShieldStrength": {
+                            "text": "60/80/100/120/140 (+15% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% potere magico",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Seraphine coinvolge i campioni alleati vicini in una canzone, conferendo loro 8% (+0.8% / 100 potere magico) velocità di movimento, a se stessa 20% (+2% / 100 potere magico) velocità di movimento decrescente e a entrambi uno scudo da 60/80/100/120/140 (+15% potere magico) per 2.5 secondi.\nSe Seraphine è già protetta, raduna i suoi alleati e ripristina 8/10/12/14/16% della loro salute mancante dopo un ritardo di 2.5 secondo/i.",
+                    "markup": "Seraphine coinvolge i campioni alleati vicini in una canzone, conferendo loro <speed><number of=\"HasteValueAllies\" times=\"100\" unit=\"%\">8% (+0.8% / 100 potere magico)</number> velocità di movimento</speed>, a se stessa <speed><number of=\"WMSBonusTotal\" times=\"100\" unit=\"%\">20% (+2% / 100 potere magico)</number> velocità di movimento decrescente</speed> e a entrambi uno <shield>scudo da <number of=\"ShieldValueSeraphine\">60/80/100/120/140 (+15% potere magico)</number></shield> per <number of=\"ShieldDuration\">2.5</number> secondi.<br><br>Se Seraphine è già <shield>protetta</shield>, raduna i suoi alleati e ripristina <healing><number of=\"WMissingHPHeal\" unit=\"%\">8/10/12/14/16%</number> della loro salute mancante</healing> dopo un ritardo di <number of=\"WHealSplitDelay\">2.5</number> secondo/i."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SeraphineE",
+            "name": "Cambio di ritmo",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Seraphine infligge danni e ostacola i movimenti dei nemici lungo una linea.",
+            "description": "Seraphine scatena una potente onda sonora, infliggendo 70/100/130/160/190 (+50% potere magico) danni magici ai nemici in linea retta e rallentandoli di un 99% per 1.1/1.2/1.3/1.4/1.5 secondi.\nI nemici già rallentati vengono trattenuti e i nemici immobilizzati vengono storditi.",
+            "details": "Infligge 70% danni ai minion.",
+            "markup": "Seraphine scatena una potente onda sonora, infliggendo <magicDamage><number of=\"FinalDamage\">70/100/130/160/190 (+50% potere magico)</number> danni magici</magicDamage> ai nemici in linea retta e <status>rallentandoli</status> di un <number of=\"SlowValue\" unit=\"%\">99%</number> per <number of=\"SlowDuration\">1.1/1.2/1.3/1.4/1.5</number> secondi.<br><br>I nemici già <status>rallentati</status> vengono <status>trattenuti</status> e i nemici <status>immobilizzati</status> vengono <status>storditi</status>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Durata rallentamento",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MinionDamageMod": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ],
+                "SlowValue": [
+                    99
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "70/100/130/160/190 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            105,
+                            140,
+                            175,
+                            210
+                        ]
+                    },
+                    "formulas": {
+                        "FinalDamage": {
+                            "text": "70/105/140/175/210 (+60% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        105,
+                                        140,
+                                        175,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% potere magico",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Seraphine scatena una potente onda sonora, infliggendo 70/105/140/175/210 (+60% potere magico) danni magici ai nemici in linea retta e rallentandoli di un 99% per 1.1/1.2/1.3/1.4/1.5 secondi.\nI nemici già rallentati vengono trattenuti e i nemici immobilizzati vengono storditi.",
+                    "markup": "Seraphine scatena una potente onda sonora, infliggendo <magicDamage><number of=\"FinalDamage\">70/105/140/175/210 (+60% potere magico)</number> danni magici</magicDamage> ai nemici in linea retta e <status>rallentandoli</status> di un <number of=\"SlowValue\" unit=\"%\">99%</number> per <number of=\"SlowDuration\">1.1/1.2/1.3/1.4/1.5</number> secondi.<br><br>I nemici già <status>rallentati</status> vengono <status>trattenuti</status> e i nemici <status>immobilizzati</status> vengono <status>storditi</status>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SeraphineEMissile",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SeraphineR",
+            "name": "Bis!",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Seraphine infligge danni e ammalia i nemici colpiti, ripristinando la gittata con ogni campione alleato o nemico colpito.",
+            "description": "Seraphine sale sul palco e proietta una forza ammaliante che affascina i nemici per 1.25/1.5/1.75 secondi e infligge 150/200/250 (+40% potere magico) danni magici.\nI campioni colpiti (alleati inclusi) diventano parte della performance ed estendono la portata dell'abilità. I campioni alleati ottengono il massimo delle Note.",
+            "markup": "Seraphine sale sul palco e proietta una forza ammaliante che <status>affascina</status> i nemici per <number of=\"RChannelDuration\">1.25/1.5/1.75</number> secondi e infligge <magicDamage><number of=\"R1TotalDamage\">150/200/250 (+40% potere magico)</number> danni magici</magicDamage>.<br><br>I campioni colpiti (alleati inclusi) diventano parte della performance ed estendono la portata dell'abilità. I campioni alleati ottengono il massimo delle <keywordMajor>Note</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Danni iniziali",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "Durata Malìa amorosa",
+                    "text": "1.25/1.5/1.75"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "R1APRatio": [
+                    0.4
+                ],
+                "R1BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "RChannelDuration": [
+                    1.25,
+                    1.5,
+                    1.75
+                ],
+                "RMaxSlow": [
+                    -0.99
+                ],
+                "RMinSlow": [
+                    -0.4
+                ],
+                "RRange": [
+                    1200
+                ]
+            },
+            "formulas": {
+                "R1TotalDamage": {
+                    "text": "150/200/250 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "SeraphineR",
+                    "speed": 1600,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Effetto ad area",
+        "Protezione alleato"
+    ],
+    "since": "10.22",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03537
+        }
+    ],
+    "attack": {
+        "castTime": 0.27952167,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SeraphineBasicAttack",
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

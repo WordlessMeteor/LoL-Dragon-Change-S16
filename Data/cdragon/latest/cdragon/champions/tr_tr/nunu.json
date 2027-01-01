@@ -1,0 +1,1556 @@
+{
+    "id": 20,
+    "alias": "Nunu",
+    "name": "Nunu ve Willump",
+    "title": "Ayrılmaz İkili",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/20.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 29,
+        "armorPerLevel": 4.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 90,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 42,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NunuPassive",
+            "name": "Freljord'un Çağrısı",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunupassive.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Nunu, Willump'ın ve yakınındaki bir takım arkadaşının saldırı ve hareket hızlarını arttırır. Ayrıca Willump'ın normal saldırılarının hedefin etrafındaki rakiplere hasar vermesini sağlar.",
+            "description": "Nunu ve Willump şampiyonlara, büyük orman canavarlarına veya yapılara hasar verdiğinde yakınındaki bir takım arkadaşıyla birlikte 4 saniyeliğine %20 Saldırı Hızı ve %10 Hareket Hızı kazanır.\nWillump bu güçlendirmeye sahipken yakınındaki diğer rakiplere fazladan 30% SG Fiziksel Hasar verir.",
+            "details": "Güçlendirme menzili şampiyonlara ve yapılara karşı artar.\nSüre birikir ama etki yalnızca hedef başına 10 saniyede bir ortaya çıkabilir.\nGüçlendirme ondan en fazla fayda sağlayacak şampiyonu hedef almaya çalışır.",
+            "markup": "Nunu ve Willump şampiyonlara, büyük orman canavarlarına veya yapılara hasar verdiğinde yakınındaki bir takım arkadaşıyla birlikte 4 saniyeliğine <attackSpeed>%<number of=\"ASIncrease\" times=\"100\">20</number> Saldırı Hızı</attackSpeed> ve <speed>%<number of=\"MSIncrease\" times=\"100\">10</number> Hareket Hızı</speed> kazanır.<br><br>Willump bu güçlendirmeye sahipken yakınındaki diğer rakiplere fazladan <physicalDamage><number of=\"CleaveDamage\">30% SG</number> Fiziksel Hasar</physicalDamage> verir.",
+            "values": {
+                "ADRatioForAOE": [
+                    0.3
+                ],
+                "ASIncrease": [
+                    0.2
+                ],
+                "BloodBoilBaseDuration": [
+                    4
+                ],
+                "LargeRadius": [
+                    1000
+                ],
+                "MSIncrease": [
+                    0.1
+                ],
+                "MonsterRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "CleaveDamage": {
+                    "text": "30% SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% SG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "NunuPBloodBoilMissile",
+                    "speed": 1250,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "NunuQ",
+            "name": "Tüket",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunuq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                125
+            ],
+            "summary": "Willump bir minyon, canavar veya rakip şampiyondan ısırık alarak ona hasar verirken, kendini iyileştirir.",
+            "description": "Nunu, Willump'tan bir rakibi ısırmasını ister. Willump yetenek minyonlara veya orman canavarlarına karşı kullanılmışsa 400/600/800/1000/1200 Gerçek Hasar verir ve 65/95/125/155/185 (+90% YG) (+10% ilave can) Can yeniler. Bir şampiyona karşı kullanılmışsa 60/100/140/180/220 (+65% YG) (+5% ilave can) Büyü Hasarı verir ve 39/57/75/93/111 (+54% YG) (+6% ilave can) Can yeniler.\nNunu ve Willump'ın canı %50 değerinin altındaysa, iyileştirme miktarı %50 artar.",
+            "markup": "Nunu, Willump'tan bir rakibi ısırmasını ister. Willump yetenek minyonlara veya orman canavarlarına karşı kullanılmışsa <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> Gerçek Hasar</trueDamage> verir ve <healing><number of=\"MonsterHealing\">65/95/125/155/185 (+90% YG) (+10% ilave can)</number> Can</healing> yeniler. Bir şampiyona karşı kullanılmışsa <magicDamage><number of=\"TotalChampionDamage\">60/100/140/180/220 (+65% YG) (+5% ilave can)</number> Büyü Hasarı</magicDamage> verir ve <healing><number of=\"ChampionHealing\">39/57/75/93/111 (+54% YG) (+6% ilave can)</number> Can</healing> yeniler.<br><br>Nunu ve Willump'ın canı %<number of=\"LowHealthThreshhold\" times=\"100\">50</number> değerinin altındaysa, <healing>iyileştirme</healing> miktarı %<number of=\"LowHealthHealingScalar\" times=\"100\">50</number> artar.",
+            "levelUp": [
+                {
+                    "name": "Canavar Hasarı",
+                    "text": "400/600/800/1000/1200"
+                },
+                {
+                    "name": "Şampiyon Hasarı",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "İyileştirme",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseHealing": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BonusMaxHPDamage": [
+                    0.05
+                ],
+                "ChampDamageAPRatio": [
+                    0.65
+                ],
+                "ChampionDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "ChampionHealingScalar": [
+                    0.6
+                ],
+                "LowHealthHealingScalar": [
+                    0.5
+                ],
+                "LowHealthThreshhold": [
+                    0.5
+                ],
+                "MonsterHealingAPRatio": [
+                    0.9
+                ],
+                "MonsterMinionDamage": [
+                    400,
+                    600,
+                    800,
+                    1000,
+                    1200
+                ],
+                "PercentageOfBonusHP": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "ChampionHealing": {
+                    "text": "39/57/75/93/111 (+54% YG) (+6% ilave can)",
+                    "parts": [
+                        {
+                            "values": [
+                                39,
+                                57,
+                                75,
+                                93,
+                                111
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "54% YG",
+                            "values": [
+                                0.54
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "6% ilave can",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealing": {
+                    "text": "65/95/125/155/185 (+90% YG) (+10% ilave can)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% YG",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% ilave can",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalChampionDamage": {
+                    "text": "60/100/140/180/220 (+65% YG) (+5% ilave can)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% YG",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% ilave can",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MonsterHealingAPRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionHealing": {
+                            "text": "39/57/75/93/111 (+66% YG) (+6% ilave can)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        39,
+                                        57,
+                                        75,
+                                        93,
+                                        111
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66% YG",
+                                    "values": [
+                                        0.66
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "6% ilave can",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterHealing": {
+                            "text": "65/95/125/155/185 (+110% YG) (+10% ilave can)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        95,
+                                        125,
+                                        155,
+                                        185
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% YG",
+                                    "values": [
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% ilave can",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu, Willump'tan bir rakibi ısırmasını ister. Willump yetenek minyonlara veya orman canavarlarına karşı kullanılmışsa 400/600/800/1000/1200 Gerçek Hasar verir ve 65/95/125/155/185 (+110% YG) (+10% ilave can) Can yeniler. Bir şampiyona karşı kullanılmışsa 60/100/140/180/220 (+65% YG) (+5% ilave can) Büyü Hasarı verir ve 39/57/75/93/111 (+66% YG) (+6% ilave can) Can yeniler.\nNunu ve Willump'ın canı %50 değerinin altındaysa, iyileştirme miktarı %50 artar.",
+                    "markup": "Nunu, Willump'tan bir rakibi ısırmasını ister. Willump yetenek minyonlara veya orman canavarlarına karşı kullanılmışsa <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> Gerçek Hasar</trueDamage> verir ve <healing><number of=\"MonsterHealing\">65/95/125/155/185 (+110% YG) (+10% ilave can)</number> Can</healing> yeniler. Bir şampiyona karşı kullanılmışsa <magicDamage><number of=\"TotalChampionDamage\">60/100/140/180/220 (+65% YG) (+5% ilave can)</number> Büyü Hasarı</magicDamage> verir ve <healing><number of=\"ChampionHealing\">39/57/75/93/111 (+66% YG) (+6% ilave can)</number> Can</healing> yeniler.<br><br>Nunu ve Willump'ın canı %<number of=\"LowHealthThreshhold\" times=\"100\">50</number> değerinin altındaysa, <healing>iyileştirme</healing> miktarı %<number of=\"LowHealthHealingScalar\" times=\"100\">50</number> artar."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseHealing": [
+                            85,
+                            135,
+                            185,
+                            235,
+                            285
+                        ],
+                        "BonusMaxHPDamage": [
+                            0.07
+                        ],
+                        "ChampDamageAPRatio": [
+                            0.7
+                        ],
+                        "ChampionDamage": [
+                            120,
+                            180,
+                            240,
+                            300,
+                            360
+                        ],
+                        "ChampionHealingScalar": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionHealing": {
+                            "text": "85/135/185/235/285 (+90% YG) (+10% ilave can)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        135,
+                                        185,
+                                        235,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% YG",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% ilave can",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterHealing": {
+                            "text": "85/135/185/235/285 (+90% YG) (+10% ilave can)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        135,
+                                        185,
+                                        235,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% YG",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% ilave can",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalChampionDamage": {
+                            "text": "120/180/240/300/360 (+70% YG) (+7% ilave can)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        180,
+                                        240,
+                                        300,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% YG",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "7% ilave can",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu, Willump'tan bir rakibi ısırmasını ister. Willump yetenek minyonlara veya orman canavarlarına karşı kullanılmışsa 400/600/800/1000/1200 Gerçek Hasar verir ve 85/135/185/235/285 (+90% YG) (+10% ilave can) Can yeniler. Bir şampiyona karşı kullanılmışsa 120/180/240/300/360 (+70% YG) (+7% ilave can) Büyü Hasarı verir ve 85/135/185/235/285 (+90% YG) (+10% ilave can) Can yeniler.\nNunu ve Willump'ın canı %50 değerinin altındaysa, iyileştirme miktarı %50 artar.",
+                    "markup": "Nunu, Willump'tan bir rakibi ısırmasını ister. Willump yetenek minyonlara veya orman canavarlarına karşı kullanılmışsa <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> Gerçek Hasar</trueDamage> verir ve <healing><number of=\"MonsterHealing\">85/135/185/235/285 (+90% YG) (+10% ilave can)</number> Can</healing> yeniler. Bir şampiyona karşı kullanılmışsa <magicDamage><number of=\"TotalChampionDamage\">120/180/240/300/360 (+70% YG) (+7% ilave can)</number> Büyü Hasarı</magicDamage> verir ve <healing><number of=\"ChampionHealing\">85/135/185/235/285 (+90% YG) (+10% ilave can)</number> Can</healing> yeniler.<br><br>Nunu ve Willump'ın canı %<number of=\"LowHealthThreshhold\" times=\"100\">50</number> değerinin altındaysa, <healing>iyileştirme</healing> miktarı %<number of=\"LowHealthHealingScalar\" times=\"100\">50</number> artar."
+                },
+                "KIWI": {
+                    "values": {
+                        "MonsterHealingAPRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionHealing": {
+                            "text": "39/57/75/93/111 (+66% YG) (+6% ilave can)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        39,
+                                        57,
+                                        75,
+                                        93,
+                                        111
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66% YG",
+                                    "values": [
+                                        0.66
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "6% ilave can",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterHealing": {
+                            "text": "65/95/125/155/185 (+110% YG) (+10% ilave can)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        95,
+                                        125,
+                                        155,
+                                        185
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% YG",
+                                    "values": [
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% ilave can",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu, Willump'tan bir rakibi ısırmasını ister. Willump yetenek minyonlara veya orman canavarlarına karşı kullanılmışsa 400/600/800/1000/1200 Gerçek Hasar verir ve 65/95/125/155/185 (+110% YG) (+10% ilave can) Can yeniler. Bir şampiyona karşı kullanılmışsa 60/100/140/180/220 (+65% YG) (+5% ilave can) Büyü Hasarı verir ve 39/57/75/93/111 (+66% YG) (+6% ilave can) Can yeniler.\nNunu ve Willump'ın canı %50 değerinin altındaysa, iyileştirme miktarı %50 artar.",
+                    "markup": "Nunu, Willump'tan bir rakibi ısırmasını ister. Willump yetenek minyonlara veya orman canavarlarına karşı kullanılmışsa <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> Gerçek Hasar</trueDamage> verir ve <healing><number of=\"MonsterHealing\">65/95/125/155/185 (+110% YG) (+10% ilave can)</number> Can</healing> yeniler. Bir şampiyona karşı kullanılmışsa <magicDamage><number of=\"TotalChampionDamage\">60/100/140/180/220 (+65% YG) (+5% ilave can)</number> Büyü Hasarı</magicDamage> verir ve <healing><number of=\"ChampionHealing\">39/57/75/93/111 (+66% YG) (+6% ilave can)</number> Can</healing> yeniler.<br><br>Nunu ve Willump'ın canı %<number of=\"LowHealthThreshhold\" times=\"100\">50</number> değerinin altındaysa, <healing>iyileştirme</healing> miktarı %<number of=\"LowHealthHealingScalar\" times=\"100\">50</number> artar."
+                }
+            },
+            "castTime": 0.3,
+            "castRange": [
+                125
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NunuW",
+            "name": "Büsbüyük Kartopu",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunuw1.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                7500
+            ],
+            "summary": "Willump, yuvarladıkça boyutu ve hızı artan bir kartopu oluşturur. Bu kartopu rakiplere hasar verir ve onları havaya savurur.",
+            "description": "Nunu ve Willump, yuvarladıkça boyutu ve hızı artan bir kartopu oluşturur. Kartopunu yuvarlarken yavaşça dönerler ama dönme yönünü koruyarak bu hızı arttırabilirler.\nKartopu bir şampiyon, büyük canavar veya duvara çarptığında 59.94/74.93/89.91/104.9/119.88 (+49.95% YG) ila 180/225/270/315/360 (+150% YG) Büyü Hasarı verir ve hedefleri 0.5 ila 1.25 saniyeliğine havaya savurur. Bu değerler kartopu yuvarlanırken kat edilen mesafeye bağlı olarak artar.\nNunu ve Willump yeteneği yeniden kullanarak kartopunu erken bırakabilir.",
+            "markup": "Nunu ve Willump, yuvarladıkça boyutu ve hızı artan bir kartopu oluşturur. Kartopunu yuvarlarken yavaşça dönerler ama dönme yönünü koruyarak bu hızı arttırabilirler.<br><br>Kartopu bir şampiyon, büyük canavar veya duvara çarptığında <magicDamage><number of=\"NoImpactSnowballDamage\">59.94/74.93/89.91/104.9/119.88 (+49.95% YG)</number></magicDamage> ila <magicDamage><number of=\"MaximumSnowballDamage\">180/225/270/315/360 (+150% YG)</number> Büyü Hasarı</magicDamage> verir ve hedefleri <number of=\"BaseKnockupDuration\">0.5</number> ila <number of=\"MaximumStunDuration\">1.25</number> saniyeliğine <status>havaya savurur</status>. Bu değerler kartopu yuvarlanırken kat edilen mesafeye bağlı olarak artar.<br><br>Nunu ve Willump yeteneği <recast>yeniden kullanarak</recast> kartopunu erken bırakabilir.",
+            "levelUp": [
+                {
+                    "name": "Taban Hasar",
+                    "text": "180/225/270/315/360"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AdditionalKnockupOverTime": [
+                    0.25
+                ],
+                "AdditionalSpeedCapPerLevel": [
+                    10
+                ],
+                "AdditionalSpeedPerLevel": [
+                    10
+                ],
+                "AdditionalStartingSpeed": [
+                    75
+                ],
+                "AdditionalStunDurationOverTime": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    180,
+                    225,
+                    270,
+                    315,
+                    360
+                ],
+                "BaseKnockupDuration": [
+                    0.5
+                ],
+                "InitialCastRadiusScalar": [
+                    2.5
+                ],
+                "LargeSnowballMissileWidth": [
+                    200
+                ],
+                "LargeSnowballTime": [
+                    5
+                ],
+                "MaxDamageScalar": [
+                    1
+                ],
+                "MaxDamageTime": [
+                    5
+                ],
+                "MaxDuration": [
+                    10
+                ],
+                "MaximumAPRatio": [
+                    1.5
+                ],
+                "MaximumSnowballRadius": [
+                    200
+                ],
+                "MaximumSnowballRollDistance": [
+                    1750
+                ],
+                "MediumSnowballMissileWidth": [
+                    137.5
+                ],
+                "MediumSnowballTime": [
+                    2.5
+                ],
+                "MinimumSnowballMissileSpeed": [
+                    350
+                ],
+                "MinimumSnowballRadius": [
+                    75
+                ],
+                "MinimumSnowballRollDistance": [
+                    750
+                ],
+                "MonsterCollisionRadiusScalar": [
+                    1.25
+                ],
+                "MonsterImpactRadiusScalar": [
+                    1.75
+                ],
+                "NoImpactDamageScalar": [
+                    0.333
+                ],
+                "SlowAmount": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SmallSnowballMissileWidth": [
+                    75
+                ],
+                "TurnRateMultTime1": [
+                    1
+                ],
+                "TurnRateMultTime2": [
+                    2
+                ],
+                "TurnRateMultTime3": [
+                    3
+                ],
+                "TurnRateMultiplier1": [
+                    1.75
+                ],
+                "TurnRateMultiplier2": [
+                    2.5
+                ],
+                "TurnRateMultiplier3": [
+                    3.25
+                ],
+                "WalkDistanceAfterThrow": [
+                    350
+                ]
+            },
+            "formulas": {
+                "MaximumSnowballDamage": {
+                    "text": "180/225/270/315/360 (+150% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                225,
+                                270,
+                                315,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% YG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MaximumStunDuration": {
+                    "text": "1.25",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "NoImpactSnowballDamage": {
+                    "text": "59.94/74.93/89.91/104.9/119.88 (+49.95% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                59.94,
+                                74.925,
+                                89.91,
+                                104.895,
+                                119.88
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "49.95% YG",
+                            "values": [
+                                0.4995
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaximumAPRatio": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumSnowballDamage": {
+                            "text": "180/225/270/315/360 (+200% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        225,
+                                        270,
+                                        315,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% YG",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "NoImpactSnowballDamage": {
+                            "text": "59.94/74.93/89.91/104.9/119.88 (+66.6% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        59.94,
+                                        74.925,
+                                        89.91,
+                                        104.895,
+                                        119.88
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66.6% YG",
+                                    "values": [
+                                        0.666
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu ve Willump, yuvarladıkça boyutu ve hızı artan bir kartopu oluşturur. Kartopunu yuvarlarken yavaşça dönerler ama dönme yönünü koruyarak bu hızı arttırabilirler.\nKartopu bir şampiyon, büyük canavar veya duvara çarptığında 59.94/74.93/89.91/104.9/119.88 (+66.6% YG) ila 180/225/270/315/360 (+200% YG) Büyü Hasarı verir ve hedefleri 0.5 ila 1.25 saniyeliğine havaya savurur. Bu değerler kartopu yuvarlanırken kat edilen mesafeye bağlı olarak artar.\nNunu ve Willump yeteneği yeniden kullanarak kartopunu erken bırakabilir.",
+                    "markup": "Nunu ve Willump, yuvarladıkça boyutu ve hızı artan bir kartopu oluşturur. Kartopunu yuvarlarken yavaşça dönerler ama dönme yönünü koruyarak bu hızı arttırabilirler.<br><br>Kartopu bir şampiyon, büyük canavar veya duvara çarptığında <magicDamage><number of=\"NoImpactSnowballDamage\">59.94/74.93/89.91/104.9/119.88 (+66.6% YG)</number></magicDamage> ila <magicDamage><number of=\"MaximumSnowballDamage\">180/225/270/315/360 (+200% YG)</number> Büyü Hasarı</magicDamage> verir ve hedefleri <number of=\"BaseKnockupDuration\">0.5</number> ila <number of=\"MaximumStunDuration\">1.25</number> saniyeliğine <status>havaya savurur</status>. Bu değerler kartopu yuvarlanırken kat edilen mesafeye bağlı olarak artar.<br><br>Nunu ve Willump yeteneği <recast>yeniden kullanarak</recast> kartopunu erken bırakabilir."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            215,
+                            260,
+                            305,
+                            350,
+                            395
+                        ],
+                        "MaximumAPRatio": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumSnowballDamage": {
+                            "text": "215/260/305/350/395 (+250% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        215,
+                                        260,
+                                        305,
+                                        350,
+                                        395
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "250% YG",
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "NoImpactSnowballDamage": {
+                            "text": "71.6/86.58/101.57/116.55/131.54 (+83.25% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.595,
+                                        86.58,
+                                        101.565,
+                                        116.55,
+                                        131.535
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "83.25% YG",
+                                    "values": [
+                                        0.8325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu ve Willump, yuvarladıkça boyutu ve hızı artan bir kartopu oluşturur. Kartopunu yuvarlarken yavaşça dönerler ama dönme yönünü koruyarak bu hızı arttırabilirler.\nKartopu bir şampiyon, büyük canavar veya duvara çarptığında 71.6/86.58/101.57/116.55/131.54 (+83.25% YG) ila 215/260/305/350/395 (+250% YG) Büyü Hasarı verir ve hedefleri 0.5 ila 1.25 saniyeliğine havaya savurur. Bu değerler kartopu yuvarlanırken kat edilen mesafeye bağlı olarak artar.\nNunu ve Willump yeteneği yeniden kullanarak kartopunu erken bırakabilir.",
+                    "markup": "Nunu ve Willump, yuvarladıkça boyutu ve hızı artan bir kartopu oluşturur. Kartopunu yuvarlarken yavaşça dönerler ama dönme yönünü koruyarak bu hızı arttırabilirler.<br><br>Kartopu bir şampiyon, büyük canavar veya duvara çarptığında <magicDamage><number of=\"NoImpactSnowballDamage\">71.6/86.58/101.57/116.55/131.54 (+83.25% YG)</number></magicDamage> ila <magicDamage><number of=\"MaximumSnowballDamage\">215/260/305/350/395 (+250% YG)</number> Büyü Hasarı</magicDamage> verir ve hedefleri <number of=\"BaseKnockupDuration\">0.5</number> ila <number of=\"MaximumStunDuration\">1.25</number> saniyeliğine <status>havaya savurur</status>. Bu değerler kartopu yuvarlanırken kat edilen mesafeye bağlı olarak artar.<br><br>Nunu ve Willump yeteneği <recast>yeniden kullanarak</recast> kartopunu erken bırakabilir."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaximumAPRatio": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumSnowballDamage": {
+                            "text": "180/225/270/315/360 (+200% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        225,
+                                        270,
+                                        315,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% YG",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "NoImpactSnowballDamage": {
+                            "text": "59.94/74.93/89.91/104.9/119.88 (+66.6% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        59.94,
+                                        74.925,
+                                        89.91,
+                                        104.895,
+                                        119.88
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66.6% YG",
+                                    "values": [
+                                        0.666
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu ve Willump, yuvarladıkça boyutu ve hızı artan bir kartopu oluşturur. Kartopunu yuvarlarken yavaşça dönerler ama dönme yönünü koruyarak bu hızı arttırabilirler.\nKartopu bir şampiyon, büyük canavar veya duvara çarptığında 59.94/74.93/89.91/104.9/119.88 (+66.6% YG) ila 180/225/270/315/360 (+200% YG) Büyü Hasarı verir ve hedefleri 0.5 ila 1.25 saniyeliğine havaya savurur. Bu değerler kartopu yuvarlanırken kat edilen mesafeye bağlı olarak artar.\nNunu ve Willump yeteneği yeniden kullanarak kartopunu erken bırakabilir.",
+                    "markup": "Nunu ve Willump, yuvarladıkça boyutu ve hızı artan bir kartopu oluşturur. Kartopunu yuvarlarken yavaşça dönerler ama dönme yönünü koruyarak bu hızı arttırabilirler.<br><br>Kartopu bir şampiyon, büyük canavar veya duvara çarptığında <magicDamage><number of=\"NoImpactSnowballDamage\">59.94/74.93/89.91/104.9/119.88 (+66.6% YG)</number></magicDamage> ila <magicDamage><number of=\"MaximumSnowballDamage\">180/225/270/315/360 (+200% YG)</number> Büyü Hasarı</magicDamage> verir ve hedefleri <number of=\"BaseKnockupDuration\">0.5</number> ila <number of=\"MaximumStunDuration\">1.25</number> saniyeliğine <status>havaya savurur</status>. Bu değerler kartopu yuvarlanırken kat edilen mesafeye bağlı olarak artar.<br><br>Nunu ve Willump yeteneği <recast>yeniden kullanarak</recast> kartopunu erken bırakabilir."
+                }
+            },
+            "castTime": 0.125,
+            "channel": [
+                10
+            ],
+            "missiles": [
+                {
+                    "spell": "NunuWCircleMissile2",
+                    "movement": "circle",
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "NunuWSnowballMissile",
+                    "speed": 50,
+                    "width": 137.5,
+                    "castRange": [
+                        9999
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                7500
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NunuE",
+            "name": "Kartopu Yağmuru",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunue.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Nunu birden fazla kartopu fırlatarak rakiplerine hasar verir. Nunu kartopu fırlatmayı tamamladığında, Willump kartoplarından isabet almış bütün şampiyon ve büyük canavarları yere sabitler.",
+            "description": "Nunu üç kartopu atarak kartopu başına 15/22.5/30/37.5/45 (+12% YG) Büyü Hasarı verir ve hepsinden isabet alan rakipleri 1 saniyeliğine %30/35/40/45/50 yavaşlatır. Nunu bu yeteneği en fazla iki defa daha yeniden kullanabilir.\nNunu 3 saniyenin ardından kartoplarıyla yavaşlatılan yakındaki tüm rakipleri 0.5–1.5 (Seviye 1–18) saniyeliğine sabitler ve onlara fazladan 20/30/40/50/60 (+80% YG) Büyü Hasarı verir.",
+            "details": "Nunu bu yetenekle her rakibi yalnızca bir defa yavaşlatabilir.",
+            "markup": "Nunu üç kartopu atarak kartopu başına <magicDamage><number of=\"TotalSnowballDamage\">15/22.5/30/37.5/45 (+12% YG)</number> Büyü Hasarı</magicDamage> verir ve hepsinden isabet alan rakipleri <number of=\"SlowDuration\">1</number> saniyeliğine %<number of=\"SlowAmount\" times=\"-100\">30/35/40/45/50</number> <status>yavaşlatır</status>. Nunu bu yeteneği en fazla iki defa daha <recast>yeniden kullanabilir</recast>.<br><br>Nunu <number of=\"TotalSpellDuration\">3</number> saniyenin ardından kartoplarıyla <status>yavaşlatılan</status> yakındaki tüm rakipleri <number of=\"RootDuration\">0.5–1.5 (Seviye 1–18)</number> saniyeliğine <status>sabitler</status> ve onlara fazladan <magicDamage><number of=\"TotalRootDamage\">20/30/40/50/60 (+80% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Hareket Yavaşlatma",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "DelayBetweenSnowballs": [
+                    0.15
+                ],
+                "RootDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "SlowAmount": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SplashConeAngle": [
+                    22.5
+                ],
+                "SplashConeLength": [
+                    225
+                ],
+                "TotalSpellDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "RootDuration": {
+                    "text": "0.5–1.5 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.558824,
+                                0.617647,
+                                0.676471,
+                                0.735294,
+                                0.794118,
+                                0.852941,
+                                0.911765,
+                                0.970588,
+                                1.02941,
+                                1.08824,
+                                1.14706,
+                                1.20588,
+                                1.26471,
+                                1.32353,
+                                1.38235,
+                                1.44118,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalRootDamage": {
+                    "text": "20/30/40/50/60 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalSnowballDamage": {
+                    "text": "15/22.5/30/37.5/45 (+12% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% YG",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "NunuESnowballBurstFire",
+                    "name": "Kartopu Yağmuru",
+                    "icon": "game/assets/characters/nunu/hud/icons2d/nunue.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.9
+                    ],
+                    "range": [
+                        625
+                    ],
+                    "summary": "Nunu birden fazla kartopu fırlatarak rakiplerine hasar verir. Nunu kartopu fırlatmayı tamamladığında, Willump kartoplarından isabet almış bütün şampiyon ve büyük canavarları yere sabitler.",
+                    "description": "Kartopu savaşı!",
+                    "levelUp": [
+                        {
+                            "name": "Bekleme Süresi",
+                            "text": "0.9"
+                        }
+                    ],
+                    "values": {
+                        "MaxBursts": [
+                            3
+                        ]
+                    },
+                    "modes": {
+                        "URF": {
+                            "values": {
+                                "MaxBursts": [
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "NunuESnowballMissile",
+                            "speed": 2000,
+                            "width": 40,
+                            "castRange": [
+                                700
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        700
+                    ],
+                    "displayRange": [
+                        625
+                    ],
+                    "queueThreshold": 0.3,
+                    "targeting": "location",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NunuESnowballMissile",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "R",
+            "spell": "NunuR",
+            "name": "Mutlak Sıfır",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunu_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Nunu ve Willump belli bir alandaki rakipleri yavaşlatan ve tamamlandığında yüksek miktarda hasar veren, kuvvetli bir kar fırtınası oluşturur.",
+            "description": "Nunu ve Willump 3 saniyeye kadar yoğunlaşarak güçlü bir kar fırtınası oluşturur. Alanın içindeki rakipler %50 yavaşlar. Bu etki süre boyunca artarak %95 olur. Ayrıca Nunu ve Willump süre boyunca 65/75/85 (+150% YG) (+30/40/50% ilave can) Kalkan kazanır. Bu kalkan sonraki 3 saniye boyunca azalarak kaybolur.\nKar fırtınası sona erdiğinde bir patlama oluşturur ve yoğunlaşma süresine bağlı olarak en fazla 750/1100/1450 (+300% YG) Büyü Hasarı verir. Nunu ve Willump yeteneği yeniden kullanarak kar fırtınasını erken sonlandırabilir.",
+            "markup": "Nunu ve Willump <number of=\"ChannelDuration\">3</number> saniyeye kadar yoğunlaşarak güçlü bir kar fırtınası oluşturur. Alanın içindeki rakipler %<number of=\"SlowStartAmount\" times=\"-100\">50</number> <status>yavaşlar</status>. Bu etki süre boyunca artarak %<number of=\"MaxSlowAmount\" times=\"-100\">95</number> olur. Ayrıca Nunu ve Willump süre boyunca <shield><number of=\"TotalShieldAmount\">65/75/85 (+150% YG) (+30/40/50% ilave can)</number> Kalkan</shield> kazanır. Bu kalkan sonraki <number of=\"ShieldDecayDuration\">3</number> saniye boyunca azalarak kaybolur.<br><br>Kar fırtınası sona erdiğinde bir patlama oluşturur ve yoğunlaşma süresine bağlı olarak en fazla <magicDamage><number of=\"MaximumDamage\">750/1100/1450 (+300% YG)</number> Büyü Hasarı</magicDamage> verir. Nunu ve Willump yeteneği <recast>yeniden kullanarak</recast> kar fırtınasını erken sonlandırabilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "750/1100/1450"
+                },
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "65/75/85"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    750,
+                    1100,
+                    1450
+                ],
+                "BaseShieldAmount": [
+                    65,
+                    75,
+                    85
+                ],
+                "ChannelDuration": [
+                    3
+                ],
+                "MaxShieldDuration": [
+                    6
+                ],
+                "MaxSlowAmount": [
+                    -0.95
+                ],
+                "ShieldBonusHealthPercent": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "ShieldDecayDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowStartAmount": [
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "MaximumDamage": {
+                    "text": "750/1100/1450 (+300% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                750,
+                                1100,
+                                1450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "300% YG",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "375/550/725 (+150% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                375,
+                                550,
+                                725
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% YG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldAmount": {
+                    "text": "65/75/85 (+150% YG) (+30/40/50% ilave can)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                75,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% YG",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "30/40/50% ilave can",
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            750,
+                            1100,
+                            1450
+                        ],
+                        "BaseShieldAmount": [
+                            85,
+                            95,
+                            105
+                        ],
+                        "ShieldBonusHealthPercent": [
+                            0.4,
+                            0.5,
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShieldAmount": {
+                            "text": "85/95/105 (+150% YG) (+40/50/60% ilave can)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        95,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% YG",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "40/50/60% ilave can",
+                                    "values": [
+                                        0.4,
+                                        0.5,
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu ve Willump 3 saniyeye kadar yoğunlaşarak güçlü bir kar fırtınası oluşturur. Alanın içindeki rakipler %50 yavaşlar. Bu etki süre boyunca artarak %95 olur. Ayrıca Nunu ve Willump süre boyunca 85/95/105 (+150% YG) (+40/50/60% ilave can) Kalkan kazanır. Bu kalkan sonraki 3 saniye boyunca azalarak kaybolur.\nKar fırtınası sona erdiğinde bir patlama oluşturur ve yoğunlaşma süresine bağlı olarak en fazla 750/1100/1450 (+300% YG) Büyü Hasarı verir. Nunu ve Willump yeteneği yeniden kullanarak kar fırtınasını erken sonlandırabilir.",
+                    "markup": "Nunu ve Willump <number of=\"ChannelDuration\">3</number> saniyeye kadar yoğunlaşarak güçlü bir kar fırtınası oluşturur. Alanın içindeki rakipler %<number of=\"SlowStartAmount\" times=\"-100\">50</number> <status>yavaşlar</status>. Bu etki süre boyunca artarak %<number of=\"MaxSlowAmount\" times=\"-100\">95</number> olur. Ayrıca Nunu ve Willump süre boyunca <shield><number of=\"TotalShieldAmount\">85/95/105 (+150% YG) (+40/50/60% ilave can)</number> Kalkan</shield> kazanır. Bu kalkan sonraki <number of=\"ShieldDecayDuration\">3</number> saniye boyunca azalarak kaybolur.<br><br>Kar fırtınası sona erdiğinde bir patlama oluşturur ve yoğunlaşma süresine bağlı olarak en fazla <magicDamage><number of=\"MaximumDamage\">750/1100/1450 (+300% YG)</number> Büyü Hasarı</magicDamage> verir. Nunu ve Willump yeteneği <recast>yeniden kullanarak</recast> kar fırtınasını erken sonlandırabilir."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Çatışma Başlatma",
+        "Savaş Büyücüsü"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01127
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NunuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "NunuCritAttack",
+            "probability": 1
+        },
+        {
+            "kind": "extra",
+            "spell": "NunuBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "NunuBloodBoilAttack1",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NunuBloodBoilAttack2",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

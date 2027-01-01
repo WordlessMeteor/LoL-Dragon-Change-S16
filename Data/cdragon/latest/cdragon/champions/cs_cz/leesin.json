@@ -1,0 +1,903 @@
+{
+    "id": 64,
+    "alias": "LeeSin",
+    "name": "Lee Sin",
+    "title": "Slepý mnich",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/64.png",
+    "resource": "Energie",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 108,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeeSinPassive",
+            "name": "Příval",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinp.png",
+            "ranks": 1,
+            "summary": "Poté, co Lee Sin použije nějakou schopnost, získají jeho další 2 základní útoky bonus k rychlosti útoků a vracejí mu energii.",
+            "description": "Lee Sinovy schopnosti mu na dobu dvou útoků poskytují 40% k rychlosti útoků. První útok mu navrátí 20/30/40 (Úroveň 1/7/13) energie, druhý 10/15/20 (Úroveň 1/7/13) energie.",
+            "markup": "Lee Sinovy schopnosti mu na dobu dvou útoků poskytují <attackSpeed><number of=\"PassiveAS\" unit=\"%\">40%</number> k rychlosti útoků</attackSpeed>. První útok mu navrátí <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (Úroveň 1/7/13)</number> energie</keywordMajor>, druhý <keywordMajor><number of=\"EnergyReturn\">10/15/20 (Úroveň 1/7/13)</number> energie</keywordMajor>.",
+            "values": {
+                "FirstHitEnergyMult": [
+                    2
+                ],
+                "PassiveAS": [
+                    40
+                ]
+            },
+            "formulas": {
+                "EnergyReturn": {
+                    "text": "10/15/20 (Úroveň 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TTFirstHitEnergy": {
+                    "text": "20/30/40 (Úroveň 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "PassiveAS": [
+                            50
+                        ]
+                    },
+                    "description": "Lee Sinovy schopnosti mu na dobu dvou útoků poskytují 50% k rychlosti útoků. První útok mu navrátí 20/30/40 (Úroveň 1/7/13) energie, druhý 10/15/20 (Úroveň 1/7/13) energie.",
+                    "markup": "Lee Sinovy schopnosti mu na dobu dvou útoků poskytují <attackSpeed><number of=\"PassiveAS\" unit=\"%\">50%</number> k rychlosti útoků</attackSpeed>. První útok mu navrátí <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (Úroveň 1/7/13)</number> energie</keywordMajor>, druhý <keywordMajor><number of=\"EnergyReturn\">10/15/20 (Úroveň 1/7/13)</number> energie</keywordMajor>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeeSinQOne",
+            "name": "Zvuková vlna / Rezonující úder",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinq1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energie",
+            "range": [
+                1100
+            ],
+            "summary": "Zvuková vlna: Lee Sin vyšle disharmonickou zvukovou vlnu, pomocí které zjistí polohu svých nepřátel. Prvnímu nepříteli, kterého vlna zasáhne, způsobí fyzické poškození. Pokud Zvuková vlna někoho zasáhne, může Lee Sin v následujících 3 sekundách seslat Rezonující úder.\nRezonující úder: Lee Sin se vrhne na nepřítele zasaženého Zvukovou vlnou a způsobí mu fyzické poškození, jehož výše se odvíjí od chybějícího zdraví cíle.",
+            "description": "Lee Sin vyšle disharmonickou zvukovou vlnu, která prvnímu zasaženému nepříteli způsobí 60/90/120/150/180 (+90% bonusového ÚP) bodů fyzického poškození a poskytne na něj pravé vidění, během následujících 3 sek. pak bude Lee Sin moci tuto schopnost seslat znovu.\nOpětovné seslání: Lee Sin se sprintem přesune k nepříteli zasaženému zvukovou vlnou a způsobí mu 60/90/120/150/180 (+90% bonusového ÚP) až 120/180/240/300/360 (+180% bonusového ÚP) bodů fyzického poškození, tato hodnota se zvyšuje v závislosti na chybějícím zdraví cíle.",
+            "markup": "Lee Sin vyšle disharmonickou zvukovou vlnu, která prvnímu zasaženému nepříteli způsobí <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a poskytne na něj <keywordStealth>pravé vidění</keywordStealth>, během následujících <number of=\"ReactivateTime\">3</number> sek. pak bude Lee Sin moci tuto schopnost <recast>seslat znovu</recast>.<br><br><recast>Opětovné seslání</recast>: Lee Sin se sprintem přesune k nepříteli zasaženému zvukovou vlnou a způsobí mu <physicalDamage><number of=\"RecastDamage\">60/90/120/150/180 (+90% bonusového ÚP)</number> až <number of=\"EmpoweredDamage\">120/180/240/300/360 (+180% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>, tato hodnota se zvyšuje v závislosti na chybějícím zdraví cíle.",
+            "levelUp": [
+                {
+                    "name": "Poškození Zvukovou vlnou",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Minimální základní poškození Rezonujícím úderem",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Maximální základní poškození Rezonujícím úderem",
+                    "text": "120/180/240/300/360"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "CherryBonusHaste": [
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "Q1ADRatio": [
+                    0.9
+                ],
+                "Q1BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2ADRatio": [
+                    0.9
+                ],
+                "Q2BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2MaxMissingHealthMod": [
+                    1
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "120/180/240/300/360 (+180% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% bonusového ÚP",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+90% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bonusového ÚP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "60/90/120/150/180 (+90% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bonusového ÚP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "Q2BaseDamage": [
+                            80,
+                            120,
+                            160,
+                            200,
+                            240
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "160/240/320/400/480 (+180% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        160,
+                                        240,
+                                        320,
+                                        400,
+                                        480
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "180% bonusového ÚP",
+                                    "values": [
+                                        1.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecastDamage": {
+                            "text": "80/120/160/200/240 (+90% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% bonusového ÚP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin vyšle disharmonickou zvukovou vlnu, která prvnímu zasaženému nepříteli způsobí 60/90/120/150/180 (+90% bonusového ÚP) bodů fyzického poškození a poskytne na něj pravé vidění, během následujících 3 sek. pak bude Lee Sin moci tuto schopnost seslat znovu.\nOpětovné seslání: Lee Sin se sprintem přesune k nepříteli zasaženému zvukovou vlnou a způsobí mu 80/120/160/200/240 (+90% bonusového ÚP) až 160/240/320/400/480 (+180% bonusového ÚP) bodů fyzického poškození, tato hodnota se zvyšuje v závislosti na chybějícím zdraví cíle.",
+                    "markup": "Lee Sin vyšle disharmonickou zvukovou vlnu, která prvnímu zasaženému nepříteli způsobí <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a poskytne na něj <keywordStealth>pravé vidění</keywordStealth>, během následujících <number of=\"ReactivateTime\">3</number> sek. pak bude Lee Sin moci tuto schopnost <recast>seslat znovu</recast>.<br><br><recast>Opětovné seslání</recast>: Lee Sin se sprintem přesune k nepříteli zasaženému zvukovou vlnou a způsobí mu <physicalDamage><number of=\"RecastDamage\">80/120/160/200/240 (+90% bonusového ÚP)</number> až <number of=\"EmpoweredDamage\">160/240/320/400/480 (+180% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>, tato hodnota se zvyšuje v závislosti na chybějícím zdraví cíle."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeeSinWOne",
+            "name": "Zachránce / Železná vůle",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinw1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energie",
+            "range": [
+                700
+            ],
+            "summary": "Zachránce: Lee Sin přispěchá k určenému spojenci a zaštítí se před poškozením. Pokud je tím spojencem šampion, dostane štít i on. Po použití Zachránce může Lee Sin seslat Železnou vůli.\nŽelezná vůle: Lee Sin se díky svému intenzivnímu výcviku cítí v boji jako doma. Lee Sin získá bonus k léčení poškozením.",
+            "description": "Lee Sin se sprintem přesune ke spojenci nebo totemu. Je-li cílem šampion, poskytne Lee Sin jemu i sobě na 2 sek. štít o síle 60/105/150/195/240 (+80% SS) bodů. Během příštích 3 sek. může Lee Sin tuto schopnost seslat znovu.\nOpětovné seslání: Lee Sin získá na 4 sek. 10/14/18/22/26% k léčení poškozením.",
+            "markup": "Lee Sin se sprintem přesune ke spojenci nebo totemu. Je-li cílem šampion, poskytne Lee Sin jemu i sobě na <number of=\"ShieldDuration\">2</number> sek. <shield>štít o síle <number of=\"ShieldAmount\">60/105/150/195/240 (+80% SS)</number> bodů</shield>. Během příštích <number of=\"W1ReactivateTime\">3</number> sek. může Lee Sin tuto schopnost <recast>seslat znovu</recast>.<br><br><recast>Opětovné seslání:</recast> Lee Sin získá na <number of=\"LifestealAndSpellVampTime\">4</number> sek. <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> k léčení poškozením.",
+            "levelUp": [
+                {
+                    "name": "Absorpce štítu Zachránce",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Procento léčení poškozením ze Železné vůle",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "LifestealAndSpellVampTime": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldValue": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "W1CooldownRecovered": [
+                    0.5
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "60/105/150/195/240 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "LifestealAndSpellVamp": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ],
+                        "ShieldValue": [
+                            70,
+                            140,
+                            210,
+                            280,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "70/140/210/280/350 (+80% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210,
+                                        280,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% SS",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin se sprintem přesune ke spojenci nebo totemu. Je-li cílem šampion, poskytne Lee Sin jemu i sobě na 2 sek. štít o síle 70/140/210/280/350 (+80% SS) bodů. Během příštích 3 sek. může Lee Sin tuto schopnost seslat znovu.\nOpětovné seslání: Lee Sin získá na 4 sek. 15/20/25/30/35% k léčení poškozením.",
+                    "markup": "Lee Sin se sprintem přesune ke spojenci nebo totemu. Je-li cílem šampion, poskytne Lee Sin jemu i sobě na <number of=\"ShieldDuration\">2</number> sek. <shield>štít o síle <number of=\"ShieldAmount\">70/140/210/280/350 (+80% SS)</number> bodů</shield>. Během příštích <number of=\"W1ReactivateTime\">3</number> sek. může Lee Sin tuto schopnost <recast>seslat znovu</recast>.<br><br><recast>Opětovné seslání:</recast> Lee Sin získá na <number of=\"LifestealAndSpellVampTime\">4</number> sek. <number of=\"LifestealAndSpellVamp\" unit=\"%\">15/20/25/30/35%</number> k léčení poškozením."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldValue": [
+                            140,
+                            200,
+                            260,
+                            320,
+                            380
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "140/200/260/320/380 (+80% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        200,
+                                        260,
+                                        320,
+                                        380
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% SS",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin se sprintem přesune ke spojenci nebo totemu. Je-li cílem šampion, poskytne Lee Sin jemu i sobě na 2 sek. štít o síle 140/200/260/320/380 (+80% SS) bodů. Během příštích 3 sek. může Lee Sin tuto schopnost seslat znovu.\nOpětovné seslání: Lee Sin získá na 4 sek. 10/14/18/22/26% k léčení poškozením.",
+                    "markup": "Lee Sin se sprintem přesune ke spojenci nebo totemu. Je-li cílem šampion, poskytne Lee Sin jemu i sobě na <number of=\"ShieldDuration\">2</number> sek. <shield>štít o síle <number of=\"ShieldAmount\">140/200/260/320/380 (+80% SS)</number> bodů</shield>. Během příštích <number of=\"W1ReactivateTime\">3</number> sek. může Lee Sin tuto schopnost <recast>seslat znovu</recast>.<br><br><recast>Opětovné seslání:</recast> Lee Sin získá na <number of=\"LifestealAndSpellVampTime\">4</number> sek. <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> k léčení poškozením."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeeSinEOne",
+            "name": "Bouře / Ochromit",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesine1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energie",
+            "range": [
+                450
+            ],
+            "summary": "Bouře: Lee Sin udeří do země a vyšle tlakovou vlnu, která způsobí magické poškození a odhalí zasažené nepřátelské jednotky. Pokud Bouře zasáhne nějakého nepřítele, může Lee Sin seslat schopnost Ochromit.\nOchromit: Lee Sin ochromí okolní nepřátele poškozené Bouří, čímž jim sníží rychlost pohybu. Rychlost pohybu se jim během této doby postupně obnovuje.",
+            "description": "Lee Sin udeří do země a vyšle tlakovou vlnu, která zasaženým jednotkám způsobí 35/60/85/110/135 (+90% ÚP) bodů magického poškození a na 4 sek. je odhalí. Pokud tato schopnost zasáhne nějakého nepřítele, může ji Lee Sin během následujících 3 sek. seslat znovu.\nOpětovné seslání: Okolní nepřátele zasažené tlakovou vlnou Lee Sin zpomalí o 35/45/55/65/75%, tento postih během 4 sek. postupně vyprchává.",
+            "markup": "Lee Sin udeří do země a vyšle tlakovou vlnu, která zasaženým jednotkám způsobí <magicDamage><number of=\"InitialDamage\">35/60/85/110/135 (+90% ÚP)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">4</number> sek. je odhalí. Pokud tato schopnost zasáhne nějakého nepřítele, může ji Lee Sin během následujících <number of=\"ReactivateTime\">3</number> sek. <recast>seslat znovu</recast>.<br><br><recast>Opětovné seslání:</recast> Okolní nepřátele zasažené tlakovou vlnou Lee Sin <status>zpomalí</status> o <number of=\"SlowAmount\" unit=\"%\">35/45/55/65/75%</number>, tento postih během <number of=\"SlowDuration\">4</number> sek. postupně vyprchává.",
+            "levelUp": [
+                {
+                    "name": "Poškození Bouří",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "Zpomalení z Ochromení",
+                    "text": "35/45/55/65/75%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/60/85/110/135 (+90% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% ÚP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "E1Damage": [
+                            55,
+                            90,
+                            125,
+                            160,
+                            195
+                        ],
+                        "SlowAmount": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "55/90/125/160/195 (+90% ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        90,
+                                        125,
+                                        160,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "90% ÚP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin udeří do země a vyšle tlakovou vlnu, která zasaženým jednotkám způsobí 55/90/125/160/195 (+90% ÚP) bodů magického poškození a na 4 sek. je odhalí. Pokud tato schopnost zasáhne nějakého nepřítele, může ji Lee Sin během následujících 3 sek. seslat znovu.\nOpětovné seslání: Okolní nepřátele zasažené tlakovou vlnou Lee Sin zpomalí o 40/50/60/70/80%, tento postih během 4 sek. postupně vyprchává.",
+                    "markup": "Lee Sin udeří do země a vyšle tlakovou vlnu, která zasaženým jednotkám způsobí <magicDamage><number of=\"InitialDamage\">55/90/125/160/195 (+90% ÚP)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">4</number> sek. je odhalí. Pokud tato schopnost zasáhne nějakého nepřítele, může ji Lee Sin během následujících <number of=\"ReactivateTime\">3</number> sek. <recast>seslat znovu</recast>.<br><br><recast>Opětovné seslání:</recast> Okolní nepřátele zasažené tlakovou vlnou Lee Sin <status>zpomalí</status> o <number of=\"SlowAmount\" unit=\"%\">40/50/60/70/80%</number>, tento postih během <number of=\"SlowDuration\">4</number> sek. postupně vyprchává."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeeSinR",
+            "name": "Dračí hněv",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                85,
+                60
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                375
+            ],
+            "summary": "Lee Sin provede mocný kruhový kop, čímž svůj cíl odhodí nazpět a způsobí fyzické poškození jemu i všem nepřátelům, se kterými se srazí. Sražení nepřátelé jsou na krátkou dobu vyhozeni do vzduchu. Tuto techniku ho naučil Jesse Perring, Lee Sin však neskopává hráče z mapy.",
+            "description": "Lee Sin provede mocný kruhový kop, čímž odhodí nepřátelského šampiona vzad a způsobí mu 150/350/550 (+200% bonusového ÚP) bodů fyzického poškození.\nNepřátelé, se kterými se cíl srazí, budou krátce vyhozeni do vzduchu a utrpí fyzické poškození ve výši 150/350/550 (+200% bonusového ÚP) bodů plus 12/15/18% bonusového zdraví odkopnutého nepřítele.",
+            "details": "Cíl je po dobu sesílání znehybněný.",
+            "markup": "Lee Sin provede mocný kruhový kop, čímž <status>odhodí</status> nepřátelského šampiona vzad a způsobí mu <physicalDamage><number of=\"Damage\">150/350/550 (+200% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.<br><br>Nepřátelé, se kterými se cíl srazí, budou krátce <status>vyhozeni do vzduchu</status> a utrpí <physicalDamage>fyzické poškození ve výši <number of=\"Damage\">150/350/550 (+200% bonusového ÚP)</number> bodů plus <number of=\"PercentHPCarryThrough\" unit=\"%\">12/15/18%</number> bonusového zdraví odkopnutého nepřítele</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "150/350/550"
+                },
+                {
+                    "name": "Poškození za bonusové zdraví",
+                    "text": "12/15/18%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "110/85/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    350,
+                    550
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/350/550 (+200% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                350,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% bonusového ÚP",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilní",
+        "Duelista"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.06536
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

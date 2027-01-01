@@ -1,0 +1,1267 @@
+{
+    "id": 203,
+    "alias": "Kindred",
+    "name": "Kindred",
+    "title": "i cacciatori eterni",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/203.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 4.7,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 104,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KindredPassiveManager",
+            "name": "Marchio dei cacciatori",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_passive.png",
+            "ranks": 1,
+            "summary": "Kindred può marcare i bersagli da cacciare. Completare una caccia potenzia in modo permanente le abilità base di Kindred. Ogni 4 cacce completate aumenta anche la gittata d'attacco base di Kindred.",
+            "description": "Kindred può decidere di cacciare un campione cliccando il ritratto sopra l'inventario. Può anche decidere di cacciare automaticamente alcuni mostri della giungla, segnati con un'icona sulla minimappa.\nEliminare un bersaglio cacciato fornisce a Kindred un marchio che lo potenzia. Dopo 4 marchi, Kindred ottiene 75 gittata d'attacco. Ogni 3 marchi dopo il quarto guadagna 25 gittata d'attacco ulteriore.\nI marchi potenziano le abilità base di Kindred:\n• Danza delle frecce guadagna 5% per carica velocità d'attacco aggiuntiva.\n• Frenesia del Lupo infligge 1% per carica danni in più in base alla salute attuale.\n• Timore incombente infligge danni addizionali per 0.5% per carica in base alla salute mancante.",
+            "details": "Attualmente fornisce @f1@ gittata d'attacco.\nMan mano che ottiene marchi, Kindred può cacciare mostri diversi inoltrandosi nella giungla nemica fino a poter cacciare mostri epici.",
+            "markup": "Kindred può decidere di cacciare un campione cliccando il ritratto sopra l'inventario. Può anche decidere di cacciare automaticamente alcuni mostri della giungla, segnati con un'icona sulla minimappa.<br><br>Eliminare un bersaglio cacciato fornisce a Kindred un <keywordMajor>marchio</keywordMajor> che lo potenzia. Dopo <number of=\"InitialMarkThreshold\">4</number> <keywordMajor>marchi</keywordMajor>, Kindred ottiene <number of=\"{d34fc902}\">75</number> gittata d'attacco. Ogni <number of=\"AdditionalMarkThreshold\">3</number> <keywordMajor>marchi</keywordMajor> dopo il quarto guadagna <number of=\"RangeIncrease\">25</number> gittata d'attacco ulteriore.<br><br>I <keywordMajor>marchi</keywordMajor> potenziano le abilità base di Kindred:<li><spellName>Danza delle frecce</spellName> guadagna <attackSpeed><number of=\"QMarkBonus\" times=\"100\" unit=\"%\">5% per carica</number> velocità d'attacco</attackSpeed> aggiuntiva.<li><spellName>Frenesia del Lupo</spellName> infligge <magicDamage><number of=\"WMarkBonus\" times=\"100\" unit=\"%\">1% per carica</number> danni in più in base alla salute attuale</magicDamage>.<li><spellName>Timore incombente</spellName> infligge danni addizionali per <physicalDamage><number of=\"EMarkBonus\" times=\"100\" unit=\"%\">0.5% per carica</number> in base alla salute mancante</physicalDamage>.",
+            "values": {
+                "ASPerMark": [
+                    0.05
+                ],
+                "AdditionalMarkThreshold": [
+                    3
+                ],
+                "BaseHealAmount": [
+                    45
+                ],
+                "EDamagePerMark": [
+                    0.5
+                ],
+                "FirstTierMultiplier": [
+                    3
+                ],
+                "HealAmountPerLevel": [
+                    2
+                ],
+                "InitialMarkThreshold": [
+                    4
+                ],
+                "RangeIncrease": [
+                    25
+                ]
+            },
+            "formulas": {
+                "EMarkBonus": {
+                    "text": "0.5% per carica",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.5% per carica",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "QMarkBonus": {
+                    "text": "5% per carica",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "5% per carica",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "WMarkBonus": {
+                    "text": "1% per carica",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1% per carica",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{d34fc902}": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KindredMonsterBountyLockout",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KindredQ",
+            "name": "Danza delle frecce",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                340
+            ],
+            "summary": "Kindred rotola e spara fino a tre frecce ai bersagli nelle vicinanze.",
+            "description": "Kindred salta e spara frecce contro un massimo di 3 nemici, infliggendo 40/65/90/115/140 (+75% attacco fisico bonus) danni fisici e ottenendo 35% (+5% per carica) velocità d'attacco per 4 secondo/i.\nQuando ti trovi all'interno di Frenesia del Lupo, il tempo di ricarica di questa abilità viene ridotto a 4/3.5/3/2.5/2 secondi.",
+            "details": "La velocità d'attacco cresce a seconda dei marchi guadagnati.",
+            "markup": "Kindred salta e spara frecce contro un massimo di 3 nemici, infliggendo <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% attacco fisico bonus)</number> danni fisici</physicalDamage> e ottenendo <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% per carica)</number> velocità d'attacco</attackSpeed> per <number of=\"BaseASDuration\">4</number> secondo/i.<br><br>Quando ti trovi all'interno di <spellName>Frenesia del Lupo</spellName>, il tempo di ricarica di questa abilità viene ridotto a <number of=\"CDNewValue\">4/3.5/3/2.5/2</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Ricarica in Frenesia del Lupo",
+                    "text": "4/3.5/3/2.5/2"
+                }
+            ],
+            "values": {
+                "BaseASDuration": [
+                    4
+                ],
+                "BaseBonusAS": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "CDNewValue": [
+                    4,
+                    3.5,
+                    3,
+                    2.5,
+                    2
+                ],
+                "DashSpeed": [
+                    500
+                ],
+                "DashSpeedScaling": [
+                    12
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+75% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% attacco fisico bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalQAttackSpeed": {
+                    "text": "35% (+5% per carica)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "5% per carica",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "CDNewValue": [
+                            1.5,
+                            1.25,
+                            1,
+                            0.75,
+                            0.5
+                        ]
+                    },
+                    "description": "Kindred salta e spara frecce contro un massimo di 3 nemici, infliggendo 40/65/90/115/140 (+75% attacco fisico bonus) danni fisici e ottenendo 35% (+5% per carica) velocità d'attacco per 4 secondo/i.\nQuando ti trovi all'interno di Frenesia del Lupo, il tempo di ricarica di questa abilità viene ridotto a 1.5/1.25/1/0.75/0.5 secondi.",
+                    "markup": "Kindred salta e spara frecce contro un massimo di 3 nemici, infliggendo <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% attacco fisico bonus)</number> danni fisici</physicalDamage> e ottenendo <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% per carica)</number> velocità d'attacco</attackSpeed> per <number of=\"BaseASDuration\">4</number> secondo/i.<br><br>Quando ti trovi all'interno di <spellName>Frenesia del Lupo</spellName>, il tempo di ricarica di questa abilità viene ridotto a <number of=\"CDNewValue\">1.5/1.25/1/0.75/0.5</number> secondi."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredQMissile",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQMissileMinor",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                340
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KindredW",
+            "name": "Frenesia del Lupo",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                560
+            ],
+            "summary": "Il Lupo si infuria e attacca i nemici intorno a lui. L'Agnella accumula passivamente cariche muovendosi e attaccando. Quando è caricato al massimo, il prossimo attacco dell'Agnella ripristina salute.",
+            "description": "Passiva: Kindred ottiene cariche muovendosi e attaccando. A 100 cariche, l'attacco successivo di Kindred recupera fino a 47–81 (Livello 1–18) salute in base alla salute mancante.\nAttiva: Kindred reclama un territorio ordinando a Lupo di mordere l'ultimo nemico attaccato da Agnella. Il morso di Lupo infligge 25/30/35/40/45 (+20% potere magico) (+20% attacco fisico bonus) più 1.5% (+1% per carica) della salute attuale in danni magici.",
+            "details": "Lupo colpisce più velocemente in base alla velocità d'attacco di Kindred. Contro i mostri della giungla, Lupo infligge 65% danni in più e li rallenta di un 50% per 2 secondi.",
+            "markup": "<spellPassive>Passiva:</spellPassive> Kindred ottiene cariche muovendosi e attaccando. A 100 cariche, l'attacco successivo di Kindred recupera fino a <healing><number of=\"AttackHeal\">47–81 (Livello 1–18)</number> salute</healing> in base alla salute mancante.<br><br><spellActive>Attiva:</spellActive> Kindred reclama un territorio ordinando a Lupo di mordere l'ultimo nemico attaccato da Agnella. Il morso di Lupo infligge <magicDamage><number of=\"BaseWolfDamage\">25/30/35/40/45 (+20% potere magico) (+20% attacco fisico bonus)</number></magicDamage> più <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1.5% (+1% per carica)</number> della salute attuale in danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseCurrentHealthDamage": [
+                    1.5
+                ],
+                "CloneADRatio": [
+                    0.2
+                ],
+                "CloneBasePercentDamage": [
+                    0.015
+                ],
+                "CloneDamageFlat": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "ClonePercentDamagePerBounty": [
+                    0.01
+                ],
+                "LambToWolfAttackSpeedConversionPercent": [
+                    0.25
+                ],
+                "MonsterBonusDmg": [
+                    0.65
+                ],
+                "MonsterSlowAmount": [
+                    0.5
+                ],
+                "RingRange": [
+                    800
+                ],
+                "ZoneDuration": [
+                    8.5
+                ]
+            },
+            "formulas": {
+                "AttackHeal": {
+                    "text": "47–81 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                47,
+                                49,
+                                51,
+                                53,
+                                55,
+                                57,
+                                59,
+                                61,
+                                63,
+                                65,
+                                67,
+                                69,
+                                71,
+                                73,
+                                75,
+                                77,
+                                79,
+                                81
+                            ]
+                        }
+                    ]
+                },
+                "BaseWolfDamage": {
+                    "text": "25/30/35/40/45 (+20% potere magico) (+20% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% attacco fisico bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentWolfDamage": {
+                    "text": "1.5% (+1% per carica)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.015
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1% per carica",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{fe248f68}": {
+                    "text": "150% / 100 salute attuale del bersaglio (+100% / 100 salute attuale del bersaglio per carica)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks*target's current health",
+                            "text": "100% / 100 salute attuale del bersaglio per carica",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "150% / 100 salute attuale del bersaglio",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CloneADRatio": [
+                            0.1
+                        ],
+                        "CloneBasePercentDamage": [
+                            0.01
+                        ],
+                        "CloneDamageFlat": [
+                            10,
+                            15,
+                            20,
+                            25,
+                            30
+                        ],
+                        "ClonePercentDamagePerBounty": [
+                            0.005
+                        ]
+                    },
+                    "formulas": {
+                        "BaseWolfDamage": {
+                            "text": "10/15/20/25/30 (+20% potere magico) (+10% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% potere magico",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% attacco fisico bonus",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentWolfDamage": {
+                            "text": "1% (+0.5% per carica)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% per carica",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "{fe248f68}": {
+                            "text": "100% / 100 salute attuale del bersaglio (+50% / 100 salute attuale del bersaglio per carica)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "stacks*target's current health",
+                                    "text": "50% / 100 salute attuale del bersaglio per carica",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "target's current health",
+                                    "text": "100% / 100 salute attuale del bersaglio",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: Kindred ottiene cariche muovendosi e attaccando. A 100 cariche, l'attacco successivo di Kindred recupera fino a 47–81 (Livello 1–18) salute in base alla salute mancante.\nAttiva: Kindred reclama un territorio ordinando a Lupo di mordere l'ultimo nemico attaccato da Agnella. Il morso di Lupo infligge 10/15/20/25/30 (+20% potere magico) (+10% attacco fisico bonus) più 1% (+0.5% per carica) della salute attuale in danni magici.",
+                    "markup": "<spellPassive>Passiva:</spellPassive> Kindred ottiene cariche muovendosi e attaccando. A 100 cariche, l'attacco successivo di Kindred recupera fino a <healing><number of=\"AttackHeal\">47–81 (Livello 1–18)</number> salute</healing> in base alla salute mancante.<br><br><spellActive>Attiva:</spellActive> Kindred reclama un territorio ordinando a Lupo di mordere l'ultimo nemico attaccato da Agnella. Il morso di Lupo infligge <magicDamage><number of=\"BaseWolfDamage\">10/15/20/25/30 (+20% potere magico) (+10% attacco fisico bonus)</number></magicDamage> più <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1% (+0.5% per carica)</number> della salute attuale in danni magici</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredWPassiveHealMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                560
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KindredEWrapper",
+            "name": "Timore incombente",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                500
+            ],
+            "summary": "L'Agnella spara un colpo ben piazzato, rallentando il bersaglio. Se l'Agnella attacca il bersaglio altre due volte, il terzo attacco fa balzare il Lupo addosso al bersaglio, straziandolo con una grande quantità di danni.",
+            "description": "Kindred indebolisce un nemico, rallentandolo di un 30% (+5% / 100 potere magico) per 1.5 secondo/i.\nAl terzo attacco di Kindred contro lo stesso bersaglio entro 4 secondi, Lupo balza per colpire il nemico infliggendo ulteriori 80/110/140/170/200 (+100% attacco fisico bonus) (+40/55/70/85/100 × probabilità di colpo critico) (+50% attacco fisico bonus × probabilità di colpo critico) più 5% (+2.5% × probabilità di colpo critico) (+0.5% per carica) (+0.25% × probabilità di colpo critico per carica) della salute mancante in danni fisici.",
+            "details": "I danni sono aumentati dalla probabilità di colpo critico e hanno un 50% dell'efficacia.\nI danni basati sulla salute mancante sono limitati a 200 contro i mostri della giungla.",
+            "markup": "Kindred indebolisce un nemico, <status>rallentandolo</status> di un <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 potere magico)</number> per <number of=\"SlowDuration\">1.5</number> secondo/i.<br><br>Al terzo attacco di Kindred contro lo stesso bersaglio entro <number of=\"TotalDuration\">4</number> secondi, Lupo balza per colpire il nemico infliggendo ulteriori <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% attacco fisico bonus) (+40/55/70/85/100 × probabilità di colpo critico) (+50% attacco fisico bonus × probabilità di colpo critico)</number></physicalDamage> più <physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">5% (+2.5% × probabilità di colpo critico) (+0.5% per carica) (+0.25% × probabilità di colpo critico per carica)</number> della salute mancante in danni fisici</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "14/12.5/11/9.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BasePercentDamage": [
+                    0.05
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "CritMod": [
+                    0.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "SlowAPRatio": [
+                    0.05
+                ],
+                "SlowAmount": [
+                    30
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "StacksToProc": [
+                    4
+                ],
+                "TotalDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "80/110/140/170/200 (+100% attacco fisico bonus) (+40/55/70/85/100 × probabilità di colpo critico) (+50% attacco fisico bonus × probabilità di colpo critico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% attacco fisico bonus",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-50% attacco fisico bonus × probabilità di colpo critico",
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "100% attacco fisico bonus × probabilità di colpo critico",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-40/-55/-70/-85/-100 × probabilità di colpo critico",
+                            "values": [
+                                -40,
+                                -55,
+                                -70,
+                                -85,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "80/110/140/170/200 × probabilità di colpo critico",
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "CritDamage": {
+                    "text": "7.5% (+5% × danni critici bonus) (+3.75% × probabilità di colpo critico) (+0.75% per carica) (+2.5% × danni critici bonus × probabilità di colpo critico) (+0.5% × danni critici bonus per carica) (+0.375% × probabilità di colpo critico per carica) (+0.25% × danni critici bonus × probabilità di colpo critico per carica)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "5% × danni critici bonus",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "-2.5% × danni critici bonus × probabilità di colpo critico",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage",
+                            "text": "5% × danni critici bonus × probabilità di colpo critico",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage*stacks",
+                            "text": "0.5% × danni critici bonus × probabilità di colpo critico per carica",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*stacks",
+                            "text": "-0.25% × danni critici bonus × probabilità di colpo critico per carica",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*stacks",
+                            "text": "0.5% × danni critici bonus per carica",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-3.75% × probabilità di colpo critico",
+                            "values": [
+                                -0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "7.5% × probabilità di colpo critico",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.75% × probabilità di colpo critico per carica",
+                            "values": [
+                                0.00375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.375% × probabilità di colpo critico per carica",
+                            "values": [
+                                -0.00375
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.75% per carica",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PercentBiteDamage": {
+                    "text": "5% (+2.5% × probabilità di colpo critico) (+0.5% per carica) (+0.25% × probabilità di colpo critico per carica)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-2.5% × probabilità di colpo critico",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "5% × probabilità di colpo critico",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.5% × probabilità di colpo critico per carica",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.25% × probabilità di colpo critico per carica",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5% per carica",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "30 (+5% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% potere magico",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentDamage": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "CritDamage": {
+                            "text": "3% (+2% × danni critici bonus) (+1.5% × probabilità di colpo critico) (+0.75% per carica) (+1% × danni critici bonus × probabilità di colpo critico) (+0.5% × danni critici bonus per carica) (+0.375% × probabilità di colpo critico per carica) (+0.25% × danni critici bonus × probabilità di colpo critico per carica)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "2% × danni critici bonus",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance",
+                                    "text": "-1% × danni critici bonus × probabilità di colpo critico",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage",
+                                    "text": "2% × danni critici bonus × probabilità di colpo critico",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage*stacks",
+                                    "text": "0.5% × danni critici bonus × probabilità di colpo critico per carica",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*stacks",
+                                    "text": "-0.25% × danni critici bonus × probabilità di colpo critico per carica",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*stacks",
+                                    "text": "0.5% × danni critici bonus per carica",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1.5% × probabilità di colpo critico",
+                                    "values": [
+                                        -0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "3% × probabilità di colpo critico",
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.75% × probabilità di colpo critico per carica",
+                                    "values": [
+                                        0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.375% × probabilità di colpo critico per carica",
+                                    "values": [
+                                        -0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.75% per carica",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentBiteDamage": {
+                            "text": "2% (+1% × probabilità di colpo critico) (+0.5% per carica) (+0.25% × probabilità di colpo critico per carica)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1% × probabilità di colpo critico",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "2% × probabilità di colpo critico",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.5% × probabilità di colpo critico per carica",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.25% × probabilità di colpo critico per carica",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% per carica",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kindred indebolisce un nemico, rallentandolo di un 30% (+5% / 100 potere magico) per 1.5 secondo/i.\nAl terzo attacco di Kindred contro lo stesso bersaglio entro 4 secondi, Lupo balza per colpire il nemico infliggendo ulteriori 80/110/140/170/200 (+100% attacco fisico bonus) (+40/55/70/85/100 × probabilità di colpo critico) (+50% attacco fisico bonus × probabilità di colpo critico) più 2% (+1% × probabilità di colpo critico) (+0.5% per carica) (+0.25% × probabilità di colpo critico per carica) della salute mancante in danni fisici.",
+                    "markup": "Kindred indebolisce un nemico, <status>rallentandolo</status> di un <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 potere magico)</number> per <number of=\"SlowDuration\">1.5</number> secondo/i.<br><br>Al terzo attacco di Kindred contro lo stesso bersaglio entro <number of=\"TotalDuration\">4</number> secondi, Lupo balza per colpire il nemico infliggendo ulteriori <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% attacco fisico bonus) (+40/55/70/85/100 × probabilità di colpo critico) (+50% attacco fisico bonus × probabilità di colpo critico)</number></physicalDamage> più <physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">2% (+1% × probabilità di colpo critico) (+0.5% per carica) (+0.25% × probabilità di colpo critico per carica)</number> della salute mancante in danni fisici</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredE",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredESpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredEWolfMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KindredR",
+            "name": "Riposo dell'Agnella",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                500
+            ],
+            "summary": "L'Agnella conferisce a tutti gli esseri viventi all'interno di una zona una tregua con la morte. Fino alla fine dell'effetto, nulla può morire. Alla fine, tutte le unità vengono curate.",
+            "description": "Kindred benedice il terreno per 4 secondo/i, impedendo a tutte le unità alleate, nemiche o neutrali di morire al suo interno. Quando scendono a 10% di salute, le unità non possono essere danneggiate o guarite mentre sono dentro la zona.\nQuando la benedizione termina, tutte le unità all'interno ricevono una guarigione di 225/300/375 salute.",
+            "markup": "Kindred benedice il terreno per <number of=\"BuffDuration\">4</number> secondo/i, impedendo a tutte le unità alleate, nemiche o neutrali di morire al suo interno. Quando scendono a 10% di salute, le unità non possono essere danneggiate o guarite mentre sono dentro la zona.<br><br>Quando la benedizione termina, tutte le unità all'interno ricevono una guarigione di <healing><number of=\"HealFlat\">225/300/375</number> salute</healing>.",
+            "levelUp": [
+                {
+                    "name": "Guarigione",
+                    "text": "225/300/375"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    530
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "HealFlat": [
+                    225,
+                    300,
+                    375
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredRSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Auto-attacco",
+        "Mobilità"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01277
+        }
+    ],
+    "attack": {
+        "castTime": 0.28070176,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KindredBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KindredCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

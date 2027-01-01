@@ -1,0 +1,1086 @@
+{
+    "id": 10,
+    "alias": "Kayle",
+    "name": "凯尔",
+    "title": "正义天使",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/10.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 92,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 22,
+        "magicResistPerLevel": 1.3,
+        "mana": 330,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 240,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaylePassive",
+            "name": "圣域之梯",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_p.png",
+            "ranks": 1,
+            "summary": "凯尔提升等级和消耗技能点数时，她的攻击将因为天界的祝福而强化。凯尔的双翼将燃起圣焰，使她逐渐获得攻速、移动速度和普攻溢散效果。",
+            "description": "凯尔的普攻会随着等级提升和花费技能点数而不断升级。\n• 等级1 -炽热：普攻提供6%攻速，持续5秒（最多5层）。达到最大层数时，凯尔会进入圣颂状态，获得10%移动速度。\n• 等级 6 -升天：攻击范围提升至525。\n• 等级 11 -圣焰：圣颂状态下的普攻会发射火焰冲击波，造成20–41 (等级 1–18) (+25% 法术强度) (+10% 额外攻击力)魔法伤害。\n• 等级 16 -超然：永久处于圣颂状态。攻击范围提升至625。",
+            "details": "火焰冲击波可施加技能效果，且可触发暴击。",
+            "markup": "凯尔的普攻会随着等级提升和花费技能点数而不断升级。<br><br><ul><li><scaleLevel>等级<number of=\"LevelForPassiveRank0\">1</number> -炽热：</scaleLevel>普攻提供<attackSpeed><number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number>攻速</attackSpeed>，持续<number of=\"EnrageDuration\">5</number>秒（最多5层）。达到最大层数时，凯尔会进入圣颂状态，获得<speed><number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number>移动速度</speed>。<br></li><li><scaleLevel>等级 <number of=\"LevelForPassiveRank1\">6</number> -升天：</scaleLevel>攻击范围提升至<number of=\"UpgradedAttackRange\">525</number>。<br></li><li><scaleLevel>等级 <number of=\"LevelForPassiveRank2\">11</number> -圣焰：</scaleLevel>圣颂状态下的普攻会发射火焰冲击波，造成<magicDamage><number of=\"PassiveWaveDamage\">20–41 (等级 1–18) (+25% 法术强度) (+10% 额外攻击力)</number>魔法伤害</magicDamage>。<br></li><li><scaleLevel>等级 <number of=\"LevelForPassiveRank3\">16</number> -超然：</scaleLevel>永久处于圣颂状态。攻击范围提升至<number of=\"FinalAttackRange\">625</number>。</li></ul>",
+            "values": {
+                "EnrageASPerStack": [
+                    6
+                ],
+                "EnrageDuration": [
+                    5
+                ],
+                "EnrageMaxStacks": [
+                    5
+                ],
+                "FinalAttackRange": [
+                    625
+                ],
+                "LevelForPassiveRank0": [
+                    1
+                ],
+                "LevelForPassiveRank1": [
+                    6
+                ],
+                "LevelForPassiveRank2": [
+                    11
+                ],
+                "LevelForPassiveRank3": [
+                    16
+                ],
+                "MSTowardsEnemy": [
+                    0.1
+                ],
+                "MSTowardsEnemyRadius": [
+                    2000
+                ],
+                "PassiveWaveAPRatio": [
+                    0.25
+                ],
+                "PassiveWaveBonusADRatio": [
+                    0.1
+                ],
+                "UpgradedAttackRange": [
+                    525
+                ]
+            },
+            "formulas": {
+                "EnrageTotalASPerStack": {
+                    "text": "6",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PassiveWaveDamage": {
+                    "text": "20–41 (等级 1–18) (+25% 法术强度) (+10% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                41
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 法术强度",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% 额外攻击力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveWaveAPRatio": [
+                            0.17
+                        ],
+                        "PassiveWaveBonusADRatio": [
+                            0.07
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveWaveDamage": {
+                            "text": "20–41 (等级 1–18) (+17% 法术强度) (+7% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        23,
+                                        26,
+                                        29,
+                                        32,
+                                        35,
+                                        38,
+                                        41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "17% 法术强度",
+                                    "values": [
+                                        0.17
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% 额外攻击力",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "凯尔的普攻会随着等级提升和花费技能点数而不断升级。\n• 等级1 -炽热：普攻提供6%攻速，持续5秒（最多5层）。达到最大层数时，凯尔会进入圣颂状态，获得10%移动速度。\n• 等级 6 -升天：攻击范围提升至525。\n• 等级 11 -圣焰：圣颂状态下的普攻会发射火焰冲击波，造成20–41 (等级 1–18) (+17% 法术强度) (+7% 额外攻击力)魔法伤害。\n• 等级 16 -超然：永久处于圣颂状态。攻击范围提升至625。",
+                    "markup": "凯尔的普攻会随着等级提升和花费技能点数而不断升级。<br><br><ul><li><scaleLevel>等级<number of=\"LevelForPassiveRank0\">1</number> -炽热：</scaleLevel>普攻提供<attackSpeed><number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number>攻速</attackSpeed>，持续<number of=\"EnrageDuration\">5</number>秒（最多5层）。达到最大层数时，凯尔会进入圣颂状态，获得<speed><number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number>移动速度</speed>。<br></li><li><scaleLevel>等级 <number of=\"LevelForPassiveRank1\">6</number> -升天：</scaleLevel>攻击范围提升至<number of=\"UpgradedAttackRange\">525</number>。<br></li><li><scaleLevel>等级 <number of=\"LevelForPassiveRank2\">11</number> -圣焰：</scaleLevel>圣颂状态下的普攻会发射火焰冲击波，造成<magicDamage><number of=\"PassiveWaveDamage\">20–41 (等级 1–18) (+17% 法术强度) (+7% 额外攻击力)</number>魔法伤害</magicDamage>。<br></li><li><scaleLevel>等级 <number of=\"LevelForPassiveRank3\">16</number> -超然：</scaleLevel>永久处于圣颂状态。攻击范围提升至<number of=\"FinalAttackRange\">625</number>。</li></ul>"
+                }
+            },
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "KayleQ",
+            "name": "圣光冲击波",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                900
+            ],
+            "summary": "凯尔开启通往天界的入口，并召唤星体之剑穿透敌人，对所有命中的敌人造成伤害及缓速效果，同时降低其物理防御及魔法防御。",
+            "description": "凯尔发射一把星体之剑，它会停在命中的第一个敌人身上，造成 60/90/120/150/180 (+50% 法术强度) (+60% 额外攻击力) 魔法伤害，持续 2 秒的25/30/35/40/45%缓速，并移除目标及其后方敌人的 15% 物理防御和魔法防御，持续 4 秒。",
+            "markup": "凯尔发射一把星体之剑，它会停在命中的第一个敌人身上，造成 <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+50% 法术强度) (+60% 额外攻击力)</number> 魔法伤害</magicDamage>，持续  <number of=\"SlowDuration\">2</number> 秒的<number of=\"SlowPercent\" unit=\"%\">25/30/35/40/45%</number><status>缓速</status>，并移除目标及其后方敌人的 <scaleArmor><number of=\"ShredPercent\" unit=\"%\">15%</number> 物理防御</scaleArmor>和<scaleMR>魔法防御</scaleMR>，持续 <number of=\"ShredDuration\">4</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "缓速",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "CastDelay": [
+                    0.25
+                ],
+                "Damage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ExplosionBackwardDist": [
+                    100
+                ],
+                "ExplosionCenterAoERadius": [
+                    100
+                ],
+                "ExplosionForwardBackWidth": [
+                    90
+                ],
+                "ExplosionForwardDist": [
+                    400
+                ],
+                "ExplosionForwardOffset": [
+                    100
+                ],
+                "ExplosionLeftRightDist": [
+                    150
+                ],
+                "ExplosionLeftRightWidth": [
+                    125
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MissileSpawnOffset": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "ShredPercent": [
+                    15
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+50% 法术强度) (+60% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 额外攻击力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Damage": [
+                            60,
+                            95,
+                            130,
+                            165,
+                            200
+                        ],
+                        "SlowPercent": [
+                            25,
+                            29,
+                            33,
+                            37,
+                            41
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/95/130/165/200 (+50% 法术强度) (+60% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 额外攻击力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "凯尔发射一把星体之剑，它会停在命中的第一个敌人身上，造成 60/95/130/165/200 (+50% 法术强度) (+60% 额外攻击力) 魔法伤害，持续 2 秒的25/29/33/37/41%缓速，并移除目标及其后方敌人的 15% 物理防御和魔法防御，持续 4 秒。",
+                    "markup": "凯尔发射一把星体之剑，它会停在命中的第一个敌人身上，造成 <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% 法术强度) (+60% 额外攻击力)</number> 魔法伤害</magicDamage>，持续  <number of=\"SlowDuration\">2</number> 秒的<number of=\"SlowPercent\" unit=\"%\">25/29/33/37/41%</number><status>缓速</status>，并移除目标及其后方敌人的 <scaleArmor><number of=\"ShredPercent\" unit=\"%\">15%</number> 物理防御</scaleArmor>和<scaleMR>魔法防御</scaleMR>，持续 <number of=\"ShredDuration\">4</number> 秒。"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KayleQMis",
+                    "speed": 1600,
+                    "width": 75,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KayleW",
+            "name": "天赐圣典",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                900
+            ],
+            "summary": "凯尔透过天界的祝福对自身及最靠近的一名友军施加治愈效果及移动速度加成。",
+            "description": "凯尔为自己和一名友方英雄灌注圣光，回复 55/80/105/130/155 (+25% 法术强度) 生命并提供持续 2 秒的 24/28/32/36/40% (+8% / 100 法术强度) 移动速度。",
+            "details": "如果施放时没有选择目标，那么此技能将治愈范围内伤势最重的友方英雄。",
+            "markup": "凯尔为自己和一名友方英雄灌注圣光，回复 <healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% 法术强度)</number> 生命</healing>并提供持续 <number of=\"HasteDuration\">2</number> 秒的 <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/28/32/36/40% (+8% / 100 法术强度)</number> 移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "治愈",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Haste": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "Heal": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "TotalHaste": {
+                    "text": "24/28/32/36/40% (+8% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% / 100 法术强度",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "55/80/105/130/155 (+25% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 法术强度",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Haste": [
+                            0.24,
+                            0.26,
+                            0.28,
+                            0.3,
+                            0.32
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHaste": {
+                            "text": "24/26/28/30/32% (+8% / 100 法术强度)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.24,
+                                        0.26,
+                                        0.28,
+                                        0.3,
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 法术强度",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "凯尔为自己和一名友方英雄灌注圣光，回复 55/80/105/130/155 (+25% 法术强度) 生命并提供持续 2 秒的 24/26/28/30/32% (+8% / 100 法术强度) 移动速度。",
+                    "markup": "凯尔为自己和一名友方英雄灌注圣光，回复 <healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% 法术强度)</number> 生命</healing>并提供持续 <number of=\"HasteDuration\">2</number> 秒的 <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/26/28/30/32% (+8% / 100 法术强度)</number> 移动速度</speed>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "targetOrLocation",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KayleE",
+            "name": "星火炽刃",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_e.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "costText": "无消耗",
+            "range": [
+                550
+            ],
+            "summary": "被动：凯尔的星体之剑－圣洁对她攻击的敌方单位会造成额外魔法伤害。\n主动：凯尔下一次的普攻会在目标身上引爆星体之火，根据目标已损失的生命造成额外伤害。",
+            "description": "被动：普攻额外造成15/20/25/30/35 (+20% 法术强度) (+10% 额外攻击力)魔法伤害。\n主动：凯尔的下一次普攻变为远程攻击，并额外造成8/8.5/9/9.5/10% (+1.5% / 100 法术强度)已损失生命值的魔法伤害。凯尔达到11级时，可升级此普攻，使其在命中目标时爆炸，对邻近敌人造成伤害。",
+            "details": "这个技能会附加命中效果和技能效果。对野怪最多造成 400 额外伤害。",
+            "markup": "<spellPassive>被动：</spellPassive>普攻额外造成<magicDamage><number of=\"EPassiveTotalDamage\">15/20/25/30/35 (+20% 法术强度) (+10% 额外攻击力)</number>魔法伤害</magicDamage>。<br><br><spellActive>主动：</spellActive>凯尔的下一次普攻变为远程攻击，并额外造成<magicDamage><number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">8/8.5/9/9.5/10% (+1.5% / 100 法术强度)</number>已损失生命值的魔法伤害</magicDamage>。凯尔达到<scaleLevel><number of=\"KaylePassive:LevelForPassiveRank2\">11</number>级</scaleLevel>时，可升级此普攻，使其在命中目标时爆炸，对邻近敌人造成伤害。",
+            "levelUp": [
+                {
+                    "name": "被动伤害",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "已损失生命伤害",
+                    "text": "8/8.5/9/9.5/10%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "ActiveExecutePercent": [
+                    8,
+                    8.5,
+                    9,
+                    9.5,
+                    10
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "ExplosionRadius": [
+                    350
+                ],
+                "MaxExecuteVsMonsters": [
+                    400
+                ],
+                "PassiveAPRatio": [
+                    0.2
+                ],
+                "PassiveBonusADRatio": [
+                    0.1
+                ],
+                "PassiveDamage": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "formulas": {
+                "ActiveTotalExecuteDamage": {
+                    "text": "8/8.5/9/9.5/10% (+1.5% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.095,
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 法术强度",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "EPassiveTotalDamage": {
+                    "text": "15/20/25/30/35 (+20% 法术强度) (+10% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% 额外攻击力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "KaylePassive:LevelForPassiveRank2": {
+                    "text": "11",
+                    "parts": [
+                        {
+                            "values": [
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "{266027bf}": {
+                    "text": "100% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveExecutePercent": [
+                            6.5,
+                            7,
+                            7.5,
+                            8,
+                            8.5
+                        ],
+                        "PassiveAPRatio": [
+                            0.14
+                        ],
+                        "PassiveBonusADRatio": [
+                            0.07
+                        ],
+                        "PassiveDamage": [
+                            5,
+                            10,
+                            15,
+                            20,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveTotalExecuteDamage": {
+                            "text": "6.5/7/7.5/8/8.5% (+1.5% / 100 法术强度)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.065,
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 法术强度",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "EPassiveTotalDamage": {
+                            "text": "5/10/15/20/25 (+14% 法术强度) (+7% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        10,
+                                        15,
+                                        20,
+                                        25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "14% 法术强度",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% 额外攻击力",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：普攻额外造成5/10/15/20/25 (+14% 法术强度) (+7% 额外攻击力)魔法伤害。\n主动：凯尔的下一次普攻变为远程攻击，并额外造成6.5/7/7.5/8/8.5% (+1.5% / 100 法术强度)已损失生命值的魔法伤害。凯尔达到11级时，可升级此普攻，使其在命中目标时爆炸，对邻近敌人造成伤害。",
+                    "markup": "<spellPassive>被动：</spellPassive>普攻额外造成<magicDamage><number of=\"EPassiveTotalDamage\">5/10/15/20/25 (+14% 法术强度) (+7% 额外攻击力)</number>魔法伤害</magicDamage>。<br><br><spellActive>主动：</spellActive>凯尔的下一次普攻变为远程攻击，并额外造成<magicDamage><number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">6.5/7/7.5/8/8.5% (+1.5% / 100 法术强度)</number>已损失生命值的魔法伤害</magicDamage>。凯尔达到<scaleLevel><number of=\"KaylePassive:LevelForPassiveRank2\">11</number>级</scaleLevel>时，可升级此普攻，使其在命中目标时爆炸，对邻近敌人造成伤害。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KayleR",
+            "name": "圣剑审判",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100,
+                50,
+                0
+            ],
+            "costText": "100/50/0 魔力",
+            "range": [
+                900
+            ],
+            "summary": "凯尔使一名友方英雄进入伤害免疫状态，并呼唤正义星灵用圣剑净化目标周围的区域。",
+            "description": "凯尔使一名友方英雄进入无敌状态，持续2.5秒。之后，净化友方英雄附近的区域，对邻近敌人造成200/300/400 (+70% 法术强度) (+100% 额外攻击力)魔法伤害。",
+            "markup": "凯尔使一名友方英雄进入无敌状态，持续<number of=\"InvulnDuration\">2.5</number>秒。之后，净化友方英雄附近的区域，对邻近敌人造成<magicDamage><number of=\"TotalDamage\">200/300/400 (+70% 法术强度) (+100% 额外攻击力)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "范围大小",
+                    "text": "675/675/775"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "140/110/80"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "100/50/0"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    675,
+                    675,
+                    775
+                ],
+                "Damage": [
+                    200,
+                    300,
+                    400
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+70% 法术强度) (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            150,
+                            225,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/225/300 (+70% 法术强度) (+100% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 法术强度",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 额外攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "凯尔使一名友方英雄进入无敌状态，持续2.5秒。之后，净化友方英雄附近的区域，对邻近敌人造成150/225/300 (+70% 法术强度) (+100% 额外攻击力)魔法伤害。",
+                    "markup": "凯尔使一名友方英雄进入无敌状态，持续<number of=\"InvulnDuration\">2.5</number>秒。之后，净化友方英雄附近的区域，对邻近敌人造成<magicDamage><number of=\"TotalDamage\">150/225/300 (+70% 法术强度) (+100% 额外攻击力)</number>魔法伤害</magicDamage>。"
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                900
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "超强输出",
+        "自动普攻"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0127
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KayleBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KayleCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

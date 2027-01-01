@@ -1,0 +1,733 @@
+{
+    "id": 27,
+    "alias": "Singed",
+    "name": "Singed",
+    "title": "der verrückte Chemiker",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/27.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 300,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.7,
+        "attackSpeedPerLevel": 1.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 96,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SingedP",
+            "name": "Widerwärtiger Windschatten",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_passive.png",
+            "ranks": 1,
+            "range": [
+                225
+            ],
+            "summary": "Singed agiert im Windschatten von Champions in der Nähe und erhält über kurze Zeit einen Lauftemposchub, wenn er diese passiert.",
+            "description": "Singed agiert im Windschatten von verbündeten oder gegnerischen Champions in der Nähe und erhält dabei 2 Sekunden lang 25% Lauftempo. Dieser Effekt hat pro Champion eine Abklingzeit von 8 Sekunden.",
+            "markup": "Singed agiert im Windschatten von verbündeten oder gegnerischen Champions in der Nähe und erhält dabei <number of=\"MSDuration\">2</number> Sekunden lang <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">25%</number> Lauftempo</speed>. Dieser Effekt hat pro Champion eine Abklingzeit von <number of=\"PerTargetCD\">8</number> Sekunden.",
+            "values": {
+                "MSDuration": [
+                    2
+                ],
+                "MSPercent": [
+                    0.25
+                ],
+                "PerTargetCD": [
+                    8
+                ],
+                "TriggerArea": [
+                    225
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "Singed agiert im Windschatten von verbündeten oder gegnerischen Champions in der Nähe und erhält dabei 2 Sekunden lang 20% Lauftempo. Dieser Effekt hat pro Champion eine Abklingzeit von 10 Sekunden.",
+                    "markup": "Singed agiert im Windschatten von verbündeten oder gegnerischen Champions in der Nähe und erhält dabei <number of=\"MSDuration\">2</number> Sekunden lang <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number> Lauftempo</speed>. Dieser Effekt hat pro Champion eine Abklingzeit von <number of=\"PerTargetCD\">10</number> Sekunden."
+                },
+                "KIWI": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "Singed agiert im Windschatten von verbündeten oder gegnerischen Champions in der Nähe und erhält dabei 2 Sekunden lang 20% Lauftempo. Dieser Effekt hat pro Champion eine Abklingzeit von 10 Sekunden.",
+                    "markup": "Singed agiert im Windschatten von verbündeten oder gegnerischen Champions in der Nähe und erhält dabei <number of=\"MSDuration\">2</number> Sekunden lang <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number> Lauftempo</speed>. Dieser Effekt hat pro Champion eine Abklingzeit von <number of=\"PerTargetCD\">10</number> Sekunden."
+                }
+            },
+            "castRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PoisonTrail",
+            "name": "Giftspur",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_q.png",
+            "ranks": 5,
+            "cost": [
+                13
+            ],
+            "costText": "13 Mana pro Sekunde",
+            "range": [
+                20
+            ],
+            "summary": "Singed hinterlässt eine Giftspur, die Gegnern, die damit in Berührung kommen, Schaden zufügt.",
+            "description": "Aktivierbar: Singed hinterlässt eine Giftspur, die 20/30/40/50/60 (+42.5% AP) magischen Schaden pro Sekunde verursacht.",
+            "details": "Dauer der Wolke: 3.25 Sekunden\nDauer des Gifts: 2 Sekunden\nUngefährer Gesamtschaden: 95/142.5/190/237.5/285 (+201.88% AP) magischer Schaden.\nWenn ein Vasall unter dem Einfluss der Effekte von „Giftspur“ durch Vasallenschaden getötet wird, wird der Kill stattdessen Singed angerechnet.",
+            "markup": "<toggle>Aktivierbar:</toggle> Singed hinterlässt eine Giftspur, die <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+42.5% AP)</number> magischen Schaden</magicDamage> pro Sekunde verursacht.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.425
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "CloudDuration": [
+                    3.25
+                ],
+                "DamagePerTick": [
+                    0
+                ],
+                "MaxLingerTicks": [
+                    8
+                ],
+                "PoisonDuration": [
+                    2
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "ToggleCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ApproximateTotalDamageTooltip": {
+                    "text": "95/142.5/190/237.5/285 (+201.88% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                95,
+                                142.5,
+                                190,
+                                237.5,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "201.88% AP",
+                            "values": [
+                                2.01875
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "20/30/40/50/60 (+42.5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42.5% AP",
+                            "values": [
+                                0.425
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.325
+                        ],
+                        "BaseDamagePerSecond": [
+                            15,
+                            22.5,
+                            30,
+                            37.5,
+                            45
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "71.25/106.88/142.5/178.13/213.75 (+154.38% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.25,
+                                        106.875,
+                                        142.5,
+                                        178.125,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "154.38% AP",
+                                    "values": [
+                                        1.54375
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "15/22.5/30/37.5/45 (+32.5% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        22.5,
+                                        30,
+                                        37.5,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "32.5% AP",
+                                    "values": [
+                                        0.325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Aktivierbar: Singed hinterlässt eine Giftspur, die 15/22.5/30/37.5/45 (+32.5% AP) magischen Schaden pro Sekunde verursacht.",
+                    "markup": "<toggle>Aktivierbar:</toggle> Singed hinterlässt eine Giftspur, die <magicDamage><number of=\"DamagePerSecond\">15/22.5/30/37.5/45 (+32.5% AP)</number> magischen Schaden</magicDamage> pro Sekunde verursacht."
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.375
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "95/142.5/190/237.5/285 (+178.13% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        95,
+                                        142.5,
+                                        190,
+                                        237.5,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "178.13% AP",
+                                    "values": [
+                                        1.78125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "20/30/40/50/60 (+37.5% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "37.5% AP",
+                                    "values": [
+                                        0.375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Aktivierbar: Singed hinterlässt eine Giftspur, die 20/30/40/50/60 (+37.5% AP) magischen Schaden pro Sekunde verursacht.",
+                    "markup": "<toggle>Aktivierbar:</toggle> Singed hinterlässt eine Giftspur, die <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+37.5% AP)</number> magischen Schaden</magicDamage> pro Sekunde verursacht."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MegaAdhesive",
+            "name": "Mega-Kleber",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Wirft ein Fläschchen mit Mega-Kleber auf den Boden. Alle Gegner, die damit in Berührung kommen, werden verlangsamt und gehemmt.",
+            "description": "Singed schleudert ein Fläschchen mit einer klebrigen Flüssigkeit, die Gegner im Wirkbereich 3 Sekunden lang hemmt und um 50/55/60/65/70% verlangsamt.",
+            "markup": "Singed schleudert ein Fläschchen mit einer klebrigen Flüssigkeit, die Gegner im Wirkbereich <number of=\"WDuration\">3</number> Sekunden lang <status>hemmt</status> und um <number of=\"SlowPercent\" unit=\"%\">50/55/60/65/70%</number> <status>verlangsamt</status>.",
+            "levelUp": [
+                {
+                    "name": "Verlangsamung",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "17/16/15/14/13"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DelayExecute": [
+                    0.375
+                ],
+                "Radius": [
+                    0
+                ],
+                "SlowPercent": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "WDuration": [
+                    3
+                ],
+                "WRadius": [
+                    265
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Fling",
+            "name": "Schleudern",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                125
+            ],
+            "summary": "Fügt einem gegnerischen Ziel Schaden zu und schleudert es durch die Luft hinter Singed. Falls das Ziel, das Singed schleudert, in seinem Mega-Kleber landet, wird es zudem festgehalten.",
+            "description": "Singed wirft einen Gegner über seine Schulter und fügt ihm 50/60/70/80/90 (+55% AP) plus 6/6.5/7/7.5/8% seines maximalen Lebens als magischen Schaden zu.\nFalls Singed sein Ziel in seinen Mega-Kleber wirft, wird es zudem 1/1.25/1.5/1.75/2 Sekunden lang festgehalten.",
+            "details": "Der auf maximalem Leben basierende Schaden ist gegen Vasallen und Dschungelmonster auf 300 begrenzt.",
+            "markup": "Singed wirft einen Gegner über seine Schulter und fügt ihm <magicDamage><number of=\"BaseDamage\">50/60/70/80/90 (+55% AP)</number> plus <number of=\"MaxHPDamage\" unit=\"%\">6/6.5/7/7.5/8%</number> seines maximalen Lebens als magischen Schaden</magicDamage> zu.<br><br>Falls Singed sein Ziel in seinen <spellName>Mega-Kleber</spellName> wirft, wird es zudem <number of=\"RootDuration\">1/1.25/1.5/1.75/2</number> Sekunden lang <status>festgehalten</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Schaden abhängig vom maximalen Leben",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "Festhaltedauer",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "FlingDistance": [
+                    420
+                ],
+                "MaxHPDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "NonChampionDamageCap": [
+                    300
+                ],
+                "RootDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "50/60/70/80/90 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                125
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "InsanityPotion",
+            "name": "Irrsinnstrank",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Singed trinkt ein starkes chemisches Gebräu, das ihm erhöhte Kampfwerte verleiht. Außerdem belegt seine „Giftspur“ Gegner mit „Klaffenden Wunden“.",
+            "description": "Singed trinkt ein mächtiges Gebräu aus Chemikalien, das ihm 25 Sekunden lang 25/55/85 Fähigkeitsstärke, Rüstung, Magieresistenz, Lauftempo, Lebensregeneration und Manaregeneration gewährt. Während des Effekts fügt Singeds Giftspur Gegnern außerdem 1 Sekunden lang 40% Klaffende Wunden zu.",
+            "markup": "Singed trinkt ein mächtiges Gebräu aus Chemikalien, das ihm <number of=\"Duration\">25</number> Sekunden lang <number of=\"StatAmount\">25/55/85</number> <scaleAP>Fähigkeitsstärke</scaleAP>, <scaleArmor>Rüstung</scaleArmor>, <scaleMR>Magieresistenz</scaleMR>, <speed>Lauftempo</speed>, <healing>Lebensregeneration</healing> und <scaleMana>Manaregeneration</scaleMana> gewährt. Während des Effekts fügt Singeds <spellName>Giftspur</spellName> Gegnern außerdem <number of=\"GrievousDuration\">1</number> Sekunden lang <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number> Klaffende Wunden zu.",
+            "levelUp": [
+                {
+                    "name": "Zusätzliche Werte",
+                    "text": "25/55/85"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    25
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    1
+                ],
+                "StatAmount": [
+                    25,
+                    55,
+                    85
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StatAmount": [
+                            30,
+                            55,
+                            80
+                        ]
+                    },
+                    "description": "Singed trinkt ein mächtiges Gebräu aus Chemikalien, das ihm 25 Sekunden lang 30/55/80 Fähigkeitsstärke, Rüstung, Magieresistenz, Lauftempo, Lebensregeneration und Manaregeneration gewährt. Während des Effekts fügt Singeds Giftspur Gegnern außerdem 1 Sekunden lang 40% Klaffende Wunden zu.",
+                    "markup": "Singed trinkt ein mächtiges Gebräu aus Chemikalien, das ihm <number of=\"Duration\">25</number> Sekunden lang <number of=\"StatAmount\">30/55/80</number> <scaleAP>Fähigkeitsstärke</scaleAP>, <scaleArmor>Rüstung</scaleArmor>, <scaleMR>Magieresistenz</scaleMR>, <speed>Lauftempo</speed>, <healing>Lebensregeneration</healing> und <scaleMana>Manaregeneration</scaleMana> gewährt. Während des Effekts fügt Singeds <spellName>Giftspur</spellName> Gegnern außerdem <number of=\"GrievousDuration\">1</number> Sekunden lang <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number> Klaffende Wunden zu."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Kampfzauberer",
+        "Schaden über Zeit"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01042
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SingedBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 700
+        },
+        {
+            "kind": "critical",
+            "spell": "SingedCritAttack",
+            "spellSpeed": 700
+        },
+        {
+            "kind": "extra",
+            "spell": "SingedBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

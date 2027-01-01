@@ -1,0 +1,925 @@
+{
+    "id": 236,
+    "alias": "Lucian",
+    "name": "Lucian",
+    "title": "El Destello Purificador",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/236.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 28,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 641,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 43,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LucianPassive",
+            "name": "Balas de luz",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_passive.png",
+            "ranks": 1,
+            "summary": "Cuando Lucian usa una habilidad, su siguiente ataque es un disparo doble. Cuando Lucian recibe una curación o un escudo de un aliado, o se encuentra cerca de un campeón enemigo inmovilizado, sus siguientes 2 ataques básicos infligen daño mágico adicional.",
+            "description": "Después de usar una habilidad, el siguiente ataque de Lucian en los próximos 3.5 s será un disparo doble. El segundo disparo inflige 50/55/60% (Nivel 1/7/13) DA de daño físico al objetivo, que aumenta a 100% DA contra súbditos.\nVigilancia: Cuando Lucian recibe una curación o un escudo de un aliado, o se encuentra cerca de un campeón enemigo inmovilizado, sus pistolas se sobrecargan con energía, lo que causa que sus siguientes 2 ataques básicos inflijan 5 (+15% DA) de daño mágico adicional.",
+            "details": "Vigilancia puede almacenar hasta 4 ataques básicos potenciados.",
+            "markup": "Después de usar una habilidad, el siguiente ataque de Lucian en los próximos <number of=\"PassiveDuration\">3.5</number> s será un disparo doble. El segundo disparo inflige <physicalDamage><number of=\"TotalDamage\">50/55/60% (Nivel 1/7/13) DA</number> de daño físico</physicalDamage> al objetivo, que aumenta a <physicalDamage><number of=\"MinionDamage\">100% DA</number></physicalDamage> contra súbditos.<br><br><attention>Vigilancia: </attention>Cuando Lucian recibe una curación o un escudo de un aliado, o se encuentra cerca de un campeón enemigo <status>inmovilizado</status>, sus pistolas se <keywordMajor>sobrecargan</keywordMajor> con energía, lo que causa que sus siguientes <number of=\"NumAuto\">2</number> ataques básicos inflijan <magicDamage><number of=\"PassiveTotalDamage\">5 (+15% DA)</number> de daño mágico</magicDamage> adicional.",
+            "values": {
+                "CCRange": [
+                    1000
+                ],
+                "MaxAutos": [
+                    4
+                ],
+                "NumAuto": [
+                    2
+                ],
+                "OnhitPassiveDuration": [
+                    6
+                ],
+                "PassiveDamageBase": [
+                    5
+                ],
+                "PassiveDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "87.5/96.25/105% (Nivel 1/7/13) DA (+50/55/60% (Nivel 1/7/13) DA × daño de impacto crítico adicional)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "87.5/96.25/105% (Nivel 1/7/13) DA",
+                            "levels": [
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "50/55/60% (Nivel 1/7/13) DA × daño de impacto crítico adicional",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinionCritDamage": {
+                    "text": "175% DA (+100% DA × daño de impacto crítico adicional)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "175% DA",
+                            "values": [
+                                1.75
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% DA × daño de impacto crítico adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "100% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveTotalDamage": {
+                    "text": "5 (+15% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% DA",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/55/60% (Nivel 1/7/13) DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/55/60% (Nivel 1/7/13) DA",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LucianPAttributionMissile",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPAttributionMissile2",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveAttack",
+                    "speed": 2800,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShot",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShotDummy",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LucianQ",
+            "name": "Luz lacerante",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                48,
+                56,
+                64,
+                72,
+                80
+            ],
+            "costText": "48/56/64/72/80 Maná",
+            "range": [
+                500
+            ],
+            "summary": "Lucian dispara un rayo de luz lacerante a través de un objetivo.",
+            "description": "Lucian dispara un rayo de luz penetrante que inflige 90/130/170/210/250 (+100% DA adicional) de daño físico.",
+            "details": "El tiempo de lanzamiento de esta habilidad disminuye con el nivel de Lucian.",
+            "markup": "Lucian dispara un rayo de luz penetrante que inflige <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+100% DA adicional)</number> de daño físico</physicalDamage>.<br>",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "48/56/64/72/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "Range": [
+                    1000
+                ],
+                "Width": [
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+100% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LucianW",
+            "name": "Resplandor ardiente",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "range": [
+                900
+            ],
+            "summary": "Lucian dispara un misil que explota en forma de estrella, marca a los enemigos y los revela brevemente. Lucian obtiene velocidad de movimiento por atacar a los enemigos marcados.",
+            "description": "Lucian dispara un proyectil que explota al final de su alcance o al alcanzar al primer enemigo, inflige 75/110/145/180/215 (+90% PH) de daño mágico, revela brevemente a los enemigos y los marca durante 6 s.\nCuando Lucian o un aliado inflige daño a un enemigo marcado, Lucian obtiene 60/65/70/75/80 de velocidad de movimiento durante 1 s. Los aliados que activan este efecto también otorgan Vigilancia a Lucian.",
+            "markup": "Lucian dispara un proyectil que explota al final de su alcance o al alcanzar al primer enemigo, inflige <magicDamage><number of=\"TotalDamage\">75/110/145/180/215 (+90% PH)</number> de daño mágico</magicDamage>, revela brevemente a los enemigos y los marca durante 6 s.<br><br>Cuando Lucian o un aliado inflige daño a un enemigo marcado, Lucian obtiene <speed><number of=\"MoveSpeedAmount\">60/65/70/75/80</number> de velocidad de movimiento</speed> durante 1 s. Los aliados que activan este efecto también otorgan <attention>Vigilancia</attention> a Lucian.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "BuffDuration": [
+                    1
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "DebuffMarkerDuration": [
+                    1
+                ],
+                "ImpactRangeCheck": [
+                    700
+                ],
+                "MoveSpeedAmount": [
+                    60,
+                    65,
+                    70,
+                    75,
+                    80
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/110/145/180/215 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LucianWMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LucianE",
+            "name": "Persecución implacable",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15.5,
+                15,
+                14.5,
+                14
+            ],
+            "cost": [
+                32,
+                24,
+                16,
+                8,
+                0
+            ],
+            "costText": "32/24/16/8/0 Maná",
+            "range": [
+                445
+            ],
+            "summary": "Lucian se desplaza una corta distancia. Los ataques de Balas de luz reducen el enfriamiento de Persecución implacable.",
+            "description": "Lucian se desliza.\nEl enfriamiento se reduce 1 s cada vez que Lucian golpea a un enemigo con Balas de luz (2 s para campeones).",
+            "details": "Lucian puede utilizar otras habilidades mientras se desliza.",
+            "markup": "Lucian se desliza.<br><br>El enfriamiento se reduce <number of=\"CDRefundBase\">1</number> s cada vez que Lucian golpea a un enemigo con <spellName>Balas de luz</spellName> (<number of=\"CDRefundChampion\">2</number> s para campeones).",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "16/15.5/15/14.5/14"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "32/24/16/8/0"
+                }
+            ],
+            "values": {
+                "CDRefundBase": [
+                    1
+                ],
+                "CDRefundChampion": [
+                    2
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxDistance": [
+                    425
+                ],
+                "MinDistance": [
+                    200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                445
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LucianR",
+            "name": "El sacrificio",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1400
+            ],
+            "summary": "Lucian desata un torrente de disparos de sus armas.",
+            "description": "Lucian dispara rápidamente 22 (+22 × probabilidad de impacto crítico) veces en una dirección durante 3 s o hasta volver a lanzar la habilidad. Cada disparo inflige 15/30/45 (+25% DA) (+15% PH) de daño físico al primer enemigo golpeado.\nLucian puede usar Persecución implacable mientras dispara.\nDaño total: 330/660/990 (+550% DA) (+330% PH) (+330/660/990 × probabilidad de impacto crítico) (+550% DA × probabilidad de impacto crítico) (+330% PH × probabilidad de impacto crítico) de daño físico.",
+            "details": "La cantidad de disparos aumenta con la probabilidad y el daño de impacto crítico de Lucian, con un 100% de efectividad.\nInflige un 200% del daño a los súbditos.",
+            "markup": "Lucian dispara rápidamente <keywordMajor><number of=\"TotalNumShots\">22 (+22 × probabilidad de impacto crítico)</number></keywordMajor> veces en una dirección durante <number of=\"Duration\">3</number> s o hasta <recast>volver a lanzar</recast> la habilidad. Cada disparo inflige <physicalDamage><number of=\"DamagePerBullet\">15/30/45 (+25% DA) (+15% PH)</number> de daño físico</physicalDamage> al primer enemigo golpeado.<br><br>Lucian puede usar <spellName>Persecución implacable</spellName> mientras dispara.<br><br>Daño total: <physicalDamage><number of=\"TotalDamage\">330/660/990 (+550% DA) (+330% PH) (+330/660/990 × probabilidad de impacto crítico) (+550% DA × probabilidad de impacto crítico) (+330% PH × probabilidad de impacto crítico)</number> de daño físico</physicalDamage>.<br>",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    15,
+                    30,
+                    45
+                ],
+                "CritValueMod": [
+                    1
+                ],
+                "DamageADRatio": [
+                    0.25
+                ],
+                "DamageAPRatio": [
+                    0.15
+                ],
+                "Duration": [
+                    3
+                ],
+                "NumShots": [
+                    22
+                ],
+                "PercentDamageAmpToMinions": [
+                    200
+                ],
+                "RangeCheck": [
+                    1050
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleRadius": [
+                    100
+                ]
+            },
+            "formulas": {
+                "DamagePerBullet": {
+                    "text": "15/30/45 (+25% DA) (+15% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% DA",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PH",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "330/660/990 (+550% DA) (+330% PH) (+330/660/990 × probabilidad de impacto crítico) (+550% DA × probabilidad de impacto crítico) (+330% PH × probabilidad de impacto crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "550% DA",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-550% DA × probabilidad de impacto crítico",
+                            "values": [
+                                -5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "1100% DA × probabilidad de impacto crítico",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "330% PH",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-330% PH × probabilidad de impacto crítico",
+                            "values": [
+                                -3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "660% PH × probabilidad de impacto crítico",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-330/-660/-990 × probabilidad de impacto crítico",
+                            "values": [
+                                -330,
+                                -660,
+                                -990
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "660/1320/1980 × probabilidad de impacto crítico",
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumShots": {
+                    "text": "22 (+22 × probabilidad de impacto crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                22
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22 × probabilidad de impacto crítico",
+                            "values": [
+                                -22
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44 × probabilidad de impacto crítico",
+                            "values": [
+                                22
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LucianRMissile",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "LucianRMissileOffhand",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1400
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Movilidad",
+        "Daño explosivo"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.04029
+        }
+    ],
+    "attack": {
+        "castTime": 0.23510972,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LucianBasicAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack2",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "LucianBasicAttack2",
+            "probability": 1,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

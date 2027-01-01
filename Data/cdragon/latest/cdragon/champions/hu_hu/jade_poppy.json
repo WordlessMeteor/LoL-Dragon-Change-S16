@@ -1,0 +1,663 @@
+{
+    "id": 60078,
+    "alias": "Jade_Poppy",
+    "name": "Poppy",
+    "title": "A vas nagykövete",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60078.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 26,
+        "armorPerLevel": 4,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.35,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 504,
+        "healthPerLevel": 81,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 215,
+        "manaPerLevel": 30,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PoppyPassive",
+            "name": "Derék harcos",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_valiantfighter.png",
+            "ranks": 1,
+            "summary": "Csökken a Poppyt érő összes olyan sebzés, amely meghaladja aktuális életerejének bizonyos részét.",
+            "description": "Poppy nem adja meg magát harc nélkül. Az őt érő összes olyan sebzés, amely meghaladja az aktuális életerejének 10%-át, 50%-kal csökken. Az építmények által okozott sebzés változatlan marad.",
+            "markup": "Poppy nem adja meg magát harc nélkül. Az őt érő összes olyan sebzés, amely meghaladja az aktuális életerejének <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">10%</number>-át, <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number>-kal csökken. Az építmények által okozott sebzés változatlan marad.",
+            "values": {
+                "DamageReduction": [
+                    0.5
+                ],
+                "HealthThreshold": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PoppyQ",
+            "name": "Pusztító ütés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydevastatingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                430
+            ],
+            "summary": "Poppy következő támadása szétzúzza az ellenfelét, és a célpont maximális életerejével arányos bónusz sebzést okoz.",
+            "description": "Poppy következő támadása 20/40/60/80/100 (+100% sebzés) (+60% varázserő) + a maximális életerő 8%-ának megfelelő varázssebzést okoz.",
+            "details": "A Pusztító ütés sebzése legfeljebb 75/150/225/300/375 (+100% sebzés) (+60% varázserő) lehet.\nA Varázspenge sebzése mágikus sebzéssé alakul.\nKritikus csapás esetén 20/40/60/80/100 (+200% sebzés) (+60% varázserő) sebzést okoz (maximális sebzés: 75/150/225/300/375 (+200% sebzés) (+60% varázserő)).",
+            "markup": "Poppy következő támadása <magicDamage><number of=\"FlatDamageCalc\">20/40/60/80/100 (+100% sebzés) (+60% varázserő)</number> + a maximális életerő <number of=\"HealthRatio\" times=\"100\" unit=\"%\">8%</number>-ának megfelelő varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Bónusz sebzés",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Maximális sebzés",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "HealthDamageCap": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "HealthRatio": [
+                    0.08
+                ],
+                "TotalADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "20/40/60/80/100 (+100% sebzés) (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "8% célpont maximális életereje",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "8% célpont maximális életereje",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{4703f6f4}": {
+                    "text": "75/150/225/300/375 (+200% sebzés) (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{c8693ea4}": {
+                    "text": "75/150/225/300/375 (+100% sebzés) (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{dfd66c3f}": {
+                    "text": "20/40/60/80/100 (+200% sebzés) (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PoppyW",
+            "name": "Demacia eszménye",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydefenseofdemacia.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "summary": "Passzív: ha alaptámadás éri Poppyt, vagy ha ő okoz sebzést az alaptámadásával, megnő a páncélja és a sebzése. Ez a hatás halmozható. Aktív: megkapja a maximális számú Demacia eszménye jelzőt, és megnő a mozgási sebessége.",
+            "description": "Passzív: ha Poppy sebzést okoz vagy szenved el, 5 másodpercig 1.5/2/2.5/3/3.5 páncélra és sebzésre tesz szert. Ez a hatás 10 alkalommal halmozódhat.\nAktív: Poppy azonnal megkapja a maximális számú Demacia eszménye jelzőt, és a mozgási sebessége 5 másodpercre 17/19/21/23/25%-kal megnő.",
+            "markup": "<spellPassive>Passzív:</spellPassive> ha Poppy sebzést okoz vagy szenved el, <number of=\"PassiveDuration\">5</number> másodpercig <number of=\"BonusStats\">1.5/2/2.5/3/3.5</number> <scaleArmor>páncélra</scaleArmor> és <scaleAD>sebzésre</scaleAD> tesz szert. Ez a hatás <number of=\"MaxStacks\">10</number> alkalommal halmozódhat.<br><br><spellActive>Aktív:</spellActive> Poppy azonnal megkapja a maximális számú Demacia eszménye jelzőt, és a mozgási sebessége <number of=\"ActiveDuration\">5</number> másodpercre <number of=\"Speed\" times=\"100\" unit=\"%\">17/19/21/23/25%</number>-kal megnő.",
+            "levelUp": [
+                {
+                    "name": "Páncél és sebzés",
+                    "text": "1.5/2/2.5/3/3.5"
+                },
+                {
+                    "name": "Maximális mozgási sebesség",
+                    "text": "17/19/21/23/25%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    5
+                ],
+                "BonusStats": [
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveDuration": [
+                    5
+                ],
+                "Speed": [
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PoppyE",
+            "name": "Hősi roham",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_heroiccharge.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Poppy nekiront egy ellenfélnek, és magával sodorja. A kezdeti becsapódás kismértékű sebzést okoz, de ha a célpont a lökéssel falba vagy tereptárgyba ütközik, nagy mértékben sebződik és elkábul.",
+            "description": "Poppy nekiront egy ellenfélnek, amivel 50/75/100/125/150 (+40% varázserő) varázssebzést okoz, és rövid távon magával sodorja. Ha tereptárgynak ütközik, a célpont további 75/125/175/225/275 (+40% varázserő) varázssebzést szenved el, és 1.5 másodpercre elkábul.",
+            "markup": "Poppy nekiront egy ellenfélnek, amivel <magicDamage><number of=\"InitialDamageCalc\">50/75/100/125/150 (+40% varázserő)</number> varázssebzést</magicDamage> okoz, és rövid távon magával sodorja. Ha tereptárgynak ütközik, a célpont további <magicDamage><number of=\"{f846fa4d}\">75/125/175/225/275 (+40% varázserő)</number> varázssebzést</magicDamage> szenved el, és <number of=\"StunDuration\">1.5</number> másodpercre <status>elkábul</status>.",
+            "levelUp": [
+                {
+                    "name": "Kezdeti sebzés",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Fal sebzése",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    1600
+                ],
+                "EnemyPushSpeed": [
+                    1400
+                ],
+                "InitialDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "WallDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "50/75/100/125/150 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{f846fa4d}": {
+                    "text": "75/125/175/225/275 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PoppyR",
+            "name": "Diplomáciai védettség",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_diplomaticimmunity.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Poppy elszántan, egyetlen ellenséges hősre összpontosít, és megnövelt sebzést okoz neki. Poppy immunis a célpontján kívüli ellenséges egységek minden sebzésére és képességére.",
+            "description": "Poppy kiválasztja a legfontosabb ellenfelét. Poppy 6/7/8 másodpercig 20/30/40%-kal nagyobb sebzést okoz neki, és a többi ellenféllel szemben immunissá válik.",
+            "markup": "Poppy kiválasztja a legfontosabb ellenfelét. Poppy <number of=\"Duration\">6/7/8</number> másodpercig <number of=\"DamageMulti\" unit=\"%\">20/30/40%</number>-kal nagyobb sebzést okoz neki, és a többi ellenféllel szemben <status>immunissá</status> válik.",
+            "levelUp": [
+                {
+                    "name": "Időtartam",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "Bónusz sebzés",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "DamageMulti": [
+                    20,
+                    30,
+                    40
+                ],
+                "Duration": [
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ]
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Szívós",
+        "Lerohanó"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

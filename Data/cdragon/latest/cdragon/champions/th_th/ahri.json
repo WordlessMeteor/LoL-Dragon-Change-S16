@@ -1,0 +1,788 @@
+{
+    "id": 103,
+    "alias": "Ahri",
+    "name": "Ahri",
+    "title": "จิ้งจอกเก้าหาง",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 21,
+        "armorPerLevel": 4.2,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AhriPassive",
+            "name": "Essence Theft",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_passive.png",
+            "ranks": 1,
+            "summary": "หลังจากสังหารมินเนี่ยนหรือสัตว์ป่า 9 ตัว Ahri จะฮีลตนเอง\nหลังจากโค่นล้มแชมเปี้ยนศัตรู Ahri จะฮีลตนเองมากขึ้น",
+            "description": "การสังหารมินเนี่ยนหรือมอนสเตอร์ป่าจะมอบชิ้นส่วนวิญญาณให้กับ Ahri หลังจากสะสมครบ 9 สแตค Ahri จะกลืนกินพวกมันเพื่อฟื้นฟูพลังชีวิต 35–95 (เลเวล 1–18) (+20% พลังเวท) หน่วย\nเมื่อ Ahri โค่นล้มแชมเปี้ยนศัตรูได้ภายใน 3 วินาทีที่สร้างความเสียหาย เธอจะเขมือบวิญญาณของพวกเขา ฟื้นฟูพลังชีวิต 75–165 (เลเวล 1–18) (+30% พลังเวท) หน่วย",
+            "markup": "การสังหารมินเนี่ยนหรือมอนสเตอร์ป่าจะมอบชิ้นส่วนวิญญาณให้กับ Ahri หลังจากสะสมครบ <number of=\"MaxStacks\">9</number> สแตค Ahri จะกลืนกินพวกมันเพื่อ<healing>ฟื้นฟูพลังชีวิต <number of=\"MinionHeal\">35–95 (เลเวล 1–18) (+20% พลังเวท)</number> หน่วย</healing><br><br>เมื่อ Ahri โค่นล้มแชมเปี้ยนศัตรูได้ภายใน <number of=\"TakedownWindow\">3</number> วินาทีที่สร้างความเสียหาย เธอจะเขมือบวิญญาณของพวกเขา <healing>ฟื้นฟูพลังชีวิต <number of=\"ChampionHeal\">75–165 (เลเวล 1–18) (+30% พลังเวท)</number> หน่วย</healing>",
+            "values": {
+                "MaxStacks": [
+                    9
+                ],
+                "TakedownWindow": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "75–165 (เลเวล 1–18) (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80.2941,
+                                85.5882,
+                                90.8824,
+                                96.1765,
+                                101.471,
+                                106.765,
+                                112.059,
+                                117.353,
+                                122.647,
+                                127.941,
+                                133.235,
+                                138.529,
+                                143.824,
+                                149.118,
+                                154.412,
+                                159.706,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionHeal": {
+                    "text": "35–95 (เลเวล 1–18) (+20% พลังเวท)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.5294,
+                                42.0588,
+                                45.5882,
+                                49.1176,
+                                52.6471,
+                                56.1765,
+                                59.7059,
+                                63.2353,
+                                66.7647,
+                                70.2941,
+                                73.8235,
+                                77.3529,
+                                80.8824,
+                                84.4118,
+                                87.9412,
+                                91.4706,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% พลังเวท",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AhriPassiveMissile",
+                    "movement": "accelerating",
+                    "speed": 1800,
+                    "minSpeed": 1200,
+                    "maxSpeed": 8000,
+                    "acceleration": 800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AhriQ",
+            "name": "Orb of Deception",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                55,
+                65,
+                75,
+                85,
+                95
+            ],
+            "costText": "55/65/75/85/95 มานา",
+            "range": [
+                970
+            ],
+            "summary": "Ahri ปล่อยลูกแก้วออกไปและดึงมันกลับมา สร้างความเสียหายเวทตอนที่ลอยออกไปและสร้างความเสียหายจริงตอนขากลับ",
+            "description": "Ahri โยน Orb ออกไป จากนั้นดึงมันกลับมา สร้างความเสียหายเวท 35/60/85/110/135 (+50% พลังเวท) หน่วย ตอนที่ลอยออกไปและสร้างความเสียหายจริง 35/60/85/110/135 (+50% พลังเวท) หน่วยตอนขากลับ",
+            "markup": "Ahri โยน Orb ออกไป จากนั้นดึงมันกลับมา สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">35/60/85/110/135 (+50% พลังเวท)</number> หน่วย</magicDamage> ตอนที่ลอยออกไปและสร้าง<trueDamage>ความเสียหายจริง <number of=\"TotalDamage\">35/60/85/110/135 (+50% พลังเวท)</number> หน่วย</trueDamage>ตอนขากลับ",
+            "levelUp": [
+                {
+                    "name": "ใช้ มานา",
+                    "text": "55/65/75/85/95"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "35/60/85/110/135"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/60/85/110/135 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriQMissile",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 100,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "AhriQReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 60,
+                    "width": 100,
+                    "minSpeed": 60,
+                    "maxSpeed": 2600,
+                    "acceleration": 1900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AhriW",
+            "name": "Fox-Fire",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 มานา",
+            "range": [
+                700
+            ],
+            "summary": "Ahri จะได้รับความเร็วเคลื่อนที่เพิ่มขึ้นในช่วงเวลาสั้น ๆ และปล่อยเปลวไฟจิ้งจอกออกมา 3 ลูก ซึ่งมันจะล็อคเป้าหมายและลอยเข้าโจมตีศัตรูที่อยู่ใกล้ ๆ",
+            "description": "Ahri ปล่อยจิ้งจอกไฟ 3 ตัวใส่ศัตรูที่อยู่ใกล้เคียงและสร้างความเสียหายเวท 40/60/80/100/120 (+40% พลังเวท) หน่วย ลดลงเหลือ 16/24/32/40/48 (+16% พลังเวท) หน่วยหลังจากโดนครั้งแรก เธอยังคงได้รับความเร็วเคลื่อนที่ 40% ที่จะค่อย ๆ ลดลงในช่วง 2 วินาที",
+            "details": "จิ้งจอกไฟจะเล็งแชมเปี้ยนที่โดน Charm หรือศัตรูที่โดน Ahri โจมตี จากนั้นค่อยเล็งแชมเปี้ยนอื่นตามลำดับ มินเนี่ยนที่มีพลังชีวิตต่ำกว่า 20% จะได้รับความเสียหาย 200%",
+            "markup": "Ahri ปล่อยจิ้งจอกไฟ 3 ตัวใส่ศัตรูที่อยู่ใกล้เคียงและสร้าง<magicDamage>ความเสียหายเวท <number of=\"SingleFireDamage\">40/60/80/100/120 (+40% พลังเวท)</number> หน่วย</magicDamage> ลดลงเหลือ <magicDamage><number of=\"MultiFireDamage\">16/24/32/40/48 (+16% พลังเวท)</number> หน่วย</magicDamage>หลังจากโดนครั้งแรก เธอยังคงได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MovementSpeed\" times=\"100\" unit=\"%\">40%</number></speed> ที่จะค่อย ๆ ลดลงในช่วง <number of=\"MovementSpeedDuration\">2</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AcquisitionRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusAcquisitionRange": [
+                    725
+                ],
+                "FlameDuration": [
+                    2.5
+                ],
+                "InitialDelay": [
+                    0.25
+                ],
+                "MinionBonusDamageMultiplier": [
+                    2
+                ],
+                "MinionBonusDamageThreshold": [
+                    0.2
+                ],
+                "MovementSpeed": [
+                    0.4
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "OrbitRadius": [
+                    150
+                ],
+                "RepeatDamageMod": [
+                    0.4
+                ],
+                "SecondaryDelay": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "MultiFireDamage": {
+                    "text": "16/24/32/40/48 (+16% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                24,
+                                32,
+                                40,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% พลังเวท",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "SingleFireDamage": {
+                    "text": "40/60/80/100/120 (+40% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% พลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriWDamageMissile",
+                    "movement": "variable",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AhriWMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AhriE",
+            "name": "Charm",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 มานา",
+            "range": [
+                975
+            ],
+            "summary": "Ahri ส่งจูบที่จะสร้างความเสียหายและสะกดศัตรูที่โดน หยุดการเคลื่อนไหวจากสกิลประเภทเคลื่อนที่ทันทีและทำให้พวกเขาเดินเข้าหาเธออย่างไม่มีพิษสง",
+            "description": "Ahri ส่งจูบออกไปที่จะสะกดศัตรูตัวแรกที่โดนเป็นเวลา 1.2/1.35/1.5/1.65/1.8 วินาที และสร้างความเสียหายเวท 80/120/160/200/240 (+85% พลังเวท) หน่วย",
+            "details": "สกิลนี้ทำให้ศัตรูถูกกระแทกลงมา",
+            "markup": "Ahri ส่งจูบออกไปที่จะ<status>สะกด</status>ศัตรูตัวแรกที่โดนเป็นเวลา <number of=\"CharmDuration\">1.2/1.35/1.5/1.65/1.8</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/120/160/200/240 (+85% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "ระยะเวลา",
+                    "text": "1.2/1.35/1.5/1.65/1.8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CharmDuration": [
+                    1.2,
+                    1.35,
+                    1.5,
+                    1.65,
+                    1.8
+                ],
+                "SlowPercent": [
+                    -0.65
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+85% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% พลังเวท",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriEMissile",
+                    "speed": 1550,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AhriR",
+            "name": "Spirit Rush",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                450
+            ],
+            "summary": "Ahri พุ่งไปด้านหน้า พร้อมกับปล่อยกระสุนวิญญาณ สร้างความเสียหายให้กับศัตรูในบริเวณใกล้เคียง Spirit Rush สามารถร่ายซ้ำได้สูงสุด 3 ครั้งก่อนจะติดคูลดาวน์ และจะร่ายซ้ำเพิ่มได้หากโค่นล้มแชมเปี้ยนศัตรู",
+            "description": "Ahri พุ่งไปข้างหน้าอย่างรวดเร็วและยิงกระสุนวิญญาณ 3 ลูกใส่ศัตรูที่อยู่รอบข้าง โดยจะเล็งแชมเปี้ยนก่อนเสมอ กระสุนวิญญาณเหล่านี้ จะสร้างความเสียหายเวท 75/125/175 (+35% พลังเวท) หน่วยต่อลูก Spirit Rush สามารถกดใช้ซ้ำได้อีก 2 ครั้งภายในเวลา 15 วินาที\nการกลืนกินวิญญาณแชมเปี้ยนด้วย Essence Theft ในช่วงเวลานี้จะเป็นการยืดเวลาในการกดใช้ซ้ำไปอีกสูงสุด 10 วินาที และมอบชาร์จการกดใช้ซ้ำของ Spirit Rush อีก 1 ครั้ง (เก็บได้สูงสุด 3 ครั้ง)",
+            "markup": "Ahri พุ่งไปข้างหน้าอย่างรวดเร็วและยิงกระสุนวิญญาณ <number of=\"RMaxTargetsPerCast\">3</number> ลูกใส่ศัตรูที่อยู่รอบข้าง โดยจะเล็งแชมเปี้ยนก่อนเสมอ กระสุนวิญญาณเหล่านี้ จะสร้าง<magicDamage>ความเสียหายเวท <number of=\"RCalculatedDamage\">75/125/175 (+35% พลังเวท)</number> หน่วย</magicDamage>ต่อลูก <spellName>Spirit Rush</spellName> สามารถ<recast>กดใช้ซ้ำ</recast>ได้อีก 2 ครั้งภายในเวลา <number of=\"RRecastWindow\">15</number> วินาที<br><br>การกลืนกินวิญญาณแชมเปี้ยนด้วย <spellName>Essence Theft</spellName> ในช่วงเวลานี้จะเป็นการยืดเวลาในการกดใช้ซ้ำไปอีกสูงสุด <number of=\"PDurationExtension\">10</number> วินาที และมอบชาร์จการกดใช้ซ้ำของ <spellName>Spirit Rush</spellName> อีก 1 ครั้ง (เก็บได้สูงสุด <number of=\"RMaxCasts\">3</number> ครั้ง)",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "PDurationExtension": [
+                    10
+                ],
+                "RAPCoefficient": [
+                    0.35
+                ],
+                "RAcquisitionRange": [
+                    600
+                ],
+                "RBaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "RBaseDashSpeed": [
+                    1200
+                ],
+                "RDashCooldown": [
+                    1
+                ],
+                "RDashDistance": [
+                    500
+                ],
+                "RMaxCasts": [
+                    3
+                ],
+                "RMaxTargetsPerCast": [
+                    3
+                ],
+                "RRecastWindow": [
+                    15
+                ],
+                "RResetCasts": [
+                    1
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "75/125/175 (+35% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% พลังเวท",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RResetCasts": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriRMissile",
+                    "speed": 1400,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "คล่องตัวสูง",
+        "ความเสียหายฉับพลัน"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.05421
+        }
+    ],
+    "attack": {
+        "castTime": 0.2994012,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AhriBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AhriCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AhriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

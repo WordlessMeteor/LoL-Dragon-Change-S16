@@ -1,0 +1,862 @@
+{
+    "id": 99,
+    "alias": "Lux",
+    "name": "لكس",
+    "title": "سيدة السطوع",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/99.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.2,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 99,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 440,
+        "manaPerLevel": 23.5,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LuxIlluminationPassive",
+            "name": "تنوير",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxilluminatingfraulein.png",
+            "ranks": 1,
+            "summary": "تشحن تعويذات ضرر لكس الهدف بالطاقة لبضعة ثواني. ويشعل هجوم لكس التالي تلك الطاقة، مما يلحق ضرر سحر إضافي (حسب مستوى لكس) بالهدف.",
+            "description": "تقوم قدرات لكس لإلحاق الضرر بوسم الأعداء لمدة 6ث. تستهلك هجمات لكس العلامة، وتلحق 30–200 (المستوى 1–18) (+35% قوة القدرة) ضرر السحر.\nالشرارة الأخيرة تستهلك العلامات على الأعداء الذين تصيبهم وتجددهم.",
+            "markup": "تقوم قدرات لكس لإلحاق الضرر بوسم الأعداء لمدة <number of=\"DebuffDuration\">6</number>ث. تستهلك هجمات لكس العلامة، وتلحق <magicDamage><number of=\"TotalDamage\">30–200 (المستوى 1–18) (+35% قوة القدرة)</number> ضرر السحر</magicDamage>.<br><br><spellName>الشرارة الأخيرة</spellName> تستهلك العلامات على الأعداء الذين تصيبهم وتجددهم.",
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "DebuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–200 (المستوى 1–18) (+35% قوة القدرة)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% قوة القدرة",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "30–200 (المستوى 1–18) (+50% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% قوة القدرة",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تقوم قدرات لكس لإلحاق الضرر بوسم الأعداء لمدة 6ث. تستهلك هجمات لكس العلامة، وتلحق 30–200 (المستوى 1–18) (+50% قوة القدرة) ضرر السحر.\nالشرارة الأخيرة تستهلك العلامات على الأعداء الذين تصيبهم وتجددهم.",
+                    "markup": "تقوم قدرات لكس لإلحاق الضرر بوسم الأعداء لمدة <number of=\"DebuffDuration\">6</number>ث. تستهلك هجمات لكس العلامة، وتلحق <magicDamage><number of=\"TotalDamage\">30–200 (المستوى 1–18) (+50% قوة القدرة)</number> ضرر السحر</magicDamage>.<br><br><spellName>الشرارة الأخيرة</spellName> تستهلك العلامات على الأعداء الذين تصيبهم وتجددهم."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LuxLightBinding",
+            "name": "غلاف الضوء",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxcrashingblitz2.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                1175
+            ],
+            "summary": "تطلق لكس كرة من الضوء ترتبط بوحدتين من الأعداء على الأكثر وتلحق بهما الضرر.",
+            "description": "تطلق لكس كرة من الضوء، تثبت أول اثنين من الأعداء لمدة 2ث وتلحق 80/120/160/200/240 (+75% قوة القدرة) ضرر سحر بكل منهما.",
+            "markup": "تطلق لكس كرة من الضوء، <status>تثبت</status> أول اثنين من الأعداء لمدة <number of=\"RootDuration\">2</number>ث وتلحق <magicDamage><number of=\"TotalDamageTT\">80/120/160/200/240 (+75% قوة القدرة)</number> ضرر سحر</magicDamage> بكل منهما.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RootDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "80/120/160/200/240 (+75% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% قوة القدرة",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "BaseDamage": [
+                            110,
+                            150,
+                            190,
+                            230,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTT": {
+                            "text": "110/150/190/230/270 (+65% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        150,
+                                        190,
+                                        230,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% قوة القدرة",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تطلق لكس كرة من الضوء، تثبت أول اثنين من الأعداء لمدة 2ث وتلحق 110/150/190/230/270 (+65% قوة القدرة) ضرر سحر بكل منهما.",
+                    "markup": "تطلق لكس كرة من الضوء، <status>تثبت</status> أول اثنين من الأعداء لمدة <number of=\"RootDuration\">2</number>ث وتلحق <magicDamage><number of=\"TotalDamageTT\">110/150/190/230/270 (+65% قوة القدرة)</number> ضرر سحر</magicDamage> بكل منهما."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxLightBindingDummy",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "LuxLightBindingMis",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LuxPrismaticWave",
+            "name": "الحاجز الموشوري",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxprismawrap.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "range": [
+                1150
+            ],
+            "summary": "ترمي لكس عصاها وتحرف الضوء ليحيط بأي هدف حليف تمسه، مما يحميه من ضرر العدو.",
+            "description": "ترمي لكس عصاها، فتمنح 40/55/70/85/100 (+40% قوة القدرة) درع لمدة 2.5ث للحلفاء الذين تمر عبرهم. ثم تعود، فتمنح نفس الدرع عند عودتها.",
+            "details": "يمكن تكديس كِلا مثيلي الدرع.",
+            "markup": "ترمي لكس عصاها، فتمنح <shield><number of=\"TotalShieldTT\">40/55/70/85/100 (+40% قوة القدرة)</number> درع</shield> لمدة <number of=\"ShieldDuration\">2.5</number>ث للحلفاء الذين تمر عبرهم. ثم تعود، فتمنح نفس <shield>الدرع</shield> عند عودتها.",
+            "levelUp": [
+                {
+                    "name": "مقدار الدرع",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseShieldAmount": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalShieldTT": {
+                    "text": "40/55/70/85/100 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.45
+                        ],
+                        "BaseShieldAmount": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShieldTT": {
+                            "text": "60/90/120/150/180 (+45% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% قوة القدرة",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ترمي لكس عصاها، فتمنح 60/90/120/150/180 (+45% قوة القدرة) درع لمدة 2.5ث للحلفاء الذين تمر عبرهم. ثم تعود، فتمنح نفس الدرع عند عودتها.",
+                    "markup": "ترمي لكس عصاها، فتمنح <shield><number of=\"TotalShieldTT\">60/90/120/150/180 (+45% قوة القدرة)</number> درع</shield> لمدة <number of=\"ShieldDuration\">2.5</number>ث للحلفاء الذين تمر عبرهم. ثم تعود، فتمنح نفس <shield>الدرع</shield> عند عودتها."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxPrismaticWaveMissile",
+                    "movement": "accelerating",
+                    "speed": 2200,
+                    "width": 110,
+                    "minSpeed": 500,
+                    "maxSpeed": 2200,
+                    "acceleration": -2300,
+                    "castRange": [
+                        1175
+                    ]
+                },
+                {
+                    "spell": "LuxPrismaticWaveReturn",
+                    "movement": "accelerating",
+                    "speed": 50,
+                    "width": 110,
+                    "minSpeed": 50,
+                    "maxSpeed": 2400,
+                    "acceleration": 1800,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LuxPrismaticWaveReturnDead",
+                    "movement": "accelerating",
+                    "speed": 50,
+                    "width": 110,
+                    "minSpeed": 50,
+                    "maxSpeed": 2400,
+                    "acceleration": 1800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LuxLightStrikeKugel",
+            "name": "نقطة التفرد المشرقة",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxlightstrikekugel.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 المانا",
+            "range": [
+                1100
+            ],
+            "summary": "تطلق كتلة غريبة من الضوء المتراقص على منطقة، مما يبطئ الأعداء في الجوار. وتستطيع لكس تفجيرها لإلحاق الضرر بالأعداء في منطقة التأثير.",
+            "description": "تنشئ لكس منطقة مضيئة تسبب الإبطاء بنسبة 25/30/35/40/45% وتكشف المنطقة. بعد 5ث أو أثناء إعادة إلقاء هذه القدرة، تنفجر فتلحق 65/115/165/215/265 (+80% قوة القدرة) ضرر سحر وتسبب الإبطاء لمدة 1ث إضافية.",
+            "markup": "تنشئ لكس منطقة مضيئة تسبب <status>الإبطاء</status> بنسبة <number of=\"SlowPercent\" unit=\"%\">25/30/35/40/45%</number> وتكشف المنطقة. بعد <number of=\"SlowZoneDuration\">5</number>ث أو أثناء <recast>إعادة إلقاء</recast> هذه القدرة، تنفجر فتلحق <magicDamage><number of=\"TotalDamageTT\">65/115/165/215/265 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> وتسبب <status>الإبطاء</status> لمدة <number of=\"SlowLingerDuration\">1</number>ث إضافية.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "65/115/165/215/265"
+                },
+                {
+                    "name": "إبطاء الحركة",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    115,
+                    165,
+                    215,
+                    265
+                ],
+                "SlowLingerDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "SlowZoneDuration": [
+                    5
+                ],
+                "VisionRadius": [
+                    650
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "65/115/165/215/265 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                115,
+                                165,
+                                215,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{ee9714e4}": {
+                    "text": "-0.25/-0.3/-0.35/-0.4/-0.45",
+                    "parts": [
+                        {
+                            "values": [
+                                -0.25,
+                                -0.3,
+                                -0.35,
+                                -0.4,
+                                -0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowPercent": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ]
+                    },
+                    "formulas": {
+                        "{ee9714e4}": {
+                            "text": "-0.35/-0.4/-0.45/-0.5/-0.55",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -0.35,
+                                        -0.4,
+                                        -0.45,
+                                        -0.5,
+                                        -0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تنشئ لكس منطقة مضيئة تسبب الإبطاء بنسبة 35/40/45/50/55% وتكشف المنطقة. بعد 5ث أو أثناء إعادة إلقاء هذه القدرة، تنفجر فتلحق 65/115/165/215/265 (+80% قوة القدرة) ضرر سحر وتسبب الإبطاء لمدة 1ث إضافية.",
+                    "markup": "تنشئ لكس منطقة مضيئة تسبب <status>الإبطاء</status> بنسبة <number of=\"SlowPercent\" unit=\"%\">35/40/45/50/55%</number> وتكشف المنطقة. بعد <number of=\"SlowZoneDuration\">5</number>ث أو أثناء <recast>إعادة إلقاء</recast> هذه القدرة، تنفجر فتلحق <magicDamage><number of=\"TotalDamageTT\">65/115/165/215/265 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> وتسبب <status>الإبطاء</status> لمدة <number of=\"SlowLingerDuration\">1</number>ث إضافية."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxLightStrikeKugel",
+                    "speed": 1200,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LuxR",
+            "name": "الشرارة الأخيرة",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxfinalefunkeln.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                3340
+            ],
+            "summary": "بعد تجميعها للطاقة، تطلق لكس شعاعًا من الضوء يلحق الضرر بكل الأهداف في المنطقة. إضافة إلى ذلك، تفعل قدرة لكس الكامنة وتجدد مدة مثبط التنوير.",
+            "description": "تطلق لكس شعاع ضوء مبهرًا يلحق 300/400/500 (+120% قوة القدرة) ضرر سحر بكل الأعداء في خط مستقيم.",
+            "markup": "تطلق لكس شعاع ضوء مبهرًا يلحق <magicDamage><number of=\"TotalDamage\">300/400/500 (+120% قوة القدرة)</number> ضرر سحر</magicDamage> بكل الأعداء في خط مستقيم.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "60/50/40"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    300,
+                    400,
+                    500
+                ],
+                "ResetAssistWindow": [
+                    1.75
+                ],
+                "ResetPercent": [
+                    0.3,
+                    0.4,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "300/400/500 (+120% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% قوة القدرة",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3340
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "دفقات ضرر",
+        "بعيد المدى"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03346
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01984
+        }
+    ],
+    "attack": {
+        "castTime": 0.23355755,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LuxBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "LuxCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "LuxBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

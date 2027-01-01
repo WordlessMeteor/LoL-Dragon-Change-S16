@@ -1,0 +1,876 @@
+{
+    "id": 60236,
+    "alias": "Jade_Lucian",
+    "name": "路西恩",
+    "title": "驅魔聖槍",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60236.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 18,
+        "armorPerLevel": 3,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 80,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 271,
+        "manaPerLevel": 41,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LucianPassive",
+            "name": "光之獵手",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_passive.png",
+            "ranks": 1,
+            "summary": "路西恩每次使用技能後，下一次普攻會射擊兩發子彈。",
+            "description": "路西恩每次使用技能後，在6秒內的下一次普攻會射擊兩發子彈。\n第二發子彈會對敵方英雄和建築造成50% 物理攻擊物理傷害，並附加命中效果。第二發子彈對士兵和野怪則會造成100% 物理攻擊物理傷害。",
+            "markup": "路西恩每次使用技能後，在<number of=\"OnhitPassiveDuration\">6</number>秒內的下一次普攻會射擊兩發子彈。<br><br>第二發子彈會對敵方英雄和建築造成<physicalDamage><number of=\"TotalDamage\">50% 物理攻擊</number>物理傷害</physicalDamage>，並附加命中效果。第二發子彈對士兵和野怪則會造成<physicalDamage><number of=\"MinionDamage\">100% 物理攻擊</number>物理傷害</physicalDamage>。",
+            "values": {
+                "NumAuto": [
+                    2
+                ],
+                "OnhitPassiveDuration": [
+                    6
+                ],
+                "PassiveADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "100% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% 物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_LucianPAttributionMissile",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPAttributionMissile2",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveAttack",
+                    "speed": 2800,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveShot",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveShotDummy",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LucianQ",
+            "name": "鋒芒貫穿",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                550
+            ],
+            "summary": "路西恩射出一道光束貫穿目標。",
+            "description": "路西恩朝敵方單位射出一道穿透性光束，對直線上的敵軍造成80/110/140/170/200 (+60/75/90/105/120% 額外物理攻擊)物理傷害。對士兵造成60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% 額外物理攻擊)傷害。",
+            "markup": "路西恩朝敵方單位射出一道穿透性光束，對直線上的敵軍造成<physicalDamage><number of=\"TotalDamage\">80/110/140/170/200 (+60/75/90/105/120% 額外物理攻擊)</number>物理傷害</physicalDamage>。對士兵造成<physicalDamage><number of=\"{341aec2a}\">60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% 額外物理攻擊)</number>傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "額外物攻",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BonusADRatio": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "MinionPenalty": [
+                    0.75
+                ],
+                "Range": [
+                    1150
+                ],
+                "Width": [
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+60/75/90/105/120% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60/75/90/105/120% 額外物理攻擊",
+                            "values": [
+                                0.6,
+                                0.75,
+                                0.9,
+                                1.05,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{341aec2a}": {
+                    "text": "60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                82.5,
+                                105,
+                                127.5,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45/56.25/67.5/78.75/90% 額外物理攻擊",
+                            "values": [
+                                0.45,
+                                0.5625,
+                                0.675,
+                                0.7875,
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LucianW",
+            "name": "烈炎鐵血",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "路西恩發射一枚導彈，爆炸時會迸發星形火花，並標記敵軍。路西恩普攻被標記的敵軍時會獲得跑速。",
+            "description": "路西恩朝敵軍射擊，子彈在射中敵軍時或是抵達終點時爆炸。爆炸會造成60/100/140/180/220 (+90% 魔法攻擊) (+60% 額外物理攻擊)魔法傷害，並標記敵軍，持續6秒。\n對標記目標造成傷害時，路西恩會獲得40跑速，持續2秒。",
+            "markup": "路西恩朝敵軍射擊，子彈在射中敵軍時或是抵達終點時爆炸。爆炸會造成<magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+90% 魔法攻擊) (+60% 額外物理攻擊)</number>魔法傷害</magicDamage>，並標記敵軍，持續<number of=\"DebuffDuration\">6</number>秒。<br><br>對標記目標造成傷害時，路西恩會獲得<speed><number of=\"MoveSpeedAmount\">40</number>跑速</speed>，持續<number of=\"BuffDuration\">2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "CrossWidth": [
+                    110
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "ImpactRangeCheck": [
+                    700
+                ],
+                "MinimumRange": [
+                    350
+                ],
+                "MoveSpeedAmount": [
+                    40
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/100/140/180/220 (+90% 魔法攻擊) (+60% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔法攻擊",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 額外物理攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3,
+            "missiles": [
+                {
+                    "spell": "Jade_LucianWMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LucianE",
+            "name": "冷酷進擊",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                45,
+                30,
+                15,
+                0
+            ],
+            "costText": "60/45/30/15/0 魔力",
+            "range": [
+                445
+            ],
+            "summary": "路西恩向前衝刺一小段距離，移除所有緩速效果。",
+            "description": "路西恩向前衝刺一小段距離，移除所有緩速效果。若路西恩在施放赤色屠戮期間擊殺敵軍，冷酷進擊的冷卻時間會重置。",
+            "markup": "路西恩向前衝刺一小段距離，移除所有<status>緩速</status>效果。若路西恩在施放<spellName>赤色屠戮</spellName>期間擊殺敵軍，<spellName>冷酷進擊</spellName>的冷卻時間會重置。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/45/30/15/0"
+                }
+            ],
+            "values": {
+                "CDRefundBase": [
+                    1
+                ],
+                "CDRefundChampion": [
+                    2
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxDistance": [
+                    425
+                ],
+                "MinDistance": [
+                    200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                445
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LucianR",
+            "name": "赤色屠戮",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                75,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1400
+            ],
+            "summary": "路西恩使用雙槍連續射出大量子彈。",
+            "description": "路西恩在3秒內朝單一方向快速射擊，同時可以自由移動。子彈命中第一個敵軍後爆裂，每發造成40/50/60 (+10% 魔法攻擊) (+25% 額外物理攻擊)物理傷害。子彈數會隨攻速增加。\n12.44/13.42/14.41 (+4.93/5.92/6.91 × 額外攻擊速度)發總傷害：497.4/671.1/864.54 (+124.35/134.22/144.09% 魔法攻擊) (+310.88/335.55/360.23% 額外物理攻擊) (+197.4/296.1/414.54 × 額外攻擊速度) (+49.35/59.22/69.09% 魔法攻擊 × 額外攻擊速度) (+123.38/148/172.73% 額外物理攻擊 × 額外攻擊速度)物理傷害。\n赤色屠戮對士兵造成400%傷害。",
+            "details": "在赤色屠戮施放期間，路西恩仍可使用冷酷進擊。\n重施赤色屠戮可以提早取消。",
+            "markup": "路西恩在<number of=\"Duration\">3</number>秒內朝單一方向快速射擊，同時可以自由移動。子彈命中第一個敵軍後爆裂，每發造成<physicalDamage><number of=\"DamagePerBullet\">40/50/60 (+10% 魔法攻擊) (+25% 額外物理攻擊)</number>物理傷害</physicalDamage>。子彈數會隨<attackSpeed>攻速</attackSpeed>增加。<br><br><number of=\"TotalNumShots\">12.44/13.42/14.41 (+4.93/5.92/6.91 × 額外攻擊速度)</number>發總傷害：<physicalDamage><number of=\"TotalDamage\">497.4/671.1/864.54 (+124.35/134.22/144.09% 魔法攻擊) (+310.88/335.55/360.23% 額外物理攻擊) (+197.4/296.1/414.54 × 額外攻擊速度) (+49.35/59.22/69.09% 魔法攻擊 × 額外攻擊速度) (+123.38/148/172.73% 額外物理攻擊 × 額外攻擊速度)</number>物理傷害</physicalDamage>。<br><spellName>赤色屠戮</spellName>對士兵造成<attention><number of=\"PercentDamageAmpToMinions\" unit=\"%\">400%</number></attention>傷害。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "40/50/60"
+                },
+                {
+                    "name": "攻速成長",
+                    "text": "2.5/3/3.5"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "ASConstant": [
+                    2.5
+                ],
+                "ASScaling": [
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "BaseDamage": [
+                    40,
+                    50,
+                    60
+                ],
+                "DamageADRatio": [
+                    0.25
+                ],
+                "DamageAPRatio": [
+                    0.1
+                ],
+                "Duration": [
+                    3
+                ],
+                "LegacyUltAttackSpeed": [
+                    0.658
+                ],
+                "PercentDamageAmpToMinions": [
+                    400
+                ],
+                "RangeCheck": [
+                    1050
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "UltiAS": [
+                    3
+                ],
+                "VisionBubbleDuration": [
+                    0.25
+                ],
+                "VisionBubbleRadius": [
+                    125
+                ]
+            },
+            "formulas": {
+                "DamagePerBullet": {
+                    "text": "40/50/60 (+10% 魔法攻擊) (+25% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% 額外物理攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "ShotsPerSecond": {
+                    "text": "4.14/4.47/4.8 (+1.65/1.97/2.3 × 額外攻擊速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                4.145,
+                                4.474,
+                                4.803
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.65/1.97/2.3 × 額外攻擊速度",
+                            "values": [
+                                1.645,
+                                1.974,
+                                2.303
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "497.4/671.1/864.54 (+124.35/134.22/144.09% 魔法攻擊) (+310.88/335.55/360.23% 額外物理攻擊) (+197.4/296.1/414.54 × 額外攻擊速度) (+49.35/59.22/69.09% 魔法攻擊 × 額外攻擊速度) (+123.38/148/172.73% 額外物理攻擊 × 額外攻擊速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                497.4,
+                                671.1,
+                                864.54
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "124.35/134.22/144.09% 魔法攻擊",
+                            "values": [
+                                1.2435,
+                                1.3422,
+                                1.4409
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus attack speed",
+                            "text": "49.35/59.22/69.09% 魔法攻擊 × 額外攻擊速度",
+                            "values": [
+                                0.4935,
+                                0.5922,
+                                0.6909
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "310.88/335.55/360.23% 額外物理攻擊",
+                            "values": [
+                                3.10875,
+                                3.3555,
+                                3.60225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus attack speed",
+                            "text": "123.38/148/172.73% 額外物理攻擊 × 額外攻擊速度",
+                            "values": [
+                                1.23375,
+                                1.4805,
+                                1.72725
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "197.4/296.1/414.54 × 額外攻擊速度",
+                            "values": [
+                                197.4,
+                                296.1,
+                                414.54
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumShots": {
+                    "text": "12.44/13.42/14.41 (+4.93/5.92/6.91 × 額外攻擊速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                12.435,
+                                13.422,
+                                14.409
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "4.93/5.92/6.91 × 額外攻擊速度",
+                            "values": [
+                                4.935,
+                                5.922,
+                                6.909
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_LucianRMissile",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianRMissileOffhand",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1400
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1400
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "高機動性",
+        "爆發"
+    ],
+    "attack": {
+        "castTime": 0.23510972,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LucianBasicAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianCritAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianCritAttack2",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianPassiveAttack",
+            "probability": 0,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LucianBasicAttack2",
+            "probability": 1,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LucianPassiveAttack",
+            "probability": 0,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

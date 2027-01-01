@@ -1,0 +1,1195 @@
+{
+    "id": 887,
+    "alias": "Gwen",
+    "name": "Gwen",
+    "title": "La Costurera Consagrada",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/887.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 4.9,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 115,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 40,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GwenP",
+            "name": "Mil cortes",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_passive.png",
+            "ranks": 1,
+            "summary": "Los ataques de Gwen infligen daño mágico adicional según la vida de los objetivos. Se cura una parte del daño que inflige a campeones con este efecto.",
+            "description": "Los ataques de Gwen infligen un 1% (+0.6% / 100 PH) de la vida máxima del objetivo como daño mágico adicional al golpear. Gwen recupera una cantidad de vida equivalente al 67% del daño que inflige esta habilidad a campeones, hasta un máximo de 12–40 (Nivel 1–18) (+7% PH).",
+            "details": "Daño máximo a monstruos: 3 (+5% PH). Inflige 8–30 (Nivel 1–18) de daño adicional contra súbditos por debajo del 40% de vida.",
+            "markup": "Los ataques de Gwen infligen un <magicDamage><number of=\"PercentHealth1000Cuts\" times=\"100\" unit=\"%\">1% (+0.6% / 100 PH)</number> de la vida máxima del objetivo como daño mágico</magicDamage> adicional al golpear. Gwen recupera una cantidad de vida equivalente al <healing><number of=\"HealingPercent\" times=\"100\" unit=\"%\">67%</number> del daño</healing> que inflige esta habilidad a campeones, hasta un máximo de <healing><number of=\"HealCap\">12–40 (Nivel 1–18) (+7% PH)</number></healing>.<br>",
+            "values": {
+                "ExecuteThreshold": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "ExecuteDamage": {
+                    "text": "8–30 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                9.29412,
+                                10.5882,
+                                11.8824,
+                                13.1765,
+                                14.4706,
+                                15.7647,
+                                17.0588,
+                                18.3529,
+                                19.6471,
+                                20.9412,
+                                22.2353,
+                                23.5294,
+                                24.8235,
+                                26.1176,
+                                27.4118,
+                                28.7059,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "HealCap": {
+                    "text": "12–40 (Nivel 1–18) (+7% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                13.6471,
+                                15.2941,
+                                16.9412,
+                                18.5882,
+                                20.2353,
+                                21.8824,
+                                23.5294,
+                                25.1765,
+                                26.8235,
+                                28.4706,
+                                30.1176,
+                                31.7647,
+                                33.4118,
+                                35.0588,
+                                36.7059,
+                                38.3529,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% PH",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                },
+                "HealingPercent": {
+                    "text": "67%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.67
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "3 (+5% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% PH",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxQTooltip": {
+                    "text": "6% (+3.6% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.6% / 100 PH",
+                            "values": [
+                                0.00036
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxRTooltip": {
+                    "text": "9% (+5.4% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5.4% / 100 PH",
+                            "values": [
+                                0.00054
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealth1000Cuts": {
+                    "text": "1% (+0.6% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.6% / 100 PH",
+                            "values": [
+                                6e-05
+                            ]
+                        }
+                    ]
+                },
+                "{4097817a}": {
+                    "text": "5% (+3% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 PH",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "{4197830d}": {
+                    "text": "3% (+1.8% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.8% / 100 PH",
+                            "values": [
+                                0.00018
+                            ]
+                        }
+                    ]
+                },
+                "{540bce84}": {
+                    "text": "100% (+60% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% / 100 PH",
+                            "values": [
+                                0.006
+                            ]
+                        }
+                    ]
+                },
+                "{5bade13c}": {
+                    "text": "1 por acumulación",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 por acumulación",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GwenQ",
+            "name": "¡Corta, corta!",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6.5,
+                5.75,
+                5,
+                4.25,
+                3.5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "range": [
+                450
+            ],
+            "summary": "Gwen blande sus tijeras hasta 6 veces en un arco frente a ella infligiendo daño mágico. Inflige daño verdadero a las unidades en el centro y aplica su pasiva con cada ataque.",
+            "description": "Pasiva: Gwen obtiene 1 acumulación cuando golpea a un enemigo con un ataque (máximo: 4; duración: 6 s).\nActiva: Consume una acumulación. Gwen corta una vez e inflige 10/14/18/22/26 (+5% PH) de daño mágico. Corta una vez más por cada munición consumida y luego corta una última vez, lo que inflige 60/85/110/135/160 (+35% PH) de daño mágico.\nEl centro de cada golpe convierte un 50% del daño en daño verdadero y aplica Mil cortes a los enemigos alcanzados.\nInflige un 80% de daño contra súbditos.\nLos súbditos por debajo del 20% de vida reciben un 1000% de daño adicional en lugar de daño reducido.",
+            "details": "Daño máximo: 110/155/200/245/290 (+60% PH), más un 6% (+3.6% / 100 PH) de la vida de Mil cortes.",
+            "markup": "<spellPassive>Pasiva</spellPassive>: Gwen obtiene 1 acumulación cuando golpea a un enemigo con un ataque (máximo: 4; duración: <number of=\"BuffDuration\">6</number> s).<br><br><spellActive>Activa</spellActive>: Consume una acumulación. Gwen corta una vez e inflige <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% PH)</number> de daño mágico</magicDamage>. Corta una vez más por cada munición consumida y luego corta una última vez, lo que inflige <magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+35% PH)</number> de daño mágico</magicDamage>. <br><br>El centro de cada golpe convierte un <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number> del daño en <trueDamage>daño verdadero</trueDamage> y aplica <spellName>Mil cortes</spellName> a los enemigos alcanzados.<br><rules><br>Inflige un <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> de daño contra súbditos.<br>Los súbditos por debajo del <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> de vida reciben un <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> de daño adicional en lugar de daño reducido.</rules>",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "6.5/5.75/5/4.25/3.5"
+                },
+                {
+                    "name": "Daño inicial",
+                    "text": "10/14/18/22/26"
+                },
+                {
+                    "name": "Daño de impacto final",
+                    "text": "60/85/110/135/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "ExecuteBonus": [
+                    1000
+                ],
+                "ExecuteThreshold": [
+                    0.2
+                ],
+                "InitialArcLength": [
+                    475
+                ],
+                "MiniDamageRatio": [
+                    0.2
+                ],
+                "MiniSwipeAPRatio": [
+                    0.05
+                ],
+                "MiniSwipeBaseDamage": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "MinionMod": [
+                    0.8
+                ],
+                "SwipeDamageBase": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "TrueDamageConversion": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "FinalSwipeDamage": {
+                    "text": "60/85/110/135/160 (+35% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "110/155/200/245/290 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                155,
+                                200,
+                                245,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MiniSwipeDamage": {
+                    "text": "10/14/18/22/26 (+5% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                14,
+                                18,
+                                22,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% PH",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "60/85/110/135/160 (+40% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "110/155/200/245/290 (+65% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        155,
+                                        200,
+                                        245,
+                                        290
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% PH",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Gwen obtiene 1 acumulación cuando golpea a un enemigo con un ataque (máximo: 4; duración: 6 s).\nActiva: Consume una acumulación. Gwen corta una vez e inflige 10/14/18/22/26 (+5% PH) de daño mágico. Corta una vez más por cada munición consumida y luego corta una última vez, lo que inflige 60/85/110/135/160 (+40% PH) de daño mágico.\nEl centro de cada golpe convierte un 50% del daño en daño verdadero y aplica Mil cortes a los enemigos alcanzados.\nInflige un 80% de daño contra súbditos.\nLos súbditos por debajo del 20% de vida reciben un 1000% de daño adicional en lugar de daño reducido.",
+                    "markup": "<spellPassive>Pasiva</spellPassive>: Gwen obtiene 1 acumulación cuando golpea a un enemigo con un ataque (máximo: 4; duración: <number of=\"BuffDuration\">6</number> s).<br><br><spellActive>Activa</spellActive>: Consume una acumulación. Gwen corta una vez e inflige <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% PH)</number> de daño mágico</magicDamage>. Corta una vez más por cada munición consumida y luego corta una última vez, lo que inflige <magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+40% PH)</number> de daño mágico</magicDamage>. <br><br>El centro de cada golpe convierte un <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number> del daño en <trueDamage>daño verdadero</trueDamage> y aplica <spellName>Mil cortes</spellName> a los enemigos alcanzados.<br><rules><br>Inflige un <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> de daño contra súbditos.<br>Los súbditos por debajo del <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> de vida reciben un <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> de daño adicional en lugar de daño reducido.</rules>"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.25
+                        ],
+                        "SwipeDamageBase": [
+                            50,
+                            70,
+                            90,
+                            110,
+                            130
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "50/70/90/110/130 (+25% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% PH",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "100/140/180/220/260 (+50% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Gwen obtiene 1 acumulación cuando golpea a un enemigo con un ataque (máximo: 4; duración: 6 s).\nActiva: Consume una acumulación. Gwen corta una vez e inflige 10/14/18/22/26 (+5% PH) de daño mágico. Corta una vez más por cada munición consumida y luego corta una última vez, lo que inflige 50/70/90/110/130 (+25% PH) de daño mágico.\nEl centro de cada golpe convierte un 50% del daño en daño verdadero y aplica Mil cortes a los enemigos alcanzados.\nInflige un 80% de daño contra súbditos.\nLos súbditos por debajo del 20% de vida reciben un 1000% de daño adicional en lugar de daño reducido.",
+                    "markup": "<spellPassive>Pasiva</spellPassive>: Gwen obtiene 1 acumulación cuando golpea a un enemigo con un ataque (máximo: 4; duración: <number of=\"BuffDuration\">6</number> s).<br><br><spellActive>Activa</spellActive>: Consume una acumulación. Gwen corta una vez e inflige <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% PH)</number> de daño mágico</magicDamage>. Corta una vez más por cada munición consumida y luego corta una última vez, lo que inflige <magicDamage><number of=\"FinalSwipeDamage\">50/70/90/110/130 (+25% PH)</number> de daño mágico</magicDamage>. <br><br>El centro de cada golpe convierte un <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number> del daño en <trueDamage>daño verdadero</trueDamage> y aplica <spellName>Mil cortes</spellName> a los enemigos alcanzados.<br><rules><br>Inflige un <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> de daño contra súbditos.<br>Los súbditos por debajo del <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> de vida reciben un <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> de daño adicional en lugar de daño reducido.</rules>"
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "GwenQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                450
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GwenW",
+            "name": "Niebla consagrada",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "summary": "Gwen invoca una niebla que la protege de los enemigos en el exterior. Solo puede ser objetivo de los enemigos que entren en la niebla.",
+            "description": "Gwen invoca la Niebla consagrada, lo que la hace inalcanzable para todos los enemigos (excepto las torres) que estén fuera de la zona durante 4 s o hasta que sale de ella. Mientras está en la niebla, Gwen obtiene 22/24/26/28/30 (+7% PH) de armadura y resistencia mágica.\nGwen puede volver a lanzar esta habilidad una vez para que la Niebla se desplace hacia ella. Se volverá a lanzar de forma automática la primera vez que Gwen intente abandonar la zona.",
+            "markup": "Gwen invoca la Niebla consagrada, lo que la hace inalcanzable para todos los enemigos (excepto las torres) que estén fuera de la zona durante <number of=\"ZoneDuration\">4</number> s o hasta que sale de ella. Mientras está en la niebla, Gwen obtiene <number of=\"TotalResists\">22/24/26/28/30 (+7% PH)</number><scaleArmor> de armadura</scaleArmor> y <scaleMR>resistencia mágica</scaleMR>.<br><br>Gwen puede <recast>volver a lanzar</recast> esta habilidad una vez para que la Niebla se desplace hacia ella. Se <recast>volverá a lanzar</recast> de forma automática la primera vez que Gwen intente abandonar la zona.",
+            "levelUp": [
+                {
+                    "name": "Resistencias adicionales",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "BaseResists": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "DashTargetForgiveness": [
+                    125
+                ],
+                "NewDashCooldown": [
+                    2
+                ],
+                "PullOffset": [
+                    75
+                ],
+                "RecastDelay": [
+                    0.5
+                ],
+                "ZONE_VARS": [
+                    0
+                ],
+                "ZoneDuration": [
+                    4
+                ],
+                "ZonePullSpeed": [
+                    2000
+                ],
+                "ZoneRadius": [
+                    370
+                ],
+                "ZoneWallOffset": [
+                    -100
+                ]
+            },
+            "formulas": {
+                "TotalResists": {
+                    "text": "22/24/26/28/30 (+7% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% PH",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GwenE",
+            "name": "Salto y corte",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Maná",
+            "summary": "Gwen se desliza una pequeña distancia y obtiene velocidad de ataque, alcance y daño mágico al golpear durante unos pocos segundos. Si golpea a un enemigo durante ese periodo de tiempo, el enfriamiento de esta habilidad se recupera parcialmente.",
+            "description": "Gwen se desliza y potencia sus ataques durante 4 s.\nLos ataques potenciados obtienen un 30/42.5/55/67.5/80% de velocidad de ataque, 15 (+20% PH) de daño mágico al impactar y 75 de alcance. Además, el primero que golpee a un enemigo devuelve un 25/35/45/55/65% del enfriamiento de esta habilidad.",
+            "markup": "Gwen se desliza y potencia sus ataques durante <number of=\"BuffDuration\">4</number> s.<br><br>Los ataques potenciados obtienen un <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">30/42.5/55/67.5/80%</number> de velocidad de ataque</attackSpeed>, <magicDamage><number of=\"OnHitDamage\">15 (+20% PH)</number> de daño mágico</magicDamage>  <OnHit>al impactar</OnHit> y <number of=\"BonusAttackRange\">75</number> de alcance. Además, el primero que golpee a un enemigo devuelve un <number of=\"CDRefund\" times=\"100\" unit=\"%\">25/35/45/55/65%</number> del enfriamiento de esta habilidad.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "30/42.5/55/67.5/80%"
+                },
+                {
+                    "name": "Recuperación del enfriamiento",
+                    "text": "0.25/0.35/0.45/0.55/0.65"
+                }
+            ],
+            "values": {
+                "BaseAttackSpeed": [
+                    30,
+                    42.5,
+                    55,
+                    67.5,
+                    80
+                ],
+                "BaseDamage": [
+                    15
+                ],
+                "BonusAttackRange": [
+                    75
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CDRefund": [
+                    0.25,
+                    0.35,
+                    0.45,
+                    0.55,
+                    0.65
+                ],
+                "DashRange": [
+                    350
+                ],
+                "DashSpeed": [
+                    800
+                ],
+                "WallCheatDistance": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "30/42.5/55/67.5/80%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.425,
+                                0.55,
+                                0.675,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "15 (+20% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GwenR",
+            "name": "Bordado",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1200
+            ],
+            "summary": "Gwen lanza una aguja que ralentiza, inflige daño mágico y aplica Mil cortes a los campeones golpeados.\nEsta habilidad se puede lanzar hasta dos veces más y cada lanzamiento arroja agujas adicionales e inflige más daño.",
+            "description": "Primer lanzamiento: Lanza una aguja que inflige 30/50/70 (+10% PH) de daño mágico, ralentiza un 40/50/60% durante 1.5 s y aplica Mil cortes a todos los enemigos alcanzados. Gwen puede volver a lanzar esta habilidad hasta 2 veces más en un margen de 6 s (1 s de enfriamiento entre lanzamientos).\nSegundo lanzamiento: Lanza tres agujas que infligen 90/150/210 (+30% PH) de daño mágico.\nTercer lanzamiento: Lanza cinco agujas que infligen 150/250/350 (+50% PH) de daño mágico.",
+            "details": "Los impactos consecutivos de agujas contra la misma unidad ralentizan un 15/20/25% en su lugar.\nDaño máximo: 270/450/630 (+90% PH) (más 9% (+5.4% / 100 PH) de la vida máxima de daño de Mil cortes).",
+            "markup": "<spellActive>Primer lanzamiento:</spellActive> Lanza una aguja que inflige <magicDamage><number of=\"TotalDamage\">30/50/70 (+10% PH)</number> de daño mágico</magicDamage>, <status>ralentiza</status> un <number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number> durante <number of=\"DebuffDuration\">1.5</number> s y aplica <spellName>Mil cortes</spellName> a todos los enemigos alcanzados. Gwen puede <recast>volver a lanzar</recast> esta habilidad hasta 2 veces más en un margen de 6 s (<number of=\"LockoutTime\">1</number> s de enfriamiento entre lanzamientos).<br><br><recast>Segundo lanzamiento:</recast> Lanza tres agujas que infligen <magicDamage><number of=\"TotalDamage3\">90/150/210 (+30% PH)</number> de daño mágico</magicDamage>.<br><recast>Tercer lanzamiento:</recast> Lanza cinco agujas que infligen <magicDamage><number of=\"TotalDamage5\">150/250/350 (+50% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Daño básico",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70
+                ],
+                "DebuffDuration": [
+                    1.5
+                ],
+                "InitialSlow": [
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "LockoutTime": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.15
+                ],
+                "SubsequentSlow": [
+                    -0.15,
+                    -0.2,
+                    -0.25
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "270/450/630 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                270,
+                                450,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70 (+10% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage3": {
+                    "text": "90/150/210 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                150,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage5": {
+                    "text": "150/250/350 (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            25,
+                            50,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "225/450/675 (+90% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        225,
+                                        450,
+                                        675
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% PH",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "25/50/75 (+10% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% PH",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage3": {
+                            "text": "75/150/225 (+30% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        150,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% PH",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage5": {
+                            "text": "125/250/375 (+50% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        250,
+                                        375
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Primer lanzamiento: Lanza una aguja que inflige 25/50/75 (+10% PH) de daño mágico, ralentiza un 40/50/60% durante 1.5 s y aplica Mil cortes a todos los enemigos alcanzados. Gwen puede volver a lanzar esta habilidad hasta 2 veces más en un margen de 6 s (1 s de enfriamiento entre lanzamientos).\nSegundo lanzamiento: Lanza tres agujas que infligen 75/150/225 (+30% PH) de daño mágico.\nTercer lanzamiento: Lanza cinco agujas que infligen 125/250/375 (+50% PH) de daño mágico.",
+                    "markup": "<spellActive>Primer lanzamiento:</spellActive> Lanza una aguja que inflige <magicDamage><number of=\"TotalDamage\">25/50/75 (+10% PH)</number> de daño mágico</magicDamage>, <status>ralentiza</status> un <number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number> durante <number of=\"DebuffDuration\">1.5</number> s y aplica <spellName>Mil cortes</spellName> a todos los enemigos alcanzados. Gwen puede <recast>volver a lanzar</recast> esta habilidad hasta 2 veces más en un margen de 6 s (<number of=\"LockoutTime\">1</number> s de enfriamiento entre lanzamientos).<br><br><recast>Segundo lanzamiento:</recast> Lanza tres agujas que infligen <magicDamage><number of=\"TotalDamage3\">75/150/225 (+30% PH)</number> de daño mágico</magicDamage>.<br><recast>Tercer lanzamiento:</recast> Lanza cinco agujas que infligen <magicDamage><number of=\"TotalDamage5\">125/250/375 (+50% PH)</number> de daño mágico</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GwenRMis",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "GwenRRecast",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Daño continuo",
+        "Duelista"
+    ],
+    "since": "11.7",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01577
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GwenBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "GwenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

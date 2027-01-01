@@ -1,0 +1,809 @@
+{
+    "id": 61,
+    "alias": "Orianna",
+    "name": "Οριάνα",
+    "title": "η Αφέντρα του Ρολογιού",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/61.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 20,
+        "armorPerLevel": 4.2,
+        "attackDamage": 44,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 565,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 26,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OriannaP",
+            "name": "Ωρολογιακό Κούρδισμα",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannap.png",
+            "ranks": 1,
+            "summary": "Οι επιθέσεις της Οριάνα προκαλούν πρόσθετη Μαγική Ζημιά. Αυτή η ζημιά αυξάνεται όσο η Οριάνα συνεχίζει να επιτίθεται στον ίδιο στόχο.",
+            "description": "Οι ικανότητες της Οριάνα προέρχονται από την Μπάλα της. Η Μπάλα της Οριάνα επιστρέφει αυτόματα στα χέρια της αν απομακρυνθεί πολύ από αυτήν.\nΟι βασικές επιθέσεις της Οριάνα προκαλούν επιπλέον 10–50 (Επίπεδο 1–18) (+15% Ισχύος Ικανότητας) Μαγική Ζημιά. Οι επόμενες επιθέσεις στον ίδιο στόχο εντός 4 δευτ. προκαλούν επιπλέον 1.5–7.5 (Επίπεδο 1–18) (+2.25% Ισχύος Ικανότητας) Μαγική Ζημιά (έως 3–15 (Επίπεδο 1–18) (+4.5% Ισχύος Ικανότητας) ζημιά).",
+            "markup": "Οι ικανότητες της Οριάνα προέρχονται από την <keywordMajor>Μπάλα</keywordMajor> της. Η <keywordMajor>Μπάλα</keywordMajor> της Οριάνα επιστρέφει αυτόματα στα χέρια της αν απομακρυνθεί πολύ από αυτήν.<br><br>Οι βασικές επιθέσεις της Οριάνα προκαλούν επιπλέον <magicDamage><number of=\"TotalDamage\">10–50 (Επίπεδο 1–18) (+15% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>. Οι επόμενες επιθέσεις στον ίδιο στόχο εντός <number of=\"StackDuration\">4</number> δευτ. προκαλούν επιπλέον <magicDamage><number of=\"StackDamage\">1.5–7.5 (Επίπεδο 1–18) (+2.25% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> (έως <magicDamage><number of=\"StackDamageMax\">3–15 (Επίπεδο 1–18) (+4.5% Ισχύος Ικανότητας)</number> ζημιά</magicDamage>).",
+            "values": {
+                "APRatio": [
+                    0.15
+                ],
+                "StackCount": [
+                    2
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackMult": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "StackDamage": {
+                    "text": "1.5–7.5 (Επίπεδο 1–18) (+2.25% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.85294,
+                                2.20588,
+                                2.55882,
+                                2.91176,
+                                3.26471,
+                                3.61765,
+                                3.97059,
+                                4.32353,
+                                4.67647,
+                                5.02941,
+                                5.38235,
+                                5.73529,
+                                6.08824,
+                                6.44118,
+                                6.79412,
+                                7.14706,
+                                7.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.25% Ισχύος Ικανότητας",
+                            "values": [
+                                0.0225
+                            ]
+                        }
+                    ]
+                },
+                "StackDamageMax": {
+                    "text": "3–15 (Επίπεδο 1–18) (+4.5% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.70588,
+                                4.41176,
+                                5.11765,
+                                5.82353,
+                                6.52941,
+                                7.23529,
+                                7.94118,
+                                8.64706,
+                                9.35294,
+                                10.0588,
+                                10.7647,
+                                11.4706,
+                                12.1765,
+                                12.8824,
+                                13.5882,
+                                14.2941,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.5% Ισχύος Ικανότητας",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "10–50 (Επίπεδο 1–18) (+15% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% Ισχύος Ικανότητας",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "OrianaIzunaCommand",
+            "name": "Εντολή: Επίθεση",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Μάνα",
+            "range": [
+                815
+            ],
+            "summary": "Η Οριάνα δίνει εντολή στην Μπάλα της να πυροβολήσει προς μια στοχευμένη τοποθεσία, κάτι που προκαλεί Μαγική Ζημιά στους στόχους που υπάρχουν κατά μήκος της διαδρομής (προκαλεί λιγότερη ζημιά σε επόμενους στόχους). Έπειτα, η Μπάλα παραμένει στη στοχευμένη τοποθεσία.",
+            "description": "Η Οριάνα δίνει εντολή στην Μπάλα της να κινηθεί σε μια περιοχή, προκαλώντας 60/90/120/150/180 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά στους εχθρούς που διαπερνά και σε κοντινούς εχθρούς στον προορισμό.\nΗ ζημιά μειώνεται σε 42/63/84/105/126 (+42% Ισχύος Ικανότητας) Μαγική Ζημιά για τους εχθρούς μετά το πρώτο χτύπημα.",
+            "markup": "Η Οριάνα δίνει εντολή στην <keywordMajor>Μπάλα</keywordMajor> της να κινηθεί σε μια περιοχή, προκαλώντας <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> στους εχθρούς που διαπερνά και σε κοντινούς εχθρούς στον προορισμό.<br><br>Η ζημιά μειώνεται σε <magicDamage><number of=\"ReducedDamage\">42/63/84/105/126 (+42% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> για τους εχθρούς μετά το πρώτο χτύπημα.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ReducedDamagePercent": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "42/63/84/105/126 (+42% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                63,
+                                84,
+                                105,
+                                126
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42% Ισχύος Ικανότητας",
+                            "values": [
+                                0.42
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaIzuna",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "displayRange": [
+                815
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OrianaDissonanceCommand",
+            "name": "Εντολή: Παραφωνία",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Μάνα",
+            "range": [
+                225
+            ],
+            "summary": "Η Οριάνα δίνει εντολή στην Μπάλα της να απελευθερώσει έναν ενεργειακό παλμό, ο οποίος προκαλεί Μαγική Ζημιά γύρω του. Αυτή η κίνηση αφήνει πίσω ένα πεδίο μέσα στο οποίο επιταχύνεται η κίνηση των συμμάχων και επιβραδύνεται η κίνηση των εχθρών.",
+            "description": "Η Οριάνα δίνει εντολή στην Μπάλα της να απελευθερώσει έναν ηλεκτρικό παλμό, ο οποίος προκαλεί 70/110/150/190/230 (+85% Ισχύος Ικανότητας) Μαγική Ζημιά στους γύρω εχθρούς.\nΟ παλμός αφήνει πίσω του ένα ενεργειακό πεδίο για 3 δευτ., Επιβραδύνοντας τους εχθρούς κατά 20/25/30/35/40% και δίνοντας στους συμμάχους Ταχύτητα Κίνησης 20/25/30/35/40%, που μειώνεται σταδιακά μέσα σε 2 δευτ.",
+            "markup": "Η Οριάνα δίνει εντολή στην <keywordMajor>Μπάλα</keywordMajor> της να απελευθερώσει έναν ηλεκτρικό παλμό, ο οποίος προκαλεί <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+85% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> στους γύρω εχθρούς.<br><br>Ο παλμός αφήνει πίσω του ένα ενεργειακό πεδίο για <number of=\"FieldDuration\">3</number> δευτ., <status>Επιβραδύνοντας</status> τους εχθρούς κατά <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> και δίνοντας στους συμμάχους <speed>Ταχύτητα Κίνησης <number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></speed>, που μειώνεται σταδιακά μέσα σε <number of=\"SlowAndHasteDuration\">2</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Ταχύτητα Κίνησης",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "FieldDuration": [
+                    3
+                ],
+                "HasteAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAndHasteDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+85% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% Ισχύος Ικανότητας",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+60% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Η Οριάνα δίνει εντολή στην Μπάλα της να απελευθερώσει έναν ηλεκτρικό παλμό, ο οποίος προκαλεί 70/110/150/190/230 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά στους γύρω εχθρούς.\nΟ παλμός αφήνει πίσω του ένα ενεργειακό πεδίο για 3 δευτ., Επιβραδύνοντας τους εχθρούς κατά 20/25/30/35/40% και δίνοντας στους συμμάχους Ταχύτητα Κίνησης 20/25/30/35/40%, που μειώνεται σταδιακά μέσα σε 2 δευτ.",
+                    "markup": "Η Οριάνα δίνει εντολή στην <keywordMajor>Μπάλα</keywordMajor> της να απελευθερώσει έναν ηλεκτρικό παλμό, ο οποίος προκαλεί <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> στους γύρω εχθρούς.<br><br>Ο παλμός αφήνει πίσω του ένα ενεργειακό πεδίο για <number of=\"FieldDuration\">3</number> δευτ., <status>Επιβραδύνοντας</status> τους εχθρούς κατά <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> και δίνοντας στους συμμάχους <speed>Ταχύτητα Κίνησης <number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></speed>, που μειώνεται σταδιακά μέσα σε <number of=\"SlowAndHasteDuration\">2</number> δευτ."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OrianaRedactCommand",
+            "name": "Εντολή: Προστασία",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannae.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Μάνα",
+            "range": [
+                1095
+            ],
+            "summary": "Η Οριάνα δίνει εντολή στην Μπάλα της να προσδεθεί σε έναν σύμμαχο Ήρωα για να τον προστατεύσει, προκαλώντας παράλληλα Μαγική Ζημιά στους εχθρούς που συναντά κατά μήκος της διαδρομής. Επίσης, η Μπάλα προσφέρει επιπλέον Θωράκιση και Αντίσταση Μαγείας στον Ήρωα στον οποίο έχει προσδεθεί.",
+            "description": "Παθητική: Η Μπάλα προσθέτει 6/12/18/24/30 Θωράκιση και 6/12/18/24/30 Αντίσταση Μαγείας στον σύμμαχο Ήρωα στον οποίο έχει κολλήσει.\nΕνεργή: Η Οριάνα διατάζει τη Μπάλα της να προσκολληθεί σε έναν σύμμαχο Ήρωα, δίνοντάς του 55/90/125/160/195 (+45% Ισχύος Ικανότητας) Ασπίδα για 2.5 δευτερόλεπτα. Οι εχθροί που συναντά η Μπάλα στην πορεία της δέχονται 60/90/120/150/180 (+30% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "markup": "<spellPassive>Παθητική: </spellPassive>Η <keywordMajor>Μπάλα</keywordMajor> προσθέτει <scaleArmor><number of=\"DefenseBonus\">6/12/18/24/30</number> Θωράκιση</scaleArmor> και <scaleMR><number of=\"DefenseBonus\">6/12/18/24/30</number> Αντίσταση Μαγείας</scaleMR> στον σύμμαχο Ήρωα στον οποίο έχει κολλήσει.<br><br><spellActive>Ενεργή: </spellActive>Η Οριάνα διατάζει τη <keywordMajor>Μπάλα</keywordMajor> της να προσκολληθεί σε έναν σύμμαχο Ήρωα, δίνοντάς του <shield><number of=\"TotalShieldTooltip\">55/90/125/160/195 (+45% Ισχύος Ικανότητας)</number> Ασπίδα</shield> για <number of=\"ShieldDuration\">2.5</number> δευτερόλεπτα. Οι εχθροί που συναντά η <keywordMajor>Μπάλα</keywordMajor> στην πορεία της δέχονται <magicDamage><number of=\"TotalDamageTooltip\">60/90/120/150/180 (+30% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Επιπλέον Θωράκιση",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Επιπλέον Αντίσταση Μαγείας",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Αντοχή Ασπίδας",
+                    "text": "55/90/125/160/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DefenseBonus": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "ShieldAmount": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/90/120/150/180 (+30% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldTooltip": {
+                    "text": "55/90/125/160/195 (+45% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% Ισχύος Ικανότητας",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaRedact",
+                    "speed": 1850,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1120
+            ],
+            "displayRange": [
+                1095
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OrianaDetonateCommand",
+            "name": "Εντολή: Ωστικό Κύμα",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannar.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                410
+            ],
+            "summary": "Η Οριάνα δίνει εντολή στην Μπάλα της να απελευθερώσει ένα ωστικό κύμα, το οποίο προκαλεί Μαγική Ζημιά και εκτοξεύει τους κοντινούς εχθρούς προς το μέρος της Μπάλας, μετά από μια μικρή καθυστέρηση.",
+            "description": "Η Οριάνα δίνει εντολή στην Μπάλα της να απελευθερώσει ένα ωστικό κύμα, το οποίο προκαλεί 225/350/475 (+110% Ισχύος Ικανότητας) Μαγική Ζημιά στους κοντινούς εχθρούς και τους Εκτοξεύει στην κατεύθυνση της Μπάλας.",
+            "markup": "Η Οριάνα δίνει εντολή στην <keywordMajor>Μπάλα</keywordMajor> της να απελευθερώσει ένα ωστικό κύμα, το οποίο προκαλεί <magicDamage><number of=\"TotalDamage\">225/350/475 (+110% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> στους κοντινούς εχθρούς και τους <status>Εκτοξεύει</status> στην κατεύθυνση της <keywordMajor>Μπάλας</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "225/350/475"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    415
+                ],
+                "Damage": [
+                    225,
+                    350,
+                    475
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "225/350/475 (+110% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                350,
+                                475
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% Ισχύος Ικανότητας",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                410
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Πεδίο Επιρροής",
+        "Μεγάλη Εμβέλεια"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02247
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OriannaBasicAttack",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "OriannaCritAttack",
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

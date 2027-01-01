@@ -1,0 +1,633 @@
+{
+    "id": 60038,
+    "alias": "Jade_Kassadin",
+    "name": "Kassadin",
+    "title": "O Andarilho do Vazio",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60038.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 21.2,
+        "armorPerLevel": 3.2,
+        "attackDamage": 56.2,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 125,
+        "attackSpeed": 0.64,
+        "attackSpeedPerLevel": 3.7,
+        "attackSpeedRatio": 0.64,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 511,
+        "healthPerLevel": 78,
+        "healthRegen": 1.49,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KassadinPassive",
+            "name": "Pedra do Vazio",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_netherburn.png",
+            "ranks": 1,
+            "summary": "Kassadin sofre Dano Mágico reduzido e transforma o Dano Mágico sofrido em Velocidade de Ataque adicional.",
+            "description": "Kassadin sofre 15% a menos de Dano Mágico e converte 15% do Dano Mágico sofrido em Velocidade de Ataque por 4s.",
+            "markup": "Kassadin sofre <number of=\"MagicDamageReduction\" unit=\"%\">15%</number> a menos de <magicDamage>Dano Mágico</magicDamage> e converte <number of=\"AttackSpeedConversion\" unit=\"%\">15%</number> do Dano Mágico sofrido em <speed>Velocidade de Ataque</speed> por <number of=\"AttackSpeedBuffDuration\">4</number>s.",
+            "values": {
+                "AttackSpeedBuffDuration": [
+                    4
+                ],
+                "AttackSpeedConversion": [
+                    15
+                ],
+                "MagicDamageReduction": [
+                    15
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KassadinQ",
+            "name": "Esfera Nula",
+            "icon": "game/assets/ux/jade/s3icons/samesized/averdrian_astralbeam.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Kassadin dispara um feixe etéreo de energia do Vazio, causando dano e Silenciando o alvo por um tempo.",
+            "description": "Kassadin dispara um feixe do Vazio, causando 80/130/180/230/280 (+70% PdH) de Dano Mágico e Silenciando o alvo por 1/1.4/1.8/2.2/2.6s.",
+            "markup": "Kassadin dispara um feixe do Vazio, causando <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+70% PdH)</number> de Dano Mágico</magicDamage> e <status>Silenciando</status> o alvo por <number of=\"SilenceDuration\">1/1.4/1.8/2.2/2.6</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano base",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Duração do silêncio",
+                    "text": "1/1.4/1.8/2.2/2.6"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SilenceDuration": [
+                    1,
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+70% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PdH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KassadinQ",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KassadinW",
+            "name": "Lâmina Ínfera",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_nullblade.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Passivo: os Ataques básicos de Kassadin restauram Mana. Ativo: os Ataques básicos de Kassadin causam Dano Mágico adicional.",
+            "description": "Passivo: os Ataques básicos de Kassadin extraem energia do Vazio, restaurando 8/11/14/17/20 de Mana a cada acerto, aumentando para 24/33/42/51/60 de Mana contra Campeões.\nAtivo: Kassadin carrega a Lâmina Ínfera por 5s, fazendo com que seus Ataques básicos causem 30/45/60/75/90 (+30% PdH) de Dano Mágico adicional.",
+            "markup": "<spellPassive>Passivo: </spellPassive>os Ataques básicos de Kassadin extraem energia do Vazio, restaurando <scaleMana><number of=\"ManaGainAmount\">8/11/14/17/20</number> de Mana</scaleMana> a cada acerto, aumentando para <scaleMana><number of=\"{d2436d75}\">24/33/42/51/60</number> de Mana</scaleMana> contra Campeões.<br><br><spellActive>Ativo: </spellActive>Kassadin carrega a Lâmina Ínfera por <number of=\"BuffDuration\">5</number>s, fazendo com que seus Ataques básicos causem <magicDamage><number of=\"TotalDamage\">30/45/60/75/90 (+30% PdH)</number> de Dano Mágico</magicDamage> adicional.",
+            "levelUp": [
+                {
+                    "name": "Restauração de Mana base",
+                    "text": "8/11/14/17/20"
+                },
+                {
+                    "name": "Dano base",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "ChampionManaMod": [
+                    3
+                ],
+                "ManaGainAmount": [
+                    8,
+                    11,
+                    14,
+                    17,
+                    20
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/45/60/75/90 (+30% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PdH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{d2436d75}": {
+                    "text": "24/33/42/51/60",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                33,
+                                42,
+                                51,
+                                60
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KassadinE",
+            "name": "Força de Pulso",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_forcepulse.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "summary": "Kassadin drena energia das habilidades conjuradas nas proximidades. Após carregar, Kassadin pode usar Força de Pulso para causar dano e Lentidão a inimigos em uma área cônica à frente dele.",
+            "description": "Kassadin absorve a energia de Habilidades conjuradas nas proximidades, recebendo uma carga sempre que uma Habilidade é conjurada perto dele.\nAo atingir 6 cargas, Kassadin pode usar Força de Pulso para causar 80/130/180/230/280 (+70% PdH) de Dano Mágico e aplicar 30/35/40/45/50% de Lentidão por 3s a inimigos em uma área cônica à frente dele.",
+            "details": "Habilidades usadas em um raio de 1800 unidades carregarão Força de Pulso.",
+            "markup": "Kassadin absorve a energia de Habilidades conjuradas nas proximidades, recebendo uma carga sempre que uma Habilidade é conjurada perto dele.<br><br>Ao atingir <number of=\"RequiredChargesTooltip\">6</number> cargas, Kassadin pode usar <spellName>Força de Pulso</spellName> para causar <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+70% PdH)</number> de Dano Mágico</magicDamage> e aplicar <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">3</number>s a inimigos em uma área cônica à frente dele.",
+            "levelUp": [
+                {
+                    "name": "Dano base",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "ChargeRange": [
+                    1800
+                ],
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "MoveSpeedMod": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "RequiredChargesTooltip": [
+                    6
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+70% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PdH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KassadinR",
+            "name": "Caminhar na Fenda",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_riftwalk.png",
+            "ranks": 3,
+            "cooldown": [
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Kassadin se teleporta para um local próximo, causando dano a unidades inimigas próximas. Além disso, conjurar Caminhar na Fenda várias vezes em um curto período faz com que a habilidade custe mais Mana e cause mais dano.",
+            "description": "Kassadin se teleporta para um local próximo, causando 60/70/80 (+80% PdH) de Dano Mágico a unidades inimigas ao redor dele. Além disso, cada Caminhar na Fenda subsequente nos próximos 8s custa mais 100 de Mana e causa mais 60/70/80 de dano.",
+            "details": "Caminhar na Fenda acumula até 10 vezes.",
+            "markup": "Kassadin se teleporta para um local próximo, causando <magicDamage><number of=\"TotalDamage\">60/70/80 (+80% PdH)</number> de Dano Mágico</magicDamage> a unidades inimigas ao redor dele. Além disso, cada <spellName>Caminhar na Fenda</spellName> subsequente nos próximos <number of=\"BuffDuration\">8</number>s custa mais <scaleMana><number of=\"AdditionalManaPerCast\">100</number> de Mana </scaleMana> e causa mais <magicDamage><number of=\"Damage\">60/70/80</number> de dano</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano base",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AdditionalManaPerCast": [
+                    100
+                ],
+                "BuffDuration": [
+                    8
+                ],
+                "Damage": [
+                    60,
+                    70,
+                    80
+                ],
+                "MaxDistance": [
+                    700
+                ],
+                "MaxStacks": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/70/80 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{40d36ab1}": {
+                    "text": "60/70/80 (+80% PdH) (+60/70/80 por acúmulo)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "60/70/80 por acúmulo",
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "{50a3f8e1}": {
+                    "text": "60/70/80 por acúmulo",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "60/70/80 por acúmulo",
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Mobilidade"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KassadinBasicAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KassadinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KassadinBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KassadinBasicAttack3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,633 @@
+{
+    "id": 60020,
+    "alias": "Jade_Nunu",
+    "name": "Нуну и Виллумп",
+    "title": "Наездник йети",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60020.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.510002,
+        "attackDamagePerLevel": 3.45,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 533,
+        "healthPerLevel": 96,
+        "healthRegen": 1.5699999,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 42,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NunuPassive",
+            "name": "Визионер",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_frostnova.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                20
+            ],
+            "summary": "Раз в несколько автоатак Нуну может применить умение, не тратя маны.",
+            "description": "Раз в несколько автоатак (5) Нуну может применить 1 умение, не тратя маны.",
+            "markup": "<mainText>Раз в несколько автоатак (<number of=\"AttacksRequired\">5</number>) Нуну может применить 1 умение, не тратя маны.</mainText>",
+            "values": {
+                "ADRatioForAOE": [
+                    0.3
+                ],
+                "ASIncrease": [
+                    0.2
+                ],
+                "AttacksRequired": [
+                    5
+                ],
+                "BloodBoilBaseDuration": [
+                    4
+                ],
+                "LargeRadius": [
+                    1000
+                ],
+                "MSIncrease": [
+                    0.1
+                ],
+                "MonsterRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "CleaveDamage": {
+                    "text": "30% силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% силы атаки",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NunuQ",
+            "name": "Поглощение",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_consume.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                15,
+                13,
+                11,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Мана",
+            "range": [
+                125
+            ],
+            "summary": "По приказу Нуну йети пытается съесть вражеского миньона или монстра, нанося ему большой урон и восстанавливая себе здоровье.",
+            "description": "Приказывает йети укусить миньона или монстра, нанеся цели 500/625/750/875/1000 ед. чист. урона и восстановив себе 90/130/170/210/250 (+75% силы умений) здоровья.\nНуну в течение 120/150/180/210/240 сек. получает бонусы, зависящие от того, что он поглотил.\nВолки или рептилии: ваши атаки и умения дополнительно наносят 1% макс. здоровья ед. маг. урона.\nГолемы: размер выше на 5%, а макс. здоровье – на 10.\nПризраки: при убийстве бойца вы получаете 15% скорости передвижения на 3 сек.",
+            "markup": "<mainText>Приказывает йети укусить миньона или монстра, нанеся цели <trueDamage><number of=\"BaseDamage\">500/625/750/875/1000</number> ед. чист. урона</trueDamage> и <healing>восстановив</healing> себе <number of=\"TotalHealing\">90/130/170/210/250 (+75% силы умений)</number> здоровья.<br><br>Нуну в течение <number of=\"ConsumeDuration\">120/150/180/210/240</number> сек. получает бонусы, зависящие от того, что он поглотил.<br><br><attention>Волки</attention> или <attention>рептилии:</attention> ваши атаки и умения дополнительно наносят <magicDamage><number of=\"{de93d4e5}\">1% макс. здоровья</number> ед. маг. урона</magicDamage>.<br><attention>Големы:</attention> размер выше на <number of=\"GolemSizeBonus\" times=\"100\" unit=\"%\">5%</number>, а <scaleHealth>макс. здоровье – на <number of=\"GolemHealthBonus\" times=\"100\">10</number></scaleHealth>.<br><attention>Призраки:</attention> при убийстве бойца вы получаете <speed><number of=\"WraithMoveSpeed\" times=\"100\" unit=\"%\">15%</number> скорости передвижения</speed> на <number of=\"WraithMoveSpeedDuration\">3</number> сек.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "500/625/750/875/1000"
+                },
+                {
+                    "name": "Лечение",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "17/15/13/11/9"
+                },
+                {
+                    "name": "Длительность усилений от насыщения",
+                    "text": "120/150/180/210/240"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    500,
+                    625,
+                    750,
+                    875,
+                    1000
+                ],
+                "BaseHealing": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ConsumeDuration": [
+                    120,
+                    150,
+                    180,
+                    210,
+                    240
+                ],
+                "GolemHealthBonus": [
+                    0.1
+                ],
+                "GolemSizeBonus": [
+                    0.05
+                ],
+                "WraithMoveSpeed": [
+                    0.15
+                ],
+                "WraithMoveSpeedDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/130/170/210/250 (+75% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% силы умений",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{de93d4e5}": {
+                    "text": "1% макс. здоровья",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1% макс. здоровья",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3,
+            "castRange": [
+                125
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NunuW",
+            "name": "Вскипание крови",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_yetismash.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Мана",
+            "range": [
+                700
+            ],
+            "summary": "Разогревая кровь, Нуну усиливает себя и союзника, повышая скорость передвижения и скорость атаки.",
+            "description": "Разогревает кровь Нуну и выбранного союзника, повышая скорость передвижения на 8/9/10/11/12% и скорость атаки на 25/30/35/40/45% на 12 сек. Нуну может выбрать целью себя.",
+            "markup": "<mainText>Разогревает кровь Нуну и выбранного союзника, повышая <speed>скорость передвижения на <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">8/9/10/11/12%</number></speed> и <attackSpeed>скорость атаки на <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">25/30/35/40/45%</number></attackSpeed> на <number of=\"BuffDuration\">12</number> сек. Нуну может выбрать целью себя.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Скорость атаки",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "BuffDuration": [
+                    12
+                ],
+                "MoveSpeed": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "castRange": [
+                700
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NunuE",
+            "name": "Ледяной взрыв",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_iceblast.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                75,
+                85,
+                95,
+                105,
+                115
+            ],
+            "costText": "75/85/95/105/115 Мана",
+            "range": [
+                550
+            ],
+            "summary": "Нуну бросает осколок льда в выбранного врага, нанося ему урон и временно снижая его скорость передвижения и скорость атаки.",
+            "description": "Нуну бросает осколок льда в выбранного врага, нанося ему 85/130/175/225/275 (+100% силы умений) ед. маг. урона и снижая его скорость передвижения на 20/30/40/50/60% и скорость атаки на 25% на 3 сек.",
+            "markup": "<mainText>Нуну бросает осколок льда в выбранного врага, нанося ему <magicDamage><number of=\"TotalDamage\">85/130/175/225/275 (+100% силы умений)</number> ед. маг. урона</magicDamage> и <status>снижая</status> его скорость передвижения на <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/30/40/50/60%</number> и скорость атаки на <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number> на <number of=\"SlowDuration\">3</number> сек.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "85/130/175/225/275"
+                },
+                {
+                    "name": "Затраты маны",
+                    "text": "75/85/95/105/115"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "20/30/40/50/60%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    225,
+                    275
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/225/275 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NunuE",
+                    "speed": 1000,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NunuR",
+            "name": "Абсолютный ноль",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_shatter.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                650
+            ],
+            "summary": "Нуну вытягивает из области тепло, замедляя всех врагов поблизости. По окончании действия умения он наносит огромный урон всем врагам в зоне поражения.",
+            "description": "Нуну вытягивает тепло из области вокруг себя, замедляя врагов в ней на 50% и снижая их скорость атаки на 25%.\nВраги в области поражения на момент окончания действия умения получают до 625/875/1125 (+250% силы умений) ед. маг. урона (зависит от времени подготовки умения).",
+            "markup": "<mainText>Нуну вытягивает тепло из области вокруг себя, <status>замедляя</status> врагов в ней на <number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">50%</number> и снижая их <attackSpeed>скорость атаки</attackSpeed> на <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number>.<br><br>Враги в области поражения на момент окончания действия умения получают до <magicDamage><number of=\"TotalDamage\">625/875/1125 (+250% силы умений)</number> ед. маг. урона</magicDamage> (зависит от времени подготовки умения).</mainText>",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "625/875/1125"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    625,
+                    875,
+                    1125
+                ],
+                "MovementSpeedMod": [
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "625/875/1125 (+250% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                625,
+                                875,
+                                1125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% силы умений",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Инициатор",
+        "Боевой маг"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NunuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NunuCritAttack",
+            "probability": 1
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack1",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack2",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

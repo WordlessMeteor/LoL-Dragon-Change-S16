@@ -1,0 +1,884 @@
+{
+    "id": 121,
+    "alias": "Khazix",
+    "name": "Kha'Zix",
+    "title": "o Ceifador do Vazio",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/121.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 643,
+        "healthPerLevel": 99,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 327,
+        "manaPerLevel": 40,
+        "manaRegen": 1.518,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KhazixPassive",
+            "name": "Ameaça Invisível",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_p.png",
+            "ranks": 1,
+            "summary": "Inimigos próximos que estiverem isolados de seus aliados são marcados. As habilidades de Kha'Zix possuem interações com alvos isolados.\nQuando Kha'Zix não estiver visível para a equipe inimiga, ele recebe Ameaça Invisível, fazendo com que seu próximo ataque básico contra um Campeão inimigo cause Dano Mágico adicional e reduza a velocidade do alvo por alguns segundos.",
+            "description": "Quando Kha'Zix não estiver visível para a equipe inimiga, o próximo Ataque dele que atingir um Campeão causará 22–141 (Nível 1–18) (+50% DdA adicional) de Dano Mágico adicional e 25% de Lentidão por 2s.\nInimigos sem aliados próximos ficarão Isolados.",
+            "markup": "Quando Kha'Zix não estiver visível para a equipe inimiga, o próximo Ataque dele que atingir um Campeão causará <magicDamage><number of=\"TotalDamage\">22–141 (Nível 1–18) (+50% DdA adicional)</number> de Dano Mágico</magicDamage> adicional e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">2</number>s.<br><br>Inimigos sem aliados próximos ficarão <keywordMajor>Isolados</keywordMajor>.",
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "IsolationRange": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "22–141 (Nível 1–18) (+50% DdA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                29,
+                                36,
+                                43,
+                                50,
+                                57,
+                                64,
+                                71,
+                                78,
+                                85,
+                                92,
+                                99,
+                                106,
+                                113,
+                                120,
+                                127,
+                                134,
+                                141
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% DdA adicional",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.55
+                        ],
+                        "SlowAmount": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "22–141 (Nível 1–18) (+55% DdA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        22,
+                                        29,
+                                        36,
+                                        43,
+                                        50,
+                                        57,
+                                        64,
+                                        71,
+                                        78,
+                                        85,
+                                        92,
+                                        99,
+                                        106,
+                                        113,
+                                        120,
+                                        127,
+                                        134,
+                                        141
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% DdA adicional",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Quando Kha'Zix não estiver visível para a equipe inimiga, o próximo Ataque dele que atingir um Campeão causará 22–141 (Nível 1–18) (+55% DdA adicional) de Dano Mágico adicional e 35% de Lentidão por 2s.\nInimigos sem aliados próximos ficarão Isolados.",
+                    "markup": "Quando Kha'Zix não estiver visível para a equipe inimiga, o próximo Ataque dele que atingir um Campeão causará <magicDamage><number of=\"TotalDamage\">22–141 (Nível 1–18) (+55% DdA adicional)</number> de Dano Mágico</magicDamage> adicional e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">2</number>s.<br><br>Inimigos sem aliados próximos ficarão <keywordMajor>Isolados</keywordMajor>."
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "KhazixQ",
+            "name": "Sabor de Medo",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Causa Dano Físico ao alvo. Dano aumentado em alvos Isolados. Caso ele escolha Evoluir Garras Aumentadas, recupera um percentual de seu Tempo de Recarga contra alvos Isolados. Kha'Zix também recebe aumento de alcance em seus ataques básicos e em Sabor de Medo.",
+            "description": "Kha'Zix corta um inimigo próximo, causando 80/105/130/155/180 (+105% DdA adicional) de Dano Físico. O corte causa 168/220.5/273/325.5/378 (+220.5% DdA adicional) de Dano Físico se o inimigo estiver Isolado dos aliados dele.",
+            "details": "Habilidade evoluída – Passivo: o alcance dessa Habilidade e dos Ataques de Kha'Zix é aumentado.\nHabilidade evoluída – Ativo: Kha'Zix realiza um corte com suas garras aprimoradas, causando 80/105/130/155/180 (+105% DdA adicional) de Dano Físico. Contra alvos Isolados, o corte causa 168/220.5/273/325.5/378 (+220.5% DdA adicional) de Dano Físico e reduz o Tempo de Recarga em 45%.",
+            "markup": "Kha'Zix corta um inimigo próximo, causando <physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+105% DdA adicional)</number> de Dano Físico</physicalDamage>. O corte causa <physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+220.5% DdA adicional)</number> de Dano Físico</physicalDamage> se o inimigo estiver <keywordMajor>Isolado</keywordMajor> dos aliados dele.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "80/105/130/155/180"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    1.05
+                ],
+                "EvolutionIsolationCDRPercentage": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/105/130/155/180 (+105% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "105% DdA adicional",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "IsoDamage": {
+                    "text": "168/220.5/273/325.5/378 (+220.5% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                168,
+                                220.5,
+                                273,
+                                325.5,
+                                378
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "220.5% DdA adicional",
+                            "values": [
+                                2.205
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ],
+                        "EvolutionIsolationCDRPercentage": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/105/130/155/180 (+115% DdA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        105,
+                                        130,
+                                        155,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% DdA adicional",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "IsoDamage": {
+                            "text": "168/220.5/273/325.5/378 (+241.5% DdA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        168,
+                                        220.5,
+                                        273,
+                                        325.5,
+                                        378
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "241.5% DdA adicional",
+                                    "values": [
+                                        2.415
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kha'Zix corta um inimigo próximo, causando 80/105/130/155/180 (+115% DdA adicional) de Dano Físico. O corte causa 168/220.5/273/325.5/378 (+241.5% DdA adicional) de Dano Físico se o inimigo estiver Isolado dos aliados dele.",
+                    "markup": "Kha'Zix corta um inimigo próximo, causando <physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+115% DdA adicional)</number> de Dano Físico</physicalDamage>. O corte causa <physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+241.5% DdA adicional)</number> de Dano Físico</physicalDamage> se o inimigo estiver <keywordMajor>Isolado</keywordMajor> dos aliados dele."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KhazixW",
+            "name": "Espinho do Vazio",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Kha'Zix dispara espinhos explosivos que causam Dano Físico aos inimigos atingidos. Kha'Zix é curado caso esteja no raio da explosão. Caso escolha Evoluir Fileiras de Espinhos, Espinho do Vazio passa a disparar três espinhos em área de cone, reduz a velocidade dos inimigos atingidos e revela Campeões inimigos atingidos por 2 segundos. Alvos Isolados têm redução adicional de velocidade.",
+            "description": "Kha'Zix dispara um espinho, causando 75/105/135/165/195 (+100% DdA adicional) de Dano Físico ao primeiro inimigo atingido em uma pequena área. Se Kha'Zix estiver dentro da área, ele restaura 55/75/95/115/135 (+50% PdH) de Vida.",
+            "details": "Habilidade evoluída: Kha'Zix dispara 3 espinhos. Cada espinho causa 75/105/135/165/195 (+100% DdA adicional) de Dano Físico ao primeiro alvo atingido em uma área, revelando-o e causando a ele 40% de Lentidão por 2.25s. Kha'Zix restaura 55/75/95/115/135 (+50% PdH) de Vida se estiver dentro da área. Inimigos Isolados sofrem 60% de Lentidão.",
+            "markup": "Kha'Zix dispara um espinho, causando <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% DdA adicional)</number> de Dano Físico</physicalDamage> ao primeiro inimigo atingido em uma pequena área. Se Kha'Zix estiver dentro da área, ele restaura <healing><number of=\"HealAmount\">55/75/95/115/135 (+50% PdH)</number> de Vida</healing>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "75/105/135/165/195"
+                },
+                {
+                    "name": "Cura",
+                    "text": "55/75/95/115/135"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    55,
+                    75,
+                    95,
+                    115,
+                    135
+                ],
+                "HealAPRatio": [
+                    0.5
+                ],
+                "IsolatedSlowDuration": [
+                    2.25
+                ],
+                "IsolatedSlowPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.25
+                ],
+                "SlowPercentage": [
+                    40
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "75/105/135/165/195 (+100% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "55/75/95/115/135 (+50% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                75,
+                                95,
+                                115,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseHeal": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "HealAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HealAmount": {
+                            "text": "70/110/150/190/230 (+100% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% PdH",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kha'Zix dispara um espinho, causando 75/105/135/165/195 (+100% DdA adicional) de Dano Físico ao primeiro inimigo atingido em uma pequena área. Se Kha'Zix estiver dentro da área, ele restaura 70/110/150/190/230 (+100% PdH) de Vida.",
+                    "markup": "Kha'Zix dispara um espinho, causando <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% DdA adicional)</number> de Dano Físico</physicalDamage> ao primeiro inimigo atingido em uma pequena área. Se Kha'Zix estiver dentro da área, ele restaura <healing><number of=\"HealAmount\">70/110/150/190/230 (+100% PdH)</number> de Vida</healing>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KhazixWMissile",
+                    "speed": 1700,
+                    "width": 70,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KhazixE",
+            "name": "Pulo",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Kha'Zix salta em uma área, causando Dano Físico ao aterrissar. Caso ele escolha Evoluir Asas, o alcance do Salto aumenta e o Tempo de Recarga zera ao conseguir uma assistência ou abater um Campeão.",
+            "description": "Kha'Zix salta, causando 65/100/135/170/205 (+40% DdA adicional) de Dano Físico ao aterrissar.",
+            "details": "Habilidade evoluída: Kha'Zix salta mais longe, causando 65/100/135/170/205 (+40% DdA adicional) de Dano Físico ao aterrissar. O Tempo de Recarga é redefinido se um Campeão for eliminado.",
+            "markup": "Kha'Zix salta, causando <physicalDamage><number of=\"TotalDamage\">65/100/135/170/205 (+40% DdA adicional)</number> de Dano Físico</physicalDamage> ao aterrissar.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "65/100/135/170/205"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    65,
+                    100,
+                    135,
+                    170,
+                    205
+                ],
+                "EvolvedLeapRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "65/100/135/170/205 (+40% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                100,
+                                135,
+                                170,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% DdA adicional",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KhazixEInvisMissile",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KhazixR",
+            "name": "Massacre do Vazio",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Cada ranque permite que Kha'Zix evolua uma de suas habilidades, dando a elas um efeito único adicional. Quando ativada, Kha'Zix fica Invisível, acionando Ameaça Invisível e aumentando sua Velocidade de Movimento. Caso ele escolha Evoluir Camuflagem Adaptativa, Massacre do Vazio ganha maior duração de Invisibilidade e um uso adicional.",
+            "description": "Ativo: Kha'Zix fica Invisível por 1.25s e recebe 40% de Velocidade de Movimento. A Habilidade pode ser Reconjurada uma vez dentro de 12s.\nPassivo: subir o nível dessa Habilidade permite que uma das Habilidades de Kha'Zix Evolua, concedendo a ela efeitos adicionais.\n• Sabor de Medo: recebe alcance de Habilidade, Alcance de Ataque e reduz o Tempo de Recarga em 45% contra alvos Isolados.\n• Espinho do Vazio: dispara 3 espinhos e causa 40% de Lentidão, aumentada contra alvos Isolados.\n• Pulo: recebe alcance aumentado e redefine o Tempo de Recarga ao eliminar Campeões.\n• Massacre do Vazio: a Invisibilidade dura 2s e pode ser Reconjurada uma segunda vez.",
+            "details": "Unidades Invisíveis só podem ser reveladas por torres ou Visão Mágica.",
+            "markup": "<spellActive>Ativo:</spellActive> Kha'Zix fica <keywordStealth>Invisível</keywordStealth> por <number of=\"StealthDuration\">1.25</number>s e recebe <speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number> de Velocidade de Movimento</speed>. A Habilidade pode ser <recast>Reconjurada</recast> uma vez dentro de <number of=\"RecastWindow\">12</number>s.<br><br><spellPassive>Passivo:</spellPassive> subir o nível dessa Habilidade permite que uma das Habilidades de Kha'Zix <evolve>Evolua</evolve>, concedendo a ela efeitos adicionais.<li><spellName>Sabor de Medo:</spellName> recebe alcance de Habilidade, Alcance de Ataque e reduz o Tempo de Recarga em 45% contra alvos <keywordMajor>Isolados</keywordMajor>.<li><spellName>Espinho do Vazio:</spellName> dispara 3 espinhos e causa 40% de <status>Lentidão</status>, aumentada contra alvos <keywordMajor>Isolados</keywordMajor>.<li><spellName>Pulo:</spellName> recebe alcance aumentado e redefine o Tempo de Recarga ao eliminar Campeões.<li><spellName>Massacre do Vazio:</spellName> a <keywordStealth>Invisibilidade</keywordStealth> dura <number of=\"EvolvedStealthDuration\">2</number>s e pode ser <recast>Reconjurada</recast> uma segunda vez.",
+            "levelUp": [
+                {
+                    "name": "Evoluções disponíveis",
+                    "text": "1/2/3"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "BonusMovementSpeedPercent": [
+                    0.4
+                ],
+                "EvolutionsAvailable": [
+                    1,
+                    2,
+                    3
+                ],
+                "EvolvedNumberOfCasts": [
+                    3
+                ],
+                "EvolvedStealthDuration": [
+                    2
+                ],
+                "NumberOfCasts": [
+                    2
+                ],
+                "RecastCD": [
+                    2
+                ],
+                "RecastWindow": [
+                    12
+                ],
+                "StealthDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EvolvedNumberOfCasts": [
+                            4
+                        ],
+                        "EvolvedStealthDuration": [
+                            3
+                        ],
+                        "RecastWindow": [
+                            18
+                        ]
+                    },
+                    "description": "Ativo: Kha'Zix fica Invisível por 1.25s e recebe 40% de Velocidade de Movimento. A Habilidade pode ser Reconjurada uma vez dentro de 18s.\nPassivo: subir o nível dessa Habilidade permite que uma das Habilidades de Kha'Zix Evolua, concedendo a ela efeitos adicionais.\n• Sabor de Medo: recebe alcance de Habilidade, Alcance de Ataque e reduz o Tempo de Recarga em 45% contra alvos Isolados.\n• Espinho do Vazio: dispara 3 espinhos e causa 40% de Lentidão, aumentada contra alvos Isolados.\n• Pulo: recebe alcance aumentado e redefine o Tempo de Recarga ao eliminar Campeões.\n• Massacre do Vazio: a Invisibilidade dura 3s e pode ser Reconjurada uma segunda vez.",
+                    "markup": "<spellActive>Ativo:</spellActive> Kha'Zix fica <keywordStealth>Invisível</keywordStealth> por <number of=\"StealthDuration\">1.25</number>s e recebe <speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number> de Velocidade de Movimento</speed>. A Habilidade pode ser <recast>Reconjurada</recast> uma vez dentro de <number of=\"RecastWindow\">18</number>s.<br><br><spellPassive>Passivo:</spellPassive> subir o nível dessa Habilidade permite que uma das Habilidades de Kha'Zix <evolve>Evolua</evolve>, concedendo a ela efeitos adicionais.<li><spellName>Sabor de Medo:</spellName> recebe alcance de Habilidade, Alcance de Ataque e reduz o Tempo de Recarga em 45% contra alvos <keywordMajor>Isolados</keywordMajor>.<li><spellName>Espinho do Vazio:</spellName> dispara 3 espinhos e causa 40% de <status>Lentidão</status>, aumentada contra alvos <keywordMajor>Isolados</keywordMajor>.<li><spellName>Pulo:</spellName> recebe alcance aumentado e redefine o Tempo de Recarga ao eliminar Campeões.<li><spellName>Massacre do Vazio:</spellName> a <keywordStealth>Invisibilidade</keywordStealth> dura <number of=\"EvolvedStealthDuration\">3</number>s e pode ser <recast>Reconjurada</recast> uma segunda vez."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Dano explosivo",
+        "Furtividade"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02725
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KhazixBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "KhazixCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "KhazixBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

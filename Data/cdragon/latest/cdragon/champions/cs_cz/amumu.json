@@ -1,0 +1,631 @@
+{
+    "id": 32,
+    "alias": "Amumu",
+    "name": "Amumu",
+    "title": "Smutná mumie",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/32.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.736,
+        "attackSpeedPerLevel": 2.18,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 685,
+        "healthPerLevel": 94,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 285,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmumuP",
+            "name": "Prokletý dotek",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_passive.png",
+            "ranks": 1,
+            "summary": "Amumuovy základní útoky zasažené nepřátele proklejí, utrpěné magické poškození se jim tak zvýší o bonusové přímé poškození.",
+            "description": "Amumuovy útoky na 3 sek. proklejí jeho nepřátele, veškeré utrpěné magické poškození se jim tak zvýší o dodatečných 10% přímého poškození.",
+            "markup": "Amumuovy útoky na <number of=\"DebuffDuration\">3</number> sek. <keywordMajor>proklejí</keywordMajor> jeho nepřátele, veškeré utrpěné magické poškození se jim tak zvýší o dodatečných <trueDamage><number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> přímého poškození</trueDamage>.",
+            "values": {
+                "DamageAmp": [
+                    0.1
+                ],
+                "DebuffDuration": [
+                    3
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BandageToss",
+            "name": "Vrhnutí obvazů",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "range": [
+                1100
+            ],
+            "summary": "Amumu na cíl vrhne přilnavý obvaz, čímž jej omráčí, poškodí a také se k němu přitáhne.",
+            "description": "Amumu hodí obvaz, pomocí kterého se přitáhne k prvnímu zasaženému nepříteli, na 1 sek. ho omráčí a způsobí mu 70/95/120/145/170 (+85% SS) bodů magického poškození.\nTato schopnost má 2 nabití.",
+            "markup": "Amumu hodí obvaz, pomocí kterého se přitáhne k prvnímu zasaženému nepříteli, na <number of=\"StunDuration\">1</number> sek. ho <status>omráčí</status> a způsobí mu <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+85% SS)</number> bodů magického poškození</magicDamage>.<br><br>Tato schopnost má 2 nabití.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Doba dobíjení",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+85% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% SS",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SadMummyBandageToss",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuraofDespair",
+            "name": "Zoufalství",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "8 Mana za sekundu",
+            "range": [
+                300
+            ],
+            "summary": "Okolní nepřátelé, ochromeni úzkostí, ztratí každou sekundu určité procento svého maximálního zdraví a jejich prokletí se obnoví.",
+            "description": "Přepnutí: Amumu propukne v pláč. Všem okolním nepřátelům tak každou sekundu způsobí magické poškození ve výši 10 bodů plus 1/1.25/1.5/1.75/2% (+0.5% / 100 SS) maximálního zdraví a navíc na nich obnoví kletbu.",
+            "markup": "<toggle>Přepnutí:</toggle> Amumu propukne v pláč. Všem okolním nepřátelům tak každou sekundu způsobí <magicDamage>magické poškození ve výši <number of=\"BaseDamage\">10</number> bodů plus <number of=\"TotalHealthDamage\" unit=\"%\">1/1.25/1.5/1.75/2% (+0.5% / 100 SS)</number> maximálního zdraví</magicDamage> a navíc na nich obnoví <keywordMajor>kletbu</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Poškození dle procenta zdraví",
+                    "text": "1/1.25/1.5/1.75/2%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.005
+                ],
+                "BaseDamage": [
+                    10
+                ],
+                "HealthDamage": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "1/1.25/1.5/1.75/2 (+0.5% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                1,
+                                1.25,
+                                1.5,
+                                1.75,
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% SS",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "{8a96509c}": {
+                    "text": "0.005/0.00625/0.0075/0.00875/0.01 (+0.0025% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005,
+                                0.00625,
+                                0.0075,
+                                0.00875,
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.0025% SS",
+                            "values": [
+                                2.5e-05
+                            ]
+                        }
+                    ]
+                },
+                "{c8e45bc3}": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Tantrum",
+            "name": "Záchvat vzteku",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Trvale snižuje fyzické poškození, které je Amumuovi způsobováno. Amumu může vyvolat záchvat vzteku, který způsobí poškození okolním nepřátelům. Kdykoliv Amumua někdo zasáhne, přebíjecí doba Záchvatu se mu zkrátí.",
+            "description": "Pasivní efekt: Fyzické poškození, které je Amumuovi způsobováno, je o 5/7/9/11/13 (+3% bonusového brnění) (+3% bonusové odolnosti vůči magii) nižší. Když navíc Amumua zasáhne nějaký útok, zkrátí se přebíjecí doba této schopnosti o 0.75 sek.\nAktivace: Amumu propadne záchvatu vzteku a způsobí okolním nepřátelům 65/95/125/155/185 (+50% SS) bodů magického poškození.",
+            "details": "Snižováním poškození nemůže utrpěné poškození klesnout pod 50%.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Fyzické poškození, které je Amumuovi způsobováno, je o <number of=\"DamageReduction\">5/7/9/11/13 (+3% bonusového brnění) (+3% bonusové odolnosti vůči magii)</number> nižší. Když navíc Amumua zasáhne nějaký útok, zkrátí se přebíjecí doba této schopnosti o <number of=\"CDROnHit\">0.75</number> sek.<br><br><spellActive>Aktivace:</spellActive> Amumu propadne záchvatu vzteku a způsobí okolním nepřátelům <magicDamage><number of=\"TantrumDamage\">65/95/125/155/185 (+50% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Snížené poškození",
+                    "text": "5/7/9/11/13"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "65/95/125/155/185"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamageReduction": [
+                    5,
+                    7,
+                    9,
+                    11,
+                    13
+                ],
+                "CDROnHit": [
+                    0.75
+                ],
+                "FlatDamageReductionMax": [
+                    0.5
+                ],
+                "PassiveScaling": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "5/7/9/11/13 (+3% bonusového brnění) (+3% bonusové odolnosti vůči magii)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                7,
+                                9,
+                                11,
+                                13
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "3% bonusového brnění",
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "3% bonusové odolnosti vůči magii",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "TantrumDamage": {
+                    "text": "65/95/125/155/185 (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CurseoftheSadMummy",
+            "name": "Prokletí smutné mumie",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                125,
+                100
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Amumu omotá okolní nepřátelské jednotky obvazy, čímž na ně umístí své prokletí, poškodí je a omráčí.",
+            "description": "Amumu máchne svými obvazy, čímž zasažené nepřátele na 1.5 sek. omráčí, způsobí jim 200/300/400 (+80% SS) bodů magického poškození a prokleje je.",
+            "details": "Tato schopnost sráží nepřátele k zemi.",
+            "markup": "Amumu máchne svými obvazy, čímž zasažené nepřátele na <number of=\"RDuration\">1.5</number> sek. <status>omráčí</status>, způsobí jim <magicDamage><number of=\"RCalculatedDamage\">200/300/400 (+80% SS)</number> bodů magického poškození</magicDamage> a <keywordMajor>prokleje</keywordMajor> je.",
+            "levelUp": [
+                {
+                    "name": "Mana pro seslání",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "150/125/100"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "RCoefficient": [
+                    0.8
+                ],
+                "RDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "200/300/400 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Omezující efekty",
+        "Zahajovač bojů"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01064
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmumuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "AmumuCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "AmumuBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

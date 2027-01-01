@@ -1,0 +1,656 @@
+{
+    "id": 60050,
+    "alias": "Jade_Swain",
+    "name": "斯溫",
+    "title": "戰術大師",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60050.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 16,
+        "armorPerLevel": 4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 463,
+        "healthPerLevel": 78,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SwainPassive",
+            "name": "腐肉重生",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaincarrionrenewal.png",
+            "ranks": 1,
+            "summary": "斯溫每次擊殺單位都會回復魔力。回復量隨著等級提升而增加。",
+            "description": "斯溫每擊殺一個單位，回復10–27 (等級 1–18)魔力。",
+            "markup": "斯溫每擊殺一個單位，回復<scaleMana><number of=\"ManaRestore\">10–27 (等級 1–18)</number>魔力</scaleMana>。",
+            "formulas": {
+                "ManaRestore": {
+                    "text": "10–27 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25,
+                                26,
+                                27
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SwainQ",
+            "name": "衰老",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaindecrepify.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                625
+            ],
+            "summary": "斯溫派出渡鴉削弱敵軍。在接下來的數秒內，目標會受到持續傷害和緩速效果。",
+            "description": "斯溫派出渡鴉削弱敵軍。在接下來3秒內，目標每秒受到25/40/55/70/85 (+30% 魔法攻擊)魔法傷害(上限：75/120/165/210/255 (+90% 魔法攻擊)傷害)，並緩速20/25/30/35/40%。",
+            "markup": "<mainText>斯溫派出渡鴉削弱敵軍。在接下來<number of=\"Duration\">3</number>秒內，目標每秒受到<magicDamage><number of=\"DamagePerSecond\">25/40/55/70/85 (+30% 魔法攻擊)</number>魔法傷害</magicDamage>(上限：<magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+90% 魔法攻擊)</number>傷害</magicDamage>)，並<status>緩速</status><number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number>。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "緩速",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "Duration": [
+                    3
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "25/40/55/70/85 (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+90% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔法攻擊",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SwainW",
+            "name": "影之爪",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainnevermove.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 魔力",
+            "range": [
+                900
+            ],
+            "summary": "斯溫標記一個目標區域。片刻後，強大的利爪抓住敵方單位，造成傷害並使其定身。",
+            "description": "斯溫標記一個目標區域。短暫延遲後，利爪會抓住敵方單位，造成80/120/160/200/240 (+70% 魔法攻擊)魔法傷害並使其定身，持續2秒。",
+            "markup": "<mainText>斯溫標記一個目標區域。短暫延遲後，利爪會抓住敵方單位，造成<magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+70% 魔法攻擊)</number>魔法傷害</magicDamage>並使其<status>定身</status>，持續<number of=\"RootDuration\">2</number>秒。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RootDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SwainE",
+            "name": "苦惱筆法",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaintorment.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 魔力",
+            "range": [
+                625
+            ],
+            "summary": "斯溫折磨目標，對其造成持續傷害，且斯溫的普攻會對目標造成額外傷害。",
+            "description": "斯溫在4秒內對目標造成75/115/155/195/235 (+80% 魔法攻擊)魔法傷害。在此期間，斯溫的普攻會對目標造成8/11/14/17/20%額外傷害。",
+            "markup": "<mainText>斯溫在<number of=\"Duration\">4</number>秒內對目標造成<magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>。在此期間，斯溫的普攻會對目標造成<number of=\"TTAmp\" times=\"100\" unit=\"%\">8/11/14/17/20%</number>額外傷害。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "傷害增幅",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "DoTDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "Duration": [
+                    4
+                ],
+                "TTAmp": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainE",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SwainR",
+            "name": "群鴉盛宴",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainravenousflock.png",
+            "ranks": 3,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 魔力",
+            "range": [
+                625
+            ],
+            "summary": "斯溫暫時化身為渡鴉，令敵軍心生畏懼。在此期間，渡鴉會攻擊鄰近敵軍。每隻渡鴉都會造成傷害，並為斯溫回復生命，數值視造成的傷害而定。",
+            "description": "切換：斯溫化身為渡鴉。在此期間，每1秒最多有3隻小渡鴉攻擊鄰近敵軍(優先攻擊英雄)。每隻渡鴉造成50/70/90 (+20% 魔法攻擊)魔法傷害；對英雄造成傷害時，為斯溫回復該傷害75%的生命，對士兵則為25%。\n維持「群鴉盛宴」的消耗，每1秒提升5/6/7魔力。",
+            "markup": "<mainText><toggle>切換：</toggle>斯溫化身為渡鴉。在此期間，每<number of=\"TickInterval\">1</number>秒最多有<number of=\"MaxRavens\">3</number>隻小渡鴉攻擊鄰近敵軍(優先攻擊英雄)。每隻渡鴉造成<magicDamage><number of=\"TotalDamage\">50/70/90 (+20% 魔法攻擊)</number>魔法傷害</magicDamage>；對英雄造成傷害時，為斯溫<healing>回復</healing>該傷害<healing><number of=\"ChampionHealPercent\" times=\"100\" unit=\"%\">75%</number></healing>的生命，對士兵則為<healing><number of=\"MinionHealPercent\" times=\"100\" unit=\"%\">25%</number></healing>。<br><br>維持「群鴉盛宴」的消耗，每<number of=\"TickInterval\">1</number>秒提升<scaleMana><number of=\"ManaCostInc\">5/6/7</number>魔力</scaleMana>。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "50/70/90"
+                },
+                {
+                    "name": "每秒消耗魔力",
+                    "text": "5/6/7"
+                }
+            ],
+            "values": {
+                "ChampionHealPercent": [
+                    0.75
+                ],
+                "Damage": [
+                    50,
+                    70,
+                    90
+                ],
+                "ManaCost": [
+                    30,
+                    32,
+                    34
+                ],
+                "ManaCostInc": [
+                    5,
+                    6,
+                    7
+                ],
+                "MaxRavens": [
+                    3
+                ],
+                "MinionHealPercent": [
+                    0.25
+                ],
+                "TickInterval": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/70/90 (+20% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔法攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainR_HealTorment",
+                    "speed": 1000,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_SwainR_Nuke",
+                    "speed": 900,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                625
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "戰鬥法師",
+        "自我治療"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attack": {
+        "castTime": 0.20266667,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SwainCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,663 @@
+{
+    "id": 60078,
+    "alias": "Jade_Poppy",
+    "name": "Poppy",
+    "title": "Ambasadoarea de fier",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60078.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 26,
+        "armorPerLevel": 4,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.35,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 504,
+        "healthPerLevel": 81,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 215,
+        "manaPerLevel": 30,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PoppyPassive",
+            "name": "Războinic neînfricat",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_valiantfighter.png",
+            "ranks": 1,
+            "summary": "Daunele provocate lui Poppy care depășesc o parte din viața ei actuală sunt reduse.",
+            "description": "Poppy nu cedează fără luptă. Toate daunele suferite de ea care depășesc 10% din viața ei actuală sunt reduse cu 50%. Daunele provocate de structuri nu sunt afectate.",
+            "markup": "Poppy nu cedează fără luptă. Toate daunele suferite de ea care depășesc <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">10%</number> din viața ei actuală sunt reduse cu <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number>. Daunele provocate de structuri nu sunt afectate.",
+            "values": {
+                "DamageReduction": [
+                    0.5
+                ],
+                "HealthThreshold": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PoppyQ",
+            "name": "Explozie devastatoare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydevastatingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mană",
+            "range": [
+                430
+            ],
+            "summary": "Următorul atac al lui Poppy zdrobește adversarul, provocând daune bonus în funcție de viața maximă a țintei.",
+            "description": "Următorul atac al lui Poppy provoacă daune magice în valoare de 20/40/60/80/100 (+100% AD) (+60% AP) + 8% din viața maximă.",
+            "details": "Daunele ''Exploziei devastatoare'' sunt limitate la 75/150/225/300/375 (+100% AD) (+60% AP).\nDaunele din ''Sabia vrăjită'' sunt transformate în daune magice.\nPoate lovi critic pentru 20/40/60/80/100 (+200% AD) (+60% AP) daune (limitate la 75/150/225/300/375 (+200% AD) (+60% AP)).",
+            "markup": "Următorul atac al lui Poppy provoacă <magicDamage>daune magice în valoare de <number of=\"FlatDamageCalc\">20/40/60/80/100 (+100% AD) (+60% AP)</number> + <number of=\"HealthRatio\" times=\"100\" unit=\"%\">8%</number> din viața maximă</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune bonus",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Daune maxime",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "HealthDamageCap": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "HealthRatio": [
+                    0.08
+                ],
+                "TotalADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "20/40/60/80/100 (+100% AD) (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "8% viața maximă a țintei",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "8% viața maximă a țintei",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{4703f6f4}": {
+                    "text": "75/150/225/300/375 (+200% AD) (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{c8693ea4}": {
+                    "text": "75/150/225/300/375 (+100% AD) (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{dfd66c3f}": {
+                    "text": "20/40/60/80/100 (+200% AD) (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PoppyW",
+            "name": "Perfecțiune demaciană",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydefenseofdemacia.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mană",
+            "summary": "Pasivă: când e lovită sau când provoacă daune printr-un atac de bază, armura și daunele lui Poppy cresc, efect ce se poate cumula. Activă: Poppy câștigă număr maxim de cumuluri ale ''Perfecțiunii demaciene'' și viteza ei de mișcare crește.",
+            "description": "Pasivă: Poppy primește 1.5/2/2.5/3/3.5 armură și daune din atac timp de 5 secunde ori de câte ori provoacă sau suferă daune din atac. Efectul se poate cumula de 10 ori.\nActivă: Poppy câștigă număr maxim de cumuluri ale ''Perfecțiunii demaciene'' și viteza ei de mișcare crește cu 17/19/21/23/25% timp de 5 secunde.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> Poppy primește <number of=\"BonusStats\">1.5/2/2.5/3/3.5</number> <scaleArmor>armură</scaleArmor> și <scaleAD>daune din atac</scaleAD> timp de <number of=\"PassiveDuration\">5</number> secunde ori de câte ori provoacă sau suferă daune din atac. Efectul se poate cumula de <number of=\"MaxStacks\">10</number> ori.<br><br><spellActive>Activă:</spellActive> Poppy câștigă număr maxim de cumuluri ale ''Perfecțiunii demaciene'' și viteza ei de mișcare crește cu <number of=\"Speed\" times=\"100\" unit=\"%\">17/19/21/23/25%</number> timp de <number of=\"ActiveDuration\">5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Armură și daune din atac",
+                    "text": "1.5/2/2.5/3/3.5"
+                },
+                {
+                    "name": "Viteză de mișcare maximă",
+                    "text": "17/19/21/23/25%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    5
+                ],
+                "BonusStats": [
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveDuration": [
+                    5
+                ],
+                "Speed": [
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PoppyE",
+            "name": "Avânt eroic",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_heroiccharge.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mană",
+            "range": [
+                525
+            ],
+            "summary": "Poppy se năpustește spre un inamic și îl împinge mai departe. Impactul inițial provoacă puține daune, dar, dacă ținta ei se izbește de teren, va suferi daune mari și va fi amețită.",
+            "description": "Poppy se năpustește spre un inamic, provocându-i 50/75/100/125/150 (+40% AP) daune magice și împingându-l pe o distanță scurtă. Dacă se lovește de teren, ținta ei suferă încă 75/125/175/225/275 (+40% AP) daune magice și va fi amețită timp de 1.5 secunde.",
+            "markup": "Poppy se năpustește spre un inamic, provocându-i <magicDamage><number of=\"InitialDamageCalc\">50/75/100/125/150 (+40% AP)</number> daune magice</magicDamage> și împingându-l pe o distanță scurtă. Dacă se lovește de teren, ținta ei suferă încă <magicDamage><number of=\"{f846fa4d}\">75/125/175/225/275 (+40% AP)</number> daune magice</magicDamage> și va fi <status>amețită</status> timp de <number of=\"StunDuration\">1.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune inițiale",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Daune împingere în perete",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    1600
+                ],
+                "EnemyPushSpeed": [
+                    1400
+                ],
+                "InitialDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "WallDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "50/75/100/125/150 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{f846fa4d}": {
+                    "text": "75/125/175/225/275 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PoppyR",
+            "name": "Imunitate diplomatică",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_diplomaticimmunity.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                900
+            ],
+            "summary": "Poppy se concentrează intens pe un singur campion inamic, pentru a-i provoca daune sporite. Poppy e imună la orice daune și abilități din partea altor inamici în afară de ținta ei.",
+            "description": "Poppy își alege cel mai important adversar. Timp de 6/7/8 secunde, Poppy îi provoacă cu 20/30/40% mai multe daune și este imună la toți ceilalți inamici.",
+            "markup": "Poppy își alege cel mai important adversar. Timp de <number of=\"Duration\">6/7/8</number> secunde, Poppy îi provoacă cu <number of=\"DamageMulti\" unit=\"%\">20/30/40%</number> mai multe daune și este <status>imună</status> la toți ceilalți inamici.",
+            "levelUp": [
+                {
+                    "name": "Durată",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "Daune bonus",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "DamageMulti": [
+                    20,
+                    30,
+                    40
+                ],
+                "Duration": [
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ]
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Rezistent",
+        "Înaintare"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

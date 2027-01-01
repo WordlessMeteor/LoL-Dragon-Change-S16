@@ -1,0 +1,1243 @@
+{
+    "id": 800,
+    "alias": "Mel",
+    "name": "Mel",
+    "title": "il riflesso dell'anima",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 107,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 455,
+        "manaPerLevel": 38,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.18,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MelPassive",
+            "name": "Splendore ardente",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_passive.png",
+            "ranks": 1,
+            "summary": "Quando Mel usa un'abilità, il suo attacco successivo ottiene tre proiettili bonus, fino a un massimo di nove.\nQuando Mel infligge danni con un'abilità o un attacco, applica Sopraffare, che si può accumulare all'infinito. Se il nemico viene colpito da Mel con danni di Sopraffare sufficienti a ucciderlo, le cariche vengono consumate e il bersaglio giustiziato.",
+            "description": "Gli attacchi e le abilità di Mel applicano e ripristinano cariche di Sopraffare per 5 secondi ogni volta che infliggono danni, accumulando 60/70/80 (+10% potere magico) più 3/4/5 (+0.75% potere magico) danni per ciascuna carica di danni magici. Quando sono applicati, se la quantità accumulata è superiore alla somma di scudo e salute del nemico, questo viene giustiziato.\nQuando lancia un'abilità, il prossimo attacco di Mel spara 3 proiettili aggiuntivi, che infliggono ciascuno 4–30 (Livello 1–18) (+4% potere magico) danni magici. Questo effetto può accumulare fino a 9 proiettili aggiuntivi.",
+            "details": "Sopraffare infligge un 55% dei danni con la prima carica quando usata contro i minion.",
+            "markup": "Gli attacchi e le abilità di Mel applicano e ripristinano cariche di <keywordMajor>Sopraffare</keywordMajor> per <number of=\"OverwhelmDuration\">5</number> secondi ogni volta che infliggono danni, accumulando <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% potere magico)</number> più <number of=\"MelR:PassiveStackDamage\">3/4/5 (+0.75% potere magico)</number> danni per ciascuna carica di danni magici</magicDamage>. Quando sono applicati, se la quantità accumulata è superiore alla somma di scudo e salute del nemico, questo viene giustiziato.<br><br>Quando lancia un'abilità, il prossimo attacco di Mel spara <number of=\"PassiveBonusMissiles\">3</number> proiettili aggiuntivi, che infliggono ciascuno <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Livello 1–18) (+4% potere magico)</number> danni magici</magicDamage>. Questo effetto può accumulare fino a <number of=\"MaxPassiveBonusMissiles\">9</number> proiettili aggiuntivi.",
+            "values": {
+                "BonusAttackDuration": [
+                    5
+                ],
+                "MaxPassiveBonusMissiles": [
+                    9
+                ],
+                "OverwhelmDuration": [
+                    5
+                ],
+                "PassiveBonusMissiles": [
+                    3
+                ]
+            },
+            "formulas": {
+                "MelR:PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% potere magico",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MelR:PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% potere magico",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusMissileDamage": {
+                    "text": "4–30 (Livello 1–18) (+4% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% potere magico",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "MelR:PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% potere magico",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Gli attacchi e le abilità di Mel applicano e ripristinano cariche di Sopraffare per 5 secondi ogni volta che infliggono danni, accumulando 60/70/80 (+10% potere magico) più 5/6/7 (+0.75% potere magico) danni per ciascuna carica di danni magici. Quando sono applicati, se la quantità accumulata è superiore alla somma di scudo e salute del nemico, questo viene giustiziato.\nQuando lancia un'abilità, il prossimo attacco di Mel spara 3 proiettili aggiuntivi, che infliggono ciascuno 4–30 (Livello 1–18) (+4% potere magico) danni magici. Questo effetto può accumulare fino a 9 proiettili aggiuntivi.",
+                    "markup": "Gli attacchi e le abilità di Mel applicano e ripristinano cariche di <keywordMajor>Sopraffare</keywordMajor> per <number of=\"OverwhelmDuration\">5</number> secondi ogni volta che infliggono danni, accumulando <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% potere magico)</number> più <number of=\"MelR:PassiveStackDamage\">5/6/7 (+0.75% potere magico)</number> danni per ciascuna carica di danni magici</magicDamage>. Quando sono applicati, se la quantità accumulata è superiore alla somma di scudo e salute del nemico, questo viene giustiziato.<br><br>Quando lancia un'abilità, il prossimo attacco di Mel spara <number of=\"PassiveBonusMissiles\">3</number> proiettili aggiuntivi, che infliggono ciascuno <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Livello 1–18) (+4% potere magico)</number> danni magici</magicDamage>. Questo effetto può accumulare fino a <number of=\"MaxPassiveBonusMissiles\">9</number> proiettili aggiuntivi."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MelPassiveBonusMissileLeft",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelPassiveBonusMissileRight",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MelQ",
+            "name": "Sbarramento radioso",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Mel scatena una raffica di proiettili che infligge danni magici. Colpire un campione nemico riduce il tempo di ricarica di questa abilità.",
+            "description": "Mel scatena una raffica di 6/7/8/9/10 missili che esplodono nel punto bersaglio. La prima volta che un nemico viene colpito, subisce 60 (+25% potere magico) danni magici, mentre i colpi successivi infliggono 6/11/16/21/26 (+9% potere magico) danni magici ciascuno, fino a un massimo di 90/126/172/228/294 (+70/79/88/97/106% potere magico) danni magici.\nSe la raffica colpisce almeno una volta un campione nemico, il tempo di ricarica di questa abilità si riduce di 0.5–1 (Livello 1–18) secondo/i.",
+            "markup": "Mel scatena una raffica di <number of=\"Count\">6/7/8/9/10</number> missili che esplodono nel punto bersaglio. La prima volta che un nemico viene colpito, subisce <magicDamage><number of=\"InitialDamage\">60 (+25% potere magico)</number> danni magici</magicDamage>, mentre i colpi successivi infliggono <magicDamage><number of=\"{1baafc99}\">6/11/16/21/26 (+9% potere magico)</number> danni magici</magicDamage> ciascuno, fino a un massimo di <magicDamage><number of=\"TotalDamageTT\">90/126/172/228/294 (+70/79/88/97/106% potere magico)</number> danni magici</magicDamage>.<br><br>Se la raffica colpisce almeno una volta un campione nemico, il tempo di ricarica di questa abilità si riduce di <number of=\"{b7b202ec}\">0.5–1 (Livello 1–18)</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni successivi",
+                    "text": "6/11/16/21/26"
+                },
+                {
+                    "name": "Conteggio missili",
+                    "text": "6/7/8/9/10"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatioInitial": [
+                    0.25
+                ],
+                "APRatioSubsuquent": [
+                    0.09
+                ],
+                "BaseDamageInitial": [
+                    60
+                ],
+                "BaseDamageSubsequent": [
+                    6,
+                    11,
+                    16,
+                    21,
+                    26
+                ],
+                "Count": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "PostCastTime": [
+                    0.5
+                ],
+                "Radius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60 (+25% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% potere magico",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "90/126/172/228/294 (+70/79/88/97/106% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                126,
+                                172,
+                                228,
+                                294
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/79/88/97/106% potere magico",
+                            "values": [
+                                0.7,
+                                0.79,
+                                0.88,
+                                0.97,
+                                1.06
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "6/11/16/21/26 (+9% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                11,
+                                16,
+                                21,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% potere magico",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "{b7b202ec}": {
+                    "text": "0.5–1 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.529412,
+                                0.558824,
+                                0.588235,
+                                0.617647,
+                                0.647059,
+                                0.676471,
+                                0.705882,
+                                0.735294,
+                                0.764706,
+                                0.794118,
+                                0.823529,
+                                0.852941,
+                                0.882353,
+                                0.911765,
+                                0.941176,
+                                0.970588,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "MelQMissile1",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile10",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile2",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile3",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile4",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile5",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile6",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile7",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile8",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile9",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissileBase",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.75,
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MelW",
+            "name": "Riflesso",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                28.5,
+                27,
+                25.5,
+                24
+            ],
+            "cost": [
+                100,
+                75,
+                50,
+                25,
+                0
+            ],
+            "costText": "100/75/50/25/0 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Mel scatena un'esplosione di rifrazione che distrugge i proiettili nemici con cui entra in contatto, rispondendo con dardi magici.\nL'esplosione fornisce anche uno scudo e aumenta la velocità di movimento di Mel e dei suoi alleati.",
+            "description": "Mel scatena un'esplosione rifrangente che distrugge i proiettili nemici con cui entra in contatto, rispondendo con 35/45/55/65/75 (+10% potere magico) danni magici. Le scariche successive contro lo stesso nemico infliggono invece 5/10/15/20/25 (+5% potere magico) danni magici.\nL'esplosione fornisce anche 50/90/130/170/210 (+50% potere magico) di scudo e 10–30% (Livello 1–18) (+4% / 100 potere magico) velocità di movimento per 2 secondo/i a Mel e ai suoi alleati.",
+            "details": "Non può contrattaccare più di 7 volte contro ogni singolo nemico",
+            "markup": "Mel scatena un'esplosione rifrangente che distrugge i proiettili nemici con cui entra in contatto, rispondendo con <magicDamage><number of=\"InitialDamage\">35/45/55/65/75 (+10% potere magico)</number> danni magici</magicDamage>. Le scariche successive contro lo stesso nemico infliggono invece <magicDamage><number of=\"{1baafc99}\">5/10/15/20/25 (+5% potere magico)</number> danni magici</magicDamage>.<br><br>L'esplosione fornisce anche <shield><number of=\"TotalShield\">50/90/130/170/210 (+50% potere magico)</number> di scudo</shield> e <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10–30% (Livello 1–18) (+4% / 100 potere magico)</number> velocità di movimento</speed> per <number of=\"BuffDuration\">2</number> secondo/i a Mel e ai suoi alleati.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "30/28.5/27/25.5/24"
+                },
+                {
+                    "name": "Costo in mana",
+                    "text": "100/75/50/25/0"
+                },
+                {
+                    "name": "Quantità scudo",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Danni iniziali",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Danni successivi",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamageInitial": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "BaseDamageSubsequent": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseShield": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "MaxRetaliation": [
+                    7
+                ],
+                "Radius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/45/55/65/75 (+10% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% potere magico",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "10–30% (Livello 1–18) (+4% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.111765,
+                                0.123529,
+                                0.135294,
+                                0.147059,
+                                0.158824,
+                                0.170588,
+                                0.182353,
+                                0.194118,
+                                0.205882,
+                                0.217647,
+                                0.229412,
+                                0.241176,
+                                0.252941,
+                                0.264706,
+                                0.276471,
+                                0.288235,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 potere magico",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "50/90/130/170/210 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "5/10/15/20/25 (+5% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% potere magico",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MelWAbsorbMis",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis3",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis4",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis5",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "MelE",
+            "name": "Trappola solare",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Mel lancia una sfera radiosa che infligge danni nel tempo e rallenta i nemici nelle vicinanze, trattenendo quelli al suo interno.",
+            "description": "Mel lancia una sfera radiosa, trattenendo i nemici al suo interno per una durata da 0.8/0.85/0.9/0.95/1 a 1.6/1.75/1.9/2.05/2.2 secondi (in base alla distanza percorsa) e infliggendo 60/105/150/195/240 (+70% potere magico) danni magici.\nLa sfera genera attorno a sé un'area avversa che rallenta i nemici di un 20/25/30/35/40% e infligge 16/28/40/52/64 (+8% potere magico) danni magici al secondo.",
+            "details": "I nemici continuano a subire gli effetti di rallentamento e danni nel tempo per un breve periodo dopo aver lasciato l'area creata dalla sfera.\nInfligge 50% danni ridotti quando viene usata contro i minion.",
+            "markup": "Mel lancia una sfera radiosa, <status>trattenendo</status> i nemici al suo interno per una durata da <number of=\"RootDurationMin\">0.8/0.85/0.9/0.95/1</number> a <number of=\"RootDurationMax\">1.6/1.75/1.9/2.05/2.2</number> secondi (in base alla distanza percorsa) e infliggendo <magicDamage><number of=\"Damage\">60/105/150/195/240 (+70% potere magico)</number> danni magici</magicDamage>.<br><br>La sfera genera attorno a sé un'area avversa che <status>rallenta</status> i nemici di un <number of=\"AreaSlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> e infligge <magicDamage><number of=\"AreaDamagePerSecond\">16/28/40/52/64 (+8% potere magico)</number> danni magici al secondo</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Danni al secondo",
+                    "text": "16/28/40/52/64"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Costo in mana",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Durata massima trattenimento",
+                    "text": "1.6/1.75/1.9/2.05/2.2"
+                }
+            ],
+            "values": {
+                "AreaAPRatio": [
+                    0.08
+                ],
+                "AreaSlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AreaSlowDuration": [
+                    0.25
+                ],
+                "AreaTicksPerSecond": [
+                    8
+                ],
+                "BaseAreaDamage": [
+                    16,
+                    28,
+                    40,
+                    52,
+                    64
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DoTDuration": [
+                    0.5
+                ],
+                "MaxAreaRadius": [
+                    230
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RootDurationMax": [
+                    1.6,
+                    1.75,
+                    1.9,
+                    2.05,
+                    2.2
+                ],
+                "RootDurationMin": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "TimeToMaxRadius": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AreaDamagePerSecond": {
+                    "text": "16/28/40/52/64 (+8% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                28,
+                                40,
+                                52,
+                                64
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% potere magico",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "60/105/150/195/240 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MinionModTooltip": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MelE",
+                    "speed": 1100,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MelR",
+            "name": "Eclissi dorata",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Mel colpisce tutti i nemici marchiati da Sopraffare a prescindere dalla distanza, infliggendo danni aggiuntivi per ogni carica di Sopraffare.\nI livelli di Eclissi dorata aumentano i danni di Sopraffare.",
+            "description": "Passiva: i danni di Sopraffare aumentano a 60/70/80 (+10% potere magico) danni magici, più 3/4/5 (+0.75% potere magico) danni magici per carica.\nAttiva: Mel scatena il suo potere su tutti i nemici affetti da Sopraffare, infliggendo 125/200/275 (+30% potere magico) danni magici e 4/7/10 (+4% potere magico) danni magici per ciascuna carica di Sopraffare.\nPuò essere lanciata solo quando un campione nemico è affetto da Sopraffare.",
+            "markup": "<spellPassive>Passiva</spellPassive>: i danni di <keywordMajor>Sopraffare</keywordMajor> aumentano a <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% potere magico)</number> danni magici, più <number of=\"PassiveStackDamage\">3/4/5 (+0.75% potere magico)</number> danni magici per carica</magicDamage>.<br><br><spellActive>Attiva</spellActive>: Mel scatena il suo potere su tutti i nemici affetti da <keywordMajor>Sopraffare</keywordMajor>, infliggendo <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% potere magico)</number> danni magici e <number of=\"UltStackDamage\">4/7/10 (+4% potere magico)</number> danni magici per ciascuna carica di <keywordMajor>Sopraffare</keywordMajor></magicDamage>.<br><br><rules>Può essere lanciata solo quando un campione nemico è affetto da <keywordMajor>Sopraffare</keywordMajor>.</rules>",
+            "levelUp": [
+                {
+                    "name": "Eclissi dorata - Danni fissi",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Eclissi dorata - Danni per carica",
+                    "text": "4/7/10"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Sopraffare - Danni fissi",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "Sopraffare - Danni per carica",
+                    "text": "3/4/5"
+                }
+            ],
+            "values": {
+                "BasePassiveFlatDamage": [
+                    60,
+                    70,
+                    80
+                ],
+                "BasePassiveStackDamage": [
+                    3,
+                    4,
+                    5
+                ],
+                "BaseUltFlatDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseUltStackDamage": [
+                    4,
+                    7,
+                    10
+                ],
+                "DisintegrateDelay": [
+                    0.9
+                ],
+                "FlatMinionMod": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% potere magico",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% potere magico",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "UltFlatDamage": {
+                    "text": "125/200/275 (+30% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "UltStackDamage": {
+                    "text": "4/7/10 (+4% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% potere magico",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePassiveStackDamage": [
+                            5,
+                            6,
+                            7
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% potere magico",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: i danni di Sopraffare aumentano a 60/70/80 (+10% potere magico) danni magici, più 5/6/7 (+0.75% potere magico) danni magici per carica.\nAttiva: Mel scatena il suo potere su tutti i nemici affetti da Sopraffare, infliggendo 125/200/275 (+30% potere magico) danni magici e 4/7/10 (+4% potere magico) danni magici per ciascuna carica di Sopraffare.\nPuò essere lanciata solo quando un campione nemico è affetto da Sopraffare.",
+                    "markup": "<spellPassive>Passiva</spellPassive>: i danni di <keywordMajor>Sopraffare</keywordMajor> aumentano a <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% potere magico)</number> danni magici, più <number of=\"PassiveStackDamage\">5/6/7 (+0.75% potere magico)</number> danni magici per carica</magicDamage>.<br><br><spellActive>Attiva</spellActive>: Mel scatena il suo potere su tutti i nemici affetti da <keywordMajor>Sopraffare</keywordMajor>, infliggendo <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% potere magico)</number> danni magici e <number of=\"UltStackDamage\">4/7/10 (+4% potere magico)</number> danni magici per ciascuna carica di <keywordMajor>Sopraffare</keywordMajor></magicDamage>.<br><br><rules>Può essere lanciata solo quando un campione nemico è affetto da <keywordMajor>Sopraffare</keywordMajor>.</rules>"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Gittata lunga",
+        "Effetto ad area"
+    ],
+    "since": "15.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01026
+        }
+    ],
+    "attack": {
+        "castTime": 0.2496,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MelBasicAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MelCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,580 @@
+{
+    "id": 60011,
+    "alias": "Jade_MasterYi",
+    "name": "Μάστερ Γι",
+    "title": "Ο Ξιφομάχος του Γούτζου",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60011.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.98,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 530,
+        "healthPerLevel": 86,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 36,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MasterYiPassive",
+            "name": "Διπλό Χτύπημα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_doublestrike.png",
+            "ranks": 1,
+            "summary": "Ο Μάστερ Γι χτυπάει περιστασιακά δύο φορές.",
+            "description": "Ο Μάστερ Γι έχει 15% πιθανότητα να χτυπήσει δύο φορές.",
+            "markup": "Ο Μάστερ Γι έχει <number of=\"DoubleStrikeChance\" unit=\"%\">15%</number> πιθανότητα να χτυπήσει δύο φορές.",
+            "values": {
+                "DoubleStrikeChance": [
+                    15
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MasterYiAlphaStrike",
+            "name": "Χτύπημα Άλφα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_leapstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Μάνα",
+            "range": [
+                600
+            ],
+            "summary": "Ο Μάστερ Γι διασχίζει το πεδίο της μάχης με απίστευτη ταχύτητα, προκαλώντας Σωματική Ζημιά σε πολλές μονάδες που βρίσκονται στον δρόμο του. Το Χτύπημα Άλφα μπορεί να προκαλέσει Καίρια Χτυπήματα και κάνει Σωματική Ζημιά σε υπηρέτες και τέρατα. Οι βασικές επιθέσεις μειώνουν τον Χρόνο Επαναφόρτισης του Χτυπήματος Άλφα.",
+            "description": "Ο Μάστερ Γι διασχίζει το πεδίο της μάχης και χτυπά έως και 4 εχθρούς, προκαλώντας 100/150/200/250/300 (+100% Ισχύος Ικανότητας) Μαγική Ζημιά σε κάθε εχθρό, με 50% πιθανότητα να προκαλέσει 260/320/380/440/500 μπόνους Μαγική Ζημιά σε υπηρέτες και τέρατα.",
+            "markup": "Ο Μάστερ Γι διασχίζει το πεδίο της μάχης και χτυπά έως και 4 εχθρούς, προκαλώντας <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε κάθε εχθρό, με <number of=\"MonsterDamageProcChance\" times=\"100\" unit=\"%\">50%</number> πιθανότητα να προκαλέσει <magicDamage><number of=\"TotalMonsterDamage\">260/320/380/440/500</number> μπόνους Μαγική Ζημιά</magicDamage> σε υπηρέτες και τέρατα.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Μπόνους ζημιά σε τέρατα",
+                    "text": "260/320/380/440/500"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "MonsterDamageProcChance": [
+                    0.5
+                ],
+                "TotalMonsterDamage": [
+                    260,
+                    320,
+                    380,
+                    440,
+                    500
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCalc": {
+                    "text": "360/470/580/690/800 (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                360,
+                                470,
+                                580,
+                                690,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "missiles": [
+                {
+                    "spell": "Jade_MasterYiAlphaStrike",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_MasterYiAlphaStrikeBounce",
+                    "speed": 2000,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MasterYiMeditate",
+            "name": "Περισυλλογή",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus.png",
+            "ranks": 5,
+            "cooldown": [
+                35
+            ],
+            "cost": [
+                50,
+                65,
+                80,
+                95,
+                110
+            ],
+            "costText": "50/65/80/95/110 Μάνα",
+            "range": [
+                20
+            ],
+            "summary": "Ο Μάστερ Γι αναζωογονεί το σώμα του με τη δύναμη του μυαλού του. Αναπληρώνει Ζωή και δέχεται μειωμένη ζημιά για περιορισμένο χρονικό διάστημα.",
+            "description": "Ο Μάστερ Γι διοχετεύει ενέργεια και αναπληρώνει 200/350/500/650/800 (+200% Ισχύος Ικανότητας) Ζωή σε 5 δευτ. Όσο διοχετεύει ενέργεια, ο Μάστερ Γι αποκτά 100/150/200/250/300 Θωράκιση και Αντίσταση Μαγείας.",
+            "markup": "Ο Μάστερ Γι διοχετεύει ενέργεια και αναπληρώνει <healing><number of=\"TotalHeal\">200/350/500/650/800 (+200% Ισχύος Ικανότητας)</number> Ζωή</healing> σε <number of=\"Duration\">5</number> δευτ. Όσο διοχετεύει ενέργεια, ο Μάστερ Γι αποκτά <scaleArmor><number of=\"DefenseStat\">100/150/200/250/300</number> Θωράκιση</scaleArmor> και <scaleMR>Αντίσταση Μαγείας</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Ζωή που αναπληρώθηκε",
+                    "text": "200/350/500/650/800"
+                },
+                {
+                    "name": "Θωράκιση και Αντίσταση Μαγείας",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "BaseHeal": [
+                    200,
+                    350,
+                    500,
+                    650,
+                    800
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DefenseStat": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    5
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "200/350/500/650/800 (+200% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500,
+                                650,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% Ισχύος Ικανότητας",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MasterYiWujuStyle",
+            "name": "Τεχνική Γούτζου",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_sunderingstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Μάνα",
+            "range": [
+                20
+            ],
+            "summary": "Ο Μάστερ Γι τελειοποιεί την τέχνη του Γούτζου και αυξάνει παθητικά τη Ζημιά Επίθεσής του. Η ενεργοποίηση της Τεχνικής Γούτζου δίνει μπόνους Πραγματική Ζημιά στις βασικές επιθέσεις, αλλά το παθητικό μπόνους χάνεται για το διάστημα που φορτίζεται.",
+            "description": "Παθητική: Ο Μάστερ Γι αποκτά 15/20/25/30/35 Ζημιά Επίθεσης.\nΕνεργή: Ο Μάστερ Γι αποκτά 30/40/50/60/70 Ζημιά Επίθεσης για 10 δευτερόλεπτα, αλλά χάνει το παθητικό μπόνους μέχρι να λήξει ο Χρόνος Επαναφόρτισης.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Ο Μάστερ Γι αποκτά <physicalDamage><number of=\"PassiveAD\">15/20/25/30/35</number> Ζημιά Επίθεσης</physicalDamage>.<br><br><spellActive>Ενεργή:</spellActive> Ο Μάστερ Γι αποκτά <physicalDamage><number of=\"PassiveAD\" times=\"2\">30/40/50/60/70</number> Ζημιά Επίθεσης</physicalDamage> για <number of=\"Duration\">10</number> δευτερόλεπτα, αλλά χάνει το παθητικό μπόνους μέχρι να λήξει ο Χρόνος Επαναφόρτισης.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά Επίθεσης",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    10
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ],
+                "PassiveAD": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MasterYiHighlander",
+            "name": "Χαϊλάντερ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus2.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                1
+            ],
+            "summary": "Ο Μάστερ Γι κινείται με ασύγκριτη ευελιξία, αυξάνοντας προσωρινά την Ταχύτητα Κίνησης και Επίθεσής του, ενώ παράλληλα γίνεται άτρωτος σε όλες τις επιδράσεις Επιβράδυνσης. Όσο η ικανότητα είναι ενεργή, οι εκτελέσεις Ηρώων ή οι βοήθειες αυξάνουν τη διάρκεια του Χαϊλάντερ. Μειώνει παθητικά τον Χρόνο Επαναφόρτισης των υπολοίπων ικανοτήτων του με κάθε εκτέλεση ή βοήθεια.",
+            "description": "Αυξάνει την Ταχύτητα Κίνησης του Μάστερ Γι κατά 40% και την Ταχύτητα Επίθεσης κατά 40/60/80%, ενώ του δίνει ανοσία σε όλες τις επιδράσεις Επιβράδυνσης για 8/10/12 δευτερόλεπτα.\nΌσο είναι ενεργή η ικανότητα, οι εκτελέσεις Ηρώων ανανεώνουν όλους τους Χρόνους Επαναφόρτισης του Μάστερ Γι (οι βοήθειες μειώνουν τους βασικούς Χρόνους Επαναφόρτισης κατά το ήμισυ).",
+            "markup": "Αυξάνει την <speed>Ταχύτητα Κίνησης</speed> του Μάστερ Γι κατά <number of=\"RMSBonus\" times=\"100\" unit=\"%\">40%</number> και την <attackSpeed>Ταχύτητα Επίθεσης</attackSpeed> κατά <number of=\"RASBonus\" times=\"100\" unit=\"%\">40/60/80%</number>, ενώ του δίνει ανοσία σε όλες τις επιδράσεις Επιβράδυνσης για <number of=\"RDuration\">8/10/12</number> δευτερόλεπτα. <br><br>Όσο είναι ενεργή η ικανότητα, οι εκτελέσεις Ηρώων ανανεώνουν όλους τους Χρόνους Επαναφόρτισης του Μάστερ Γι (οι βοήθειες μειώνουν τους βασικούς Χρόνους Επαναφόρτισης κατά το ήμισυ).",
+            "levelUp": [
+                {
+                    "name": "Ταχύτητα Επίθεσης",
+                    "text": "40/60/80%"
+                },
+                {
+                    "name": "Διάρκεια",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "RDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "RMSBonus": [
+                    0.4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Αυτόματες Επιθέσεις",
+        "Σούπερ Carry"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,831 @@
+{
+    "id": 78,
+    "alias": "Poppy",
+    "name": "Poppy",
+    "title": "Çekicin Muhafızı",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/78.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 5,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 4,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 610,
+        "healthPerLevel": 110,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PoppyPassive",
+            "name": "Demir Elçi",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_passive.png",
+            "ranks": 1,
+            "summary": "Poppy'nin fırlattığı kalkanı hedeften seker. Poppy kalkanını yerden alarak geçici bir koruma kazanabilir.",
+            "description": "Her 16/12/8 (Seviye 1/7/13) saniyede bir Poppy bir sonraki saldırısında kalkanını atarak 350 Menzil kazanır ve fazladan 20–180 (Seviye 1–18) Büyü Hasarı verir. Kalkan hedefin üstünden sekerek yakındaki bir konuma düşer. Poppy kalkanını yerden alarak 11–20% (Seviye 1–18) azami can Kalkan kazanabilir ve rakipler kalkanın üstüne basarak onu yok edebilir.\nPoppy hedefini katlederse, kalkan otomatik olarak ona geri döner.",
+            "markup": "Her <number of=\"ActualCooldown\">16/12/8 (Seviye 1/7/13)</number> saniyede bir Poppy bir sonraki saldırısında kalkanını atarak <number of=\"BonusRange\">350</number> Menzil kazanır ve fazladan <magicDamage><number of=\"TotalDamage\">20–180 (Seviye 1–18)</number> Büyü Hasarı</magicDamage> verir. Kalkan hedefin üstünden sekerek yakındaki bir konuma düşer. Poppy kalkanını yerden alarak <shield><number of=\"ShieldValue\">11–20% (Seviye 1–18) azami can</number> Kalkan</shield> kazanabilir ve rakipler kalkanın üstüne basarak onu yok edebilir.<br><br>Poppy hedefini katlederse, kalkan otomatik olarak ona geri döner.",
+            "values": {
+                "BonusRange": [
+                    350
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldPickUpTime": [
+                    4
+                ]
+            },
+            "formulas": {
+                "ActualCooldown": {
+                    "text": "16/12/8 (Seviye 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "11–20% (Seviye 1–18) azami can",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "11–20% (Seviye 1–18) azami can",
+                            "levels": [
+                                0.11,
+                                0.115294,
+                                0.120588,
+                                0.125882,
+                                0.131176,
+                                0.136471,
+                                0.141765,
+                                0.147059,
+                                0.152353,
+                                0.157647,
+                                0.162941,
+                                0.168235,
+                                0.173529,
+                                0.178824,
+                                0.184118,
+                                0.189412,
+                                0.194706,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20–180 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                29.4118,
+                                38.8235,
+                                48.2353,
+                                57.6471,
+                                67.0588,
+                                76.4706,
+                                85.8824,
+                                95.2941,
+                                104.706,
+                                114.118,
+                                123.529,
+                                132.941,
+                                142.353,
+                                151.765,
+                                161.176,
+                                170.588,
+                                180
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "PoppyPassiveAttack",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "PoppyPassiveBounce",
+                    "movement": "time",
+                    "travelTime": 1,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "PoppyPassiveKillBounce",
+                    "speed": 1600,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "PoppyQ",
+            "name": "Sarsan Çekiç",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 Mana",
+            "range": [
+                430
+            ],
+            "summary": "Poppy çekicini sallayıp, hasar verir ve rakipleri yavaşlatarak kısa bir süre sonra patlayan bir alan oluşturur.",
+            "description": "Poppy çekicini yere savurarak 30/55/80/105/130 (+75% ilave SG) artı hedefin azami canının %7/7.5/8/8.5/9 kadarına eşdeğer miktarda fiziksel hasar verir ve zeminde yarıklar oluşturur.\nYarıklar rakipleri 20/23/26/29/32% (+0.8% / 100 ilave can) yavaşlatır ve 1 saniyenin ardından patlayarak 30/55/80/105/130 (+75% ilave SG) artı azami canın %7/7.5/8/8.5/9 kadarına eşdeğer miktarda fiziksel hasar verir.",
+            "details": "Yüzdelik can hasarı minyonlara ve orman canavarlarına isabet başına en fazla 70/105/140/175/210 Hasar verebilir.",
+            "markup": "Poppy çekicini yere savurarak <physicalDamage><number of=\"BaseDamage\">30/55/80/105/130 (+75% ilave SG)</number></physicalDamage> artı <physicalDamage>hedefin azami canının %<number of=\"HealthDamagePercent\">7/7.5/8/8.5/9</number> kadarına eşdeğer miktarda fiziksel hasar</physicalDamage> verir ve zeminde yarıklar oluşturur. <br><br>Yarıklar rakipleri <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20/23/26/29/32% (+0.8% / 100 ilave can)</number> <status>yavaşlatır</status> ve <number of=\"DelayBetweenTwoHits\">1</number> saniyenin ardından patlayarak <physicalDamage><number of=\"BaseDamage\">30/55/80/105/130 (+75% ilave SG)</number></physicalDamage> artı <physicalDamage>azami canın %<number of=\"HealthDamagePercent\">7/7.5/8/8.5/9</number> kadarına eşdeğer miktarda fiziksel hasar</physicalDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Yüzdelik Azami Can",
+                    "text": "7/7.5/8/8.5/9%"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "20/23/26/29/32%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "35/40/45/50/55"
+                },
+                {
+                    "name": "Canavar Hasarı Sınırı",
+                    "text": "70/105/140/175/210"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "BaseMoveSpeedMod": [
+                    0.2,
+                    0.23,
+                    0.26,
+                    0.29,
+                    0.32
+                ],
+                "DelayBetweenTwoHits": [
+                    1
+                ],
+                "HealthDamagePercent": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "MaxHealthDamageToNonHeroes": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "SlowDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "30/55/80/105/130 (+75% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% ilave SG",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedMod": {
+                    "text": "20/23/26/29/32% (+0.8% / 100 ilave can)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.23,
+                                0.26,
+                                0.29,
+                                0.32
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.8% / 100 ilave can",
+                            "values": [
+                                8e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PoppyW",
+            "name": "Sağlam Duruş",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "summary": "Poppy pasif olarak zırh ve büyü direnci kazanır. Bu ilaveler şampiyonun canı azaldığında artar. Poppy, Sağlam Duruş yeteneğini etkinleştirdiğinde hareket hızı kazanır ve çevresindeki rakiplerin atılma hamlelerini engeller. Atılması engellenen rakipler yavaşlar ve yere saplanır.",
+            "description": "Pasif: Poppy 16% Zırh Zırh ve 16% Büyü Direnci Büyü Direnci kazanır. Poppy'nin canı %40 değerinin altındaysa bu ilave ikiye katlanır.\nAktif: Poppy 2 saniyeliğine %40 Hareket Hızı kazanır ve etrafında rakip atılmalarını durduran bir alan oluşturur. Alanın durdurduğu rakipler 2 saniyeliğine yere saplanır, %25 yavaşlar ve 70/110/150/190/230 (+70% YG) Büyü Hasarı alır.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Poppy <scaleArmor><number of=\"BonusArmor\">16% Zırh</number> Zırh</scaleArmor> ve <scaleMR><number of=\"BonusMR\">16% Büyü Direnci</number> Büyü Direnci</scaleMR> kazanır. Poppy'nin canı %<number of=\"PassiveEmpoweredHealthPercent\" times=\"100\">40</number> değerinin altındaysa bu ilave ikiye katlanır.<br><br><spellActive>Aktif:</spellActive> Poppy <number of=\"Duration\">2</number> saniyeliğine <speed>%<number of=\"Haste\">40</number> Hareket Hızı</speed> kazanır ve etrafında rakip atılmalarını durduran bir alan oluşturur. Alanın durdurduğu rakipler <number of=\"GroundingDuration\">2</number> saniyeliğine <status>yere saplanır</status>, %<number of=\"SlowAmount\" times=\"-100\">25</number> <status>yavaşlar</status> ve <magicDamage><number of=\"InterruptDamage\">70/110/150/190/230 (+70% YG)</number> Büyü Hasarı</magicDamage> alır.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "70/110/150/190/230"
+                }
+            ],
+            "values": {
+                "DamageValue": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Duration": [
+                    2
+                ],
+                "GroundingDuration": [
+                    2
+                ],
+                "Haste": [
+                    40
+                ],
+                "KnockupDuration": [
+                    0.5
+                ],
+                "PassiveEmpoweredHealthPercent": [
+                    0.4
+                ],
+                "PassiveResistPercent": [
+                    0.16
+                ],
+                "SlowAmount": [
+                    -0.25
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "16% Zırh",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "16% Zırh",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "BonusMR": {
+                    "text": "16% Büyü Direnci",
+                    "parts": [
+                        {
+                            "by": "magic resist",
+                            "text": "16% Büyü Direnci",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "InterruptDamage": {
+                    "text": "70/110/150/190/230 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PoppyE",
+            "name": "Kahraman Hücumu",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                475
+            ],
+            "summary": "Poppy üstüne atıldığı hedefi sürükler. Eğer hedef bir duvara çarptırılırsa sersemler.",
+            "description": "Poppy bir rakibe hücum ederek 40/60/80/100/120 (+60% ilave SG) Fiziksel Hasar verir ve onu ileri taşır. Poppy rakiple birlikte bir yüzey şekline çarparsa hedef 1.6/1.7/1.8/1.9/2 saniyeliğine sersemler ve fazladan 40/60/80/100/120 (+60% ilave SG) Fiziksel Hasar alır.",
+            "markup": "Poppy bir rakibe hücum ederek <physicalDamage><number of=\"TackleDamage\">40/60/80/100/120 (+60% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir ve onu ileri taşır. Poppy rakiple birlikte bir yüzey şekline çarparsa hedef <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number> saniyeliğine <status>sersemler</status> ve fazladan <physicalDamage><number of=\"TackleDamage\">40/60/80/100/120 (+60% ilave SG)</number> Fiziksel Hasar</physicalDamage> alır.",
+            "levelUp": [
+                {
+                    "name": "Başlangıçtaki Hasar",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Duvar Hasarı",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Sersemletme Süresi",
+                    "text": "1.6/1.7/1.8/1.9/2"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "MaxEnemyPushbackDistance": [
+                    400
+                ],
+                "StunDuration": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "WallDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ]
+            },
+            "formulas": {
+                "TackleDamage": {
+                    "text": "40/60/80/100/120 (+60% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% ilave SG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PoppyR",
+            "name": "Muhafızın Hükmü",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Poppy rakipleri çok uzaklara savuran bir çekiç darbesi için yoğunlaşır.",
+            "description": "Kullanmaya Başla: Poppy 4 saniyeye kadar çekicini çevirerek kendisi %15 yavaşlatır.\nBırak: Poppy çekicini yere savurarak isabet alan ilk şampiyona ve çevredeki rakiplere 200/300/400 (+90% ilave SG) Fiziksel Hasar veren, onları merkezlerine doğru geri savuran ve uçarken hedef alınamaz hale getiren bir şok dalgası oluşturur. Menzil ve geri savurma mesafesi, güç toplama süresine bağlı olarak artar.\nPoppy çekicini güç toplamadan savurursa 100/150/200 (+45% ilave SG) Fiziksel Hasar verir ve rakipleri 1 saniyeliğine havaya savurur.",
+            "details": "Hedef alınamaz birimler, önceden etkilenmedikleri sürece rakiplerin saldırı ve yeteneklerinden etkilenmez.",
+            "markup": "<charge>Kullanmaya Başla:</charge> Poppy <number of=\"ChannelMaxDuration\">4</number> saniyeye kadar çekicini çevirerek kendisi %<number of=\"SelfSlow\">15</number> <status>yavaşlatır</status>.<br><br><release>Bırak:</release> Poppy çekicini yere savurarak isabet alan ilk şampiyona ve çevredeki rakiplere <physicalDamage><number of=\"Damage\">200/300/400 (+90% ilave SG)</number> Fiziksel Hasar</physicalDamage> veren, onları merkezlerine doğru <status>geri</status> <status>savuran</status> ve uçarken hedef alınamaz hale getiren bir şok dalgası oluşturur. Menzil ve <status>geri savurma</status> mesafesi, güç toplama süresine bağlı olarak artar.<br><br>Poppy çekicini güç toplamadan savurursa <physicalDamage><number of=\"HalfDamage\">100/150/200 (+45% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir ve rakipleri <number of=\"KnockupDurationSnap\">1</number> saniyeliğine <status>havaya savurur</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "CancelCDRefund": [
+                    30
+                ],
+                "ChannelDistanceUpdateTick": [
+                    0.25
+                ],
+                "ChannelMaxDuration": [
+                    4
+                ],
+                "DurationUntilFullyCharged": [
+                    1
+                ],
+                "KnockupDurationCharged": [
+                    2
+                ],
+                "KnockupDurationSnap": [
+                    1
+                ],
+                "MaxKnockbackDistance": [
+                    3400
+                ],
+                "SelfSlow": [
+                    15
+                ],
+                "SnapCastDamageRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/300/400 (+90% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% ilave SG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "HalfDamage": {
+                    "text": "100/150/200 (+45% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% ilave SG",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "CancelCDRefund": [
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "PoppyRMissile",
+                    "speed": 2500,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Dayanıklı",
+        "Akıncı"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0097
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

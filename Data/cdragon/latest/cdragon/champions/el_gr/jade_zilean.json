@@ -1,0 +1,484 @@
+{
+    "id": 60026,
+    "alias": "Jade_Zilean",
+    "name": "Ζίλεαν",
+    "title": "Ο Φύλακας του Χρόνου",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60026.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 14.55,
+        "armorPerLevel": 3.8,
+        "attackDamage": 51.6,
+        "attackDamagePerLevel": 3,
+        "attackRange": 600,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 451,
+        "healthPerLevel": 71,
+        "healthRegen": 1.02,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "mana": 320,
+        "manaPerLevel": 60,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 185,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ZileanPassive",
+            "name": "Ανεπτυγμένη Μάθηση",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_slow.png",
+            "ranks": 1,
+            "summary": "Ο Ζίλεαν και οι σύμμαχοί του αποκτούν επιπλέον εμπειρία.",
+            "description": "Ο Ζίλεαν και οι σύμμαχοί του λαμβάνουν 8% επιπλέον εμπειρία.\nΣυνολική μπόνους εμπειρία που δόθηκε στην ομάδα σας: @f1@.",
+            "markup": "Ο Ζίλεαν και οι σύμμαχοί του λαμβάνουν <number of=\"BonusExperiencePercent\" unit=\"%\">8%</number> επιπλέον εμπειρία.<br><br>Συνολική μπόνους εμπειρία που δόθηκε στην ομάδα σας: <scaleArmor>@f1@</scaleArmor>.",
+            "values": {
+                "BonusExperiencePercent": [
+                    8
+                ]
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ZileanQ",
+            "name": "Ωρολογιακή Βόμβα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_chronoblast.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 Μάνα",
+            "range": [
+                650
+            ],
+            "summary": "Ο Ζίλεαν τοποθετεί μια ωρολογιακή βόμβα στον στόχο του, η οποία προκαλεί ζημιά στους κοντινούς εχθρούς όταν εκραγεί.",
+            "description": "Ο Ζίλεαν τοποθετεί μια ωρολογιακή βόμβα σε έναν στόχο. Μετά από 4 δευτερόλεπτα, αυτή η βόμβα θα εκραγεί, προκαλώντας 90/145/200/260/320 (+90% Ισχύος Ικανότητας) Μαγική Ζημιά σε όλους τους κοντινούς εχθρούς.\nΗ τοποθέτηση μιας δεύτερης Ωρολογιακής Βόμβας σε έναν στόχο θα πυροδοτήσει αμέσως την πρώτη.",
+            "markup": "Ο Ζίλεαν τοποθετεί μια ωρολογιακή βόμβα σε έναν στόχο. Μετά από <number of=\"CountdownTimer\">4</number> δευτερόλεπτα, αυτή η βόμβα θα εκραγεί, προκαλώντας <magicDamage><number of=\"TotalDamage\">90/145/200/260/320 (+90% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε όλους τους κοντινούς εχθρούς.<br><br>Η τοποθέτηση μιας δεύτερης <spellName>Ωρολογιακής Βόμβας</spellName> σε έναν στόχο θα πυροδοτήσει αμέσως την πρώτη.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "90/145/200/260/320"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    260,
+                    320
+                ],
+                "CountdownTimer": [
+                    4
+                ],
+                "ExplosionRadius": [
+                    350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/145/200/260/320 (+90% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% Ισχύος Ικανότητας",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ZileanW",
+            "name": "Επιστροφή",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_recall.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                15,
+                12,
+                9,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Μάνα",
+            "range": [
+                600
+            ],
+            "summary": "Ο Ζίλεαν μειώνει όλους τους άλλους Χρόνους Επαναφόρτισής του.",
+            "description": "Ο Ζίλεαν μειώνει τους Χρόνους Επαναφόρτισης όλων των άλλων ικανοτήτων του κατά 10 δευτερόλεπτα.",
+            "markup": "Ο Ζίλεαν μειώνει τους Χρόνους Επαναφόρτισης όλων των άλλων ικανοτήτων του κατά <number of=\"CooldownRefund\">10</number> δευτερόλεπτα.",
+            "levelUp": [
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "18/15/12/9/6"
+                }
+            ],
+            "values": {
+                "CooldownRefund": [
+                    10
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ZileanE",
+            "name": "Διαστρέβλωση Χρόνου",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_haste.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Μάνα",
+            "range": [
+                650
+            ],
+            "summary": "Ο Ζίλεαν αυξάνει την Ταχύτητα Κίνησης ενός σύμμαχου Ήρωα ή επιβραδύνει έναν εχθρικό Ήρωα.",
+            "description": "Ο Ζίλεαν αυξάνει την Ταχύτητα Κίνησης ενός σύμμαχου Ήρωα ή Επιβραδύνει έναν εχθρικό Ήρωα κατά 55% για 2.5/3.25/4/4.75/5.5 δευτ.",
+            "markup": "Ο Ζίλεαν αυξάνει την <speed>Ταχύτητα Κίνησης</speed> ενός σύμμαχου Ήρωα ή <status>Επιβραδύνει</status> έναν εχθρικό Ήρωα κατά <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">55%</number> για <number of=\"Duration\">2.5/3.25/4/4.75/5.5</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Διάρκεια",
+                    "text": "2.5/3.25/4/4.75/5.5"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5,
+                    3.25,
+                    4,
+                    4.75,
+                    5.5
+                ],
+                "MoveSpeedMod": [
+                    0.55
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ZileanR",
+            "name": "Χρονομετατόπιση",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_timetwister.png",
+            "ranks": 3,
+            "cooldown": [
+                180
+            ],
+            "cost": [
+                125,
+                150,
+                175
+            ],
+            "costText": "125/150/175 Μάνα",
+            "range": [
+                900
+            ],
+            "summary": "Ο Ζίλεαν σημαδεύει τον εαυτό του ή έναν σύμμαχο Ήρωα με έναν προστατευτικό ρούνο χρόνου. Αν πρόκειται να δεχτεί θανάσιμη ζημιά, αντ' αυτού μεταφέρεται πίσω στον χρόνο και θεραπεύεται.",
+            "description": "Ο Ζίλεαν σημαδεύει τον εαυτό του ή έναν σύμμαχο Ήρωα με έναν προστατευτικό ρούνο χρόνου για 7 δευτερόλεπτα. Αν πρόκειται να δεχτεί θανάσιμη ζημιά, αντ' αυτού μεταφέρεται πίσω στον χρόνο, ανακτώντας 600/850/1100 (+200% Ισχύος Ικανότητας) Ζωή.",
+            "markup": "Ο Ζίλεαν σημαδεύει τον εαυτό του ή έναν σύμμαχο Ήρωα με έναν προστατευτικό ρούνο χρόνου για <number of=\"RDuration\">7</number> δευτερόλεπτα. Αν πρόκειται να δεχτεί θανάσιμη ζημιά, αντ' αυτού μεταφέρεται πίσω στον χρόνο, ανακτώντας <healing><number of=\"RTotalHeal\">600/850/1100 (+200% Ισχύος Ικανότητας)</number> Ζωή</healing>.",
+            "levelUp": [
+                {
+                    "name": "Θεραπεία",
+                    "text": "600/850/1100"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "125/150/175"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "RBaseHeal": [
+                    600,
+                    850,
+                    1100
+                ],
+                "RDuration": [
+                    7
+                ],
+                "ReviveStateDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "RTotalHeal": {
+                    "text": "600/850/1100 (+200% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                600,
+                                850,
+                                1100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% Ισχύος Ικανότητας",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Καταστολή Πλήθους",
+        "Προστασία συμμάχου"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.288,
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ZileanBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ZileanCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ZileanBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,633 @@
+{
+    "id": 60089,
+    "alias": "Jade_Leona",
+    "name": "Leona",
+    "title": "A sugárzó hajnal",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60089.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.1,
+        "armorPerLevel": 3.1,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 517,
+        "healthPerLevel": 87,
+        "healthRegen": 1.9699999,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 40,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeonaSunlightPassive",
+            "name": "Napfény",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasunlight.png",
+            "ranks": 1,
+            "summary": "A sebzést okozó varázslatok a Napfény jelzőjét teszik az ellenfelekre. Ha egy szövetséges hős megsebez egy megjelölt ellenfelet, a támadás felemészti a Napfény gyengítő hatását, és további sebzést okoz.",
+            "description": "A varázslatok 3.5 másodpercig a Napfény hatását alkalmazzák az ellenfelekre. Ha egy szövetséges hős ezalatt megsebez egy megjelölt ellenfelet, a támadás további 20–140 (Szint 1–18) varázssebzést okoz, és felemészti a Napfény jelzőjét.",
+            "markup": "A varázslatok <number of=\"MarkDuration\">3.5</number> másodpercig a <spellName>Napfény</spellName> hatását alkalmazzák az ellenfelekre. Ha egy szövetséges hős ezalatt megsebez egy megjelölt ellenfelet, a támadás további <magicDamage><number of=\"TotalDamage\">20–140 (Szint 1–18)</number> varázssebzést</magicDamage> okoz, és felemészti a <spellName>Napfény</spellName> jelzőjét.",
+            "values": {
+                "MarkDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20–140 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                35,
+                                35,
+                                50,
+                                50,
+                                65,
+                                65,
+                                80,
+                                80,
+                                95,
+                                95,
+                                110,
+                                110,
+                                125,
+                                125,
+                                140,
+                                140
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeonaShieldOfDaybreak",
+            "name": "A hajnalhasadás pajzsa",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonashieldofdaybreak.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                100
+            ],
+            "summary": "Leona a pajzsát használja a következő alaptámadás végrehajtásához, amellyel bónusz varázssebzést okoz, és elkábítja a célpontot.",
+            "description": "A következő alaptámadás további 40/70/100/130/160 (+30% varázserő) varázssebzést okoz, és 1 másodpercre elkábít egy ellenfelet.",
+            "markup": "A következő alaptámadás további <magicDamage><number of=\"TotalDamageTooltip\">40/70/100/130/160 (+30% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"StunDuration\">1</number> másodpercre <status>elkábít</status> egy ellenfelet.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "40/70/100/130/160 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeonaSolarBarrier",
+            "name": "Napfogyatkozás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarbarrier.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Leona felemeli pajzsát, amitől megnő a páncélja és a varázsellenállása. Ha vannak ellenséges egységek a közelben, amikor először lejár a hatóidő, ők varázssebzést szenvednek, a hatás időtartama pedig meghosszabbodik.",
+            "description": "Leona 3 másodpercre 30/40/50/60/70 páncélra és varázsellenállásra tesz szert. Amikor a hatás véget ér, a közelben tartózkodó eltalált ellenfelek 60/110/160/210/260 (+40% varázserő) varázssebzést szenvednek el, és Leona még további 3 másodpercig megtartja a bónusz páncélját és varázsellenállását.",
+            "markup": "Leona <number of=\"BuffDuration\">3</number> másodpercre <scaleArmor><number of=\"BonusARMR\">30/40/50/60/70</number> páncélra</scaleArmor> és <scaleMR>varázsellenállásra</scaleMR> tesz szert. Amikor a hatás véget ér, a közelben tartózkodó eltalált ellenfelek <magicDamage><number of=\"TotalDamageTooltip\">60/110/160/210/260 (+40% varázserő)</number> varázssebzést</magicDamage> szenvednek el, és Leona még további <number of=\"BuffDuration\">3</number> másodpercig megtartja a bónusz <scaleArmor>páncélját</scaleArmor> és <scaleMR>varázsellenállását</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Páncél és varázsellenállás",
+                    "text": "30/40/50/60/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BonusARMR": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "Damage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/110/160/210/260 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeonaZenithBlade",
+            "name": "Fénypenge",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonazenithblade.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                875
+            ],
+            "summary": "Leona a kardját formázó napsugarakat küld a kijelölt irányba, amelyek varázssebzést okoznak az útjukba kerülő ellenfeleknek. Az utolsóként eltalált ellenséges hős egy rövid időre mozgásképtelenné válik, és Leona odaugrik hozzá.",
+            "description": "60/100/140/180/220 (+40% varázserő) varázssebzést okoz minden ellenfélnek egy vonal mentén. Az utolsóként eltalált ellenséges hős egy rövid időre mozgásképtelenné válik, és Leona odaugrik hozzá.",
+            "markup": "<magicDamage><number of=\"TotalDamageTooltip\">60/100/140/180/220 (+40% varázserő)</number> varázssebzést</magicDamage> okoz minden ellenfélnek egy vonal mentén. Az utolsóként eltalált ellenséges hős egy rövid időre <status>mozgásképtelenné válik</status>, és Leona odaugrik hozzá.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/100/140/180/220 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeonaZenithBladeMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeonaSolarFlare",
+            "name": "Napkitörés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarflare.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Leona egy napenergia-sugarat hív le az égből, amely megsebzi a hatóterületén tartózkodókat. A terület közepén tartózkodó ellenfelek elkábulnak, a szélén lévők pedig lelassulnak.",
+            "description": "Egy ragyogó napenergia-sugarat hív le, ami 150/250/350 (+80% varázserő) varázssebzést okoz, és 1.5 másodpercre 80%-kal lelassítja az ellenfeleket. A sugár közepén álló ellenfelek elkábulnak.",
+            "markup": "Egy ragyogó napenergia-sugarat hív le, ami <magicDamage><number of=\"ExplosionCalculatedDamage\">150/250/350 (+80% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"CCDuration\">1.5</number> másodpercre <number of=\"SlowPercent\" unit=\"%\">80%</number>-kal <status>lelassítja</status> az ellenfeleket. A sugár közepén álló ellenfelek <status>elkábulnak</status>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "90/75/60"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "100/150/200"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    100
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "ExplosionAPRatio": [
+                    0.8
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "OnHitAPRatio": [
+                    0.15
+                ],
+                "OnHitBaseDamage": [
+                    30,
+                    40,
+                    50
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitStacks": [
+                    3,
+                    4,
+                    5
+                ],
+                "SlowPercent": [
+                    80
+                ]
+            },
+            "formulas": {
+                "ExplosionCalculatedDamage": {
+                    "text": "150/250/350 (+80% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{f4c90e5c}": {
+                    "text": "30/40/50 (+15% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% varázserő",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Kezdeményező",
+        "Tömegirányítás"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeonaCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

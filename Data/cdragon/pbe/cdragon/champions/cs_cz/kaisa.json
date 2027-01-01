@@ -1,0 +1,1509 @@
+{
+    "id": 145,
+    "alias": "Kaisa",
+    "name": "Kai'Sa",
+    "title": "Dcera Prázdnoty",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/145.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.8,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 102,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 345,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaisaPassive",
+            "name": "Druhá kůže",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_passive.png",
+            "ranks": 1,
+            "summary": "Kai'Siny základní útoky nasčítávají stupně Plazmy, čímž způsobí zvyšující se bonusové magické poškození. S nasčítáváním Plazmy mohou pomoci i spojenci svými znehybňujícími efekty. Kai'Sa si navíc pořizováním předmětů vylepšuje základní schopnosti, které tak získají další mocné efekty.",
+            "description": "Kai'Siny útoky nasčítávají na 4 sek. stupně Plazmatu a způsobují dodatečné magické poškození ve výši 4–30 (Úroveň 1–18) (+12% SS) bodů plus 1–8 (Úroveň 1–18) (+3% SS) bodů za každý stupeň. Útokem na nepřítele s 4 stupni dojde ke spotřebování Plazmatu a způsobení magického poškození ve výši 15% (+6% / 100 SS) chybějícího zdraví. Okolní spojenci přidávají šampionům, které znehybní, stupně Plazmatu (1 za znehybnění).\nKai'Sin oblek vylepšuje její základní schopnosti v závislosti na získaných atributech.\nIkacijský déšť: @f1.1@/100 bonusového útočného poškození\nPátrač Prázdnoty: @f2.1@/100 síly schopností\nSupernabití: @f3.1@/100% bonusové rychlosti útoků",
+            "details": "Příšerám způsobí spotřebování Plazmatu maximálně 400 bodů magického poškození.\nDo postupu pro vyvinutí Ikacijského deště a Supernabití se započítávají hodnoty útočného poškození a rychlosti útoků získané postupem po úrovních.",
+            "markup": "Kai'Siny útoky nasčítávají na <number of=\"PDuration\">4</number> sek. stupně <keywordMajor>Plazmatu</keywordMajor> a způsobují dodatečné <magicDamage>magické poškození ve výši <number of=\"PBaseDamage\">4–30 (Úroveň 1–18) (+12% SS)</number> bodů plus <number of=\"PCurrentPerStackDamage\">1–8 (Úroveň 1–18) (+3% SS)</number> bodů za každý stupeň</magicDamage>. Útokem na nepřítele s <number of=\"PMaxStacks\">4</number> stupni dojde ke spotřebování <keywordMajor>Plazmatu</keywordMajor> a způsobení <magicDamage>magického poškození ve výši <number of=\"PExecutePercentage\" times=\"100\" unit=\"%\">15% (+6% / 100 SS)</number> chybějícího zdraví</magicDamage>. Okolní spojenci přidávají šampionům, které <status>znehybní</status>, stupně Plazmatu (<number of=\"PAllyStacks\">1</number> za znehybnění).<br><br>Kai'Sin oblek vylepšuje její základní schopnosti v závislosti na získaných atributech.<br><spellName>Ikacijský déšť</spellName>: <physicalDamage>@f1.1@/<number of=\"KaisaQ:ADThreshold\">100</number> bonusového útočného poškození</physicalDamage><br><spellName>Pátrač Prázdnoty</spellName>: <scaleAP>@f2.1@/<number of=\"KaisaW:APThreshold\">100</number> síly schopností</scaleAP><br><spellName>Supernabití</spellName>: <attackSpeed>@f3.1@/<number of=\"KaisaE:EvolutionAttackSpeedThreshold\" unit=\"%\">100%</number> bonusové rychlosti útoků</attackSpeed>",
+            "values": {
+                "PAPRatioBase": [
+                    0.12
+                ],
+                "PAPRatioPerStack": [
+                    0.03
+                ],
+                "PAllyStacks": [
+                    1
+                ],
+                "PCoefficient": [
+                    0.25
+                ],
+                "PDamageCap": [
+                    400
+                ],
+                "PDuration": [
+                    4
+                ],
+                "PExecuteAPRatio": [
+                    0.0006
+                ],
+                "PExecuteRatio": [
+                    0.15
+                ],
+                "PMaxStacks": [
+                    4
+                ],
+                "PTotalDamageMultiplier_ForModesBalance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "KaisaE:EvolutionAttackSpeedThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "KaisaQ:ADThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "KaisaW:APThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "PBaseDamage": {
+                    "text": "4–30 (Úroveň 1–18) (+12% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% SS",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "PCurrentPerStackDamage": {
+                    "text": "1–8 (Úroveň 1–18) (+3% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.41176,
+                                1.82353,
+                                2.23529,
+                                2.64706,
+                                3.05882,
+                                3.47059,
+                                3.88235,
+                                4.29412,
+                                4.70588,
+                                5.11765,
+                                5.52941,
+                                5.94118,
+                                6.35294,
+                                6.76471,
+                                7.17647,
+                                7.58824,
+                                8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% SS",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "PExecutePercentage": {
+                    "text": "15% (+6% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 SS",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1.1",
+                "f2.1",
+                "f3.1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KaisaPAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KaisaQ",
+            "name": "Ikacijský déšť",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Kai'Sa vystřelí roj projektilů, které se automaticky zaměří na cíle v jejím okolí.\nŽivoucí zbraň: Ikacijský déšť se vylepší a střílí více projektilů.",
+            "description": "Kai'Sa vystřelí salvu 6 projektilů, které se rozletí na okolní nepřátele. Každá střela způsobí 35/50/65/80/95 (+15% SS) (+55% bonusového ÚP) bodů fyzického poškození, maximálně 78.75/112.5/146.25/180/213.75 (+33.75% SS) (+123.75% bonusového ÚP). Dodatečné střely, které zasáhnou šampiony nebo příšery, způsobí 25% poškození.\nVyvinutí: Kai'Sa vystřelí salvu celkem 12 projektilů.\nAktuálně: @f11.1@/100 bonusového útočného poškození",
+            "details": "Poskoci, kteří mají méně než 35% zdraví, utrpí 200% poškození.",
+            "markup": "Kai'Sa vystřelí salvu <number of=\"QTotalMissiles2\">6</number> projektilů, které se rozletí na okolní nepřátele. Každá střela způsobí <physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% SS) (+55% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>, maximálně <number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% SS) (+123.75% bonusového ÚP)</number>. Dodatečné střely, které zasáhnou šampiony nebo příšery, způsobí <number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number> poškození.<br><br><keywordMajor>Vyvinutí</keywordMajor>: Kai'Sa vystřelí salvu celkem <number of=\"QTotalMissiles7\">12</number> projektilů.<br>Aktuálně: <physicalDamage>@f11.1@/<number of=\"ADThreshold\">100</number> bonusového útočného poškození</physicalDamage>",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Poškození každým projektilem",
+                    "text": "35/50/65/80/95"
+                }
+            ],
+            "values": {
+                "ADThreshold": [
+                    100
+                ],
+                "APRatio": [
+                    0.15
+                ],
+                "BaseDamage": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "BaseDamage1": [
+                    35,
+                    40,
+                    65,
+                    80,
+                    95
+                ],
+                "BonusADRatio": [
+                    0.55
+                ],
+                "ExtraHitReduction": [
+                    0.25
+                ],
+                "MaxDamage": [
+                    78.75,
+                    112.5,
+                    146.25,
+                    180,
+                    213.75
+                ],
+                "MaxDamageEvolved": [
+                    131.25,
+                    187.5,
+                    243.75,
+                    300,
+                    356.25
+                ],
+                "MaxDamageEvolvedNL": [
+                    187.5,
+                    243.75,
+                    300,
+                    356.25,
+                    412.5
+                ],
+                "MaxDamageNL": [
+                    112.5,
+                    146.25,
+                    180,
+                    213.75,
+                    247.5
+                ],
+                "MinionDamageMultiplier": [
+                    2
+                ],
+                "MinionHPThreshold": [
+                    0.35
+                ],
+                "QTotalMissiles2": [
+                    6
+                ],
+                "QTotalMissiles7": [
+                    12
+                ]
+            },
+            "formulas": {
+                "MaxDamageDisplay": {
+                    "text": "78.75/112.5/146.25/180/213.75 (+33.75% SS) (+123.75% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                78.75,
+                                112.5,
+                                146.25,
+                                180,
+                                213.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33.75% SS",
+                            "values": [
+                                0.3375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "123.75% bonusového ÚP",
+                            "values": [
+                                1.2375
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTotal": {
+                    "text": "78.75/112.5/146.25/180/213.75 (+33.75% SS) (+123.75% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                78.75,
+                                112.5,
+                                146.25,
+                                180,
+                                213.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33.75% SS",
+                            "values": [
+                                0.3375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "123.75% bonusového ÚP",
+                            "values": [
+                                1.2375
+                            ]
+                        }
+                    ]
+                },
+                "TotalIndividualMissileDamage": {
+                    "text": "35/50/65/80/95 (+15% SS) (+55% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SS",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% bonusového ÚP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{b2bd0d2f}": {
+                    "text": "131.25/187.5/243.75/300/356.25 (+56.25% SS) (+206.25% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                131.25,
+                                187.5,
+                                243.75,
+                                300,
+                                356.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "56.25% SS",
+                            "values": [
+                                0.5625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "206.25% bonusového ÚP",
+                            "values": [
+                                2.0625
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageDisplay": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% SS) (+146.25% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% SS",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% bonusového ÚP",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTotal": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% SS) (+146.25% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% SS",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% bonusového ÚP",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalIndividualMissileDamage": {
+                            "text": "35/50/65/80/95 (+15% SS) (+65% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% SS",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% bonusového ÚP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b2bd0d2f}": {
+                            "text": "131.25/187.5/243.75/300/356.25 (+56.25% SS) (+243.75% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        131.25,
+                                        187.5,
+                                        243.75,
+                                        300,
+                                        356.25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "56.25% SS",
+                                    "values": [
+                                        0.5625
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "243.75% bonusového ÚP",
+                                    "values": [
+                                        2.4375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kai'Sa vystřelí salvu 6 projektilů, které se rozletí na okolní nepřátele. Každá střela způsobí 35/50/65/80/95 (+15% SS) (+65% bonusového ÚP) bodů fyzického poškození, maximálně 78.75/112.5/146.25/180/213.75 (+33.75% SS) (+146.25% bonusového ÚP). Dodatečné střely, které zasáhnou šampiony nebo příšery, způsobí 25% poškození.\nVyvinutí: Kai'Sa vystřelí salvu celkem 12 projektilů.\nAktuálně: @f11.1@/100 bonusového útočného poškození",
+                    "markup": "Kai'Sa vystřelí salvu <number of=\"QTotalMissiles2\">6</number> projektilů, které se rozletí na okolní nepřátele. Každá střela způsobí <physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% SS) (+65% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>, maximálně <number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% SS) (+146.25% bonusového ÚP)</number>. Dodatečné střely, které zasáhnou šampiony nebo příšery, způsobí <number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number> poškození.<br><br><keywordMajor>Vyvinutí</keywordMajor>: Kai'Sa vystřelí salvu celkem <number of=\"QTotalMissiles7\">12</number> projektilů.<br>Aktuálně: <physicalDamage>@f11.1@/<number of=\"ADThreshold\">100</number> bonusového útočného poškození</physicalDamage>"
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageDisplay": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% SS) (+146.25% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% SS",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% bonusového ÚP",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTotal": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% SS) (+146.25% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% SS",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% bonusového ÚP",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalIndividualMissileDamage": {
+                            "text": "35/50/65/80/95 (+15% SS) (+65% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% SS",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% bonusového ÚP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b2bd0d2f}": {
+                            "text": "131.25/187.5/243.75/300/356.25 (+56.25% SS) (+243.75% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        131.25,
+                                        187.5,
+                                        243.75,
+                                        300,
+                                        356.25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "56.25% SS",
+                                    "values": [
+                                        0.5625
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "243.75% bonusového ÚP",
+                                    "values": [
+                                        2.4375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kai'Sa vystřelí salvu 6 projektilů, které se rozletí na okolní nepřátele. Každá střela způsobí 35/50/65/80/95 (+15% SS) (+65% bonusového ÚP) bodů fyzického poškození, maximálně 78.75/112.5/146.25/180/213.75 (+33.75% SS) (+146.25% bonusového ÚP). Dodatečné střely, které zasáhnou šampiony nebo příšery, způsobí 25% poškození.\nVyvinutí: Kai'Sa vystřelí salvu celkem 12 projektilů.\nAktuálně: @f11.1@/100 bonusového útočného poškození",
+                    "markup": "Kai'Sa vystřelí salvu <number of=\"QTotalMissiles2\">6</number> projektilů, které se rozletí na okolní nepřátele. Každá střela způsobí <physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% SS) (+65% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>, maximálně <number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% SS) (+146.25% bonusového ÚP)</number>. Dodatečné střely, které zasáhnou šampiony nebo příšery, způsobí <number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number> poškození.<br><br><keywordMajor>Vyvinutí</keywordMajor>: Kai'Sa vystřelí salvu celkem <number of=\"QTotalMissiles7\">12</number> projektilů.<br>Aktuálně: <physicalDamage>@f11.1@/<number of=\"ADThreshold\">100</number> bonusového útočného poškození</physicalDamage>"
+                }
+            },
+            "live": [
+                "f11.1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KaisaQLeftMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile5",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile6",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile5",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile6",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KaisaW",
+            "name": "Pátrač Prázdnoty",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18.5,
+                17,
+                15.5,
+                14
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                3000
+            ],
+            "summary": "Kai'Sa vystřelí dalekonosnou raketu, která označí nepřátele její pasivní schopností.\nŽivoucí zbraň: Pátrač Prázdnoty se vylepší, díky čemuž aplikuje více stupňů pasivní schopnosti a při zásahu šampiona se schopnosti zkrátí přebíjecí doba.",
+            "description": "Kai'Sa vystřelí výboj Prázdnoty, který prvnímu zasaženému nepříteli způsobí 30/55/80/105/130 (+130% ÚP) (+45% SS) bodů magického poškození a přidá mu 2 stupně Plazmatu. Zároveň na 4 sek. poskytne pravé vidění na tohoto nepřítele.\nVyvinutí: Kai'Sa aplikuje 3 stupně Plazmatu a zasažením šampiona se zkrátí přebíjecí doba této schopnosti o 75%.\nAktuálně: @f2.1@/100 síly schopností",
+            "details": "Plazma aplikované touto schopností způsobuje poškození z Druhé kůže.",
+            "markup": "Kai'Sa vystřelí výboj Prázdnoty, který prvnímu zasaženému nepříteli způsobí <magicDamage><number of=\"TotalDamage\">30/55/80/105/130 (+130% ÚP) (+45% SS)</number> bodů magického poškození</magicDamage> a přidá mu <number of=\"PassiveStacksToApply4\">2</number> stupně <keywordMajor>Plazmatu</keywordMajor>. Zároveň na <number of=\"KaisaPassive:PDuration\">4</number> sek. poskytne <keywordStealth>pravé vidění</keywordStealth> na tohoto nepřítele.<br><br><keywordMajor>Vyvinutí</keywordMajor>: Kai'Sa aplikuje <number of=\"PassiveStacksToApply5\">3</number> stupně <keywordMajor>Plazmatu</keywordMajor> a zasažením šampiona se zkrátí přebíjecí doba této schopnosti o <number of=\"CDRefund\" unit=\"%\">75%</number>.<br>Aktuálně: <scaleAP>@f2.1@/<number of=\"APThreshold\">100</number> síly schopností</scaleAP>",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "20/18.5/17/15.5/14"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APThreshold": [
+                    100
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "CDRefund": [
+                    75
+                ],
+                "PassiveStacksToApply4": [
+                    2
+                ],
+                "PassiveStacksToApply5": [
+                    3
+                ]
+            },
+            "formulas": {
+                "KaisaPassive:PDuration": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+130% ÚP) (+45% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "130% ÚP",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SS",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1"
+            ],
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "KaisaW",
+                    "speed": 1750,
+                    "width": 100,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KaisaE",
+            "name": "Supernabití",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Kai'Sa si na chvíli zvýší rychlost pohybu a poté rychlost útoků.\nŽivoucí zbraň: Supernabití se vylepší a poskytuje na chvíli neviditelnost.",
+            "description": "Kai'Sa nasává do svého těla energii Prázdnoty. Během nabíjení získá 55/60/65/70/75% (+55/60/65/70/75% × bonusová rychlost útoků) k rychlosti pohybu a efekt Duch. Po nabití získá na 4 sek. 40/50/60/70/80% k rychlosti útoků.\nÚtoky zkracují přebíjecí dobu této schopnosti o 0.5 sek.\nVyvinutí: Kai'Sa se také stane na 0.5 sek. neviditelnou.\nAktuálně: @f10.1@/100% bonusové rychlosti útoků",
+            "details": "Jednotky s efektem Duch mohou procházet ostatními jednotkami.\nNeviditelné jednotky mohou odhalit pouze věže a pravé vidění.\nDoba nabíjení se zkracuje v závislosti na rychlosti útoků (aktuálně: 1.2 (-0.4 × rychlost útoků)).",
+            "markup": "Kai'Sa nasává do svého těla energii Prázdnoty. Během nabíjení získá <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">55/60/65/70/75% (+55/60/65/70/75% × bonusová rychlost útoků)</number> k rychlosti pohybu</speed> a efekt Duch. Po nabití získá na <number of=\"ASDuration\">4</number> sek. <attackSpeed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> k rychlosti útoků</attackSpeed>.<br><br>Útoky zkracují přebíjecí dobu této schopnosti o <number of=\"CDRefundPerAuto\">0.5</number> sek.<br><br><keywordMajor>Vyvinutí</keywordMajor>: Kai'Sa se také stane na <number of=\"StealthDuration\">0.5</number> sek. <keywordStealth>neviditelnou</keywordStealth>.<br>Aktuálně: <attackSpeed>@f10.1@/<number of=\"EvolutionAttackSpeedThreshold\" unit=\"%\">100%</number> bonusové rychlosti útoků</attackSpeed>",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "16/14.5/13/11.5/10"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "55/60/65/70/75%"
+                },
+                {
+                    "name": "Rychlost útoků",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "ASDuration": [
+                    4
+                ],
+                "AttackSpeedBonus": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "CDRefundPerAuto": [
+                    0.5
+                ],
+                "ChargeDurationSeconds": [
+                    1.2
+                ],
+                "ChargeMSDebuff": [
+                    0.55,
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75
+                ],
+                "EvolutionAttackSpeedThreshold": [
+                    100
+                ],
+                "MinimumChargeDuration": [
+                    0.6
+                ],
+                "StealthDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalCastTime": {
+                    "text": "1.2 (-0.4 × rychlost útoků)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "attack speed",
+                            "text": "-0.4 × rychlost útoků",
+                            "values": [
+                                -0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalMovespeed": {
+                    "text": "55/60/65/70/75% (+55/60/65/70/75% × bonusová rychlost útoků)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.55,
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "55/60/65/70/75% × bonusová rychlost útoků",
+                            "values": [
+                                0.55,
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f10.1"
+            ],
+            "castTime": 1.5,
+            "missiles": [
+                {
+                    "spell": "KaisaEAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack2",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack3",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack4",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack5",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack2",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack3",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack4",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack5",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEPAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KaisaR",
+            "name": "Instinkt zabijáka",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                100,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "Kai'Sa přisprintuje do blízkosti nepřátelského šampiona.",
+            "description": "Kai'Sa se přenese do blízkosti nepřátelského šampiona označeného Plazmatem a získá na 2 sek. štít o síle 100/150/200 (+90/135/180% ÚP) (+120% SS) bodů.",
+            "markup": "Kai'Sa se přenese do blízkosti nepřátelského šampiona označeného <keywordMajor>Plazmatem</keywordMajor> a získá na <number of=\"RShieldDuration\">2</number> sek. <shield>štít o síle <number of=\"RCalculatedShieldValue\">100/150/200 (+90/135/180% ÚP) (+120% SS)</number> bodů</shield>.",
+            "levelUp": [
+                {
+                    "name": "Dosah",
+                    "text": "2000/2500/3000"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "130/100/70"
+                },
+                {
+                    "name": "Síla štítu",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Závislost na útočném poškození",
+                    "text": "90/135/180%"
+                }
+            ],
+            "values": {
+                "RAPRatio": [
+                    1.2
+                ],
+                "RBaseValue": [
+                    100,
+                    150,
+                    200
+                ],
+                "RRange": [
+                    2000,
+                    2500,
+                    3000
+                ],
+                "RShieldDuration": [
+                    2
+                ],
+                "RTotalADRatio": [
+                    0.9,
+                    1.35,
+                    1.8
+                ]
+            },
+            "formulas": {
+                "RCalculatedShieldValue": {
+                    "text": "100/150/200 (+90/135/180% ÚP) (+120% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90/135/180% ÚP",
+                            "values": [
+                                0.9,
+                                1.35,
+                                1.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% SS",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Výpady",
+        "Automatický útok"
+    ],
+    "since": "8.5",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0878
+        }
+    ],
+    "attack": {
+        "castTime": 0.25012806,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KaisaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.552,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack2",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack3",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack4",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack5",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack2",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack3",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack4",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack5",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaPAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEPAttack",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

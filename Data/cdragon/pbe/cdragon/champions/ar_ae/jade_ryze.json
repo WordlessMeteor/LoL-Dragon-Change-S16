@@ -1,0 +1,625 @@
+{
+    "id": 60013,
+    "alias": "Jade_Ryze",
+    "name": "رايز",
+    "title": "الساحر المارق",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60013.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 18.9,
+        "armorPerLevel": 3.9,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.112,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 86,
+        "healthRegen": 0.98,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 55,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RyzePassive",
+            "name": "إتقان الخبايا",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_spellstrike.png",
+            "ranks": 1,
+            "summary": "تقلص قدرات رايز فترات تبريد جميع القدرات الأخرى.",
+            "description": "تقلص قدرات رايز فترة تبريد جميع القدرات الأخرى بمقدار 1ث.",
+            "markup": "تقلص قدرات رايز فترة تبريد جميع القدرات الأخرى بمقدار <number of=\"CooldownPerSpell\">1</number>ث.",
+            "values": {
+                "CooldownPerSpell": [
+                    1
+                ]
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RyzeQ",
+            "name": "الحمل الزائد",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_overload.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                600
+            ],
+            "summary": "تأثير كامن: يكسب رايز تقليص فترة التبريد بشكل دائم.\nتأثير نشط: يطلق رايز كرة من الطاقة، فيلحق ضرر سحر بهدفه.",
+            "description": "تأثير كامن: يكسب رايز تقليص فترة تبريد بنسبة 2/4/6/8/10% بشكل دائم.\nتأثير نشط: يطلق رايز كرة من الطاقة، فيلحق 60/85/110/135/160 (+40% قوة القدرة) (+6.5% المانا القصوى) ضرر سحر بهدفه.",
+            "markup": "<spellPassive>تأثير كامن</spellPassive>: يكسب رايز تقليص فترة تبريد بنسبة <number of=\"PassiveCooldown\" times=\"100\" unit=\"%\">2/4/6/8/10%</number> بشكل دائم.<br><br><spellActive>تأثير نشط</spellActive>: يطلق رايز كرة من الطاقة، فيلحق <magicDamage><number of=\"DamageCalc\">60/85/110/135/160 (+40% قوة القدرة) (+6.5% المانا القصوى)</number> ضرر سحر</magicDamage> بهدفه.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "تقليص فترة التبريد",
+                    "text": "2/4/6/8/10%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "PassiveCooldown": [
+                    0.02,
+                    0.04,
+                    0.06,
+                    0.08,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/85/110/135/160 (+40% قوة القدرة) (+6.5% المانا القصوى)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "6.5% المانا القصوى",
+                            "values": [
+                                0.065
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_RyzeQ",
+                    "speed": 1400,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RyzeW",
+            "name": "سجن الرون",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_poweroverwhelming.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 المانا",
+            "range": [
+                615
+            ],
+            "summary": "يسجن رايز عدوًا بشكلٍ سحري، فيقوم بتثبيته ويلحق به ضرر سحر.",
+            "description": "يسجن رايز عدوًا بشكلٍ سحري، فيقوم بتثبيته لمدة 0.75/1/1.25/1.5/1.75ث ويلحق به 60/95/130/165/200 (+60% قوة القدرة) (+4.5% المانا القصوى) ضرر سحر.",
+            "markup": "يسجن رايز عدوًا بشكلٍ سحري، فيقوم <status>بتثبيته</status> لمدة <number of=\"CCDuration\">0.75/1/1.25/1.5/1.75</number>ث ويلحق به <magicDamage><number of=\"DamageCalc\">60/95/130/165/200 (+60% قوة القدرة) (+4.5% المانا القصوى)</number> ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "فترة التثبيت",
+                    "text": "0.75/1/1.25/1.5/1.75"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "CCDuration": [
+                    0.75,
+                    1,
+                    1.25,
+                    1.5,
+                    1.75
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/95/130/165/200 (+60% قوة القدرة) (+4.5% المانا القصوى)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "4.5% المانا القصوى",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RyzeE",
+            "name": "تدفق التعويذة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_lightningflux.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 المانا",
+            "range": [
+                615
+            ],
+            "summary": "يطلق رايز صاعقة سحرية من الفوضى يمكنها الارتداد بين الأعداء، فتلحق ضرر سحر وتقلص مقاومة السحر لديهم.",
+            "description": "يطلق رايز صاعقة سحرية من الفوضى يمكنها الارتداد بين الأعداء وبينه حتى 5 من المرات، فتلحق 50/70/90/110/130 (+35% قوة القدرة) (+1% المانا القصوى) ضرر سحر وتقلص مقاومة السحر لديهم بمقدار 12/15/18/21/24.",
+            "markup": "يطلق رايز صاعقة سحرية من الفوضى يمكنها الارتداد بين الأعداء وبينه حتى <number of=\"MaximumHits\">5</number> من المرات، فتلحق <magicDamage><number of=\"DamageCalc\">50/70/90/110/130 (+35% قوة القدرة) (+1% المانا القصوى)</number> ضرر سحر</magicDamage> وتقلص <scaleMR>مقاومة السحر</scaleMR> لديهم بمقدار <number of=\"ResistShred\">12/15/18/21/24</number>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "تفتيت مقاومة السحر",
+                    "text": "12/15/18/21/24"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "BounceRadius": [
+                    400
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaximumHits": [
+                    5
+                ],
+                "ResistShred": [
+                    12,
+                    15,
+                    18,
+                    21,
+                    24
+                ],
+                "UltDamageRadius": [
+                    375
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "50/70/90/110/130 (+35% قوة القدرة) (+1% المانا القصوى)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% قوة القدرة",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% المانا القصوى",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_RyzeE",
+                    "speed": 1000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_RyzeEMissile",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RyzeR",
+            "name": "القوة المستميتة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_desperatepower.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                60,
+                50
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                3000
+            ],
+            "summary": "يسخّر رايز كامل قواه مؤقتًا، فيكسب ضرر منطقة التأثير لجميع قدراته وكذلك علاجًا بضرر التعويذة وسرعة حركة لفترة قصيرة.",
+            "description": "يسخّر رايز كامل قواه مؤقتًا، فيكسب 50% ضرر منطقة التأثير لجميع قدراته وكذلك 15/20/25% علاج بضرر التعويذة و 60/70/80 سرعة حركة لمدة 5/6/7ث.",
+            "markup": "يسخّر رايز كامل قواه مؤقتًا، فيكسب <magicDamage><number of=\"AreaDamageMod\" times=\"100\" unit=\"%\">50%</number> ضرر منطقة التأثير</magicDamage> لجميع قدراته وكذلك <healing><number of=\"SpellVamp\" times=\"100\" unit=\"%\">15/20/25%</number> علاج بضرر التعويذة</healing> و <speed><number of=\"MovementSpeed\">60/70/80</number> سرعة حركة</speed> لمدة <number of=\"Duration\">5/6/7</number>ث.",
+            "levelUp": [
+                {
+                    "name": "العلاج بضرر التعويذة",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "سرعة الحركة",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "المدة",
+                    "text": "5/6/7"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "70/60/50"
+                }
+            ],
+            "values": {
+                "AreaDamageMod": [
+                    0.5
+                ],
+                "DamageRadius": [
+                    300
+                ],
+                "Duration": [
+                    5,
+                    6,
+                    7
+                ],
+                "MovementSpeed": [
+                    60,
+                    70,
+                    80
+                ],
+                "SpellVamp": [
+                    0.15,
+                    0.2,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "self"
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "مشعوذ قتال",
+        "ضرر متواصل"
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RyzeBasicAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack2",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack3",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack4",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

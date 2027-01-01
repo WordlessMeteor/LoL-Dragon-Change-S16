@@ -1,0 +1,742 @@
+{
+    "id": 60105,
+    "alias": "Jade_Fizz",
+    "name": "Физз",
+    "title": "Морской ловкач",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60105.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 20.1,
+        "armorPerLevel": 3.4,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 86,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.3100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FizzPassive",
+            "name": "Проворный боец",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpassive.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                600
+            ],
+            "summary": "Ловкость Физза позволяет ему проходить сквозь бойцов и получать меньше физ. урона от автоатак.",
+            "description": "Ловкость Физза позволяет ему проходить сквозь бойцов и получать на 4/6/8/10/12/14 (Уровень 1/4/7/10/13/16) меньше урона от автоатак.",
+            "markup": "Ловкость Физза позволяет ему проходить сквозь бойцов и получать на <number of=\"DamageReductionCalc\">4/6/8/10/12/14 (Уровень 1/4/7/10/13/16)</number> меньше урона от автоатак.",
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4/6/8/10/12/14 (Уровень 1/4/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                12,
+                                12,
+                                12,
+                                14,
+                                14,
+                                14
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FizzQ",
+            "name": "Удар сорванца",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpiercingstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                550
+            ],
+            "summary": "Физз атакует цель и делает рывок сквозь нее, нанося маг. урон и накладывая эффекты при попадании.",
+            "description": "Физз делает рывок сквозь цель, нанося обычный урон плюс 10/40/70/100/130 (+40% силы умений) ед. маг. урона. Могут сработать эффекты при попадании.",
+            "markup": "Физз делает рывок сквозь цель, нанося обычный урон плюс <magicDamage><number of=\"QDamage\">10/40/70/100/130 (+40% силы умений)</number> ед. маг. урона</magicDamage>. Могут сработать эффекты при попадании.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "DashDistance": [
+                    600
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/40/70/100/130 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FizzW",
+            "name": "Морской трезубец",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzseastonepassive.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                600
+            ],
+            "summary": "Трезубец Физза оставляет рваные раны, нанося цели маг. урон, зависящий от ее недост. здоровья.",
+            "description": "Пассивно: автоатаки Физза оставляют рваные раны, нанося цели в течение 3 сек. маг. урон в размере 30/40/50/60/70 (+35% силы умений) ед. плюс 4/5/6/7/8% от ее недост. здоровья. (Макс. 300 ед. против миньонов)\nАктивно: в течение 5 сек. автоатаки Физза дополнительно наносят 10/15/20/25/30 (+20% силы умений) ед. маг. урона при попадании, накладывая на цель Страшные раны, снижающие получаемое ею лечение на 50%.",
+            "details": "Страшные раны: снижают силу эффектов лечения и восст. здоровья.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> автоатаки Физза оставляют рваные раны, нанося цели в течение <number of=\"PassiveDoTDuration\">3</number> сек. <magicDamage>маг. урон</magicDamage> в размере <magicDamage><number of=\"DoTDamage\">30/40/50/60/70 (+35% силы умений)</number> ед. плюс <number of=\"MaxHealthScaling\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></magicDamage> от ее недост. здоровья. (Макс. <number of=\"MaxMonsterDamage\">300</number> ед. против миньонов)<br><br><spellActive>Активно:</spellActive> в течение <number of=\"ActiveDuration\">5</number> сек. автоатаки Физза дополнительно наносят <magicDamage><number of=\"ActiveDamage\">10/15/20/25/30 (+20% силы умений)</number> ед. маг. урона</magicDamage> при попадании, накладывая на цель <status>Страшные раны</status>, снижающие получаемое ею лечение на <number of=\"GrievousWounds\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Дополнительный урон (пассивно)",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Урона от недостающего здоровья",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "Урон активного эффекта",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ActiveDuration": [
+                    5
+                ],
+                "ActiveRatio": [
+                    0.2
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "DoTRatio": [
+                    0.35
+                ],
+                "DotRate": [
+                    0.5
+                ],
+                "GrievousWounds": [
+                    0.5
+                ],
+                "MaxHealthScaling": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxMonsterDamage": [
+                    300
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "WoundsDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "10/15/20/25/30 (+20% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% силы умений",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/40/50/60/70 (+35% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% силы умений",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FizzE",
+            "name": "Баловство / Обман",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzjump.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 Мана",
+            "range": [
+                400
+            ],
+            "summary": "Физз подпрыгивает в воздух и грациозно приземляется на свой трезубец, становясь недосягаемым. Из этого положения Физз может либо спрыгнуть вниз и ударить по земле, либо подпрыгнуть снова, а затем обрушиться на землю.",
+            "description": "Физз прыгает в воздух в сторону курсора и приземляется на свой трезубец, получая недосягаемость, а затем спрыгивает и бьет по земле, нанося 70/120/170/220/270 (+75% силы умений) ед. маг. урона врагам поблизости и замедляя их на 40/45/50/55/60% на 2 сек.\nПри повт. применении умения, пока Физз находится на трезубце, вместо удара по земле он прыгает в сторону курсора, при приземлении нанося 70/120/170/220/270 (+75% силы умений) ед. маг. урона врагам в меньшей области.",
+            "markup": "Физз прыгает в воздух в сторону курсора и приземляется на свой трезубец, получая недосягаемость, а затем спрыгивает и бьет по земле, нанося <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% силы умений)</number> ед. маг. урона</magicDamage> врагам поблизости и <status>замедляя</status> их на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> на <number of=\"SlowDuration\">2</number> сек.<br><br>При повт. применении умения, пока Физз находится на трезубце, вместо удара по земле он прыгает в сторону курсора, при приземлении нанося <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% силы умений)</number> ед. маг. урона</magicDamage> врагам в меньшей области.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "70/120/170/220/270 (+75% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% силы умений",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "Физз прыгает в воздух в сторону курсора и приземляется на свой трезубец, получая недосягаемость, а затем спрыгивает и бьет по земле, нанося 70/120/170/220/270 (+75% силы умений) ед. маг. урона врагам поблизости и замедляя их на 50/55/60/65/70% на 2 сек.\nПри повт. применении умения, пока Физз находится на трезубце, вместо удара по земле он прыгает в сторону курсора, при приземлении нанося 70/120/170/220/270 (+75% силы умений) ед. маг. урона врагам в меньшей области.",
+                    "markup": "Физз прыгает в воздух в сторону курсора и приземляется на свой трезубец, получая недосягаемость, а затем спрыгивает и бьет по земле, нанося <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% силы умений)</number> ед. маг. урона</magicDamage> врагам поблизости и <status>замедляя</status> их на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number> на <number of=\"SlowDuration\">2</number> сек.<br><br>При повт. применении умения, пока Физз находится на трезубце, вместо удара по земле он прыгает в сторону курсора, при приземлении нанося <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% силы умений)</number> ед. маг. урона</magicDamage> врагам в меньшей области."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FizzR",
+            "name": "Ловля на живца",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzmarinerdoom.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                1275
+            ],
+            "summary": "Физз выпускает магическую рыбку, которая пристает к врагам или кружит над землей, замедляя чемпионов, к которым пристала. После короткой задержки из-под земли вырывается акула, нанося урон врагам рядом с рыбкой и отбрасывая их в стороны.",
+            "description": "Физз выпускает в выбранную область волшебную рыбку. Та может прикрепиться к вражеским чемпионам, замедляя их на 50/60/70% на 1.5 сек. Если рыбка не попадет во вражеского чемпиона, она ненадолго останется на земле и пристанет к вражескому чемпиону, прошедшему над ней.\nЧерез 1.5 сек. из-под земли вырывается акула, нанося 200/325/450 (+100% силы умений) ед. маг. урона в большой области, подбрасывая цель, к которой пристала рыбка, отбрасывая прочих врагов в стороны и замедляя всех пораженных врагов на 50/60/70% на 1.5 сек.",
+            "markup": "Физз выпускает в выбранную область волшебную рыбку. Та может прикрепиться к вражеским чемпионам, <status>замедляя</status> их на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number> на <number of=\"SlowDuration\">1.5</number> сек. Если рыбка не попадет во вражеского чемпиона, она ненадолго останется на земле и пристанет к вражескому чемпиону, прошедшему над ней.<br><br>Через <number of=\"DetonationTime\">1.5</number> сек. из-под земли вырывается акула, нанося <magicDamage><number of=\"TotalDamage\">200/325/450 (+100% силы умений)</number> ед. маг. урона</magicDamage> в большой области, <status>подбрасывая</status> цель, к которой пристала рыбка, <status>отбрасывая</status> прочих врагов в стороны и <status>замедляя</status> всех пораженных врагов на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number> на <number of=\"SlowDuration\">1.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "AOESize": [
+                    350
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DetonationTime": [
+                    1.5
+                ],
+                "KnockDistance": [
+                    150
+                ],
+                "KnockModifier": [
+                    150
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SnagDistance": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_FizzRMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1275
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Взрывной",
+        "Подвижность"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzWBasicAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

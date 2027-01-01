@@ -1,0 +1,1039 @@
+{
+    "id": 4,
+    "alias": "TwistedFate",
+    "name": "Twisted Fate",
+    "title": "maestrul cărților",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/4.png",
+    "resource": "Mană",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4.35,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 604,
+        "healthPerLevel": 108,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 333,
+        "manaPerLevel": 39,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SecondSight",
+            "name": "Zaruri măsluite",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_sealfate.png",
+            "ranks": 1,
+            "summary": "Când ucide o unitate, Twisted Fate își aruncă zarurile ''norocoase'', primind un bonus de 1-6 aur.",
+            "description": "Când ucide o unitate, Twisted Fate își aruncă zarurile ''norocoase'', primind un bonus de 1-6 aur.",
+            "details": "Aur total furat: @f1@\nAur total furat cu lovituri critice: @f2@\nAceastă abilitate poate lovi critic.",
+            "values": {
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldRatioMaxCherry": [
+                    0.08
+                ],
+                "GoldRatioMinCherry": [
+                    0.02
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Când le provoacă daune campionilor inamici, Twisted Fate primește aur bonus egal cu o valoare aleatorie între 2% și 8% din daunele provocate.",
+                    "markup": "Când le provoacă daune campionilor inamici, Twisted Fate primește aur bonus egal cu o valoare aleatorie între <number of=\"GoldRatioMinCherry\" times=\"100\" unit=\"%\">2%</number> și <number of=\"GoldRatioMaxCherry\" times=\"100\" unit=\"%\">8%</number> din daunele provocate."
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "WildCards",
+            "name": "Jokeri",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.75,
+                5.5,
+                5.25,
+                5
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mană",
+            "range": [
+                10000
+            ],
+            "summary": "Twisted Fate aruncă trei cărți, care provoacă daune fiecărei unități inamice prin care trec.",
+            "description": "Twisted Fate aruncă trei cărți care provoacă fiecare 60/105/150/195/240 (+85% AP) (+50% AD bonus) daune magice.",
+            "details": "Inamicii pot suferi daune doar din partea unei cărți.",
+            "markup": "Twisted Fate aruncă trei cărți care provoacă fiecare <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+85% AP) (+50% AD bonus)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "6/5.75/5.5/5.25/5"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+85% AP) (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% AP",
+                            "values": [
+                                0.85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "BaseDamage": [
+                            70,
+                            120,
+                            170,
+                            220,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/120/170/220/270 (+100% AP) (+50% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        120,
+                                        170,
+                                        220,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% AD bonus",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Twisted Fate aruncă trei cărți care provoacă fiecare 70/120/170/220/270 (+100% AP) (+50% AD bonus) daune magice.",
+                    "markup": "Twisted Fate aruncă trei cărți care provoacă fiecare <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% AP) (+50% AD bonus)</number> daune magice</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PickACard",
+            "name": "Alege o carte",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "range": [
+                200
+            ],
+            "summary": "Twisted Fate alege o carte magică din pachetul lui și o folosește în următorul atac, declanșând efecte bonus.",
+            "description": "Twisted Fate începe să-și amestece pachetul, putând să reactiveze abilitatea pentru a alege una dintre cele trei cărți și a-și îmbunătăți următorul atac.\n• Cartea albastră provoacă 40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × șansă de lovitură critică) (+57.5% AD × șansă de lovitură critică) (+57.5% AP × șansă de lovitură critică) daune magice și reface 70/90/110/130/150 mană.\n• Cartea roșie le provoacă 30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × șansă de lovitură critică) (+35% AD × șansă de lovitură critică) (+24.5% AP × șansă de lovitură critică) daune magice inamicilor din apropiere și îi încetinește cu 30/35/40/45/50% timp de 2,5 secunde.\n• Cartea aurie provoacă 15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × șansă de lovitură critică) (+25% AD × șansă de lovitură critică) (+12.5% AP × șansă de lovitură critică) daune magice și amețește ținta timp de 1/1.25/1.5/1.75/2 secunde.",
+            "details": "Twisted Fate își amestecă pachetul. Când reactivează abilitatea, alege una dintre cele trei cărți pentru a-și îmbunătăți următorul atac.\n• Cartea albastră provoacă daune magice în valoare de 40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × șansă de lovitură critică) (+57.5% AD × șansă de lovitură critică) (+57.5% AP × șansă de lovitură critică) = (40/60/80/100/120 +100% +100%), care cresc până la 57.5%, și reface 70/90/110/130/150 mană.\n• Cartea roșie le provoacă inamicilor din apropiere daune magice de 30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × șansă de lovitură critică) (+35% AD × șansă de lovitură critică) (+24.5% AP × șansă de lovitură critică) = (30/45/60/75/90 +100% +70%), care cresc până la 35%, și îi încetinește cu 30/35/40/45/50% timp de 2,5 secunde.\n• Cartea aurie provoacă daune magice de 15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × șansă de lovitură critică) (+25% AD × șansă de lovitură critică) (+12.5% AP × șansă de lovitură critică) = (15/22.5/30/37.5/45 +100% +50%), care cresc până la 25%, și amețește inamicii timp de 1/1.25/1.5/1.75/2 secunde.",
+            "markup": "Twisted Fate începe să-și amestece pachetul, putând să <recast>reactiveze</recast> abilitatea pentru a alege una dintre cele trei cărți și a-și îmbunătăți următorul atac.<br><li>Cartea albastră provoacă <magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × șansă de lovitură critică) (+57.5% AD × șansă de lovitură critică) (+57.5% AP × șansă de lovitură critică)</number> daune magice</magicDamage> și reface <scaleMana>70/90/110/130/150 mană</scaleMana>.<li>Cartea roșie le provoacă <magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × șansă de lovitură critică) (+35% AD × șansă de lovitură critică) (+24.5% AP × șansă de lovitură critică)</number></magicDamage> daune magice inamicilor din apropiere și îi <status>încetinește</status> cu 30/35/40/45/50% timp de 2,5 secunde.<li>Cartea aurie provoacă <magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × șansă de lovitură critică) (+25% AD × șansă de lovitură critică) (+12.5% AP × șansă de lovitură critică)</number></magicDamage> daune magice și <status>amețește</status> ținta timp de 1/1.25/1.5/1.75/2 secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune carte albastră",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Refacere mană carte albastră",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Daune carte roșie",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "% încetinire carte roșie",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Daune carte aurie",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Durată amețire carte aurie",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BlueCritMultiplier": [
+                    0.575
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "GoldCritMultiplier": [
+                    0.25
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "RedCritMultiplier": [
+                    0.35
+                ],
+                "ttAD": [
+                    1
+                ],
+                "ttBlueAP": [
+                    1
+                ],
+                "ttGoldAP": [
+                    0.5
+                ],
+                "ttRedAP": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × șansă de lovitură critică) (+57.5% AD × șansă de lovitură critică) (+57.5% AP × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% AD × șansă de lovitură critică",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% AP × șansă de lovitură critică",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × șansă de lovitură critică",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × șansă de lovitură critică) (+25% AD × șansă de lovitură critică) (+12.5% AP × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% AD × șansă de lovitură critică",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% AP × șansă de lovitură critică",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × șansă de lovitură critică",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × șansă de lovitură critică) (+35% AD × șansă de lovitură critică) (+24.5% AP × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% AD × șansă de lovitură critică",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% AP × șansă de lovitură critică",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × șansă de lovitură critică",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                },
+                "ttBlueDamage": {
+                    "text": "40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × șansă de lovitură critică) (+57.5% AD × șansă de lovitură critică) (+57.5% AP × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% AD × șansă de lovitură critică",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% AP × șansă de lovitură critică",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × șansă de lovitură critică",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "ttGoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × șansă de lovitură critică) (+25% AD × șansă de lovitură critică) (+12.5% AP × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% AD × șansă de lovitură critică",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% AP × șansă de lovitură critică",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × șansă de lovitură critică",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "ttRedDamage": {
+                    "text": "30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × șansă de lovitură critică) (+35% AD × șansă de lovitură critică) (+24.5% AP × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% AD × șansă de lovitură critică",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% AP × șansă de lovitură critică",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × șansă de lovitură critică",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CardmasterStack",
+            "name": "Pachet aranjat",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_rapidtoss.png",
+            "ranks": 5,
+            "costText": "Pasivă",
+            "summary": "La fiecare 4 atacuri, Twisted Fate provoacă daune bonus. În plus, viteza sa de atac crește.",
+            "description": "Pasivă: Twisted Fate primește 15/25/35/45/55% viteză de atac, iar fiecare al patrulea atac provoacă 65/90/115/140/165 (+40% AP) (+20% AD bonus) daune magice suplimentare.",
+            "details": "Are eficiență de 50% împotriva structurilor.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> Twisted Fate primește <attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> viteză de atac</attackSpeed>, iar fiecare al patrulea atac provoacă <magicDamage><number of=\"BonusDamage\">65/90/115/140/165 (+40% AP) (+20% AD bonus)</number> daune magice</magicDamage> suplimentare.",
+            "levelUp": [
+                {
+                    "name": "Daune bonus",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Viteză de atac",
+                    "text": "15/25/35/45/55%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedBonus": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "BonusADRatio": [
+                    0.2
+                ],
+                "Damage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "TowerEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "65/90/115/140/165 (+40% AP) (+20% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "Damage": [
+                            65,
+                            115,
+                            165,
+                            215,
+                            265
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "65/115/165/215/265 (+40% AP) (+20% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        115,
+                                        165,
+                                        215,
+                                        265
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% AD bonus",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: Twisted Fate primește 15/25/35/45/55% viteză de atac, iar fiecare al patrulea atac provoacă 65/115/165/215/265 (+40% AP) (+20% AD bonus) daune magice suplimentare.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> Twisted Fate primește <attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> viteză de atac</attackSpeed>, iar fiecare al patrulea atac provoacă <magicDamage><number of=\"BonusDamage\">65/115/165/215/265 (+40% AP) (+20% AD bonus)</number> daune magice</magicDamage> suplimentare."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Destiny",
+            "name": "Destin",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                140,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                5500
+            ],
+            "summary": "Twisted Fate prezice soarta inamicilor, dezvăluind toți campionii inamici și făcând posibilă utilizarea ''Porții'', care îl teleportează pe Twisted Fate spre orice locație-țintă în 1,5 secunde.",
+            "description": "Twisted Fate se concentrează asupra cărților sale, primind ''viziune supranaturală'' asupra tuturor campionilor inamici de pe hartă timp de 6/8/10 secunde și putând să refolosească abilitatea.\nRefolosire: Twisted Fate se teleportează pe o distanță de cel mult 5500 unități.",
+            "details": "Efectele de neutralizare vor întrerupe teleportarea.",
+            "markup": "Twisted Fate se concentrează asupra cărților sale, primind <keywordStealth>''viziune supranaturală''</keywordStealth> asupra tuturor campionilor inamici de pe hartă timp de 6/8/10 secunde și putând să <recast>refolosească</recast> abilitatea.<br><br><recast>Refolosire</recast>: Twisted Fate se teleportează pe o distanță de cel mult 5500 unități.",
+            "levelUp": [
+                {
+                    "name": "Durată",
+                    "text": "6/8/10"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "170/140/110"
+                }
+            ],
+            "values": {
+                "RecastDuration": [
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RecastDuration": [
+                            3,
+                            4,
+                            5
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Gate",
+                    "name": "Poartă",
+                    "icon": "game/assets/spells/icons2d/cardmaster_premonition.png",
+                    "ranks": 3,
+                    "range": [
+                        5500
+                    ],
+                    "description": "Îl teleportează pe Twisted Fate în locația-țintă în 1,5 secunde.",
+                    "castTime": 0,
+                    "castRange": [
+                        5500
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                5500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Daune pe termen scurt",
+        "Atacuri automate"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02834
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

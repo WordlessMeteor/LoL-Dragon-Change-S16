@@ -1,0 +1,888 @@
+{
+    "id": 105,
+    "alias": "Fizz",
+    "name": "Fizz",
+    "title": "Chú Cá Tinh Nghịch",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/105.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 640,
+        "healthPerLevel": 106,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 317,
+        "manaPerLevel": 52,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FizzPassive",
+            "name": "Chiến Binh Lanh Lợi",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_p.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 Năng Lượng",
+            "range": [
+                600
+            ],
+            "summary": "Fizz có thể đi xuyên vật thể và giảm một lượng sát thương gánh chịu cố định từ mọi nguồn.",
+            "description": "Fizz nhận hiệu ứng Bóng Mờ và giảm 4 (+1% SMPT) sát thương từ mọi nguồn.",
+            "details": "Đơn vị có hiệu ứng Bóng Mờ có thể đi xuyên qua các đơn vị khác.\nSát thương giảm trừ được đổi thành 14 (+1% SMPT) lên quái rừng.\nSát thương không thể được giảm trừ quá 50%.",
+            "markup": "Fizz nhận hiệu ứng Bóng Mờ và giảm <number of=\"DamageReductionCalc\">4 (+1% SMPT)</number> sát thương từ mọi nguồn.",
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "DamageReduction": [
+                    4
+                ],
+                "DamageReductionMax": [
+                    0.5
+                ],
+                "MonsterDamageReduction": [
+                    14
+                ]
+            },
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4 (+1% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% SMPT",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageReductionCalc": {
+                    "text": "14 (+1% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                14
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% SMPT",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "FizzQ",
+            "name": "Đâm Lao",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Năng Lượng",
+            "range": [
+                550
+            ],
+            "summary": "Fizz lướt qua mục tiêu, gây sát thương phép và đặt hiệu ứng trên đòn đánh.",
+            "description": "Fizz lướt qua một kẻ địch, gây 100% SMCK sát thương vật lý cộng 10/25/40/55/70 (+55% SMPT) sát thương phép.",
+            "details": "Kỹ năng này áp dụng Hiệu ứng Đòn Đánh.",
+            "markup": "Fizz lướt qua một kẻ địch, gây <physicalDamage><number of=\"TotalDamage\">100% SMCK</number> sát thương vật lý</physicalDamage> cộng <magicDamage><number of=\"QDamage\">10/25/40/55/70 (+55% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+55% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% SMPT",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FizzW",
+            "name": "Đinh Ba Hải Thạch",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                30,
+                40,
+                50,
+                60,
+                70
+            ],
+            "costText": "30/40/50/60/70 Năng Lượng",
+            "range": [
+                600
+            ],
+            "summary": "Đòn đánh của Fizz làm chảy máu kẻ địch, gây sát thương phép trong vài giây. Fizz cường hóa đòn đánh tiếp theo để gây thêm sát thương và gia tăng sức mạnh cho các đòn đánh sau đó trong một thời gian ngắn.",
+            "description": "Nội tại: Đòn đánh của Fizz khiến kẻ địch chảy máu, gây 30/45/60/75/90 (+25% SMPT) sát thương phép trong 3 giây.\nKích hoạt: Đòn đánh kế tiếp của Fizz gây thêm 50/75/100/125/150 (+45% SMPT) sát thương phép. Nếu Đòn đánh này hạ gục mục tiêu, Fizz được hoàn lại 30/40/50/60/70 Năng Lượng và giảm thời gian hồi Kỹ năng này đi 1 giây. Nếu không hạ gục, Đòn đánh của Fizz gây thêm 20/25/30/35/40 (+30% SMPT) sát thương phép trong 5 giây.",
+            "details": "Đòn đánh gây thêm 90 sát thương lên quái rừng.\nĐòn đánh gây 50% sát thương lên công trình.",
+            "markup": "<spellPassive>Nội tại</spellPassive>: Đòn đánh của Fizz khiến kẻ địch chảy máu, gây <magicDamage><number of=\"DoTDamage\">30/45/60/75/90 (+25% SMPT)</number> sát thương phép</magicDamage> trong <number of=\"BleedDuration\">3</number> giây. <br><br><spellActive>Kích hoạt</spellActive>: Đòn đánh kế tiếp của Fizz gây thêm <magicDamage><number of=\"ActiveDamage\">50/75/100/125/150 (+45% SMPT)</number> sát thương phép</magicDamage>. Nếu Đòn đánh này hạ gục mục tiêu, Fizz được hoàn lại <scaleMana><number of=\"OnKillManaRefund\">30/40/50/60/70</number> Năng Lượng</scaleMana> và giảm thời gian hồi Kỹ năng này đi <number of=\"OnKillNewCooldown\">1</number> giây. Nếu không hạ gục, Đòn đánh của Fizz gây thêm <magicDamage><number of=\"OnHitBuffDamage\">20/25/30/35/40 (+30% SMPT)</number> sát thương phép</magicDamage> trong <number of=\"OnHitBuffDuration\">5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương nội tại",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Sát thương Kích hoạt",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Sát Thương Trên Đòn Đánh",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Năng lượng Hoàn trả",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "ActiveRatio": [
+                    0.45
+                ],
+                "BleedDuration": [
+                    3
+                ],
+                "BonusMonsterDamage": [
+                    90
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "DoTRatio": [
+                    0.25
+                ],
+                "DoTTicksPerSecond": [
+                    2
+                ],
+                "OnHitBuffBaseDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "OnHitBuffDuration": [
+                    5
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "OnKillManaRefund": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "OnKillNewCooldown": [
+                    1
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "TurretMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+45% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SMPT",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/45/60/75/90 (+25% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SMPT",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "OnHitBuffDamage": {
+                    "text": "20/25/30/35/40 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "70/90/110/130/150 (+45% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% SMPT",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nội tại: Đòn đánh của Fizz khiến kẻ địch chảy máu, gây 30/45/60/75/90 (+25% SMPT) sát thương phép trong 3 giây.\nKích hoạt: Đòn đánh kế tiếp của Fizz gây thêm 70/90/110/130/150 (+45% SMPT) sát thương phép. Nếu Đòn đánh này hạ gục mục tiêu, Fizz được hoàn lại 30/40/50/60/70 Năng Lượng và giảm thời gian hồi Kỹ năng này đi 1 giây. Nếu không hạ gục, Đòn đánh của Fizz gây thêm 20/25/30/35/40 (+30% SMPT) sát thương phép trong 5 giây.",
+                    "markup": "<spellPassive>Nội tại</spellPassive>: Đòn đánh của Fizz khiến kẻ địch chảy máu, gây <magicDamage><number of=\"DoTDamage\">30/45/60/75/90 (+25% SMPT)</number> sát thương phép</magicDamage> trong <number of=\"BleedDuration\">3</number> giây. <br><br><spellActive>Kích hoạt</spellActive>: Đòn đánh kế tiếp của Fizz gây thêm <magicDamage><number of=\"ActiveDamage\">70/90/110/130/150 (+45% SMPT)</number> sát thương phép</magicDamage>. Nếu Đòn đánh này hạ gục mục tiêu, Fizz được hoàn lại <scaleMana><number of=\"OnKillManaRefund\">30/40/50/60/70</number> Năng Lượng</scaleMana> và giảm thời gian hồi Kỹ năng này đi <number of=\"OnKillNewCooldown\">1</number> giây. Nếu không hạ gục, Đòn đánh của Fizz gây thêm <magicDamage><number of=\"OnHitBuffDamage\">20/25/30/35/40 (+30% SMPT)</number> sát thương phép</magicDamage> trong <number of=\"OnHitBuffDuration\">5</number> giây."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FizzE",
+            "name": "Tung Tăng / Nhảy Múa",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                75,
+                80,
+                85,
+                90,
+                95
+            ],
+            "costText": "75/80/85/90/95 Năng Lượng",
+            "range": [
+                400
+            ],
+            "summary": "Fizz nhảy lên rồi duyên dáng đáp xuống trên cây đinh ba, trở nên không thể bị chỉ định. Từ vị trí này, Fizz có thể dậm xuống mặt đất hoặc nhảy một lần nữa trước khi đập ra sau.",
+            "description": "Fizz nhảy lên đinh ba của nó, trở nên Không Thể Định Vị trong 0.75 giây, sau đó nó đáp xuống gây 80/130/180/230/280 (+95% SMPT) sát thương phép lên kẻ địch xung quanh và Làm Chậm chúng đi40/45/50/55/60% trong 2 giây.\nFizz có thể Tái Kích Hoạt Kỹ Năng này trong khi đang Không Thể Định Vị để lướt thêm một khoảng ngắn nữa, kết thúc sớm hiệu ứng, tuy nhiên diện gây sát thương sẽ nhỏ hơn và không gây Làm Chậm.",
+            "markup": "Fizz nhảy lên đinh ba của nó, trở nên Không Thể Định Vị trong 0.75 giây, sau đó nó đáp xuống gây <magicDamage><number of=\"EDamage\">80/130/180/230/280 (+95% SMPT)</number> sát thương phép</magicDamage> lên kẻ địch xung quanh và <status>Làm Chậm</status> chúng đi<number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> trong <number of=\"SlowDuration\">2</number> giây. <br><br>Fizz có thể <recast>Tái Kích Hoạt</recast> Kỹ Năng này trong khi đang Không Thể Định Vị để lướt thêm một khoảng ngắn nữa, kết thúc sớm hiệu ứng, tuy nhiên diện gây sát thương sẽ nhỏ hơn và không gây <status>Làm Chậm</status>.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "75/80/85/90/95"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "80/130/180/230/280 (+95% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% SMPT",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "Fizz nhảy lên đinh ba của nó, trở nên Không Thể Định Vị trong 0.75 giây, sau đó nó đáp xuống gây 80/130/180/230/280 (+95% SMPT) sát thương phép lên kẻ địch xung quanh và Làm Chậm chúng đi50/55/60/65/70% trong 2 giây.\nFizz có thể Tái Kích Hoạt Kỹ Năng này trong khi đang Không Thể Định Vị để lướt thêm một khoảng ngắn nữa, kết thúc sớm hiệu ứng, tuy nhiên diện gây sát thương sẽ nhỏ hơn và không gây Làm Chậm.",
+                    "markup": "Fizz nhảy lên đinh ba của nó, trở nên Không Thể Định Vị trong 0.75 giây, sau đó nó đáp xuống gây <magicDamage><number of=\"EDamage\">80/130/180/230/280 (+95% SMPT)</number> sát thương phép</magicDamage> lên kẻ địch xung quanh và <status>Làm Chậm</status> chúng đi<number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number> trong <number of=\"SlowDuration\">2</number> giây. <br><br>Fizz có thể <recast>Tái Kích Hoạt</recast> Kỹ Năng này trong khi đang Không Thể Định Vị để lướt thêm một khoảng ngắn nữa, kết thúc sớm hiệu ứng, tuy nhiên diện gây sát thương sẽ nhỏ hơn và không gây <status>Làm Chậm</status>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FizzR",
+            "name": "Triệu Hồi Thủy Quái",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                1300
+            ],
+            "summary": "Fizz quăng cá vào hướng chỉ định, bám dính lấy bất kỳ tướng địch nào chạm phải và làm chậm mục tiêu. Sau chốc lát, thủy quái trồi lên, hất tung mục tiêu và đẩy kẻ địch xung quanh sang bên. Mọi kẻ địch trúng phải chịu sát thương phép và bị làm chậm.",
+            "description": "Fizz quăng cá bám dính vào tướng đầu tiên trúng phải. Nạn nhân sẽ để lộ Tầm Nhìn Chuẩn và bị Làm Chậm đi 40% đến 80% dựa trên quãng đường mà con cá di chuyển được trước khi bám vào mục tiêu.\nSau 2 giây, cá mập sẽ trồi lên tấn công mục tiêu, Hất Tung mục tiêu trong 1 giây, Đẩy Lùi tất cả mục tiêu khác, và gây 180/300/420 (+60% SMPT) đến 270/450/630 (+90% SMPT) sát thương phép dựa trên quãng đường mà con cá di chuyển được trước khi bám vào mục tiêu.",
+            "markup": "Fizz quăng cá bám dính vào tướng đầu tiên trúng phải. Nạn nhân sẽ để lộ <keywordStealth>Tầm Nhìn Chuẩn</keywordStealth> và bị <status>Làm Chậm</status> đi 40% đến 80% dựa trên quãng đường mà con cá di chuyển được trước khi bám vào mục tiêu. <br><br>Sau <number of=\"DetonationTime\">2</number> giây, cá mập sẽ trồi lên tấn công mục tiêu, <status>Hất Tung</status> mục tiêu trong 1 giây, <status>Đẩy Lùi</status> tất cả mục tiêu khác, và gây <magicDamage><number of=\"SmallSharkDamage\">180/300/420 (+60% SMPT)</number> đến <number of=\"BigSharkDamage\">270/450/630 (+90% SMPT)</number> sát thương phép</magicDamage> dựa trên quãng đường mà con cá di chuyển được trước khi bám vào mục tiêu.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Sát Thương Cá Nhỏ",
+                    "text": "180/300/420"
+                },
+                {
+                    "name": "Sát Thương Cá Vừa",
+                    "text": "225/375/525"
+                },
+                {
+                    "name": "Sát Thương Cá To",
+                    "text": "270/450/630"
+                }
+            ],
+            "values": {
+                "BigFishSize": [
+                    450
+                ],
+                "DetonationTime": [
+                    2
+                ],
+                "LargeDamageMulti": [
+                    1.5
+                ],
+                "MaxDistance": [
+                    1300
+                ],
+                "MidDamageMulti": [
+                    1.25
+                ],
+                "MidFishSize": [
+                    325
+                ],
+                "MissileWidthTiers": [
+                    80,
+                    120,
+                    160
+                ],
+                "SlowAmount": [
+                    60
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAPRatio": [
+                    0.6
+                ],
+                "SmallDamage": [
+                    180,
+                    300,
+                    420
+                ],
+                "SmallFishSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "BigSharkDamage": {
+                    "text": "270/450/630 (+90% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                270,
+                                450,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SMPT",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "SmallSharkDamage": {
+                    "text": "180/300/420 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                300,
+                                420
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{262c3c02}": {
+                    "text": "225/375/525 (+75% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SMPT",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "FizzRMissile",
+                    "speed": 1300,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Dồn Sát Thương",
+        "Cơ Động"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02287
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "FizzWBasicAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

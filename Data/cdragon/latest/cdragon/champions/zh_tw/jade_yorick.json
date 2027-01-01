@@ -1,0 +1,696 @@
+{
+    "id": 60083,
+    "alias": "Jade_Yorick",
+    "name": "約瑞科",
+    "title": "掘墓人",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60083.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 506,
+        "healthPerLevel": 85,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 35,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_YorickPassive",
+            "name": "邪惡契約",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickunholycovenant.png",
+            "ranks": 1,
+            "summary": "約瑞科每有一個召喚物在場時，承受的傷害便相應減少，普攻傷害則相應提高。同時，約瑞科的屍鬼會隨著約瑞科的物攻和生命而成長。",
+            "description": "約瑞科的基礎技能會召喚屍鬼，屍鬼擁有35% 物理攻擊物攻、35% 最大生命生命，以及0/40/90/150 (等級 1/6/9/12)額外跑速。\n約瑞科每有一個屍鬼在場時，所受傷害降低5%，且普攻造成額外5%傷害。",
+            "details": "屍鬼每秒失去20%最大生命。\n範圍技能對屍鬼造成50% 傷害\n屍鬼免疫緩速。",
+            "markup": "約瑞科的基礎技能會召喚<keywordMajor>屍鬼</keywordMajor>，屍鬼擁有<physicalDamage><number of=\"{6a50b248}\">35% 物理攻擊</number>物攻</physicalDamage>、<scaleHealth><number of=\"{1b1dbaeb}\">35% 最大生命</number>生命</scaleHealth>，以及<speed><number of=\"{72c6b852}\">0/40/90/150 (等級 1/6/9/12)</number>額外跑速</speed>。<br><br>約瑞科每有一個<keywordMajor>屍鬼</keywordMajor>在場時，所受傷害降低<number of=\"PassiveDamageReductionPerGhoul\" times=\"100\" unit=\"%\">5%</number>，且普攻造成額外<number of=\"PassiveDamageAmpPerGhoul\" times=\"100\" unit=\"%\">5%</number>傷害。",
+            "values": {
+                "GhoulAoEDamageTaken": [
+                    0.5
+                ],
+                "MaxHealthLossPerSec": [
+                    0.2
+                ],
+                "PassiveDamageAmpPerGhoul": [
+                    0.05
+                ],
+                "PassiveDamageReductionPerGhoul": [
+                    0.05
+                ],
+                "PassiveGhouHPScaling": [
+                    0.35
+                ],
+                "PassiveGhoulADScaling": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{1b1dbaeb}": {
+                    "text": "35% 最大生命",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "35% 最大生命",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{6a50b248}": {
+                    "text": "35% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "35% 物理攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{72c6b852}": {
+                    "text": "0/40/90/150 (等級 1/6/9/12)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40,
+                                40,
+                                40,
+                                90,
+                                90,
+                                90,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_YorickQ",
+            "name": "戰爭預兆",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofwar.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "summary": "約瑞科的下一次普攻會造成額外傷害，並召喚一隻比約瑞科其他屍鬼傷害更高、跑速更快的幽靈屍鬼。只要幽靈屍鬼還活著，約瑞科的移動速度也會提升。",
+            "description": "約瑞科下一次普攻會造成30/60/90/120/150 (+120% 物理攻擊)物理傷害，並召喚一隻幽靈屍鬼，持續5秒。\n幽靈屍鬼擁有8/16/24/32/40額外物攻和15/20/25/30/35%額外跑速。屍鬼存在時，約瑞科同時獲得15/20/25/30/35%跑速。",
+            "details": "暴擊時造成30/60/90/120/150 (+240% 物理攻擊)物理傷害",
+            "markup": "約瑞科下一次普攻會造成<scaleAD><number of=\"TotalDamageTooltip\">30/60/90/120/150 (+120% 物理攻擊)</number>物理傷害</scaleAD>，並召喚一隻<keywordMajor>幽靈屍鬼</keywordMajor>，持續<number of=\"GhoulTime\">5</number>秒。<br><br><keywordMajor>幽靈屍鬼</keywordMajor>擁有<scaleAD><number of=\"BaseSpectralAD\">8/16/24/32/40</number>額外物攻</scaleAD>和<speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number>額外跑速</speed>。屍鬼存在時，約瑞科同時獲得<speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number>跑速</speed>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "幽魂物攻",
+                    "text": "8/16/24/32/40"
+                },
+                {
+                    "name": "跑速",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ADCritRatio": [
+                    2.4
+                ],
+                "ADRatio": [
+                    1.2
+                ],
+                "AttackBuffDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseSpectralAD": [
+                    8,
+                    16,
+                    24,
+                    32,
+                    40
+                ],
+                "GhoulArmorMRPerLevelQ": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedBuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "30/60/90/120/150 (+120% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% 物理攻擊",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{1108d49a}": {
+                    "text": "120% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% 物理攻擊",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{c5cc5337}": {
+                    "text": "30/60/90/120/150 (+240% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240% 物理攻擊",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                },
+                "{cc480f56}": {
+                    "text": "240% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "240% 物理攻擊",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_YorickW",
+            "name": "瘟疫凶兆",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofpestilence.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 魔力",
+            "range": [
+                550
+            ],
+            "summary": "約瑞科召喚一隻登場時會引發劇烈爆炸的腐朽屍鬼，對鄰近敵軍造成傷害以及緩速。腐朽屍鬼會緩速鄰近敵軍。",
+            "description": "約瑞科引發劇烈爆炸，對範圍內的敵軍造成60/95/130/165/200 (+100% 魔法攻擊)魔法傷害和20/25/30/35/40%緩速，持續1.5秒，並召喚一隻腐朽屍鬼，持續5秒。\n腐朽屍鬼會緩速鄰近敵軍10/12.5/15/17.5/20%。",
+            "markup": "約瑞科引發劇烈爆炸，對範圍內的敵軍造成<magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>和<number of=\"ActiveSlow\" times=\"100\" unit=\"%\">20/25/30/35/40%</number><status>緩速</status>，持續<number of=\"ActiveSlowDuration\">1.5</number>秒，並召喚一隻<keywordMajor>腐朽屍鬼</keywordMajor>，持續<number of=\"GhoulTime\">5</number>秒。<br><br><keywordMajor>腐朽屍鬼會</keywordMajor><status>緩速</status>鄰近敵軍<number of=\"PersistentSlow\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "初始緩速",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "持續緩速",
+                    "text": "10/12.5/15/17.5/20%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ActiveSlow": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ActiveSlowDuration": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "DamageRadius": [
+                    250
+                ],
+                "GhoulArmorMRPerLevelW": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "PersistentSlow": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "PersistentSlowDuration": [
+                    1
+                ],
+                "PersistentSlowRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_YorickE",
+            "name": "饑荒預兆",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenoffamine.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 魔力",
+            "range": [
+                550
+            ],
+            "summary": "約瑞科從目標身上竊取生命，並召喚一隻對敵人造成傷害時會為約瑞科恢復生命的飢餓屍鬼。",
+            "description": "約瑞科造成55/85/115/145/175 (+100% 額外物理攻擊)魔法傷害，並恢復最多相當於所造成傷害量40%的生命。在目標背後召喚一隻飢餓屍鬼，持續最多5秒。\n飢餓屍鬼能治療約瑞科，治療量等同於其40%所造成傷害的生命。藉由士兵獲得的治療效果為50%。",
+            "markup": "約瑞科造成<magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+100% 額外物理攻擊)</number>魔法傷害</magicDamage>，並<healing>恢復</healing>最多相當於所造成傷害量<number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number>的生命。在目標背後召喚一隻<keywordMajor>飢餓屍鬼</keywordMajor>，持續最多<number of=\"GhoulTime\">5</number>秒。<br><br><keywordMajor>飢餓屍鬼</keywordMajor>能治療約瑞科，治療量等同於其<number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number>所造成傷害的生命。藉由士兵獲得的治療效果為<number of=\"MinionHealEffectiveness\" times=\"100\" unit=\"%\">50%</number>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "HealingPercentage": [
+                    0.4
+                ],
+                "MinionHealEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+100% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_YorickR",
+            "name": "死亡預兆",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                850
+            ],
+            "summary": "約瑞科召喚出一個以一名友軍為形象的復仇亡魂。如果友軍在其亡魂還存活時死亡，亡魂會犧牲自己來讓友軍復活，並給他們時間展開復仇。",
+            "description": "約瑞科召喚出一個以一名友方英雄為形象的復仇亡魂，復仇亡魂會造成45/60/75%目標友軍物攻的傷害，並持續10秒。如果友軍在其亡魂還存活時死亡，亡魂會犧牲自己，讓友軍復活，持續10秒。\n按住Alt鍵並點按滑鼠右鍵，或重施此技能可控制復仇亡魂。",
+            "markup": "約瑞科召喚出一個以一名友方英雄為形象的復仇亡魂，復仇亡魂會造成<scaleAD><number of=\"DamagePercent\" times=\"100\" unit=\"%\">45/60/75%</number>目標友軍物攻</scaleAD>的傷害，並持續<number of=\"CloneDuration\">10</number>秒。如果友軍在其亡魂還存活時死亡，亡魂會犧牲自己，讓友軍復活，持續<number of=\"ReviveDuration\">10</number>秒。<br><br>按住Alt鍵並點按滑鼠右鍵，或重施此技能可控制復仇亡魂。",
+            "levelUp": [
+                {
+                    "name": "傷害百分比",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "CloneDuration": [
+                    10
+                ],
+                "DamagePercent": [
+                    0.45,
+                    0.6,
+                    0.75
+                ],
+                "ReviveDuration": [
+                    10
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "召喚",
+        "決鬥者"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

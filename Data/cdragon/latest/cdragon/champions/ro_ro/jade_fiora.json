@@ -1,0 +1,617 @@
+{
+    "id": 60114,
+    "alias": "Jade_Fiora",
+    "name": "Fiora",
+    "title": "Inegalabilul duelist",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60114.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.7,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.672,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.672,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 535,
+        "healthPerLevel": 85,
+        "healthRegen": 1.26,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FioraPassive",
+            "name": "Duelist",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_duelist.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "Fiora își regenerează viață în timp atunci când provoacă daune. Dacă lovește campioni, efectul se va cumula de mai multe ori.",
+            "description": "Fiora își regenerează 8–25 (Nivel 1–18) viață de-a lungul a 6 secunde de fiecare dată când provoacă daune fizice.\nDacă lovește campioni, efectul se va cumula de până la 4 ori.",
+            "markup": "Fiora își regenerează <healing><number of=\"PassiveHealAmount\">8–25 (Nivel 1–18)</number> viață</healing> de-a lungul a <number of=\"HealDuration\">6</number> secunde de fiecare dată când provoacă <physicalDamage>daune fizice</physicalDamage>.<br><br>Dacă lovește campioni, efectul se va cumula de până la <number of=\"MaxHealStacks\">4</number> ori.",
+            "values": {
+                "HealDuration": [
+                    6
+                ],
+                "MaxHealStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PassiveHealAmount": {
+                    "text": "8–25 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FioraQ",
+            "name": "Năpustire",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_lunge.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                600
+            ],
+            "summary": "Fiora se năpustește în față pentru a-și lovi ținta, provocându-i daune fizice. Fiora se mai poate năpusti o data în decurs de câteva secunde, fără să mai consume mană.",
+            "description": "Fiora se năpustește în față pentru a-și lovi ținta, provocându-i 40/65/90/115/140 (+60% AD bonus) daune fizice.\nFiora poate refolosi abilitatea pentru a se năpusti în decurs de 4 secunde, fără să mai consume mană.",
+            "markup": "Fiora se năpustește în față pentru a-și lovi ținta, provocându-i <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+60% AD bonus)</number> daune fizice</physicalDamage>.<br><br>Fiora poate <recast>refolosi</recast> abilitatea pentru a se năpusti în decurs de <number of=\"RecastWindow\">4</number> secunde, fără să mai consume <scaleMana>mană</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DashMovespeedBonus": [
+                    1200
+                ],
+                "MSBonus": [
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13,
+                    0.15
+                ],
+                "RecastWindow": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FioraW",
+            "name": "Ripostă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_parry.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mană",
+            "range": [
+                750
+            ],
+            "summary": "Daunele din atac ale Fiorei sunt crescute. La activare, Fiora parează următorul atac de bază și reflectă daune magice înapoi atacatorului. Funcționează împotriva campionilor, monștrilor și minionilor mari.",
+            "description": "Pasivă: daunele din atac ale Fiorei sunt crescute cu 10/15/20/25/30.\nActivă: Fiora parează următorul atac în decurs de 1.5 secunde și reflectă 60/110/160/210/260 (+100% AP) daune magice înapoi atacatorului. Funcționează împotriva campionilor, monștrilor și minionilor mari.",
+            "markup": "<spellPassive>Pasivă: </spellPassive><physicalDamage>daunele din atac</physicalDamage> ale Fiorei sunt crescute cu <physicalDamage><number of=\"BonusAD\">10/15/20/25/30</number></physicalDamage>.<br><br><spellActive>Activă: </spellActive>Fiora parează următorul atac în decurs de <number of=\"ParryDuration\">1.5</number> secunde și reflectă <magicDamage><number of=\"{ec09df95}\">60/110/160/210/260 (+100% AP)</number> daune magice</magicDamage> înapoi atacatorului. Funcționează împotriva campionilor, monștrilor și minionilor mari.",
+            "levelUp": [
+                {
+                    "name": "Daune bonus din atac",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Daune",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "BonusAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ParryDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{ec09df95}": {
+                    "text": "60/110/160/210/260 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_FioraW_Missile",
+                    "speed": 1400,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FioraE",
+            "name": "Bonus de viteză",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_burstofspeed.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mană",
+            "range": [
+                500
+            ],
+            "summary": "Fiora primește temporar viteză de atac suplimentară. Fiecare atac sau ''Năpustire'' reușite în acest interval îi cresc viteza de mișcare. Dacă ucide un campion, resetează timpul de reactivare al abilității.",
+            "description": "Fiora primește 60/75/90/105/120% viteză de atac timp de 3 secunde. Fiecare atac sau ''Năpustire'' pe care ea îl reușește în acest timp îi oferă 7/9/11/13/15% viteză de mișcare timp de 3 secunde, cumulându-se de până la 3 ori.\nDacă ucide un campion, timpul de reactivare al acestei abilități se resetează. (Participările reduc timpul de reactivare cu 7.5/7/6.5/6/5.5 secunde)",
+            "markup": "Fiora primește <attackSpeed><number of=\"ASBonus\" times=\"100\" unit=\"%\">60/75/90/105/120%</number> viteză de atac</attackSpeed> timp de <number of=\"BuffDuration\">3</number> secunde. Fiecare atac sau <spellName>''Năpustire''</spellName> pe care ea îl reușește în acest timp îi oferă <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">7/9/11/13/15%</number> viteză de mișcare</speed> timp de <number of=\"BuffDuration\">3</number> secunde, cumulându-se de până la <number of=\"MaxStacks\">3</number> ori.<br><br>Dacă ucide un campion, timpul de reactivare al acestei abilități se resetează. (Participările reduc timpul de reactivare cu <number of=\"HalfCooldown\">7.5/7/6.5/6/5.5</number> secunde)",
+            "levelUp": [
+                {
+                    "name": "Viteză de atac",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "7/9/11/13/15%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "HalfCooldown": [
+                    7.5,
+                    7,
+                    6.5,
+                    6,
+                    5.5
+                ],
+                "MSBonus": [
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13,
+                    0.15
+                ],
+                "MaxStacks": [
+                    3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FioraR",
+            "name": "Valsul săbiilor",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_danceofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "summary": "Fiora provoacă daune fizice campionilor inamici de pe câmpul de luptă, trecând de la unul la altul. Loviturile succesive împotriva aceleiași ținte provoacă mai puține daune.",
+            "description": "Fiora se năpustește pe câmpul de luptă, lovind campioni aleatorii de 5 ori, provocându-le 125/255/385 (+85% AD bonus) daune fizice. Atacurile succesive împotriva aceleiași ținte provoacă puține 50/102/154 (+34% AD bonus) daune fizice.\nPrima și ultima lovitură vor fi împotriva aceleiași ținte. Fiecare atac aplică efectele la impact.",
+            "markup": "Fiora se năpustește pe câmpul de luptă, lovind campioni aleatorii de 5 ori, provocându-le <physicalDamage><number of=\"TotalDamage\">125/255/385 (+85% AD bonus)</number> daune fizice</physicalDamage>. Atacurile succesive împotriva aceleiași ținte provoacă puține <physicalDamage><number of=\"{819bcbb6}\">50/102/154 (+34% AD bonus)</number> daune fizice</physicalDamage>.<br><br>Prima și ultima lovitură vor fi împotriva aceleiași ținte. Fiecare atac aplică efectele la impact.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "125/255/385"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "150/130/110"
+                }
+            ],
+            "values": {
+                "AttackRadius": [
+                    600
+                ],
+                "Damage": [
+                    125,
+                    255,
+                    385
+                ],
+                "ExtraHitDmgAmount": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "125/255/385 (+85% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                255,
+                                385
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% AD bonus",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "{819bcbb6}": {
+                    "text": "50/102/154 (+34% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                102,
+                                154
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "34% AD bonus",
+                            "values": [
+                                0.34
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FioraR_Strike"
+                }
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Duelist",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,979 @@
+{
+    "id": 72,
+    "alias": "Skarner",
+    "name": "Skarner",
+    "title": "il Sovrano primordiale",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/72.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SkarnerPassive",
+            "name": "Trama delle vibrazioni",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_passive.png",
+            "ranks": 1,
+            "summary": "Gli attacchi di Skarner, Terra frantumata, Sisma e Impalamento applicano Tremore. Al massimo delle cariche di Tremore, i nemici subiscono danni magici in base alla loro salute massima nell'arco della sua durata.",
+            "description": "Gli attacchi di Skarner, Terra frantumata, Sisma e Impalamento applicano Tremore per 4 secondo/i. A 3 cariche di Tremore, i nemici subiscono 5–9% (Livello 1–18) danni magici in base alla loro salute massima nell'arco della sua durata.",
+            "details": "I danni totali ai mostri hanno un limite di 100–300 (Livello 1–18).",
+            "markup": "Gli attacchi di Skarner, <spellName>Terra frantumata</spellName>, <spellName>Sisma</spellName> e <spellName>Impalamento</spellName> applicano <keywordMajor>Tremore</keywordMajor> per <number of=\"Duration\">4</number> secondo/i. A <number of=\"StacksToTriggerPassive\">3</number> cariche di <keywordMajor>Tremore</keywordMajor>, i nemici subiscono <magicDamage><number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">5–9% (Livello 1–18)</number> danni magici in base alla loro salute massima</magicDamage> nell'arco della sua durata.",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "StacksToTriggerPassive": [
+                    3
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageMonsterCap": {
+                    "text": "100–300 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamage": {
+                    "text": "5–9% (Livello 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.0523529,
+                                0.0547059,
+                                0.0570588,
+                                0.0594118,
+                                0.0617647,
+                                0.0641176,
+                                0.0664706,
+                                0.0688235,
+                                0.0711765,
+                                0.0735294,
+                                0.0758824,
+                                0.0782353,
+                                0.0805882,
+                                0.0829412,
+                                0.0852941,
+                                0.0876471,
+                                0.09
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SkarnerQ",
+            "name": "Terra frantumata/Sisma",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                6.75,
+                5.5,
+                4.25,
+                3
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "summary": "Skarner strappa da terra un masso che potenzia i suoi attacchi e può essere lanciato come un potente proiettile.",
+            "description": "Skarner strappa dal terreno un masso, potenziando i suoi prossimi 3 attacchi con 20/25/30/35/40% velocità d'attacco e infliggendo 10/20/30/40/50 (+90% attacco fisico bonus) (+3% salute bonus) danni fisici ai nemici circostanti. Il suo ultimo attacco infligge un 11% della salute massima del bersaglio in danni fisici aggiuntivi e rallenta i nemici colpiti di un 40% per 1 secondo/i.\nRilancio: Skarner interrompe l'abilità e lancia il masso, infliggendo 10/20/30/40/50 (+90% attacco fisico bonus) (+3% salute bonus) + un 11% della salute massima del bersaglio in danni fisici, rallentando inoltre il primo nemico colpito (e tutti i nemici circostanti) di un 40% per 1 secondo/i.",
+            "details": "I danni percentuali sulla salute dei mostri hanno un limite di 150/200/250/300/350.\nQuesta abilità infligge un 100% alle strutture.",
+            "markup": "Skarner strappa dal terreno un masso, potenziando i suoi prossimi 3 attacchi con <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> velocità d'attacco</attackSpeed> e infliggendo <physicalDamage><number of=\"AbilityDamage\">10/20/30/40/50 (+90% attacco fisico bonus) (+3% salute bonus)</number> danni fisici</physicalDamage> ai nemici circostanti. Il suo ultimo attacco infligge un <physicalDamage><number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">11%</number> della salute massima del bersaglio in danni fisici</physicalDamage> aggiuntivi e <status>rallenta</status> i nemici colpiti di un <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> per <number of=\"SlowDuration\">1</number> secondo/i.<br><br><recast>Rilancio:</recast> Skarner interrompe l'abilità e lancia il masso, infliggendo <physicalDamage><number of=\"AbilityDamage\">10/20/30/40/50 (+90% attacco fisico bonus) (+3% salute bonus)</number> + un <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">11%</number> della salute massima del bersaglio in danni fisici</physicalDamage>, <status>rallentando</status> inoltre il primo nemico colpito (e tutti i nemici circostanti) di un <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> per <number of=\"SlowDuration\">1</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Velocità d'attacco",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Limite mostri",
+                    "text": "150/200/250/300/350"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "8/6.75/5.5/4.25/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "AttackRadius": [
+                    300
+                ],
+                "AttackRange": [
+                    25
+                ],
+                "AttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusHealthRatio": [
+                    0.03
+                ],
+                "MaxHPPercent": [
+                    0.11
+                ],
+                "MonsterDamageCap": [
+                    150,
+                    200,
+                    250,
+                    300,
+                    350
+                ],
+                "RockHoldDuration": [
+                    5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    0.4
+                ],
+                "TurretDamageMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "AbilityDamage": {
+                    "text": "10/20/30/40/50 (+90% attacco fisico bonus) (+3% salute bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% attacco fisico bonus",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3% salute bonus",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1.5
+                        ],
+                        "BaseDamage": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ],
+                        "MaxHPPercent": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "AbilityDamage": {
+                            "text": "20/40/60/80/100 (+150% attacco fisico bonus) (+3% salute bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% attacco fisico bonus",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "3% salute bonus",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner strappa dal terreno un masso, potenziando i suoi prossimi 3 attacchi con 20/25/30/35/40% velocità d'attacco e infliggendo 20/40/60/80/100 (+150% attacco fisico bonus) (+3% salute bonus) danni fisici ai nemici circostanti. Il suo ultimo attacco infligge un 12% della salute massima del bersaglio in danni fisici aggiuntivi e rallenta i nemici colpiti di un 40% per 1 secondo/i.\nRilancio: Skarner interrompe l'abilità e lancia il masso, infliggendo 20/40/60/80/100 (+150% attacco fisico bonus) (+3% salute bonus) + un 12% della salute massima del bersaglio in danni fisici, rallentando inoltre il primo nemico colpito (e tutti i nemici circostanti) di un 40% per 1 secondo/i.",
+                    "markup": "Skarner strappa dal terreno un masso, potenziando i suoi prossimi 3 attacchi con <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> velocità d'attacco</attackSpeed> e infliggendo <physicalDamage><number of=\"AbilityDamage\">20/40/60/80/100 (+150% attacco fisico bonus) (+3% salute bonus)</number> danni fisici</physicalDamage> ai nemici circostanti. Il suo ultimo attacco infligge un <physicalDamage><number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">12%</number> della salute massima del bersaglio in danni fisici</physicalDamage> aggiuntivi e <status>rallenta</status> i nemici colpiti di un <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> per <number of=\"SlowDuration\">1</number> secondo/i.<br><br><recast>Rilancio:</recast> Skarner interrompe l'abilità e lancia il masso, infliggendo <physicalDamage><number of=\"AbilityDamage\">20/40/60/80/100 (+150% attacco fisico bonus) (+3% salute bonus)</number> + un <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">12%</number> della salute massima del bersaglio in danni fisici</physicalDamage>, <status>rallentando</status> inoltre il primo nemico colpito (e tutti i nemici circostanti) di un <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> per <number of=\"SlowDuration\">1</number> secondo/i."
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "SkarnerQClawAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        50
+                    ]
+                },
+                {
+                    "spell": "SkarnerQRockThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SkarnerW",
+            "name": "Bastione sismico",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Skarner ottiene uno scudo e crea un sisma, la cui onda d'urto danneggia e rallenta i nemici.",
+            "description": "Skarner ottiene uno scudo da 8% salute massima per 2.5 secondo/i e scatena un sisma che infligge 50/70/90/110/130 (+80% potere magico) danni magici e rallenta i nemici nelle vicinanze di un 20% per 1 secondo/i.",
+            "markup": "Skarner ottiene <shield>uno scudo da <number of=\"InitialShield\">8% salute massima</number></shield> per <number of=\"ShieldDuration\">2.5</number> secondo/i e scatena un sisma che infligge <magicDamage><number of=\"Damage\">50/70/90/110/130 (+80% potere magico)</number> danni magici</magicDamage> e <status>rallenta</status> i nemici nelle vicinanze di un <number of=\"SlowEffect\" times=\"-100\" unit=\"%\">20%</number> per <number of=\"SlowDuration\">1</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "DamageAPRatio": [
+                    0.8
+                ],
+                "InitialShieldRatio": [
+                    0.08
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowEffect": [
+                    -0.2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/70/90/110/130 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialShield": {
+                    "text": "8% salute massima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8% salute massima",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/70/90/110/130 (+120% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% potere magico",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner ottiene uno scudo da 8% salute massima per 2.5 secondo/i e scatena un sisma che infligge 50/70/90/110/130 (+120% potere magico) danni magici e rallenta i nemici nelle vicinanze di un 20% per 1 secondo/i.",
+                    "markup": "Skarner ottiene <shield>uno scudo da <number of=\"InitialShield\">8% salute massima</number></shield> per <number of=\"ShieldDuration\">2.5</number> secondo/i e scatena un sisma che infligge <magicDamage><number of=\"Damage\">50/70/90/110/130 (+120% potere magico)</number> danni magici</magicDamage> e <status>rallenta</status> i nemici nelle vicinanze di un <number of=\"SlowEffect\" times=\"-100\" unit=\"%\">20%</number> per <number of=\"SlowDuration\">1</number> secondo/i."
+                }
+            },
+            "castTime": 0.3,
+            "missiles": [
+                {
+                    "spell": "SkarnerW",
+                    "speed": 1650,
+                    "width": 200,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SkarnerE",
+            "name": "Carica di Ixtal",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1700
+            ],
+            "summary": "Skarner carica in avanti e passa attraverso il terreno. Se entra in collisione con un campione o un mostro grande, li fa schiantare contro il prossimo muro colpito, infliggendogli danni e stordendoli.",
+            "description": "Skarner carica in avanti, girando nella direzione scelta e ignorando il terreno. Se travolge un campione o un mostro grande, Skarner lo trascina per il resto della carica.\nEntrando in collisione con un muro mentre trascina un nemico gli infligge 30/60/90/120/150 (+120% attacco fisico bonus) (+6% salute massima) danni fisici e lo stordisce per 1.1 secondo/i.\nSkarner può rilanciare questa abilità per interrompere la carica in anticipo.",
+            "details": "Le collisioni contro i muri riducono di un 65% la ricarica dell'abilità.",
+            "markup": "Skarner carica in avanti, girando nella direzione scelta e ignorando il terreno. Se travolge un campione o un mostro grande, Skarner lo trascina per il resto della carica.<br><br>Entrando in collisione con un muro mentre trascina un nemico gli infligge <physicalDamage><number of=\"PinDamage\">30/60/90/120/150 (+120% attacco fisico bonus) (+6% salute massima)</number> danni fisici</physicalDamage> e lo <status>stordisce</status> per <number of=\"StunDuration\">1.1</number> secondo/i.<br><br>Skarner può <recast>rilanciare</recast> questa abilità per interrompere la carica in anticipo.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "Acceleration": [
+                    100
+                ],
+                "ChargeDuration": [
+                    2.75
+                ],
+                "DistancePostGrab": [
+                    675
+                ],
+                "FinalHitboxDelay": [
+                    0.4
+                ],
+                "GrabHitboxOffset": [
+                    90
+                ],
+                "GrabHitboxRadius": [
+                    160
+                ],
+                "GrabbedMoveSpeedBonus": [
+                    200
+                ],
+                "InitialHitboxOffset": [
+                    90
+                ],
+                "InitialHitboxRadius": [
+                    160
+                ],
+                "InitialSpeed": [
+                    150
+                ],
+                "MaximumSpeed": [
+                    950
+                ],
+                "MinGrabbedSpeed": [
+                    650
+                ],
+                "MinimumQRenew": [
+                    1.5
+                ],
+                "PinBaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "PinDamageRatio": [
+                    0.06
+                ],
+                "RefundPercent": [
+                    0.65
+                ],
+                "SecondHitboxDelay": [
+                    0.3
+                ],
+                "SecondHitboxOffset": [
+                    150
+                ],
+                "SecondHitboxRadius": [
+                    100
+                ],
+                "StunDuration": [
+                    1.1
+                ],
+                "VictimOffsetIncrease": [
+                    200
+                ],
+                "WallRevealRadius": [
+                    650
+                ],
+                "WallWarningRadius": [
+                    1750
+                ]
+            },
+            "formulas": {
+                "PinDamage": {
+                    "text": "30/60/90/120/150 (+120% attacco fisico bonus) (+6% salute massima)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% attacco fisico bonus",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% salute massima",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DistancePostGrab": [
+                            1000
+                        ],
+                        "PinBaseDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "PinDamage": {
+                            "text": "50/80/110/140/170 (+120% attacco fisico bonus) (+6% salute massima)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% attacco fisico bonus",
+                                    "values": [
+                                        1.2
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "6% salute massima",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner carica in avanti, girando nella direzione scelta e ignorando il terreno. Se travolge un campione o un mostro grande, Skarner lo trascina per il resto della carica.\nEntrando in collisione con un muro mentre trascina un nemico gli infligge 50/80/110/140/170 (+120% attacco fisico bonus) (+6% salute massima) danni fisici e lo stordisce per 1.1 secondo/i.\nSkarner può rilanciare questa abilità per interrompere la carica in anticipo.",
+                    "markup": "Skarner carica in avanti, girando nella direzione scelta e ignorando il terreno. Se travolge un campione o un mostro grande, Skarner lo trascina per il resto della carica.<br><br>Entrando in collisione con un muro mentre trascina un nemico gli infligge <physicalDamage><number of=\"PinDamage\">50/80/110/140/170 (+120% attacco fisico bonus) (+6% salute massima)</number> danni fisici</physicalDamage> e lo <status>stordisce</status> per <number of=\"StunDuration\">1.1</number> secondo/i.<br><br>Skarner può <recast>rilanciare</recast> questa abilità per interrompere la carica in anticipo."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SkarnerECancel",
+                    "name": "Carica di Ixtal",
+                    "icon": "game/assets/characters/skarner/hud/icons2d/skarner_charge_cancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "description": "Skarner termina la carica e lascia andare le vittime bloccate.",
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                1700
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "R",
+            "spell": "SkarnerR",
+            "name": "Impalamento",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Skarner attacca in avanti con le sue code e sopprime i campioni nemici. Una volta soppresse, le vittime vengono trascinate da Skarner quando si sposta.",
+            "description": "Skarner attacca in avanti con le sue code, infliggendo 150/250/350 (+100% potere magico) danni magici e Sopprimendo i primi 3 campioni colpiti per 1.5 secondo/i. I bersagli colpiti vengono trascinati da Skarner per tutta la durata dell'abilità.\nSe Skarner colpisce almeno un campione ottiene 40% velocità di movimento per 1.5 secondi.\nSe Terra frantumata è attiva, Skarner lancia prima Sisma.",
+            "markup": "Skarner attacca in avanti con le sue code, infliggendo <magicDamage><number of=\"Damage\">150/250/350 (+100% potere magico)</number> danni magici</magicDamage> e <status>Sopprimendo</status> i primi 3 campioni colpiti per <number of=\"Duration\">1.5</number> secondo/i. I bersagli colpiti vengono trascinati da Skarner per tutta la durata dell'abilità.<br><br>Se Skarner colpisce almeno un campione ottiene <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">40%</number> velocità di movimento</speed> per <number of=\"SpeedBoostDuration\">1.5</number> secondi.<br><br>Se <spellName>Terra frantumata</spellName> è attiva, Skarner lancia prima <spellName>Sisma</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BackwardOffset": [
+                    50
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DropDistance": [
+                    200
+                ],
+                "Duration": [
+                    1.5
+                ],
+                "HitboxEndHalfWidth": [
+                    100
+                ],
+                "HitboxStartHalfWidth": [
+                    175
+                ],
+                "HoldDistance": [
+                    300
+                ],
+                "SpeedBoostAmount": [
+                    0.4
+                ],
+                "SpeedBoostDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+100% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% potere magico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            350,
+                            450,
+                            550
+                        ],
+                        "SpeedBoostAmount": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "350/450/550 (+100% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        450,
+                                        550
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% potere magico",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner attacca in avanti con le sue code, infliggendo 350/450/550 (+100% potere magico) danni magici e Sopprimendo i primi 3 campioni colpiti per 1.5 secondo/i. I bersagli colpiti vengono trascinati da Skarner per tutta la durata dell'abilità.\nSe Skarner colpisce almeno un campione ottiene 60% velocità di movimento per 1.5 secondi.\nSe Terra frantumata è attiva, Skarner lancia prima Sisma.",
+                    "markup": "Skarner attacca in avanti con le sue code, infliggendo <magicDamage><number of=\"Damage\">350/450/550 (+100% potere magico)</number> danni magici</magicDamage> e <status>Sopprimendo</status> i primi 3 campioni colpiti per <number of=\"Duration\">1.5</number> secondo/i. I bersagli colpiti vengono trascinati da Skarner per tutta la durata dell'abilità.<br><br>Se Skarner colpisce almeno un campione ottiene <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">60%</number> velocità di movimento</speed> per <number of=\"SpeedBoostDuration\">1.5</number> secondi.<br><br>Se <spellName>Terra frantumata</spellName> è attiva, Skarner lancia prima <spellName>Sisma</spellName>."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                625
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Effetti di controllo",
+        "Iniziatore"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00581
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SkarnerBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

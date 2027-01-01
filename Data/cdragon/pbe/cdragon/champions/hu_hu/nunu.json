@@ -1,0 +1,1556 @@
+{
+    "id": 20,
+    "alias": "Nunu",
+    "name": "Nunu és Willump",
+    "title": "a fiú és a jetije",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/20.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 29,
+        "armorPerLevel": 4.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 90,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 42,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NunuPassive",
+            "name": "Freljord szava",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunupassive.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Nunu megnöveli Willump és egy közeli szövetséges támadási és mozgási sebességét, és Willump alaptámadásai megsebzik a célpont körüli ellenfeleket.",
+            "description": "Amikor Nunu és Willump hősöknek, nagy dzsungelszörnyeknek vagy építményeknek okoznak sebzést, ők és egy közeli szövetségesük 20% támadási sebességet és 10% mozgási sebességet nyernek 4 másodpercre.\nWillump támadásai további 30% sebzés fizikai sebzést okoznak a közelben tartózkodó egyéb ellenfeleknek az erősítés hatóideje alatt.",
+            "details": "Az erősítés hatótávja hősök és építmények ellen nagyobb.\nA hatóidő halmozódik, de a hatás 10 másodpercenként csak egyszer érvényesíthető ugyanazon a célponton.\nAz erősítés elsősorban azt a hőst célozza, aki a legnagyobb hasznot húzhatja belőle.",
+            "markup": "Amikor Nunu és Willump hősöknek, nagy dzsungelszörnyeknek vagy építményeknek okoznak sebzést, ők és egy közeli szövetségesük <attackSpeed><number of=\"ASIncrease\" times=\"100\" unit=\"%\">20%</number> támadási sebességet</attackSpeed> és <speed><number of=\"MSIncrease\" times=\"100\" unit=\"%\">10%</number> mozgási sebességet</speed> nyernek 4 másodpercre.<br><br>Willump támadásai további <physicalDamage><number of=\"CleaveDamage\">30% sebzés</number> fizikai sebzést</physicalDamage> okoznak a közelben tartózkodó egyéb ellenfeleknek az erősítés hatóideje alatt.",
+            "values": {
+                "ADRatioForAOE": [
+                    0.3
+                ],
+                "ASIncrease": [
+                    0.2
+                ],
+                "BloodBoilBaseDuration": [
+                    4
+                ],
+                "LargeRadius": [
+                    1000
+                ],
+                "MSIncrease": [
+                    0.1
+                ],
+                "MonsterRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "CleaveDamage": {
+                    "text": "30% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% sebzés",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "NunuPBloodBoilMissile",
+                    "speed": 1250,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "NunuQ",
+            "name": "Felfalás",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunuq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 mana",
+            "range": [
+                125
+            ],
+            "summary": "Willump kiharap egy darabot egy minionból, szörnyből vagy ellenséges hősből, amivel megsebzi az ellenséget, és gyógyítja saját magát.",
+            "description": "Nunu kérésére Willump kiharap egy darabot az ellenfélből, amivel 400/600/800/1000/1200 tényleges sebzést okoz, és visszatölt 65/95/125/155/185 (+90% varázserő) (+10% bónusz életerő) életerőt, ha minion vagy dzsungelszörny az áldozat. Hősök esetében 60/100/140/180/220 (+65% varázserő) (+5% bónusz életerő) varázssebzést okoz és 39/57/75/93/111 (+54% varázserő) (+6% bónusz életerő) életerőt tölt vissza.\nA gyógyítás 50%-kal nagyobb, ha Nunu és Willump életereje kevesebb mint 50%.",
+            "markup": "Nunu kérésére Willump kiharap egy darabot az ellenfélből, amivel <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> tényleges sebzést</trueDamage> okoz, és visszatölt <healing><number of=\"MonsterHealing\">65/95/125/155/185 (+90% varázserő) (+10% bónusz életerő)</number> életerőt</healing>, ha minion vagy dzsungelszörny az áldozat. Hősök esetében <magicDamage><number of=\"TotalChampionDamage\">60/100/140/180/220 (+65% varázserő) (+5% bónusz életerő)</number> varázssebzést</magicDamage> okoz és <healing><number of=\"ChampionHealing\">39/57/75/93/111 (+54% varázserő) (+6% bónusz életerő)</number> életerőt</healing> tölt vissza.<br><br>A <healing>gyógyítás</healing> <number of=\"LowHealthHealingScalar\" times=\"100\" unit=\"%\">50%</number>-kal nagyobb, ha Nunu és Willump életereje kevesebb mint <number of=\"LowHealthThreshhold\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Szörnyek elleni sebzés",
+                    "text": "400/600/800/1000/1200"
+                },
+                {
+                    "name": "Hősök elleni sebzés",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Gyógyítás",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseHealing": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BonusMaxHPDamage": [
+                    0.05
+                ],
+                "ChampDamageAPRatio": [
+                    0.65
+                ],
+                "ChampionDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "ChampionHealingScalar": [
+                    0.6
+                ],
+                "LowHealthHealingScalar": [
+                    0.5
+                ],
+                "LowHealthThreshhold": [
+                    0.5
+                ],
+                "MonsterHealingAPRatio": [
+                    0.9
+                ],
+                "MonsterMinionDamage": [
+                    400,
+                    600,
+                    800,
+                    1000,
+                    1200
+                ],
+                "PercentageOfBonusHP": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "ChampionHealing": {
+                    "text": "39/57/75/93/111 (+54% varázserő) (+6% bónusz életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                39,
+                                57,
+                                75,
+                                93,
+                                111
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "54% varázserő",
+                            "values": [
+                                0.54
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "6% bónusz életerő",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealing": {
+                    "text": "65/95/125/155/185 (+90% varázserő) (+10% bónusz életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% bónusz életerő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalChampionDamage": {
+                    "text": "60/100/140/180/220 (+65% varázserő) (+5% bónusz életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% varázserő",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% bónusz életerő",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MonsterHealingAPRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionHealing": {
+                            "text": "39/57/75/93/111 (+66% varázserő) (+6% bónusz életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        39,
+                                        57,
+                                        75,
+                                        93,
+                                        111
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66% varázserő",
+                                    "values": [
+                                        0.66
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "6% bónusz életerő",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterHealing": {
+                            "text": "65/95/125/155/185 (+110% varázserő) (+10% bónusz életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        95,
+                                        125,
+                                        155,
+                                        185
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% varázserő",
+                                    "values": [
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% bónusz életerő",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu kérésére Willump kiharap egy darabot az ellenfélből, amivel 400/600/800/1000/1200 tényleges sebzést okoz, és visszatölt 65/95/125/155/185 (+110% varázserő) (+10% bónusz életerő) életerőt, ha minion vagy dzsungelszörny az áldozat. Hősök esetében 60/100/140/180/220 (+65% varázserő) (+5% bónusz életerő) varázssebzést okoz és 39/57/75/93/111 (+66% varázserő) (+6% bónusz életerő) életerőt tölt vissza.\nA gyógyítás 50%-kal nagyobb, ha Nunu és Willump életereje kevesebb mint 50%.",
+                    "markup": "Nunu kérésére Willump kiharap egy darabot az ellenfélből, amivel <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> tényleges sebzést</trueDamage> okoz, és visszatölt <healing><number of=\"MonsterHealing\">65/95/125/155/185 (+110% varázserő) (+10% bónusz életerő)</number> életerőt</healing>, ha minion vagy dzsungelszörny az áldozat. Hősök esetében <magicDamage><number of=\"TotalChampionDamage\">60/100/140/180/220 (+65% varázserő) (+5% bónusz életerő)</number> varázssebzést</magicDamage> okoz és <healing><number of=\"ChampionHealing\">39/57/75/93/111 (+66% varázserő) (+6% bónusz életerő)</number> életerőt</healing> tölt vissza.<br><br>A <healing>gyógyítás</healing> <number of=\"LowHealthHealingScalar\" times=\"100\" unit=\"%\">50%</number>-kal nagyobb, ha Nunu és Willump életereje kevesebb mint <number of=\"LowHealthThreshhold\" times=\"100\" unit=\"%\">50%</number>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseHealing": [
+                            85,
+                            135,
+                            185,
+                            235,
+                            285
+                        ],
+                        "BonusMaxHPDamage": [
+                            0.07
+                        ],
+                        "ChampDamageAPRatio": [
+                            0.7
+                        ],
+                        "ChampionDamage": [
+                            120,
+                            180,
+                            240,
+                            300,
+                            360
+                        ],
+                        "ChampionHealingScalar": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionHealing": {
+                            "text": "85/135/185/235/285 (+90% varázserő) (+10% bónusz életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        135,
+                                        185,
+                                        235,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% varázserő",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% bónusz életerő",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterHealing": {
+                            "text": "85/135/185/235/285 (+90% varázserő) (+10% bónusz életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        135,
+                                        185,
+                                        235,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% varázserő",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% bónusz életerő",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalChampionDamage": {
+                            "text": "120/180/240/300/360 (+70% varázserő) (+7% bónusz életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        180,
+                                        240,
+                                        300,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% varázserő",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "7% bónusz életerő",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu kérésére Willump kiharap egy darabot az ellenfélből, amivel 400/600/800/1000/1200 tényleges sebzést okoz, és visszatölt 85/135/185/235/285 (+90% varázserő) (+10% bónusz életerő) életerőt, ha minion vagy dzsungelszörny az áldozat. Hősök esetében 120/180/240/300/360 (+70% varázserő) (+7% bónusz életerő) varázssebzést okoz és 85/135/185/235/285 (+90% varázserő) (+10% bónusz életerő) életerőt tölt vissza.\nA gyógyítás 50%-kal nagyobb, ha Nunu és Willump életereje kevesebb mint 50%.",
+                    "markup": "Nunu kérésére Willump kiharap egy darabot az ellenfélből, amivel <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> tényleges sebzést</trueDamage> okoz, és visszatölt <healing><number of=\"MonsterHealing\">85/135/185/235/285 (+90% varázserő) (+10% bónusz életerő)</number> életerőt</healing>, ha minion vagy dzsungelszörny az áldozat. Hősök esetében <magicDamage><number of=\"TotalChampionDamage\">120/180/240/300/360 (+70% varázserő) (+7% bónusz életerő)</number> varázssebzést</magicDamage> okoz és <healing><number of=\"ChampionHealing\">85/135/185/235/285 (+90% varázserő) (+10% bónusz életerő)</number> életerőt</healing> tölt vissza.<br><br>A <healing>gyógyítás</healing> <number of=\"LowHealthHealingScalar\" times=\"100\" unit=\"%\">50%</number>-kal nagyobb, ha Nunu és Willump életereje kevesebb mint <number of=\"LowHealthThreshhold\" times=\"100\" unit=\"%\">50%</number>."
+                },
+                "KIWI": {
+                    "values": {
+                        "MonsterHealingAPRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionHealing": {
+                            "text": "39/57/75/93/111 (+66% varázserő) (+6% bónusz életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        39,
+                                        57,
+                                        75,
+                                        93,
+                                        111
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66% varázserő",
+                                    "values": [
+                                        0.66
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "6% bónusz életerő",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterHealing": {
+                            "text": "65/95/125/155/185 (+110% varázserő) (+10% bónusz életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        95,
+                                        125,
+                                        155,
+                                        185
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% varázserő",
+                                    "values": [
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% bónusz életerő",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu kérésére Willump kiharap egy darabot az ellenfélből, amivel 400/600/800/1000/1200 tényleges sebzést okoz, és visszatölt 65/95/125/155/185 (+110% varázserő) (+10% bónusz életerő) életerőt, ha minion vagy dzsungelszörny az áldozat. Hősök esetében 60/100/140/180/220 (+65% varázserő) (+5% bónusz életerő) varázssebzést okoz és 39/57/75/93/111 (+66% varázserő) (+6% bónusz életerő) életerőt tölt vissza.\nA gyógyítás 50%-kal nagyobb, ha Nunu és Willump életereje kevesebb mint 50%.",
+                    "markup": "Nunu kérésére Willump kiharap egy darabot az ellenfélből, amivel <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> tényleges sebzést</trueDamage> okoz, és visszatölt <healing><number of=\"MonsterHealing\">65/95/125/155/185 (+110% varázserő) (+10% bónusz életerő)</number> életerőt</healing>, ha minion vagy dzsungelszörny az áldozat. Hősök esetében <magicDamage><number of=\"TotalChampionDamage\">60/100/140/180/220 (+65% varázserő) (+5% bónusz életerő)</number> varázssebzést</magicDamage> okoz és <healing><number of=\"ChampionHealing\">39/57/75/93/111 (+66% varázserő) (+6% bónusz életerő)</number> életerőt</healing> tölt vissza.<br><br>A <healing>gyógyítás</healing> <number of=\"LowHealthHealingScalar\" times=\"100\" unit=\"%\">50%</number>-kal nagyobb, ha Nunu és Willump életereje kevesebb mint <number of=\"LowHealthThreshhold\" times=\"100\" unit=\"%\">50%</number>."
+                }
+            },
+            "castTime": 0.3,
+            "castRange": [
+                125
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NunuW",
+            "name": "A világ legnagyobb hógolyója!",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunuw1.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                7500
+            ],
+            "summary": "Willump létrehoz egy hógolyót, amely elgurítva egyre nagyobb és gyorsabb lesz. A hógolyó megsebzi és fellöki az ellenfeleket.",
+            "description": "Nunu és Willump létrehoz egy hógolyót, amely görgetés közben egyre nagyobb és gyorsabb lesz. Nunu és Willump a görgetés közben lassabban fordulnak, de a fordulás nyomva tartásával növelhetik annak sebességét.\nA hógolyó 59.94/74.93/89.91/104.9/119.88 (+49.95% varázserő)–180/225/270/315/360 (+150% varázserő) varázssebzést okoz, és 0.5–1.25 másodpercre fellöki az eltalált egységet, ha az ütközés hőst, vagy szörnyet vagy falat érint. Ezek az értékek a görgetéssel megtett távolsággal arányosan nőnek.\nNunu és Willump újraaktiválással idejekorán elengedheti a hógolyót.",
+            "markup": "Nunu és Willump létrehoz egy hógolyót, amely görgetés közben egyre nagyobb és gyorsabb lesz. Nunu és Willump a görgetés közben lassabban fordulnak, de a fordulás nyomva tartásával növelhetik annak sebességét.<br><br>A hógolyó <magicDamage><number of=\"NoImpactSnowballDamage\">59.94/74.93/89.91/104.9/119.88 (+49.95% varázserő)</number></magicDamage>–<magicDamage><number of=\"MaximumSnowballDamage\">180/225/270/315/360 (+150% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"BaseKnockupDuration\">0.5</number>–<number of=\"MaximumStunDuration\">1.25</number> másodpercre <status>fellöki</status> az eltalált egységet, ha az ütközés hőst, vagy szörnyet vagy falat érint. Ezek az értékek a görgetéssel megtett távolsággal arányosan nőnek.<br><br>Nunu és Willump <recast>újraaktiválással</recast> idejekorán elengedheti a hógolyót.",
+            "levelUp": [
+                {
+                    "name": "Alapsebzés",
+                    "text": "180/225/270/315/360"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AdditionalKnockupOverTime": [
+                    0.25
+                ],
+                "AdditionalSpeedCapPerLevel": [
+                    10
+                ],
+                "AdditionalSpeedPerLevel": [
+                    10
+                ],
+                "AdditionalStartingSpeed": [
+                    75
+                ],
+                "AdditionalStunDurationOverTime": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    180,
+                    225,
+                    270,
+                    315,
+                    360
+                ],
+                "BaseKnockupDuration": [
+                    0.5
+                ],
+                "InitialCastRadiusScalar": [
+                    2.5
+                ],
+                "LargeSnowballMissileWidth": [
+                    200
+                ],
+                "LargeSnowballTime": [
+                    5
+                ],
+                "MaxDamageScalar": [
+                    1
+                ],
+                "MaxDamageTime": [
+                    5
+                ],
+                "MaxDuration": [
+                    10
+                ],
+                "MaximumAPRatio": [
+                    1.5
+                ],
+                "MaximumSnowballRadius": [
+                    200
+                ],
+                "MaximumSnowballRollDistance": [
+                    1750
+                ],
+                "MediumSnowballMissileWidth": [
+                    137.5
+                ],
+                "MediumSnowballTime": [
+                    2.5
+                ],
+                "MinimumSnowballMissileSpeed": [
+                    350
+                ],
+                "MinimumSnowballRadius": [
+                    75
+                ],
+                "MinimumSnowballRollDistance": [
+                    750
+                ],
+                "MonsterCollisionRadiusScalar": [
+                    1.25
+                ],
+                "MonsterImpactRadiusScalar": [
+                    1.75
+                ],
+                "NoImpactDamageScalar": [
+                    0.333
+                ],
+                "SlowAmount": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SmallSnowballMissileWidth": [
+                    75
+                ],
+                "TurnRateMultTime1": [
+                    1
+                ],
+                "TurnRateMultTime2": [
+                    2
+                ],
+                "TurnRateMultTime3": [
+                    3
+                ],
+                "TurnRateMultiplier1": [
+                    1.75
+                ],
+                "TurnRateMultiplier2": [
+                    2.5
+                ],
+                "TurnRateMultiplier3": [
+                    3.25
+                ],
+                "WalkDistanceAfterThrow": [
+                    350
+                ]
+            },
+            "formulas": {
+                "MaximumSnowballDamage": {
+                    "text": "180/225/270/315/360 (+150% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                225,
+                                270,
+                                315,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% varázserő",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MaximumStunDuration": {
+                    "text": "1.25",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "NoImpactSnowballDamage": {
+                    "text": "59.94/74.93/89.91/104.9/119.88 (+49.95% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                59.94,
+                                74.925,
+                                89.91,
+                                104.895,
+                                119.88
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "49.95% varázserő",
+                            "values": [
+                                0.4995
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaximumAPRatio": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumSnowballDamage": {
+                            "text": "180/225/270/315/360 (+200% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        225,
+                                        270,
+                                        315,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% varázserő",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "NoImpactSnowballDamage": {
+                            "text": "59.94/74.93/89.91/104.9/119.88 (+66.6% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        59.94,
+                                        74.925,
+                                        89.91,
+                                        104.895,
+                                        119.88
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66.6% varázserő",
+                                    "values": [
+                                        0.666
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu és Willump létrehoz egy hógolyót, amely görgetés közben egyre nagyobb és gyorsabb lesz. Nunu és Willump a görgetés közben lassabban fordulnak, de a fordulás nyomva tartásával növelhetik annak sebességét.\nA hógolyó 59.94/74.93/89.91/104.9/119.88 (+66.6% varázserő)–180/225/270/315/360 (+200% varázserő) varázssebzést okoz, és 0.5–1.25 másodpercre fellöki az eltalált egységet, ha az ütközés hőst, vagy szörnyet vagy falat érint. Ezek az értékek a görgetéssel megtett távolsággal arányosan nőnek.\nNunu és Willump újraaktiválással idejekorán elengedheti a hógolyót.",
+                    "markup": "Nunu és Willump létrehoz egy hógolyót, amely görgetés közben egyre nagyobb és gyorsabb lesz. Nunu és Willump a görgetés közben lassabban fordulnak, de a fordulás nyomva tartásával növelhetik annak sebességét.<br><br>A hógolyó <magicDamage><number of=\"NoImpactSnowballDamage\">59.94/74.93/89.91/104.9/119.88 (+66.6% varázserő)</number></magicDamage>–<magicDamage><number of=\"MaximumSnowballDamage\">180/225/270/315/360 (+200% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"BaseKnockupDuration\">0.5</number>–<number of=\"MaximumStunDuration\">1.25</number> másodpercre <status>fellöki</status> az eltalált egységet, ha az ütközés hőst, vagy szörnyet vagy falat érint. Ezek az értékek a görgetéssel megtett távolsággal arányosan nőnek.<br><br>Nunu és Willump <recast>újraaktiválással</recast> idejekorán elengedheti a hógolyót."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            215,
+                            260,
+                            305,
+                            350,
+                            395
+                        ],
+                        "MaximumAPRatio": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumSnowballDamage": {
+                            "text": "215/260/305/350/395 (+250% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        215,
+                                        260,
+                                        305,
+                                        350,
+                                        395
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "250% varázserő",
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "NoImpactSnowballDamage": {
+                            "text": "71.6/86.58/101.57/116.55/131.54 (+83.25% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.595,
+                                        86.58,
+                                        101.565,
+                                        116.55,
+                                        131.535
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "83.25% varázserő",
+                                    "values": [
+                                        0.8325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu és Willump létrehoz egy hógolyót, amely görgetés közben egyre nagyobb és gyorsabb lesz. Nunu és Willump a görgetés közben lassabban fordulnak, de a fordulás nyomva tartásával növelhetik annak sebességét.\nA hógolyó 71.6/86.58/101.57/116.55/131.54 (+83.25% varázserő)–215/260/305/350/395 (+250% varázserő) varázssebzést okoz, és 0.5–1.25 másodpercre fellöki az eltalált egységet, ha az ütközés hőst, vagy szörnyet vagy falat érint. Ezek az értékek a görgetéssel megtett távolsággal arányosan nőnek.\nNunu és Willump újraaktiválással idejekorán elengedheti a hógolyót.",
+                    "markup": "Nunu és Willump létrehoz egy hógolyót, amely görgetés közben egyre nagyobb és gyorsabb lesz. Nunu és Willump a görgetés közben lassabban fordulnak, de a fordulás nyomva tartásával növelhetik annak sebességét.<br><br>A hógolyó <magicDamage><number of=\"NoImpactSnowballDamage\">71.6/86.58/101.57/116.55/131.54 (+83.25% varázserő)</number></magicDamage>–<magicDamage><number of=\"MaximumSnowballDamage\">215/260/305/350/395 (+250% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"BaseKnockupDuration\">0.5</number>–<number of=\"MaximumStunDuration\">1.25</number> másodpercre <status>fellöki</status> az eltalált egységet, ha az ütközés hőst, vagy szörnyet vagy falat érint. Ezek az értékek a görgetéssel megtett távolsággal arányosan nőnek.<br><br>Nunu és Willump <recast>újraaktiválással</recast> idejekorán elengedheti a hógolyót."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaximumAPRatio": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumSnowballDamage": {
+                            "text": "180/225/270/315/360 (+200% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        225,
+                                        270,
+                                        315,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% varázserő",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "NoImpactSnowballDamage": {
+                            "text": "59.94/74.93/89.91/104.9/119.88 (+66.6% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        59.94,
+                                        74.925,
+                                        89.91,
+                                        104.895,
+                                        119.88
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66.6% varázserő",
+                                    "values": [
+                                        0.666
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu és Willump létrehoz egy hógolyót, amely görgetés közben egyre nagyobb és gyorsabb lesz. Nunu és Willump a görgetés közben lassabban fordulnak, de a fordulás nyomva tartásával növelhetik annak sebességét.\nA hógolyó 59.94/74.93/89.91/104.9/119.88 (+66.6% varázserő)–180/225/270/315/360 (+200% varázserő) varázssebzést okoz, és 0.5–1.25 másodpercre fellöki az eltalált egységet, ha az ütközés hőst, vagy szörnyet vagy falat érint. Ezek az értékek a görgetéssel megtett távolsággal arányosan nőnek.\nNunu és Willump újraaktiválással idejekorán elengedheti a hógolyót.",
+                    "markup": "Nunu és Willump létrehoz egy hógolyót, amely görgetés közben egyre nagyobb és gyorsabb lesz. Nunu és Willump a görgetés közben lassabban fordulnak, de a fordulás nyomva tartásával növelhetik annak sebességét.<br><br>A hógolyó <magicDamage><number of=\"NoImpactSnowballDamage\">59.94/74.93/89.91/104.9/119.88 (+66.6% varázserő)</number></magicDamage>–<magicDamage><number of=\"MaximumSnowballDamage\">180/225/270/315/360 (+200% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"BaseKnockupDuration\">0.5</number>–<number of=\"MaximumStunDuration\">1.25</number> másodpercre <status>fellöki</status> az eltalált egységet, ha az ütközés hőst, vagy szörnyet vagy falat érint. Ezek az értékek a görgetéssel megtett távolsággal arányosan nőnek.<br><br>Nunu és Willump <recast>újraaktiválással</recast> idejekorán elengedheti a hógolyót."
+                }
+            },
+            "castTime": 0.125,
+            "channel": [
+                10
+            ],
+            "missiles": [
+                {
+                    "spell": "NunuWCircleMissile2",
+                    "movement": "circle",
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "NunuWSnowballMissile",
+                    "speed": 50,
+                    "width": 137.5,
+                    "castRange": [
+                        9999
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                7500
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NunuE",
+            "name": "Hógolyótűz",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunue.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Nunu több hógolyót dob el, amelyek megsebzik az ellenfeleket. Ezután Willump mozgásképtelenné tesz minden, a hógolyókkal eltalált hőst és nagy szörnyet.",
+            "description": "Nunu elhajít három hógolyót, amivel hógolyónként 15/22.5/30/37.5/45 (+12% varázserő) varázssebzést okoz, és ha mindhárommal eltalál egy ellenfelet, 1 másodpercre 30/35/40/45/50%-kal lelassítja őket. Nunu további két alkalommal újra elsütheti ezt a képességet.\n3 másodperc elteltével Nunu 0.5–1.5 (Szint 1–18) másodpercre mozgásképtelenné teszi a hógolyók által lelassított összes közeli ellenfelet, és további 20/30/40/50/60 (+80% varázserő) varázssebzést okoz nekik.",
+            "details": "Nunu csak egyszer lassíthatja le az egyes ellenfeleket ezzel a képességgel.",
+            "markup": "Nunu elhajít három hógolyót, amivel hógolyónként <magicDamage><number of=\"TotalSnowballDamage\">15/22.5/30/37.5/45 (+12% varázserő)</number> varázssebzést</magicDamage> okoz, és ha mindhárommal eltalál egy ellenfelet, <number of=\"SlowDuration\">1</number> másodpercre <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>-kal <status>lelassítja</status> őket. Nunu további két alkalommal <recast>újra elsütheti</recast> ezt a képességet.<br><br><number of=\"TotalSpellDuration\">3</number> másodperc elteltével Nunu <number of=\"RootDuration\">0.5–1.5 (Szint 1–18)</number> másodpercre <status>mozgásképtelenné teszi</status> a hógolyók által <status>lelassított</status> összes közeli ellenfelet, és további <magicDamage><number of=\"TotalRootDamage\">20/30/40/50/60 (+80% varázserő)</number> varázssebzést</magicDamage> okoz nekik.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Mozgás lassítása",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "DelayBetweenSnowballs": [
+                    0.15
+                ],
+                "RootDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "SlowAmount": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SplashConeAngle": [
+                    22.5
+                ],
+                "SplashConeLength": [
+                    225
+                ],
+                "TotalSpellDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "RootDuration": {
+                    "text": "0.5–1.5 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.558824,
+                                0.617647,
+                                0.676471,
+                                0.735294,
+                                0.794118,
+                                0.852941,
+                                0.911765,
+                                0.970588,
+                                1.02941,
+                                1.08824,
+                                1.14706,
+                                1.20588,
+                                1.26471,
+                                1.32353,
+                                1.38235,
+                                1.44118,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalRootDamage": {
+                    "text": "20/30/40/50/60 (+80% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalSnowballDamage": {
+                    "text": "15/22.5/30/37.5/45 (+12% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% varázserő",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "NunuESnowballBurstFire",
+                    "name": "Hógolyótűz",
+                    "icon": "game/assets/characters/nunu/hud/icons2d/nunue.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.9
+                    ],
+                    "range": [
+                        625
+                    ],
+                    "summary": "Nunu több hógolyót dob el, amelyek megsebzik az ellenfeleket. Ezután Willump mozgásképtelenné tesz minden, a hógolyókkal eltalált hőst és nagy szörnyet.",
+                    "description": "Hócsata!",
+                    "levelUp": [
+                        {
+                            "name": "Töltési idő",
+                            "text": "0.9"
+                        }
+                    ],
+                    "values": {
+                        "MaxBursts": [
+                            3
+                        ]
+                    },
+                    "modes": {
+                        "URF": {
+                            "values": {
+                                "MaxBursts": [
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "NunuESnowballMissile",
+                            "speed": 2000,
+                            "width": 40,
+                            "castRange": [
+                                700
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        700
+                    ],
+                    "displayRange": [
+                        625
+                    ],
+                    "queueThreshold": 0.3,
+                    "targeting": "location",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NunuESnowballMissile",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "R",
+            "spell": "NunuR",
+            "name": "Abszolút nulla fok",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunu_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Nunu és Willump hatalmas jégvihart idéznek meg a területen, amely lelassítja az ellenfeleket, és az időtartam végén jelentős sebzést okoz nekik.",
+            "description": "Nunu és Willump 3 másodpercig varázsol, és megidéz egy hatalmas hóvihart. A hóvihar az érintett ellenfeleket 50%-kal lassítja, ami a teljes időtartam során 95%-ra nő. A hatás időtartamára Nunu és Willump 65/75/85 (+150% varázserő) (+30/40/50% bónusz életerő) egységnyi pajzsra is szert tesz, amely utána 3 másodperc alatt elenyészik.\nAmikor a hóvihar véget ér, felrobban, és a varázslás időtartamától függően legfeljebb 750/1100/1450 (+300% varázserő) varázssebzést okoz. Nunu és Willump újraaktiválással idő előtt megszakíthatja a hóvihart.",
+            "markup": "Nunu és Willump <number of=\"ChannelDuration\">3</number> másodpercig varázsol, és megidéz egy hatalmas hóvihart. A hóvihar az érintett ellenfeleket <number of=\"SlowStartAmount\" times=\"-100\" unit=\"%\">50%</number>-kal <status>lassítja</status>, ami a teljes időtartam során <number of=\"MaxSlowAmount\" times=\"-100\" unit=\"%\">95%</number>-ra nő. A hatás időtartamára Nunu és Willump <shield><number of=\"TotalShieldAmount\">65/75/85 (+150% varázserő) (+30/40/50% bónusz életerő)</number> egységnyi pajzsra</shield> is szert tesz, amely utána <number of=\"ShieldDecayDuration\">3</number> másodperc alatt elenyészik.<br><br>Amikor a hóvihar véget ér, felrobban, és a varázslás időtartamától függően legfeljebb <magicDamage><number of=\"MaximumDamage\">750/1100/1450 (+300% varázserő)</number> varázssebzést</magicDamage> okoz. Nunu és Willump <recast>újraaktiválással</recast> idő előtt megszakíthatja a hóvihart.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "750/1100/1450"
+                },
+                {
+                    "name": "Pajzs mértéke",
+                    "text": "65/75/85"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    750,
+                    1100,
+                    1450
+                ],
+                "BaseShieldAmount": [
+                    65,
+                    75,
+                    85
+                ],
+                "ChannelDuration": [
+                    3
+                ],
+                "MaxShieldDuration": [
+                    6
+                ],
+                "MaxSlowAmount": [
+                    -0.95
+                ],
+                "ShieldBonusHealthPercent": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "ShieldDecayDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowStartAmount": [
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "MaximumDamage": {
+                    "text": "750/1100/1450 (+300% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                750,
+                                1100,
+                                1450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "300% varázserő",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "375/550/725 (+150% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                375,
+                                550,
+                                725
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% varázserő",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldAmount": {
+                    "text": "65/75/85 (+150% varázserő) (+30/40/50% bónusz életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                75,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% varázserő",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "30/40/50% bónusz életerő",
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            750,
+                            1100,
+                            1450
+                        ],
+                        "BaseShieldAmount": [
+                            85,
+                            95,
+                            105
+                        ],
+                        "ShieldBonusHealthPercent": [
+                            0.4,
+                            0.5,
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShieldAmount": {
+                            "text": "85/95/105 (+150% varázserő) (+40/50/60% bónusz életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        95,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% varázserő",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "40/50/60% bónusz életerő",
+                                    "values": [
+                                        0.4,
+                                        0.5,
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu és Willump 3 másodpercig varázsol, és megidéz egy hatalmas hóvihart. A hóvihar az érintett ellenfeleket 50%-kal lassítja, ami a teljes időtartam során 95%-ra nő. A hatás időtartamára Nunu és Willump 85/95/105 (+150% varázserő) (+40/50/60% bónusz életerő) egységnyi pajzsra is szert tesz, amely utána 3 másodperc alatt elenyészik.\nAmikor a hóvihar véget ér, felrobban, és a varázslás időtartamától függően legfeljebb 750/1100/1450 (+300% varázserő) varázssebzést okoz. Nunu és Willump újraaktiválással idő előtt megszakíthatja a hóvihart.",
+                    "markup": "Nunu és Willump <number of=\"ChannelDuration\">3</number> másodpercig varázsol, és megidéz egy hatalmas hóvihart. A hóvihar az érintett ellenfeleket <number of=\"SlowStartAmount\" times=\"-100\" unit=\"%\">50%</number>-kal <status>lassítja</status>, ami a teljes időtartam során <number of=\"MaxSlowAmount\" times=\"-100\" unit=\"%\">95%</number>-ra nő. A hatás időtartamára Nunu és Willump <shield><number of=\"TotalShieldAmount\">85/95/105 (+150% varázserő) (+40/50/60% bónusz életerő)</number> egységnyi pajzsra</shield> is szert tesz, amely utána <number of=\"ShieldDecayDuration\">3</number> másodperc alatt elenyészik.<br><br>Amikor a hóvihar véget ér, felrobban, és a varázslás időtartamától függően legfeljebb <magicDamage><number of=\"MaximumDamage\">750/1100/1450 (+300% varázserő)</number> varázssebzést</magicDamage> okoz. Nunu és Willump <recast>újraaktiválással</recast> idő előtt megszakíthatja a hóvihart."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Kezdeményező",
+        "Harci mágus"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0113
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NunuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "NunuCritAttack",
+            "probability": 1
+        },
+        {
+            "kind": "extra",
+            "spell": "NunuBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "NunuBloodBoilAttack1",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NunuBloodBoilAttack2",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

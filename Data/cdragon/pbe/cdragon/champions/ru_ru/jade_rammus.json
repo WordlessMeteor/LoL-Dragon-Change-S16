@@ -1,0 +1,549 @@
+{
+    "id": 60033,
+    "alias": "Jade_Rammus",
+    "name": "Раммус",
+    "title": "Броненосец",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60033.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.8,
+        "attackDamage": 53.5,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 86,
+        "healthRegen": 1.51,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 288,
+        "manaPerLevel": 33,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RammusPassive",
+            "name": "Шипастый панцирь",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scavengearmor.png",
+            "ranks": 1,
+            "summary": "Раммус наносит дополнительный урон благодаря своему укрепленному панцирю, преобразуя долю брони в силу атаки.",
+            "description": "Раммус преобразует 25% брони в силу атаки.\nДоп. сила атаки: @f1@",
+            "markup": "Раммус преобразует <number of=\"ArmorRatio\" times=\"100\" unit=\"%\">25%</number> брони в <physicalDamage>силу атаки</physicalDamage>.<br><br><physicalDamage>Доп. сила атаки: @f1@</physicalDamage>",
+            "values": {
+                "ArmorRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "DamageIncrease": {
+                    "text": "25% брони",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "25% брони",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RammusQ",
+            "name": "Катящийся шар",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Мана",
+            "range": [
+                300
+            ],
+            "summary": "Раммус сворачивается в клубок и катится на врагов, нанося урон и замедляя всех врагов вокруг при столкновении.",
+            "description": "Раммус сворачивается в клубок и, постоянно ускоряясь, катится на противников в течение 7 сек., при столкновении нанося 100/150/200/250/300 (+100% силы умений) ед. маг. урона всем врагам поблизости, замедляя их на 20/25/30/35/40% на 3 сек.\nПовторное применение прерывает эффект.",
+            "details": "ОК",
+            "markup": "Раммус сворачивается в клубок и, постоянно ускоряясь, катится на противников в течение <number of=\"Duration\">7</number> сек., при столкновении нанося <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% силы умений)</number> ед. маг. урона</magicDamage> всем врагам поблизости, <status>замедляя</status> их на <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number> на <number of=\"SlowDuration\">3</number> сек.<br><br><recast>Повторное применение</recast> прерывает эффект.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AOEDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "MoveSpeedMod": [
+                    0.03
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                8
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RammusW",
+            "name": "Защитная поза",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                300
+            ],
+            "summary": "Раммус встает в защитную стойку, значительно повышая свою броню и сопр. магии и возвращая нанесенный ему урон атакующим.",
+            "description": "Раммус встает в защитную стойку на 6 сек., получая 40/60/80/100/120 брони и сопр. магии и возвращая 15/25/35/45/55 (+10% брони) ед. маг. урона атакующим.\nПовторное применение отменяет эффект.",
+            "details": "ОК",
+            "markup": "Раммус встает в защитную стойку на <number of=\"Duration\">6</number> сек., получая <number of=\"Armour\">40/60/80/100/120</number> <scaleArmor>брони</scaleArmor> и <scaleMR>сопр. магии</scaleMR> и возвращая <magicDamage><number of=\"TotalDamage\">15/25/35/45/55 (+10% брони)</number> ед. маг. урона</magicDamage> атакующим.<br><br><recast>Повторное применение</recast> отменяет эффект.",
+            "levelUp": [
+                {
+                    "name": "Урон на пути обратно",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Базовое увеличение брони",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Увеличение сопротивления магии",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "Armour": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "Duration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/25/35/45/55 (+10% брони)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% брони",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RammusE",
+            "name": "Колкость",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Мана",
+            "range": [
+                325
+            ],
+            "summary": "Раммус провоцирует вражеского чемпиона или нейтрального монстра – тот безрассудно атакует Раммуса, временно теряя часть брони.",
+            "description": "Раммус провоцирует вражеского чемпиона или нейтрального монстра – тот безрассудно атакует Раммуса в течение 1/1.5/2/2.5/3 сек., на это время теряя 10/15/20/25/30 брони.",
+            "details": "ОК",
+            "markup": "<mainText>Раммус <status>провоцирует</status> вражеского чемпиона или нейтрального монстра – тот безрассудно атакует Раммуса в течение <number of=\"Duration\">1/1.5/2/2.5/3</number> сек., на это время теряя <number of=\"ArmourReduction\" times=\"-1\">10/15/20/25/30</number> брони.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Продолжительность",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Затраты маны",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Уменьшение брони",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "Duration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RammusR",
+            "name": "Дрожь земли",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Мана",
+            "range": [
+                25000
+            ],
+            "summary": "Раммус сотрясает землю вокруг себя, нанося урон вражеским бойцам и строениям.",
+            "description": "Раммус сотрясает землю вокруг себя, раз в секунду нанося 65/130/195 (+30% силы умений) ед. маг. урона врагам и строениям поблизости в течение 8 сек.",
+            "details": "ОК",
+            "markup": "Раммус сотрясает землю вокруг себя, раз в секунду нанося <magicDamage><number of=\"TotalDamage\">65/130/195 (+30% силы умений)</number> ед. маг. урона</magicDamage> врагам и строениям поблизости в течение <number of=\"Duration\">8</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "65/130/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    130,
+                    195
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/130/195 (+30% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                130,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Подвижность",
+        "Контроль"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

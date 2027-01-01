@@ -1,0 +1,866 @@
+{
+    "id": 58,
+    "alias": "Renekton",
+    "name": "レネクトン",
+    "title": "砂漠の解体屋",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/58.png",
+    "resource": "フューリー",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.15,
+        "attackRange": 125,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 660,
+        "healthPerLevel": 111,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenektonPredator",
+            "name": "激情の支配",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_passive.png",
+            "ranks": 1,
+            "summary": "攻撃に「フューリー」を獲得する。自身の体力が低下していると「フューリー」の獲得量が増加する。「フューリー」を消費するとスキルに追加効果を付与できる。",
+            "description": "通常攻撃ごとに5フューリーを獲得する。50フューリー以上になると、次に使用するスキルがフューリーを消費して強化される。非戦闘状態になるとフューリーは減少していく。\n体力が50%未満になると、獲得するフューリーが50%増加する。",
+            "markup": "通常攻撃ごとに<keywordMajor><number of=\"FuryPerAttack\">5</number>フューリー</keywordMajor>を獲得する。<keywordMajor><number of=\"FuryCost\">50</number>フューリー</keywordMajor>以上になると、次に使用するスキルがフューリーを消費して強化される。非戦闘状態になると<keywordMajor>フューリー</keywordMajor>は減少していく。<br><br>体力が<number of=\"LowHealthPercentThreshold\" times=\"100\" unit=\"%\">50%</number>未満になると、獲得する<keywordMajor>フューリー</keywordMajor>が<number of=\"FuryIncreasePercent\" times=\"100\" unit=\"%\">50%</number>増加する。",
+            "values": {
+                "FuryCost": [
+                    50
+                ],
+                "FuryIncreasePercent": [
+                    0.5
+                ],
+                "FuryPerAttack": [
+                    5
+                ],
+                "InCombatDuration": [
+                    12
+                ],
+                "LowHealthPercentThreshold": [
+                    0.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RenektonCleave",
+            "name": "ミートカット",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "costText": "コスト無し",
+            "range": [
+                325
+            ],
+            "summary": "武器を振り回して周囲の敵に物理ダメージを与え、ダメージの数パーセントに相当する体力を回復する。「フューリー」が50以上たまっている場合は、ダメージと回復量が増える。",
+            "description": "刃を振り回して60/90/120/150/180 (+100% 増加攻撃力)の物理ダメージを与え、命中したチャンピオン以外のユニット1体ごとに2/3/4/5/6 (+2% 増加攻撃力)の体力を回復し、チャンピオン1体ごとに12/20/28/36/44 (+17% 増加攻撃力)の体力を回復する。また、チャンピオン以外の対象1体あたり2.5フューリー、チャンピオン1体あたり10フューリーを獲得する。\nフューリーボーナス: ダメージが90/135/180/225/270 (+140% 増加攻撃力)の物理ダメージに増加して、チャンピオン以外のユニットからの体力回復量が6/9/12/15/18 (+6% 増加攻撃力)に増加し、チャンピオンからの体力回復量が36/60/84/108/132 (+51% 増加攻撃力)に増加する。フューリーは生成しない。",
+            "details": "スキルの使用1回ごとに最大30フューリー。\n通常のスキルで最大50/75/100/125/150まで体力が回復する。\n強化されたスキルで最大200/300/400/500/600まで体力が回復する。",
+            "markup": "刃を振り回して<physicalDamage><number of=\"BasicDamage\">60/90/120/150/180 (+100% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、命中したチャンピオン以外のユニット1体ごとに<healing><number of=\"NonChampHealing\">2/3/4/5/6 (+2% 増加攻撃力)</number>の体力</healing>を回復し、チャンピオン1体ごとに<healing><number of=\"ChampHealing\">12/20/28/36/44 (+17% 増加攻撃力)</number>の体力</healing>を回復する。また、チャンピオン以外の対象1体あたり<keywordMajor><number of=\"MinionFuryGain\">2.5</number>フューリー</keywordMajor>、チャンピオン1体あたり<keywordMajor><number of=\"ChampionFuryGain\">10</number>フューリー</keywordMajor>を獲得する。<br><br><keywordMajor>フューリーボーナス</keywordMajor>: ダメージが<physicalDamage><number of=\"EmpDamage\">90/135/180/225/270 (+140% 増加攻撃力)</number>の物理ダメージ</physicalDamage>に増加して、チャンピオン以外のユニットからの体力回復量が<healing><number of=\"EmpNonChampHealing\">6/9/12/15/18 (+6% 増加攻撃力)</number></healing>に増加し、チャンピオンからの体力回復量が<healing><number of=\"EmpChampHealing\">36/60/84/108/132 (+51% 増加攻撃力)</number></healing>に増加する。<keywordMajor>フューリー</keywordMajor>は生成しない。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "チャンピオンごとの体力回復量",
+                    "text": "12/20/28/36/44"
+                },
+                {
+                    "name": "非チャンピオンごとの体力回復量",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "最大体力回復量",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BaseMinionHeal": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "BasicHealCap": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampHeal": [
+                    12,
+                    20,
+                    28,
+                    36,
+                    44
+                ],
+                "ChampionFuryGain": [
+                    10
+                ],
+                "ChampionHealADRatio": [
+                    0.17
+                ],
+                "EmpoweredADRatio": [
+                    1.4
+                ],
+                "EmpoweredBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ],
+                "EmpoweredHealCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600
+                ],
+                "EmpoweredHealMultiplier": [
+                    3
+                ],
+                "FuryGainCap": [
+                    30
+                ],
+                "MinionFuryGain": [
+                    2.5
+                ],
+                "MinionHealADRatio": [
+                    0.02
+                ],
+                "Range": [
+                    400
+                ],
+                "UltimateRangeMod": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "60/90/120/150/180 (+100% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ChampHealing": {
+                    "text": "12/20/28/36/44 (+17% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                20,
+                                28,
+                                36,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "17% 増加攻撃力",
+                            "values": [
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "EmpChampHealing": {
+                    "text": "36/60/84/108/132 (+51% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                60,
+                                84,
+                                108,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "51% 増加攻撃力",
+                            "values": [
+                                0.51
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "90/135/180/225/270 (+140% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% 増加攻撃力",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "EmpNonChampHealing": {
+                    "text": "6/9/12/15/18 (+6% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                9,
+                                12,
+                                15,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "6% 増加攻撃力",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "NonChampHealing": {
+                    "text": "2/3/4/5/6 (+2% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% 増加攻撃力",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenektonPreExecute",
+            "name": "メッタ斬り",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_w.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "コスト無し",
+            "range": [
+                300
+            ],
+            "summary": "敵を2回斬りつけて物理ダメージを与え、0.75秒間スタン効果を付与する。「フューリー」が50以上たまっている場合は攻撃回数が3回に増え、対象のダメージシールドを消滅させてより多くのダメージを与える。また、スタン時間が1.5秒に延びる。",
+            "description": "次の通常攻撃が2回攻撃になり、0.75秒間スタンさせて、合計10/40/70/100/130 (+150% 攻撃力)の物理ダメージを与える。チャンピオンに命中すると追加で10フューリーを獲得する。\nフューリーボーナス: 通常攻撃の回数が3回に増え、シールドを破壊してから15/60/105/150/195 (+225% 攻撃力)の物理ダメージを与え、1.5秒間スタン効果を付与する。フューリーは獲得しない。",
+            "details": "すべての通常攻撃がそれぞれ通常攻撃時効果を適用する。\nモンスターのシールドは破壊しない。",
+            "markup": "次の通常攻撃が2回攻撃になり、<number of=\"StunDuration\">0.75</number>秒間<status>スタン</status>させて、合計<physicalDamage><number of=\"BasicTotalDamage\">10/40/70/100/130 (+150% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。チャンピオンに命中すると追加で<keywordMajor><number of=\"BonusFuryVsChamps\">10</number>フューリー</keywordMajor>を獲得する。<br><br><keywordMajor>フューリーボーナス</keywordMajor>: 通常攻撃の回数が3回に増え、<shield>シールド</shield>を破壊してから<physicalDamage><number of=\"EmpTotalDamage\">15/60/105/150/195 (+225% 攻撃力)</number>の物理ダメージ</physicalDamage>を与え、<number of=\"EnragedStunDuration\">1.5</number>秒間<status>スタン効果</status>を付与する。<keywordMajor>フューリー</keywordMajor>は獲得しない。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "強化ダメージ",
+                    "text": "15/60/105/150/195"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "BaseDamagePerHit": [
+                    5,
+                    20,
+                    35,
+                    50,
+                    65
+                ],
+                "BonusFuryVsChamps": [
+                    10
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "EnragedStunDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    0.75
+                ],
+                "TotalADPerHit": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "BasicTotalDamage": {
+                    "text": "10/40/70/100/130 (+150% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% 攻撃力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "EmpTotalDamage": {
+                    "text": "15/60/105/150/195 (+225% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                60,
+                                105,
+                                150,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "225% 攻撃力",
+                            "values": [
+                                2.25
+                            ]
+                        }
+                    ]
+                },
+                "HitDamage": {
+                    "text": "5/20/35/50/65 (+75% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                20,
+                                35,
+                                50,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% 攻撃力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenektonSliceAndDice",
+            "name": "スライス・アンド・ダイス",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "costText": "コスト無し",
+            "range": [
+                450
+            ],
+            "summary": "ダッシュ攻撃を繰り出し、進路上の敵にダメージを与える。強化時は与えるダメージが増え、2回目のダッシュ攻撃が命中した敵の物理防御を低下させる。",
+            "description": "ダッシュして40/70/100/130/160 (+90% 増加攻撃力)の物理ダメージを与える。命中したチャンピオン以外の対象1体あたり2フューリーを獲得し、チャンピオン1体あたり10フューリーを獲得する。1体以上の敵に命中させると、4秒間このスキルを一度だけ再発動できる。\nフューリーボーナス: 再発動するとダッシュして、代わりに70/115/160/205/250 (+135% 増加攻撃力)の物理ダメージを与え、4秒間、物理防御を25/27.5/30/32.5/35%低下させる。フューリーは獲得しない。",
+            "details": "スキルの使用1回ごとに最大30フューリー。",
+            "markup": "ダッシュして<physicalDamage><number of=\"BasicDamage\">40/70/100/130/160 (+90% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。命中したチャンピオン以外の対象1体あたり<keywordMajor><number of=\"MinionRageGeneration\">2</number>フューリー</keywordMajor>を獲得し、チャンピオン1体あたり<keywordMajor><number of=\"ChampionRageGeneration\">10</number>フューリー</keywordMajor>を獲得する。1体以上の敵に命中させると、<number of=\"DiceTimer\">4</number>秒間このスキルを一度だけ<recast>再発動</recast>できる。<br><br><keywordMajor>フューリーボーナス</keywordMajor>: <recast>再発動</recast>するとダッシュして、代わりに<physicalDamage><number of=\"EmpDamage\">70/115/160/205/250 (+135% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、<number of=\"ShredTimer\">4</number>秒間、<scaleArmor>物理防御を<number of=\"EnragedArmorShred\" unit=\"%\">25/27.5/30/32.5/35%</number></scaleArmor>低下させる。<keywordMajor>フューリー</keywordMajor>は獲得しない。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "強化ダメージ",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "物理防御低下率",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "ChampionRageGeneration": [
+                    10
+                ],
+                "DiceTimer": [
+                    4
+                ],
+                "EnragedADRatio": [
+                    1.35
+                ],
+                "EnragedArmorShred": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "EnragedBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "FuryMax": [
+                    30
+                ],
+                "MinionRageGeneration": [
+                    2
+                ],
+                "ShredTimer": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "40/70/100/130/160 (+90% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 増加攻撃力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "750 (+100% 移動速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                750
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 移動速度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "70/115/160/205/250 (+135% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% 増加攻撃力",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenektonReignOfTheTyrant",
+            "name": "セベクの怒り",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "コスト無し",
+            "range": [
+                20
+            ],
+            "summary": "凶暴化して最大体力が増加し、周囲の敵にダメージを与える。凶暴化中は毎秒「フューリー」がたまっていく。",
+            "description": "15秒間、邪悪なエネルギーに包み込まれ、最大体力が300/500/700増加して、20フューリーを得る。発動中は60/150/240 (+10% 魔力) (+10% 増加攻撃力)の魔法ダメージを与え、毎秒5フューリーを得る。",
+            "markup": "<number of=\"BuffDuration\">15</number>秒間、邪悪なエネルギーに包み込まれ、<healing>最大体力が<number of=\"HealthGain\">300/500/700</number></healing>増加して、<keywordMajor><number of=\"FuryOnCast\">20</number>フューリー</keywordMajor>を得る。発動中は<magicDamage><number of=\"TotalDamagePerSecond\">60/150/240 (+10% 魔力) (+10% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与え、毎秒<keywordMajor><number of=\"FuryPerSecond\">5</number>フューリー</keywordMajor>を得る。",
+            "levelUp": [
+                {
+                    "name": "増加体力",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "毎秒ダメージ",
+                    "text": "60/150/240"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AuraDamagePerSecond": [
+                    60,
+                    150,
+                    240
+                ],
+                "BuffDuration": [
+                    15
+                ],
+                "FuryOnCast": [
+                    20
+                ],
+                "FuryPerSecond": [
+                    5
+                ],
+                "HealthGain": [
+                    300,
+                    500,
+                    700
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamagePerSecond": {
+                    "text": "60/150/240 (+10% 魔力) (+10% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                150,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔力",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% 増加攻撃力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "デュエリスト",
+        "耐久性"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02931
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenektonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RenektonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RenektonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

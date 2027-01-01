@@ -1,0 +1,1046 @@
+{
+    "id": 120,
+    "alias": "Hecarim",
+    "name": "Hecarim",
+    "title": "la Sombra de la Guerra",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/120.png",
+    "resource": "Maná",
+    "stats": {
+        "armor": 32,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.7,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 625,
+        "healthPerLevel": 106,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HecarimPassive",
+            "name": "Sendero de Guerra",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_passive.png",
+            "ranks": 1,
+            "summary": "Hecarim obtiene daño de ataque equivalente a un porcentaje de su velocidad de movimiento adicional.",
+            "description": "Hecarim obtiene 12–24% (Nivel 1–18) velocidad de movimiento adicional de Daño de Ataque, que aumenta según el nivel.",
+            "details": "El daño de ataque aumenta con la velocidad de movimiento adicional.",
+            "markup": "Hecarim obtiene <scaleAD><number of=\"BonusAD\">12–24% (Nivel 1–18) velocidad de movimiento adicional</number> de Daño de Ataque</scaleAD>, que aumenta según el nivel.",
+            "formulas": {
+                "BonusAD": {
+                    "text": "12–24% (Nivel 1–18) velocidad de movimiento adicional",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "12–24% (Nivel 1–18) velocidad de movimiento adicional",
+                            "levels": [
+                                0.12,
+                                0.12,
+                                0.14,
+                                0.14,
+                                0.14,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.18,
+                                0.18,
+                                0.18,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.22,
+                                0.22,
+                                0.22,
+                                0.24
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HecarimRapidSlash",
+            "name": "Ataque de Furia",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_rampage.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                28,
+                26,
+                24,
+                22,
+                20
+            ],
+            "costText": "28/26/24/22/20 Maná",
+            "range": [
+                350
+            ],
+            "summary": "Hecarim golpea a los enemigos cercanos y les inflige daño físico. Si Hecarim inflige daño a por lo menos un enemigo, aumenta el daño y disminuye el enfriamiento de los lanzamientos subsecuentes de Ataque de Furia.",
+            "description": "Hecarim golpea a los enemigos cercanos por 60/90/120/150/180 (+90% DA adicional) de daño físico. Si esta habilidad impacta, obtiene una acumulación que disminuye su Enfriamiento en 0.75 seg y aumenta su daño un 3% (+3% / 100 DA adicional) durante 8 seg. Se acumula hasta 3 veces.",
+            "details": "Inflige un mínimo de 36/54/72/90/108 (+54% DA adicional) de daño a súbditos.",
+            "markup": "Hecarim golpea a los enemigos cercanos por <physicalDamage><number of=\"Damage\">60/90/120/150/180 (+90% DA adicional)</number> de daño físico</physicalDamage>. Si esta habilidad impacta, obtiene una acumulación que disminuye su Enfriamiento en <number of=\"RampageCooldownReduction\">0.75</number> seg y aumenta su daño un <number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 DA adicional)</number> durante <number of=\"BuffDuration\">8</number> seg. Se acumula hasta <number of=\"MaxStacks\">3</number> veces.<br>",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "28/26/24/22/20"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BaseDamageBonusAD": [
+                    0.9
+                ],
+                "BuffDuration": [
+                    8
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "MinionDamageRatio": [
+                    0.6
+                ],
+                "RampageBonusRatio": [
+                    3
+                ],
+                "RampageCooldownReduction": [
+                    0.75
+                ],
+                "RampageDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/90/120/150/180 (+90% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% DA adicional",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "36/54/72/90/108 (+54% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                54,
+                                72,
+                                90,
+                                108
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "54% DA adicional",
+                            "values": [
+                                0.54
+                            ]
+                        }
+                    ]
+                },
+                "RampageBonusDamagePerc": {
+                    "text": "3 (+3% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% DA adicional",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            95,
+                            120,
+                            145,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/95/120/145/170 (+90% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% DA adicional",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "42/57/72/87/102 (+54% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        42,
+                                        57,
+                                        72,
+                                        87,
+                                        102
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "54% DA adicional",
+                                    "values": [
+                                        0.54
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim golpea a los enemigos cercanos por 70/95/120/145/170 (+90% DA adicional) de daño físico. Si esta habilidad impacta, obtiene una acumulación que disminuye su Enfriamiento en 0.75 seg y aumenta su daño un 3% (+3% / 100 DA adicional) durante 8 seg. Se acumula hasta 3 veces.",
+                    "markup": "Hecarim golpea a los enemigos cercanos por <physicalDamage><number of=\"Damage\">70/95/120/145/170 (+90% DA adicional)</number> de daño físico</physicalDamage>. Si esta habilidad impacta, obtiene una acumulación que disminuye su Enfriamiento en <number of=\"RampageCooldownReduction\">0.75</number> seg y aumenta su daño un <number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 DA adicional)</number> durante <number of=\"BuffDuration\">8</number> seg. Se acumula hasta <number of=\"MaxStacks\">3</number> veces.<br>"
+                },
+                "URF": {
+                    "values": {
+                        "RampageCooldownReduction": [
+                            0
+                        ]
+                    },
+                    "description": "Hecarim golpea a los enemigos cercanos por 60/90/120/150/180 (+90% DA adicional) de daño físico. Si esta habilidad impacta, obtiene una acumulación que disminuye su Enfriamiento en 0 seg y aumenta su daño un 3% (+3% / 100 DA adicional) durante 8 seg. Se acumula hasta 3 veces.",
+                    "markup": "Hecarim golpea a los enemigos cercanos por <physicalDamage><number of=\"Damage\">60/90/120/150/180 (+90% DA adicional)</number> de daño físico</physicalDamage>. Si esta habilidad impacta, obtiene una acumulación que disminuye su Enfriamiento en <number of=\"RampageCooldownReduction\">0</number> seg y aumenta su daño un <number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 DA adicional)</number> durante <number of=\"BuffDuration\">8</number> seg. Se acumula hasta <number of=\"MaxStacks\">3</number> veces.<br>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HecarimW",
+            "name": "Espíritu del Terror",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_spiritofdread.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "range": [
+                525
+            ],
+            "summary": "Hecarim obtiene Armadura y Resistencia Mágica. Hecarim inflige daño mágico a los enemigos cercanos y obtiene una cantidad de vida igual a un porcentaje de cualquier daño que sufran esos enemigos.",
+            "description": "Hecarim inflige 80/120/160/200/240 (+80% PH) de daño mágico a lo largo de 4 seg a los enemigos cercanos.\nHecarim obtiene 5/10/15/20/25 Armadura y Resistencia Mágica y se cura un 25% del daño que los enemigos cercanos reciben de Hecarim y un 12.5% del daño recibido de sus aliados.",
+            "details": "Hecarim no puede recuperar más de 120/150/180/210/240 de Vida por parte de súbditos o monstruos de la jungla.",
+            "markup": "Hecarim inflige <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% PH)</number> de daño mágico</magicDamage> a lo largo de <number of=\"BuffDuration\">4</number> seg a los enemigos cercanos. <br><br>Hecarim obtiene <passive><number of=\"ResistAmount\">5/10/15/20/25</number></passive> <scaleArmor>Armadura</scaleArmor> y <scaleMR>Resistencia Mágica</scaleMR> y se cura un <healing><number of=\"LeechAmount\" unit=\"%\">25%</number> del daño</healing> que los enemigos cercanos reciben de Hecarim y un <healing><number of=\"AllyTooltipLeachValue\" unit=\"%\">12.5%</number> del daño</healing> recibido de sus aliados.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Resistencias adicionales",
+                    "text": "5/10/15/20/25"
+                },
+                {
+                    "name": "Límite de curación",
+                    "text": "120/150/180/210/240"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageLeechPerc": [
+                    25
+                ],
+                "HealBonusADRatio": [
+                    0.02
+                ],
+                "MinionHealCap": [
+                    120,
+                    150,
+                    180,
+                    210,
+                    240
+                ],
+                "NonSelfLeechRatio": [
+                    0.5
+                ],
+                "ResistAmount": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "TickTime": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AllyTooltipLeachValue": {
+                    "text": "12.5",
+                    "parts": [
+                        {
+                            "values": [
+                                12.5
+                            ]
+                        }
+                    ]
+                },
+                "LeechAmount": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "DamageLeechPerc": [
+                            35
+                        ],
+                        "HealBonusADRatio": [
+                            0.03
+                        ]
+                    },
+                    "formulas": {
+                        "AllyTooltipLeachValue": {
+                            "text": "17.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        17.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeechAmount": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+120% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% PH",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim inflige 80/120/160/200/240 (+120% PH) de daño mágico a lo largo de 4 seg a los enemigos cercanos.\nHecarim obtiene 5/10/15/20/25 Armadura y Resistencia Mágica y se cura un 35% del daño que los enemigos cercanos reciben de Hecarim y un 17.5% del daño recibido de sus aliados.",
+                    "markup": "Hecarim inflige <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+120% PH)</number> de daño mágico</magicDamage> a lo largo de <number of=\"BuffDuration\">4</number> seg a los enemigos cercanos. <br><br>Hecarim obtiene <passive><number of=\"ResistAmount\">5/10/15/20/25</number></passive> <scaleArmor>Armadura</scaleArmor> y <scaleMR>Resistencia Mágica</scaleMR> y se cura un <healing><number of=\"LeechAmount\" unit=\"%\">35%</number> del daño</healing> que los enemigos cercanos reciben de Hecarim y un <healing><number of=\"AllyTooltipLeachValue\" unit=\"%\">17.5%</number> del daño</healing> recibido de sus aliados."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HecarimRamp",
+            "name": "Carga Devastadora",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_devastingcharge.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "range": [
+                300
+            ],
+            "summary": "Hecarim obtiene un aumento de velocidad de movimiento y puede atravesar unidades durante un breve periodo. Su siguiente ataque lanza al objetivo hacia atrás e inflige daño físico adicional con base en la distancia recorrida tras activar la habilidad.",
+            "description": "Hecarim se vuelve fantasma y obtiene un 25% de Velocidad de Movimiento, que aumenta hasta un 65% a lo largo de 4 seg. Su siguiente ataque lanza hacia atrás e inflige entre 30/45/60/75/90 (+50% DA adicional) y 60/90/120/150/180 (+100% DA adicional) de daño físico. La distancia y el daño del lanzamiento hacia atrás aumenta con la distancia que recorre mientras usa esta habilidad.",
+            "details": "Las unidades fantasma ignoran la colisión con otras unidades.\nEl tiempo restante de esta habilidad se pausa durante Avalancha de Sombras.\nEsta habilidad activa efectos de hechizo al infligir daño.",
+            "markup": "Hecarim se vuelve fantasma y obtiene un <speed><number of=\"MinMoveSpeed\" times=\"100\" unit=\"%\">25%</number> de Velocidad de Movimiento</speed>, que aumenta hasta un <speed><number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">65%</number></speed> a lo largo de <number of=\"Duration\">4</number> seg. Su siguiente ataque <status>lanza hacia atrás</status> e inflige entre <physicalDamage><number of=\"MinDamage\">30/45/60/75/90 (+50% DA adicional)</number></physicalDamage> y <physicalDamage><number of=\"MaxDamage\">60/90/120/150/180 (+100% DA adicional)</number> de daño físico</physicalDamage>. La distancia y el daño del <status>lanzamiento hacia atrás</status> aumenta con la distancia que recorre mientras usa esta habilidad.",
+            "levelUp": [
+                {
+                    "name": "Daño mínimo",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Daño máximo",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "DistanceToMaxDamage": [
+                    1200
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MaxKnockback": [
+                    350
+                ],
+                "MaxMoveSpeed": [
+                    0.65
+                ],
+                "MinBaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "MinKnockback": [
+                    150
+                ],
+                "MinMoveSpeed": [
+                    0.25
+                ],
+                "TimeToMaxMoveSpeed": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "60/90/120/150/180 (+100% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "30/45/60/75/90 (+50% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% DA adicional",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.6
+                        ],
+                        "MaxBaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ],
+                        "MinBaseDamage": [
+                            50,
+                            65,
+                            80,
+                            95,
+                            110
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "100/130/160/190/220 (+120% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% DA adicional",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "50/65/80/95/110 (+60% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% DA adicional",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim se vuelve fantasma y obtiene un 25% de Velocidad de Movimiento, que aumenta hasta un 65% a lo largo de 4 seg. Su siguiente ataque lanza hacia atrás e inflige entre 50/65/80/95/110 (+60% DA adicional) y 100/130/160/190/220 (+120% DA adicional) de daño físico. La distancia y el daño del lanzamiento hacia atrás aumenta con la distancia que recorre mientras usa esta habilidad.",
+                    "markup": "Hecarim se vuelve fantasma y obtiene un <speed><number of=\"MinMoveSpeed\" times=\"100\" unit=\"%\">25%</number> de Velocidad de Movimiento</speed>, que aumenta hasta un <speed><number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">65%</number></speed> a lo largo de <number of=\"Duration\">4</number> seg. Su siguiente ataque <status>lanza hacia atrás</status> e inflige entre <physicalDamage><number of=\"MinDamage\">50/65/80/95/110 (+60% DA adicional)</number></physicalDamage> y <physicalDamage><number of=\"MaxDamage\">100/130/160/190/220 (+120% DA adicional)</number> de daño físico</physicalDamage>. La distancia y el daño del <status>lanzamiento hacia atrás</status> aumenta con la distancia que recorre mientras usa esta habilidad."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HecarimUlt",
+            "name": "Avalancha de Sombras",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_onslaughtofshadows.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                50000
+            ],
+            "summary": "Hecarim invoca a jinetes espectrales y carga, infligiendo daño mágico en línea recta. Hecarim crea una onda de choque al terminar su carga que hace que los enemigos cercanos huyan aterrorizados.",
+            "description": "Hecarim invoca jinetes espectrales y carga hacia adelante, lo que inflige 150/250/350 (+100% PH) de daño mágico. Hecarim libera una onda de choque al final de la carga que aterroriza de 0.75 a 1.5 seg y aumenta según la distancia de la carga.",
+            "details": "Hecarim se moverá hacia la ubicación objetivo, pero los jinetes recorrerán toda la distancia.",
+            "markup": "Hecarim invoca jinetes espectrales y carga hacia adelante, lo que inflige <magicDamage><number of=\"DamageDone\">150/250/350 (+100% PH)</number> de daño mágico</magicDamage>. Hecarim libera una onda de choque al final de la carga que <status>aterroriza</status> de <number of=\"FearDurationMin\">0.75</number> a <number of=\"FearDurationMax\">1.5</number> seg y aumenta según la distancia de la carga.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DashSpeed": [
+                    1100
+                ],
+                "FearDurationMax": [
+                    1.5
+                ],
+                "FearDurationMin": [
+                    0.75
+                ],
+                "MaxDashRange": [
+                    1000
+                ],
+                "RangeForMaxFearDuration": [
+                    950
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "150/250/350 (+100% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "DamageDone": {
+                            "text": "150/250/350 (+130% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% PH",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim invoca jinetes espectrales y carga hacia adelante, lo que inflige 150/250/350 (+130% PH) de daño mágico. Hecarim libera una onda de choque al final de la carga que aterroriza de 0.75 a 1.5 seg y aumenta según la distancia de la carga.",
+                    "markup": "Hecarim invoca jinetes espectrales y carga hacia adelante, lo que inflige <magicDamage><number of=\"DamageDone\">150/250/350 (+130% PH)</number> de daño mágico</magicDamage>. Hecarim libera una onda de choque al final de la carga que <status>aterroriza</status> de <number of=\"FearDurationMin\">0.75</number> a <number of=\"FearDurationMax\">1.5</number> seg y aumenta según la distancia de la carga."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "HecarimUltMissile",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileGrab",
+                    "speed": 1200,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileGrabEmpty",
+                    "speed": 1200,
+                    "width": 180,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4Audio",
+                    "speed": 1100,
+                    "width": 280,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4C",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4L1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4L2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4R1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4R2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                50000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Móvil",
+        "Ataque bajo torre"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02258
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HecarimBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "HecarimCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "HecarimBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

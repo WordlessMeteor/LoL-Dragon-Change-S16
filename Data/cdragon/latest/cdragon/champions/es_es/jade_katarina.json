@@ -1,0 +1,695 @@
+{
+    "id": 60055,
+    "alias": "Jade_Katarina",
+    "name": "Katarina",
+    "title": "La Cuchilla Siniestra",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60055.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 56.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.74,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 505,
+        "healthPerLevel": 80,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KatarinaPassive",
+            "name": "Ansia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_voracity2.png",
+            "ranks": 1,
+            "range": [
+                340
+            ],
+            "summary": "Las eliminaciones de campeones reducen los enfriamientos de Katarina.",
+            "description": "Las eliminaciones de campeones reducen los enfriamientos de Katarina en 15 s.",
+            "markup": "Las eliminaciones de campeones reducen los enfriamientos de Katarina en <number of=\"CooldownRefund\">15</number> s.",
+            "values": {
+                "CooldownRefund": [
+                    15
+                ]
+            },
+            "castRange": [
+                340
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KatarinaQ",
+            "name": "Hoja rebotante",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_bouncingblade.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "costText": "Sin coste",
+            "range": [
+                675
+            ],
+            "summary": "Katarina lanza una daga que rebota de un enemigo a otro, lo que inflige daño mágico.",
+            "description": "Lanza una daga que inflige 60/85/110/135/160 (+45% PH) de daño mágico. La daga rebota hacia los 4 enemigos más cercanos e inflige un 10% menos de daño con cada rebote.\nLos enemigos golpeados quedan marcados durante 4.25 s. Los ataques básicos o habilidades de Katarina consumen la marca, lo que inflige 15/30/45/60/75 (+15% PH) de daño mágico adicional.",
+            "markup": "Lanza una daga que inflige <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+45% PH)</number></magicDamage> de daño mágico. La daga rebota hacia los <number of=\"MaxBounces\">4</number> enemigos más cercanos e inflige un <number of=\"DamageFalloff\" times=\"100\" unit=\"%\">10%</number> menos de daño con cada rebote.<br><br>Los enemigos golpeados quedan marcados durante <number of=\"MarkDuration\">4.25</number> s. Los ataques básicos o habilidades de Katarina consumen la marca, lo que inflige <magicDamage><number of=\"{af87ec29}\">15/30/45/60/75 (+15% PH)</number></magicDamage> de daño mágico adicional.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Daño de la marca",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BounceOffset": [
+                    350
+                ],
+                "BounceRadius": [
+                    450
+                ],
+                "DamageFalloff": [
+                    0.1
+                ],
+                "MarkAPRatio": [
+                    0.15
+                ],
+                "MarkDuration": [
+                    4.25
+                ],
+                "MaxBounces": [
+                    4
+                ],
+                "ProcDamage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "QAPRatio": [
+                    0.45
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+45% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{af87ec29}": {
+                    "text": "15/30/45/60/75 (+15% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45,
+                                60,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PH",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KatarinaQ",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        675
+                    ]
+                },
+                {
+                    "spell": "Jade_KatarinaQMis",
+                    "movement": "time",
+                    "travelTime": 0.15,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KatarinaW",
+            "name": "Acero siniestro",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_killerinstincts.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Sin coste",
+            "summary": "Katarina hace girar sus dagas a su alrededor, lo que inflige daño mágico a todos los enemigos en la zona. Si golpea a un campeón enemigo, Katarina obtiene una mejora de velocidad durante un breve periodo de tiempo.",
+            "description": "Ataca con sus dagas en un círculo e inflige 40/75/110/145/180 (+25% PH) (+60% DA adicional) de daño mágico. Si golpea a un campeón enemigo, Katarina obtiene un 15/20/25/30/35% de velocidad de movimiento durante 1 s.",
+            "markup": "Ataca con sus dagas en un círculo e inflige <number of=\"TotalDamage\">40/75/110/145/180 (+25% PH) (+60% DA adicional)</number> de daño mágico. Si golpea a un campeón enemigo, Katarina obtiene un <number of=\"Haste\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> de <speed>velocidad de movimiento</speed> durante <number of=\"BuffDuration\">1</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "40/75/110/145/180"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "APRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    40,
+                    75,
+                    110,
+                    145,
+                    180
+                ],
+                "BuffDuration": [
+                    1
+                ],
+                "Haste": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "QHealingReductionDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/75/110/145/180 (+25% PH) (+60% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                75,
+                                110,
+                                145,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% DA adicional",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KatarinaE",
+            "name": "Velocidad del rayo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_shunpo.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "costText": "Sin coste",
+            "range": [
+                725
+            ],
+            "summary": "Katarina se mueve al instante hasta la ubicación de su objetivo y recibe daño reducido de los enemigos durante unos segundos. Si el objetivo es un enemigo, le inflige daño.",
+            "description": "Se desplaza a la ubicación de un objetivo. Inflige 60/85/110/135/160 (+40% PH) de daño mágico si el objetivo es un enemigo.\nTras usar Velocidad del rayo, Katarina recibe un 15% menos de daño durante 1.5 s.",
+            "markup": "Se desplaza a la ubicación de un objetivo. Inflige <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% PH)</number> de daño mágico</magicDamage> si el objetivo es un enemigo.<br><br>Tras usar Velocidad del rayo, Katarina recibe un <number of=\"DamageReduction\" unit=\"%\">15%</number> menos de daño durante <number of=\"DamageReductionDuration\">1.5</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "12/10.5/9/7.5/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DamageReduction": [
+                    15
+                ],
+                "DamageReductionDuration": [
+                    1.5
+                ],
+                "EAPRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KatarinaETrail",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KatarinaR",
+            "name": "Loto mortal",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_deathlotus.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                52.5,
+                45
+            ],
+            "costText": "Sin coste",
+            "range": [
+                550
+            ],
+            "summary": "Katarina se convierte en un torbellino de cuchillas que lanza dagas a una velocidad sin igual a los campeones cercanos, lo que inflige mucho daño y aplica heridas.",
+            "description": "Se convierte en un torbellino de cuchillas que lanza dagas a los 3 campeones enemigos más cercanos e inflige 400/575/750 (+375% DA adicional) (+250% PH adicional) de daño mágico durante 2.5 s. Hiere un 50% a los enemigos golpeados durante 3 s.",
+            "details": "Heridas graves: Reduce la efectividad de los efectos de curación y regeneración.",
+            "markup": "Se convierte en un torbellino de cuchillas que lanza dagas a los <number of=\"MaxTargets\">3</number> campeones enemigos más cercanos e inflige <magicDamage><number of=\"{3dd8ef4a}\">400/575/750 (+375% DA adicional) (+250% PH adicional)</number> de daño mágico</magicDamage> durante <number of=\"ChannelDuration\">2.5</number> s. <status>Hiere</status> un <number of=\"GrievousWoundsAmount\" times=\"100\" unit=\"%\">50%</number> a los enemigos golpeados durante <number of=\"GrievousWoundsDuration\">3</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "400/575/750"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "60/52.5/45"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.375
+                ],
+                "APRatio": [
+                    0.25
+                ],
+                "ChannelDuration": [
+                    2.5
+                ],
+                "DamageInstance": [
+                    40,
+                    57.5,
+                    75
+                ],
+                "Duration": [
+                    2.5
+                ],
+                "GrievousWoundsAmount": [
+                    0.5
+                ],
+                "GrievousWoundsDuration": [
+                    3
+                ],
+                "MaxTargets": [
+                    3
+                ],
+                "MaximumHits": [
+                    10
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "40/57.5/75 (+37.5% DA adicional) (+25% PH adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                57.5,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "37.5% DA adicional",
+                            "values": [
+                                0.375
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "25% PH adicional",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{3dd8ef4a}": {
+                    "text": "400/575/750 (+375% DA adicional) (+250% PH adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                400,
+                                575,
+                                750
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "375% DA adicional",
+                            "values": [
+                                3.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "250% PH adicional",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KatarinaRMis",
+                    "speed": 1450,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_KatarinaRTrigger",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        11100
+                    ]
+                },
+                {
+                    "spell": "Jade_KatarinaRTriggerSound",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        11100
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Movilidad",
+        "Daño explosivo"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KatarinaBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KatarinaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KatarinaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

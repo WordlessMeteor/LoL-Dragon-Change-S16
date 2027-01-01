@@ -1,0 +1,580 @@
+{
+    "id": 60016,
+    "alias": "Jade_Soraka",
+    "name": "Soraka",
+    "title": "La figlia delle stelle",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60016.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 15.2,
+        "armorPerLevel": 3.8,
+        "attackDamage": 51.8,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.14,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 44.2,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 71,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SorakaPassive",
+            "name": "Consacrazione",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_consecration.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "Aumenta la resistenza magica degli alleati vicini.",
+            "description": "Soraka fornisce 16 resistenza magica a sé stessa e ai campioni alleati vicini.",
+            "markup": "Soraka fornisce <scaleMR><number of=\"MagicResist\">16</number> resistenza magica</scaleMR> a sé stessa e ai campioni alleati vicini.",
+            "values": {
+                "MagicResist": [
+                    16
+                ]
+            },
+            "castRange": [
+                1000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SorakaQ",
+            "name": "Tempesta stellare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_starcall.png",
+            "ranks": 5,
+            "cooldown": [
+                2.5
+            ],
+            "cost": [
+                20,
+                35,
+                50,
+                65,
+                80
+            ],
+            "costText": "20/35/50/65/80 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Una pioggia di stelle cade dal cielo, colpendo tutti i nemici vicini con danni magici e riducendo la loro resistenza magica per un breve periodo.",
+            "description": "Soraka invoca le stelle per colpire tutti i nemici vicini, infliggendo 60/85/110/135/160 (+40% potere magico) danni magici e riducendo la loro resistenza magica di 8/9/10/11/12 per 5 secondo/i, cumulabile fino a 10 volte.",
+            "markup": "Soraka invoca le stelle per colpire tutti i nemici vicini, infliggendo <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% potere magico)</number> danni magici</magicDamage> e riducendo la loro <scaleMR>resistenza magica</scaleMR> di <number of=\"Shred\" times=\"-1\">8/9/10/11/12</number> per <number of=\"DebuffDuration\">5</number> secondo/i, cumulabile fino a <number of=\"MaxStacks\">10</number> volte.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Resistenza magica",
+                    "text": "8/9/10/11/12"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "20/35/50/65/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DebuffDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "Shred": [
+                    -8,
+                    -9,
+                    -10,
+                    -11,
+                    -12
+                ],
+                "TargetRadius": [
+                    675
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SorakaW",
+            "name": "Benedizione astrale",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_bless.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                80,
+                110,
+                140,
+                170,
+                200
+            ],
+            "costText": "80/110/140/170/200 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Soraka benedice un'unità alleata, ripristinando salute e aumentando l'armatura per un breve periodo.",
+            "description": "Soraka ripristina 70/140/210/280/350 (+45% potere magico) salute a un alleato e gli conferisce 25/50/75/100/125 armatura per 5 secondo/i.",
+            "markup": "Soraka ripristina <healing><number of=\"TotalHeal\">70/140/210/280/350 (+45% potere magico)</number> salute</healing> a un alleato e gli conferisce <scaleArmor><number of=\"Armour\">25/50/75/100/125</number> armatura</scaleArmor> per <number of=\"BuffDuration\">5</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Guarigione",
+                    "text": "70/140/210/280/350"
+                },
+                {
+                    "name": "Armatura",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "80/110/140/170/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "Armour": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BaseHeal": [
+                    70,
+                    140,
+                    210,
+                    280,
+                    350
+                ],
+                "BuffDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "70/140/210/280/350 (+45% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                140,
+                                210,
+                                280,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% potere magico",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SorakaE",
+            "name": "Infusione",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_wish.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "range": [
+                725
+            ],
+            "summary": "Ripristina il mana di un alleato, oppure infligge danni a un nemico e lo silenzia per un breve periodo.",
+            "description": "Bersaglia un campione alleato per ripristinare 40/80/120/160/200 mana (non può essere lanciato su se stessi).\nPrendi di mira un nemico per infliggere 50/100/150/200/250 (+60% potere magico) danni magici e applicare Silenzio per 1.5/1.75/2/2.25/2.5 secondo/i.",
+            "markup": "Bersaglia un campione alleato per ripristinare <scaleMana><number of=\"Mana\">40/80/120/160/200</number> mana</scaleMana> (non può essere lanciato su se stessi).<br><br>Prendi di mira un nemico per infliggere <magicDamage><number of=\"TotalDamage\">50/100/150/200/250 (+60% potere magico)</number> danni magici</magicDamage> e applicare <status>Silenzio</status> per <number of=\"Duration\">1.5/1.75/2/2.25/2.5</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Ripristino mana",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Danni",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "Durata silenzio",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "Damage": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "Duration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "Mana": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/100/150/200/250 (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SorakaR",
+            "name": "Desiderio",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_purify.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100,
+                175,
+                250
+            ],
+            "costText": "100/175/250 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Soraka riempie i suoi alleati di speranza, ripristinando istantaneamente la sua salute e quella di tutti i campioni alleati.",
+            "description": "Evoca poteri divini per ripristinare istantaneamente 200/320/440 (+70% potere magico) salute in tutti i campioni alleati.",
+            "markup": "<mainText>Evoca poteri divini per ripristinare istantaneamente <healing><number of=\"HealingCalc\">200/320/440 (+70% potere magico)</number> salute</healing> in tutti i campioni alleati.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Guarigione",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "160/145/130"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "100/175/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseHeal": [
+                    200,
+                    320,
+                    440
+                ]
+            },
+            "formulas": {
+                "HealingCalc": {
+                    "text": "200/320/440 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Protezione alleato",
+        "Effetti di controllo"
+    ],
+    "attack": {
+        "castTime": 0.2992,
+        "missileSpeed": 1000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SorakaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SorakaCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SorakaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,811 @@
+{
+    "id": 104,
+    "alias": "Graves",
+    "name": "葛雷夫",
+    "title": "亡命之徒",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/104.png",
+    "resource": "魔力",
+    "stats": {
+        "armor": 33,
+        "armorPerLevel": 4.6,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 425,
+        "attackSpeed": 0.475,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.49,
+        "collisionRadius": 10,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 106,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 325,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GravesPassive",
+            "name": "命運",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesp.png",
+            "ranks": 1,
+            "summary": "葛雷夫的散彈槍有一些特性。他的彈藥用光後就必須重新裝彈。每次攻擊攻擊時射出 4 發子彈，子彈無法穿透單位。會擊退被多顆子彈命中的非英雄單位。",
+            "description": "葛雷夫的散彈槍有一些特性：\n• 它只有 2 顆子彈，並且打完後就必須得重新裝彈。攻擊速度能略微縮短裝彈速度，但會顯著縮短開火間隔。\n• 每次攻擊會發出 4 顆子彈。對同一目標的第一顆子彈會造成 70–100% (等級 1–18) 物理攻擊 物理傷害，並且每顆後續子彈會造成 23.31–33.3% (等級 1–18) 物理攻擊 物理傷害。作為一般暴擊的替代，暴擊會使子彈的數量提升至 6 顆並讓每顆子彈造成的傷害提高 50%。對建築造成的傷害減少 25%。\n• 子彈在命中第一個單位後便會停下。並擊退被多顆子彈命中的非英雄單位。",
+            "markup": "葛雷夫的散彈槍有一些特性：<br><li>它只有 2 顆<keywordMajor>子彈</keywordMajor>，並且打完後就必須得重新裝彈。<attackSpeed>攻擊速度</attackSpeed>能略微縮短裝彈速度，但會顯著縮短開火間隔。<li>每次攻擊會發出 4 顆子彈。對同一目標的第一顆子彈會造成 <physicalDamage><number of=\"SingleBulletDamage\">70–100% (等級 1–18) 物理攻擊</number> 物理傷害</physicalDamage>，並且每顆後續子彈會造成 <physicalDamage><number of=\"MultiBulletDamage\">23.31–33.3% (等級 1–18) 物理攻擊</number> 物理傷害</physicalDamage>。作為一般暴擊的替代，暴擊會使子彈的數量提升至 6 顆並讓每顆子彈造成的傷害提高 <number of=\"CritDamageMult\" times=\"100\" unit=\"%\">50%</number>。對建築造成的傷害減少 <number of=\"StructureDamageReduction\" times=\"100\" unit=\"%\">25%</number>。<li>子彈在命中第一個單位後便會停下。並<status>擊退</status>被多顆子彈命中的非英雄單位。",
+            "values": {
+                "CritDamageRatio": [
+                    0.5
+                ],
+                "StructureDamageReduction": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritDamageMult": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "100%",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MultiBulletDamage": {
+                    "text": "23.31–33.3% (等級 1–18) 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "23.31–33.3% (等級 1–18) 物理攻擊",
+                            "levels": [
+                                0.233101,
+                                0.236862,
+                                0.240888,
+                                0.245179,
+                                0.249734,
+                                0.254553,
+                                0.259637,
+                                0.264986,
+                                0.270599,
+                                0.276476,
+                                0.282618,
+                                0.289025,
+                                0.295695,
+                                0.302631,
+                                0.309831,
+                                0.317295,
+                                0.325024,
+                                0.333017
+                            ]
+                        }
+                    ]
+                },
+                "SingleBulletDamage": {
+                    "text": "70–100% (等級 1–18) 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "70–100% (等級 1–18) 物理攻擊",
+                            "levels": [
+                                0.700002,
+                                0.711298,
+                                0.723388,
+                                0.736272,
+                                0.749951,
+                                0.764424,
+                                0.779691,
+                                0.795753,
+                                0.812609,
+                                0.830259,
+                                0.848703,
+                                0.867942,
+                                0.887974,
+                                0.908801,
+                                0.930423,
+                                0.952838,
+                                0.976048,
+                                1.00005
+                            ]
+                        }
+                    ]
+                },
+                "{549cda4d}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GravesQLineSpell",
+            "name": "人在江湖",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 魔力",
+            "range": [
+                925
+            ],
+            "summary": "葛雷夫發射一枚彈藥，於1秒後或命中地形時爆炸。",
+            "description": "葛雷夫發射一枚燃燒彈，造成 50/75/100/125/150 (+55% 額外物理攻擊) 物理傷害。在 1 秒或與地形碰撞後，彈藥會爆炸，對沿途和爆炸附近的敵人再次造成 80/125/170/215/260 (+45/60/75/90/105% 額外物理攻擊) 物理傷害。",
+            "markup": "葛雷夫發射一枚燃燒彈，造成 <physicalDamage><number of=\"TotalDamage\">50/75/100/125/150 (+55% 額外物理攻擊)</number> 物理傷害</physicalDamage>。在 1 秒或與地形碰撞後，彈藥會爆炸，對沿途和爆炸附近的敵人再次造成 <physicalDamage><number of=\"TotalDetonationDamage\">80/125/170/215/260 (+45/60/75/90/105% 額外物理攻擊)</number> 物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "爆炸傷害",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "爆炸物攻係數",
+                    "text": "45/60/75/90/105%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BaseDetonationDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "FirstADRatio": [
+                    0.55
+                ],
+                "TerrainCollisionDelay": [
+                    0.2
+                ],
+                "bADDetonationRatio": [
+                    0.45,
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+55% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% 額外物理攻擊",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDetonationDamage": {
+                    "text": "80/125/170/215/260 (+45/60/75/90/105% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45/60/75/90/105% 額外物理攻擊",
+                            "values": [
+                                0.45,
+                                0.6,
+                                0.75,
+                                0.9,
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesQLineMis",
+                    "speed": 3000,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GravesQReturn",
+                    "speed": 1600,
+                    "width": 100,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GravesQZoneMis",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 40,
+                    "minSpeed": 500,
+                    "maxSpeed": 2800,
+                    "acceleration": -2500,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GravesSmokeGrenade",
+            "name": "隻手遮天",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesw.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                24,
+                22,
+                20,
+                18
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                950
+            ],
+            "summary": "葛雷夫發射煙幕彈造成魔法傷害並減少視線範圍。受到第一波衝擊的敵人將受到魔法傷害，並短暫降低跑速。",
+            "description": "葛雷夫製造一團黑色煙幕，持續4秒。使身處其中的敵軍緩速50%，且視野侷限於煙霧之內。第一波衝擊造成60/110/160/210/260 (+60% 魔法攻擊)魔法傷害。",
+            "markup": "葛雷夫製造一團黑色煙幕，持續4秒。使身處其中的敵軍<status>緩速</status><number of=\"SlowAmount\" unit=\"%\">50%</number>，且視野侷限於煙霧之內。第一波衝擊造成<magicDamage><number of=\"ImpactDamage\">60/110/160/210/260 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "SlowAmount": [
+                    50
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SmokeDuration": [
+                    4
+                ],
+                "SmokeRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "ImpactDamage": {
+                    "text": "60/110/160/210/260 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesSmokeGrenadeBoom",
+                    "speed": 1500,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GravesMove",
+            "name": "猛龍過江",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravese.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                425
+            ],
+            "summary": "葛雷夫往前衝刺，大幅增加雙防，持續數秒。若葛雷夫衝向敵方英雄，改為獲得兩層梟雄本色。以普攻擊中敵人可縮短此技能的冷卻時間，並刷新防禦增益。",
+            "description": "葛雷夫衝刺並為霰彈槍裝填一發子彈，同時獲得一層增益，持續4秒(最多8層)，若衝向敵方英雄則獲得兩層增益。堆層賦予他7/10/13/16/19物防和3.5/5/6.5/8/9.5魔防。對非士兵單位造成傷害時，刷新堆層。\n葛雷夫普攻的子彈每命中一發，此技能冷卻時間縮短0.5秒。",
+            "markup": "葛雷夫衝刺並為霰彈槍裝填一發<keywordMajor>子彈</keywordMajor>，同時獲得一層增益，持續<number of=\"BuffDuration\">4</number>秒(最多<number of=\"MaxStacks\">8</number>層)，若衝向敵方英雄則獲得兩層增益。堆層賦予他<scaleArmor><number of=\"ArmorPerStack\">7/10/13/16/19</number>物防</scaleArmor>和<scaleMR><number of=\"MRGrant\">3.5/5/6.5/8/9.5</number>魔防</scaleMR>。對非士兵單位造成傷害時，刷新堆層。<br><br>葛雷夫普攻的子彈每命中一發，此技能冷卻時間縮短<number of=\"CooldownPerHit\">0.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "物理防禦",
+                    "text": "7/10/13/16/19"
+                },
+                {
+                    "name": "魔防",
+                    "text": "3.5/5/6.5/8/9.5"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "ArmorPerStack": [
+                    7,
+                    10,
+                    13,
+                    16,
+                    19
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CooldownPerHit": [
+                    0.5
+                ],
+                "DashAngle": [
+                    60
+                ],
+                "DashMaxDistance": [
+                    375
+                ],
+                "DashMinDistance": [
+                    275
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "MRGrantPercent": [
+                    0.5
+                ],
+                "MaxStacks": [
+                    8
+                ]
+            },
+            "formulas": {
+                "MRGrant": {
+                    "text": "3.5/5/6.5/8/9.5",
+                    "parts": [
+                        {
+                            "values": [
+                                3.5,
+                                5,
+                                6.5,
+                                8,
+                                9.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GravesChargeShot",
+            "name": "龍爭虎鬥",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "葛雷夫發射爆裂彈，對第一個打到之敵人造成物理傷害。當爆裂彈打到敵人或飛行距離到達極限，爆裂彈會散射出碎片，造成目標身後錐形範圍內敵人物理傷害。",
+            "description": "葛雷夫射出一發爆炸射擊，並因後座力而向後位移。爆炸射擊對命中的第一個敵人造成 275/425/575 (+150% 額外物理攻擊) 物理傷害。在命中一名敵方英雄，或者達到最大射程之後，爆炸射擊將會向外爆裂，造成 200/320/440 (+120% 額外物理攻擊) 物理傷害。",
+            "markup": "葛雷夫射出一發爆炸射擊，並因後座力而向後位移。爆炸射擊對命中的第一個敵人造成 <physicalDamage><number of=\"Damage\">275/425/575 (+150% 額外物理攻擊)</number> 物理傷害</physicalDamage>。在命中一名敵方英雄，或者達到最大射程之後，爆炸射擊將會向外爆裂，造成 <physicalDamage><number of=\"FalloffDamage\">200/320/440 (+120% 額外物理攻擊)</number> 物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "首次傷害",
+                    "text": "275/425/575"
+                },
+                {
+                    "name": "錐形內傷害",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    275,
+                    425,
+                    575
+                ],
+                "RFalloffDamage": [
+                    200,
+                    320,
+                    440
+                ],
+                "RKnockbackDistance": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "275/425/575 (+150% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                275,
+                                425,
+                                575
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 額外物理攻擊",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "FalloffDamage": {
+                    "text": "200/320/440 (+120% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% 額外物理攻擊",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesChargeShotFxMissile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "GravesChargeShotFxMissile2",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "GravesChargeShotShot",
+                    "speed": 2100,
+                    "width": 100,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "爆發",
+        "普攻"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03395
+        }
+    ],
+    "attack": {
+        "castTime": 0.010526316,
+        "missileSpeed": 3000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GravesBasicAttack",
+            "probability": 1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "GravesCritAttack",
+            "spellSpeed": 3400,
+            "missileSpeed": 3400
+        },
+        {
+            "kind": "extra",
+            "spell": "GravesBasicAttackSpread",
+            "spellSpeed": 3800,
+            "missileSpeed": 3800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

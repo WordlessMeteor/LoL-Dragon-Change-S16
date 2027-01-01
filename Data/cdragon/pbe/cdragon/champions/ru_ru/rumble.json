@@ -1,0 +1,943 @@
+{
+    "id": 68,
+    "alias": "Rumble",
+    "name": "Рамбл",
+    "title": "Механизированная угроза",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/68.png",
+    "resource": "Нагрев",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.85,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.55,
+        "mana": 150,
+        "moveSpeed": 345,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RumbleHeatSystem",
+            "name": "Титан со свалки",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_junkyardtitan1.png",
+            "ranks": 1,
+            "summary": "При использовании Рамблом умений возникает нагрев. Когда нагрев достигает 50, Рамбл попадает в Опасную зону и его базовые умения усиливаются. Когда нагрев достигает 100, происходит перегрев и Рамбл не может использовать свои умения в течение нескольких секунд, пока не остынет, но его скорость атаки увеличивается, а автоатаки наносят дополнительный урон.",
+            "description": "Умения Рамбла повышают уровень нагрева. Когда нагрев достигает 50, Рамбл попадает в Опасную зону и его базовые умения усиливаются. Когда нагрев достигает 150, Рамбл перегревается на 4 сек.\nВо время перегрева на Рамбла действует безмолвие, но его скорость атаки повышается на 30–100% (Уровень 1–18), а автоатаки дополнительно наносят 5–40 (Уровень 1–18) (+25% силы умений) плюс 4% магического урона в размере от максимального запаса здоровья.\nМаксимальный процентный урон монстрам – 90–175 (Уровень 1–18).",
+            "markup": "Умения Рамбла повышают уровень <keywordMajor>нагрева</keywordMajor>. Когда <keywordMajor>нагрев</keywordMajor> достигает <keywordMajor><number of=\"DangerZoneHeat\">50</number></keywordMajor>, Рамбл попадает в <keywordMajor>Опасную зону</keywordMajor> и его базовые умения усиливаются. Когда <keywordMajor>нагрев</keywordMajor> достигает <keywordMajor><number of=\"OverheatingHeat\">150</number></keywordMajor>, Рамбл перегревается на <number of=\"OverheatDuration\">4</number> сек. <br><br>Во время перегрева на Рамбла действует <status>безмолвие</status>, но его <attackSpeed>скорость атаки</attackSpeed> повышается на <attackSpeed><number of=\"OverheatAS\" times=\"100\" unit=\"%\">30–100% (Уровень 1–18)</number></attackSpeed>, а автоатаки дополнительно наносят <magicDamage><number of=\"TotalBaseDamage\">5–40 (Уровень 1–18) (+25% силы умений)</number> плюс <number of=\"OverheatPercBonusDamage\" times=\"100\" unit=\"%\">4%</number> магического урона в размере от максимального запаса здоровья</magicDamage>.<br><br><rules>Максимальный процентный урон монстрам – <number of=\"MonsterCapScaling\">90–175 (Уровень 1–18)</number>. </rules>",
+            "values": {
+                "DangerZoneHeat": [
+                    50
+                ],
+                "HeatDecayPerS": [
+                    -10
+                ],
+                "MonsterCap": [
+                    80
+                ],
+                "OverheatDuration": [
+                    4
+                ],
+                "OverheatPercBonusDamage": [
+                    0.04
+                ],
+                "OverheatingHeat": [
+                    150
+                ]
+            },
+            "formulas": {
+                "MonsterCapScaling": {
+                    "text": "90–175 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                93.6,
+                                97.375,
+                                101.325,
+                                105.45,
+                                109.75,
+                                114.225,
+                                118.875,
+                                123.7,
+                                128.7,
+                                133.875,
+                                139.225,
+                                144.75,
+                                150.45,
+                                156.325,
+                                162.375,
+                                168.6,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "OverheatAS": {
+                    "text": "30–100% (Уровень 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.329647,
+                                0.360735,
+                                0.393265,
+                                0.427235,
+                                0.462647,
+                                0.4995,
+                                0.537794,
+                                0.577529,
+                                0.618706,
+                                0.661324,
+                                0.705382,
+                                0.750882,
+                                0.797824,
+                                0.846206,
+                                0.896029,
+                                0.947294,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalBaseDamage": {
+                    "text": "5–40 (Уровень 1–18) (+25% силы умений)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.05882,
+                                9.11765,
+                                11.1765,
+                                13.2353,
+                                15.2941,
+                                17.3529,
+                                19.4118,
+                                21.4706,
+                                23.5294,
+                                25.5882,
+                                27.6471,
+                                29.7059,
+                                31.7647,
+                                33.8235,
+                                35.8824,
+                                37.9412,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% силы умений",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RumbleFlameThrower",
+            "name": "Огнемет",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_flamespitter.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 нагрева",
+            "range": [
+                600
+            ],
+            "summary": "Рамбл поджаривает врагов перед собой, нанося им магический урон в течение 3 секунд. Если он находится в Опасной зоне, урон увеличивается.",
+            "description": "Рамбл включает огнемет, который наносит магический урон в размере 50/75/100/125/150 (+105% силы умений) плюс 6/6.5/7/7.5/8% от максимального запаса здоровья в течение 3 сек. (миньоны получают 70% урона).\nОпасная зона: урон увеличивается до 75/112.5/150/187.5/225 (+157.5% силы умений) плюс 9/9.75/10.5/11.25/12% от максимального запаса здоровья.\nМаксимальный процентный урон монстрам – 65–300 (Уровень 1–18).",
+            "markup": "Рамбл включает огнемет, который наносит <magicDamage>магический урон в размере <number of=\"FlatDamage\">50/75/100/125/150 (+105% силы умений)</number> плюс <number of=\"HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8%</number> от максимального запаса здоровья</magicDamage> в течение <number of=\"FlamespitterDuration\">3</number> сек. (миньоны получают <attention><number of=\"MinionMod\" times=\"100\" unit=\"%\">70%</number></attention> урона).<br><br><keywordMajor>Опасная зона:</keywordMajor> урон увеличивается до <magicDamage><number of=\"EmpoweredDamage\">75/112.5/150/187.5/225 (+157.5% силы умений)</number> плюс <number of=\"EmpoweredHealth\" times=\"100\" unit=\"%\">9/9.75/10.5/11.25/12%</number> от максимального запаса здоровья</magicDamage>.<br><br><rules>Максимальный процентный урон монстрам – <number of=\"MonsterCap\">65–300 (Уровень 1–18)</number>. </rules>",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "% от максимального запаса здоровья",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BurnDuration": [
+                    0.6
+                ],
+                "DebuffTicks": [
+                    3
+                ],
+                "FlamespitterDuration": [
+                    3
+                ],
+                "HealthDamage": [
+                    0.06,
+                    0.065,
+                    0.07,
+                    0.075,
+                    0.08
+                ],
+                "InitialHeatCost": [
+                    20
+                ],
+                "MinionMod": [
+                    0.7
+                ],
+                "OverheatMulti": [
+                    1.5
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TotalTicks": [
+                    12
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "75/112.5/150/187.5/225 (+157.5% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "157.5% силы умений",
+                            "values": [
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredHealth": {
+                    "text": "9/9.75/10.5/11.25/12%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09,
+                                0.0975,
+                                0.105,
+                                0.1125,
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamage": {
+                    "text": "50/75/100/125/150 (+105% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% силы умений",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "35/52.5/70/87.5/105 (+73.5% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                52.5,
+                                70,
+                                87.5,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "73.5% силы умений",
+                            "values": [
+                                0.735
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "65–300 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                74.9529,
+                                85.3897,
+                                96.3103,
+                                107.715,
+                                119.603,
+                                131.975,
+                                144.831,
+                                158.171,
+                                171.994,
+                                186.301,
+                                201.093,
+                                216.368,
+                                232.126,
+                                248.369,
+                                265.096,
+                                282.306,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RumbleShield",
+            "name": "Кустарный щит",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_scrapshield.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 нагрева",
+            "range": [
+                20
+            ],
+            "summary": "Рамбл создает поглощающий урон щит, который также ненадолго ускоряет его. Если Рамбл находится в Опасной зоне, прочность щита и ускорение увеличиваются.",
+            "description": "Рамбл создает барьер, получая щит прочностью 25/55/85/115/145 (+30% силы умений) (+4% макс. здоровья) на 1.5 сек. и повышая свою скорость передвижения на 10/15/20/25/30% на 1 сек.\nОпасная зона: прочность щита увеличивается до 37.5/82.5/127.5/172.5/217.5 (+45% силы умений) (+6% макс. здоровья), а дополнительная скорость передвижения – до 15/22.5/30/37.5/45%.",
+            "markup": "Рамбл создает барьер, получая <shield>щит прочностью <number of=\"TotalShield\">25/55/85/115/145 (+30% силы умений) (+4% макс. здоровья)</number></shield> на <number of=\"ShieldDuration\">1.5</number> сек. и повышая свою <speed>скорость передвижения на <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></speed> на <number of=\"MoveSpeedDuration\">1</number> сек.<br><br><keywordMajor>Опасная зона:</keywordMajor> прочность <shield>щита</shield> увеличивается до <shield><number of=\"EmpoweredShield\">37.5/82.5/127.5/172.5/217.5 (+45% силы умений) (+6% макс. здоровья)</number></shield>, а дополнительная <speed>скорость передвижения</speed> – до <speed><number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">15/22.5/30/37.5/45%</number></speed>.",
+            "levelUp": [
+                {
+                    "name": "Прочность щита",
+                    "text": "25/55/85/115/145"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "10/15/20/25/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseShield": [
+                    25,
+                    55,
+                    85,
+                    115,
+                    145
+                ],
+                "HealthShield": [
+                    0.04
+                ],
+                "HeatCost": [
+                    20
+                ],
+                "MoveSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "15/22.5/30/37.5/45%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.225,
+                                0.3,
+                                0.375,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredShield": {
+                    "text": "37.5/82.5/127.5/172.5/217.5 (+45% силы умений) (+6% макс. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                37.5,
+                                82.5,
+                                127.5,
+                                172.5,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% силы умений",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% макс. здоровья",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "25/55/85/115/145 (+30% силы умений) (+4% макс. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                55,
+                                85,
+                                115,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% макс. здоровья",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RumbleGrenade",
+            "name": "Электрогарпун",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_electroharpoon.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 нагрева",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                6
+            ],
+            "range": [
+                850
+            ],
+            "summary": "Рамбл стреляет электрогарпуном, который наносит магический урон, замедляет и уменьшает сопротивление магии. Рамбл может иметь в запасе до 2 гарпунов. Если Рамбл находится в Опасной зоне, урон и замедление увеличиваются.",
+            "description": "Рамбл стреляет электрическим гарпуном, который наносит 55/80/105/130/155 (+50% силы умений) магического урона, замедляет на 15/20/25/30/35% на 2 сек. и снижает сопротивление магии на 10/12/14/16/18% на 4 сек.\nПри поражении врага, который уже замедлен этим умением, эффективность замедления повышается до 30/40/50/60/70%, а также у цели снижается сопротивление магии на 20/24/28/32/36%.\nОпасная зона: урон от гарпуна увеличивается до 82.5/120/157.5/195/232.5 (+75% силы умений), а эффективность замедления и снижения сопротивления магии – на 50%.",
+            "markup": "Рамбл стреляет электрическим гарпуном, который наносит <magicDamage><number of=\"TotalDamage\">55/80/105/130/155 (+50% силы умений)</number> магического урона</magicDamage>, <status>замедляет</status> на <number of=\"BaseSlowAmount\" unit=\"%\">15/20/25/30/35%</number> на <number of=\"SlowDuration\">2</number> сек. и снижает <scaleMR>сопротивление магии</scaleMR> на <number of=\"PercMagicPen\" times=\"100\" unit=\"%\">10/12/14/16/18%</number> на <number of=\"ShredDuration\">4</number> сек.<br><br>При поражении врага, который уже <status>замедлен</status> этим умением, эффективность <status>замедления</status> повышается до <number of=\"EmpoweredSlowAmount\" unit=\"%\">30/40/50/60/70%</number>, а также у цели снижается <scaleMR>сопротивление магии</scaleMR> на <number of=\"EnhancedMagicPen\" times=\"100\" unit=\"%\">20/24/28/32/36%</number>.<br><br><keywordMajor>Опасная зона:</keywordMajor> урон от гарпуна увеличивается до <magicDamage><number of=\"EmpDamage\">82.5/120/157.5/195/232.5 (+75% силы умений)</number></magicDamage>, а эффективность <status>замедления</status> и снижения <scaleMR>сопротивления магии</scaleMR> – на 50%.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Уменьшение сопр. магии",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ],
+                "BaseSlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "EmpoweredSlowAmount": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "EnhancedMagicPen": [
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36
+                ],
+                "FirstCastHeatCost": [
+                    20
+                ],
+                "PercMagicPen": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "SecondCastHeatCost": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "EmpDamage": {
+                    "text": "82.5/120/157.5/195/232.5 (+75% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                82.5,
+                                120,
+                                157.5,
+                                195,
+                                232.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% силы умений",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/80/105/130/155 (+50% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RumbleGrenadeMissile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "RumbleGrenadeMissileDangerZone",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RumbleCarpetBomb",
+            "name": "Уравнитель",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                105,
+                80
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                1750
+            ],
+            "summary": "Рамбл выпускает несколько ракет, создавая огненную стену, наносящую урон врагам и замедляющую их.",
+            "description": "Рамбл выпускает несколько ракет, которые оставляют на земле огненную полосу, существующую в течение 4.5 сек., замедляющую врагов на 35% и наносящую 120/200/280 (+48% силы умений) магического урона в секунду.\nЗону поражения можно задать, щелкнув мышью по начальной точке и потянув в нужном направлении.",
+            "markup": "Рамбл выпускает несколько ракет, которые оставляют на земле огненную полосу, существующую в течение <number of=\"TrailDuration\">4.5</number> сек., <status>замедляющую</status> врагов на <number of=\"SlowAmount\" unit=\"%\">35%</number> и наносящую <magicDamage><number of=\"DamagePerSecond\">120/200/280 (+48% силы умений)</number> магического урона</magicDamage> в секунду.<br><br>Зону поражения можно задать, щелкнув мышью по начальной точке и потянув в нужном направлении.",
+            "levelUp": [
+                {
+                    "name": "Урон в секунду",
+                    "text": "120/200/280"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "130/105/80"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    120,
+                    200,
+                    280
+                ],
+                "BurnLingerTime": [
+                    1
+                ],
+                "MaxBurnSeconds": [
+                    5
+                ],
+                "NumMissiles": [
+                    6
+                ],
+                "SlowAmount": [
+                    35
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "120/200/280 (+48% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% силы умений",
+                            "values": [
+                                0.48
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "540/900/1260 (+216% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                540,
+                                900,
+                                1260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "216% силы умений",
+                            "values": [
+                                2.16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RumbleCarpetBombMissile",
+                    "speed": 1600,
+                    "width": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1700
+            ],
+            "displayRange": [
+                1750
+            ],
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Период. урон",
+        "Боевой маг"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00759
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RumbleBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RumbleCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RumbleBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,659 @@
+{
+    "id": 60028,
+    "alias": "Jade_Evelynn",
+    "name": "Evelynn",
+    "title": "ผู้พรากคู่",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60028.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 20,
+        "armorPerLevel": 4,
+        "attackDamage": 51.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 90,
+        "healthRegen": 1.89,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 45,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_EvelynnPassive",
+            "name": "Shadow Walk",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_shadowwalk.png",
+            "ranks": 1,
+            "summary": "เมื่อไม่ได้ต่อสู้ Evelynn จะเข้าสู่สถานะพรางตัวซึ่งเธอจะถูกมองเห็นเมื่อเข้าใกล้แชมเปี้ยนศัตรูใกล้เคียงหรือ True Sight ขณะที่ล่องหน เธอจะฟื้นฟูมานาอย่างรวดเร็ว",
+            "description": "Evelynn ลอบเร้นเข้าสู่เงามืด โดยจะพรางตัวและฟื้นฟูมานา 0.8% มานาสูงสุด หน่วยทุกวินาที\nการร่ายเวท การได้รับความเสียหาย หรือการสร้างความเสียหายจะลบสถานะพรางตัวเป็นเวลา 6 วินาที",
+            "details": "ยูนิตที่พรางตัวจะไม่สามารถถูกมองเห็นได้นอกจากอยู่ในระยะการตรวจจับของแชมเปี้ยนศัตรู",
+            "markup": "Evelynn ลอบเร้นเข้าสู่เงามืด โดยจะ<keywordStealth>พรางตัว</keywordStealth>และฟื้นฟู<scaleMana>มานา <number of=\"{1200d33e}\">0.8% มานาสูงสุด</number> หน่วย</scaleMana>ทุกวินาที<br><br>การร่ายเวท การได้รับความเสียหาย หรือการสร้างความเสียหายจะลบสถานะ<keywordStealth>พรางตัว</keywordStealth>เป็นเวลา <number of=\"StealthLockoutTimer\">6</number> วินาที",
+            "values": {
+                "ManaRegenRatio": [
+                    0.8
+                ],
+                "StealthLockoutTimer": [
+                    6
+                ]
+            },
+            "formulas": {
+                "{1200d33e}": {
+                    "text": "0.8% มานาสูงสุด",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "0.8% มานาสูงสุด",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EvelynnQ",
+            "name": "Hate Spike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_onlyhelltopay.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                16,
+                22,
+                28,
+                34,
+                40
+            ],
+            "costText": "16/22/28/34/40 มานา",
+            "range": [
+                525
+            ],
+            "summary": "Evelynn เรียกหนามแหลมเป็นเส้นเพื่อโจมตีศัตรู สร้างความเสียหายให้กับศัตรูทั้งหมดในระยะสกิล",
+            "description": "Evelynn เรียกหนามแหลมเป็นเส้นเพื่อโจมตีศัตรู สร้างความเสียหายเวททั้งหมด 40/60/80/100/120 (+45% พลังเวท) (+50% โบนัสพลังโจมตี) หน่วยให้กับศัตรูทั้งหมดในระยะสกิล\nHate Spike จะเล็งเป้าไปที่เป้าหมายที่ Evelynn เพิ่งโจมตีเสมอ",
+            "markup": "Evelynn เรียกหนามแหลมเป็นเส้นเพื่อโจมตีศัตรู สร้าง<magicDamage>ความเสียหายเวททั้งหมด <number of=\"TotalDamage\">40/60/80/100/120 (+45% พลังเวท) (+50% โบนัสพลังโจมตี)</number> หน่วย</magicDamage>ให้กับศัตรูทั้งหมดในระยะสกิล<br><br><spellName>Hate Spike</spellName> จะเล็งเป้าไปที่เป้าหมายที่ Evelynn เพิ่งโจมตีเสมอ",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+45% พลังเวท) (+50% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% พลังเวท",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% โบนัสพลังโจมตี",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_EvelynnQMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 2000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                525
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EvelynnW",
+            "name": "Dark Frenzy",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_readytobetray.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "summary": "Evelynn ได้รับความเร็วเคลื่อนที่เพิ่มขึ้นชั่วขณะเมื่อใช้สกิลโจมตีแชมเปี้ยนศัตรู เมื่อเปิดใช้งาน Evelynn จะลบล้างสถานะสโลว์ทั้งหมด และได้รับความเร็วเคลื่อนที่เพิ่มขึ้นมหาศาลเป็นเวลาสั้น ๆ",
+            "description": "ติดตัว: การโจมตีโดนศัตรูด้วยสกิลของ Evelynn จะมอบความเร็วเคลื่อนที่ 4/8/12/16/20 หน่วยเป็นเวลา 3 วินาที (สแตคได้สูงสุด 4 ครั้ง)\nกดใช้: Evelynn ลบล้างสถานะสโลว์ทั้งหมด และได้รับความเร็วเคลื่อนที่ 30/40/50/60/70% เป็นเวลา 3 วินาที\nการสังหารแชมเปี้ยนจะรีเฟรชคูลดาวน์ของ Dark Frenzy",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> การโจมตีโดนศัตรูด้วยสกิลของ Evelynn จะมอบ<speed>ความเร็วเคลื่อนที่ <number of=\"PassiveMS\">4/8/12/16/20</number> หน่วย</speed>เป็นเวลา <number of=\"PassiveDuration\">3</number> วินาที (สแตคได้สูงสุด <number of=\"MaxPassiveStacks\">4</number> ครั้ง)<br><br><spellActive>กดใช้:</spellActive> Evelynn ลบล้างสถานะสโลว์ทั้งหมด และได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"ActiveMS\" times=\"100\" unit=\"%\">30/40/50/60/70%</number></speed> เป็นเวลา <number of=\"ActiveDuration\">3</number> วินาที<br><br>การสังหารแชมเปี้ยนจะรีเฟรชคูลดาวน์ของ <spellName>Dark Frenzy</spellName>",
+            "levelUp": [
+                {
+                    "name": "ความเร็วเคลื่อนที่ติดตัว",
+                    "text": "4/8/12/16/20"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่แบบกดใช้",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    3
+                ],
+                "ActiveMS": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxPassiveStacks": [
+                    4
+                ],
+                "PassiveDuration": [
+                    3
+                ],
+                "PassiveMS": [
+                    4,
+                    8,
+                    12,
+                    16,
+                    20
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EvelynnE",
+            "name": "Ravage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_ravage.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 มานา",
+            "range": [
+                225
+            ],
+            "summary": "Evelynn ฟาดฟันเป้าหมายสองครั้ง สร้างความเสียหายในแต่ละครั้งที่โจมตี จากนั้นเธอจะได้รับความเร็วโจมตีเป็นเวลาสั้น ๆ",
+            "description": "Evelynn ฟาดฟันใส่เป้าหมาย 2 ครั้ง สร้างความเสียหายเวททั้งหมด 70/110/150/190/230 (+100% พลังเวท) (+100% โบนัสพลังโจมตี) หน่วย จากนั้น Evelynn จะได้รับความเร็วโจมตี 60/75/90/105/120% เป็นเวลา 3 วินาที",
+            "markup": "Evelynn ฟาดฟันใส่เป้าหมาย <number of=\"NumberOfStrikes\">2</number> ครั้ง สร้าง<magicDamage>ความเสียหายเวททั้งหมด <number of=\"TotalDamageTooltip\">70/110/150/190/230 (+100% พลังเวท) (+100% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> จากนั้น Evelynn จะได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">60/75/90/105/120%</number></attackSpeed> เป็นเวลา <number of=\"AttackSpeedDuration\">3</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายต่อการโจมตีหนึ่งครั้ง",
+                    "text": "35/55/75/95/115"
+                },
+                {
+                    "name": "ความเร็วโจมตี",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "DamagePerStrike": [
+                    35,
+                    55,
+                    75,
+                    95,
+                    115
+                ],
+                "NumberOfStrikes": [
+                    2
+                ],
+                "TooltipADRatio": [
+                    1
+                ],
+                "TooltipAPRatio": [
+                    1
+                ],
+                "TooltipDamageMax": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "70/110/150/190/230 (+100% พลังเวท) (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{bc63ae25}": {
+                    "text": "35/55/75/95/115 (+50% พลังเวท) (+50% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                55,
+                                75,
+                                95,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% โบนัสพลังโจมตี",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                225
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EvelynnR",
+            "name": "Agony's Embrace",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_agonysembrace.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                120,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                650
+            ],
+            "summary": "Evelynn เรียกหนามขึ้นมาจากพื้นเพื่อสร้างความเสียหายและสโลว์ศัตรูในพื้นที่ จากนั้นเธอจะได้รับโล่ป้องกันตามจำนวนแชมเปี้ยนศัตรูที่โดนสกิล",
+            "description": "Evelynn เสียบร่างศัตรูทั้งหมดในพื้นที่เป้าหมาย สร้างความเสียหายเวท 15/20/25% (+1% / 100 พลังเวท) ของพลังชีวิตปัจจุบัน และ สโลว์พวกเขา 30/50/70% เป็นเวลา 2 วินาที\nEvelynn จะดูดซับความเจ็บปวดของพวกเขา และได้รับโล่ป้องกัน 150/225/300 หน่วย ต่อแชมเปี้ยนศัตรูที่โดน ซึ่งจะคงอยู่นานสูงสุด 6 วินาที",
+            "markup": "Evelynn เสียบร่างศัตรูทั้งหมดในพื้นที่เป้าหมาย สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\" unit=\"%\">15/20/25% (+1% / 100 พลังเวท)</number> ของพลังชีวิตปัจจุบัน</magicDamage> และ <status>สโลว์</status>พวกเขา <number of=\"Slow\" times=\"100\" unit=\"%\">30/50/70%</number> เป็นเวลา <number of=\"SlowDuration\">2</number> วินาที<br><br>Evelynn จะดูดซับความเจ็บปวดของพวกเขา และได้รับ<shield>โล่ป้องกัน <number of=\"ShieldAmount\">150/225/300</number> หน่วย</shield> ต่อแชมเปี้ยนศัตรูที่โดน ซึ่งจะคงอยู่นานสูงสุด <number of=\"ShieldDuration\">6</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "เปอร์เซ็นต์พลังชีวิตปัจจุบัน",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "30/50/70%"
+                },
+                {
+                    "name": "โล่ป้องกันความเสียหาย",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "150/120/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    15,
+                    20,
+                    25
+                ],
+                "ShieldAmount": [
+                    150,
+                    225,
+                    300
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "Slow": [
+                    0.3,
+                    0.5,
+                    0.7
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/20/25 (+1% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% พลังเวท",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnRShield_FakeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        9999
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "ซ่อนเร้น",
+        "ความเสียหายฉับพลัน"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

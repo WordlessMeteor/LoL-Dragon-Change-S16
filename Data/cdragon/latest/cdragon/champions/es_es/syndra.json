@@ -1,0 +1,1125 @@
+{
+    "id": 134,
+    "alias": "Syndra",
+    "name": "Syndra",
+    "title": "La Soberana Oscura",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/134.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 25,
+        "armorPerLevel": 4,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 583,
+        "healthPerLevel": 100,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 480,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SyndraPassive",
+            "name": "Trascendencia",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_p1.png",
+            "ranks": 1,
+            "summary": "Syndra reúne astillas de ira al subir de nivel e infligir daño a enemigos, lo que sirve para mejorar sus habilidades.\nEsfera oscura: Syndra puede acumular una carga adicional.\nFuerza de voluntad: Inflige daño verdadero adicional.\nDispersar a los débiles: Aumenta el ancho y ralentiza a todos los objetivos.\nPoder desatado: Ejecuta a los objetivos con poca vida.",
+            "description": "Syndra puede acumular hasta 120 astillas de ira. Esto potencia las habilidades de Syndra y restaura 20–199 (Nivel 1–18) de maná cada vez que consigue una de un enemigo.\nSyndra acumula astillas de ira de las siguientes formas:\n• 1/2/3 (Nivel 1/11/18) astilla(s) al infligir daño a campeones enemigos con dos habilidades en 4 s (8 s de enfriamiento).\n• 5 astillas al utilizar puntos de habilidad.\n• 1 astilla al matar súbditos grandes.\nCon 120 astillas de ira, el poder de habilidad de Syndra aumenta un 15%.",
+            "markup": "Syndra puede acumular hasta <number of=\"MaxStackAmount\">120</number> <evolve>astillas de ira</evolve>. Esto potencia las habilidades de Syndra y restaura <scaleMana><number of=\"ManaPerProc\">20–199 (Nivel 1–18)</number> de maná</scaleMana> cada vez que consigue una de un enemigo. <br><br>Syndra acumula <evolve>astillas de ira</evolve> de las siguientes formas:<li><evolve><number of=\"StacksPerProc\">1/2/3 (Nivel 1/11/18)</number> astilla(s)</evolve> al infligir daño a campeones enemigos con dos habilidades en <number of=\"MarkDuration\">4</number> s (<number of=\"PassiveMarkCooldown\">8</number> s de enfriamiento).<li><evolve><number of=\"PassiveStacksPerLevel\">5</number> astillas</evolve> al utilizar puntos de habilidad.<li><evolve><number of=\"StackPerSiege\">1</number> astilla</evolve> al matar súbditos grandes.<br><br>Con <number of=\"MaxStackAmount\">120</number> <evolve>astillas de ira</evolve>, el <scaleAP>poder de habilidad de Syndra aumenta un <number of=\"CapstoneAPPerc\" times=\"100\" unit=\"%\">15%</number></scaleAP>.<br>",
+            "values": {
+                "CapstoneAPPerc": [
+                    0.15
+                ],
+                "EUpgradeThreshold": [
+                    80
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxStackAmount": [
+                    120
+                ],
+                "PassiveMarkCooldown": [
+                    8
+                ],
+                "PassiveStacksPerLevel": [
+                    5
+                ],
+                "Q1UpgradeThreshold": [
+                    40
+                ],
+                "RUpgradeThreshold": [
+                    100
+                ],
+                "StackPerSiege": [
+                    1
+                ],
+                "WUpgradeThreshold": [
+                    60
+                ]
+            },
+            "formulas": {
+                "ManaPerProc": {
+                    "text": "20–199 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                46,
+                                52,
+                                58,
+                                64,
+                                79,
+                                94,
+                                109,
+                                124,
+                                139,
+                                159,
+                                179,
+                                199
+                            ]
+                        }
+                    ]
+                },
+                "StacksPerProc": {
+                    "text": "1/2/3 (Nivel 1/11/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SyndraPassiveMissile",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SyndraQ",
+            "name": "Esfera oscura",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Maná",
+            "range": [
+                800
+            ],
+            "summary": "Syndra conjura una Esfera oscura e inflige daño mágico. La esfera permanece y se puede manipular con las demás habilidades.",
+            "description": "Syndra conjura una esfera oscura que inflige 90/125/160/195/230 (+70% PH) de daño mágico. La esfera oscura permanece durante 6 s y se puede manipular con el resto de sus habilidades.\n40 astillas de ira: Syndra puede acumular 2 cargas de Esfera oscura.",
+            "details": "Esta habilidad se puede lanzar en movimiento.",
+            "markup": "Syndra conjura una <keywordMajor>esfera oscura</keywordMajor> que inflige <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% PH)</number> de daño mágico</magicDamage>. La <keywordMajor>esfera oscura</keywordMajor> permanece durante <number of=\"SphereDuration\">6</number> s y se puede manipular con el resto de sus habilidades.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> astillas de ira</evolve>: Syndra puede acumular <number of=\"Upgrade1MaxAmmo\">2</number> cargas de <keywordMajor>Esfera oscura</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Coste de Maná",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Daño",
+                    "text": "90/125/160/195/230"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    125,
+                    160,
+                    195,
+                    230
+                ],
+                "SphereDuration": [
+                    6
+                ],
+                "Upgrade1MaxAmmo": [
+                    2
+                ],
+                "Upgrade2MaxAmmo": [
+                    3
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:Q1UpgradeThreshold": {
+                    "text": "40",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/125/160/195/230 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                125,
+                                160,
+                                195,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Syndra conjura una esfera oscura que inflige 100/145/190/235/280 (+70% PH) de daño mágico. La esfera oscura permanece durante 6 s y se puede manipular con el resto de sus habilidades.\n40 astillas de ira: Syndra puede acumular 2 cargas de Esfera oscura.",
+                    "markup": "Syndra conjura una <keywordMajor>esfera oscura</keywordMajor> que inflige <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% PH)</number> de daño mágico</magicDamage>. La <keywordMajor>esfera oscura</keywordMajor> permanece durante <number of=\"SphereDuration\">6</number> s y se puede manipular con el resto de sus habilidades.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> astillas de ira</evolve>: Syndra puede acumular <number of=\"Upgrade1MaxAmmo\">2</number> cargas de <keywordMajor>Esfera oscura</keywordMajor>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Syndra conjura una esfera oscura que inflige 100/145/190/235/280 (+70% PH) de daño mágico. La esfera oscura permanece durante 6 s y se puede manipular con el resto de sus habilidades.\n40 astillas de ira: Syndra puede acumular 2 cargas de Esfera oscura.",
+                    "markup": "Syndra conjura una <keywordMajor>esfera oscura</keywordMajor> que inflige <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% PH)</number> de daño mágico</magicDamage>. La <keywordMajor>esfera oscura</keywordMajor> permanece durante <number of=\"SphereDuration\">6</number> s y se puede manipular con el resto de sus habilidades.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> astillas de ira</evolve>: Syndra puede acumular <number of=\"Upgrade1MaxAmmo\">2</number> cargas de <keywordMajor>Esfera oscura</keywordMajor>."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "SyndraQUpgrade",
+                    "name": "Esfera oscura",
+                    "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        1.25
+                    ],
+                    "cost": [
+                        40,
+                        45,
+                        50,
+                        55,
+                        60
+                    ],
+                    "costText": "40/45/50/55/60 Maná",
+                    "charges": [
+                        2
+                    ],
+                    "recharge": [
+                        7
+                    ],
+                    "range": [
+                        800
+                    ],
+                    "summary": "Syndra conjura una Esfera oscura e inflige daño mágico. La esfera permanece y se puede manipular con las demás habilidades.",
+                    "description": "Syndra conjura una Esfera oscura que inflige 90/125/160/195/230 (+70% PH) de daño mágico. La Esfera permanece durante 6 s y se puede manipular con las otras habilidades de Syndra.\n40 astillas de ira: Syndra puede acumular 2 cargas de Esfera oscura.\nSyndra genera una carga de Esfera oscura cada 7 s (cantidad que disminuye con la velocidad de habilidades).",
+                    "details": "Esta habilidad se puede lanzar en movimiento.",
+                    "markup": "Syndra conjura una <keywordMajor>Esfera oscura</keywordMajor> que inflige <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% PH)</number> de daño mágico</magicDamage>. La <keywordMajor>Esfera</keywordMajor> permanece durante <number of=\"SyndraQ:SphereDuration\">6</number> s y se puede manipular con las otras habilidades de Syndra.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> astillas de ira</evolve>: Syndra puede acumular <number of=\"Upgrade1MaxAmmo\">2</number> cargas de <keywordMajor>Esfera oscura</keywordMajor>.<br><br><rules>Syndra genera una carga de <keywordMajor>Esfera oscura</keywordMajor> cada 7 s (cantidad que disminuye con la velocidad de habilidades).</rules>",
+                    "levelUp": [
+                        {
+                            "name": "Coste de Maná",
+                            "text": "40/45/50/55/60"
+                        },
+                        {
+                            "name": "Daño",
+                            "text": "90/125/160/195/230"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "Upgrade1MaxAmmo": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "SyndraPassive:Q1UpgradeThreshold": {
+                            "text": "40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "SyndraQ:SphereDuration": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+70% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SyndraQSpell",
+                            "movement": "time",
+                            "width": 10,
+                            "travelTime": 0.6,
+                            "castRange": [
+                                1100
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "displayRange": [
+                        800
+                    ],
+                    "targeting": "clampedArea",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraQSpell",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 0.6,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SyndraW",
+            "name": "Fuerza de voluntad",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                925
+            ],
+            "summary": "Syndra coge y lanza una Esfera oscura o un súbdito enemigo, infligiendo daño mágico y reduciendo la velocidad de movimiento de sus enemigos.",
+            "description": "Syndra agarra una esfera oscura, un súbdito enemigo o un monstruo no épico, lo arrastra con ella y puede volver a lanzar la habilidad durante un máximo de 5 s.\nReactivación: Syndra lanza lo que haya agarrado, esto inflige 70/100/130/160/190 (+65% PH) de daño mágico y ralentiza un 25% durante @f2@ s.\n60 astillas de ira: Esta habilidad inflige un 12% (+2% / 100 PH) de daño verdadero adicional.",
+            "details": "Si no hay ningún objetivo seleccionado, agarra la esfera oscura más cercana.\nEsta habilidad se puede lanzar en movimiento.",
+            "markup": "Syndra agarra una <keywordMajor>esfera oscura</keywordMajor>, un súbdito enemigo o un monstruo no épico, lo arrastra con ella y puede <recast>volver a lanzar la habilidad</recast> durante un máximo de 5 s.<br><br><recast>Reactivación</recast>: Syndra lanza lo que haya agarrado, esto inflige <magicDamage><number of=\"ThrowDamage\">70/100/130/160/190 (+65% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"TotalSlowAmount\" unit=\"%\">25%</number> durante @f2@ s.<br><br><evolve><number of=\"SyndraPassive:WUpgradeThreshold\">60</number> astillas de ira</evolve>: Esta habilidad inflige un <trueDamage><number of=\"TOOLTIPONLYPassiveBonusPercent\" times=\"100\" unit=\"%\">12% (+2% / 100 PH)</number> de daño verdadero</trueDamage> adicional.<br>",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Daño",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "BaseSlow": [
+                    25
+                ],
+                "ExtraSpherePickupRadius": [
+                    450
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveBonusDamage": {
+                    "text": "8.4/12/15.6/19.2/22.8 (+9.2/9.8/10.4/11/11.6% PH) (+0.013% PH × PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                8.4,
+                                12,
+                                15.6,
+                                19.2,
+                                22.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9.2/9.8/10.4/11/11.6% PH",
+                            "values": [
+                                0.092,
+                                0.098,
+                                0.104,
+                                0.11,
+                                0.116
+                            ]
+                        },
+                        {
+                            "by": "ap*ap",
+                            "text": "0.013% PH × PH",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:WUpgradeThreshold": {
+                    "text": "60",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TOOLTIPONLYPassiveBonusPercent": {
+                    "text": "12% (+2% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 PH",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "ThrowDamage": {
+                    "text": "70/100/130/160/190 (+65% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% PH",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraWCDTimer",
+                    "speed": 100,
+                    "width": 120,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "SyndraWCast",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "SyndraWDebuff",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SyndraE",
+            "name": "Dispersar a los débiles",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "range": [
+                650
+            ],
+            "summary": "Syndra empuja a los enemigos y las Esferas oscuras e inflige daño mágico. Los enemigos impactados por las Esferas oscuras quedan aturdidos.",
+            "description": "Syndra proyecta una onda de fuerza que empuja a los enemigos y las esferas oscuras, lo que les inflige 60/95/130/165/200 (+60% PH) de daño mágico.\nLas esferas oscuras que sean empujadas aturden a los enemigos durante 1.25 s e infligen 60/95/130/165/200 (+60% PH) de daño mágico.\n80 Astillas de ira: El ancho de esta habilidad aumenta y ralentiza a los enemigos un 70% durante 1.25 s.",
+            "details": "Esta habilidad solo inflige daño y empuja a los enemigos una vez por lanzamiento.",
+            "markup": "Syndra proyecta una onda de fuerza que <status>empuja</status> a los enemigos y las <keywordMajor>esferas oscuras</keywordMajor>, lo que les inflige <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% PH)</number> de daño mágico</magicDamage>.<br><br>Las <keywordMajor>esferas oscuras</keywordMajor> que sean empujadas <status>aturden</status> a los enemigos durante <number of=\"StunDuration\">1.25</number> s e infligen <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% PH)</number> de daño mágico</magicDamage>.<br><br><evolve><number of=\"SyndraPassive:EUpgradeThreshold\">80</number> Astillas de ira</evolve>: El ancho de esta habilidad aumenta y <status>ralentiza</status> a los enemigos un <status><number of=\"UpgradedSlowAmount\" times=\"100\" unit=\"%\">70%</number></status> durante <number of=\"UpgradedSlowDuration\">1.25</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "ConeAngle": [
+                    56
+                ],
+                "StunDuration": [
+                    1.25
+                ],
+                "UpgradedConeAngle": [
+                    84
+                ],
+                "UpgradedSlowAmount": [
+                    0.7
+                ],
+                "UpgradedSlowDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:EUpgradeThreshold": {
+                    "text": "80",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SyndraE5Sound",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEDebuff",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile2",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile3",
+                    "speed": 1100,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraESound",
+                    "speed": 1500,
+                    "width": 300,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraESphereMissile",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SyndraR",
+            "name": "Poder desatado",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                675
+            ],
+            "summary": "Syndra bombardea a un campeón enemigo con todas sus Esferas oscuras.",
+            "description": "Pasiva: Esfera oscura obtiene 10 de velocidad de habilidades adicional por cada nivel de Poder desatado.\nSyndra concentra su poder cataclísmico y lanza las 3 esferas oscuras que orbitan a su alrededor y hasta 4 más sobre un campeón enemigo cercano. Cada esfera oscura inflige 80/120/160 (+20% PH) de daño mágico (máximo 560/840/1120 (+140% PH) de daño mágico).\n100 astillas de ira: Esta habilidad ejecuta a los enemigos que tengan menos de un 15% de vida.",
+            "markup": "<spellPassive>Pasiva</spellPassive>: <spellName>Esfera oscura</spellName> obtiene <number of=\"QHastePerRank\">10</number> de velocidad de habilidades adicional por cada nivel de <spellName>Poder desatado</spellName>.<br><br>Syndra concentra su poder cataclísmico y lanza las 3 <keywordMajor>esferas oscuras</keywordMajor> que orbitan a su alrededor y hasta 4 más sobre un campeón enemigo cercano. Cada <keywordMajor>esfera oscura</keywordMajor> inflige <magicDamage><number of=\"DamageCalc\">80/120/160 (+20% PH)</number> de daño mágico</magicDamage> (máximo <magicDamage><number of=\"MaxDamageCalc\">560/840/1120 (+140% PH)</number> de daño mágico</magicDamage>).<br><br><evolve><number of=\"SyndraPassive:RUpgradeThreshold\">100</number> astillas de ira</evolve>: Esta habilidad <danger>ejecuta</danger> a los enemigos que tengan menos de un <number of=\"UpgradeExecuteThreshold\" times=\"100\" unit=\"%\">15%</number> de vida.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Velocidad de habilidades de Esfera oscura",
+                    "text": "10/20/30"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "DamagePerSphere": [
+                    80,
+                    120,
+                    160
+                ],
+                "MaxSpheresToUse": [
+                    7
+                ],
+                "MinSpheresToUse": [
+                    3
+                ],
+                "QHastePerRank": [
+                    10
+                ],
+                "TOOLTIPONLYTotalQHaste": [
+                    10,
+                    20,
+                    30
+                ],
+                "UpgradeExecuteThreshold": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160 (+20% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "560/840/1120 (+140% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                560,
+                                840,
+                                1120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "140% PH",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageCalc": {
+                    "text": "240/360/480 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                360,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:RUpgradeThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraRSpell",
+                    "movement": "accelerating",
+                    "speed": 1,
+                    "minSpeed": 1,
+                    "maxSpeed": 10000,
+                    "acceleration": 7500,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Daño explosivo",
+        "Gran alcance"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03478
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SyndraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SyndraCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "SyndraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

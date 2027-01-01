@@ -1,0 +1,554 @@
+{
+    "id": 60033,
+    "alias": "Jade_Rammus",
+    "name": "拉姆斯",
+    "title": "披甲龍龜",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60033.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.8,
+        "attackDamage": 53.5,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 86,
+        "healthRegen": 1.51,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 288,
+        "manaPerLevel": 33,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RammusPassive",
+            "name": "錐刺甲殼",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scavengearmor.png",
+            "ranks": 1,
+            "summary": "拉姆斯的外殼強化後獲得額外傷害，將一定比例的物防轉化為物攻。",
+            "description": "拉姆斯將25%的物防轉化為物攻。\n額外物攻：@f1@",
+            "markup": "拉姆斯將<number of=\"ArmorRatio\" times=\"100\" unit=\"%\">25%</number>的物防轉化為<physicalDamage>物攻</physicalDamage>。<br><br><physicalDamage>額外物攻：@f1@</physicalDamage>",
+            "values": {
+                "ArmorRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "DamageIncrease": {
+                    "text": "25% 物理防禦",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "25% 物理防禦",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RammusQ",
+            "name": "動力衝刺",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 魔力",
+            "range": [
+                300
+            ],
+            "summary": "拉姆斯縮成球狀衝擊敵軍，造成傷害並使受到衝擊的目標緩速。",
+            "description": "拉姆斯在7秒內縮成球狀衝擊敵軍，撞擊時對鄰近敵軍造成100/150/200/250/300 (+100% 魔法攻擊)魔法傷害，並使其緩速20/25/30/35/40%，持續3秒。\n重施技能來移除此效果。",
+            "details": "ok",
+            "markup": "拉姆斯在<number of=\"Duration\">7</number>秒內縮成球狀衝擊敵軍，撞擊時對鄰近敵軍造成<magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>，並使其<status>緩速</status><number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number>，持續<number of=\"SlowDuration\">3</number>秒。<br><br><recast>重施技能</recast>來移除此效果。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "緩速",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AOEDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "MoveSpeedMod": [
+                    0.03
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                8
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RammusW",
+            "name": "尖刺防禦",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                300
+            ],
+            "summary": "拉姆斯進入防禦狀態，大幅提升物防及魔防，並同時反彈傷害。",
+            "description": "拉姆斯進入6秒的防禦狀態，他的物防及魔防增加40/60/80/100/120，並對普攻他的人反彈15/25/35/45/55 (+10% 物理防禦)魔法傷害。\n重施技能來移除此效果。",
+            "details": "ok",
+            "markup": "拉姆斯進入<number of=\"Duration\">6</number>秒的防禦狀態，他的<scaleArmor>物防</scaleArmor>及<scaleMR>魔防</scaleMR>增加<number of=\"Armour\">40/60/80/100/120</number>，並對普攻他的人反彈<magicDamage><number of=\"TotalDamage\">15/25/35/45/55 (+10% 物理防禦)</number>魔法傷害</magicDamage>。<br><br><recast>重施技能</recast>來移除此效果。",
+            "levelUp": [
+                {
+                    "name": "收回造成傷害",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "額外物理防禦",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "額外魔法防禦",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "Armour": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "Duration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/25/35/45/55 (+10% 物理防禦)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% 物理防禦",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RammusE",
+            "name": "穿刺嘲諷",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 魔力",
+            "range": [
+                325
+            ],
+            "summary": "拉姆斯嘲諷1名敵方英雄或野怪，強制其攻擊拉姆斯的堅硬外殼，並暫時降低其物防。",
+            "description": "拉姆斯嘲諷敵方英雄或野怪，使其發動盲目攻擊，降低其物防10/15/20/25/30，並強制攻擊拉姆斯1/1.5/2/2.5/3秒。",
+            "details": "ok",
+            "markup": "<mainText>拉姆斯<status>嘲諷</status>敵方英雄或野怪，使其發動盲目攻擊，降低其物防<number of=\"ArmourReduction\" times=\"-1\">10/15/20/25/30</number>，並強制攻擊拉姆斯<number of=\"Duration\">1/1.5/2/2.5/3</number>秒。</mainText>",
+            "levelUp": [
+                {
+                    "name": "持續時間",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "物理防禦降低",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "Duration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RammusR",
+            "name": "地動山搖",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "拉姆斯施放震盪波，對鄰近單位與防禦塔造成傷害。",
+            "description": "拉姆斯在腳下製造地震，每秒對鄰近的單位和建築物造成65/130/195 (+30% 魔法攻擊)魔法傷害，持續8秒。",
+            "details": "ok",
+            "markup": "拉姆斯在腳下製造地震，每秒對鄰近的單位和建築物造成<magicDamage><number of=\"TotalDamage\">65/130/195 (+30% 魔法攻擊)</number>魔法傷害</magicDamage>，持續<number of=\"Duration\">8</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "65/130/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    130,
+                    195
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/130/195 (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                130,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "高機動性",
+        "控場"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

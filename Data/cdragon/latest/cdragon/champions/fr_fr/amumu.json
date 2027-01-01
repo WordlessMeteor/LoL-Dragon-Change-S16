@@ -1,0 +1,631 @@
+{
+    "id": 32,
+    "alias": "Amumu",
+    "name": "Amumu",
+    "title": "Momie mélancolique",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/32.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.736,
+        "attackSpeedPerLevel": 2.18,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 685,
+        "healthPerLevel": 94,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 285,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmumuP",
+            "name": "Toucher maudit",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_passive.png",
+            "ranks": 1,
+            "summary": "Les attaques de base d'Amumu maudissent ses ennemis, leur faisant subir des dégâts bruts supplémentaires chaque fois qu'ils subissent des dégâts magiques.",
+            "description": "Les attaques d'Amumu maudissent ses ennemis pendant 3 sec, leur faisant subir 10% de dégâts bruts supplémentaires chaque fois qu'ils subissent des dégâts magiques.",
+            "markup": "Les attaques d'Amumu <keywordMajor>maudissent</keywordMajor> ses ennemis pendant <number of=\"DebuffDuration\">3</number> sec, leur faisant subir <trueDamage><number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> de dégâts bruts</trueDamage> supplémentaires chaque fois qu'ils subissent des dégâts magiques.",
+            "values": {
+                "DamageAmp": [
+                    0.1
+                ],
+                "DebuffDuration": [
+                    3
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BandageToss",
+            "name": "Jet de bandelette",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "range": [
+                1100
+            ],
+            "summary": "Amumu jette une bandelette collante qui étourdit et blesse l'ennemi touché tandis qu'Amumu s'approche de lui.",
+            "description": "Amumu lance une bandelette dans une direction, se tractant jusqu'au premier ennemi touché, l'étourdissant pendant 1 sec et lui infligeant 70/95/120/145/170 (+85% AP) pts de dégâts magiques.\nCette compétence a 2 charges.",
+            "markup": "Amumu lance une bandelette dans une direction, se tractant jusqu'au premier ennemi touché, l'<status>étourdissant</status> pendant <number of=\"StunDuration\">1</number> sec et lui infligeant <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+85% AP)</number> pts de dégâts magiques</magicDamage>.<br><br>Cette compétence a 2 charges.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Délai de rechargement",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+85% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% AP",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SadMummyBandageToss",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuraofDespair",
+            "name": "Désespoir",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "8 Mana par sec",
+            "range": [
+                300
+            ],
+            "summary": "Saisis par l'angoisse, les ennemis proches perdent chaque seconde un pourcentage de leurs PV max et leurs Malédictions sont actualisées.",
+            "description": "Activable/Désactivable : Amumu commence à pleurer, infligeant aux ennemis proches 10 plus 1/1.25/1.5/1.75/2% (+0.5% / 100 AP) des PV max en dégâts magiques chaque seconde et réinitialisant Malédiction.",
+            "markup": "<toggle>Activable/Désactivable :</toggle> Amumu commence à pleurer, infligeant aux ennemis proches <magicDamage><number of=\"BaseDamage\">10</number> plus <number of=\"TotalHealthDamage\" unit=\"%\">1/1.25/1.5/1.75/2% (+0.5% / 100 AP)</number> des PV max en dégâts magiques</magicDamage> chaque seconde et réinitialisant <keywordMajor>Malédiction</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "% des PV en dégâts",
+                    "text": "1/1.25/1.5/1.75/2%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.005
+                ],
+                "BaseDamage": [
+                    10
+                ],
+                "HealthDamage": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "1/1.25/1.5/1.75/2 (+0.5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                1,
+                                1.25,
+                                1.5,
+                                1.75,
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% AP",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "{8a96509c}": {
+                    "text": "0.005/0.00625/0.0075/0.00875/0.01 (+0.0025% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005,
+                                0.00625,
+                                0.0075,
+                                0.00875,
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.0025% AP",
+                            "values": [
+                                2.5e-05
+                            ]
+                        }
+                    ]
+                },
+                "{c8e45bc3}": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Tantrum",
+            "name": "Colère",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Les dégâts physiques subis par Amumu sont réduits. Amumu peut libérer sa rage pour infliger des dégâts aux ennemis proches. Chaque fois qu'Amumu est touché, le délai de récupération de Colère est réduit.",
+            "description": "Passive : Amumu subit des dégâts physiques réduits de 5/7/9/11/13 (+3% armure supplémentaire) (+3% résistance magique supplémentaire). De plus, quand Amumu est touché par une attaque, le délai de récupération de cette compétence est réduit de 0.75 sec.\nActive : Amumu pique une colère, infligeant 65/95/125/155/185 (+50% AP) pts de dégâts magiques aux ennemis proches.",
+            "details": "L'effet ne peut pas réduire les dégâts sous 50% de leur montant d'origine.",
+            "markup": "<spellPassive>Passive :</spellPassive> Amumu subit des dégâts physiques réduits de <number of=\"DamageReduction\">5/7/9/11/13 (+3% armure supplémentaire) (+3% résistance magique supplémentaire)</number>. De plus, quand Amumu est touché par une attaque, le délai de récupération de cette compétence est réduit de <number of=\"CDROnHit\">0.75</number> sec.<br><br><spellActive>Active :</spellActive> Amumu pique une colère, infligeant <magicDamage><number of=\"TantrumDamage\">65/95/125/155/185 (+50% AP)</number> pts de dégâts magiques</magicDamage> aux ennemis proches.",
+            "levelUp": [
+                {
+                    "name": "Dégâts réduits",
+                    "text": "5/7/9/11/13"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "65/95/125/155/185"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamageReduction": [
+                    5,
+                    7,
+                    9,
+                    11,
+                    13
+                ],
+                "CDROnHit": [
+                    0.75
+                ],
+                "FlatDamageReductionMax": [
+                    0.5
+                ],
+                "PassiveScaling": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "5/7/9/11/13 (+3% armure supplémentaire) (+3% résistance magique supplémentaire)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                7,
+                                9,
+                                11,
+                                13
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "3% armure supplémentaire",
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "3% résistance magique supplémentaire",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "TantrumDamage": {
+                    "text": "65/95/125/155/185 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CurseoftheSadMummy",
+            "name": "Malédiction d'Amumu",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                125,
+                100
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Amumu emmêle les ennemis proches dans des bandelettes, appliquant sa Malédiction, leur infligeant des dégâts et les étourdissant.",
+            "description": "Amumu répand ses bandelettes autour de lui, étourdissant les ennemis pendant 1.5 sec, leur infligeant 200/300/400 (+80% AP) pts de dégâts magiques et appliquant Malédiction.",
+            "details": "Cette compétence cloue au sol les ennemis.",
+            "markup": "Amumu répand ses bandelettes autour de lui, <status>étourdissant</status> les ennemis pendant <number of=\"RDuration\">1.5</number> sec, leur infligeant <magicDamage><number of=\"RCalculatedDamage\">200/300/400 (+80% AP)</number> pts de dégâts magiques</magicDamage> et appliquant <keywordMajor>Malédiction</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Coût en Mana",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "150/125/100"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "RCoefficient": [
+                    0.8
+                ],
+                "RDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "200/300/400 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Contrôle de foule",
+        "Initiateur"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01064
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmumuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "AmumuCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "AmumuBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

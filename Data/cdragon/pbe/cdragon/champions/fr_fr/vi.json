@@ -1,0 +1,905 @@
+{
+    "id": 254,
+    "alias": "Vi",
+    "name": "Vi",
+    "title": "Pacifieuse de Piltover",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/254.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 30,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 105,
+        "healthRegen": 2,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 295,
+        "manaPerLevel": 65,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViPassive",
+            "name": "Bouclier antichoc",
+            "icon": "game/assets/characters/vi/hud/icons2d/vipassive.png",
+            "ranks": 1,
+            "summary": "Vi charge un bouclier sur la durée. Le bouclier peut être activé en frappant un ennemi avec une compétence.",
+            "description": "Vi gagne un bouclier de 10% PV max PV pendant 3 sec après avoir touché un ennemi ou un bâtiment avec une compétence active.",
+            "details": "Cette compétence a un délai de récupération de 16–7.5 (Niveau 1–18) sec, et ce délai est réduit de 4 sec quand Vi déclenche Coups fracassants.",
+            "markup": "Vi gagne un <shield>bouclier de <number of=\"TotalShield\">10% PV max</number> PV</shield> pendant <number of=\"ShieldDuration\">3</number> sec après avoir touché un ennemi ou un bâtiment avec une compétence active.",
+            "values": {
+                "CDReductionOn3Hit": [
+                    4
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "16–7.5 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                15.5,
+                                15,
+                                14.5,
+                                14,
+                                13.5,
+                                13,
+                                12.5,
+                                12,
+                                11.5,
+                                11,
+                                10.5,
+                                10,
+                                9.5,
+                                9,
+                                8.5,
+                                8,
+                                7.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "10% PV max",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% PV max",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViQ",
+            "name": "Brise-coffre",
+            "icon": "game/assets/characters/vi/hud/icons2d/viq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Vi charge ses gants et balance un coup de poing destructeur qui l'entraîne vers l'avant. Les ennemis touchés sont repoussés et subissent un effet Coups fracassants.",
+            "description": "Début de la charge : Vi commence à charger un puissant coup de poing, ce qui la ralentit de 15%.\nRelâchement : Vi se rue vers l'avant, infligeant de 40/60/80/100/120 (+60% dégâts d'attaque supplémentaires) à 100/150/200/250/300 (+150% dégâts d'attaque supplémentaires) pts de dégâts physiques, selon la durée de la charge, et appliquant Coups fracassants sur tous les ennemis touchés. Vi s'arrête au contact d'un champion ennemi et le projette en arrière.",
+            "details": "En dehors des champions, toutes les unités touchées sont attirées vers Vi.\nSi la charge est interrompue, un délai de récupération de 3 sec est imposé à la compétence.",
+            "markup": "<charge>Début de la charge :</charge> Vi commence à charger un puissant coup de poing, ce qui la <status>ralentit</status> de <number of=\"SelfSlow\" unit=\"%\">15%</number>.<br><br><release>Relâchement :</release> Vi se rue vers l'avant, infligeant de <physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+60% dégâts d'attaque supplémentaires)</number> à <number of=\"MaxDamageTooltip\">100/150/200/250/300 (+150% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>, selon la durée de la charge, et appliquant <spellName>Coups fracassants</spellName> sur tous les ennemis touchés. Vi s'arrête au contact d'un champion ennemi et le <status>projette</status> en <status>arrière</status>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts minimum",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Dégâts maximum",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "CanceledRefundTime": [
+                    3
+                ],
+                "ChargeDuration": [
+                    6
+                ],
+                "DashWallCheating": [
+                    50
+                ],
+                "ExtraDashRangeAtMaxCharge": [
+                    475
+                ],
+                "KnockbackDuration": [
+                    0.75
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MaxDamageMult": [
+                    2.5
+                ],
+                "MinDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "MinDashRange": [
+                    250
+                ],
+                "MinionDamageMult": [
+                    1
+                ],
+                "SelfSlow": [
+                    15
+                ],
+                "VFXChargeDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "100/150/200/250/300 (+150% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+60% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageTooltip": {
+                            "text": "100/150/200/250/300 (+175% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "175% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        1.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "40/60/80/100/120 (+70% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Début de la charge : Vi commence à charger un puissant coup de poing, ce qui la ralentit de 15%.\nRelâchement : Vi se rue vers l'avant, infligeant de 40/60/80/100/120 (+70% dégâts d'attaque supplémentaires) à 100/150/200/250/300 (+175% dégâts d'attaque supplémentaires) pts de dégâts physiques, selon la durée de la charge, et appliquant Coups fracassants sur tous les ennemis touchés. Vi s'arrête au contact d'un champion ennemi et le projette en arrière.",
+                    "markup": "<charge>Début de la charge :</charge> Vi commence à charger un puissant coup de poing, ce qui la <status>ralentit</status> de <number of=\"SelfSlow\" unit=\"%\">15%</number>.<br><br><release>Relâchement :</release> Vi se rue vers l'avant, infligeant de <physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+70% dégâts d'attaque supplémentaires)</number> à <number of=\"MaxDamageTooltip\">100/150/200/250/300 (+175% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>, selon la durée de la charge, et appliquant <spellName>Coups fracassants</spellName> sur tous les ennemis touchés. Vi s'arrête au contact d'un champion ennemi et le <status>projette</status> en <status>arrière</status>."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViW",
+            "name": "Coups fracassants",
+            "icon": "game/assets/characters/vi/hud/icons2d/viw.png",
+            "ranks": 5,
+            "costText": "Compétence passive",
+            "range": [
+                750
+            ],
+            "summary": "Les coups de poing de Vi brisent l'armure de son adversaire, infligeant des dégâts supplémentaires et augmentant sa vitesse d'attaque.",
+            "description": "Passive : toutes les 3 attaques contre une même cible, Vi inflige 4/5/6/7/8% (+3.5% / 100 dégâts d'attaque supplémentaires) des PV max en dégâts physiques supplémentaires, supprime 20% d'armure et gagne +30/35/40/45/50% de vitesse d'attaque pendant 4 sec. Cela réduit aussi de 4 sec le délai de récupération restant de Bouclier antichoc.",
+            "details": "Inflige un maximum de 300 pts de dégâts aux monstres.",
+            "markup": "<spellPassive>Passive :</spellPassive> toutes les 3 attaques contre une même cible, Vi inflige <physicalDamage><number of=\"TotalDamageTooltip\" times=\"100\" unit=\"%\">4/5/6/7/8% (+3.5% / 100 dégâts d'attaque supplémentaires)</number> des PV max en dégâts physiques</physicalDamage> supplémentaires, supprime <scaleArmor><number of=\"ShredAmount\" unit=\"%\">20%</number> d'armure</scaleArmor> et gagne <attackSpeed>+<number of=\"AttackSpeed\" unit=\"%\">30/35/40/45/50%</number> de vitesse d'attaque</attackSpeed> pendant <number of=\"SharedBuffsDuration\">4</number> sec. Cela réduit aussi de <number of=\"ViPassive:CDReductionOn3Hit\">4</number> sec le délai de récupération restant de <spellName>Bouclier antichoc</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Pourcentage des PV max en dégâts",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "Vitesse d'attaque",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADCoefficient": [
+                    0.035
+                ],
+                "AttackSpeed": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MarkerBuffDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "SharedBuffsDuration": [
+                    4
+                ],
+                "ShredAmount": [
+                    20
+                ],
+                "StacksBeforeEffect": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "4/5/6/7/8% (+3.5% / 100 dégâts d'attaque supplémentaires)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "ViPassive:CDReductionOn3Hit": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViE",
+            "name": "Force implacable",
+            "icon": "game/assets/characters/vi/hud/icons2d/vie.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                26,
+                32,
+                38,
+                44,
+                50
+            ],
+            "costText": "26/32/38/44/50 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "summary": "La prochaine attaque de Vi traversera sa cible, infligeant des dégâts aux ennemis qui se trouvent derrière.",
+            "description": "La prochaine attaque de Vi infligera 10/35/60/85/110 (+110% AD) (+100% AP) pts de dégâts physiques à la cible et aux ennemis derrière elle.\nCette compétence a 2 charges (12/11/10/9/8 sec de rechargement).",
+            "markup": "La prochaine attaque de Vi infligera <physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+110% AD) (+100% AP)</number> pts de dégâts physiques</physicalDamage> à la cible et aux ennemis derrière elle.<br><br>Cette compétence a 2 charges (12/11/10/9/8 sec de rechargement).",
+            "levelUp": [
+                {
+                    "name": "Dégâts de base",
+                    "text": "10/35/60/85/110"
+                },
+                {
+                    "name": "Délai de chargement",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.1
+                ],
+                "AttackBuffDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    10,
+                    35,
+                    60,
+                    85,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "StaticCooldown": [
+                    1
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "10/35/60/85/110 (+110% AD) (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                35,
+                                60,
+                                85,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% AD",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                -1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "10/35/60/85/110 (+100% AD) (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        35,
+                                        60,
+                                        85,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% AD",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "La prochaine attaque de Vi infligera 10/35/60/85/110 (+100% AD) (+100% AP) pts de dégâts physiques à la cible et aux ennemis derrière elle.\nCette compétence a 2 charges (12/11/10/9/8 sec de rechargement).",
+                    "markup": "La prochaine attaque de Vi infligera <physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+100% AD) (+100% AP)</number> pts de dégâts physiques</physicalDamage> à la cible et aux ennemis derrière elle.<br><br>Cette compétence a 2 charges (12/11/10/9/8 sec de rechargement)."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViR",
+            "name": "Mise en demeure",
+            "icon": "game/assets/characters/vi/hud/icons2d/vir.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Vi fonce sur un ennemi, écartant ceux qui sont sur son passage. Quand elle atteint sa cible, elle la projette dans les airs, saute par-dessus et la renvoie au sol.",
+            "description": "Vi prend pour cible un champion ennemi, le révélant et se ruant vers lui sans qu'on puisse l'arrêter. Quand elle atteint cet ennemi, Vi le projette dans les airs pendant 1.3 sec et lui inflige 150/250/350 (+90% dégâts d'attaque supplémentaires) pts de dégâts physiques.\nLes autres ennemis sur son passage subissent des dégâts, sont repoussés sur le côté et sont étourdis pendant 0.75 sec.",
+            "markup": "Vi prend pour cible un champion ennemi, le révélant et se ruant vers lui sans qu'on puisse l'arrêter. Quand elle atteint cet ennemi, Vi le <status>projette dans les airs</status> pendant <number of=\"RStunDuration\">1.3</number> sec et lui inflige <physicalDamage><number of=\"Damage\">150/250/350 (+90% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>.<br><br>Les autres ennemis sur son passage subissent des dégâts, sont repoussés sur le côté et sont <status>étourdis</status> pendant <number of=\"SecondaryTargetStunDuration\">0.75</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts de base",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "RBaseSpeed": [
+                    800
+                ],
+                "RBonusADRatio": [
+                    0.9
+                ],
+                "RStunDuration": [
+                    1.3
+                ],
+                "SecondaryTargetDamageMultiplier": [
+                    1
+                ],
+                "SecondaryTargetKnockbackDistance": [
+                    350
+                ],
+                "SecondaryTargetKnockbackDuration": [
+                    0.25
+                ],
+                "SecondaryTargetStunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+90% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "150/250/350 (+90% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            150,
+                            200,
+                            250
+                        ],
+                        "RBonusADRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "150/200/250 (+60% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryTargetDamage": {
+                            "text": "150/200/250 (+60% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vi prend pour cible un champion ennemi, le révélant et se ruant vers lui sans qu'on puisse l'arrêter. Quand elle atteint cet ennemi, Vi le projette dans les airs pendant 1.3 sec et lui inflige 150/200/250 (+60% dégâts d'attaque supplémentaires) pts de dégâts physiques.\nLes autres ennemis sur son passage subissent des dégâts, sont repoussés sur le côté et sont étourdis pendant 0.75 sec.",
+                    "markup": "Vi prend pour cible un champion ennemi, le révélant et se ruant vers lui sans qu'on puisse l'arrêter. Quand elle atteint cet ennemi, Vi le <status>projette dans les airs</status> pendant <number of=\"RStunDuration\">1.3</number> sec et lui inflige <physicalDamage><number of=\"Damage\">150/200/250 (+60% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>.<br><br>Les autres ennemis sur son passage subissent des dégâts, sont repoussés sur le côté et sont <status>étourdis</status> pendant <number of=\"SecondaryTargetStunDuration\">0.75</number> sec."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Dive",
+        "Attaque auto"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02637
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.36,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical"
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

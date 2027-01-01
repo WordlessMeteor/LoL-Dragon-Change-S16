@@ -1,0 +1,941 @@
+{
+    "id": 85,
+    "alias": "Kennen",
+    "name": "Kennen",
+    "title": "แก่นพายุโหม",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/85.png",
+    "resource": "Energy",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 29,
+        "armorPerLevel": 4.95,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 580,
+        "healthPerLevel": 98,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KennenPassive",
+            "name": "Mark of the Storm",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_passive.png",
+            "ranks": 1,
+            "summary": "Kennen สตันศัตรูที่ถูกเขาโจมตีด้วยสกิล 3 ครั้ง",
+            "description": "สกิลของ Kennen จะทำให้ศัตรูติดสแตคเป็นเวลา 6 วินาที ที่ 3 สแตค ศัตรูจะถูกสตันเป็นเวลา 1.25 วินาที และ Kennen จะได้รับEnergy 25 หน่วย",
+            "details": "หากศัตรูถูกสตันมากกว่า 1 ครั้งโดยสกิลนี้ภายในเวลา 6 วินาที พวกเขาจะถูกสตัน เป็นเวลา 0.5 วินาทีแทน",
+            "markup": "สกิลของ Kennen จะทำให้ศัตรูติดสแตคเป็นเวลา <number of=\"MarkDuration\">6</number> วินาที ที่ 3 สแตค ศัตรูจะถูก<status>สตัน</status>เป็นเวลา <number of=\"StunDuration\">1.25</number> วินาที และ Kennen จะได้รับ<keywordMajor>Energy <number of=\"EnergyRestore\">25</number> หน่วย</keywordMajor>",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KennenShurikenHurlMissile1",
+            "name": "Thundering Shuriken",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.25,
+                5.5,
+                4.75,
+                4
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 Energy",
+            "range": [
+                950
+            ],
+            "summary": "Kennen ปาดาวกระจายออกไปข้างหน้าอย่างรวดเร็ว สร้างความเสียหายและติดตราประทับสายฟ้า (Mark of the Storm) แก่ศัตรูที่โดน",
+            "description": "Kennen ขว้างดาวกระจาย สร้างความเสียหายเวท 75/125/175/225/275 (+75% พลังเวท) หน่วยให้แก่ศัตรูตัวแรกที่โดน",
+            "markup": "Kennen ขว้างดาวกระจาย สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">75/125/175/225/275 (+75% พลังเวท)</number> หน่วย</magicDamage>ให้แก่ศัตรูตัวแรกที่โดน",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "7/6.25/5.5/4.75/4"
+                },
+                {
+                    "name": "ใช้ Energy",
+                    "text": "60/55/50/45/40"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "75/125/175/225/275"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% พลังเวท",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "KennenShurikenHurlMissile1",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KennenBringTheLight",
+            "name": "Electrical Surge",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Energy",
+            "range": [
+                725
+            ],
+            "summary": "ทุก ๆ การโจมตีปกติไม่กี่ครั้งของ Kennen เขาจะสร้างความเสียหายเพิ่ม และติดตราประทับสายฟ้า (Mark of the Storm) แก่เป้าหมาย เขาสามารถกดใช้สกิลนี้เพื่อสร้างความเสียหาย และติดตราประทับสายฟ้าเพิ่มแก่เป้าหมายทุกตัวที่มีตราประทับสายฟ้าอยู่ก่อนแล้ว",
+            "description": "ติดตัว: การโจมตีครั้งที่ 5 จะสร้างความเสียหายเวทเพิ่มเติม 35/45/55/65/75 (+35% พลังเวท) (+80/90/100/110/120% โบนัสพลังโจมตี) หน่วยแบบ On-Hit\nกดใช้: Kennen ปล่อยกระแสไฟฟ้าสร้างความเสียหายเวท 70/95/120/145/170 (+80% พลังเวท) หน่วย แก่ศัตรูใกล้เคียงที่ได้รับผลจาก Mark of the Storm",
+            "details": "สกิลติดตัวนี้สามารถติดสแตค Mark of the Storm ได้ และสามารถติดคริติคอล สร้างความเสียหาย 49/63/77/91/105 (+49% พลังเวท) (+112/126/140/154/168% โบนัสพลังโจมตี) (+14/18/22/26/30 × โบนัสความเสียหายคริติคอล) (+14% พลังเวท × โบนัสความเสียหายคริติคอล) (+32/36/40/44/48% โบนัสพลังโจมตี × โบนัสความเสียหายคริติคอล) หน่วยแทน\nการโจมตีสิ่งก่อสร้างจะเพิ่มสแตคสกิลติดตัว แต่ไม่ใช้งานสแตค อีกทั้งเมื่อกดใช้จะโจมตีศัตรูที่อยู่ใน Slicing Maelstrom โดยอัตโนมัติ",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> การโจมตีครั้งที่ 5 จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% พลังเวท) (+80/90/100/110/120% โบนัสพลังโจมตี)</number> หน่วย</magicDamage>แบบ <OnHit>On-Hit</OnHit> <br><br><spellActive>กดใช้:</spellActive> Kennen ปล่อยกระแสไฟฟ้าสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamageActive\">70/95/120/145/170 (+80% พลังเวท)</number> หน่วย</magicDamage> แก่ศัตรูใกล้เคียงที่ได้รับผลจาก<spellName> Mark of the Storm</spellName><br>",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "13/11.25/9.5/7.75/6"
+                },
+                {
+                    "name": "อัตราส่วนโบนัสพลังโจมตี",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "ความเสียหาย (Passive)",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "ความเสียหาย (Active)",
+                    "text": "70/95/120/145/170"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.8
+                ],
+                "BaseDamageActive": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BaseOnHitDamage": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "bADRatio": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "70/95/120/145/170 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "35/45/55/65/75 (+35% พลังเวท) (+80/90/100/110/120% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% พลังเวท",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80/90/100/110/120% โบนัสพลังโจมตี",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassiveCrit": {
+                    "text": "49/63/77/91/105 (+49% พลังเวท) (+112/126/140/154/168% โบนัสพลังโจมตี) (+14/18/22/26/30 × โบนัสความเสียหายคริติคอล) (+14% พลังเวท × โบนัสความเสียหายคริติคอล) (+32/36/40/44/48% โบนัสพลังโจมตี × โบนัสความเสียหายคริติคอล)",
+                    "parts": [
+                        {
+                            "values": [
+                                49,
+                                63,
+                                77,
+                                91,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "49% พลังเวท",
+                            "values": [
+                                0.49
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus crit damage",
+                            "text": "14% พลังเวท × โบนัสความเสียหายคริติคอล",
+                            "values": [
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "112/126/140/154/168% โบนัสพลังโจมตี",
+                            "values": [
+                                1.12,
+                                1.26,
+                                1.4,
+                                1.54,
+                                1.68
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus crit damage",
+                            "text": "32/36/40/44/48% โบนัสพลังโจมตี × โบนัสความเสียหายคริติคอล",
+                            "values": [
+                                0.32,
+                                0.36,
+                                0.4,
+                                0.44,
+                                0.48
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "14/18/22/26/30 × โบนัสความเสียหายคริติคอล",
+                            "values": [
+                                14,
+                                18,
+                                22,
+                                26,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioActive": [
+                            0.6
+                        ],
+                        "BaseDamageActive": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ],
+                        "bADRatio": [
+                            1.1,
+                            1.2,
+                            1.3,
+                            1.4,
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageActive": {
+                            "text": "70/90/110/130/150 (+60% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% พลังเวท",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassive": {
+                            "text": "35/45/55/65/75 (+35% พลังเวท) (+110/120/130/140/150% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% พลังเวท",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110/120/130/140/150% โบนัสพลังโจมตี",
+                                    "values": [
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassiveCrit": {
+                            "text": "49/63/77/91/105 (+49% พลังเวท) (+154/168/182/196/210% โบนัสพลังโจมตี) (+14/18/22/26/30 × โบนัสความเสียหายคริติคอล) (+14% พลังเวท × โบนัสความเสียหายคริติคอล) (+44/48/52/56/60% โบนัสพลังโจมตี × โบนัสความเสียหายคริติคอล)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        49,
+                                        63,
+                                        77,
+                                        91,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "49% พลังเวท",
+                                    "values": [
+                                        0.49
+                                    ]
+                                },
+                                {
+                                    "by": "ap*bonus crit damage",
+                                    "text": "14% พลังเวท × โบนัสความเสียหายคริติคอล",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "154/168/182/196/210% โบนัสพลังโจมตี",
+                                    "values": [
+                                        1.54,
+                                        1.68,
+                                        1.82,
+                                        1.96,
+                                        2.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "44/48/52/56/60% โบนัสพลังโจมตี × โบนัสความเสียหายคริติคอล",
+                                    "values": [
+                                        0.44,
+                                        0.48,
+                                        0.52,
+                                        0.56,
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "14/18/22/26/30 × โบนัสความเสียหายคริติคอล",
+                                    "values": [
+                                        14,
+                                        18,
+                                        22,
+                                        26,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: การโจมตีครั้งที่ 5 จะสร้างความเสียหายเวทเพิ่มเติม 35/45/55/65/75 (+35% พลังเวท) (+110/120/130/140/150% โบนัสพลังโจมตี) หน่วยแบบ On-Hit\nกดใช้: Kennen ปล่อยกระแสไฟฟ้าสร้างความเสียหายเวท 70/90/110/130/150 (+60% พลังเวท) หน่วย แก่ศัตรูใกล้เคียงที่ได้รับผลจาก Mark of the Storm",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> การโจมตีครั้งที่ 5 จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% พลังเวท) (+110/120/130/140/150% โบนัสพลังโจมตี)</number> หน่วย</magicDamage>แบบ <OnHit>On-Hit</OnHit> <br><br><spellActive>กดใช้:</spellActive> Kennen ปล่อยกระแสไฟฟ้าสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamageActive\">70/90/110/130/150 (+60% พลังเวท)</number> หน่วย</magicDamage> แก่ศัตรูใกล้เคียงที่ได้รับผลจาก<spellName> Mark of the Storm</spellName><br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KennenLightningRush",
+            "name": "Lightning Rush",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Energy",
+            "range": [
+                170
+            ],
+            "summary": "Kennen กลายร่างเป็นไฟฟ้า ทำให้เขาสามารถเคลื่อนที่ผ่านยูนิตต่าง ๆ และติด Mark of the Storm ให้แก่พวกเขา Kennen ได้รับความเร็วเคลื่อนที่เมื่อเข้าสู่ร่างนี้ และได้รับความเร็วโจมตีเมื่อกลับสู่ร่างเดิม",
+            "description": "Kennen แปรสภาพเป็นลูกบอลสายฟ้า ได้รับความเร็วเคลื่อนที่ 100% สร้างความเสียหายเวท 80/120/160/200/240 (+80% พลังเวท) หน่วยแก่ศัตรูทุกตัวที่วิ่งผ่าน และเคลื่อนที่ทะลุยูนิตได้เป็นเวลา 2 วินาที หาก Kennen สร้างความเสียหายแก่ศัตรูอย่างน้อยหนึ่งตัว เขาจะได้รับ Energy 40 หน่วย\nหลังจากสกิลนี้สิ้นสุด Kennen จะได้รับความเร็วโจมตี 50/65/80/95/110% เป็นเวลา 5 วินาที การโจมตีคริติคอลจะยืดระยะเวลาของสกิลนี้ 1 วินาที Kennen สามารถกดใช้ซ้ำเพื่อหยุดสกิลนี้ก่อนเวลาได้",
+            "details": "ยูนิตที่มีสถานะ Ghost สามารถเคลื่อนที่ทะลุผ่านยูนิตอื่นได้\nสร้างความเสียหาย 65% แก่มินเนี่ยนและมอนสเตอร์ป่า\nไม่สามารถยืดระยะเวลาเกินค่าตั้งต้นได้",
+            "markup": "Kennen แปรสภาพเป็นลูกบอลสายฟ้า ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number></speed> สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/120/160/200/240 (+80% พลังเวท)</number> หน่วย</magicDamage>แก่ศัตรูทุกตัวที่วิ่งผ่าน และเคลื่อนที่ทะลุยูนิตได้เป็นเวลา <number of=\"DurationAsBall\">2</number> วินาที หาก Kennen สร้างความเสียหายแก่ศัตรูอย่างน้อยหนึ่งตัว เขาจะได้รับ Energy <number of=\"EnergyRefund\">40</number> หน่วย<br><br>หลังจากสกิลนี้สิ้นสุด Kennen จะได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"TotalAS\" times=\"100\" unit=\"%\">50/65/80/95/110%</number></attackSpeed> เป็นเวลา <number of=\"DurationAfterBall\">5</number> วินาที การโจมตีคริติคอลจะยืดระยะเวลาของสกิลนี้ <number of=\"CritDurationBonus\">1</number> วินาที Kennen สามารถ<recast>กดใช้ซ้ำ</recast>เพื่อหยุดสกิลนี้ก่อนเวลาได้",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "ความเร็วโจมตี",
+                    "text": "50/65/80/95/110%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CritDurationBonus": [
+                    1
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.65
+                ],
+                "DurationAfterBall": [
+                    5
+                ],
+                "DurationAsBall": [
+                    2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "TotalAS": [
+                    0.5,
+                    0.65,
+                    0.8,
+                    0.95,
+                    1.1
+                ],
+                "defenses": [
+                    0
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "KennenLRCancel",
+                    "name": "Lightning Rush Cancel",
+                    "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "คุณสามารถกดใช้ Lightning Rush อีกครั้งตอนนี้เพื่อยกเลิกสกิลปัจจุบัน",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KennenShurikenStorm",
+            "name": "Slicing Maelstrom",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                550
+            ],
+            "summary": "Kennen เรียกพายุสายฟ้าออกมาโจมตีแชมเปี้ยนศัตรูรอบข้างด้วยความเสียหายเวท",
+            "description": "Kennen ปล่อยพายุเวทมนตร์ สร้างความเสียหายเวท 50/85/120 (+25% พลังเวท) หน่วยให้กับศัตรูทั้งหมดที่อยู่ใกล้ ๆ ทุก ๆ 0.5 วินาที และได้รับค่าเกราะ 25/50/75 หน่วย และค่าต้านทานเวท 25/50/75 หน่วย เป็นเวลา 3 วินาที การสร้างความเสียหายแก่ศัตรูเป้าหมายเดิมจะสร้างความเสียหายเพิ่มขึ้น 10% ต่อจำนวนครั้งที่เคยโดนพายุนี้",
+            "details": "ศัตรูสามารถรับสแตค Mark of the Storm ได้สูงสุด 3 สแตคจากสกิลนี้",
+            "markup": "Kennen ปล่อยพายุเวทมนตร์ สร้าง<magicDamage>ความเสียหายเวท <number of=\"PerTickDamageCalculated\">50/85/120 (+25% พลังเวท)</number> หน่วย</magicDamage>ให้กับศัตรูทั้งหมดที่อยู่ใกล้ ๆ ทุก ๆ <number of=\"KennenRTickRate\">0.5</number> วินาที และได้รับ<scaleArmor>ค่าเกราะ <number of=\"KennenRDefenses\">25/50/75</number> หน่วย</scaleArmor> และ<scaleMR>ค่าต้านทานเวท <number of=\"KennenRDefenses\">25/50/75</number> หน่วย</scaleMR> เป็นเวลา <number of=\"KennenRDuration\">3</number> วินาที การสร้างความเสียหายแก่ศัตรูเป้าหมายเดิมจะสร้างความเสียหายเพิ่มขึ้น <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> ต่อจำนวนครั้งที่เคยโดนพายุนี้",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "50/85/120"
+                },
+                {
+                    "name": "โบนัสเกราะ",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "โบนัสต้านทานเวท",
+                    "text": "25/50/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "KennenRDefenses": [
+                    25,
+                    50,
+                    75
+                ],
+                "KennenRDuration": [
+                    3
+                ],
+                "KennenRTickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "50/85/120 (+25% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% พลังเวท",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.18
+                        ],
+                        "BaseDamage": [
+                            30,
+                            55,
+                            80
+                        ],
+                        "KennenRDefenses": [
+                            20,
+                            30,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "PerTickDamageCalculated": {
+                            "text": "30/55/80 (+18% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        55,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "18% พลังเวท",
+                                    "values": [
+                                        0.18
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kennen ปล่อยพายุเวทมนตร์ สร้างความเสียหายเวท 30/55/80 (+18% พลังเวท) หน่วยให้กับศัตรูทั้งหมดที่อยู่ใกล้ ๆ ทุก ๆ 0.5 วินาที และได้รับค่าเกราะ 20/30/40 หน่วย และค่าต้านทานเวท 20/30/40 หน่วย เป็นเวลา 3 วินาที การสร้างความเสียหายแก่ศัตรูเป้าหมายเดิมจะสร้างความเสียหายเพิ่มขึ้น 10% ต่อจำนวนครั้งที่เคยโดนพายุนี้",
+                    "markup": "Kennen ปล่อยพายุเวทมนตร์ สร้าง<magicDamage>ความเสียหายเวท <number of=\"PerTickDamageCalculated\">30/55/80 (+18% พลังเวท)</number> หน่วย</magicDamage>ให้กับศัตรูทั้งหมดที่อยู่ใกล้ ๆ ทุก ๆ <number of=\"KennenRTickRate\">0.5</number> วินาที และได้รับ<scaleArmor>ค่าเกราะ <number of=\"KennenRDefenses\">20/30/40</number> หน่วย</scaleArmor> และ<scaleMR>ค่าต้านทานเวท <number of=\"KennenRDefenses\">20/30/40</number> หน่วย</scaleMR> เป็นเวลา <number of=\"KennenRDuration\">3</number> วินาที การสร้างความเสียหายแก่ศัตรูเป้าหมายเดิมจะสร้างความเสียหายเพิ่มขึ้น <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> ต่อจำนวนครั้งที่เคยโดนพายุนี้"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ความเสียหายฉับพลัน",
+        "โจมตีวงกว้าง"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00896
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

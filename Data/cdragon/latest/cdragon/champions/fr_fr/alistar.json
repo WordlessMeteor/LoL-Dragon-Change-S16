@@ -1,0 +1,724 @@
+{
+    "id": 12,
+    "alias": "Alistar",
+    "name": "Alistar",
+    "title": "Minotaure",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/12.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 40,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 685,
+        "healthPerLevel": 120,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AlistarPassive",
+            "name": "Cri triomphant",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_e.png",
+            "ranks": 1,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                950
+            ],
+            "summary": "Alistar charge son cri en étourdissant ou en déplaçant des champions ennemis ou quand des ennemis proches meurent. Quand le cri est pleinement chargé, Alistar se soigne et soigne tous les champions alliés proches.",
+            "description": "Alistar gagne un effet chaque fois qu'il étourdit, projette dans les airs ou repousse un champion ennemi ou chaque fois qu'un ennemi meurt. À 7 effets cumulés, Alistar rugit, récupérant 5% PV max PV et rendant 7% PV max PV aux champions alliés proches.\nLa mort des champions ennemis et des monstres épiques de la jungle charge intégralement cette compétence.",
+            "markup": "Alistar gagne un effet chaque fois qu'il <status>étourdit</status>, <status>projette dans les airs</status> ou <status>repousse</status> un champion ennemi ou chaque fois qu'un ennemi meurt. À <number of=\"PassiveMaxStacks\">7</number> effets cumulés, Alistar rugit, récupérant <healing><number of=\"BaseHeal\">5% PV max</number> PV</healing> et rendant <healing><number of=\"AllyHeal\">7% PV max</number> PV</healing> aux champions alliés proches.<br><br>La mort des champions ennemis et des monstres épiques de la jungle charge intégralement cette compétence.",
+            "values": {
+                "AlistarPassiveAllyHealRatio": [
+                    1.4
+                ],
+                "AlistarPassiveHealRatio": [
+                    0.05
+                ],
+                "PassiveAllyNumHeal": [
+                    15
+                ],
+                "PassiveCooldown": [
+                    3
+                ],
+                "PassiveMaxStacks": [
+                    7
+                ],
+                "PassiveStacksChampionKill": [
+                    7
+                ]
+            },
+            "formulas": {
+                "AllyHeal": {
+                    "text": "7% PV max",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "7% PV max",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                },
+                "BaseHeal": {
+                    "text": "5% PV max",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% PV max",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AlistarPassiveHealMis",
+                    "speed": 700,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Pulverize",
+            "name": "Atomisation",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                365
+            ],
+            "summary": "Alistar frappe le sol, infligeant des dégâts magiques aux ennemis proches et les projetant dans les airs.",
+            "description": "Alistar frappe le sol, projetant dans les airs les ennemis pendant 1 sec et infligeant 60/100/140/180/220 (+80% AP) pts de dégâts magiques.",
+            "markup": "Alistar frappe le sol, <status>projetant dans les airs</status> les ennemis pendant <number of=\"KnockupDuration\">1</number> sec et infligeant <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+80% AP)</number> pts de dégâts magiques</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AoERadius": [
+                    375
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "KnockupDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/100/140/180/220 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                330
+            ],
+            "displayRange": [
+                365
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Headbutt",
+            "name": "Coup de tête",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Alistar charge une cible, lui inflige des dégâts et la fait tomber à la renverse.",
+            "description": "Alistar fonce dans un ennemi, le repoussant et lui infligeant 55/110/165/220/275 (+100% AP) pts de dégâts magiques.",
+            "markup": "Alistar fonce dans un ennemi, le <status>repoussant</status> et lui infligeant <magicDamage><number of=\"TotalDamage\">55/110/165/220/275 (+100% AP)</number> pts de dégâts magiques</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "55/110/165/220/275"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "KnockBackDistance": [
+                    700
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/110/165/220/275 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                110,
+                                165,
+                                220,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "StunDuration": [
+                            0
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AlistarE",
+            "name": "Piétinement",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_passive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Alistar piétine les unités ennemies proches, ignorant les collisions avec les unités et gagnant un effet s'il blesse un champion ennemi. Au maximum d'effets cumulés, la prochaine attaque de base d'Alistar contre un champion ennemi infligera des dégâts magiques supplémentaires et étourdira la cible.",
+            "description": "Alistar piétine le sol, devient fantomatique et inflige 80/110/140/170/200 (+70% AP) pts de dégâts magiques aux ennemis proches en 5 sec. Chaque pulsation qui blesse un champion octroie un effet.\nÀ 5 effets cumulés, la prochaine attaque d'Alistar contre un champion étourdit la cible pendant 1 sec et inflige 20–275 (Niveau 1–18) pts de dégâts magiques bonus.",
+            "details": "Les unités fantomatiques traversent les autres unités.",
+            "markup": "Alistar piétine le sol, devient fantomatique et inflige <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+70% AP)</number> pts de dégâts magiques</magicDamage> aux ennemis proches en <number of=\"Duration\">5</number> sec. Chaque pulsation qui blesse un champion octroie un effet.<br><br>À <number of=\"MaxStacks\">5</number> effets cumulés, la prochaine attaque d'Alistar contre un champion <status>étourdit</status> la cible pendant <number of=\"StunDuration\">1</number> sec et inflige <magicDamage><number of=\"AttackBonusDamage\">20–275 (Niveau 1–18)</number> pts de dégâts magiques</magicDamage> bonus.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "80/110/140/170/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BonusAARange": [
+                    50
+                ],
+                "Duration": [
+                    5
+                ],
+                "FullChargeDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "ProcDamageBase": [
+                    20
+                ],
+                "ProcDamageScale": [
+                    15
+                ],
+                "Radius": [
+                    350
+                ],
+                "StunDuration": [
+                    1
+                ],
+                "TrampleDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ]
+            },
+            "formulas": {
+                "AttackBonusDamage": {
+                    "text": "20–275 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215,
+                                230,
+                                245,
+                                260,
+                                275
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/110/140/170/200 (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        110,
+                                        140,
+                                        170,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Alistar piétine le sol, devient fantomatique et inflige 80/110/140/170/200 (+100% AP) pts de dégâts magiques aux ennemis proches en 5 sec. Chaque pulsation qui blesse un champion octroie un effet.\nÀ 5 effets cumulés, la prochaine attaque d'Alistar contre un champion étourdit la cible pendant 1 sec et inflige 20–275 (Niveau 1–18) pts de dégâts magiques bonus.",
+                    "markup": "Alistar piétine le sol, devient fantomatique et inflige <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+100% AP)</number> pts de dégâts magiques</magicDamage> aux ennemis proches en <number of=\"Duration\">5</number> sec. Chaque pulsation qui blesse un champion octroie un effet.<br><br>À <number of=\"MaxStacks\">5</number> effets cumulés, la prochaine attaque d'Alistar contre un champion <status>étourdit</status> la cible pendant <number of=\"StunDuration\">1</number> sec et inflige <magicDamage><number of=\"AttackBonusDamage\">20–275 (Niveau 1–18)</number> pts de dégâts magiques</magicDamage> bonus."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FerociousHowl",
+            "name": "Volonté de fer",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Alistar lâche un puissant rugissement, dissipant tous les effets de contrôle de foule qui l'affectent et réduisant les dégâts physiques et magiques subis pendant la durée d'effet.",
+            "description": "Alistar purge immédiatement toutes les entraves qui l'affectent et réduit les dégâts qu'il subit de 55/65/75% pendant 7 sec.",
+            "markup": "Alistar purge immédiatement toutes les <status>entraves</status> qui l'affectent et réduit les dégâts qu'il subit de <number of=\"RDamageReduction\" unit=\"%\">55/65/75%</number> pendant <number of=\"RDuration\">7</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Réduction des dégâts",
+                    "text": "55/65/75%"
+                }
+            ],
+            "values": {
+                "RDamageReduction": [
+                    55,
+                    65,
+                    75
+                ],
+                "RDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RDamageReduction": [
+                            50,
+                            60,
+                            70
+                        ]
+                    },
+                    "description": "Alistar purge immédiatement toutes les entraves qui l'affectent et réduit les dégâts qu'il subit de 50/60/70% pendant 7 sec.",
+                    "markup": "Alistar purge immédiatement toutes les <status>entraves</status> qui l'affectent et réduit les dégâts qu'il subit de <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> pendant <number of=\"RDuration\">7</number> sec."
+                },
+                "URF": {
+                    "values": {
+                        "RDuration": [
+                            3.5
+                        ]
+                    },
+                    "description": "Alistar purge immédiatement toutes les entraves qui l'affectent et réduit les dégâts qu'il subit de 55/65/75% pendant 3.5 sec.",
+                    "markup": "Alistar purge immédiatement toutes les <status>entraves</status> qui l'affectent et réduit les dégâts qu'il subit de <number of=\"RDamageReduction\" unit=\"%\">55/65/75%</number> pendant <number of=\"RDuration\">3.5</number> sec."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Contrôle de foule",
+        "Initiateur"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03238
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AlistarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "AlistarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "AlistarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

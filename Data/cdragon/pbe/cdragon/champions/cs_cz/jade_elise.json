@@ -1,0 +1,1144 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "Elise",
+    "title": "Královna pavouků",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "Královna pavouků",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "Lidská podoba: Zásahy schopnostmi ukládají spící pavouky. Pavoučí podoba: Útoky způsobují bonusové magické poškození a tvoji pavouci útočí společně s tebou.",
+            "description": "Lidská podoba: Zásahy schopnostmi vytvářejí spící pavouky, a to až do maximálního počtu 2/3/4/5 pavouků.\nPavoučí podoba: Útoky způsobují 10/20/30/40 (+30% SS) bodů bonusového magického poškození a tvoji pavouci útočí na okolní nepřátele, každý z nich způsobí 10/20/30/40 (+10% SS) bodů fyzického poškození.",
+            "details": "Pavouci mají 90–260 (Úroveň 1–18) zdraví, 30/50/70/90 brnění a 50/70/90/110 odolnosti vůči magii a plošné efekty jim způsobují pouze 75% poškození.",
+            "markup": "<keywordMajor>Lidská podoba</keywordMajor>: Zásahy schopnostmi vytvářejí spící <keywordMajor>pavouky</keywordMajor>, a to až do maximálního počtu <scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus> pavouků.<br><br><keywordMajor>Pavoučí podoba</keywordMajor>: Útoky způsobují <magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% SS)</number> bodů bonusového magického poškození</magicDamage> a tvoji <keywordMajor>pavouci</keywordMajor> útočí na okolní nepřátele, každý z nich způsobí <physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% SS)</number> bodů fyzického poškození</physicalDamage>.",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SS",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "Neurotoxin / Jedovaté kousnutí",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Lidská podoba: Poškození se zvyšuje v závislosti na aktuálním zdraví nepřítele. Pavoučí podoba: Vrhneš se na nepřítele a způsobíš mu tím vyšší poškození, čím méně má zdraví.",
+            "description": "Lidská podoba: Plivneš neurotoxin, který způsobí magické poškození ve výši 40/80/120/160/200 bodů plus 8% (+3% / 100 SS) aktuálního zdraví cíle. Poškození odvíjející se od výše zdraví nemůže v případě příšer překročit hodnotu 60/120/180/240/300 bodů.",
+            "details": "Pavoučí podoba: Vrhneš se na nepřítele, čímž mu způsobíš magické poškození ve výši 60/110/160/210/260 bodů plus 8% (+3% / 100 SS) chybějícího zdraví cíle. Poškození odvíjející se od výše zdraví nemůže v případě příšer překročit hodnotu 60/120/180/240/300 bodů.",
+            "markup": "<keywordMajor>Lidská podoba</keywordMajor>: Plivneš neurotoxin, který způsobí magické poškození ve výši <magicDamage><number of=\"BaseDamage\">40/80/120/160/200</number> bodů plus <number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 SS)</number> aktuálního zdraví cíle</magicDamage>. Poškození odvíjející se od výše zdraví nemůže v případě příšer překročit hodnotu <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> bodů.",
+            "levelUp": [
+                {
+                    "name": "Poškození Neurotoxinem",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Maximální poškození příšerám Neurotoxinem",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "Poškození Jedovatým kousnutím",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Maximální poškození příšerám Jedovatým kousnutím",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 SS",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% aktuálního zdraví cíle) (+0.03% SS × aktuálního zdraví cíle)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% SS × aktuálního zdraví cíle",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% aktuálního zdraví cíle",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "Jedovaté kousnutí / Neurotoxin",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "Vrhneš se na nepřítele a způsobíš mu tím vyšší poškození, čím méně má zdraví.",
+                    "description": "Pavoučí podoba: Vrhneš se na nepřítele, čímž mu způsobíš magické poškození ve výši 60/110/160/210/260 bodů plus 8% (+3% / 100 SS) chybějícího zdraví cíle. Poškození odvíjející se od výše zdraví nemůže v případě příšer překročit hodnotu 60/120/180/240/300 bodů.",
+                    "details": "Lidská podoba: Plivneš neurotoxin, který způsobí magické poškození ve výši 40/80/120/160/200 bodů plus 8% (+3% / 100 SS) aktuálního zdraví cíle. Poškození odvíjející se od výše zdraví nemůže v případě příšer překročit hodnotu 60/120/180/240/300 bodů.",
+                    "markup": "<keywordMajor>Pavoučí podoba</keywordMajor>: Vrhneš se na nepřítele, čímž mu způsobíš <magicDamage>magické poškození ve výši <number of=\"BaseDamage\">60/110/160/210/260</number> bodů plus <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 SS)</number> chybějícího zdraví cíle</magicDamage>. Poškození odvíjející se od výše zdraví nemůže v případě příšer překročit hodnotu <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> bodů.",
+                    "levelUp": [
+                        {
+                            "name": "Poškození Neurotoxinem",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "Maximální poškození příšerám Neurotoxinem",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "Mana pro seslání",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "Poškození Jedovatým kousnutím",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "Maximální poškození příšerám Jedovatým kousnutím",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 SS)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 SS",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% chybějícího zdraví cíle) (+0.03% SS × chybějícího zdraví cíle)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% SS × chybějícího zdraví cíle",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% chybějícího zdraví cíle",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "Výbušný pavouk / Posedlé běsnění",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Vyšleš výbušného pavouka, který bude pronásledovat okolní nepřátele.",
+            "description": "Lidská podoba: Vyvoláš výbušného pavouka, který bude pronásledovat okolní nepřátele. Při kontaktu s některým z nich nebo po uplynutí 3 sek. vybuchne a způsobí 75/125/175/225/275 (+80% SS) bodů magického poškození.",
+            "details": "Pavoučí podoba Pasivní efekt: Pavouci získají 5/10/15/20/25% k rychlosti útoků.\nAktivace: Na 3 sek. poskytneš sobě a svým pavoukům 60/80/100/120/140% k rychlosti útoků. Během tohoto běsnění ti tvoje útoky a útoky tvých pavouků obnovují 4 (+4% SS) zdraví.",
+            "markup": "<keywordMajor>Lidská podoba</keywordMajor>: Vyvoláš výbušného pavouka, který bude pronásledovat okolní nepřátele. Při kontaktu s některým z nich nebo po uplynutí <number of=\"TimeToExplode\">3</number> sek. vybuchne a způsobí <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození Výbušným pavoukem",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Mana pro seslání Výbušného pavouka",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Pasivní rychlost útoků pavouků",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Rychlost útoků z Posedlého běsnění",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "Posedlé běsnění",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Pavouci pasivně získávají bonus k rychlosti útoků. Aktivováním se Elise a jejím pavoukům zvýší rychlost útoků a svými útoky ji léčí.",
+                    "description": "Pavoučí podoba Pasivní efekt: Pavouci získají 5/10/15/20/25% k rychlosti útoků.\nAktivace: Na 3 sek. poskytneš sobě a svým pavoukům 60/80/100/120/140% k rychlosti útoků. Během tohoto běsnění ti tvoje útoky a útoky tvých pavouků obnovují 4 (+4% SS) zdraví.",
+                    "details": "Lidská podoba: Vyvoláš výbušného pavouka, který bude pronásledovat okolní nepřátele. Při kontaktu s některým z nich nebo po uplynutí 3 sek. vybuchne a způsobí 75/125/175/225/275 (+80% SS) bodů magického poškození.",
+                    "markup": "<keywordMajor>Pavoučí podoba</keywordMajor> <spellPassive>Pasivní efekt:</spellPassive> <keywordMajor>Pavouci</keywordMajor> získají <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> k rychlosti útoků</attackSpeed>.<br><br><spellActive>Aktivace:</spellActive> Na <number of=\"SpiderWDuration\">3</number> sek. poskytneš sobě a svým <keywordMajor>pavoukům</keywordMajor> <attackSpeed><number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number> k rychlosti útoků</attackSpeed>. Během tohoto běsnění ti tvoje útoky a útoky tvých pavouků obnovují <healing><number of=\"TotalHealing\">4 (+4% SS)</number> zdraví</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "Poškození Výbušným pavoukem",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "Mana pro seslání Výbušného pavouka",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "Pasivní rychlost útoků pavouků",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "Rychlost útoků z Posedlého běsnění",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% SS",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "Kokon / Slanit",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Vystřelíš kokon, který omráčí prvního zasaženého nepřítele a odhalí ho, je-li viditelný.",
+            "description": "Lidská podoba: Vystřelíš kokon, který cíl na 1.5 sek. omráčí a odhalí ho.",
+            "details": "Kokon neodhalí neviditelné jednotky.",
+            "markup": "<keywordMajor>Lidská podoba</keywordMajor>: Vystřelíš kokon, který cíl na <number of=\"HumanEDuration\">1.5</number> sek. <status>omráčí</status> a <status>odhalí</status> ho.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba Kokonu",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Přebíjecí doba schopnosti Slanit",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "Slanit / Kokon",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "Vzneseš se společně se svými pavouky vzhůru, kde získáš nezaměřitelnost, a následně se sneseš na nepřítele.",
+                    "description": "Pavoučí podoba: Vzneseš se společně se svými pavouky vzhůru, získáš nezaměřitelnost a odhalíš okolní nepřátele. Opětovným sesláním na nepřítele se na něj sneseš.",
+                    "details": "Lidská podoba: Vystřelíš kokon, který cíl na 1.5 sek. omráčí a odhalí ho.",
+                    "markup": "<keywordMajor>Pavoučí podoba</keywordMajor>: Vzneseš se společně se svými <keywordMajor>pavouky</keywordMajor> vzhůru, získáš nezaměřitelnost a odhalíš okolní nepřátele. <recast>Opětovným sesláním</recast> na nepřítele se na něj sneseš.",
+                    "levelUp": [
+                        {
+                            "name": "Přebíjecí doba Kokonu",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "Přebíjecí doba schopnosti Slanit",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "Pavoučí podoba",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Proměníš se v pavouka, čímž získáš útoky na blízko, bonus k rychlosti pohybu, nové schopnosti a své spící pavouky.",
+            "description": "Proměníš se do pavoučí podoby, čímž získáš útoky na blízko, které při zásahu způsobují 10/20/30/40 (+30% SS) bodů bonusového magického poškození, a probudíš své spící pavouky, z nichž každý způsobuje 10/20/30/40 (+10% SS) bodů fyzického poškození.",
+            "details": "Navrátíš se do lidské podoby. Tvoji pavouci znovu usnou.",
+            "markup": "Proměníš se do <keywordMajor>pavoučí podoby</keywordMajor>, čímž získáš útoky na blízko, které při zásahu způsobují <magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% SS)</number> bodů bonusového magického poškození</magicDamage>, a probudíš své spící <keywordMajor>pavouky</keywordMajor>, z nichž každý způsobuje <physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% SS)</number> bodů fyzického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Útočné poškození v pavoučí podobě",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Útočné poškození pavouků",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Maximální počet pavouků",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "Brnění pavouků",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "Odolnost pavouků vůči magii",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SS",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "Lidská podoba",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "Vrátíš se do lidské podoby a uschováš si pavouky na příští proměnu.",
+                    "description": "Navrátíš se do lidské podoby. Tvoji pavouci znovu usnou.",
+                    "details": "Proměníš se do pavoučí podoby, čímž získáš útoky na blízko, které při zásahu způsobují 10/20/30/40 (+30% SS) bodů bonusového magického poškození, a probudíš své spící pavouky, z nichž každý způsobuje 10/20/30/40 (+10% SS) bodů fyzického poškození.",
+                    "markup": "Navrátíš se do <keywordMajor>lidské podoby</keywordMajor>. Tvoji <keywordMajor>pavouci</keywordMajor> znovu usnou.",
+                    "levelUp": [
+                        {
+                            "name": "Útočné poškození v pavoučí podobě",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Útočné poškození pavouků",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Maximální počet pavouků",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "Brnění pavouků",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "Odolnost pavouků vůči magii",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Proměňování",
+        "Nárazové poškození"
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

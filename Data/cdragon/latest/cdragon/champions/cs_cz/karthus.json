@@ -1,0 +1,641 @@
+{
+    "id": 30,
+    "alias": "Karthus",
+    "name": "Karthus",
+    "title": "Smrtonoš",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/30.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 450,
+        "armor": 21,
+        "armorPerLevel": 4.7,
+        "attackDamage": 46,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 467,
+        "manaPerLevel": 31,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KarthusDeathDefied",
+            "name": "Popření smrti",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_passive.png",
+            "ranks": 1,
+            "summary": "Po smrti se Karthus změní v ducha, který může pokračovat v sesílání kouzel.",
+            "description": "Když Karthus zemře, může po dobu 7 sek. používat své schopnosti zcela zdarma.",
+            "markup": "Když Karthus zemře, může po dobu <number of=\"PassiveDuration\">7</number> sek. používat své schopnosti zcela zdarma.",
+            "values": {
+                "PassiveDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveDuration": [
+                            5
+                        ]
+                    },
+                    "description": "Když Karthus zemře, může po dobu 5 sek. používat své schopnosti zcela zdarma.",
+                    "markup": "Když Karthus zemře, může po dobu <number of=\"PassiveDuration\">5</number> sek. používat své schopnosti zcela zdarma."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveDuration": [
+                            5
+                        ]
+                    },
+                    "description": "Když Karthus zemře, může po dobu 5 sek. používat své schopnosti zcela zdarma.",
+                    "markup": "Když Karthus zemře, může po dobu <number of=\"PassiveDuration\">5</number> sek. používat své schopnosti zcela zdarma."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KarthusLayWasteA1",
+            "name": "Zpustošit",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_q.png",
+            "ranks": 5,
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                1
+            ],
+            "range": [
+                875
+            ],
+            "summary": "Karthus v dané oblasti vyvolá opožděný výbuch, který poškodí okolní nepřátele. Izolovaným nepřátelům způsobuje schopnost zvýšené poškození.",
+            "description": "Karthus vyvolá magický výbuch, který způsobí 40/59/78/97/116 (+35% SS) bodů magického poškození. Pokud jím zasáhne jen jediného nepřítele, způsobí mu místo této hodnoty 80/118/156/194/232 (+70% SS) bodů magického poškození.",
+            "markup": "Karthus vyvolá magický výbuch, který způsobí <magicDamage><number of=\"QDamage\">40/59/78/97/116 (+35% SS)</number> bodů magického poškození</magicDamage>. Pokud jím zasáhne jen jediného nepřítele, způsobí mu místo této hodnoty <magicDamage><number of=\"QSingleTargetDamage\">80/118/156/194/232 (+70% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "40/59/78/97/116"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    59,
+                    78,
+                    97,
+                    116
+                ],
+                "MonsterMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "40/59/78/97/116 (+35% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                59,
+                                78,
+                                97,
+                                116
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% SS",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QSingleTargetDamage": {
+                    "text": "80/118/156/194/232 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                118,
+                                156,
+                                194,
+                                232
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                875
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KarthusWallOfPain",
+            "name": "Zeď bolesti",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Karthus vytvoří éterickou stěnu vysávající energii. Nepřátelským jednotkám, které touto stěnou projdou, se na určitou dobu sníží rychlost pohybu a odolnost vůči magii.",
+            "description": "Karthus vytvoří zeď, která za 5 sek. zmizí. Nepřátelům, kteří skrz ni projdou, se na 5 sek. sníží odolnost vůči magii o 25% a budou zpomaleni o 40/50/60/70/80%, tento postih postupně odeznívá.",
+            "markup": "Karthus vytvoří zeď, která za <number of=\"WallDuration\">5</number> sek. zmizí. Nepřátelům, kteří skrz ni projdou, se na <number of=\"DebuffDuration\">5</number> sek. sníží <scaleMR>odolnost vůči magii o <number of=\"MagicResistShred\" unit=\"%\">25%</number></scaleMR> a budou <status>zpomaleni</status> o <number of=\"SlowPercent\" unit=\"%\">40/50/60/70/80%</number>, tento postih postupně odeznívá.",
+            "levelUp": [
+                {
+                    "name": "Šířka zdi",
+                    "text": "800/900/1000/1100/1200"
+                },
+                {
+                    "name": "Snížení rychlosti pohybu",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    5
+                ],
+                "MagicResistShred": [
+                    25
+                ],
+                "SlowPercent": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "TT_WallWidth": [
+                    800,
+                    900,
+                    1000,
+                    1100,
+                    1200
+                ],
+                "WallDuration": [
+                    5
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KarthusDefile",
+            "name": "Poskvrnit",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                30,
+                42,
+                54,
+                66,
+                78
+            ],
+            "costText": "30/42/54/66/78 many za sekundu",
+            "range": [
+                550
+            ],
+            "summary": "Karthus pasivně krade energii svých obětí, a tak s každým zabitím získává manu. Případně se Karthus může obklopit dušemi svých obětí, které poškozují okolní nepřátele, ale svou manu tím rychle vyčerpá.",
+            "description": "Pasivní efekt: Zabitím jednotky si Karthus obnoví 10/20/30/40/50 many.\nPřepnutí: Karthus vytvoří nekrotickou auru, která okolním nepřátelům způsobuje 30/50/70/90/110 (+20% SS) bodů magického poškození za sekundu.",
+            "markup": "<spellPassive>Pasivní efekt: </spellPassive>Zabitím jednotky si Karthus obnoví <scaleMana><number of=\"ManaRestoreOnKill\">10/20/30/40/50</number> many</scaleMana>.<br><br><toggle>Přepnutí:</toggle> Karthus vytvoří nekrotickou auru, která okolním nepřátelům způsobuje <magicDamage><number of=\"TotalDPS\">30/50/70/90/110 (+20% SS)</number> bodů magického poškození</magicDamage> za sekundu.",
+            "levelUp": [
+                {
+                    "name": "Poškození za sekundu",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Obnovení many",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "30/42/54/66/78"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.2
+                ],
+                "DamagePerSecond": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "ManaRestoreOnKill": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDPS": {
+                    "text": "30/50/70/90/110 (+20% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{57456bbc}": {
+                    "text": "7.5/12.5/17.5/22.5/27.5 (+5% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                12.5,
+                                17.5,
+                                22.5,
+                                27.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% SS",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KarthusFallenOne",
+            "name": "Rekviem",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                10000
+            ],
+            "summary": "Po 3sekundovém soustředění Karthus způsobí poškození všem nepřátelským šampionům.",
+            "description": "Karthus se 3 sekundy soustředí, načež způsobí 200/350/500 (+70% SS) bodů magického poškození všem nepřátelským šampionům bez ohledu na jejich vzdálenost.",
+            "markup": "Karthus se 3 sekundy soustředí, načež způsobí <magicDamage><number of=\"TotalDamage\">200/350/500 (+70% SS)</number> bodů magického poškození</magicDamage> všem nepřátelským šampionům bez ohledu na jejich vzdálenost.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "200/180/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    200,
+                    350,
+                    500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/350/500 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ],
+                        "BaseDamage": [
+                            350,
+                            550,
+                            750
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "350/550/750 (+90% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        550,
+                                        750
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% SS",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Karthus se 3 sekundy soustředí, načež způsobí 350/550/750 (+90% SS) bodů magického poškození všem nepřátelským šampionům bez ohledu na jejich vzdálenost.",
+                    "markup": "Karthus se 3 sekundy soustředí, načež způsobí <magicDamage><number of=\"TotalDamage\">350/550/750 (+90% SS)</number> bodů magického poškození</magicDamage> všem nepřátelským šampionům bez ohledu na jejich vzdálenost."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Plošné poškození",
+        "Dlouhodobé poškození"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00702
+        }
+    ],
+    "attack": {
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KarthusBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "KarthusCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "KarthusBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

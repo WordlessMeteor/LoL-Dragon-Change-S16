@@ -1,0 +1,1001 @@
+{
+    "id": 234,
+    "alias": "Viego",
+    "name": "Viego",
+    "title": "regele înfrânt",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/234.png",
+    "stats": {
+        "acquisitionRange": 775,
+        "armor": 34,
+        "armorPerLevel": 4.6,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4,
+        "attackRange": 200,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViegoPassive",
+            "name": "Dominația suveranului",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_passive.png",
+            "ranks": 1,
+            "summary": "Inamicii care mor de mâna lui Viego devin spectre. Dacă atacă un spectru, Viego pune temporar stăpânire pe trupul inamicului mort, vindecându-se cu un procent din viața maximă a țintei și primind acces la obiectele și abilitățile de bază ale acesteia. Viego înlocuiește suprema țintei cu o folosire gratuită a supremei sale.",
+            "description": "Sufletele campionilor inamici care mor în decurs de 3 secunde după ce au fost loviți de Viego devin spectre. Viego poate ataca spectrele pentru a le poseda, vindecându-se în valoare de 2% (+2% / 100 AP) (+2.5% / 100 AD bonus) (+5% × viteză de atac bonus) (+0.4% / 100 viață bonus) din viața maximă a inamicului și primind acces la abilitățile de bază, atacurile și obiectele acestuia timp de 10 secunde. În acest timp, el înlocuiește suprema inamicului cu o folosire gratuită a supremei sale și primește 10% viteză de mișcare când se îndreaptă spre campioni inamici.",
+            "details": "Viego își păstrează vrăjile de invocator, runele și talismanele în timpul posedării și nu poate folosi activele obiectelor și consumabilele. Timpii de reactivare ai pasivelor obiectelor sunt comuni între posedări.",
+            "markup": "Sufletele campionilor inamici care mor în decurs de <number of=\"TakedownWindow\">3</number> secunde după ce au fost loviți de Viego devin spectre. Viego poate ataca spectrele pentru a le <keywordMajor>poseda</keywordMajor>, vindecându-se în valoare de <healing><number of=\"PercentHealthHeal\" unit=\"%\">2% (+2% / 100 AP) (+2.5% / 100 AD bonus) (+5% × viteză de atac bonus) (+0.4% / 100 viață bonus)</number> din viața maximă a inamicului</healing> și primind acces la abilitățile de bază, atacurile și obiectele acestuia timp de <number of=\"TransformDuration\">10</number> secunde. În acest timp, el înlocuiește suprema inamicului cu o folosire gratuită a supremei sale și primește <speed><number of=\"MoveSpeedPercent\" times=\"100\" unit=\"%\">10%</number> viteză de mișcare</speed> când se îndreaptă spre campioni inamici.",
+            "values": {
+                "BaseHealPercent": [
+                    2
+                ],
+                "InvulnTimeWhileAttackingSoul": [
+                    1
+                ],
+                "MoveSpeedPercent": [
+                    0.1
+                ],
+                "SoulDuration": [
+                    8
+                ],
+                "TakedownWindow": [
+                    3
+                ],
+                "TransformDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PercentHealthHeal": {
+                    "text": "2 (+2% AP) (+2.5% AD bonus) (+5 × viteză de atac bonus) (+0.4% viață bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% AP",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% AD bonus",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "5 × viteză de atac bonus",
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% viață bonus",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViegoQ",
+            "name": "Sabia regelui înfrânt",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "costText": "Fără cost",
+            "range": [
+                600
+            ],
+            "summary": "Sabia spectrală a lui Viego provoacă pasiv la impact daune bonus procentuale în funcție de viața actuală și atacă de două ori inamicii pe care i-a lovit recent cu o abilitate, furând viață.\nViego poate activa această abilitate pentru a înjunghia cu sabia inamicii din fața sa.",
+            "description": "Pasivă: atacurile lui Viego provoacă daune fizice suplimentare în valoare de 2/3/4/5/6% din viața actuală. Primul său atac împotriva unui inamic căruia i-a provocat recent daune cu o abilitate lovește de două ori, provocând 20% AD (+15% AP) daune fizice și vindecându-l în valoare de 150% din daunele provocate. Aceste bonusuri se păstrează în timpul posedării.\nActivă: Viego înjunghie în față, provocând 25/40/55/70/85 (+70% AD) (+15/24/33/42/51 × șansă de lovitură critică) (+42% AD × șansă de lovitură critică) daune fizice.",
+            "details": "A doua lovitură poate lovi critic și aplică efectele la impact când nu posedă un inamic. Vindecarea sa este redusă la 125% împotriva monștrilor din junglă și la 100% împotriva minionilor.\nDaunele bonus la impact pot lovi critic, provocând daune egale cu 3.4/5.1/6.8/8.5/10.2% din viața actuală, și sunt de minimum 10/15/20/25/30. Provoacă maximum 80 daune împotriva monștrilor din junglă.\nTimpul de pregătire al abilității este redus de viteza de atac. Daunele cresc în funcție de șansele de lovitură critică și daunele din lovituri critice, cu eficiență de 60%.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> atacurile lui Viego provoacă <physicalDamage>daune fizice suplimentare în valoare de <number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> din viața actuală</physicalDamage>. Primul său atac împotriva unui inamic căruia i-a provocat recent daune cu o abilitate lovește de două ori, provocând <physicalDamage><number of=\"SecondAttackDamage\">20% AD (+15% AP)</number> daune fizice</physicalDamage> și vindecându-l în valoare de <healing><number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> din daunele provocate</healing>. Aceste bonusuri se păstrează în timpul <keywordMajor>posedării</keywordMajor>.<br><br><spellActive>Activă: </spellActive>Viego înjunghie în față, provocând <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% AD) (+15/24/33/42/51 × șansă de lovitură critică) (+42% AD × șansă de lovitură critică)</number> daune fizice</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "% viața actuală",
+                    "text": "2/3/4/5/6%"
+                },
+                {
+                    "name": "Daune minime din viața actuală",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    0.7
+                ],
+                "ActiveCritMod": [
+                    0.6
+                ],
+                "BonusDamageVsMonsters": [
+                    0
+                ],
+                "Damage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "HealModVsChamps": [
+                    1.5
+                ],
+                "HealModVsMinions": [
+                    1
+                ],
+                "HealModVsMonsters": [
+                    1.25
+                ],
+                "HealthCritMod": [
+                    0.7
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MinDamageOnHit": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MonsterCapOnHit": [
+                    80
+                ],
+                "PercentHealthOnHit": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "RectangleRange": [
+                    600
+                ],
+                "RectangleWidth": [
+                    125
+                ],
+                "SecondAttackAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "HealthCritDamage": {
+                    "text": "3.4/5.1/6.8/8.5/10.2%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.006,
+                                0.009,
+                                0.012,
+                                0.015,
+                                0.018
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.8/4.2/5.6/7/8.4%",
+                            "values": [
+                                0.014,
+                                0.021,
+                                0.028,
+                                0.035,
+                                0.042
+                            ]
+                        }
+                    ]
+                },
+                "SecondAttackDamage": {
+                    "text": "20% AD (+15% AP)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% AD",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+70% AD) (+15/24/33/42/51 × șansă de lovitură critică) (+42% AD × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% AD",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-42% AD × șansă de lovitură critică",
+                            "values": [
+                                -0.42
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "84% AD × șansă de lovitură critică",
+                            "values": [
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-15/-24/-33/-42/-51 × șansă de lovitură critică",
+                            "values": [
+                                -15,
+                                -24,
+                                -33,
+                                -42,
+                                -51
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "30/48/66/84/102 × șansă de lovitură critică",
+                            "values": [
+                                15,
+                                24,
+                                33,
+                                42,
+                                51
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealthOnHit": {
+                    "text": "2/3/4/5/6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondAttackAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "SecondAttackDamage": {
+                            "text": "20% AD (+30% AP)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "20% AD",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: atacurile lui Viego provoacă daune fizice suplimentare în valoare de 2/3/4/5/6% din viața actuală. Primul său atac împotriva unui inamic căruia i-a provocat recent daune cu o abilitate lovește de două ori, provocând 20% AD (+30% AP) daune fizice și vindecându-l în valoare de 150% din daunele provocate. Aceste bonusuri se păstrează în timpul posedării.\nActivă: Viego înjunghie în față, provocând 25/40/55/70/85 (+70% AD) (+15/24/33/42/51 × șansă de lovitură critică) (+42% AD × șansă de lovitură critică) daune fizice.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> atacurile lui Viego provoacă <physicalDamage>daune fizice suplimentare în valoare de <number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> din viața actuală</physicalDamage>. Primul său atac împotriva unui inamic căruia i-a provocat recent daune cu o abilitate lovește de două ori, provocând <physicalDamage><number of=\"SecondAttackDamage\">20% AD (+30% AP)</number> daune fizice</physicalDamage> și vindecându-l în valoare de <healing><number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> din daunele provocate</healing>. Aceste bonusuri se păstrează în timpul <keywordMajor>posedării</keywordMajor>.<br><br><spellActive>Activă: </spellActive>Viego înjunghie în față, provocând <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% AD) (+15/24/33/42/51 × șansă de lovitură critică) (+42% AD × șansă de lovitură critică)</number> daune fizice</physicalDamage>."
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViegoW",
+            "name": "Fălci fantomatice",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Fără cost",
+            "summary": "Viego se pregătește să se năpustească în față, dezlănțuind o sferă de Negură Întunecată concentrată care amețește primul inamic lovit.",
+            "description": "Începutul încărcării: Viego începe să adune Negură, încetinindu-se cu 10%.\nEliberare: Viego se năpustește în față și aruncă Negura adunată, provocându-i 80/135/190/245/300 (+100% AP) daune magice primului inamic lovit și amețindu-l timp de între 0.25 și 1.25 secunde, în funcție de durata încărcării.",
+            "details": "Timpul de reactivare al acestei abilități este setat la 3 secunde când este întreruptă.",
+            "markup": "<charge>Începutul încărcării:</charge> Viego începe să adune Negură, <status>încetinindu-se</status> cu <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>Eliberare:</release> Viego se năpustește în față și aruncă Negura adunată, provocându-i <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+100% AP)</number> daune magice</magicDamage> primului inamic lovit și <status>amețindu-l</status> timp de între <number of=\"StunDuration\">0.25</number> și <number of=\"MaxStunTT\">1.25</number> secunde, în funcție de durata încărcării.<br>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "CDWheninterrupted": [
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DashDistance": [
+                    300
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "MaxBonusMissileRange": [
+                    400
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxStunTT": [
+                    1.25
+                ],
+                "MinMissileRange": [
+                    500
+                ],
+                "SelfSlowPercent": [
+                    0.1
+                ],
+                "StunDuration": [
+                    0.25
+                ],
+                "StunMultPercent": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/135/190/245/300 (+150% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        135,
+                                        190,
+                                        245,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% AP",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Începutul încărcării: Viego începe să adune Negură, încetinindu-se cu 10%.\nEliberare: Viego se năpustește în față și aruncă Negura adunată, provocându-i 80/135/190/245/300 (+150% AP) daune magice primului inamic lovit și amețindu-l timp de între 0.25 și 1.25 secunde, în funcție de durata încărcării.",
+                    "markup": "<charge>Începutul încărcării:</charge> Viego începe să adune Negură, <status>încetinindu-se</status> cu <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>Eliberare:</release> Viego se năpustește în față și aruncă Negura adunată, provocându-i <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+150% AP)</number> daune magice</magicDamage> primului inamic lovit și <status>amețindu-l</status> timp de între <number of=\"StunDuration\">0.25</number> și <number of=\"MaxStunTT\">1.25</number> secunde, în funcție de durata încărcării.<br>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "ViegoWMis",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViegoE",
+            "name": "Cale bântuită",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Fără cost",
+            "range": [
+                750
+            ],
+            "summary": "Viego îi ordonă Negurii Întunecate să bântuie și să înconjoare o bucată de teren. Viego se poate ascunde în Negură ca un spectru, camuflându-se, primind viteză de mișcare și viteză de atac.",
+            "description": "Viego trimite un spectru să bântuie primul teren lovit, înconjurându-l cu Negură timp de 8 secunde. Cât timp se află în Negură, Viego se camuflează, primește 25/27.5/30/32.5/35% (+4% / 100 AP) viteză de mișcare și 30/35/40/45/50% viteză de atac.",
+            "details": "Unitățile camuflate nu pot fi văzute decât dacă un campion inamic se află în raza lor de detecție.\nViego se dezvăluie timp de 0.6 secunde când atacă sau folosește o abilitate.",
+            "markup": "Viego trimite un spectru să bântuie primul teren lovit, înconjurându-l cu Negură timp de <number of=\"MistDuration\">8</number> secunde. Cât timp se află în Negură, Viego se <keywordStealth>camuflează</keywordStealth>, primește <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+4% / 100 AP)</number> viteză de mișcare</speed> și <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> viteză de atac</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Viteză de atac",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "CamoRadius": [
+                    450
+                ],
+                "MSAPRatio": [
+                    0.0004
+                ],
+                "MistDuration": [
+                    8
+                ],
+                "MoveSpeed": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "RestealthTime": [
+                    0.6
+                ],
+                "RestealthTimeAfterHittingLargeMonster": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalMovespeed": {
+                    "text": "25/27.5/30/32.5/35% (+4% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.275,
+                                0.3,
+                                0.325,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 AP",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSAPRatio": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMovespeed": {
+                            "text": "25/27.5/30/32.5/35% (+5% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 AP",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Viego trimite un spectru să bântuie primul teren lovit, înconjurându-l cu Negură timp de 8 secunde. Cât timp se află în Negură, Viego se camuflează, primește 25/27.5/30/32.5/35% (+5% / 100 AP) viteză de mișcare și 30/35/40/45/50% viteză de atac.",
+                    "markup": "Viego trimite un spectru să bântuie primul teren lovit, înconjurându-l cu Negură timp de <number of=\"MistDuration\">8</number> secunde. Cât timp se află în Negură, Viego se <keywordStealth>camuflează</keywordStealth>, primește <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+5% / 100 AP)</number> viteză de mișcare</speed> și <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> viteză de atac</attackSpeed>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ViegoEMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        775
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMis",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwise",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwiseHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViegoR",
+            "name": "Inimi frânte",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Fără cost",
+            "range": [
+                500
+            ],
+            "summary": "Viego se teleportează într-o locație din apropiere și execută un campion inamic la sosire, străpungându-i inima și provocând o undă de șoc distructivă în jurul acestuia care îi aruncă în spate aliații.",
+            "description": "Viego renunță la sufletul pe care îl posedă în prezent și se teleportează. La sosire, lovește campionul cu procentul de viață cel mai mic, încetinindu-l pentru scurt timp cu 99% și provocându-i daune fizice în valoare de 120% AD (+84% AD × șansă de lovitură critică) + 12/16/20% (+5% / 100 AD bonus) din viața lipsă. Ceilalți inamici din apropiere sunt aruncați în spate și suferă 120% AD (+84% AD × șansă de lovitură critică) daune fizice.",
+            "details": "Această abilitate îi aplică efecte la impact țintei principale și efectele vrăjilor celorlalte ținte.\nDaunele cresc în funcție de șansele de lovitură critică și daunele din lovituri critice, cu eficiență de 70%.",
+            "markup": "Viego renunță la sufletul pe care îl <keywordMajor>posedă</keywordMajor> în prezent și se teleportează. La sosire, lovește campionul cu procentul de viață cel mai mic, <status>încetinindu-l</status> pentru scurt timp cu <number of=\"SlowPercent\" times=\"100\" unit=\"%\">99%</number> și provocându-i <physicalDamage>daune fizice în valoare de <number of=\"TotalDamage\">120% AD (+84% AD × șansă de lovitură critică)</number> + <number of=\"TotalPercentHealth\" unit=\"%\">12/16/20% (+5% / 100 AD bonus)</number> din viața lipsă</physicalDamage>. Ceilalți inamici din apropiere sunt <status>aruncați în spate</status> și suferă <physicalDamage><number of=\"TotalDamage\">120% AD (+84% AD × șansă de lovitură critică)</number> daune fizice</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune din viața lipsă",
+                    "text": "12/16/20%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "CritMod": [
+                    0.7
+                ],
+                "KnockbackBonusRange": [
+                    100
+                ],
+                "KnockbackGravity": [
+                    15
+                ],
+                "KnockbackSpeed": [
+                    1000
+                ],
+                "LockoutTime": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    12,
+                    16,
+                    20
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120% AD (+84% AD × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-84% AD × șansă de lovitură critică",
+                            "values": [
+                                -0.84
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "168% AD × șansă de lovitură critică",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "12/16/20 (+5% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                16,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% AD bonus",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6666667,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Transfigurator",
+        "Duelist"
+    ],
+    "since": "11.2",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.04051
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViegoBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

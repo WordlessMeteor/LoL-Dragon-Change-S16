@@ -1,0 +1,888 @@
+{
+    "id": 105,
+    "alias": "Fizz",
+    "name": "Fizz",
+    "title": "El Gamberro de las Mareas",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/105.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 640,
+        "healthPerLevel": 106,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 317,
+        "manaPerLevel": 52,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FizzPassive",
+            "name": "Luchador ágil",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_p.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Fizz se puede mover a través de unidades y reduce una cantidad fija el daño proveniente de cualquier fuente.",
+            "description": "Fizz se vuelve fantasmal y recibe 4 (+1% PH) menos de daño de todas las fuentes.",
+            "details": "Las unidades fantasmales ignoran la colisión con otras unidades.\nLa reducción de daño se ha modificado a 14 (+1% PH) contra monstruos de la jungla.\nEl daño no se puede reducir más de un 50%.",
+            "markup": "Fizz se vuelve fantasmal y recibe <number of=\"DamageReductionCalc\">4 (+1% PH)</number> menos de daño de todas las fuentes.",
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "DamageReduction": [
+                    4
+                ],
+                "DamageReductionMax": [
+                    0.5
+                ],
+                "MonsterDamageReduction": [
+                    14
+                ]
+            },
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4 (+1% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% PH",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageReductionCalc": {
+                    "text": "14 (+1% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                14
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% PH",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "FizzQ",
+            "name": "Golpe de erizo de mar",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "range": [
+                550
+            ],
+            "summary": "Fizz atraviesa a su objetivo, inflige daño mágico y aplica efectos de impacto.",
+            "description": "Fizz atraviesa a un enemigo e inflige 100% DA de daño físico y 10/25/40/55/70 (+55% PH) de daño mágico.",
+            "details": "Esta habilidad aplica efectos de impacto.",
+            "markup": "Fizz atraviesa a un enemigo e inflige <physicalDamage><number of=\"TotalDamage\">100% DA</number> de daño físico</physicalDamage> y <magicDamage><number of=\"QDamage\">10/25/40/55/70 (+55% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+55% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FizzW",
+            "name": "Tridente piedramar",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                30,
+                40,
+                50,
+                60,
+                70
+            ],
+            "costText": "30/40/50/60/70 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Los ataques de Fizz hacen que sus enemigos se desangren y sufran daño mágico durante varios segundos. Fizz puede potenciar su siguiente ataque para infligir daño adicional y potenciar sus siguientes ataques durante un breve periodo de tiempo.",
+            "description": "Pasiva: Los ataques básicos de Fizz hacen sangrar a sus enemigos, lo que inflige 30/45/60/75/90 (+25% PH) de daño mágico a lo largo de 3 s.\nActiva: El siguiente ataque de Fizz inflige 50/75/100/125/150 (+45% PH) de daño mágico adicional. Si este ataque mata a su objetivo, Fizz recupera 30/40/50/60/70 de maná y reduce el enfriamiento de esta habilidad a 1 s. Si no mata, los ataques de Fizz infligen 20/25/30/35/40 (+30% PH) de daño mágico adicional durante 5 s.",
+            "details": "Los ataques infligen 90 de daño adicional a los monstruos de la jungla.\nLos ataques infligen un 50% de daño a estructuras.",
+            "markup": "<spellPassive>Pasiva</spellPassive>: Los ataques básicos de Fizz hacen sangrar a sus enemigos, lo que inflige <magicDamage><number of=\"DoTDamage\">30/45/60/75/90 (+25% PH)</number> de daño mágico</magicDamage> a lo largo de <number of=\"BleedDuration\">3</number> s. <br><br><spellActive>Activa</spellActive>: El siguiente ataque de Fizz inflige <magicDamage><number of=\"ActiveDamage\">50/75/100/125/150 (+45% PH)</number> de daño mágico</magicDamage> adicional. Si este ataque mata a su objetivo, Fizz recupera <scaleMana><number of=\"OnKillManaRefund\">30/40/50/60/70</number> de maná</scaleMana> y reduce el enfriamiento de esta habilidad a <number of=\"OnKillNewCooldown\">1</number> s. Si no mata, los ataques de Fizz infligen <magicDamage><number of=\"OnHitBuffDamage\">20/25/30/35/40 (+30% PH)</number> de daño mágico</magicDamage> adicional durante <number of=\"OnHitBuffDuration\">5</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño de la pasiva",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Daño de la activa",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Daño al golpear",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Devolución de maná",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "ActiveRatio": [
+                    0.45
+                ],
+                "BleedDuration": [
+                    3
+                ],
+                "BonusMonsterDamage": [
+                    90
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "DoTRatio": [
+                    0.25
+                ],
+                "DoTTicksPerSecond": [
+                    2
+                ],
+                "OnHitBuffBaseDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "OnHitBuffDuration": [
+                    5
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "OnKillManaRefund": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "OnKillNewCooldown": [
+                    1
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "TurretMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+45% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/45/60/75/90 (+25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "OnHitBuffDamage": {
+                    "text": "20/25/30/35/40 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "70/90/110/130/150 (+45% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% PH",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Los ataques básicos de Fizz hacen sangrar a sus enemigos, lo que inflige 30/45/60/75/90 (+25% PH) de daño mágico a lo largo de 3 s.\nActiva: El siguiente ataque de Fizz inflige 70/90/110/130/150 (+45% PH) de daño mágico adicional. Si este ataque mata a su objetivo, Fizz recupera 30/40/50/60/70 de maná y reduce el enfriamiento de esta habilidad a 1 s. Si no mata, los ataques de Fizz infligen 20/25/30/35/40 (+30% PH) de daño mágico adicional durante 5 s.",
+                    "markup": "<spellPassive>Pasiva</spellPassive>: Los ataques básicos de Fizz hacen sangrar a sus enemigos, lo que inflige <magicDamage><number of=\"DoTDamage\">30/45/60/75/90 (+25% PH)</number> de daño mágico</magicDamage> a lo largo de <number of=\"BleedDuration\">3</number> s. <br><br><spellActive>Activa</spellActive>: El siguiente ataque de Fizz inflige <magicDamage><number of=\"ActiveDamage\">70/90/110/130/150 (+45% PH)</number> de daño mágico</magicDamage> adicional. Si este ataque mata a su objetivo, Fizz recupera <scaleMana><number of=\"OnKillManaRefund\">30/40/50/60/70</number> de maná</scaleMana> y reduce el enfriamiento de esta habilidad a <number of=\"OnKillNewCooldown\">1</number> s. Si no mata, los ataques de Fizz infligen <magicDamage><number of=\"OnHitBuffDamage\">20/25/30/35/40 (+30% PH)</number> de daño mágico</magicDamage> adicional durante <number of=\"OnHitBuffDuration\">5</number> s."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FizzE",
+            "name": "Juguetón/Gamberro",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                75,
+                80,
+                85,
+                90,
+                95
+            ],
+            "costText": "75/80/85/90/95 Maná",
+            "range": [
+                400
+            ],
+            "summary": "Fizz salta al aire y aterriza grácilmente sobre su lanza, siendo imposible atacarlo. Desde esta posición, Fizz puede dejarse caer para aplastar el suelo u optar por saltar de nuevo antes de hacerlo.",
+            "description": "Fizz salta sobre su tridente y se vuelve inalcanzable durante 0,75 s. Tras ello, inflige 80/130/180/230/280 (+95% PH) de daño mágico a los enemigos cercanos y los ralentiza un 40/45/50/55/60% durante 2 s.\nFizz puede volver a lanzar esta habilidad mientras es inalcanzable para volver a deslizarse, lo que finaliza el efecto antes, inflige daño en una zona pequeña y no ralentiza.",
+            "markup": "Fizz salta sobre su tridente y se vuelve inalcanzable durante 0,75 s. Tras ello, inflige <magicDamage><number of=\"EDamage\">80/130/180/230/280 (+95% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos y los <status>ralentiza</status> un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> durante <number of=\"SlowDuration\">2</number> s. <br><br>Fizz puede <recast>volver a lanzar</recast> esta habilidad mientras es inalcanzable para volver a deslizarse, lo que finaliza el efecto antes, inflige daño en una zona pequeña y no <status>ralentiza</status>.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "75/80/85/90/95"
+                },
+                {
+                    "name": "Daño",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "80/130/180/230/280 (+95% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% PH",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "Fizz salta sobre su tridente y se vuelve inalcanzable durante 0,75 s. Tras ello, inflige 80/130/180/230/280 (+95% PH) de daño mágico a los enemigos cercanos y los ralentiza un 50/55/60/65/70% durante 2 s.\nFizz puede volver a lanzar esta habilidad mientras es inalcanzable para volver a deslizarse, lo que finaliza el efecto antes, inflige daño en una zona pequeña y no ralentiza.",
+                    "markup": "Fizz salta sobre su tridente y se vuelve inalcanzable durante 0,75 s. Tras ello, inflige <magicDamage><number of=\"EDamage\">80/130/180/230/280 (+95% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos y los <status>ralentiza</status> un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number> durante <number of=\"SlowDuration\">2</number> s. <br><br>Fizz puede <recast>volver a lanzar</recast> esta habilidad mientras es inalcanzable para volver a deslizarse, lo que finaliza el efecto antes, inflige daño en una zona pequeña y no <status>ralentiza</status>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FizzR",
+            "name": "Carnaza para tiburones",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1300
+            ],
+            "summary": "Fizz lanza hacia una dirección un pez que se adhiere al primer campeón que toca y lo ralentiza. Tras un momento, sale un tiburón de la tierra que lanza al objetivo por los aires y empuja a un lado a los enemigos cercanos. Todos los enemigos alcanzados sufren daño mágico y son ralentizados.",
+            "description": "Fizz lanza un pez que se adhiere al primer campeón enemigo que golpea. La víctima se ve afectada por visión verdadera y queda ralentizada entre un 40% y un 80% en función de la distancia recorrida por el pez antes de adherirse.\nDespués de 2 s, un tiburón emerge bajo el objetivo, lo levanta por los aires durante 1 s, empuja hacia atrás a todo lo demás e inflige entre 180/300/420 (+60% PH) y 270/450/630 (+90% PH) de daño mágico según la distancia recorrida por el pez antes de adherirse.",
+            "markup": "Fizz lanza un pez que se adhiere al primer campeón enemigo que golpea. La víctima se ve afectada por <keywordStealth>visión verdadera</keywordStealth> y queda <status>ralentizada</status> entre un 40% y un 80% en función de la distancia recorrida por el pez antes de adherirse. <br><br>Después de <number of=\"DetonationTime\">2</number> s, un tiburón emerge bajo el objetivo, lo <status>levanta por los aires</status> durante 1 s, <status>empuja hacia atrás</status> a todo lo demás e inflige entre <magicDamage><number of=\"SmallSharkDamage\">180/300/420 (+60% PH)</number> y <number of=\"BigSharkDamage\">270/450/630 (+90% PH)</number> de daño mágico</magicDamage> según la distancia recorrida por el pez antes de adherirse.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Daño del tiburón pequeño",
+                    "text": "180/300/420"
+                },
+                {
+                    "name": "Daño del tiburón mediano",
+                    "text": "225/375/525"
+                },
+                {
+                    "name": "Daño del tiburón grande",
+                    "text": "270/450/630"
+                }
+            ],
+            "values": {
+                "BigFishSize": [
+                    450
+                ],
+                "DetonationTime": [
+                    2
+                ],
+                "LargeDamageMulti": [
+                    1.5
+                ],
+                "MaxDistance": [
+                    1300
+                ],
+                "MidDamageMulti": [
+                    1.25
+                ],
+                "MidFishSize": [
+                    325
+                ],
+                "MissileWidthTiers": [
+                    80,
+                    120,
+                    160
+                ],
+                "SlowAmount": [
+                    60
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAPRatio": [
+                    0.6
+                ],
+                "SmallDamage": [
+                    180,
+                    300,
+                    420
+                ],
+                "SmallFishSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "BigSharkDamage": {
+                    "text": "270/450/630 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                270,
+                                450,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "SmallSharkDamage": {
+                    "text": "180/300/420 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                300,
+                                420
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{262c3c02}": {
+                    "text": "225/375/525 (+75% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "FizzRMissile",
+                    "speed": 1300,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Daño explosivo",
+        "Movilidad"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02374
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "FizzWBasicAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

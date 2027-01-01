@@ -1,0 +1,1365 @@
+{
+    "id": 432,
+    "alias": "Bard",
+    "name": "Bard",
+    "title": "the Wandering Caretaker",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/432.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 103,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BardPTooltip_D_nS",
+            "name": "Traveler's Call",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_passive.png",
+            "ranks": 1,
+            "summary": "Meeps: Bard attracts lesser spirits that assist with his basic attacks to deal extra magic damage. When Bard has collected enough Chimes, his meeps will also deal damage in an area and slow enemies hit.\nChimes: Ancient chimes randomly appear for Bard to collect. These grant experience, restore mana, and provide out of combat Move Speed.",
+            "description": "Bard attracts Chimes randomly around the map. When Bard moves near a Chime he collects it, gaining 24% Move Speed (stacking up to 10 times) while out of combat for 20 seconds, @f1@ Experience, and restoring 12% max Mana.\nBard attracts a Meep every @f5@ seconds (max: @f4@). Bard's Attacks consume a Meep to deal an additional 30 (+40% AP) plus 6 per 5 Chimes magic damage, plus additional effects based on Chimes collected.",
+            "details": "Meep spawn time and max both improve with number of Chimes.\nAt 5 Chimes, Meeps also Slow by @f2@% for 1s.\nAt 15 Chimes, Meeps also hit in an area around and behind the enemy.\nAt 35 Chimes, the area is larger.\nThe Move Speed can stack up to 150%.\nThe Experience increases by 1 per minute after 5 minutes.",
+            "markup": "Bard attracts <font color='#cccc00'>Chimes</font> randomly around the map. When Bard moves near a <font color='#cccc00'>Chime</font> he collects it, gaining <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> Move Speed</speed> (stacking up to <number of=\"MaxSpeedStacks\">10</number> times) while out of combat for <number of=\"SpeedStackDuration\">20</number> seconds, @f1@ Experience, and restoring <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> max Mana</scaleMana>.<br><br>Bard attracts a <font color='#FF9900'>Meep</font> every @f5@ seconds (max: @f4@). Bard's Attacks consume a <font color='#FF9900'>Meep</font> to deal an additional <magicDamage><number of=\"MeepDamageNoChime\">30 (+40% AP)</number> plus <number of=\"DamagePerCheckpoint\">6</number> per <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>Chimes</font> magic damage</magicDamage>, plus additional effects based on <font color='#cccc00'>Chimes</font> collected.",
+            "values": {
+                "BaseMeepDamage": [
+                    30
+                ],
+                "BaseMeepSpawnCD": [
+                    8
+                ],
+                "ChimesPerUpgrade": [
+                    5
+                ],
+                "DamagePerCheckpoint": [
+                    6
+                ],
+                "MaxSpeedStacks": [
+                    10
+                ],
+                "MeepAPRatio": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SpeedStackDuration": [
+                    20
+                ],
+                "TooltipChimeDamageCheckpoint": [
+                    5
+                ],
+                "TooltipMSMax": [
+                    150
+                ],
+                "TooltipMSPerStack": [
+                    24
+                ],
+                "TooltipManaRestore": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ChimesForSlowUpgrade": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashAreaUpgrade": {
+                    "text": "35",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashDamageUpgrade": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "MeepDamageNoChime": {
+                    "text": "30 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard attracts Chimes randomly around the map. When Bard moves near a Chime he collects it, gaining 24% Move Speed (stacking up to 10 times) while out of combat for 20 seconds, @f1@ Experience, and restoring 12% max Mana.\nBard attracts a Meep every @f5@ seconds (max: @f4@). Bard's Attacks consume a Meep to deal an additional 30 (+50% AP) plus 6 per 3 Chimes magic damage, plus additional effects based on Chimes collected.",
+                    "markup": "Bard attracts <font color='#cccc00'>Chimes</font> randomly around the map. When Bard moves near a <font color='#cccc00'>Chime</font> he collects it, gaining <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> Move Speed</speed> (stacking up to <number of=\"MaxSpeedStacks\">10</number> times) while out of combat for <number of=\"SpeedStackDuration\">20</number> seconds, @f1@ Experience, and restoring <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> max Mana</scaleMana>.<br><br>Bard attracts a <font color='#FF9900'>Meep</font> every @f5@ seconds (max: @f4@). Bard's Attacks consume a <font color='#FF9900'>Meep</font> to deal an additional <magicDamage><number of=\"MeepDamageNoChime\">30 (+50% AP)</number> plus <number of=\"DamagePerCheckpoint\">6</number> per <number of=\"TooltipChimeDamageCheckpoint\">3</number> <font color='#cccc00'>Chimes</font> magic damage</magicDamage>, plus additional effects based on <font color='#cccc00'>Chimes</font> collected."
+                },
+                "BRAWL": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard attracts Chimes randomly around the map. When Bard moves near a Chime he collects it, gaining 24% Move Speed (stacking up to 10 times) while out of combat for 20 seconds, @f1@ Experience, and restoring 12% max Mana.\nBard attracts a Meep every @f5@ seconds (max: @f4@). Bard's Attacks consume a Meep to deal an additional 30 (+50% AP) plus 6 per 5 Chimes magic damage, plus additional effects based on Chimes collected.",
+                    "markup": "Bard attracts <font color='#cccc00'>Chimes</font> randomly around the map. When Bard moves near a <font color='#cccc00'>Chime</font> he collects it, gaining <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> Move Speed</speed> (stacking up to <number of=\"MaxSpeedStacks\">10</number> times) while out of combat for <number of=\"SpeedStackDuration\">20</number> seconds, @f1@ Experience, and restoring <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> max Mana</scaleMana>.<br><br>Bard attracts a <font color='#FF9900'>Meep</font> every @f5@ seconds (max: @f4@). Bard's Attacks consume a <font color='#FF9900'>Meep</font> to deal an additional <magicDamage><number of=\"MeepDamageNoChime\">30 (+50% AP)</number> plus <number of=\"DamagePerCheckpoint\">6</number> per <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>Chimes</font> magic damage</magicDamage>, plus additional effects based on <font color='#cccc00'>Chimes</font> collected."
+                },
+                "CHERRY": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard attracts Chimes randomly around the map. When Bard moves near a Chime he collects it, gaining 24% Move Speed (stacking up to 10 times) while out of combat for 20 seconds, @f1@ Experience, and restoring 12% max Mana.\nBard attracts a Meep every @f5@ seconds (max: @f4@). Bard's Attacks consume a Meep to deal an additional 30 (+50% AP) plus 6 per 5 Chimes magic damage, plus additional effects based on Chimes collected.",
+                    "markup": "Bard attracts <font color='#cccc00'>Chimes</font> randomly around the map. When Bard moves near a <font color='#cccc00'>Chime</font> he collects it, gaining <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> Move Speed</speed> (stacking up to <number of=\"MaxSpeedStacks\">10</number> times) while out of combat for <number of=\"SpeedStackDuration\">20</number> seconds, @f1@ Experience, and restoring <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> max Mana</scaleMana>.<br><br>Bard attracts a <font color='#FF9900'>Meep</font> every @f5@ seconds (max: @f4@). Bard's Attacks consume a <font color='#FF9900'>Meep</font> to deal an additional <magicDamage><number of=\"MeepDamageNoChime\">30 (+50% AP)</number> plus <number of=\"DamagePerCheckpoint\">6</number> per <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>Chimes</font> magic damage</magicDamage>, plus additional effects based on <font color='#cccc00'>Chimes</font> collected."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseMeepSpawnCD": [
+                            5
+                        ],
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "DamagePerCheckpoint": [
+                            10
+                        ],
+                        "MeepAPRatio": [
+                            0.67
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+67% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "67% AP",
+                                    "values": [
+                                        0.67
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard attracts Chimes randomly around the map. When Bard moves near a Chime he collects it, gaining 24% Move Speed (stacking up to 10 times) while out of combat for 20 seconds, @f1@ Experience, and restoring 12% max Mana.\nBard attracts a Meep every @f5@ seconds (max: @f4@). Bard's Attacks consume a Meep to deal an additional 30 (+67% AP) plus 10 per 3 Chimes magic damage, plus additional effects based on Chimes collected.",
+                    "markup": "Bard attracts <font color='#cccc00'>Chimes</font> randomly around the map. When Bard moves near a <font color='#cccc00'>Chime</font> he collects it, gaining <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> Move Speed</speed> (stacking up to <number of=\"MaxSpeedStacks\">10</number> times) while out of combat for <number of=\"SpeedStackDuration\">20</number> seconds, @f1@ Experience, and restoring <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> max Mana</scaleMana>.<br><br>Bard attracts a <font color='#FF9900'>Meep</font> every @f5@ seconds (max: @f4@). Bard's Attacks consume a <font color='#FF9900'>Meep</font> to deal an additional <magicDamage><number of=\"MeepDamageNoChime\">30 (+67% AP)</number> plus <number of=\"DamagePerCheckpoint\">10</number> per <number of=\"TooltipChimeDamageCheckpoint\">3</number> <font color='#cccc00'>Chimes</font> magic damage</magicDamage>, plus additional effects based on <font color='#cccc00'>Chimes</font> collected."
+                },
+                "URF": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard attracts Chimes randomly around the map. When Bard moves near a Chime he collects it, gaining 24% Move Speed (stacking up to 10 times) while out of combat for 20 seconds, @f1@ Experience, and restoring 12% max Mana.\nBard attracts a Meep every @f5@ seconds (max: @f4@). Bard's Attacks consume a Meep to deal an additional 30 (+40% AP) plus 6 per 2 Chimes magic damage, plus additional effects based on Chimes collected.",
+                    "markup": "Bard attracts <font color='#cccc00'>Chimes</font> randomly around the map. When Bard moves near a <font color='#cccc00'>Chime</font> he collects it, gaining <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> Move Speed</speed> (stacking up to <number of=\"MaxSpeedStacks\">10</number> times) while out of combat for <number of=\"SpeedStackDuration\">20</number> seconds, @f1@ Experience, and restoring <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> max Mana</scaleMana>.<br><br>Bard attracts a <font color='#FF9900'>Meep</font> every @f5@ seconds (max: @f4@). Bard's Attacks consume a <font color='#FF9900'>Meep</font> to deal an additional <magicDamage><number of=\"MeepDamageNoChime\">30 (+40% AP)</number> plus <number of=\"DamagePerCheckpoint\">6</number> per <number of=\"TooltipChimeDamageCheckpoint\">2</number> <font color='#cccc00'>Chimes</font> magic damage</magicDamage>, plus additional effects based on <font color='#cccc00'>Chimes</font> collected."
+                }
+            },
+            "live": [
+                "f1",
+                "f5",
+                "f4",
+                "f2"
+            ],
+            "missiles": [
+                {
+                    "spell": "BardPChimePickupLinesMissile",
+                    "movement": "time",
+                    "travelTime": 0.25,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "BardPSpiritMissile",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "BardQ",
+            "name": "Cosmic Binding",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Bard fires a missile which will slow the first enemy struck, and continue onward. If it strikes a wall, it will stun the initial target; if it strikes another enemy, it will stun them both.",
+            "description": "Bard fires an energy bolt, dealing 80/125/170/215/260 (+100% AP) magic damage to the first two enemies hit. The first target hit is Slowed by 60% for 1/1.2/1.4/1.6/1.8s.\nIf the bolt hits a second enemy or a wall, any enemies hit are Stunned for 1/1.2/1.4/1.6/1.8s.",
+            "markup": "Bard fires an energy bolt, dealing <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% AP)</number> magic damage</magicDamage> to the first two enemies hit. The first target hit is <status>Slowed</status> by <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> for <number of=\"SlowDuration\">1/1.2/1.4/1.6/1.8</number>s.<br><br>If the bolt hits a second enemy or a wall, any enemies hit are <status>Stunned</status> for <number of=\"StunDuration\">1/1.2/1.4/1.6/1.8</number>s.<br>",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Slow Duration",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "Stun Duration",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ],
+                "StunDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "Bard fires an energy bolt, dealing 80/125/170/215/260 (+100% AP) magic damage to the first two enemies hit. The first target hit is Slowed by 60% for 1.6/1.7/1.8/1.9/2s.\nIf the bolt hits a second enemy or a wall, any enemies hit are Stunned for 1.6/1.7/1.8/1.9/2s.",
+                    "markup": "Bard fires an energy bolt, dealing <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% AP)</number> magic damage</magicDamage> to the first two enemies hit. The first target hit is <status>Slowed</status> by <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> for <number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number>s.<br><br>If the bolt hits a second enemy or a wall, any enemies hit are <status>Stunned</status> for <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number>s.<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "Bard fires an energy bolt, dealing 80/125/170/215/260 (+100% AP) magic damage to the first two enemies hit. The first target hit is Slowed by 60% for 1.6/1.7/1.8/1.9/2s.\nIf the bolt hits a second enemy or a wall, any enemies hit are Stunned for 1.6/1.7/1.8/1.9/2s.",
+                    "markup": "Bard fires an energy bolt, dealing <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% AP)</number> magic damage</magicDamage> to the first two enemies hit. The first target hit is <status>Slowed</status> by <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> for <number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number>s.<br><br>If the bolt hits a second enemy or a wall, any enemies hit are <status>Stunned</status> for <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number>s.<br>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BardQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "BardQMissile2",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BardW",
+            "name": "Caretaker's Shrine",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_w.png",
+            "ranks": 5,
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18
+            ],
+            "range": [
+                800
+            ],
+            "summary": "Reveals a Health shrine which powers up over a short time, disappearing after healing and speeding up the first ally that touches it.",
+            "description": "Bard creates a Health shrine that grants 20/22.5/25/27.5/30% (+6% / 100 AP) Move Speed decaying over 1.5 seconds and restores at least 25/50/75/100/125 (+40% AP) Health to the first ally to enter. The shrine grows to restore 50/87.5/125/162.5/200 (+70% AP) Health after existing for 5 seconds.\nBard can have up to 3 shrines at once. If an enemy champion enters a shrine, it is destroyed.\nThis ability has 2 charges.\nCurrent Active Shrines: @f1@ / @f2@",
+            "markup": "Bard creates a Health shrine that grants <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 AP)</number> Move Speed</speed> decaying over <number of=\"MoveSpeed_Duration\">1.5</number> seconds and restores at least <healing><number of=\"InitialHeal\">25/50/75/100/125 (+40% AP)</number> Health</healing> to the first ally to enter. The shrine grows to restore <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+70% AP)</number> Health</healing> after existing for <number of=\"ChargeupTime\">5</number> seconds.<br><br>Bard can have up to <number of=\"MaxPacks\">3</number> shrines at once. If an enemy champion enters a shrine, it is destroyed.<br><br>This ability has <number of=\"Ammo_Limit\">2</number> charges.<br><br>Current Active Shrines: @f1@ / @f2@",
+            "levelUp": [
+                {
+                    "name": "Base Heal",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Max Heal",
+                    "text": "50/87.5/125/162.5/200"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio_Max": [
+                    0.7
+                ],
+                "APRatio_Min": [
+                    0.4
+                ],
+                "Ammo_Cooldown": [
+                    18
+                ],
+                "Ammo_Limit": [
+                    2
+                ],
+                "ChargeupTime": [
+                    5
+                ],
+                "HealingMult": [
+                    1
+                ],
+                "MaxPacks": [
+                    3
+                ],
+                "MaximumHeal": [
+                    50,
+                    87.5,
+                    125,
+                    162.5,
+                    200
+                ],
+                "MinimumHeal": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "MoveSpeed_Base": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "MoveSpeed_Duration": [
+                    1.5
+                ],
+                "MoveSpeed_Ratio": [
+                    0.0006
+                ]
+            },
+            "formulas": {
+                "Calc_MoveSpeed": {
+                    "text": "20/22.5/25/27.5/30% (+6% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.225,
+                                0.25,
+                                0.275,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 AP",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                },
+                "InitialHeal": {
+                    "text": "25/50/75/100/125 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxHeal": {
+                    "text": "50/87.5/125/162.5/200 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                87.5,
+                                125,
+                                162.5,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard creates a Health shrine that grants 20/22.5/25/27.5/30% (+6% / 100 AP) Move Speed decaying over 1.5 seconds and restores at least 25/50/75/100/125 (+60% AP) Health to the first ally to enter. The shrine grows to restore 50/87.5/125/162.5/200 (+90% AP) Health after existing for 5 seconds.\nBard can have up to 3 shrines at once. If an enemy champion enters a shrine, it is destroyed.\nThis ability has 2 charges.\nCurrent Active Shrines: @f1@ / @f2@",
+                    "markup": "Bard creates a Health shrine that grants <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 AP)</number> Move Speed</speed> decaying over <number of=\"MoveSpeed_Duration\">1.5</number> seconds and restores at least <healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% AP)</number> Health</healing> to the first ally to enter. The shrine grows to restore <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% AP)</number> Health</healing> after existing for <number of=\"ChargeupTime\">5</number> seconds.<br><br>Bard can have up to <number of=\"MaxPacks\">3</number> shrines at once. If an enemy champion enters a shrine, it is destroyed.<br><br>This ability has <number of=\"Ammo_Limit\">2</number> charges.<br><br>Current Active Shrines: @f1@ / @f2@"
+                },
+                "CHERRY": {
+                    "values": {
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "ChargeupTime": [
+                            2.5
+                        ],
+                        "HealingMult": [
+                            2
+                        ],
+                        "MaxPacks": [
+                            33
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.0008
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "20/22.5/25/27.5/30% (+8% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.225,
+                                        0.25,
+                                        0.275,
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 AP",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "50/100/150/200/250 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "100/175/250/325/400 (+140% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        175,
+                                        250,
+                                        325,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% AP",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard creates a Health shrine that grants 20/22.5/25/27.5/30% (+8% / 100 AP) Move Speed decaying over 1.5 seconds and restores at least 50/100/150/200/250 (+80% AP) Health to the first ally to enter. The shrine grows to restore 100/175/250/325/400 (+140% AP) Health after existing for 2.5 seconds.\nBard can have up to 33 shrines at once. If an enemy champion enters a shrine, it is destroyed.\nThis ability has 2 charges.\nCurrent Active Shrines: @f1@ / @f2@",
+                    "markup": "Bard creates a Health shrine that grants <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+8% / 100 AP)</number> Move Speed</speed> decaying over <number of=\"MoveSpeed_Duration\">1.5</number> seconds and restores at least <healing><number of=\"InitialHeal\">50/100/150/200/250 (+80% AP)</number> Health</healing> to the first ally to enter. The shrine grows to restore <healing><number of=\"MaxHeal\">100/175/250/325/400 (+140% AP)</number> Health</healing> after existing for <number of=\"ChargeupTime\">2.5</number> seconds.<br><br>Bard can have up to <number of=\"MaxPacks\">33</number> shrines at once. If an enemy champion enters a shrine, it is destroyed.<br><br>This ability has <number of=\"Ammo_Limit\">2</number> charges.<br><br>Current Active Shrines: @f1@ / @f2@"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "MoveSpeed_Base": [
+                            0.25,
+                            0.275,
+                            0.3,
+                            0.325,
+                            0.35
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.00075
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "25/27.5/30/32.5/35% (+7.5% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7.5% / 100 AP",
+                                    "values": [
+                                        0.00075
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard creates a Health shrine that grants 25/27.5/30/32.5/35% (+7.5% / 100 AP) Move Speed decaying over 1.5 seconds and restores at least 25/50/75/100/125 (+60% AP) Health to the first ally to enter. The shrine grows to restore 50/87.5/125/162.5/200 (+90% AP) Health after existing for 5 seconds.\nBard can have up to 3 shrines at once. If an enemy champion enters a shrine, it is destroyed.\nThis ability has 2 charges.\nCurrent Active Shrines: @f1@ / @f2@",
+                    "markup": "Bard creates a Health shrine that grants <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+7.5% / 100 AP)</number> Move Speed</speed> decaying over <number of=\"MoveSpeed_Duration\">1.5</number> seconds and restores at least <healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% AP)</number> Health</healing> to the first ally to enter. The shrine grows to restore <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% AP)</number> Health</healing> after existing for <number of=\"ChargeupTime\">5</number> seconds.<br><br>Bard can have up to <number of=\"MaxPacks\">3</number> shrines at once. If an enemy champion enters a shrine, it is destroyed.<br><br>This ability has <number of=\"Ammo_Limit\">2</number> charges.<br><br>Current Active Shrines: @f1@ / @f2@"
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BardE",
+            "name": "Magical Journey",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20.5,
+                19,
+                17.5,
+                16
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Bard opens a portal in nearby terrain. Allies and enemies alike can take a one-way trip through that terrain by moving into the portal.",
+            "description": "Bard opens a one-way portal through Terrain for 10 seconds. Any champion can enter the portal by moving onto it while near the entrance.",
+            "details": "Allies travel 33% faster than enemies.",
+            "markup": "Bard opens a one-way portal through Terrain for <number of=\"DoorDuration\">10</number> seconds. Any champion can enter the portal by moving onto it while near the entrance.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "22/20.5/19/17.5/16"
+                }
+            ],
+            "values": {
+                "BaseTravelSpeed": [
+                    900
+                ],
+                "DoorDuration": [
+                    10
+                ],
+                "FriendlyMovementBonusPercentage": [
+                    33
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "FriendlyMovementBonusPercentage": [
+                            50
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "terrainLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BardR",
+            "name": "Tempered Fate",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3400
+            ],
+            "summary": "Bard sends spirit energy arcing to a location, putting all champions, minions, monsters, and turrets hit into stasis for a brief time.",
+            "description": "Bard hurls magical protective energy to an area, placing all units and structures hit into Stasis for 2.5 seconds.",
+            "details": "Units in Stasis cannot move or act, and are invulnerable and Untargetable.",
+            "markup": "Bard hurls magical protective energy to an area, placing all units and structures hit into Stasis for <number of=\"RStasisDuration\">2.5</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "RStasisDuration": [
+                    2.5
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BardRMissileFixedTravelTime",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange1",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange2",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange3",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange4",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange5",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3400
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Crowd Control",
+        "Mobile"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02089
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BardBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BardCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,874 @@
+{
+    "id": 42,
+    "alias": "Corki",
+    "name": "Corki",
+    "title": "der kühne Bombenschütze",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/42.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 27,
+        "armorPerLevel": 4.5,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 100,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RapidReload",
+            "name": "Hextech-Munition",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_rapidreload.png",
+            "ranks": 1,
+            "summary": "Corkis normale Angriffe verursachen zusätzlichen absoluten Schaden in Höhe eines Prozentsatzes des Angriffsschadens.",
+            "description": "Corkis Angriffe und Zauberklingen verursachen 20% zusätzlichen absoluten Schaden.\nAngriffe: 20% AD.\nKritische Treffer: 40% AD.",
+            "markup": "Corkis Angriffe und <keywordMajor>Zauberklingen</keywordMajor> verursachen <trueDamage><number of=\"AttackConversion\" times=\"100\" unit=\"%\">20%</number> zusätzlichen absoluten Schaden</trueDamage>.<br>Angriffe: <trueDamage><number of=\"BasicAttackTOOLTIP\">20% AD</number></trueDamage>.<br>Kritische Treffer: <trueDamage><number of=\"CriticalStrikeTOOLTIP\">40% AD</number></trueDamage>.",
+            "values": {
+                "AttackConversion": [
+                    0.2
+                ],
+                "BonusMS": [
+                    0.4
+                ],
+                "InitialCD": [
+                    10
+                ],
+                "PackageDuration": [
+                    45
+                ],
+                "SubsequentCD": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BasicAttackTOOLTIP": {
+                    "text": "20% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "CriticalStrikeTOOLTIP": {
+                    "text": "40% AD",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "40% AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "PhosphorusBomb",
+            "name": "Phosphorbombe",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_phosphorusbomb.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Corki feuert eine Leuchtbombe auf einen Zielort ab und verursacht magischen Schaden an Gegnern im Bereich. Dieser Angriff deckt zudem Einheiten im Bereich für kurze Zeit auf.",
+            "description": "Corki wirft eine Bombe, die 60/105/150/195/240 (+100% AP) (+125% zusätzlicher Angriffsschaden) magischen Schaden verursacht. Der Bereich und die getroffenen Champions werden 6 Sekunden lang aufgedeckt.",
+            "markup": "Corki wirft eine Bombe, die <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+100% AP) (+125% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> verursacht. Der Bereich und die getroffenen Champions werden <number of=\"RevealDuration\">6</number> Sekunden lang aufgedeckt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.25
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+100% AP) (+125% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "125% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "PhosphorusBombMissile",
+                    "speed": 1100,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "PhosphorusBombMissileMin",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.227,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CarpetBomb",
+            "name": "Walküre",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_valkyrie.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Corki fliegt über kurze Distanz und lässt dabei Bomben fallen, die eine Feuerspur hinterlassen. Gegnern, die in dieser stehenbleiben, wird Schaden zugefügt.",
+            "description": "Corki fliegt eine Strecke ab und versengt 2.5 Sekunden lang den Boden. Gegner im Feuer erleiden über die Dauer bis zu 150/225/300/375/450 (+150% AP) (+200% zusätzlicher Angriffsschaden) magischen Schaden.",
+            "markup": "Corki fliegt eine Strecke ab und versengt <number of=\"TrailDuration\">2.5</number> Sekunden lang den Boden. Gegner im Feuer erleiden über die Dauer bis zu <magicDamage><number of=\"MaximumDamage\">150/225/300/375/450 (+150% AP) (+200% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden über Zeit",
+                    "text": "150/225/300/375/450"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    2
+                ],
+                "APRatio": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    150,
+                    225,
+                    300,
+                    375,
+                    450
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DashSpeedBase": [
+                    650
+                ],
+                "DashSpeedRatio": [
+                    1
+                ],
+                "MaximumRange": [
+                    600
+                ],
+                "MaximumTicks": [
+                    5
+                ],
+                "MinimumRange": [
+                    300
+                ],
+                "TicksPerSecond": [
+                    2
+                ],
+                "TrailDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "650 (+100% Lauftempo)",
+                    "parts": [
+                        {
+                            "values": [
+                                650
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Lauftempo",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaximumDamage": {
+                    "text": "150/225/300/375/450 (+150% AP) (+200% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300,
+                                375,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% zusätzlicher Angriffsschaden",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.8
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumDamage": {
+                            "text": "150/225/300/375/450 (+180% AP) (+200% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300,
+                                        375,
+                                        450
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "180% AP",
+                                    "values": [
+                                        1.8
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "200% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Corki fliegt eine Strecke ab und versengt 2.5 Sekunden lang den Boden. Gegner im Feuer erleiden über die Dauer bis zu 150/225/300/375/450 (+180% AP) (+200% zusätzlicher Angriffsschaden) magischen Schaden.",
+                    "markup": "Corki fliegt eine Strecke ab und versengt <number of=\"TrailDuration\">2.5</number> Sekunden lang den Boden. Gegner im Feuer erleiden über die Dauer bis zu <magicDamage><number of=\"MaximumDamage\">150/225/300/375/450 (+180% AP) (+200% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GGun",
+            "name": "Repetiergeschütz",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_gatlinggun.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Corkis Repetiergeschütz feuert schnell in einem Kegel vor ihm, verursacht Schaden und verringert Rüstung sowie Magieresistenz von getroffenen Gegnern.",
+            "description": "Corki schießt mit dem Repetiergeschütz auf Gegner vor ihm, fügt ihnen über 4 Sekunden hinweg 80/130/180/230/280 (+240% zusätzlicher Angriffsschaden) normalen Schaden zu und verringert ihre Rüstung und Magieresistenz um bis zu 12/14/16/18/20.",
+            "details": "Die Rüstungs- und Magieresistenzverringerung hält nach dem Treffer 2 Sekunden lang an.",
+            "markup": "Corki schießt mit dem Repetiergeschütz auf Gegner vor ihm, fügt ihnen über <number of=\"SprayDuration\">4</number> Sekunden hinweg <physicalDamage><number of=\"TotalDamage\">80/130/180/230/280 (+240% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu und verringert ihre <scaleArmor>Rüstung</scaleArmor> und <scaleMR>Magieresistenz</scaleMR> um bis zu <number of=\"ShredMax\" times=\"-1\">12/14/16/18/20</number>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Verteidigungsverringerung",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    2.4
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "ShredCap": [
+                    4
+                ],
+                "ShredDuration": [
+                    2
+                ],
+                "ShredMax": [
+                    -12,
+                    -14,
+                    -16,
+                    -18,
+                    -20
+                ],
+                "SprayDuration": [
+                    4
+                ],
+                "TicksPerSecond": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+240% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "240% zusätzlicher Angriffsschaden",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MissileBarrage",
+            "name": "Raketenwerfer",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_missilebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "charges": [
+                4
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                1225
+            ],
+            "summary": "Corki feuert eine Rakete in Richtung des Zielorts ab, die beim Aufprall explodiert und Schaden an Gegnern im Bereich verursacht. Corki sammelt nach und nach bis zu einem festgelegten Maximum Raketen an. Jede 3. abgefeuerte Rakete ist eine besonders große, die zusätzlichen Schaden verursacht.",
+            "description": "Corki feuert ein Geschoss ab, das beim ersten getroffenen Gegner explodiert und Gegnern in der Nähe 100/190/280 (+90% zusätzlicher Angriffsschaden) normalen Schaden zufügt. Jedes dritte Geschoss verursacht stattdessen 200/380/560 (+180% zusätzlicher Angriffsschaden) normalen Schaden.\nDiese Fähigkeit hat bis zu 4 Aufladungen. Normale Angriffe gegen Champions verringern die Zeit zwischen Aufladungen um 2 (+4 × Chance auf kritische Treffer) Sekunden pro Treffer.",
+            "markup": "Corki feuert ein Geschoss ab, das beim ersten getroffenen Gegner explodiert und Gegnern in der Nähe <physicalDamage><number of=\"RSmallMissileDamage\">100/190/280 (+90% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zufügt. Jedes dritte Geschoss verursacht stattdessen <physicalDamage><number of=\"RBigMissileDamage\">200/380/560 (+180% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>.<br><br>Diese Fähigkeit hat bis zu <number of=\"MaxAmmoTOOLTIP\">4</number> Aufladungen. Normale Angriffe gegen Champions verringern die Zeit zwischen Aufladungen um <attention><number of=\"AttackRefund\">2 (+4 × Chance auf kritische Treffer)</number></attention> Sekunden pro Treffer.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "100/190/280"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "AmmoWhenLearned": [
+                    2
+                ],
+                "BaseDamage": [
+                    100,
+                    190,
+                    280
+                ],
+                "CDReductionOnHit": [
+                    2
+                ],
+                "MaxAmmoTOOLTIP": [
+                    4
+                ],
+                "RBaseMissileRadius": [
+                    200
+                ],
+                "RBigOneMissileRadius": [
+                    300
+                ],
+                "RBigOneMultiplier": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AttackRefund": {
+                    "text": "2 (+4 × Chance auf kritische Treffer)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "4 × Chance auf kritische Treffer",
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "RBigMissileDamage": {
+                    "text": "200/380/560 (+180% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                380,
+                                560
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "RSmallMissileDamage": {
+                    "text": "100/190/280 (+90% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                190,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.8
+                        ],
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            100,
+                            200,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "RBigMissileDamage": {
+                            "text": "200/400/600 (+160% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "160% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "RSmallMissileDamage": {
+                            "text": "100/200/300 (+80% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "80% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Corki feuert ein Geschoss ab, das beim ersten getroffenen Gegner explodiert und Gegnern in der Nähe 100/200/300 (+80% zusätzlicher Angriffsschaden) normalen Schaden zufügt. Jedes dritte Geschoss verursacht stattdessen 200/400/600 (+160% zusätzlicher Angriffsschaden) normalen Schaden.\nDiese Fähigkeit hat bis zu 4 Aufladungen. Normale Angriffe gegen Champions verringern die Zeit zwischen Aufladungen um 2 (+4 × Chance auf kritische Treffer) Sekunden pro Treffer.",
+                    "markup": "Corki feuert ein Geschoss ab, das beim ersten getroffenen Gegner explodiert und Gegnern in der Nähe <physicalDamage><number of=\"RSmallMissileDamage\">100/200/300 (+80% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zufügt. Jedes dritte Geschoss verursacht stattdessen <physicalDamage><number of=\"RBigMissileDamage\">200/400/600 (+160% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>.<br><br>Diese Fähigkeit hat bis zu <number of=\"MaxAmmoTOOLTIP\">4</number> Aufladungen. Normale Angriffe gegen Champions verringern die Zeit zwischen Aufladungen um <attention><number of=\"AttackRefund\">2 (+4 × Chance auf kritische Treffer)</number></attention> Sekunden pro Treffer."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MissileBarrageMissile",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "MissileBarrageMissile2",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1225
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Normaler Angriff",
+        "Flächenschaden"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02974
+        }
+    ],
+    "attack": {
+        "castTime": 0.17997624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CorkiBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.18,
+            "totalTime": 1.553,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "CorkiCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "CorkiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

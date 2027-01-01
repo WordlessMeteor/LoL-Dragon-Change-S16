@@ -1,0 +1,755 @@
+{
+    "id": 19,
+    "alias": "Warwick",
+    "name": "Варвик",
+    "title": "Освобожденный гнев Зауна",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.4,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 99,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "WarwickP",
+            "name": "Вечная жажда",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickp.png",
+            "ranks": 1,
+            "summary": "Автоатаки Варвика наносят дополнительный магический урон. Если у Варвика осталось меньше 50% здоровья, он дополнительно лечится на ту же величину. Если у Варвика осталось меньше 25% здоровья, количество восстанавливаемого здоровья увеличивается в три раза.",
+            "description": "Автоатаки Варвика дополнительно наносят 6–55 (Уровень 1–18) (+10% силы умений) (+15% доп. силы атаки) магического урона при попадании.\nЕсли у Варвика осталось менее 50% здоровья, он также восстанавливает себе здоровье в размере 100% от урона, нанесенного Вечной жаждой. Если у Варвика осталось менее 25% здоровья, эффективность лечения увеличивается до 250% от нанесенного урона.",
+            "markup": "Автоатаки Варвика дополнительно наносят <magicDamage><number of=\"OnHitDamage\">6–55 (Уровень 1–18) (+10% силы умений) (+15% доп. силы атаки)</number> магического урона</magicDamage> при попадании.<br><br>Если у Варвика осталось менее <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> здоровья, он также восстанавливает себе <healing>здоровье в размере <number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> от урона, нанесенного <keywordMajor>Вечной жаждой</keywordMajor></healing>. Если у Варвика осталось менее <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> здоровья, эффективность лечения увеличивается до <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">250%</number> от нанесенного урона</healing>.",
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "APRatio": [
+                    0.1
+                ],
+                "EmpoweredHealingRatio": [
+                    2.5
+                ],
+                "EmpoweredHealingThreshold": [
+                    0.25
+                ],
+                "HealingRatio": [
+                    1
+                ],
+                "HealingThreshold": [
+                    0.5
+                ],
+                "HealthRestoreSlushTime": [
+                    1.55
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "6–55 (Уровень 1–18) (+10% силы умений) (+15% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                8.88235,
+                                11.7647,
+                                14.6471,
+                                17.5294,
+                                20.4118,
+                                23.2941,
+                                26.1765,
+                                29.0588,
+                                31.9412,
+                                34.8235,
+                                37.7059,
+                                40.5882,
+                                43.4706,
+                                46.3529,
+                                49.2353,
+                                52.1176,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% силы умений",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% доп. силы атаки",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EmpoweredHealingRatio": [
+                            3
+                        ]
+                    },
+                    "description": "Автоатаки Варвика дополнительно наносят 6–55 (Уровень 1–18) (+10% силы умений) (+15% доп. силы атаки) магического урона при попадании.\nЕсли у Варвика осталось менее 50% здоровья, он также восстанавливает себе здоровье в размере 100% от урона, нанесенного Вечной жаждой. Если у Варвика осталось менее 25% здоровья, эффективность лечения увеличивается до 300% от нанесенного урона.",
+                    "markup": "Автоатаки Варвика дополнительно наносят <magicDamage><number of=\"OnHitDamage\">6–55 (Уровень 1–18) (+10% силы умений) (+15% доп. силы атаки)</number> магического урона</magicDamage> при попадании.<br><br>Если у Варвика осталось менее <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> здоровья, он также восстанавливает себе <healing>здоровье в размере <number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> от урона, нанесенного <keywordMajor>Вечной жаждой</keywordMajor></healing>. Если у Варвика осталось менее <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> здоровья, эффективность лечения увеличивается до <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">300%</number> от нанесенного урона</healing>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "WarwickQ",
+            "name": "Челюсти зверя",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Мана",
+            "range": [
+                365
+            ],
+            "summary": "Варвик бросается вперед и кусает цель, нанося урон от максимального запаса здоровья цели и восстанавливая себе здоровье в зависимости от нанесенного урона.",
+            "description": "Нажатие: Варвик совершает выпад вперед и кусает цель, нанося ей маг. урон в размере 120% силы атаки (+100% силы умений) плюс 6/7/8/9/10% от макс. здоровья и восстанавливая себе здоровье в размере 25/37.5/50/62.5/75% от нанесенного урона.\nУдерживание: Варвик совершает выпад вперед, хватается челюстями за цель и перепрыгивает ее, при этом следуя за целью, куда бы та ни переместилась. После этого он наносит такой же урон и лечится на ту же величину.",
+            "details": "Это умение накладывает эффекты при попадании и эффекты автоатак, но не может наносить критический урон.\nВо время выпада Варвик невосприимчив к эффектам смещения.",
+            "markup": "<tap>Нажатие:</tap> Варвик совершает выпад вперед и кусает цель, нанося ей <magicDamage>маг. урон в размере <number of=\"BaseBiteDamage\">120% силы атаки (+100% силы умений)</number> плюс <number of=\"TargetPercentHPDamage\" unit=\"%\">6/7/8/9/10%</number> от макс. здоровья</magicDamage> и восстанавливая себе <healing>здоровье в размере <number of=\"LifestealPercent\" unit=\"%\">25/37.5/50/62.5/75%</number> от нанесенного урона</healing>.<br><br><hold>Удерживание:</hold> Варвик совершает выпад вперед, хватается челюстями за цель и перепрыгивает ее, при этом следуя за целью, куда бы та ни переместилась. После этого он наносит такой же урон и лечится на ту же величину.",
+            "levelUp": [
+                {
+                    "name": "Лечение",
+                    "text": "25/37.5/50/62.5/75%"
+                },
+                {
+                    "name": "Урон от % здоровья",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BiteZoneLength": [
+                    450
+                ],
+                "CheatLength": [
+                    200
+                ],
+                "CheatLengthMoveBlock": [
+                    300
+                ],
+                "HPDamageCap": [
+                    150,
+                    165,
+                    180,
+                    195,
+                    210
+                ],
+                "LifestealPercent": [
+                    25,
+                    37.5,
+                    50,
+                    62.5,
+                    75
+                ],
+                "QCastRangeOverride": [
+                    425
+                ],
+                "TargetPercentHPDamage": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "120% силы атаки (+100% силы умений)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% силы атаки",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.5
+            ],
+            "castRange": [
+                365
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "WarwickW",
+            "name": "Кровавая охота",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickw.png",
+            "ranks": 5,
+            "cooldown": [
+                80,
+                70,
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Мана",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                3
+            ],
+            "range": [
+                4000
+            ],
+            "summary": "Варвик чует врагов, у которых осталось меньше 50% здоровья. Его скорость передвижения увеличивается при движении к раненым целям, а скорость атаки – при атаках на них. Если у них остается меньше 25% здоровья, он впадает в бешенство, и эти эффекты усиливаются втрое.",
+            "description": "Пассивно: Варвик чувствует чемпионов, у которых осталось менее 50% здоровья, и получает 35/42.5/50/57.5/65% скорости передвижения при движении к ним. Умения и автоатаки против врагов, у которых осталось менее 50% здоровья, увеличивают скорость атаки Варвика на 70/80/90/100/110%. Эти бонусы увеличиваются на 200% против врагов, у которых осталось менее 25% здоровья.\nАктивно: Варвик может кратковременно учуять всех врагов, получая пассивный эффект этого умения против ближайшего чемпиона на 8 сек. независимо от его здоровья. Если чемпионы не найдены, перезарядка этого умения сокращается на 30%.",
+            "details": "Варвик пассивно чувствует только тех врагов, у которых осталось менее 50% здоровья из-за его союзников.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> Варвик чувствует чемпионов, у которых осталось менее 50% здоровья, и получает <speed><number of=\"PassiveMSBonus\" unit=\"%\">35/42.5/50/57.5/65%</number> скорости передвижения</speed> при движении к ним. Умения и автоатаки против врагов, у которых осталось менее 50% здоровья, увеличивают <speed>скорость атаки</speed> Варвика на <speed><number of=\"PassiveASBonus\" unit=\"%\">70/80/90/100/110%</number></speed>. Эти бонусы увеличиваются на 200% против врагов, у которых осталось менее 25% здоровья.<br><br><spellActive>Активно:</spellActive> Варвик может кратковременно учуять всех врагов, получая пассивный эффект этого умения против ближайшего чемпиона на 8 сек. независимо от его здоровья. Если чемпионы не найдены, перезарядка этого умения сокращается на 30%.",
+            "levelUp": [
+                {
+                    "name": "Скорость передвижения",
+                    "text": "35/42.5/50/57.5/65%"
+                },
+                {
+                    "name": "Скорость атаки",
+                    "text": "70/80/90/100/110%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "80/70/60/50/40"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "Duration": [
+                    8
+                ],
+                "FirstHPThreshold": [
+                    0.5
+                ],
+                "MSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "MoveSpeedBonus": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "NoTargetCDReduction": [
+                    0.7
+                ],
+                "PassiveASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "PassiveASDuration": [
+                    1.25
+                ],
+                "PassiveMSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "SecondHPThreshold": [
+                    0.25
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                4000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WarwickE",
+            "name": "Первобытный вой",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwicke.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                375
+            ],
+            "summary": "В течение 2,5 сек. Варвик получает меньше урона. По окончании действия умения или при повторном использовании Варвик издает вой, заставляя ближайших врагов бежать в страхе в течение 1 сек.",
+            "description": "Варвик получает на 35/40/45/50/55% меньше урона в течение 2.75 сек. После он воет, пугая врагов поблизости на 1 сек. Варвик может повторно применить это умение, чтобы завершить его преждевременно.",
+            "markup": "Варвик получает на <number of=\"DRAmount\" unit=\"%\">35/40/45/50/55%</number> меньше урона в течение <number of=\"DRDuration\">2.75</number> сек. После он воет, <status>пугая</status> врагов поблизости на <number of=\"FearDuration\">1</number> сек. Варвик может <recast>повторно применить</recast> это умение, чтобы завершить его преждевременно.",
+            "levelUp": [
+                {
+                    "name": "Уменьшение урона",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "DRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "DRDuration": [
+                    2.75
+                ],
+                "DRDurationTooltipOnly": [
+                    2.5
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "RecastDelay": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DRAmount": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "Варвик получает на 40/45/50/55/60% меньше урона в течение 2.75 сек. После он воет, пугая врагов поблизости на 1 сек. Варвик может повторно применить это умение, чтобы завершить его преждевременно.",
+                    "markup": "Варвик получает на <number of=\"DRAmount\" unit=\"%\">40/45/50/55/60%</number> меньше урона в течение <number of=\"DRDuration\">2.75</number> сек. После он воет, <status>пугая</status> врагов поблизости на <number of=\"FearDuration\">1</number> сек. Варвик может <recast>повторно применить</recast> это умение, чтобы завершить его преждевременно."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                375
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "WarwickR",
+            "name": "Бесконечная жестокость",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                25000
+            ],
+            "summary": "Варвик бросается в выбранном направлении (дальность рывка зависит от скорости передвижения) и парализует первого чемпиона на пути на 1.5 сек.",
+            "description": "Варвик прыгает на большое расстояние, которое зависит от его скорости передвижения. Столкнувшись с чемпионом, он подавляет его на 1.5 сек. В течение этого времени Варвик атакует цель 3 раза, нанося 175/350/525 (+167% доп. силы атаки) магического урона. Варвик восстанавливает здоровье в размере 100% от всего урона, нанесенного во время действия умения.",
+            "details": "На протяжении действия это умение 3 раза накладывает эффекты при попадании и эффекты автоатак. При этом оно не может наносить критический урон.\nЭто умение сбивает с ног врагов.",
+            "markup": "Варвик прыгает на большое расстояние, которое зависит от его <speed>скорости передвижения</speed>. Столкнувшись с чемпионом, он <status>подавляет</status> его на <number of=\"RDuration\">1.5</number> сек. В течение этого времени Варвик атакует цель 3 раза, нанося <magicDamage><number of=\"DamageCumulative\">175/350/525 (+167% доп. силы атаки)</number> магического урона</magicDamage>. Варвик восстанавливает <healing>здоровье в размере 100% от всего урона</healing>, нанесенного во время действия умения.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "110/90/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCumulative": {
+                    "text": "175/350/525 (+167% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "167% доп. силы атаки",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Самолечение",
+        "Дуэлянт"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01529
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

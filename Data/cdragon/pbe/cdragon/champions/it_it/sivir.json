@@ -1,0 +1,890 @@
+{
+    "id": 15,
+    "alias": "Sivir",
+    "name": "Sivir",
+    "title": "la signora delle battaglie",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/15.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 104,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 160,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SivirPassive",
+            "name": "Gioco di gambe",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_passive.png",
+            "ranks": 1,
+            "summary": "Sivir guadagna un'accelerazione alla velocità di movimento quando attacca un campione nemico.",
+            "description": "Gli attacchi base e le abilità di Sivir le forniscono un aumento momentaneo di 55/60/65/70/75 (Livello 1/6/11/16/18) velocità di movimento che decresce col tempo per 1.5 secondi quando infliggono danni ai campioni nemici.",
+            "markup": "Gli attacchi base e le abilità di Sivir le forniscono un aumento momentaneo di <speed><number of=\"FlatMS\">55/60/65/70/75 (Livello 1/6/11/16/18)</number> velocità di movimento</speed> che decresce col tempo per <number of=\"HasteDuration\">1.5</number> secondi quando infliggono danni ai campioni nemici.<br>",
+            "values": {
+                "HasteDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatMS": {
+                    "text": "55/60/65/70/75 (Livello 1/6/11/16/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                65,
+                                65,
+                                65,
+                                65,
+                                65,
+                                70,
+                                70,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SivirQ",
+            "name": "Lama boomerang",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Sivir scaglia la sua lama a croce come un boomerang, infliggendo danni sia all'andata che al ritorno.",
+            "description": "Sivir scaglia la sua lama a croce come un boomerang, infliggendo 60/85/110/135/160 (+60% potere magico) (+70% attacco fisico bonus) (+24/34/44/54/64 × probabilità di colpo critico) (+24% potere magico × probabilità di colpo critico) (+28% attacco fisico bonus × probabilità di colpo critico) a tutti i nemici che attraversa. Colpire i non campioni riduce i danni ai bersagli successivi, fino a un minimo di 40%.",
+            "details": "La riduzione dei danni si azzera al ritorno dell'arma.\nI danni crescono con la probabilità di critico e i danni critici, con un 40% dell'efficacia.\nIl tempo di lancio diminuisce con la velocità d'attacco",
+            "markup": "Sivir scaglia la sua lama a croce come un boomerang, infliggendo <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% potere magico) (+70% attacco fisico bonus) (+24/34/44/54/64 × probabilità di colpo critico) (+24% potere magico × probabilità di colpo critico) (+28% attacco fisico bonus × probabilità di colpo critico)</number></physicalDamage> a tutti i nemici che attraversa. Colpire i non campioni riduce i danni ai bersagli successivi, fino a un minimo di <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Costo in mana",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "CritRatio": [
+                    0.4
+                ],
+                "FallOffMinimum": [
+                    0.4
+                ],
+                "FallOffRatio": [
+                    0.15
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.5
+                ],
+                "QBaseCastTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritScaling": {
+                    "text": "40% × probabilità di colpo critico",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "40% × probabilità di colpo critico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PreCritDamage": {
+                    "text": "60/85/110/135/160 (+60% potere magico) (+70% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% attacco fisico bonus",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% potere magico) (+70% attacco fisico bonus) (+24/34/44/54/64 × probabilità di colpo critico) (+24% potere magico × probabilità di colpo critico) (+28% attacco fisico bonus × probabilità di colpo critico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-24% potere magico × probabilità di colpo critico",
+                            "values": [
+                                -0.24
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "48% potere magico × probabilità di colpo critico",
+                            "values": [
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% attacco fisico bonus",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-28% attacco fisico bonus × probabilità di colpo critico",
+                            "values": [
+                                -0.28
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "56% attacco fisico bonus × probabilità di colpo critico",
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-24/-34/-44/-54/-64 × probabilità di colpo critico",
+                            "values": [
+                                -24,
+                                -34,
+                                -44,
+                                -54,
+                                -64
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "48/68/88/108/128 × probabilità di colpo critico",
+                            "values": [
+                                24,
+                                34,
+                                44,
+                                54,
+                                64
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/85/110/135/160 (+80% potere magico) (+70% attacco fisico bonus) (+24/34/44/54/64 × probabilità di colpo critico) (+32% potere magico × probabilità di colpo critico) (+28% attacco fisico bonus × probabilità di colpo critico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% potere magico",
+                                    "values": [
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-32% potere magico × probabilità di colpo critico",
+                                    "values": [
+                                        -0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "64% potere magico × probabilità di colpo critico",
+                                    "values": [
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% attacco fisico bonus",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-28% attacco fisico bonus × probabilità di colpo critico",
+                                    "values": [
+                                        -0.28
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "56% attacco fisico bonus × probabilità di colpo critico",
+                                    "values": [
+                                        0.28
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-24/-34/-44/-54/-64 × probabilità di colpo critico",
+                                    "values": [
+                                        -24,
+                                        -34,
+                                        -44,
+                                        -54,
+                                        -64
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "48/68/88/108/128 × probabilità di colpo critico",
+                                    "values": [
+                                        24,
+                                        34,
+                                        44,
+                                        54,
+                                        64
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir scaglia la sua lama a croce come un boomerang, infliggendo 60/85/110/135/160 (+80% potere magico) (+70% attacco fisico bonus) (+24/34/44/54/64 × probabilità di colpo critico) (+32% potere magico × probabilità di colpo critico) (+28% attacco fisico bonus × probabilità di colpo critico) a tutti i nemici che attraversa. Colpire i non campioni riduce i danni ai bersagli successivi, fino a un minimo di 40%.",
+                    "markup": "Sivir scaglia la sua lama a croce come un boomerang, infliggendo <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+80% potere magico) (+70% attacco fisico bonus) (+24/34/44/54/64 × probabilità di colpo critico) (+32% potere magico × probabilità di colpo critico) (+28% attacco fisico bonus × probabilità di colpo critico)</number></physicalDamage> a tutti i nemici che attraversa. Colpire i non campioni riduce i danni ai bersagli successivi, fino a un minimo di <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SivirQMissile",
+                    "speed": 1450,
+                    "width": 90,
+                    "castRange": [
+                        1250
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SivirW",
+            "name": "Colpo di rimbalzo",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                20
+            ],
+            "summary": "I prossimi attacchi base di Sivir ottengono velocità d'attacco aggiuntiva e rimbalzano verso i bersagli vicini, infliggendo danni ridotti quando rimbalzano.",
+            "description": "Per i prossimi 4 secondi, Sivir ottiene 20/25/30/35/40% velocità d'attacco e i suoi auto-attacchi sono potenziati e rimbalzano sui nemici circostanti, infliggendo 40/42.5/45/47.5/50% attacco fisico danni fisici a ogni rimbalzo fino a 8 rimbalzi.\nQuesti rimbalzi infliggono colpi critici se lo fa l'attacco che li genera.",
+            "details": "I rimbalzi daranno priorità ai nuovi bersagli prima di tornare ai bersagli già colpiti. Può colpire ciascun bersaglio fino a un massimo di due volte.\nI rimbalzi infliggono un 65% dei danni ai minion.\nQuesta abilità porta a termine un'esecuzione contro i minion con la salute bassa.",
+            "markup": "Per i prossimi <number of=\"BuffDuration\">4</number> secondi, Sivir ottiene <attackSpeed><number of=\"RicochetAttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> velocità d'attacco</attackSpeed> e i suoi auto-attacchi sono potenziati e rimbalzano sui nemici circostanti, infliggendo <physicalDamage><number of=\"BounceDamage\">40/42.5/45/47.5/50% attacco fisico</number> danni fisici</physicalDamage> a ogni rimbalzo fino a <number of=\"MaxBounces\">8</number> rimbalzi.<br><br>Questi rimbalzi infliggono colpi critici se lo fa l'attacco che li genera.",
+            "levelUp": [
+                {
+                    "name": "Velocità d'attacco",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Rapporto attacco fisico totale",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "BounceADRatio": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "BounceAttacks": [
+                    3
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "MaxBounces": [
+                    8
+                ],
+                "MinionDamageMod": [
+                    0.65
+                ],
+                "RicochetAttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BounceDamage": {
+                    "text": "40/42.5/45/47.5/50% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/42.5/45/47.5/50% attacco fisico",
+                            "values": [
+                                0.4,
+                                0.425,
+                                0.45,
+                                0.475,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FirstTargetDamage": {
+                    "text": "100% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "420/440/460/480/500% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "420/440/460/480/500% attacco fisico",
+                            "values": [
+                                4.2,
+                                4.4,
+                                4.6,
+                                4.8,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "SivirE",
+            "name": "Scudo incantato",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Crea una barriera magica che blocca una singola abilità nemica lanciata su Sivir. Ottiene salute e un aumento di velocità di movimento se un'abilità viene bloccata.",
+            "description": "Sivir crea per 1.5 secondo/i una barriera magica che blocca la prossima abilità nemica. Se un'abilità viene bloccata, Sivir recupera 60/65/70/75/80% attacco fisico (+50% potere magico) salute e attiva Gioco di gambe.",
+            "details": "Questo scudo blocca sia le abilità dei campioni che quelle degli oggetti.",
+            "markup": "Sivir crea per <number of=\"SpellShieldDuration\">1.5</number> secondo/i una barriera magica che blocca la prossima abilità nemica. Se un'abilità viene bloccata, Sivir recupera <healing><number of=\"TotalHeal\">60/65/70/75/80% attacco fisico (+50% potere magico)</number> salute</healing> e attiva Gioco di gambe.",
+            "levelUp": [
+                {
+                    "name": "Rapporto attacco fisico totale",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "24/22.5/21/19.5/18"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.5
+                ],
+                "HealRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "SpellShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "60/65/70/75/80% attacco fisico (+50% potere magico)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/65/70/75/80% attacco fisico",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "60/65/70/75/80% attacco fisico (+120% potere magico)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "60/65/70/75/80% attacco fisico",
+                                    "values": [
+                                        0.6,
+                                        0.65,
+                                        0.7,
+                                        0.75,
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% potere magico",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir crea per 1.5 secondo/i una barriera magica che blocca la prossima abilità nemica. Se un'abilità viene bloccata, Sivir recupera 60/65/70/75/80% attacco fisico (+120% potere magico) salute e attiva Gioco di gambe.",
+                    "markup": "Sivir crea per <number of=\"SpellShieldDuration\">1.5</number> secondo/i una barriera magica che blocca la prossima abilità nemica. Se un'abilità viene bloccata, Sivir recupera <healing><number of=\"TotalHeal\">60/65/70/75/80% attacco fisico (+120% potere magico)</number> salute</healing> e attiva Gioco di gambe."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SivirR",
+            "name": "Caccia grossa",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Sivir conduce i suoi alleati in battaglia, conferendo un bonus di velocità di movimento per un periodo di tempo. Inoltre, gli attacchi di Sivir riducono la ricarica delle sue abilità.",
+            "description": "Sivir motiva gli alleati vicini, conferendo loro 20/25/30% velocità di movimento per 8/10/12 secondo/i.\nGli attacchi di Sivir contro i campioni durante Caccia grossa riducono il tempo di ricarica delle sue abilità di base di 0.5 secondo/i.\nLe eliminazioni su nemici recentemente danneggiati ripristinano la durata della caccia.",
+            "markup": "Sivir motiva gli alleati vicini, conferendo loro <speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">20/25/30%</number> velocità di movimento</speed> per <number of=\"UltDuration\">8/10/12</number> secondo/i.<br><br>Gli attacchi di Sivir contro i campioni durante Caccia grossa riducono il tempo di ricarica delle sue abilità di base di <number of=\"AttackCooldownRefund\">0.5</number> secondo/i.<br><br>Le eliminazioni su nemici recentemente danneggiati ripristinano la durata della caccia.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Velocità di movimento massima",
+                    "text": "20/25/30%"
+                },
+                {
+                    "name": "Durata",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "AttackCooldownRefund": [
+                    0.5
+                ],
+                "AuraRange": [
+                    1000
+                ],
+                "BuffExtension": [
+                    8,
+                    10,
+                    12
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "HuntAttackSpeed": [
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "MaxMS": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MaxMSDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "MinMS": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "UltDuration": [
+                    8,
+                    10,
+                    12
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Effetto ad area",
+        "Auto-attacco"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02147
+        }
+    ],
+    "attack": {
+        "castTime": 0.192,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SivirBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SivirCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack4"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

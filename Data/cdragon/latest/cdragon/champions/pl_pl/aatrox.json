@@ -1,0 +1,829 @@
+{
+    "id": 266,
+    "alias": "Aatrox",
+    "name": "Aatrox",
+    "title": "Ostrze Darkinów",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/266.png",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 38,
+        "armorPerLevel": 4.8,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 114,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AatroxPassive",
+            "name": "Styl Siewcy Śmierci",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "Co pewien czas następny atak podstawowy Aatroxa zadaje dodatkowe obrażenia magiczne i leczy go zależnie od maksymalnego zdrowia celu.",
+            "description": "Ataki Aatroxa zadają dodatkowo obrażenia magiczne równe 4–10% (Poziom 1–18) maksymalnego zdrowia i leczą o 100% zadanych obrażeń. Wartość leczenia zmniejsza się do 25% przeciwko stworom. Ten efekt odnawia się przez 22–10 (Poziom 1–18) sek.\nTrafienia bohaterów i dużych potworów z dżungli atakami oraz umiejętnościami skracają czas odnowienia tego efektu o 2 sek. Trafienie krawędzią Ostrza Darkinów skraca czas odnowienia o 4 sek.",
+            "details": "Zadaje maksymalnie 100–320 (Poziom 1–18) pkt. obrażeń potworom.\nNawet jeśli Aatrox trafi umiejętnościami wiele celów, czas odnowienia zostanie skrócony tylko raz.",
+            "markup": "Ataki Aatroxa zadają dodatkowo <magicDamage>obrażenia magiczne równe <number of=\"PDamage\" times=\"100\" unit=\"%\">4–10% (Poziom 1–18)</number> maksymalnego zdrowia</magicDamage> i leczą o <healing><number of=\"PHealingRatio\" times=\"100\" unit=\"%\">100%</number> zadanych obrażeń</healing>. Wartość leczenia zmniejsza się do <number of=\"PHealingMinionMod\" times=\"100\" unit=\"%\">25%</number> przeciwko stworom. Ten efekt odnawia się przez <number of=\"PCooldown\">22–10 (Poziom 1–18)</number> sek.<br><br>Trafienia bohaterów i dużych potworów z dżungli atakami oraz umiejętnościami skracają czas odnowienia tego efektu o 2 sek. Trafienie krawędzią <spellName>Ostrza Darkinów</spellName> skraca czas odnowienia o 4 sek.",
+            "values": {
+                "PBonusAARange": [
+                    50
+                ],
+                "PChargeRate": [
+                    2
+                ],
+                "PDamageTADBonusLevel1": [
+                    0.15
+                ],
+                "PDamageTADBonusLevel18": [
+                    0.25
+                ],
+                "PDebuffDuration": [
+                    3
+                ],
+                "PHealShieldReduction": [
+                    0.4
+                ],
+                "PHealingMinionMod": [
+                    0.25
+                ],
+                "PHealingRatio": [
+                    1
+                ],
+                "PStructureCap": [
+                    100
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCap": {
+                    "text": "100–320 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                112.941,
+                                125.882,
+                                138.824,
+                                151.765,
+                                164.706,
+                                177.647,
+                                190.588,
+                                203.529,
+                                216.471,
+                                229.412,
+                                242.353,
+                                255.294,
+                                268.235,
+                                281.176,
+                                294.118,
+                                307.059,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "PCooldown": {
+                    "text": "22–10 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                21.2941,
+                                20.5882,
+                                19.8824,
+                                19.1765,
+                                18.4706,
+                                17.7647,
+                                17.0588,
+                                16.3529,
+                                15.6471,
+                                14.9412,
+                                14.2353,
+                                13.5294,
+                                12.8235,
+                                12.1176,
+                                11.4118,
+                                10.7059,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "PDamage": {
+                    "text": "4–10% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.0435294,
+                                0.0470588,
+                                0.0505882,
+                                0.0541176,
+                                0.0576471,
+                                0.0611765,
+                                0.0647059,
+                                0.0682353,
+                                0.0717647,
+                                0.0752941,
+                                0.0788235,
+                                0.0823529,
+                                0.0858824,
+                                0.0894118,
+                                0.0929412,
+                                0.0964706,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AatroxQ",
+            "name": "Ostrze Darkinów",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Darmowa",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox uderza mieczem, zadając obrażenia fizyczne. Może wykonać trzy zamachy ostrzem, a każdy z nich obejmie inny obszar.",
+            "description": "Aatrox uderza mieczem, zadając 10/25/40/55/70 (+60/67.5/75/82.5/90% obrażeń od ataku) pkt. obrażeń fizycznych. Jeśli trafi wrogów krawędzią, na krótko zostają oni podrzuceni i otrzymują 17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% obrażeń od ataku) pkt. obrażeń. Tę umiejętność można użyć ponownie dwukrotnie, a każde użycie zmienia kształt uderzenia i zadaje 25% więcej obrażeń od poprzedniego.",
+            "details": "Zadaje 55/60/65/70% (Poziom 1/6/11/16) pkt. obrażeń stworom.\nCzas działania podrzucenia przeciwko potworom jest dwa razy dłuższy i zadaje 25 pkt. dodatkowych obrażeń.",
+            "markup": "Aatrox uderza mieczem, zadając <physicalDamage><number of=\"QDamage\">10/25/40/55/70 (+60/67.5/75/82.5/90% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Jeśli trafi wrogów krawędzią, na krótko zostają oni <status>podrzuceni</status> i otrzymują <physicalDamage><number of=\"QEdgeDamage\">17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% obrażeń od ataku)</number> pkt. obrażeń</physicalDamage>. Tę umiejętność można <recast>użyć ponownie</recast> dwukrotnie, a każde użycie zmienia kształt uderzenia i zadaje 25% więcej obrażeń od poprzedniego.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Całkowity współczynnik obrażeń od ataku",
+                    "text": "60/67.5/75/82.5/90%"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "QExtensionTime": [
+                    4
+                ],
+                "QKnockupDuration": [
+                    0.25
+                ],
+                "QMonsterBonus": [
+                    25
+                ],
+                "QRampBonus": [
+                    0.25
+                ],
+                "QSweetSpotBonus": [
+                    0.75
+                ],
+                "QTotalADRatio": [
+                    0.6,
+                    0.675,
+                    0.75,
+                    0.825,
+                    0.9
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+60/67.5/75/82.5/90% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60/67.5/75/82.5/90% obrażeń od ataku",
+                            "values": [
+                                0.6,
+                                0.675,
+                                0.75,
+                                0.825,
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "QEdgeDamage": {
+                    "text": "17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                43.75,
+                                70,
+                                96.25,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105/118.13/131.25/144.38/157.5% obrażeń od ataku",
+                            "values": [
+                                1.05,
+                                1.18125,
+                                1.3125,
+                                1.44375,
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "QMinionDamage": {
+                    "text": "55/60/65/70% (Poziom 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "W",
+            "spell": "AatroxW",
+            "name": "Piekielne Łańcuchy",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "costText": "Darmowa",
+            "range": [
+                825
+            ],
+            "summary": "Aatrox uderza w ziemię, zadając obrażenia pierwszemu trafionemu wrogowi. Bohaterowie i duże potwory muszą szybko opuścić obszar trafienia, bo inaczej zostaną ściągnięci na jego środek i ponownie otrzymają obrażenia.",
+            "description": "Aatrox wystrzeliwuje łańcuch, spowalniając pierwszego trafionego wroga o 25/27.5/30/32.5/35% na 1.5 sek. i zadając 30/40/50/60/70 (+40% obrażeń od ataku) pkt. obrażeń fizycznych. Bohaterowie i duże potwory z dżungli muszą opuścić obszar trafienia w ciągu 1.5 sek., bo inaczej zostaną przyciągnięci do jego środka i ponownie otrzymają obrażenia o tej samej wartości.",
+            "details": "Zadaje podwójne obrażenia stworom.",
+            "markup": "Aatrox wystrzeliwuje łańcuch, <status>spowalniając</status> pierwszego trafionego wroga o <number of=\"WSlowPercentage\" times=\"-100\" unit=\"%\">25/27.5/30/32.5/35%</number> na <number of=\"WSlowDuration\">1.5</number> sek. i zadając <physicalDamage><number of=\"WDamage\">30/40/50/60/70 (+40% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Bohaterowie i duże potwory z dżungli muszą opuścić obszar trafienia w ciągu <number of=\"WSlowDuration\">1.5</number> sek., bo inaczej zostaną <status>przyciągnięci</status> do jego środka i ponownie otrzymają obrażenia o tej samej wartości.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "25/27.5/30/32.5/35%"
+                }
+            ],
+            "values": {
+                "WBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "WBonusADRatio": [
+                    0.4
+                ],
+                "WSlowDuration": [
+                    1.5
+                ],
+                "WSlowPercentage": [
+                    -0.25,
+                    -0.275,
+                    -0.3,
+                    -0.325,
+                    -0.35
+                ],
+                "WTotalADRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "30/40/50/60/70 (+40% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% obrażeń od ataku",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AatroxW",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AatroxE",
+            "name": "Doskok Umbry",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "costText": "Darmowa",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox biernie leczy się, gdy zadaje obrażenia wrogim bohaterom. Przy użyciu wykonuje doskok w wybranym kierunku.",
+            "description": "Biernie: Aatrox leczy się o 16% (+1.3% / 100 dodatkowego zdrowia) obrażeń zadawanych bohaterom.\nUżycie: Aatrox wykonuje doskok. Może użyć tej umiejętności, gdy przygotowuje inne umiejętności.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Aatrox leczy się o <lifeSteal><number of=\"TotalEVamp\" times=\"100\" unit=\"%\">16% (+1.3% / 100 dodatkowego zdrowia)</number></lifeSteal> obrażeń zadawanych bohaterom.<br><br><spellActive>Użycie:</spellActive> Aatrox wykonuje doskok. Może użyć tej umiejętności, gdy przygotowuje inne umiejętności.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "EBaseRechargeTime": [
+                    26,
+                    22,
+                    18,
+                    14,
+                    10
+                ],
+                "EBonusAD": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "EDashSpeed": [
+                    800
+                ],
+                "EDuration": [
+                    1.5
+                ],
+                "EMaxRange": [
+                    300
+                ],
+                "EMinRange": [
+                    75
+                ],
+                "EResistancePerAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ESpellVamp": [
+                    16
+                ],
+                "ESpellVampEmpowered": [
+                    16
+                ],
+                "EVampHPRatio": [
+                    0.013
+                ]
+            },
+            "formulas": {
+                "TotalEVamp": {
+                    "text": "16% (+1.3% / 100 dodatkowego zdrowia)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.3% / 100 dodatkowego zdrowia",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EBaseRechargeTime": [
+                            22,
+                            19,
+                            16,
+                            13,
+                            10
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AatroxR",
+            "name": "Zagłada Świata",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Darmowa",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox wyzwala swoją demoniczną postać, przestraszając pobliskie wrogie stwory i zyskując obrażenia od ataku, zwiększone leczenie oraz prędkość ruchu. Jeżeli weźmie udział w zabójstwie, ten efekt zostanie przedłużony.",
+            "description": "Aatrox ujawnia swoje demoniczne wcielenie, przestraszając pobliskie stwory na 3 sek. i zyskując 60/80/100% prędkości ruchu zanikającej w ciągu 10 sek. Ponadto zyskuje 20/30/40% obrażeń od ataku i zwiększa samoleczenie o 50/75/100% na czas trwania tej umiejętności.\nUdziały w zabójstwach bohaterów wydłużają czas trwania tego efektu o 5 sek. i odświeżają efekt prędkości ruchu.",
+            "details": "Czas trwania nie może być dłuższy niż 10 sek.",
+            "markup": "Aatrox ujawnia swoje demoniczne wcielenie, <status>przestraszając</status> pobliskie stwory na <number of=\"RMinionFearDuration\">3</number> sek. i zyskując <speed><number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number> prędkości ruchu</speed> zanikającej w ciągu <number of=\"RDuration\">10</number> sek. Ponadto zyskuje <scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">20/30/40%</number> obrażeń od ataku</scaleAD> i zwiększa <healing>samoleczenie o <number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number></healing> na czas trwania tej umiejętności.<br><br>Udziały w zabójstwach bohaterów wydłużają czas trwania tego efektu o <number of=\"RExtension\">5</number> sek. i odświeżają efekt <speed>prędkości ruchu</speed>.",
+            "levelUp": [
+                {
+                    "name": "Zwiększenie całkowitych obrażeń od ataku",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Zwiększenie leczenia",
+                    "text": "50/75/100%"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "60/80/100%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBonusADRange": [
+                    75
+                ],
+                "RChampionFearDuration": [
+                    1
+                ],
+                "RDuration": [
+                    10
+                ],
+                "RERechargeBonus": [
+                    0.5
+                ],
+                "RExtension": [
+                    5
+                ],
+                "RFXExtraDuration": [
+                    0.6
+                ],
+                "RFearRadius": [
+                    600
+                ],
+                "RHealingAmp": [
+                    0.5,
+                    0.75,
+                    1
+                ],
+                "RMinionFearDuration": [
+                    3
+                ],
+                "RMovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "RMovementSpeedBonus": [
+                    0.6,
+                    0.8,
+                    1
+                ],
+                "RPercentBloodWellToBoostToMax": [
+                    0.8
+                ],
+                "RSpeedMinDuration": [
+                    3
+                ],
+                "RTotalADAmp": [
+                    0.2,
+                    0.3,
+                    0.4
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RTotalADAmp": [
+                            0.3,
+                            0.425,
+                            0.55
+                        ]
+                    },
+                    "description": "Aatrox ujawnia swoje demoniczne wcielenie, przestraszając pobliskie stwory na 3 sek. i zyskując 60/80/100% prędkości ruchu zanikającej w ciągu 10 sek. Ponadto zyskuje 30/42.5/55% obrażeń od ataku i zwiększa samoleczenie o 50/75/100% na czas trwania tej umiejętności.\nUdziały w zabójstwach bohaterów wydłużają czas trwania tego efektu o 5 sek. i odświeżają efekt prędkości ruchu.",
+                    "markup": "Aatrox ujawnia swoje demoniczne wcielenie, <status>przestraszając</status> pobliskie stwory na <number of=\"RMinionFearDuration\">3</number> sek. i zyskując <speed><number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number> prędkości ruchu</speed> zanikającej w ciągu <number of=\"RDuration\">10</number> sek. Ponadto zyskuje <scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">30/42.5/55%</number> obrażeń od ataku</scaleAD> i zwiększa <healing>samoleczenie o <number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number></healing> na czas trwania tej umiejętności.<br><br>Udziały w zabójstwach bohaterów wydłużają czas trwania tego efektu o <number of=\"RExtension\">5</number> sek. i odświeżają efekt <speed>prędkości ruchu</speed>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Obrażenia ciągłe",
+        "Samoleczenie"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03074
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "AatroxCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxPassiveAttack",
+            "castTime": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

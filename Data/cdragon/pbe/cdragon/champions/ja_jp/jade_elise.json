@@ -1,0 +1,1144 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "エリス",
+    "title": "蜘蛛の女帝",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "蜘蛛の女帝",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "ヒト形態: スキルが命中すると休眠状態の幼体を獲得する。蜘蛛形態: 通常攻撃が追加魔法ダメージを与え、幼体が自身と一緒に攻撃する。",
+            "description": "ヒト形態: スキルが命中すると休眠状態の幼体を獲得する(最大2/3/4/5体)。\n蜘蛛形態: 通常攻撃が10/20/30/40 (+30% 魔力)の追加魔法ダメージを与え、獲得した幼体がそれぞれ周囲の敵に10/20/30/40 (+10% 魔力)の物理ダメージを与える。",
+            "details": "幼体は90–260 (レベル 1–18)の体力と30/50/70/90の物理防御、50/70/90/110の魔法防御を持ち、受ける範囲ダメージは75%に軽減される。",
+            "markup": "<keywordMajor>ヒト形態</keywordMajor>: スキルが命中すると休眠状態の<keywordMajor>幼体</keywordMajor>を獲得する(最大<scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus>体)。<br><br><keywordMajor>蜘蛛形態</keywordMajor>: 通常攻撃が<magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% 魔力)</number>の追加魔法ダメージ</magicDamage>を与え、獲得した<keywordMajor>幼体</keywordMajor>がそれぞれ周囲の敵に<physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% 魔力)</number>の物理ダメージ</physicalDamage>を与える。",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "神経毒/毒牙",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 マナ",
+            "range": [
+                615
+            ],
+            "summary": "ヒト形態: ダメージは敵の現在体力に応じて増加する。蜘蛛形態: 敵に向かって飛びかかる。対象の体力が低いほど大きなダメージを与える。",
+            "description": "ヒト形態: 「神経毒」を吐き出し、40/80/120/160/200に加えて対象の現在体力の8% (+3% / 100 魔力)にあたる魔法ダメージを与える。対象の体力に応じたダメージはモンスターに対しては60/120/180/240/300が上限となる。",
+            "details": "蜘蛛形態: 敵に向かって飛びかかり、60/110/160/210/260に加えて対象の減少体力の8% (+3% / 100 魔力)にあたる魔法ダメージを与える。対象の体力に応じたダメージはモンスターに対しては60/120/180/240/300が上限となる。",
+            "markup": "<keywordMajor>ヒト形態</keywordMajor>: 「神経毒」を吐き出し、<magicDamage><number of=\"BaseDamage\">40/80/120/160/200</number>に加えて対象の現在体力の<number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 魔力)</number>にあたる魔法ダメージ</magicDamage>を与える。対象の体力に応じたダメージはモンスターに対しては<scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus>が上限となる。",
+            "levelUp": [
+                {
+                    "name": "「神経毒」基本ダメージ",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "「神経毒」のモンスターへのダメージ上限",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "「毒牙」基本ダメージ",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "「毒牙」のモンスターへのダメージ上限",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 魔力",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% 対象の現在体力) (+0.03% 魔力 × 対象の現在体力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% 魔力 × 対象の現在体力",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% 対象の現在体力",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "毒牙/神経毒",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "敵に向かって飛びかかる。対象の体力が低いほど大きなダメージを与える。",
+                    "description": "蜘蛛形態: 敵に向かって飛びかかり、60/110/160/210/260に加えて対象の減少体力の8% (+3% / 100 魔力)にあたる魔法ダメージを与える。対象の体力に応じたダメージはモンスターに対しては60/120/180/240/300が上限となる。",
+                    "details": "ヒト形態: 「神経毒」を吐き出し、40/80/120/160/200に加えて対象の現在体力の8% (+3% / 100 魔力)にあたる魔法ダメージを与える。対象の体力に応じたダメージはモンスターに対しては60/120/180/240/300が上限となる。",
+                    "markup": "<keywordMajor>蜘蛛形態</keywordMajor>: 敵に向かって飛びかかり、<magicDamage><number of=\"BaseDamage\">60/110/160/210/260</number>に加えて対象の減少体力の<number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 魔力)</number>にあたる魔法ダメージ</magicDamage>を与える。対象の体力に応じたダメージはモンスターに対しては<scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus>が上限となる。",
+                    "levelUp": [
+                        {
+                            "name": "「神経毒」基本ダメージ",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "「神経毒」のモンスターへのダメージ上限",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "マナコスト",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "「毒牙」基本ダメージ",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "「毒牙」のモンスターへのダメージ上限",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 魔力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 魔力",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% 対象の減少体力) (+0.03% 魔力 × 対象の減少体力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% 魔力 × 対象の減少体力",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% 対象の減少体力",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "子蜘蛛爆弾/猛食",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 マナ",
+            "range": [
+                950
+            ],
+            "summary": "周囲の敵を追跡する、爆発する幼体を放つ。",
+            "description": "ヒト形態: 周囲の敵を追跡する幼体を召喚する。幼体は敵に接触するか3秒経過すると爆発し、75/125/175/225/275 (+80% 魔力)の魔法ダメージを与える。",
+            "details": "蜘蛛形態 自動効果: 幼体の攻撃速度が5/10/15/20/25%増加する。\n発動効果: 3秒間、自身と幼体の攻撃速度が60/80/100/120/140%増加する。「猛食」の効果時間中は、自身の通常攻撃と幼体の攻撃が、自身の体力を4 (+4% 魔力)回復する。",
+            "markup": "<keywordMajor>ヒト形態</keywordMajor>: 周囲の敵を追跡する幼体を召喚する。幼体は敵に接触するか<number of=\"TimeToExplode\">3</number>秒経過すると爆発し、<magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "「子蜘蛛爆弾」のダメージ",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "「子蜘蛛爆弾」のマナコスト",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "自動効果による幼体の攻撃速度増加率",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "「猛食」の攻撃速度",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "猛食",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "自動効果による幼体の攻撃速度が増加する。発動すると自身と幼体の攻撃速度が増加し、通常攻撃時に自身の体力が回復する。",
+                    "description": "蜘蛛形態 自動効果: 幼体の攻撃速度が5/10/15/20/25%増加する。\n発動効果: 3秒間、自身と幼体の攻撃速度が60/80/100/120/140%増加する。「猛食」の効果時間中は、自身の通常攻撃と幼体の攻撃が、自身の体力を4 (+4% 魔力)回復する。",
+                    "details": "ヒト形態: 周囲の敵を追跡する幼体を召喚する。幼体は敵に接触するか3秒経過すると爆発し、75/125/175/225/275 (+80% 魔力)の魔法ダメージを与える。",
+                    "markup": "<keywordMajor>蜘蛛形態</keywordMajor> <spellPassive>自動効果:</spellPassive> <keywordMajor>幼体</keywordMajor>の<attackSpeed>攻撃速度が<number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number></attackSpeed>増加する。<br><br><spellActive>発動効果:</spellActive> <number of=\"SpiderWDuration\">3</number>秒間、自身と<keywordMajor>幼体</keywordMajor>の<attackSpeed>攻撃速度が<number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number></attackSpeed>増加する。「猛食」の効果時間中は、自身の通常攻撃と幼体の攻撃が、自身の<healing>体力を<number of=\"TotalHealing\">4 (+4% 魔力)</number></healing>回復する。",
+                    "levelUp": [
+                        {
+                            "name": "「子蜘蛛爆弾」のダメージ",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "「子蜘蛛爆弾」のマナコスト",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "自動効果による幼体の攻撃速度増加率",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "「猛食」の攻撃速度",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% 魔力",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "繭化/蜘蛛の糸",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                1075
+            ],
+            "summary": "繭を放ち、最初に命中した敵をスタンさせる。対象がステルス状態でない場合は可視化する。",
+            "description": "ヒト形態: 繭を放ち、対象を1.5秒間スタンさせ、可視化する。",
+            "details": "繭化はインビジブル状態のユニットは可視化しない。",
+            "markup": "<keywordMajor>ヒト形態</keywordMajor>: 繭を放ち、対象を<number of=\"HumanEDuration\">1.5</number>秒間<status>スタン</status>させ、<status>可視化</status>する。",
+            "levelUp": [
+                {
+                    "name": "「繭化」のクールダウン",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "「蜘蛛の糸」のクールダウン",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "蜘蛛の糸/繭化",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "幼体とともに跳び上がって対象指定されなくなり、敵を頭上から襲う。",
+                    "description": "蜘蛛形態: 幼体とともに跳び上がって対象指定されなくなり、周囲の敵を可視化する。敵に対して再発動すると、その対象へ降下する。",
+                    "details": "ヒト形態: 繭を放ち、対象を1.5秒間スタンさせ、可視化する。",
+                    "markup": "<keywordMajor>蜘蛛形態</keywordMajor>: <keywordMajor>幼体</keywordMajor>とともに跳び上がって対象指定されなくなり、周囲の敵を可視化する。敵に対して<recast>再発動</recast>すると、その対象へ降下する。",
+                    "levelUp": [
+                        {
+                            "name": "「繭化」のクールダウン",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "「蜘蛛の糸」のクールダウン",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "蜘蛛形態",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "蜘蛛形態に変身する。通常攻撃が近接攻撃になり、移動速度が増加し、新たなスキルと休眠状態の幼体を獲得する。",
+            "description": "蜘蛛形態に変身して近接チャンピオンになる。通常攻撃時効果で10/20/30/40 (+30% 魔力)の追加魔法ダメージを与え、休眠状態の幼体を召喚する。幼体はそれぞれ、攻撃で10/20/30/40 (+10% 魔力)の物理ダメージを与える。",
+            "details": "ヒト形態に戻る。幼体は休眠状態になる。",
+            "markup": "<keywordMajor>蜘蛛形態</keywordMajor>に変身して近接チャンピオンになる。通常攻撃時効果で<magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% 魔力)</number>の追加魔法ダメージ</magicDamage>を与え、休眠状態の<keywordMajor>幼体</keywordMajor>を召喚する。幼体はそれぞれ、攻撃で<physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% 魔力)</number>の物理ダメージ</physicalDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "「蜘蛛形態」の攻撃力",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "幼体の攻撃力",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "幼体の最大数",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "幼体の物理防御",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "幼体の魔法防御",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "ヒト形態",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "ヒト形態に戻り、次の変身まで幼体を隠しておく。",
+                    "description": "ヒト形態に戻る。幼体は休眠状態になる。",
+                    "details": "蜘蛛形態に変身して近接チャンピオンになる。通常攻撃時効果で10/20/30/40 (+30% 魔力)の追加魔法ダメージを与え、休眠状態の幼体を召喚する。幼体はそれぞれ、攻撃で10/20/30/40 (+10% 魔力)の物理ダメージを与える。",
+                    "markup": "<keywordMajor>ヒト形態</keywordMajor>に戻る。<keywordMajor>幼体</keywordMajor>は休眠状態になる。",
+                    "levelUp": [
+                        {
+                            "name": "「蜘蛛形態」の攻撃力",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "幼体の攻撃力",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "幼体の最大数",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "幼体の物理防御",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "幼体の魔法防御",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "変身",
+        "バースト"
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

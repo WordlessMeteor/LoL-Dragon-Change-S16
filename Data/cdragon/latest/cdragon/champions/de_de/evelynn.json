@@ -1,0 +1,1021 @@
+{
+    "id": 28,
+    "alias": "Evelynn",
+    "name": "Evelynn",
+    "title": "Umarmung der Qual",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/28.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 642,
+        "healthPerLevel": 98,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 315,
+        "manaPerLevel": 42,
+        "manaRegen": 1.622,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EvelynnPassive",
+            "name": "Dämonenschatten",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_passive.png",
+            "ranks": 1,
+            "summary": "Wenn sie sich nicht im Kampf befindet, hüllt sich Evelynn in ihren Dämonenschatten. Der Dämonenschatten heilt Evelynn, wenn sie über wenig Leben verfügt und gewährt ihr ab Stufe 6 Camouflage.",
+            "description": "Nach 4 Sekunden, in denen sie nicht angreift oder Fähigkeiten benutzt hat, hüllt sich Evelynn in ihren Dämonenschatten. Der Dämonenschatten stellt 15–150 (Stufe 1–18) Leben pro Sekunde wieder her, wenn sie über weniger als 250–590 (Stufe 1–18) (+250% AP) Leben verfügt. Ab Stufe 6 erhält sie zusätzlich Camouflage.\nDurch Champions oder Türme erlittener Schaden entfernt den Dämonenschatten 1.5 Sekunden lang.",
+            "details": "Evelynn hüllt sich nach 4 Sekunden, in denen sie nicht angreift oder Fähigkeiten benutzt, in ihren Dämonenschatten. Der Dämonenschatten stellt 15–150 (Stufe 1–18) Leben pro Sekunde wieder her, wenn sie über weniger als 250–590 (Stufe 1–18) (+250% AP) Leben verfügt. Ab Stufe 6 erhält sie zusätzlich Camouflage.\nDer Dämonenschatten entfernt 1.5 Sekunden lang durch Champions oder Türme erlittenen Schaden.\nCamouflierte Einheiten können nicht gesehen werden, solange sich kein Champion innerhalb ihres Detektionsradius befindet.",
+            "markup": "Nach <number of=\"DemonShadeTimer\">4</number> Sekunden, in denen sie nicht angreift oder Fähigkeiten benutzt hat, hüllt sich Evelynn in ihren <keywordMajor>Dämonenschatten</keywordMajor>. Der <keywordMajor>Dämonenschatten</keywordMajor> stellt <healing><number of=\"HealPerSecondTOOLTIP\">15–150 (Stufe 1–18)</number> Leben pro Sekunde</healing> wieder her, wenn sie über weniger als <healing><number of=\"HealingThresholdTOOLTIP\">250–590 (Stufe 1–18) (+250% AP)</number> Leben</healing> verfügt. Ab Stufe 6 erhält sie zusätzlich <keywordStealth>Camouflage</keywordStealth>.<br><br>Durch Champions oder Türme erlittener Schaden entfernt den <keywordMajor>Dämonenschatten</keywordMajor> <number of=\"StealthDropTimer\">1.5</number> Sekunden lang.",
+            "values": {
+                "DemonShadeTimer": [
+                    4
+                ],
+                "StealthDropTimer": [
+                    1.5
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HealPerSecondTOOLTIP": {
+                    "text": "15–150 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                22.9412,
+                                30.8824,
+                                38.8235,
+                                46.7647,
+                                54.7059,
+                                62.6471,
+                                70.5882,
+                                78.5294,
+                                86.4706,
+                                94.4118,
+                                102.353,
+                                110.294,
+                                118.235,
+                                126.176,
+                                134.118,
+                                142.059,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "HealingThresholdTOOLTIP": {
+                    "text": "250–590 (Stufe 1–18) (+250% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                270,
+                                290,
+                                310,
+                                330,
+                                350,
+                                370,
+                                390,
+                                410,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                550,
+                                570,
+                                590
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% AP",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EvelynnQ",
+            "name": "Hassausbruch",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Evelynn schlägt mit ihren Peitschenschwingen zu und fügt der ersten getroffenen Einheit Schaden zu. Danach kann Evelynn nahe Gegner ein paar Mal mit Stacheln durchbohren.",
+            "description": "Evelynn schlägt mit ihrem Peitschenschwingen zu, was dem ersten getroffenen Gegner 25/30/35/40/45 (+25% AP) magischen Schaden zufügt und bewirkt, dass Evelynns nächste 3 Angriffe oder Fähigkeiten an dieser Einheit zusätzlich 15/25/35/45/55 (+25% AP) magischen Schaden verursachen. Evelynn kann diese Fähigkeit bis zu 3-mal reaktivieren.\nReaktivierung: Evelynn feuert eine Reihe Stacheln durch den nächstbefindlichen Gegner und fügt dabei allen getroffenen Gegnern 25/30/35/40/45 (+25% AP) magischen Schaden zu.",
+            "details": "Die Stacheln priorisieren das Ziel, das von Evelynn angegriffen wird.",
+            "markup": "Evelynn schlägt mit ihrem Peitschenschwingen zu, was dem ersten getroffenen Gegner <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% AP)</number> magischen Schaden</magicDamage> zufügt und bewirkt, dass Evelynns nächste 3 Angriffe oder Fähigkeiten an dieser Einheit zusätzlich <magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% AP)</number> magischen Schaden</magicDamage> verursachen. Evelynn kann diese Fähigkeit bis zu <number of=\"QStackCount\">3</number>-mal <recast>reaktivieren</recast>.<br><br><recast>Reaktivierung:</recast> Evelynn feuert eine Reihe Stacheln durch den nächstbefindlichen Gegner und fügt dabei allen getroffenen Gegnern <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% AP)</number> magischen Schaden</magicDamage> zu.",
+            "levelUp": [
+                {
+                    "name": "Schaden (Peitsche/Stachel)",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Zusätzlicher Schaden",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BonusDamageAPRatio": [
+                    0.25
+                ],
+                "BonusDamageBase": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "CooldownRefund": [
+                    0.5
+                ],
+                "FakeCD": [
+                    4
+                ],
+                "HateSpikeAPRatio": [
+                    0.25
+                ],
+                "HateSpikeBaseDamage": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "MissileBaseDamage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MonsterPercentRefund": [
+                    0
+                ],
+                "QStackCount": [
+                    3
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "25/30/35/40/45 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "15/25/35/45/55 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamageAPRatio": [
+                            0.4
+                        ],
+                        "BonusDamageBase": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "HateSpikeAPRatio": [
+                            0.35
+                        ],
+                        "HateSpikeBaseDamage": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamage": {
+                            "text": "35/45/55/65/75 (+35% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% AP",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalBonusDamage": {
+                            "text": "20/30/40/50/60 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Evelynn schlägt mit ihrem Peitschenschwingen zu, was dem ersten getroffenen Gegner 35/45/55/65/75 (+35% AP) magischen Schaden zufügt und bewirkt, dass Evelynns nächste 3 Angriffe oder Fähigkeiten an dieser Einheit zusätzlich 20/30/40/50/60 (+40% AP) magischen Schaden verursachen. Evelynn kann diese Fähigkeit bis zu 3-mal reaktivieren.\nReaktivierung: Evelynn feuert eine Reihe Stacheln durch den nächstbefindlichen Gegner und fügt dabei allen getroffenen Gegnern 35/45/55/65/75 (+35% AP) magischen Schaden zu.",
+                    "markup": "Evelynn schlägt mit ihrem Peitschenschwingen zu, was dem ersten getroffenen Gegner <magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% AP)</number> magischen Schaden</magicDamage> zufügt und bewirkt, dass Evelynns nächste 3 Angriffe oder Fähigkeiten an dieser Einheit zusätzlich <magicDamage><number of=\"TotalBonusDamage\">20/30/40/50/60 (+40% AP)</number> magischen Schaden</magicDamage> verursachen. Evelynn kann diese Fähigkeit bis zu <number of=\"QStackCount\">3</number>-mal <recast>reaktivieren</recast>.<br><br><recast>Reaktivierung:</recast> Evelynn feuert eine Reihe Stacheln durch den nächstbefindlichen Gegner und fügt dabei allen getroffenen Gegnern <magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% AP)</number> magischen Schaden</magicDamage> zu."
+                },
+                "URF": {
+                    "values": {
+                        "QStackCount": [
+                            10
+                        ]
+                    },
+                    "description": "Evelynn schlägt mit ihrem Peitschenschwingen zu, was dem ersten getroffenen Gegner 25/30/35/40/45 (+25% AP) magischen Schaden zufügt und bewirkt, dass Evelynns nächste 3 Angriffe oder Fähigkeiten an dieser Einheit zusätzlich 15/25/35/45/55 (+25% AP) magischen Schaden verursachen. Evelynn kann diese Fähigkeit bis zu 10-mal reaktivieren.\nReaktivierung: Evelynn feuert eine Reihe Stacheln durch den nächstbefindlichen Gegner und fügt dabei allen getroffenen Gegnern 25/30/35/40/45 (+25% AP) magischen Schaden zu.",
+                    "markup": "Evelynn schlägt mit ihrem Peitschenschwingen zu, was dem ersten getroffenen Gegner <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% AP)</number> magischen Schaden</magicDamage> zufügt und bewirkt, dass Evelynns nächste 3 Angriffe oder Fähigkeiten an dieser Einheit zusätzlich <magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% AP)</number> magischen Schaden</magicDamage> verursachen. Evelynn kann diese Fähigkeit bis zu <number of=\"QStackCount\">10</number>-mal <recast>reaktivieren</recast>.<br><br><recast>Reaktivierung:</recast> Evelynn feuert eine Reihe Stacheln durch den nächstbefindlichen Gegner und fügt dabei allen getroffenen Gegnern <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% AP)</number> magischen Schaden</magicDamage> zu."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "EvelynnQDebuffCircleMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "EvelynnQLineMissile",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 3000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EvelynnW",
+            "name": "Tödliche Verlockung",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "summary": "Evelynn belegt ihr Ziel mit einem Fluch, wodurch ihr nächster Angriff oder ihre nächste gewirkte Fähigkeit nach einer Verzögerung ihr Ziel bezaubert und seine Magieresistenz verringert.",
+            "description": "Evelynn markiert 5 Sekunden lang einen Champion oder ein Monster. Wenn Evelynn das Ziel mit einem Angriff oder einer Fähigkeit trifft, entfernt sie die Markierung, erstattet ihre Kosten zurück und verlangsamt das Ziel 0.75 Sekunden lang um 45%.\nWenn die Markierung mindestens 2,5 Sekunden lang anhält, hat das Entfernen zusätzliche Effekte:\n• Gegen Champions: Bezaubert sie 1.25/1.5/1.75/2/2.25 Sekunde(n) lang und entfernt 4 Sekunden lang 35/37.5/40/42.5/45% Magieresistenz.\n• Gegen Monster: Bezaubert sie 3/3.25/3.5/3.75/4 Sekunden lang und fügt ihnen 250/300/350/400/450 (+60% AP) magischen Schaden zu.",
+            "details": "Der Einsatz dieser Fähigkeit lässt Evelynn nicht aus ihrem Dämonenschatten hervortreten.",
+            "markup": "Evelynn markiert 5 Sekunden lang einen Champion oder ein Monster. Wenn Evelynn das Ziel mit einem Angriff oder einer Fähigkeit trifft, entfernt sie die Markierung, erstattet ihre Kosten zurück und <status>verlangsamt</status> das Ziel <number of=\"SlowDuration\">0.75</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number>.<br><br>Wenn die Markierung mindestens 2,5 Sekunden lang anhält, hat das Entfernen zusätzliche Effekte:<li>Gegen Champions: <status>Bezaubert</status> sie <number of=\"CharmDuration\">1.25/1.5/1.75/2/2.25</number> Sekunde(n) lang und entfernt <number of=\"ShredDuration\">4</number> Sekunden lang <scaleMR><number of=\"MRShred\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number> Magieresistenz</scaleMR>.<li>Gegen Monster: <status>Bezaubert</status> sie <number of=\"MonsterCharm\">3/3.25/3.5/3.75/4</number> Sekunden lang und fügt ihnen <magicDamage><number of=\"MonsterDamageTotalTOOLTIP\">250/300/350/400/450 (+60% AP)</number> magischen Schaden</magicDamage> zu.",
+            "levelUp": [
+                {
+                    "name": "Dauer von Bezaubern",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Bezauberungsdauer gegen Monster",
+                    "text": "3/3.25/3.5/3.75/4"
+                },
+                {
+                    "name": "Magieresistenzverringerung",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "Schaden an Monstern",
+                    "text": "250/300/350/400/450"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Reichweite",
+                    "text": "1200/1300/1400/1500/1600"
+                }
+            ],
+            "values": {
+                "ActualCD": [
+                    15,
+                    14,
+                    13,
+                    12,
+                    11
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CharmDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "MRShred": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MonsterCharm": [
+                    3,
+                    3.25,
+                    3.5,
+                    3.75,
+                    4
+                ],
+                "MonsterDamage": [
+                    250,
+                    300,
+                    350,
+                    400,
+                    450
+                ],
+                "MonsterExtraCharm": [
+                    2
+                ],
+                "NonCharmSlowDuration": [
+                    1.5
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowAmount": [
+                    0.45
+                ],
+                "SlowDuration": [
+                    0.75
+                ],
+                "SlowDuringCharm": [
+                    -0.45
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MonsterDamageTotalTOOLTIP": {
+                    "text": "250/300/350/400/450 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                300,
+                                350,
+                                400,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "EvelynnWMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EvelynnE",
+            "name": "Peitschenschlag",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                210
+            ],
+            "summary": "Evelynn führt mit ihren Schwingen einen Peitschenschlag auf ihr Ziel aus und fügt ihm dabei Schaden zu. Danach ist ihr Lauftempo für kurze Zeit erhöht.",
+            "description": "Evelynn attackiert einen Gegner und fügt ihm magischen Schaden in Höhe von 60/90/120/150/180 plus 3% (+1.5% / 100 AP) des max. Lebens zu. Evelynn erhält 2 Sekunden lang 30/35/40/45/50% Lauftempo.\nBeim Übergang in den Dämonenschatten wird die Abklingzeit von „Peitschenschlag“ zurückgesetzt und die Fähigkeit verstärkt. Wenn diese Fähigkeit verstärkt ist, springt Evelynn zu ihrem Ziel und fügt ihm und allen Gegnern auf ihrem Weg magischen Schaden in Höhe von 80/120/160/200/240 plus 4% (+2.5% / 100 AP) des max. Lebens zu.",
+            "details": "Diese Fähigkeit löst Treffereffekte am anvisierten Gegner aus.",
+            "markup": "Evelynn attackiert einen Gegner und fügt ihm <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"BaseDamage\">60/90/120/150/180</number> plus <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">3% (+1.5% / 100 AP)</number> des max. Lebens zu. Evelynn erhält <number of=\"SpeedDuration\">2</number> Sekunden lang <speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> Lauftempo</speed>.<br><br>Beim Übergang in den <keywordMajor>Dämonenschatten</keywordMajor> wird die Abklingzeit von „Peitschenschlag“ zurückgesetzt und die Fähigkeit verstärkt. Wenn diese Fähigkeit verstärkt ist, springt Evelynn zu ihrem Ziel und fügt ihm und allen Gegnern auf ihrem Weg <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"EmpoweredDamage\">80/120/160/200/240</number> plus <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">4% (+2.5% / 100 AP)</number> des max. Lebens zu.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Verstärkter Schaden",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Lauftempo",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BasePercentHealth": [
+                    3
+                ],
+                "EmpoweredDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "EmpoweredPercentHealth": [
+                    4
+                ],
+                "MSDuration": [
+                    2
+                ],
+                "MonsterCap": [
+                    450
+                ],
+                "MonsterDamageCamp": [
+                    450
+                ],
+                "MoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedDuration": [
+                    2
+                ],
+                "TOOLTIP_ONLY": [
+                    0
+                ]
+            },
+            "formulas": {
+                "PercentHealthBaseTOOLTIP": {
+                    "text": "3% (+1.5% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 AP",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthEmpoweredTOOLTIP": {
+                    "text": "4% (+2.5% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% / 100 AP",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentHealth": [
+                            4
+                        ],
+                        "EmpoweredPercentHealth": [
+                            6
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHealthBaseTOOLTIP": {
+                            "text": "4% (+1.5% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 AP",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthEmpoweredTOOLTIP": {
+                            "text": "6% (+2.5% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2.5% / 100 AP",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Evelynn attackiert einen Gegner und fügt ihm magischen Schaden in Höhe von 60/90/120/150/180 plus 4% (+1.5% / 100 AP) des max. Lebens zu. Evelynn erhält 2 Sekunden lang 30/35/40/45/50% Lauftempo.\nBeim Übergang in den Dämonenschatten wird die Abklingzeit von „Peitschenschlag“ zurückgesetzt und die Fähigkeit verstärkt. Wenn diese Fähigkeit verstärkt ist, springt Evelynn zu ihrem Ziel und fügt ihm und allen Gegnern auf ihrem Weg magischen Schaden in Höhe von 80/120/160/200/240 plus 6% (+2.5% / 100 AP) des max. Lebens zu.",
+                    "markup": "Evelynn attackiert einen Gegner und fügt ihm <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"BaseDamage\">60/90/120/150/180</number> plus <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">4% (+1.5% / 100 AP)</number> des max. Lebens zu. Evelynn erhält <number of=\"SpeedDuration\">2</number> Sekunden lang <speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> Lauftempo</speed>.<br><br>Beim Übergang in den <keywordMajor>Dämonenschatten</keywordMajor> wird die Abklingzeit von „Peitschenschlag“ zurückgesetzt und die Fähigkeit verstärkt. Wenn diese Fähigkeit verstärkt ist, springt Evelynn zu ihrem Ziel und fügt ihm und allen Gegnern auf ihrem Weg <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"EmpoweredDamage\">80/120/160/200/240</number> plus <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">6% (+2.5% / 100 AP)</number> des max. Lebens zu."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                210
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EvelynnR",
+            "name": "Letzte Liebkosung",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Evelynn kann für kurze Zeit nicht anvisiert werden und dezimiert die Gegner im Bereich vor sich, bevor sie sich über eine große Strecke nach hinten teleportiert.",
+            "description": "Evelynn entfesselt ihre dämonische Energie, verursacht schweren Schaden, kann nicht länger anvisiert werden und teleportiert sich nach hinten. Sie verursacht 125/250/375 (+75% AP) magischen Schaden, der auf 300/600/900 (+180% AP) erhöht wird, wenn das Leben der Gegner unter 30 % Leben liegt. Bei Aktivierung wird für „Dämonenschatten“ eine Abklingzeit von 1,25 Sekunden ausgelöst.",
+            "details": "Einheiten, die nicht anvisiert werden können, ignorieren gegnerische Angriffe oder Fähigkeiten, solange sie nicht zuvor von ihnen getroffen wurden.",
+            "markup": "Evelynn entfesselt ihre dämonische Energie, verursacht schweren Schaden, kann nicht länger anvisiert werden und teleportiert sich nach hinten. Sie verursacht <magicDamage><number of=\"Damage\">125/250/375 (+75% AP)</number> magischen Schaden</magicDamage>, der auf <magicDamage><number of=\"CritDamage\">300/600/900 (+180% AP)</number></magicDamage> erhöht wird, wenn das Leben der Gegner unter <healing>30 % Leben</healing> liegt. Bei Aktivierung wird für „Dämonenschatten“ eine Abklingzeit von 1,25 Sekunden ausgelöst.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "125/250/375"
+                },
+                {
+                    "name": "Verstärkter Schaden",
+                    "text": "300/600/900"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    250,
+                    375
+                ],
+                "CritBonus": [
+                    1.4
+                ],
+                "CritMultiplier": [
+                    2.4
+                ],
+                "CritTreshold": [
+                    0.3
+                ],
+                "PassiveReset": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "300/600/900 (+180% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                600,
+                                900
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "180% AP",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "125/250/375 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                250,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "EvelynnRTrail",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Tarnung",
+        "Burst"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01668
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

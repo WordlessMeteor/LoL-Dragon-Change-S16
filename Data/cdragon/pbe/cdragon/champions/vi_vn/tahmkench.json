@@ -1,0 +1,865 @@
+{
+    "id": 223,
+    "alias": "TahmKench",
+    "name": "Tahm Kench",
+    "title": "Thủy Quái Đại Vương",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/223.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 4.7,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 103,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 325,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TahmKenchPassive",
+            "name": "Khẩu Vị Độc Đáo",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchp.png",
+            "ranks": 1,
+            "summary": "Đòn đánh của Tahm Kench chứa sức nặng của cơ thể khổng lồ của hắn, được tăng sát thương dựa trên máu tối đa. Gây sát thương lên kẻ địch sẽ cộng dồn Khẩu Vị Độc Đáo. Ở ba cộng dồng, hắn có thể dùng Đánh Chén lên tướng địch.",
+            "description": "Đòn đánh gây thêm 5–95 (Cấp độ 1–18) (+4% Máu cộng thêm) (+0.0125% SMPT × Máu cộng thêm) sát thương phép. Đối với tướng, đòn đánh tích cộng dồn Khẩu Vị Độc Đáo trong 5 giây, tối đa 3 cộng dồn.\nỞ 3 cộng dồn, Roi Lưỡi và Đánh Chén được cường hóa khi dùng trên tướng đó.",
+            "details": "Đòn đánh gây thêm 5–95 (Cấp độ 1–18) (+4% Máu cộng thêm) (+0.0125% SMPT × Máu cộng thêm) sát thương phép. Với tướng, chúng sẽ nhận một cộng dồn Khẩu Vị Độc Đáo trong5 giây, tối đa 3 lần.\nỞ 3 cộng dồn, Roi Lưỡi và Đánh Chén được cường hóa lên tướng đó.\nTỉ lệ tương dương với 1.25% mỗi 100 cộng thêm",
+            "markup": "Đòn đánh gây thêm <magicDamage><number of=\"TotalDamage\">5–95 (Cấp độ 1–18) (+4% Máu cộng thêm) (+0.0125% SMPT × Máu cộng thêm)</number> sát thương phép</magicDamage>. Đối với tướng, đòn đánh tích cộng dồn <spellName>Khẩu Vị Độc Đáo</spellName> trong <number of=\"Duration\">5</number> giây, tối đa <number of=\"MaxStacks\">3</number> cộng dồn.<br><br>Ở <number of=\"MaxStacks\">3</number> cộng dồn, <spellName>Roi Lưỡi</spellName> và <font color='#0bf7de'>Đánh Chén</font> được cường hóa khi dùng trên tướng đó.",
+            "values": {
+                "APRatioPer100BonusHP": [
+                    0.0125
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "PerStackDecayTimer": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "5–95 (Cấp độ 1–18) (+4% Máu cộng thêm) (+0.0125% SMPT × Máu cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% SMPT × Máu cộng thêm",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% Máu cộng thêm",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TahmKenchQ",
+            "name": "Roi Lưỡi",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                50,
+                46,
+                42,
+                38,
+                34
+            ],
+            "costText": "50/46/42/38/34 Năng Lượng",
+            "range": [
+                900
+            ],
+            "summary": "Tahm Kench quất lưỡi của hắn như một chiếc roi, gây sát thương và làm chậm đơn vị đầu tiên trúng phải và hồi máu cho hắn nếu quất trúng tướng địch.\nÁp dụng một cộng dồn Khẩu Vị Độc Đáo lên tướng địch. Nếu kẻ địch đã có sẵn 3 cộng dồn Khẩu Vị Độc Đáo, chúng sẽ bị làm choáng và tiêu thụ toàn bộ cộng dồn.",
+            "description": "Gây 75/120/165/210/255 (+100% SMPT) sát thương phép lên kẻ địch đầu tiên chạm phải và Làm Chậm chúng đi 50% trong 2 giây.\nKhi đánh trúng tướng, hồi máu cho Tahm Kench bằng 10/20/30/40/50 + 5/5.5/6/6.5/7% lượng Máu đã mất và đặt 1 cộng dồn Khẩu Vị Độc Đáo gây thêm 5–95 (Cấp độ 1–18) (+4% Máu cộng thêm) (+0.0125% SMPT × Máu cộng thêm) sát thương phép. Nếu tướng mục tiêu đã có 3 cộng dồn Khẩu Vị Độc Đáo, chúng sẽ bị Làm Choáng trong 1.5 giây, tiêu thụ hết cộng dồn.\nKích hoạt Đánh Chén trong khi đang quất roi lưỡi để nuốt chửng tướng địch đang có 3 cộng dồn Khẩu Vị Độc Đáo từ xa nếu trúng.",
+            "details": "Tầm của Roi Lưỡi tăng lên dựa theo kích cỡ của Tahm Kench",
+            "markup": "Gây <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+100% SMPT)</number> sát thương phép</magicDamage> lên kẻ địch đầu tiên chạm phải và <status>Làm Chậm</status> chúng đi <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> trong <number of=\"SlowDuration\">2</number> giây. <br><br>Khi đánh trúng tướng, hồi máu cho Tahm Kench bằng <healing><number of=\"BaseHeal\">10/20/30/40/50</number> + <number of=\"PercentHealthHealing\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7%</number> lượng Máu đã mất</healing> và đặt 1 cộng dồn <spellName>Khẩu Vị Độc Đáo</spellName> gây thêm <magicDamage><number of=\"TahmKenchPassive:TotalDamage\">5–95 (Cấp độ 1–18) (+4% Máu cộng thêm) (+0.0125% SMPT × Máu cộng thêm)</number> sát thương phép</magicDamage>. Nếu tướng mục tiêu đã có 3 cộng dồn <spellName>Khẩu Vị Độc Đáo</spellName>, chúng sẽ bị <status>Làm Choáng</status> trong <number of=\"StunDuration\">1.5</number> giây, tiêu thụ hết cộng dồn.<br><br>Kích hoạt <font color='#0bf7de'>Đánh Chén</font> trong khi đang quất roi lưỡi để nuốt chửng tướng địch đang có 3 cộng dồn <spellName>Khẩu Vị Độc Đáo</spellName> từ xa nếu trúng.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Hồi Máu",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Hồi Máu Dựa Trên Máu Đã Mất",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/46/42/38/34"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "BaseHeal": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "PercentHealthHealing": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TahmKenchPassive:TotalDamage": {
+                    "text": "5–95 (Cấp độ 1–18) (+4% Máu cộng thêm) (+0.0125% SMPT × Máu cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% SMPT × Máu cộng thêm",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% Máu cộng thêm",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TahmKenchQ",
+                    "speed": 2800,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TahmKenchW",
+            "name": "Du Ngoạn Thủy Vực",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchw.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Năng Lượng",
+            "range": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "summary": "Lặn xuống và tái xuất hiện tại vị trí chỉ định, gây sát thương và hất tung tất cả kẻ địch trong vùng.",
+            "description": "Lặn xuống và tái xuất hiện ở địa điểm chỉ định, gây 100/135/170/205/240 (+150% SMPT) sát thương phép và Hất Tung kẻ địch xung quanh trong 1 giây. Đánh trúng ít nhất một tướng địch sẽ hoàn trả 40/42.5/45/47.5/50% hồi chiêu và Năng Lượng tiêu hao.\nĐồng minh bị Đánh Chén có thể được đem đi cùng khi dịch chuyển (nhưng luôn có thể thoát ra sớm hơn).",
+            "details": "Kẻ địch sẽ không thấy chỗ đáp của bạn cho đến khi vận sức được 0.75 giây.\n'Chàng trai, thế giới này là một con sông, và ta là vua của nó. Chẳng có nơi nào là ta chưa từng đến; và chẳng có nơi nào là ta không thể đến.'",
+            "markup": "Lặn xuống và tái xuất hiện ở địa điểm chỉ định, gây <magicDamage><number of=\"TotalDamage\">100/135/170/205/240 (+150% SMPT)</number> sát thương phép</magicDamage> và <status>Hất Tung</status> kẻ địch xung quanh trong <number of=\"KnockUpDuration\">1</number> giây. Đánh trúng ít nhất một tướng địch sẽ hoàn trả <number of=\"ChampRefund\" times=\"100\" unit=\"%\">40/42.5/45/47.5/50%</number> hồi chiêu và <scaleMana>Năng Lượng tiêu hao</scaleMana>. <br><br>Đồng minh bị <font color='#0bf7de'>Đánh Chén</font> có thể được đem đi cùng khi dịch chuyển (nhưng luôn có thể thoát ra sớm hơn).",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "Tầm",
+                    "text": "1000/1050/1100/1150/1200"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/75/90/105/120"
+                },
+                {
+                    "name": "Hồi Chiêu Hoàn Trả",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "AoEDelayFromChannelStart": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "ChampRefund": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "ChannelTime": [
+                    1.35
+                ],
+                "EnemyWarningDelayFromChannelStart": [
+                    0.75
+                ],
+                "KnockUpDuration": [
+                    1
+                ],
+                "TotalTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+150% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% SMPT",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.35
+            ],
+            "castRange": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TahmKenchE",
+            "name": "Da Dày",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenche.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                2400
+            ],
+            "summary": "Nội Tại: Tahm Kench dự trữ một phần sát thương nhận vào, và hồi phục lại một phần lượng máu đó khi ra ngoài giao tranh.\nKích Hoạt: Chuyển tất cả sát thương dự trữ thành một lá chắn tạm thời.",
+            "description": "Nội Tại: 15/23/31/39/47% lượng sát thương Tahm Kench nhận vào được tích trữ bởi Da Dày của hắn, tăng lên 42/44/46/48/50% nếu có ít nhất 2 tướng địch xung quanh. Nếu Tahm Kench không nhận sát thương trong 4 giây, Da Dày sẽ được tiêu thụ để hồi máu cho Tahm Kench bằng 60–100% (Cấp độ 1–18) giá trị của nó.\nKích Hoạt: Chuyển hóa tất cả điểm Da Dày thành một Lá Chắn, tồn tại trong 2.5 giây.",
+            "details": "Máu Xám bị giới hạn ở mốc 300% Máu tối đa",
+            "markup": "<passive>Nội Tại:</passive> <number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">15/23/31/39/47%</number> lượng sát thương Tahm Kench nhận vào được tích trữ bởi <spellName>Da Dày</spellName> của hắn, tăng lên <number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number> nếu có ít nhất <number of=\"EnhancedThreshold\">2</number> tướng địch xung quanh. Nếu Tahm Kench không nhận sát thương trong <number of=\"OOCTimer\">4</number> giây, <spellName>Da Dày</spellName> sẽ được tiêu thụ để hồi máu cho Tahm Kench bằng <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (Cấp độ 1–18)</number> giá trị của nó. <br><br><active>Kích Hoạt:</active> Chuyển hóa tất cả điểm <spellName>Da Dày</spellName> thành một <shield>Lá Chắn</shield>, tồn tại trong <number of=\"ShieldDuration\">2.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "% Sát Thương lên Da Dày",
+                    "text": "15/23/31/39/47%"
+                },
+                {
+                    "name": "% Sát Thương chuyển thành Da Dày Cường Hóa",
+                    "text": "42/44/46/48/50%"
+                }
+            ],
+            "values": {
+                "EnhancedThreshold": [
+                    2
+                ],
+                "GreyHealthRatio": [
+                    0.15,
+                    0.23,
+                    0.31,
+                    0.39,
+                    0.47
+                ],
+                "GreyHealthRatioEnhanced": [
+                    0.42,
+                    0.44,
+                    0.46,
+                    0.48,
+                    0.5
+                ],
+                "MaxHPHealRatio": [
+                    0.1
+                ],
+                "OOCTimer": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ThresholdRadius": [
+                    2400
+                ]
+            },
+            "formulas": {
+                "GreyHealthHealingRatio": {
+                    "text": "60–100% (Cấp độ 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.6,
+                                0.623529,
+                                0.647059,
+                                0.670588,
+                                0.694118,
+                                0.717647,
+                                0.741176,
+                                0.764706,
+                                0.788235,
+                                0.811765,
+                                0.835294,
+                                0.858824,
+                                0.882353,
+                                0.905882,
+                                0.929412,
+                                0.952941,
+                                0.976471,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "GreyHealthMaximum": {
+                    "text": "300% Máu tối đa",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "300% Máu tối đa",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GreyHealthRatio": [
+                            0.23,
+                            0.29,
+                            0.35,
+                            0.41,
+                            0.47
+                        ],
+                        "OOCTimer": [
+                            2
+                        ]
+                    },
+                    "description": "Nội Tại: 23/29/35/41/47% lượng sát thương Tahm Kench nhận vào được tích trữ bởi Da Dày của hắn, tăng lên 42/44/46/48/50% nếu có ít nhất 2 tướng địch xung quanh. Nếu Tahm Kench không nhận sát thương trong 2 giây, Da Dày sẽ được tiêu thụ để hồi máu cho Tahm Kench bằng 60–100% (Cấp độ 1–18) giá trị của nó.\nKích Hoạt: Chuyển hóa tất cả điểm Da Dày thành một Lá Chắn, tồn tại trong 2.5 giây.",
+                    "markup": "<passive>Nội Tại:</passive> <number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">23/29/35/41/47%</number> lượng sát thương Tahm Kench nhận vào được tích trữ bởi <spellName>Da Dày</spellName> của hắn, tăng lên <number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number> nếu có ít nhất <number of=\"EnhancedThreshold\">2</number> tướng địch xung quanh. Nếu Tahm Kench không nhận sát thương trong <number of=\"OOCTimer\">2</number> giây, <spellName>Da Dày</spellName> sẽ được tiêu thụ để hồi máu cho Tahm Kench bằng <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (Cấp độ 1–18)</number> giá trị của nó. <br><br><active>Kích Hoạt:</active> Chuyển hóa tất cả điểm <spellName>Da Dày</spellName> thành một <shield>Lá Chắn</shield>, tồn tại trong <number of=\"ShieldDuration\">2.5</number> giây."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                2400
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TahmKenchRWrapper",
+            "name": "Đánh Chén",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchrwrapper.png",
+            "ranks": 3,
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                25000
+            ],
+            "summary": "Tahm Kench nuốt chửng một tướng trong vòng vài giây, gây sát thương phép nếu chúng là kẻ địch, và che chắn nếu họ là đồng minh.",
+            "description": "Tahm Kench nuốt chửng một tướng trong vòng vài giây. Hắn có thể Tái Kích Hoạt để nhả tướng đó ra.\nTướng Địch: Yêu cầu 3 cộng dồn Khẩu Vị Độc Đáo. Có thể bị nuốt tối đa 3 giây và nhận 100/250/400 (+15% (+7% / 100 SMPT) Máu Tối Đa của chúng) sát thương phép. Tahm Kench bị Làm Chậm 40% và bị Sa Lầy trong thời gian của hiệu ứng này.\nTướng Đồng Minh: Có thể bị nuốt tối đa 3 giây và nhận 650/800/950 (+100% SMPT) Lá Chắn giảm dần sau khi được nhả ra. Đồng minh có thể chọn thoát ra sớm hơn. Tahm Kench sẽ bị Sa Lầy trong thời gian của hiệu ứng này, nhưng có thể thi triển Du Ngoạn Thủy Vực và nhận thêm 60% Tốc Độ Di Chuyển trong 3 giây.",
+            "details": "Đồng minh có thể thấ thời gian kỹ năng này có thể được sử dụng cạnh thanh máu của bạn (kẻ địch không thể thấy).\nLá chắn giảm dần đi 200 mỗi giây.",
+            "markup": "Tahm Kench nuốt chửng một tướng trong vòng vài giây. Hắn có thể <recast>Tái Kích Hoạt</recast> để nhả tướng đó ra.<br><br><specialRules>Tướng Địch:</specialRules> Yêu cầu 3 cộng dồn <spellName>Khẩu Vị Độc Đáo</spellName>. Có thể bị nuốt tối đa <number of=\"EnemyDuration\">3</number> giây và nhận <magicDamage><number of=\"BaseDamage\">100/250/400</number> (+<number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">15% (+7% / 100 SMPT)</number> Máu Tối Đa của chúng) sát thương phép</magicDamage>. Tahm Kench bị <status>Làm Chậm</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> và bị <keywordName>Sa Lầy</keywordName> trong thời gian của hiệu ứng này.<br><br><specialRules>Tướng Đồng Minh:</specialRules> Có thể bị nuốt tối đa <number of=\"AllyDuration\">3</number> giây và nhận <shield><number of=\"TotalShield\">650/800/950 (+100% SMPT)</number> Lá Chắn</shield> giảm dần sau khi được nhả ra. Đồng minh có thể chọn thoát ra sớm hơn. Tahm Kench sẽ bị <status>Sa Lầy</status> trong thời gian của hiệu ứng này, nhưng có thể thi triển <keywordName>Du Ngoạn Thủy Vực</keywordName> và nhận thêm <speed><number of=\"AllySpeedAmount\" times=\"100\" unit=\"%\">60%</number> Tốc Độ Di Chuyển</speed> trong <number of=\"AllyDuration\">3</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "Lá chắn",
+                    "text": "650/800/950"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AllyDuration": [
+                    3
+                ],
+                "AllySpeedAmount": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    100,
+                    250,
+                    400
+                ],
+                "BasePercentHPDamage": [
+                    0.15
+                ],
+                "BaseShield": [
+                    650,
+                    800,
+                    950
+                ],
+                "CastTime": [
+                    0.25
+                ],
+                "DataCooldown": [
+                    120,
+                    100,
+                    80
+                ],
+                "DataManaCost": [
+                    100
+                ],
+                "EnemyDuration": [
+                    3
+                ],
+                "MinimumAllyDuration": [
+                    1
+                ],
+                "ShieldDecayPerSecond": [
+                    200
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SpitOutRangeAlly": [
+                    300
+                ],
+                "SpitOutRangeEnemy": [
+                    300
+                ]
+            },
+            "formulas": {
+                "CDCalc": {
+                    "text": "120/100/80",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                100,
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "15% (+7% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% / 100 SMPT",
+                            "values": [
+                                0.0007
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "650/800/950 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                650,
+                                800,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "TahmKenchR2",
+                    "name": "Nôn Ra",
+                    "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchr2.png",
+                    "ranks": 3,
+                    "range": [
+                        300
+                    ],
+                    "summary": "Tahm Kench nhổ mục tiêu vừa bị Đánh Chén ra",
+                    "description": "Tahm Kench nhổ mục tiêu vừa bị Đánh Chén ra",
+                    "castTime": 0,
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Khống Chế",
+        "Bảo Hộ Đồng Đội"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01249
+        },
+        {
+            "position": "TOP",
+            "share": 0.01002
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TahmKenchBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.38,
+            "totalTime": 1.519
+        },
+        {
+            "kind": "critical",
+            "spell": "TahmKenchCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

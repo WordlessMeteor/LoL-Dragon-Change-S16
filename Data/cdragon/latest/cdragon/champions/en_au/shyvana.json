@@ -1,0 +1,1399 @@
+{
+    "id": 102,
+    "alias": "Shyvana",
+    "name": "Shyvana",
+    "title": "the Half-Dragon",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/102.png",
+    "resource": "Fury",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 4,
+        "attackRange": 150,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 95,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 350,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ShyvanaPassive",
+            "name": "Scalemail",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_passive.png",
+            "ranks": 1,
+            "summary": "Takedowns on enemy champions, large minions, and large monsters grant Shyvana Scalemail stacks, improving her defenses.",
+            "description": "Takedowns on champions, large minions, and monsters earn Shyvana stacks of Scalemail , each stack grants Shyvana permanent 0.3 Armor and 0.3 Magic Resist.\nBonus Armor: 0.3 per stack\nBonus Magic Resist: 0.3 per stack",
+            "details": "Large monsters and siege minions grant 1 stack.\nChampions and Epic monsters grant 3 stacks.",
+            "markup": "Takedowns on champions, large minions, and monsters earn Shyvana stacks of <spellName>Scalemail </spellName>, each stack grants Shyvana permanent <scaleArmor><number of=\"BonusArmor\">0.3</number> Armor</scaleArmor> and <scaleMR><number of=\"BonusMagicResist\">0.3</number> Magic Resist</scaleMR>.<br><br><scaleArmor>Bonus Armor: <number of=\"Calc_Bonus_Armor\">0.3 per stack</number></scaleArmor><br><scaleMR>Bonus Magic Resist: <number of=\"Calc_Bonus_MR\">0.3 per stack</number></scaleMR>",
+            "values": {
+                "BonusArmor": [
+                    0.3
+                ],
+                "BonusMagicResist": [
+                    0.3
+                ],
+                "PassiveScale": [
+                    0.3
+                ],
+                "Stacks_Per_Buff_Monster": [
+                    1
+                ],
+                "Stacks_Per_Champion": [
+                    3
+                ],
+                "Stacks_Per_Epic_Monster": [
+                    3
+                ],
+                "Stacks_Per_Large_Monster": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_Bonus_Armor": {
+                    "text": "0.3 per stack",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.3 per stack",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Bonus_MR": {
+                    "text": "0.3 per stack",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.3 per stack",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusArmor": [
+                            1.2
+                        ],
+                        "BonusMagicResist": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Bonus_Armor": {
+                            "text": "1.2 per stack",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "1.2 per stack",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Bonus_MR": {
+                            "text": "0.8 per stack",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.8 per stack",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Takedowns on champions, large minions, and monsters earn Shyvana stacks of Scalemail , each stack grants Shyvana permanent 1.2 Armor and 0.8 Magic Resist.\nBonus Armor: 1.2 per stack\nBonus Magic Resist: 0.8 per stack",
+                    "markup": "Takedowns on champions, large minions, and monsters earn Shyvana stacks of <spellName>Scalemail </spellName>, each stack grants Shyvana permanent <scaleArmor><number of=\"BonusArmor\">1.2</number> Armor</scaleArmor> and <scaleMR><number of=\"BonusMagicResist\">0.8</number> Magic Resist</scaleMR>.<br><br><scaleArmor>Bonus Armor: <number of=\"Calc_Bonus_Armor\">1.2 per stack</number></scaleArmor><br><scaleMR>Bonus Magic Resist: <number of=\"Calc_Bonus_MR\">0.8 per stack</number></scaleMR>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ShyvanaQ",
+            "name": "Emberstrike",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "No Cost",
+            "range": [
+                25000
+            ],
+            "summary": "Shyvana's next attack strikes both the target and the surrounding area. This Ability can be recast. While in Dragon Form, it gains an additional recast, dealing massive damage to a single target.",
+            "description": "Passive: Shyvana's Attacks deal 1% (+1.1% / 100 bonus AD) max Health magic damage On-Hit and reduce this Ability's Cooldown by 0.5 seconds.\nActive: Shyvana's next Attack strikes the target and the surrounding area dealing 10/15/20/25/30 (+110% AD) (+30% AP) physical damage. This Ability may be Recast after an Attack or short delay within the next 4 seconds.\nDragon Form: Shyvana gains an additional Recast, causing her to bite the target of her next Attack dealing 15/22.5/30/37.5/45 (+165% AD) (+45% AP) true damage.",
+            "details": "Deals 10 additional damage to monsters.\nMaximum health damage does not affect structures and against non-champions has a minimum of 10 and maximum of 200.\nDragon Form's final Recast cannot critically strike.",
+            "markup": "<spellPassive>Passive:</spellPassive> Shyvana's Attacks deal <magicDamage><number of=\"Calc_Max_Health_Damage\" times=\"100\" unit=\"%\">1% (+1.1% / 100 bonus AD)</number> max Health magic damage</magicDamage> <OnHit> On-Hit</OnHit> and reduce this Ability's Cooldown by <number of=\"Cooldown_Reduction\">0.5</number> seconds.<br><br><spellActive>Active:</spellActive> Shyvana's next Attack strikes the target and the surrounding area dealing <physicalDamage><number of=\"Calc_Damage\">10/15/20/25/30 (+110% AD) (+30% AP)</number> physical damage</physicalDamage>. This Ability may be <recast>Recast</recast> after an Attack or short delay within the next <number of=\"RecastDuration\">4</number> seconds.<br><br><keywordMajor>Dragon Form:</keywordMajor> Shyvana gains an additional <recast>Recast</recast>, causing her to bite the target of her next Attack dealing <trueDamage><number of=\"Calc_Dragon_Form_Damage\">15/22.5/30/37.5/45 (+165% AD) (+45% AP)</number> true damage</trueDamage>.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Damage",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "Base_Damage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Bonus_Attack_Range": [
+                    50
+                ],
+                "Cooldown_Reduction": [
+                    0.5
+                ],
+                "Damage_AD_Ratio": [
+                    1.1
+                ],
+                "Damage_Monster_Bonus": [
+                    10
+                ],
+                "EnhanceDuration": [
+                    6
+                ],
+                "LockoutDuration": [
+                    1.5
+                ],
+                "Max_Health_AD_Ratio": [
+                    0.00011
+                ],
+                "Max_Health_Damage": [
+                    0.01
+                ],
+                "Q1Length": [
+                    450
+                ],
+                "Q2Radius": [
+                    275
+                ],
+                "RecastDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "Calc_Damage": {
+                    "text": "10/15/20/25/30 (+110% AD) (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% AD",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Dragon_Form_Damage": {
+                    "text": "15/22.5/30/37.5/45 (+165% AD) (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "165% AD",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Damage": {
+                    "text": "1% (+1.1% / 100 bonus AD)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.1% / 100 bonus AD",
+                            "values": [
+                                0.00011
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Monster_Maximum": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Monster_Minimum": {
+                    "text": "10",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Monster_Bonus": {
+                    "text": "10",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "{aee2a1e8}": {
+                    "text": "100%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage_AD_Ratio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage": {
+                            "text": "10/15/20/25/30 (+100% AD) (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% AD",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Dragon_Form_Damage": {
+                            "text": "15/22.5/30/37.5/45 (+150% AD) (+45% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        22.5,
+                                        30,
+                                        37.5,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "150% AD",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% AP",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive: Shyvana's Attacks deal 1% (+1.1% / 100 bonus AD) max Health magic damage On-Hit and reduce this Ability's Cooldown by 0.5 seconds.\nActive: Shyvana's next Attack strikes the target and the surrounding area dealing 10/15/20/25/30 (+100% AD) (+30% AP) physical damage. This Ability may be Recast after an Attack or short delay within the next 4 seconds.\nDragon Form: Shyvana gains an additional Recast, causing her to bite the target of her next Attack dealing 15/22.5/30/37.5/45 (+150% AD) (+45% AP) true damage.",
+                    "markup": "<spellPassive>Passive:</spellPassive> Shyvana's Attacks deal <magicDamage><number of=\"Calc_Max_Health_Damage\" times=\"100\" unit=\"%\">1% (+1.1% / 100 bonus AD)</number> max Health magic damage</magicDamage> <OnHit> On-Hit</OnHit> and reduce this Ability's Cooldown by <number of=\"Cooldown_Reduction\">0.5</number> seconds.<br><br><spellActive>Active:</spellActive> Shyvana's next Attack strikes the target and the surrounding area dealing <physicalDamage><number of=\"Calc_Damage\">10/15/20/25/30 (+100% AD) (+30% AP)</number> physical damage</physicalDamage>. This Ability may be <recast>Recast</recast> after an Attack or short delay within the next <number of=\"RecastDuration\">4</number> seconds.<br><br><keywordMajor>Dragon Form:</keywordMajor> Shyvana gains an additional <recast>Recast</recast>, causing her to bite the target of her next Attack dealing <trueDamage><number of=\"Calc_Dragon_Form_Damage\">15/22.5/30/37.5/45 (+150% AD) (+45% AP)</number> true damage</trueDamage>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "W",
+            "spell": "ShyvanaW",
+            "name": "Inferno Aegis",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.25,
+                11.5,
+                10.75,
+                10
+            ],
+            "costText": "No Cost",
+            "range": [
+                350
+            ],
+            "summary": "Shyvana gains a shield, movement speed, and after a short delay, the area around her detonates. While in Dragon Form, the explosion will heal her if it strikes an enemy champion.",
+            "description": "Shyvana wraps herself in flames for 2.5 seconds, gaining 60/80/100/120/140 (+12% bonus health) Shield, increased by 18/24/30/36/42 (+3.6% bonus health) per nearby enemy champion and 25% Move Speed, increased to 43.75% when moving towards enemy champions.\nWhen the effect ends, the Shield is broken, or upon Recast the area around her detonates, dealing 80/100/120/140/160 (+65% AP) magic damage.\nDragon Form: If the detonation hits an enemy champion Shyvana heals for 60–100 (level 1–18) + 4–8% (level 1–18) Missing Health.",
+            "markup": "Shyvana wraps herself in flames for <number of=\"Duration\">2.5</number> seconds, gaining <shield><number of=\"Calc_Shield\">60/80/100/120/140 (+12% bonus health)</number> Shield</shield>, increased by <shield><number of=\"Calc_Shield_Per_Nearby_Champion\">18/24/30/36/42 (+3.6% bonus health)</number></shield> per nearby enemy champion and <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">25%</number> Move Speed</speed>, increased to <speed><number of=\"MoveSpeedTowardsEnemies\" times=\"100\" unit=\"%\">43.75%</number></speed> when moving towards enemy champions.<br><br>When the effect ends, the <shield>Shield</shield> is broken, or upon <recast>Recast</recast> the area around her detonates, dealing <magicDamage><number of=\"Damage\">80/100/120/140/160 (+65% AP)</number> magic damage</magicDamage>.<br><br><keywordMajor>Dragon Form:</keywordMajor> If the detonation hits an enemy champion Shyvana heals for <healing> <number of=\"Calc_Base_Heal\">60–100 (level 1–18)</number> + <number of=\"Calc_Missing_Health_Heal\" times=\"100\" unit=\"%\">4–8% (level 1–18)</number> Missing Health</healing>.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "13/12.25/11.5/10.75/10"
+                },
+                {
+                    "name": "Shield Amount",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Damage",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ],
+                "BaseMoveSpeed": [
+                    0.25
+                ],
+                "Duration": [
+                    2.5
+                ],
+                "MissingHealthHealMultiplier": [
+                    2
+                ],
+                "MoveSpeedAmpTowardsEnemies": [
+                    1.75
+                ],
+                "Radius": [
+                    350
+                ],
+                "Shield": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "ShieldMaxHealth": [
+                    0.12
+                ],
+                "Shield_Radius": [
+                    600
+                ]
+            },
+            "formulas": {
+                "Calc_Base_Heal": {
+                    "text": "60–100 (level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                62.3529,
+                                64.7059,
+                                67.0588,
+                                69.4118,
+                                71.7647,
+                                74.1176,
+                                76.4706,
+                                78.8235,
+                                81.1765,
+                                83.5294,
+                                85.8824,
+                                88.2353,
+                                90.5882,
+                                92.9412,
+                                95.2941,
+                                97.6471,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Heal_Max": {
+                    "text": "150–400 (level 1–18) (+10% AP) (+20% bonus AD)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                164.706,
+                                179.412,
+                                194.118,
+                                208.824,
+                                223.529,
+                                238.235,
+                                252.941,
+                                267.647,
+                                282.353,
+                                297.059,
+                                311.765,
+                                326.471,
+                                341.176,
+                                355.882,
+                                370.588,
+                                385.294,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bonus AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Heal_Min": {
+                    "text": "75–200 (level 1–18) (+5% AP) (+10% bonus AD)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                82.3529,
+                                89.7059,
+                                97.0588,
+                                104.412,
+                                111.765,
+                                119.118,
+                                126.471,
+                                133.824,
+                                141.176,
+                                148.529,
+                                155.882,
+                                163.235,
+                                170.588,
+                                177.941,
+                                185.294,
+                                192.647,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% bonus AD",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Missing_Health_Heal": {
+                    "text": "4–8% (level 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.0423529,
+                                0.0447059,
+                                0.0470588,
+                                0.0494118,
+                                0.0517647,
+                                0.0541176,
+                                0.0564706,
+                                0.0588235,
+                                0.0611765,
+                                0.0635294,
+                                0.0658824,
+                                0.0682353,
+                                0.0705882,
+                                0.0729412,
+                                0.0752941,
+                                0.0776471,
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield": {
+                    "text": "60/80/100/120/140 (+12% bonus health)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "12% bonus health",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield_Per_Nearby_Champion": {
+                    "text": "18/24/30/36/42 (+3.6% bonus health)",
+                    "parts": [
+                        {
+                            "values": [
+                                18,
+                                24,
+                                30,
+                                36,
+                                42
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3.6% bonus health",
+                            "values": [
+                                0.036
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "80/100/120/140/160 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeed": {
+                    "text": "25%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedTowardsEnemies": {
+                    "text": "43.75%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4375
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "ShyvanaE",
+            "name": "Molten Burst",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "No Cost",
+            "range": [
+                800
+            ],
+            "summary": "Shyvana launches a fireball that explodes upon striking a large target and slows them. In Dragon Form, it passes through and explodes upon striking large enemies, leaving behind a trail of fire.",
+            "description": "Shyvana launches a fireball at the target location dealing 50/65/80/95/110 (+60/65/70/75/80% AP) + 5% Max health magic damage and Slowing by 30% for 2 seconds. It explodes upon striking an enemy or reaching its terminus.\nDragon Form: Shyvana's fireball is larger and pierces through enemies. Upon striking a champion, large monster, or reaching its terminus it triggers a pulse of fire that deals 62.5/81.25/100/118.75/137.5 (+75/81.25/87.5/93.75/100% AP) + 6.25% Max Health magic damage and Slows by 30% for 2 seconds. The fireball leaves behind a trail for 2 seconds that deals 15/20/25 (level 1/11/16) (+5% AP) magic damage per second.",
+            "details": "Overlapping Dragon Form explosions deal 40% damage.",
+            "markup": "Shyvana launches a fireball at the target location dealing <magicDamage><number of=\"Damage\">50/65/80/95/110 (+60/65/70/75/80% AP)</number> + <number of=\"Calc_Max_Health_Damage\" times=\"100\" unit=\"%\">5%</number> Max health magic damage</magicDamage> and <status>Slowing by <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">30%</number> for <number of=\"SlowDuration\">2</number> seconds</status>. It explodes upon striking an enemy or reaching its terminus.<br><br><keywordMajor>Dragon Form:</keywordMajor> Shyvana's fireball is larger and pierces through enemies. Upon striking a champion, large monster, or reaching its terminus it triggers a pulse of fire that deals <magicDamage><number of=\"Calc_Dragon_Damage\">62.5/81.25/100/118.75/137.5 (+75/81.25/87.5/93.75/100% AP)</number>  + <number of=\"Calc_Max_Health_Dragon_Damage\" times=\"100\" unit=\"%\">6.25%</number> Max Health magic damage</magicDamage> and <status>Slows by <number of=\"Calc_Slow_Dragon\" times=\"100\" unit=\"%\">30%</number> for <number of=\"SlowDuration\">2</number> seconds</status>. The fireball leaves behind a trail for <number of=\"GroundLingerDuration\">2</number> seconds that deals <magicDamage><number of=\"DamagePerSecond\">15/20/25 (level 1/11/16) (+5% AP)</number> magic damage per second</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Damage",
+                    "text": "50/65/80/95/110"
+                },
+                {
+                    "name": "Total AP Ratio",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "BaseDamagePerSecond": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "DamageAPRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageDragonMod": [
+                    1.25
+                ],
+                "DragonCastRangeScale": [
+                    0.4
+                ],
+                "DragonGroundRadius": [
+                    300
+                ],
+                "DragonTrailRadius": [
+                    100
+                ],
+                "GroundLingerDuration": [
+                    2
+                ],
+                "GroundRadius": [
+                    150
+                ],
+                "MaxHealthDamage": [
+                    0.05
+                ],
+                "RepeatExplosionDelay": [
+                    0.25
+                ],
+                "SlowAmount": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "TrailRadius": [
+                    75
+                ]
+            },
+            "formulas": {
+                "Calc_Dragon_Damage": {
+                    "text": "62.5/81.25/100/118.75/137.5 (+75/81.25/87.5/93.75/100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                62.5,
+                                81.25,
+                                100,
+                                118.75,
+                                137.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75/81.25/87.5/93.75/100% AP",
+                            "values": [
+                                0.75,
+                                0.8125,
+                                0.875,
+                                0.9375,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Damage": {
+                    "text": "5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Dragon_Damage": {
+                    "text": "6.25%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.0625
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Monster_Maximum": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Max_Health_Monster_Minimum": {
+                    "text": "0",
+                    "parts": []
+                },
+                "Calc_Multihit_Efficacy": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow_Dragon": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "50/65/80/95/110 (+60/65/70/75/80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60/65/70/75/80% AP",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "15/20/25 (level 1/11/16) (+5% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                25,
+                                25,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "ShyvanaE",
+                    "speed": 1500,
+                    "width": 75,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ShyvanaEDragon",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ShyvanaR",
+            "name": "Dragon's Descent",
+            "icon": "game/assets/characters/shyvana/hud/icons2d/shyvana_r.png",
+            "ranks": 3,
+            "costText": "Requires 100 Dragon Fury",
+            "range": [
+                1050
+            ],
+            "summary": "Shyvana transforms into a Dragon and leaps forward causing enemies along her path to flee. While in Dragon form she becomes larger and her basic abilities are empowered.",
+            "description": "Passive: Shyvana generates 1.25 Dragon Fury by striking enemies with Attacks and Abilities, increased by 200% while in Dragon Form, and reduced 75% by when striking in an area against non-champions.\nActive: Shyvana transforms into her Dragon Form, becoming Unstoppable, and flying to the target location breathing fire on enemies below dealing 150/250/350 (+100% AP) magic damage and causing them Flee for 0.75 seconds.\nWhile transformed, Shyvana's basic Abilities are upgraded, she gains 150/250/350 bonus Health, size, and Attack Range. Shyvana loses Dragon Fury over time and her transformation ends when she has no Dragon Fury remaining.",
+            "details": "Shyvana gains 1% increased Fury from all sources per 1 Ultimate Ability Haste. Ultimate Haste acquired while dead does not take effect until Shyvana revives.",
+            "markup": "<spellPassive>Passive</spellPassive>: Shyvana generates <keywordMajor><number of=\"Fury_Generation\">1.25</number> Dragon Fury</keywordMajor> by striking enemies with Attacks and Abilities, increased by <number of=\"TT_Fury_Mult\" times=\"100\" unit=\"%\">200%</number> while in <keywordMajor>Dragon Form</keywordMajor>, and reduced <number of=\"TT_Fury_AoE_Penalty\" times=\"100\" unit=\"%\">75%</number> by when striking in an area against non-champions.<br><br><spellActive>Active</spellActive>: Shyvana transforms into her <keywordMajor>Dragon Form</keywordMajor>, becoming <attention>Unstoppable</attention>, and flying to the target location breathing fire on enemies below dealing <magicDamage><number of=\"Damage\">150/250/350 (+100% AP)</number> magic damage</magicDamage> and causing them <status>Flee for <number of=\"FearDuration\">0.75</number> seconds</status>.<br><br>While transformed, Shyvana's basic Abilities are upgraded, she gains <scaleHealth><number of=\"Calc_Bonus_Health\">150/250/350</number> bonus Health</scaleHealth>, size, and Attack Range. Shyvana loses <keywordMajor>Dragon Fury</keywordMajor> over time and her transformation ends when she has no <keywordMajor>Dragon Fury</keywordMajor> remaining.",
+            "levelUp": [
+                {
+                    "name": "Dragon Fury Generation per Second",
+                    "text": "0.5/0.75/1"
+                },
+                {
+                    "name": "Damage",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Bonus Health",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Ability Size",
+                    "text": "5/12.5/20%"
+                },
+                {
+                    "name": "Attack Range",
+                    "text": "25/50/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "BonusAttackRange": [
+                    25,
+                    50,
+                    75
+                ],
+                "BonusHealth": [
+                    150,
+                    250,
+                    350
+                ],
+                "FearDuration": [
+                    0.75
+                ],
+                "FuryDragonFormMult": [
+                    3
+                ],
+                "FuryDrainPerSecond": [
+                    6.66666
+                ],
+                "FuryGain": [
+                    0.5,
+                    0.75,
+                    1
+                ],
+                "FuryGainPerUltHaste": [
+                    0.01
+                ],
+                "Fury_AoE_Efficacy": [
+                    0.25
+                ],
+                "Fury_Generation": [
+                    1.25
+                ],
+                "JumpDampening": [
+                    70
+                ],
+                "JumpDelay": [
+                    0.15
+                ],
+                "JumpForwardMultiplier": [
+                    100
+                ],
+                "JumpGravity": [
+                    25
+                ],
+                "MinCastRange": [
+                    400
+                ],
+                "SizeScaling": [
+                    0.05,
+                    0.125,
+                    0.2
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Calc_Bonus_Health": {
+                    "text": "150/250/350",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "150/250/350 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TT_Fury_AoE_Penalty": {
+                    "text": "75%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TT_Fury_Mult": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "1050",
+                    "parts": [
+                        {
+                            "values": [
+                                1050
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "FuryDragonFormMult": [
+                            2
+                        ],
+                        "FuryGain": [
+                            5
+                        ],
+                        "Fury_Generation": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "TT_Fury_Mult": {
+                            "text": "100%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive: Shyvana generates 2 Dragon Fury by striking enemies with Attacks and Abilities, increased by 100% while in Dragon Form, and reduced 75% by when striking in an area against non-champions.\nActive: Shyvana transforms into her Dragon Form, becoming Unstoppable, and flying to the target location breathing fire on enemies below dealing 150/250/350 (+100% AP) magic damage and causing them Flee for 0.75 seconds.\nWhile transformed, Shyvana's basic Abilities are upgraded, she gains 150/250/350 bonus Health, size, and Attack Range. Shyvana loses Dragon Fury over time and her transformation ends when she has no Dragon Fury remaining.",
+                    "markup": "<spellPassive>Passive</spellPassive>: Shyvana generates <keywordMajor><number of=\"Fury_Generation\">2</number> Dragon Fury</keywordMajor> by striking enemies with Attacks and Abilities, increased by <number of=\"TT_Fury_Mult\" times=\"100\" unit=\"%\">100%</number> while in <keywordMajor>Dragon Form</keywordMajor>, and reduced <number of=\"TT_Fury_AoE_Penalty\" times=\"100\" unit=\"%\">75%</number> by when striking in an area against non-champions.<br><br><spellActive>Active</spellActive>: Shyvana transforms into her <keywordMajor>Dragon Form</keywordMajor>, becoming <attention>Unstoppable</attention>, and flying to the target location breathing fire on enemies below dealing <magicDamage><number of=\"Damage\">150/250/350 (+100% AP)</number> magic damage</magicDamage> and causing them <status>Flee for <number of=\"FearDuration\">0.75</number> seconds</status>.<br><br>While transformed, Shyvana's basic Abilities are upgraded, she gains <scaleHealth><number of=\"Calc_Bonus_Health\">150/250/350</number> bonus Health</scaleHealth>, size, and Attack Range. Shyvana loses <keywordMajor>Dragon Fury</keywordMajor> over time and her transformation ends when she has no <keywordMajor>Dragon Fury</keywordMajor> remaining."
+                },
+                "KIWI": {
+                    "values": {
+                        "Fury_Generation": [
+                            2.5
+                        ]
+                    },
+                    "description": "Passive: Shyvana generates 2.5 Dragon Fury by striking enemies with Attacks and Abilities, increased by 200% while in Dragon Form, and reduced 75% by when striking in an area against non-champions.\nActive: Shyvana transforms into her Dragon Form, becoming Unstoppable, and flying to the target location breathing fire on enemies below dealing 150/250/350 (+100% AP) magic damage and causing them Flee for 0.75 seconds.\nWhile transformed, Shyvana's basic Abilities are upgraded, she gains 150/250/350 bonus Health, size, and Attack Range. Shyvana loses Dragon Fury over time and her transformation ends when she has no Dragon Fury remaining.",
+                    "markup": "<spellPassive>Passive</spellPassive>: Shyvana generates <keywordMajor><number of=\"Fury_Generation\">2.5</number> Dragon Fury</keywordMajor> by striking enemies with Attacks and Abilities, increased by <number of=\"TT_Fury_Mult\" times=\"100\" unit=\"%\">200%</number> while in <keywordMajor>Dragon Form</keywordMajor>, and reduced <number of=\"TT_Fury_AoE_Penalty\" times=\"100\" unit=\"%\">75%</number> by when striking in an area against non-champions.<br><br><spellActive>Active</spellActive>: Shyvana transforms into her <keywordMajor>Dragon Form</keywordMajor>, becoming <attention>Unstoppable</attention>, and flying to the target location breathing fire on enemies below dealing <magicDamage><number of=\"Damage\">150/250/350 (+100% AP)</number> magic damage</magicDamage> and causing them <status>Flee for <number of=\"FearDuration\">0.75</number> seconds</status>.<br><br>While transformed, Shyvana's basic Abilities are upgraded, she gains <scaleHealth><number of=\"Calc_Bonus_Health\">150/250/350</number> bonus Health</scaleHealth>, size, and Attack Range. Shyvana loses <keywordMajor>Dragon Fury</keywordMajor> over time and her transformation ends when she has no <keywordMajor>Dragon Fury</keywordMajor> remaining."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1050
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01898
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ShyvanaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "ShyvanaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "ShyvanaDragonCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaDragonBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaDragonBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttackDragon",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttackDragon2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShyvanaQAttackDragon3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

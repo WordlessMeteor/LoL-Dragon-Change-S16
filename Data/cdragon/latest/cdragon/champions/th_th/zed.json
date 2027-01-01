@@ -1,0 +1,830 @@
+{
+    "id": 238,
+    "alias": "Zed",
+    "name": "Zed",
+    "title": "จ้าวแห่งเงา",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/238.png",
+    "resource": "Energy",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.7,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 654,
+        "healthPerLevel": 99,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 29,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZedPassive",
+            "name": "Contempt for the Weak",
+            "icon": "game/assets/characters/zed/hud/icons2d/zedp.png",
+            "ranks": 1,
+            "summary": "การโจมตีปกติของ Zed กับเป้าหมายที่มีพลังชีวิตเหลือน้อยจะสร้างโบนัสความเสียหายเวท เอฟเฟกต์นี้จะเกิดขึ้นได้ครั้งเดียวในไม่กี่วินาทีให้กับแชมเปี้ยนศัตรูบนเป้าหมายเดิม",
+            "description": "เมื่อใดก็ตามที่ Zed โจมตีใส่ศัตรูที่มีพลังชีวิตต่ำกว่า 50% เขาจะสร้างความเสียหายเวทเพิ่ม 5/7.5/10% (เลเวล 1/7/17) จากพลังชีวิตสูงสุดของพวกเขา แชมเปี้ยนศัตรูสามารถโดนการโจมตีนี้ได้ทุก ๆ 10 วินาที",
+            "details": "สกิลนี้สร้างความเสียหาย 75% ให้กับสัตว์ป่า สูงสุด 175 หน่วยเมื่อเป้าหมายเป็นสัตว์ในตำนาน",
+            "markup": "เมื่อใดก็ตามที่ Zed โจมตีใส่ศัตรูที่มีพลังชีวิตต่ำกว่า <number of=\"CurrentHealthThreshold\" times=\"100\" unit=\"%\">50%</number> เขาจะ<magicDamage>สร้างความเสียหายเวทเพิ่ม <number of=\"MaxHPDamage\" times=\"100\" unit=\"%\">5/7.5/10% (เลเวล 1/7/17)</number> จากพลังชีวิตสูงสุดของพวกเขา</magicDamage> แชมเปี้ยนศัตรูสามารถโดนการโจมตีนี้ได้ทุก ๆ <number of=\"PerUnitCD\">10</number> วินาที",
+            "values": {
+                "CurrentHealthThreshold": [
+                    0.5
+                ],
+                "MonsterDamageCap": [
+                    175
+                ],
+                "MonsterDamageMod": [
+                    0.75
+                ],
+                "PerUnitCD": [
+                    10
+                ],
+                "ShenZedQuestBonus": [
+                    0.02
+                ],
+                "ShenZedQuestKillCount": [
+                    2
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "5/7.5/10% (เลเวล 1/7/17) พลังชีวิตสูงสุดของเป้าหมาย",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "5/7.5/10% (เลเวล 1/7/17) พลังชีวิตสูงสุดของเป้าหมาย",
+                            "levels": [
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MaxHPDamage": {
+                    "text": "5/7.5/10% (เลเวล 1/7/17)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "5/7.5/10% (เลเวล 1/7/17) พลังชีวิตสูงสุดของเป้าหมาย",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "5/7.5/10% (เลเวล 1/7/17) พลังชีวิตสูงสุดของเป้าหมาย",
+                            "levels": [
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{6a1a62e9}": {
+                    "text": "5/7.5/10% (เลเวล 1/7/17)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.075,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{ad3d785f}": {
+                    "text": "7/9.5/12% (เลเวล 1/7/17)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.095,
+                                0.12,
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerUnitCD": [
+                            6
+                        ]
+                    },
+                    "description": "เมื่อใดก็ตามที่ Zed โจมตีใส่ศัตรูที่มีพลังชีวิตต่ำกว่า 50% เขาจะสร้างความเสียหายเวทเพิ่ม 5/7.5/10% (เลเวล 1/7/17) จากพลังชีวิตสูงสุดของพวกเขา แชมเปี้ยนศัตรูสามารถโดนการโจมตีนี้ได้ทุก ๆ 6 วินาที",
+                    "markup": "เมื่อใดก็ตามที่ Zed โจมตีใส่ศัตรูที่มีพลังชีวิตต่ำกว่า <number of=\"CurrentHealthThreshold\" times=\"100\" unit=\"%\">50%</number> เขาจะ<magicDamage>สร้างความเสียหายเวทเพิ่ม <number of=\"MaxHPDamage\" times=\"100\" unit=\"%\">5/7.5/10% (เลเวล 1/7/17)</number> จากพลังชีวิตสูงสุดของพวกเขา</magicDamage> แชมเปี้ยนศัตรูสามารถโดนการโจมตีนี้ได้ทุก ๆ <number of=\"PerUnitCD\">6</number> วินาที"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ZedQ",
+            "name": "Razor Shuriken",
+            "icon": "game/assets/characters/zed/hud/icons2d/zedq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                75,
+                70,
+                65,
+                60,
+                55
+            ],
+            "costText": "75/70/65/60/55 Energy",
+            "range": [
+                900
+            ],
+            "summary": "Zed และเงาของเขาโยนดาวกระจายออกไป\nดาวกระจายทุกอันจะสร้างความเสียหายให้ศัตรูทุกตัวที่โดน",
+            "description": "Zed และเงาของเขาจะปาดาวกระจายออกไป แต่ละอันจะสร้างความเสียหายกายภาพ 80/120/160/200/240 (+100% โบนัสพลังโจมตี) หน่วย ให้กับศัตรูตัวแรกที่ดาวกระจายผ่าน และสร้างความเสียหายกายภาพ 48/72/96/120/144 (+60% โบนัสพลังโจมตี) หน่วย ให้กับศัตรูตัวอื่นที่โดน",
+            "markup": "Zed และ<keywordMajor>เงา</keywordMajor>ของเขาจะปาดาวกระจายออกไป แต่ละอันจะสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">80/120/160/200/240 (+100% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> ให้กับศัตรูตัวแรกที่ดาวกระจายผ่าน และสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"PassThroughDamage\">48/72/96/120/144 (+60% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> ให้กับศัตรูตัวอื่นที่โดน",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "ใช้ Energy",
+                    "text": "75/70/65/60/55"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "PassThroughDamage": {
+                    "text": "48/72/96/120/144 (+60% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                48,
+                                72,
+                                96,
+                                120,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% โบนัสพลังโจมตี",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "ZedQMissile",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        925
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZedW",
+            "name": "Living Shadow",
+            "icon": "game/assets/characters/zed/hud/icons2d/zedw.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                40,
+                35,
+                30,
+                25,
+                20
+            ],
+            "costText": "40/35/30/25/20 Energy",
+            "range": [
+                650
+            ],
+            "summary": "ติดตัว: Zed จะได้รับ Energy เมื่อเขาและร่างเงาใช้สกิลโดนศัตรูตัวเดียวกัน เขาจะได้ Energy เพียงครั้งเดียวจากการร่ายสกิลหนึ่งครั้ง\nกดใช้: Zed ปล่อยเงาออกไปด้านหน้า ซึ่งมันจะคงอยู่เป็นช่วงเวลาหนึ่ง การกดใช้ Living Shadow จะทำให้ Zed สลับตำแหน่งกับเงานี้",
+            "description": "ติดตัว: Zed ได้รับ Energy 30/35/40/45/50 หน่วยเมื่อเขาและเงาใช้สกิลโดนศัตรูด้วยสกิลเดียวกัน\nกดใช้: เงาของ Zed จะพุ่งไปด้านหน้า แล้วจะยืนอยู่กับที่เป็นเวลา 5 วินาที การกดใช้ซ้ำสกิลนี้จะทำให้ Zed สลับตำแหน่งกับเงาตนนี้",
+            "details": "สามารถได้รับ Energy เพียงครั้งเดียวต่อการใช้สกิลหนึ่งครั้ง",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> Zed ได้รับ <keywordMajor>Energy <number of=\"EnergyRestoreDoubleHit\">30/35/40/45/50</number> หน่วย</keywordMajor>เมื่อเขาและ<keywordMajor>เงา</keywordMajor>ใช้สกิลโดนศัตรูด้วยสกิลเดียวกัน<br><br><spellActive>กดใช้:</spellActive> <keywordMajor>เงา</keywordMajor>ของ Zed จะพุ่งไปด้านหน้า แล้วจะยืนอยู่กับที่เป็นเวลา <number of=\"ShadowDurationTooltip\">5</number> วินาที การ<recast>กดใช้ซ้ำ</recast>สกิลนี้จะทำให้ Zed สลับตำแหน่งกับ<keywordMajor>เงา</keywordMajor>ตนนี้",
+            "levelUp": [
+                {
+                    "name": "ได้รับ Energy คืน",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "ใช้ Energy",
+                    "text": "40/35/30/25/20"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "EnergyRestoreDoubleHit": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MimickRange": [
+                    25000
+                ],
+                "RecastRange": [
+                    2000
+                ],
+                "ShadowDuration": [
+                    5.25
+                ],
+                "ShadowDurationTooltip": [
+                    5
+                ],
+                "SwapTimeLimit": [
+                    5.25
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ZedWMissile",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZedE",
+            "name": "Shadow Slash",
+            "icon": "game/assets/characters/zed/hud/icons2d/zede.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Energy",
+            "range": [
+                290
+            ],
+            "summary": "Zed และเงาของเขาฟันกวาด สร้างความเสียหายแก่ศัตรูในบริเวณใกล้เคียง ศัตรูที่ถูกโจมตีโดยการฟันกวาดของเงา ก็จะถูกสโลว์",
+            "description": "Zed และเงาของเขาจะฟันกวาดรอบตัว สร้างความเสียหายกายภาพ 70/92.5/115/137.5/160 (+70% โบนัสพลังโจมตี) หน่วย ให้กับศัตรูในบริเวณใกล้เคียง\nแชมเปี้ยนศัตรูที่โดน Zed ฟันกวาดจะลดคูลดาวน์ของ Living Shadow ลง 3 วินาทีต่อเป้าหมาย\nศัตรูที่โดนเงาของ Zed ฟันกวาดจะถูกสโลว์ 20/25/30/35/40% เป็นเวลา 1.5 วินาที ศัตรูที่โดนฟันกวาดพร้อม ๆ กันหลายครั้งจะไม่ได้รับความเสียหายเพิ่มเติม แต่จะถูกสโลว์ 30/37.5/45/52.5/60% แทน",
+            "markup": "Zed และ<keywordMajor>เงา</keywordMajor>ของเขาจะฟันกวาดรอบตัว สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">70/92.5/115/137.5/160 (+70% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> ให้กับศัตรูในบริเวณใกล้เคียง<br><br>แชมเปี้ยนศัตรูที่โดน Zed ฟันกวาดจะลดคูลดาวน์ของ <spellName>Living Shadow</spellName> ลง <number of=\"ShadowHitCDR\">3</number> วินาทีต่อเป้าหมาย<br><br>ศัตรูที่โดน<keywordMajor>เงา</keywordMajor>ของ Zed ฟันกวาดจะถูก<status>สโลว์</status> <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number> เป็นเวลา <number of=\"SlowDuration\">1.5</number> วินาที ศัตรูที่โดนฟันกวาดพร้อม ๆ กันหลายครั้งจะไม่ได้รับความเสียหายเพิ่มเติม แต่จะถูก<status>สโลว์</status> <number of=\"MoveSpeedModBonus\" times=\"-100\" unit=\"%\">30/37.5/45/52.5/60%</number> แทน",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/92.5/115/137.5/160"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    92.5,
+                    115,
+                    137.5,
+                    160
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ],
+                "MoveSpeedModBonus": [
+                    -0.3,
+                    -0.375,
+                    -0.45,
+                    -0.525,
+                    -0.6
+                ],
+                "ShadowHitCDR": [
+                    3
+                ],
+                "ShadowRadius": [
+                    290
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "ZedRadius": [
+                    315
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/92.5/115/137.5/160 (+70% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                92.5,
+                                115,
+                                137.5,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% โบนัสพลังโจมตี",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                290
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ZedR",
+            "name": "Death Mark",
+            "icon": "game/assets/characters/zed/hud/icons2d/zedr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                625
+            ],
+            "summary": "Zed จะไม่ตกเป็นเป้าหมายใด ๆ และพุ่งไปหาแชมเปี้ยนศัตรู ติดเครื่องหมายไว้บนตัวพวกเขา หลังจากเวลาผ่านไป 3 วินาที เครื่องหมายจะระเบิดออก สร้างความเสียหายตามสัดส่วนของความเสียหายที่ Zed เคยทำไว้กับเป้าหมายในระหว่างที่ติดเครื่องหมาย",
+            "description": "Zed จะไม่ตกเป็นเป้าหมายใด ๆ และพุ่งไปหาแชมเปี้ยนศัตรูเพื่อติดเครื่องหมายไว้บนตัวเขา หลังผ่านไป 3 วินาที เครื่องหมายจะระเบิดออก สร้างความเสียหายกายภาพ 100% พลังโจมตี หน่วย และซ้ำความเสียหาย 25/40/55% จากความเสียหายทั้งหมดที่ Zed ได้ทำไว้กับเป้าหมายในขณะที่มีเครื่องหมายอยู่\nZed จะทิ้งเงาไว้ตรงจุดที่พุ่งออกมาเป็นเวลา 7.5 วินาที การกดใช้ซ้ำของสกิลนี้จะสลับตำแหน่ง Zed กับเงานั้น",
+            "details": "ยูนิตที่ไม่ตกเป็นเป้าหมายจะไม่ได้รับการโจมตีหรือสกิล นอกจากว่าพวกเขาได้รับการโจมตีจากสิ่งเหล่านั้นอยู่แล้ว\nเงาจะยังคงอยู่ต่ออีก 1.5 วินาทีหลังหมดเวลากดใช้ซ้ำ",
+            "markup": "Zed จะไม่ตกเป็นเป้าหมายใด ๆ และพุ่งไปหาแชมเปี้ยนศัตรูเพื่อติดเครื่องหมายไว้บนตัวเขา หลังผ่านไป <number of=\"RDeathMarkDuration\">3</number> วินาที เครื่องหมายจะระเบิดออก สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"RCalculatedDamage\">100% พลังโจมตี</number> หน่วย </physicalDamage> และซ้ำความเสียหาย <number of=\"RDamageAmp\" times=\"100\" unit=\"%\">25/40/55%</number> จากความเสียหายทั้งหมดที่ Zed ได้ทำไว้กับเป้าหมายในขณะที่มีเครื่องหมายอยู่<br><br>Zed จะทิ้ง<keywordMajor>เงา</keywordMajor>ไว้ตรงจุดที่พุ่งออกมาเป็นเวลา <number of=\"RShadowDurationDisplayed\">7.5</number> วินาที การ<recast>กดใช้ซ้ำ</recast>ของสกิลนี้จะสลับตำแหน่ง Zed กับ<keywordMajor>เงา</keywordMajor>นั้น",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายจากการระเบิดของเครื่องหมาย",
+                    "text": "25/40/55%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    0
+                ],
+                "RCanSwapBuffDuration": [
+                    7.5
+                ],
+                "RDamageAmp": [
+                    0.25,
+                    0.4,
+                    0.55
+                ],
+                "RDeathMarkDuration": [
+                    3
+                ],
+                "RGhostedDuration": [
+                    4
+                ],
+                "RReactivateCD": [
+                    0.5
+                ],
+                "RShadowDurationDisplayed": [
+                    7.5
+                ],
+                "RVisionDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "100% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% พลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{43a019eb}": {
+                    "text": "8",
+                    "parts": [
+                        {
+                            "values": [
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "ZedR2",
+                    "name": "Shadow Swap",
+                    "icon": "game/assets/characters/zed/hud/icons2d/zedr2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        120,
+                        100,
+                        80
+                    ],
+                    "costText": "ไม่เสียอะไรเลย",
+                    "description": "Zed จะสลับที่กับร่างเงาของเขา",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "ZedRMissile",
+                            "speed": 1750,
+                            "width": 60,
+                            "castRange": [
+                                25000
+                            ]
+                        }
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ZedRMissile",
+                    "speed": 1750,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "ความเสียหายฉับพลัน",
+        "คล่องตัวสูง"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0391
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.01441
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZedBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "ZedCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "ZedBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

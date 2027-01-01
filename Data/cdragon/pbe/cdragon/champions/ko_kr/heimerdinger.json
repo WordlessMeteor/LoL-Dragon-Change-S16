@@ -1,0 +1,1318 @@
+{
+    "id": 74,
+    "alias": "Heimerdinger",
+    "name": "하이머딩거",
+    "title": "위대한 발명가",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/74.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 558,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 385,
+        "manaPerLevel": 20,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeimerdingerPassive",
+            "name": "마법공학 전문가",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_passive.png",
+            "ranks": 1,
+            "description": "하이머딩거가 아군 포탑이나 자신의 포탑 주변에서 이동 속도가 20% 증가합니다.",
+            "markup": "하이머딩거가 아군 포탑이나 자신의 <keywordMajor>포탑</keywordMajor> 주변에서 <speed>이동 속도가 <number of=\"MovementSpeed\" times=\"100\" unit=\"%\">20%</number></speed> 증가합니다.",
+            "values": {
+                "MovementSpeed": [
+                    0.2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HeimerdingerQ",
+            "name": "H-28 G 진화형 포탑",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "포탑 부품 1 + 마나 20",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                350
+            ],
+            "summary": "하이머딩거가 관통 광선 공격이 추가된 속사포 포탑을 설치합니다. (하이머딩거의 포탑은 적 포탑에 절반의 피해만 줍니다.)",
+            "description": "하이머딩거가 근처 적을 공격하는 포탑을 세웁니다. 포탑은 한 번에 3개까지 세울 수 있으며 천천히 충전됩니다. 최대로 충전되면 더 강력한 공격을 가합니다.\n하이머딩거가 너무 멀리 떨어지면 포탑은 8초 후 작동을 멈춥니다.\n이 스킬은 3회까지 충전됩니다.",
+            "details": "포탑이 최근 하이머딩거에 의해 피해를 입은 적과 하이머딩거를 공격하는 적을 우선적으로 공격합니다.\n포탑 능력치:\n체력 130–640 (레벨 1–18) (+5–45% (레벨 1–18) 주문력)\n기본 사격마다 7/11/15/19/23 (+35% 주문력)의 마법 피해\n충전 사격마다 40/60/80/100/120 (+55% 주문력)의 마법 피해",
+            "markup": "하이머딩거가 근처 적을 공격하는 <keywordMajor>포탑</keywordMajor>을 세웁니다. <keywordMajor>포탑</keywordMajor>은 한 번에 <number of=\"MaxTurrets\">3</number>개까지 세울 수 있으며 천천히 충전됩니다. 최대로 충전되면 더 강력한 공격을 가합니다.<br><br>하이머딩거가 너무 멀리 떨어지면 <keywordMajor>포탑</keywordMajor>은 8초 후 작동을 멈춥니다.<br><br>이 스킬은 <number of=\"MaxKits\">3</number>회까지 충전됩니다.",
+            "levelUp": [
+                {
+                    "name": "대포 피해량",
+                    "text": "7/11/15/19/23"
+                },
+                {
+                    "name": "광선 피해량",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    7,
+                    11,
+                    15,
+                    19,
+                    23
+                ],
+                "BaseDamageBeam": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BeamAPRatio": [
+                    0.55
+                ],
+                "DistanceToHeimer": [
+                    900
+                ],
+                "KitCost": [
+                    1
+                ],
+                "MaxKits": [
+                    3
+                ],
+                "MaxTurrets": [
+                    3
+                ],
+                "TurretAPRatio": [
+                    0.35
+                ],
+                "TurretHealthMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BeamCooldown": {
+                    "text": "90",
+                    "parts": [
+                        {
+                            "values": [
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "7/11/15/19/23 (+35% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 주문력",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "DamageBeam": {
+                    "text": "40/60/80/100/120 (+55% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 주문력",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "KitCooldown": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TurretHealth": {
+                    "text": "130–640 (레벨 1–18) (+5–45% (레벨 1–18) 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                130,
+                                160,
+                                190,
+                                220,
+                                250,
+                                280,
+                                310,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520,
+                                550,
+                                580,
+                                610,
+                                640
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5–45% (레벨 1–18) 주문력",
+                            "levels": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.13,
+                                0.17,
+                                0.21,
+                                0.25,
+                                0.29,
+                                0.33,
+                                0.37,
+                                0.41,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{8109ae7b}": {
+                    "text": "0–41 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                6,
+                                11,
+                                16,
+                                21,
+                                26,
+                                31,
+                                41
+                            ]
+                        }
+                    ]
+                },
+                "{f0517331}": {
+                    "text": "0–80 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                5,
+                                5,
+                                10,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TurretAPRatio": [
+                            0.25
+                        ],
+                        "TurretHealthMod": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "7/11/15/19/23 (+25% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7,
+                                        11,
+                                        15,
+                                        19,
+                                        23
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% 주문력",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "TurretHealth": {
+                            "text": "91–448 (레벨 1–18) (+3.5–31.5% (레벨 1–18) 주문력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        91,
+                                        112,
+                                        133,
+                                        154,
+                                        175,
+                                        196,
+                                        217,
+                                        238,
+                                        259,
+                                        280,
+                                        301,
+                                        322,
+                                        343,
+                                        364,
+                                        385,
+                                        406,
+                                        427,
+                                        448
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3.5–31.5% (레벨 1–18) 주문력",
+                                    "levels": [
+                                        0.035,
+                                        0.0385,
+                                        0.042,
+                                        0.0455,
+                                        0.049,
+                                        0.0525,
+                                        0.056,
+                                        0.0595,
+                                        0.063,
+                                        0.091,
+                                        0.119,
+                                        0.147,
+                                        0.175,
+                                        0.203,
+                                        0.231,
+                                        0.259,
+                                        0.287,
+                                        0.315
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerQSpell1",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell2",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell3",
+                    "speed": 1600
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HeimerdingerW",
+            "name": "마법공학 초소형 로켓",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 마나",
+            "range": [
+                1325
+            ],
+            "summary": "하이머딩거가 마우스 커서 위치로 모이는 초소형 로켓들을 발사합니다.",
+            "description": "하이머딩거가 5개의 로켓을 발사하여 처음 적중한 적에게 50/75/100/125/150 (+55% 주문력)의 마법 피해를 입힙니다. 여러 발을 맞게 되면 받는 피해가 감소합니다.\n(최대 피해량: 90/135/180/225/270 (+103% 주문력)의 마법 피해)\n챔피언에게 적중하는 로켓 하나당 근처 포탑이 20% 충전됩니다.",
+            "details": "여러 발의 로켓에 적중당한 적은 첫 번째 로켓 이후 10/15/20/25/30 (+12% 주문력)의 마법 피해를 입습니다. 미니언은 첫 번째 로켓 이후 30/45/60/75/90 (+36% 주문력)의 마법 피해를 입습니다.",
+            "markup": "하이머딩거가 <number of=\"Rockets\">5</number>개의 로켓을 발사하여 처음 적중한 적에게 <magicDamage><number of=\"Damage\">50/75/100/125/150 (+55% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 여러 발을 맞게 되면 받는 피해가 감소합니다.<br><br>(최대 피해량: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% 주문력)</number>의 마법 피해</magicDamage>)<br><br>챔피언에게 적중하는 로켓 하나당 근처 <keywordMajor>포탑</keywordMajor>이 20% 충전됩니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "피해량",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ExtraHitBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "InitialDamageAPRatio": [
+                    0.55
+                ],
+                "Rockets": [
+                    5
+                ],
+                "TotalBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/75/100/125/150 (+55% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 주문력",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamage": {
+                    "text": "10/15/20/25/30 (+12% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% 주문력",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamageMinions": {
+                    "text": "30/45/60/75/90 (+36% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "36% 주문력",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/135/180/225/270 (+103% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "103% 주문력",
+                            "values": [
+                                1.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamageAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/75/100/125/150 (+65% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 주문력",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "하이머딩거가 5개의 로켓을 발사하여 처음 적중한 적에게 50/75/100/125/150 (+65% 주문력)의 마법 피해를 입힙니다. 여러 발을 맞게 되면 받는 피해가 감소합니다.\n(최대 피해량: 90/135/180/225/270 (+103% 주문력)의 마법 피해)\n챔피언에게 적중하는 로켓 하나당 근처 포탑이 20% 충전됩니다.",
+                    "markup": "하이머딩거가 <number of=\"Rockets\">5</number>개의 로켓을 발사하여 처음 적중한 적에게 <magicDamage><number of=\"Damage\">50/75/100/125/150 (+65% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 여러 발을 맞게 되면 받는 피해가 감소합니다.<br><br>(최대 피해량: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% 주문력)</number>의 마법 피해</magicDamage>)<br><br>챔피언에게 적중하는 로켓 하나당 근처 <keywordMajor>포탑</keywordMajor>이 20% 충전됩니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerWAttack2",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 40,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2_Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1325
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HeimerdingerE",
+            "name": "CH-2 전자폭풍 수류탄",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                85
+            ],
+            "costText": "85 마나",
+            "range": [
+                970
+            ],
+            "summary": "하이머딩거가 목표 위치에 수류탄을 던져 적에게 피해를 입힙니다. 수류탄에 직격당한 적은 기절하며, 빗겨맞은 유닛은 느려집니다.",
+            "description": "하이머딩거가 수류탄을 던져 일정 지역에 60/100/140/180/220 (+60% 주문력)의 마법 피해를 입히고 2초 동안 35% 둔화시킵니다. 중앙에 있는 적들은 1.5초 동안 기절합니다.\n적 챔피언을 맞히면 근처의 포탑이 최대로 충전됩니다.",
+            "markup": "하이머딩거가 수류탄을 던져 일정 지역에 <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">35%</number> <status>둔화</status>시킵니다. 중앙에 있는 적들은 <number of=\"StunDuration\">1.5</number>초 동안 <status>기절</status>합니다.<br><br>적 챔피언을 맞히면 근처의 <keywordMajor>포탑</keywordMajor>이 최대로 충전됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.35
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerESpell",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult3",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HeimerdingerR",
+            "name": "업그레이드!!!",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                1
+            ],
+            "summary": "하이머딩거가 업그레이드를 개발하여, 다음 스킬의 효과가 증가합니다.",
+            "description": "하이머딩거가 다음에 사용하는 궁극기 이외의 스킬을 강화합니다.\nH-28Q 최첨단 포탑: 하이머딩거의 최대 포탑 개수에 포함되지 않는 강화된 포탑을 8초 동안 배치해 기본 사격마다 80/100/120 (+35% 주문력)의 마법 피해, 충전 사격마다 100/140/180 (+70% 주문력)의 마법 피해를 입힙니다. 포탑 공격은 대상 지역에 피해를 입히며, 2초 동안 25% 둔화시킵니다. 포탑은 군중 제어기에 면역이 됩니다.\n마법공학 로켓 연사: 로켓이 4회 연속 발사되며 각각 135/180/225 (+45% 주문력)의 마법 피해를 입힙니다. 챔피언과 정글 몬스터가 추가 로켓으로 받는 피해량이 감소하고 미니언이 추가 로켓으로 받는 피해량은 증가합니다. 최대 피해량: 503/697.5/892 (+183% 주문력)의 마법 피해\nCH-3X 전격 수류탄: 세 번 튕기며 전류를 방출하는 반동 수류탄을 던져 100/200/300 (+60% 주문력)의 마법 피해를 입힙니다. 기절과 둔화 적용 범위가 모두 커집니다.\n재사용 시: 이 스킬을 취소합니다.",
+            "details": "강화된 스킬은 소모값이 없습니다.\n강화된 로켓은 미니언에게 2,000%의 피해를 입힙니다.\n최첨단 포탑 능력치:\n체력 725–1525 (레벨 1–18) (+50% 주문력)\n방어력 30–90 (레벨 1–18)\n마법 저항력 30–90 (레벨 1–18)\n기본 사격마다 80/100/120 (+35% 주문력)의 마법 피해\n충전 사격마다 100/140/180 (+70% 주문력)의 마법 피해",
+            "markup": "하이머딩거가 다음에 사용하는 궁극기 이외의 스킬을 강화합니다.<br><br><spellName>H-28Q 최첨단 포탑:</spellName> 하이머딩거의 최대 포탑 개수에 포함되지 않는 강화된 <keywordMajor>포탑</keywordMajor>을 8초 동안 배치해 기본 사격마다 <magicDamage><number of=\"QUltDamage\">80/100/120 (+35% 주문력)</number>의 마법 피해</magicDamage>, 충전 사격마다 <magicDamage><number of=\"QUltDamageBeam\">100/140/180 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 포탑 공격은 대상 지역에 피해를 입히며, 2초 동안 25% <status>둔화</status>시킵니다. 포탑은 군중 제어기에 면역이 됩니다.<br><br><spellName>마법공학 로켓 연사:</spellName> 로켓이 4회 연속 발사되며 각각 <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 챔피언과 정글 몬스터가 추가 로켓으로 받는 피해량이 감소하고 미니언이 추가 로켓으로 받는 피해량은 증가합니다. 최대 피해량: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% 주문력)</number>의 마법 피해</magicDamage> <br><br><spellName>CH-3X 전격 수류탄:</spellName> 세 번 튕기며 전류를 방출하는 반동 수류탄을 던져 <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. <status>기절</status>과 <status>둔화</status> 적용 범위가 모두 커집니다.<br><br><recast>재사용 시:</recast> 이 스킬을 취소합니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "최첨단 포탑 대포 피해량",
+                    "text": "80/100/120"
+                },
+                {
+                    "name": "포탑 광선 피해량",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "로켓 연사 피해량",
+                    "text": "135/180/225"
+                },
+                {
+                    "name": "로켓 연사 최대 피해량",
+                    "text": "503/697.5/892"
+                },
+                {
+                    "name": "전격 수류탄 피해량",
+                    "text": "100/200/300"
+                }
+            ],
+            "values": {
+                "EUltBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "QUltBaseDamage": [
+                    80,
+                    100,
+                    120
+                ],
+                "QUltBaseDamageBeam": [
+                    100,
+                    140,
+                    180
+                ],
+                "WUltBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltExtraHitBaseDamage": [
+                    32,
+                    45,
+                    58
+                ],
+                "WUltPrimaryAPRatio": [
+                    0.45
+                ],
+                "WUltPrimaryBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltSecondaryAPRatio": [
+                    0.12
+                ],
+                "WUltSecondaryBaseDamage": [
+                    28,
+                    39,
+                    49
+                ],
+                "WUltTotalBaseDamage": [
+                    503,
+                    697.5,
+                    892
+                ]
+            },
+            "formulas": {
+                "EUltDamage": {
+                    "text": "100/200/300 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamage": {
+                    "text": "80/100/120 (+35% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 주문력",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamageBeam": {
+                    "text": "100/140/180 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "QUltTurretHealth": {
+                    "text": "725–1525 (레벨 1–18) (+50% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                750,
+                                775,
+                                800,
+                                825,
+                                875,
+                                925,
+                                975,
+                                1025,
+                                1075,
+                                1225,
+                                1375,
+                                1525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQTurretResists": {
+                    "text": "30–90 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "WUltDamage": {
+                    "text": "135/180/225 (+45% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                180,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 주문력",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "WUltTotalDamage": {
+                    "text": "503/697.5/892 (+183% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                503,
+                                697.5,
+                                892
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "183% 주문력",
+                            "values": [
+                                1.83
+                            ]
+                        }
+                    ]
+                },
+                "{0df0e2e2}": {
+                    "text": "10060/13950/17840 (+3660% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10060,
+                                13950,
+                                17840
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3660% 주문력",
+                            "values": [
+                                36.6
+                            ]
+                        }
+                    ]
+                },
+                "{a8af07ef}": {
+                    "text": "32/45/58 (+12% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                32,
+                                45,
+                                58
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% 주문력",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "{f058914b}": {
+                    "text": "16/22.5/29 (+6% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                22.5,
+                                29
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% 주문력",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "QUltBaseDamage": [
+                            50,
+                            65,
+                            80
+                        ],
+                        "QUltBaseDamageBeam": [
+                            90,
+                            125,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "QUltDamage": {
+                            "text": "50/65/80 (+35% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% 주문력",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "QUltDamageBeam": {
+                            "text": "90/125/160 (+70% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 주문력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "하이머딩거가 다음에 사용하는 궁극기 이외의 스킬을 강화합니다.\nH-28Q 최첨단 포탑: 하이머딩거의 최대 포탑 개수에 포함되지 않는 강화된 포탑을 8초 동안 배치해 기본 사격마다 50/65/80 (+35% 주문력)의 마법 피해, 충전 사격마다 90/125/160 (+70% 주문력)의 마법 피해를 입힙니다. 포탑 공격은 대상 지역에 피해를 입히며, 2초 동안 25% 둔화시킵니다. 포탑은 군중 제어기에 면역이 됩니다.\n마법공학 로켓 연사: 로켓이 4회 연속 발사되며 각각 135/180/225 (+45% 주문력)의 마법 피해를 입힙니다. 챔피언과 정글 몬스터가 추가 로켓으로 받는 피해량이 감소하고 미니언이 추가 로켓으로 받는 피해량은 증가합니다. 최대 피해량: 503/697.5/892 (+183% 주문력)의 마법 피해\nCH-3X 전격 수류탄: 세 번 튕기며 전류를 방출하는 반동 수류탄을 던져 100/200/300 (+60% 주문력)의 마법 피해를 입힙니다. 기절과 둔화 적용 범위가 모두 커집니다.\n재사용 시: 이 스킬을 취소합니다.",
+                    "markup": "하이머딩거가 다음에 사용하는 궁극기 이외의 스킬을 강화합니다.<br><br><spellName>H-28Q 최첨단 포탑:</spellName> 하이머딩거의 최대 포탑 개수에 포함되지 않는 강화된 <keywordMajor>포탑</keywordMajor>을 8초 동안 배치해 기본 사격마다 <magicDamage><number of=\"QUltDamage\">50/65/80 (+35% 주문력)</number>의 마법 피해</magicDamage>, 충전 사격마다 <magicDamage><number of=\"QUltDamageBeam\">90/125/160 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 포탑 공격은 대상 지역에 피해를 입히며, 2초 동안 25% <status>둔화</status>시킵니다. 포탑은 군중 제어기에 면역이 됩니다.<br><br><spellName>마법공학 로켓 연사:</spellName> 로켓이 4회 연속 발사되며 각각 <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 챔피언과 정글 몬스터가 추가 로켓으로 받는 피해량이 감소하고 미니언이 추가 로켓으로 받는 피해량은 증가합니다. 최대 피해량: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% 주문력)</number>의 마법 피해</magicDamage> <br><br><spellName>CH-3X 전격 수류탄:</spellName> 세 번 튕기며 전류를 방출하는 반동 수류탄을 던져 <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. <status>기절</status>과 <status>둔화</status> 적용 범위가 모두 커집니다.<br><br><recast>재사용 시:</recast> 이 스킬을 취소합니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "소환",
+        "지속 피해"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00618
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

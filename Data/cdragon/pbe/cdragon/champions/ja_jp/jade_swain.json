@@ -1,0 +1,648 @@
+{
+    "id": 60050,
+    "alias": "Jade_Swain",
+    "name": "スウェイン",
+    "title": "マスター タクティシャン",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60050.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 16,
+        "armorPerLevel": 4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 463,
+        "healthPerLevel": 78,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SwainPassive",
+            "name": "屍食再生",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaincarrionrenewal.png",
+            "ranks": 1,
+            "summary": "ユニットをキルするたびにマナを回復する。この回復量はレベルアップするごとに増加する。",
+            "description": "ユニットをキルするたびにマナを10–27 (レベル 1–18)回復する。",
+            "markup": "ユニットをキルするたびに<scaleMana>マナを<number of=\"ManaRestore\">10–27 (レベル 1–18)</number></scaleMana>回復する。",
+            "formulas": {
+                "ManaRestore": {
+                    "text": "10–27 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25,
+                                26,
+                                27
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SwainQ",
+            "name": "戦慄の怪烏",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaindecrepify.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 マナ",
+            "range": [
+                625
+            ],
+            "summary": "鴉を放って、敵の動きを封じる。その後数秒間、対象に継続ダメージとスロウ効果を与える。",
+            "description": "鴉を放って、敵の動きを封じる。その後3秒間、対象に毎秒25/40/55/70/85 (+30% 魔力)の魔法ダメージ(最大: 75/120/165/210/255 (+90% 魔力)のダメージ)と20/25/30/35/40%のスロウ効果を与える。",
+            "markup": "<mainText>鴉を放って、敵の動きを封じる。その後<number of=\"Duration\">3</number>秒間、対象に毎秒<magicDamage><number of=\"DamagePerSecond\">25/40/55/70/85 (+30% 魔力)</number>の魔法ダメージ</magicDamage>(最大: <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+90% 魔力)</number>のダメージ</magicDamage>)と<number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number>の<status>スロウ効果</status>を与える。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "Duration": [
+                    3
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "25/40/55/70/85 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+90% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SwainW",
+            "name": "束縛の爪",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainnevermove.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 マナ",
+            "range": [
+                900
+            ],
+            "summary": "対象地点をマークする。少し遅れて、強力な鉤爪で敵ユニットを掴み、ダメージとスネア効果を与える。",
+            "description": "対象地点をマークする。少し遅れて、敵ユニットを鉤爪で掴み、80/120/160/200/240 (+70% 魔力)の魔法ダメージを与えて、2秒間スネア効果を与える。",
+            "markup": "<mainText>対象地点をマークする。少し遅れて、敵ユニットを鉤爪で掴み、<magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与えて、<number of=\"RootDuration\">2</number>秒間<status>スネア効果</status>を与える。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RootDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SwainE",
+            "name": "苦悶",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaintorment.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 マナ",
+            "range": [
+                625
+            ],
+            "summary": "対象に継続ダメージを与え、スウェインの通常攻撃から受けるダメージを増加させる。",
+            "description": "対象に4秒かけて75/115/155/195/235 (+80% 魔力)の魔法ダメージを与える。この間、対象はスウェインの通常攻撃から受けるダメージが8/11/14/17/20%増加する。",
+            "markup": "<mainText>対象に<number of=\"Duration\">4</number>秒かけて<magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+80% 魔力)</number>の魔法ダメージ</magicDamage>を与える。この間、対象はスウェインの通常攻撃から受けるダメージが<number of=\"TTAmp\" times=\"100\" unit=\"%\">8/11/14/17/20%</number>増加する。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "ダメージ増加量",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "DoTDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "Duration": [
+                    4
+                ],
+                "TTAmp": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainE",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SwainR",
+            "name": "恐襲の魔鴉",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainravenousflock.png",
+            "ranks": 3,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 マナ",
+            "range": [
+                625
+            ],
+            "summary": "一時的に鴉の姿となり、敵に恐怖を植え付ける。この効果時間中、鴉が周囲の敵を攻撃する。それぞれの鴉がダメージを与え、自身は与えたダメージに応じて体力を回復する。",
+            "description": "発動: 鴉の姿に変身する。この効果時間中、1秒ごとに最大3体の小型の鴉が近くの敵を攻撃する(チャンピオンを優先)。鴉はそれぞれ50/70/90 (+20% 魔力)の魔法ダメージを与え、スウェインは鴉がチャンピオンに与えたダメージの75%と、ミニオンに与えたダメージの25%にあたる体力を回復する。\n「恐襲の魔鴉」を維持するコストは1秒ごとに5/6/7マナずつ増加する。",
+            "markup": "<mainText><toggle>発動: </toggle>鴉の姿に変身する。この効果時間中、<number of=\"TickInterval\">1</number>秒ごとに最大<number of=\"MaxRavens\">3</number>体の小型の鴉が近くの敵を攻撃する(チャンピオンを優先)。鴉はそれぞれ<magicDamage><number of=\"TotalDamage\">50/70/90 (+20% 魔力)</number>の魔法ダメージ</magicDamage>を与え、スウェインは鴉がチャンピオンに与えたダメージの<healing><number of=\"ChampionHealPercent\" times=\"100\" unit=\"%\">75%</number></healing>と、ミニオンに与えたダメージの<healing><number of=\"MinionHealPercent\" times=\"100\" unit=\"%\">25%</number></healing>にあたる体力を<healing>回復</healing>する。<br><br>「恐襲の魔鴉」を維持するコストは<number of=\"TickInterval\">1</number>秒ごとに<scaleMana><number of=\"ManaCostInc\">5/6/7</number>マナ</scaleMana>ずつ増加する。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "50/70/90"
+                },
+                {
+                    "name": "毎秒マナコスト",
+                    "text": "5/6/7"
+                }
+            ],
+            "values": {
+                "ChampionHealPercent": [
+                    0.75
+                ],
+                "Damage": [
+                    50,
+                    70,
+                    90
+                ],
+                "ManaCost": [
+                    30,
+                    32,
+                    34
+                ],
+                "ManaCostInc": [
+                    5,
+                    6,
+                    7
+                ],
+                "MaxRavens": [
+                    3
+                ],
+                "MinionHealPercent": [
+                    0.25
+                ],
+                "TickInterval": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/70/90 (+20% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainR_HealTorment",
+                    "speed": 1000,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_SwainR_Nuke",
+                    "speed": 900,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                625
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "バトルキャスター",
+        "自身を回復"
+    ],
+    "attack": {
+        "castTime": 0.20266667,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SwainCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

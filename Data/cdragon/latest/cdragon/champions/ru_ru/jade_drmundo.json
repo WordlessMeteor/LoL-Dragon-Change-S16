@@ -1,0 +1,705 @@
+{
+    "id": 60036,
+    "alias": "Jade_DrMundo",
+    "name": "Доктор Мундо",
+    "title": "Сумасшедший из Зауна",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60036.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.23,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 560,
+        "healthPerLevel": 90,
+        "healthRegen": 1.4499999,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_DrMundoPassive",
+            "name": "Прилив адреналина",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_adrenalinerush.png",
+            "ranks": 1,
+            "summary": "Доктор Мундо раз в секунду восстанавливает долю своего макс. здоровья.",
+            "description": "Доктор Мундо восстанавливает 0.3% макс. здоровья здоровья раз в секунду.",
+            "markup": "Доктор Мундо восстанавливает <healing><number of=\"{0ee04500}\">0.3% макс. здоровья</number> здоровья</healing> раз в секунду.",
+            "values": {
+                "MaxHealthRatio": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "{0ee04500}": {
+                    "text": "0.3% макс. здоровья",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.3% макс. здоровья",
+                            "values": [
+                                0.003
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_DrMundoQ",
+            "name": "Зараженный тесак",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_infectedcleaver.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "50/60/70/80/90 здоровья",
+            "range": [
+                975
+            ],
+            "summary": "Доктор Мундо швыряет тесак, нанося урон, зависящий от макс. здоровья цели.",
+            "description": "Доктор Мундо швыряет свой тесак, нанося цели маг. урон, равный 15/18/21/23/25% от ее текущего здоровья (мин. урон – 80/130/180/230/280), и замедляя ее на 40% на 2 сек.\n25/30/35/40/45 здоровья возмещается, если тесак находит цель.",
+            "details": "Наносит не более 300/400/500/600/700 ед. маг. урона.",
+            "markup": "Доктор Мундо швыряет свой тесак, нанося цели <magicDamage>маг. урон</magicDamage>, равный <number of=\"DamageMod\" times=\"100\" unit=\"%\">15/18/21/23/25%</number> от ее текущего здоровья (мин. урон – <number of=\"MinDamage\">80/130/180/230/280</number>), и <status>замедляя</status> ее на <number of=\"MoveMod\" times=\"-100\" unit=\"%\">40%</number> на <number of=\"SlowDuration\">2</number> сек.<br><br><healing><number of=\"HealthReturn\">25/30/35/40/45</number> здоровья</healing> возмещается, если тесак находит цель.",
+            "levelUp": [
+                {
+                    "name": "Минимальный урон",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Процент урона",
+                    "text": "15/18/21/23/25%"
+                },
+                {
+                    "name": "Затраты здоровья",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Максимальный урон",
+                    "text": "300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "DamageMod": [
+                    0.15,
+                    0.18,
+                    0.21,
+                    0.23,
+                    0.25
+                ],
+                "HealthCost": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "HealthReturn": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "MaxDamage": [
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "MinDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "MoveMod": [
+                    -0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/18/21/23/25% текущего здоровья цели",
+                    "parts": [
+                        {
+                            "by": "target's current health",
+                            "text": "15/18/21/23/25% текущего здоровья цели",
+                            "values": [
+                                0.15,
+                                0.18,
+                                0.21,
+                                0.23,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_DrMundoQ_Missile",
+                    "name": "Зараженная пила",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_infectedcleaver.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        4
+                    ],
+                    "costText": "50/60/70/80/90 здоровья",
+                    "range": [
+                        975
+                    ],
+                    "summary": "Доктор Мундо бросает зараженную хирургическую пилу, которая замедляет первого пораженного врага и наносит урон в зависимости от его текущего здоровья.",
+                    "description": "Доктор Мундо швыряет свою хирургическую пилу, которая наносит первому пораженному врагу магический урон в размере 20/22.5/25/27.5/30% от текущего здоровья и замедляет его на 40% на 2 сек.\nЕсли пила попадает в чемпиона или монстра, Доктор Мундо восстанавливает себе 50/60/70/80/90 здоровья. Если пила попадает в другую цель, Доктор Мундо восстанавливает себе 25/30/35/40/45 здоровья.",
+                    "details": "Наносит не менее 80/130/180/230/280 магического урона. Наносит не более 300/375/450/525/600 магического урона лесным монстрам.",
+                    "markup": "Доктор Мундо швыряет свою хирургическую пилу, которая наносит первому пораженному врагу <magicDamage>магический урон в размере <number of=\"CurrentHealthDamage\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> от текущего здоровья</magicDamage> и <status>замедляет</status> его на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> на <number of=\"SlowDuration\">2</number> сек.<br><br>Если пила попадает в чемпиона или монстра, Доктор Мундо восстанавливает себе <healing><number of=\"HealthRestoreOnHitChampionMonster\">50/60/70/80/90</number> здоровья</healing>. Если пила попадает в другую цель, Доктор Мундо восстанавливает себе <healing><number of=\"HealthRestoreOnHitMinion\">25/30/35/40/45</number> здоровья</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "Коэффициент урона от текущего здоровья",
+                            "text": "20/22.5/25/27.5/30%"
+                        },
+                        {
+                            "name": "Минимальный урон",
+                            "text": "80/130/180/230/280"
+                        },
+                        {
+                            "name": "Максимальный урон монстрам",
+                            "text": "300/375/450/525/600"
+                        },
+                        {
+                            "name": "Затраты здоровья",
+                            "text": "50/60/70/80/90"
+                        }
+                    ],
+                    "values": {
+                        "CurrentHealthDamage": [
+                            0.2,
+                            0.225,
+                            0.25,
+                            0.275,
+                            0.3
+                        ],
+                        "HealthCost": [
+                            50,
+                            60,
+                            70,
+                            80,
+                            90
+                        ],
+                        "HealthRefundOnHitChampionMonsterPercent": [
+                            1
+                        ],
+                        "HealthRefundOnHitMinionPercent": [
+                            0.5
+                        ],
+                        "MaximumMonsterDamage": [
+                            300,
+                            375,
+                            450,
+                            525,
+                            600
+                        ],
+                        "MinimumDamage": [
+                            80,
+                            130,
+                            180,
+                            230,
+                            280
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ],
+                        "SlowDuration": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "HealthRestoreOnHitChampionMonster": {
+                            "text": "50/60/70/80/90",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealthRestoreOnHitMinion": {
+                            "text": "25/30/35/40/45",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        30,
+                                        35,
+                                        40,
+                                        45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "Jade_DrMundoQ_Missile",
+                            "speed": 2000,
+                            "width": 60,
+                            "castRange": [
+                                1050
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1050
+                    ],
+                    "displayRange": [
+                        975
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_DrMundoQ_Missile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_DrMundoW",
+            "name": "Пожирающая агония",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_burningagony.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "costText": "10/15/20/25/30 здоровья",
+            "range": [
+                325
+            ],
+            "summary": "Доктор Мундо теряет здоровье, сокращая длительность ослаблений и нанося непрерывный урон врагам поблизости.",
+            "description": "Переключение: Доктор Мундо наносит 40/55/70/85/100 (+20% силы умений) ед. маг. урона ближайшим врагам и сокращает длительность ослаблений на себе на 15/20/25/30/35%.",
+            "markup": "<toggle>Переключение:</toggle> Доктор Мундо наносит <magicDamage><number of=\"TotalDamage\">40/55/70/85/100 (+20% силы умений)</number> ед. маг. урона</magicDamage> ближайшим врагам и сокращает длительность ослаблений на себе на <number of=\"DurationMod\" times=\"100\" unit=\"%\">15/20/25/30/35%</number>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Снижение длительности эффектов контроля",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Затраты здоровья",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DurationMod": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "HealthCost": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/55/70/85/100 (+20% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% силы умений",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_DrMundoE",
+            "name": "Мазохизм",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_masochism.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "costText": "25/35/45/55/65 здоровья",
+            "summary": "Доктор Мундо на несколько секунд получает силу атаки, зависящую от недост. здоровья.",
+            "description": "Доктор Мундо получает 40/55/70/85/100 силы атаки на 5 сек. Доктор Мундо получает еще 0.4/0.55/0.7/0.85/1 силы атаки (зависит от его недост. здоровья).",
+            "markup": "Доктор Мундо получает <physicalDamage><number of=\"BaseIncrease\">40/55/70/85/100</number> силы атаки</physicalDamage> на <number of=\"Duration\">5</number> сек. Доктор Мундо получает еще <physicalDamage><number of=\"DamageMod\">0.4/0.55/0.7/0.85/1</number> силы атаки</physicalDamage> (зависит от его недост. здоровья).",
+            "levelUp": [
+                {
+                    "name": "Дополнительная сила атаки",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Коэффициент от доп. силы атаки",
+                    "text": "0.4/0.55/0.7/0.85/1"
+                },
+                {
+                    "name": "Затраты здоровья",
+                    "text": "25/35/45/55/65"
+                }
+            ],
+            "values": {
+                "BaseIncrease": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DamageMod": [
+                    0.4,
+                    0.55,
+                    0.7,
+                    0.85,
+                    1
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealthCost": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_DrMundoR",
+            "name": "Садизм",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_sadism.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "costText": "20% от текущего здоровья",
+            "range": [
+                20
+            ],
+            "summary": "Доктор Мундо жертвует частью своего здоровья, чтобы повысить скорость передвижения и значительно увеличить восстановление здоровья.",
+            "description": "Доктор Мундо восстанавливает 40/55/70% макс. здоровья здоровья и получает 15/25/35% скорости передвижения в течение 12 сек.",
+            "markup": "Доктор Мундо восстанавливает <healing><number of=\"{0ee04500}\">40/55/70% макс. здоровья</number> здоровья</healing> и получает <speed><number of=\"SpeedMod\" times=\"100\" unit=\"%\">15/25/35%</number> скорости передвижения</speed> в течение <number of=\"Duration\">12</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Исцеление",
+                    "text": "40/55/70%"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "15/25/35%"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    12
+                ],
+                "HealthCost": [
+                    20
+                ],
+                "MaxHealthRegenPercent": [
+                    40,
+                    55,
+                    70
+                ],
+                "SpeedMod": [
+                    0.15,
+                    0.25,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{0ee04500}": {
+                    "text": "40/55/70% макс. здоровья",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "40/55/70% макс. здоровья",
+                            "values": [
+                                0.4,
+                                0.55,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Живучесть",
+        "Самолечение"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_DrMundoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_DrMundoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_DrMundoBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_DrMundoBasicAttack3",
+            "probability": 0.34,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

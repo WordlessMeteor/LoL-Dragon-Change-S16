@@ -1,0 +1,884 @@
+{
+    "id": 121,
+    "alias": "Khazix",
+    "name": "カ＝ジックス",
+    "title": "ヴォイドの捕食者",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/121.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 643,
+        "healthPerLevel": 99,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 327,
+        "manaPerLevel": 40,
+        "manaRegen": 1.518,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KhazixPassive",
+            "name": "見えざる脅威",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_p.png",
+            "ranks": 1,
+            "summary": "味方から「孤立」している周囲の敵ユニットをマークする。カ＝ジックスのスキルは「孤立」している対象が相手だと変化する。\n敵の視界から消えるとカ＝ジックスは「見えざる脅威」を獲得し、次の通常攻撃で敵チャンピオンに追加魔法ダメージを与え、移動速度を数秒間、低下させる。",
+            "description": "敵の視界から消えると、チャンピオンに対する次の通常攻撃が22–141 (レベル 1–18) (+50% 増加攻撃力)の魔法ダメージを追加で与え、2秒間25%のスロウ効果を付与する。\n周囲に味方がいない敵は「孤立」状態になる。",
+            "markup": "敵の視界から消えると、チャンピオンに対する次の通常攻撃が<magicDamage><number of=\"TotalDamage\">22–141 (レベル 1–18) (+50% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を追加で与え、<number of=\"SlowDuration\">2</number>秒間<number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number>の<status>スロウ効果</status>を付与する。<br><br>周囲に味方がいない敵は<keywordMajor>「孤立」</keywordMajor>状態になる。",
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "IsolationRange": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "22–141 (レベル 1–18) (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                29,
+                                36,
+                                43,
+                                50,
+                                57,
+                                64,
+                                71,
+                                78,
+                                85,
+                                92,
+                                99,
+                                106,
+                                113,
+                                120,
+                                127,
+                                134,
+                                141
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.55
+                        ],
+                        "SlowAmount": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "22–141 (レベル 1–18) (+55% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        22,
+                                        29,
+                                        36,
+                                        43,
+                                        50,
+                                        57,
+                                        64,
+                                        71,
+                                        78,
+                                        85,
+                                        92,
+                                        99,
+                                        106,
+                                        113,
+                                        120,
+                                        127,
+                                        134,
+                                        141
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% 増加攻撃力",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "敵の視界から消えると、チャンピオンに対する次の通常攻撃が22–141 (レベル 1–18) (+55% 増加攻撃力)の魔法ダメージを追加で与え、2秒間35%のスロウ効果を付与する。\n周囲に味方がいない敵は「孤立」状態になる。",
+                    "markup": "敵の視界から消えると、チャンピオンに対する次の通常攻撃が<magicDamage><number of=\"TotalDamage\">22–141 (レベル 1–18) (+55% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を追加で与え、<number of=\"SlowDuration\">2</number>秒間<number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number>の<status>スロウ効果</status>を付与する。<br><br>周囲に味方がいない敵は<keywordMajor>「孤立」</keywordMajor>状態になる。"
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "KhazixQ",
+            "name": "甘美なる恐怖",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 マナ",
+            "range": [
+                325
+            ],
+            "summary": "対象に物理ダメージを与える。「孤立」している対象にはダメージが増加する。「死鎌の進化」が完了している場合は、「孤立」している対象に使用するとクールダウンの一定割合が戻される。また、通常攻撃と「甘美なる恐怖」の射程が延びる。",
+            "description": "近くの敵1体を斬りつけて80/105/130/155/180 (+105% 増加攻撃力)の物理ダメージを与える。対象が他の敵から「孤立」している場合は、代わりに168/220.5/273/325.5/378 (+220.5% 増加攻撃力)のダメージを与える。",
+            "details": "進化したスキル - 自動効果: このスキルと通常攻撃の射程が増加する。\n進化したスキル - 発動効果: 強化された鉤爪で斬りつけ、80/105/130/155/180 (+105% 増加攻撃力)のダメージを与える。「孤立」した対象には代わりに168/220.5/273/325.5/378 (+220.5% 増加攻撃力)のダメージを与え、クールダウンが45%短縮される。",
+            "markup": "近くの敵1体を斬りつけて<physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+105% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。対象が他の敵から<keywordMajor>「孤立」</keywordMajor>している場合は、代わりに<physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+220.5% 増加攻撃力)</number>のダメージ</physicalDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/105/130/155/180"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    1.05
+                ],
+                "EvolutionIsolationCDRPercentage": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/105/130/155/180 (+105% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "105% 増加攻撃力",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "IsoDamage": {
+                    "text": "168/220.5/273/325.5/378 (+220.5% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                168,
+                                220.5,
+                                273,
+                                325.5,
+                                378
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "220.5% 増加攻撃力",
+                            "values": [
+                                2.205
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ],
+                        "EvolutionIsolationCDRPercentage": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/105/130/155/180 (+115% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        105,
+                                        130,
+                                        155,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% 増加攻撃力",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "IsoDamage": {
+                            "text": "168/220.5/273/325.5/378 (+241.5% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        168,
+                                        220.5,
+                                        273,
+                                        325.5,
+                                        378
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "241.5% 増加攻撃力",
+                                    "values": [
+                                        2.415
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "近くの敵1体を斬りつけて80/105/130/155/180 (+115% 増加攻撃力)の物理ダメージを与える。対象が他の敵から「孤立」している場合は、代わりに168/220.5/273/325.5/378 (+241.5% 増加攻撃力)のダメージを与える。",
+                    "markup": "近くの敵1体を斬りつけて<physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+115% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。対象が他の敵から<keywordMajor>「孤立」</keywordMajor>している場合は、代わりに<physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+241.5% 増加攻撃力)</number>のダメージ</physicalDamage>を与える。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KhazixW",
+            "name": "ヴォイドの刺棘",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 マナ",
+            "range": [
+                1000
+            ],
+            "summary": "爆発する棘を発射して、命中した敵ユニットに物理ダメージを与える。カ＝ジックスが爆発範囲内にいた場合は体力が回復する。「刺棘の進化」が完了している場合は、扇状に棘の塊が3つ発射され、命中した敵ユニットにはスロウ効果を与え、敵チャンピオンに命中した場合は2秒間可視状態になる。「孤立」した対象にはスロウ効果が強化される。",
+            "description": "棘を発射して、最初に命中した対象と狭い範囲内の敵に75/105/135/165/195 (+100% 増加攻撃力)の物理ダメージを与える。自身が範囲内にいた場合は体力を55/75/95/115/135 (+50% 魔力)回復する。",
+            "details": "進化したスキル: 3つの棘を発射し、それぞれが最初に命中した対象と狭い範囲内の敵に75/105/135/165/195 (+100% 増加攻撃力)の物理ダメージを与え、2.25秒間可視化して40%のスロウ効果を付与する。自身が範囲内にいた場合は体力を55/75/95/115/135 (+50% 魔力)回復する。「孤立」した敵には、代わりに60%のスロウ効果を付与する。",
+            "markup": "棘を発射して、最初に命中した対象と狭い範囲内の敵に<physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。自身が範囲内にいた場合は<healing>体力を<number of=\"HealAmount\">55/75/95/115/135 (+50% 魔力)</number></healing>回復する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "75/105/135/165/195"
+                },
+                {
+                    "name": "体力回復量",
+                    "text": "55/75/95/115/135"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    55,
+                    75,
+                    95,
+                    115,
+                    135
+                ],
+                "HealAPRatio": [
+                    0.5
+                ],
+                "IsolatedSlowDuration": [
+                    2.25
+                ],
+                "IsolatedSlowPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.25
+                ],
+                "SlowPercentage": [
+                    40
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "75/105/135/165/195 (+100% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "55/75/95/115/135 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                75,
+                                95,
+                                115,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseHeal": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "HealAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HealAmount": {
+                            "text": "70/110/150/190/230 (+100% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 魔力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "棘を発射して、最初に命中した対象と狭い範囲内の敵に75/105/135/165/195 (+100% 増加攻撃力)の物理ダメージを与える。自身が範囲内にいた場合は体力を70/110/150/190/230 (+100% 魔力)回復する。",
+                    "markup": "棘を発射して、最初に命中した対象と狭い範囲内の敵に<physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。自身が範囲内にいた場合は<healing>体力を<number of=\"HealAmount\">70/110/150/190/230 (+100% 魔力)</number></healing>回復する。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KhazixWMissile",
+                    "speed": 1700,
+                    "width": 70,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KhazixE",
+            "name": "リープ",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                700
+            ],
+            "summary": "指定地点へと跳躍し、着地と同時に物理ダメージを与える「翅の進化」を選択した場合は、「リープ」の飛距離が延びて、敵チャンピオンのキルまたはアシストでクールダウンが解消する。",
+            "description": "跳躍して着地時に65/100/135/170/205 (+40% 増加攻撃力)の物理ダメージを与える。",
+            "details": "進化したスキル: 跳躍する距離が増加して、着地時に65/100/135/170/205 (+40% 増加攻撃力)の物理ダメージを与える。チャンピオンからキルまたはアシストを奪うと、このスキルのクールダウンが解消される。",
+            "markup": "跳躍して着地時に<physicalDamage><number of=\"TotalDamage\">65/100/135/170/205 (+40% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "65/100/135/170/205"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    65,
+                    100,
+                    135,
+                    170,
+                    205
+                ],
+                "EvolvedLeapRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "65/100/135/170/205 (+40% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                100,
+                                135,
+                                170,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 増加攻撃力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KhazixEInvisMissile",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KhazixR",
+            "name": "捕食の本能",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                25000
+            ],
+            "summary": "自動効果: スキルレベルが上がるたびにスキルを1つ進化させ、特殊な効果を追加できる。\n発動効果: カ＝ジックスがインビジブル状態になり、「見えざる脅威」が発動して移動速度が増加する。「適応擬態の進化」が完了している場合は、「捕食の本能」のインビジブルの効果時間と使用回数が増加する。",
+            "description": "発動効果: 1.25秒間インビジブル状態になり、移動速度が40%増加する。12秒以内なら一度だけこのスキルを再発動できる。\n自動効果: このスキルのレベルを上げると、スキルの1つを「進化」させて、追加効果を付与できる。\n• 甘美なる恐怖: スキルと通常攻撃の射程が増加し、対象が「孤立」している場合はクールダウンが45%短縮される。\n• ヴォイドの刺棘: 3つの棘を発射して40%のスロウ効果を与え、「孤立」した対象には効果が増加する。\n• リープ: 射程が増加し、チャンピオンからキルまたはアシストを奪うとクールダウンが解消される。\n• 捕食の本能: インビジブル状態の効果時間が2秒になり、2回再発動可能になる。",
+            "details": "インビジブル状態のユニットは、タワーまたは真の視界によってのみ可視化される。",
+            "markup": "<spellActive>発動効果:</spellActive> <number of=\"StealthDuration\">1.25</number>秒間<keywordStealth>インビジブル</keywordStealth>状態になり、<speed>移動速度が<number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number></speed>増加する。<number of=\"RecastWindow\">12</number>秒以内なら一度だけこのスキルを<recast>再発動</recast>できる。<br><br><spellPassive>自動効果:</spellPassive> このスキルのレベルを上げると、スキルの1つを<evolve>「進化」</evolve>させて、追加効果を付与できる。<li><spellName>甘美なる恐怖:</spellName> スキルと通常攻撃の射程が増加し、対象が<keywordMajor>「孤立」</keywordMajor>している場合はクールダウンが45%短縮される。<li><spellName>ヴォイドの刺棘:</spellName> 3つの棘を発射して40%の<status>スロウ効果</status>を与え、<keywordMajor>「孤立」</keywordMajor>した対象には効果が増加する。<li><spellName>リープ:</spellName> 射程が増加し、チャンピオンからキルまたはアシストを奪うとクールダウンが解消される。<li><spellName>捕食の本能:</spellName> <keywordStealth>インビジブル</keywordStealth>状態の効果時間が<number of=\"EvolvedStealthDuration\">2</number>秒になり、2回<recast>再発動</recast>可能になる。",
+            "levelUp": [
+                {
+                    "name": "進化可能スキル数",
+                    "text": "1/2/3"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "BonusMovementSpeedPercent": [
+                    0.4
+                ],
+                "EvolutionsAvailable": [
+                    1,
+                    2,
+                    3
+                ],
+                "EvolvedNumberOfCasts": [
+                    3
+                ],
+                "EvolvedStealthDuration": [
+                    2
+                ],
+                "NumberOfCasts": [
+                    2
+                ],
+                "RecastCD": [
+                    2
+                ],
+                "RecastWindow": [
+                    12
+                ],
+                "StealthDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EvolvedNumberOfCasts": [
+                            4
+                        ],
+                        "EvolvedStealthDuration": [
+                            3
+                        ],
+                        "RecastWindow": [
+                            18
+                        ]
+                    },
+                    "description": "発動効果: 1.25秒間インビジブル状態になり、移動速度が40%増加する。18秒以内なら一度だけこのスキルを再発動できる。\n自動効果: このスキルのレベルを上げると、スキルの1つを「進化」させて、追加効果を付与できる。\n• 甘美なる恐怖: スキルと通常攻撃の射程が増加し、対象が「孤立」している場合はクールダウンが45%短縮される。\n• ヴォイドの刺棘: 3つの棘を発射して40%のスロウ効果を与え、「孤立」した対象には効果が増加する。\n• リープ: 射程が増加し、チャンピオンからキルまたはアシストを奪うとクールダウンが解消される。\n• 捕食の本能: インビジブル状態の効果時間が3秒になり、2回再発動可能になる。",
+                    "markup": "<spellActive>発動効果:</spellActive> <number of=\"StealthDuration\">1.25</number>秒間<keywordStealth>インビジブル</keywordStealth>状態になり、<speed>移動速度が<number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number></speed>増加する。<number of=\"RecastWindow\">18</number>秒以内なら一度だけこのスキルを<recast>再発動</recast>できる。<br><br><spellPassive>自動効果:</spellPassive> このスキルのレベルを上げると、スキルの1つを<evolve>「進化」</evolve>させて、追加効果を付与できる。<li><spellName>甘美なる恐怖:</spellName> スキルと通常攻撃の射程が増加し、対象が<keywordMajor>「孤立」</keywordMajor>している場合はクールダウンが45%短縮される。<li><spellName>ヴォイドの刺棘:</spellName> 3つの棘を発射して40%の<status>スロウ効果</status>を与え、<keywordMajor>「孤立」</keywordMajor>した対象には効果が増加する。<li><spellName>リープ:</spellName> 射程が増加し、チャンピオンからキルまたはアシストを奪うとクールダウンが解消される。<li><spellName>捕食の本能:</spellName> <keywordStealth>インビジブル</keywordStealth>状態の効果時間が<number of=\"EvolvedStealthDuration\">3</number>秒になり、2回<recast>再発動</recast>可能になる。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "バースト",
+        "ステルス"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02645
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KhazixBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "KhazixCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "KhazixBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

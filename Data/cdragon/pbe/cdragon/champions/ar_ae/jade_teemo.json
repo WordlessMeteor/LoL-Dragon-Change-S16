@@ -1,0 +1,639 @@
+{
+    "id": 60017,
+    "alias": "Jade_Teemo",
+    "name": "تيمو",
+    "title": "الكشاف الرشيق",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60017.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 21.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 47.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 82,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TeemoPassive",
+            "name": "التمويه",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_camouflage.png",
+            "ranks": 1,
+            "summary": "إذا بقي تيمو ساكنًا ولم يقم بأي إجراء لفترة قصيرة، يصبح غير مرئي بشكل دائم. بعد خروجه من طور غير المرئي، يكسب تيمو عنصر المفاجأة، مما يزيد سرعة هجومه لبضع ثوانٍ.",
+            "description": "إذا وقف تيمو في مكانه دون حراك لمدة 2ث دون أن يتعرض إلى ضرر، يدخل فيطور غير المرئي إلى أن يتحرك.\nعند الخروج من طور غير المرئي، يكسب تيمو 40% سرعة هجوم لمدة 3ث.",
+            "details": "إذا وقف تيمو دون حراك لمدة 2ث دون أن يتعرض إلى ضرر، يدخل في طور غير المرئي إلى أن يتحرك.\nعند الخروج من طور غير المرئي، يكسب تيمو 40% سرعة هجوم لمدة 3ث.\nلا يمكن الكشف عن الوحدات الخفية إلا عبر أبراج الحماية أو الرؤية الحقيقية.",
+            "markup": "إذا وقف تيمو في مكانه دون حراك لمدة <number of=\"StealthCooldownDuration\">2</number>ث دون أن يتعرض إلى ضرر، يدخل فيطور <keywordStealth>غير المرئي</keywordStealth> إلى أن يتحرك.<br><br>عند الخروج من طور <keywordStealth>غير المرئي</keywordStealth>، يكسب تيمو <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">40%</number> سرعة هجوم</attackSpeed> لمدة <number of=\"AttackSpeedDuration\">3</number>ث.",
+            "values": {
+                "AttackSpeedBonus": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "StealthCooldownDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TeemoQ",
+            "name": "سهم العمى",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_tranquilizingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 المانا",
+            "range": [
+                680
+            ],
+            "summary": "يحجب رؤية العدو بسم قوي التأثير، مما يلحق الضرر بالوحدة المستهدفة ويعميها طوال فترة التأثير.",
+            "description": "يلحق 80/125/170/215/260 (+70% قوة القدرة) ضرر سحر ويعمي الهدف لمدة 1.5/1.75/2/2.25/2.5ث.",
+            "markup": "<mainText>يلحق <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% قوة القدرة)</number> ضرر سحر</magicDamage> و<status>يعمي</status> الهدف لمدة <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number>ث. </mainText>",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "المدة",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TeemoW",
+            "name": "التحرك السريع",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_movequick.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "summary": "يركض تيمو في الأرجاء، وتزيد سرعة حركته بشكل تلقائي إلى أن يتعرض إلى إصابة من قبل بطل معادٍ أو برج حماية. يستطيع تيمو الاندفاع بسرعة لكسب سرعة حركة إضافية لا تتوقف لدى إصابته لفترة قصيرة.",
+            "description": "تأثير كامن: تزداد سرعة حركة تيمو بنسبة 10/14/18/22/26% إلا إذا كان قد تلقى الضرر على يد بطل أو برج حماية معادٍ في آخر 5ث.\nتأثير نشط: يجري تيمو، فيكسب 20/28/36/44/52% سرعة حركة لمدة 3ث. لا تتم خسارة هذه الزيادة لدى التعرض لإصابة.",
+            "markup": "<mainText><spellPassive>تأثير كامن: </spellPassive>تزداد <speed>سرعة حركة</speed> تيمو بنسبة <number of=\"PassiveMoveSpeedBonus\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> إلا إذا كان قد تلقى الضرر على يد بطل أو برج حماية معادٍ في آخر <number of=\"PassiveCooldownOnDamageTaken\">5</number>ث.<br><br><spellActive>تأثير نشط: </spellActive>يجري تيمو، فيكسب <speed><number of=\"ActiveMoveSpeedBonus\" times=\"100\" unit=\"%\">20/28/36/44/52%</number> سرعة حركة</speed> لمدة <number of=\"ActiveMoveSpeedBuffDuration\">3</number>ث. لا تتم خسارة هذه الزيادة لدى التعرض لإصابة.</mainText>",
+            "levelUp": [
+                {
+                    "name": "سرعة الحركة الكامنة",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "سرعة الحركة النشطة",
+                    "text": "20/28/36/44/52%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TeemoE",
+            "name": "الرمية السامة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_poisoneddart.png",
+            "ranks": 5,
+            "range": [
+                680
+            ],
+            "summary": "يتسبب كل هجوم من هجمات تيمو في تسميم الهدف، فيلحق به ضررًا عند الإصابة وضررًا بمرور الوقت.",
+            "description": "تسمّم هجمات تيمو الأساسية هدفها، فتلحق به 10/20/30/40/50 (+30% قوة القدرة) ضرر سحر عند الإصابة و 6/12/18/24/30 (+10% قوة القدرة) ضرر سحر كل ثانية لمدة 4ث.",
+            "markup": "تسمّم هجمات تيمو الأساسية هدفها، فتلحق به <magicDamage><number of=\"ImpactCalculatedDamage\">10/20/30/40/50 (+30% قوة القدرة)</number> ضرر سحر</magicDamage> عند الإصابة و <magicDamage><number of=\"TickCalculatedDamage\">6/12/18/24/30 (+10% قوة القدرة)</number> ضرر سحر</magicDamage> كل ثانية لمدة <number of=\"PoisonDuration\">4</number>ث.",
+            "levelUp": [
+                {
+                    "name": "ضرر الاصطدام",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "الضرر كل ثانية",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "MonsterMod": [
+                    1.45
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "10/20/30/40/50 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% قوة القدرة",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Attack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Crit",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TeemoR",
+            "name": "الفخ الزعاف",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_archersmark.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                75,
+                100,
+                125
+            ],
+            "costText": "75/100/125 المانا",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                35,
+                31,
+                27
+            ],
+            "range": [
+                230
+            ],
+            "summary": "يضع تيمو فخًا مسمومًا متفجرًا باستخدام أحد الفطور المخزنة في جعبته. إذا خطا أحد الأعداء فوق الفخ، تنطلق منه سحابة سامة، مما يبطئ الأعداء ويلحق الضرر بهم بمرور الوقت.",
+            "description": "يزرع تيمو فخًا على شكل فطر ينفجر عند المشي عليه. تسبب الفخاخ إبطاء بنسبة 30/40/50% وتلحق 200/325/450 (+50% قوة القدرة) ضرر سحر خلال 4ث. يتم كشف الأعداء لنفس المدة.\nتستمر الفخاخ لمدة 10د وتكون خفية. تملك هذه القدرة 3 من الشحنات (تبلغ فترة التجديد 35/31/27ث).",
+            "markup": "يزرع تيمو فخًا على شكل فطر ينفجر عند المشي عليه. تسبب الفخاخ <status>إبطاء</status> بنسبة <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> وتلحق <magicDamage><number of=\"TotalDamage\">200/325/450 (+50% قوة القدرة)</number> ضرر سحر</magicDamage> خلال <number of=\"DebuffDuration\">4</number>ث. يتم كشف الأعداء لنفس المدة.<br><br>تستمر الفخاخ لمدة <number of=\"MushroomDuration\">10</number>د وتكون خفية. تملك هذه القدرة 3 من الشحنات (تبلغ فترة التجديد 35/31/27ث).",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "75/100/125"
+                },
+                {
+                    "name": "إعادة شحن الذخيرة",
+                    "text": "35/31/27"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxAmmo": [
+                    3
+                ],
+                "MushroomDuration": [
+                    10
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                230
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "ضرر بمرور الوقت",
+        "تخفي"
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1300
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1300
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

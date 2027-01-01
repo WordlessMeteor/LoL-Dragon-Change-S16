@@ -1,0 +1,1463 @@
+{
+    "id": 950,
+    "alias": "Naafiri",
+    "name": "Naafiri",
+    "title": "la Sabueso de las Cien Mordidas",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/950.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 28,
+        "armorPerLevel": 4.2,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2,
+        "attackRange": 125,
+        "attackSpeed": 0.663,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 105,
+        "healthRegen": 1.25,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 55,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 340,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NaafiriP",
+            "name": "Somos Más",
+            "icon": "game/assets/characters/naafiri/hud/icons2d/icons_naafiri_p.png",
+            "ranks": 1,
+            "summary": "Naafiri hace aparecer a sus compañeros que atacan a los objetivos de sus ataques y habilidades.",
+            "description": "Naafiri crea un Compañero cada 30/25/20/15/10 (Nivel 1/6/9/12/15) seg que atacará a los enemigos que ella ataque, lo que inflige 10–20 (Nivel 1–18) (+4% DA adicional) de daño físico que aumenta a 13–26 (Nivel 1–18) (+5.2% DA adicional) tras usar una habilidad.\nImpactar a campeones y monstruos grandes con habilidades reduce el enfriamiento de esta habilidad en 4 seg. Matar enemigos lo reduce en 1 seg.\nMáx. de Compañeros: 2/3/4/5 (Nivel 1/9/12/15)",
+            "details": "Los compañeros infligen 155% de daño a los monstruos y 50% de daño a las estructuras.\nLos compañeros reciben 76–50.5% (Nivel 1–18) de daño de habilidades y efectos de área de efecto.\nLos compañeros reciben un 50% de daño de monstruos no épicos y súbditos.\nLos compañeros reciben un 200% de daño de los ataques de campeones cuerpo a cuerpo.",
+            "markup": "Naafiri crea un <keywordMajor>Compañero</keywordMajor> cada <number of=\"PackmateSpawnCooldown\">30/25/20/15/10 (Nivel 1/6/9/12/15)</number> seg que atacará a los enemigos que ella ataque, lo que inflige <physicalDamage><number of=\"PackmateTotalDamage\">10–20 (Nivel 1–18) (+4% DA adicional)</number> de daño físico</physicalDamage> que aumenta a <physicalDamage><number of=\"FrenzyDamageTooltipOnly\">13–26 (Nivel 1–18) (+5.2% DA adicional)</number></physicalDamage> tras usar una habilidad. <br><br>Impactar a campeones y monstruos grandes con habilidades reduce el enfriamiento de esta habilidad en <number of=\"CooldownReduceOnAbilityHit\">4</number> seg. Matar enemigos lo reduce en <number of=\"CooldownReduceOnKill\">1</number> seg.<br><br>Máx. de <keywordMajor>Compañeros</keywordMajor>: <number of=\"PackmateCap\">2/3/4/5 (Nivel 1/9/12/15)</number>",
+            "values": {
+                "CooldownReduceOnAbilityHit": [
+                    4
+                ],
+                "CooldownReduceOnKill": [
+                    1
+                ],
+                "HealthRegenDelay": [
+                    5
+                ],
+                "HealthRegenPercent": [
+                    0.25
+                ],
+                "LeapMax": [
+                    1200
+                ],
+                "LeapMin": [
+                    75
+                ],
+                "LeapSpeed": [
+                    1250
+                ],
+                "MeleeAttackDamageModifier": [
+                    2
+                ],
+                "NonChampDamageModifier": [
+                    0.5
+                ],
+                "PackmateBaseAS": [
+                    0.688
+                ],
+                "PackmateBaseMS": [
+                    340
+                ],
+                "PackmateBonusADRatio": [
+                    0.04
+                ],
+                "PackmateCSHelpRadiusMax": [
+                    800
+                ],
+                "PackmateCSHelpRadiusMin": [
+                    300
+                ],
+                "PackmateFrenzyDamageMult": [
+                    1.3
+                ],
+                "PackmateFrenzyDuration": [
+                    3
+                ],
+                "PackmateFrenzyMaxCounters": [
+                    3
+                ],
+                "PackmateLastHitHelpCD": [
+                    10
+                ],
+                "PackmateModifierTooltipOnly": [
+                    0.08
+                ],
+                "PackmateMonsterMod": [
+                    1.55
+                ],
+                "PackmateTauntDuration": [
+                    2
+                ],
+                "PackmateTowerModifier": [
+                    0.5
+                ],
+                "ProcDamageModifier": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AOEDamageModifier": {
+                    "text": "76–50.5% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.76,
+                                0.745,
+                                0.73,
+                                0.715,
+                                0.7,
+                                0.685,
+                                0.67,
+                                0.655,
+                                0.64,
+                                0.625,
+                                0.61,
+                                0.595,
+                                0.58,
+                                0.565,
+                                0.55,
+                                0.535,
+                                0.52,
+                                0.505
+                            ]
+                        }
+                    ]
+                },
+                "FrenzyDamageTooltipOnly": {
+                    "text": "13–26 (Nivel 1–18) (+5.2% DA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                13,
+                                13.7647,
+                                14.5294,
+                                15.2941,
+                                16.0588,
+                                16.8235,
+                                17.5882,
+                                18.3529,
+                                19.1176,
+                                19.8824,
+                                20.6471,
+                                21.4118,
+                                22.1765,
+                                22.9412,
+                                23.7059,
+                                24.4706,
+                                25.2353,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5.2% DA adicional",
+                            "values": [
+                                0.052
+                            ]
+                        }
+                    ]
+                },
+                "MinionExecuteThreshold": {
+                    "text": "25–76 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                43,
+                                46,
+                                49,
+                                52,
+                                55,
+                                58,
+                                61,
+                                64,
+                                67,
+                                70,
+                                73,
+                                76
+                            ]
+                        }
+                    ]
+                },
+                "PackmateCap": {
+                    "text": "2/3/4/5 (Nivel 1/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                3,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5,
+                                5,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "PackmateSpawnCooldown": {
+                    "text": "30/25/20/15/10 (Nivel 1/6/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                25,
+                                25,
+                                25,
+                                20,
+                                20,
+                                20,
+                                15,
+                                15,
+                                15,
+                                10,
+                                10,
+                                10,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "PackmateTotalDamage": {
+                    "text": "10–20 (Nivel 1–18) (+4% DA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.5882,
+                                11.1765,
+                                11.7647,
+                                12.3529,
+                                12.9412,
+                                13.5294,
+                                14.1176,
+                                14.7059,
+                                15.2941,
+                                15.8824,
+                                16.4706,
+                                17.0588,
+                                17.6471,
+                                18.2353,
+                                18.8235,
+                                19.4118,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% DA adicional",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CooldownReduceOnAbilityHit": [
+                            7
+                        ],
+                        "PackmateBonusADRatio": [
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "FrenzyDamageTooltipOnly": {
+                            "text": "13–26 (Nivel 1–18) (+7.8% DA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        13,
+                                        13.7647,
+                                        14.5294,
+                                        15.2941,
+                                        16.0588,
+                                        16.8235,
+                                        17.5882,
+                                        18.3529,
+                                        19.1176,
+                                        19.8824,
+                                        20.6471,
+                                        21.4118,
+                                        22.1765,
+                                        22.9412,
+                                        23.7059,
+                                        24.4706,
+                                        25.2353,
+                                        26
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7.8% DA adicional",
+                                    "values": [
+                                        0.078
+                                    ]
+                                }
+                            ]
+                        },
+                        "PackmateTotalDamage": {
+                            "text": "10–20 (Nivel 1–18) (+6% DA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        10,
+                                        10.5882,
+                                        11.1765,
+                                        11.7647,
+                                        12.3529,
+                                        12.9412,
+                                        13.5294,
+                                        14.1176,
+                                        14.7059,
+                                        15.2941,
+                                        15.8824,
+                                        16.4706,
+                                        17.0588,
+                                        17.6471,
+                                        18.2353,
+                                        18.8235,
+                                        19.4118,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "6% DA adicional",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Naafiri crea un Compañero cada 30/25/20/15/10 (Nivel 1/6/9/12/15) seg que atacará a los enemigos que ella ataque, lo que inflige 10–20 (Nivel 1–18) (+6% DA adicional) de daño físico que aumenta a 13–26 (Nivel 1–18) (+7.8% DA adicional) tras usar una habilidad.\nImpactar a campeones y monstruos grandes con habilidades reduce el enfriamiento de esta habilidad en 7 seg. Matar enemigos lo reduce en 1 seg.\nMáx. de Compañeros: 2/3/4/5 (Nivel 1/9/12/15)",
+                    "markup": "Naafiri crea un <keywordMajor>Compañero</keywordMajor> cada <number of=\"PackmateSpawnCooldown\">30/25/20/15/10 (Nivel 1/6/9/12/15)</number> seg que atacará a los enemigos que ella ataque, lo que inflige <physicalDamage><number of=\"PackmateTotalDamage\">10–20 (Nivel 1–18) (+6% DA adicional)</number> de daño físico</physicalDamage> que aumenta a <physicalDamage><number of=\"FrenzyDamageTooltipOnly\">13–26 (Nivel 1–18) (+7.8% DA adicional)</number></physicalDamage> tras usar una habilidad. <br><br>Impactar a campeones y monstruos grandes con habilidades reduce el enfriamiento de esta habilidad en <number of=\"CooldownReduceOnAbilityHit\">7</number> seg. Matar enemigos lo reduce en <number of=\"CooldownReduceOnKill\">1</number> seg.<br><br>Máx. de <keywordMajor>Compañeros</keywordMajor>: <number of=\"PackmateCap\">2/3/4/5 (Nivel 1/9/12/15)</number>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NaafiriQ",
+            "name": "Dagas Darkin",
+            "icon": "game/assets/characters/naafiri/hud/icons2d/icons_naafiri_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Maná",
+            "range": [
+                900
+            ],
+            "summary": "Naafiri arroja hasta dos dagas, las cuales aplican hemorragia. Si el enemigo ya está sangrando, infligen daño adicional.\nLos Compañeros se abalanzan sobre el primer campeón o monstruo impactado con esta habilidad para atacarlo.",
+            "description": "Naafiri lanza dagas corruptas por energía Darkin, las cuales infligen 35/40/45/50/55 (+20% DA adicional) de daño físico y aplican hemorragia, que inflige 35/60/85/110/135 (+80% DA adicional) de daño físico a lo largo de 5 seg.\nNaafiri puede volver a lanzar esta habilidad. Si los enemigos impactados ya están sufriendo hemorragia por los efectos de Dagas Darkin, les inflige el daño restante de la hemorragia y de 30/42.5/55/67.5/80 (+40% DA adicional) a 60/85/110/135/160 (+140% DA adicional) de daño físico adicional según su vida faltante. Si el objetivo era un campeón o un monstruo grande, Naafiri recupera 55/70/85/100/115 (+45% DA adicional) de Vida.\nLos Compañeros se abalanzarán sobre el primer campeón o monstruo impactado y lo atacarán durante 2 seg.",
+            "details": "Ejecuta a los súbditos del carril y a los monstruos no épicos que tengan menos de 30–98 (Nivel 1–18) de Vida.",
+            "markup": "Naafiri lanza dagas corruptas por energía Darkin, las cuales infligen <physicalDamage><number of=\"TotalDamageFirstCast\">35/40/45/50/55 (+20% DA adicional)</number> de daño físico</physicalDamage> y aplican hemorragia, que inflige <physicalDamage><number of=\"TotalBleedDamage\">35/60/85/110/135 (+80% DA adicional)</number> de daño físico</physicalDamage> a lo largo de <number of=\"BleedDuration\">5</number> seg.<br><br>Naafiri puede <recast>volver a lanzar</recast> esta habilidad. Si los enemigos impactados ya están sufriendo hemorragia por los efectos de Dagas Darkin, les inflige el daño restante de la hemorragia y de <physicalDamage><number of=\"TotalMinDamageSecondCast\">30/42.5/55/67.5/80 (+40% DA adicional)</number></physicalDamage> a <physicalDamage><number of=\"TotalMaxDamageSecondCast\">60/85/110/135/160 (+140% DA adicional)</number> de daño físico</physicalDamage> adicional según su vida faltante. Si el objetivo era un campeón o un monstruo grande, Naafiri recupera <healing><number of=\"TotalHealSecondCast\">55/70/85/100/115 (+45% DA adicional)</number> de Vida</healing>.<br><br><keywordMajor>Los Compañeros</keywordMajor> se abalanzarán sobre el primer campeón o monstruo impactado y lo atacarán durante <number of=\"NaafiriP:PackmateTauntDuration\">2</number> seg. <br><br>",
+            "levelUp": [
+                {
+                    "name": "Daño inicial",
+                    "text": "35/40/45/50/55"
+                },
+                {
+                    "name": "Daño del segundo lanzamiento",
+                    "text": "30/42.5/55/67.5/80"
+                },
+                {
+                    "name": "Daño por sangrado",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "Curación",
+                    "text": "55/70/85/100/115"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamageFirstCast": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "BaseDamageSecondCast": [
+                    30,
+                    42.5,
+                    55,
+                    67.5,
+                    80
+                ],
+                "BaseHealSecondCast": [
+                    55,
+                    70,
+                    85,
+                    100,
+                    115
+                ],
+                "BleedBaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "BleedBonusADRatio": [
+                    0.8
+                ],
+                "BleedDuration": [
+                    5
+                ],
+                "BleedInterval": [
+                    0.5
+                ],
+                "ExecuteMultiplier": [
+                    2
+                ],
+                "FirstCastBonusADRatio": [
+                    0.2
+                ],
+                "HealBonusADRatio": [
+                    0.45
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "RecastWindow": [
+                    4
+                ],
+                "SecondCastBonusADRatio": [
+                    0.4
+                ],
+                "SecondCastMaxADRatio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "MinionExecuteThreshold": {
+                    "text": "30–98 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                34,
+                                38,
+                                42,
+                                46,
+                                50,
+                                54,
+                                58,
+                                62,
+                                66,
+                                70,
+                                74,
+                                78,
+                                82,
+                                86,
+                                90,
+                                94,
+                                98
+                            ]
+                        }
+                    ]
+                },
+                "NaafiriP:PackmateTauntDuration": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "TotalBleedDamage": {
+                    "text": "35/60/85/110/135 (+80% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% DA adicional",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageFirstCast": {
+                    "text": "35/40/45/50/55 (+20% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                40,
+                                45,
+                                50,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% DA adicional",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealSecondCast": {
+                    "text": "55/70/85/100/115 (+45% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                70,
+                                85,
+                                100,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% DA adicional",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamageSecondCast": {
+                    "text": "60/85/110/135/160 (+140% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% DA adicional",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalMinDamageSecondCast": {
+                    "text": "30/42.5/55/67.5/80 (+40% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                42.5,
+                                55,
+                                67.5,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% DA adicional",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamageFirstCast": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ],
+                        "BaseDamageSecondCast": [
+                            40,
+                            55,
+                            70,
+                            85,
+                            100
+                        ],
+                        "BaseHealSecondCast": [
+                            80,
+                            102.5,
+                            125,
+                            147.5,
+                            170
+                        ],
+                        "BleedBaseDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ],
+                        "HealBonusADRatio": [
+                            0.6
+                        ],
+                        "SecondCastBonusADRatio": [
+                            0.45
+                        ],
+                        "SecondCastMaxADRatio": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "TotalBleedDamage": {
+                            "text": "40/80/120/160/200 (+80% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "80% DA adicional",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageFirstCast": {
+                            "text": "40/50/60/70/80 (+20% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% DA adicional",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHealSecondCast": {
+                            "text": "80/102.5/125/147.5/170 (+60% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        102.5,
+                                        125,
+                                        147.5,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% DA adicional",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalMaxDamageSecondCast": {
+                            "text": "80/110/140/170/200 (+160% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        110,
+                                        140,
+                                        170,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "160% DA adicional",
+                                    "values": [
+                                        1.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalMinDamageSecondCast": {
+                            "text": "40/55/70/85/100 (+45% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        55,
+                                        70,
+                                        85,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "45% DA adicional",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Naafiri lanza dagas corruptas por energía Darkin, las cuales infligen 40/50/60/70/80 (+20% DA adicional) de daño físico y aplican hemorragia, que inflige 40/80/120/160/200 (+80% DA adicional) de daño físico a lo largo de 5 seg.\nNaafiri puede volver a lanzar esta habilidad. Si los enemigos impactados ya están sufriendo hemorragia por los efectos de Dagas Darkin, les inflige el daño restante de la hemorragia y de 40/55/70/85/100 (+45% DA adicional) a 80/110/140/170/200 (+160% DA adicional) de daño físico adicional según su vida faltante. Si el objetivo era un campeón o un monstruo grande, Naafiri recupera 80/102.5/125/147.5/170 (+60% DA adicional) de Vida.\nLos Compañeros se abalanzarán sobre el primer campeón o monstruo impactado y lo atacarán durante 2 seg.",
+                    "markup": "Naafiri lanza dagas corruptas por energía Darkin, las cuales infligen <physicalDamage><number of=\"TotalDamageFirstCast\">40/50/60/70/80 (+20% DA adicional)</number> de daño físico</physicalDamage> y aplican hemorragia, que inflige <physicalDamage><number of=\"TotalBleedDamage\">40/80/120/160/200 (+80% DA adicional)</number> de daño físico</physicalDamage> a lo largo de <number of=\"BleedDuration\">5</number> seg.<br><br>Naafiri puede <recast>volver a lanzar</recast> esta habilidad. Si los enemigos impactados ya están sufriendo hemorragia por los efectos de Dagas Darkin, les inflige el daño restante de la hemorragia y de <physicalDamage><number of=\"TotalMinDamageSecondCast\">40/55/70/85/100 (+45% DA adicional)</number></physicalDamage> a <physicalDamage><number of=\"TotalMaxDamageSecondCast\">80/110/140/170/200 (+160% DA adicional)</number> de daño físico</physicalDamage> adicional según su vida faltante. Si el objetivo era un campeón o un monstruo grande, Naafiri recupera <healing><number of=\"TotalHealSecondCast\">80/102.5/125/147.5/170 (+60% DA adicional)</number> de Vida</healing>.<br><br><keywordMajor>Los Compañeros</keywordMajor> se abalanzarán sobre el primer campeón o monstruo impactado y lo atacarán durante <number of=\"NaafiriP:PackmateTauntDuration\">2</number> seg. <br><br>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NaafiriQ",
+                    "speed": 1700,
+                    "width": 150,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "NaafiriQRecast",
+                    "speed": 1700,
+                    "width": 150,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NaafiriR",
+            "name": "El Llamado de la Manada",
+            "icon": "game/assets/characters/naafiri/hud/icons2d/icons_naafiri_r.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                24,
+                22,
+                20,
+                18
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "summary": "Naafiri se vuelve inalcanzable y potencia a su manada. Hace aparecer compañeros de manada adicionales y obtiene velocidad de movimiento y daño de ataque aumentados.",
+            "description": "Naafiri se vuelve inalcanzable durante 1 seg y se prepara para cazar. Hace aparecer 2 compañeros adicionales y obtiene 22% DA de Daño de Ataque y un 20/22.5/25/27.5/30% de Velocidad de Movimiento durante 5 seg.\nLos compañeros se vuelven inalcanzables y se retiran hacia Naafiri.",
+            "markup": "Naafiri se vuelve inalcanzable durante <number of=\"UntargetableDuration\">1</number> seg y se prepara para cazar. Hace aparecer <keywordMajor><number of=\"PackmatesToAdd\">2</number> compañeros adicionales</keywordMajor> y obtiene <physicalDamage><number of=\"BonusAD\">22% DA</number> de Daño de Ataque</physicalDamage> y un <speed><number of=\"MoveSpeedAmount\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> de Velocidad de Movimiento</speed> durante <number of=\"Duration\">5</number> seg.<br><br>Los <keywordMajor>compañeros</keywordMajor> se vuelven inalcanzables y se retiran hacia Naafiri.<br><br>",
+            "levelUp": [
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "MoveSpeedAmount": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "MoveSpeedDuration": [
+                    5
+                ],
+                "NaafiriADFlatBoost": [
+                    0
+                ],
+                "NaafiriADPercentBoost": [
+                    0.22
+                ],
+                "PackmateSpawnRateIncrease": [
+                    0.5
+                ],
+                "PackmatesToAdd": [
+                    2
+                ],
+                "UntargetableDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BonusAD": {
+                    "text": "22% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "22% DA",
+                            "values": [
+                                0.22
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.75,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NaafiriE",
+            "name": "Eviscerar",
+            "icon": "game/assets/characters/naafiri/hud/icons2d/icons_naafiri_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "range": [
+                450
+            ],
+            "summary": "Naafiri se desplaza e inflige daño a los enemigos en un área a su alrededor; luego, reagrupa a sus Compañeros y los cura por completo.",
+            "description": "Naafiri se lanza hacia adelante e inflige 15/25/35/45/55 (+40% DA adicional) de daño físico. Luego, explota en una ráfaga de cuchillas e inflige 60/85/110/135/160 (+80% DA adicional) de daño físico.\nLos compañeros se vuelven inalcanzables, se retiran hacia Naafiri y recuperan un 100% de Vida.",
+            "markup": "Naafiri se lanza hacia adelante e inflige <physicalDamage><number of=\"TotalDamageFirstSlash\">15/25/35/45/55 (+40% DA adicional)</number> de daño físico</physicalDamage>. Luego, explota en una ráfaga de cuchillas e inflige <physicalDamage><number of=\"TotalDamageSecondSlash\">60/85/110/135/160 (+80% DA adicional)</number> de daño físico.</physicalDamage><br><br>Los <keywordMajor>compañeros</keywordMajor> se vuelven inalcanzables, se retiran hacia Naafiri <healing>y recuperan un 100% de Vida</healing>. <br>",
+            "levelUp": [
+                {
+                    "name": "Daño (Primer corte)",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Daño (Segundo corte)",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatioFirstSlash": [
+                    0.4
+                ],
+                "ADRatioSecondHit": [
+                    0.8
+                ],
+                "BaseDamageFirstSlash": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "BaseDamageSecondHit": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DashDistance": [
+                    450
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MaxDashCheatDistance": [
+                    650
+                ],
+                "MinDashDistance": [
+                    250
+                ],
+                "RadiusSecondSlash": [
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamageFirstSlash": {
+                    "text": "15/25/35/45/55 (+40% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% DA adicional",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageSecondSlash": {
+                    "text": "60/85/110/135/160 (+80% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% DA adicional",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatioFirstSlash": [
+                            0.55
+                        ],
+                        "ADRatioSecondHit": [
+                            1
+                        ],
+                        "BaseDamageFirstSlash": [
+                            30,
+                            40,
+                            50,
+                            60,
+                            70
+                        ],
+                        "BaseDamageSecondHit": [
+                            70,
+                            95,
+                            120,
+                            145,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageFirstSlash": {
+                            "text": "30/40/50/60/70 (+55% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        40,
+                                        50,
+                                        60,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% DA adicional",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageSecondSlash": {
+                            "text": "70/95/120/145/170 (+100% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% DA adicional",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Naafiri se lanza hacia adelante e inflige 30/40/50/60/70 (+55% DA adicional) de daño físico. Luego, explota en una ráfaga de cuchillas e inflige 70/95/120/145/170 (+100% DA adicional) de daño físico.\nLos compañeros se vuelven inalcanzables, se retiran hacia Naafiri y recuperan un 100% de Vida.",
+                    "markup": "Naafiri se lanza hacia adelante e inflige <physicalDamage><number of=\"TotalDamageFirstSlash\">30/40/50/60/70 (+55% DA adicional)</number> de daño físico</physicalDamage>. Luego, explota en una ráfaga de cuchillas e inflige <physicalDamage><number of=\"TotalDamageSecondSlash\">70/95/120/145/170 (+100% DA adicional)</number> de daño físico.</physicalDamage><br><br>Los <keywordMajor>compañeros</keywordMajor> se vuelven inalcanzables, se retiran hacia Naafiri <healing>y recuperan un 100% de Vida</healing>. <br>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NaafiriW",
+            "name": "Presa a la Vista",
+            "icon": "game/assets/characters/naafiri/hud/icons2d/icons_naafiri_w.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                900
+            ],
+            "summary": "Naafiri y sus compañeros se desplazan hacia un campeón y le infligen daño. Naafiri revela enemigos cercanos si logra un derribo y puede volver a lanzar esta habilidad una vez. El segundo lanzamiento le otorga un escudo.",
+            "description": "Naafiri se desplaza hacia un campeón enemigo, lo que le inflige 125/200/275 (+100% DA adicional) de daño físico y lo ralentiza brevemente. Los compañeros se vuelven inalcanzables, se desplazan junto con Naafiri e infligen 12.5/20/27.5 (+10% DA adicional) de daño físico por cada compañero.\nSi Naafiri logra un derribo en un plazo de 7 segundos, revela enemigos cercanos y puede volver a lanzar esta habilidad una vez. El segundo lanzamiento le otorga 100/150/200 (+150% DA adicional) Escudo por 3 seg.",
+            "details": "Extiende brevemente el efecto de El Llamado de la Manada.",
+            "markup": "Naafiri se desplaza hacia un campeón enemigo, lo que le inflige <physicalDamage><number of=\"TotalDamage\">125/200/275 (+100% DA adicional)</number> de daño físico</physicalDamage> y lo <status>ralentiza</status> brevemente. <keywordMajor>Los compañeros</keywordMajor> se vuelven inalcanzables, se desplazan junto con Naafiri e infligen <physicalDamage><number of=\"PackmateDamage\">12.5/20/27.5 (+10% DA adicional)</number> de daño físico</physicalDamage> por cada <keywordMajor>compañero</keywordMajor>.<br><br>Si Naafiri logra un derribo en un plazo de <number of=\"TakedownWindow\">7</number> segundos, revela enemigos cercanos y puede volver a lanzar esta habilidad una vez. El segundo lanzamiento le otorga <shield><number of=\"ShieldTotal\">100/150/200 (+150% DA adicional)</number> Escudo</shield> por <number of=\"ShieldDuration\">3</number> seg.<br><br><br>",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "FailCastCDRefund": [
+                    0.5
+                ],
+                "PackmateModifier": [
+                    0.1
+                ],
+                "RecastWindow": [
+                    12
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldSize": [
+                    100,
+                    150,
+                    200
+                ],
+                "ShredDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    -0.99
+                ],
+                "TakedownWindow": [
+                    7
+                ],
+                "VisionDuration": [
+                    4
+                ],
+                "VisionPulseDuration": [
+                    1
+                ],
+                "VisionRadius": [
+                    2100
+                ],
+                "WRefreshOnCast": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "ArmorShred": {
+                    "text": "6–40 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                8,
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                22,
+                                24,
+                                26,
+                                28,
+                                30,
+                                32,
+                                34,
+                                36,
+                                38,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "PackmateDamage": {
+                    "text": "12.5/20/27.5 (+10% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                12.5,
+                                20,
+                                27.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% DA adicional",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldTotal": {
+                    "text": "100/150/200 (+150% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% DA adicional",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "125/200/275 (+100% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                900
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Invocar",
+        "Móvil"
+    ],
+    "since": "13.14",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02042
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NaafiriBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.25,
+            "totalTime": 1.45,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "NaafiriCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "NaafiriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

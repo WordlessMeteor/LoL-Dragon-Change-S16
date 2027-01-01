@@ -1,0 +1,923 @@
+{
+    "id": 163,
+    "alias": "Taliyah",
+    "name": "塔莉雅",
+    "title": "岩石编织者",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/163.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 18,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 470,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaliyahPassive",
+            "name": "驭石之术",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_passive.png",
+            "ranks": 1,
+            "summary": "塔莉雅在靠近墙壁时获得移动速度。",
+            "description": "当塔莉雅脱离战斗状态且在过去 3 秒内曾靠近一堵墙壁，获得 10/15/25/40% (等级 1/9/12/15) 移动速度。",
+            "markup": "当塔莉雅脱离战斗状态且在过去 <number of=\"FallOffTime\">3</number> 秒内曾靠近一堵墙壁，获得 <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10/15/25/40% (等级 1/9/12/15)</number> 移动速度</speed>。",
+            "values": {
+                "FallOffTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalMS": {
+                    "text": "10/15/25/40% (等级 1/9/12/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaliyahQ",
+            "name": "旋舞飞岩",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "塔莉雅向目标方向投掷一排石块，期间可自由移动。此技能会在她脚下产生变动领域。如果塔莉雅在变动领域上施放旋舞飞岩，她将消耗掉该领域，投掷出一块更硕大的巨岩并缓速敌人。",
+            "description": "塔莉雅朝目标方向投掷5块岩石，每块岩石都会在命中第一个敌人的附近区域造成55/72.5/90/107.5/125 (+50% 法术强度)魔法伤害，并在该区域生成掘石场。对同一敌人的后续命中造成的伤害降低60%。\n在掘石场施放\"旋舞飞岩\"会消耗10魔力值，缩短50%冷却时间，还会消耗掘石场来投掷一块巨石，使被击中的敌人减速20/25/30/35/40%，持续1.5秒，并对主要目标造成99/130.5/162/193.5/225 (+90% 法术强度)魔法伤害。被巨石击中的野怪会被晕眩3秒。",
+            "details": "塔莉雅可在发射岩石时自由移动并使用其他技能。\n在变动领域上施放此技能时，无法将其冷却时间减少至 0.75 秒以下。\n对单一目标总伤害：143/188.5/234/279.5/325 (+130% 法术强度)\n每块岩石对野怪造成 20/25/30/35/40 额外伤害。",
+            "markup": "塔莉雅朝目标方向投掷5块岩石，每块岩石都会在命中第一个敌人的附近区域造成<magicDamage><number of=\"RockDamage\">55/72.5/90/107.5/125 (+50% 法术强度)</number>魔法伤害</magicDamage>，并在该区域生成掘石场。对同一敌人的后续命中造成的伤害降低<number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number>。<br><br>在掘石场施放\"旋舞飞岩\"会消耗<number of=\"BigRockManaCost\">10</number>魔力值，缩短<number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number>冷却时间，还会消耗掘石场来投掷一块巨石，使被击中的敌人<status>减速</status><number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>，持续<number of=\"SlowDuration\">1.5</number>秒，并对主要目标造成<magicDamage><number of=\"BigRockDamage\">99/130.5/162/193.5/225 (+90% 法术强度)</number>魔法伤害</magicDamage>。被巨石击中的野怪会被<status>晕眩</status><number of=\"MonsterStunDuration\">3</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "55/72.5/90/107.5/125"
+                },
+                {
+                    "name": "缓速",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "对野怪伤害",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AoERadius": [
+                    175
+                ],
+                "AoERadiusBig": [
+                    225
+                ],
+                "BaseDamage": [
+                    55,
+                    72.5,
+                    90,
+                    107.5,
+                    125
+                ],
+                "BigRockDamageMult": [
+                    1.8
+                ],
+                "BigRockManaCost": [
+                    10
+                ],
+                "ExtraMissileReducedDamagePercent": [
+                    60
+                ],
+                "GroundExhaustDuration": [
+                    30
+                ],
+                "GroundExhaustRadius": [
+                    400
+                ],
+                "MinimumWorkedGroundCD": [
+                    0.75
+                ],
+                "MinionExecuteThreshold": [
+                    0
+                ],
+                "MonsterBonusFlatDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "MonsterStunDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercent": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WorkedGroundCDR": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BigRockDamage": {
+                    "text": "99/130.5/162/193.5/225 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                99,
+                                130.5,
+                                162,
+                                193.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTooltip": {
+                    "text": "143/188.5/234/279.5/325 (+130% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                143,
+                                188.5,
+                                234,
+                                279.5,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% 法术强度",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "RockDamage": {
+                    "text": "55/72.5/90/107.5/125 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                72.5,
+                                90,
+                                107.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusFlatMonsterDamage": {
+                    "text": "20/25/30/35/40",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "{c363b92e}": {
+                    "text": "36/45/54/63/72",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                45,
+                                54,
+                                63,
+                                72
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "BigRockDamage": {
+                            "text": "126/162/198/234/270 (+108% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        126,
+                                        162,
+                                        198,
+                                        234,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108% 法术强度",
+                                    "values": [
+                                        1.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTooltip": {
+                            "text": "182/234/286/338/390 (+156% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        182,
+                                        234,
+                                        286,
+                                        338,
+                                        390
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "156% 法术强度",
+                                    "values": [
+                                        1.56
+                                    ]
+                                }
+                            ]
+                        },
+                        "RockDamage": {
+                            "text": "70/90/110/130/150 (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "塔莉雅朝目标方向投掷5块岩石，每块岩石都会在命中第一个敌人的附近区域造成70/90/110/130/150 (+60% 法术强度)魔法伤害，并在该区域生成掘石场。对同一敌人的后续命中造成的伤害降低60%。\n在掘石场施放\"旋舞飞岩\"会消耗10魔力值，缩短50%冷却时间，还会消耗掘石场来投掷一块巨石，使被击中的敌人减速20/25/30/35/40%，持续1.5秒，并对主要目标造成126/162/198/234/270 (+108% 法术强度)魔法伤害。被巨石击中的野怪会被晕眩3秒。",
+                    "markup": "塔莉雅朝目标方向投掷5块岩石，每块岩石都会在命中第一个敌人的附近区域造成<magicDamage><number of=\"RockDamage\">70/90/110/130/150 (+60% 法术强度)</number>魔法伤害</magicDamage>，并在该区域生成掘石场。对同一敌人的后续命中造成的伤害降低<number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number>。<br><br>在掘石场施放\"旋舞飞岩\"会消耗<number of=\"BigRockManaCost\">10</number>魔力值，缩短<number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number>冷却时间，还会消耗掘石场来投掷一块巨石，使被击中的敌人<status>减速</status><number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>，持续<number of=\"SlowDuration\">1.5</number>秒，并对主要目标造成<magicDamage><number of=\"BigRockDamage\">126/162/198/234/270 (+108% 法术强度)</number>魔法伤害</magicDamage>。被巨石击中的野怪会被<status>晕眩</status><number of=\"MonsterStunDuration\">3</number>秒。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahQMis",
+                    "movement": "accelerating",
+                    "speed": 3600,
+                    "width": 100,
+                    "minSpeed": 1500,
+                    "maxSpeed": 3600,
+                    "acceleration": -5000,
+                    "castRange": [
+                        4000
+                    ]
+                },
+                {
+                    "spell": "TaliyahQMisBig",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaliyahWVC",
+            "name": "震地之击",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 魔力",
+            "range": [
+                900
+            ],
+            "summary": "塔莉雅使一块地表喷发，将敌人抛至指定方向。",
+            "description": "塔莉雅震动地表，将一块区域内的敌人推击至指定方向。",
+            "markup": "塔莉雅震动地表，将一块区域内的敌人<status>推击</status>至指定方向。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "14/12.5/11/9.5/8"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "40/30/20/10/0"
+                }
+            ],
+            "values": {
+                "KnockupDelay": [
+                    0.5
+                ],
+                "ThrowDistance": [
+                    400
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaliyahE",
+            "name": "碎裂地表",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 魔力",
+            "range": [
+                950
+            ],
+            "summary": "塔莉雅造出一大片带有缓速的巨石陷阱。如果敌人从石块上冲刺穿过或是被推击而过，将引爆石块并受到晕眩。",
+            "description": "塔莉雅向目标区域撒出松动的石块，缓速命中的敌人 20%，并造成 70/115/160/205/250 (+70% 法术强度) 魔法伤害。从石块上冲刺穿过或被推击而过的敌人将引爆石块，在剩余的移动持续时间 + 0.75 秒内被晕眩，并受到 30/45/60/75/90 (+30% 法术强度) 魔法伤害。",
+            "details": "晕眩的持续时间无法超过 2 秒。每名敌人只能被每次技能施放晕眩一次。野怪永远会受到最大持续时间的晕眩。\n第一个之后的后续石块造成的伤害减少 25%。\n最大引爆伤害：75/112.5/150/187.5/225 (+75% 法术强度)\n此技能对野怪造成 225 伤害。",
+            "markup": "塔莉雅向目标区域撒出松动的石块，<status>缓速</status>命中的敌人 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20%</number>，并造成 <magicDamage><number of=\"ScatterDamage\">70/115/160/205/250 (+70% 法术强度)</number> 魔法伤害</magicDamage>。从石块上冲刺穿过或被<status>推击</status>而过的敌人将引爆石块，在剩余的移动持续时间 + <number of=\"StunDuration\">0.75</number> 秒内被<status>晕眩</status>，并受到 <magicDamage><number of=\"DetonationDamage\">30/45/60/75/90 (+30% 法术强度)</number> 魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "引爆伤害",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseDetonationDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "DelayBetweenRows": [
+                    0.17
+                ],
+                "MaxStunDuration": [
+                    2
+                ],
+                "MineDamageFalloff": [
+                    0.25
+                ],
+                "MineLifetime": [
+                    4
+                ],
+                "MineRadius": [
+                    85
+                ],
+                "MonsterModPercent": [
+                    2.25
+                ],
+                "SlowPercent": [
+                    0.2
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "DetonationDamage": {
+                    "text": "30/45/60/75/90 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxDetonationDamageTooltip": {
+                    "text": "75/112.5/150/187.5/225 (+75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ScatterDamage": {
+                    "text": "70/115/160/205/250 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahESoundBlowupMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "TaliyahESoundMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaliyahR",
+            "name": "编织者之墙",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                2500,
+                4500,
+                6500
+            ],
+            "summary": "塔莉雅能够创造一座非常长的石墙并乘于之上。",
+            "description": "塔莉雅创造一道巨大的土墙，持续4秒。如果她立即再次施放，将可乘着展延的土墙一同前行。移动或受到定身效果都会结束乘行。\n如果塔莉雅在过去3秒内受到过来自英雄或建筑物的伤害，则将无法施放此技能。",
+            "details": "土墙完全成形后，塔莉雅可以重新施放此技能以提早摧毁土墙。",
+            "markup": "塔莉雅创造一道巨大的土墙，持续<number of=\"WallDuration\">4</number>秒。如果她立即<recast>再次施放</recast>，将可乘着展延的土墙一同前行。移动或受到定身效果都会结束乘行。<br><br>如果塔莉雅在过去<number of=\"DamageLockoutTime\">3</number>秒内受到过来自英雄或建筑物的伤害，则将无法施放此技能。",
+            "levelUp": [
+                {
+                    "name": "墙面长度",
+                    "text": "2500/4500/6500"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "DCapPassive": [
+                    0.1
+                ],
+                "DamageLockoutTime": [
+                    3
+                ],
+                "ManaCost": [
+                    100
+                ],
+                "MaxJumpRange": [
+                    700
+                ],
+                "MaxJumpRangeOverWalls": [
+                    1000
+                ],
+                "MinJumpRange": [
+                    150
+                ],
+                "MissileSpeed": [
+                    2000
+                ],
+                "WallDuration": [
+                    4
+                ],
+                "WallLength": [
+                    2500,
+                    4500,
+                    6500
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageLockoutTime": [
+                            1
+                        ]
+                    },
+                    "description": "塔莉雅创造一道巨大的土墙，持续4秒。如果她立即再次施放，将可乘着展延的土墙一同前行。移动或受到定身效果都会结束乘行。\n如果塔莉雅在过去1秒内受到过来自英雄或建筑物的伤害，则将无法施放此技能。",
+                    "markup": "塔莉雅创造一道巨大的土墙，持续<number of=\"WallDuration\">4</number>秒。如果她立即<recast>再次施放</recast>，将可乘着展延的土墙一同前行。移动或受到定身效果都会结束乘行。<br><br>如果塔莉雅在过去<number of=\"DamageLockoutTime\">1</number>秒内受到过来自英雄或建筑物的伤害，则将无法施放此技能。"
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "TaliyahRBlowUpSoundMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRNoClick",
+                    "speed": 2000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRPreMis",
+                    "speed": 1400,
+                    "width": 115,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                2500,
+                4500,
+                6500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "控制型",
+        "范围伤害"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01289
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01136
+        }
+    ],
+    "attack": {
+        "castTime": 0.2453774,
+        "missileSpeed": 2100
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaliyahBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2100,
+            "missileSpeed": 2100
+        },
+        {
+            "kind": "critical",
+            "spell": "TaliyahCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

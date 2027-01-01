@@ -1,0 +1,648 @@
+{
+    "id": 60050,
+    "alias": "Jade_Swain",
+    "name": "斯维因",
+    "title": "策士统领",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60050.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 16,
+        "armorPerLevel": 4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 463,
+        "healthPerLevel": 78,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SwainPassive",
+            "name": "腐肉再生",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaincarrionrenewal.png",
+            "ranks": 1,
+            "summary": "斯维因每次击杀单位时回复法力值。该数值会随等级提升而增加。",
+            "description": "每次击杀单位时，斯维因回复10–27 (等级 1–18)法力值。",
+            "markup": "每次击杀单位时，斯维因回复<scaleMana><number of=\"ManaRestore\">10–27 (等级 1–18)</number>法力值</scaleMana>。",
+            "formulas": {
+                "ManaRestore": {
+                    "text": "10–27 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25,
+                                26,
+                                27
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SwainQ",
+            "name": "恶鸦来袭",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaindecrepify.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 法力",
+            "range": [
+                625
+            ],
+            "summary": "斯维因释放渡鸦削弱一名敌人。在接下来的几秒内，目标会受到持续伤害并被减速。",
+            "description": "斯维因释放渡鸦削弱一名敌人。在接下来的3秒内，目标每秒受到25/40/55/70/85 (+30% 法术强度)魔法伤害(最高：75/120/165/210/255 (+90% 法术强度)伤害)，并被减速20/25/30/35/40%。",
+            "markup": "<mainText>斯维因释放渡鸦削弱一名敌人。在接下来的<number of=\"Duration\">3</number>秒内，目标每秒受到<magicDamage><number of=\"DamagePerSecond\">25/40/55/70/85 (+30% 法术强度)</number>魔法伤害</magicDamage>(最高：<magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+90% 法术强度)</number>伤害</magicDamage>)，并被<status>减速</status><number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number>。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "减速",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "Duration": [
+                    3
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "25/40/55/70/85 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SwainW",
+            "name": "鸦爪之缚",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainnevermove.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 法力",
+            "range": [
+                900
+            ],
+            "summary": "斯维因标记一片目标区域。短暂延迟后，会出现强力利爪抓住敌方单位，造成伤害并将其禁锢。",
+            "description": "斯维因标记一片目标区域。短暂延迟后，会出现利爪抓住敌方单位，造成80/120/160/200/240 (+70% 法术强度)魔法伤害和2秒禁锢。",
+            "markup": "<mainText>斯维因标记一片目标区域。短暂延迟后，会出现利爪抓住敌方单位，造成<magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+70% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"RootDuration\">2</number>秒<status>禁锢</status>。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RootDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SwainE",
+            "name": "苦难折磨",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaintorment.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 法力",
+            "range": [
+                625
+            ],
+            "summary": "斯维因折磨目标，造成持续伤害，并使其受到斯维因攻击时承受更多伤害。",
+            "description": "斯维因折磨目标，使其在4秒内受到75/115/155/195/235 (+80% 法术强度)魔法伤害。在此状态下，目标所受来自斯维因的攻击的伤害提高8/11/14/17/20%。",
+            "markup": "<mainText>斯维因折磨目标，使其在<number of=\"Duration\">4</number>秒内受到<magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+80% 法术强度)</number>魔法伤害</magicDamage>。在此状态下，目标所受来自斯维因的攻击的伤害提高<number of=\"TTAmp\" times=\"100\" unit=\"%\">8/11/14/17/20%</number>。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "伤害增幅",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "DoTDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "Duration": [
+                    4
+                ],
+                "TTAmp": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainE",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SwainR",
+            "name": "狂食鸦群",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainravenousflock.png",
+            "ranks": 3,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 法力",
+            "range": [
+                625
+            ],
+            "summary": "斯维因暂时化身渡鸦，令敌人心生畏惧。在此期间，渡鸦会攻击附近敌人。每只渡鸦都会造成伤害，并基于造成伤害为斯维因回复生命值。",
+            "description": "激活：斯维因化身为渡鸦形态。在此期间，每1秒内会有最多3只小型渡鸦攻击附近的敌人，优先攻击英雄。每只渡鸦会造成50/70/90 (+20% 法术强度)魔法伤害，并为斯维因治疗生命值，治疗量相当于对英雄的75%造成伤害、对小兵的25%造成伤害。\n维持【狂食鸦群】所需的消耗每1秒增加5/6/7法力值。",
+            "markup": "<mainText><toggle>激活：</toggle>斯维因化身为渡鸦形态。在此期间，每<number of=\"TickInterval\">1</number>秒内会有最多<number of=\"MaxRavens\">3</number>只小型渡鸦攻击附近的敌人，优先攻击英雄。每只渡鸦会造成<magicDamage><number of=\"TotalDamage\">50/70/90 (+20% 法术强度)</number>魔法伤害</magicDamage>，并为斯维因<healing>治疗生命值</healing>，治疗量相当于对英雄的<healing><number of=\"ChampionHealPercent\" times=\"100\" unit=\"%\">75%</number></healing>造成伤害、对小兵的<healing><number of=\"MinionHealPercent\" times=\"100\" unit=\"%\">25%</number></healing>造成伤害。<br><br>维持【狂食鸦群】所需的消耗每<number of=\"TickInterval\">1</number>秒增加<scaleMana><number of=\"ManaCostInc\">5/6/7</number>法力值</scaleMana>。</mainText>",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "50/70/90"
+                },
+                {
+                    "name": "每秒法力消耗",
+                    "text": "5/6/7"
+                }
+            ],
+            "values": {
+                "ChampionHealPercent": [
+                    0.75
+                ],
+                "Damage": [
+                    50,
+                    70,
+                    90
+                ],
+                "ManaCost": [
+                    30,
+                    32,
+                    34
+                ],
+                "ManaCostInc": [
+                    5,
+                    6,
+                    7
+                ],
+                "MaxRavens": [
+                    3
+                ],
+                "MinionHealPercent": [
+                    0.25
+                ],
+                "TickInterval": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/70/90 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainR_HealTorment",
+                    "speed": 1000,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_SwainR_Nuke",
+                    "speed": 900,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                625
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "战斗法师",
+        "自我治疗"
+    ],
+    "attack": {
+        "castTime": 0.20266667,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SwainCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1318 @@
+{
+    "id": 74,
+    "alias": "Heimerdinger",
+    "name": "Heimerdinger",
+    "title": "Saygın Mucit",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/74.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 558,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 385,
+        "manaPerLevel": 20,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeimerdingerPassive",
+            "name": "Hextech Takviyesi",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_passive.png",
+            "ranks": 1,
+            "description": "Heimerdinger taretlerin ve dost kulelerin yakınındayken %20 Hareket Hızı kazanır.",
+            "markup": "Heimerdinger <keywordMajor>taretlerin</keywordMajor> ve dost kulelerin yakınındayken <speed>%<number of=\"MovementSpeed\" times=\"100\">20</number> Hareket Hızı</speed> kazanır.",
+            "values": {
+                "MovementSpeed": [
+                    0.2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HeimerdingerQ",
+            "name": "H-28G Evrim Tareti",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "1 Taret Seti ve 20 Mana",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                350
+            ],
+            "summary": "Heimerdinger seri ateş etme özelliğine sahip bir top tareti kurar. Taret ayrıca, ikincil olarak engellerin içinden geçebilen bir ışın saldırısı ile donatılmıştır (taretler, kulelere normalin yarısı hasar verir).",
+            "description": "Heimerdinger yakınındaki rakiplere saldıran bir taret inşa eder. Heimerdinger tek seferde 3 tareti etkinleştirebilir. Taretler yavaşça şarj olur. Şarjları dolduğunda daha güçlü bir saldırı gerçekleştirirler.\nHeimerdinger fazla uzaklaşırsa, taretler 8 saniyenin ardından devre dışı kalır.\nBu yetenek 3 yüke sahiptir.",
+            "details": "Taretler Heimerdinger'ın kısa süre önce hasar verdiği rakiplere ve Heimerdinger'a saldıran rakiplere öncelik verir.\nTaret Nitelikleri:\n130–640 (Seviye 1–18) (+5–45% (Seviye 1–18) YG) Can\nNormal atış başına 7/11/15/19/23 (+35% YG) Büyü Hasarı\nŞarjlı atış başına 40/60/80/100/120 (+55% YG) Büyü Hasarı",
+            "markup": "Heimerdinger yakınındaki rakiplere saldıran bir <keywordMajor>taret</keywordMajor> inşa eder. Heimerdinger tek seferde <number of=\"MaxTurrets\">3</number> tareti etkinleştirebilir. <keywordMajor>Taretler</keywordMajor> yavaşça şarj olur. Şarjları dolduğunda daha güçlü bir saldırı gerçekleştirirler.<br><br>Heimerdinger fazla uzaklaşırsa, <keywordMajor>taretler</keywordMajor> 8 saniyenin ardından devre dışı kalır.<br><br>Bu yetenek <number of=\"MaxKits\">3</number> yüke sahiptir.",
+            "levelUp": [
+                {
+                    "name": "Top Hasarı",
+                    "text": "7/11/15/19/23"
+                },
+                {
+                    "name": "Işın Hasarı",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    7,
+                    11,
+                    15,
+                    19,
+                    23
+                ],
+                "BaseDamageBeam": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BeamAPRatio": [
+                    0.55
+                ],
+                "DistanceToHeimer": [
+                    900
+                ],
+                "KitCost": [
+                    1
+                ],
+                "MaxKits": [
+                    3
+                ],
+                "MaxTurrets": [
+                    3
+                ],
+                "TurretAPRatio": [
+                    0.35
+                ],
+                "TurretHealthMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BeamCooldown": {
+                    "text": "90",
+                    "parts": [
+                        {
+                            "values": [
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "7/11/15/19/23 (+35% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% YG",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "DamageBeam": {
+                    "text": "40/60/80/100/120 (+55% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% YG",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "KitCooldown": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TurretHealth": {
+                    "text": "130–640 (Seviye 1–18) (+5–45% (Seviye 1–18) YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                130,
+                                160,
+                                190,
+                                220,
+                                250,
+                                280,
+                                310,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520,
+                                550,
+                                580,
+                                610,
+                                640
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5–45% (Seviye 1–18) YG",
+                            "levels": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.13,
+                                0.17,
+                                0.21,
+                                0.25,
+                                0.29,
+                                0.33,
+                                0.37,
+                                0.41,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{8109ae7b}": {
+                    "text": "0–41 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                6,
+                                11,
+                                16,
+                                21,
+                                26,
+                                31,
+                                41
+                            ]
+                        }
+                    ]
+                },
+                "{f0517331}": {
+                    "text": "0–80 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                5,
+                                5,
+                                10,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TurretAPRatio": [
+                            0.25
+                        ],
+                        "TurretHealthMod": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "7/11/15/19/23 (+25% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7,
+                                        11,
+                                        15,
+                                        19,
+                                        23
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% YG",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "TurretHealth": {
+                            "text": "91–448 (Seviye 1–18) (+3.5–31.5% (Seviye 1–18) YG)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        91,
+                                        112,
+                                        133,
+                                        154,
+                                        175,
+                                        196,
+                                        217,
+                                        238,
+                                        259,
+                                        280,
+                                        301,
+                                        322,
+                                        343,
+                                        364,
+                                        385,
+                                        406,
+                                        427,
+                                        448
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3.5–31.5% (Seviye 1–18) YG",
+                                    "levels": [
+                                        0.035,
+                                        0.0385,
+                                        0.042,
+                                        0.0455,
+                                        0.049,
+                                        0.0525,
+                                        0.056,
+                                        0.0595,
+                                        0.063,
+                                        0.091,
+                                        0.119,
+                                        0.147,
+                                        0.175,
+                                        0.203,
+                                        0.231,
+                                        0.259,
+                                        0.287,
+                                        0.315
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerQSpell1",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell2",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell3",
+                    "speed": 1600
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HeimerdingerW",
+            "name": "Hextech Mikro Roketler",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1325
+            ],
+            "summary": "Heimerdinger, imlece doğru giden uzun menzilli füzeler ateşler.",
+            "description": "Heimerdinger 5 füzeden oluşan ve isabet ettiği ilk rakibe 50/75/100/125/150 (+55% YG) Büyü Hasarı veren bir roket salvosu ateşler. İsabet eden ilave füzeler daha az hasar verir.\nAzami Hasar: 90/135/180/225/270 (+103% YG) Büyü Hasarı\nYakındaki taretler isabet alan şampiyon başına %20 şarj edilir.",
+            "details": "Birden fazla füzeden isabet alan rakipler, ilkinden sonraki füzelerden 10/15/20/25/30 (+12% YG) Büyü Hasarı alır. Minyonlarsa ilkinden sonraki füzelerden 30/45/60/75/90 (+36% YG) Büyü Hasarı alır.",
+            "markup": "Heimerdinger <number of=\"Rockets\">5</number> füzeden oluşan ve isabet ettiği ilk rakibe <magicDamage><number of=\"Damage\">50/75/100/125/150 (+55% YG)</number> Büyü Hasarı</magicDamage> veren bir roket salvosu ateşler. İsabet eden ilave füzeler daha az hasar verir.<br><br>Azami Hasar: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% YG)</number> Büyü Hasarı</magicDamage><br><br>Yakındaki <keywordMajor>taretler</keywordMajor> isabet alan şampiyon başına %20 şarj edilir.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ExtraHitBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "InitialDamageAPRatio": [
+                    0.55
+                ],
+                "Rockets": [
+                    5
+                ],
+                "TotalBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/75/100/125/150 (+55% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% YG",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamage": {
+                    "text": "10/15/20/25/30 (+12% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% YG",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamageMinions": {
+                    "text": "30/45/60/75/90 (+36% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "36% YG",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/135/180/225/270 (+103% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "103% YG",
+                            "values": [
+                                1.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamageAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/75/100/125/150 (+65% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% YG",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger 5 füzeden oluşan ve isabet ettiği ilk rakibe 50/75/100/125/150 (+65% YG) Büyü Hasarı veren bir roket salvosu ateşler. İsabet eden ilave füzeler daha az hasar verir.\nAzami Hasar: 90/135/180/225/270 (+103% YG) Büyü Hasarı\nYakındaki taretler isabet alan şampiyon başına %20 şarj edilir.",
+                    "markup": "Heimerdinger <number of=\"Rockets\">5</number> füzeden oluşan ve isabet ettiği ilk rakibe <magicDamage><number of=\"Damage\">50/75/100/125/150 (+65% YG)</number> Büyü Hasarı</magicDamage> veren bir roket salvosu ateşler. İsabet eden ilave füzeler daha az hasar verir.<br><br>Azami Hasar: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% YG)</number> Büyü Hasarı</magicDamage><br><br>Yakındaki <keywordMajor>taretler</keywordMajor> isabet alan şampiyon başına %20 şarj edilir."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerWAttack2",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 40,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2_Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1325
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HeimerdingerE",
+            "name": "CH-2 Elektron Bombası",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                85
+            ],
+            "costText": "85 Mana",
+            "range": [
+                970
+            ],
+            "summary": "Heimerdinger'in belli bir bölgeye attığı bomba, rakip birimlere hasar verir ve doğrudan vurduğu birimleri sersemletirken, çevresindeki birimleri de yavaşlatır.",
+            "description": "Heimerdinger belli bir alandaki rakiplere 60/100/140/180/220 (+60% YG) Büyü Hasarı veren ve onları 2 saniyeliğine %35 yavaşlatan bir bomba atar. Ayrıca alanın merkezindeki rakipler 1.5 saniyeliğine sersemler.\nBombayı bir şampiyona isabet ettirmek yakınındaki taretleri tamamen şarj eder.",
+            "markup": "Heimerdinger belli bir alandaki rakiplere <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% YG)</number> Büyü Hasarı</magicDamage> veren ve onları <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"SlowPercent\" times=\"100\">35</number> <status>yavaşlatan</status> bir bomba atar. Ayrıca alanın merkezindeki rakipler <number of=\"StunDuration\">1.5</number> saniyeliğine <status>sersemler</status>.<br><br>Bombayı bir şampiyona isabet ettirmek yakınındaki <keywordMajor>taretleri</keywordMajor> tamamen şarj eder.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.35
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerESpell",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult3",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HeimerdingerR",
+            "name": "GELİŞTİR!!!",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Heimerdinger'ın bulduğu geliştirme, bir sonraki büyüsünün etkisinin artmasını sağlar.",
+            "description": "Heimerdinger bir sonraki temel yeteneğini geliştirir.\nH-28Q Doruk Tareti: Heimerdinger'ın azami taret sayısına etki etmeyen ve 8 saniye boyunca varlığını koruyan geliştirilmiş bir taret yerleştirir. Bu taret normal atış başına 80/100/120 (+35% YG) Büyü Hasarı, şarjlı atış başına 100/140/180 (+70% YG) Büyü Hasarı verir. Saldırıları alan hasarı verir, 2 saniyeliğine %25 yavaşlatır ve kendisi kitle kontrolünden etkilenmez.\nHextech Füze Sürüsü: Ateşlediği 4 füze dalgasının her biri 135/180/225 (+45% YG) Büyü Hasarı verir. Birden fazla füzenin isabet ettiği şampiyonlar ve orman canavarları daha az hasar, minyonlarsa daha fazla hasar alır. Azami Hasar: 503/697.5/892 (+183% YG) Büyü Hasarı\nCH-3X Şimşek Bombası: Attığı bomba sekerek üç kez etkinleşir ve 100/200/300 (+60% YG) Büyü Hasarı verir. Sersemletme ve yavaşlatma alanları daha büyüktür.\nYeniden Kullanım: Yeteneği iptal eder.",
+            "details": "Geliştirilmiş yetenek bedelsizdir.\nGeliştirilmiş roketler minyonlara %2000 Hasar verir.\nDoruk Tareti'nin Nitelikleri:\n725–1525 (Seviye 1–18) (+50% YG) Can\n30–90 (Seviye 1–18) Zırh\n30–90 (Seviye 1–18) Büyü Direnci\nNormal atış başına 80/100/120 (+35% YG) Büyü Hasarı\nŞarjlı atış başına 100/140/180 (+70% YG) Büyü Hasarı",
+            "markup": "Heimerdinger bir sonraki temel yeteneğini geliştirir.<br><br><spellName>H-28Q Doruk Tareti:</spellName> Heimerdinger'ın azami taret sayısına etki etmeyen ve 8 saniye boyunca varlığını koruyan geliştirilmiş bir <keywordMajor>taret</keywordMajor> yerleştirir. Bu taret normal atış başına <magicDamage><number of=\"QUltDamage\">80/100/120 (+35% YG)</number> Büyü Hasarı</magicDamage>, şarjlı atış başına <magicDamage><number of=\"QUltDamageBeam\">100/140/180 (+70% YG)</number> Büyü Hasarı</magicDamage> verir. Saldırıları alan hasarı verir, 2 saniyeliğine %25 <status>yavaşlatır</status> ve kendisi kitle kontrolünden etkilenmez.<br><br><spellName>Hextech Füze Sürüsü:</spellName> Ateşlediği 4 füze dalgasının her biri <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% YG)</number> Büyü Hasarı</magicDamage> verir. Birden fazla füzenin isabet ettiği şampiyonlar ve orman canavarları daha az hasar, minyonlarsa daha fazla hasar alır. Azami Hasar: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% YG)</number> Büyü Hasarı</magicDamage> <br><br><spellName>CH-3X Şimşek Bombası:</spellName> Attığı bomba sekerek üç kez etkinleşir ve <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% YG)</number> Büyü Hasarı</magicDamage> verir. <status>Sersemletme</status> ve <status>yavaşlatma</status> alanları daha büyüktür.<br><br><recast>Yeniden Kullanım:</recast> Yeteneği iptal eder.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Doruk Tareti Top Hasarı",
+                    "text": "80/100/120"
+                },
+                {
+                    "name": "Taret Işın Hasarı",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "Füze Sürüsü Hasarı",
+                    "text": "135/180/225"
+                },
+                {
+                    "name": "Füze Sürüsü Azami Hasarı",
+                    "text": "503/697.5/892"
+                },
+                {
+                    "name": "Şimşek Bombası Hasarı",
+                    "text": "100/200/300"
+                }
+            ],
+            "values": {
+                "EUltBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "QUltBaseDamage": [
+                    80,
+                    100,
+                    120
+                ],
+                "QUltBaseDamageBeam": [
+                    100,
+                    140,
+                    180
+                ],
+                "WUltBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltExtraHitBaseDamage": [
+                    32,
+                    45,
+                    58
+                ],
+                "WUltPrimaryAPRatio": [
+                    0.45
+                ],
+                "WUltPrimaryBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltSecondaryAPRatio": [
+                    0.12
+                ],
+                "WUltSecondaryBaseDamage": [
+                    28,
+                    39,
+                    49
+                ],
+                "WUltTotalBaseDamage": [
+                    503,
+                    697.5,
+                    892
+                ]
+            },
+            "formulas": {
+                "EUltDamage": {
+                    "text": "100/200/300 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamage": {
+                    "text": "80/100/120 (+35% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% YG",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamageBeam": {
+                    "text": "100/140/180 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "QUltTurretHealth": {
+                    "text": "725–1525 (Seviye 1–18) (+50% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                750,
+                                775,
+                                800,
+                                825,
+                                875,
+                                925,
+                                975,
+                                1025,
+                                1075,
+                                1225,
+                                1375,
+                                1525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQTurretResists": {
+                    "text": "30–90 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "WUltDamage": {
+                    "text": "135/180/225 (+45% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                180,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% YG",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "WUltTotalDamage": {
+                    "text": "503/697.5/892 (+183% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                503,
+                                697.5,
+                                892
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "183% YG",
+                            "values": [
+                                1.83
+                            ]
+                        }
+                    ]
+                },
+                "{0df0e2e2}": {
+                    "text": "10060/13950/17840 (+3660% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10060,
+                                13950,
+                                17840
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3660% YG",
+                            "values": [
+                                36.6
+                            ]
+                        }
+                    ]
+                },
+                "{a8af07ef}": {
+                    "text": "32/45/58 (+12% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                32,
+                                45,
+                                58
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% YG",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "{f058914b}": {
+                    "text": "16/22.5/29 (+6% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                22.5,
+                                29
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% YG",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "QUltBaseDamage": [
+                            50,
+                            65,
+                            80
+                        ],
+                        "QUltBaseDamageBeam": [
+                            90,
+                            125,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "QUltDamage": {
+                            "text": "50/65/80 (+35% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% YG",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "QUltDamageBeam": {
+                            "text": "90/125/160 (+70% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% YG",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger bir sonraki temel yeteneğini geliştirir.\nH-28Q Doruk Tareti: Heimerdinger'ın azami taret sayısına etki etmeyen ve 8 saniye boyunca varlığını koruyan geliştirilmiş bir taret yerleştirir. Bu taret normal atış başına 50/65/80 (+35% YG) Büyü Hasarı, şarjlı atış başına 90/125/160 (+70% YG) Büyü Hasarı verir. Saldırıları alan hasarı verir, 2 saniyeliğine %25 yavaşlatır ve kendisi kitle kontrolünden etkilenmez.\nHextech Füze Sürüsü: Ateşlediği 4 füze dalgasının her biri 135/180/225 (+45% YG) Büyü Hasarı verir. Birden fazla füzenin isabet ettiği şampiyonlar ve orman canavarları daha az hasar, minyonlarsa daha fazla hasar alır. Azami Hasar: 503/697.5/892 (+183% YG) Büyü Hasarı\nCH-3X Şimşek Bombası: Attığı bomba sekerek üç kez etkinleşir ve 100/200/300 (+60% YG) Büyü Hasarı verir. Sersemletme ve yavaşlatma alanları daha büyüktür.\nYeniden Kullanım: Yeteneği iptal eder.",
+                    "markup": "Heimerdinger bir sonraki temel yeteneğini geliştirir.<br><br><spellName>H-28Q Doruk Tareti:</spellName> Heimerdinger'ın azami taret sayısına etki etmeyen ve 8 saniye boyunca varlığını koruyan geliştirilmiş bir <keywordMajor>taret</keywordMajor> yerleştirir. Bu taret normal atış başına <magicDamage><number of=\"QUltDamage\">50/65/80 (+35% YG)</number> Büyü Hasarı</magicDamage>, şarjlı atış başına <magicDamage><number of=\"QUltDamageBeam\">90/125/160 (+70% YG)</number> Büyü Hasarı</magicDamage> verir. Saldırıları alan hasarı verir, 2 saniyeliğine %25 <status>yavaşlatır</status> ve kendisi kitle kontrolünden etkilenmez.<br><br><spellName>Hextech Füze Sürüsü:</spellName> Ateşlediği 4 füze dalgasının her biri <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% YG)</number> Büyü Hasarı</magicDamage> verir. Birden fazla füzenin isabet ettiği şampiyonlar ve orman canavarları daha az hasar, minyonlarsa daha fazla hasar alır. Azami Hasar: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% YG)</number> Büyü Hasarı</magicDamage> <br><br><spellName>CH-3X Şimşek Bombası:</spellName> Attığı bomba sekerek üç kez etkinleşir ve <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% YG)</number> Büyü Hasarı</magicDamage> verir. <status>Sersemletme</status> ve <status>yavaşlatma</status> alanları daha büyüktür.<br><br><recast>Yeniden Kullanım:</recast> Yeteneği iptal eder."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Yoldaş Çağırma",
+        "Sürekli Hasar"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00618
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

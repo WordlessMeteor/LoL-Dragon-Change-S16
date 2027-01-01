@@ -1,0 +1,982 @@
+{
+    "id": 82,
+    "alias": "Mordekaiser",
+    "name": "Mordekaiser",
+    "title": "Ác Quỷ Thiết Giáp",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/82.png",
+    "resource": "Lá Chắn",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 4,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 645,
+        "healthPerLevel": 104,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MordekaiserPassive",
+            "name": "Hắc Ám Lan Tràn",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserpassive.png",
+            "ranks": 1,
+            "summary": "Mordekaiser tạo ra một vùng sát thương mạnh mẽ và được tăng Tốc độ Di chuyển sau khi tung 3 đòn đánh hoặc kỹ năng lên tướng hoặc quái rừng.",
+            "description": "Đòn đánh của Mordekaiser gây thêm 40% SMPT sát thương phép.\nMordekaiser bao bọc cơ thể bằng những năng lượng tối sau 3 Kỹ năng cơ bản hoặc Đòn đánh lên tướng hay quái rừng. Vùng năng lượng này gây sát thương phép tương đương 5 (+30% SMPT) cộng 1–5% (Cấp độ 1–18) Máu tối đa của kẻ địch mỗi giây, đồng thời tăng cho Mordekaiser 3/6/9% (Cấp độ 1/6/11) Tốc độ Di chuyển.",
+            "details": "Hào quang gây sát thương và Tốc độ Di chuyển cộng thêm sẽ tồn tại trong 4 giây và tái tạo lại với mỗi Kỹ năng hoặc Đòn đánh chính xác vào tướng hay quái rừng.\nKỹ năng này gây tối đa 40–200 (Cấp độ 1–18) sát thương lên quái mỗi giây.",
+            "markup": "Đòn đánh của Mordekaiser gây thêm <magicDamage><number of=\"BonusAPAuto\">40% SMPT</number> sát thương phép</magicDamage>.<br><br>Mordekaiser bao bọc cơ thể bằng những năng lượng tối sau 3 Kỹ năng cơ bản hoặc Đòn đánh lên tướng hay quái rừng. Vùng năng lượng này gây <magicDamage>sát thương phép tương đương <number of=\"AuraDamagePerStack\">5 (+30% SMPT)</number> cộng <number of=\"PercentHealthForAura\" unit=\"%\">1–5% (Cấp độ 1–18)</number> Máu tối đa của kẻ địch mỗi giây</magicDamage>, đồng thời tăng cho Mordekaiser <speed><number of=\"PassiveMovementSpeed\" times=\"100\" unit=\"%\">3/6/9% (Cấp độ 1/6/11)</number> Tốc độ Di chuyển</speed>.",
+            "values": {
+                "CombatTrackingDuration": [
+                    4
+                ],
+                "DoTRadius": [
+                    375
+                ],
+                "FuryForAutoHit": [
+                    1
+                ],
+                "FuryForEHit": [
+                    1
+                ],
+                "FuryForQHit": [
+                    1
+                ],
+                "MaximumStacks": [
+                    3
+                ],
+                "MovementSpeed": [
+                    0.03
+                ],
+                "PercentAPAddedToAutos": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "AuraDamagePerStack": {
+                    "text": "5 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "BonusAPAuto": {
+                    "text": "40% SMPT",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxAuraMonsterDamage": {
+                    "text": "40–200 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                49.4118,
+                                58.8235,
+                                68.2353,
+                                77.6471,
+                                87.0588,
+                                96.4706,
+                                105.882,
+                                115.294,
+                                124.706,
+                                134.118,
+                                143.529,
+                                152.941,
+                                162.353,
+                                171.765,
+                                181.176,
+                                190.588,
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMovementSpeed": {
+                    "text": "3/6/9% (Cấp độ 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthForAura": {
+                    "text": "1–5 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.23529,
+                                1.47059,
+                                1.70588,
+                                1.94118,
+                                2.17647,
+                                2.41176,
+                                2.64706,
+                                2.88235,
+                                3.11765,
+                                3.35294,
+                                3.58824,
+                                3.82353,
+                                4.05882,
+                                4.29412,
+                                4.52941,
+                                4.76471,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "MordekaiserQ",
+            "name": "Chùy Hủy Diệt",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                675
+            ],
+            "summary": "Mordekaiser đập chùy xuống đất, gây sát thương lên các kẻ địch trúng phải. Sát thương tăng nếu chỉ trúng một mục tiêu.",
+            "description": "Mordekaiser đập cây chùy Sập Tối của mình xuống đất để gây 80–143/115–178/150–213/185–248/220–283 (Cấp độ 1–18) (+70% SMPT) (+120% SMCK cộng thêm) sát thương phép lên kẻ địch, tăng lên 104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Cấp độ 1–18) (+91/94.5/98/101.5/105% SMPT) (+156/162/168/174/180% SMCK cộng thêm) nếu chỉ trúng vào một mục tiêu duy nhất.",
+            "markup": "Mordekaiser đập cây chùy Sập Tối của mình xuống đất để gây <magicDamage><number of=\"QDamage\">80–143/115–178/150–213/185–248/220–283 (Cấp độ 1–18) (+70% SMPT) (+120% SMCK cộng thêm)</number> sát thương phép</magicDamage> lên kẻ địch, tăng lên <magicDamage><number of=\"EmpoweredDamageTooltip\">104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Cấp độ 1–18) (+91/94.5/98/101.5/105% SMPT) (+156/162/168/174/180% SMCK cộng thêm)</number></magicDamage> nếu chỉ trúng vào một mục tiêu duy nhất.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Sát thương Cô lập",
+                    "text": "130/135/140/145/150%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    0.7
+                ],
+                "IsolationScalar": [
+                    1.3,
+                    1.35,
+                    1.4,
+                    1.45,
+                    1.5
+                ],
+                "IsolationTooltip": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "MaceLength": [
+                    625
+                ],
+                "MaceStartDistance": [
+                    400
+                ],
+                "QBaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "RectangleWidth": [
+                    160
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageTooltip": {
+                    "text": "104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Cấp độ 1–18) (+91/94.5/98/101.5/105% SMPT) (+156/162/168/174/180% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    113.1,
+                                    122.2,
+                                    131.3,
+                                    140.4,
+                                    149.5,
+                                    158.6,
+                                    167.7,
+                                    176.8,
+                                    185.9
+                                ],
+                                [
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    164.7,
+                                    174.15,
+                                    183.6,
+                                    193.05,
+                                    202.5,
+                                    211.95,
+                                    221.4,
+                                    230.85,
+                                    240.3
+                                ],
+                                [
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    219.8,
+                                    229.6,
+                                    239.4,
+                                    249.2,
+                                    259,
+                                    268.8,
+                                    278.6,
+                                    288.4,
+                                    298.2
+                                ],
+                                [
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    278.4,
+                                    288.55,
+                                    298.7,
+                                    308.85,
+                                    319,
+                                    329.15,
+                                    339.3,
+                                    349.45,
+                                    359.6
+                                ],
+                                [
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    340.5,
+                                    351,
+                                    361.5,
+                                    372,
+                                    382.5,
+                                    393,
+                                    403.5,
+                                    414,
+                                    424.5
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "91/94.5/98/101.5/105% SMPT",
+                            "values": [
+                                0.91,
+                                0.945,
+                                0.98,
+                                1.015,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "156/162/168/174/180% SMCK cộng thêm",
+                            "values": [
+                                1.56,
+                                1.62,
+                                1.68,
+                                1.74,
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "80–143/115–178/150–213/185–248/220–283 (Cấp độ 1–18) (+70% SMPT) (+120% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    87,
+                                    94,
+                                    101,
+                                    108,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143
+                                ],
+                                [
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178
+                                ],
+                                [
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213
+                                ],
+                                [
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248
+                                ],
+                                [
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248,
+                                    255,
+                                    262,
+                                    269,
+                                    276,
+                                    283
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% SMCK cộng thêm",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                675
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MordekaiserW",
+            "name": "Giáp Bất Diệt",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                25000
+            ],
+            "summary": "Mordekaiser tích sát thương hắn gây ra và gánh chịu để tạo một lá chắn. Hắn có thể tiêu thụ lá chắn để hồi máu.",
+            "description": "Nội tại: Mordekaiser tích trữ 45% sát thương hắn gây ra và 7.5% sát thương gánh chịu.\nKích hoạt: Mordekaiser nhận lượng sát thương tích trữ và biến nó thành Lá Chắn. Hắn có thể Tái kích hoạt Kỹ năng này để chuyển hóa 35/37.5/40/42.5/45% lượng Lá Chắn còn lại thành Máu.\nLá Chắn Tối thiểu: 5% Máu tối đa\nLá Chắn Tối đa: 30% Máu tối đa",
+            "details": "Lá chắn giảm dần theo thời gian.\nSát thương tích trữ được từ nguồn không phải tướng giảm đi 75%.",
+            "markup": "<passive>Nội tại:</passive> Mordekaiser tích trữ <number of=\"DamageConversion\" times=\"100\" unit=\"%\">45%</number> sát thương hắn gây ra và <number of=\"DamageTakenConversion\" times=\"100\" unit=\"%\">7.5%</number> sát thương gánh chịu.<br><br><active>Kích hoạt:</active> Mordekaiser nhận lượng sát thương tích trữ và biến nó thành <shield>Lá Chắn</shield>. Hắn có thể <recast>Tái kích hoạt</recast> Kỹ năng này để chuyển hóa <healing><number of=\"HealingPercent\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number> lượng Lá Chắn còn lại thành Máu</healing>.<br><br>Lá Chắn Tối thiểu: <shield><number of=\"MinHealthTooltip\">5% Máu tối đa</number></shield><br>Lá Chắn Tối đa: <shield><number of=\"MaxHealthTooltip\">30% Máu tối đa</number></shield>",
+            "levelUp": [
+                {
+                    "name": "Phần trăm hồi máu",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    0.05
+                ],
+                "DamageConversion": [
+                    0.45
+                ],
+                "DamageTakenConversion": [
+                    0.075
+                ],
+                "DecayPerSecond": [
+                    0.005
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealingPercent": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MaxHealthCap": [
+                    0.3
+                ],
+                "MinionPenalty": [
+                    0.25
+                ],
+                "TimeBeforeDecay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "HealthDecay": {
+                    "text": "0.5% Máu cơ bản",
+                    "parts": [
+                        {
+                            "by": "base health",
+                            "text": "0.5% Máu cơ bản",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthTooltip": {
+                    "text": "30% Máu tối đa",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "30% Máu tối đa",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinHealthTooltip": {
+                    "text": "5% Máu tối đa",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% Máu tối đa",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MordekaiserE",
+            "name": "Bàn Tay Chết Chóc",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaisere.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                700
+            ],
+            "summary": "Mordekaiser kéo tất cả kẻ địch trong một khu vực.",
+            "description": "Nội Tại: Mordekaiser nhận 5/9/13/17/21% Xuyên Kháng Phép.\nKích Hoạt: Kéo kẻ địch về phía hắn, gây 60/80/100/120/140 (+45% SMPT) sát thương phép.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Mordekaiser nhận <magicPen><number of=\"MagicPen\" times=\"100\" unit=\"%\">5/9/13/17/21%</number> Xuyên Kháng Phép</magicPen>.<br><br><spellActive>Kích Hoạt:</spellActive> Kéo kẻ địch về phía hắn, gây <magicDamage><number of=\"TotalDamage\">60/80/100/120/140 (+45% SMPT)</number> sát thương phép.</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "Phần trăm Xuyên Kháng Phép",
+                    "text": "5/9/13/17/21%"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "DelayBeforeMovement": [
+                    0.5
+                ],
+                "KnockTowardsDistance": [
+                    250
+                ],
+                "MagicPen": [
+                    0.05,
+                    0.09,
+                    0.13,
+                    0.17,
+                    0.21
+                ],
+                "MaxDistance": [
+                    550
+                ],
+                "StandAsideRange": [
+                    900
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/80/100/120/140 (+45% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SMPT",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MordekaiserEMissile",
+                    "speed": 3000,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MordekaiserR",
+            "name": "Vương Quốc Tử Vong",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                650
+            ],
+            "summary": "Mordekaiser kéo nạn nhân vào không gian khác, đánh cắp một phần chỉ số. Nếu hạ gục mục tiêu, hắn giữ chỉ số đó đến khi mục tiêu hồi sinh.",
+            "description": "Mordekaiser đưa mục tiêu đến Tử Giới cùng hắn trong 7 giây, đánh cắp 10% chỉ số chính của chúng trong thời gian hiệu lực.\nNếu Mordekaiser tiêu diệt mục tiêu trong Tử Giới hắn sẽ hấp thụ linh hồn của chúng, giữ lại phần chỉ số đã đánh cắp đến khi mục tiêu đó hồi sinh.",
+            "details": "Chỉ số cốt lõi bị đánh cắp bao gồm: Sức Mạnh Phép Thuật, Sức Mạnh Công Kích, Tốc Độ Đánh, Giáp, Kháng Phép, và Máu Tối Đa.",
+            "markup": "Mordekaiser đưa mục tiêu đến Tử Giới cùng hắn trong <number of=\"SpiritRealmDuration\">7</number> giây, đánh cắp <number of=\"StatStealPercentScalar\" times=\"100\" unit=\"%\">10%</number> chỉ số chính của chúng trong thời gian hiệu lực.<br><br>Nếu Mordekaiser tiêu diệt mục tiêu trong Tử Giới hắn sẽ hấp thụ linh hồn của chúng, giữ lại phần chỉ số đã đánh cắp đến khi mục tiêu đó hồi sinh.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "GhostAPRatio": [
+                    0.6
+                ],
+                "SpiritRealmDuration": [
+                    7
+                ],
+                "StatStealPercentScalar": [
+                    0.1
+                ],
+                "ZoneRadius": [
+                    1200
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "MordekaiserRWispMis",
+                    "speed": 250000
+                },
+                {
+                    "spell": "MordekaiserSoulMissile",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Song Đấu",
+        "Sát Thương Lâu Dài"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02619
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MordekaiserBasicAttack",
+            "probability": 1,
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MordekaiserBasicAttack2",
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

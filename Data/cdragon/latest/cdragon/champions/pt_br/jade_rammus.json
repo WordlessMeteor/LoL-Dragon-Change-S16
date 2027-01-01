@@ -1,0 +1,554 @@
+{
+    "id": 60033,
+    "alias": "Jade_Rammus",
+    "name": "Rammus",
+    "title": "O Tatu Blindado",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60033.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.8,
+        "attackDamage": 53.5,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 86,
+        "healthRegen": 1.51,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 288,
+        "manaPerLevel": 33,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RammusPassive",
+            "name": "Casco Espetado",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scavengearmor.png",
+            "ranks": 1,
+            "summary": "Rammus recebe dano adicional ao fortalecer sua carapaça, convertendo uma parte de sua Armadura em Dano de Ataque.",
+            "description": "Rammus converte 25% de sua Armadura em Dano de Ataque.\nDano de Ataque adicional: @f1@",
+            "markup": "Rammus converte <number of=\"ArmorRatio\" times=\"100\" unit=\"%\">25%</number> de sua Armadura em <physicalDamage>Dano de Ataque</physicalDamage>.<br><br><physicalDamage>Dano de Ataque adicional: @f1@</physicalDamage>",
+            "values": {
+                "ArmorRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "DamageIncrease": {
+                    "text": "25% Armadura",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "25% Armadura",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RammusQ",
+            "name": "Bola do Poder",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Rammus acelera enquanto rola em direção a inimigos, causando dano e Lentidão aos alvos atingidos pelo impacto.",
+            "description": "Rammus acelera em forma de bola por 7s em direção aos inimigos, causando 100/150/200/250/300 (+100% PdH) de Dano Mágico e 20/25/30/35/40% de Lentidão a inimigos próximos ao impacto por 3s.\nReconjure para remover este efeito.",
+            "details": "ok",
+            "markup": "Rammus acelera em forma de bola por <number of=\"Duration\">7</number>s em direção aos inimigos, causando <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number> de <status>Lentidão</status> a inimigos próximos ao impacto por <number of=\"SlowDuration\">3</number>s.<br><br><recast>Reconjure</recast> para remover este efeito.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AOEDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "MoveSpeedMod": [
+                    0.03
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PdH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                8
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RammusW",
+            "name": "Bola Curva Defensiva",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Rammus assume uma posição defensiva, aumentando bastante sua Armadura e Resistência Mágica enquanto reflete dano aos inimigos que o atacam.",
+            "description": "Rammus entra em uma forma defensiva por 6s, aumentando sua Armadura e Resistência Mágica em 40/60/80/100/120 e refletindo 15/25/35/45/55 (+10% Armadura) de Dano Mágico a quem o ataca.\nReconjure para remover este efeito.",
+            "details": "ok",
+            "markup": "Rammus entra em uma forma defensiva por <number of=\"Duration\">6</number>s, aumentando sua <scaleArmor>Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR> em <number of=\"Armour\">40/60/80/100/120</number> e refletindo <magicDamage><number of=\"TotalDamage\">15/25/35/45/55 (+10% Armadura)</number> de Dano Mágico</magicDamage> a quem o ataca.<br><br><recast>Reconjure</recast> para remover este efeito.",
+            "levelUp": [
+                {
+                    "name": "Dano no trajeto de volta",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Armadura adicional",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Resistência Mágica adicional",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "Armour": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "Duration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/25/35/45/55 (+10% Armadura)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% Armadura",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RammusE",
+            "name": "Provocação Perfurante",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Rammus provoca um Campeão inimigo ou um monstro, fazendo com que ataque sua carapaça rígida e reduzindo a Armadura dele temporariamente.",
+            "description": "Rammus Provoca o Campeão ou monstro inimigo, forçando-o a atacar Rammus ferozmente por 1/1.5/2/2.5/3s e reduzindo a Armadura dele em 10/15/20/25/30.",
+            "details": "ok",
+            "markup": "<mainText>Rammus <status>Provoca</status> o Campeão ou monstro inimigo, forçando-o a atacar Rammus ferozmente por <number of=\"Duration\">1/1.5/2/2.5/3</number>s e reduzindo a Armadura dele em <number of=\"ArmourReduction\" times=\"-1\">10/15/20/25/30</number>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Duração",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Redução de Armadura",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "Duration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RammusR",
+            "name": "Tremores",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Rammus cria ondas de destruição que pulsam pelo chão, causando dano a unidades e estruturas próximas a ele.",
+            "description": "Rammus cria ondas de destruição que pulsam pelo chão, causando 65/130/195 (+30% PdH) de Dano Mágico a cada segundo a unidades e estruturas próximas por 8s.",
+            "details": "ok",
+            "markup": "Rammus cria ondas de destruição que pulsam pelo chão, causando <magicDamage><number of=\"TotalDamage\">65/130/195 (+30% PdH)</number> de Dano Mágico</magicDamage> a cada segundo a unidades e estruturas próximas por <number of=\"Duration\">8</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "65/130/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    130,
+                    195
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/130/195 (+30% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                130,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PdH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilidade",
+        "Controle de Grupo"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

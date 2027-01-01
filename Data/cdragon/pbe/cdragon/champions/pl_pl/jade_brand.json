@@ -1,0 +1,621 @@
+{
+    "id": 60063,
+    "alias": "Jade_Brand",
+    "name": "Brand",
+    "title": "Płomień Zemsty",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60063.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 456,
+        "healthPerLevel": 76,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_BrandPassive",
+            "name": "Płomień",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandblaze.png",
+            "ranks": 1,
+            "summary": "Zaklęcia Branda sprawiają, że cel staje w płomieniach i otrzymuje obrażenia magiczne równe części swojego maksymalnego zdrowia.",
+            "description": "Zaklęcia Branda sprawiają, że cel staje W Płomieniach i otrzymuje obrażenia magiczne równe 8% maksymalnego zdrowia w ciągu 4 sek.",
+            "details": "(maks. 80 pkt. obrażeń na sekundę przeciwko potworom).",
+            "markup": "Zaklęcia Branda sprawiają, że cel staje <keywordMajor>W Płomieniach</keywordMajor> i otrzymuje <magicDamage>obrażenia magiczne równe <number of=\"PercentHealthDamage\" times=\"4\" unit=\"%\">8%</number> maksymalnego zdrowia</magicDamage> w ciągu <number of=\"Duration\">4</number> sek.",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "MaxDamageVsMonsters": [
+                    80
+                ],
+                "PercentHealthDamage": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_BrandQ",
+            "name": "Spalenie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandsear.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Brand ciska przed siebie kulę ognia zadającą obrażenia magiczne. Jeśli cel stoi w płomieniach, Spalenie go ogłuszy.",
+            "description": "Brand ciska przed siebie kulę ognia zadającą 80/120/160/200/240 (+65% mocy umiejętności) pkt. obrażeń magicznych.\nPłomień: Jeśli cel stoi W Płomieniach, Spalenie ogłuszy go na 2 sek.",
+            "markup": "Brand ciska przed siebie kulę ognia zadającą <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+65% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br><spellPassive>Płomień:</spellPassive> Jeśli cel stoi <keywordMajor>W Płomieniach</keywordMajor>, <spellName>Spalenie</spellName> <status>ogłuszy</status> go na <number of=\"StunDuration\">2</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "StunDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+65% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% mocy umiejętności",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandQMissile",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_BrandW",
+            "name": "Słup Ognia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpillarofflame.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Brand z niewielkim opóźnieniem przywołuje na wybranym obszarze słup ognia, który zadaje obrażenia magiczne znajdującym się na nim wrogim jednostkom. Jednostki, które stoją w płomieniach, otrzymują dodatkowe obrażenia.",
+            "description": "Brand z niewielkim opóźnieniem przywołuje na wybranym obszarze słup ognia, który zadaje 75/120/165/210/255 (+60% mocy umiejętności) pkt. obrażeń magicznych znajdującym się na nim wrogim jednostkom.\nPłomień: Słup Ognia zadaje 93.75/150/206.25/262.5/318.75 (+75% mocy umiejętności) pkt. obrażeń magicznych jednostkom, które stoją W Płomieniach.",
+            "markup": "Brand z niewielkim opóźnieniem przywołuje na wybranym obszarze słup ognia, który zadaje <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> znajdującym się na nim wrogim jednostkom.<br><br><spellPassive>Płomień:</spellPassive> <spellName>Słup Ognia</spellName> zadaje <magicDamage><number of=\"EmpoweredDamage\">93.75/150/206.25/262.5/318.75 (+75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> jednostkom, które stoją <keywordMajor>W Płomieniach</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EmpoweredScaling": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "93.75/150/206.25/262.5/318.75 (+75% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                93.75,
+                                150,
+                                206.25,
+                                262.5,
+                                318.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% mocy umiejętności",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_BrandE",
+            "name": "Pożoga",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandconflagration.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Brand wywołuje potężny wybuch, zadając swojemu celowi obrażenia magiczne. Jeżeli cel stoi w płomieniach, Pożoga przenosi się na pobliskich wrogów.",
+            "description": "Brand wywołuje potężny wybuch, zadając swojemu celowi 70/105/140/175/210 (+55% mocy umiejętności) pkt. obrażeń magicznych.\nPłomień: Jeżeli cel stoi W Płomieniach, Pożoga przenosi się na pobliskich wrogów.",
+            "markup": "<mainText>Brand wywołuje potężny wybuch, zadając swojemu celowi <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+55% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br><spellPassive>Płomień:</spellPassive> Jeżeli cel stoi <keywordMajor>W Płomieniach</keywordMajor>, <spellName>Pożoga</spellName> przenosi się na pobliskich wrogów.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.55
+                ],
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+55% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% mocy umiejętności",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandEMissile",
+                    "speed": 900,
+                    "castRange": [
+                        675
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_BrandR",
+            "name": "Piroklazm",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpyroclasm.png",
+            "ranks": 3,
+            "cooldown": [
+                105,
+                90,
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Brand przyzywa strumień niszczycielskiego ognia, zadający obrażenia magiczne przy każdym odbiciu. Jeżeli cel stoi w płomieniach, Piroklazm obierze bohaterów za priorytetowy cel przy następnym odbiciu.",
+            "description": "Brand przyzywa strumień niszczycielskiego ognia, który zadaje 150/250/350 (+50% mocy umiejętności) pkt. obrażeń magicznych przy każdym odbiciu. Maksymalna liczba odbić: 5.\nPłomień: Jeżeli cel stoi W Płomieniach, Piroklazm obierze bohaterów za priorytetowy cel przy następnym odbiciu.",
+            "markup": "<mainText>Brand przyzywa strumień niszczycielskiego ognia, który zadaje <magicDamage><number of=\"TotalDamage\">150/250/350 (+50% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> przy każdym odbiciu. Maksymalna liczba odbić: <number of=\"Bounces\">5</number>.<br><br><spellPassive>Płomień:</spellPassive> Jeżeli cel stoi <keywordMajor>W Płomieniach</keywordMajor>, <spellName>Piroklazm</spellName> obierze bohaterów za priorytetowy cel przy następnym odbiciu.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia na odbicie",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "105/90/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Bounces": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandR",
+                    "movement": "accelerating",
+                    "speed": 1000,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 1000,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_BrandRMissile",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Obrażenia w czasie",
+        "Efekty obszarowe"
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_BrandBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_BrandCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_BrandBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

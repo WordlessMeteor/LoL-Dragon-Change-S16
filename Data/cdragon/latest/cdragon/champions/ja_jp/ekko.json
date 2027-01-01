@@ -1,0 +1,1007 @@
+{
+    "id": 245,
+    "alias": "Ekko",
+    "name": "エコー",
+    "title": "砕けた時を渡る少年",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/245.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 99,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EkkoPassive",
+            "name": "ゼロ・ドライブ",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_p.png",
+            "ranks": 1,
+            "summary": "同一の敵ユニットに通常攻撃または攻撃スキルが3回命中するたび、追加魔法ダメージを与える。対象がチャンピオンの場合、一時的に移動速度が増加する。",
+            "description": "同じ対象に通常攻撃または攻撃スキルが3回命中するたびに追加で30–140 (レベル 1–18) (+80% 魔力)の魔法ダメージを与える。対象がチャンピオンだった場合は、2/2.5/3 (レベル 1/6/11)秒間移動速度が50/60/70/80% (レベル 1/6/11/16)増加する。この効果は同じ敵に対して、4秒に1回しか発動しない。",
+            "details": "この効果はモンスターには270%のダメージを与える。",
+            "markup": "同じ対象に通常攻撃または攻撃スキルが3回命中するたびに追加で<magicDamage><number of=\"ThreeHitDamage\">30–140 (レベル 1–18) (+80% 魔力)</number>の魔法ダメージ</magicDamage>を与える。対象がチャンピオンだった場合は、<number of=\"SpeedDuration\">2/2.5/3 (レベル 1/6/11)</number>秒間<speed>移動速度が<number of=\"BonusMS\" times=\"100\" unit=\"%\">50/60/70/80% (レベル 1/6/11/16)</number></speed>増加する。この効果は同じ敵に対して、<number of=\"LockoutTime\">4</number>秒に1回しか発動しない。",
+            "values": {
+                "LockoutTime": [
+                    4
+                ],
+                "ModesMultiplier": [
+                    1
+                ],
+                "MonsterMod": [
+                    2.7
+                ]
+            },
+            "formulas": {
+                "BonusMS": {
+                    "text": "50/60/70/80% (レベル 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SpeedDuration": {
+                    "text": "2/2.5/3 (レベル 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "ThreeHitDamage": {
+                    "text": "30–140 (レベル 1–18) (+80% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ModesMultiplier": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "ThreeHitDamage": {
+                            "text": "33–154 (レベル 1–18) (+88% 魔力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        33,
+                                        44,
+                                        55,
+                                        66,
+                                        77,
+                                        88,
+                                        93.5,
+                                        99,
+                                        104.5,
+                                        110,
+                                        115.5,
+                                        121,
+                                        126.5,
+                                        132,
+                                        137.5,
+                                        143,
+                                        148.5,
+                                        154
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "88% 魔力",
+                                    "values": [
+                                        0.88
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "同じ対象に通常攻撃または攻撃スキルが3回命中するたびに追加で33–154 (レベル 1–18) (+88% 魔力)の魔法ダメージを与える。対象がチャンピオンだった場合は、2/2.5/3 (レベル 1/6/11)秒間移動速度が50/60/70/80% (レベル 1/6/11/16)増加する。この効果は同じ敵に対して、4秒に1回しか発動しない。",
+                    "markup": "同じ対象に通常攻撃または攻撃スキルが3回命中するたびに追加で<magicDamage><number of=\"ThreeHitDamage\">33–154 (レベル 1–18) (+88% 魔力)</number>の魔法ダメージ</magicDamage>を与える。対象がチャンピオンだった場合は、<number of=\"SpeedDuration\">2/2.5/3 (レベル 1/6/11)</number>秒間<speed>移動速度が<number of=\"BonusMS\" times=\"100\" unit=\"%\">50/60/70/80% (レベル 1/6/11/16)</number></speed>増加する。この効果は同じ敵に対して、<number of=\"LockoutTime\">4</number>秒に1回しか発動しない。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EkkoQ",
+            "name": "タイムワインダー",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 マナ",
+            "range": [
+                1075
+            ],
+            "summary": "次元を捻じ曲げる一次元的グレネードを投げ、命中した敵ユニットにダメージとスロウ効果を与える。\n数秒後、グレネードは巻き戻されて自身の元へ戻ってくる。グレネードは戻る時もダメージ判定を持ち、触れた敵ユニットにダメージを与える。",
+            "description": "80/95/110/125/140 (+30% 魔力)の魔法ダメージを与える装置を投げる。装置はチャンピオンに命中するか、最大射程に到達するとフィールドを展開し、範囲内の敵に40/45/50/55/60%のスロウ効果を付与する。フィールド展開後、装置を自身のところに呼び戻し、40/65/90/115/140 (+70% 魔力)の魔法ダメージを与える。",
+            "markup": "<magicDamage><number of=\"InitialDamage\">80/95/110/125/140 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える装置を投げる。装置はチャンピオンに命中するか、最大射程に到達するとフィールドを展開し、範囲内の敵に<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">40/45/50/55/60%</number>の<status>スロウ効果</status>を付与する。フィールド展開後、装置を自身のところに呼び戻し、<magicDamage><number of=\"RecallDamage\">40/65/90/115/140 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "往路ダメージ",
+                    "text": "80/95/110/125/140"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "復路ダメージ",
+                    "text": "40/65/90/115/140"
+                }
+            ],
+            "values": {
+                "ExpandDuration": [
+                    1.75
+                ],
+                "OutgoingDamage": [
+                    80,
+                    95,
+                    110,
+                    125,
+                    140
+                ],
+                "ReturnDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "SlowAPRatio": [
+                    0
+                ],
+                "SlowPercent": [
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowZoneRadius": [
+                    165
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "80/95/110/125/140 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110,
+                                125,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RecallDamage": {
+                    "text": "40/65/90/115/140 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OutgoingDamage": [
+                            90,
+                            105,
+                            120,
+                            135,
+                            150
+                        ],
+                        "ReturnDamage": [
+                            50,
+                            75,
+                            100,
+                            125,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "90/105/120/135/150 (+30% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        105,
+                                        120,
+                                        135,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔力",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecallDamage": {
+                            "text": "50/75/100/125/150 (+70% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 魔力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "90/105/120/135/150 (+30% 魔力)の魔法ダメージを与える装置を投げる。装置はチャンピオンに命中するか、最大射程に到達するとフィールドを展開し、範囲内の敵に40/45/50/55/60%のスロウ効果を付与する。フィールド展開後、装置を自身のところに呼び戻し、50/75/100/125/150 (+70% 魔力)の魔法ダメージを与える。",
+                    "markup": "<magicDamage><number of=\"InitialDamage\">90/105/120/135/150 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える装置を投げる。装置はチャンピオンに命中するか、最大射程に到達するとフィールドを展開し、範囲内の敵に<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">40/45/50/55/60%</number>の<status>スロウ効果</status>を付与する。フィールド展開後、装置を自身のところに呼び戻し、<magicDamage><number of=\"RecallDamage\">50/75/100/125/150 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EkkoQMis",
+                    "speed": 1650,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "EkkoQReturn",
+                    "speed": 2300,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "EkkoQReturnDead",
+                    "speed": 2300,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EkkoW",
+            "name": "パラレルトラップ",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 マナ",
+            "range": [
+                1600
+            ],
+            "summary": "残り体力の少ない敵に対する通常攻撃が追加魔法ダメージを与える。「パラレルトラップ」を発動すると時間軸を分岐させて数秒後に次元歪曲空間を出現させ、効果範囲内にいる敵にスロウ効果を与える。この次元歪曲空間へエコーが進入するとシールドを獲得し、範囲内の敵ユニットの時間を停止させてスタン効果を与える。",
+            "description": "自動効果: 体力が30%未満の敵に対して、通常攻撃が減少体力の3% (+3% / 100 魔力)にあたる魔法ダメージを与える。\n発動効果: 発動後、少ししてから時空の法則が捻じ曲げられた空間を作り出す。この空間は1.5秒間持続し、範囲内にいる敵に40%のスロウ効果を与える。自身がこの空間に入ると空間が爆発し、2.25秒間対象をスタンさせる。また、自身は耐久値100/120/140/160/180 (+150% 魔力)のシールドを獲得する。",
+            "details": "通常攻撃による追加ダメージは、ミニオンとモンスターには最小で15、最大で150のダメージを与える。",
+            "markup": "<spellPassive>自動効果:</spellPassive> 体力が<number of=\"BelowHealthThreshold\" times=\"100\" unit=\"%\">30%</number>未満の敵に対して、通常攻撃が<magicDamage>減少体力の<number of=\"MissingHealthPercent\" times=\"100\" unit=\"%\">3% (+3% / 100 魔力)</number>にあたる魔法ダメージ</magicDamage>を与える。<br><br><spellActive>発動効果:</spellActive> 発動後、少ししてから時空の法則が捻じ曲げられた空間を作り出す。この空間は<number of=\"SlowZoneDuration\">1.5</number>秒間持続し、範囲内にいる敵に<number of=\"SlowPercent\" unit=\"%\">40%</number>の<status>スロウ効果</status>を与える。自身がこの空間に入ると空間が爆発し、<number of=\"StunDuration\">2.25</number>秒間対象を<status>スタン</status>させる。また、自身は<shield>耐久値<number of=\"TotalShield\">100/120/140/160/180 (+150% 魔力)</number>のシールド</shield>を獲得する。",
+            "levelUp": [
+                {
+                    "name": "シールド量",
+                    "text": "100/120/140/160/180"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    375
+                ],
+                "BaseOnHitDamage": [
+                    3
+                ],
+                "BelowHealthThreshold": [
+                    0.3
+                ],
+                "DelayBeforeDetonation": [
+                    3
+                ],
+                "DelayBeforeEnemyCanSee": [
+                    2
+                ],
+                "OnHitMaxMinionDamage": [
+                    150
+                ],
+                "OnHitMinMinionDamage": [
+                    15
+                ],
+                "ShieldBase": [
+                    100,
+                    120,
+                    140,
+                    160,
+                    180
+                ],
+                "SlowPercent": [
+                    40
+                ],
+                "SlowZoneDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    2.25
+                ]
+            },
+            "formulas": {
+                "MissingHealthPercent": {
+                    "text": "3% (+3% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 魔力",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "100/120/140/160/180 (+150% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                120,
+                                140,
+                                160,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 魔力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "{79b6144b}": {
+                    "text": "300% / 100 対象の減少体力 (+3% / 100 魔力 × 対象の減少体力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ap*target's missing health",
+                            "text": "3% / 100 魔力 × 対象の減少体力",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's missing health",
+                            "text": "300% / 100 対象の減少体力",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseOnHitDamage": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHealthPercent": {
+                            "text": "4% (+3% / 100 魔力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 魔力",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "{79b6144b}": {
+                            "text": "400% / 100 対象の減少体力 (+3% / 100 魔力 × 対象の減少体力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "3% / 100 魔力 × 対象の減少体力",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "400% / 100 対象の減少体力",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 体力が30%未満の敵に対して、通常攻撃が減少体力の4% (+3% / 100 魔力)にあたる魔法ダメージを与える。\n発動効果: 発動後、少ししてから時空の法則が捻じ曲げられた空間を作り出す。この空間は1.5秒間持続し、範囲内にいる敵に40%のスロウ効果を与える。自身がこの空間に入ると空間が爆発し、2.25秒間対象をスタンさせる。また、自身は耐久値100/120/140/160/180 (+150% 魔力)のシールドを獲得する。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> 体力が<number of=\"BelowHealthThreshold\" times=\"100\" unit=\"%\">30%</number>未満の敵に対して、通常攻撃が<magicDamage>減少体力の<number of=\"MissingHealthPercent\" times=\"100\" unit=\"%\">4% (+3% / 100 魔力)</number>にあたる魔法ダメージ</magicDamage>を与える。<br><br><spellActive>発動効果:</spellActive> 発動後、少ししてから時空の法則が捻じ曲げられた空間を作り出す。この空間は<number of=\"SlowZoneDuration\">1.5</number>秒間持続し、範囲内にいる敵に<number of=\"SlowPercent\" unit=\"%\">40%</number>の<status>スロウ効果</status>を与える。自身がこの空間に入ると空間が爆発し、<number of=\"StunDuration\">2.25</number>秒間対象を<status>スタン</status>させる。また、自身は<shield>耐久値<number of=\"TotalShield\">100/120/140/160/180 (+150% 魔力)</number>のシールド</shield>を獲得する。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EkkoE",
+            "name": "フェイズダイブ",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 マナ",
+            "range": [
+                325
+            ],
+            "summary": "指定方向へ短い距離ダッシュし「ゼロ・ドライブ」にエネルギーをチャージする。次の通常攻撃の射程が延び、時空を歪曲させて対象のもとへ瞬間移動すると同時に追加ダメージを与える。",
+            "description": "ダッシュして次の通常攻撃を強化する。強化された通常攻撃は射程が増加しており、対象の位置まで瞬間移動して、50/75/100/125/150 (+40% 魔力)の魔法ダメージを追加で与える。",
+            "details": "ダッシュ中に他のスキルを使用できる。",
+            "markup": "ダッシュして次の通常攻撃を強化する。強化された通常攻撃は射程が増加しており、対象の位置まで瞬間移動して、<magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+40% 魔力)</number>の魔法ダメージ</magicDamage>を追加で与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    300
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "DashDistance": [
+                    350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EkkoR",
+            "name": "クロノブレイク",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                80,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                850
+            ],
+            "summary": "エコーが時間軸を砕いて敵から対象指定されなくなり、時を巻き戻して数秒前に自身がいた場所へタイムワープする。数秒前の地点に戻ると、その間に受けたダメージの一部を回復する。到着地点付近にいる敵はエコー出現による時空共振により大ダメージを受ける。",
+            "description": "時間を巻き戻し、固有時停止状態になって4秒前にいた地点に瞬間移動して、周囲の敵に200/350/500 (+175% 魔力)の魔法ダメージを与える。さらに、100/150/200 (+60% 魔力)の体力を回復する。この体力回復量は過去4秒間に自身が失った体力1%につき3%増加する。",
+            "details": "自身が通過した「パラレルトラップ」[W]の次元歪曲空間を爆発させる。\n固有時停止状態のユニットは移動やアクションを行えず、無敵および対象指定不可の状態となる。",
+            "markup": "時間を巻き戻し、固有時停止状態になって4秒前にいた地点に瞬間移動して、周囲の敵に<magicDamage><number of=\"TotalDamage\">200/350/500 (+175% 魔力)</number>の魔法ダメージ</magicDamage>を与える。さらに、<healing><number of=\"TotalBaseHeal\">100/150/200 (+60% 魔力)</number>の体力</healing>を回復する。この体力回復量は過去4秒間に自身が失った体力1%につき<number of=\"PercentHealAmpPerPercentMissingHealth\" unit=\"%\">3%</number>増加する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "体力回復量",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "110/80/50"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    375
+                ],
+                "Damage": [
+                    200,
+                    350,
+                    500
+                ],
+                "FlatHeal": [
+                    100,
+                    150,
+                    200
+                ],
+                "PercentHealAmpPerPercentMissingHealth": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalBaseHeal": {
+                    "text": "100/150/200 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "200/350/500 (+175% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "175% 魔力",
+                            "values": [
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "バースト",
+        "機動性"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02484
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.01998
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EkkoBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.26,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "EkkoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "EkkoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

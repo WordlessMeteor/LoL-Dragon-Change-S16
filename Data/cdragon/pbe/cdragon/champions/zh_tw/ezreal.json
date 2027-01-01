@@ -1,0 +1,893 @@
+{
+    "id": 81,
+    "alias": "Ezreal",
+    "name": "伊澤瑞爾",
+    "title": "探險家",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/81.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 102,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 375,
+        "manaPerLevel": 70,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EzrealPassive",
+            "name": "咒能高漲",
+            "icon": "game/assets/characters/ezreal/hud/icons2d/ezreal_passive.png",
+            "ranks": 1,
+            "summary": "伊澤瑞爾的技能每次命中目標時都會使自身攻速提升，最多可堆積 5 次。",
+            "description": "伊澤瑞爾的技能在命中時會為他提供 10% 攻擊速度，持續 6 秒，最多可堆積 5 層。",
+            "markup": "伊澤瑞爾的技能在命中時會為他提供 <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">10%</number> 攻擊速度</attackSpeed>，持續 <number of=\"StackDuration\">6</number> 秒，最多可堆積 <number of=\"MaxStacks\">5</number> 層。",
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.1
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "StackDuration": [
+                    6
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackSpeedPerStack": [
+                            0.2
+                        ],
+                        "StackDuration": [
+                            8
+                        ]
+                    },
+                    "description": "伊澤瑞爾的技能在命中時會為他提供 20% 攻擊速度，持續 8 秒，最多可堆積 5 層。",
+                    "markup": "伊澤瑞爾的技能在命中時會為他提供 <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> 攻擊速度</attackSpeed>，持續 <number of=\"StackDuration\">8</number> 秒，最多可堆積 <number of=\"MaxStacks\">5</number> 層。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EzrealQ",
+            "name": "祕術射擊",
+            "icon": "game/assets/characters/ezreal/hud/icons2d/ezreal_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5.5,
+                5.25,
+                5,
+                4.75,
+                4.5
+            ],
+            "cost": [
+                28,
+                31,
+                34,
+                37,
+                40
+            ],
+            "costText": "28/31/34/37/40 魔力",
+            "range": [
+                1150
+            ],
+            "summary": "伊澤瑞爾發射一枚能量彈，成功命中一名敵方單位時所有技能都將縮短些許冷卻時間。",
+            "description": "伊澤瑞爾發射一枚能量彈，造成 20/45/70/95/120 (+130% 物理攻擊) (+40% 魔法攻擊) 物理傷害 (可附加命中效果)。\n成功命中一名目標時所有技能的冷卻時間都將縮短 1.5 秒。",
+            "details": "此技能附加命中效果效果。",
+            "markup": "伊澤瑞爾發射一枚能量彈，造成 <physicalDamage><number of=\"Damage\">20/45/70/95/120 (+130% 物理攻擊) (+40% 魔法攻擊)</number> 物理傷害</physicalDamage> (可附加命中效果)。 <br><br>成功命中一名目標時所有技能的冷卻時間都將縮短 <number of=\"CDRefund\">1.5</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "5.5/5.25/5/4.75/4.5"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "28/31/34/37/40"
+                },
+                {
+                    "name": "傷害",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "BaseDamageADRatio": [
+                    1.3
+                ],
+                "BaseDamageAPRatio": [
+                    0.4
+                ],
+                "CDRefund": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "20/45/70/95/120 (+130% 物理攻擊) (+40% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "130% 物理攻擊",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            30,
+                            60,
+                            90,
+                            110,
+                            135
+                        ],
+                        "BaseDamageADRatio": [
+                            1.6
+                        ],
+                        "BaseDamageAPRatio": [
+                            0.5
+                        ],
+                        "CDRefund": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "30/60/90/110/135 (+160% 物理攻擊) (+50% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        60,
+                                        90,
+                                        110,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "160% 物理攻擊",
+                                    "values": [
+                                        1.6
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔法攻擊",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "伊澤瑞爾發射一枚能量彈，造成 30/60/90/110/135 (+160% 物理攻擊) (+50% 魔法攻擊) 物理傷害 (可附加命中效果)。\n成功命中一名目標時所有技能的冷卻時間都將縮短 2.5 秒。",
+                    "markup": "伊澤瑞爾發射一枚能量彈，造成 <physicalDamage><number of=\"Damage\">30/60/90/110/135 (+160% 物理攻擊) (+50% 魔法攻擊)</number> 物理傷害</physicalDamage> (可附加命中效果)。 <br><br>成功命中一名目標時所有技能的冷卻時間都將縮短 <number of=\"CDRefund\">2.5</number> 秒。"
+                },
+                "URF": {
+                    "values": {
+                        "CDRefund": [
+                            0.33333
+                        ]
+                    },
+                    "description": "伊澤瑞爾發射一枚能量彈，造成 20/45/70/95/120 (+130% 物理攻擊) (+40% 魔法攻擊) 物理傷害 (可附加命中效果)。\n成功命中一名目標時所有技能的冷卻時間都將縮短 0.333 秒。",
+                    "markup": "伊澤瑞爾發射一枚能量彈，造成 <physicalDamage><number of=\"Damage\">20/45/70/95/120 (+130% 物理攻擊) (+40% 魔法攻擊)</number> 物理傷害</physicalDamage> (可附加命中效果)。 <br><br>成功命中一名目標時所有技能的冷卻時間都將縮短 <number of=\"CDRefund\">0.333</number> 秒。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EzrealQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1150
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EzrealW",
+            "name": "精華躍動",
+            "icon": "game/assets/characters/ezreal/hud/icons2d/ezreal_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                1150
+            ],
+            "summary": "伊澤瑞爾發射一顆能量球，其會附著在首位擊中的敵方英雄或地圖物件。若伊澤瑞爾攻擊被能量球附著的單位，能量球將引爆並對該目標造成傷害。",
+            "description": "伊澤瑞爾發射一團魔法球，魔法球會附著在命中的第一個敵方英雄、建築物或史詩級野怪上，持續 4 秒。如果伊澤瑞爾用技能或攻擊命中該目標，便會引爆它，造成 80/135/190/245/300 (+100% 魔法攻擊) (+115% 額外物理攻擊) 魔法傷害。用技能引爆時會返還該技能的魔力消耗外加 60 魔力。",
+            "markup": "伊澤瑞爾發射一團魔法球，魔法球會附著在命中的第一個敵方英雄、建築物或史詩級野怪上，持續 <number of=\"DetonationTimeout\">4</number> 秒。如果伊澤瑞爾用技能或攻擊命中該目標，便會引爆它，造成 <magicDamage><number of=\"Damage\">80/135/190/245/300 (+100% 魔法攻擊) (+115% 額外物理攻擊)</number> 魔法傷害</magicDamage>。用技能引爆時會返還該技能的魔力消耗外加 <scaleMana><number of=\"ManaReturn\">60</number> 魔力</scaleMana>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DetonationTimeout": [
+                    4
+                ],
+                "ManaReturn": [
+                    60
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/135/190/245/300 (+100% 魔法攻擊) (+115% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% 額外物理攻擊",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            110,
+                            170,
+                            230,
+                            290,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "110/170/230/290/350 (+100% 魔法攻擊) (+115% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        170,
+                                        230,
+                                        290,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 魔法攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% 額外物理攻擊",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "伊澤瑞爾發射一團魔法球，魔法球會附著在命中的第一個敵方英雄、建築物或史詩級野怪上，持續 4 秒。如果伊澤瑞爾用技能或攻擊命中該目標，便會引爆它，造成 110/170/230/290/350 (+100% 魔法攻擊) (+115% 額外物理攻擊) 魔法傷害。用技能引爆時會返還該技能的魔力消耗外加 60 魔力。",
+                    "markup": "伊澤瑞爾發射一團魔法球，魔法球會附著在命中的第一個敵方英雄、建築物或史詩級野怪上，持續 <number of=\"DetonationTimeout\">4</number> 秒。如果伊澤瑞爾用技能或攻擊命中該目標，便會引爆它，造成 <magicDamage><number of=\"Damage\">110/170/230/290/350 (+100% 魔法攻擊) (+115% 額外物理攻擊)</number> 魔法傷害</magicDamage>。用技能引爆時會返還該技能的魔力消耗外加 <scaleMana><number of=\"ManaReturn\">60</number> 魔力</scaleMana>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EzrealW",
+                    "speed": 1700,
+                    "width": 80,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1150
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EzrealE",
+            "name": "奧術躍遷",
+            "icon": "game/assets/characters/ezreal/hud/icons2d/ezreal_e.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23,
+                20,
+                17,
+                14
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 魔力",
+            "range": [
+                475
+            ],
+            "summary": "伊澤瑞爾傳送至鄰近區域並向最近的敵方單位發射魔法箭。會優先鎖定身上有精華躍動印記的單位。",
+            "description": "伊澤瑞爾瞬移並向最近的敵方單位發射魔法箭，造成 80/130/180/230/280 (+75% 魔法攻擊) (+60% 額外物理攻擊) 魔法傷害。\n魔法箭會優先鎖定被精華躍動影響的單位。",
+            "markup": "伊澤瑞爾瞬移並向最近的敵方單位發射魔法箭，造成 <magicDamage><number of=\"Damage\">80/130/180/230/280 (+75% 魔法攻擊) (+60% 額外物理攻擊)</number> 魔法傷害</magicDamage>。<br><br>魔法箭會優先鎖定被<spellName>精華躍動</spellName>影響的單位。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "26/23/20/17/14"
+                },
+                {
+                    "name": "傷害",
+                    "text": "80/130/180/230/280"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "CherryBonusHaste": [
+                    15
+                ],
+                "EAPRatio": [
+                    0.75
+                ],
+                "MissileRange": [
+                    750
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/130/180/230/280 (+75% 魔法攻擊) (+60% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔法攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 額外物理攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            140,
+                            190,
+                            240,
+                            290
+                        ],
+                        "EAPRatio": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "90/140/190/240/290 (+90% 魔法攻擊) (+60% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        140,
+                                        190,
+                                        240,
+                                        290
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 魔法攻擊",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 額外物理攻擊",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "伊澤瑞爾瞬移並向最近的敵方單位發射魔法箭，造成 90/140/190/240/290 (+90% 魔法攻擊) (+60% 額外物理攻擊) 魔法傷害。\n魔法箭會優先鎖定被精華躍動影響的單位。",
+                    "markup": "伊澤瑞爾瞬移並向最近的敵方單位發射魔法箭，造成 <magicDamage><number of=\"Damage\">90/140/190/240/290 (+90% 魔法攻擊) (+60% 額外物理攻擊)</number> 魔法傷害</magicDamage>。<br><br>魔法箭會優先鎖定被<spellName>精華躍動</spellName>影響的單位。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EzrealEMissile",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        1400
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EzrealR",
+            "name": "精準彈幕",
+            "icon": "game/assets/characters/ezreal/hud/icons2d/ezreal_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "伊澤瑞爾吟唱後發射強大的能量波，對路徑上的敵方單位造成大量傷害 (對士兵和非史詩級野怪造成的傷害減少)。",
+            "description": "伊澤瑞爾發射一道大型能量圓弧，造成350/600/850 (+120% 魔法攻擊) (+110% 額外物理攻擊)魔法傷害。圓弧對士兵和非史詩級野怪造成傷害會降低為150/225/300 (+110% 魔法攻擊) (+100% 額外物理攻擊)魔法傷害。",
+            "markup": "伊澤瑞爾發射一道大型能量圓弧，造成<magicDamage><number of=\"Damage\">350/600/850 (+120% 魔法攻擊) (+110% 額外物理攻擊)</number>魔法傷害</magicDamage>。圓弧對士兵和非史詩級野怪造成傷害會降低為<magicDamage><number of=\"DamageMinionMonster\">150/225/300 (+110% 魔法攻擊) (+100% 額外物理攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "350/600/850"
+                },
+                {
+                    "name": "對非英雄傷害",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    350,
+                    600,
+                    850
+                ],
+                "BaseDamageMinionMonster": [
+                    150,
+                    225,
+                    300
+                ],
+                "DamageReductionPerHit": [
+                    0.1
+                ],
+                "MinimumDamagePercent": [
+                    0.3
+                ],
+                "RAPRatio": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "350/600/850 (+120% 魔法攻擊) (+110% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                350,
+                                600,
+                                850
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 魔法攻擊",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% 額外物理攻擊",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "DamageMinionMonster": {
+                    "text": "150/225/300 (+110% 魔法攻擊) (+100% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 魔法攻擊",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RAPRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "350/600/850 (+110% 魔法攻擊) (+110% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        600,
+                                        850
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% 魔法攻擊",
+                                    "values": [
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% 額外物理攻擊",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "伊澤瑞爾發射一道大型能量圓弧，造成350/600/850 (+110% 魔法攻擊) (+110% 額外物理攻擊)魔法傷害。圓弧對士兵和非史詩級野怪造成傷害會降低為150/225/300 (+110% 魔法攻擊) (+100% 額外物理攻擊)魔法傷害。",
+                    "markup": "伊澤瑞爾發射一道大型能量圓弧，造成<magicDamage><number of=\"Damage\">350/600/850 (+110% 魔法攻擊) (+110% 額外物理攻擊)</number>魔法傷害</magicDamage>。圓弧對士兵和非史詩級野怪造成傷害會降低為<magicDamage><number of=\"DamageMinionMonster\">150/225/300 (+110% 魔法攻擊) (+100% 額外物理攻擊)</number>魔法傷害</magicDamage>。"
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "EzrealR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "遠距攻擊",
+        "高機動性"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.08163
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.03097
+        }
+    ],
+    "attack": {
+        "castTime": 0.30141845,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EzrealBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "EzrealCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "EzrealBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

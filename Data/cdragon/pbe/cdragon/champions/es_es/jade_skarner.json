@@ -1,0 +1,645 @@
+{
+    "id": 60072,
+    "alias": "Jade_Skarner",
+    "name": "Skarner",
+    "title": "La Vanguardia de Cristal",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60072.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.3,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 536,
+        "healthPerLevel": 96,
+        "healthRegen": 1.67,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 245,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SkarnerPassive",
+            "name": "Vigor",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerenergize.png",
+            "ranks": 1,
+            "summary": "Los ataques básicos reducen el enfriamiento de todas las habilidades. Este efecto es más potente contra campeones.",
+            "description": "Los ataques básicos reducen en 0.5 s el enfriamiento de todas las habilidades. La reducción es de 1 s al atacar a campeones.",
+            "details": "¿A dónde tengo que ir? Echo de menos a mi jinete yordle...",
+            "markup": "Los ataques básicos reducen en <number of=\"CooldownReduction\">0.5</number> s el enfriamiento de todas las habilidades. La reducción es de <number of=\"ChampionCooldownReduction\">1</number> s al atacar a campeones.",
+            "values": {
+                "ChampionCooldownReduction": [
+                    1
+                ],
+                "CooldownReduction": [
+                    0.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SkarnerQ",
+            "name": "Cuchillada de cristal",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnervirulentslash.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20,
+                22,
+                24,
+                26,
+                28
+            ],
+            "costText": "20/22/24/26/28 Maná",
+            "range": [
+                325
+            ],
+            "summary": "Skarner ataca con las pinzas y, además de infligir daño físico a todos los enemigos cercanos, se carga de energía cristalina durante varios segundos si consigue alcanzar a alguna unidad. Si vuelve a lanzar Cuchillada de cristal cuando está imbuido de energía cristalina, inflige daño mágico adicional y ralentiza a todos los objetivos golpeados.",
+            "description": "Skarner inflige 25/40/55/70/85 (+80% DA adicional) de daño físico a todos los enemigos cercanos y se carga de energía cristalina durante 5 s si golpea a alguna unidad.\nMientras Skarner está cargado, Cuchillada de cristal inflige 24/36/48/60/72 (+40% PH) de daño mágico adicional y ralentiza un 25/30/35/40/45% durante 2 s.",
+            "markup": "Skarner inflige <physicalDamage><number of=\"TotalBaseDamage\">25/40/55/70/85 (+80% DA adicional)</number> de daño físico</physicalDamage> a todos los enemigos cercanos y se carga de <keywordMajor>energía cristalina</keywordMajor> durante <number of=\"CrystalEnergyDuration\">5</number> s si golpea a alguna unidad.<br><br>Mientras Skarner está cargado, <spellName>Cuchillada de cristal</spellName> inflige <magicDamage><number of=\"TotalProcDamage\">24/36/48/60/72 (+40% PH)</number> de daño mágico adicional</magicDamage> y <status>ralentiza</status> un <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">25/30/35/40/45%</number> durante <number of=\"SlowDuration\">2</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Daño adicional",
+                    "text": "24/36/48/60/72"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "20/22/24/26/28"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "CrystalEnergyDuration": [
+                    5
+                ],
+                "ProcDamage": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45
+                ]
+            },
+            "formulas": {
+                "TotalBaseDamage": {
+                    "text": "25/40/55/70/85 (+80% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% DA adicional",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalProcDamage": {
+                    "text": "24/36/48/60/72 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                36,
+                                48,
+                                60,
+                                72
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SkarnerW",
+            "name": "Exoesqueleto cristalino",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerexoskeleton.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "range": [
+                700
+            ],
+            "summary": "Skarner obtiene un escudo y, mientras se mantiene activo, su velocidad de movimiento y de ataque aumentan.",
+            "description": "Skarner obtiene un escudo que bloquea 70/115/160/205/250 (+60% PH) de daño durante 6 s. Mientras tenga el escudo, Skarner obtiene un 30/35/40/45/50% de velocidad de ataque y un 15/17/19/21/23% de velocidad de movimiento.",
+            "markup": "Skarner obtiene un <shield>escudo</shield> que bloquea <number of=\"{b7ea64af}\">70/115/160/205/250 (+60% PH)</number> de daño durante <number of=\"ShieldDuration\">6</number> s. Mientras tenga el escudo, Skarner obtiene un <attackSpeed><number of=\"ASBonus\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> de velocidad de ataque</attackSpeed> y un <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">15/17/19/21/23%</number> de velocidad de movimiento</speed>.",
+            "levelUp": [
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "15/17/19/21/23%"
+                },
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "MSBonus": [
+                    0.15,
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "baseBlockDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "{b7ea64af}": {
+                    "text": "70/115/160/205/250 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SkarnerW",
+                    "speed": 1650,
+                    "width": 200,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SkarnerE",
+            "name": "Fractura",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerfracture.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "range": [
+                800
+            ],
+            "summary": "Skarner invoca una descarga de energía cristalina que inflige daño a los enemigos alcanzados y los marca. Al golpear a los enemigos, se consume la marca para curar a Skarner. Asesinar a los objetivos directamente también activa la curación.",
+            "description": "Skarner inflige 80/120/160/200/240 (+70% PH) de daño mágico a los enemigos en una línea recta y los marca durante 6 s.\nAl golpear a los enemigos, se consume la marca para curar 30/45/60/75/90 (+30% PH) de vida a Skarner. Asesinar a los objetivos directamente también activa la curación (cada activación cura un 50% menos).",
+            "markup": "Skarner inflige <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+70% PH)</number> de daño mágico</magicDamage> a los enemigos en una línea recta y los marca durante <number of=\"MarkDuration\">6</number> s.<br><br>Al golpear a los enemigos, se consume la marca para <healing>curar</healing> <number of=\"TotalHealing\">30/45/60/75/90 (+30% PH)</number> de vida a Skarner. Asesinar a los objetivos directamente también activa la curación (cada activación cura un <number of=\"SubsequentHealMultiplier\" times=\"100\" unit=\"%\">50%</number> menos).",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Curación",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "HealingAmount": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "MarkDuration": [
+                    6
+                ],
+                "MinimumHealingMultiplier": [
+                    0.0625
+                ],
+                "SubsequentHealMultiplier": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "30/45/60/75/90 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SkarnerE_Missile",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SkarnerR",
+            "name": "Empalar",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerimpale.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                120,
+                110
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Maná",
+            "range": [
+                350
+            ],
+            "summary": "Skarner suprime a un campeón enemigo y le inflige daño mágico. Durante este tiempo, Skarner puede moverse con libertad arrastrando consigo a su víctima indefensa. Al concluir el efecto, el objetivo de Skarner recibe daño adicional.",
+            "description": "Skarner suprime a un campeón enemigo durante 1.75 s y le inflige 100/150/200 (+50% PH) de daño mágico. Durante este tiempo, Skarner puede moverse con libertad arrastrando consigo a su víctima. Al concluir el efecto, el objetivo de Skarner recibe 100/150/200 (+50% PH) de daño mágico adicional.",
+            "markup": "Skarner <status>suprime</status> a un campeón enemigo durante <number of=\"SuppressionDuration\">1.75</number> s y le inflige <magicDamage><number of=\"{44692fb2}\">100/150/200 (+50% PH)</number> de daño mágico</magicDamage>. Durante este tiempo, Skarner puede moverse con libertad arrastrando consigo a su víctima. Al concluir el efecto, el objetivo de Skarner recibe <magicDamage><number of=\"{44692fb2}\">100/150/200 (+50% PH)</number> de daño mágico</magicDamage> adicional.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "130/120/110"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "SuppressionDuration": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "{44692fb2}": {
+                    "text": "100/150/200 (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Control de adversario",
+        "Iniciadora"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SkarnerBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

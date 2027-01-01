@@ -1,0 +1,1243 @@
+{
+    "id": 800,
+    "alias": "Mel",
+    "name": "Mel",
+    "title": "el Reflejo del Alma",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 107,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 455,
+        "manaPerLevel": 38,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.18,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MelPassive",
+            "name": "Fulgor Ardiente",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_passive.png",
+            "ranks": 1,
+            "summary": "Cada vez que Mel usa una habilidad, obtiene 3 proyectiles adicionales (hasta un máximo de 9) para su próximo ataque.\nCuando Mel inflige daño con una habilidad o ataque, aplica Abrumar, que puede acumularse de forma ilimitada. Si el enemigo es golpeado por Mel con el suficiente daño de Abrumar, las acumulaciones se consumen y ejecutan al objetivo.",
+            "description": "Los ataques y habilidades de Mel aplican y restablecen las acumulaciones de Abrumar por 5 segundos cada vez que infligen daño. Acumula 60/70/80 (+10% PH) más 3/4/5 (+0.75% PH) de daño por cada acumulación de daño mágico. Al aplicar las acumulaciones, si la cantidad acumulada supera la vida y los escudos combinados del enemigo, lo ejecuta.\nCuando lanza una habilidad, el siguiente ataque de Mel dispara 3 proyectiles adicionales y cada uno inflige 4–30 (Nivel 1–18) (+4% PH) de daño mágico. Este efecto puede acumular hasta 9 proyectiles adicionales.",
+            "details": "La primera acumulación de Abrumar inflige un 55% de daño a los súbditos.",
+            "markup": "Los ataques y habilidades de Mel aplican y restablecen las acumulaciones de <keywordMajor>Abrumar</keywordMajor> por <number of=\"OverwhelmDuration\">5</number> segundos cada vez que infligen daño. Acumula <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% PH)</number> más <number of=\"MelR:PassiveStackDamage\">3/4/5 (+0.75% PH)</number> de daño por cada acumulación de daño mágico</magicDamage>. Al aplicar las acumulaciones, si la cantidad acumulada supera la vida y los escudos combinados del enemigo, lo ejecuta.<br><br>Cuando lanza una habilidad, el siguiente ataque de Mel dispara <number of=\"PassiveBonusMissiles\">3</number> proyectiles adicionales y cada uno inflige <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Nivel 1–18) (+4% PH)</number> de daño mágico</magicDamage>. Este efecto puede acumular hasta <number of=\"MaxPassiveBonusMissiles\">9</number> proyectiles adicionales.",
+            "values": {
+                "BonusAttackDuration": [
+                    5
+                ],
+                "MaxPassiveBonusMissiles": [
+                    9
+                ],
+                "OverwhelmDuration": [
+                    5
+                ],
+                "PassiveBonusMissiles": [
+                    3
+                ]
+            },
+            "formulas": {
+                "MelR:PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MelR:PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% PH",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusMissileDamage": {
+                    "text": "4–30 (Nivel 1–18) (+4% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% PH",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "MelR:PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% PH",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Los ataques y habilidades de Mel aplican y restablecen las acumulaciones de Abrumar por 5 segundos cada vez que infligen daño. Acumula 60/70/80 (+10% PH) más 5/6/7 (+0.75% PH) de daño por cada acumulación de daño mágico. Al aplicar las acumulaciones, si la cantidad acumulada supera la vida y los escudos combinados del enemigo, lo ejecuta.\nCuando lanza una habilidad, el siguiente ataque de Mel dispara 3 proyectiles adicionales y cada uno inflige 4–30 (Nivel 1–18) (+4% PH) de daño mágico. Este efecto puede acumular hasta 9 proyectiles adicionales.",
+                    "markup": "Los ataques y habilidades de Mel aplican y restablecen las acumulaciones de <keywordMajor>Abrumar</keywordMajor> por <number of=\"OverwhelmDuration\">5</number> segundos cada vez que infligen daño. Acumula <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% PH)</number> más <number of=\"MelR:PassiveStackDamage\">5/6/7 (+0.75% PH)</number> de daño por cada acumulación de daño mágico</magicDamage>. Al aplicar las acumulaciones, si la cantidad acumulada supera la vida y los escudos combinados del enemigo, lo ejecuta.<br><br>Cuando lanza una habilidad, el siguiente ataque de Mel dispara <number of=\"PassiveBonusMissiles\">3</number> proyectiles adicionales y cada uno inflige <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Nivel 1–18) (+4% PH)</number> de daño mágico</magicDamage>. Este efecto puede acumular hasta <number of=\"MaxPassiveBonusMissiles\">9</number> proyectiles adicionales."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MelPassiveBonusMissileLeft",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelPassiveBonusMissileRight",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MelQ",
+            "name": "Descarga Radiante",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Maná",
+            "range": [
+                950
+            ],
+            "summary": "Mel dispara una ráfaga de proyectiles que infligen daño mágico. Alcanzar a un campeón enemigo reduce el enfriamiento de esta habilidad.",
+            "description": "Mel dispara una ráfaga de 6/7/8/9/10 proyectiles que explotan en la ubicación objetivo. La primera vez que un enemigo es golpeado, recibe 60 (+25% PH) de daño mágico. Los golpes posteriores infligen 6/11/16/21/26 (+9% PH) de daño mágico cada uno, hasta un máximo de 90/126/172/228/294 (+70/79/88/97/106% PH) de daño mágico.\nSi la ráfaga alcanza a un campeón enemigo al menos una vez, el enfriamiento de esta habilidad se reduce en 0.5–1 (Nivel 1–18) seg.",
+            "markup": "Mel dispara una ráfaga de <number of=\"Count\">6/7/8/9/10</number> proyectiles que explotan en la ubicación objetivo. La primera vez que un enemigo es golpeado, recibe <magicDamage><number of=\"InitialDamage\">60 (+25% PH)</number> de daño mágico</magicDamage>. Los golpes posteriores infligen <magicDamage><number of=\"{1baafc99}\">6/11/16/21/26 (+9% PH)</number> de daño mágico</magicDamage> cada uno, hasta un máximo de <magicDamage><number of=\"TotalDamageTT\">90/126/172/228/294 (+70/79/88/97/106% PH)</number> de daño mágico</magicDamage>.<br><br>Si la ráfaga alcanza a un campeón enemigo al menos una vez, el enfriamiento de esta habilidad se reduce en <number of=\"{b7b202ec}\">0.5–1 (Nivel 1–18)</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño subsecuente",
+                    "text": "6/11/16/21/26"
+                },
+                {
+                    "name": "Conteo de misiles",
+                    "text": "6/7/8/9/10"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatioInitial": [
+                    0.25
+                ],
+                "APRatioSubsuquent": [
+                    0.09
+                ],
+                "BaseDamageInitial": [
+                    60
+                ],
+                "BaseDamageSubsequent": [
+                    6,
+                    11,
+                    16,
+                    21,
+                    26
+                ],
+                "Count": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "PostCastTime": [
+                    0.5
+                ],
+                "Radius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60 (+25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "90/126/172/228/294 (+70/79/88/97/106% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                126,
+                                172,
+                                228,
+                                294
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/79/88/97/106% PH",
+                            "values": [
+                                0.7,
+                                0.79,
+                                0.88,
+                                0.97,
+                                1.06
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "6/11/16/21/26 (+9% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                11,
+                                16,
+                                21,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% PH",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "{b7b202ec}": {
+                    "text": "0.5–1 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.529412,
+                                0.558824,
+                                0.588235,
+                                0.617647,
+                                0.647059,
+                                0.676471,
+                                0.705882,
+                                0.735294,
+                                0.764706,
+                                0.794118,
+                                0.823529,
+                                0.852941,
+                                0.882353,
+                                0.911765,
+                                0.941176,
+                                0.970588,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "MelQMissile1",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile10",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile2",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile3",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile4",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile5",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile6",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile7",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile8",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile9",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissileBase",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.75,
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MelW",
+            "name": "Refutar",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                28.5,
+                27,
+                25.5,
+                24
+            ],
+            "cost": [
+                100,
+                75,
+                50,
+                25,
+                0
+            ],
+            "costText": "100/75/50/25/0 Maná",
+            "range": [
+                250
+            ],
+            "summary": "Mel dispara una nova refractora que destruye los proyectiles enemigos con los que choca y contraataca con misiles mágicos.\nLa nova también otorga un escudo y velocidad de movimiento tanto a Mel como a sus aliados.",
+            "description": "Mel dispara una nova refractora que destruye los proyectiles enemigos con los que choca, e inflige 35/45/55/65/75 (+10% PH) de daño mágico como contraataque. Los contraataques posteriores contra el mismo enemigo infligen 5/10/15/20/25 (+5% PH) de daño mágico en su lugar.\nLa nova también otorga 50/90/130/170/210 (+50% PH) de escudo y 10–30% (Nivel 1–18) (+4% / 100 PH) de Velocidad de Movimiento durante 2 seg, tanto a Mel como a sus aliados.",
+            "details": "No puede contraatacar más de 7 veces al mismo enemigo.",
+            "markup": "Mel dispara una nova refractora que destruye los proyectiles enemigos con los que choca, e inflige <magicDamage><number of=\"InitialDamage\">35/45/55/65/75 (+10% PH)</number> de daño mágico</magicDamage> como contraataque. Los contraataques posteriores contra el mismo enemigo infligen <magicDamage><number of=\"{1baafc99}\">5/10/15/20/25 (+5% PH)</number> de daño mágico</magicDamage> en su lugar.<br><br>La nova también otorga <shield><number of=\"TotalShield\">50/90/130/170/210 (+50% PH)</number> de escudo</shield> y <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10–30% (Nivel 1–18) (+4% / 100 PH)</number> de Velocidad de Movimiento</speed> durante <number of=\"BuffDuration\">2</number> seg, tanto a Mel como a sus aliados.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "30/28.5/27/25.5/24"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "100/75/50/25/0"
+                },
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Daño inicial",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Daño subsecuente",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamageInitial": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "BaseDamageSubsequent": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseShield": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "MaxRetaliation": [
+                    7
+                ],
+                "Radius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/45/55/65/75 (+10% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "10–30% (Nivel 1–18) (+4% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.111765,
+                                0.123529,
+                                0.135294,
+                                0.147059,
+                                0.158824,
+                                0.170588,
+                                0.182353,
+                                0.194118,
+                                0.205882,
+                                0.217647,
+                                0.229412,
+                                0.241176,
+                                0.252941,
+                                0.264706,
+                                0.276471,
+                                0.288235,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 PH",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "50/90/130/170/210 (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "5/10/15/20/25 (+5% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% PH",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MelWAbsorbMis",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis3",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis4",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis5",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "MelE",
+            "name": "Ofuscador Solar",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Maná",
+            "range": [
+                1000
+            ],
+            "summary": "Mel dispara un orbe radiante hacia adelante, el cual inmoviliza a los enemigos que se encuentren en su centro, mientras que el área a su alrededor ralentiza e inflige daño prolongado.",
+            "description": "Mel dispara un orbe radiante, el cual inmoviliza a los enemigos en su centro entre 0.8/0.85/0.9/0.95/1 y 1.6/1.75/1.9/2.05/2.2 seg (según la distancia de viaje) e inflige 60/105/150/195/240 (+70% PH) de daño mágico.\nEl orbe crea un área hostil a su alrededor que ralentiza a los enemigos en un 20/25/30/35/40% y les inflige 16/28/40/52/64 (+8% PH) de daño mágico por seg.",
+            "details": "Los efectos de ralentización y daño prolongado perduran en los enemigos durante un tiempo corto tras haber abandonado el área que creó el orbe.\nInflige 50% de daño reducido al usarse contra súbditos.",
+            "markup": "Mel dispara un orbe radiante, el cual <status>inmoviliza</status> a los enemigos en su centro entre <number of=\"RootDurationMin\">0.8/0.85/0.9/0.95/1</number> y <number of=\"RootDurationMax\">1.6/1.75/1.9/2.05/2.2</number> seg (según la distancia de viaje) e inflige <magicDamage><number of=\"Damage\">60/105/150/195/240 (+70% PH)</number> de daño mágico</magicDamage>.<br><br>El orbe crea un área hostil a su alrededor que <status>ralentiza</status> a los enemigos en un <number of=\"AreaSlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> y les inflige <magicDamage><number of=\"AreaDamagePerSecond\">16/28/40/52/64 (+8% PH)</number> de daño mágico por seg</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Daño por segundo",
+                    "text": "16/28/40/52/64"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Duración máxima de la inmovilización",
+                    "text": "1.6/1.75/1.9/2.05/2.2"
+                }
+            ],
+            "values": {
+                "AreaAPRatio": [
+                    0.08
+                ],
+                "AreaSlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AreaSlowDuration": [
+                    0.25
+                ],
+                "AreaTicksPerSecond": [
+                    8
+                ],
+                "BaseAreaDamage": [
+                    16,
+                    28,
+                    40,
+                    52,
+                    64
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DoTDuration": [
+                    0.5
+                ],
+                "MaxAreaRadius": [
+                    230
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RootDurationMax": [
+                    1.6,
+                    1.75,
+                    1.9,
+                    2.05,
+                    2.2
+                ],
+                "RootDurationMin": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "TimeToMaxRadius": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AreaDamagePerSecond": {
+                    "text": "16/28/40/52/64 (+8% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                28,
+                                40,
+                                52,
+                                64
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% PH",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "60/105/150/195/240 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MinionModTooltip": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MelE",
+                    "speed": 1100,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MelR",
+            "name": "Eclipse Dorado",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                25000
+            ],
+            "summary": "Mel golpea a todos los enemigos marcados con Abrumar, independientemente de la distancia, lo que inflige daño adicional por cada acumulación de Abrumar.\nEl daño de Abrumar aumenta con los niveles de Eclipse Dorado.",
+            "description": "Pasiva: El daño de Abrumar aumenta a 60/70/80 (+10% PH) de daño mágico más 3/4/5 (+0.75% PH) de daño mágico por cada acumulación.\nActiva: Mel desata su poder contra todos los enemigos afectados por Abrumar, lo que inflige 125/200/275 (+30% PH) de daño mágico más 4/7/10 (+4% PH) de daño mágico por cada acumulación de Abrumar.\nSolo puede lanzarse si al menos un campeón enemigo está siendo afectado por Abrumar.",
+            "markup": "<spellPassive>Pasiva</spellPassive>: El daño de <keywordMajor>Abrumar</keywordMajor> aumenta a <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% PH)</number> de daño mágico más <number of=\"PassiveStackDamage\">3/4/5 (+0.75% PH)</number> de daño mágico por cada acumulación</magicDamage>.<br><br><spellActive>Activa</spellActive>: Mel desata su poder contra todos los enemigos afectados por <keywordMajor>Abrumar</keywordMajor>, lo que inflige <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% PH)</number> de daño mágico más <number of=\"UltStackDamage\">4/7/10 (+4% PH)</number> de daño mágico por cada acumulación de <keywordMajor>Abrumar</keywordMajor></magicDamage>.<br><br><rules>Solo puede lanzarse si al menos un campeón enemigo está siendo afectado por <keywordMajor>Abrumar</keywordMajor>.</rules>",
+            "levelUp": [
+                {
+                    "name": "Daño fijo de Eclipse Dorado",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Daño de acumulación de Eclipse Dorado",
+                    "text": "4/7/10"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Daño fijo de Abrumar",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "Daño de Abrumar por acumulaciones",
+                    "text": "3/4/5"
+                }
+            ],
+            "values": {
+                "BasePassiveFlatDamage": [
+                    60,
+                    70,
+                    80
+                ],
+                "BasePassiveStackDamage": [
+                    3,
+                    4,
+                    5
+                ],
+                "BaseUltFlatDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseUltStackDamage": [
+                    4,
+                    7,
+                    10
+                ],
+                "DisintegrateDelay": [
+                    0.9
+                ],
+                "FlatMinionMod": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% PH",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "UltFlatDamage": {
+                    "text": "125/200/275 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "UltStackDamage": {
+                    "text": "4/7/10 (+4% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% PH",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePassiveStackDamage": [
+                            5,
+                            6,
+                            7
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% PH",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: El daño de Abrumar aumenta a 60/70/80 (+10% PH) de daño mágico más 5/6/7 (+0.75% PH) de daño mágico por cada acumulación.\nActiva: Mel desata su poder contra todos los enemigos afectados por Abrumar, lo que inflige 125/200/275 (+30% PH) de daño mágico más 4/7/10 (+4% PH) de daño mágico por cada acumulación de Abrumar.\nSolo puede lanzarse si al menos un campeón enemigo está siendo afectado por Abrumar.",
+                    "markup": "<spellPassive>Pasiva</spellPassive>: El daño de <keywordMajor>Abrumar</keywordMajor> aumenta a <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% PH)</number> de daño mágico más <number of=\"PassiveStackDamage\">5/6/7 (+0.75% PH)</number> de daño mágico por cada acumulación</magicDamage>.<br><br><spellActive>Activa</spellActive>: Mel desata su poder contra todos los enemigos afectados por <keywordMajor>Abrumar</keywordMajor>, lo que inflige <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% PH)</number> de daño mágico más <number of=\"UltStackDamage\">4/7/10 (+4% PH)</number> de daño mágico por cada acumulación de <keywordMajor>Abrumar</keywordMajor></magicDamage>.<br><br><rules>Solo puede lanzarse si al menos un campeón enemigo está siendo afectado por <keywordMajor>Abrumar</keywordMajor>.</rules>"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Gran alcance",
+        "Área de efecto"
+    ],
+    "since": "15.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01026
+        }
+    ],
+    "attack": {
+        "castTime": 0.2496,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MelBasicAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MelCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,731 @@
+{
+    "id": 157,
+    "alias": "Yasuo",
+    "name": "Yasuo",
+    "title": "Zahanbený",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+    "resource": "Proud",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.6,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YasuoPassive",
+            "name": "Poutníkova cesta",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
+            "ranks": 1,
+            "summary": "Yasuo má zvýšenou šanci na kritický zásah. Navíc si Yasuo svým pohybem buduje štít. Ten se aktivuje, když Yasuo utrpí poškození od šampiona nebo příšery.",
+            "description": "Odhodlání: Pohyb zvyšuje hodnotu Proudu, jehož úroveň je vyznačena na Yasuově ukazateli zdrojů. Rychlejší pohyb poskytuje více Proudu. Po dosažení maximálního Proudu se po utrpění poškození od šampiona nebo příšery aktivuje štít o síle 125–600 (Úroveň 1–18) bodů.\nZáměr: Yasuova šance na kritický zásah se zvyšuje o 100%, jeho poškození kritickým zásahem je však snížené na 200%. Získává také 0.5 k bonusovému útočnému poškození za každé 1 % šance na kritický zásah nad 100 %.",
+            "details": "Hodnota Záměru se počítá po zohlednění všech dalších efektů modifikujících šanci na kritický zásah.\nAktuální bonus: @f2@ % k šanci na kritický zásah, @f3@ k bonusovému útočnému poškození.",
+            "markup": "<spellPassive>Odhodlání:</spellPassive> Pohyb zvyšuje hodnotu <keywordMajor>Proudu</keywordMajor>, jehož úroveň je vyznačena na Yasuově ukazateli zdrojů. Rychlejší pohyb poskytuje více <keywordMajor>Proudu</keywordMajor>. Po dosažení maximálního <keywordMajor>Proudu</keywordMajor> se po utrpění poškození od šampiona nebo příšery aktivuje <shield>štít o síle <number of=\"ShieldValue\">125–600 (Úroveň 1–18)</number> bodů</shield>.<br><br><spellPassive>Záměr:</spellPassive> Yasuova šance na kritický zásah se zvyšuje o <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>, jeho poškození kritickým zásahem je však snížené na <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Získává také <physicalDamage><number of=\"YasuoCritToAD\" times=\"0.01\">0.5</number> k bonusovému útočnému poškození</physicalDamage> za každé 1 % šance na kritický zásah nad 100 %.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "YasuoCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "125–600 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                145.118,
+                                166.213,
+                                188.287,
+                                211.338,
+                                235.368,
+                                260.375,
+                                286.36,
+                                313.324,
+                                341.265,
+                                370.184,
+                                400.081,
+                                430.956,
+                                462.809,
+                                495.64,
+                                529.449,
+                                564.235,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{74ce5438}": {
+                    "text": "55/50/45 (Úroveň 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "YasuoQ1Wrapper",
+            "name": "Ocelová bouře",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                475
+            ],
+            "summary": "Bodne zbraní před sebe a způsobí poškození všem nepřátelům v řadě.\nPři zásahu získá na několik sekund stupeň Houstnoucí bouře. Při 2 stupních vyšle Ocelová bouře větrný vír, který nepřátele vyhodí do vzduchu.\nOcelová bouře se počítá jako základní útok a její sílu ovlivňují tytéž faktory.",
+            "description": "Yasuo bodne a způsobí 20/45/70/95/120 (+100% ÚP) bodů fyzického poškození. Pokud zasáhne nějakého protivníka, získá na 6 sek. jeden stupeň efektu. Pokud má 2 stupně, příštím použitím této schopnosti vyšle z dálky větrný vír, který způsobí stejné poškození a vyhodí nepřítele na 1 sek. do vzduchu.\nPokud Yasuo použije tuto schopnost při přeběhu, provede namísto bodnutí kruhový útok.",
+            "details": "Tato schopnost se chová jako útok: může způsobit kritický zásah o síle 20/45/70/95/120 (+200% ÚP) bodů fyzického poškození, na prvního zasaženého nepřítele aplikuje zásahové efekty a léčení útokem, lze ji přerušit omezujícími efekty a přebíjecí doba i doba sesílání se zkracují vlivem rychlosti útoků.",
+            "markup": "Yasuo bodne a způsobí <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+100% ÚP)</number> bodů fyzického poškození</physicalDamage>. Pokud zasáhne nějakého protivníka, získá na <number of=\"GatheringStormDuration\">6</number> sek. jeden stupeň efektu. Pokud má 2 stupně, příštím použitím této schopnosti vyšle z dálky větrný vír, který způsobí stejné poškození a vyhodí nepřítele na <number of=\"KnockUpDurationTOOLTIPONLY\">1</number> sek. <status>do vzduchu</status>.<br><br>Pokud Yasuo použije tuto schopnost při přeběhu, provede namísto bodnutí kruhový útok.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "Cooldown": [
+                    4
+                ],
+                "GatheringStormDuration": [
+                    6
+                ],
+                "KnockUpDurationTOOLTIPONLY": [
+                    1
+                ],
+                "SpinWidth": [
+                    260
+                ],
+                "StabRange": [
+                    450
+                ],
+                "StabWidth": [
+                    80
+                ],
+                "TornadoRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+100% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "20/45/70/95/120 (+200% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YasuoQ3Mis",
+                    "speed": 1200,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "YasuoW",
+            "name": "Větrná zeď",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                400
+            ],
+            "summary": "Vytvoří pohyblivou zeď, která po dobu 4 sekund blokuje všechny nepřátelské střely.",
+            "description": "Yasuo vytvoří přesouvající se větrnou zeď, která po dobu 4 sekund blokuje všechny nepřátelské projektily.",
+            "details": "Střely a paprsky věží nelze zablokovat.",
+            "markup": "Yasuo vytvoří přesouvající se větrnou zeď, která po dobu 4 sekund blokuje všechny nepřátelské projektily.",
+            "levelUp": [
+                {
+                    "name": "Šířka",
+                    "text": "320/390/460/530/600"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "BubbleRadius": [
+                    300
+                ],
+                "Thickness": [
+                    100
+                ],
+                "TravelRange": [
+                    450
+                ],
+                "WallLife": [
+                    4
+                ],
+                "Width": [
+                    320,
+                    390,
+                    460,
+                    530,
+                    600
+                ]
+            },
+            "castTime": 0.013,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YasuoE",
+            "name": "Rozmáchlá čepel",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5,
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                475
+            ],
+            "summary": "Proběhne skrz vybraného nepřítele a způsobí mu magické poškození. S každým sesláním se zvyšuje poškození dalšího výpadu až do maximální úrovně.\nNa téhož nepřítele lze schopnost znovu seslat až po několika sekundách.\nPokud bude během přeběhu seslána Ocelová bouře, udeří v kruhu.",
+            "description": "Yasuo proběhne cílem a způsobí mu 70/85/100/115/130 (+60% SS) (+20% bonusového ÚP) bodů magického poškození. Každé použití této schopnosti přidává k jejím dalším sesláním během následujících 5 sek. 17.5/21.25/25/28.75/32.5 (+15% SS) (+5% bonusového ÚP) bodů bonusového poškození, které se může nasčítat až 4x.\nU každého cíle má tato schopnost přebíjecí dobu 10/9/8/7/6 sek.",
+            "markup": "Yasuo proběhne cílem a způsobí mu <magicDamage><number of=\"TotalDamage\">70/85/100/115/130 (+60% SS) (+20% bonusového ÚP)</number> bodů magického poškození</magicDamage>. Každé použití této schopnosti přidává k jejím dalším sesláním během následujících <number of=\"StackDuration\">5</number> sek. <magicDamage><number of=\"BonusDamagePerStack\">17.5/21.25/25/28.75/32.5 (+15% SS) (+5% bonusového ÚP)</number></magicDamage> bodů bonusového poškození, které se může nasčítat až <number of=\"MaxStacks\">4</number>x.<br><br>U každého cíle má tato schopnost přebíjecí dobu <number of=\"PerTargetCooldown\">10/9/8/7/6</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "70/85/100/115/130"
+                },
+                {
+                    "name": "Přebíjecí doba pro každou jednotku",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "0.5/0.4/0.3/0.2/0.1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    85,
+                    100,
+                    115,
+                    130
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerTargetCooldown": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BonusDamagePerStack": {
+                    "text": "17.5/21.25/25/28.75/32.5 (+15% SS) (+5% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                21.25,
+                                25,
+                                28.75,
+                                32.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SS",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% bonusového ÚP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/85/100/115/130 (+60% SS) (+20% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                85,
+                                100,
+                                115,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bonusového ÚP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YasuoR",
+            "name": "Poslední dech",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                50,
+                30
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                1400
+            ],
+            "summary": "Přemístí se k nepřátelskému šampionovi vyhozenému do vzduchu, způsobí mu fyzické poškození a všechny okolní vyhozené nepřátele podrží ve vzduchu. Poskytuje maximální Proud, ale vynuluje všechny stupně Houstnoucí bouře.\nYasuovy kritické zásahy poté na středně dlouhou dobu získají výraznou průraznost bonusovým brněním.",
+            "description": "Yasuo se teleportuje k nepřátelskému šampionovi vyhozenému do vzduchu, způsobí mu 200/350/500 (+150% bonusového ÚP) bodů fyzického poškození a všechny okolní nepřátele vyhozené do vzduchu podrží v tomto stavu o 1 sek. déle. Yasuo také získá maximální Proud, ale přijde o všechny stupně efektu Ocelová bouře.\nPoté Yasuovy kritické zásahy na 15 sek. ignorují 60% bonusového brnění.",
+            "markup": "Yasuo se teleportuje k nepřátelskému šampionovi <status>vyhozenému do vzduchu</status>, způsobí mu <physicalDamage><number of=\"Damage\">200/350/500 (+150% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a všechny okolní nepřátele <status>vyhozené do vzduchu</status> podrží v tomto stavu o <number of=\"RKnockupDuration\">1</number> sek. déle. Yasuo také získá maximální <keywordMajor>Proud</keywordMajor>, ale přijde o všechny stupně efektu <spellName>Ocelová bouře</spellName>.<br><br>Poté Yasuovy kritické zásahy na <number of=\"RBuffDuration\">15</number> sek. ignorují <scaleArmor><number of=\"RPercentArmorPen\" unit=\"%\">60%</number> bonusového brnění</scaleArmor>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "70/50/30"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "RBuffDuration": [
+                    15
+                ],
+                "RCastSearchRadius": [
+                    1100
+                ],
+                "RKnockupDuration": [
+                    1
+                ],
+                "RPercentArmorPen": [
+                    60
+                ],
+                "RRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/350/500 (+150% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% bonusového ÚP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Duelista",
+        "Mobilní"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.04021
+        },
+        {
+            "position": "TOP",
+            "share": 0.016
+        },
+        {
+            "position": "BOTTOM",
+            "share": 0.01316
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YasuoBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

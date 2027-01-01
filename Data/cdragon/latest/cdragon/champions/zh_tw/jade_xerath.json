@@ -1,0 +1,594 @@
+{
+    "id": 60101,
+    "alias": "Jade_Xerath",
+    "name": "齊勒斯",
+    "title": "遠古魔導",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60101.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 15.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.66,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 80,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_XerathPassive",
+            "name": "魔導封印",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_ascendedform.png",
+            "ranks": 1,
+            "summary": "齊勒斯吞噬奧術能量，根據自身魔攻獲得物防。",
+            "description": "齊勒斯吞噬奧術能量，賦予自身15% 魔法攻擊物防。",
+            "markup": "齊勒斯吞噬奧術能量，賦予自身<scaleArmor><number of=\"{62313bea}\">15% 魔法攻擊</number>物防</scaleArmor>。",
+            "values": {
+                "ApToArmorConversion": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "{62313bea}": {
+                    "text": "15% 魔法攻擊",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "15% 魔法攻擊",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_XerathQ",
+            "name": "奧術脈衝",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_arcanopulse.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 魔力",
+            "recharge": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "齊勒斯發射一道遠距離的能量光束，對所有命中的敵軍造成傷害。",
+            "description": "齊勒斯發射一道遠距離的能量光束，對所有命中的敵軍造成75/115/155/195/235 (+60% 魔法攻擊)魔法傷害。",
+            "markup": "齊勒斯發射一道遠距離的能量光束，對所有命中的敵軍造成<magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "DamageDelay": [
+                    1
+                ],
+                "DamageLength": [
+                    500
+                ],
+                "DamageWidth": [
+                    95
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6,
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_XerathW",
+            "name": "魔導軌跡",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_locusofpower.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                16,
+                12,
+                8,
+                4
+            ],
+            "costText": "無消耗",
+            "summary": "齊勒斯停止動作，提升所有技能的攻擊距離，並獲得額外魔法穿透。效果結束時，齊勒斯在短時間內獲得跑速。",
+            "description": "齊勒斯停止動作，最多持續8秒，期間所有技能的攻擊距離提升，並獲得16/22/28/34/40%魔法穿透。他可以重施技能或移動來提前取消效果。\n效果結束時，齊勒斯獲得35%跑速，持續2秒。",
+            "markup": "齊勒斯停止動作，最多持續<number of=\"RootDuration\">8</number>秒，期間所有技能的攻擊距離提升，並獲得<magicPen><number of=\"MagicPenValue\" unit=\"%\">16/22/28/34/40%</number>魔法穿透。</magicPen>他可以重施技能或移動來提前取消效果。<br><br>效果結束時，齊勒斯獲得<speed><number of=\"MovementSpeedValue\" times=\"100\" unit=\"%\">35%</number>跑速</speed>，持續<number of=\"MovementSpeedDuration\">2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "魔法穿透",
+                    "text": "16/22/28/34/40%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "20/16/12/8/4"
+                }
+            ],
+            "values": {
+                "ExtendedERange": [
+                    950
+                ],
+                "ExtendedQRange": [
+                    1600
+                ],
+                "ExtendedRRange": [
+                    1600
+                ],
+                "LockoutTimer": [
+                    0.75
+                ],
+                "MagicPenValue": [
+                    16,
+                    22,
+                    28,
+                    34,
+                    40
+                ],
+                "MaxRangeToAllowForClamping": [
+                    25000
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "MovementSpeedValue": [
+                    0.35
+                ],
+                "RootDuration": [
+                    8
+                ]
+            },
+            "castTime": 0.75,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_XerathE",
+            "name": "幻魔鎖鏈",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_magechains.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                650
+            ],
+            "summary": "齊勒斯對敵軍造成傷害，並使用渾沌魔法標記目標。他對此敵軍的下一個技能會使其暈眩。",
+            "description": "齊勒斯對敵軍造成70/120/170/220/270 (+80% 魔法攻擊)魔法傷害，並使用渾沌魔法標記目標。齊勒斯的下一個技能會使其暈眩1.5秒。",
+            "markup": "齊勒斯對敵軍造成<magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>，並使用<keywordMajor>渾沌魔法</keywordMajor>標記目標。齊勒斯的下一個技能會使其<status>暈眩</status><number of=\"StunDuration\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ApRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_XerathE",
+                    "speed": 2100,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_XerathR",
+            "name": "奧術彈幕",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_arcanebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                70,
+                60
+            ],
+            "cost": [
+                150,
+                180,
+                210
+            ],
+            "costText": "150/180/210 魔力",
+            "range": [
+                1100
+            ],
+            "summary": "齊勒斯呼喚一波奧術能量，對範圍內所有敵軍造成魔法傷害。可最多施放三次，之後會進入冷卻。",
+            "description": "齊勒斯呼喚一波奧術能量，對範圍內所有敵軍造成125/200/275 (+60% 魔法攻擊)魔法傷害。可最多施放3次，之後會進入冷卻。",
+            "markup": "齊勒斯呼喚一波奧術能量，對範圍內所有敵軍造成<magicDamage><number of=\"TotalDamage\">125/200/275 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>。可最多施放<number of=\"AvailableCasts\">3</number>次，之後會進入冷卻。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "80/70/60"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "150/180/210"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "AvailableCasts": [
+                    3
+                ],
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "Radius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "125/200/275 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "遠距攻擊",
+        "範圍"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.433184,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_XerathBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XerathCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XerathBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

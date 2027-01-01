@@ -1,0 +1,865 @@
+{
+    "id": 223,
+    "alias": "TahmKench",
+    "name": "Tahm Kench",
+    "title": "Regele râurilor",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/223.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 4.7,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 103,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 325,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TahmKenchPassive",
+            "name": "Gust dobândit",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchp.png",
+            "ranks": 1,
+            "summary": "La fiecare atac, Tahm Kench se folosește de greutatea corpului său masiv pentru a provoca daune suplimentare în funcție de viața sa totală. Când îi provoacă daune unui campion inamic, îi aplică cumuluri de ''Gust dobândit''. La trei cumuluri, îl poate ''Devora''.",
+            "description": "Atacurile provoacă 5–95 (Nivel 1–18) (+4% viață bonus) (+0.0125% AP × viață bonus) daune magice bonus. Împotriva campionilor, acestea adaugă un cumul de ''Gust dobândit'' de timp de 5 secunde, până la maximum 3.\nLa 3 cumuluri, abilitățile ''Limbă lacomă'' și ''Devorare'' devin mai puternice împotriva campionului respectiv.",
+            "details": "Raportul este egal cu 1.25% per 100 bonus",
+            "markup": "Atacurile provoacă <magicDamage><number of=\"TotalDamage\">5–95 (Nivel 1–18) (+4% viață bonus) (+0.0125% AP × viață bonus)</number> daune magice bonus</magicDamage>. Împotriva campionilor, acestea adaugă un cumul de <spellName>''Gust dobândit''</spellName> de timp de <number of=\"Duration\">5</number> secunde, până la maximum <number of=\"MaxStacks\">3</number>.<br><br>La <number of=\"MaxStacks\">3</number> cumuluri, abilitățile <spellName>''Limbă lacomă''</spellName> și <font color='#0bf7de'>''Devorare''</font> devin mai puternice împotriva campionului respectiv.",
+            "values": {
+                "APRatioPer100BonusHP": [
+                    0.0125
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "PerStackDecayTimer": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "5–95 (Nivel 1–18) (+4% viață bonus) (+0.0125% AP × viață bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% AP × viață bonus",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% viață bonus",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TahmKenchQ",
+            "name": "Limbă lacomă",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                50,
+                46,
+                42,
+                38,
+                34
+            ],
+            "costText": "50/46/42/38/34 Mană",
+            "range": [
+                900
+            ],
+            "summary": "Tahm Kench își întinde limba, provocând daune și încetinind prima unitate lovită. În plus, se vindecă dacă lovește un campion inamic.\nÎmpotriva campionilor inamici, aplică un cumul de ''Gust dobândit''. În cazul în care campionul are deja 3 cumuluri de ''Gust dobândit'', este amețit, iar cumulurile sunt consumate.",
+            "description": "Îi provoacă 75/120/165/210/255 (+100% AP) daune magice primului inamic lovit și îl încetinește cu 50% timp de 2 secunde.\nDacă lovește un campion, Tahm se vindecă în valoare de 10/20/30/40/50 +5/5.5/6/6.5/7% din viața lipsă și aplică un cumul de ''Gust dobândit'', provocând 5–95 (Nivel 1–18) (+4% viață bonus) (+0.0125% AP × viață bonus) daune magice bonus. Dacă acel campion avea deja 3 cumuluri de ''Gust dobândit'', va fi și amețit timp de 1.5 secunde, consumând cumulurile.\nActivează ''Devorarea'' când limba ta e în aer, pentru a devora de la distanță campioni inamici care au deja 3 cumuluri de ''Gust dobândit'' când îi lovești.",
+            "details": "Raza de acțiune pentru ''Limbă lacomă'' crește în funcție de dimensiunea lui Tahm Kench.",
+            "markup": "Îi provoacă <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+100% AP)</number> daune magice</magicDamage> primului inamic lovit și îl <status>încetinește</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> timp de <number of=\"SlowDuration\">2</number> secunde. <br><br>Dacă lovește un campion, Tahm se vindecă în valoare de <healing><number of=\"BaseHeal\">10/20/30/40/50</number> +<number of=\"PercentHealthHealing\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7%</number> din viața lipsă</healing> și aplică un cumul de <spellName>''Gust dobândit''</spellName>, provocând <magicDamage><number of=\"TahmKenchPassive:TotalDamage\">5–95 (Nivel 1–18) (+4% viață bonus) (+0.0125% AP × viață bonus)</number> daune magice bonus</magicDamage>. Dacă acel campion avea deja 3 cumuluri de <spellName>''Gust dobândit''</spellName>, va fi și <status>amețit</status> timp de <number of=\"StunDuration\">1.5</number> secunde, consumând cumulurile.<br><br>Activează <font color='#0bf7de'>''Devorarea''</font> când limba ta e în aer, pentru a devora de la distanță campioni inamici care au deja 3 cumuluri de <spellName>''Gust dobândit''</spellName> când îi lovești.",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Vindecare",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Vindecare din procentul de viață lipsă",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/46/42/38/34"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "BaseHeal": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "PercentHealthHealing": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TahmKenchPassive:TotalDamage": {
+                    "text": "5–95 (Nivel 1–18) (+4% viață bonus) (+0.0125% AP × viață bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% AP × viață bonus",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% viață bonus",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TahmKenchQ",
+                    "speed": 2800,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TahmKenchW",
+            "name": "Scufundare abisală",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchw.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Mană",
+            "range": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "summary": "Se scufundă și apoi apare din nou în locația-țintă, provocându-le daune și aruncând în sus toți inamicii din zonă.",
+            "description": "Se scufundă și apoi apare din nou în locația-țintă, provocând 100/135/170/205/240 (+150% AP) daune magice și aruncând în sus toți inamicii din zonă timp de 1 secundă. Dacă lovește cel puțin un campion inamic, primește înapoi 40/42.5/45/47.5/50% din timpul de reactivare și din costul de mană.\nAliații devorați pot fi transportați în timpul scufundării (dar pot ieși mai devreme).",
+            "details": "Inamicii nu pot vedea încotro te îndrepți decât după 0.75 secunde de călătorie.\n''Băiete, lumea-i toată un râu, iar eu îi sunt rege. Nu există vreun loc în care să nu fi ajuns și nici vreun loc în care să nu mă pot întoarce.''",
+            "markup": "Se scufundă și apoi apare din nou în locația-țintă, provocând <magicDamage><number of=\"TotalDamage\">100/135/170/205/240 (+150% AP)</number> daune magice</magicDamage> și <status>aruncând în sus</status> toți inamicii din zonă timp de <number of=\"KnockUpDuration\">1</number> secundă. Dacă lovește cel puțin un campion inamic, primește înapoi <number of=\"ChampRefund\" times=\"100\" unit=\"%\">40/42.5/45/47.5/50%</number> din timpul de reactivare și din costul de <scaleMana>mană</scaleMana>. <br><br>Aliații <font color='#0bf7de'>devorați</font> pot fi transportați în timpul scufundării (dar pot ieși mai devreme).",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Daune",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "Rază",
+                    "text": "1000/1050/1100/1150/1200"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/75/90/105/120"
+                },
+                {
+                    "name": "Reducere timp de reactivare",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "AoEDelayFromChannelStart": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "ChampRefund": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "ChannelTime": [
+                    1.35
+                ],
+                "EnemyWarningDelayFromChannelStart": [
+                    0.75
+                ],
+                "KnockUpDuration": [
+                    1
+                ],
+                "TotalTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+150% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.35
+            ],
+            "castRange": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TahmKenchE",
+            "name": "Obraz gros",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenche.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                2400
+            ],
+            "summary": "Pasivă: Tahm Kench stochează un procent din daunele pe care le suferă și se vindecă în funcție de acestea când este în afara luptei.\nActivă: transformă toate daunele stocate într-un scut temporar.",
+            "description": "Pasivă: 15/23/31/39/47% din daunele pe care Tahm Kench le suferă sunt stocate de ''Obrazul gros'', valoare crescută la 42/44/46/48/50% dacă există cel puțin 2 campioni inamici în apropiere. Dacă Tahm nu a suferit daune timp de 4 secunde, ''Obrazul gros'' va fi consumat rapid și îl va vindeca pe Tahm cu 60–100% (Nivel 1–18) din valoarea sa.\nActivă: transformă toate daunele stocate de ''Obrazul gros'' într-un scut care rezistă timp de 2.5 secunde.",
+            "details": "Viața cenușie este limitată la 300% viață maximă",
+            "markup": "<passive>Pasivă:</passive> <number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">15/23/31/39/47%</number> din daunele pe care Tahm Kench le suferă sunt stocate de <spellName>''Obrazul gros''</spellName>, valoare crescută la <number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number> dacă există cel puțin <number of=\"EnhancedThreshold\">2</number> campioni inamici în apropiere. Dacă Tahm nu a suferit daune timp de <number of=\"OOCTimer\">4</number> secunde, <spellName>''Obrazul gros''</spellName> va fi consumat rapid și îl va vindeca pe Tahm cu <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (Nivel 1–18)</number> din valoarea sa.<br><br><active>Activă:</active> transformă toate daunele stocate de <spellName>''Obrazul gros''</spellName> într-un <shield>scut</shield> care rezistă timp de <number of=\"ShieldDuration\">2.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "% daune în ''Obraz gros''",
+                    "text": "15/23/31/39/47%"
+                },
+                {
+                    "name": "% daune în ''Obraz gros'' îmbunătățit",
+                    "text": "42/44/46/48/50%"
+                }
+            ],
+            "values": {
+                "EnhancedThreshold": [
+                    2
+                ],
+                "GreyHealthRatio": [
+                    0.15,
+                    0.23,
+                    0.31,
+                    0.39,
+                    0.47
+                ],
+                "GreyHealthRatioEnhanced": [
+                    0.42,
+                    0.44,
+                    0.46,
+                    0.48,
+                    0.5
+                ],
+                "MaxHPHealRatio": [
+                    0.1
+                ],
+                "OOCTimer": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ThresholdRadius": [
+                    2400
+                ]
+            },
+            "formulas": {
+                "GreyHealthHealingRatio": {
+                    "text": "60–100% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.6,
+                                0.623529,
+                                0.647059,
+                                0.670588,
+                                0.694118,
+                                0.717647,
+                                0.741176,
+                                0.764706,
+                                0.788235,
+                                0.811765,
+                                0.835294,
+                                0.858824,
+                                0.882353,
+                                0.905882,
+                                0.929412,
+                                0.952941,
+                                0.976471,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "GreyHealthMaximum": {
+                    "text": "300% viață maximă",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "300% viață maximă",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GreyHealthRatio": [
+                            0.23,
+                            0.29,
+                            0.35,
+                            0.41,
+                            0.47
+                        ],
+                        "OOCTimer": [
+                            2
+                        ]
+                    },
+                    "description": "Pasivă: 23/29/35/41/47% din daunele pe care Tahm Kench le suferă sunt stocate de ''Obrazul gros'', valoare crescută la 42/44/46/48/50% dacă există cel puțin 2 campioni inamici în apropiere. Dacă Tahm nu a suferit daune timp de 2 secunde, ''Obrazul gros'' va fi consumat rapid și îl va vindeca pe Tahm cu 60–100% (Nivel 1–18) din valoarea sa.\nActivă: transformă toate daunele stocate de ''Obrazul gros'' într-un scut care rezistă timp de 2.5 secunde.",
+                    "markup": "<passive>Pasivă:</passive> <number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">23/29/35/41/47%</number> din daunele pe care Tahm Kench le suferă sunt stocate de <spellName>''Obrazul gros''</spellName>, valoare crescută la <number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number> dacă există cel puțin <number of=\"EnhancedThreshold\">2</number> campioni inamici în apropiere. Dacă Tahm nu a suferit daune timp de <number of=\"OOCTimer\">2</number> secunde, <spellName>''Obrazul gros''</spellName> va fi consumat rapid și îl va vindeca pe Tahm cu <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (Nivel 1–18)</number> din valoarea sa.<br><br><active>Activă:</active> transformă toate daunele stocate de <spellName>''Obrazul gros''</spellName> într-un <shield>scut</shield> care rezistă timp de <number of=\"ShieldDuration\">2.5</number> secunde."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                2400
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TahmKenchRWrapper",
+            "name": "Devorare",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchrwrapper.png",
+            "ranks": 3,
+            "cost": [
+                100
+            ],
+            "costText": "100 mană",
+            "range": [
+                25000
+            ],
+            "summary": "Tahm Kench devorează un campion timp de câteva secunde, provocându-i daune magice dacă este un inamic sau protejându-l cu un scut dacă este un aliat.",
+            "description": "Tahm Kench devorează un campion timp de câteva secunde. Poate refolosi abilitatea pentru a-l scuipa.\nCampioni inamici: necesită 3 cumuluri de ''Gust dobândit''. Sunt devorați timp de cel mult 3 secunde și suferă daune magice în valoare de 100/250/400 (+15% (+7% / 100 AP) din viața lor maximă). Tahm Kench este încetinit cu 40% și pironit pe durata acestui efect.\nCampioni aliați: sunt devorați timp de cel mult 3 secunde și primesc un scut în valoare de 650/800/950 (+100% AP) care se degradează gradual după ce sunt scuipați. Aliații pot alege să iasă mai devreme. Tahm Kench este pironit în timpul acestui efect, dar poate folosi ''Scufundare abisală'' și primește 60% viteză de mișcare timp de 3 secunde.",
+            "details": "Aliații pot vedea când această abilitate este disponibilă lângă bara ta de viață (nu și inamicii).\nScutul se degradează cu 200 pe secundă.",
+            "markup": "Tahm Kench devorează un campion timp de câteva secunde. Poate <recast>refolosi</recast> abilitatea pentru a-l scuipa.<br><br><specialRules>Campioni inamici:</specialRules> necesită 3 cumuluri de <spellName>''Gust dobândit''</spellName>. Sunt devorați timp de cel mult <number of=\"EnemyDuration\">3</number> secunde și suferă <magicDamage>daune magice în valoare de <number of=\"BaseDamage\">100/250/400</number> (+<number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">15% (+7% / 100 AP)</number> din viața lor maximă)</magicDamage>. Tahm Kench este <status>încetinit</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> și <keywordName>pironit</keywordName> pe durata acestui efect.<br><br><specialRules>Campioni aliați:</specialRules> sunt devorați timp de cel mult <number of=\"AllyDuration\">3</number> secunde și primesc un <shield>scut în valoare de <number of=\"TotalShield\">650/800/950 (+100% AP)</number></shield> care se degradează gradual după ce sunt scuipați. Aliații pot alege să iasă mai devreme. Tahm Kench este <status>pironit</status> în timpul acestui efect, dar poate folosi <keywordName>''Scufundare abisală''</keywordName> și primește <speed><number of=\"AllySpeedAmount\" times=\"100\" unit=\"%\">60%</number> viteză de mișcare</speed> timp de <number of=\"AllyDuration\">3</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "Valoarea scutului",
+                    "text": "650/800/950"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AllyDuration": [
+                    3
+                ],
+                "AllySpeedAmount": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    100,
+                    250,
+                    400
+                ],
+                "BasePercentHPDamage": [
+                    0.15
+                ],
+                "BaseShield": [
+                    650,
+                    800,
+                    950
+                ],
+                "CastTime": [
+                    0.25
+                ],
+                "DataCooldown": [
+                    120,
+                    100,
+                    80
+                ],
+                "DataManaCost": [
+                    100
+                ],
+                "EnemyDuration": [
+                    3
+                ],
+                "MinimumAllyDuration": [
+                    1
+                ],
+                "ShieldDecayPerSecond": [
+                    200
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SpitOutRangeAlly": [
+                    300
+                ],
+                "SpitOutRangeEnemy": [
+                    300
+                ]
+            },
+            "formulas": {
+                "CDCalc": {
+                    "text": "120/100/80",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                100,
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "15% (+7% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% / 100 AP",
+                            "values": [
+                                0.0007
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "650/800/950 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                650,
+                                800,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "TahmKenchR2",
+                    "name": "Regurgitare",
+                    "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchr2.png",
+                    "ranks": 3,
+                    "range": [
+                        300
+                    ],
+                    "summary": "Tahm Kench își regurgitează ținta devorată.",
+                    "description": "Tahm Kench își regurgitează ținta devorată.",
+                    "castTime": 0,
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Controlul maselor",
+        "Protecție aliați"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01248
+        },
+        {
+            "position": "TOP",
+            "share": 0.01023
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TahmKenchBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.38,
+            "totalTime": 1.519
+        },
+        {
+            "kind": "critical",
+            "spell": "TahmKenchCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1125 @@
+{
+    "id": 134,
+    "alias": "Syndra",
+    "name": "Syndra",
+    "title": "suverana întunecată",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/134.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 25,
+        "armorPerLevel": 4,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 583,
+        "healthPerLevel": 100,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 480,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SyndraPassive",
+            "name": "Transcendent",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_p1.png",
+            "ranks": 1,
+            "summary": "Syndra adună ''așchii ale mâniei'' când crește în nivel și când le provoacă daune inamicilor, cu care își îmbunătățește abilitățile.\n''Sfera întunecată'': Syndra poate deține un cumul suplimentar.\n''Forța voinței'': daune reale bonus.\n''Împrăștierea celor slabi'': lățime crescută și încetinește toate țintele\n''Putere dezlănțuită'': execută țintele cu viață scăzută.",
+            "description": "Syndra poate aduna până la 120 ''așchii ale mâniei''. Acestea îmbunătățesc abilitățile Syndrei și îi refac 20–199 (Nivel 1–18) mană de fiecare dată când revendică una de la un inamic.\nSyndra adună ''așchii ale mâniei'' în următoarele moduri:\n• 1/2/3 (Nivel 1/11/18) așchie/așchii când le provoacă daune campionilor cu două abilități în decurs de 4 secunde (timp de reactivare: 8 sec.)\n• 5 așchii când cheltuie puncte de abilitate\n• 1 așchie la uciderea minionilor mari\nLa 120 ''așchii ale mâniei'', Syndra își mărește puterea abilităților cu 15%.",
+            "markup": "Syndra poate aduna până la <number of=\"MaxStackAmount\">120</number> <evolve>''așchii ale mâniei''</evolve>. Acestea îmbunătățesc abilitățile Syndrei și îi refac <scaleMana><number of=\"ManaPerProc\">20–199 (Nivel 1–18)</number> mană</scaleMana> de fiecare dată când revendică una de la un inamic. <br><br>Syndra adună <evolve>''așchii ale mâniei''</evolve> în următoarele moduri:<li><evolve><number of=\"StacksPerProc\">1/2/3 (Nivel 1/11/18)</number> așchie/așchii</evolve> când le provoacă daune campionilor cu două abilități în decurs de <number of=\"MarkDuration\">4</number> secunde (timp de reactivare: <number of=\"PassiveMarkCooldown\">8</number> sec.)<li><evolve><number of=\"PassiveStacksPerLevel\">5</number> așchii</evolve> când cheltuie puncte de abilitate<li><evolve><number of=\"StackPerSiege\">1</number> așchie</evolve> la uciderea minionilor mari<br><br>La <number of=\"MaxStackAmount\">120</number> <evolve>''așchii ale mâniei''</evolve>, Syndra își mărește <scaleAP>puterea abilităților cu <number of=\"CapstoneAPPerc\" times=\"100\" unit=\"%\">15%</number></scaleAP>.<br>",
+            "values": {
+                "CapstoneAPPerc": [
+                    0.15
+                ],
+                "EUpgradeThreshold": [
+                    80
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxStackAmount": [
+                    120
+                ],
+                "PassiveMarkCooldown": [
+                    8
+                ],
+                "PassiveStacksPerLevel": [
+                    5
+                ],
+                "Q1UpgradeThreshold": [
+                    40
+                ],
+                "RUpgradeThreshold": [
+                    100
+                ],
+                "StackPerSiege": [
+                    1
+                ],
+                "WUpgradeThreshold": [
+                    60
+                ]
+            },
+            "formulas": {
+                "ManaPerProc": {
+                    "text": "20–199 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                46,
+                                52,
+                                58,
+                                64,
+                                79,
+                                94,
+                                109,
+                                124,
+                                139,
+                                159,
+                                179,
+                                199
+                            ]
+                        }
+                    ]
+                },
+                "StacksPerProc": {
+                    "text": "1/2/3 (Nivel 1/11/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SyndraPassiveMissile",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SyndraQ",
+            "name": "Sfera întunecată",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mană",
+            "range": [
+                800
+            ],
+            "summary": "Syndra invocă o sferă întunecată pentru a genera daune prin magie neagră. Sfera rămâne și poate fi manipulată de celelalte puteri ale sale.",
+            "description": "Syndra invocă o ''Sferă întunecată'', provocând 90/125/160/195/230 (+70% AP) daune magice. ''Sfera întunecată'' rezistă timp de 6 secunde și poate fi manipulată de celelalte abilități ale Syndrei.\n40 ''așchii ale mâniei'': Syndra poate stoca 2 cumuluri de ''Sferă întunecată''.",
+            "details": "Această abilitate poate fi folosită în mișcare.",
+            "markup": "Syndra invocă o <keywordMajor>''Sferă întunecată''</keywordMajor>, provocând <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% AP)</number> daune magice</magicDamage>. <keywordMajor>''Sfera întunecată''</keywordMajor> rezistă timp de <number of=\"SphereDuration\">6</number> secunde și poate fi manipulată de celelalte abilități ale Syndrei.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> ''așchii ale mâniei''</evolve>: Syndra poate stoca <number of=\"Upgrade1MaxAmmo\">2</number> cumuluri de <keywordMajor>''Sferă întunecată''</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Cost de Mană",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Daune",
+                    "text": "90/125/160/195/230"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    125,
+                    160,
+                    195,
+                    230
+                ],
+                "SphereDuration": [
+                    6
+                ],
+                "Upgrade1MaxAmmo": [
+                    2
+                ],
+                "Upgrade2MaxAmmo": [
+                    3
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:Q1UpgradeThreshold": {
+                    "text": "40",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/125/160/195/230 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                125,
+                                160,
+                                195,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Syndra invocă o ''Sferă întunecată'', provocând 100/145/190/235/280 (+70% AP) daune magice. ''Sfera întunecată'' rezistă timp de 6 secunde și poate fi manipulată de celelalte abilități ale Syndrei.\n40 ''așchii ale mâniei'': Syndra poate stoca 2 cumuluri de ''Sferă întunecată''.",
+                    "markup": "Syndra invocă o <keywordMajor>''Sferă întunecată''</keywordMajor>, provocând <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% AP)</number> daune magice</magicDamage>. <keywordMajor>''Sfera întunecată''</keywordMajor> rezistă timp de <number of=\"SphereDuration\">6</number> secunde și poate fi manipulată de celelalte abilități ale Syndrei.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> ''așchii ale mâniei''</evolve>: Syndra poate stoca <number of=\"Upgrade1MaxAmmo\">2</number> cumuluri de <keywordMajor>''Sferă întunecată''</keywordMajor>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Syndra invocă o ''Sferă întunecată'', provocând 100/145/190/235/280 (+70% AP) daune magice. ''Sfera întunecată'' rezistă timp de 6 secunde și poate fi manipulată de celelalte abilități ale Syndrei.\n40 ''așchii ale mâniei'': Syndra poate stoca 2 cumuluri de ''Sferă întunecată''.",
+                    "markup": "Syndra invocă o <keywordMajor>''Sferă întunecată''</keywordMajor>, provocând <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% AP)</number> daune magice</magicDamage>. <keywordMajor>''Sfera întunecată''</keywordMajor> rezistă timp de <number of=\"SphereDuration\">6</number> secunde și poate fi manipulată de celelalte abilități ale Syndrei.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> ''așchii ale mâniei''</evolve>: Syndra poate stoca <number of=\"Upgrade1MaxAmmo\">2</number> cumuluri de <keywordMajor>''Sferă întunecată''</keywordMajor>."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "SyndraQUpgrade",
+                    "name": "Sfera întunecată",
+                    "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        1.25
+                    ],
+                    "cost": [
+                        40,
+                        45,
+                        50,
+                        55,
+                        60
+                    ],
+                    "costText": "40/45/50/55/60 Mană",
+                    "charges": [
+                        2
+                    ],
+                    "recharge": [
+                        7
+                    ],
+                    "range": [
+                        800
+                    ],
+                    "summary": "Syndra invocă o sferă întunecată pentru a genera daune prin magie neagră. Sfera rămâne și poate fi manipulată de celelalte puteri ale sale.",
+                    "description": "Syndra invocă o ''Sferă întunecată'', provocând 90/125/160/195/230 (+70% AP) daune magice. ''Sfera'' rezistă timp de 6 secunde și poate fi manipulată de celelalte abilități ale Syndrei.\n40 ''așchii ale mâniei'': Syndra poate stoca 2 cumuluri de ''Sferă întunecată''.\nSyndra generează un cumul de ''Sferă întunecată'' la fiecare 7 secunde (valoare redusă de rapiditatea abilităților).",
+                    "details": "Această abilitate poate fi folosită în mișcare.",
+                    "markup": "Syndra invocă o <keywordMajor>''Sferă întunecată''</keywordMajor>, provocând <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% AP)</number> daune magice</magicDamage>. <keywordMajor>''Sfera''</keywordMajor> rezistă timp de <number of=\"SyndraQ:SphereDuration\">6</number> secunde și poate fi manipulată de celelalte abilități ale Syndrei.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> ''așchii ale mâniei''</evolve>: Syndra poate stoca <number of=\"Upgrade1MaxAmmo\">2</number> cumuluri de <keywordMajor>''Sferă întunecată''</keywordMajor>.<br><br><rules>Syndra generează un cumul de <keywordMajor>''Sferă întunecată''</keywordMajor> la fiecare 7 secunde (valoare redusă de rapiditatea abilităților).</rules>",
+                    "levelUp": [
+                        {
+                            "name": "Cost de Mană",
+                            "text": "40/45/50/55/60"
+                        },
+                        {
+                            "name": "Daune",
+                            "text": "90/125/160/195/230"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "Upgrade1MaxAmmo": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "SyndraPassive:Q1UpgradeThreshold": {
+                            "text": "40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "SyndraQ:SphereDuration": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SyndraQSpell",
+                            "movement": "time",
+                            "width": 10,
+                            "travelTime": 0.6,
+                            "castRange": [
+                                1100
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "displayRange": [
+                        800
+                    ],
+                    "targeting": "clampedArea",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraQSpell",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 0.6,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SyndraW",
+            "name": "Forța voinței",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mană",
+            "range": [
+                925
+            ],
+            "summary": "Syndra ia și aruncă o sferă întunecată sau un minion inamic, producând daune magice și reducând viteza de mișcare a adversarilor.",
+            "description": "Syndra apucă o ''Sferă întunecată'', un minion inamic sau un monstru non-epic. Syndra trage unitatea după ea și poate refolosi abilitatea în decurs de 5 secunde.\nRefolosire: Syndra aruncă obiectul, provocându-le 70/100/130/160/190 (+65% AP) daune magice daune inamicilor loviți și încetinindu-i cu 25% timp de @f2@ secunde.\n60 ''așchii ale mâniei'': această abilitate provoacă încă 12% (+2% / 100 AP) daune reale.",
+            "details": "Dacă nu e selectată nicio țintă, apucă ''Sfera întunecată'' cea mai apropiată.\nAceastă abilitate poate fi folosită în mișcare.",
+            "markup": "Syndra apucă o <keywordMajor>''Sferă întunecată''</keywordMajor>, un minion inamic sau un monstru non-epic. Syndra trage unitatea după ea și poate <recast>refolosi</recast> abilitatea în decurs de 5 secunde.<br><br><recast>Refolosire</recast>: Syndra aruncă obiectul, provocându-le <magicDamage><number of=\"ThrowDamage\">70/100/130/160/190 (+65% AP)</number> daune magice</magicDamage> daune inamicilor loviți și <status>încetinindu-i</status> cu <number of=\"TotalSlowAmount\" unit=\"%\">25%</number> timp de @f2@ secunde.<br><br><evolve><number of=\"SyndraPassive:WUpgradeThreshold\">60</number> ''așchii ale mâniei''</evolve>: această abilitate provoacă încă <trueDamage><number of=\"TOOLTIPONLYPassiveBonusPercent\" times=\"100\" unit=\"%\">12% (+2% / 100 AP)</number> daune reale</trueDamage>.<br>",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Daune",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "BaseSlow": [
+                    25
+                ],
+                "ExtraSpherePickupRadius": [
+                    450
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveBonusDamage": {
+                    "text": "8.4/12/15.6/19.2/22.8 (+9.2/9.8/10.4/11/11.6% AP) (+0.013% AP × AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                8.4,
+                                12,
+                                15.6,
+                                19.2,
+                                22.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9.2/9.8/10.4/11/11.6% AP",
+                            "values": [
+                                0.092,
+                                0.098,
+                                0.104,
+                                0.11,
+                                0.116
+                            ]
+                        },
+                        {
+                            "by": "ap*ap",
+                            "text": "0.013% AP × AP",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:WUpgradeThreshold": {
+                    "text": "60",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TOOLTIPONLYPassiveBonusPercent": {
+                    "text": "12% (+2% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 AP",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "ThrowDamage": {
+                    "text": "70/100/130/160/190 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraWCDTimer",
+                    "speed": 100,
+                    "width": 120,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "SyndraWCast",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "SyndraWDebuff",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SyndraE",
+            "name": "Împrăștierea celor slabi",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                650
+            ],
+            "summary": "Syndra își lovește adversarii, iar Sferele întunecate generează daune prin magie neagră. Adversarii loviți de Sferele întunecate încremenesc.",
+            "description": "Syndra lansează un val de forță, aruncând în spate inamicii și ''Sferele întunecate'' și provocând 60/95/130/165/200 (+60% AP) daune magice.\n''Sferele întunecate'' care sunt aruncate amețesc inamicii timp de 1.25 secunde și provoacă 60/95/130/165/200 (+60% AP) daune magice.\n80 ''așchii ale mâniei'': lățimea acestei abilități este mărită, iar abilitatea încetinește inamicii cu 70% timp de 1.25 secunde.",
+            "details": "Inamicii pot suferi daune și pot fi aruncați în spate de această abilitate o singură dată per folosire.",
+            "markup": "Syndra lansează un val de forță, <status>aruncând în spate</status> inamicii și <keywordMajor>''Sferele întunecate''</keywordMajor> și provocând <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% AP)</number> daune magice</magicDamage>.<br><br><keywordMajor>''Sferele întunecate''</keywordMajor> care sunt aruncate <status>amețesc</status> inamicii timp de <number of=\"StunDuration\">1.25</number> secunde și provoacă <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% AP)</number> daune magice</magicDamage>.<br><br><evolve><number of=\"SyndraPassive:EUpgradeThreshold\">80</number> ''așchii ale mâniei''</evolve>: lățimea acestei abilități este mărită, iar abilitatea <status>încetinește</status> inamicii cu <status><number of=\"UpgradedSlowAmount\" times=\"100\" unit=\"%\">70%</number></status> timp de <number of=\"UpgradedSlowDuration\">1.25</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "ConeAngle": [
+                    56
+                ],
+                "StunDuration": [
+                    1.25
+                ],
+                "UpgradedConeAngle": [
+                    84
+                ],
+                "UpgradedSlowAmount": [
+                    0.7
+                ],
+                "UpgradedSlowDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:EUpgradeThreshold": {
+                    "text": "80",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SyndraE5Sound",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEDebuff",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile2",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile3",
+                    "speed": 1100,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraESound",
+                    "speed": 1500,
+                    "width": 300,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraESphereMissile",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SyndraR",
+            "name": "Putere dezlănțuită",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                675
+            ],
+            "summary": "Syndra bombardează un campion inamic cu toate sferele sale întunecate.",
+            "description": "Pasivă: ''Sfera întunecată'' primește încă 10 rapiditatea abilităților pentru fiecare nivel al ''Puterii dezlănțuite''.\nSyndra își canalizează întreaga putere cataclismică, lansând spre un campion inamic cele 3 ''Sfere întunecate'' care o orbitează plus încă cel mult 4 sfere din apropiere. Fiecare ''Sferă întunecată'' provoacă 80/120/160 (+20% AP) daune magice (maximum 560/840/1120 (+140% AP) daune magice).\n100 ''așchii ale mâniei'': această abilitate execută inamicii care au sub 15% viață.",
+            "markup": "<spellPassive>Pasivă</spellPassive>: <spellName>''Sfera întunecată''</spellName> primește încă <number of=\"QHastePerRank\">10</number> rapiditatea abilităților pentru fiecare nivel al <spellName>''Puterii dezlănțuite''</spellName>.<br><br>Syndra își canalizează întreaga putere cataclismică, lansând spre un campion inamic cele 3 <keywordMajor>''Sfere întunecate''</keywordMajor> care o orbitează plus încă cel mult 4 sfere din apropiere. Fiecare <keywordMajor>''Sferă întunecată''</keywordMajor> provoacă <magicDamage><number of=\"DamageCalc\">80/120/160 (+20% AP)</number> daune magice</magicDamage> (maximum <magicDamage><number of=\"MaxDamageCalc\">560/840/1120 (+140% AP)</number> daune magice</magicDamage>).<br><br><evolve><number of=\"SyndraPassive:RUpgradeThreshold\">100</number> ''așchii ale mâniei''</evolve>: această abilitate <danger>execută</danger> inamicii care au sub <number of=\"UpgradeExecuteThreshold\" times=\"100\" unit=\"%\">15%</number> viață.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Rapiditatea abilităților ''Sfera întunecată''",
+                    "text": "10/20/30"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "DamagePerSphere": [
+                    80,
+                    120,
+                    160
+                ],
+                "MaxSpheresToUse": [
+                    7
+                ],
+                "MinSpheresToUse": [
+                    3
+                ],
+                "QHastePerRank": [
+                    10
+                ],
+                "TOOLTIPONLYTotalQHaste": [
+                    10,
+                    20,
+                    30
+                ],
+                "UpgradeExecuteThreshold": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "560/840/1120 (+140% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                560,
+                                840,
+                                1120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "140% AP",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageCalc": {
+                    "text": "240/360/480 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                360,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:RUpgradeThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraRSpell",
+                    "movement": "accelerating",
+                    "speed": 1,
+                    "minSpeed": 1,
+                    "maxSpeed": 10000,
+                    "acceleration": 7500,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Daune pe termen scurt",
+        "Rază lungă"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03478
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SyndraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SyndraCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "SyndraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

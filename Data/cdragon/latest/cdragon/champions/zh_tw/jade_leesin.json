@@ -1,0 +1,636 @@
+{
+    "id": 60064,
+    "alias": "Jade_LeeSin",
+    "name": "李星",
+    "title": "盲眼武僧",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60064.png",
+    "resource": "能量",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.7,
+        "armorPerLevel": 3.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.39,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 350,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeeSinPassive",
+            "name": "亂舞",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leesinpassive.png",
+            "ranks": 1,
+            "summary": "李星使用技能後，下一次普攻將獲得額外攻速並回復能量。",
+            "description": "李星使用技能後，接下來的2次普攻將獲得額外40%攻速並回復15能量。",
+            "markup": "李星使用技能後，接下來的<number of=\"TotalHits\">2</number>次普攻將獲得額外<attackSpeed><number of=\"PassiveAS\" unit=\"%\">40%</number>攻速</attackSpeed>並回復<number of=\"EnergyPerHit\">15</number>能量。",
+            "values": {
+                "EnergyPerHit": [
+                    15
+                ],
+                "PassiveAS": [
+                    40
+                ],
+                "TotalHits": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeeSinQOne",
+            "name": "虎嘯龍吟 / 震驚百里",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkqone.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 能量",
+            "range": [
+                1100
+            ],
+            "summary": "虎嘯龍吟：李星發出紊亂音波尋找敵軍，對首位碰到音波的敵軍造成傷害。若虎嘯龍吟命中目標，李星可施放震驚百里。\n震驚百里：李星衝向遭「虎嘯龍吟」命中的敵軍，造成更多物理傷害加上目標已損失生命一部分的傷害。",
+            "description": "虎嘯龍吟：李星發出紊亂音波尋找敵軍，對首位碰到音波的敵軍造成50/80/110/140/170 (+90% 額外物理攻擊)物理傷害。若虎嘯龍吟命中目標，李星可在3秒內施放震驚百里。\n震驚百里：李星衝向遭「虎嘯龍吟」命中的敵軍，造成50/80/110/140/170 (+90% 額外物理攻擊)物理傷害加上目標已損失生命8%的傷害。",
+            "details": "對野怪的已損失生命傷害上限為400。",
+            "markup": "<spellName>虎嘯龍吟：</spellName>李星發出紊亂音波尋找敵軍，對首位碰到音波的敵軍造成<physicalDamage><number of=\"InitialDamage\">50/80/110/140/170 (+90% 額外物理攻擊)</number>物理傷害</physicalDamage>。若<spellName>虎嘯龍吟</spellName>命中目標，李星可在3秒內施放<spellName>震驚百里</spellName>。<br><br><spellName>震驚百里：</spellName>李星衝向遭「虎嘯龍吟」命中的敵軍，造成<physicalDamage><number of=\"RecastDamage\">50/80/110/140/170 (+90% 額外物理攻擊)</number>物理傷害</physicalDamage>加上目標已損失生命<number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">8%</number>的傷害。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxMonsterHealthDamage": [
+                    400
+                ],
+                "MissingHealthDamage": [
+                    0.08
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+90% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 額外物理攻擊",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "50/80/110/140/170 (+90% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 額外物理攻擊",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                1150
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeeSinWOne",
+            "name": "鐵璧金身 / 易筋洗髓",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkwone.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 能量",
+            "range": [
+                700
+            ],
+            "summary": "鐵璧金身：李星衝向目標友軍，賦予自身和目標護盾以抵擋傷害。使用「鐵璧金身」後，李星可以接著使出「易筋洗髓」。\n易筋洗髓：李星接受過嚴格的肉體訓練，獲得普攻吸血、技能吸血與物防。",
+            "description": "鐵璧金身：李星衝向目標友軍，賦予自身和目標護盾，在5秒內吸收40/80/120/160/200 (+80% 魔法攻擊)傷害。發動鐵璧金身後，李星可以在接下來3秒內施展易筋洗髓。\n易筋洗髓：李星接受過嚴格的肉體訓練，使他越戰越猛。李星獲得5/9/13/17/21%普攻吸血及技能吸血，並增加10/15/20/25/30物防，持續5秒。",
+            "markup": "<spellName>鐵璧金身：</spellName>李星衝向目標友軍，賦予自身和目標<shield>護盾</shield>，在<number of=\"ShieldDuration\">5</number>秒內吸收<number of=\"ShieldAmount\">40/80/120/160/200 (+80% 魔法攻擊)</number>傷害。發動<spellName>鐵璧金身</spellName>後，李星可以在接下來<number of=\"W1ReactivateTime\">3</number>秒內施展<spellName>易筋洗髓</spellName>。<br><br><spellName>易筋洗髓：</spellName>李星接受過嚴格的肉體訓練，使他越戰越猛。李星獲得<number of=\"LifestealAndSpellVamp\" unit=\"%\">5/9/13/17/21%</number>普攻吸血及技能吸血，並增加<scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number>物防</scaleArmor>，持續<number of=\"LifestealAndSpellVampTime\">5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "鐵璧金身護盾值",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "「易筋洗髓」普攻吸血/技能吸血比例",
+                    "text": "5/9/13/17/21%"
+                },
+                {
+                    "name": "「易筋洗髓」物防",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmorBonus": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    5,
+                    9,
+                    13,
+                    17,
+                    21
+                ],
+                "LifestealAndSpellVampTime": [
+                    5
+                ],
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldValue": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "40/80/120/160/200 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeeSinEOne",
+            "name": "狂風暴雨 / 分筋錯骨",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkeone.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 能量",
+            "range": [
+                425
+            ],
+            "summary": "狂風暴雨：李星重擊地面，放出衝擊波，對命中的敵方單位造成魔法傷害並揭露其位置。若「狂風暴雨」命中敵軍，李星可以在3秒內施展「分筋錯骨」。\n分筋錯骨：李星對被「狂風暴雨」揭露的鄰近敵軍施展「分筋錯骨」，降低其跑速與攻速，持續4秒。跑速和攻速會在持續時間內逐漸回復。",
+            "description": "狂風暴雨：李星重擊地面，放出衝擊波，對命中的敵方單位造成60/95/130/165/200 (+100% 額外物理攻擊)魔法傷害，並揭露其位置4秒。若狂風暴雨命中敵軍，李星可在3秒內施展分筋錯骨。\n分筋錯骨：李星對被狂風暴雨揭露的鄰近敵軍施展「分筋錯骨」，持續4秒，減緩其跑速和攻速30/37.5/45/52.5/60%。跑速和攻速會在持續時間內逐漸回復。",
+            "markup": "<spellName>狂風暴雨：</spellName>李星重擊地面，放出衝擊波，對命中的敵方單位造成<magicDamage><number of=\"InitialDamage\">60/95/130/165/200 (+100% 額外物理攻擊)</number>魔法傷害</magicDamage>，並揭露其位置4秒。若<spellName>狂風暴雨</spellName>命中敵軍，李星可在3秒內施展<spellName>分筋錯骨</spellName>。<br><br><spellName>分筋錯骨：</spellName>李星對被<spellName>狂風暴雨</spellName>揭露的鄰近敵軍施展「分筋錯骨」，持續4秒，<status>減緩</status>其<speed>跑速</speed>和<attackSpeed>攻速</attackSpeed><number of=\"SlowAmount\" unit=\"%\">30/37.5/45/52.5/60%</number>。<speed>跑速</speed>和<attackSpeed>攻速</attackSpeed>會在持續時間內逐漸回復。",
+            "levelUp": [
+                {
+                    "name": "狂風暴雨傷害",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "「分筋錯骨」跑速和攻速比例削減",
+                    "text": "30/37.5/45/52.5/60%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "E2PercentReducion": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    30,
+                    37.5,
+                    45,
+                    52.5,
+                    60
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60/95/130/165/200 (+100% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinETwoMissile",
+                    "speed": 1600,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeeSinR",
+            "name": "神龍擺尾",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkr.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "range": [
+                375
+            ],
+            "summary": "李星使出強力迴旋踢擊退目標，對目標及其碰撞到的敵軍造成物理傷害。目標碰撞到的敵軍會被擊飛一小段時間。這招是傳奇武聖Jesse Perring親授的，只不過李星並不會把玩家踢出地圖。",
+            "description": "李星使出強力迴旋踢擊退敵方英雄，對目標及其碰撞到的敵軍造成200/400/600 (+200% 額外物理攻擊)物理傷害。目標碰撞到的敵軍會被擊飛一小段時間。",
+            "details": "踢飛敵人不腳軟！",
+            "markup": "李星使出強力迴旋踢<status>擊退</status>敵方英雄，對目標及其碰撞到的敵軍造成<physicalDamage><number of=\"Damage\">200/400/600 (+200% 額外物理攻擊)</number>物理傷害</physicalDamage>。目標碰撞到的敵軍會被<status>擊飛</status>一小段時間。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+200% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% 額外物理攻擊",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "高機動性",
+        "決鬥者"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

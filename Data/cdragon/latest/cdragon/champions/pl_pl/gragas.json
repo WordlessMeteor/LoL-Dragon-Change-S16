@@ -1,0 +1,797 @@
+{
+    "id": 79,
+    "alias": "Gragas",
+    "name": "Gragas",
+    "title": "Karczemny Zabijaka",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/79.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.675,
+        "attackSpeedPerLevel": 2.05,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 115,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 185,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GragasPassive",
+            "name": "Happy Hour",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragaspassiveheal.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "Gragas co pewien czas leczy się po użyciu umiejętności.",
+            "description": "Gdy Gragas używa umiejętności, bierze łyk swojego trunku, przywracając sobie 5.5% maksymalnego zdrowia pkt. zdrowia.",
+            "markup": "Gdy Gragas używa umiejętności, bierze łyk swojego trunku, przywracając sobie <healing><number of=\"HealAmount\">5.5% maksymalnego zdrowia</number> pkt. zdrowia</healing>.",
+            "values": {
+                "AdditionalBonusAtThisLevel": [
+                    -2
+                ],
+                "BonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "HealRatio": [
+                    0.055
+                ],
+                "Level1Value": [
+                    12
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "5.5% maksymalnego zdrowia",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5.5% maksymalnego zdrowia",
+                            "values": [
+                                0.055
+                            ]
+                        }
+                    ]
+                },
+                "HealCooldown": {
+                    "text": "12/10/8/6 (Poziom 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonusAtThisLevel": [
+                            -1.5
+                        ],
+                        "Level1Value": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "HealCooldown": {
+                            "text": "8/6.5/5/3.5 (Poziom 1/6/11/16)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        3.5,
+                                        3.5,
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GragasQ",
+            "name": "Toczenie Beczki",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbarrelroll.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Gragas toczy w kierunku wyznaczonego miejsca beczkę, która wybucha po aktywowaniu lub po 4 sekundach. Siła eksplozji zwiększa się wraz z upływem czasu. Wrogowie trafieni wybuchem zostają spowolnieni.",
+            "description": "Gragas ciska beczką, która wybucha po 4 sek., zadając 80/120/160/200/240 (+80% mocy umiejętności)-120/180/240/300/360 (+120% mocy umiejętności) pkt. obrażeń magicznych i spowalniając o 40/45/50/55/60-60/67.5/75/82.5/90% na 2 sek. Wartości obrażeń i spowolnienia zwiększają się wraz z czasem, jaki minął od rzucenia beczki do jej wybuchu.\nGragas może ponownie użyć tej umiejętności, by wysadzić beczkę wcześniej.",
+            "details": "Zadaje 70% obrażeń stworom.",
+            "markup": "Gragas ciska beczką, która wybucha po <number of=\"BarrelMaxDuration\">4</number> sek., zadając <magicDamage><number of=\"MinDamage\">80/120/160/200/240 (+80% mocy umiejętności)</number>-<number of=\"MaxDamage\">120/180/240/300/360 (+120% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalniając</status> o <number of=\"SlowPercent\">40/45/50/55/60</number>-<number of=\"SlowPercent\" times=\"1.5\" unit=\"%\">60/67.5/75/82.5/90%</number> na <number of=\"SlowDuration\">2</number> sek. Wartości obrażeń i <status>spowolnienia</status> zwiększają się wraz z czasem, jaki minął od rzucenia beczki do jej wybuchu. <br><br>Gragas może <recast>ponownie użyć</recast> tej umiejętności, by wysadzić beczkę wcześniej.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BarrelCookMaxAmp": [
+                    150
+                ],
+                "BarrelCookMaxTime": [
+                    2
+                ],
+                "BarrelMaxDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "MinionDamageMod": [
+                    70
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+120% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% mocy umiejętności",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "80/120/160/200/240 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasQMissile",
+                    "speed": 1000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GragasW",
+            "name": "Pijacka Furia",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasdrunkenrage.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Gragas pije alkohol przez 1 sek. Po wypiciu staje się hałaśliwy i wojowniczy, dzięki czemu otrzymuje zmniejszone obrażenia, a jego kolejny atak podstawowy zadaje obrażenia magiczne wszystkim pobliskim wrogom.",
+            "description": "Gragas pije alkohol, zmniejszając otrzymywane obrażenia o 10/14/18/22/26% (+4% / 100 mocy umiejętności) na 2.5 sek. i wzmacniając swój kolejny atak, dzięki czemu zadaje dodatkowe obrażenia magiczne równe 20/50/80/110/140 (+70% mocy umiejętności) pkt. plus 7% maksymalnego zdrowia celowi i pobliskim wrogom.",
+            "details": "Obrażenia od maks. zdrowia przeciwko stworom i potworom z dżungli są ograniczone do 300 pkt.\nZadaje 50% obrażeń budowlom.",
+            "markup": "Gragas pije alkohol, zmniejszając otrzymywane obrażenia o <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 mocy umiejętności)</number> na <number of=\"DefenseDuration\">2.5</number> sek. i wzmacniając swój kolejny atak, dzięki czemu zadaje dodatkowe obrażenia magiczne równe <magicDamage><number of=\"TotalDamage\">20/50/80/110/140 (+70% mocy umiejętności)</number> pkt.</magicDamage> plus <magicDamage><number of=\"MaxHPPercentDamage\" unit=\"%\">7%</number> maksymalnego zdrowia</magicDamage> celowi i pobliskim wrogom.",
+            "levelUp": [
+                {
+                    "name": "Zmniejszenie obrażeń",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "20/50/80/110/140"
+                }
+            ],
+            "values": {
+                "AttackDuration": [
+                    5
+                ],
+                "AttackRangeBuff": [
+                    50
+                ],
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "BaseDamageAP": [
+                    0.7
+                ],
+                "BaseDamageReduction": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "DamageReductionAP": [
+                    0.04
+                ],
+                "DefenseDuration": [
+                    2.5
+                ],
+                "MaxHPPercentDamage": [
+                    7
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "TurretDamageMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "10/14/18/22/26% (+4% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.14,
+                                0.18,
+                                0.22,
+                                0.26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 mocy umiejętności",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+70% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% mocy umiejętności",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPPercentDamage": [
+                            9
+                        ]
+                    },
+                    "description": "Gragas pije alkohol, zmniejszając otrzymywane obrażenia o 10/14/18/22/26% (+4% / 100 mocy umiejętności) na 2.5 sek. i wzmacniając swój kolejny atak, dzięki czemu zadaje dodatkowe obrażenia magiczne równe 20/50/80/110/140 (+70% mocy umiejętności) pkt. plus 9% maksymalnego zdrowia celowi i pobliskim wrogom.",
+                    "markup": "Gragas pije alkohol, zmniejszając otrzymywane obrażenia o <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 mocy umiejętności)</number> na <number of=\"DefenseDuration\">2.5</number> sek. i wzmacniając swój kolejny atak, dzięki czemu zadaje dodatkowe obrażenia magiczne równe <magicDamage><number of=\"TotalDamage\">20/50/80/110/140 (+70% mocy umiejętności)</number> pkt.</magicDamage> plus <magicDamage><number of=\"MaxHPPercentDamage\" unit=\"%\">9%</number> maksymalnego zdrowia</magicDamage> celowi i pobliskim wrogom."
+                }
+            },
+            "castTime": 0.001,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "GragasE",
+            "name": "Natarcie",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbodyslam.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Gragas szarżuje w kierunku celu oraz koliduje z pierwszą jednostką, na którą wpadnie, zadając obrażenia pobliskim wrogom oraz ogłuszając ich.",
+            "description": "Gragas szarżuje naprzód, zderzając się z pierwszym wrogiem na jego drodze oraz podrzucając pobliskich wrogów na 1 sek. i zadając im 80/125/170/215/260 (+60% mocy umiejętności) pkt. obrażeń magicznych.\nCzas odnowienia tej umiejętności skróci się o 40%, jeśli Gragas zderzy się z wrogiem.",
+            "markup": "Gragas szarżuje naprzód, zderzając się z pierwszym wrogiem na jego drodze oraz <status>podrzucając</status> pobliskich wrogów na <number of=\"StunDuration\">1</number> sek. i zadając im <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Czas odnowienia tej umiejętności skróci się o <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">40%</number>, jeśli Gragas zderzy się z wrogiem.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "CooldownRefund": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "ForwardHitbox": [
+                    40
+                ],
+                "HitboxArea": [
+                    180
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas szarżuje naprzód, zderzając się z pierwszym wrogiem na jego drodze oraz podrzucając pobliskich wrogów na 1 sek. i zadając im 80/125/170/215/260 (+60% mocy umiejętności) pkt. obrażeń magicznych.\nCzas odnowienia tej umiejętności skróci się o 25%, jeśli Gragas zderzy się z wrogiem.",
+                    "markup": "Gragas szarżuje naprzód, zderzając się z pierwszym wrogiem na jego drodze oraz <status>podrzucając</status> pobliskich wrogów na <number of=\"StunDuration\">1</number> sek. i zadając im <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Czas odnowienia tej umiejętności skróci się o <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number>, jeśli Gragas zderzy się z wrogiem."
+                },
+                "URF": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas szarżuje naprzód, zderzając się z pierwszym wrogiem na jego drodze oraz podrzucając pobliskich wrogów na 1 sek. i zadając im 80/125/170/215/260 (+60% mocy umiejętności) pkt. obrażeń magicznych.\nCzas odnowienia tej umiejętności skróci się o 25%, jeśli Gragas zderzy się z wrogiem.",
+                    "markup": "Gragas szarżuje naprzód, zderzając się z pierwszym wrogiem na jego drodze oraz <status>podrzucając</status> pobliskich wrogów na <number of=\"StunDuration\">1</number> sek. i zadając im <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Czas odnowienia tej umiejętności skróci się o <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number>, jeśli Gragas zderzy się z wrogiem."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GragasR",
+            "name": "Wybuchająca Beczka",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasexplosivecask.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Gragas rzuca w wybranym kierunku beczką, zadając obrażenia i odrzucając przeciwników.",
+            "description": "Gragas ciska beczką, zadając 200/300/400 (+80% mocy umiejętności) pkt. obrażeń magicznych i odrzucając wszystkich wrogów od strefy uderzenia.",
+            "details": "Ta umiejętność nie może odrzucić wrogów za ściany.",
+            "markup": "Gragas ciska beczką, zadając <magicDamage><number of=\"DamageDone\">200/300/400 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>odrzucając</status> wszystkich wrogów od strefy uderzenia.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockbackDistance": [
+                    900
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "200/300/400 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasRBoom",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Obrażenia eksplozywne",
+        "Kontrola tłumu"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01247
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GragasBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GragasCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "GragasBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

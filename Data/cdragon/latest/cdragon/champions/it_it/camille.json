@@ -1,0 +1,829 @@
+{
+    "id": 164,
+    "alias": "Camille",
+    "name": "Camille",
+    "title": "l'ombra d'acciaio",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/164.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 375,
+        "manaPerLevel": 52,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 280,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CamillePassive",
+            "name": "Difese adattive",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_passive.png",
+            "ranks": 1,
+            "summary": "Gli attacchi base sui campioni conferiscono uno scudo pari a una percentuale della salute massima di Camille contro il loro tipo di danni (fisici o magici) per un breve periodo.",
+            "description": "Gli attacchi base di Camille sui campioni le conferiscono uno scudo da 10/15/20% (Livello 1/7/13) salute massima contro il loro tipo di danni (fisici o magici) per 2 secondi. Questo effetto ha una ricarica di 14/11/8 (Livello 1/7/13) secondi.",
+            "markup": "Gli attacchi base di Camille sui campioni le conferiscono uno <shield>scudo da <number of=\"ShieldAmount\">10/15/20% (Livello 1/7/13) salute massima</number></shield> contro il loro tipo di danni (<physicalDamage>fisici</physicalDamage> o <magicDamage>magici</magicDamage>) per <number of=\"ShieldDuration\">2</number> secondi. Questo effetto ha una ricarica di <number of=\"PassiveCooldown\">14/11/8 (Livello 1/7/13)</number> secondi.",
+            "values": {
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "14/11/8 (Livello 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAmount": {
+                    "text": "10/15/20% (Livello 1/7/13) salute massima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10/15/20% (Livello 1/7/13) salute massima",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "CamilleQ",
+            "name": "Protocollo di precisione",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Il prossimo attacco di Camille infligge danni bonus e conferisce velocità di movimento bonus. Questa abilità può essere rilanciata per un breve periodo di tempo. Infligge molti più danni se Camille fa passare del tempo tra i due attacchi.",
+            "description": "Il prossimo attacco base di Camille infligge 20/25/30/35/40% attacco fisico danni fisici aggiuntivi e le fornisce 25/30/35/40/45% velocità di movimento per 1 secondo/i. L'abilità può essere rilanciata entro i 3.5 secondi successivi.\nSe l'attacco base del rilancio colpisce almeno 1.5 secondi dopo il primo, i danni bonus aumentano fino a 40/50/60/70/80% attacco fisico e 40–108% (Livello 1–18) dei danni dell'attacco viene convertito in danni puri.\nQuesta abilità attiva gli effetti sull'incantesimo quando infligge danni.",
+            "markup": "Il prossimo attacco base di Camille infligge <physicalDamage><number of=\"BonusDamage\">20/25/30/35/40% attacco fisico</number> danni fisici</physicalDamage> aggiuntivi e le fornisce <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">25/30/35/40/45%</number> velocità di movimento</speed> per <number of=\"MSDuration\">1</number> secondo/i. L'abilità può essere <recast>rilanciata</recast> entro i <number of=\"QTotalRecastTime\">3.5</number> secondi successivi.<br><br>Se l'attacco base del <recast>rilancio</recast> colpisce almeno <number of=\"QRampUpTime\">1.5</number> secondi dopo il primo, i danni bonus aumentano fino a <physicalDamage><number of=\"EmpoweredBonusDamage\">40/50/60/70/80% attacco fisico</number></physicalDamage> e <number of=\"DamageConversionPercentage\" times=\"100\" unit=\"%\">40–108% (Livello 1–18)</number> dei danni dell'attacco viene convertito in <trueDamage>danni puri</trueDamage>.<br><br><rules>Questa abilità attiva gli effetti sull'incantesimo quando infligge danni.</rules>",
+            "levelUp": [
+                {
+                    "name": "Rapporto attacco fisico totale",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "BonusAARange": [
+                    50
+                ],
+                "MSBonus": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "MSDuration": [
+                    1
+                ],
+                "Q2Duration": [
+                    2
+                ],
+                "QEmpoweredAmp": [
+                    2
+                ],
+                "QRampUpTime": [
+                    1.5
+                ],
+                "QTotalRecastTime": [
+                    3.5
+                ],
+                "TADRatio": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "20/25/30/35/40% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20/25/30/35/40% attacco fisico",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "DamageConversionPercentage": {
+                    "text": "40–108% (Livello 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.44,
+                                0.48,
+                                0.52,
+                                0.56,
+                                0.6,
+                                0.64,
+                                0.68,
+                                0.72,
+                                0.76,
+                                0.8,
+                                0.84,
+                                0.88,
+                                0.92,
+                                0.96,
+                                1,
+                                1.04,
+                                1.08
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredBonusDamage": {
+                    "text": "40/50/60/70/80% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/50/60/70/80% attacco fisico",
+                            "values": [
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CamilleW",
+            "name": "Falciata tattica",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                610
+            ],
+            "summary": "Camille colpisce un'area conica dopo un periodo di tempo, infliggendo danni. I nemici nella metà esterna vengono rallentati e subiscono danni aggiuntivi, curando Camille.",
+            "description": "Camille si prepara e colpisce, infliggendo 60/85/110/135/160 (+60% attacco fisico bonus) danni fisici.\nI nemici colpiti dalla metà esterna vengono rallentati del 80%, con un effetto che diminuisce nell'arco di 2 secondi, e subiscono danni fisici aggiuntivi pari al 7/7.5/8/8.5/9% (+2.5% / 100 attacco fisico bonus) della loro salute massima. Camille recupera il 100% dei danni bonus inflitti ai campioni come salute.",
+            "details": "Questa abilità infligge un 50% dei danni in meno ai mostri della giungla non epici.\nI danni in base alla salute massima contro i mostri della giungla hanno un limite di 300.",
+            "markup": "Camille si prepara e colpisce, infliggendo <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% attacco fisico bonus)</number> danni fisici</physicalDamage>.<br><br>I nemici colpiti dalla metà esterna vengono <status>rallentati</status> del <number of=\"SlowPercentage\" unit=\"%\">80%</number>, con un effetto che diminuisce nell'arco di <number of=\"SlowDuration\">2</number> secondi, e subiscono <physicalDamage>danni fisici aggiuntivi pari al <number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+2.5% / 100 attacco fisico bonus)</number> della loro salute massima</physicalDamage>. Camille recupera il <healing><number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number> dei danni bonus inflitti ai campioni come salute</healing>.",
+            "levelUp": [
+                {
+                    "name": "Costo in Mana",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Danni",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Danni salute massima",
+                    "text": "7/7.5/8/8.5/9%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "ADRequiredFor1PercentDamage": [
+                    40
+                ],
+                "ADRequiredTooltipOnly": [
+                    0.00025
+                ],
+                "BADRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BlastLength": [
+                    650
+                ],
+                "ChargeDuration": [
+                    0.75
+                ],
+                "ConeAngle": [
+                    35
+                ],
+                "MonsterDamageReduction": [
+                    50
+                ],
+                "OuterConeHealingRatio": [
+                    100
+                ],
+                "OuterConeMaxHPDamage": [
+                    0.07,
+                    0.075,
+                    0.08,
+                    0.085,
+                    0.09
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercentage": [
+                    80
+                ]
+            },
+            "formulas": {
+                "BaseDamageTotal": {
+                    "text": "60/85/110/135/160 (+60% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% attacco fisico bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealthDamageCap": {
+                    "text": "300",
+                    "parts": [
+                        {
+                            "values": [
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "OuterEdgeTooltip": {
+                    "text": "7/7.5/8/8.5/9% (+2.5% / 100 attacco fisico bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 attacco fisico bonus",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRequiredTooltipOnly": [
+                            0.0003
+                        ]
+                    },
+                    "formulas": {
+                        "OuterEdgeTooltip": {
+                            "text": "7/7.5/8/8.5/9% (+3% / 100 attacco fisico bonus)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085,
+                                        0.09
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 attacco fisico bonus",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Camille si prepara e colpisce, infliggendo 60/85/110/135/160 (+60% attacco fisico bonus) danni fisici.\nI nemici colpiti dalla metà esterna vengono rallentati del 80%, con un effetto che diminuisce nell'arco di 2 secondi, e subiscono danni fisici aggiuntivi pari al 7/7.5/8/8.5/9% (+3% / 100 attacco fisico bonus) della loro salute massima. Camille recupera il 100% dei danni bonus inflitti ai campioni come salute.",
+                    "markup": "Camille si prepara e colpisce, infliggendo <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% attacco fisico bonus)</number> danni fisici</physicalDamage>.<br><br>I nemici colpiti dalla metà esterna vengono <status>rallentati</status> del <number of=\"SlowPercentage\" unit=\"%\">80%</number>, con un effetto che diminuisce nell'arco di <number of=\"SlowDuration\">2</number> secondi, e subiscono <physicalDamage>danni fisici aggiuntivi pari al <number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+3% / 100 attacco fisico bonus)</number> della loro salute massima</physicalDamage>. Camille recupera il <healing><number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number> dei danni bonus inflitti ai campioni come salute</healing>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CamilleE",
+            "name": "Rampino",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Camille si porta verso un muro, balzando da esso e lanciando in alto i campioni nemici quando atterra.",
+            "description": "Camille spara un rampino che si aggancia agli ostacoli, la trascina per 1 secondo e le permette di rilanciare questa abilità.\nRilancio: Camille scatta dal muro, entrando in collisione con il primo campione nemico colpito. All'atterraggio, ottiene 40/45/50/55/60% velocità d'attacco per 5 secondo/i, infligge 60/90/120/150/180 (+75% attacco fisico bonus) danni fisici ai nemici vicini e stordisce i campioni nemici per 0.75 secondo/i. Gli scatti verso i campioni nemici coprono il doppio della distanza.",
+            "markup": "Camille spara un rampino che si aggancia agli ostacoli, la trascina per 1 secondo e le permette di <recast>rilanciare</recast> questa abilità.<br><br><recast>Rilancio:</recast> Camille scatta dal muro, entrando in collisione con il primo campione nemico colpito. All'atterraggio, ottiene <attackSpeed><number of=\"ASBuff\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> velocità d'attacco</attackSpeed> per <number of=\"ASDuration\">5</number> secondo/i, infligge <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+75% attacco fisico bonus)</number> danni fisici</physicalDamage> ai nemici vicini e <status>stordisce</status> i campioni nemici per <number of=\"KnockupDuration\">0.75</number> secondo/i. Gli scatti verso i campioni nemici coprono il doppio della distanza.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Danni",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Velocità d'attacco",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "ASBuff": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BADRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "E2LongDashRange": [
+                    800
+                ],
+                "E2ShortDashRange": [
+                    400
+                ],
+                "ECollisionRange": [
+                    130
+                ],
+                "EMinionMonsterGhostDuration": [
+                    3
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "WallHangDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+75% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% attacco fisico bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "CamilleELeftMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleEMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleERightMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CamilleR",
+            "name": "Ultimatum hextech",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                475
+            ],
+            "summary": "Camille scatta verso un campione bersaglio, ancorandolo all'area. Infligge anche danni magici bonus al bersaglio con gli attacchi base.",
+            "description": "Camille diventa momentaneamente non bersagliabile e balza su un campione nemico, interrompendo le canalizzazioni e bloccandolo in un'area dalla quale non può scappare in nessun modo per 2.5/3.25/4 secondi. Gli altri nemici nelle vicinanze vengono respinti. I suoi attacchi base contro il nemico intrappolato infliggono un 4/6/8% della salute attuale in danni magici aggiuntivi.",
+            "details": "Questa abilità termina se Camille esce dall'area.",
+            "markup": "Camille diventa momentaneamente non bersagliabile e balza su un campione nemico, interrompendo le canalizzazioni e bloccandolo in un'area dalla quale non può scappare in nessun modo per <number of=\"RDuration\">2.5/3.25/4</number> secondi. Gli altri nemici nelle vicinanze vengono <status>respinti</status>. I suoi attacchi base contro il nemico intrappolato infliggono un <magicDamage><number of=\"RPercentCurrentHPDamage\" unit=\"%\">4/6/8%</number> della salute attuale in danni magici</magicDamage> aggiuntivi.",
+            "levelUp": [
+                {
+                    "name": "Danni salute attuali",
+                    "text": "4/6/8%"
+                },
+                {
+                    "name": "Durata",
+                    "text": "2.5/3.25/4"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RCircleRadius": [
+                    425
+                ],
+                "RDuration": [
+                    2.5,
+                    3.25,
+                    4
+                ],
+                "ROnHitDamage": [
+                    0
+                ],
+                "RPercentCurrentHPDamage": [
+                    4,
+                    6,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Attacco sotto torre",
+        "Duellante"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02266
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CamilleBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.552,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "CamilleCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack3",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

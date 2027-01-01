@@ -1,0 +1,1095 @@
+{
+    "id": 60076,
+    "alias": "Jade_Nidalee",
+    "name": "Nidalee",
+    "title": "A vadászó bestia",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60076.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 52.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 525,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.22,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 90,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 265,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 120,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NidaleeProwl",
+            "name": "Portya",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_ontheprowl.png",
+            "ranks": 1,
+            "range": [
+                1400
+            ],
+            "summary": "A bokorban haladó Nidalee mozgási sebessége megnő.",
+            "description": "A bokorban haladó Nidalee mozgási sebessége 2 másodperc erejéig 15%-kal megnő.",
+            "markup": "A bokorban haladó Nidalee <speed>mozgási sebessége <number of=\"MoveSpeedDuration\">2</number> másodperc erejéig <number of=\"BrushMoveSpeed\" times=\"100\" unit=\"%\">15%</number>-kal</speed> megnő.",
+            "values": {
+                "BrushMoveSpeed": [
+                    0.15
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ]
+            },
+            "castRange": [
+                1400
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NidaleeJavelinToss",
+            "name": "Gerelyhajítás / Harapás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_javelinthrow.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1500
+            ],
+            "summary": "Emberi alakban Nidalee elhajít egy tüskés dárdát, amely minél messzebb repül, annál többet sebez. Puma alakban a következő támadással végzetes csapást próbál mérni az ellenfelére, és minél kevesebb a célpont életereje, annál jobban sebzi azt.",
+            "description": "Ember: Nidalee elhajítja a dárdáját, amely a becsapódáskor 55/95/140/185/230 (+65% varázserő)–137.5/237.5/350/462.5/575 (+162.5% varázserő) varázssebzést okoz attól függően, hogy Nidalee milyen messze van a célponttól.\nPuma: Nidalee következő támadása 40/70/100 (+100% sebzés)–120/210/300 (+300% sebzés) fizikai sebzést okoz a célpont hiányzó életereje alapján.",
+            "markup": "<keywordMajor>Ember:</keywordMajor> Nidalee elhajítja a dárdáját, amely a becsapódáskor <magicDamage><number of=\"{d2b61fd4}\">55/95/140/185/230 (+65% varázserő)</number></magicDamage>–<magicDamage><number of=\"MaxDamage\">137.5/237.5/350/462.5/575 (+162.5% varázserő)</number> varázssebzést</magicDamage> okoz attól függően, hogy Nidalee milyen messze van a célponttól. <br><br><keywordMajor>Puma:</keywordMajor> Nidalee következő támadása <physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage\">40/70/100 (+100% sebzés)</number></physicalDamage>–<physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:{ee8e64b1}\">120/210/300 (+300% sebzés)</number> fizikai sebzést</physicalDamage> okoz a célpont hiányzó életereje alapján.",
+            "levelUp": [
+                {
+                    "name": "Gerely manaköltsége",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "55/95/140/185/230"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "Damage": [
+                    55,
+                    95,
+                    140,
+                    185,
+                    230
+                ],
+                "MaxDamageMultiplier": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage": {
+                    "text": "40/70/100 (+100% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Jade_NidaleeAspectOfTheCougar:{ee8e64b1}": {
+                    "text": "120/210/300 (+300% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "300% sebzés",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "137.5/237.5/350/462.5/575 (+162.5% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                137.5,
+                                237.5,
+                                350,
+                                462.5,
+                                575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "162.5% varázserő",
+                            "values": [
+                                1.625
+                            ]
+                        }
+                    ]
+                },
+                "{d2b61fd4}": {
+                    "text": "55/95/140/185/230 (+65% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                140,
+                                185,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% varázserő",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_NidaleeTakedown",
+                    "name": "Gerelyhajítás / Harapás",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_takedown.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "range": [
+                        500
+                    ],
+                    "summary": "Emberi alakban Nidalee elhajít egy tüskés dárdát, amely minél messzebb repül, annál többet sebez. Puma alakban a következő támadással végzetes csapást próbál mérni az ellenfelére, és minél kevesebb a célpont életereje, annál jobban sebzi azt.",
+                    "description": "Puma: Nidalee következő támadása 40/70/100 (+100% sebzés)–120/210/300 (+300% sebzés) fizikai sebzést okoz a célpont hiányzó életereje alapján.\nEmber: Nidalee elhajítja a dárdáját, amely a becsapódáskor 55/95/140/185/230 (+65% varázserő)–137.5/237.5/350/462.5/575 (+162.5% varázserő) varázssebzést okoz attól függően, hogy Nidalee milyen messze van a célponttól.",
+                    "markup": "<keywordMajor>Puma:</keywordMajor> Nidalee következő támadása <physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage\">40/70/100 (+100% sebzés)</number></physicalDamage>–<physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:{ee8e64b1}\">120/210/300 (+300% sebzés)</number> fizikai sebzést</physicalDamage> okoz a célpont hiányzó életereje alapján.<br><br><keywordMajor>Ember:</keywordMajor> Nidalee elhajítja a dárdáját, amely a becsapódáskor <magicDamage><number of=\"Jade_NidaleeJavelinToss:{d2b61fd4}\">55/95/140/185/230 (+65% varázserő)</number></magicDamage>–<magicDamage><number of=\"Jade_NidaleeJavelinToss:MaxDamage\">137.5/237.5/350/462.5/575 (+162.5% varázserő)</number> varázssebzést</magicDamage> okoz attól függően, hogy Nidalee milyen messze van a célponttól.",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage": {
+                            "text": "40/70/100 (+100% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        70,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% sebzés",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeAspectOfTheCougar:{ee8e64b1}": {
+                            "text": "120/210/300 (+300% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        210,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "300% sebzés",
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeJavelinToss:MaxDamage": {
+                            "text": "137.5/237.5/350/462.5/575 (+162.5% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        137.5,
+                                        237.5,
+                                        350,
+                                        462.5,
+                                        575
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "162.5% varázserő",
+                                    "values": [
+                                        1.625
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeJavelinToss:{d2b61fd4}": {
+                            "text": "55/95/140/185/230 (+65% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% varázserő",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        500
+                    ],
+                    "targeting": "self",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NidaleeJavelinToss",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                1500
+            ],
+            "displayRange": [
+                1500
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NidaleeBushwhack",
+            "name": "Bozótcsapda / Szökkenés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_bushwhack.png",
+            "ranks": 5,
+            "cooldown": [
+                18
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Mana",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                900
+            ],
+            "summary": "Emberi alakjában Nidalee egy csapdát helyez el, amely felfedi és megsebzi az azt aktiváló óvatlan ellenfelet, valamint csökkenti a páncélját és a varázsellenállását. Pumaként előreugrik, és földet éréskor kis mértékű sebzést okoz.",
+            "description": "Ember: Nidalee egy csapdát helyez el, amely 2.5 másodperc alatt 80/125/170/215/260 (+40% varázserő) varázssebzést okoz, felfedi a célpontot, és 12 másodpercre 20/25/30/35/40%-kal csökkenti annak páncélját és varázsellenállását. A csapdák 4 percig maradnak aktívak.\nPuma: Nidalee előreugrik, és 125/175/225 (+40% varázserő) varázssebzést okoz a közeli ellenfeleknek.",
+            "markup": "<keywordMajor>Ember: </keywordMajor>Nidalee egy csapdát helyez el, amely <number of=\"DamageDuration\">2.5</number> másodperc alatt <magicDamage><number of=\"DamagePerSecond\">80/125/170/215/260 (+40% varázserő)</number> varázssebzést</magicDamage> okoz, felfedi a célpontot, és <number of=\"ShredDuration\">12</number> másodpercre <number of=\"ResistDecreases\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>-kal <status>csökkenti</status> annak <scaleArmor>páncélját</scaleArmor> és <scaleMR>varázsellenállását</scaleMR>. A csapdák <number of=\"TrapDurationMins\">4</number> percig maradnak aktívak. <br><br><keywordMajor>Puma: </keywordMajor>Nidalee előreugrik, és <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalPounceDamage\">125/175/225 (+40% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenfeleknek.",
+            "levelUp": [
+                {
+                    "name": "Csapda sebzése",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Csapda páncél-/varázsellenállás-gyengítése",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DamageDuration": [
+                    2.5
+                ],
+                "DamagePerSecondData": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "ResistDecreases": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ShredDuration": [
+                    12
+                ],
+                "TrapDurationMins": [
+                    4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "80/125/170/215/260 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTick": {
+                    "text": "20/31.25/42.5/53.75/65 (+10% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                31.25,
+                                42.5,
+                                53.75,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% varázserő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "Jade_NidaleeAspectOfTheCougar:TotalPounceDamage": {
+                    "text": "125/175/225 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_NidaleePounce",
+                    "name": "Bozótcsapda / Szökkenés",
+                    "icon": "game/assets/characters/nidalee/hud/icons2d/nidalee_w2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        3.5
+                    ],
+                    "costText": "Nincs költsége",
+                    "range": [
+                        400
+                    ],
+                    "summary": "Emberi alakjában Nidalee egy csapdát helyez el, amely felfedi és megsebzi az azt aktiváló óvatlan ellenfelet, valamint csökkenti a páncélját és a varázsellenállását. Pumaként előreugrik, és földet éréskor kis mértékű sebzést okoz.",
+                    "description": "Puma: Nidalee előreugrik, és 125/175/225 (+40% varázserő) varázssebzést okoz a közeli ellenfeleknek.\nEmber: Nidalee egy csapdát helyez el, amely 2.5 másodperc alatt 80/125/170/215/260 (+40% varázserő) varázssebzést okoz, felfedi a célpontot, és 12 másodpercre 20/25/30/35/40%-kal csökkenti annak páncélját és varázsellenállását.",
+                    "markup": "<keywordMajor>Puma: </keywordMajor>Nidalee előreugrik, és <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalPounceDamage\">125/175/225 (+40% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenfeleknek.<br><br><keywordMajor>Ember: </keywordMajor>Nidalee egy csapdát helyez el, amely <number of=\"Jade_NidaleeBushwhack:DamageDuration\">2.5</number> másodperc alatt <magicDamage><number of=\"Jade_NidaleeBushwhack:DamagePerSecond\">80/125/170/215/260 (+40% varázserő)</number> varázssebzést</magicDamage> okoz, felfedi a célpontot, és <number of=\"Jade_NidaleeBushwhack:ShredDuration\">12</number> másodpercre <number of=\"Jade_NidaleeBushwhack:ResistDecreases\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>-kal <status>csökkenti</status> annak <scaleArmor>páncélját</scaleArmor> és <scaleMR>varázsellenállását</scaleMR>.",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalPounceDamage": {
+                            "text": "125/175/225 (+40% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        175,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% varázserő",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:DamageDuration": {
+                            "text": "2.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:DamagePerSecond": {
+                            "text": "80/125/170/215/260 (+40% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% varázserő",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:ResistDecreases": {
+                            "text": "0.2/0.25/0.3/0.35/0.4",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.35,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:ShredDuration": {
+                            "text": "12",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        400
+                    ],
+                    "targeting": "area",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NidaleePrimalSurge",
+            "name": "Őserő / Karmolás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_primalsurge.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                80,
+                100,
+                120,
+                140
+            ],
+            "costText": "60/80/100/120/140 Mana",
+            "range": [
+                575
+            ],
+            "summary": "Emberi alakjában Nidalee megidézi a puma szellemét, hogy meggyógyítsa a szövetségeseit, és egy rövid időre megnövekedett támadási sebességgel ruházhassa fel őket. Pumaként gyorsan megkarmolja az előtte lévő ellenfeleket.",
+            "description": "Ember: Nidalee 50/85/120/155/190 (+70% varázserő) egységnyi életerővel gyógyít egy szövetséges hőst, valamint 7 másodperc erejéig 20/30/40/50/60%-kal megnöveli a támadási sebességét is.\nPuma: lesújt a karmaival az előtte lévő ellenfelekre, és 150/225/300 (+60% varázserő) varázssebzést okoz nekik.",
+            "markup": "<keywordMajor>Ember: </keywordMajor>Nidalee <healing><number of=\"TotalHealing\">50/85/120/155/190 (+70% varázserő)</number></healing> egységnyi életerővel gyógyít egy szövetséges hőst, valamint <number of=\"ASDuration\">7</number> másodperc erejéig <attackSpeed><number of=\"BonusAS\" times=\"100\" unit=\"%\">20/30/40/50/60%</number>-kal megnöveli a támadási sebességét</attackSpeed> is.<br><br><keywordMajor>Puma:</keywordMajor> lesújt a karmaival az előtte lévő ellenfelekre, és <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage\">150/225/300 (+60% varázserő)</number> varázssebzést</magicDamage> okoz nekik.",
+            "levelUp": [
+                {
+                    "name": "Őserő gyógyítása",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "Őserő támadási sebessége",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Őserő manaköltsége",
+                    "text": "60/80/100/120/140"
+                }
+            ],
+            "values": {
+                "ASDuration": [
+                    7
+                ],
+                "BaseHeal": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "BonusAS": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage": {
+                    "text": "150/225/300 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "50/85/120/155/190 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_NidaleeSwipe",
+                    "name": "Őserő / Karmolás",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_swipe.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        350
+                    ],
+                    "summary": "Emberi alakjában Nidalee megidézi a puma szellemét, hogy meggyógyítsa a szövetségeseit, és egy rövid időre megnövekedett támadási sebességgel ruházhassa fel őket. Pumaként gyorsan megkarmolja az előtte lévő ellenfeleket.",
+                    "description": "Puma: lesújt a karmaival az előtte lévő ellenfelekre, és 150/225/300 (+60% varázserő) varázssebzést okoz nekik.\nEmber: Nidalee 50/85/120/155/190 (+70% varázserő) egységnyi életerővel gyógyít egy szövetséges hőst, valamint 7 másodperc erejéig 20/30/40/50/60%-kal megnöveli a támadási sebességét is.",
+                    "markup": "<keywordMajor>Puma:</keywordMajor> lesújt a karmaival az előtte lévő ellenfelekre, és <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage\">150/225/300 (+60% varázserő)</number> varázssebzést</magicDamage> okoz nekik.<br><br><keywordMajor>Ember: </keywordMajor>Nidalee <healing><number of=\"Jade_NidaleePrimalSurge:TotalHealing\">50/85/120/155/190 (+70% varázserő)</number></healing> egységnyi életerővel gyógyít egy szövetséges hőst, valamint <number of=\"Jade_NidaleePrimalSurge:ASDuration\">7</number> másodperc erejéig <attackSpeed><number of=\"Jade_NidaleePrimalSurge:BonusAS\" times=\"100\" unit=\"%\">20/30/40/50/60%</number>-kal megnöveli a támadási sebességét</attackSpeed> is.",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage": {
+                            "text": "150/225/300 (+60% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% varázserő",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:ASDuration": {
+                            "text": "7",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:BonusAS": {
+                            "text": "0.2/0.3/0.4/0.5/0.6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.3,
+                                        0.4,
+                                        0.5,
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:TotalHealing": {
+                            "text": "50/85/120/155/190 (+70% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        85,
+                                        120,
+                                        155,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% varázserő",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        350
+                    ],
+                    "targeting": "cone",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                575
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NidaleeAspectOfTheCougar",
+            "name": "A puma tekintete",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_aspectofthecougar.png",
+            "ranks": 3,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Nidalee átalakul pumává, és ezáltal új képességekre és nagyobb mozgási sebességre tesz szert.",
+            "description": "Ember: Nidalee vad pumává változik, amivel 20 mozgási sebességre tesz szert, az alapképességei pedig a következők lesznek: Harapás, Szökkenés és Karmolás.\nPuma: Nidalee visszaváltozik emberi alakba.",
+            "markup": "<keywordMajor>Ember: </keywordMajor>Nidalee vad pumává változik, amivel <speed><number of=\"CougarMoveSpeed\">20</number> mozgási sebességre</speed> tesz szert, az alapképességei pedig a következők lesznek: <spellName>Harapás</spellName>, <spellName>Szökkenés</spellName> és <spellName>Karmolás</spellName>.<br><br><keywordMajor>Puma: </keywordMajor>Nidalee visszaváltozik emberi alakba.",
+            "levelUp": [
+                {
+                    "name": "Harapás sebzése",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "Szökkenés sebzése",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "Karmolás sebzése",
+                    "text": "150/225/300"
+                }
+            ],
+            "values": {
+                "CougarMoveSpeed": [
+                    20
+                ],
+                "PounceAPRatio": [
+                    0.4
+                ],
+                "PounceDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "SwipeADRatio": [
+                    0.7
+                ],
+                "SwipeAPRatio": [
+                    0.6
+                ],
+                "SwipeDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "TakedownADRatio": [
+                    1
+                ],
+                "TakedownBaseDamage": [
+                    40,
+                    70,
+                    100
+                ],
+                "TakedownMaxDamageMultiplier": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalPounceDamage": {
+                    "text": "125/175/225 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalSwipeDamage": {
+                    "text": "150/225/300 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalTakedownDamage": {
+                    "text": "40/70/100 (+100% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{ee8e64b1}": {
+                    "text": "120/210/300 (+300% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "300% sebzés",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Alakváltás",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.29850745,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NidaleeBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NidaleeCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NidaleeCougarCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeCougarBasicAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeCougarBasicAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

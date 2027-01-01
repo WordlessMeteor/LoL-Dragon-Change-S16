@@ -1,0 +1,773 @@
+{
+    "id": 44,
+    "alias": "Taric",
+    "name": "Taric",
+    "title": "โล่แห่งวาโลแรน",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/44.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 40,
+        "armorPerLevel": 4.3,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 99,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaricPassive",
+            "name": "Bravado",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_passive.png",
+            "ranks": 1,
+            "summary": "การใช้สกิลจะเสริมพลังให้กับการโจมตีปกติ 2 ครั้งถัดไปของ Taric ที่จะสร้างโบนัสความเสียหายเวท ลดคูลดาวน์สกิลของเขา และโจมตีติดต่อกันอย่างรวดเร็ว",
+            "description": "หลังจากที่ใช้สกิล การโจมตี 2 ครั้งถัดไปของ Taric ภายในเวลา 5 วินาที จะได้รับความเร็วโจมตี 100% และสร้างความเสียหายเวท 25–93 (เลเวล 1–18) (+15% โบนัสเกราะ) หน่วย และยังลดคูลดาวน์สกิลพื้นฐานของเขาเป็นเวลา 1 วินาที",
+            "markup": "หลังจากที่ใช้สกิล การโจมตี 2 ครั้งถัดไปของ Taric ภายในเวลา <number of=\"Duration\">5</number> วินาที จะได้รับ<attackSpeed>ความเร็วโจมตี 100%</attackSpeed> และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">25–93 (เลเวล 1–18) (+15% โบนัสเกราะ)</number> หน่วย</magicDamage> และยังลดคูลดาวน์สกิลพื้นฐานของเขาเป็นเวลา <number of=\"CDR\">1</number> วินาที",
+            "values": {
+                "ArmorDamageValue": [
+                    0.15
+                ],
+                "BaseDamageMultiplierForModesBalance": [
+                    1
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "CDR": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25–93 (เลเวล 1–18) (+15% โบนัสเกราะ)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                29,
+                                33,
+                                37,
+                                41,
+                                45,
+                                49,
+                                53,
+                                57,
+                                61,
+                                65,
+                                69,
+                                73,
+                                77,
+                                81,
+                                85,
+                                89,
+                                93
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "15% โบนัสเกราะ",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaricQ",
+            "name": "Starlight's Touch",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 มานา ทุกชาร์จ",
+            "recharge": [
+                15
+            ],
+            "range": [
+                325
+            ],
+            "summary": "ฮีลให้แก่เพื่อนร่วมทีมรอบข้าง โดยขึ้นกับชาร์จที่เก็บสะสมมา Bravado จะได้รับการเพิ่มพลังตามจำนวนชาร์จของ Starlight's Touch",
+            "description": "ติดตัว: ได้รับหนึ่งสแตค (สูงสุด 1/2/3/4/5 สแตค) ทุก ๆ 15 วินาที และเมื่อโจมตีด้วย Bravado\nกดใช้: ใช้งานสแตคทั้งหมดเพื่อฟื้นฟูพลังชีวิต 25 (+15% พลังเวท) (+1% พลังชีวิตสูงสุด) หน่วยต่อสแตคให้กับแชมเปี้ยนใกล้เคียง (25/50/75/100/125 (+15/30/45/60/75% พลังเวท) (+1/2/3/4/5% พลังชีวิตสูงสุด) หน่วยที่ 1/2/3/4/5 สแตค)",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> ได้รับหนึ่งสแตค (สูงสุด <number of=\"MaxCharges\">1/2/3/4/5</number> สแตค) ทุก ๆ <number of=\"StackCooldown\">15</number> วินาที และเมื่อโจมตีด้วย <spellName>Bravado</spellName><br><br><spellActive>กดใช้:</spellActive> ใช้งานสแตคทั้งหมดเพื่อฟื้นฟู<healing>พลังชีวิต <number of=\"HealingPerStack\">25 (+15% พลังเวท) (+1% พลังชีวิตสูงสุด)</number> หน่วย</healing>ต่อสแตคให้กับแชมเปี้ยนใกล้เคียง (<healing><number of=\"MaxStackHealing\">25/50/75/100/125 (+15/30/45/60/75% พลังเวท) (+1/2/3/4/5% พลังชีวิตสูงสุด)</number></healing> หน่วยที่ <number of=\"MaxCharges\">1/2/3/4/5</number> สแตค)",
+            "levelUp": [
+                {
+                    "name": "ชาร์จสะสมสูงสุด",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "การรักษาสูงสุด",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "BaseHealMax": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "HealingAPRatio": [
+                    0.15
+                ],
+                "HealingHPRatio": [
+                    0.01
+                ],
+                "HealingPerStackBase": [
+                    25
+                ],
+                "MaxCharges": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "Recharge": [
+                    15
+                ]
+            },
+            "formulas": {
+                "HealingPerStack": {
+                    "text": "25 (+15% พลังเวท) (+1% พลังชีวิตสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% พลังเวท",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MaxStackHealing": {
+                    "text": "25/50/75/100/125 (+15/30/45/60/75% พลังเวท) (+1/2/3/4/5% พลังชีวิตสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15/30/45/60/75% พลังเวท",
+                            "values": [
+                                0.15,
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1/2/3/4/5% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.01,
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StackCooldown": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealingAPRatio": [
+                            0.07
+                        ],
+                        "HealingHPRatio": [
+                            0.005
+                        ],
+                        "HealingPerStackBase": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingPerStack": {
+                            "text": "20 (+7% พลังเวท) (+0.5% พลังชีวิตสูงสุด)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7% พลังเวท",
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5% พลังชีวิตสูงสุด",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxStackHealing": {
+                            "text": "20/40/60/80/100 (+7/14/21/28/35% พลังเวท) (+0.5/1/1.5/2/2.5% พลังชีวิตสูงสุด)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7/14/21/28/35% พลังเวท",
+                                    "values": [
+                                        0.07,
+                                        0.14,
+                                        0.21,
+                                        0.28,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5/1/1.5/2/2.5% พลังชีวิตสูงสุด",
+                                    "values": [
+                                        0.005,
+                                        0.01,
+                                        0.015,
+                                        0.02,
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: ได้รับหนึ่งสแตค (สูงสุด 1/2/3/4/5 สแตค) ทุก ๆ 15 วินาที และเมื่อโจมตีด้วย Bravado\nกดใช้: ใช้งานสแตคทั้งหมดเพื่อฟื้นฟูพลังชีวิต 20 (+7% พลังเวท) (+0.5% พลังชีวิตสูงสุด) หน่วยต่อสแตคให้กับแชมเปี้ยนใกล้เคียง (20/40/60/80/100 (+7/14/21/28/35% พลังเวท) (+0.5/1/1.5/2/2.5% พลังชีวิตสูงสุด) หน่วยที่ 1/2/3/4/5 สแตค)",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> ได้รับหนึ่งสแตค (สูงสุด <number of=\"MaxCharges\">1/2/3/4/5</number> สแตค) ทุก ๆ <number of=\"StackCooldown\">15</number> วินาที และเมื่อโจมตีด้วย <spellName>Bravado</spellName><br><br><spellActive>กดใช้:</spellActive> ใช้งานสแตคทั้งหมดเพื่อฟื้นฟู<healing>พลังชีวิต <number of=\"HealingPerStack\">20 (+7% พลังเวท) (+0.5% พลังชีวิตสูงสุด)</number> หน่วย</healing>ต่อสแตคให้กับแชมเปี้ยนใกล้เคียง (<healing><number of=\"MaxStackHealing\">20/40/60/80/100 (+7/14/21/28/35% พลังเวท) (+0.5/1/1.5/2/2.5% พลังชีวิตสูงสุด)</number></healing> หน่วยที่ <number of=\"MaxCharges\">1/2/3/4/5</number> สแตค)"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaricW",
+            "name": "Bastion",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 มานา",
+            "range": [
+                800
+            ],
+            "summary": "ช่วยเพิ่มเกราะของ Taric และเพื่อนร่วมทีมที่ได้รับ Bastion\nกดใช้เพื่อสร้างโล่ป้องกันความเสียหายให้แก่เพื่อนร่วมทีมตัวหนึ่ง และช่วยให้เขาได้รับ Bastion ตราบเท่าที่พวกเขายังอยู่ใกล้กับ Taric สกิลของ Taric จะถูกใช้ออกจากเพื่อนร่วมทีมที่มี Bastion อยู่ด้วย",
+            "description": "ติดตัว: Taric ได้รับเกราะ 6/7/8/9/10% เกราะ หน่วย และเชื่อมตัวเขาและเพื่อนร่วมทีมด้วยสกิลนี้ ตราบใดที่พวกเขาอยู่ใกล้กัน เพื่อนร่วมทีมจะได้รับเกราะ 6/7/8/9/10% เกราะ หน่วย และ Taric จะร่ายสกิลทั้งหมดจากตัวเขาเองและเพื่อนร่วมทีมที่เชื่อมต่อ\nกดใช้: Taric เชื่อมกับแชมเปี้ยนร่วมทีม มอบโล่ป้องกัน 7/8/9/10/11% จากพลังชีวิตสูงสุด เป็นเวลา 2.5 วินาที",
+            "details": "เอฟเฟกต์สกิลที่ลอกเลียนแบบไม่สามารถสแตคได้\nสามารถทำพันธะกับเพื่อนร่วมทีมได้ทีละตัวเท่านั้น",
+            "markup": "<spellPassive>ติดตัว: </spellPassive>Taric ได้รับ<scaleArmor>เกราะ <number of=\"BonusArmor\">6/7/8/9/10% เกราะ</number> หน่วย</scaleArmor> และเชื่อมตัวเขาและเพื่อนร่วมทีมด้วยสกิลนี้ ตราบใดที่พวกเขาอยู่ใกล้กัน เพื่อนร่วมทีมจะได้รับ<scaleArmor>เกราะ <number of=\"BonusArmor\">6/7/8/9/10% เกราะ</number> หน่วย</scaleArmor> และ Taric จะร่ายสกิลทั้งหมดจากตัวเขาเองและเพื่อนร่วมทีมที่เชื่อมต่อ<br><br><spellPassive>กดใช้: </spellPassive>Taric เชื่อมกับแชมเปี้ยนร่วมทีม มอบ<shield>โล่ป้องกัน <number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> จากพลังชีวิตสูงสุด</shield> เป็นเวลา <number of=\"ShieldDuration\">2.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ผลเกราะติดตัว",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "อัตราส่วนพลังโล่",
+                    "text": "7/8/9/10/11%"
+                }
+            ],
+            "values": {
+                "ArmorBonusPercentage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "LeashBreakActualRange": [
+                    1300
+                ],
+                "LeashBreakWarningRange": [
+                    1000
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldHPRatio": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "6/7/8/9/10% เกราะ",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "6/7/8/9/10% เกราะ",
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorBonusPercentage": [
+                            0.045,
+                            0.05,
+                            0.055,
+                            0.06,
+                            0.065
+                        ]
+                    },
+                    "formulas": {
+                        "BonusArmor": {
+                            "text": "4.5/5/5.5/6/6.5% เกราะ",
+                            "parts": [
+                                {
+                                    "by": "armor",
+                                    "text": "4.5/5/5.5/6/6.5% เกราะ",
+                                    "values": [
+                                        0.045,
+                                        0.05,
+                                        0.055,
+                                        0.06,
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: Taric ได้รับเกราะ 4.5/5/5.5/6/6.5% เกราะ หน่วย และเชื่อมตัวเขาและเพื่อนร่วมทีมด้วยสกิลนี้ ตราบใดที่พวกเขาอยู่ใกล้กัน เพื่อนร่วมทีมจะได้รับเกราะ 4.5/5/5.5/6/6.5% เกราะ หน่วย และ Taric จะร่ายสกิลทั้งหมดจากตัวเขาเองและเพื่อนร่วมทีมที่เชื่อมต่อ\nกดใช้: Taric เชื่อมกับแชมเปี้ยนร่วมทีม มอบโล่ป้องกัน 7/8/9/10/11% จากพลังชีวิตสูงสุด เป็นเวลา 2.5 วินาที",
+                    "markup": "<spellPassive>ติดตัว: </spellPassive>Taric ได้รับ<scaleArmor>เกราะ <number of=\"BonusArmor\">4.5/5/5.5/6/6.5% เกราะ</number> หน่วย</scaleArmor> และเชื่อมตัวเขาและเพื่อนร่วมทีมด้วยสกิลนี้ ตราบใดที่พวกเขาอยู่ใกล้กัน เพื่อนร่วมทีมจะได้รับ<scaleArmor>เกราะ <number of=\"BonusArmor\">4.5/5/5.5/6/6.5% เกราะ</number> หน่วย</scaleArmor> และ Taric จะร่ายสกิลทั้งหมดจากตัวเขาเองและเพื่อนร่วมทีมที่เชื่อมต่อ<br><br><spellPassive>กดใช้: </spellPassive>Taric เชื่อมกับแชมเปี้ยนร่วมทีม มอบ<shield>โล่ป้องกัน <number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> จากพลังชีวิตสูงสุด</shield> เป็นเวลา <number of=\"ShieldDuration\">2.5</number> วินาที"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaricWAllyBuffMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaricE",
+            "name": "Dazzle",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "range": [
+                610
+            ],
+            "summary": "Taric ตั้งเส้นลำแสงดวงดาวในทิศทางที่กำหนด หลังจากผ่านไปครู่หนึ่ง มันจะสร้างความเสียหายเวทและสตันศัตรู",
+            "description": "Taric ปล่อยลำแสงแห่งดวงดาว หลังจากนั้น 1 วินาทีมันจะสร้างความเสียหายเวท 90/130/170/210/250 (+50% พลังเวท) (+50% โบนัสเกราะ) หน่วย และสตันศัตรูเป็นเวลา 1.5 วินาที",
+            "details": "สกิลนี้จะไม่ร่ายจากเพื่อนร่วมทีมที่หายตัวไประหว่างที่พวกเขาใช้สกิล",
+            "markup": "Taric ปล่อยลำแสงแห่งดวงดาว หลังจากนั้น <number of=\"ChargeDuration\">1</number> วินาทีมันจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">90/130/170/210/250 (+50% พลังเวท) (+50% โบนัสเกราะ)</number> หน่วย</magicDamage> และ<status>สตัน</status>ศัตรูเป็นเวลา <number of=\"StunDuration\">1.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ChargeDuration": [
+                    1
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+50% พลังเวท) (+50% โบนัสเกราะ)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "50% โบนัสเกราะ",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaricR",
+            "name": "Cosmic Radiance",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "summary": "หลังจากผ่านไปครู่หนึ่ง จะปล่อยคลื่นพลังจักรวาลให้แก่แชมเปี้ยนเพื่อนร่วมทีมรอบข้าง ทำให้พวกเขาคงกระพันเป็นช่วงระยะเวลาครู่หนึ่ง",
+            "description": "Taric เรียกพลังป้องกันจากสวรรค์ลงมา หลังจากนั้น 2.5 วินาที แชมเปี้ยนร่วมทีมที่อยู่รอบข้างจะเป็นอมตะเป็นเวลา 2.5 วินาที",
+            "markup": "Taric เรียกพลังป้องกันจากสวรรค์ลงมา หลังจากนั้น <number of=\"InitialDelay\">2.5</number> วินาที แชมเปี้ยนร่วมทีมที่อยู่รอบข้างจะเป็นอมตะเป็นเวลา <number of=\"InvulnDuration\">2.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "InitialDelay": [
+                    2.5
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InvulnDuration": [
+                            2
+                        ]
+                    },
+                    "description": "Taric เรียกพลังป้องกันจากสวรรค์ลงมา หลังจากนั้น 2.5 วินาที แชมเปี้ยนร่วมทีมที่อยู่รอบข้างจะเป็นอมตะเป็นเวลา 2 วินาที",
+                    "markup": "Taric เรียกพลังป้องกันจากสวรรค์ลงมา หลังจากนั้น <number of=\"InitialDelay\">2.5</number> วินาที แชมเปี้ยนร่วมทีมที่อยู่รอบข้างจะเป็นอมตะเป็นเวลา <number of=\"InvulnDuration\">2</number> วินาที"
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "ทนทาน",
+        "ปกป้องเพื่อนร่วมทีม"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaricBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1365 @@
+{
+    "id": 432,
+    "alias": "Bard",
+    "name": "Bard",
+    "title": "Wędrujący Opiekun",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/432.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 103,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BardPTooltip_D_nS",
+            "name": "Zew Wędrowca",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_passive.png",
+            "ranks": 1,
+            "summary": "Meepy: Bard przyciąga małe duchy, które pomagają mu przy podstawowych atakach i sprawiają, że zadają one dodatkowe obrażenia magiczne. Gdy Bard zbierze wystarczająco dużo dzwonków, jego meepy będą zadawać obrażenia obszarowe i spowalniać trafionych wrogów.\nDzwonki: Starożytne dzwonki pojawiają się losowo na mapie, by Bard mógł je zebrać. Dają punkty doświadczenia i premię do prędkości ruchu poza walką oraz regenerują manę.",
+            "description": "Bard przyciąga dzwonki, które pojawiają się na mapie losowo. Kiedy Bard podchodzi do dzwonka, podnosi go, zyskując 24% prędkości ruchu (kumuluje się maks. 10 razy) poza walką na 20 sek. oraz @f1@ pkt. doświadczenia i przywracając sobie 12% maks. many.\nBard przyciąga do siebie Meepa co @f5@ sek. (maks. @f4@). Ataki Barda zużywają Meepa, zadając dodatkowo obrażenia magiczne równe 30 (+40% mocy umiejętności) pkt. + 6 pkt. za każde 5 dzwonków. Dodatkowo ataki nakładają efekty zależne od zgromadzonych dzwonków.",
+            "details": "Czas pojawiania się meepów skraca się, a ich maks. liczba wzrasta wraz z liczbą zgromadzonych dzwonków.\nPrzy 5 dzwonkach meepy spowalniają o @f2@% na 1 sek.\nPrzy 15 dzwonkach meepy uderzają obszar wokół i za wrogiem.\nPrzy 35 dzwonkach obszar ten staje się większy.\nPrędkość ruchu może kumulować się maks. do 150%.\nPkt. doświadczenia wzrastają o 1 co minutę po upływie pierwszych 5 minut gry.",
+            "markup": "Bard przyciąga <font color='#cccc00'>dzwonki</font>, które pojawiają się na mapie losowo. Kiedy Bard podchodzi do <font color='#cccc00'>dzwonka</font>, podnosi go, zyskując <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> prędkości ruchu</speed> (kumuluje się maks. <number of=\"MaxSpeedStacks\">10</number> razy) poza walką na <number of=\"SpeedStackDuration\">20</number> sek. oraz @f1@ pkt. doświadczenia i przywracając sobie <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> maks. many</scaleMana>.<br><br>Bard przyciąga do siebie <font color='#FF9900'>Meepa</font> co @f5@ sek. (maks. @f4@). Ataki Barda zużywają <font color='#FF9900'>Meepa</font>, zadając dodatkowo <magicDamage>obrażenia magiczne równe <number of=\"MeepDamageNoChime\">30 (+40% mocy umiejętności)</number> pkt. + <number of=\"DamagePerCheckpoint\">6</number> pkt. za każde <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>dzwonków</font></magicDamage>. Dodatkowo ataki nakładają efekty zależne od zgromadzonych <font color='#cccc00'>dzwonków</font>.",
+            "values": {
+                "BaseMeepDamage": [
+                    30
+                ],
+                "BaseMeepSpawnCD": [
+                    8
+                ],
+                "ChimesPerUpgrade": [
+                    5
+                ],
+                "DamagePerCheckpoint": [
+                    6
+                ],
+                "MaxSpeedStacks": [
+                    10
+                ],
+                "MeepAPRatio": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SpeedStackDuration": [
+                    20
+                ],
+                "TooltipChimeDamageCheckpoint": [
+                    5
+                ],
+                "TooltipMSMax": [
+                    150
+                ],
+                "TooltipMSPerStack": [
+                    24
+                ],
+                "TooltipManaRestore": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ChimesForSlowUpgrade": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashAreaUpgrade": {
+                    "text": "35",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashDamageUpgrade": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "MeepDamageNoChime": {
+                    "text": "30 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% mocy umiejętności",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard przyciąga dzwonki, które pojawiają się na mapie losowo. Kiedy Bard podchodzi do dzwonka, podnosi go, zyskując 24% prędkości ruchu (kumuluje się maks. 10 razy) poza walką na 20 sek. oraz @f1@ pkt. doświadczenia i przywracając sobie 12% maks. many.\nBard przyciąga do siebie Meepa co @f5@ sek. (maks. @f4@). Ataki Barda zużywają Meepa, zadając dodatkowo obrażenia magiczne równe 30 (+50% mocy umiejętności) pkt. + 6 pkt. za każde 3 dzwonków. Dodatkowo ataki nakładają efekty zależne od zgromadzonych dzwonków.",
+                    "markup": "Bard przyciąga <font color='#cccc00'>dzwonki</font>, które pojawiają się na mapie losowo. Kiedy Bard podchodzi do <font color='#cccc00'>dzwonka</font>, podnosi go, zyskując <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> prędkości ruchu</speed> (kumuluje się maks. <number of=\"MaxSpeedStacks\">10</number> razy) poza walką na <number of=\"SpeedStackDuration\">20</number> sek. oraz @f1@ pkt. doświadczenia i przywracając sobie <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> maks. many</scaleMana>.<br><br>Bard przyciąga do siebie <font color='#FF9900'>Meepa</font> co @f5@ sek. (maks. @f4@). Ataki Barda zużywają <font color='#FF9900'>Meepa</font>, zadając dodatkowo <magicDamage>obrażenia magiczne równe <number of=\"MeepDamageNoChime\">30 (+50% mocy umiejętności)</number> pkt. + <number of=\"DamagePerCheckpoint\">6</number> pkt. za każde <number of=\"TooltipChimeDamageCheckpoint\">3</number> <font color='#cccc00'>dzwonków</font></magicDamage>. Dodatkowo ataki nakładają efekty zależne od zgromadzonych <font color='#cccc00'>dzwonków</font>."
+                },
+                "BRAWL": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% mocy umiejętności",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard przyciąga dzwonki, które pojawiają się na mapie losowo. Kiedy Bard podchodzi do dzwonka, podnosi go, zyskując 24% prędkości ruchu (kumuluje się maks. 10 razy) poza walką na 20 sek. oraz @f1@ pkt. doświadczenia i przywracając sobie 12% maks. many.\nBard przyciąga do siebie Meepa co @f5@ sek. (maks. @f4@). Ataki Barda zużywają Meepa, zadając dodatkowo obrażenia magiczne równe 30 (+50% mocy umiejętności) pkt. + 6 pkt. za każde 5 dzwonków. Dodatkowo ataki nakładają efekty zależne od zgromadzonych dzwonków.",
+                    "markup": "Bard przyciąga <font color='#cccc00'>dzwonki</font>, które pojawiają się na mapie losowo. Kiedy Bard podchodzi do <font color='#cccc00'>dzwonka</font>, podnosi go, zyskując <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> prędkości ruchu</speed> (kumuluje się maks. <number of=\"MaxSpeedStacks\">10</number> razy) poza walką na <number of=\"SpeedStackDuration\">20</number> sek. oraz @f1@ pkt. doświadczenia i przywracając sobie <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> maks. many</scaleMana>.<br><br>Bard przyciąga do siebie <font color='#FF9900'>Meepa</font> co @f5@ sek. (maks. @f4@). Ataki Barda zużywają <font color='#FF9900'>Meepa</font>, zadając dodatkowo <magicDamage>obrażenia magiczne równe <number of=\"MeepDamageNoChime\">30 (+50% mocy umiejętności)</number> pkt. + <number of=\"DamagePerCheckpoint\">6</number> pkt. za każde <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>dzwonków</font></magicDamage>. Dodatkowo ataki nakładają efekty zależne od zgromadzonych <font color='#cccc00'>dzwonków</font>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% mocy umiejętności",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard przyciąga dzwonki, które pojawiają się na mapie losowo. Kiedy Bard podchodzi do dzwonka, podnosi go, zyskując 24% prędkości ruchu (kumuluje się maks. 10 razy) poza walką na 20 sek. oraz @f1@ pkt. doświadczenia i przywracając sobie 12% maks. many.\nBard przyciąga do siebie Meepa co @f5@ sek. (maks. @f4@). Ataki Barda zużywają Meepa, zadając dodatkowo obrażenia magiczne równe 30 (+50% mocy umiejętności) pkt. + 6 pkt. za każde 5 dzwonków. Dodatkowo ataki nakładają efekty zależne od zgromadzonych dzwonków.",
+                    "markup": "Bard przyciąga <font color='#cccc00'>dzwonki</font>, które pojawiają się na mapie losowo. Kiedy Bard podchodzi do <font color='#cccc00'>dzwonka</font>, podnosi go, zyskując <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> prędkości ruchu</speed> (kumuluje się maks. <number of=\"MaxSpeedStacks\">10</number> razy) poza walką na <number of=\"SpeedStackDuration\">20</number> sek. oraz @f1@ pkt. doświadczenia i przywracając sobie <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> maks. many</scaleMana>.<br><br>Bard przyciąga do siebie <font color='#FF9900'>Meepa</font> co @f5@ sek. (maks. @f4@). Ataki Barda zużywają <font color='#FF9900'>Meepa</font>, zadając dodatkowo <magicDamage>obrażenia magiczne równe <number of=\"MeepDamageNoChime\">30 (+50% mocy umiejętności)</number> pkt. + <number of=\"DamagePerCheckpoint\">6</number> pkt. za każde <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>dzwonków</font></magicDamage>. Dodatkowo ataki nakładają efekty zależne od zgromadzonych <font color='#cccc00'>dzwonków</font>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseMeepSpawnCD": [
+                            5
+                        ],
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "DamagePerCheckpoint": [
+                            10
+                        ],
+                        "MeepAPRatio": [
+                            0.67
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+67% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "67% mocy umiejętności",
+                                    "values": [
+                                        0.67
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard przyciąga dzwonki, które pojawiają się na mapie losowo. Kiedy Bard podchodzi do dzwonka, podnosi go, zyskując 24% prędkości ruchu (kumuluje się maks. 10 razy) poza walką na 20 sek. oraz @f1@ pkt. doświadczenia i przywracając sobie 12% maks. many.\nBard przyciąga do siebie Meepa co @f5@ sek. (maks. @f4@). Ataki Barda zużywają Meepa, zadając dodatkowo obrażenia magiczne równe 30 (+67% mocy umiejętności) pkt. + 10 pkt. za każde 3 dzwonków. Dodatkowo ataki nakładają efekty zależne od zgromadzonych dzwonków.",
+                    "markup": "Bard przyciąga <font color='#cccc00'>dzwonki</font>, które pojawiają się na mapie losowo. Kiedy Bard podchodzi do <font color='#cccc00'>dzwonka</font>, podnosi go, zyskując <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> prędkości ruchu</speed> (kumuluje się maks. <number of=\"MaxSpeedStacks\">10</number> razy) poza walką na <number of=\"SpeedStackDuration\">20</number> sek. oraz @f1@ pkt. doświadczenia i przywracając sobie <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> maks. many</scaleMana>.<br><br>Bard przyciąga do siebie <font color='#FF9900'>Meepa</font> co @f5@ sek. (maks. @f4@). Ataki Barda zużywają <font color='#FF9900'>Meepa</font>, zadając dodatkowo <magicDamage>obrażenia magiczne równe <number of=\"MeepDamageNoChime\">30 (+67% mocy umiejętności)</number> pkt. + <number of=\"DamagePerCheckpoint\">10</number> pkt. za każde <number of=\"TooltipChimeDamageCheckpoint\">3</number> <font color='#cccc00'>dzwonków</font></magicDamage>. Dodatkowo ataki nakładają efekty zależne od zgromadzonych <font color='#cccc00'>dzwonków</font>."
+                },
+                "URF": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard przyciąga dzwonki, które pojawiają się na mapie losowo. Kiedy Bard podchodzi do dzwonka, podnosi go, zyskując 24% prędkości ruchu (kumuluje się maks. 10 razy) poza walką na 20 sek. oraz @f1@ pkt. doświadczenia i przywracając sobie 12% maks. many.\nBard przyciąga do siebie Meepa co @f5@ sek. (maks. @f4@). Ataki Barda zużywają Meepa, zadając dodatkowo obrażenia magiczne równe 30 (+40% mocy umiejętności) pkt. + 6 pkt. za każde 2 dzwonków. Dodatkowo ataki nakładają efekty zależne od zgromadzonych dzwonków.",
+                    "markup": "Bard przyciąga <font color='#cccc00'>dzwonki</font>, które pojawiają się na mapie losowo. Kiedy Bard podchodzi do <font color='#cccc00'>dzwonka</font>, podnosi go, zyskując <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> prędkości ruchu</speed> (kumuluje się maks. <number of=\"MaxSpeedStacks\">10</number> razy) poza walką na <number of=\"SpeedStackDuration\">20</number> sek. oraz @f1@ pkt. doświadczenia i przywracając sobie <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> maks. many</scaleMana>.<br><br>Bard przyciąga do siebie <font color='#FF9900'>Meepa</font> co @f5@ sek. (maks. @f4@). Ataki Barda zużywają <font color='#FF9900'>Meepa</font>, zadając dodatkowo <magicDamage>obrażenia magiczne równe <number of=\"MeepDamageNoChime\">30 (+40% mocy umiejętności)</number> pkt. + <number of=\"DamagePerCheckpoint\">6</number> pkt. za każde <number of=\"TooltipChimeDamageCheckpoint\">2</number> <font color='#cccc00'>dzwonków</font></magicDamage>. Dodatkowo ataki nakładają efekty zależne od zgromadzonych <font color='#cccc00'>dzwonków</font>."
+                }
+            },
+            "live": [
+                "f1",
+                "f5",
+                "f4",
+                "f2"
+            ],
+            "missiles": [
+                {
+                    "spell": "BardPChimePickupLinesMissile",
+                    "movement": "time",
+                    "travelTime": 0.25,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "BardPSpiritMissile",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "BardQ",
+            "name": "Kosmiczne Uwiązanie",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Bard wystrzeliwuje pocisk, który spowalnia pierwszego trafionego wroga, a następnie leci dalej. Jeżeli trafi w ścianę, ogłusza pierwszy cel. Jeżeli trafi w drugiego wroga, ogłusza oba cele.",
+            "description": "Bard wystrzeliwuje pocisk energii, który zadaje 80/125/170/215/260 (+100% mocy umiejętności) pkt. obrażeń magicznych dwóm pierwszym trafionym wrogom. Pierwszy trafiony cel zostaje spowolniony o 60% na 1/1.2/1.4/1.6/1.8 sek.\nJeżeli pocisk trafi innego wroga lub ścianę, wszyscy trafieni wrogowie zostają ogłuszeni na 1/1.2/1.4/1.6/1.8 sek.",
+            "markup": "Bard wystrzeliwuje pocisk energii, który zadaje <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> dwóm pierwszym trafionym wrogom. Pierwszy trafiony cel zostaje <status>spowolniony</status> o <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> na <number of=\"SlowDuration\">1/1.2/1.4/1.6/1.8</number> sek.<br><br>Jeżeli pocisk trafi innego wroga lub ścianę, wszyscy trafieni wrogowie zostają <status>ogłuszeni</status> na <number of=\"StunDuration\">1/1.2/1.4/1.6/1.8</number> sek.<br>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Czas działania spowolnienia",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "Czas działania ogłuszenia",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ],
+                "StunDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "Bard wystrzeliwuje pocisk energii, który zadaje 80/125/170/215/260 (+100% mocy umiejętności) pkt. obrażeń magicznych dwóm pierwszym trafionym wrogom. Pierwszy trafiony cel zostaje spowolniony o 60% na 1.6/1.7/1.8/1.9/2 sek.\nJeżeli pocisk trafi innego wroga lub ścianę, wszyscy trafieni wrogowie zostają ogłuszeni na 1.6/1.7/1.8/1.9/2 sek.",
+                    "markup": "Bard wystrzeliwuje pocisk energii, który zadaje <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> dwóm pierwszym trafionym wrogom. Pierwszy trafiony cel zostaje <status>spowolniony</status> o <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> na <number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number> sek.<br><br>Jeżeli pocisk trafi innego wroga lub ścianę, wszyscy trafieni wrogowie zostają <status>ogłuszeni</status> na <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number> sek.<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "Bard wystrzeliwuje pocisk energii, który zadaje 80/125/170/215/260 (+100% mocy umiejętności) pkt. obrażeń magicznych dwóm pierwszym trafionym wrogom. Pierwszy trafiony cel zostaje spowolniony o 60% na 1.6/1.7/1.8/1.9/2 sek.\nJeżeli pocisk trafi innego wroga lub ścianę, wszyscy trafieni wrogowie zostają ogłuszeni na 1.6/1.7/1.8/1.9/2 sek.",
+                    "markup": "Bard wystrzeliwuje pocisk energii, który zadaje <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> dwóm pierwszym trafionym wrogom. Pierwszy trafiony cel zostaje <status>spowolniony</status> o <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> na <number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number> sek.<br><br>Jeżeli pocisk trafi innego wroga lub ścianę, wszyscy trafieni wrogowie zostają <status>ogłuszeni</status> na <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number> sek.<br>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BardQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "BardQMissile2",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BardW",
+            "name": "Ołtarz Opiekuna",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_w.png",
+            "ranks": 5,
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18
+            ],
+            "range": [
+                800
+            ],
+            "summary": "Tworzy uzdrawiający ołtarz, który wzmacnia się po chwili. Znika po uzdrowieniu i przyspieszeniu pierwszego sojusznika, który go dotknie.",
+            "description": "Bard tworzy ołtarz zdrowia zapewniający 20/22.5/25/27.5/30% (+6% / 100 mocy umiejętności) jedn. prędkości ruchu zanikającej w ciągu 1.5 sek. i przywraca co najmniej 25/50/75/100/125 (+40% mocy umiejętności) pkt. zdrowia pierwszemu sojusznikowi, który przez niego przejdzie. Ołtarz rozwija się i przywraca 50/87.5/125/162.5/200 (+70% mocy umiejętności) pkt. zdrowia, jeśli utrzyma się przez przynajmniej 5 sek.\nBard może postawić do 3 ołtarzy w tym samym czasie. Ołtarz ulegnie zniszczeniu, jeżeli przejdzie przez niego wrogi bohater.\nLiczba ładunków umiejętności: 2\nLiczba obecnie umieszczonych ołtarzy: @f1@/@f2@",
+            "markup": "Bard tworzy ołtarz zdrowia zapewniający <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 mocy umiejętności)</number> jedn. prędkości ruchu</speed> zanikającej w ciągu <number of=\"MoveSpeed_Duration\">1.5</number> sek. i przywraca co najmniej <healing><number of=\"InitialHeal\">25/50/75/100/125 (+40% mocy umiejętności)</number> pkt. zdrowia</healing> pierwszemu sojusznikowi, który przez niego przejdzie. Ołtarz rozwija się i przywraca <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+70% mocy umiejętności)</number> pkt. zdrowia</healing>, jeśli utrzyma się przez przynajmniej <number of=\"ChargeupTime\">5</number> sek.<br><br>Bard może postawić do <number of=\"MaxPacks\">3</number> ołtarzy w tym samym czasie. Ołtarz ulegnie zniszczeniu, jeżeli przejdzie przez niego wrogi bohater.<br><br>Liczba ładunków umiejętności: <number of=\"Ammo_Limit\">2</number><br><br>Liczba obecnie umieszczonych ołtarzy: @f1@/@f2@",
+            "levelUp": [
+                {
+                    "name": "Podstawowe leczenie",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Maksymalne leczenie",
+                    "text": "50/87.5/125/162.5/200"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio_Max": [
+                    0.7
+                ],
+                "APRatio_Min": [
+                    0.4
+                ],
+                "Ammo_Cooldown": [
+                    18
+                ],
+                "Ammo_Limit": [
+                    2
+                ],
+                "ChargeupTime": [
+                    5
+                ],
+                "HealingMult": [
+                    1
+                ],
+                "MaxPacks": [
+                    3
+                ],
+                "MaximumHeal": [
+                    50,
+                    87.5,
+                    125,
+                    162.5,
+                    200
+                ],
+                "MinimumHeal": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "MoveSpeed_Base": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "MoveSpeed_Duration": [
+                    1.5
+                ],
+                "MoveSpeed_Ratio": [
+                    0.0006
+                ]
+            },
+            "formulas": {
+                "Calc_MoveSpeed": {
+                    "text": "20/22.5/25/27.5/30% (+6% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.225,
+                                0.25,
+                                0.275,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 mocy umiejętności",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                },
+                "InitialHeal": {
+                    "text": "25/50/75/100/125 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxHeal": {
+                    "text": "50/87.5/125/162.5/200 (+70% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                87.5,
+                                125,
+                                162.5,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% mocy umiejętności",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% mocy umiejętności",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% mocy umiejętności",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard tworzy ołtarz zdrowia zapewniający 20/22.5/25/27.5/30% (+6% / 100 mocy umiejętności) jedn. prędkości ruchu zanikającej w ciągu 1.5 sek. i przywraca co najmniej 25/50/75/100/125 (+60% mocy umiejętności) pkt. zdrowia pierwszemu sojusznikowi, który przez niego przejdzie. Ołtarz rozwija się i przywraca 50/87.5/125/162.5/200 (+90% mocy umiejętności) pkt. zdrowia, jeśli utrzyma się przez przynajmniej 5 sek.\nBard może postawić do 3 ołtarzy w tym samym czasie. Ołtarz ulegnie zniszczeniu, jeżeli przejdzie przez niego wrogi bohater.\nLiczba ładunków umiejętności: 2\nLiczba obecnie umieszczonych ołtarzy: @f1@/@f2@",
+                    "markup": "Bard tworzy ołtarz zdrowia zapewniający <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 mocy umiejętności)</number> jedn. prędkości ruchu</speed> zanikającej w ciągu <number of=\"MoveSpeed_Duration\">1.5</number> sek. i przywraca co najmniej <healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% mocy umiejętności)</number> pkt. zdrowia</healing> pierwszemu sojusznikowi, który przez niego przejdzie. Ołtarz rozwija się i przywraca <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% mocy umiejętności)</number> pkt. zdrowia</healing>, jeśli utrzyma się przez przynajmniej <number of=\"ChargeupTime\">5</number> sek.<br><br>Bard może postawić do <number of=\"MaxPacks\">3</number> ołtarzy w tym samym czasie. Ołtarz ulegnie zniszczeniu, jeżeli przejdzie przez niego wrogi bohater.<br><br>Liczba ładunków umiejętności: <number of=\"Ammo_Limit\">2</number><br><br>Liczba obecnie umieszczonych ołtarzy: @f1@/@f2@"
+                },
+                "CHERRY": {
+                    "values": {
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "ChargeupTime": [
+                            2.5
+                        ],
+                        "HealingMult": [
+                            2
+                        ],
+                        "MaxPacks": [
+                            33
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.0008
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "20/22.5/25/27.5/30% (+8% / 100 mocy umiejętności)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.225,
+                                        0.25,
+                                        0.275,
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 mocy umiejętności",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "50/100/150/200/250 (+80% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% mocy umiejętności",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "100/175/250/325/400 (+140% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        175,
+                                        250,
+                                        325,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% mocy umiejętności",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard tworzy ołtarz zdrowia zapewniający 20/22.5/25/27.5/30% (+8% / 100 mocy umiejętności) jedn. prędkości ruchu zanikającej w ciągu 1.5 sek. i przywraca co najmniej 50/100/150/200/250 (+80% mocy umiejętności) pkt. zdrowia pierwszemu sojusznikowi, który przez niego przejdzie. Ołtarz rozwija się i przywraca 100/175/250/325/400 (+140% mocy umiejętności) pkt. zdrowia, jeśli utrzyma się przez przynajmniej 2.5 sek.\nBard może postawić do 33 ołtarzy w tym samym czasie. Ołtarz ulegnie zniszczeniu, jeżeli przejdzie przez niego wrogi bohater.\nLiczba ładunków umiejętności: 2\nLiczba obecnie umieszczonych ołtarzy: @f1@/@f2@",
+                    "markup": "Bard tworzy ołtarz zdrowia zapewniający <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+8% / 100 mocy umiejętności)</number> jedn. prędkości ruchu</speed> zanikającej w ciągu <number of=\"MoveSpeed_Duration\">1.5</number> sek. i przywraca co najmniej <healing><number of=\"InitialHeal\">50/100/150/200/250 (+80% mocy umiejętności)</number> pkt. zdrowia</healing> pierwszemu sojusznikowi, który przez niego przejdzie. Ołtarz rozwija się i przywraca <healing><number of=\"MaxHeal\">100/175/250/325/400 (+140% mocy umiejętności)</number> pkt. zdrowia</healing>, jeśli utrzyma się przez przynajmniej <number of=\"ChargeupTime\">2.5</number> sek.<br><br>Bard może postawić do <number of=\"MaxPacks\">33</number> ołtarzy w tym samym czasie. Ołtarz ulegnie zniszczeniu, jeżeli przejdzie przez niego wrogi bohater.<br><br>Liczba ładunków umiejętności: <number of=\"Ammo_Limit\">2</number><br><br>Liczba obecnie umieszczonych ołtarzy: @f1@/@f2@"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "MoveSpeed_Base": [
+                            0.25,
+                            0.275,
+                            0.3,
+                            0.325,
+                            0.35
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.00075
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "25/27.5/30/32.5/35% (+7.5% / 100 mocy umiejętności)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7.5% / 100 mocy umiejętności",
+                                    "values": [
+                                        0.00075
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% mocy umiejętności",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% mocy umiejętności",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard tworzy ołtarz zdrowia zapewniający 25/27.5/30/32.5/35% (+7.5% / 100 mocy umiejętności) jedn. prędkości ruchu zanikającej w ciągu 1.5 sek. i przywraca co najmniej 25/50/75/100/125 (+60% mocy umiejętności) pkt. zdrowia pierwszemu sojusznikowi, który przez niego przejdzie. Ołtarz rozwija się i przywraca 50/87.5/125/162.5/200 (+90% mocy umiejętności) pkt. zdrowia, jeśli utrzyma się przez przynajmniej 5 sek.\nBard może postawić do 3 ołtarzy w tym samym czasie. Ołtarz ulegnie zniszczeniu, jeżeli przejdzie przez niego wrogi bohater.\nLiczba ładunków umiejętności: 2\nLiczba obecnie umieszczonych ołtarzy: @f1@/@f2@",
+                    "markup": "Bard tworzy ołtarz zdrowia zapewniający <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+7.5% / 100 mocy umiejętności)</number> jedn. prędkości ruchu</speed> zanikającej w ciągu <number of=\"MoveSpeed_Duration\">1.5</number> sek. i przywraca co najmniej <healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% mocy umiejętności)</number> pkt. zdrowia</healing> pierwszemu sojusznikowi, który przez niego przejdzie. Ołtarz rozwija się i przywraca <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% mocy umiejętności)</number> pkt. zdrowia</healing>, jeśli utrzyma się przez przynajmniej <number of=\"ChargeupTime\">5</number> sek.<br><br>Bard może postawić do <number of=\"MaxPacks\">3</number> ołtarzy w tym samym czasie. Ołtarz ulegnie zniszczeniu, jeżeli przejdzie przez niego wrogi bohater.<br><br>Liczba ładunków umiejętności: <number of=\"Ammo_Limit\">2</number><br><br>Liczba obecnie umieszczonych ołtarzy: @f1@/@f2@"
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BardE",
+            "name": "Magiczna Podróż",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20.5,
+                19,
+                17.5,
+                16
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Bard otwiera portal w pobliskim terenie. Sojusznicy i przeciwnicy mogą udać się nim w podróż w jedną stronę.",
+            "description": "Bard otwiera jednostronny portal przez teren. Portal utrzymuje się przez 10 sek. Każdy bohater może wejść do portalu, stając przy jego wejściu.",
+            "details": "Sojusznicy przemieszczają się o 33% szybciej niż wrogowie.",
+            "markup": "Bard otwiera jednostronny portal przez teren. Portal utrzymuje się przez <number of=\"DoorDuration\">10</number> sek. Każdy bohater może wejść do portalu, stając przy jego wejściu.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "22/20.5/19/17.5/16"
+                }
+            ],
+            "values": {
+                "BaseTravelSpeed": [
+                    900
+                ],
+                "DoorDuration": [
+                    10
+                ],
+                "FriendlyMovementBonusPercentage": [
+                    33
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "FriendlyMovementBonusPercentage": [
+                            50
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "terrainLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BardR",
+            "name": "Zmiana Przeznaczenia",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3400
+            ],
+            "summary": "Bard wystrzeliwuje energię duchową we wskazane miejsce, która umieszcza wszystkie jednostki i wieże w inercji na krótki czas.",
+            "description": "Bard ciska magiczną energią, chroniąc dany obszar i umieszczając wszystkie znajdujące się na nim jednostki oraz budowle w inercji na 2.5 sek.",
+            "details": "Jednostki będące pod wpływem inercji nie mogą się ruszać i wykonywać czynności, są niewrażliwe oraz nie można ich obrać za cel.",
+            "markup": "Bard ciska magiczną energią, chroniąc dany obszar i umieszczając wszystkie znajdujące się na nim jednostki oraz budowle w inercji na <number of=\"RStasisDuration\">2.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "RStasisDuration": [
+                    2.5
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BardRMissileFixedTravelTime",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange1",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange2",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange3",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange4",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange5",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3400
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Kontrola tłumu",
+        "Mobilny"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02123
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BardBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BardCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,663 @@
+{
+    "id": 60031,
+    "alias": "Jade_Chogath",
+    "name": "Cho'Gath",
+    "title": "Quái Vật Hư Không",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60031.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 58.3,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.44,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 520,
+        "healthPerLevel": 80,
+        "healthRegen": 1.67,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 245,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ChogathPassive",
+            "name": "Thú Ăn Thịt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_tailspike.png",
+            "ranks": 1,
+            "summary": "Bất cứ khi nào Cho'Gath tiêu diệt một đơn vị, hắn được hồi lại Máu và Năng Lượng. Giá trị này gia tăng dựa trên cấp của Cho'Gath.",
+            "description": "Tiêu diệt một kẻ địch sẽ được phục hồi lại 20–71 (Cấp độ 1–18) Máu và 3.5–7.75 (Cấp độ 1–18) Năng Lượng.",
+            "markup": "Tiêu diệt một kẻ địch sẽ được phục hồi lại <healing><number of=\"{c25901d3}\">20–71 (Cấp độ 1–18)</number> Máu</healing> và <scaleMana><number of=\"{938b1fc2}\">3.5–7.75 (Cấp độ 1–18)</number> Năng Lượng.</scaleMana>",
+            "formulas": {
+                "{938b1fc2}": {
+                    "text": "3.5–7.75 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3.5,
+                                3.75,
+                                4,
+                                4.25,
+                                4.5,
+                                4.75,
+                                5,
+                                5.25,
+                                5.5,
+                                5.75,
+                                6,
+                                6.25,
+                                6.5,
+                                6.75,
+                                7,
+                                7.25,
+                                7.5,
+                                7.75
+                            ]
+                        }
+                    ]
+                },
+                "{c25901d3}": {
+                    "text": "20–71 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                41,
+                                44,
+                                47,
+                                50,
+                                53,
+                                56,
+                                59,
+                                62,
+                                65,
+                                68,
+                                71
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ChogathQ",
+            "name": "Rạn Nứt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_spikeslam.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Năng Lượng",
+            "range": [
+                950
+            ],
+            "summary": "Tạo một vụ địa chấn tại vị trí mục tiêu, tung kẻ địch lên không, gây sát thương và làm chậm.",
+            "description": "Cho'Gath làm rung chuyển mặt đất, Hất Tung kẻ địch trong 1 giây, gây 80/135/190/245/305 (+100% SMPT) sát thương phép và Làm Chậm chúng đi 60% trong 3 giây.",
+            "markup": "Cho'Gath làm rung chuyển mặt đất, <status>Hất Tung</status> kẻ địch trong <number of=\"KnockUpDuration\">1</number> giây, gây <magicDamage><number of=\"TotalDamage\">80/135/190/245/305 (+100% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> chúng đi <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> trong <number of=\"SlowDuration\">3</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/135/190/245/305"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    305
+                ],
+                "KnockUpDuration": [
+                    1
+                ],
+                "KnockupDelay": [
+                    0.625
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/305 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                305
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.672,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ChogathW",
+            "name": "Tiếng Gầm Hoang Dã",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_feralscream.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Năng Lượng",
+            "range": [
+                300
+            ],
+            "summary": "Cho'Gath phóng thích một luồng sóng âm theo hình nón, gây sát thương phép và làm câm lặng kẻ địch trong vài giây.",
+            "description": "Cho'Gath gầm thét, làm Câm Lặng kẻ địch trong 1.5/1.75/2/2.25/2.5 giây và gây 75/125/175/225/275 (+70% SMPT) sát thương phép.",
+            "markup": "Cho'Gath gầm thét, làm <status>Câm Lặng</status> kẻ địch trong <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number> giây và gây <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+70% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Thời gian Câm lặng",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.64166665,
+            "castRange": [
+                300
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ChogathE",
+            "name": "Phóng Gai",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_chitinousexoplates.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "Không Tiêu hao",
+            "recharge": [
+                6
+            ],
+            "range": [
+                40
+            ],
+            "summary": "Đòn đánh của Cho'Gath phun ra gai nhọn, gây sát thương lên tất cả kẻ địch trước mặt.",
+            "description": "Bật/tắt: Các đòn đánh của Cho'Gath phóng ra gai nhọn, gây 20/35/50/65/80 (+30% SMPT) sát thương phép.",
+            "details": "Độ rộng của Phóng Gai tăng theo kích thước của Cho'Gath.",
+            "markup": "<toggle>Bật/tắt:</toggle> Các đòn đánh của Cho'Gath phóng ra gai nhọn, gây <magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+30% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "20/35/50/65/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_ChogathEMissile",
+                    "speed": 1475,
+                    "width": 170,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile2",
+                    "speed": 1475,
+                    "width": 185,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile3",
+                    "speed": 1475,
+                    "width": 190,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile4",
+                    "speed": 1475,
+                    "width": 205,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile5",
+                    "speed": 1475,
+                    "width": 220,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile6",
+                    "speed": 1475,
+                    "width": 235,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                40
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ChogathR",
+            "name": "Xơi Tái",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_feast.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                175
+            ],
+            "summary": "Ngoạm một đơn vị địch, gây sát thương chuẩn cực lớn. Nếu mục tiêu bị hạ, Cho'Gath tăng kích thước và Máu tối đa (tối đa 6 cộng dồn). Cho'Gath sẽ mất một nửa số cộng dồn khi bị hạ gục.",
+            "description": "Cho'Gath ngấu nghiến kẻ địch, gây 300/475/650 (+70% SMPT) sát thương chuẩn lên tướng địch hoặc 1000 (+70% SMPT) lên lính hoặc quái rừng. Nếu mục tiêu bị hạ gục, Cho'Gath nhận 1 cộng dồn, khiến nó tăng kích thước và nhận thêm 90/120/150 Máu tối đa (tối đa 6 cộng dồn). Mất một nửa cộng dồn khi bị tiêu diệt.",
+            "markup": "Cho'Gath ngấu nghiến kẻ địch, gây <trueDamage><number of=\"RDamage\">300/475/650 (+70% SMPT)</number> sát thương chuẩn</trueDamage> lên tướng địch hoặc <trueDamage><number of=\"RMonsterDamage\">1000 (+70% SMPT)</number></trueDamage> lên lính hoặc quái rừng. Nếu mục tiêu bị hạ gục, Cho'Gath nhận 1 cộng dồn, khiến nó tăng kích thước và nhận thêm <healing><number of=\"RHealthPerStack\">90/120/150</number> Máu tối đa</healing> (tối đa 6 cộng dồn). Mất một nửa cộng dồn khi bị tiêu diệt.",
+            "levelUp": [
+                {
+                    "name": "Sát thương lên tướng",
+                    "text": "300/475/650"
+                },
+                {
+                    "name": "Máu mỗi cộng dồn",
+                    "text": "90/120/150"
+                }
+            ],
+            "values": {
+                "MaxBonusAttackRange": [
+                    75
+                ],
+                "MaxStacks": [
+                    6
+                ],
+                "RAPRatio": [
+                    0.7
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ],
+                "RBaseMonsterDamage": [
+                    1000
+                ],
+                "RHealthPerStack": [
+                    90,
+                    120,
+                    150
+                ],
+                "RMonsterAPRatio": [
+                    0.7
+                ],
+                "SizePerStack": [
+                    0.07,
+                    0.11,
+                    0.15
+                ]
+            },
+            "formulas": {
+                "RDamage": {
+                    "text": "300/475/650 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "RMonsterDamage": {
+                    "text": "1000 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                175
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Chống Chịu",
+        "Khống Chế"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ChogathBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ChogathCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ChogathBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1261 @@
+{
+    "id": 136,
+    "alias": "AurelionSol",
+    "name": "Aurelion Sol",
+    "title": "o Forjador de Estrelas",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 530,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 0,
+        "selectionRadius": 150
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AurelionSolPassive",
+            "name": "Criador Cósmico",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolp.png",
+            "ranks": 1,
+            "summary": "As Habilidades de dano de Aurelion Sol reduzem inimigos a acúmulos de Poeira Estelar, melhorando permanentemente cada uma das Habilidades dele.",
+            "description": "As habilidades de dano de Aurelion Sol reduzem inimigos a acúmulos de Poeira Estelar, melhorando as habilidades dele.\n• Sopro de Luz: explosões causam 0.031% por acúmulo da Vida máxima como Dano Mágico adicional\n• Voo Astral: @f2.1@% de distância aumentada.\n• Singularidade: @f3.1@% de área aumentada e 0.026 por acúmulo de limiar de execução adicional.\n• Estrela Cadente e Os Céus Caem: @f4.1@% de área aumentada.\nPoeira Estelar já obtida por Aurelion Sol: @f1@",
+            "markup": "As habilidades de dano de Aurelion Sol reduzem inimigos a acúmulos de <font color='#3458eb'>Poeira Estelar</font>, melhorando as habilidades dele.<li><spellName>Sopro de Luz</spellName>: explosões causam <magicDamage><number of=\"QPassiveScaling\" times=\"100\" unit=\"%\">0.031% por acúmulo</number> da Vida máxima como Dano Mágico adicional</magicDamage></li><li><spellName>Voo Astral</spellName>: @f2.1@% de distância aumentada.</li><li><spellName>Singularidade</spellName>: @f3.1@% de área aumentada e <scaleHealth><number of=\"EPassiveScalingExecute\">0.026 por acúmulo</number></scaleHealth> de limiar de execução adicional.</li><li><spellName>Estrela Cadente e Os Céus Caem</spellName>: @f4.1@% de área aumentada.</li><br><rules><font color='#3458eb'>Poeira Estelar</font> já obtida por Aurelion Sol: <font color='#3458eb'>@f1@</font></rules>",
+            "values": {
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ]
+            },
+            "formulas": {
+                "EPassiveScalingExecute": {
+                    "text": "0.026 por acúmulo",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.026 por acúmulo",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteHealthThreshold": {
+                    "text": "5% Vida máxima do alvo (+0.026% Vida máxima do alvo por acúmulo)",
+                    "parts": [
+                        {
+                            "by": "stacks*target's health",
+                            "text": "0.026% Vida máxima do alvo por acúmulo",
+                            "values": [
+                                0.00026
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "5% Vida máxima do alvo",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QPassiveScaling": {
+                    "text": "0.031% por acúmulo",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% por acúmulo",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1",
+                "f3.1",
+                "f4.1",
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AurelionSolQ",
+            "name": "Sopro de Luz",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolq.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 de Mana por segundo",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol canaliza seu hálito de dragão por alguns segundos, causando dano ao primeiro inimigo atingido e espalhando dano reduzido a inimigos próximos. O hálito causará dano adicional para cada segundo que for canalizado diretamente em um inimigo, ficando mais forte à medida que coleta mais Poeira Estelar. Essa habilidade coleta Poeira Estelar se o alvo for um Campeão.",
+            "description": "Aurelion Sol dispara fogo estelar por até 3.25/3.25/3.25/3.25/9999s, causando 45/60/75/90/105 (+55% PdH) de Dano Mágico por segundo ao primeiro inimigo atingido e 50% do dano aos inimigos próximos.\nCada segundo completo do disparo que atingir o mesmo inimigo causará uma explosão de 60/70/80/90/100 (+30% PdH) de Dano Mágico mais 0.031% por acúmulo da Vida máxima como Dano Mágico, além de absorver 2 de Poeira Estelar se for um Campeão.",
+            "details": "O alcance é de 750–920 (Nível 1–18).\nCancelar a Habilidade dentro de 0,25s de conjuração a deixará indisponível por 1s.\nO Custo de Mana mínimo é de 30/35/40/45/50 por conjuração.\nO dano percentual causa um máximo de 300 de Dano Mágico a monstros da selva.",
+            "markup": "Aurelion Sol dispara fogo estelar por até <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number>s, causando <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% PdH)</number> de Dano Mágico</magicDamage> por segundo ao primeiro inimigo atingido e <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> do dano aos inimigos próximos.<br><br>Cada segundo completo do disparo que atingir o mesmo inimigo causará uma explosão de <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% PdH)</number> de Dano Mágico</magicDamage> mais <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% por acúmulo</number> da Vida máxima como Dano Mágico</magicDamage>, além de absorver <font color='#3458eb'><number of=\"QMassStolen\">2</number> de Poeira Estelar</font> se for um Campeão.",
+            "levelUp": [
+                {
+                    "name": "Custo de Mana",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Dano por segundo",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Dano da explosão",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Duração máxima da canalização",
+                    "text": "3.25/3.25/3.25/3.25/9999"
+                }
+            ],
+            "values": {
+                "AOEModifier": [
+                    0.5
+                ],
+                "APPerSecond": [
+                    0.55
+                ],
+                "AngularDegreesPerSec": [
+                    180
+                ],
+                "BeamSegments": [
+                    6
+                ],
+                "BeamWidth": [
+                    140
+                ],
+                "BurstAPRatio": [
+                    0.3
+                ],
+                "BurstAfter": [
+                    1
+                ],
+                "DistancePerMass": [
+                    0.375
+                ],
+                "ManaCostPerSecond": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MaxChannelDuration": [
+                    3.25,
+                    3.25,
+                    3.25,
+                    3.25,
+                    9999
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "QMassStolen": [
+                    2
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ],
+                "RankBurstDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "RankDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "WProcCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BurstBonusTrueDamageToChamps": {
+                    "text": "0.031% por acúmulo",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% por acúmulo",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                },
+                "BurstDamage": {
+                    "text": "60/70/80/90/100 (+30% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PdH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "45/60/75/90/105 (+55% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PdH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "description": "Aurelion Sol dispara fogo estelar por até 3.25/3.25/3.25/3.25/9999s, causando 45/60/75/90/105 (+55% PdH) de Dano Mágico por segundo ao primeiro inimigo atingido e 50% do dano aos inimigos próximos.\nCada segundo completo do disparo que atingir o mesmo inimigo causará uma explosão de 60/70/80/90/100 (+30% PdH) de Dano Mágico mais 0.031% por acúmulo da Vida máxima como Dano Mágico, além de absorver 4 de Poeira Estelar se for um Campeão.",
+                    "markup": "Aurelion Sol dispara fogo estelar por até <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number>s, causando <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% PdH)</number> de Dano Mágico</magicDamage> por segundo ao primeiro inimigo atingido e <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> do dano aos inimigos próximos.<br><br>Cada segundo completo do disparo que atingir o mesmo inimigo causará uma explosão de <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% PdH)</number> de Dano Mágico</magicDamage> mais <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% por acúmulo</number> da Vida máxima como Dano Mágico</magicDamage>, além de absorver <font color='#3458eb'><number of=\"QMassStolen\">4</number> de Poeira Estelar</font> se for um Campeão."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APPerSecond": [
+                            0.6
+                        ],
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecond": {
+                            "text": "45/60/75/90/105 (+60% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PdH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Aurelion Sol dispara fogo estelar por até 3.25/3.25/3.25/3.25/9999s, causando 45/60/75/90/105 (+60% PdH) de Dano Mágico por segundo ao primeiro inimigo atingido e 50% do dano aos inimigos próximos.\nCada segundo completo do disparo que atingir o mesmo inimigo causará uma explosão de 60/70/80/90/100 (+30% PdH) de Dano Mágico mais 0.031% por acúmulo da Vida máxima como Dano Mágico, além de absorver 4 de Poeira Estelar se for um Campeão.",
+                    "markup": "Aurelion Sol dispara fogo estelar por até <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number>s, causando <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+60% PdH)</number> de Dano Mágico</magicDamage> por segundo ao primeiro inimigo atingido e <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> do dano aos inimigos próximos.<br><br>Cada segundo completo do disparo que atingir o mesmo inimigo causará uma explosão de <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% PdH)</number> de Dano Mágico</magicDamage> mais <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% por acúmulo</number> da Vida máxima como Dano Mágico</magicDamage>, além de absorver <font color='#3458eb'><number of=\"QMassStolen\">4</number> de Poeira Estelar</font> se for um Campeão."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3.25
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AurelionSolW",
+            "name": "Voo Astral",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolw1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1500
+            ],
+            "summary": "Aurelion Sol voa sobre terrenos na direção-alvo. Enquanto estiver nesse estado, ele pode conjurar outras habilidades. Sopro de Luz não tem mais Tempo de Recarga ou duração máxima de canalização e causa dano aumentado durante o voo.\nO Tempo de Recarga restante de Voo Astral é reduzido sempre que um Campeão inimigo que sofreu dano recente de Aurelion Sol morre.\nPoeira Estelar aumenta o alcance máximo de Voo Astral.",
+            "description": "Aurelion Sol voa em uma direção. Durante o voo, Sopro de Luz não tem Tempo de Recarga nem duração máxima de canalização, e o dano fixo é aumentado em 8/9/10/11/12%.\nEliminações de Campeões em até 3s após causar dano a eles restituem 90% do Tempo de Recarga desta Habilidade.\nReconjuração: encerra o voo antecipadamente.",
+            "details": "Conjurar Sopro de Luz durante o voo reduz a velocidade em 50%.\nA velocidade de voo é de 340 (+100% Velocidade de Movimento).",
+            "markup": "Aurelion Sol voa em uma direção. Durante o voo, <spellName>Sopro de Luz</spellName> não tem Tempo de Recarga nem duração máxima de canalização, e o dano fixo é aumentado em <number of=\"TrueDamageBonus\" times=\"100\" unit=\"%\">8/9/10/11/12%</number>.<br><br>Eliminações de Campeões em até <number of=\"ResetWindow\">3</number>s após causar dano a eles restituem <number of=\"TooltipTakedownCooldownMultiplier\" unit=\"%\">90%</number> do Tempo de Recarga desta Habilidade.<br><br><recast>Reconjuração:</recast> encerra o voo antecipadamente.",
+            "levelUp": [
+                {
+                    "name": "Porcentagem de Dano Mágico adicional",
+                    "text": "8/9/10/11/12%"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "BaseCruiseMS": [
+                    340
+                ],
+                "BaseMS": [
+                    340
+                ],
+                "CD": [
+                    22,
+                    20.5,
+                    19,
+                    17.5,
+                    16
+                ],
+                "DistancePerMass": [
+                    7.5
+                ],
+                "FakeCastTime": [
+                    0.375
+                ],
+                "OverrideECastRange": [
+                    1100
+                ],
+                "ResetWindow": [
+                    3
+                ],
+                "TakedownCooldownMultiplier": [
+                    0.1
+                ],
+                "TooltipTakedownCooldownMultiplier": [
+                    90
+                ],
+                "TrueDamageBonus": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "340 (+100% Velocidade de Movimento)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Velocidade de Movimento",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{70212d39}": {
+                    "text": "170 (+50% Velocidade de Movimento)",
+                    "parts": [
+                        {
+                            "values": [
+                                170
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "50% Velocidade de Movimento",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{e3ddb2ca}": {
+                    "text": "0.8–1.2 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.823529,
+                                0.847059,
+                                0.870588,
+                                0.894118,
+                                0.917647,
+                                0.941176,
+                                0.964706,
+                                0.988235,
+                                1.01176,
+                                1.03529,
+                                1.05882,
+                                1.08235,
+                                1.10588,
+                                1.12941,
+                                1.15294,
+                                1.17647,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{ffd78035}": {
+                    "text": "340 (+100% Velocidade de Movimento)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Velocidade de Movimento",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.375,
+            "castRange": [
+                1500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AurelionSolE",
+            "name": "Singularidade",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsole.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol invoca um buraco negro, causando dano aos inimigos e puxando-os lentamente para o centro. A Habilidade concede Poeira Estelar sempre que um inimigo morre dentro do buraco negro e a cada segundo que um Campeão inimigo passar preso dentro dele. O centro do buraco negro executa inimigos que estiverem com a Vida abaixo de uma determinada porcentagem da Vida máxima. Poeira Estelar aumenta a área e o limiar de execução de Singularidade.",
+            "description": "Aurelion Sol invoca um buraco negro, causando 10/16/22/28/34 (+12/13/14/15/16% PdH) de Dano Mágico por segundo e Arrastando inimigos em direção ao centro por 5s. Inimigos no centro e com menos de 5% (+0.026% por acúmulo) de Vida máxima morrem instantaneamente.\nO buraco negro absorve Poeira Estelar quando inimigos morrem dentro dele e a cada segundo em que há Campeões inimigos dentro da área.",
+            "details": "O alcance de conjuração é de 750–920 (Nível 1–18).\nTropas e monstros da selva dentro da área ficam com 0 de Velocidade de Movimento.\nMonstros épicos não podem ser executados.\nAbsorve 1 de Poeira Estelar de Campeões por segundo.\nAbsorve Poeira Estelar de unidades que morrerem dentro do buraco negro:\n• Campeões: 2 de Poeira Estelar\n• Monstros épicos: 2 de Poeira Estelar\n• Monstros grandes: 2 de Poeira Estelar\n• Tropas de cerco: 2 de Poeira Estelar\n• Tropas e monstros pequenos: 1 de Poeira Estelar",
+            "markup": "Aurelion Sol invoca um buraco negro, causando <magicDamage><number of=\"DamagePerSecond\">10/16/22/28/34 (+12/13/14/15/16% PdH)</number> de Dano Mágico</magicDamage> por segundo e <status>Arrastando</status> inimigos em direção ao centro por <number of=\"Duration\">5</number>s. Inimigos no centro e com menos de <scaleHealth><number of=\"CurrentExecutionThreshold\" unit=\"%\">5% (+0.026% por acúmulo)</number> de Vida máxima</scaleHealth> morrem instantaneamente.<br><br>O buraco negro absorve <font color='#3458eb'>Poeira Estelar</font> quando inimigos morrem dentro dele e a cada segundo em que há Campeões inimigos dentro da área.",
+            "levelUp": [
+                {
+                    "name": "Dano por segundo",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "Total de Multiplicador de PdH",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ChampionCountBonus": [
+                    2
+                ],
+                "ChampionMassPerSecond": [
+                    1
+                ],
+                "DamageAPRatioTT": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageperSecondAPRatio": [
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15,
+                    0.16
+                ],
+                "Duration": [
+                    5
+                ],
+                "EpicMonsterCountBonus": [
+                    2
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "GravityIncPerBreakpoint": [
+                    0
+                ],
+                "GrowthBreakPoint": [
+                    1
+                ],
+                "InnerRadiusAreaPerStack": [
+                    180
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "LargeMinionCountBonus": [
+                    2
+                ],
+                "LargeMonsterCountBonus": [
+                    2
+                ],
+                "MinionMassDeath": [
+                    1
+                ],
+                "NonChampGravity": [
+                    300
+                ],
+                "OuterRadiusAreaPerStack": [
+                    900
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "StartingGravity": [
+                    150
+                ],
+                "StartingInnerRadius": [
+                    120
+                ],
+                "StartingRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "CurrentExecutionThreshold": {
+                    "text": "5 (+0.026 por acúmulo)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.026 por acúmulo",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "10/16/22/28/34 (+12/13/14/15/16% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                16,
+                                22,
+                                28,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12/13/14/15/16% PdH",
+                            "values": [
+                                0.12,
+                                0.13,
+                                0.14,
+                                0.15,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                },
+                "{57c521f0}": {
+                    "text": "150",
+                    "parts": [
+                        {
+                            "values": [
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{5dfac189}": {
+                    "text": "75625 (+286.48 por acúmulo)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 por acúmulo",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                },
+                "{7741d788}": {
+                    "text": "120/130/140/150 (Nível 1/6/7/8)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                120,
+                                120,
+                                120,
+                                120,
+                                130,
+                                140,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{94f76880}": {
+                    "text": "15125 (+57.3 por acúmulo)",
+                    "parts": [
+                        {
+                            "values": [
+                                15125
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "57.3 por acúmulo",
+                            "values": [
+                                57.2958
+                            ]
+                        }
+                    ]
+                },
+                "{b0a79c98}": {
+                    "text": "275 (+1 por acúmulo)",
+                    "parts": [
+                        {
+                            "values": [
+                                275
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 por acúmulo",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "ChampionCountBonus": [
+                            4
+                        ],
+                        "ChampionMassPerSecond": [
+                            2
+                        ],
+                        "LargeMinionCountBonus": [
+                            4
+                        ],
+                        "LargeMonsterCountBonus": [
+                            4
+                        ],
+                        "MinionMassDeath": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.2,
+            "missiles": [
+                {
+                    "spell": "AurelionSolE",
+                    "speed": 2500000,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AurelionSolR",
+            "name": "Estrela Cadente/Os Céus Caem",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolr1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Estrela Cadente: Aurelion Sol faz uma estrela cair na terra. O impacto causa Dano Mágico e atordoa inimigos, além de conceder Poeira Estelar a cada Campeão inimigo atingido. Coletar Poeira Estelar o suficiente faz a próxima Estrela Cadente de Aurelion Sol se tornar Os Céus Caem.\nOs Céus Caem: Aurelion Sol faz cair uma estrela gigante dos céus com zona de impacto e dano aumentados, além de arremessar ao ar os inimigos em vez de atordoá-los. Depois, uma onda de choque se espalha a partir do limite da zona de impacto, causando dano e Lentidão aos inimigos atingidos. Poeira Estelar aumenta a área de impacto tanto de Estrela Cadente quanto de Os Céus Caem.",
+            "description": "Aurelion Sol arranca uma estrela dos céus e a arremessa na Terra, causando 150/250/350 (+75% PdH) de Dano Mágico, Atordoando inimigos por 1s e absorvendo 5 de Poeira Estelar para cada Campeão atingido.\nObter 75 de Poeira Estelar transforma a próxima instância de Estrela Cadente em Os Céus Caem.\nOs Céus Caem: Aurelion Sol arrasta a fúria de uma constelação inteira do cosmo, causando 187.5/312.5/437.5 (+93.75% PdH) de Dano Mágico a uma área maior, Arremessando ao ar inimigos atingidos por 1s e emitindo uma onda de choque gigantesca que causa 135/225/315 (+67.5% PdH) de Dano Mágico a Campeões e monstros épicos, além de causar Lentidão a todos os inimigos atingidos em 50% por 1s.",
+            "details": "Poeira Estelar obtida para Os Céus Caem: @f1@/75.",
+            "markup": "Aurelion Sol arranca uma estrela dos céus e a arremessa na Terra, causando <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% PdH)</number> de Dano Mágico</magicDamage>, <status>Atordoando</status> inimigos por <number of=\"StunDuration\">1</number>s e absorvendo <font color='#3458eb'><number of=\"MassStolen\">5</number> de Poeira Estelar</font> para cada Campeão atingido.<br><br>Obter <font color='#3458eb'><number of=\"CalamityStacks\">75</number> de Poeira Estelar</font> transforma a próxima instância de <spellName>Estrela Cadente</spellName> em <spellName>Os Céus Caem</spellName>.<br><br><spellName>Os Céus Caem</spellName>: Aurelion Sol arrasta a fúria de uma constelação inteira do cosmo, causando <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% PdH)</number> de Dano Mágico</magicDamage> a uma área maior, <status>Arremessando ao ar</status> inimigos atingidos por <number of=\"StunDuration\">1</number>s e emitindo uma onda de choque gigantesca que causa <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% PdH)</number> de Dano Mágico</magicDamage> a Campeões e monstros épicos, além de causar <status>Lentidão</status> a todos os inimigos atingidos em <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> por 1s.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Dano",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Dano energizado",
+                    "text": "187.5/312.5/437.5"
+                },
+                {
+                    "name": "Dano de Onda de Choque",
+                    "text": "135/225/315"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "AreaPerPassiveStack": [
+                    900
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "CalamitySizeBonus": [
+                    2
+                ],
+                "CalamityStacks": [
+                    75
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "MassStolen": [
+                    5
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "R2DamageRatio": [
+                    1.25
+                ],
+                "ShockwaveDamageRatio": [
+                    0.9
+                ],
+                "ShockwaveSlow": [
+                    0.5
+                ],
+                "SkiesDescendStartingRadius": [
+                    550
+                ],
+                "StartingRadius": [
+                    275
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "150/250/350 (+75% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PdH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "R2Damage": {
+                    "text": "187.5/312.5/437.5 (+93.75% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                187.5,
+                                312.5,
+                                437.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "93.75% PdH",
+                            "values": [
+                                0.9375
+                            ]
+                        }
+                    ]
+                },
+                "ShockwaveDamage": {
+                    "text": "135/225/315 (+67.5% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                225,
+                                315
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "67.5% PdH",
+                            "values": [
+                                0.675
+                            ]
+                        }
+                    ]
+                },
+                "{1d7ce9ef}": {
+                    "text": "75625 (+286.48 por acúmulo)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 por acúmulo",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "MassStolen": [
+                            10
+                        ]
+                    },
+                    "description": "Aurelion Sol arranca uma estrela dos céus e a arremessa na Terra, causando 150/250/350 (+75% PdH) de Dano Mágico, Atordoando inimigos por 1s e absorvendo 10 de Poeira Estelar para cada Campeão atingido.\nObter 75 de Poeira Estelar transforma a próxima instância de Estrela Cadente em Os Céus Caem.\nOs Céus Caem: Aurelion Sol arrasta a fúria de uma constelação inteira do cosmo, causando 187.5/312.5/437.5 (+93.75% PdH) de Dano Mágico a uma área maior, Arremessando ao ar inimigos atingidos por 1s e emitindo uma onda de choque gigantesca que causa 135/225/315 (+67.5% PdH) de Dano Mágico a Campeões e monstros épicos, além de causar Lentidão a todos os inimigos atingidos em 50% por 1s.",
+                    "markup": "Aurelion Sol arranca uma estrela dos céus e a arremessa na Terra, causando <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% PdH)</number> de Dano Mágico</magicDamage>, <status>Atordoando</status> inimigos por <number of=\"StunDuration\">1</number>s e absorvendo <font color='#3458eb'><number of=\"MassStolen\">10</number> de Poeira Estelar</font> para cada Campeão atingido.<br><br>Obter <font color='#3458eb'><number of=\"CalamityStacks\">75</number> de Poeira Estelar</font> transforma a próxima instância de <spellName>Estrela Cadente</spellName> em <spellName>Os Céus Caem</spellName>.<br><br><spellName>Os Céus Caem</spellName>: Aurelion Sol arrasta a fúria de uma constelação inteira do cosmo, causando <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% PdH)</number> de Dano Mágico</magicDamage> a uma área maior, <status>Arremessando ao ar</status> inimigos atingidos por <number of=\"StunDuration\">1</number>s e emitindo uma onda de choque gigantesca que causa <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% PdH)</number> de Dano Mágico</magicDamage> a Campeões e monstros épicos, além de causar <status>Lentidão</status> a todos os inimigos atingidos em <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> por 1s."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AurelionSolR",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2Missile",
+                    "movement": "time",
+                    "travelTime": 2,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2SFXMissile",
+                    "movement": "time",
+                    "travelTime": 3,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolRMissile",
+                    "movement": "time",
+                    "travelTime": 1.25,
+                    "castRange": [
+                        400000
+                    ]
+                }
+            ],
+            "castRange": [
+                1250
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Área de ação"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00883
+        }
+    ],
+    "attack": {
+        "castTime": 0.24533333,
+        "missileSpeed": 4000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AurelionSolBasicAttack",
+            "probability": 1,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        },
+        {
+            "kind": "critical",
+            "spell": "AurelionSolCritAttack",
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

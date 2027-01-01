@@ -1,0 +1,747 @@
+{
+    "id": 60096,
+    "alias": "Jade_KogMaw",
+    "name": "Kog'Maw",
+    "title": "ปากเขมือบจากเบื้องลึก",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60096.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 17.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.65,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 524,
+        "healthPerLevel": 84,
+        "healthRegen": 1.11,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KogMawPassive",
+            "name": "Icathian Surprise",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_icathiansurprise.png",
+            "ranks": 1,
+            "summary": "เมื่อ Kog'Maw ตาย จะเริ่มปฏิกิริยาลูกโซ่ในตัวเขา ทำให้เมื่อเวลาสักพัก ร่างเขาจะระเบิดออก สร้างความเสียหายให้แก่ศัตรูโดยรอบ",
+            "description": "ช่วงเวลา 4 วินาทีหลังจากที่ตายไป Kog'Maw จะยังคงเคลื่อนที่ต่อไปได้ เดินทะลุผ่านยูนิต และเพิ่มความเร็วเคลื่อนที่ของเขาขึ้น 37.5% ตลอดช่วงระยะเวลา เมื่อสกิลนี้สิ้นสุดลง เขาจะระเบิดตัวเอง และสร้างความเสียหายจริง 125–550 (เลเวล 1–18) หน่วยแก่ศัตรูใกล้เคียง",
+            "details": "ยูนิตที่มีสถานะ Ghost จะสามารถทำให้คุณวิ่งทะลุผ่านยูนิตอื่นได้",
+            "markup": "ช่วงเวลา <number of=\"passiveDuration\">4</number> วินาทีหลังจากที่ตายไป Kog'Maw จะยังคงเคลื่อนที่ต่อไปได้ เดินทะลุผ่านยูนิต และเพิ่ม<speed>ความเร็วเคลื่อนที่</speed>ของเขาขึ้น <number of=\"TooltipMS\" times=\"100\" unit=\"%\">37.5%</number> ตลอดช่วงระยะเวลา เมื่อสกิลนี้สิ้นสุดลง เขาจะระเบิดตัวเอง และสร้าง<trueDamage>ความเสียหายจริง <number of=\"PassiveDamage\">125–550 (เลเวล 1–18)</number> หน่วย</trueDamage>แก่ศัตรูใกล้เคียง",
+            "values": {
+                "TooltipMS": [
+                    0.375
+                ],
+                "passiveDuration": [
+                    4
+                ],
+                "scalingMS": [
+                    0.025
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "125–550 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                150,
+                                175,
+                                200,
+                                225,
+                                250,
+                                275,
+                                300,
+                                325,
+                                350,
+                                375,
+                                400,
+                                425,
+                                450,
+                                475,
+                                500,
+                                525,
+                                550
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawPassiveBuff",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KogMawQ",
+            "name": "Caustic Spittle",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_causticspittle.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 มานา",
+            "range": [
+                625
+            ],
+            "summary": "Kog'Maw ยิงกระสุนกัดกร่อนที่สร้างความเสียหายแก่เป้าหมาย พร้อมทั้งลดเกราะและต้านทานเวทของพวกเขา",
+            "description": "ติดตัว: Kog'Maw ได้รับความเร็วโจมตี 10/15/20/25/30%\nกดใช้: Kog'Maw ยิงกระสุนน้ำกรดเพื่อสร้างความเสียหายเวท 60/110/160/210/260 (+70% พลังเวท) หน่วยแก้ศัตรูตัวแรกที่โดน และลดเกราะและต้านทานเวท 5/10/15/20/25 หน่วย เป็นเวลา 4 วินาที",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> Kog'Maw ได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></attackSpeed><br><br><spellActive>กดใช้:</spellActive> Kog'Maw ยิงกระสุนน้ำกรดเพื่อสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">60/110/160/210/260 (+70% พลังเวท)</number> หน่วย</magicDamage>แก้ศัตรูตัวแรกที่โดน และลด<scaleArmor>เกราะ</scaleArmor>และ<scaleMR>ต้านทานเวท <number of=\"ArmorShred\">5/10/15/20/25</number> หน่วย</scaleMR> เป็นเวลา <number of=\"DebuffDuration\">4</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "เปอร์เซ็นต์ความเร็วโจมตี",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "ลดเกราะและต้านทานเวท",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "ArmorShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MagicShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "PassiveAttackSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawQ",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KogMawW",
+            "name": "Bio-Arcane Barrage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_bioarcanebarrage.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                530
+            ],
+            "summary": "Kog'Maw โจมตีปกติได้ไกลขึ้น และจะสามารถสร้างความเสียหายเวทตามพลังชีวิตสูงสุดของศัตรู",
+            "description": "Kog'Maw ได้รับระยะโจมตี 130/150/170/190/210 หน่วย และการโจมตีสร้างความเสียหายเวทเพิ่มเติม 2/3/4/5/6% (+1% / 100 พลังเวท) จากพลังชีวิตสูงสุดแบบ On-Hit เป็นเวลา 8 วินาที",
+            "details": "สร้างความเสียหายเวทสูงสุด 100 หน่วยกับมอนสเตอร์",
+            "markup": "Kog'Maw ได้รับระยะโจมตี <number of=\"Range\">130/150/170/190/210</number> หน่วย และการโจมตีสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2/3/4/5/6% (+1% / 100 พลังเวท)</number> จากพลังชีวิตสูงสุด</magicDamage>แบบ <OnHit>On-Hit</OnHit> เป็นเวลา <number of=\"Duration\">8</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ระยะทาง",
+                    "text": "130/150/170/190/210"
+                },
+                {
+                    "name": "ความเสียหายจากพลังชีวิตสูงสุด",
+                    "text": "2/3/4/5/6%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "Duration": [
+                    8
+                ],
+                "MaxHealthDamage": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "MonsterDamageCap": [
+                    100
+                ],
+                "Range": [
+                    130,
+                    150,
+                    170,
+                    190,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "2/3/4/5/6% (+1% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 พลังเวท",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawWAttack",
+                    "speed": 1800,
+                    "width": 100,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                530
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KogMawE",
+            "name": "Void Ooze",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_voidooze.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 มานา",
+            "range": [
+                1200
+            ],
+            "summary": "Kog'Maw พ่นน้ำเมือก สร้างความเสียหายแก่ศัตรูทุกตัวที่ขวางทางและเหลือคราบทิ้งไว้ ลดความเร็วเคลื่อนที่ศัตรูทุกตัวที่ผ่านคราบนั้นไป",
+            "description": "Kog'Maw พ่นน้ำเมือก สร้างความเสียหายเวท 60/110/160/210/260 (+70% พลังเวท) หน่วยและทิ้งร่องรอยน้ำเมือกไว้เป็นเวลา 3 วินาที ศัตรูที่อยู่ในพื้นที่นั้นจะถูกสโลว์ 20/28/36/44/52%",
+            "markup": "Kog'Maw พ่นน้ำเมือก สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">60/110/160/210/260 (+70% พลังเวท)</number> หน่วย</magicDamage>และทิ้งร่องรอยน้ำเมือกไว้เป็นเวลา <number of=\"TrailDuration\">3</number> วินาที ศัตรูที่อยู่ในพื้นที่นั้นจะถูก<status>สโลว์</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/28/36/44/52%</number>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "LingeringSlowDuration": [
+                    0.25
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TrailDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawEMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1280
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KogMawR",
+            "name": "Living Artillery",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_livingartillery.png",
+            "ranks": 3,
+            "cooldown": [
+                2,
+                1.5,
+                1
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "range": [
+                1400,
+                1700,
+                2000
+            ],
+            "summary": "Kog'Maw ยิงปืนใหญ่มีชีวิตจากระยะไกล สร้างความเสียหายและเปิดเผยเป้าหมาย หากใช้ Living Artillery หลายครั้งในช่วงเวลาติด ๆ กัน จะทำให้ต้องใช้มานาเพิ่มมากขึ้น",
+            "description": "Kog'Maw พ่นกรดระยะไกล ซึ่งระเบิดออกสร้างความเสียหายเวท 80/120/160 (+30% พลังเวท) (+50% โบนัสพลังโจมตี) หน่วยเป็นวงกว้าง เพิ่มขึ้นเป็น 180/270/360 (+30% พลังเวท) (+50% โบนัสพลังโจมตี) หน่วยหากโดนแชมเปี้ยน และเปิดเผยตัวศัตรูที่โดนเป็นเวลา 4 วินาที\nกระสุนกรดปืนใหญ่ครั้งถัดไปภายใน 6 วินาที ต้องใช้มานาเพิ่มเติม 40 หน่วย (สูงสุด: 400 หน่วย)",
+            "markup": "Kog'Maw พ่นกรดระยะไกล ซึ่งระเบิดออกสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/120/160 (+30% พลังเวท) (+50% โบนัสพลังโจมตี)</number> หน่วย</magicDamage>เป็นวงกว้าง เพิ่มขึ้นเป็น <magicDamage><number of=\"{5d79b569}\">180/270/360 (+30% พลังเวท) (+50% โบนัสพลังโจมตี)</number> หน่วย</magicDamage>หากโดนแชมเปี้ยน และเปิดเผยตัวศัตรูที่โดนเป็นเวลา <number of=\"VisionDebuffDuration\">4</number> วินาที<br><br>กระสุนกรดปืนใหญ่ครั้งถัดไปภายใน <number of=\"ManaCostDuration\">6</number> วินาที ต้องใช้<scaleMana>มานาเพิ่มเติม <number of=\"BaseCost\">40</number> หน่วย</scaleMana> (สูงสุด: <scaleMana><number of=\"ManaCostCap\">400</number> หน่วย</scaleMana>)",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "ระยะทาง",
+                    "text": "1400/1700/2000"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "2/1.5/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AOERadius": [
+                    240
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseCost": [
+                    40
+                ],
+                "ChampionDamageMultiplier": [
+                    2.25
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160
+                ],
+                "ManaCostCap": [
+                    400
+                ],
+                "ManaCostDuration": [
+                    6
+                ],
+                "MaxExtraCost": [
+                    360
+                ],
+                "Range": [
+                    130,
+                    155,
+                    180
+                ],
+                "VisionDebuffDuration": [
+                    4
+                ],
+                "VisionRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160 (+30% พลังเวท) (+50% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% โบนัสพลังโจมตี",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{3196f833}": {
+                    "text": "180/270/360",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        }
+                    ]
+                },
+                "{5d79b569}": {
+                    "text": "180/270/360 (+30% พลังเวท) (+50% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% โบนัสพลังโจมตี",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1400,
+                1700,
+                2000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "แครี่ท้ายเกม",
+        "โจมตีปกติ"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.24996002,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KogMawBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KogMawCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KogMawBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1414 @@
+{
+    "id": 350,
+    "alias": "Yuumi",
+    "name": "Yuumi",
+    "title": "Magiczna Kotka",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/350.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 425,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 69,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 25,
+        "magicResistPerLevel": 1.1,
+        "mana": 440,
+        "manaPerLevel": 45,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YuumiP",
+            "name": "Kocia Przyjaźń",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip2.png",
+            "ranks": 1,
+            "summary": "Co jakiś czas, kiedy Yuumi uderzy bohatera atakiem lub umiejętnością, odnawia ona zdrowie swoje i kolejnego sojusznika, do którego się Przywiąże.\nYuumi generuje wyjątkową więź ze swoimi sojusznikami, kiedy jest Przywiązana. Sojusznik z najsilniejszą więzią wzmacnia umiejętności Yuumi, gdy jest ona do niego Przywiązana.",
+            "description": "Gdy ataki i umiejętności Yuumi uderzają bohaterów, leczy się ona o 20–110 (Poziom 1–18) (+30% mocy umiejętności) pkt. zdrowia. Jeśli Yuumi Przywiąże się do sojusznika w ciągu 4 sek., ten sojusznik również zostanie uleczony. Ten efekt odnawia się przez 20–3 (Poziom 1–18) sek.\nBędąc Przywiązaną, Yuumi buduje Przyjaźń ze swoim sojusznikiem za każdym razem, gdy dokona on zabójstwa bohatera lub stwora. Sojusznik z największą Przyjaźnią staje się jej Najlepszym Przyjacielem i przyznaje dodatkowe efekty umiejętnościom Yuumi, gdy ta jest do niego Przywiązana.\nLeczenie aktywuje się automatycznie, jeśli Yuumi jest już Przywiązana do sojusznika.",
+            "markup": "Gdy ataki i umiejętności Yuumi uderzają bohaterów, leczy się ona o <healing><health><number of=\"HealAmount\">20–110 (Poziom 1–18) (+30% mocy umiejętności)</number> pkt. zdrowia</health></healing>. Jeśli Yuumi <keywordMajor>Przywiąże się</keywordMajor> do sojusznika w ciągu <number of=\"HealDelayTime\">4</number> sek., ten sojusznik również zostanie <heal>uleczony</heal>. Ten efekt odnawia się przez <number of=\"PassiveCooldown\">20–3 (Poziom 1–18)</number> sek.<br><br>Będąc <keywordMajor>Przywiązaną</keywordMajor>, Yuumi buduje <keywordMajor>Przyjaźń</keywordMajor> ze swoim sojusznikiem za każdym razem, gdy dokona on zabójstwa bohatera lub stwora. Sojusznik z największą <keywordMajor>Przyjaźnią</keywordMajor> staje się jej <keywordMajor>Najlepszym Przyjacielem</keywordMajor> i przyznaje dodatkowe efekty umiejętnościom Yuumi, gdy ta jest do niego <keywordMajor>Przywiązana</keywordMajor>. <br><br><rules>Leczenie aktywuje się automatycznie, jeśli Yuumi jest już Przywiązana do sojusznika.</rules>",
+            "values": {
+                "HealDelayTime": [
+                    4
+                ],
+                "MinionKillCompanionship": [
+                    2
+                ],
+                "PityTimer": [
+                    6
+                ],
+                "TakedownCompanionship": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "20–110 (Poziom 1–18) (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                25.2941,
+                                30.5882,
+                                35.8824,
+                                41.1765,
+                                46.4706,
+                                51.7647,
+                                57.0588,
+                                62.3529,
+                                67.6471,
+                                72.9412,
+                                78.2353,
+                                83.5294,
+                                88.8235,
+                                94.1176,
+                                99.4118,
+                                104.706,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "20–3 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                19,
+                                18,
+                                17,
+                                16,
+                                15,
+                                14,
+                                13,
+                                12,
+                                11,
+                                10,
+                                9,
+                                8,
+                                7,
+                                6,
+                                5,
+                                4,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{656dde8a}": {
+                    "text": "50",
+                    "parts": [
+                        {
+                            "values": [
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YuumiPHealMis",
+                    "speed": 1500,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YuumiQ",
+            "name": "Grasujący Pocisk",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiq.png",
+            "ranks": 6,
+            "cooldown": [
+                6.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "50/55/60/65/70/75 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Yuumi wystrzeliwuje pocisk, który zadaje obrażenia i spowalnia pierwszy trafiony cel. Pocisk zadaje dodatkowe obrażenia i nakłada wzmocnione spowolnienie, jeżeli dotarcie do celu zajmie mu co najmniej 1,35 sek. Jeśli Yuumi znajduje się przy swoim Najlepszym Przyjacielu, spowolnienie zawsze jest wzmocnione i zapewnia dodatkowe obrażenia przy trafieniu jej sojusznikowi.\nGdy Yuumi jest Przywiązana, pociskiem przez krótki czas można sterować za pomocą kursora myszy.",
+            "description": "Yuumi przywołuje zbłąkany pocisk, który zadaje 60/95/130/165/200/235 (+20% mocy umiejętności) pkt. obrażeń magicznych pierwszemu trafionemu wrogowi i spowalnia cel o 20%.\nGdy Yuumi jest Przywiązana, pociskiem przez krótki czas można sterować za pomocą kursora myszy. Następnie pocisk przyspiesza i leci w linii prostej. Przyspieszony pocisk zadaje 80/135/190/245/300/355 (+30% mocy umiejętności) pkt. obrażeń magicznych i spowalnia cel o 50/53/56/59/62/65% na 2 sek.\nPremia Najlepszego Przyjaciela: spowolnienie Grasującego Pocisku zawsze będzie wzmocnione, a trafienie wrogiego bohatera przyzna Najlepszemu Przyjacielowi 10/12/14/16/18/20 (+5% mocy umiejętności) pkt. obrażeń magicznych przy trafieniu na 5 sek.\nDodatkowe obrażenia przy trafieniu mogą wzrosnąć o 75% w zależności od szansy na trafienie krytyczne sojusznika Yuumi.",
+            "markup": "Yuumi przywołuje zbłąkany pocisk, który zadaje <magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+20% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pierwszemu trafionemu wrogowi i <status>spowalnia</status> cel o <number of=\"SlowAmount\" unit=\"%\">20%</number>.<br><br>Gdy Yuumi jest <keywordMajor>Przywiązana</keywordMajor>, pociskiem przez krótki czas można sterować za pomocą kursora myszy. Następnie pocisk przyspiesza i leci w linii prostej. Przyspieszony pocisk zadaje <magicDamage><number of=\"TotalMissileDamageEmpowered\">80/135/190/245/300/355 (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalnia</status> cel o <number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number> na <number of=\"EmpoweredSlowDuration\">2</number> sek.<br><br><keywordMajor>Premia Najlepszego Przyjaciela:</keywordMajor> <status>spowolnienie</status> <spellName>Grasującego Pocisku</spellName> zawsze będzie wzmocnione, a trafienie wrogiego bohatera przyzna Najlepszemu Przyjacielowi <magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> <OnHit>przy trafieniu </OnHit> na <number of=\"BuffDuration\">5</number> sek.<br><br><rules>Dodatkowe obrażenia przy trafieniu mogą wzrosnąć o <number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number> w zależności od szansy na trafienie krytyczne sojusznika Yuumi.</rules>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "60/95/130/165/200/235"
+                },
+                {
+                    "name": "Wzmocnione obrażenia",
+                    "text": "80/135/190/245/300/355"
+                },
+                {
+                    "name": "Wzmocnione spowolnienie",
+                    "text": "50/53/56/59/62/65%"
+                },
+                {
+                    "name": "Obrażenia przy trafieniu",
+                    "text": "10/12/14/16/18/20"
+                },
+                {
+                    "name": "Koszt many",
+                    "text": "50/55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "AfterburnerSpeed": [
+                    950
+                ],
+                "AllyCritChanceMaxAmp": [
+                    0.75
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "EmpoweredAPRatio": [
+                    0.3
+                ],
+                "EmpoweredMissileDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300,
+                    355
+                ],
+                "EmpoweredSlowAmount": [
+                    50,
+                    53,
+                    56,
+                    59,
+                    62,
+                    65
+                ],
+                "EmpoweredSlowDuration": [
+                    2
+                ],
+                "InitialTimeDelay": [
+                    0.2
+                ],
+                "MissileDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200,
+                    235
+                ],
+                "MissileLifetime": [
+                    1.85
+                ],
+                "MissileStartingOffset": [
+                    75
+                ],
+                "OnHitBase": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "SlowAmount": [
+                    20
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "StartingSpeed": [
+                    650
+                ],
+                "TimeToAfterburners": [
+                    1.35
+                ]
+            },
+            "formulas": {
+                "OnHitDamageCalc": {
+                    "text": "10/12/14/16/18/20 (+5% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% mocy umiejętności",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "60/95/130/165/200/235 (+20% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% mocy umiejętności",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamageEmpowered": {
+                    "text": "80/135/190/245/300/355 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300,
+                                355
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.6
+                        ],
+                        "EmpoweredMissileDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMissileDamage": {
+                            "text": "60/95/130/165/200/235 (+40% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% mocy umiejętności",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalMissileDamageEmpowered": {
+                            "text": "100/160/220/280/340/400 (+60% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% mocy umiejętności",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yuumi przywołuje zbłąkany pocisk, który zadaje 60/95/130/165/200/235 (+40% mocy umiejętności) pkt. obrażeń magicznych pierwszemu trafionemu wrogowi i spowalnia cel o 20%.\nGdy Yuumi jest Przywiązana, pociskiem przez krótki czas można sterować za pomocą kursora myszy. Następnie pocisk przyspiesza i leci w linii prostej. Przyspieszony pocisk zadaje 100/160/220/280/340/400 (+60% mocy umiejętności) pkt. obrażeń magicznych i spowalnia cel o 50/53/56/59/62/65% na 2 sek.\nPremia Najlepszego Przyjaciela: spowolnienie Grasującego Pocisku zawsze będzie wzmocnione, a trafienie wrogiego bohatera przyzna Najlepszemu Przyjacielowi 10/12/14/16/18/20 (+5% mocy umiejętności) pkt. obrażeń magicznych przy trafieniu na 5 sek.\nDodatkowe obrażenia przy trafieniu mogą wzrosnąć o 75% w zależności od szansy na trafienie krytyczne sojusznika Yuumi.",
+                    "markup": "Yuumi przywołuje zbłąkany pocisk, który zadaje <magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pierwszemu trafionemu wrogowi i <status>spowalnia</status> cel o <number of=\"SlowAmount\" unit=\"%\">20%</number>.<br><br>Gdy Yuumi jest <keywordMajor>Przywiązana</keywordMajor>, pociskiem przez krótki czas można sterować za pomocą kursora myszy. Następnie pocisk przyspiesza i leci w linii prostej. Przyspieszony pocisk zadaje <magicDamage><number of=\"TotalMissileDamageEmpowered\">100/160/220/280/340/400 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalnia</status> cel o <number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number> na <number of=\"EmpoweredSlowDuration\">2</number> sek.<br><br><keywordMajor>Premia Najlepszego Przyjaciela:</keywordMajor> <status>spowolnienie</status> <spellName>Grasującego Pocisku</spellName> zawsze będzie wzmocnione, a trafienie wrogiego bohatera przyzna Najlepszemu Przyjacielowi <magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> <OnHit>przy trafieniu </OnHit> na <number of=\"BuffDuration\">5</number> sek.<br><br><rules>Dodatkowe obrażenia przy trafieniu mogą wzrosnąć o <number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number> w zależności od szansy na trafienie krytyczne sojusznika Yuumi.</rules>"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YuumiQRelease",
+                    "name": "Koniec!",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "charges": [
+                        1
+                    ],
+                    "recharge": [
+                        14,
+                        13,
+                        12,
+                        11,
+                        10
+                    ],
+                    "range": [
+                        25000
+                    ],
+                    "summary": "Kończy ręczne kontrolowanie pocisku",
+                    "description": "Użyj tego zaklęcia ponownie, by pocisk nie zmieniał już kierunku.",
+                    "levelUp": [
+                        {
+                            "name": "Prędkość ruchu",
+                            "text": "35/40/45/50/55"
+                        },
+                        {
+                            "name": "Minimalne podstawowe leczenie",
+                            "text": "35/45/55/65/75"
+                        },
+                        {
+                            "name": "Czas ładowania amunicji",
+                            "text": "14/13/12/11/10"
+                        }
+                    ],
+                    "values": {
+                        "HealAmountMin": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ],
+                        "HealAmountMultiplier": [
+                            2
+                        ],
+                        "MSAmount": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ],
+                        "MSDuration": [
+                            2
+                        ],
+                        "MaxHealThreshold": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "MinAmountToHeal": {
+                            "text": "35/45/55/65/75 (+20% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% mocy umiejętności",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "YuumiQCast",
+                            "movement": "guided",
+                            "speed": 100,
+                            "width": 60,
+                            "minSpeed": 50,
+                            "maxSpeed": 1200,
+                            "acceleration": 30,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "YuumiQSkillShot",
+                            "speed": 100,
+                            "width": 35,
+                            "castRange": [
+                                1150
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "YuumiQCast",
+                    "movement": "guided",
+                    "speed": 100,
+                    "width": 60,
+                    "minSpeed": 50,
+                    "maxSpeed": 1200,
+                    "acceleration": 30,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "YuumiQSkillShot",
+                    "speed": 100,
+                    "width": 35,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YuumiW",
+            "name": "Ty i Ja!",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+            "ranks": 5,
+            "costText": "Darmowa",
+            "range": [
+                25000
+            ],
+            "summary": "Yuumi doskakuje do wybranego sojusznika i staje się niemożliwa do obrania za cel przez wszystko poza wieżami. Będąc przy swoim Najlepszym Przyjacielu, zyskuje ona siłę leczenia i tarcz oraz zapewnia swojemu sojusznikowi leczenie przy trafieniu.",
+            "description": "Biernie: Będąc przy swoim Najlepszym Przyjacielu, Yuumi zyskuje dodatkowe 4/5/6/7/8% siły leczenia i tarcz, a jej sojusznik odzyskuje 3/4/5/6/7 (+3% mocy umiejętności) pkt. zdrowia przy trafieniu .\nUżycie: Yuumi doskakuje do sojuszniczego bohatera i Przywiązuje się do niego. Gdy Yuumi jest Przywiązana, podąża za swoim partnerem i jest niemożliwa do obrania za cel przez wszystko z wyjątkiem wież.\nEfekty unieruchamiające użyte na Yuumi sprawiają, że ta umiejętność odnawia się przez 5 sek.",
+            "details": "Ta umiejętność odnawia się przez 10/5/0 (Poziom 1/6/11) sek., ale Yuumi może użyć jej w dowolnym momencie, kiedy jest przywiązana, by zmienić przyjaciela lub zerwać więź.\nUmiejętności Yuumi będą wykorzystywały pozycję sojusznika, do którego jest przywiązana, zamiast jej pozycji.\nYuumi zerwie więź, gdy jej partner użyje Teleportacji.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Będąc przy swoim <keywordMajor>Najlepszym Przyjacielu</keywordMajor>, Yuumi zyskuje dodatkowe <keywordMajor><number of=\"HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number> siły leczenia i tarcz</keywordMajor>, a jej sojusznik odzyskuje <healing><number of=\"HealthOnHit\">3/4/5/6/7 (+3% mocy umiejętności)</number> pkt. zdrowia</healing> <OnHit>przy trafieniu </OnHit>.<br><br><spellActive>Użycie:</spellActive> Yuumi doskakuje do sojuszniczego bohatera i <keywordMajor>Przywiązuje się</keywordMajor> do niego. Gdy Yuumi jest <keywordMajor>Przywiązana</keywordMajor>, podąża za swoim partnerem i jest niemożliwa do obrania za cel przez wszystko z wyjątkiem wież.<br><br>Efekty <status>unieruchamiające</status> użyte na Yuumi sprawiają, że ta umiejętność odnawia się przez <number of=\"CCAttachLockout\">5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Leczenie przy trafieniu",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "Dodatkowa siła leczenia i tarcz",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseHealthOnHit": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "CastForgivenessRange": [
+                    200
+                ],
+                "CastRange": [
+                    700
+                ],
+                "DashSpeed": [
+                    1300,
+                    1350,
+                    1400,
+                    1450,
+                    1500
+                ],
+                "HealAndShieldPower": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxBonusHealShieldPower": [
+                    0.15
+                ],
+                "MinBonusHealShieldPower": [
+                    0.05
+                ]
+            },
+            "formulas": {
+                "AttachCooldown": {
+                    "text": "10/5/0 (Poziom 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    ]
+                },
+                "CCAttachLockout": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealthOnHit": {
+                    "text": "3/4/5/6/7 (+3% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% mocy umiejętności",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "YuumiWAlly",
+                    "name": "Zmiana Planów",
+                    "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+                    "ranks": 5,
+                    "range": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "summary": "Yuumi może użyć tej umiejętności ponownie, żeby doskoczyć do innego sojuszniczego bohatera albo zerwać aktualną więź z sojusznikiem.",
+                    "description": "Biernie: Jeśli Yuumi jest przy swoim Najlepszym Przyjacielu, jej siła leczenia i tarcz wzrasta o 4/5/6/7/8%.\nJej Najlepszy Przyjaciel leczy się o 3/4/5/6/7 (+3% mocy umiejętności) pkt. zdrowia przy trafieniu.\nUżycie: Yuumi doskakuje do innego sojuszniczego bohatera lub zrywa więź ze swoim obecnym przyjacielem.",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Jeśli Yuumi jest przy swoim Najlepszym Przyjacielu, jej <keywordMajor>siła leczenia i tarcz</keywordMajor> wzrasta o <keywordMajor><number of=\"YuumiW:HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></keywordMajor>.<br><br>Jej <keywordMajor>Najlepszy Przyjaciel</keywordMajor> leczy się o <healing><number of=\"YuumiW:HealthOnHit\">3/4/5/6/7 (+3% mocy umiejętności)</number> pkt. zdrowia</healing> przy trafieniu.<br><br><spellActive>Użycie:</spellActive> Yuumi doskakuje do innego sojuszniczego bohatera lub zrywa więź ze swoim obecnym przyjacielem.",
+                    "formulas": {
+                        "YuumiW:HealAndShieldPower": {
+                            "text": "0.04/0.05/0.06/0.07/0.08",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04,
+                                        0.05,
+                                        0.06,
+                                        0.07,
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "YuumiW:HealthOnHit": {
+                            "text": "3/4/5/6/7 (+3% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        4,
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% mocy umiejętności",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "targeting": "targetOrLocation"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YuumiE",
+            "name": "Ziuum",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                500
+            ],
+            "summary": "Osłania Yuumi tarczą i zwiększa jej prędkość ruchu oraz prędkość ataku. Jeżeli Yuumi jest przywiązana, premię otrzymuje jej sojusznik.",
+            "description": "Yuumi osłania się tarczą, która blokuje 65/90/115/140/165 (+40% mocy umiejętności) pkt. obrażeń i zyskuje 25/27.5/30/32.5/35% (+8% / 100 mocy umiejętności) prędkości ataku na 3 sek. Podczas utrzymywania się efektu tarczy cel również zyskuje 20% prędkości ruchu.\nJeśli Yuumi jest Przywiązana, efekt tej umiejętności przeniesiony jest na sojusznika i dodatkowo przywraca mu 20/24/28/32/36 pkt. many, zwiększone maksymalnie do 100% w zależności od brakującej many celu.",
+            "markup": "Yuumi osłania się tarczą, która blokuje <shield><number of=\"TotalShielding\">65/90/115/140/165 (+40% mocy umiejętności)</number> pkt. obrażeń</shield> i zyskuje <attackSpeed><number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 mocy umiejętności)</number> prędkości ataku</attackSpeed> na <number of=\"MSDuration\">3</number> sek. Podczas utrzymywania się efektu tarczy cel również zyskuje <speed><number of=\"MSAmount\" unit=\"%\">20%</number> prędkości ruchu</speed>.<br><br>Jeśli Yuumi jest <keywordMajor>Przywiązana</keywordMajor>, efekt tej umiejętności przeniesiony jest na sojusznika i dodatkowo przywraca mu <magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number> pkt. many</magicDamage>, zwiększone maksymalnie do <number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number> w zależności od brakującej many celu.",
+            "levelUp": [
+                {
+                    "name": "Wytrzymałość tarczy",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Prędkość ataku",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Przywrócenie many",
+                    "text": "20/24/28/32/36"
+                },
+                {
+                    "name": "Koszt many",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedAmount": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "BaseShielding": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "MSAmount": [
+                    20
+                ],
+                "MSDuration": [
+                    3
+                ],
+                "ManaRestore": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ],
+                "MaxManaPercIncrease": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalAttackSpeed": {
+                    "text": "25/27.5/30/32.5/35 (+8% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                27.5,
+                                30,
+                                32.5,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% mocy umiejętności",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalShielding": {
+                    "text": "65/90/115/140/165 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "BaseShielding": [
+                            100,
+                            125,
+                            150,
+                            175,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShielding": {
+                            "text": "100/125/150/175/200 (+40% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        125,
+                                        150,
+                                        175,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% mocy umiejętności",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yuumi osłania się tarczą, która blokuje 100/125/150/175/200 (+40% mocy umiejętności) pkt. obrażeń i zyskuje 25/27.5/30/32.5/35% (+8% / 100 mocy umiejętności) prędkości ataku na 3 sek. Podczas utrzymywania się efektu tarczy cel również zyskuje 20% prędkości ruchu.\nJeśli Yuumi jest Przywiązana, efekt tej umiejętności przeniesiony jest na sojusznika i dodatkowo przywraca mu 20/24/28/32/36 pkt. many, zwiększone maksymalnie do 100% w zależności od brakującej many celu.",
+                    "markup": "Yuumi osłania się tarczą, która blokuje <shield><number of=\"TotalShielding\">100/125/150/175/200 (+40% mocy umiejętności)</number> pkt. obrażeń</shield> i zyskuje <attackSpeed><number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 mocy umiejętności)</number> prędkości ataku</attackSpeed> na <number of=\"MSDuration\">3</number> sek. Podczas utrzymywania się efektu tarczy cel również zyskuje <speed><number of=\"MSAmount\" unit=\"%\">20%</number> prędkości ruchu</speed>.<br><br>Jeśli Yuumi jest <keywordMajor>Przywiązana</keywordMajor>, efekt tej umiejętności przeniesiony jest na sojusznika i dodatkowo przywraca mu <magicDamage><number of=\"ManaRestore\">20/24/28/32/36</number> pkt. many</magicDamage>, zwiększone maksymalnie do <number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number> w zależności od brakującej many celu."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "R",
+            "spell": "YuumiR",
+            "name": "Ostatni Rozdział",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Yuumi wysyła pięć fal, które zadają obrażenia wrogom i leczą sojuszników. W trakcie używania tej umiejętności Yuumi może się poruszać, przywiązywać i używać Ziuum. Gdy Yuumi jest przy swoim Najlepszym Przyjacielu, to zaklęcie również można kontrolować kursorem myszy.",
+            "description": "Yuumi w ciągu 3.5 sek. ładowania wysyła następującą liczbę magicznych fal: 5, które mają wpływ na obie drużyny. Jeśli umiejętność zostanie użyta, gdy Yuumi jest przywiązana, falami można sterować za pomocą kursora myszy.\nTrafieni wrogowie otrzymują 75/125/175 (+25% mocy umiejętności) pkt. obrażeń magicznych i zostają spowolnieni o 10% na 1.25 sek. Wartość spowolnienia wzrasta o 10% za każdą falę, która trafi cel.\nSojuszniczy bohaterowie otrzymują leczenie równe 30/50/70 (+12% mocy umiejętności) pkt. zdrowia za każdą falę. Nadwyżka leczenia zostaje zamieniona na tarczę.\nPremia Najlepszego Przyjaciela: W przypadku Najlepszego Przyjaciela leczenie wzrasta do 39–57/65–95/91–133 (Poziom 1–18) (+15.6–22.8% (Poziom 1–18) mocy umiejętności) pkt. zdrowia.\nRzucenie Ty i Ja! zablokuje fale. Będą one wysyłane w aktualnym kierunku.\nYuumi może się poruszać i rzucać Ziuum podczas ładowania.",
+            "details": "Każda fala po pierwszej zadaje 18.75/31.25/43.75 (+6.25% mocy umiejętności) pkt. obrażeń magicznych. Maks. obrażenia przeciwko jednemu wrogowi: 150/250/350 (+50% mocy umiejętności) pkt. obrażeń magicznych.",
+            "markup": "Yuumi w ciągu <number of=\"UltDuration\">3.5</number> sek. ładowania wysyła następującą liczbę magicznych fal: <number of=\"NumberOfWaves\">5</number>, które mają wpływ na obie drużyny. Jeśli umiejętność zostanie użyta, gdy Yuumi jest <keywordMajor>przywiązana</keywordMajor>, falami można sterować za pomocą kursora myszy.<br><br>Trafieni wrogowie otrzymują <magicDamage><number of=\"TotalMissileDamage\">75/125/175 (+25% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i zostają <status>spowolnieni</status> o <number of=\"BaseSlow\" times=\"-100\" unit=\"%\">10%</number> na <number of=\"CCDuration\">1.25</number> sek. Wartość spowolnienia wzrasta o <number of=\"BonusSlowPerWave\" times=\"-100\" unit=\"%\">10%</number> za każdą falę, która trafi cel.<br><br>Sojuszniczy bohaterowie otrzymują leczenie równe <healing><number of=\"TotalHealPerWave\">30/50/70 (+12% mocy umiejętności)</number> pkt.</healing> zdrowia za każdą falę. Nadwyżka leczenia zostaje zamieniona na <shield>tarczę</shield>.<br><br><keywordMajor>Premia Najlepszego Przyjaciela:</keywordMajor> W przypadku <keywordMajor>Najlepszego Przyjaciela</keywordMajor> leczenie wzrasta do <healing><number of=\"EnhancedHealPerWave\">39–57/65–95/91–133 (Poziom 1–18) (+15.6–22.8% (Poziom 1–18) mocy umiejętności)</number> pkt. zdrowia</healing>.<br><br><rules>Rzucenie <spellName>Ty i Ja!</spellName> zablokuje fale. Będą one wysyłane w aktualnym kierunku.<br>Yuumi może się poruszać i rzucać <spellName>Ziuum</spellName> podczas ładowania.</rules><br>",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Podstawowe obrażenia każdego pocisku",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Podstawowe leczenie za każdą falę",
+                    "text": "30/50/70"
+                }
+            ],
+            "values": {
+                "BaseHealPerWave": [
+                    30,
+                    50,
+                    70
+                ],
+                "BaseMissileDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "BaseSlow": [
+                    -0.1
+                ],
+                "BonusSlowPerWave": [
+                    -0.1
+                ],
+                "CCDuration": [
+                    1.25
+                ],
+                "DegreesPerTick": [
+                    10
+                ],
+                "MissileSlowPercent": [
+                    -0.4
+                ],
+                "MultiMissileReduction": [
+                    0.25
+                ],
+                "NumberOfWaves": [
+                    5
+                ],
+                "OvershieldBonusDuration": [
+                    1.5
+                ],
+                "SpaceBehindWave": [
+                    200
+                ],
+                "TimeBetweenWaves": [
+                    0.75
+                ],
+                "UltDuration": [
+                    3.5
+                ],
+                "UltLength": [
+                    1300
+                ],
+                "WavesToRoot": [
+                    3
+                ]
+            },
+            "formulas": {
+                "AllyHealingPerc": {
+                    "text": "1.3–1.9 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.35,
+                                1.4,
+                                1.45,
+                                1.5,
+                                1.55,
+                                1.6,
+                                1.65,
+                                1.7,
+                                1.75,
+                                1.8,
+                                1.85,
+                                1.9
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedHealPerWave": {
+                    "text": "39–57/65–95/91–133 (Poziom 1–18) (+15.6–22.8% (Poziom 1–18) mocy umiejętności)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    40.5,
+                                    42,
+                                    43.5,
+                                    45,
+                                    46.5,
+                                    48,
+                                    49.5,
+                                    51,
+                                    52.5,
+                                    54,
+                                    55.5,
+                                    57
+                                ],
+                                [
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    67.5,
+                                    70,
+                                    72.5,
+                                    75,
+                                    77.5,
+                                    80,
+                                    82.5,
+                                    85,
+                                    87.5,
+                                    90,
+                                    92.5,
+                                    95
+                                ],
+                                [
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    94.5,
+                                    98,
+                                    101.5,
+                                    105,
+                                    108.5,
+                                    112,
+                                    115.5,
+                                    119,
+                                    122.5,
+                                    126,
+                                    129.5,
+                                    133
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15.6–22.8% (Poziom 1–18) mocy umiejętności",
+                            "levels": [
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.162,
+                                0.168,
+                                0.174,
+                                0.18,
+                                0.186,
+                                0.192,
+                                0.198,
+                                0.204,
+                                0.21,
+                                0.216,
+                                0.222,
+                                0.228
+                            ]
+                        }
+                    ]
+                },
+                "MultiMissileTotal": {
+                    "text": "18.75/31.25/43.75 (+6.25% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                18.75,
+                                31.25,
+                                43.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6.25% mocy umiejętności",
+                            "values": [
+                                0.0625
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealPerWave": {
+                    "text": "30/50/70 (+12% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% mocy umiejętności",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "75/125/175 (+25% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% mocy umiejętności",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalSingleTargetDamage": {
+                    "text": "150/250/350 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                3.5
+            ],
+            "missiles": [
+                {
+                    "spell": "YuumiRMissile",
+                    "speed": 3000,
+                    "width": 225,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 3
+    },
+    "tags": [
+        "Ochrona sojusznika",
+        "Efekty obszarowe"
+    ],
+    "since": "9.10",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02853
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YuumiBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "YuumiCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttackPassive"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

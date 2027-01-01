@@ -1,0 +1,784 @@
+{
+    "id": 60106,
+    "alias": "Jade_Volibear",
+    "name": "فوليبير",
+    "title": "هدير الرعد",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60106.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.65789473,
+        "attackSpeedPerLevel": 2.67,
+        "attackSpeedRatio": 0.65789473,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 526,
+        "healthPerLevel": 86,
+        "healthRegen": 1.53,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 30,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VolibearP",
+            "name": "مختار العاصفة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearpassive.png",
+            "ranks": 1,
+            "summary": "تجدد الصحة بعد تلقي ضرر عندما تكون الصحة منخفضة.",
+            "description": "عند انخفاض صحة فوليبير دون 30% صحة، يجدد 30% الصحة القصوى صحة خلال 6ث. يمتلك هذا التأثير فترة تبريد قدرها 120ث.",
+            "markup": "عند انخفاض صحة فوليبير دون <healing><number of=\"HealthThreshold\" times=\"100\" unit=\"%\">30%</number> صحة</healing>، يجدد <healing><number of=\"TotalHeal\">30% الصحة القصوى</number> صحة</healing> خلال <number of=\"Duration\">6</number>ث. يمتلك هذا التأثير فترة تبريد قدرها <number of=\"Cooldown\">120</number>ث.",
+            "values": {
+                "Cooldown": [
+                    120
+                ],
+                "Duration": [
+                    6
+                ],
+                "HatredDamageMultiplier": [
+                    1.01
+                ],
+                "HatredKillGold": [
+                    11
+                ],
+                "HealthThreshold": [
+                    0.3
+                ],
+                "MaxHealthHealRatio": [
+                    0.3
+                ],
+                "RivalScanRange": [
+                    25000
+                ],
+                "ZileanKillGold": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "30% الصحة القصوى",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "30% الصحة القصوى",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{ee20c691}": {
+                    "text": "5% الصحة القصوى",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% الصحة القصوى",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VolibearQ",
+            "name": "الرعد الهادر",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                300
+            ],
+            "summary": "تكسب سرعة حركة وتشقلب العدو مع هجومك التالي.",
+            "description": "ينزل فوليبير على أطرافه الأربعة ليصطاد أعداءه، فيكسب 15% سرعة حركة لمدة 4ث، تزداد إلى 30/35/40/45/50% سرعة حركة باتجاه أبطال العدو.\nيلحق هجوم فوليبير التالي خلال هذا الوقت 30/60/90/120/150 (+100% ضرر الهجوم) ضرر مادي ويرمي الهدف خلفه.",
+            "markup": "ينزل فوليبير على أطرافه الأربعة ليصطاد أعداءه، فيكسب <speed><number of=\"BaseMoveSpeed\" times=\"100\" unit=\"%\">15%</number> سرعة حركة</speed> لمدة <number of=\"Duration\">4</number>ث، تزداد إلى <speed><number of=\"ChaseMoveSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> سرعة حركة</speed> باتجاه أبطال العدو.<br><br>يلحق هجوم فوليبير التالي خلال هذا الوقت <physicalDamage><number of=\"TotalAttackDamage\">30/60/90/120/150 (+100% ضرر الهجوم)</number> ضرر مادي</physicalDamage> ويرمي الهدف خلفه.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "سرعة حركة المطاردة",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "AssistDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseMoveSpeed": [
+                    0.15
+                ],
+                "ChaseMemoryDuration": [
+                    1.5
+                ],
+                "ChaseMoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "ChaseRange": [
+                    2000
+                ],
+                "CooldownAfterBuff": [
+                    12,
+                    11,
+                    10,
+                    9,
+                    8
+                ],
+                "Duration": [
+                    4
+                ],
+                "FlipArcDistance": [
+                    70
+                ],
+                "FlipDistance": [
+                    400
+                ],
+                "FlipDuration": [
+                    0.5
+                ],
+                "FlipGravity": [
+                    60
+                ],
+                "FlipSpeed": [
+                    150
+                ],
+                "PreAttackLockDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritMultiplier": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackDamage": {
+                    "text": "30/60/90/120/150 (+100% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/60/90/120/150",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{a53a3886}": {
+                    "text": "12/11/10/9/8",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                11,
+                                10,
+                                9,
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VolibearW",
+            "name": "الجنون",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearw.png",
+            "ranks": 5,
+            "cooldown": [
+                18
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 المانا",
+            "range": [
+                350
+            ],
+            "summary": "تمنح الهجمات سرعة هجوم. عند اكتمال التكدسات، تعض عدوًا لإلحاق ضرر يزداد كلما انخفضت صحته.",
+            "description": "تأثير كامن: يكسب فوليبير 8/11/14/17/20% سرعة هجوم مع كل هجوم، وتتكدس حتى 3 من المرات حتى تصل إلى 24/33/42/51/60% سرعة هجوم.\nتأثير نشط: عندما يمتلك فوليبير 3 من تكدسات الجنون، يمكنه عض عدو لإلحاق 80/125/170/215/260 (+15% الصحة الإضافية) ضرر مادي، يتزايد مع صحة الهدف الناقصة وصولًا إلى حد أقصى يبلغ 160/250/340/430/520 (+30% الصحة الإضافية) ضرر مادي.",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> يكسب فوليبير <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> سرعة هجوم</attackSpeed> مع كل هجوم، وتتكدس حتى <number of=\"MaxStacks\">3</number> من المرات حتى تصل إلى <attackSpeed><number of=\"{ce39a9a4}\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> سرعة هجوم</attackSpeed>.<br><br><spellActive>تأثير نشط:</spellActive> عندما يمتلك فوليبير <number of=\"MaxStacks\">3</number> من تكدسات <spellName>الجنون</spellName>، يمكنه عض عدو لإلحاق <physicalDamage><number of=\"{f9940c9e}\">80/125/170/215/260 (+15% الصحة الإضافية)</number> ضرر مادي</physicalDamage>، يتزايد مع صحة الهدف الناقصة وصولًا إلى حد أقصى يبلغ <physicalDamage><number of=\"MaximumDamage\">160/250/340/430/520 (+30% الصحة الإضافية)</number> ضرر مادي</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "سرعة الهجوم لكل تكدس",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BonusHealthRatio": [
+                    0.15
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "StackDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "MaximumDamage": {
+                    "text": "160/250/340/430/520 (+30% الصحة الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                160,
+                                250,
+                                340,
+                                430,
+                                520
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "30% الصحة الإضافية",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+15% الصحة الإضافية) (+80/125/170/215/260 × صحة الهدف الناقصة (%)) (+15% الصحة الإضافية × صحة الهدف الناقصة (%))",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% الصحة الإضافية",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus health*target's missing health share",
+                            "text": "15% الصحة الإضافية × صحة الهدف الناقصة (%)",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "target's missing health share",
+                            "text": "80/125/170/215/260 × صحة الهدف الناقصة (%)",
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        }
+                    ]
+                },
+                "{ce39a9a4}": {
+                    "text": "24/33/42/51/60%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.33,
+                                0.42,
+                                0.51,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f9940c9e}": {
+                    "text": "80/125/170/215/260 (+15% الصحة الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% الصحة الإضافية",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VolibearE",
+            "name": "الزئير المهيب",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibeare.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "range": [
+                425
+            ],
+            "summary": "تلحق الضرر بالأعداء القريبين وتبطئهم، مع تخويف الأتباع والوحوش.",
+            "description": "يزأر فوليبير، فيلحق 60/105/150/195/240 (+60% قوة القدرة) ضرر سحر بالأعداء القريبين ويبطئهم بنسبة 30/35/40/45/50% لمدة 3ث. تتم أيضًا إخافة الأتباع والوحوش.",
+            "markup": "يزأر فوليبير، فيلحق <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+60% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء القريبين و<status>يبطئهم</status> بنسبة <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> لمدة <number of=\"SlowDuration\">3</number>ث. تتم أيضًا <status>إخافة</status> الأتباع والوحوش.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "FearDuration": [
+                    3
+                ],
+                "NonChampionExtraSlow": [
+                    0.49
+                ],
+                "Radius": [
+                    425
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VolibearR",
+            "name": "مخالب الرعد",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "summary": "تلحق الهجمات الأساسية ضرر برق متسلسل.",
+            "description": "يشحن فوليبير العاصفة لمدة 12ث، مما يجعل هجماته الأساسية تلحق 75/115/155 (+30% قوة القدرة) ضرر سحر إضافي، وترتد إلى 4 من الأعداء القريبين.",
+            "markup": "يشحن فوليبير العاصفة لمدة <number of=\"Duration\">12</number>ث، مما يجعل هجماته الأساسية تلحق <magicDamage><number of=\"TotalDamage\">75/115/155 (+30% قوة القدرة)</number> ضرر سحر</magicDamage> إضافي، وترتد إلى <number of=\"ChainTargets\">4</number> من الأعداء القريبين.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "75/115/155"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155
+                ],
+                "BounceRevealRadius": [
+                    10
+                ],
+                "CasterRevealRadius": [
+                    250
+                ],
+                "ChainMarkerDuration": [
+                    0.25
+                ],
+                "ChainRange": [
+                    500
+                ],
+                "ChainTargets": [
+                    4
+                ],
+                "Duration": [
+                    12
+                ],
+                "RevealDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "فئة مبارز",
+        "قوة تحمل"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VolibearBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VolibearCritAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VolibearBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

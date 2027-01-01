@@ -1,0 +1,1365 @@
+{
+    "id": 432,
+    "alias": "Bard",
+    "name": "巴德",
+    "title": "漂泊守望者",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/432.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 103,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BardPTooltip_D_nS",
+            "name": "旅者引领",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_passive.png",
+            "ranks": 1,
+            "summary": "米普：巴德普攻时会吸引小精灵协助他用额外的魔法伤害攻击敌人。巴德搜集足够的编钟后，他的米普也会在一个范围内造成伤害并对命中的敌人造成缓速。\n编钟：远古编钟会随机产生供巴德搜集，它们给予经验值、回复魔力并提供脱离战斗时的移动速度。",
+            "description": "巴德会在地图上随机吸引编钟。巴德移动至编钟附近时会进行收集，脱战20秒后，获得24%移动速度（最多可叠加10次）、@f1@经验值和回复12%最大魔力。\n巴德每@f5@秒会吸引一只米普（最大值：@f4@）。巴德的普攻会消耗一只米普，额外造成30 (+40% 法术强度)，每有5 个编钟，再造成6的魔法伤害，基于已收集的编钟数量，还会附加额外效果。",
+            "details": "米普产生时间及最大数量皆会根据编钟的数量而增加。\n搜集5个编钟时，米普也会造成@f2@%减速，持续 1秒。\n搜集15个编钟时，米普也会命中敌人的周遭及后方区域。\n搜集35个编钟时，命中的区域扩大。\n获得的移动速度可叠加至最大150%。\n可获得的经验值自游戏时间5分钟开始每分钟增加1。",
+            "markup": "巴德会在地图上随机吸引<font color='#cccc00'>编钟</font>。巴德移动至<font color='#cccc00'>编钟</font>附近时会进行收集，脱战<number of=\"SpeedStackDuration\">20</number>秒后，获得<speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number>移动速度</speed>（最多可叠加<number of=\"MaxSpeedStacks\">10</number>次）、@f1@经验值和回复<scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number>最大魔力</scaleMana>。<br><br>巴德每@f5@秒会吸引一只<font color='#FF9900'>米普</font>（最大值：@f4@）。巴德的普攻会消耗一只<font color='#FF9900'>米普</font>，额外造成<magicDamage><number of=\"MeepDamageNoChime\">30 (+40% 法术强度)</number>，每有<number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>个编钟</font>，再造成<number of=\"DamagePerCheckpoint\">6</number>的魔法伤害</magicDamage>，基于已收集的<font color='#cccc00'>编钟</font>数量，还会附加额外效果。",
+            "values": {
+                "BaseMeepDamage": [
+                    30
+                ],
+                "BaseMeepSpawnCD": [
+                    8
+                ],
+                "ChimesPerUpgrade": [
+                    5
+                ],
+                "DamagePerCheckpoint": [
+                    6
+                ],
+                "MaxSpeedStacks": [
+                    10
+                ],
+                "MeepAPRatio": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SpeedStackDuration": [
+                    20
+                ],
+                "TooltipChimeDamageCheckpoint": [
+                    5
+                ],
+                "TooltipMSMax": [
+                    150
+                ],
+                "TooltipMSPerStack": [
+                    24
+                ],
+                "TooltipManaRestore": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ChimesForSlowUpgrade": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashAreaUpgrade": {
+                    "text": "35",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashDamageUpgrade": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "MeepDamageNoChime": {
+                    "text": "30 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德会在地图上随机吸引编钟。巴德移动至编钟附近时会进行收集，脱战20秒后，获得24%移动速度（最多可叠加10次）、@f1@经验值和回复12%最大魔力。\n巴德每@f5@秒会吸引一只米普（最大值：@f4@）。巴德的普攻会消耗一只米普，额外造成30 (+50% 法术强度)，每有3 个编钟，再造成6的魔法伤害，基于已收集的编钟数量，还会附加额外效果。",
+                    "markup": "巴德会在地图上随机吸引<font color='#cccc00'>编钟</font>。巴德移动至<font color='#cccc00'>编钟</font>附近时会进行收集，脱战<number of=\"SpeedStackDuration\">20</number>秒后，获得<speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number>移动速度</speed>（最多可叠加<number of=\"MaxSpeedStacks\">10</number>次）、@f1@经验值和回复<scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number>最大魔力</scaleMana>。<br><br>巴德每@f5@秒会吸引一只<font color='#FF9900'>米普</font>（最大值：@f4@）。巴德的普攻会消耗一只<font color='#FF9900'>米普</font>，额外造成<magicDamage><number of=\"MeepDamageNoChime\">30 (+50% 法术强度)</number>，每有<number of=\"TooltipChimeDamageCheckpoint\">3</number> <font color='#cccc00'>个编钟</font>，再造成<number of=\"DamagePerCheckpoint\">6</number>的魔法伤害</magicDamage>，基于已收集的<font color='#cccc00'>编钟</font>数量，还会附加额外效果。"
+                },
+                "BRAWL": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德会在地图上随机吸引编钟。巴德移动至编钟附近时会进行收集，脱战20秒后，获得24%移动速度（最多可叠加10次）、@f1@经验值和回复12%最大魔力。\n巴德每@f5@秒会吸引一只米普（最大值：@f4@）。巴德的普攻会消耗一只米普，额外造成30 (+50% 法术强度)，每有5 个编钟，再造成6的魔法伤害，基于已收集的编钟数量，还会附加额外效果。",
+                    "markup": "巴德会在地图上随机吸引<font color='#cccc00'>编钟</font>。巴德移动至<font color='#cccc00'>编钟</font>附近时会进行收集，脱战<number of=\"SpeedStackDuration\">20</number>秒后，获得<speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number>移动速度</speed>（最多可叠加<number of=\"MaxSpeedStacks\">10</number>次）、@f1@经验值和回复<scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number>最大魔力</scaleMana>。<br><br>巴德每@f5@秒会吸引一只<font color='#FF9900'>米普</font>（最大值：@f4@）。巴德的普攻会消耗一只<font color='#FF9900'>米普</font>，额外造成<magicDamage><number of=\"MeepDamageNoChime\">30 (+50% 法术强度)</number>，每有<number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>个编钟</font>，再造成<number of=\"DamagePerCheckpoint\">6</number>的魔法伤害</magicDamage>，基于已收集的<font color='#cccc00'>编钟</font>数量，还会附加额外效果。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德会在地图上随机吸引编钟。巴德移动至编钟附近时会进行收集，脱战20秒后，获得24%移动速度（最多可叠加10次）、@f1@经验值和回复12%最大魔力。\n巴德每@f5@秒会吸引一只米普（最大值：@f4@）。巴德的普攻会消耗一只米普，额外造成30 (+50% 法术强度)，每有5 个编钟，再造成6的魔法伤害，基于已收集的编钟数量，还会附加额外效果。",
+                    "markup": "巴德会在地图上随机吸引<font color='#cccc00'>编钟</font>。巴德移动至<font color='#cccc00'>编钟</font>附近时会进行收集，脱战<number of=\"SpeedStackDuration\">20</number>秒后，获得<speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number>移动速度</speed>（最多可叠加<number of=\"MaxSpeedStacks\">10</number>次）、@f1@经验值和回复<scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number>最大魔力</scaleMana>。<br><br>巴德每@f5@秒会吸引一只<font color='#FF9900'>米普</font>（最大值：@f4@）。巴德的普攻会消耗一只<font color='#FF9900'>米普</font>，额外造成<magicDamage><number of=\"MeepDamageNoChime\">30 (+50% 法术强度)</number>，每有<number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>个编钟</font>，再造成<number of=\"DamagePerCheckpoint\">6</number>的魔法伤害</magicDamage>，基于已收集的<font color='#cccc00'>编钟</font>数量，还会附加额外效果。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseMeepSpawnCD": [
+                            5
+                        ],
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "DamagePerCheckpoint": [
+                            10
+                        ],
+                        "MeepAPRatio": [
+                            0.67
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+67% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "67% 法术强度",
+                                    "values": [
+                                        0.67
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德会在地图上随机吸引编钟。巴德移动至编钟附近时会进行收集，脱战20秒后，获得24%移动速度（最多可叠加10次）、@f1@经验值和回复12%最大魔力。\n巴德每@f5@秒会吸引一只米普（最大值：@f4@）。巴德的普攻会消耗一只米普，额外造成30 (+67% 法术强度)，每有3 个编钟，再造成10的魔法伤害，基于已收集的编钟数量，还会附加额外效果。",
+                    "markup": "巴德会在地图上随机吸引<font color='#cccc00'>编钟</font>。巴德移动至<font color='#cccc00'>编钟</font>附近时会进行收集，脱战<number of=\"SpeedStackDuration\">20</number>秒后，获得<speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number>移动速度</speed>（最多可叠加<number of=\"MaxSpeedStacks\">10</number>次）、@f1@经验值和回复<scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number>最大魔力</scaleMana>。<br><br>巴德每@f5@秒会吸引一只<font color='#FF9900'>米普</font>（最大值：@f4@）。巴德的普攻会消耗一只<font color='#FF9900'>米普</font>，额外造成<magicDamage><number of=\"MeepDamageNoChime\">30 (+67% 法术强度)</number>，每有<number of=\"TooltipChimeDamageCheckpoint\">3</number> <font color='#cccc00'>个编钟</font>，再造成<number of=\"DamagePerCheckpoint\">10</number>的魔法伤害</magicDamage>，基于已收集的<font color='#cccc00'>编钟</font>数量，还会附加额外效果。"
+                },
+                "URF": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德会在地图上随机吸引编钟。巴德移动至编钟附近时会进行收集，脱战20秒后，获得24%移动速度（最多可叠加10次）、@f1@经验值和回复12%最大魔力。\n巴德每@f5@秒会吸引一只米普（最大值：@f4@）。巴德的普攻会消耗一只米普，额外造成30 (+40% 法术强度)，每有2 个编钟，再造成6的魔法伤害，基于已收集的编钟数量，还会附加额外效果。",
+                    "markup": "巴德会在地图上随机吸引<font color='#cccc00'>编钟</font>。巴德移动至<font color='#cccc00'>编钟</font>附近时会进行收集，脱战<number of=\"SpeedStackDuration\">20</number>秒后，获得<speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number>移动速度</speed>（最多可叠加<number of=\"MaxSpeedStacks\">10</number>次）、@f1@经验值和回复<scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number>最大魔力</scaleMana>。<br><br>巴德每@f5@秒会吸引一只<font color='#FF9900'>米普</font>（最大值：@f4@）。巴德的普攻会消耗一只<font color='#FF9900'>米普</font>，额外造成<magicDamage><number of=\"MeepDamageNoChime\">30 (+40% 法术强度)</number>，每有<number of=\"TooltipChimeDamageCheckpoint\">2</number> <font color='#cccc00'>个编钟</font>，再造成<number of=\"DamagePerCheckpoint\">6</number>的魔法伤害</magicDamage>，基于已收集的<font color='#cccc00'>编钟</font>数量，还会附加额外效果。"
+                }
+            },
+            "live": [
+                "f1",
+                "f5",
+                "f4",
+                "f2"
+            ],
+            "missiles": [
+                {
+                    "spell": "BardPChimePickupLinesMissile",
+                    "movement": "time",
+                    "travelTime": 0.25,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "BardPSpiritMissile",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "BardQ",
+            "name": "宇宙制约",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "巴德朝指定方向造成冲击波，缓速第一个敌人，并持续前进。若冲击波撞击墙壁，则第一个目标受到晕眩；若击中第二个目标，则两者同时晕眩。",
+            "description": "巴德发射一道能量箭，对命中的头两名敌人造成 80/125/170/215/260 (+100% 法术强度)魔法伤害。第一个命中的目标会受到60%的缓速，持续1/1.2/1.4/1.6/1.8秒。\n如果能量箭命中第二名敌人或墙壁，任何被命中的敌人会被晕眩1/1.2/1.4/1.6/1.8秒。",
+            "markup": "巴德发射一道能量箭，对命中的头两名敌人造成 <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% 法术强度)</number>魔法伤害</magicDamage>。第一个命中的目标会受到<number of=\"SlowAmountPercentage\" unit=\"%\">60%</number>的<status>缓速</status>，持续<number of=\"SlowDuration\">1/1.2/1.4/1.6/1.8</number>秒。<br><br>如果能量箭命中第二名敌人或墙壁，任何被命中的敌人会被<status>晕眩</status><number of=\"StunDuration\">1/1.2/1.4/1.6/1.8</number>秒。<br>",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "缓速持续时间",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "晕眩时间：",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ],
+                "StunDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "巴德发射一道能量箭，对命中的头两名敌人造成 80/125/170/215/260 (+100% 法术强度)魔法伤害。第一个命中的目标会受到60%的缓速，持续1.6/1.7/1.8/1.9/2秒。\n如果能量箭命中第二名敌人或墙壁，任何被命中的敌人会被晕眩1.6/1.7/1.8/1.9/2秒。",
+                    "markup": "巴德发射一道能量箭，对命中的头两名敌人造成 <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% 法术强度)</number>魔法伤害</magicDamage>。第一个命中的目标会受到<number of=\"SlowAmountPercentage\" unit=\"%\">60%</number>的<status>缓速</status>，持续<number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number>秒。<br><br>如果能量箭命中第二名敌人或墙壁，任何被命中的敌人会被<status>晕眩</status><number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number>秒。<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "巴德发射一道能量箭，对命中的头两名敌人造成 80/125/170/215/260 (+100% 法术强度)魔法伤害。第一个命中的目标会受到60%的缓速，持续1.6/1.7/1.8/1.9/2秒。\n如果能量箭命中第二名敌人或墙壁，任何被命中的敌人会被晕眩1.6/1.7/1.8/1.9/2秒。",
+                    "markup": "巴德发射一道能量箭，对命中的头两名敌人造成 <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% 法术强度)</number>魔法伤害</magicDamage>。第一个命中的目标会受到<number of=\"SlowAmountPercentage\" unit=\"%\">60%</number>的<status>缓速</status>，持续<number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number>秒。<br><br>如果能量箭命中第二名敌人或墙壁，任何被命中的敌人会被<status>晕眩</status><number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number>秒。<br>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BardQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "BardQMissile2",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BardW",
+            "name": "守望神龛",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_w.png",
+            "ranks": 5,
+            "cost": [
+                70
+            ],
+            "costText": "70 魔力",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18
+            ],
+            "range": [
+                800
+            ],
+            "summary": "在指定地点放置有治疗和加速能力的生命圣坛，在队友触碰使用后消失。",
+            "description": "巴德召唤一个生命圣坛，圣坛可提供20/22.5/25/27.5/30% (+6% / 100 法术强度)移动速度，在1.5秒内持续衰减。进入的首个友军恢复至少25/50/75/100/125 (+40% 法术强度)生命值。圣坛存在5秒后会成长，回复50/87.5/125/162.5/200 (+70% 法术强度)生命值。\n巴德最多可同时拥有3个圣坛。如果敌方英雄进入圣坛，则会将其摧毁。\n此技能拥有2次充能。\n当前已激活圣坛：@f1@ / @f2@",
+            "markup": "巴德召唤一个生命圣坛，圣坛可提供<speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 法术强度)</number>移动速度</speed>，在<number of=\"MoveSpeed_Duration\">1.5</number>秒内持续衰减。进入的首个友军恢复至少<healing><number of=\"InitialHeal\">25/50/75/100/125 (+40% 法术强度)</number>生命值</healing>。圣坛存在<number of=\"ChargeupTime\">5</number>秒后会成长，回复<healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+70% 法术强度)</number>生命值</healing>。<br><br>巴德最多可同时拥有<number of=\"MaxPacks\">3</number>个圣坛。如果敌方英雄进入圣坛，则会将其摧毁。<br><br>此技能拥有<number of=\"Ammo_Limit\">2</number>次充能。<br><br>当前已激活圣坛：@f1@ / @f2@",
+            "levelUp": [
+                {
+                    "name": "基础治愈量",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "最大治愈量",
+                    "text": "50/87.5/125/162.5/200"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio_Max": [
+                    0.7
+                ],
+                "APRatio_Min": [
+                    0.4
+                ],
+                "Ammo_Cooldown": [
+                    18
+                ],
+                "Ammo_Limit": [
+                    2
+                ],
+                "ChargeupTime": [
+                    5
+                ],
+                "HealingMult": [
+                    1
+                ],
+                "MaxPacks": [
+                    3
+                ],
+                "MaximumHeal": [
+                    50,
+                    87.5,
+                    125,
+                    162.5,
+                    200
+                ],
+                "MinimumHeal": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "MoveSpeed_Base": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "MoveSpeed_Duration": [
+                    1.5
+                ],
+                "MoveSpeed_Ratio": [
+                    0.0006
+                ]
+            },
+            "formulas": {
+                "Calc_MoveSpeed": {
+                    "text": "20/22.5/25/27.5/30% (+6% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.225,
+                                0.25,
+                                0.275,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 法术强度",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                },
+                "InitialHeal": {
+                    "text": "25/50/75/100/125 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxHeal": {
+                    "text": "50/87.5/125/162.5/200 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                87.5,
+                                125,
+                                162.5,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 法术强度",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德召唤一个生命圣坛，圣坛可提供20/22.5/25/27.5/30% (+6% / 100 法术强度)移动速度，在1.5秒内持续衰减。进入的首个友军恢复至少25/50/75/100/125 (+60% 法术强度)生命值。圣坛存在5秒后会成长，回复50/87.5/125/162.5/200 (+90% 法术强度)生命值。\n巴德最多可同时拥有3个圣坛。如果敌方英雄进入圣坛，则会将其摧毁。\n此技能拥有2次充能。\n当前已激活圣坛：@f1@ / @f2@",
+                    "markup": "巴德召唤一个生命圣坛，圣坛可提供<speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 法术强度)</number>移动速度</speed>，在<number of=\"MoveSpeed_Duration\">1.5</number>秒内持续衰减。进入的首个友军恢复至少<healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% 法术强度)</number>生命值</healing>。圣坛存在<number of=\"ChargeupTime\">5</number>秒后会成长，回复<healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% 法术强度)</number>生命值</healing>。<br><br>巴德最多可同时拥有<number of=\"MaxPacks\">3</number>个圣坛。如果敌方英雄进入圣坛，则会将其摧毁。<br><br>此技能拥有<number of=\"Ammo_Limit\">2</number>次充能。<br><br>当前已激活圣坛：@f1@ / @f2@"
+                },
+                "CHERRY": {
+                    "values": {
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "ChargeupTime": [
+                            2.5
+                        ],
+                        "HealingMult": [
+                            2
+                        ],
+                        "MaxPacks": [
+                            33
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.0008
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "20/22.5/25/27.5/30% (+8% / 100 法术强度)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.225,
+                                        0.25,
+                                        0.275,
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 法术强度",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "50/100/150/200/250 (+80% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 法术强度",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "100/175/250/325/400 (+140% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        175,
+                                        250,
+                                        325,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% 法术强度",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德召唤一个生命圣坛，圣坛可提供20/22.5/25/27.5/30% (+8% / 100 法术强度)移动速度，在1.5秒内持续衰减。进入的首个友军恢复至少50/100/150/200/250 (+80% 法术强度)生命值。圣坛存在2.5秒后会成长，回复100/175/250/325/400 (+140% 法术强度)生命值。\n巴德最多可同时拥有33个圣坛。如果敌方英雄进入圣坛，则会将其摧毁。\n此技能拥有2次充能。\n当前已激活圣坛：@f1@ / @f2@",
+                    "markup": "巴德召唤一个生命圣坛，圣坛可提供<speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+8% / 100 法术强度)</number>移动速度</speed>，在<number of=\"MoveSpeed_Duration\">1.5</number>秒内持续衰减。进入的首个友军恢复至少<healing><number of=\"InitialHeal\">50/100/150/200/250 (+80% 法术强度)</number>生命值</healing>。圣坛存在<number of=\"ChargeupTime\">2.5</number>秒后会成长，回复<healing><number of=\"MaxHeal\">100/175/250/325/400 (+140% 法术强度)</number>生命值</healing>。<br><br>巴德最多可同时拥有<number of=\"MaxPacks\">33</number>个圣坛。如果敌方英雄进入圣坛，则会将其摧毁。<br><br>此技能拥有<number of=\"Ammo_Limit\">2</number>次充能。<br><br>当前已激活圣坛：@f1@ / @f2@"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "MoveSpeed_Base": [
+                            0.25,
+                            0.275,
+                            0.3,
+                            0.325,
+                            0.35
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.00075
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "25/27.5/30/32.5/35% (+7.5% / 100 法术强度)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7.5% / 100 法术强度",
+                                    "values": [
+                                        0.00075
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 法术强度",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德召唤一个生命圣坛，圣坛可提供25/27.5/30/32.5/35% (+7.5% / 100 法术强度)移动速度，在1.5秒内持续衰减。进入的首个友军恢复至少25/50/75/100/125 (+60% 法术强度)生命值。圣坛存在5秒后会成长，回复50/87.5/125/162.5/200 (+90% 法术强度)生命值。\n巴德最多可同时拥有3个圣坛。如果敌方英雄进入圣坛，则会将其摧毁。\n此技能拥有2次充能。\n当前已激活圣坛：@f1@ / @f2@",
+                    "markup": "巴德召唤一个生命圣坛，圣坛可提供<speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+7.5% / 100 法术强度)</number>移动速度</speed>，在<number of=\"MoveSpeed_Duration\">1.5</number>秒内持续衰减。进入的首个友军恢复至少<healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% 法术强度)</number>生命值</healing>。圣坛存在<number of=\"ChargeupTime\">5</number>秒后会成长，回复<healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% 法术强度)</number>生命值</healing>。<br><br>巴德最多可同时拥有<number of=\"MaxPacks\">3</number>个圣坛。如果敌方英雄进入圣坛，则会将其摧毁。<br><br>此技能拥有<number of=\"Ammo_Limit\">2</number>次充能。<br><br>当前已激活圣坛：@f1@ / @f2@"
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BardE",
+            "name": "奇幻旅程",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20.5,
+                19,
+                17.5,
+                16
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 魔力",
+            "range": [
+                900
+            ],
+            "summary": "巴德开启了一个单向的奇幻通道，友军和敌方都可以穿越。",
+            "description": "巴德在地形上开启一道单向传送门，持续10秒。任何英雄都可以在靠近入口时移向该传送门以进入其中。",
+            "details": "友军的移动速度比敌人快33%。",
+            "markup": "巴德在地形上开启一道单向传送门，持续<number of=\"DoorDuration\">10</number>秒。任何英雄都可以在靠近入口时移向该传送门以进入其中。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "22/20.5/19/17.5/16"
+                }
+            ],
+            "values": {
+                "BaseTravelSpeed": [
+                    900
+                ],
+                "DoorDuration": [
+                    10
+                ],
+                "FriendlyMovementBonusPercentage": [
+                    33
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "FriendlyMovementBonusPercentage": [
+                            50
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "terrainLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BardR",
+            "name": "凝滞命域",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                3400
+            ],
+            "summary": "巴德朝指定区域放射精灵能量，使所有单位陷入凝滞状态一小段时间。",
+            "description": "巴德向目标区域投射出魔法保卫能量，使所有命中的单位及建筑进入凝滞状态，持续 2.5 秒。",
+            "details": "凝滞的单位无法移动或行动，并且免疫伤害和无法被指定。",
+            "markup": "巴德向目标区域投射出魔法保卫能量，使所有命中的单位及建筑进入凝滞状态，持续 <number of=\"RStasisDuration\">2.5</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "RStasisDuration": [
+                    2.5
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BardRMissileFixedTravelTime",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange1",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange2",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange3",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange4",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange5",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3400
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "控制型",
+        "机动型"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02123
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BardBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BardCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,733 @@
+{
+    "id": 27,
+    "alias": "Singed",
+    "name": "Singed",
+    "title": "el Químico Loco",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/27.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 300,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.7,
+        "attackSpeedPerLevel": 1.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 96,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SingedP",
+            "name": "Estela Nociva",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_passive.png",
+            "ranks": 1,
+            "range": [
+                225
+            ],
+            "summary": "Singed se aleja de los campeones enemigos y obtendrá una ráfaga de velocidad de movimiento al rebasarlos.",
+            "description": "Singed drena a todos los campeones aliados o enemigos cercanos y obtiene un 25% Velocidad de Movimiento por 2 seg. Este efecto tiene 8 seg de Enfriamiento por campeón.",
+            "markup": "Singed drena a todos los campeones aliados o enemigos cercanos y obtiene un <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">25%</number> Velocidad de Movimiento</speed> por <number of=\"MSDuration\">2</number> seg. Este efecto tiene <number of=\"PerTargetCD\">8</number> seg de Enfriamiento por campeón.",
+            "values": {
+                "MSDuration": [
+                    2
+                ],
+                "MSPercent": [
+                    0.25
+                ],
+                "PerTargetCD": [
+                    8
+                ],
+                "TriggerArea": [
+                    225
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "Singed drena a todos los campeones aliados o enemigos cercanos y obtiene un 20% Velocidad de Movimiento por 2 seg. Este efecto tiene 10 seg de Enfriamiento por campeón.",
+                    "markup": "Singed drena a todos los campeones aliados o enemigos cercanos y obtiene un <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number> Velocidad de Movimiento</speed> por <number of=\"MSDuration\">2</number> seg. Este efecto tiene <number of=\"PerTargetCD\">10</number> seg de Enfriamiento por campeón."
+                },
+                "KIWI": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "Singed drena a todos los campeones aliados o enemigos cercanos y obtiene un 20% Velocidad de Movimiento por 2 seg. Este efecto tiene 10 seg de Enfriamiento por campeón.",
+                    "markup": "Singed drena a todos los campeones aliados o enemigos cercanos y obtiene un <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number> Velocidad de Movimiento</speed> por <number of=\"MSDuration\">2</number> seg. Este efecto tiene <number of=\"PerTargetCD\">10</number> seg de Enfriamiento por campeón."
+                }
+            },
+            "castRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PoisonTrail",
+            "name": "Rastro de Veneno",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_q.png",
+            "ranks": 5,
+            "cost": [
+                13
+            ],
+            "costText": "13 de Maná por segundo",
+            "range": [
+                20
+            ],
+            "summary": "Deja un rastro de veneno tras Singed que daña a los enemigos.",
+            "description": "Alternar: Singed deja un rastro de veneno que inflige 20/30/40/50/60 (+42.5% PH) de daño mágico por segundo.",
+            "details": "Duración de la nube: 3.25 seg.\nDuración del veneno: 2 seg.\nDaño total aproximado: 95/142.5/190/237.5/285 (+201.88% PH) de daño mágico.\nSi un súbdito es asesinado por el daño de súbditos bajo los efectos de Rastro de Veneno, Singed obtiene el crédito por el asesinato.",
+            "markup": "<toggle>Alternar:</toggle> Singed deja un rastro de veneno que inflige <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+42.5% PH)</number> de daño mágico</magicDamage> por segundo.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.425
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "CloudDuration": [
+                    3.25
+                ],
+                "DamagePerTick": [
+                    0
+                ],
+                "MaxLingerTicks": [
+                    8
+                ],
+                "PoisonDuration": [
+                    2
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "ToggleCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ApproximateTotalDamageTooltip": {
+                    "text": "95/142.5/190/237.5/285 (+201.88% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                95,
+                                142.5,
+                                190,
+                                237.5,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "201.88% PH",
+                            "values": [
+                                2.01875
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "20/30/40/50/60 (+42.5% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42.5% PH",
+                            "values": [
+                                0.425
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.325
+                        ],
+                        "BaseDamagePerSecond": [
+                            15,
+                            22.5,
+                            30,
+                            37.5,
+                            45
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "71.25/106.88/142.5/178.13/213.75 (+154.38% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.25,
+                                        106.875,
+                                        142.5,
+                                        178.125,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "154.38% PH",
+                                    "values": [
+                                        1.54375
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "15/22.5/30/37.5/45 (+32.5% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        22.5,
+                                        30,
+                                        37.5,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "32.5% PH",
+                                    "values": [
+                                        0.325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Alternar: Singed deja un rastro de veneno que inflige 15/22.5/30/37.5/45 (+32.5% PH) de daño mágico por segundo.",
+                    "markup": "<toggle>Alternar:</toggle> Singed deja un rastro de veneno que inflige <magicDamage><number of=\"DamagePerSecond\">15/22.5/30/37.5/45 (+32.5% PH)</number> de daño mágico</magicDamage> por segundo."
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.375
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "95/142.5/190/237.5/285 (+178.13% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        95,
+                                        142.5,
+                                        190,
+                                        237.5,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "178.13% PH",
+                                    "values": [
+                                        1.78125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "20/30/40/50/60 (+37.5% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "37.5% PH",
+                                    "values": [
+                                        0.375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Alternar: Singed deja un rastro de veneno que inflige 20/30/40/50/60 (+37.5% PH) de daño mágico por segundo.",
+                    "markup": "<toggle>Alternar:</toggle> Singed deja un rastro de veneno que inflige <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+37.5% PH)</number> de daño mágico</magicDamage> por segundo."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MegaAdhesive",
+            "name": "Megadhesivo",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                1000
+            ],
+            "summary": "Lanza un frasco de megadhesivo al suelo que ralentiza a todos los enemigos que lo pisen.",
+            "description": "Singed lanza un barril de líquido pegajoso, lo que ancla y ralentiza a los enemigos en el área un 50/55/60/65/70% durante 3 seg.",
+            "markup": "Singed lanza un barril de líquido pegajoso, lo que <status>ancla</status> y <status>ralentiza</status> a los enemigos en el área un <number of=\"SlowPercent\" unit=\"%\">50/55/60/65/70%</number> durante <number of=\"WDuration\">3</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Ralentización",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "17/16/15/14/13"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DelayExecute": [
+                    0.375
+                ],
+                "Radius": [
+                    0
+                ],
+                "SlowPercent": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "WDuration": [
+                    3
+                ],
+                "WRadius": [
+                    265
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Fling",
+            "name": "Arrojar",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                125
+            ],
+            "summary": "Daña a la unidad enemiga objetivo y la lanza al aire detrás de Singed. Además, si el objetivo cae sobre el Megadhesivo, queda inmovilizado.",
+            "description": "Singed arroja a un enemigo por encima de su hombro, lo que inflige 50/60/70/80/90 (+55% PH) más un 6/6.5/7/7.5/8% de su Vida Máxima como daño mágico.\nSi Singed arroja a un objetivo a su Megadhesivo, este quedará inmovilizado durante 1/1.25/1.5/1.75/2 seg.",
+            "details": "El daño de vida máxima contra súbditos y monstruos de la jungla tiene un límite de 300.",
+            "markup": "Singed arroja a un enemigo por encima de su hombro, lo que inflige <magicDamage><number of=\"BaseDamage\">50/60/70/80/90 (+55% PH)</number> más un <number of=\"MaxHPDamage\" unit=\"%\">6/6.5/7/7.5/8%</number> de su Vida Máxima como daño mágico</magicDamage>.<br><br>Si Singed arroja a un objetivo a su <spellName>Megadhesivo</spellName>, este quedará <status>inmovilizado</status> durante <number of=\"RootDuration\">1/1.25/1.5/1.75/2</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Daño de vida máxima",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "Duración de inmovilización",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "FlingDistance": [
+                    420
+                ],
+                "MaxHPDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "NonChampionDamageCap": [
+                    300
+                ],
+                "RootDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "50/60/70/80/90 (+55% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                125
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "InsanityPotion",
+            "name": "Poción Demencial",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                20
+            ],
+            "summary": "Singed bebe un potente brebaje de químicos, que le otorga un aumento en las estadísticas de combate y hace que su Rastro de Veneno aplique Heridas Graves.",
+            "description": "Singed bebe una potente mezcla de químicos, lo que le otorga 25/55/85 de Poder de Habilidad, Armadura, Resistencia Mágica, Velocidad de Movimiento, Regeneración de Vida y Regeneración de Maná durante 25 seg. Al estar bajo este efecto, Rastro de Veneno de Singed también aplica un 40% de Heridas Graves durante 1 seg.",
+            "markup": "Singed bebe una potente mezcla de químicos, lo que le otorga <number of=\"StatAmount\">25/55/85</number> de <scaleAP>Poder de Habilidad</scaleAP>, <scaleArmor>Armadura</scaleArmor>, <scaleMR>Resistencia Mágica</scaleMR>, <speed>Velocidad de Movimiento</speed>, <healing>Regeneración de Vida</healing> y <scaleMana>Regeneración de Maná</scaleMana> durante <number of=\"Duration\">25</number> seg. Al estar bajo este efecto, <spellName>Rastro de Veneno</spellName> de Singed también aplica un <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number> de Heridas Graves durante <number of=\"GrievousDuration\">1</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Bonificación de estadísticas",
+                    "text": "25/55/85"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    25
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    1
+                ],
+                "StatAmount": [
+                    25,
+                    55,
+                    85
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StatAmount": [
+                            30,
+                            55,
+                            80
+                        ]
+                    },
+                    "description": "Singed bebe una potente mezcla de químicos, lo que le otorga 30/55/80 de Poder de Habilidad, Armadura, Resistencia Mágica, Velocidad de Movimiento, Regeneración de Vida y Regeneración de Maná durante 25 seg. Al estar bajo este efecto, Rastro de Veneno de Singed también aplica un 40% de Heridas Graves durante 1 seg.",
+                    "markup": "Singed bebe una potente mezcla de químicos, lo que le otorga <number of=\"StatAmount\">30/55/80</number> de <scaleAP>Poder de Habilidad</scaleAP>, <scaleArmor>Armadura</scaleArmor>, <scaleMR>Resistencia Mágica</scaleMR>, <speed>Velocidad de Movimiento</speed>, <healing>Regeneración de Vida</healing> y <scaleMana>Regeneración de Maná</scaleMana> durante <number of=\"Duration\">25</number> seg. Al estar bajo este efecto, <spellName>Rastro de Veneno</spellName> de Singed también aplica un <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number> de Heridas Graves durante <number of=\"GrievousDuration\">1</number> seg."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mago de ataque",
+        "Daño prolongado"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01042
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SingedBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 700
+        },
+        {
+            "kind": "critical",
+            "spell": "SingedCritAttack",
+            "spellSpeed": 700
+        },
+        {
+            "kind": "extra",
+            "spell": "SingedBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

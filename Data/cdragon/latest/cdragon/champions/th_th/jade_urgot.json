@@ -1,0 +1,635 @@
+{
+    "id": 60006,
+    "alias": "Jade_Urgot",
+    "name": "Urgot",
+    "title": "เกียรติยศแห่งเพชฌฆาต",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60006.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 22.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 51.6,
+        "attackDamagePerLevel": 3.6,
+        "attackRange": 425,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 526,
+        "healthPerLevel": 89,
+        "healthRegen": 1.22,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 275,
+        "manaPerLevel": 55,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 155.5556,
+        "selectionRadius": 136.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_UrgotPassive",
+            "name": "Zaun-Touched Bolt Augmenter",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgot_passive.png",
+            "ranks": 1,
+            "summary": "การโจมตีปกติและ Acid Hunter ของ Urgot ลดความเสียหายที่เป้าหมายทำได้ลงเป็นเวลาสั้น ๆ",
+            "description": "การโจมตีและ Acid Hunter ของ Urgot ลดความเสียหายที่เป้าหมายทำได้ลง 15% เป็นเวลา 2.5 วินาที",
+            "markup": "การโจมตีและ <spellName>Acid Hunter</spellName> ของ Urgot ลดความเสียหายที่เป้าหมายทำได้ลง <number of=\"DamageReduction\" times=\"100\" unit=\"%\">15%</number> เป็นเวลา <number of=\"Duration\">2.5</number> วินาที",
+            "values": {
+                "DamageReduction": [
+                    0.15
+                ],
+                "Duration": [
+                    2.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_UrgotQ",
+            "name": "Acid Hunter",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotacidhunter.png",
+            "ranks": 5,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "Urgot ยิงมิสไซล์ Acid Hunter ที่จะสร้างความ⁠เสีย⁠หายแก่ศัตรูตัวแรกที่โดน ซึ่ง Acid Hunter จะล็อกเป้าศัตรูที่ได้รับผลจาก Noxian Corrosive Charge",
+            "description": "Urgot ยิงมิสไซล์ที่สร้างความเสียหายกายภาพ 10/40/70/100/130 (+85% พลังโจมตี) หน่วย\nการเล็งเป้าหมายที่ได้รับผลกระทบจาก Noxian Corrosive Charge จะทำให้มิสไซล์ล็อกไปที่เป้าหมายนั้น",
+            "markup": "Urgot ยิงมิสไซล์ที่สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">10/40/70/100/130 (+85% พลังโจมตี)</number> หน่วย</physicalDamage><br><br>การเล็งเป้าหมายที่ได้รับผลกระทบจาก <spellName>Noxian Corrosive Charge</spellName> จะทำให้มิสไซล์ล็อกไปที่เป้าหมายนั้น",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายพื้นฐาน",
+                    "text": "10/40/70/100/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/40/70/100/130 (+85% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "85% พลังโจมตี",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotQ_Home",
+                    "speed": 1800,
+                    "width": 10,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotQ_Line",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_UrgotW",
+            "name": "Terror Capacitor",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotterrorcapacitor.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 มานา",
+            "range": [
+                490
+            ],
+            "summary": "Urgot ชาร์จพลังตัวเก็บประจุเพื่อสร้างโล่ป้องกัน โดยขณะโล่ป้องกันยังอยู่ การโจมตีและ Acid Hunter จะทำให้ติดสโลว์",
+            "description": "Urgot ได้รับโล่ป้องกัน 60/100/140/180/220 (+80% พลังเวท) (+8% มานาสูงสุด) หน่วยเป็นเวลา 7 วินาที โดยขณะโล่ป้องกันยังอยู่ การโจมตีและ Acid Hunter ของ Urgot จะทำให้ติดสโลว์ 20/25/30/35/40% เป็นเวลา 1.5 วินาที",
+            "markup": "Urgot ได้รับ<shield>โล่ป้องกัน <number of=\"TotalShield\">60/100/140/180/220 (+80% พลังเวท) (+8% มานาสูงสุด)</number> หน่วย</shield>เป็นเวลา <number of=\"Duration\">7</number> วินาที โดยขณะโล่ป้องกันยังอยู่ การโจมตีและ <spellName>Acid Hunter</spellName> ของ Urgot จะทำให้ติด<status>สโลว์</status> <number of=\"MoveSpeedModifier\" unit=\"%\">20/25/30/35/40%</number> เป็นเวลา <number of=\"SlowDuration\">1.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "พลังของโล่",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    7
+                ],
+                "ManaRatio": [
+                    0.08
+                ],
+                "MoveSpeedModifier": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ShieldAmount": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "60/100/140/180/220 (+80% พลังเวท) (+8% มานาสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "8% มานาสูงสุด",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "displayRange": [
+                490
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_UrgotE",
+            "name": "Noxian Corrosive Charge",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotcorrosivecharge.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "Urgot ยิงกระสุนกัดกร่อน สร้างความเสียหายแก่ศัตรูในระยะและลดเกราะของพวกเขา",
+            "description": "Urgot ปล่อย Corrosive Charge ที่จะลดเกราะของศัตรูลง 12/14/16/18/20% และสร้างความเสียหายกายภาพ 75/130/185/240/295 (+60% โบนัสพลังโจมตี) หน่วยเป็นเวลา 5 วินาที",
+            "markup": "Urgot ปล่อย Corrosive Charge ที่จะลดเกราะของศัตรูลง <number of=\"ArmourReduction\" times=\"-100\" unit=\"%\">12/14/16/18/20%</number> และสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">75/130/185/240/295 (+60% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>เป็นเวลา <number of=\"Duration\">5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายพื้นฐาน",
+                    "text": "75/130/185/240/295"
+                },
+                {
+                    "name": "อัตราการลดเกราะ %",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -0.12,
+                    -0.14,
+                    -0.16,
+                    -0.18,
+                    -0.2
+                ],
+                "BaseDamage": [
+                    75,
+                    130,
+                    185,
+                    240,
+                    295
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/130/185/240/295 (+60% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                130,
+                                185,
+                                240,
+                                295
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% โบนัสพลังโจมตี",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotCorrosiveDebuff",
+                    "speed": 1750,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotE_Boom",
+                    "speed": 1500,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_UrgotR",
+            "name": "Hyper-Kinetic Position Reverser",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotpositionreverser.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                550,
+                700,
+                850
+            ],
+            "summary": "Urgot ชาร์จพลังเครื่อง Hyper-Kinetic Position Reverser เพื่อสลับตำแหน่งกับเป้าหมาย โดยเป้า⁠หมายตัวนั้นจะถูกยับยั้งในตลอดระยะเวลาร่าย จากนั้น Urgot จะได้รับเกราะและต้านทานเวทเพิ่ม⁠เติมหลังจากสลับตำแหน่ง",
+            "description": "Urgot ยับยั้งแชมเปี้ยนศัตรูและร่ายสกิลเป็นเวลา 1 วินาที โดยจะสลับตำแหน่งกับเป้าหมายและสโลว์พวกเขา 40% เป็นเวลา 3 วินาที หากสลับสำเร็จ\nUrgot ได้รับเกราะและต้านทานเวท 60/90/120 หน่วยเป็นเวลา 5 วินาทีเมื่อเริ่มร่าย",
+            "markup": "Urgot <status>ยับยั้ง</status>แชมเปี้ยนศัตรูและร่ายสกิลเป็นเวลา <number of=\"ChannelDuration\">1</number> วินาที โดยจะสลับตำแหน่งกับเป้าหมายและ<status>สโลว์</status>พวกเขา <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> เป็นเวลา <number of=\"SlowDuration\">3</number> วินาที หากสลับสำเร็จ<br><br>Urgot ได้รับ<scaleArmor>เกราะ</scaleArmor>และ<scaleMR>ต้านทานเวท <number of=\"DefenseIncrease\">60/90/120</number> หน่วย</scaleMR>เป็นเวลา <number of=\"DefenseDuration\">5</number> วินาทีเมื่อเริ่มร่าย",
+            "levelUp": [
+                {
+                    "name": "ระยะทาง",
+                    "text": "550/700/850"
+                },
+                {
+                    "name": "เกราะและต้านทานเวท",
+                    "text": "60/90/120"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ChannelDuration": [
+                    1
+                ],
+                "DefenseDuration": [
+                    5
+                ],
+                "DefenseIncrease": [
+                    60,
+                    90,
+                    120
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotR_Missile",
+                    "speed": 1000,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotR_Missile2",
+                    "speed": 1000,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                550,
+                700,
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "นักดวล",
+        "ความเสียหายตลอดไฟต์"
+    ],
+    "attack": {
+        "castTime": 0.20010245,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_UrgotBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_UrgotCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UrgotBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UrgotBasicAttack3_JAde",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

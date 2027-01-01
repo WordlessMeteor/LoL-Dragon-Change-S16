@@ -1,0 +1,1001 @@
+{
+    "id": 234,
+    "alias": "Viego",
+    "name": "維爾戈",
+    "title": "殞落王者",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/234.png",
+    "stats": {
+        "acquisitionRange": 775,
+        "armor": 34,
+        "armorPerLevel": 4.6,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4,
+        "attackRange": 200,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViegoPassive",
+            "name": "王權統御",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_passive.png",
+            "ranks": 1,
+            "summary": "倒在維爾戈面前的敵方英雄會變為幽魂。透過攻擊一個幽魂，維爾戈可以暫時奪取該英雄軀體的控制權，獲得相當於他目標一部分最大生命的治療效果並獲得該英雄的基礎技能和道具的使用權。他會將其大絕替換為他自己大絕的一次無消耗施法。",
+            "description": "如果敵方英雄在被維爾戈命中後的 3 秒內死亡的話便會轉變成幽魂。維爾戈可以攻擊幽魂來附身該英雄，回復該英雄 2% (+2% / 100 魔法攻擊) (+2.5% / 100 額外物理攻擊) (+5% × 額外攻擊速度) (+0.4% / 100 額外生命) 最大生命並獲得該英雄非大絕技能、攻擊和道具的使用權，持續 10 秒。在此期間，他會將該英雄的大絕替換為他自己大絕的一次無消耗施法，並在朝著敵方英雄時獲得 10% 跑速。",
+            "details": "在附身期間，維爾戈會保留他的召喚師技能、符文和飾品，並且不能使用主動道具或消耗品。在附身期間，被動道具的冷卻時間是共用的。",
+            "markup": "如果敵方英雄在被維爾戈命中後的 <number of=\"TakedownWindow\">3</number> 秒內死亡的話便會轉變成幽魂。維爾戈可以攻擊幽魂來<keywordMajor>附身</keywordMajor>該英雄，回復<healing>該英雄 <number of=\"PercentHealthHeal\" unit=\"%\">2% (+2% / 100 魔法攻擊) (+2.5% / 100 額外物理攻擊) (+5% × 額外攻擊速度) (+0.4% / 100 額外生命)</number> 最大生命</healing>並獲得該英雄非大絕技能、攻擊和道具的使用權，持續 <number of=\"TransformDuration\">10</number> 秒。在此期間，他會將該英雄的大絕替換為他自己大絕的一次無消耗施法，並在朝著敵方英雄時獲得 <speed><number of=\"MoveSpeedPercent\" times=\"100\" unit=\"%\">10%</number> 跑速</speed>。",
+            "values": {
+                "BaseHealPercent": [
+                    2
+                ],
+                "InvulnTimeWhileAttackingSoul": [
+                    1
+                ],
+                "MoveSpeedPercent": [
+                    0.1
+                ],
+                "SoulDuration": [
+                    8
+                ],
+                "TakedownWindow": [
+                    3
+                ],
+                "TransformDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PercentHealthHeal": {
+                    "text": "2 (+2% 魔法攻擊) (+2.5% 額外物理攻擊) (+5 × 額外攻擊速度) (+0.4% 額外生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% 魔法攻擊",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% 額外物理攻擊",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "5 × 額外攻擊速度",
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% 額外生命",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViegoQ",
+            "name": "殞落王者之劍",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "costText": "無消耗",
+            "range": [
+                600
+            ],
+            "summary": "維爾戈的幽冥之劍在 命中時額外造成當前生命百分比的被動傷害，並對短時間內被他用一個技能命中過的敵人進行兩次打擊，同時偷取生命。\n維爾戈可以啟動這個技能來向前戳刺他的雙手巨劍，穿刺他前方的所有敵人。",
+            "description": "被動：維爾戈的普攻額外造成目標2/3/4/5/6%當前生命的物理傷害。如果敵軍近期受他技能傷害，則他對該名敵軍的第一次普攻會進行兩次打擊，造成20% 物理攻擊 (+15% 魔法攻擊)物理傷害並回復所造成傷害150%的生命。這些被動加成會在附身期間保留。\n主動：維爾戈向前戳刺，造成25/40/55/70/85 (+70% 物理攻擊) (+15/24/33/42/51 × 暴擊率) (+42% 物理攻擊 × 暴擊率)物理傷害。",
+            "details": "第二次打擊可以暴擊，並可在未附身敵軍時，附加命中效果。對抗野怪時，治療效果降至125%；對抗士兵時，治療效果降至100%。\n額外命中傷害可以暴擊，造成相當於3.4/5.1/6.8/8.5/10.2%當前生命的傷害，最少造成10/15/20/25/30傷害。對野怪最多造成80傷害。\n此技能施放時間會隨攻速縮短。傷害會隨暴擊率與暴擊傷害成長，效果為60%。",
+            "markup": "<spellPassive>被動：</spellPassive>維爾戈的普攻額外造成目標<physicalDamage><number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number>當前生命的物理傷害</physicalDamage>。如果敵軍近期受他技能傷害，則他對該名敵軍的第一次普攻會進行兩次打擊，造成<physicalDamage><number of=\"SecondAttackDamage\">20% 物理攻擊 (+15% 魔法攻擊)</number>物理傷害</physicalDamage>並回復<healing>所造成傷害<number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number>的生命</healing>。這些被動加成會在<keywordMajor>附身</keywordMajor>期間保留。<br><br><spellActive>主動：</spellActive>維爾戈向前戳刺，造成<physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% 物理攻擊) (+15/24/33/42/51 × 暴擊率) (+42% 物理攻擊 × 暴擊率)</number>物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "當前生命百分比",
+                    "text": "2/3/4/5/6%"
+                },
+                {
+                    "name": "最小當前生命傷害",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    0.7
+                ],
+                "ActiveCritMod": [
+                    0.6
+                ],
+                "BonusDamageVsMonsters": [
+                    0
+                ],
+                "Damage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "HealModVsChamps": [
+                    1.5
+                ],
+                "HealModVsMinions": [
+                    1
+                ],
+                "HealModVsMonsters": [
+                    1.25
+                ],
+                "HealthCritMod": [
+                    0.7
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MinDamageOnHit": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MonsterCapOnHit": [
+                    80
+                ],
+                "PercentHealthOnHit": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "RectangleRange": [
+                    600
+                ],
+                "RectangleWidth": [
+                    125
+                ],
+                "SecondAttackAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "HealthCritDamage": {
+                    "text": "3.4/5.1/6.8/8.5/10.2%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.006,
+                                0.009,
+                                0.012,
+                                0.015,
+                                0.018
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.8/4.2/5.6/7/8.4%",
+                            "values": [
+                                0.014,
+                                0.021,
+                                0.028,
+                                0.035,
+                                0.042
+                            ]
+                        }
+                    ]
+                },
+                "SecondAttackDamage": {
+                    "text": "20% 物理攻擊 (+15% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% 物理攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 魔法攻擊",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+70% 物理攻擊) (+15/24/33/42/51 × 暴擊率) (+42% 物理攻擊 × 暴擊率)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% 物理攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-42% 物理攻擊 × 暴擊率",
+                            "values": [
+                                -0.42
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "84% 物理攻擊 × 暴擊率",
+                            "values": [
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-15/-24/-33/-42/-51 × 暴擊率",
+                            "values": [
+                                -15,
+                                -24,
+                                -33,
+                                -42,
+                                -51
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "30/48/66/84/102 × 暴擊率",
+                            "values": [
+                                15,
+                                24,
+                                33,
+                                42,
+                                51
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealthOnHit": {
+                    "text": "2/3/4/5/6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondAttackAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "SecondAttackDamage": {
+                            "text": "20% 物理攻擊 (+30% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "20% 物理攻擊",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔法攻擊",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：維爾戈的普攻額外造成目標2/3/4/5/6%當前生命的物理傷害。如果敵軍近期受他技能傷害，則他對該名敵軍的第一次普攻會進行兩次打擊，造成20% 物理攻擊 (+30% 魔法攻擊)物理傷害並回復所造成傷害150%的生命。這些被動加成會在附身期間保留。\n主動：維爾戈向前戳刺，造成25/40/55/70/85 (+70% 物理攻擊) (+15/24/33/42/51 × 暴擊率) (+42% 物理攻擊 × 暴擊率)物理傷害。",
+                    "markup": "<spellPassive>被動：</spellPassive>維爾戈的普攻額外造成目標<physicalDamage><number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number>當前生命的物理傷害</physicalDamage>。如果敵軍近期受他技能傷害，則他對該名敵軍的第一次普攻會進行兩次打擊，造成<physicalDamage><number of=\"SecondAttackDamage\">20% 物理攻擊 (+30% 魔法攻擊)</number>物理傷害</physicalDamage>並回復<healing>所造成傷害<number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number>的生命</healing>。這些被動加成會在<keywordMajor>附身</keywordMajor>期間保留。<br><br><spellActive>主動：</spellActive>維爾戈向前戳刺，造成<physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% 物理攻擊) (+15/24/33/42/51 × 暴擊率) (+42% 物理攻擊 × 暴擊率)</number>物理傷害</physicalDamage>。"
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViegoW",
+            "name": "冥魂之噬",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "無消耗",
+            "summary": "維爾戈蓄力然後向前衝刺，並釋放一個濃縮的黯霧之球，來使命中的第一個敵人暈眩。",
+            "description": "開始蓄力：維爾戈開始聚集黯霧，自身緩速 10%。\n釋放：維爾戈向前衝刺並將已聚集的黯霧猛擲出去。對命中的第一個敵人造成 80/135/190/245/300 (+100% 魔法攻擊) 魔法傷害，並根據蓄力時間對其造成 0.25到1.25 秒暈眩 。",
+            "details": "在被打斷後，這個技能的冷卻時間會被設定為 3 秒。",
+            "markup": "<charge>開始蓄力：</charge>維爾戈開始聚集黯霧，自身<status>緩速</status> <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>。<br><br><release>釋放：</release>維爾戈向前衝刺並將已聚集的黯霧猛擲出去。對命中的第一個敵人造成 <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+100% 魔法攻擊)</number> 魔法傷害</magicDamage>，並根據蓄力時間對其造成 <number of=\"StunDuration\">0.25</number>到<number of=\"MaxStunTT\">1.25</number> 秒<status>暈眩</status> 。<br>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "CDWheninterrupted": [
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DashDistance": [
+                    300
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "MaxBonusMissileRange": [
+                    400
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxStunTT": [
+                    1.25
+                ],
+                "MinMissileRange": [
+                    500
+                ],
+                "SelfSlowPercent": [
+                    0.1
+                ],
+                "StunDuration": [
+                    0.25
+                ],
+                "StunMultPercent": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/135/190/245/300 (+150% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        135,
+                                        190,
+                                        245,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% 魔法攻擊",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "開始蓄力：維爾戈開始聚集黯霧，自身緩速 10%。\n釋放：維爾戈向前衝刺並將已聚集的黯霧猛擲出去。對命中的第一個敵人造成 80/135/190/245/300 (+150% 魔法攻擊) 魔法傷害，並根據蓄力時間對其造成 0.25到1.25 秒暈眩 。",
+                    "markup": "<charge>開始蓄力：</charge>維爾戈開始聚集黯霧，自身<status>緩速</status> <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>。<br><br><release>釋放：</release>維爾戈向前衝刺並將已聚集的黯霧猛擲出去。對命中的第一個敵人造成 <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+150% 魔法攻擊)</number> 魔法傷害</magicDamage>，並根據蓄力時間對其造成 <number of=\"StunDuration\">0.25</number>到<number of=\"MaxStunTT\">1.25</number> 秒<status>暈眩</status> 。<br>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "ViegoWMis",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViegoE",
+            "name": "幽影之徑",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "無消耗",
+            "range": [
+                750
+            ],
+            "summary": "維爾戈號令黯霧去縈繞並籠罩一塊地形。維爾戈可以如幽魂一般隱藏在於黯霧中，獲得偽裝狀態、跑速和攻速。",
+            "description": "維爾戈向前派遣一個幽鬼去縈繞命中的第一個地形，以黯霧將其籠罩 8 秒。維爾戈在黯霧中時會獲得偽裝，25/27.5/30/32.5/35% (+4% / 100 魔法攻擊) 跑速，和 30/35/40/45/50% 攻速。",
+            "details": "偽裝單位無法被看見，除非進入鄰近敵方英雄的視野範圍內。\n維爾戈在攻擊或使用任一技能時會現形 0.6 秒。",
+            "markup": "維爾戈向前派遣一個幽鬼去縈繞命中的第一個地形，以黯霧將其籠罩 <number of=\"MistDuration\">8</number> 秒。維爾戈在黯霧中時會獲得<keywordStealth>偽裝</keywordStealth>，<speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+4% / 100 魔法攻擊)</number> 跑速</speed>，和 <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> 攻速</attackSpeed>。",
+            "levelUp": [
+                {
+                    "name": "跑速",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "攻擊速度",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "CamoRadius": [
+                    450
+                ],
+                "MSAPRatio": [
+                    0.0004
+                ],
+                "MistDuration": [
+                    8
+                ],
+                "MoveSpeed": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "RestealthTime": [
+                    0.6
+                ],
+                "RestealthTimeAfterHittingLargeMonster": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalMovespeed": {
+                    "text": "25/27.5/30/32.5/35% (+4% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.275,
+                                0.3,
+                                0.325,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 魔法攻擊",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSAPRatio": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMovespeed": {
+                            "text": "25/27.5/30/32.5/35% (+5% / 100 魔法攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 魔法攻擊",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "維爾戈向前派遣一個幽鬼去縈繞命中的第一個地形，以黯霧將其籠罩 8 秒。維爾戈在黯霧中時會獲得偽裝，25/27.5/30/32.5/35% (+5% / 100 魔法攻擊) 跑速，和 30/35/40/45/50% 攻速。",
+                    "markup": "維爾戈向前派遣一個幽鬼去縈繞命中的第一個地形，以黯霧將其籠罩 <number of=\"MistDuration\">8</number> 秒。維爾戈在黯霧中時會獲得<keywordStealth>偽裝</keywordStealth>，<speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+5% / 100 魔法攻擊)</number> 跑速</speed>，和 <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> 攻速</attackSpeed>。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ViegoEMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        775
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMis",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwise",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwiseHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViegoR",
+            "name": "破心者",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "無消耗",
+            "range": [
+                500
+            ],
+            "summary": "維爾戈傳送到一個附近的地點並在抵達時處決一名敵方英雄，刺穿其心臟並在其周圍引發一陣毀滅性的衝擊波來擊退其友軍。",
+            "description": "維爾戈捨棄他當前所附身的任一靈魂並傳送。在抵達時，他會攻擊當前生命百分比最低的英雄，暫時使其緩速 99% 並造成 120% 物理攻擊 (+84% 物理攻擊 × 暴擊率)+12/16/20% (+5% / 100 額外物理攻擊) 已損失生命的物理傷害。附近的其他敵人會被擊退並受到 120% 物理攻擊 (+84% 物理攻擊 × 暴擊率) 物理傷害。",
+            "details": "此技能會對主要目標附加命中效果，並對其他所有敵軍附加技能效果。\n傷害會隨暴擊率與暴擊傷害成長，效果為70%。",
+            "markup": "維爾戈捨棄他當前所<keywordMajor>附身</keywordMajor>的任一靈魂並傳送。在抵達時，他會攻擊當前生命百分比最低的英雄，暫時使其<status>緩速</status> <number of=\"SlowPercent\" times=\"100\" unit=\"%\">99%</number> 並造成 <physicalDamage><number of=\"TotalDamage\">120% 物理攻擊 (+84% 物理攻擊 × 暴擊率)</number>+<number of=\"TotalPercentHealth\" unit=\"%\">12/16/20% (+5% / 100 額外物理攻擊)</number> 已損失生命的物理傷害</physicalDamage>。附近的其他敵人會被<status>擊退</status>並受到 <physicalDamage><number of=\"TotalDamage\">120% 物理攻擊 (+84% 物理攻擊 × 暴擊率)</number> 物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "已損失生命傷害",
+                    "text": "12/16/20%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "CritMod": [
+                    0.7
+                ],
+                "KnockbackBonusRange": [
+                    100
+                ],
+                "KnockbackGravity": [
+                    15
+                ],
+                "KnockbackSpeed": [
+                    1000
+                ],
+                "LockoutTime": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    12,
+                    16,
+                    20
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120% 物理攻擊 (+84% 物理攻擊 × 暴擊率)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% 物理攻擊",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-84% 物理攻擊 × 暴擊率",
+                            "values": [
+                                -0.84
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "168% 物理攻擊 × 暴擊率",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "12/16/20 (+5% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                16,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% 額外物理攻擊",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6666667,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "變形",
+        "決鬥者"
+    ],
+    "since": "11.2",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.04173
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViegoBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

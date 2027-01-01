@@ -1,0 +1,739 @@
+{
+    "id": 60039,
+    "alias": "Jade_Irelia",
+    "name": "Irelia",
+    "title": "A pengék akarata",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60039.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 59.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 515,
+        "healthPerLevel": 90,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 265,
+        "manaPerLevel": 35,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_IreliaPassive",
+            "name": "Ioniai szenvedély",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_ionianfervor.png",
+            "ranks": 1,
+            "range": [
+                1350
+            ],
+            "summary": "Irelia kitartásra tesz szert minden közeli ellenséges hős után.",
+            "description": "Irelia kitartásra tesz szert minden közeli ellenséges hős után.\n1 hős: 10%\n2 hős: 25%\n3 hős: 40%",
+            "markup": "Irelia <status>kitartásra</status> tesz szert minden közeli ellenséges hős után.<br><br>1 hős: <attention><number of=\"OneEnemyValue\" times=\"100\" unit=\"%\">10%</number></attention><br>2 hős: <attention><number of=\"TwoEnemiesValue\" times=\"100\" unit=\"%\">25%</number></attention><br>3 hős: <attention><number of=\"ThreeEnemiesValue\" times=\"100\" unit=\"%\">40%</number></attention>",
+            "values": {
+                "OneEnemyValue": [
+                    0.1
+                ],
+                "PassiveRange": [
+                    1400
+                ],
+                "ThreeEnemiesValue": [
+                    0.4
+                ],
+                "TwoEnemiesValue": [
+                    0.25
+                ]
+            },
+            "castRange": [
+                1400
+            ],
+            "displayRange": [
+                1350
+            ],
+            "targeting": "aroundSelf"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_IreliaQ",
+            "name": "Acélugrás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_bladesurge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                620
+            ],
+            "summary": "Irelia előretör, és lecsap a célpontjára. Ha ezzel megöli, az Acélugrás töltési ideje nullázódik, Irelia pedig visszanyeri a manaköltség egy részét.",
+            "description": "Irelia ráront egy ellenfélre, akinek 20/50/80/110/140 (+100% sebzés) fizikai sebzést okoz, és találati hatásokat alkalmaz rá.\nHa az Acélugrással megöli a célpontot, a képesség töltési ideje frissül, és Irelia 35 manát tölt vissza.",
+            "markup": "Irelia ráront egy ellenfélre, akinek <physicalDamage><number of=\"TotalDamage\">20/50/80/110/140 (+100% sebzés)</number> fizikai sebzést</physicalDamage> okoz, és találati hatásokat alkalmaz rá.<br><br>Ha az Acélugrással megöli a célpontot, a képesség töltési ideje frissül, és Irelia <scaleMana><number of=\"ManaReturn\">35</number> manát</scaleMana> tölt vissza.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "20/50/80/110/140"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "DashSpeedBonus": [
+                    1400
+                ],
+                "ManaReturn": [
+                    35
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+100% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                620
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_IreliaW",
+            "name": "Hiten stílus",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_hitenstyle.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Passzív: Irelia támadásai életerőt töltenek vissza neki.\nAktív: Irelia támadásai néhány másodpercig bónusz tényleges sebzést okoznak, és több életerőt töltenek vissza.",
+            "description": "Passzív: Irelia alaptámadásai 5/7/9/11/13 életerőt töltenek vissza neki.\nAktív: Irelia alaptámadásai 6 másodpercig 15/30/45/60/75 tényleges sebzést okoznak, és 10/14/18/22/26 életerőt töltenek vissza.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Irelia alaptámadásai <healing><number of=\"Health\">5/7/9/11/13</number> életerőt töltenek vissza</healing> neki.<br><br><spellActive>Aktív:</spellActive> Irelia alaptámadásai <number of=\"ActiveDuration\">6</number> másodpercig <trueDamage><number of=\"Damage\">15/30/45/60/75</number> tényleges sebzést</trueDamage> okoznak, és <healing><number of=\"HealthRestoreActive\">10/14/18/22/26</number> életerőt töltenek vissza</healing>.",
+            "levelUp": [
+                {
+                    "name": "Gyógyítás",
+                    "text": "5/7/9/11/13"
+                },
+                {
+                    "name": "Aktív sebzés",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "Felerődített gyógyítás",
+                    "text": "10/14/18/22/26"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    6
+                ],
+                "Damage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "Health": [
+                    5,
+                    7,
+                    9,
+                    11,
+                    13
+                ],
+                "HealthRestoreActive": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_IreliaE",
+            "name": "Egyensúly-ütés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_equilibriumstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Irelia támadása kiegyenlíti az esélyeket, megsebzi és lassítja a célpontot. Ha a célpont százalékos életereje magasabb, mint Ireliáé, lassítás helyett kábítást okoz.",
+            "description": "Irelia megszúrja a célpontját, amivel 80/130/180/230/280 (+50% varázserő) varázssebzést okoz, és 1/1.25/1.5/1.75/2 másodpercre 60%-kal le is lassítja az egységet.\nHa a célpont életerejének százalékos értéke nagyobb, mint Ireliáé, akkor a hatás időtartamára lassítás helyett elkábítja az ellenfelet.",
+            "markup": "Irelia megszúrja a célpontját, amivel <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+50% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"StunDuration\">1/1.25/1.5/1.75/2</number> másodpercre <number of=\"SlowAmount\" unit=\"%\">60%</number>-kal <status>le is lassítja</status> az egységet.<br><br>Ha a célpont <scaleHealth>életerejének százalékos értéke</scaleHealth> nagyobb, mint Ireliáé, akkor a hatás időtartamára lassítás helyett <status>elkábítja</status> az ellenfelet.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Lassítás időtartama",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    60
+                ],
+                "StunDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+50% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_IreliaR",
+            "name": "Ősi pengék",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_transcendentblades.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                60,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                1200
+            ],
+            "summary": "Irelia 4 szellemkardot idéz meg, amelyek megsebzik az ellenfeleket, akiken áthaladnak, és életerőt szívnak el tőlük.",
+            "description": "Irelia 4 szellemkardot idéz meg, amelyek 80/120/160 (+50% varázserő) (+60% bónusz sebzés) fizikai sebzést okoznak annak, akit eltalálnak. Az ellenséges hősöknek okozott sebzés 25%-ával és a más ellenfeleknek okozott sebzés 10%-ával gyógyul.",
+            "markup": "Irelia 4 szellemkardot idéz meg, amelyek <physicalDamage><number of=\"TotalDamage\">80/120/160 (+50% varázserő) (+60% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoznak annak, akit eltalálnak. Az ellenséges hősöknek okozott sebzés <number of=\"ChampionHealPercent\" unit=\"%\">25%</number>-ával és a más ellenfeleknek okozott sebzés <number of=\"MinionHealPercent\" unit=\"%\">10%</number>-ával <healing>gyógyul</healing>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "70/60/50"
+                }
+            ],
+            "values": {
+                "BaseMissileDamage": [
+                    80,
+                    120,
+                    160
+                ],
+                "ChampionHealPercent": [
+                    25
+                ],
+                "MinionHealPercent": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160 (+50% varázserő) (+60% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bónusz sebzés",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_IreliaRSpell",
+                    "name": "Élharcosok pengéje",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/irelia_transcendentbladesready.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "cost": [
+                        100
+                    ],
+                    "costText": "100 Mana",
+                    "recharge": [
+                        -1
+                    ],
+                    "range": [
+                        1200
+                    ],
+                    "summary": "Irelia pengék sokaságát lövi ki, amelyek ellenséges hősnek ütközve kifelé táguló kört formálva repülnek szét. A pengék megsebzik és megjelölik az eltalált ellenfeleket. A pengék ezután falat formálnak, amely megsebzi és lelassítja a rajta keresztülhaladó ellenfeleket.",
+                    "description": "Irelia pengék tömegét zúdítja a kijelölt irányba, amivel 125/200/275 (+70% varázserő) varázssebzést okoz. Az eltalált hősök és nagy dzsungelszörnyek 5 másodpercre megtántorodnak. A pengék 2.5 másodpercre ketrecet formálnak az első eltalált hős körül. A ketrec 125/200/275 (+70% varázserő) varázssebzést okoz, és 1.5 másodpercre 90%-kal lelassítja a célpontot.",
+                    "details": "Ezután a pengék szétrepülnek, a környező ellenfelek is sérülést szenvednek.",
+                    "markup": "Irelia pengék tömegét zúdítja a kijelölt irányba, amivel <magicDamage><number of=\"MissileDamage\">125/200/275 (+70% varázserő)</number> varázssebzést</magicDamage> okoz. Az eltalált hősök és nagy dzsungelszörnyek <number of=\"MarkDuration\">5</number> másodpercre <keywordMajor>megtántorodnak</keywordMajor>. A pengék <number of=\"ZoneDuration\">2.5</number> másodpercre ketrecet formálnak az első eltalált hős körül. A ketrec <magicDamage><number of=\"ZoneDamage\">125/200/275 (+70% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"CCDuration\">1.5</number> másodpercre <number of=\"SlowAmount\" unit=\"%\">90%</number>-kal <status>lelassítja</status> a célpontot.",
+                    "levelUp": [
+                        {
+                            "name": "Sebzés",
+                            "text": "125/200/275"
+                        },
+                        {
+                            "name": "Fal sebzése",
+                            "text": "125/200/275"
+                        },
+                        {
+                            "name": "Töltési idő",
+                            "text": "0.5"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BaseMissileDamage": [
+                            125,
+                            200,
+                            275
+                        ],
+                        "BaseZoneDamage": [
+                            125,
+                            200,
+                            275
+                        ],
+                        "CCDuration": [
+                            1.5
+                        ],
+                        "CooldownAmount": [
+                            0.5,
+                            1,
+                            1.5
+                        ],
+                        "MarkDuration": [
+                            5
+                        ],
+                        "SlowAmount": [
+                            90
+                        ],
+                        "ZoneDuration": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamage": {
+                            "text": "125/200/275 (+70% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% varázserő",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "ZoneDamage": {
+                            "text": "125/200/275 (+70% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% varázserő",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.4,
+                    "missiles": [
+                        {
+                            "spell": "Jade_IreliaR",
+                            "speed": 779,
+                            "width": 120,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "Jade_IreliaRSpell",
+                            "speed": 1600,
+                            "width": 160,
+                            "castRange": [
+                                1200
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1200
+                    ],
+                    "queueThreshold": 0.5,
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_IreliaR",
+                    "speed": 779,
+                    "width": 120,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_IreliaRSpell",
+                    "speed": 1600,
+                    "width": 160,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Mobil",
+        "Párbajhős"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_IreliaBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_IreliaCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

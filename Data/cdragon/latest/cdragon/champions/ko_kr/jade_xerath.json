@@ -1,0 +1,594 @@
+{
+    "id": 60101,
+    "alias": "Jade_Xerath",
+    "name": "제라스",
+    "title": "초월한 마법사",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60101.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 15.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.66,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 80,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_XerathPassive",
+            "name": "초월체",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_ascendedform.png",
+            "ranks": 1,
+            "summary": "제라스가 비전 마력을 흡수하여, 주문력에 비례하는 방어력을 얻습니다.",
+            "description": "제라스가 비전 마력을 흡수하여, 15% 주문력의 방어력을 얻습니다.",
+            "markup": "제라스가 비전 마력을 흡수하여, <scaleArmor><number of=\"{62313bea}\">15% 주문력</number>의 방어력</scaleArmor>을 얻습니다.",
+            "values": {
+                "ApToArmorConversion": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "{62313bea}": {
+                    "text": "15% 주문력",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "15% 주문력",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_XerathQ",
+            "name": "비전 파동",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_arcanopulse.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 마나",
+            "recharge": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "제라스가 긴 사거리를 지닌 에너지 광선을 발사해, 적중한 모든 적에게 피해를 입힙니다.",
+            "description": "제라스가 긴 사거리를 지닌 에너지 광선을 발사해, 적중한 모든 적에게 75/115/155/195/235 (+60% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "제라스가 긴 사거리를 지닌 에너지 광선을 발사해, 적중한 모든 적에게 <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "DamageDelay": [
+                    1
+                ],
+                "DamageLength": [
+                    500
+                ],
+                "DamageWidth": [
+                    95
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6,
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_XerathW",
+            "name": "힘의 근원",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_locusofpower.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                16,
+                12,
+                8,
+                4
+            ],
+            "costText": "소모값 없음",
+            "summary": "제라스가 스스로 이동 불가 상태에 돌입하는 대신, 모든 스킬의 사거리가 증가하고 추가 마법 관통력을 얻습니다. 효과가 종료되면 제라스의 이동 속도가 잠시 증가합니다.",
+            "description": "제라스가 최대 8초 동안 이동 불가 상태에 돌입하는 대신, 모든 스킬의 사거리가 증가하고 16/22/28/34/40%의 마법 관통력을 얻습니다. 스킬을 재사용하거나 이동하면 효과를 일찍 종료할 수 있습니다.\n효과가 종료되면 제라스가 2초간 35%의 이동 속도를 얻습니다.",
+            "markup": "제라스가 최대 <number of=\"RootDuration\">8</number>초 동안 이동 불가 상태에 돌입하는 대신, 모든 스킬의 사거리가 증가하고 <magicPen><number of=\"MagicPenValue\" unit=\"%\">16/22/28/34/40%</number>의 마법 관통력</magicPen>을 얻습니다. 스킬을 재사용하거나 이동하면 효과를 일찍 종료할 수 있습니다.<br><br>효과가 종료되면 제라스가 <number of=\"MovementSpeedDuration\">2</number>초간 <speed><number of=\"MovementSpeedValue\" times=\"100\" unit=\"%\">35%</number>의 이동 속도</speed>를 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "마법 관통력",
+                    "text": "16/22/28/34/40%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "20/16/12/8/4"
+                }
+            ],
+            "values": {
+                "ExtendedERange": [
+                    950
+                ],
+                "ExtendedQRange": [
+                    1600
+                ],
+                "ExtendedRRange": [
+                    1600
+                ],
+                "LockoutTimer": [
+                    0.75
+                ],
+                "MagicPenValue": [
+                    16,
+                    22,
+                    28,
+                    34,
+                    40
+                ],
+                "MaxRangeToAllowForClamping": [
+                    25000
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "MovementSpeedValue": [
+                    0.35
+                ],
+                "RootDuration": [
+                    8
+                ]
+            },
+            "castTime": 0.75,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_XerathE",
+            "name": "마법사의 사슬",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_magechains.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 마나",
+            "range": [
+                650
+            ],
+            "summary": "제라스가 적에게 피해를 입히고 불안정한 마법 표식을 남깁니다. 대상에게 다음 스킬을 맞히면 기절시킵니다.",
+            "description": "제라스가 적에게 70/120/170/220/270 (+80% 주문력)의 마법 피해를 입히고 불안정한 마법 표식을 남깁니다. 대상에게 다음 스킬을 맞히면 1.5초 동안 기절시킵니다.",
+            "markup": "제라스가 적에게 <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <keywordMajor>불안정한 마법</keywordMajor> 표식을 남깁니다. 대상에게 다음 스킬을 맞히면 <number of=\"StunDuration\">1.5</number>초 동안 <status>기절</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ApRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_XerathE",
+                    "speed": 2100,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_XerathR",
+            "name": "비전 폭격",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_arcanebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                70,
+                60
+            ],
+            "cost": [
+                150,
+                180,
+                210
+            ],
+            "costText": "150/180/210 마나",
+            "range": [
+                1100
+            ],
+            "summary": "제라스가 목표 지점에 비전 마력으로 폭격을 가해, 범위 내의 모든 적에게 마법 피해를 입힙니다. 재사용 대기에 돌입하기 전까지 최대 3회 사용할 수 있습니다.",
+            "description": "제라스가 목표 지점에 비전 마력으로 폭격을 가해, 범위 내의 모든 적에게 125/200/275 (+60% 주문력)의 마법 피해를 입힙니다. 재사용 대기에 돌입하기 전까지 최대 3회 사용할 수 있습니다.",
+            "markup": "제라스가 목표 지점에 비전 마력으로 폭격을 가해, 범위 내의 모든 적에게 <magicDamage><number of=\"TotalDamage\">125/200/275 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 재사용 대기에 돌입하기 전까지 최대 <number of=\"AvailableCasts\">3</number>회 사용할 수 있습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "80/70/60"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "150/180/210"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "AvailableCasts": [
+                    3
+                ],
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "Radius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "125/200/275 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "장거리",
+        "광역"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.433184,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_XerathBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XerathCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XerathBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

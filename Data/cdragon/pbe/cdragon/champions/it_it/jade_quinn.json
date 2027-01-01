@@ -1,0 +1,725 @@
+{
+    "id": 60133,
+    "alias": "Jade_Quinn",
+    "name": "Quinn",
+    "title": "Le ali di Demacia",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60133.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 85,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 245,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_QuinnPassive",
+            "name": "Rapace",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_passive.png",
+            "ranks": 1,
+            "summary": "Valor marchia periodicamente i nemici come vulnerabili e Quinn li può attaccare per infliggere danni bonus.",
+            "description": "Valor marchia periodicamente un nemico vicino come vulnerabile per 4.5 secondo/i. Gli attacchi di Quinn contro i nemici vulnerabili infliggono 25–215 (Livello 1–18) (+50% attacco fisico bonus) danni fisici bonus.",
+            "details": "Il tempo di ricarica è di 10 secondo/i, ridotto a 7.5–4.5 (Livello 1–18) se Quinn consuma il marchio.",
+            "markup": "Valor marchia periodicamente un nemico vicino come <keywordMajor>vulnerabile</keywordMajor> per <number of=\"MarkDuration\">4.5</number> secondo/i. Gli attacchi di Quinn contro i nemici <keywordMajor>vulnerabili</keywordMajor> infliggono <physicalDamage><number of=\"BonusDamage\">25–215 (Livello 1–18) (+50% attacco fisico bonus)</number> danni fisici bonus</physicalDamage>.",
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "MarkCooldownPassive": [
+                    10
+                ],
+                "MarkCooldownRandomAdd": [
+                    2
+                ],
+                "MarkDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "25–215 (Livello 1–18) (+50% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% attacco fisico bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{66b382eb}": {
+                    "text": "7.5–4.5 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7.5,
+                                7.32353,
+                                7.14706,
+                                6.97059,
+                                6.79412,
+                                6.61765,
+                                6.44118,
+                                6.26471,
+                                6.08824,
+                                5.91176,
+                                5.73529,
+                                5.55882,
+                                5.38235,
+                                5.20588,
+                                5.02941,
+                                4.85294,
+                                4.67647,
+                                4.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_QuinnQ",
+            "name": "Assalto accecante",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1025
+            ],
+            "summary": "Valor vola in avanti e colpisce il primo nemico sulla sua traiettoria, infliggendo danni e accecando tutti i nemici nelle vicinanze.",
+            "description": "Con Quinn: Valor si lancia in volo e colpisce il primo nemico sulla sua traiettoria. Poi attacca tutti i nemici vicini, infliggendo 70/110/150/190/230 (+50% potere magico) (+65% attacco fisico bonus) danni fisici e accecandoli per 1.5 secondo/i.\nCon Valor: attacca tutti i nemici vicini, infliggendo 70/110/150/190/230 (+50% potere magico) (+65% attacco fisico bonus) danni fisici e accecandoli per 1.5 secondo/i.",
+            "markup": "<keywordMajor>Con Quinn</keywordMajor>: Valor si lancia in volo e colpisce il primo nemico sulla sua traiettoria. Poi attacca tutti i nemici vicini, infliggendo <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% potere magico) (+65% attacco fisico bonus)</number> danni fisici</physicalDamage> e <status>accecandoli</status> per <number of=\"BlindDuration\">1.5</number> secondo/i.<br><br><keywordMajor>Con Valor</keywordMajor>: attacca tutti i nemici vicini, infliggendo <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% potere magico) (+65% attacco fisico bonus)</number> danni fisici</physicalDamage> e <status>accecandoli</status> per <number of=\"BlindDuration\">1.5</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.65
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BlindDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% potere magico) (+65% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% attacco fisico bonus",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnQ",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        1050
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnQMelee",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        275
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_QuinnW",
+            "name": "Sensi affinati",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                2100
+            ],
+            "summary": "Passiva come Quinn: ottieni attacco e velocità di movimento per alcuni secondi quando attivi Rapace.\nPassiva come Valor: ottieni velocità d'attacco.\nAttiva: rivela un'ampia area intorno a Quinn e Valor.",
+            "description": "Passiva con Quinn: attaccare un bersaglio vulnerabile fornisce a Quinn 20/25/30/35/40% velocità d'attacco e 20/30/40/50/60 velocità di movimento per 3 secondo/i.\nPassiva con Valor: ottieni 40/50/60/70/80% velocità d'attacco.\nAttiva: Valor rivela una grande area vicina per 2 secondo/i.",
+            "markup": "<keywordMajor>Passiva con Quinn</keywordMajor>: attaccare un bersaglio <keywordMajor>vulnerabile</keywordMajor> fornisce a Quinn <speed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> velocità d'attacco</speed> e <speed><number of=\"MovespeedAmount\">20/30/40/50/60</number> velocità di movimento</speed> per <number of=\"BuffDuration\">3</number> secondo/i.<br><br><keywordMajor>Passiva con Valor</keywordMajor>: ottieni <speed><number of=\"ValorAttackSpeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> velocità d'attacco</speed>.<br><br><keywordMajor>Attiva</keywordMajor>: Valor rivela una grande area vicina per <number of=\"VisionDuration\">2</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Velocità d'attacco",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Velocità d'attacco",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "AttackSpeedBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "MovespeedAmount": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ValorAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "VisionDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    1950
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnWEnhanced",
+                    "speed": 2000,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnWTimingMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        150
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                2100
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_QuinnE",
+            "name": "Colpo acrobatico",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Quinn o Valor scattano verso un nemico, infliggendo danni, respingendo e rallentando il bersaglio. Se lanciata come Quinn, in seguito balza via dal bersaglio, mantenendo le distanze mentre Valor li marchia con Rapace.",
+            "description": "Con Quinn o Valor: scatta verso un nemico infliggendo 40/70/100/130/160 (+20% attacco fisico bonus) danni fisici, respingendolo e rallentandolo di un 50%, che decresce nell'arco di 2 secondo/i.\nCon Quinn: effettua anche un balzo lontano dal suo bersaglio e Valor lo marchia come vulnerabile.",
+            "details": "Se inizialmente era vicina al suo bersaglio, Quinn scatta più lontano.",
+            "markup": "<keywordMajor>Con Quinn o Valor</keywordMajor>: scatta verso un nemico infliggendo <physicalDamage><number of=\"TotalDamage\">40/70/100/130/160 (+20% attacco fisico bonus)</number> danni fisici</physicalDamage>, <status>respingendolo</status> e <status>rallentandolo</status> di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>, che decresce nell'arco di <number of=\"SlowDecayTime\">2</number> secondo/i.<br><br><keywordMajor>Con Quinn</keywordMajor>: effettua anche un balzo lontano dal suo bersaglio e Valor lo marchia come <keywordMajor>vulnerabile</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDecayTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/70/100/130/160 (+20% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% attacco fisico bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                725
+            ],
+            "displayRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_QuinnR",
+            "name": "Gioco di squadra",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Valor sostituisce Quinn sul campo di battaglia come attaccante mobile da mischia, ottenendo velocità di movimento e modificando le sue abilità. Lancia di nuovo per attivare Attacco dal cielo, infliggendo danni a tutti i nemici vicini.",
+            "description": "Con Quinn: Valor sostituisce Quinn sul campo di battaglia come attaccante mobile da mischia per 20 secondo/i. Valor diventa spettrale e ottiene 80/90/100% velocità di movimento, che si riduce gradualmente fino a un 20/30/40% quando è in combattimento. Valor può quindi lanciare Attacco dal cielo.\nCon Valor - Attacco dal cielo: Quinn ritorna, infliggendo 100/150/200 (+50% attacco fisico bonus) - 200/300/400 (+100% attacco fisico bonus) danni fisici a tutti i nemici in un'ampia area, in base alla loro salute mancante.",
+            "details": "Se Attacco dal cielo non viene lanciato prima che questa abilità termini, verrà lanciato automaticamente.\nIl massimo dei danni viene inflitto a un 25% della salute attuale.",
+            "markup": "<keywordMajor>Con Quinn</keywordMajor>: Valor sostituisce Quinn sul campo di battaglia come attaccante mobile da mischia per <number of=\"TransformDuration\">20</number> secondo/i. Valor diventa <status>spettrale</status> e ottiene <speed><number of=\"OoCMoveSpeed\" times=\"100\" unit=\"%\">80/90/100%</number> velocità di movimento</speed>, che si riduce gradualmente fino a un <number of=\"CombatMoveSpeed\" times=\"100\" unit=\"%\">20/30/40%</number> quando è in combattimento. Valor può quindi lanciare <keywordMajor>Attacco dal cielo</keywordMajor>.<br><br><keywordMajor>Con Valor - Attacco dal cielo</keywordMajor>: Quinn ritorna, infliggendo <physicalDamage><number of=\"TotalDamage\">100/150/200 (+50% attacco fisico bonus)</number> - <number of=\"{ea331176}\">200/300/400 (+100% attacco fisico bonus)</number> danni fisici</physicalDamage> a tutti i nemici in un'ampia area, in base alla loro salute mancante.",
+            "levelUp": [
+                {
+                    "name": "Velocità di movimento",
+                    "text": "80/90/100%"
+                },
+                {
+                    "name": "Velocità di movimento minima",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Danni minimi",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "BonusAttackRange": [
+                    -400
+                ],
+                "CombatMoveSpeed": [
+                    0.2,
+                    0.3,
+                    0.4
+                ],
+                "MSLossPerSecond": [
+                    0.5
+                ],
+                "MaximumDamageMod": [
+                    2
+                ],
+                "OoCMoveSpeed": [
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "OoCTimer": [
+                    4
+                ],
+                "TargetHPforMaxDamage": [
+                    0.25
+                ],
+                "TransformDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+50% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% attacco fisico bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{ea331176}": {
+                    "text": "200/300/400 (+100% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% attacco fisico bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilità",
+        "Duellante"
+    ],
+    "attack": {
+        "castTime": 0.26263264,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_QuinnBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_QuinnCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

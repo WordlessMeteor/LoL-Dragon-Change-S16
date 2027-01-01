@@ -1,0 +1,826 @@
+{
+    "id": 497,
+    "alias": "Rakan",
+    "name": "Rakan",
+    "title": "l'ammaliatore",
+    "roles": [
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/497.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 30,
+        "armorPerLevel": 4.9,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 300,
+        "attackSpeed": 0.635,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.635,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 99,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 315,
+        "manaPerLevel": 50,
+        "manaRegen": 1.75,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RakanPassive",
+            "name": "Manto piumato",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_p.png",
+            "ranks": 1,
+            "summary": "Rakan ottiene periodicamente uno scudo.",
+            "description": "Ogni 40–14.5 (Livello 1–18) secondi, Rakan ottiene uno scudo da 30–225 (Livello 1–18) (+95% potere magico). Gli attacchi e le abilità di Rakan contro i campioni nemici riducono questa ricarica di 1 secondo/i.\nSimbiosi amorosa - Xayah e Rakan possono eseguire insieme il richiamo.",
+            "markup": "Ogni <number of=\"ShieldCooldown\">40–14.5 (Livello 1–18)</number> secondi, Rakan ottiene uno <shield>scudo da <number of=\"TotalShield\">30–225 (Livello 1–18) (+95% potere magico)</number></shield>. Gli attacchi e le abilità di Rakan contro i campioni nemici riducono questa ricarica di <number of=\"HitCooldown\">1</number> secondo/i.<br><br><keywordMajor>Simbiosi amorosa</keywordMajor> - Xayah e Rakan possono eseguire insieme il richiamo.",
+            "values": {
+                "HitCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "40–14.5 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                38.5,
+                                37,
+                                35.5,
+                                34,
+                                32.5,
+                                31,
+                                29.5,
+                                28,
+                                26.5,
+                                25,
+                                23.5,
+                                22,
+                                20.5,
+                                19,
+                                17.5,
+                                16,
+                                14.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "30–225 (Livello 1–18) (+95% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                41.4706,
+                                52.9412,
+                                64.4118,
+                                75.8824,
+                                87.3529,
+                                98.8235,
+                                110.294,
+                                121.765,
+                                133.235,
+                                144.706,
+                                156.176,
+                                167.647,
+                                179.118,
+                                190.588,
+                                202.059,
+                                213.529,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% potere magico",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HitCooldown": [
+                            2
+                        ]
+                    },
+                    "description": "Ogni 40–14.5 (Livello 1–18) secondi, Rakan ottiene uno scudo da 30–225 (Livello 1–18) (+95% potere magico). Gli attacchi e le abilità di Rakan contro i campioni nemici riducono questa ricarica di 2 secondo/i.\nSimbiosi amorosa - Xayah e Rakan possono eseguire insieme il richiamo.",
+                    "markup": "Ogni <number of=\"ShieldCooldown\">40–14.5 (Livello 1–18)</number> secondi, Rakan ottiene uno <shield>scudo da <number of=\"TotalShield\">30–225 (Livello 1–18) (+95% potere magico)</number></shield>. Gli attacchi e le abilità di Rakan contro i campioni nemici riducono questa ricarica di <number of=\"HitCooldown\">2</number> secondo/i.<br><br><keywordMajor>Simbiosi amorosa</keywordMajor> - Xayah e Rakan possono eseguire insieme il richiamo."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "RakanQ",
+            "name": "Piuma incantata",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Scaglia una piuma magica che infligge danni magici. Colpire un campione o un mostro epico permette a Rakan di curare i suoi alleati.",
+            "description": "Rakan scaglia una piuma magica che infligge 70/115/160/205/250 (+70% potere magico) danni magici al primo nemico colpito.\nSe la piuma colpisce un campione o un mostro epico della giungla, Rakan ripristina 40–210 (Livello 1–18) (+55% potere magico) salute a se stesso e agli alleati nelle vicinanze dopo 3 secondi o quando tocca un campione alleato.",
+            "markup": "Rakan scaglia una piuma magica che infligge <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+70% potere magico)</number> danni magici</magicDamage> al primo nemico colpito.<br><br>Se la piuma colpisce un campione o un mostro epico della giungla, Rakan ripristina <healing><number of=\"TotalHeal\">40–210 (Livello 1–18) (+55% potere magico)</number> salute</healing> a se stesso e agli alleati nelle vicinanze dopo <number of=\"HealDelay\">3</number> secondi o quando tocca un campione alleato.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseCDActual": [
+                    11,
+                    10,
+                    9,
+                    8,
+                    7
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "DamageAPRatio": [
+                    0.7
+                ],
+                "HealAPRatio": [
+                    0.55
+                ],
+                "HealDelay": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "40–210 (Livello 1–18) (+55% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% potere magico",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{b88e1204}": {
+                    "text": "11/10/9/8/7",
+                    "parts": [
+                        {
+                            "values": [
+                                11,
+                                10,
+                                9,
+                                8,
+                                7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            95,
+                            140,
+                            185,
+                            230,
+                            275
+                        ],
+                        "DamageAPRatio": [
+                            0.8
+                        ],
+                        "HealAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "95/140/185/230/275 (+80% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        95,
+                                        140,
+                                        185,
+                                        230,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% potere magico",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHeal": {
+                            "text": "40–210 (Livello 1–18) (+60% potere magico)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% potere magico",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rakan scaglia una piuma magica che infligge 95/140/185/230/275 (+80% potere magico) danni magici al primo nemico colpito.\nSe la piuma colpisce un campione o un mostro epico della giungla, Rakan ripristina 40–210 (Livello 1–18) (+60% potere magico) salute a se stesso e agli alleati nelle vicinanze dopo 3 secondi o quando tocca un campione alleato.",
+                    "markup": "Rakan scaglia una piuma magica che infligge <magicDamage><number of=\"TotalDamage\">95/140/185/230/275 (+80% potere magico)</number> danni magici</magicDamage> al primo nemico colpito.<br><br>Se la piuma colpisce un campione o un mostro epico della giungla, Rakan ripristina <healing><number of=\"TotalHeal\">40–210 (Livello 1–18) (+60% potere magico)</number> salute</healing> a se stesso e agli alleati nelle vicinanze dopo <number of=\"HealDelay\">3</number> secondi o quando tocca un campione alleato."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RakanQMis",
+                    "speed": 1850,
+                    "width": 65,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "RakanQReturnMis",
+                    "speed": 1850,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RakanW",
+            "name": "Ingresso trionfale",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Scatta verso una posizione, lanciando in aria i nemici vicini all'arrivo.",
+            "description": "Rakan scatta e piroetta in aria, lanciando i nemici per 1 secondo/i e infliggendo 70/120/170/220/270 (+80% potere magico) danni magici.",
+            "markup": "Rakan scatta e piroetta in aria, <status>lanciando</status> i nemici per <number of=\"KnockupDuration\">1</number> secondo/i e infliggendo <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+80% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "BaseDashSpeed": [
+                    1700
+                ],
+                "BasicBootsSpeedBonus": [
+                    0
+                ],
+                "CompletedBootsSpeedBonus": [
+                    0
+                ],
+                "KnockupDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "E",
+            "spell": "RakanE",
+            "name": "Danza di guerra",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_e.png",
+            "ranks": 5,
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "recharge": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "range": [
+                650
+            ],
+            "summary": "Vola da un campione alleato, conferendogli uno scudo. Può essere rilanciata gratuitamente entro un breve periodo.",
+            "description": "Rakan scatta verso un campione alleato, fornendogli uno scudo da 50/75/100/125/150 (+70% potere magico) per 3 secondi.\nRakan può rilanciare questa abilità una volta entro 5 secondi.",
+            "details": "La gittata di lancio aumenta se usata su Xayah.",
+            "markup": "Rakan scatta verso un campione alleato, fornendogli uno <shield>scudo da <number of=\"TotalShield\">50/75/100/125/150 (+70% potere magico)</number></shield> per <number of=\"Duration\">3</number> secondi.<br><br>Rakan può <recast>rilanciare</recast> questa abilità una volta entro <number of=\"RecastWindow\">5</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Salute scudo",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "0"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BonusDashSpeed": [
+                    1150
+                ],
+                "Cooldown": [
+                    20,
+                    18,
+                    16,
+                    14,
+                    12
+                ],
+                "Duration": [
+                    3
+                ],
+                "RecastWindow": [
+                    5
+                ],
+                "XayahBonusDashSpeed": [
+                    1250
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "50/75/100/125/150 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RakanR",
+            "name": "Toccata e fuga",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                150
+            ],
+            "summary": "Ottiene velocità di movimento, ammaliando e infliggendo danni magici ai nemici toccati.",
+            "description": "Rakan ottiene 75% velocità di movimento per 4 secondi. Rakan infligge 100/200/300 (+50% potere magico) danni magici e ammalia i nemici per 1/1.25/1.5 secondo/i la prima volta che li tocca. Il primo campione toccato conferisce a Rakan 150% velocità di movimento decrescente.",
+            "markup": "Rakan ottiene <speed><number of=\"InitialCastSpeed\" unit=\"%\">75%</number> velocità di movimento</speed> per <number of=\"Duration\">4</number> secondi. Rakan infligge <magicDamage><number of=\"TotalDamageTooltip\">100/200/300 (+50% potere magico)</number> danni magici</magicDamage> e <status>ammalia</status> i nemici per <number of=\"CharmDuration\">1/1.25/1.5</number> secondo/i la prima volta che li tocca. Il primo campione toccato conferisce a Rakan <speed><number of=\"TouchSpeed\" unit=\"%\">150%</number> velocità di movimento decrescente</speed>.",
+            "levelUp": [
+                {
+                    "name": "Durata Malìa amorosa",
+                    "text": "1/1.25/1.5"
+                },
+                {
+                    "name": "Danni",
+                    "text": "100/200/300"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "130/110/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "BuffExtensionDuration": [
+                    0.25
+                ],
+                "CharmDuration": [
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "Duration": [
+                    4
+                ],
+                "InitialCastSpeed": [
+                    75
+                ],
+                "TouchRadius": [
+                    150
+                ],
+                "TouchSpeed": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "100/200/300 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                150
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 3
+    },
+    "tags": [
+        "Mobilità",
+        "Effetti di controllo"
+    ],
+    "since": "7.8",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02343
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RakanBasicAttack",
+            "probability": 1,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "RakanCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "RakanBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

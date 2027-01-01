@@ -1,0 +1,1144 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "Elise",
+    "title": "ราชินีแมงมุม",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "Spider Queen",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "ร่างมนุษย์: การใช้สกิลโดนศัตรูจะเก็บสะสมลูก⁠แมง⁠มุมที่ยังไม่ฟักตัว ร่างแมงมุม: การโจมตีสร้างโบนัสความเสียหายเวท และสั่งให้ลูกแมงมุมโจมตีไปพร้อมกัน",
+            "description": "ร่างมนุษย์: การใช้สกิลโดนศัตรูจะเก็บสะสมลูกแมงมุมที่ยังไม่ฟักตัว สูงสุด 2/3/4/5 ตัว\nร่างแมงมุม: การโจมตีสร้างโบนัสความเสียหายเวท 10/20/30/40 (+30% พลังเวท) หน่วย และสั่งให้ลูกแมงมุมโจมตีใส่ศัตรูใกล้เคียงแต่ละตัว สร้างความเสียหายกายภาพ 10/20/30/40 (+10% พลังเวท) หน่วย",
+            "details": "ลูกแมงมุมมีพลังชีวิต 90–260 (เลเวล 1–18) หน่วย เกราะ 30/50/70/90 หน่วย ต้านทานเวท 50/70/90/110 หน่วย และได้รับความเสียหายเพียง 75% จากความเสียหายวงกว้าง",
+            "markup": "<keywordMajor>ร่างมนุษย์</keywordMajor>: การใช้สกิลโดนศัตรูจะเก็บสะสม<keywordMajor>ลูกแมงมุม</keywordMajor>ที่ยังไม่ฟักตัว สูงสุด <scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus> ตัว<br><br><keywordMajor>ร่างแมงมุม</keywordMajor>: การโจมตีสร้าง<magicDamage>โบนัสความเสียหายเวท <number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% พลังเวท)</number> หน่วย</magicDamage> และสั่งให้<keywordMajor>ลูกแมงมุม</keywordMajor>โจมตีใส่ศัตรูใกล้เคียงแต่ละตัว สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% พลังเวท)</number> หน่วย</physicalDamage>",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% พลังเวท",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "Neurotoxin / Venomous Bite",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 มานา",
+            "range": [
+                615
+            ],
+            "summary": "ร่างมนุษย์: ความเสียหายเพิ่มขึ้นตามพลังชีวิตปัจจุบันของศัตรู\nร่างแมงมุม: กระโจนใส่ศัตรู สร้างความเสียหายมาก⁠ขึ้นตามพลังชีวิตที่ลดลงของเป้า⁠หมาย",
+            "description": "ร่างมนุษย์: พ่นพิษทำลายประสาท สร้างความเสียหายเวท 40/80/120/160/200 หน่วย บวกด้วย 8% (+3% / 100 พลังเวท) จากพลังชีวิตปัจจุบันของเป้าหมาย ความเสียหายตามพลังชีวิตจำกัดไว้ที่ 60/120/180/240/300 หน่วย หากใช้ใส่มอนสเตอร์",
+            "details": "ร่างแมงมุม: กระโจนใส่ศัตรู สร้างความเสียหายเวท 60/110/160/210/260 หน่วย บวกด้วย 8% (+3% / 100 พลังเวท) จากพลังชีวิตที่หายไปของเป้าหมาย ความเสียหายตามพลังชีวิตจำกัดไว้ที่ 60/120/180/240/300 หน่วย หากใช้ใส่มอนสเตอร์",
+            "markup": "<keywordMajor>ร่างมนุษย์</keywordMajor>: พ่นพิษทำลายประสาท สร้าง<magicDamage>ความเสียหายเวท <number of=\"BaseDamage\">40/80/120/160/200</number> หน่วย บวกด้วย <number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 พลังเวท)</number> จากพลังชีวิตปัจจุบันของเป้าหมาย</magicDamage> ความเสียหายตามพลังชีวิตจำกัดไว้ที่ <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> หน่วย หากใช้ใส่มอนสเตอร์",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายของ Neurotoxin",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "ความเสียหาย Neurotoxin สูงสุดต่อมอนสเตอร์",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "ความเสียหายของ Venomous Bite",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "ความเสียหาย Venomous Bite สูงสุดต่อมอนสเตอร์",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 พลังเวท",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% พลังชีวิตปัจจุบันของเป้าหมาย) (+0.03% พลังเวท × พลังชีวิตปัจจุบันของเป้าหมาย)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% พลังเวท × พลังชีวิตปัจจุบันของเป้าหมาย",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% พลังชีวิตปัจจุบันของเป้าหมาย",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "Venomous Bite / Neurotoxin",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "กระโจนใส่ศัตรู สร้างความเสียหายมากขึ้นตามพลังชีวิตที่ลดลงของเป้าหมาย",
+                    "description": "ร่างแมงมุม: กระโจนใส่ศัตรู สร้างความเสียหายเวท 60/110/160/210/260 หน่วย บวกด้วย 8% (+3% / 100 พลังเวท) จากพลังชีวิตที่หายไปของเป้าหมาย ความเสียหายตามพลังชีวิตจำกัดไว้ที่ 60/120/180/240/300 หน่วย หากใช้ใส่มอนสเตอร์",
+                    "details": "ร่างมนุษย์: พ่นพิษทำลายประสาท สร้างความเสียหายเวท 40/80/120/160/200 หน่วย บวกด้วย 8% (+3% / 100 พลังเวท) จากพลังชีวิตปัจจุบันของเป้าหมาย ความเสียหายตามพลังชีวิตจำกัดไว้ที่ 60/120/180/240/300 หน่วย หากใช้ใส่มอนสเตอร์",
+                    "markup": "<keywordMajor>ร่างแมงมุม</keywordMajor>: กระโจนใส่ศัตรู สร้าง<magicDamage>ความเสียหายเวท <number of=\"BaseDamage\">60/110/160/210/260</number> หน่วย บวกด้วย <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 พลังเวท)</number> จากพลังชีวิตที่หายไปของเป้าหมาย</magicDamage> ความเสียหายตามพลังชีวิตจำกัดไว้ที่ <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> หน่วย หากใช้ใส่มอนสเตอร์",
+                    "levelUp": [
+                        {
+                            "name": "ความเสียหายของ Neurotoxin",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "ความเสียหาย Neurotoxin สูงสุดต่อมอนสเตอร์",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "ใช้มานา",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "ความเสียหายของ Venomous Bite",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "ความเสียหาย Venomous Bite สูงสุดต่อมอนสเตอร์",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 พลังเวท)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 พลังเวท",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% พลังชีวิตที่หายไปของเป้าหมาย) (+0.03% พลังเวท × พลังชีวิตที่หายไปของเป้าหมาย)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% พลังเวท × พลังชีวิตที่หายไปของเป้าหมาย",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% พลังชีวิตที่หายไปของเป้าหมาย",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "Volatile Spiderling / Skittering Frenzy",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 มานา",
+            "range": [
+                950
+            ],
+            "summary": "ปล่อยลูกแมงมุมระเบิดไล่ตามศัตรูใกล้เคียง",
+            "description": "ร่างมนุษย์: เรียกลูกแมงมุมระเบิดไล่ตามศัตรูใกล้เคียง ซึ่งระเบิดเมื่อโดนตัวเป้าหมายหรือหลังผ่านไป 3 วินาที สร้างความเสียหายเวท 75/125/175/225/275 (+80% พลังเวท) หน่วย",
+            "details": "ร่างแมงมุม ติดตัว: ลูกแมงมุมได้รับความเร็วโจมตี 5/10/15/20/25%\nกดใช้: มอบความเร็วโจมตี 60/80/100/120/140% ให้กับตัวเองและลูกแมงมุมเป็นเวลา 3 วินาที โดยในระหว่างใช้งานการโจมตีของคุณและลูกแมงมุมจะฟื้นฟูพลังชีวิต 4 (+4% พลังเวท) หน่วย",
+            "markup": "<keywordMajor>ร่างมนุษย์</keywordMajor>: เรียกลูกแมงมุมระเบิดไล่ตามศัตรูใกล้เคียง ซึ่งระเบิดเมื่อโดนตัวเป้าหมายหรือหลังผ่านไป <number of=\"TimeToExplode\">3</number> วินาที สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">75/125/175/225/275 (+80% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายของ Volatile Spiderling",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Volatile Spiderling ใช้มานา",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "ความเร็วโจมตีติดตัวลูกแมงมุม",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "ความเร็วโจมตีของ Skittering Frenzy",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "Skittering Frenzy",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "ลูกแมงมุมได้รับความเร็วโจมตีแบบติดตัว กดใช้เพื่อเพิ่มความเร็วโจมตีของ Elise และลูกแมงมุม อีกทั้งฮีล Elise เมื่อพวกเขาโจมตี",
+                    "description": "ร่างแมงมุม ติดตัว: ลูกแมงมุมได้รับความเร็วโจมตี 5/10/15/20/25%\nกดใช้: มอบความเร็วโจมตี 60/80/100/120/140% ให้กับตัวเองและลูกแมงมุมเป็นเวลา 3 วินาที โดยในระหว่างใช้งานการโจมตีของคุณและลูกแมงมุมจะฟื้นฟูพลังชีวิต 4 (+4% พลังเวท) หน่วย",
+                    "details": "ร่างมนุษย์: เรียกลูกแมงมุมระเบิดไล่ตามศัตรูใกล้เคียง ซึ่งระเบิดเมื่อโดนตัวเป้าหมายหรือหลังผ่านไป 3 วินาที สร้างความเสียหายเวท 75/125/175/225/275 (+80% พลังเวท) หน่วย",
+                    "markup": "<keywordMajor>ร่างแมงมุม</keywordMajor> <spellPassive>ติดตัว:</spellPassive> <keywordMajor>ลูกแมงมุม</keywordMajor>ได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number></attackSpeed><br><br><spellActive>กดใช้:</spellActive> มอบ<attackSpeed>ความเร็วโจมตี <number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number></attackSpeed> ให้กับตัวเองและ<keywordMajor>ลูกแมงมุม</keywordMajor>เป็นเวลา <number of=\"SpiderWDuration\">3</number> วินาที โดยในระหว่างใช้งานการโจมตีของคุณและลูกแมงมุมจะฟื้นฟู<healing>พลังชีวิต <number of=\"TotalHealing\">4 (+4% พลังเวท)</number> หน่วย</healing>",
+                    "levelUp": [
+                        {
+                            "name": "ความเสียหายของ Volatile Spiderling",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "Volatile Spiderling ใช้มานา",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "ความเร็วโจมตีติดตัวลูกแมงมุม",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "ความเร็วโจมตีของ Skittering Frenzy",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% พลังเวท",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "Cocoon / Rappel",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                1075
+            ],
+            "summary": "ปล่อยรังไหมออกไปสตันศัตรูตัวแรกที่โดน และเปิด⁠เผยตำแหน่งพวกเขาหากมองเห็นตัว",
+            "description": "ร่างมนุษย์: ปล่อยรังไหมออกไปสตันศัตรูเป็นเวลา 1.5 วินาที และเปิดเผยตำแหน่งเป้าหมาย",
+            "details": "Cocoon จะไม่เปิดเผยตำแหน่งยูนิตล่องหน",
+            "markup": "<keywordMajor>ร่างมนุษย์</keywordMajor>: ปล่อยรังไหมออกไป<status>สตัน</status>ศัตรูเป็นเวลา <number of=\"HumanEDuration\">1.5</number> วินาที และ<status>เปิดเผย</status>ตำแหน่งเป้าหมาย",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์ของ Cocoon",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "คูลดาวน์ของ Rappel",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "Rappel / Cocoon",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "โหนขึ้นไปกลางอากาศพร้อมกับลูกแมงมุม ไม่ตกเป็นเป้าหมาย จากนั้นพุ่งลงมาหาศัตรู",
+                    "description": "ร่างแมงมุม: โหนขึ้นไปกลางอากาศพร้อมกับลูกแมงมุม ไม่ตกเป็นเป้าหมาย และเปิดเผยตำแหน่งศัตรูใกล้เคียง กดใช้ซ้ำใส่ศัตรูเพื่อพุ่งลงไปหาพวกเขา",
+                    "details": "ร่างมนุษย์: ปล่อยรังไหมออกไปสตันศัตรูเป็นเวลา 1.5 วินาที และเปิดเผยตำแหน่งเป้าหมาย",
+                    "markup": "<keywordMajor>ร่างแมงมุม</keywordMajor>: โหนขึ้นไปกลางอากาศพร้อมกับ<keywordMajor>ลูกแมงมุม</keywordMajor> ไม่ตกเป็นเป้าหมาย และเปิดเผยตำแหน่งศัตรูใกล้เคียง <recast>กดใช้ซ้ำ</recast>ใส่ศัตรูเพื่อพุ่งลงไปหาพวกเขา",
+                    "levelUp": [
+                        {
+                            "name": "คูลดาวน์ของ Cocoon",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "คูลดาวน์ของ Rappel",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "Spider Form",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "แปลงเป็นร่างแมงมุม เปลี่ยนการโจมตีเป็นระยะประชิด ได้รับความเร็วเคลื่อนที่ สกิลใหม่ และปลุกลูก⁠แมง⁠มุมที่หลับใหลให้ตื่นขึ้นมา",
+            "description": "แปลงเป็นร่างแมงมุม เปลี่ยนการโจมตีเป็นระยะใกล้ สร้างโบนัสความเสียหายเวท 10/20/30/40 (+30% พลังเวท) หน่วย​เมื่อโจมตี และเรียกลูกแมงมุมที่ไม่ได้ฟักตัวมาโจมตี​เป็นความเสียหายกายภาพตัวละ 10/20/30/40 (+10% พลังเวท) หน่วย",
+            "details": "กลับเป็นร่างมนุษย์ และลูกแมงมุมเข้าสู่สภาวะจำศีล",
+            "markup": "แปลงเป็น<keywordMajor>ร่างแมงมุม</keywordMajor> เปลี่ยนการโจมตีเป็นระยะใกล้ สร้าง<magicDamage>โบนัสความเสียหายเวท <number of=\"PassiveTotalDamage\">10/20/30/40 (+30% พลังเวท)</number> หน่วย</magicDamage>​เมื่อโจมตี และเรียก<keywordMajor>ลูกแมงมุม</keywordMajor>ที่ไม่ได้ฟักตัวมาโจมตี​เป็น<physicalDamage>ความเสียหายกายภาพตัวละ <number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% พลังเวท)</number> หน่วย</physicalDamage>",
+            "levelUp": [
+                {
+                    "name": "พลังโจมตีร่างแมงมุม",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "พลังโจมตีลูกแมงมุม",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "จำนวนลูกแมงมุมสูงสุด",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "เกราะลูกแมงมุม",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "ต้านทานเวทลูกแมงมุม",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% พลังเวท",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "Human Form",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "กลับเป็นร่างมนุษย์และเก็บลูกแมงมุมไว้สำหรับการแปลงร่างครั้งถัดไป",
+                    "description": "กลับเป็นร่างมนุษย์ และลูกแมงมุมเข้าสู่สภาวะจำศีล",
+                    "details": "แปลงเป็นร่างแมงมุม เปลี่ยนการโจมตีเป็นระยะใกล้ สร้างโบนัสความเสียหายเวท 10/20/30/40 (+30% พลังเวท) หน่วย​เมื่อโจมตี และเรียกลูกแมงมุมที่ไม่ได้ฟักตัวมาโจมตี​เป็นความเสียหายกายภาพตัวละ 10/20/30/40 (+10% พลังเวท) หน่วย",
+                    "markup": "กลับเป็น<keywordMajor>ร่างมนุษย์</keywordMajor> และ<keywordMajor>ลูกแมงมุม</keywordMajor>เข้าสู่สภาวะจำศีล",
+                    "levelUp": [
+                        {
+                            "name": "พลังโจมตีร่างแมงมุม",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "พลังโจมตีลูกแมงมุม",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "จำนวนลูกแมงมุมสูงสุด",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "เกราะลูกแมงมุม",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "ต้านทานเวทลูกแมงมุม",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "เปลี่ยนรูปแบบ",
+        "ความเสียหายฉับพลัน"
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

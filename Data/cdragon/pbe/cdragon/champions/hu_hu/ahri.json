@@ -1,0 +1,788 @@
+{
+    "id": 103,
+    "alias": "Ahri",
+    "name": "Ahri",
+    "title": "a kilencfarkú róka",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 21,
+        "armorPerLevel": 4.2,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AhriPassive",
+            "name": "Esszencialopás",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_passive.png",
+            "ranks": 1,
+            "summary": "9 minion vagy szörny megölése után Ahri életerőt nyer vissza.\nAz ellenséges hősök megölése után Ahri még nagyobb mértékben gyógyul.",
+            "description": "Minionok vagy szörnyek megölésével Ahri egy esszenciatöredékre tesz szert. 9 töredék megszerzése után Ahri felhasználja mindet, hogy 35–95 (Szint 1–18) (+20% varázserő) életerőt visszanyerjen.\nHa Ahri megsebez, majd 3 másodpercen belül kiiktat egy ellenséges hőst, felfalja annak esszenciáját, így 75–165 (Szint 1–18) (+30% varázserő) életerőt visszanyer.",
+            "markup": "Minionok vagy szörnyek megölésével Ahri egy esszenciatöredékre tesz szert. <number of=\"MaxStacks\">9</number> töredék megszerzése után Ahri felhasználja mindet, hogy <healing><number of=\"MinionHeal\">35–95 (Szint 1–18) (+20% varázserő)</number> életerőt visszanyerjen</healing>.<br><br>Ha Ahri megsebez, majd <number of=\"TakedownWindow\">3</number> másodpercen belül kiiktat egy ellenséges hőst, felfalja annak esszenciáját, így <healing><number of=\"ChampionHeal\">75–165 (Szint 1–18) (+30% varázserő)</number> életerőt visszanyer</healing>.",
+            "values": {
+                "MaxStacks": [
+                    9
+                ],
+                "TakedownWindow": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "75–165 (Szint 1–18) (+30% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80.2941,
+                                85.5882,
+                                90.8824,
+                                96.1765,
+                                101.471,
+                                106.765,
+                                112.059,
+                                117.353,
+                                122.647,
+                                127.941,
+                                133.235,
+                                138.529,
+                                143.824,
+                                149.118,
+                                154.412,
+                                159.706,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionHeal": {
+                    "text": "35–95 (Szint 1–18) (+20% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.5294,
+                                42.0588,
+                                45.5882,
+                                49.1176,
+                                52.6471,
+                                56.1765,
+                                59.7059,
+                                63.2353,
+                                66.7647,
+                                70.2941,
+                                73.8235,
+                                77.3529,
+                                80.8824,
+                                84.4118,
+                                87.9412,
+                                91.4706,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% varázserő",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AhriPassiveMissile",
+                    "movement": "accelerating",
+                    "speed": 1800,
+                    "minSpeed": 1200,
+                    "maxSpeed": 8000,
+                    "acceleration": 800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AhriQ",
+            "name": "A megtévesztés gömbje",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                55,
+                65,
+                75,
+                85,
+                95
+            ],
+            "costText": "55/65/75/85/95 Mana",
+            "range": [
+                970
+            ],
+            "summary": "Ahri kiküldi, majd visszahúzza magához a gömbjét, amely odafelé varázssebzést, visszafelé tényleges sebzést okoz.",
+            "description": "Ahri eldobja, majd visszahúzza magához a gömbjét, amely odafelé 35/60/85/110/135 (+50% varázserő) varázssebzést, visszafelé 35/60/85/110/135 (+50% varázserő) tényleges sebzést okoz.",
+            "markup": "Ahri eldobja, majd visszahúzza magához a gömbjét, amely odafelé <magicDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% varázserő)</number> varázssebzést</magicDamage>, visszafelé <trueDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% varázserő)</number> tényleges sebzést</trueDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Mana költség",
+                    "text": "55/65/75/85/95"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "35/60/85/110/135"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/60/85/110/135 (+50% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriQMissile",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 100,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "AhriQReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 60,
+                    "width": 100,
+                    "minSpeed": 60,
+                    "maxSpeed": 2600,
+                    "acceleration": 1900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AhriW",
+            "name": "Rókatűz",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Ahri mozgási sebessége egy rövid időre megnő, és elindít három rókatüzet, amelyek célba veszik és megtámadják a közelben tartózkodó ellenfeleket.",
+            "description": "Ahri 3 rókatüzet enged útjára, amelyek célba veszik a közeli ellenfeleket, és találatkor 40/60/80/100/120 (+40% varázserő) varázssebzést, okoznak. Az elsőt követő találatok 16/24/32/40/48 (+16% varázserő) sebzést okoznak. Ezenkívül 40% mozgási sebességet kap, amely 2 másodperc alatt fokozatosan megszűnik.",
+            "details": "A rókatüzek elsőként az Ahri Csábítás képességével eltalált hősöket részesítik előnyben, majd azokat, akiket Ahri megtámadott, végül pedig a többi hőst. Azok a minionok, akiknek az életereje 20% alatt van, 200% sebzést szenvednek el.",
+            "markup": "Ahri 3 rókatüzet enged útjára, amelyek célba veszik a közeli ellenfeleket, és találatkor <magicDamage><number of=\"SingleFireDamage\">40/60/80/100/120 (+40% varázserő)</number> varázssebzést</magicDamage>, okoznak. Az elsőt követő találatok <magicDamage><number of=\"MultiFireDamage\">16/24/32/40/48 (+16% varázserő)</number> sebzést</magicDamage> okoznak. Ezenkívül <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">40%</number> mozgási sebességet</speed> kap, amely <number of=\"MovementSpeedDuration\">2</number> másodperc alatt fokozatosan megszűnik.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AcquisitionRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusAcquisitionRange": [
+                    725
+                ],
+                "FlameDuration": [
+                    2.5
+                ],
+                "InitialDelay": [
+                    0.25
+                ],
+                "MinionBonusDamageMultiplier": [
+                    2
+                ],
+                "MinionBonusDamageThreshold": [
+                    0.2
+                ],
+                "MovementSpeed": [
+                    0.4
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "OrbitRadius": [
+                    150
+                ],
+                "RepeatDamageMod": [
+                    0.4
+                ],
+                "SecondaryDelay": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "MultiFireDamage": {
+                    "text": "16/24/32/40/48 (+16% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                24,
+                                32,
+                                40,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% varázserő",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "SingleFireDamage": {
+                    "text": "40/60/80/100/120 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriWDamageMissile",
+                    "movement": "variable",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AhriWMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AhriE",
+            "name": "Csábítás",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                975
+            ],
+            "summary": "Ahri egy csókot dob, amely megsebzi és elcsábítja az eltalált ellenfelet, és azonnal leállítja a mozgási képességeket, így az ellenfél ártalmatlanul Ahri felé kezd sétálni.",
+            "description": "Ahri egy csókot dob, amely 1.2/1.35/1.5/1.65/1.8 másodpercre elcsábítja az első eltalált ellenséget, és 80/120/160/200/240 (+85% varázserő) varázssebzést okoz.",
+            "details": "Ez a képesség leteríti az ellenfeleket.",
+            "markup": "Ahri egy csókot dob, amely <number of=\"CharmDuration\">1.2/1.35/1.5/1.65/1.8</number> másodpercre <status>elcsábítja</status> az első eltalált ellenséget, és <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+85% varázserő)</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Időtartam",
+                    "text": "1.2/1.35/1.5/1.65/1.8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CharmDuration": [
+                    1.2,
+                    1.35,
+                    1.5,
+                    1.65,
+                    1.8
+                ],
+                "SlowPercent": [
+                    -0.65
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+85% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% varázserő",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriEMissile",
+                    "speed": 1550,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AhriR",
+            "name": "Lélekroham",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Ahri előretör és energialövedékeket bocsát ki, amelyek megsebzik a közelben tartózkodó ellenségeket. A Lélekroham háromszor alkalmazható, mielőtt elkezdene újratöltődni; az ellenséges hősök kiiktatása további aktiválásokat ad.",
+            "description": "Ahri fürgén előretör, és 3 energialövedéket lő ki, amelyek elsősorban hősöket céloznak meg. A lövedékek egyenként 75/125/175 (+35% varázserő) varázssebzést okoznak. A Lélekroham 15 másodpercen belül legfeljebb 2 alkalommal újra elsüthető.\nHa ezalatt az időtartam alatt felemészti egy hős esszenciáját az Esszencialopással, az újraaktiváláshoz rendelkezésre álló idő legfeljebb 10 másodperccel nő, a Lélekrohamot pedig egy további alkalommal el lehet sütni (maximum 3 alkalommal).",
+            "markup": "Ahri fürgén előretör, és <number of=\"RMaxTargetsPerCast\">3</number> energialövedéket lő ki, amelyek elsősorban hősöket céloznak meg. A lövedékek egyenként <magicDamage><number of=\"RCalculatedDamage\">75/125/175 (+35% varázserő)</number> varázssebzést</magicDamage> okoznak. A <spellName>Lélekroham</spellName> <number of=\"RRecastWindow\">15</number> másodpercen belül legfeljebb 2 alkalommal <recast>újra elsüthető</recast>.<br><br>Ha ezalatt az időtartam alatt felemészti egy hős esszenciáját az <spellName>Esszencialopással</spellName>, az újraaktiváláshoz rendelkezésre álló idő legfeljebb <number of=\"PDurationExtension\">10</number> másodperccel nő, a <spellName>Lélekrohamot</spellName> pedig egy további alkalommal el lehet sütni (maximum <number of=\"RMaxCasts\">3</number> alkalommal).",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "PDurationExtension": [
+                    10
+                ],
+                "RAPCoefficient": [
+                    0.35
+                ],
+                "RAcquisitionRange": [
+                    600
+                ],
+                "RBaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "RBaseDashSpeed": [
+                    1200
+                ],
+                "RDashCooldown": [
+                    1
+                ],
+                "RDashDistance": [
+                    500
+                ],
+                "RMaxCasts": [
+                    3
+                ],
+                "RMaxTargetsPerCast": [
+                    3
+                ],
+                "RRecastWindow": [
+                    15
+                ],
+                "RResetCasts": [
+                    1
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "75/125/175 (+35% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% varázserő",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RResetCasts": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriRMissile",
+                    "speed": 1400,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Hirtelen sebzés"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.05168
+        }
+    ],
+    "attack": {
+        "castTime": 0.2994012,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AhriBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AhriCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AhriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

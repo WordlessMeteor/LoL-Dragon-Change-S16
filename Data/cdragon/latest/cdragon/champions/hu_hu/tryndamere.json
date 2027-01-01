@@ -1,0 +1,712 @@
+{
+    "id": 23,
+    "alias": "Tryndamere",
+    "name": "Tryndamere",
+    "title": "a barbárvezér",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+    "resource": "Düh",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.8,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.725,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 696,
+        "healthPerLevel": 108,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TryndamerePassive",
+            "name": "Harci düh",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_passive.png",
+            "ranks": 1,
+            "description": "Tryndamere minden támadásért 5 dühpontot, kritikus csapásért 10 dühpontot, egy egység megöléséért pedig szintén 10 dühpontot kap. Ha 8 másodpercig nem harcol, Tryndamere 5 dühpontot kezd veszíteni másodpercenként.\nMinden dühpont 0.5%-kal növeli a kritikus sebzési esélyt.",
+            "markup": "Tryndamere minden támadásért <keywordMajor>5 dühpontot</keywordMajor>, kritikus csapásért <keywordMajor>10 dühpontot</keywordMajor>, egy egység megöléséért pedig szintén <keywordMajor>10 dühpontot</keywordMajor> kap. Ha 8 másodpercig nem harcol, Tryndamere <keywordMajor>5 dühpontot</keywordMajor> kezd veszíteni másodpercenként.<br><br>Minden <keywordMajor>dühpont</keywordMajor> <number of=\"PassiveCritConversionTooltip\" unit=\"%\">0.5%</number>-kal növeli a kritikus sebzési esélyt.",
+            "values": {
+                "CherryFuryModifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveCritConversionTooltip": {
+                    "text": "0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{dc63b617}": {
+                    "text": "0.005",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TryndamereQ",
+            "name": "Vérszomj",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "Nincs költsége",
+            "summary": "Tryndamere-t egyre jobban feltüzeli a harci hév, és minél kevesebb az életereje, annál nagyobb bónusz sebzést kap. A Vérszomj megidézése felemészti a dühpontjait, és gyógyítja őt.",
+            "description": "Passzív: Tryndamere a vérszomjával a hiányzó életereje alapján legfeljebb 20/35/50/65/80 sebzésre tesz szert.\nAktív: Tryndamere felemészti a dühpontjait, ezzel 30/40/50/60/70 (+30% varázserő) életerőt, továbbá dühpontonként további 0.5/0.95/1.4/1.85/2.3 (+1.2% varázserő) életerőt nyer vissza (max.: 30/40/50/60/70 (+30% varázserő) (+50/95/140/185/230% maximális mana) (+1.2% varázserő × maximális mana)).",
+            "details": "A legnagyobb sebzésbónuszt 10% megmaradt életerőnél éri el.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Tryndamere a vérszomjával a hiányzó életereje alapján legfeljebb <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> sebzésre</scaleAD> tesz szert.<br><br><spellActive>Aktív:</spellActive> Tryndamere felemészti a <keywordMajor>dühpontjait</keywordMajor>, ezzel <healing><number of=\"BaseHeal\">30/40/50/60/70 (+30% varázserő)</number> életerőt, továbbá dühpontonként további <number of=\"HealPerFury\">0.5/0.95/1.4/1.85/2.3 (+1.2% varázserő)</number> életerőt nyer vissza (max.: <number of=\"MaximumHeal\">30/40/50/60/70 (+30% varázserő) (+50/95/140/185/230% maximális mana) (+1.2% varázserő × maximális mana)</number>)</healing>.",
+            "levelUp": [
+                {
+                    "name": "Maximális sebzés",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Gyógyítás",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Gyógyítás dühpontonként",
+                    "text": "0.5/0.95/1.4/1.85/2.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "APRatioPerFury": [
+                    0.012
+                ],
+                "BaseHealing": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BonusHealPerFury": [
+                    0.5,
+                    0.95,
+                    1.4,
+                    1.85,
+                    2.3
+                ],
+                "MaximumBonusAD": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "RemainingHealthThreshold": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "BaseHeal": {
+                    "text": "30/40/50/60/70 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HealPerFury": {
+                    "text": "0.5/0.95/1.4/1.85/2.3 (+1.2% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.2% varázserő",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "MaximumHeal": {
+                    "text": "30/40/50/60/70 (+30% varázserő) (+50/95/140/185/230% maximális mana) (+1.2% varázserő × maximális mana)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap*mana",
+                            "text": "1.2% varázserő × maximális mana",
+                            "values": [
+                                0.012
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "50/95/140/185/230% maximális mana",
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "APRatioPerFury": [
+                            0.02
+                        ],
+                        "BaseHealing": [
+                            60,
+                            80,
+                            100,
+                            120,
+                            140
+                        ],
+                        "BonusHealPerFury": [
+                            1,
+                            1.75,
+                            2.5,
+                            3.25,
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHeal": {
+                            "text": "60/80/100/120/140 (+50% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% varázserő",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealPerFury": {
+                            "text": "1/1.75/2.5/3.25/4 (+2% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% varázserő",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaximumHeal": {
+                            "text": "60/80/100/120/140 (+50% varázserő) (+100/175/250/325/400% maximális mana) (+2% varázserő × maximális mana)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% varázserő",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*mana",
+                                    "text": "2% varázserő × maximális mana",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "100/175/250/325/400% maximális mana",
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: Tryndamere a vérszomjával a hiányzó életereje alapján legfeljebb 20/35/50/65/80 sebzésre tesz szert.\nAktív: Tryndamere felemészti a dühpontjait, ezzel 60/80/100/120/140 (+50% varázserő) életerőt, továbbá dühpontonként további 1/1.75/2.5/3.25/4 (+2% varázserő) életerőt nyer vissza (max.: 60/80/100/120/140 (+50% varázserő) (+100/175/250/325/400% maximális mana) (+2% varázserő × maximális mana)).",
+                    "markup": "<spellPassive>Passzív:</spellPassive> Tryndamere a vérszomjával a hiányzó életereje alapján legfeljebb <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> sebzésre</scaleAD> tesz szert.<br><br><spellActive>Aktív:</spellActive> Tryndamere felemészti a <keywordMajor>dühpontjait</keywordMajor>, ezzel <healing><number of=\"BaseHeal\">60/80/100/120/140 (+50% varázserő)</number> életerőt, továbbá dühpontonként további <number of=\"HealPerFury\">1/1.75/2.5/3.25/4 (+2% varázserő)</number> életerőt nyer vissza (max.: <number of=\"MaximumHeal\">60/80/100/120/140 (+50% varázserő) (+100/175/250/325/400% maximális mana) (+2% varázserő × maximális mana)</number>)</healing>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TryndamereW",
+            "name": "Megfélemlítés",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                850
+            ],
+            "summary": "Tryndamere sértő kiáltást hallat, amely csökkenti a környező ellenfelek sebzését. A Tryndamere-nek háttal álló ellenfelek mozgási sebessége is csökken.",
+            "description": "Tryndamere sértésekkel dobálózik, így 4 másodpercre 20/35/50/65/80 egységgel csökkenti a hősök sebzését, valamint 3.25 másodpercre 30/35/40/45/50%-kal lelassítja és megfélemlíti őket.",
+            "markup": "Tryndamere sértésekkel dobálózik, így <number of=\"ReductionDuration\">4</number> másodpercre <number of=\"ADReduction\" times=\"-1\">20/35/50/65/80</number> egységgel csökkenti a hősök sebzését, valamint <number of=\"SlowDuration\">3.25</number> másodpercre <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>-kal <status>lelassítja</status> és megfélemlíti őket.",
+            "levelUp": [
+                {
+                    "name": "Fizikai sebzés csökkentése",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -35,
+                    -50,
+                    -65,
+                    -80
+                ],
+                "ReductionDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    3.25
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                850
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TryndamereE",
+            "name": "Pörgő csapás",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                650
+            ],
+            "summary": "Tryndamere egy ellenséges egység felé vág, és sebzést okoz az útjába eső ellenfeleknek.",
+            "description": "Tryndamere átpörög az ellenfeleken, amivel 80/120/160/200/240 (+80% varázserő) (+100% bónusz sebzés) fizikai sebzést okoz, és eltalált áldozatonként 2 dühpontot kap, ami ellenséges hősök esetén 5 dühpontra növekszik.\nA képesség töltési ideje 0.75 másodperccel csökken, valahányszor Tryndamere kritikus csapást visz be, illetve 1.5 másodperccel, ha a kritikus csapás hőst talál el.",
+            "markup": "Tryndamere átpörög az ellenfeleken, amivel <physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% varázserő) (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és eltalált áldozatonként <keywordMajor><number of=\"NonChampFuryGain\">2</number> dühpontot</keywordMajor> kap, ami ellenséges hősök esetén <keywordMajor><number of=\"ChampFuryGain\">5</number> dühpontra</keywordMajor> növekszik.<br><br>A képesség töltési ideje <number of=\"NonChampCDRefund\">0.75</number> másodperccel csökken, valahányszor Tryndamere kritikus csapást visz be, illetve <number of=\"ChampCDRefund\">1.5</number> másodperccel, ha a kritikus csapás hőst talál el.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "ChampCDRefund": [
+                    1.5
+                ],
+                "ChampFuryGain": [
+                    5
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "NonChampCDRefund": [
+                    0.75
+                ],
+                "NonChampFuryGain": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% varázserő) (+100% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UndyingRage",
+            "name": "Halhatatlan düh",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Nincs költsége",
+            "summary": "Tryndamere harci vágya olyan erőssé válik, hogy bármennyi sebzést is kap, képtelen meghalni.",
+            "description": "Tryndamere 5 másodpercig egyáltalán nem tud meghalni, az életereje nem csökkenhet 30/50/70 érték alá, és azonnal kap 50/75/100 dühpontot.",
+            "details": "Ez a képesség bénult állapotban is használható.",
+            "markup": "Tryndamere <number of=\"TryndRDuration\">5</number> másodpercig egyáltalán nem tud meghalni, az életereje nem csökkenhet <number of=\"TryndRMinHealth\">30/50/70</number> érték alá, és azonnal kap <keywordMajor><number of=\"TryndRFuryGain\">50/75/100</number> dühpontot</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Minimális életerő",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Szerzett dühpont",
+                    "text": "50/75/100"
+                }
+            ],
+            "values": {
+                "TryndRDuration": [
+                    5
+                ],
+                "TryndRFuryGain": [
+                    50,
+                    75,
+                    100
+                ],
+                "TryndRMinHealth": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Párbajhős",
+        "Alaptámadás"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01379
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,819 @@
+{
+    "id": 13,
+    "alias": "Ryze",
+    "name": "Ryze",
+    "title": "Runový mág",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/13.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 124,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 300,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RyzePassive",
+            "name": "Ovládání tajuplna",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_p.png",
+            "ranks": 1,
+            "range": [
+                625
+            ],
+            "description": "Ryze získá 10% / 100 SS maximální many. Jeho schopnosti způsobují dodatečné poškození, jehož výše se odvíjí od jeho bonusové many.",
+            "markup": "Ryze získá <scaleMana><number of=\"PassiveManaCalcTooltip\" unit=\"%\">10% / 100 SS</number> maximální many</scaleMana>. Jeho schopnosti způsobují dodatečné poškození, jehož výše se odvíjí od jeho <scaleMana>bonusové many</scaleMana>.",
+            "values": {
+                "APAmount": [
+                    100
+                ],
+                "PercentManaIncrease": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PassiveManaCalcTooltip": {
+                    "text": "10% SS",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "10% SS",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{92bc0080}": {
+                    "text": "5% SS",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "5% SS",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentManaIncrease": [
+                            6.5
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveManaCalcTooltip": {
+                            "text": "6.5% SS",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "6.5% SS",
+                                    "values": [
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ryze získá 6.5% / 100 SS maximální many. Jeho schopnosti způsobují dodatečné poškození, jehož výše se odvíjí od jeho bonusové many.",
+                    "markup": "Ryze získá <scaleMana><number of=\"PassiveManaCalcTooltip\" unit=\"%\">6.5% / 100 SS</number> maximální many</scaleMana>. Jeho schopnosti způsobují dodatečné poškození, jehož výše se odvíjí od jeho <scaleMana>bonusové many</scaleMana>."
+                }
+            },
+            "castRange": [
+                625
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "RyzeQWrapper",
+            "name": "Přesycení",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                38,
+                36,
+                34,
+                32
+            ],
+            "costText": "40/38/36/34/32 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Ryzovy ostatní základní schopnosti pasivně resetují přebíjecí dobu Přesycení a nabijí jednu runu. Když Ryze sešle Přesycení se 2 nabitými runami, získá krátký bonus k rychlosti pohybu.\nPři seslání Ryze vrhne rovně letící výboj čisté energie, který způsobí poškození prvnímu zasaženému protivníkovi. Pokud se na cíli nachází Nestabilita, Přesycení způsobí zvýšené poškození a odrazí se na další nepřátele v okolí označené Nestabilitou.",
+            "description": "Pasivní efekt: Runové vězení a Nestabilní kouzlo obnovují přebíjecí dobu této schopnosti a na 4 sek. nabijí jednu runu (maximálně lze mít 2 runy).\nAktivace: Ryze vystřelí runový výboj, který prvnímu zasaženému nepříteli způsobí 75/95/115/135/155 (+60% SS) (+2% bonusové many) bodů magického poškození. Pokud se na cíli nachází Nestabilita, dojde k jejímu spotřebování, tato schopnost způsobí o 40/70/100% vyšší poškození a odrazí se na okolní nepřátele ovlivněné Nestabilitou.\nRyze navíc uvolní energii ze všech run, a pokud měl nabité 2 runy, získá tím na 2 sek. 30/35/40/45/50% k rychlosti pohybu.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> <spellName>Runové vězení</spellName> a <spellName>Nestabilní kouzlo</spellName> obnovují přebíjecí dobu této schopnosti a na <number of=\"RuneDuration\">4</number> sek. nabijí jednu runu (maximálně lze mít <number of=\"MaximumRunes\">2</number> runy).<br><br><spellActive>Aktivace:</spellActive> Ryze vystřelí runový výboj, který prvnímu zasaženému nepříteli způsobí <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% SS) (+2% bonusové many)</number> bodů magického poškození</magicDamage>. Pokud se na cíli nachází <keywordMajor>Nestabilita</keywordMajor>, dojde k jejímu spotřebování, tato schopnost způsobí o <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">40/70/100%</number> vyšší poškození a odrazí se na okolní nepřátele ovlivněné <keywordMajor>Nestabilitou</keywordMajor>.<br><br>Ryze navíc uvolní energii ze všech run, a pokud měl nabité <number of=\"MaximumRunes\">2</number> runy, získá tím na <number of=\"MovementSpeedDuration\">2</number> sek. <speed><number of=\"MovementSpeedAmount\" unit=\"%\">30/35/40/45/50%</number> k rychlosti pohybu</speed>.<br>",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "40/38/36/34/32"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "DamageAmp": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "MaximumRunes": [
+                    2
+                ],
+                "MovementSpeedAmount": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "RuneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "75/95/115/135/155 (+60% SS) (+2% bonusové many)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                95,
+                                115,
+                                135,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% bonusové many",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "RyzeR:OverloadDamageBonus": {
+                    "text": "40/70/100",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MovementSpeedAmount": [
+                            24,
+                            28,
+                            32,
+                            36,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RyzeR:OverloadDamageBonus": {
+                            "text": "30/50/70",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Runové vězení a Nestabilní kouzlo obnovují přebíjecí dobu této schopnosti a na 4 sek. nabijí jednu runu (maximálně lze mít 2 runy).\nAktivace: Ryze vystřelí runový výboj, který prvnímu zasaženému nepříteli způsobí 75/95/115/135/155 (+60% SS) (+2% bonusové many) bodů magického poškození. Pokud se na cíli nachází Nestabilita, dojde k jejímu spotřebování, tato schopnost způsobí o 30/50/70% vyšší poškození a odrazí se na okolní nepřátele ovlivněné Nestabilitou.\nRyze navíc uvolní energii ze všech run, a pokud měl nabité 2 runy, získá tím na 2 sek. 24/28/32/36/40% k rychlosti pohybu.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> <spellName>Runové vězení</spellName> a <spellName>Nestabilní kouzlo</spellName> obnovují přebíjecí dobu této schopnosti a na <number of=\"RuneDuration\">4</number> sek. nabijí jednu runu (maximálně lze mít <number of=\"MaximumRunes\">2</number> runy).<br><br><spellActive>Aktivace:</spellActive> Ryze vystřelí runový výboj, který prvnímu zasaženému nepříteli způsobí <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% SS) (+2% bonusové many)</number> bodů magického poškození</magicDamage>. Pokud se na cíli nachází <keywordMajor>Nestabilita</keywordMajor>, dojde k jejímu spotřebování, tato schopnost způsobí o <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">30/50/70%</number> vyšší poškození a odrazí se na okolní nepřátele ovlivněné <keywordMajor>Nestabilitou</keywordMajor>.<br><br>Ryze navíc uvolní energii ze všech run, a pokud měl nabité <number of=\"MaximumRunes\">2</number> runy, získá tím na <number of=\"MovementSpeedDuration\">2</number> sek. <speed><number of=\"MovementSpeedAmount\" unit=\"%\">24/28/32/36/40%</number> k rychlosti pohybu</speed>.<br>"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeQ",
+                    "speed": 1700,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "RyzeQMissile",
+                    "speed": 1500,
+                    "width": 55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RyzeW",
+            "name": "Runové vězení",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_w.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Ryze uvězní cíl v runové kleci, způsobí mu poškození a sníží mu rychlost pohybu. Pokud se na cíli nachází Nestabilita, bude místo toho znehybněn.",
+            "description": "Ryze způsobí nepříteli 60/90/120/150/180 (+70% SS) (+3% bonusové many) bodů magického poškození a na 1.5 sek. ho zpomalí o 50%. Pokud se na cíli nacházela Nestabilita, dojde k jejímu spotřebování a schopnost namísto zpomalení jednotku znehybní.",
+            "markup": "Ryze způsobí nepříteli <magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% SS) (+3% bonusové many)</number> bodů magického poškození</magicDamage> a na <number of=\"CCDuration\">1.5</number> sek. ho <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>. Pokud se na cíli nacházela <keywordMajor>Nestabilita</keywordMajor>, dojde k jejímu spotřebování a schopnost namísto <status>zpomalení</status> jednotku <status>znehybní</status>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "WDamageCalc": {
+                    "text": "60/90/120/150/180 (+70% SS) (+3% bonusové many)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "3% bonusové many",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDuration": [
+                            1.25
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "description": "Ryze způsobí nepříteli 60/90/120/150/180 (+70% SS) (+3% bonusové many) bodů magického poškození a na 1.25 sek. ho zpomalí o 40%. Pokud se na cíli nacházela Nestabilita, dojde k jejímu spotřebování a schopnost namísto zpomalení jednotku znehybní.",
+                    "markup": "Ryze způsobí nepříteli <magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% SS) (+3% bonusové many)</number> bodů magického poškození</magicDamage> a na <number of=\"CCDuration\">1.25</number> sek. ho <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>. Pokud se na cíli nacházela <keywordMajor>Nestabilita</keywordMajor>, dojde k jejímu spotřebování a schopnost namísto <status>zpomalení</status> jednotku <status>znehybní</status>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RyzeE",
+            "name": "Nestabilní kouzlo",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_e.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5,
+                3.25,
+                3,
+                2.75,
+                2.5
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Ryze vyšle kouli čisté magické energie, která způsobí nepříteli poškození a na všechny okolní protivníky umístí debuff. Vůči soupeřům s tímto debuffem mají Ryzova kouzla dodatečné efekty.",
+            "description": "Ryze hodí kouli energie, která způsobí 60/90/120/150/180 (+60% SS) (+2% bonusové many) bodů magického poškození a na 4 sek. aplikuje na cíl a okolní nepřátele Nestabilitu. Nepřátelé, kteří na sobě Nestabilitu již mají, ji rozšíří ještě dál.",
+            "markup": "Ryze hodí kouli energie, která způsobí <magicDamage><number of=\"EDamageCalc\">60/90/120/150/180 (+60% SS) (+2% bonusové many)</number> bodů magického poškození</magicDamage> a na <number of=\"DebuffDuration\">4</number> sek. aplikuje na cíl a okolní nepřátele <keywordMajor>Nestabilitu</keywordMajor>. Nepřátelé, kteří na sobě <keywordMajor>Nestabilitu</keywordMajor> již mají, ji rozšíří ještě dál.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "3.5/3.25/3/2.75/2.5"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BounceRadius": [
+                    350
+                ],
+                "BounceRadiusLargeUnit": [
+                    400
+                ],
+                "BounceRadiusQLargeUnit": [
+                    500
+                ],
+                "BounceRadiusQSmallUnit": [
+                    350
+                ],
+                "DamageAmp": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/90/120/150/180 (+60% SS) (+2% bonusové many)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% bonusové many",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RyzeE",
+                    "speed": 4000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "RyzeEMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RyzeR",
+            "name": "Průchod světy",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3000
+            ],
+            "summary": "Pasivně zvyšuje poškození, které Přesycení způsobuje cílům označeným Nestabilitou.\nPři seslání vytvoří Ryze portál na nedalekou lokaci. Po uplynutí několika sekund se všichni spojenci stojící poblíž portálu přenesou na zaměřené místo.",
+            "description": "Pasivní efekt: Bonusové poškození, které Přesycení způsobuje cílům označeným Nestabilitou, se zvyšuje na 40/70/100%.\nAktivace: Ryze otevře portál na novou pozici. Po uplynutí 2 sek. se všichni spojenci v okolí portálu na tuto pozici přemístí.",
+            "details": "Pokud Ryze někdo znehybní nebo zasáhne omezujícím efektem, Průchod světy se zruší.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Bonusové poškození, které <spellName>Přesycení</spellName> způsobuje cílům označeným <keywordMajor>Nestabilitou</keywordMajor>, se zvyšuje na <number of=\"OverloadDamageBonus\" unit=\"%\">40/70/100%</number>.<br><br><spellActive>Aktivace:</spellActive> Ryze otevře portál na novou pozici. Po uplynutí <number of=\"ChargeTimeTooltip\">2</number> sek. se všichni spojenci v okolí portálu na tuto pozici přemístí.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "180/160/140"
+                },
+                {
+                    "name": "Navýšení poškození z Přesycení",
+                    "text": "40/70/100%"
+                }
+            ],
+            "values": {
+                "AllyIndicatorBuffDuration": [
+                    0.75
+                ],
+                "ChargeTime": [
+                    2.1
+                ],
+                "ChargeTimeTooltip": [
+                    2
+                ],
+                "HealPercentMinionMod": [
+                    0.33
+                ],
+                "MinimumCastRange": [
+                    1000
+                ],
+                "OverloadDamageBonus": [
+                    40,
+                    70,
+                    100
+                ],
+                "OverloadHealPercent": [
+                    20,
+                    25,
+                    30
+                ],
+                "TeleportTime": [
+                    0.65
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OverloadDamageBonus": [
+                            30,
+                            50,
+                            70
+                        ]
+                    },
+                    "description": "Pasivní efekt: Bonusové poškození, které Přesycení způsobuje cílům označeným Nestabilitou, se zvyšuje na 30/50/70%.\nAktivace: Ryze otevře portál na novou pozici. Po uplynutí 2 sek. se všichni spojenci v okolí portálu na tuto pozici přemístí.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Bonusové poškození, které <spellName>Přesycení</spellName> způsobuje cílům označeným <keywordMajor>Nestabilitou</keywordMajor>, se zvyšuje na <number of=\"OverloadDamageBonus\" unit=\"%\">30/50/70%</number>.<br><br><spellActive>Aktivace:</spellActive> Ryze otevře portál na novou pozici. Po uplynutí <number of=\"ChargeTimeTooltip\">2</number> sek. se všichni spojenci v okolí portálu na tuto pozici přemístí."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeR2",
+                    "speed": 4000,
+                    "width": 55,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Bojový sesilatel",
+        "Dlouhodobé poškození"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00879
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RyzeBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack4",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

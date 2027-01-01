@@ -1,0 +1,630 @@
+{
+    "id": 60013,
+    "alias": "Jade_Ryze",
+    "name": "Ryze",
+    "title": "จอมเวทพเนจร",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60013.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 18.9,
+        "armorPerLevel": 3.9,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.112,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 86,
+        "healthRegen": 0.98,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 55,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RyzePassive",
+            "name": "Arcane Mastery",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_spellstrike.png",
+            "ranks": 1,
+            "summary": "สกิลของ Ryze จะลดคูลดาวน์ของสกิลอื่น ๆ ทั้งหมด",
+            "description": "สกิลของ Ryze จะลดคูลดาวน์ของสกิลอื่น ๆ ทั้งหมดลง 1 วินาที",
+            "markup": "สกิลของ Ryze จะลดคูลดาวน์ของสกิลอื่น ๆ ทั้งหมดลง <number of=\"CooldownPerSpell\">1</number> วินาที",
+            "values": {
+                "CooldownPerSpell": [
+                    1
+                ]
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RyzeQ",
+            "name": "Overload",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_overload.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 มานา",
+            "range": [
+                600
+            ],
+            "summary": "ติดตัว: Ryze ได้รับการลดคูลดาวน์ถาวร\nกดใช้: Ryze ปล่อยลูกแก้วพลังงาน และสร้างความเสียหายเวทให้กับเป้าหมาย",
+            "description": "ติดตัว: Ryze ได้รับการลดคูลดาวน์ 2/4/6/8/10% ถาวร\nกดใช้: Ryze ปล่อยลูกแก้วพลังงาน สร้างความเสียหายเวท 60/85/110/135/160 (+40% พลังเวท) (+6.5% มานาสูงสุด) หน่วยให้กับเป้าหมาย",
+            "markup": "<spellPassive>ติดตัว</spellPassive>: Ryze ได้รับการลดคูลดาวน์ <number of=\"PassiveCooldown\" times=\"100\" unit=\"%\">2/4/6/8/10%</number> ถาวร<br><br><spellActive>กดใช้</spellActive>: Ryze ปล่อยลูกแก้วพลังงาน สร้าง<magicDamage>ความเสียหายเวท <number of=\"DamageCalc\">60/85/110/135/160 (+40% พลังเวท) (+6.5% มานาสูงสุด)</number> หน่วย</magicDamage>ให้กับเป้าหมาย",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "ลดคูลดาวน์",
+                    "text": "2/4/6/8/10%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "PassiveCooldown": [
+                    0.02,
+                    0.04,
+                    0.06,
+                    0.08,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/85/110/135/160 (+40% พลังเวท) (+6.5% มานาสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% พลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "6.5% มานาสูงสุด",
+                            "values": [
+                                0.065
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_RyzeQ",
+                    "speed": 1400,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RyzeW",
+            "name": "Rune Prison",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_poweroverwhelming.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 มานา",
+            "range": [
+                615
+            ],
+            "summary": "Ryze กักขังศัตรูด้วยเวทมนตร์ที่ตรึงพวกเขาไว้ สร้างความเสียหายเวท",
+            "description": "Ryze กักขังศัตรูด้วยเวทมนตร์ ตรึงพวกเขาเป็นเวลา 0.75/1/1.25/1.5/1.75 วินาที และสร้างความเสียหายเวท 60/95/130/165/200 (+60% พลังเวท) (+4.5% มานาสูงสุด) หน่วย",
+            "markup": "Ryze กักขังศัตรูด้วยเวทมนตร์ <status>ตรึง</status>พวกเขาเป็นเวลา <number of=\"CCDuration\">0.75/1/1.25/1.5/1.75</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"DamageCalc\">60/95/130/165/200 (+60% พลังเวท) (+4.5% มานาสูงสุด)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "ระยะเวลาการตรึง",
+                    "text": "0.75/1/1.25/1.5/1.75"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "CCDuration": [
+                    0.75,
+                    1,
+                    1.25,
+                    1.5,
+                    1.75
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/95/130/165/200 (+60% พลังเวท) (+4.5% มานาสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "4.5% มานาสูงสุด",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RyzeE",
+            "name": "Spell Flux",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_lightningflux.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 มานา",
+            "range": [
+                615
+            ],
+            "summary": "Ryze ยิงสายฟ้าเวทมนตร์ไร้ระเบียบที่สามารถชิ่งไปมาระหว่างศัตรู สร้างความเสียหายเวทและลดต้านทานเวทของพวกเขา",
+            "description": "Ryze ยิงสายฟ้าเวทมนตร์ไร้ระเบียบที่สามารถชิ่งไปมาระหว่างศัตรูได้สูงสุด 5 ครั้ง สร้างความเสียหายเวท 50/70/90/110/130 (+35% พลังเวท) (+1% มานาสูงสุด) หน่วย และลดต้านทานเวท 12/15/18/21/24 หน่วย",
+            "markup": "Ryze ยิงสายฟ้าเวทมนตร์ไร้ระเบียบที่สามารถชิ่งไปมาระหว่างศัตรูได้สูงสุด <number of=\"MaximumHits\">5</number> ครั้ง สร้าง<magicDamage>ความเสียหายเวท <number of=\"DamageCalc\">50/70/90/110/130 (+35% พลังเวท) (+1% มานาสูงสุด)</number> หน่วย</magicDamage> และลด<scaleMR>ต้านทานเวท</scaleMR> <number of=\"ResistShred\">12/15/18/21/24</number> หน่วย",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "ลดค่าต้านทานเวท",
+                    "text": "12/15/18/21/24"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "BounceRadius": [
+                    400
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaximumHits": [
+                    5
+                ],
+                "ResistShred": [
+                    12,
+                    15,
+                    18,
+                    21,
+                    24
+                ],
+                "UltDamageRadius": [
+                    375
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "50/70/90/110/130 (+35% พลังเวท) (+1% มานาสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% พลังเวท",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% มานาสูงสุด",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_RyzeE",
+                    "speed": 1000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_RyzeEMissile",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RyzeR",
+            "name": "Desperate Power",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_desperatepower.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                60,
+                50
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                3000
+            ],
+            "summary": "Ryze ปลดปล่อยพลังทั้งหมดของเขาชั่วครู่ ทำให้สกิลทั้งหมดของเขาสร้างความเสียหายพื้นที่ พร้อมทั้งได้รับดูดเลือดเวทและความเร็วเคลื่อนที่เป็นเวลาสั้น ๆ",
+            "description": "Ryze ปลดปล่อยพลังทั้งหมดของเขาชั่วครู่ ทำให้สกิลทั้งหมดของเขาสร้างความเสียหายพื้นที่ 50% พร้อมทั้งได้รับดูดเลือดเวท 15/20/25% และความเร็วเคลื่อนที่ 60/70/80 หน่วยเป็นเวลา 5/6/7 วินาที",
+            "markup": "Ryze ปลดปล่อยพลังทั้งหมดของเขาชั่วครู่ ทำให้สกิลทั้งหมดของเขาสร้าง<magicDamage>ความเสียหายพื้นที่ <number of=\"AreaDamageMod\" times=\"100\" unit=\"%\">50%</number></magicDamage> พร้อมทั้งได้รับ<healing>ดูดเลือดเวท <number of=\"SpellVamp\" times=\"100\" unit=\"%\">15/20/25%</number></healing> และ<speed>ความเร็วเคลื่อนที่ <number of=\"MovementSpeed\">60/70/80</number> หน่วย</speed>เป็นเวลา <number of=\"Duration\">5/6/7</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ดูดเลือดเวท",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "ระยะเวลา",
+                    "text": "5/6/7"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "70/60/50"
+                }
+            ],
+            "values": {
+                "AreaDamageMod": [
+                    0.5
+                ],
+                "DamageRadius": [
+                    300
+                ],
+                "Duration": [
+                    5,
+                    6,
+                    7
+                ],
+                "MovementSpeed": [
+                    60,
+                    70,
+                    80
+                ],
+                "SpellVamp": [
+                    0.15,
+                    0.2,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "self"
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "นักเวทแนวหน้า",
+        "ความเสียหายตลอดไฟต์"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RyzeBasicAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack2",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack3",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack4",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

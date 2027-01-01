@@ -1,0 +1,554 @@
+{
+    "id": 60033,
+    "alias": "Jade_Rammus",
+    "name": "راموس",
+    "title": "المدرع",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60033.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.8,
+        "attackDamage": 53.5,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 86,
+        "healthRegen": 1.51,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 288,
+        "manaPerLevel": 33,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RammusPassive",
+            "name": "القوقعة الشائكة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scavengearmor.png",
+            "ranks": 1,
+            "summary": "يكسب راموس ضررًا إضافيًا مع تدعيم قوقعته، فيحول جزءًا من دروعه إلى ضرر هجوم.",
+            "description": "يحول راموس 25% من الدروع لديه إلى ضرر هجوم.\nضرر الهجوم الإضافي: @f1@",
+            "markup": "يحول راموس <number of=\"ArmorRatio\" times=\"100\" unit=\"%\">25%</number> من الدروع لديه إلى <physicalDamage>ضرر هجوم</physicalDamage>.<br><br><physicalDamage>ضرر الهجوم الإضافي: @f1@</physicalDamage>",
+            "values": {
+                "ArmorRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "DamageIncrease": {
+                    "text": "25% الدروع",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "25% الدروع",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RammusQ",
+            "name": "كرة القوة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 المانا",
+            "range": [
+                300
+            ],
+            "summary": "ينطلق راموس بسرعة كبيرة في هيئة كرة باتجاه أعدائه، فيلحق الضرر بالأهداف المتأثرة بالارتطام ويبطئها.",
+            "description": "ينطلق راموس بسرعة كبيرة في هيئة كرة باتجاه أعدائه لمدة 7ث، فيلحق 100/150/200/250/300 (+100% قوة القدرة) ضرر سحر بالأعداء في الجوار عند الإصابة، كما يبطئهم بنسبة 20/25/30/35/40% لمدة 3ث.\nأعد الإلقاء لإزالة هذا التأثير.",
+            "details": "حسنًا",
+            "markup": "ينطلق راموس بسرعة كبيرة في هيئة كرة باتجاه أعدائه لمدة <number of=\"Duration\">7</number>ث، فيلحق <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء في الجوار عند الإصابة، كما <status>يبطئهم</status> بنسبة <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number> لمدة <number of=\"SlowDuration\">3</number>ث.<br><br><recast>أعد الإلقاء</recast> لإزالة هذا التأثير.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AOEDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "MoveSpeedMod": [
+                    0.03
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                8
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RammusW",
+            "name": "دحرجة الكرة الدفاعية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                300
+            ],
+            "summary": "يدخل راموس في تشكيل دفاعي، مما يزيد من قوة الدروع ومقاومة السحر لديه بشكل كبير ويرد الضرر إلى المهاجمين.",
+            "description": "يدخل راموس في تشكيل دفاعي لمدة 6ث، مما يزيد الدروع ومقاومة السحر لديه بمقدار 40/60/80/100/120 ويرد 15/25/35/45/55 (+10% الدروع) ضرر سحر إلى المهاجمين.\nأعد الإلقاء لإزالة هذا التأثير.",
+            "details": "حسنًا",
+            "markup": "يدخل راموس في تشكيل دفاعي لمدة <number of=\"Duration\">6</number>ث، مما يزيد <scaleArmor>الدروع</scaleArmor> و<scaleMR>مقاومة السحر</scaleMR> لديه بمقدار <number of=\"Armour\">40/60/80/100/120</number> ويرد <magicDamage><number of=\"TotalDamage\">15/25/35/45/55 (+10% الدروع)</number> ضرر سحر</magicDamage> إلى المهاجمين.<br><br><recast>أعد الإلقاء</recast> لإزالة هذا التأثير.",
+            "levelUp": [
+                {
+                    "name": "الضرر العائد",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "مكافأة الدروع",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "مقاومة السحر الإضافية",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "Armour": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "Duration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/25/35/45/55 (+10% الدروع)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% الدروع",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RammusE",
+            "name": "الاستفزاز النافذ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 المانا",
+            "range": [
+                325
+            ],
+            "summary": "يستفز راموس بطلًا معاديًا أو وحشًا كي يدفعه إلى هجوم متهور على قوقعته الصلبة، مما يقلص الدروع مؤقتًا.",
+            "description": "يقوم راموس باستفزاز بطل معادٍ أو وحش ودفعه إلى هجوم متهور، مما يقلص الدروع لديه بمقدار 10/15/20/25/30 ويجبره على مهاجمة راموس لمدة 1/1.5/2/2.5/3ث.",
+            "details": "حسنًا",
+            "markup": "<mainText>يقوم راموس <status>باستفزاز</status> بطل معادٍ أو وحش ودفعه إلى هجوم متهور، مما يقلص الدروع لديه بمقدار <number of=\"ArmourReduction\" times=\"-1\">10/15/20/25/30</number> ويجبره على مهاجمة راموس لمدة <number of=\"Duration\">1/1.5/2/2.5/3</number>ث.</mainText>",
+            "levelUp": [
+                {
+                    "name": "المدة",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "تقليص الدروع",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "Duration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RammusR",
+            "name": "الهزات",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 المانا",
+            "range": [
+                25000
+            ],
+            "summary": "يطلق راموس موجات من الدمار تنبض عبر الأرض، فتلحق الضرر بالوحدات والمباني القريبة منه.",
+            "description": "يطلق راموس هزات تحته، فيلحق 65/130/195 (+30% قوة القدرة) ضرر سحر كل ثانية بالوحدات والمباني القريبة لمدة 8ث.",
+            "details": "حسنًا",
+            "markup": "يطلق راموس هزات تحته، فيلحق <magicDamage><number of=\"TotalDamage\">65/130/195 (+30% قوة القدرة)</number> ضرر سحر</magicDamage> كل ثانية بالوحدات والمباني القريبة لمدة <number of=\"Duration\">8</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "65/130/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    130,
+                    195
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/130/195 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                130,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "حركة رشيقة",
+        "إعاقة تحكم"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,658 @@
+{
+    "id": 60078,
+    "alias": "Jade_Poppy",
+    "name": "Poppy",
+    "title": "Sứ Giả Thép",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60078.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 26,
+        "armorPerLevel": 4,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.35,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 504,
+        "healthPerLevel": 81,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 215,
+        "manaPerLevel": 30,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PoppyPassive",
+            "name": "Chiến Binh Quả Cảm",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_valiantfighter.png",
+            "ranks": 1,
+            "summary": "Sát thương gây lên Poppy vượt quá một phần Máu hiện tại của cô sẽ bị giảm.",
+            "description": "Poppy sẽ chiến đấu đến hơi thở cuối cùng. Tất cả sát thương gây lên Poppy vượt quá 10% máu hiện tại của cô ấy sẽ bị giảm đi 50%. Sát thương từ công trình không bị ảnh hưởng.",
+            "markup": "Poppy sẽ chiến đấu đến hơi thở cuối cùng. Tất cả sát thương gây lên Poppy vượt quá <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">10%</number> máu hiện tại của cô ấy sẽ bị giảm đi <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number>. Sát thương từ công trình không bị ảnh hưởng.",
+            "values": {
+                "DamageReduction": [
+                    0.5
+                ],
+                "HealthThreshold": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PoppyQ",
+            "name": "Cú Đánh Ngàn Cân",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydevastatingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Năng Lượng",
+            "range": [
+                430
+            ],
+            "summary": "Đòn đánh tiếp theo của Poppy nghiền nát đối thủ, gây sát thương cộng thêm dựa trên Máu tối đa của mục tiêu.",
+            "description": "Đòn đánh tiếp theo của Poppy gây sát thương phép tương đương 20/40/60/80/100 (+100% SMCK) (+60% SMPT) + 8% Máu tối đa.",
+            "details": "Sát thương của Cú Đánh Ngàn Cân bị giới hạn ở mức 75/150/225/300/375 (+100% SMCK) (+60% SMPT).\nSát thương từ Kiếm Phép được chuyển thành sát thương phép.\nCó thể chí mạng gây 20/40/60/80/100 (+200% SMCK) (+60% SMPT) sát thương (giới hạn ở mức 75/150/225/300/375 (+200% SMCK) (+60% SMPT)).",
+            "markup": "Đòn đánh tiếp theo của Poppy gây sát thương phép tương đương <magicDamage><number of=\"FlatDamageCalc\">20/40/60/80/100 (+100% SMCK) (+60% SMPT)</number> + <number of=\"HealthRatio\" times=\"100\" unit=\"%\">8%</number> Máu tối đa</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cộng Thêm",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Sát thương tối đa",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "HealthDamageCap": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "HealthRatio": [
+                    0.08
+                ],
+                "TotalADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "20/40/60/80/100 (+100% SMCK) (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "8% Máu tối đa của mục tiêu",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "8% Máu tối đa của mục tiêu",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{4703f6f4}": {
+                    "text": "75/150/225/300/375 (+200% SMCK) (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{c8693ea4}": {
+                    "text": "75/150/225/300/375 (+100% SMCK) (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{dfd66c3f}": {
+                    "text": "20/40/60/80/100 (+200% SMCK) (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PoppyW",
+            "name": "Mẫu Mực Demacia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydefenseofdemacia.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Năng Lượng",
+            "summary": "Nội tại: Khi nhận hoặc gây sát thương bằng đòn đánh thường, Giáp và sát thương của Poppy được tăng lên, có thể cộng dồn. Kích hoạt: Poppy nhận tối đa cộng dồn Mẫu Mực Demacia và tăng tốc độ di chuyển.",
+            "description": "Nội Tại: Poppy nhận được 1.5/2/2.5/3/3.5 Giáp và Sức Mạnh Công Kích trong 5 giây mỗi khi cô gây hoặc nhận sát thương từ Đòn Đánh. Hiệu ứng này có thể cộng dồn 10 lần.\nKích Hoạt: Poppy nhận tối đa cộng dồn Mẫu Mực Demacia và tốc độ di chuyển của cô ấy được tăng thêm 17/19/21/23/25% trong 5 giây.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Poppy nhận được <number of=\"BonusStats\">1.5/2/2.5/3/3.5</number> <scaleArmor>Giáp</scaleArmor> và <scaleAD>Sức Mạnh Công Kích</scaleAD> trong <number of=\"PassiveDuration\">5</number> giây mỗi khi cô gây hoặc nhận sát thương từ Đòn Đánh. Hiệu ứng này có thể cộng dồn <number of=\"MaxStacks\">10</number> lần.<br><br><spellActive>Kích Hoạt:</spellActive> Poppy nhận tối đa cộng dồn Mẫu Mực Demacia và tốc độ di chuyển của cô ấy được tăng thêm <number of=\"Speed\" times=\"100\" unit=\"%\">17/19/21/23/25%</number> trong <number of=\"ActiveDuration\">5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Giáp và Sức Mạnh Công Kích",
+                    "text": "1.5/2/2.5/3/3.5"
+                },
+                {
+                    "name": "Tốc Độ Tối Đa",
+                    "text": "17/19/21/23/25%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    5
+                ],
+                "BonusStats": [
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveDuration": [
+                    5
+                ],
+                "Speed": [
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PoppyE",
+            "name": "Xung Phong",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_heroiccharge.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Năng Lượng",
+            "range": [
+                525
+            ],
+            "summary": "Poppy lao vào kẻ địch và đẩy chúng đi xa hơn. Cú va chạm ban đầu gây một lượng sát thương nhỏ, và nếu mục tiêu va vào địa hình, nạn nhân sẽ chịu một lượng sát thương lớn và bị choáng.",
+            "description": "Poppy lao vào kẻ địch, gây 50/75/100/125/150 (+40% SMPT) sát thương phép và đẩy chúng đi một quãng ngắn. Nếu va vào địa hình, mục tiêu của cô sẽ chịu thêm 75/125/175/225/275 (+40% SMPT) sát thương phép và sẽ bị làm choáng trong 1.5 giây.",
+            "markup": "Poppy lao vào kẻ địch, gây <magicDamage><number of=\"InitialDamageCalc\">50/75/100/125/150 (+40% SMPT)</number> sát thương phép</magicDamage> và đẩy chúng đi một quãng ngắn. Nếu va vào địa hình, mục tiêu của cô sẽ chịu thêm <magicDamage><number of=\"{f846fa4d}\">75/125/175/225/275 (+40% SMPT)</number> sát thương phép</magicDamage> và sẽ bị <status>làm choáng</status> trong <number of=\"StunDuration\">1.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Khởi Đầu",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Sát thương khi va vào tường",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    1600
+                ],
+                "EnemyPushSpeed": [
+                    1400
+                ],
+                "InitialDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "WallDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "50/75/100/125/150 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{f846fa4d}": {
+                    "text": "75/125/175/225/275 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PoppyR",
+            "name": "Miễn Nhiễm Ngoại Giao",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_diplomaticimmunity.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                900
+            ],
+            "summary": "Poppy tập trung toàn bộ sự chú ý vào một tướng địch duy nhất, gây thêm sát thương lên kẻ đó. Poppy miễn nhiễm với mọi sát thương và kỹ năng từ kẻ địch không phải mục tiêu của cô.",
+            "description": "Poppy chọn ra kẻ thù quan trọng nhất của mình. Trong 6/7/8 giây, Poppy gây thêm 20/30/40% sát thương lên mục tiêu đó và Miễn Nhiễm với tất cả kẻ địch khác.",
+            "markup": "Poppy chọn ra kẻ thù quan trọng nhất của mình. Trong <number of=\"Duration\">6/7/8</number> giây, Poppy gây thêm <number of=\"DamageMulti\" unit=\"%\">20/30/40%</number> sát thương lên mục tiêu đó và <status>Miễn Nhiễm</status> với tất cả kẻ địch khác.",
+            "levelUp": [
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "Sát Thương Cộng Thêm",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "DamageMulti": [
+                    20,
+                    30,
+                    40
+                ],
+                "Duration": [
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ]
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Chống Chịu",
+        "Băng Vào"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

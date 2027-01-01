@@ -1,0 +1,741 @@
+{
+    "id": 89,
+    "alias": "Leona",
+    "name": "雷歐娜",
+    "title": "黎明之光",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/89.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.7999997,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 646,
+        "healthPerLevel": 101,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 302,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeonaSunlightPassive",
+            "name": "烈陽之力",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonap.png",
+            "ranks": 1,
+            "summary": "雷歐娜的魔法攻擊，讓敵方單位被太陽的力量標記 1.5 秒。當我軍英雄攻擊該目標時，可以利用太陽之力造成額外魔法傷害。",
+            "description": "雷歐娜的技能會標記敵人 2.5 秒，其他友方英雄在對被標記的敵人造成傷害時，會消耗該標記以造成額外 32–151 (等級 1–18) 魔法傷害。",
+            "markup": "雷歐娜的技能會標記敵人 <number of=\"MarkDuration\">2.5</number> 秒，其他友方英雄在對被標記的敵人造成傷害時，會消耗該標記以造成額外 <magicDamage><number of=\"TotalDamage\">32–151 (等級 1–18)</number> 魔法傷害</magicDamage>。",
+            "values": {
+                "MarkDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "32–151 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                32,
+                                39,
+                                46,
+                                53,
+                                60,
+                                67,
+                                74,
+                                81,
+                                88,
+                                95,
+                                102,
+                                109,
+                                116,
+                                123,
+                                130,
+                                137,
+                                144,
+                                151
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeonaShieldOfDaybreak",
+            "name": "拂曉盾擊",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonaq.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 魔力",
+            "range": [
+                100
+            ],
+            "summary": "雷歐娜於下次基礎攻擊中使用盾牌衝撞，造成額外的魔法傷害並且暈眩敵人。",
+            "description": "雷歐娜的下一次普攻會暈眩目標1秒，並造成額外10/35/60/85/110 (+30% 魔法攻擊)魔法傷害。",
+            "details": "必須在 6 秒內使出這次攻擊，否則它就會消退。",
+            "markup": "雷歐娜的下一次普攻會<status>暈眩</status>目標<number of=\"StunDuration\">1</number>秒，並造成額外<magicDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+30% 魔法攻擊)</number></magicDamage>魔法傷害。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "10/35/60/85/110"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    35,
+                    60,
+                    85,
+                    110
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "10/35/60/85/110 (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                35,
+                                60,
+                                85,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeonaSolarBarrier",
+            "name": "日蝕",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonaw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                450
+            ],
+            "summary": "雷歐娜舉起盾牌，獲得傷害減免、物理防禦與魔法防禦。當技能時間第一次結束時周圍還有敵人，則敵人受到魔法傷害並且延長增益效果時間。",
+            "description": "雷歐娜舉起盾牌，使即將承受的傷害降低8/12/16/20/24並獲得20/27.5/35/42.5/50 (+20% 額外物理防禦)物防及20/27.5/35/42.5/50 (+20% 額外魔法防禦)魔防，持續3秒。之後，她的盾牌將引爆，對鄰近敵軍造成55/85/115/145/175 (+40% 魔法攻擊)魔法傷害。如果她命中了至少一名敵軍，則她的物防和魔防加成將額外延長3秒。",
+            "details": "傷害減免效果無法降低至 50% 以下。",
+            "markup": "雷歐娜舉起盾牌，使即將承受的傷害降低<number of=\"FlatDamageReduction\">8/12/16/20/24</number>並獲得<scaleArmor><number of=\"BonusArmorTooltip\">20/27.5/35/42.5/50 (+20% 額外物理防禦)</number>物防</scaleArmor>及<scaleMR><number of=\"BonusMRTooltip\">20/27.5/35/42.5/50 (+20% 額外魔法防禦)</number>魔防</scaleMR>，持續<number of=\"ArmorMRDuration\">3</number>秒。之後，她的盾牌將引爆，對鄰近敵軍造成<magicDamage><number of=\"TotalDamageTooltip\">55/85/115/145/175 (+40% 魔法攻擊)</number>魔法傷害</magicDamage>。如果她命中了至少一名敵軍，則她的<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>加成將額外延長<number of=\"ArmorMRDuration\">3</number>秒。<br>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "物理防禦和魔法防禦",
+                    "text": "20/27.5/35/42.5/50"
+                },
+                {
+                    "name": "傷害減免",
+                    "text": "8/12/16/20/24"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "ArmorBaseBonus": [
+                    20,
+                    27.5,
+                    35,
+                    42.5,
+                    50
+                ],
+                "ArmorMRDuration": [
+                    3
+                ],
+                "ExplosionBaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "FlatDamageReduction": [
+                    8,
+                    12,
+                    16,
+                    20,
+                    24
+                ],
+                "FlatDamageReductionMax": [
+                    0.5
+                ],
+                "MRBaseBonus": [
+                    20,
+                    27.5,
+                    35,
+                    42.5,
+                    50
+                ]
+            },
+            "formulas": {
+                "BonusArmorTooltip": {
+                    "text": "20/27.5/35/42.5/50 (+20% 額外物理防禦)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                27.5,
+                                35,
+                                42.5,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "20% 額外物理防禦",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "BonusMRTooltip": {
+                    "text": "20/27.5/35/42.5/50 (+20% 額外魔法防禦)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                27.5,
+                                35,
+                                42.5,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "20% 額外魔法防禦",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "55/85/115/145/175 (+40% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeonaZenithBlade",
+            "name": "太陽聖劍",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonae.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 魔力",
+            "range": [
+                875
+            ],
+            "summary": "雷歐娜發出劍氣，對路徑上所有敵方造成魔法傷害。當劍氣淡去後，雷歐娜會停頓後衝往最後一位被擊中、暫時受到硬控場影響的敵方英雄。",
+            "description": "雷歐娜刺出光明之劍，造成50/90/130/170/210 (+40% 魔法攻擊)魔法傷害。最後一個被命中的敵方英雄將會被定身0.5秒，且雷歐娜會衝向該英雄。",
+            "markup": "雷歐娜刺出光明之劍，造成<magicDamage><number of=\"TotalDamageTooltip\">50/90/130/170/210 (+40% 魔法攻擊)</number>魔法傷害</magicDamage>。最後一個被命中的敵方英雄將會被<status>定身</status><number of=\"RootDuration\">0.5</number>秒，且雷歐娜會衝向該英雄。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "RootDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "50/90/130/170/210 (+40% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeonaZenithBladeMissile",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeonaSolarFlare",
+            "name": "日輪聖芒",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonar.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1200
+            ],
+            "summary": "雷歐娜呼喚擁有太陽力量的光炮，對範圍內敵人造成傷害。位於範圍正中心的敵人會被暈眩，而範圍外側的敵人會被緩速。",
+            "description": "雷歐娜呼喚擁有太陽能量的光束，對範圍內敵人造成 150/225/300 (+80% 魔法攻擊) 魔法傷害，並且緩速敵人 80%，持續 1.75 秒。位於範圍中心的敵人會造成暈眩而非緩速效果。",
+            "markup": "雷歐娜呼喚擁有太陽能量的光束，對範圍內敵人造成 <magicDamage><number of=\"ExplosionCalculatedDamage\">150/225/300 (+80% 魔法攻擊)</number> 魔法傷害</magicDamage>，並且<status>緩速</status>敵人 <number of=\"SlowPercent\" unit=\"%\">80%</number>，持續 <number of=\"CCDuration\">1.75</number> 秒。位於範圍中心的敵人會造成<status>暈眩</status>而非<status>緩速</status>效果。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    100
+                ],
+                "CCDuration": [
+                    1.75
+                ],
+                "ExplosionAPRatio": [
+                    0.8
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "OnHitAPRatio": [
+                    0.15
+                ],
+                "OnHitBaseDamage": [
+                    30,
+                    40,
+                    50
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitStacks": [
+                    3,
+                    4,
+                    5
+                ],
+                "SlowPercent": [
+                    80
+                ]
+            },
+            "formulas": {
+                "ExplosionCalculatedDamage": {
+                    "text": "150/225/300 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{f4c90e5c}": {
+                    "text": "30/40/50 (+15% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 魔法攻擊",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ExplosionAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ExplosionCalculatedDamage": {
+                            "text": "150/225/300 (+100% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 魔法攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷歐娜呼喚擁有太陽能量的光束，對範圍內敵人造成 150/225/300 (+100% 魔法攻擊) 魔法傷害，並且緩速敵人 80%，持續 1.75 秒。位於範圍中心的敵人會造成暈眩而非緩速效果。",
+                    "markup": "雷歐娜呼喚擁有太陽能量的光束，對範圍內敵人造成 <magicDamage><number of=\"ExplosionCalculatedDamage\">150/225/300 (+100% 魔法攻擊)</number> 魔法傷害</magicDamage>，並且<status>緩速</status>敵人 <number of=\"SlowPercent\" unit=\"%\">80%</number>，持續 <number of=\"CCDuration\">1.75</number> 秒。位於範圍中心的敵人會造成<status>暈眩</status>而非<status>緩速</status>效果。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "開戰先鋒",
+        "控場"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03768
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "LeonaCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "LeonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "LeonaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

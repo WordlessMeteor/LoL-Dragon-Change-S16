@@ -1,0 +1,737 @@
+{
+    "id": 26,
+    "alias": "Zilean",
+    "name": "Zilean",
+    "title": "o Guardião do Tempo",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/26.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 24,
+        "armorPerLevel": 5,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 574,
+        "healthPerLevel": 96,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 452,
+        "manaPerLevel": 50,
+        "manaRegen": 2.27,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 185,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeightenedLearning",
+            "name": "Tempo Engarrafado",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_passive.png",
+            "ranks": 1,
+            "range": [
+                825
+            ],
+            "summary": "Zilean armazena tempo como Experiência, podendo concedê-la aos aliados. Quando tiver Experiência o suficiente para completar o nível de um aliado, Zilean pode clicar com o botão direito nele para conceder os pontos. Zilean recebe a mesma quantidade de Experiência que concede.",
+            "description": "Zilean armazena tempo como Experiência em uma frequência de 2/3.5/5/6 (Nível 1/6/11/16) por 5s. Zilean pode conceder essa Experiência a aliados quando já tiver armazenado o suficiente para completar um nível. Para isso, basta clicar com o botão direito no aliado. Essa ação concede a Zilean a mesma quantidade de Experiência. O efeito tem um Tempo de Recarga de 120s.",
+            "details": "Total concedido: 1 por acúmulo de Experiência.\nNão é possível conceder Experiência durante combates.",
+            "markup": "Zilean armazena tempo como Experiência em uma frequência de <number of=\"XPPer5\">2/3.5/5/6 (Nível 1/6/11/16)</number> por 5s. Zilean pode conceder essa Experiência a aliados quando já tiver armazenado o suficiente para completar um nível. Para isso, basta clicar com o botão direito no aliado. Essa ação concede a Zilean a mesma quantidade de Experiência. O efeito tem um Tempo de Recarga de <number of=\"PassiveCooldown\">120</number>s.",
+            "values": {
+                "GamemodeInteger": [
+                    1
+                ],
+                "PassiveCooldown": [
+                    120
+                ]
+            },
+            "formulas": {
+                "TotalXP": {
+                    "text": "1 por acúmulo",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 por acúmulo",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "XPPer5": {
+                    "text": "2/3.5/5/6 (Nível 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "{e359ec0d}": {
+                    "text": "0.8/1.4/2/2.4 (Nível 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2.4,
+                                2.4,
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveCooldown": [
+                            90
+                        ]
+                    },
+                    "description": "Zilean armazena tempo como Experiência em uma frequência de 2/3.5/5/6 (Nível 1/6/11/16) por 5s. Zilean pode conceder essa Experiência a aliados quando já tiver armazenado o suficiente para completar um nível. Para isso, basta clicar com o botão direito no aliado. Essa ação concede a Zilean a mesma quantidade de Experiência. O efeito tem um Tempo de Recarga de 90s.",
+                    "markup": "Zilean armazena tempo como Experiência em uma frequência de <number of=\"XPPer5\">2/3.5/5/6 (Nível 1/6/11/16)</number> por 5s. Zilean pode conceder essa Experiência a aliados quando já tiver armazenado o suficiente para completar um nível. Para isso, basta clicar com o botão direito no aliado. Essa ação concede a Zilean a mesma quantidade de Experiência. O efeito tem um Tempo de Recarga de <number of=\"PassiveCooldown\">90</number>s."
+                },
+                "CHERRY": {
+                    "values": {
+                        "GainLevelsEveryXRounds": [
+                            3
+                        ],
+                        "GamemodeInteger": [
+                            2
+                        ],
+                        "PassiveCooldown": [
+                            90
+                        ]
+                    },
+                    "description": "Zilean armazena tempo como Experiência em uma frequência de 2/3.5/5/6 (Nível 1/6/11/16) por 5s e ganha o equivalente a um nível adicional a cada 3 rodadas. Zilean pode conceder essa Experiência a aliados quando já tiver armazenado o suficiente para completar um nível. Para isso, basta clicar com o botão direito no aliado. Essa ação concede a Zilean a mesma quantidade de Experiência. O efeito tem um Tempo de Recarga de 90s.",
+                    "markup": "Zilean armazena tempo como Experiência em uma frequência de <number of=\"XPPer5\">2/3.5/5/6 (Nível 1/6/11/16)</number> por 5s e ganha o equivalente a um nível adicional a cada <number of=\"GainLevelsEveryXRounds\">3</number> rodadas. Zilean pode conceder essa Experiência a aliados quando já tiver armazenado o suficiente para completar um nível. Para isso, basta clicar com o botão direito no aliado. Essa ação concede a Zilean a mesma quantidade de Experiência. O efeito tem um Tempo de Recarga de <number of=\"PassiveCooldown\">90</number>s."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveCooldown": [
+                            90
+                        ]
+                    },
+                    "description": "Zilean armazena tempo como Experiência em uma frequência de 2/3.5/5/6 (Nível 1/6/11/16) por 5s. Zilean pode conceder essa Experiência a aliados quando já tiver armazenado o suficiente para completar um nível. Para isso, basta clicar com o botão direito no aliado. Essa ação concede a Zilean a mesma quantidade de Experiência. O efeito tem um Tempo de Recarga de 90s.",
+                    "markup": "Zilean armazena tempo como Experiência em uma frequência de <number of=\"XPPer5\">2/3.5/5/6 (Nível 1/6/11/16)</number> por 5s. Zilean pode conceder essa Experiência a aliados quando já tiver armazenado o suficiente para completar um nível. Para isso, basta clicar com o botão direito no aliado. Essa ação concede a Zilean a mesma quantidade de Experiência. O efeito tem um Tempo de Recarga de <number of=\"PassiveCooldown\">90</number>s."
+                }
+            },
+            "castRange": [
+                825
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "ZileanQ",
+            "name": "Bomba-relógio",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Arremessa uma bomba no local-alvo, que gruda em unidades que se aproximarem (priorizando Campeões). Ela detona após 3 segundos, causando dano em área. Se uma Bomba-relógio for detonada antecipadamente por outra, o efeito também atordoa inimigos.",
+            "description": "Zilean arremessa uma bomba temporal de acionamento tardio que se prende à primeira unidade que entrar na pequena área ao redor dela. A bomba detona após 3s, causando 75/115/165/230/300 (+90% PdH) de Dano Mágico.\nPosicionar uma segunda bomba em uma unidade já afetada por uma detona a primeira imediatamente, Atordoando inimigos no alcance da explosão por 1.1/1.2/1.3/1.4/1.5s.",
+            "details": "A bomba prioriza Campeões e unidades já afetadas por outra bomba.",
+            "markup": "Zilean arremessa uma bomba temporal de acionamento tardio que se prende à primeira unidade que entrar na pequena área ao redor dela. A bomba detona após <number of=\"FuseDuration\">3</number>s, causando <magicDamage><number of=\"TotalDamage\">75/115/165/230/300 (+90% PdH)</number> de Dano Mágico</magicDamage>.<br><br>Posicionar uma segunda bomba em uma unidade já afetada por uma detona a primeira imediatamente, <status>Atordoando</status> inimigos no alcance da explosão por <number of=\"StunDuration\">1.1/1.2/1.3/1.4/1.5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Dano",
+                    "text": "75/115/165/230/300"
+                },
+                {
+                    "name": "Duração do Atordoamento",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BombBaseDamage": [
+                    75,
+                    115,
+                    165,
+                    230,
+                    300
+                ],
+                "FuseDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/165/230/300 (+90% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                165,
+                                230,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PdH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "ZileanQAttachMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQAttachMissileMinion",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQAttachMissileShort",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQAttachMissileTall",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.45,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZileanW",
+            "name": "Retroceder",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 de Mana",
+            "range": [
+                600
+            ],
+            "summary": "Zilean pode se preparar para confrontos futuros, reduzindo o Tempo de Recarga de suas outras habilidades básicas.",
+            "description": "Zilean acelera o tempo, reduzindo os Tempos de Recarga de suas outras Habilidades básicas em 10s.",
+            "markup": "Zilean acelera o tempo, reduzindo os Tempos de Recarga de suas outras Habilidades básicas em <number of=\"CooldownReduction\">10</number>s.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "CooldownReduction": [
+                    10
+                ],
+                "ManaCost": [
+                    35
+                ],
+                "UNUSED": [
+                    0
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TimeWarp",
+            "name": "Distorção no Tempo",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_e.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Zilean manipula o tempo ao redor de qualquer unidade, causando Lentidão a um inimigo ou concedendo Velocidade de Movimento a um aliado por um curto período.",
+            "description": "Zilean causa 40/55/70/85/99% de Lentidão a um Campeão inimigo ou concede 40/55/70/85/99% de Velocidade de Movimento a um aliado por 2.5s.",
+            "markup": "Zilean causa <number of=\"SpeedAmount\" unit=\"%\">40/55/70/85/99%</number> de <status>Lentidão</status> a um Campeão inimigo ou concede <speed><number of=\"SpeedAmount\" unit=\"%\">40/55/70/85/99%</number> de Velocidade de Movimento</speed> a um aliado por <number of=\"Duration\">2.5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Redução de velocidade",
+                    "text": "40/55/70/85/99%"
+                },
+                {
+                    "name": "Velocidade de Movimento",
+                    "text": "40/55/70/85/99%"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5
+                ],
+                "SpeedAmount": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    99
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ChronoShift",
+            "name": "Alteração Temporal",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                125,
+                150,
+                175
+            ],
+            "costText": "125/150/175 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Zilean coloca uma runa protetora do tempo em um Campeão aliado, teletransportando-o de volta no tempo se ele receber um dano letal.",
+            "description": "Zilean concede uma runa temporal protetora a um Campeão aliado por 5s. Quando o alvo morre, a runa volta no tempo, colocando-o em Estase por 3s, ressuscitando-o e restaurando 600/850/1100 (+200% PdH) de Vida.",
+            "details": "Unidades em Estase não podem se mover ou agir, mas ficam Invulneráveis e Inalvejáveis.",
+            "markup": "Zilean concede uma runa temporal protetora a um Campeão aliado por <number of=\"RDuration\">5</number>s. Quando o alvo morre, a runa volta no tempo, colocando-o em Estase por <number of=\"ReviveStateDuration\">3</number>s, ressuscitando-o e restaurando <healing><number of=\"RTotalHeal\">600/850/1100 (+200% PdH)</number> de Vida</healing>.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "125/150/175"
+                },
+                {
+                    "name": "Cura",
+                    "text": "600/850/1100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "RBaseHeal": [
+                    600,
+                    850,
+                    1100
+                ],
+                "RDuration": [
+                    5
+                ],
+                "ReviveStateDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "RTotalHeal": {
+                    "text": "600/850/1100 (+200% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                600,
+                                850,
+                                1100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% PdH",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "RTotalHeal": {
+                            "text": "600/850/1100 (+250% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        600,
+                                        850,
+                                        1100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "250% PdH",
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zilean concede uma runa temporal protetora a um Campeão aliado por 5s. Quando o alvo morre, a runa volta no tempo, colocando-o em Estase por 3s, ressuscitando-o e restaurando 600/850/1100 (+250% PdH) de Vida.",
+                    "markup": "Zilean concede uma runa temporal protetora a um Campeão aliado por <number of=\"RDuration\">5</number>s. Quando o alvo morre, a runa volta no tempo, colocando-o em Estase por <number of=\"ReviveStateDuration\">3</number>s, ressuscitando-o e restaurando <healing><number of=\"RTotalHeal\">600/850/1100 (+250% PdH)</number> de Vida</healing>."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "RTotalHeal": {
+                            "text": "600/850/1100 (+250% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        600,
+                                        850,
+                                        1100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "250% PdH",
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zilean concede uma runa temporal protetora a um Campeão aliado por 5s. Quando o alvo morre, a runa volta no tempo, colocando-o em Estase por 3s, ressuscitando-o e restaurando 600/850/1100 (+250% PdH) de Vida.",
+                    "markup": "Zilean concede uma runa temporal protetora a um Campeão aliado por <number of=\"RDuration\">5</number>s. Quando o alvo morre, a runa volta no tempo, colocando-o em Estase por <number of=\"ReviveStateDuration\">3</number>s, ressuscitando-o e restaurando <healing><number of=\"RTotalHeal\">600/850/1100 (+250% PdH)</number> de Vida</healing>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Controle de Grupo",
+        "Proteção de aliado"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01423
+        }
+    ],
+    "attack": {
+        "castTime": 0.27355623,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZileanBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "ZileanCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "ZileanBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,901 @@
+{
+    "id": 902,
+    "alias": "Milio",
+    "name": "米里欧",
+    "title": "温暖火焰",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/902.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 560,
+        "healthPerLevel": 88,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 365,
+        "manaPerLevel": 43,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MilioPassive",
+            "name": "怒火中烧！",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_p.png",
+            "ranks": 1,
+            "range": [
+                25000
+            ],
+            "summary": "米里欧的技能触碰到友军时对其施放魔法，使其下一次伤害造成爆发性额外伤害，并点燃目标。",
+            "description": "米里欧的技能触碰到友方英雄时，其下一次普攻或技能造成等同于7/11/15% (等级 1/6/9)该友军物理攻击的额外魔法伤害，并在1.5秒内造成额外10–50 (等级 1–18) (+20% 法术强度)魔法伤害。",
+            "details": "多次命中不会叠加燃烧伤害。",
+            "markup": "米里欧的技能触碰到友方英雄时，其下一次普攻或技能造成等同于<physicalDamage><number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (等级 1/6/9)</number>该友军物理攻击</physicalDamage>的额外<magicDamage>魔法伤害</magicDamage>，并在<number of=\"BurnDuration\">1.5</number>秒内造成额外<magicDamage><number of=\"BurnDamage\">10–50 (等级 1–18) (+20% 法术强度)</number>魔法伤害</magicDamage>。",
+            "values": {
+                "BaseDamageEnd": [
+                    50
+                ],
+                "BaseDamageStart": [
+                    10
+                ],
+                "BurnDuration": [
+                    1.5
+                ],
+                "MaxMonsterDamage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "ADBurstRatio": {
+                    "text": "7/11/15% (等级 1/6/9)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.11,
+                                0.11,
+                                0.11,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "BurnDamage": {
+                    "text": "10–50 (等级 1–18) (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamageEnd": [
+                            100
+                        ],
+                        "BaseDamageStart": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "BurnDamage": {
+                            "text": "20–100 (等级 1–18) (+20% 法术强度)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        24.7059,
+                                        29.4118,
+                                        34.1176,
+                                        38.8235,
+                                        43.5294,
+                                        48.2353,
+                                        52.9412,
+                                        57.6471,
+                                        62.3529,
+                                        67.0588,
+                                        71.7647,
+                                        76.4706,
+                                        81.1765,
+                                        85.8824,
+                                        90.5882,
+                                        95.2941,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 法术强度",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "米里欧的技能触碰到友方英雄时，其下一次普攻或技能造成等同于7/11/15% (等级 1/6/9)该友军物理攻击的额外魔法伤害，并在1.5秒内造成额外20–100 (等级 1–18) (+20% 法术强度)魔法伤害。",
+                    "markup": "米里欧的技能触碰到友方英雄时，其下一次普攻或技能造成等同于<physicalDamage><number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (等级 1/6/9)</number>该友军物理攻击</physicalDamage>的额外<magicDamage>魔法伤害</magicDamage>，并在<number of=\"BurnDuration\">1.5</number>秒内造成额外<magicDamage><number of=\"BurnDamage\">20–100 (等级 1–18) (+20% 法术强度)</number>魔法伤害</magicDamage>。"
+                }
+            },
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "MilioQ",
+            "name": "超级无敌火焰踢",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                1200
+            ],
+            "summary": "踢出一个能够击退敌人的球。命中目标时，球会向上弹起并砸向目标，落地时对范围内敌人造成伤害和减速效果。",
+            "description": "米里欧踢出一个火焰球，击退命中的第一个敌人。命中时，球会弹跳越过目标并触发爆炸，对周围的敌人造成80/140/200/260/320 (+120% 法术强度)魔法伤害，并使其减速40/45/50/55/60% (+5% / 100 法术强度)，持续1.5秒。\n如果用超级无敌火焰踢命中至少一名敌方英雄，则会返还50%魔力消耗。",
+            "details": "士兵和野怪的击退距离更长，引起的爆炸规模也更大。",
+            "markup": "米里欧踢出一个火焰球，<status>击退</status>命中的第一个敌人。命中时，球会弹跳越过目标并触发爆炸，对周围的敌人造成<magicDamage><number of=\"Damage\">80/140/200/260/320 (+120% 法术强度)</number>魔法伤害</magicDamage>，并使其<status>减速</status><number of=\"SlowAmountPercent\" times=\"100\" unit=\"%\">40/45/50/55/60% (+5% / 100 法术强度)</number>，持续<number of=\"SlowDuration\">1.5</number>秒。<br><br>如果用<spellName>超级无敌火焰踢</spellName>命中至少一名敌方英雄，则会返还<number of=\"RefundRatio\" times=\"100\" unit=\"%\">50%</number>魔力消耗。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "缓速",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ExtraVisionDuration": [
+                    1.25
+                ],
+                "FallDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "FallRadius": [
+                    250
+                ],
+                "FallTime": [
+                    0.8
+                ],
+                "ImpactAdjustment": [
+                    50
+                ],
+                "KnockbackDistance": [
+                    140
+                ],
+                "KnockbackMinionDistance": [
+                    340
+                ],
+                "MinionFallRadius": [
+                    275
+                ],
+                "MinionFallTime": [
+                    0.9
+                ],
+                "RefundRatio": [
+                    0.5
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+120% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 法术强度",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountPercent": {
+                    "text": "40/45/50/55/60% (+5% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 法术强度",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MilioQ",
+                    "speed": 1200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "MilioQHit",
+                    "movement": "time",
+                    "travelTime": 0.8,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "MilioQHitMinion",
+                    "movement": "time",
+                    "travelTime": 0.9,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MilioW",
+            "name": "惬意篝火",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                29,
+                27,
+                25,
+                23,
+                21
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 魔力",
+            "range": [
+                350
+            ],
+            "summary": "创造一片强化区域，对范围内友军提供治愈，并增加其攻击范围。区域将跟随距离施法点最近的友军移动。",
+            "description": "米里欧创造一个跟随友方英雄的火源，持续6秒。持续时间内，邻近友方英雄获得10/12.5/15/17.5/20%攻击范围，并回复70/90/110/130/150 (+15% 法术强度)生命值。每过3秒，火源还会施加怒火中烧！。\n重新施放：更改火源的跟随目标。",
+            "markup": "米里欧创造一个跟随友方英雄的火源，持续<number of=\"ZoneDuration\">6</number>秒。持续时间内，邻近友方英雄获得<number of=\"RangePercent\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number>攻击范围，并回复<healing><number of=\"HealingOverTime\">70/90/110/130/150 (+15% 法术强度)</number>生命值</healing>。每过<number of=\"HealFrequencySeconds\">3</number>秒，火源还会施加<spellName>怒火中烧！</spellName>。<br><br><recast>重新施放：</recast>更改火源的跟随目标。",
+            "levelUp": [
+                {
+                    "name": "距离",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "治愈",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "29/27/25/23/21"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.15
+                ],
+                "HealFrequencySeconds": [
+                    3
+                ],
+                "Radius": [
+                    350
+                ],
+                "RangePctIncrease": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "TotalHealingOverTime": [
+                    70,
+                    90,
+                    110,
+                    130,
+                    150
+                ],
+                "ZoneDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "HealingOverTime": {
+                    "text": "70/90/110/130/150 (+15% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                90,
+                                110,
+                                130,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 法术强度",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "RangePercent": {
+                    "text": "10/12.5/15/17.5/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "MilioWRetarget",
+                    "name": "跟上！",
+                    "icon": "game/assets/characters/milio/hud/icons2d/milio_w2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "range": [
+                        400
+                    ],
+                    "summary": "米里欧指挥增益区域，使其跟随一个新的目标。",
+                    "description": "更改火源的跟随目标。",
+                    "castTime": 0,
+                    "castRange": [
+                        3000
+                    ],
+                    "displayRange": [
+                        400
+                    ],
+                    "queueThreshold": 0.25,
+                    "canMoveWhileChanneling": true
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                350
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MilioE",
+            "name": "温暖拥抱",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 魔力",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                650
+            ],
+            "summary": "米里欧向一名友军投掷护盾，暂时提升其移动速度。该技能有2次充能。",
+            "description": "米里欧施放保护性火焰包裹一名友军，提供45/75/105/135/165 (+45% 法术强度)护盾量并提升12/14/16/18/20%移动速度，持续2.5秒。\n该技能有2次充能，且效果可叠加在同一目标上。",
+            "markup": "米里欧施放保护性火焰包裹一名友军，提供<shield><number of=\"ShieldCalc\">45/75/105/135/165 (+45% 法术强度)</number>护盾量</shield>并提升<speed><number of=\"MoveSpeedAmount\" times=\"100\" unit=\"%\">12/14/16/18/20%</number>移动速度</speed>，持续<number of=\"MoveSpeedDuration\">2.5</number>秒。<br><br>该技能有2次充能，且效果可叠加在同一目标上。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "充能时间",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "DecayDelay": [
+                    0.15
+                ],
+                "MoveSpeedAmount": [
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18,
+                    0.2
+                ],
+                "MoveSpeedDuration": [
+                    2.5
+                ],
+                "ShieldBase": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "45/75/105/135/165 (+45% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MilioR",
+            "name": "生命之息",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                700
+            ],
+            "summary": "米里欧放出一道疗愈之火，对范围内的友军提供治愈，同时消除控制效果。",
+            "description": "米里欧对附近的友方英雄放出一道疗愈之火，净化其控制和定身效果，回复150/250/350 (+50% 法术强度)生命值，并提供65%韧性，持续3秒。",
+            "details": "无法净化滞空。",
+            "markup": "米里欧对附近的友方英雄放出一道疗愈之火，净化其<status>控制</status>和<status>定身</status>效果，回复<healing><number of=\"HealCalc\">150/250/350 (+50% 法术强度)</number>生命值</healing>，并提供<number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number>韧性，持续<number of=\"TenacityDuration\">3</number>秒。",
+            "levelUp": [
+                {
+                    "name": "治愈",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "160/145/130"
+                }
+            ],
+            "values": {
+                "HealBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "HealFXDelay": [
+                    0.1
+                ],
+                "TenacityAmount": [
+                    0.65
+                ],
+                "TenacityDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "HealCalc": {
+                    "text": "150/250/350 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealBase": [
+                            200,
+                            350,
+                            500
+                        ]
+                    },
+                    "formulas": {
+                        "HealCalc": {
+                            "text": "200/350/500 (+50% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        350,
+                                        500
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "米里欧对附近的友方英雄放出一道疗愈之火，净化其控制和定身效果，回复200/350/500 (+50% 法术强度)生命值，并提供65%韧性，持续3秒。",
+                    "markup": "米里欧对附近的友方英雄放出一道疗愈之火，净化其<status>控制</status>和<status>定身</status>效果，回复<healing><number of=\"HealCalc\">200/350/500 (+50% 法术强度)</number>生命值</healing>，并提供<number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number>韧性，持续<number of=\"TenacityDuration\">3</number>秒。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "友方英雄守护",
+        "范围伤害"
+    ],
+    "since": "13.6",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02725
+        }
+    ],
+    "attack": {
+        "castTime": 0.2742857,
+        "missileSpeed": 1900
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MilioBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "critical",
+            "spell": "MilioCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "extra",
+            "spell": "MilioBasicAttack2",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

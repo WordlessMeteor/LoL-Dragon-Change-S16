@@ -1,0 +1,773 @@
+{
+    "id": 44,
+    "alias": "Taric",
+    "name": "Taric",
+    "title": "Tấm Khiên Valoran",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/44.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 40,
+        "armorPerLevel": 4.3,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 99,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaricPassive",
+            "name": "Can Đảm",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_passive.png",
+            "ranks": 1,
+            "summary": "Dùng kỹ năng cường hóa 2 đòn đánh kế tiếp của Taric, gây thêm sát thương phép, giảm hồi chiêu kỹ năng, và đánh liên tiếp.",
+            "description": "Sau khi sử dụng một Kỹ năng, 2 Đòn đánh kế tiếp của Taric trong vòng 5 giây được tăng 100% Tốc độ Đánh, gây thêm 25–93 (Cấp độ 1–18) (+15% Giáp cộng thêm) sát thương phép, và giảm Hồi chiêu Kỹ năng cơ bản của anh đi 1 giây.",
+            "markup": "Sau khi sử dụng một Kỹ năng, 2 Đòn đánh kế tiếp của Taric trong vòng <number of=\"Duration\">5</number> giây được tăng <attackSpeed>100% Tốc độ Đánh</attackSpeed>, gây thêm <magicDamage><number of=\"TotalDamage\">25–93 (Cấp độ 1–18) (+15% Giáp cộng thêm)</number> sát thương phép</magicDamage>, và giảm Hồi chiêu Kỹ năng cơ bản của anh đi <number of=\"CDR\">1</number> giây.",
+            "values": {
+                "ArmorDamageValue": [
+                    0.15
+                ],
+                "BaseDamageMultiplierForModesBalance": [
+                    1
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "CDR": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25–93 (Cấp độ 1–18) (+15% Giáp cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                29,
+                                33,
+                                37,
+                                41,
+                                45,
+                                49,
+                                53,
+                                57,
+                                61,
+                                65,
+                                69,
+                                73,
+                                77,
+                                81,
+                                85,
+                                89,
+                                93
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "15% Giáp cộng thêm",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaricQ",
+            "name": "Ánh Sáng Tinh Tú",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng lượng, tất cả tích trữ",
+            "recharge": [
+                15
+            ],
+            "range": [
+                325
+            ],
+            "summary": "Hồi máu cho các tướng đồng minh dựa trên số tích trữ. Đòn đánh cường hóa của Can Đảm cho một tích trữ Ánh Sáng Tinh Tú",
+            "description": "Nội Tại: Nhận một cộng dồn (tối đa 1/2/3/4/5) sau mỗi 15 giây và khi tung Đòn Đánh chính xác từ Can Đảm.\nKích Hoạt: Sử dụng toàn bộ cộng dồn để hồi lại 25 (+15% SMPT) (+1% Máu tối đa) Máu với mỗi cộng dồn cho tướng đồng minh ở gần (25/50/75/100/125 (+15/30/45/60/75% SMPT) (+1/2/3/4/5% Máu tối đa) khi có 1/2/3/4/5 cộng dồn).",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Nhận một cộng dồn (tối đa <number of=\"MaxCharges\">1/2/3/4/5</number>) sau mỗi <number of=\"StackCooldown\">15</number> giây và khi tung Đòn Đánh chính xác từ <spellName>Can Đảm</spellName>.<br><br><spellActive>Kích Hoạt:</spellActive> Sử dụng toàn bộ cộng dồn để hồi lại <healing><number of=\"HealingPerStack\">25 (+15% SMPT) (+1% Máu tối đa)</number> Máu</healing> với mỗi cộng dồn cho tướng đồng minh ở gần (<healing><number of=\"MaxStackHealing\">25/50/75/100/125 (+15/30/45/60/75% SMPT) (+1/2/3/4/5% Máu tối đa)</number></healing> khi có <number of=\"MaxCharges\">1/2/3/4/5</number> cộng dồn).",
+            "levelUp": [
+                {
+                    "name": "Tích trữ Tối đa",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "Hồi máu Tối đa",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "BaseHealMax": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "HealingAPRatio": [
+                    0.15
+                ],
+                "HealingHPRatio": [
+                    0.01
+                ],
+                "HealingPerStackBase": [
+                    25
+                ],
+                "MaxCharges": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "Recharge": [
+                    15
+                ]
+            },
+            "formulas": {
+                "HealingPerStack": {
+                    "text": "25 (+15% SMPT) (+1% Máu tối đa)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SMPT",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% Máu tối đa",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MaxStackHealing": {
+                    "text": "25/50/75/100/125 (+15/30/45/60/75% SMPT) (+1/2/3/4/5% Máu tối đa)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15/30/45/60/75% SMPT",
+                            "values": [
+                                0.15,
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1/2/3/4/5% Máu tối đa",
+                            "values": [
+                                0.01,
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StackCooldown": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealingAPRatio": [
+                            0.07
+                        ],
+                        "HealingHPRatio": [
+                            0.005
+                        ],
+                        "HealingPerStackBase": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingPerStack": {
+                            "text": "20 (+7% SMPT) (+0.5% Máu tối đa)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7% SMPT",
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5% Máu tối đa",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxStackHealing": {
+                            "text": "20/40/60/80/100 (+7/14/21/28/35% SMPT) (+0.5/1/1.5/2/2.5% Máu tối đa)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7/14/21/28/35% SMPT",
+                                    "values": [
+                                        0.07,
+                                        0.14,
+                                        0.21,
+                                        0.28,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5/1/1.5/2/2.5% Máu tối đa",
+                                    "values": [
+                                        0.005,
+                                        0.01,
+                                        0.015,
+                                        0.02,
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nội Tại: Nhận một cộng dồn (tối đa 1/2/3/4/5) sau mỗi 15 giây và khi tung Đòn Đánh chính xác từ Can Đảm.\nKích Hoạt: Sử dụng toàn bộ cộng dồn để hồi lại 20 (+7% SMPT) (+0.5% Máu tối đa) Máu với mỗi cộng dồn cho tướng đồng minh ở gần (20/40/60/80/100 (+7/14/21/28/35% SMPT) (+0.5/1/1.5/2/2.5% Máu tối đa) khi có 1/2/3/4/5 cộng dồn).",
+                    "markup": "<spellPassive>Nội Tại:</spellPassive> Nhận một cộng dồn (tối đa <number of=\"MaxCharges\">1/2/3/4/5</number>) sau mỗi <number of=\"StackCooldown\">15</number> giây và khi tung Đòn Đánh chính xác từ <spellName>Can Đảm</spellName>.<br><br><spellActive>Kích Hoạt:</spellActive> Sử dụng toàn bộ cộng dồn để hồi lại <healing><number of=\"HealingPerStack\">20 (+7% SMPT) (+0.5% Máu tối đa)</number> Máu</healing> với mỗi cộng dồn cho tướng đồng minh ở gần (<healing><number of=\"MaxStackHealing\">20/40/60/80/100 (+7/14/21/28/35% SMPT) (+0.5/1/1.5/2/2.5% Máu tối đa)</number></healing> khi có <number of=\"MaxCharges\">1/2/3/4/5</number> cộng dồn)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaricW",
+            "name": "Pháo Đài Kiên Cố",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                800
+            ],
+            "summary": "Nội tại tăng Giáp của Taric và tướng đồng minh có Pháo Đài.\nKích hoạt sẽ tạo lá chắn cho đồng minh và đặt Pháo Đài lên họ chừng nào họ còn đứng gần Taric. Kỹ năng của Taric cũng có thể dùng từ đồng minh có Pháo Đài.",
+            "description": "Nội Tại: Taric nhận 6/7/8/9/10% Giáp Giáp và tạo ra một liên kết giữa bản thân và đồng minh được kết nối bằng Kỹ Năng này. Khi ở gần nhau, đồng minh kết nối được tăng 6/7/8/9/10% Giáp Giáp và Taric có thể sử dụng tất cả các Kỹ Năng của mình từ vị trí của cả bản thân lẫn đồng minh kết nối.\nKích Hoạt: Taric kết nối với một tướng đồng minh, cho họ một Lá Chắn tương đương 7/8/9/10/11% Máu tối đa trong 2.5 giây.",
+            "details": "Hiệu ứng kỹ năng trùng lập không cộng dồn.\nChỉ một đồng minh được kết nối trong cùng một thời điểm.",
+            "markup": "<spellPassive>Nội Tại: </spellPassive>Taric nhận <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% Giáp</number> Giáp</scaleArmor> và tạo ra một liên kết giữa bản thân và đồng minh được kết nối bằng Kỹ Năng này. Khi ở gần nhau, đồng minh kết nối được tăng <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% Giáp</number> Giáp</scaleArmor> và Taric có thể sử dụng tất cả các Kỹ Năng của mình từ vị trí của cả bản thân lẫn đồng minh kết nối.<br><br><spellPassive>Kích Hoạt: </spellPassive>Taric kết nối với một tướng đồng minh, cho họ một Lá Chắn tương đương <shield><number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> Máu tối đa</shield> trong <number of=\"ShieldDuration\">2.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Giáp nội tại",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Tỉ lệ lá chắn",
+                    "text": "7/8/9/10/11%"
+                }
+            ],
+            "values": {
+                "ArmorBonusPercentage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "LeashBreakActualRange": [
+                    1300
+                ],
+                "LeashBreakWarningRange": [
+                    1000
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldHPRatio": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "6/7/8/9/10% Giáp",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "6/7/8/9/10% Giáp",
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorBonusPercentage": [
+                            0.045,
+                            0.05,
+                            0.055,
+                            0.06,
+                            0.065
+                        ]
+                    },
+                    "formulas": {
+                        "BonusArmor": {
+                            "text": "4.5/5/5.5/6/6.5% Giáp",
+                            "parts": [
+                                {
+                                    "by": "armor",
+                                    "text": "4.5/5/5.5/6/6.5% Giáp",
+                                    "values": [
+                                        0.045,
+                                        0.05,
+                                        0.055,
+                                        0.06,
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nội Tại: Taric nhận 4.5/5/5.5/6/6.5% Giáp Giáp và tạo ra một liên kết giữa bản thân và đồng minh được kết nối bằng Kỹ Năng này. Khi ở gần nhau, đồng minh kết nối được tăng 4.5/5/5.5/6/6.5% Giáp Giáp và Taric có thể sử dụng tất cả các Kỹ Năng của mình từ vị trí của cả bản thân lẫn đồng minh kết nối.\nKích Hoạt: Taric kết nối với một tướng đồng minh, cho họ một Lá Chắn tương đương 7/8/9/10/11% Máu tối đa trong 2.5 giây.",
+                    "markup": "<spellPassive>Nội Tại: </spellPassive>Taric nhận <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% Giáp</number> Giáp</scaleArmor> và tạo ra một liên kết giữa bản thân và đồng minh được kết nối bằng Kỹ Năng này. Khi ở gần nhau, đồng minh kết nối được tăng <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% Giáp</number> Giáp</scaleArmor> và Taric có thể sử dụng tất cả các Kỹ Năng của mình từ vị trí của cả bản thân lẫn đồng minh kết nối.<br><br><spellPassive>Kích Hoạt: </spellPassive>Taric kết nối với một tướng đồng minh, cho họ một Lá Chắn tương đương <shield><number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> Máu tối đa</shield> trong <number of=\"ShieldDuration\">2.5</number> giây."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaricWAllyBuffMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaricE",
+            "name": "Chói Lóa",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Năng Lượng",
+            "range": [
+                610
+            ],
+            "summary": "Taric gọi ra luồng sáng tinh tú. Sau khi chờ một thời gian, nó sẽ gây sát thương phép và làm choáng kẻ địch.",
+            "description": "Taric triệu gọi một luồng sáng tinh tú, phát nổ sau 1 giây để gây 90/130/170/210/250 (+50% SMPT) (+50% Giáp cộng thêm) sát thương phép và Làm Choáng kẻ địch trong 1.5 giây.",
+            "details": "Kỹ năng này sẽ không thi triển từ những đồng minh biến mất trong thời gian kỹ năng của họ.",
+            "markup": "Taric triệu gọi một luồng sáng tinh tú, phát nổ sau <number of=\"ChargeDuration\">1</number> giây để gây <magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+50% SMPT) (+50% Giáp cộng thêm)</number> sát thương phép</magicDamage> và <status>Làm Choáng</status> kẻ địch trong <number of=\"StunDuration\">1.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ChargeDuration": [
+                    1
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+50% SMPT) (+50% Giáp cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "50% Giáp cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaricR",
+            "name": "Vũ Trụ Rạng Ngời",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "summary": "Sau thời gian chờ, Taric rót năng lượng vũ trụ vào tướng đồng minh xung quanh, giúp họ miễn nhiễm sát thương trong chốc lát.",
+            "description": "Taric kêu gọi sự bảo vệ từ thiên đường. Sau 2.5 giây, các tướng đồng minh ở gần sẽ trở nên bất tử trong 2.5 giây.",
+            "markup": "Taric kêu gọi sự bảo vệ từ thiên đường. Sau <number of=\"InitialDelay\">2.5</number> giây, các tướng đồng minh ở gần sẽ trở nên bất tử trong <number of=\"InvulnDuration\">2.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "InitialDelay": [
+                    2.5
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InvulnDuration": [
+                            2
+                        ]
+                    },
+                    "description": "Taric kêu gọi sự bảo vệ từ thiên đường. Sau 2.5 giây, các tướng đồng minh ở gần sẽ trở nên bất tử trong 2 giây.",
+                    "markup": "Taric kêu gọi sự bảo vệ từ thiên đường. Sau <number of=\"InitialDelay\">2.5</number> giây, các tướng đồng minh ở gần sẽ trở nên bất tử trong <number of=\"InvulnDuration\">2</number> giây."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Chống Chịu",
+        "Bảo Hộ Đồng Đội"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00618
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaricBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,865 @@
+{
+    "id": 223,
+    "alias": "TahmKench",
+    "name": "タム・ケンチ",
+    "title": "川の王様",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/223.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 4.7,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 103,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 325,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TahmKenchPassive",
+            "name": "舌慣らし",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchp.png",
+            "ranks": 1,
+            "summary": "巨大な体躯から繰り出す通常攻撃に、自身の合計体力に応じた追加ダメージを付与する。ダメージを受けた敵チャンピオンには「舌慣らし」がスタックされ、3スタックたまった敵チャンピオンに対しては「丸呑み」を使えるようになる。",
+            "description": "通常攻撃が5–95 (レベル 1–18) (+4% 増加体力) (+0.0125% 魔力 × 増加体力)の追加魔法ダメージを与える。ダメージを与えた対象がチャンピオンだった場合、5秒間「舌慣らし」がスタックされる(最大3回)。\n3スタックが溜まると「味見」や「丸呑み」が強化される。",
+            "details": "通常攻撃でダメージを与えると、5–95 (レベル 1–18) (+4% 増加体力) (+0.0125% 魔力 × 増加体力)の追加魔法ダメージを与える。ダメージを与えた対象がチャンピオンだった場合、5秒間「舌慣らし」がスタックされる(最大3回)。\n3スタックが溜まると「味見」や「丸呑み」が強化される。\n反映率は増加100ごとに1.25%",
+            "markup": "通常攻撃が<magicDamage><number of=\"TotalDamage\">5–95 (レベル 1–18) (+4% 増加体力) (+0.0125% 魔力 × 増加体力)</number>の追加魔法ダメージ</magicDamage>を与える。ダメージを与えた対象がチャンピオンだった場合、<number of=\"Duration\">5</number>秒間<spellName>「舌慣らし</spellName>」がスタックされる(最大<number of=\"MaxStacks\">3</number>回)。<br><br><number of=\"MaxStacks\">3</number>スタックが溜まると<spellName>「味見」</spellName>や<font color='#0bf7de'>「丸呑み」</font>が強化される。",
+            "values": {
+                "APRatioPer100BonusHP": [
+                    0.0125
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "PerStackDecayTimer": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "5–95 (レベル 1–18) (+4% 増加体力) (+0.0125% 魔力 × 増加体力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% 魔力 × 増加体力",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% 増加体力",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TahmKenchQ",
+            "name": "味見",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                50,
+                46,
+                42,
+                38,
+                34
+            ],
+            "costText": "50/46/42/38/34 マナ",
+            "range": [
+                900
+            ],
+            "summary": "舌をムチを打つように放つ。最初に命中したユニットにダメージを与え、スロウ効果を付与する。対象が敵チャンピオンだった場合は自分の体力を回復する。\n敵チャンピオンに「舌慣らし」のスタックを付与する。「舌慣らし」を3スタック付与しているチャンピオンにこのスキルを使用すると、スタックを消費して対象をスタンさせる。",
+            "description": "最初に命中した敵に75/120/165/210/255 (+100% 魔力)の魔法ダメージを与え、2秒間、50%のスロウ効果を与える。\nチャンピオンに命中すると、10/20/30/40/50 + 自身の減少体力の5/5.5/6/6.5/7%の体力を回復し、「舌慣らし」のスタックを適用して、5–95 (レベル 1–18) (+4% 増加体力) (+0.0125% 魔力 × 増加体力)の追加魔法ダメージを与える。対象のチャンピオンに「舌慣らし」を3スタック付与していた場合は、スタックを消費して対象を1.5秒間スタンさせる。\n対象の敵チャンピオンに「舌慣らし」を3スタック付与していた場合は、舌を伸ばしている最中に「丸呑み」を使用することで、離れたところから呑み込める。",
+            "details": "「味見」の射程はタム・ケンチの体のサイズにあわせて増加する。",
+            "markup": "最初に命中した敵に<magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">2</number>秒間、<number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>の<status>スロウ効果</status>を与える。<br><br>チャンピオンに命中すると、<healing><number of=\"BaseHeal\">10/20/30/40/50</number> + 自身の減少体力の<number of=\"PercentHealthHealing\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7%</number></healing>の体力を回復し、<spellName>「舌慣らし」</spellName>のスタックを適用して、<magicDamage><number of=\"TahmKenchPassive:TotalDamage\">5–95 (レベル 1–18) (+4% 増加体力) (+0.0125% 魔力 × 増加体力)</number>の追加魔法ダメージ</magicDamage>を与える。対象のチャンピオンに<spellName>「舌慣らし」</spellName>を3スタック付与していた場合は、スタックを消費して対象を<number of=\"StunDuration\">1.5</number>秒間<status>スタン</status>させる。<br><br>対象の敵チャンピオンに<spellName>「舌慣らし」</spellName>を3スタック付与していた場合は、舌を伸ばしている最中に<font color='#0bf7de'>「丸呑み」</font>を使用することで、離れたところから呑み込める。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "体力回復量",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "減少体力に対する回復率",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/46/42/38/34"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "BaseHeal": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "PercentHealthHealing": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TahmKenchPassive:TotalDamage": {
+                    "text": "5–95 (レベル 1–18) (+4% 増加体力) (+0.0125% 魔力 × 増加体力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% 魔力 × 増加体力",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% 増加体力",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TahmKenchQ",
+                    "speed": 2800,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TahmKenchW",
+            "name": "川潜り",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchw.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 マナ",
+            "range": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "summary": "水中に潜ってから指定地点に現れ、範囲内のすべての敵にダメージを与えてノックアップさせる。",
+            "description": "水中に潜ってから指定位置に現れ、範囲内のすべての敵に100/135/170/205/240 (+150% 魔力)の魔法ダメージを与えて、1秒間ノックアップさせる。敵チャンピオンに命中した場合は、クールダウンとマナコストの40/42.5/45/47.5/50%が回復する。\n「丸呑み」した味方も一緒に連れていくことができる(いつでも早めに出ることが可能)。",
+            "details": "詠唱開始から0.75秒経過するまで、敵には目的地が見えない。\n「この世界は一筋の川である。そして吾輩がその王なのだ。行ったことのない場所はない。行けない場所など、どこにもない」",
+            "markup": "水中に潜ってから指定位置に現れ、範囲内のすべての敵に<magicDamage><number of=\"TotalDamage\">100/135/170/205/240 (+150% 魔力)</number>の魔法ダメージ</magicDamage>を与えて、<number of=\"KnockUpDuration\">1</number>秒間<status>ノックアップ</status>させる。敵チャンピオンに命中した場合は、クールダウンと<scaleMana>マナ</scaleMana>コストの<number of=\"ChampRefund\" times=\"100\" unit=\"%\">40/42.5/45/47.5/50%</number>が回復する。<br><br><font color='#0bf7de'>「丸呑み」</font>した味方も一緒に連れていくことができる(いつでも早めに出ることが可能)。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "射程",
+                    "text": "1000/1050/1100/1150/1200"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/75/90/105/120"
+                },
+                {
+                    "name": "クールダウン短縮",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "AoEDelayFromChannelStart": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "ChampRefund": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "ChannelTime": [
+                    1.35
+                ],
+                "EnemyWarningDelayFromChannelStart": [
+                    0.75
+                ],
+                "KnockUpDuration": [
+                    1
+                ],
+                "TotalTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+150% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 魔力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.35
+            ],
+            "castRange": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TahmKenchE",
+            "name": "ゆるゆる皮膜",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenche.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                2400
+            ],
+            "summary": "自動効果: 受けたダメージの一定割合を蓄え、非戦闘時にそれに応じて体力を回復する。\n発動効果: 蓄えていた全ダメージを一時的なシールドに変換する。",
+            "description": "自動効果: 受けたダメージの15/23/31/39/47%を「ゆるゆる皮膜」で蓄える。この割合は周囲に敵チャンピオンが2体以上いた場合は42/44/46/48/50%に増加する。4秒以上ダメージを受けずにいると、「ゆるゆる皮膜」が急速に消費されて、その値の60–100% (レベル 1–18)にあたる体力を回復する。\n発動効果: 蓄えたすべての「ゆるゆる皮膜」をシールドに変換する。このシールドは2.5秒間持続する。",
+            "details": "灰色の体力は300% 最大体力が上限。",
+            "markup": "<passive>自動効果:</passive> 受けたダメージの<number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">15/23/31/39/47%</number>を<spellName>「ゆるゆる皮膜」</spellName>で蓄える。この割合は周囲に敵チャンピオンが<number of=\"EnhancedThreshold\">2</number>体以上いた場合は<number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number>に増加する。<number of=\"OOCTimer\">4</number>秒以上ダメージを受けずにいると、<spellName>「ゆるゆる皮膜」</spellName>が急速に消費されて、その値の<number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (レベル 1–18)</number>にあたる体力を回復する。<br><br><active>発動効果:</active> 蓄えたすべての<spellName>「ゆるゆる皮膜」</spellName>を<shield>シールド</shield>に変換する。このシールドは<number of=\"ShieldDuration\">2.5</number>秒間持続する。",
+            "levelUp": [
+                {
+                    "name": "「ゆるゆる皮膜」へのダメージ割合",
+                    "text": "15/23/31/39/47%"
+                },
+                {
+                    "name": "強化時の「ゆるゆる皮膜」へのダメージ割合",
+                    "text": "42/44/46/48/50%"
+                }
+            ],
+            "values": {
+                "EnhancedThreshold": [
+                    2
+                ],
+                "GreyHealthRatio": [
+                    0.15,
+                    0.23,
+                    0.31,
+                    0.39,
+                    0.47
+                ],
+                "GreyHealthRatioEnhanced": [
+                    0.42,
+                    0.44,
+                    0.46,
+                    0.48,
+                    0.5
+                ],
+                "MaxHPHealRatio": [
+                    0.1
+                ],
+                "OOCTimer": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ThresholdRadius": [
+                    2400
+                ]
+            },
+            "formulas": {
+                "GreyHealthHealingRatio": {
+                    "text": "60–100% (レベル 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.6,
+                                0.623529,
+                                0.647059,
+                                0.670588,
+                                0.694118,
+                                0.717647,
+                                0.741176,
+                                0.764706,
+                                0.788235,
+                                0.811765,
+                                0.835294,
+                                0.858824,
+                                0.882353,
+                                0.905882,
+                                0.929412,
+                                0.952941,
+                                0.976471,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "GreyHealthMaximum": {
+                    "text": "300% 最大体力",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "300% 最大体力",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GreyHealthRatio": [
+                            0.23,
+                            0.29,
+                            0.35,
+                            0.41,
+                            0.47
+                        ],
+                        "OOCTimer": [
+                            2
+                        ]
+                    },
+                    "description": "自動効果: 受けたダメージの23/29/35/41/47%を「ゆるゆる皮膜」で蓄える。この割合は周囲に敵チャンピオンが2体以上いた場合は42/44/46/48/50%に増加する。2秒以上ダメージを受けずにいると、「ゆるゆる皮膜」が急速に消費されて、その値の60–100% (レベル 1–18)にあたる体力を回復する。\n発動効果: 蓄えたすべての「ゆるゆる皮膜」をシールドに変換する。このシールドは2.5秒間持続する。",
+                    "markup": "<passive>自動効果:</passive> 受けたダメージの<number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">23/29/35/41/47%</number>を<spellName>「ゆるゆる皮膜」</spellName>で蓄える。この割合は周囲に敵チャンピオンが<number of=\"EnhancedThreshold\">2</number>体以上いた場合は<number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number>に増加する。<number of=\"OOCTimer\">2</number>秒以上ダメージを受けずにいると、<spellName>「ゆるゆる皮膜」</spellName>が急速に消費されて、その値の<number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (レベル 1–18)</number>にあたる体力を回復する。<br><br><active>発動効果:</active> 蓄えたすべての<spellName>「ゆるゆる皮膜」</spellName>を<shield>シールド</shield>に変換する。このシールドは<number of=\"ShieldDuration\">2.5</number>秒間持続する。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                2400
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TahmKenchRWrapper",
+            "name": "丸呑み",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchrwrapper.png",
+            "ranks": 3,
+            "cost": [
+                100
+            ],
+            "costText": "マナ 100",
+            "range": [
+                25000
+            ],
+            "summary": "数秒間チャンピオンを丸呑みし、敵には魔法ダメージを与え、味方にはシールドを付与する。",
+            "description": "数秒間、チャンピオンを呑み込む。再発動すると吐き出す。\n敵チャンピオン: 「舌慣らし」が3スタック必要になる。最大3秒間呑み込み、100/250/400 (+対象の最大体力の15% (+7% / 100 魔力))の魔法ダメージを与える。この効果中は40%のスロウ効果を受け、釘付け状態になる。\n味方チャンピオン: 最大3秒間呑み込み、耐久値650/800/950 (+100% 魔力)のシールドを付与する。このシールドは吐き出されたあと、徐々に減少していく。味方は自分から早めに出ることもできる。この効果中は自身も釘付け状態になるが、「川潜り」は使用可能で、3秒間、移動速度が60%増加する。",
+            "details": "このスキルが使用可能かどうか、味方は体力バーの横で確認できる(敵には見えない)。\nシールドは毎秒200ずつ減少する。",
+            "markup": "数秒間、チャンピオンを呑み込む。<recast>再発動</recast>すると吐き出す。<br><br><specialRules>敵チャンピオン:</specialRules><spellName> 「舌慣らし」</spellName>が3スタック必要になる。最大<number of=\"EnemyDuration\">3</number>秒間呑み込み、<magicDamage><number of=\"BaseDamage\">100/250/400</number> (+対象の最大体力の<number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">15% (+7% / 100 魔力)</number>)の魔法ダメージ</magicDamage>を与える。この効果中は<number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>の<status>スロウ効果</status>を受け、<keywordName>釘付け</keywordName>状態になる。<br><br><specialRules>味方チャンピオン:</specialRules> 最大<number of=\"AllyDuration\">3</number>秒間呑み込み、<shield>耐久値<number of=\"TotalShield\">650/800/950 (+100% 魔力)</number>のシールド</shield>を付与する。このシールドは吐き出されたあと、徐々に減少していく。味方は自分から早めに出ることもできる。この効果中は自身も<status>釘付け状態</status>になるが、<keywordName>「川潜り」</keywordName>は使用可能で、<number of=\"AllyDuration\">3</number>秒間、<speed>移動速度が<number of=\"AllySpeedAmount\" times=\"100\" unit=\"%\">60%</number></speed>増加する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "シールド量",
+                    "text": "650/800/950"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AllyDuration": [
+                    3
+                ],
+                "AllySpeedAmount": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    100,
+                    250,
+                    400
+                ],
+                "BasePercentHPDamage": [
+                    0.15
+                ],
+                "BaseShield": [
+                    650,
+                    800,
+                    950
+                ],
+                "CastTime": [
+                    0.25
+                ],
+                "DataCooldown": [
+                    120,
+                    100,
+                    80
+                ],
+                "DataManaCost": [
+                    100
+                ],
+                "EnemyDuration": [
+                    3
+                ],
+                "MinimumAllyDuration": [
+                    1
+                ],
+                "ShieldDecayPerSecond": [
+                    200
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SpitOutRangeAlly": [
+                    300
+                ],
+                "SpitOutRangeEnemy": [
+                    300
+                ]
+            },
+            "formulas": {
+                "CDCalc": {
+                    "text": "120/100/80",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                100,
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "15% (+7% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% / 100 魔力",
+                            "values": [
+                                0.0007
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "650/800/950 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                650,
+                                800,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "TahmKenchR2",
+                    "name": "吐き出し",
+                    "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchr2.png",
+                    "ranks": 3,
+                    "range": [
+                        300
+                    ],
+                    "summary": "「丸呑み」した対象を吐き出す。",
+                    "description": "「丸呑み」した対象を吐き出す。",
+                    "castTime": 0,
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "行動妨害",
+        "味方保護"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01249
+        },
+        {
+            "position": "TOP",
+            "share": 0.01002
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TahmKenchBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.38,
+            "totalTime": 1.519
+        },
+        {
+            "kind": "critical",
+            "spell": "TahmKenchCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

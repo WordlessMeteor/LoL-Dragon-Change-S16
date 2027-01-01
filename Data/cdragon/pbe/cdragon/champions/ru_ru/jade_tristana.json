@@ -1,0 +1,615 @@
+{
+    "id": 60018,
+    "alias": "Jade_Tristana",
+    "name": "Тристана",
+    "title": "Меглингский канонир",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60018.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 22,
+        "armorPerLevel": 3,
+        "attackDamage": 49.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 497,
+        "healthPerLevel": 82,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 225,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 325,
+        "selectionHeight": 110,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TristanaPassive",
+            "name": "Прицеливание",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_drawabead.png",
+            "ranks": 1,
+            "summary": "С каждым уровнем Тристана увеличивает дальность атаки.",
+            "description": "Навсегда повышает дальность атаки Тристаны и применения Разрывного снаряда на 0–153 (Уровень 1–18).",
+            "markup": "<mainText>Навсегда повышает дальность атаки Тристаны и применения <spellName>Разрывного снаряда</spellName> на <number of=\"BonusPassiveRange\">0–153 (Уровень 1–18)</number>.</mainText>",
+            "formulas": {
+                "BonusPassiveRange": {
+                    "text": "0–153 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                9,
+                                18,
+                                27,
+                                36,
+                                45,
+                                54,
+                                63,
+                                72,
+                                81,
+                                90,
+                                99,
+                                108,
+                                117,
+                                126,
+                                135,
+                                144,
+                                153
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TristanaQ",
+            "name": "Беглый огонь",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_headshot.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Мана",
+            "range": [
+                20
+            ],
+            "summary": "Тристана готовится открыть беглый огонь, увеличивая свою скорость атаки на короткое время.",
+            "description": "Тристана получает 30/45/60/75/90% скорости атаки на 7 сек.",
+            "markup": "Тристана получает <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/45/60/75/90%</number> скорости атаки</attackSpeed> на <number of=\"BuffDuration\">7</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Скорость атаки",
+                    "text": "30/45/60/75/90%"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.45,
+                    0.6,
+                    0.75,
+                    0.9
+                ],
+                "BuffDuration": [
+                    7
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TristanaW",
+            "name": "Ракетный прыжок",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_rendingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Мана",
+            "range": [
+                900
+            ],
+            "summary": "Тристана делает выстрел в землю и подлетает в воздух, чтобы приземлиться в указанное место, нанеся урон врагам в зоне приземления и замедлив их.",
+            "description": "Тристана стреляет в землю, чтобы отбросить себя к выбранной точке, при приземлении нанося 70/115/160/205/250 (+80% силы умений) ед. маг. урона и замедляя врагов на 60% на 2.5 сек. Если она убивает или помогает убить чемпиона, перезарядка умения сбрасывается.",
+            "markup": "Тристана стреляет в землю, чтобы отбросить себя к выбранной точке, при приземлении нанося <magicDamage><number of=\"LandingDamage\">70/115/160/205/250 (+80% силы умений)</number> ед. маг. урона</magicDamage> и <status>замедляя</status> врагов на <number of=\"Slow\" unit=\"%\">60%</number> на <number of=\"SlowDuration\">2.5</number> сек. Если она убивает или помогает убить чемпиона, перезарядка умения сбрасывается.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "Slow": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "LandingDamage": {
+                    "text": "70/115/160/205/250 (+80% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TristanaE",
+            "name": "Разрывной снаряд",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_explosiveshot.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Мана",
+            "range": [
+                550
+            ],
+            "summary": "Когда Тристана убивает противника, ее пушечные ядра взрываются шрапнелью, нанося урон окружающим врагам. Умение может быть активировано и тогда наносит цели периодический урон и уменьшает эффективность получаемого ею лечения.",
+            "description": "Пассивно: при гибели от автоатак Тристаны враги взрываются, нанося 50/75/100/125/150 (+25% силы умений) ед. маг. урона ближайшим врагам.\nАктивно: раздирает выбранного врага, накладывая Страшные раны (50%) и нанося 110/150/190/230/270 (+100% силы умений) ед. маг. урона в течение 5 сек.",
+            "details": "Страшные раны: снижают силу эффектов лечения и восст. здоровья.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> при гибели от автоатак Тристаны враги взрываются, нанося <magicDamage><number of=\"PassiveDamage\">50/75/100/125/150 (+25% силы умений)</number> ед. маг. урона</magicDamage> ближайшим врагам.<br><br><spellActive>Активно:</spellActive> раздирает выбранного врага, накладывая <keyword>Страшные раны (50%)</keyword> и нанося <magicDamage><number of=\"{8b3077db}\">110/150/190/230/270 (+100% силы умений)</number> ед. маг. урона</magicDamage> в течение <number of=\"GrievousDuration\">5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон при взрыве противника",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Периодический урон",
+                    "text": "110/150/190/230/270"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveDot": [
+                    110,
+                    150,
+                    190,
+                    230,
+                    270
+                ],
+                "GrievousAmount": [
+                    0.5
+                ],
+                "GrievousDuration": [
+                    5
+                ],
+                "PassiveAPRatio": [
+                    0.25
+                ],
+                "PassiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "50/75/100/125/150 (+25% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% силы умений",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{5948c87d}": {
+                    "text": "22/30/38/46/54 (+20% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                30,
+                                38,
+                                46,
+                                54
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% силы умений",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{8b3077db}": {
+                    "text": "110/150/190/230/270 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_TristanaE",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TristanaR",
+            "name": "Вышибной заряд",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_bustershot.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                550
+            ],
+            "summary": "Тристана выпускает в противника огромное пушечное ядро, которое наносит магический урон и отбрасывает цель назад.",
+            "description": "Тристана выпускает во врага огромное пушечное ядро, нанося 300/400/500 (+150% силы умений) ед. маг. урона и отбрасывая ближайших бойцов на 600/800/1000 ед.",
+            "markup": "<mainText>Тристана выпускает во врага огромное пушечное ядро, нанося <magicDamage><number of=\"DamageCalc\">300/400/500 (+150% силы умений)</number> ед. маг. урона</magicDamage> и <status>отбрасывая</status> ближайших бойцов на <number of=\"KnockbackDistance\">600/800/1000</number> ед.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "Дальность отбрасывания",
+                    "text": "600/800/1000"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    300,
+                    400,
+                    500
+                ],
+                "KnockbackDistance": [
+                    600,
+                    800,
+                    1000
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "300/400/500 (+150% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% силы умений",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TristanaR",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Подвижность",
+        "Автоатаки"
+    ],
+    "attack": {
+        "castTime": 0.22560975,
+        "missileSpeed": 2250
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TristanaBasicAttack",
+            "probability": 0.85,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TristanaCritAttack",
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TristanaBasicAttack2",
+            "probability": 0.15,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

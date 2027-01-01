@@ -1,0 +1,1017 @@
+{
+    "id": 555,
+    "alias": "Pyke",
+    "name": "بايك",
+    "title": "سفاح ميناء الدم",
+    "roles": [
+        "support",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/555.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 150,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 415,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PykePassive",
+            "name": "هدية الغارقين",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykepassive.png",
+            "ranks": 1,
+            "description": "يخزن بايك 9% (+20% / 100 قوة الفتك) من الضرر المتلقى من الأبطال، يتزايد إلى 40% (+40% / 100 قوة الفتك) عند وجود أكثر من عدو في الجوار. يستطيع بايك تخزين حتى 80 (+800% ضرر الهجوم الإضافي) من الضرر. عندما لا يكون مرئيًا من قبل الأعداء، يقوم بتجديد الضرر المخزن هذا بسرعة.\nإضافةً إلى ذلك، يحوّل بايك كل زيادات الصحة القصوى إلى ضرر هجوم بمعدل 14 صحة مقابل 1 ضرر هجوم.",
+            "details": "ضرر الهجوم الإضافي: @f1@ ضرر الهجوم",
+            "markup": "يخزن بايك <number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">9% (+20% / 100 قوة الفتك)</number> من الضرر المتلقى من الأبطال، يتزايد إلى <number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">40% (+40% / 100 قوة الفتك)</number> عند وجود أكثر من عدو في الجوار. يستطيع بايك تخزين حتى <number of=\"DamageStorageMax\">80 (+800% ضرر الهجوم الإضافي)</number> من الضرر. عندما <unique>لا يكون مرئيًا</unique> من قبل الأعداء، يقوم بتجديد الضرر المخزن هذا بسرعة.<br><br>إضافةً إلى ذلك، يحوّل بايك كل زيادات الصحة القصوى إلى ضرر هجوم بمعدل <healing>14 صحة</healing> مقابل <physicalDamage>1 ضرر هجوم</physicalDamage>.",
+            "values": {
+                "AdditionalBonus": [
+                    0.4
+                ],
+                "AmmoCooldown": [
+                    30
+                ],
+                "BonusADGain": [
+                    0
+                ],
+                "BonusDamagePercent": [
+                    0
+                ],
+                "BonusDamagePercentPerLevel": [
+                    0
+                ],
+                "CooldownPerChamp": [
+                    1
+                ],
+                "DamageStoreMaxBonusADRatio": [
+                    8
+                ],
+                "HPPerBAD": [
+                    14
+                ],
+                "OneEnemy": [
+                    0.09
+                ]
+            },
+            "formulas": {
+                "AdditionalBonusCalc": {
+                    "text": "40% (+40% / 100 قوة الفتك)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "40% / 100 قوة الفتك",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                },
+                "DamageStorageMax": {
+                    "text": "80 (+800% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "800% ضرر الهجوم الإضافي",
+                            "values": [
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "OneEnemyCalc": {
+                    "text": "9% (+20% / 100 قوة الفتك)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "20% / 100 قوة الفتك",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonus": [
+                            0.6
+                        ],
+                        "OneEnemy": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalBonusCalc": {
+                            "text": "60% (+40% / 100 قوة الفتك)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "40% / 100 قوة الفتك",
+                                    "values": [
+                                        0.004
+                                    ]
+                                }
+                            ]
+                        },
+                        "OneEnemyCalc": {
+                            "text": "30% (+20% / 100 قوة الفتك)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "20% / 100 قوة الفتك",
+                                    "values": [
+                                        0.002
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يخزن بايك 30% (+20% / 100 قوة الفتك) من الضرر المتلقى من الأبطال، يتزايد إلى 60% (+40% / 100 قوة الفتك) عند وجود أكثر من عدو في الجوار. يستطيع بايك تخزين حتى 80 (+800% ضرر الهجوم الإضافي) من الضرر. عندما لا يكون مرئيًا من قبل الأعداء، يقوم بتجديد الضرر المخزن هذا بسرعة.\nإضافةً إلى ذلك، يحوّل بايك كل زيادات الصحة القصوى إلى ضرر هجوم بمعدل 14 صحة مقابل 1 ضرر هجوم.",
+                    "markup": "يخزن بايك <number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">30% (+20% / 100 قوة الفتك)</number> من الضرر المتلقى من الأبطال، يتزايد إلى <number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">60% (+40% / 100 قوة الفتك)</number> عند وجود أكثر من عدو في الجوار. يستطيع بايك تخزين حتى <number of=\"DamageStorageMax\">80 (+800% ضرر الهجوم الإضافي)</number> من الضرر. عندما <unique>لا يكون مرئيًا</unique> من قبل الأعداء، يقوم بتجديد الضرر المخزن هذا بسرعة.<br><br>إضافةً إلى ذلك، يحوّل بايك كل زيادات الصحة القصوى إلى ضرر هجوم بمعدل <healing>14 صحة</healing> مقابل <physicalDamage>1 ضرر هجوم</physicalDamage>."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PykeQ",
+            "name": "السيخ العظمي",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykeq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 المانا",
+            "summary": "يطعن بايك أحد الأعداء أمامه أو يجذب عدوًا إليه.",
+            "description": "نقرة: يطعن بايك، فيلحق 100/150/200/250/300 (+75% ضرر الهجوم الإضافي) ضرر مادي بأول عدو يصيبه، مع تفضيل الأبطال. يتم بعدها إبطاؤهم بنسبة 90% لمدة 1 ثوان.\nضغط مستمر: يرمي بايك حربته فيلحق 100/150/200/250/300 (+75% ضرر الهجوم الإضافي) ضرر مادي بأول عدو يصيبه و يسحبه باتجاهه. يتم بعدها إبطاؤهم بنسبة 90% لمدة 1 ثوان.\nإذا أصاب بايك بطل معادٍ بنجاح أو إذا لم يكتمل التوجيه بنجاح، فسيتم تعويض 75% من تكلفة المانا.",
+            "markup": "<tap>نقرة:</tap> يطعن بايك، فيلحق <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بأول عدو يصيبه، مع تفضيل الأبطال. يتم بعدها <status>إبطاؤهم</status> بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> لمدة <number of=\"SlowDuration\">1</number> ثوان.<br><br><hold>ضغط مستمر: </hold>يرمي بايك حربته فيلحق <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بأول عدو يصيبه و <status>يسحبه</status> باتجاهه. يتم بعدها <status>إبطاؤهم</status> بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> لمدة <number of=\"SlowDuration\">1</number> ثوان.<br><br>إذا أصاب بايك بطل معادٍ بنجاح أو إذا لم يكتمل التوجيه بنجاح، فسيتم تعويض <number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number> من تكلفة المانا.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "ChargeTimeToGetMaxRange": [
+                    1
+                ],
+                "ManaRefund": [
+                    0.75
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxRangeDistance": [
+                    1100
+                ],
+                "MinChargeTime": [
+                    0.5
+                ],
+                "MinRangeDistance": [
+                    500
+                ],
+                "PullDistance": [
+                    500
+                ],
+                "SelfSlow": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.9
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+75% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            120,
+                            175,
+                            230,
+                            285,
+                            340
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "120/175/230/285/340 (+75% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        175,
+                                        230,
+                                        285,
+                                        340
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "نقرة: يطعن بايك، فيلحق 120/175/230/285/340 (+75% ضرر الهجوم الإضافي) ضرر مادي بأول عدو يصيبه، مع تفضيل الأبطال. يتم بعدها إبطاؤهم بنسبة 90% لمدة 1 ثوان.\nضغط مستمر: يرمي بايك حربته فيلحق 120/175/230/285/340 (+75% ضرر الهجوم الإضافي) ضرر مادي بأول عدو يصيبه و يسحبه باتجاهه. يتم بعدها إبطاؤهم بنسبة 90% لمدة 1 ثوان.\nإذا أصاب بايك بطل معادٍ بنجاح أو إذا لم يكتمل التوجيه بنجاح، فسيتم تعويض 75% من تكلفة المانا.",
+                    "markup": "<tap>نقرة:</tap> يطعن بايك، فيلحق <physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بأول عدو يصيبه، مع تفضيل الأبطال. يتم بعدها <status>إبطاؤهم</status> بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> لمدة <number of=\"SlowDuration\">1</number> ثوان.<br><br><hold>ضغط مستمر: </hold>يرمي بايك حربته فيلحق <physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بأول عدو يصيبه و <status>يسحبه</status> باتجاهه. يتم بعدها <status>إبطاؤهم</status> بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number> لمدة <number of=\"SlowDuration\">1</number> ثوان.<br><br>إذا أصاب بايك بطل معادٍ بنجاح أو إذا لم يكتمل التوجيه بنجاح، فسيتم تعويض <number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number> من تكلفة المانا."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "PykeQRange",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PykeW",
+            "name": "هجمة الشبح المائي",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykew.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 المانا",
+            "range": [
+                600
+            ],
+            "summary": "يدخل بايك في طور التمويه، ويكسب سرعة حركة كبيرة تتلاشى بمرور الوقت.",
+            "description": "يكسب بايك التمويه و 45% (+200% / 100 قوة الفتك) من سرعة الحركة التي تتلاشى خلال 5ث.",
+            "details": "تتناسب سرعة الحركة مع قوة الفتك.\nلا يمكن رؤية الوحدات المموهة إلا إذا كان بطل عدو معين داخل نطاق رصدها.",
+            "markup": "يكسب بايك <keywordStealth>التمويه</keywordStealth> و <speed><number of=\"MoveSpeed\" unit=\"%\">45% (+200% / 100 قوة الفتك)</number> من سرعة الحركة</speed> التي تتلاشى خلال <number of=\"CamoDuration\">5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseHealCap": [
+                    80
+                ],
+                "BaseMoveSpeed": [
+                    45
+                ],
+                "CamoDuration": [
+                    5
+                ],
+                "CooldownPerChamp": [
+                    0
+                ],
+                "HealADRatio": [
+                    8
+                ],
+                "HealRampBase": [
+                    0.01
+                ],
+                "HealRampPerTick": [
+                    1.15
+                ],
+                "MaxHPHealCap": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "45 (+200% قوة الفتك)",
+                    "parts": [
+                        {
+                            "values": [
+                                45
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "200% قوة الفتك",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{601654a1}": {
+                    "text": "25–50% (المستوى 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.25,
+                                0.28,
+                                0.31,
+                                0.33,
+                                0.35,
+                                0.37,
+                                0.39,
+                                0.4,
+                                0.41,
+                                0.42,
+                                0.43,
+                                0.44,
+                                0.45,
+                                0.46,
+                                0.47,
+                                0.48,
+                                0.49,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "PykeE",
+            "name": "تيار الشبح السفلي",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykee.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                550
+            ],
+            "summary": "يندفع بايك ويترك خلفه شبحًا يعود إليه، فيصعق أبطال العدو في طريقه.",
+            "description": "يندفع بايك إلى الأمام تاركًا وراءه شبحًا غارقًا يعود إليه بعد فترة وجيزة. يقوم الشبح بالصعق لمدة 1.25 (+1% قوة الفتك) ثوان ويلحق 100/150/200/250/300 (+100% ضرر الهجوم الإضافي) ضرر مادي بالأبطال.",
+            "details": "تتناسب مدة الصعق مع قوة الفتك.",
+            "markup": "يندفع بايك إلى الأمام تاركًا وراءه شبحًا غارقًا يعود إليه بعد فترة وجيزة. يقوم الشبح <status>بالصعق</status> لمدة <number of=\"StunDuration\">1.25 (+1% قوة الفتك)</number> ثوان ويلحق <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بالأبطال.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BaseStunDuration": [
+                    1.25
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "ELethalityRatio": [
+                    0.01
+                ],
+                "StunDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.25 (+1% قوة الفتك)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "1% قوة الفتك",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.275,
+            "missiles": [
+                {
+                    "spell": "PykeEMissile",
+                    "speed": 3000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PykeR",
+            "name": "الموت القادم من الأسفل",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pyker.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                750
+            ],
+            "summary": "ينتقل بايك بشكل خاطف للإجهاز على الأعداء منخفضي الصحة، مما يسمح له بإلقاء تعويذته مجددًا ويمنح ذهبًا إضافيًا لمن يعاونه من الحلفاء.",
+            "description": "يضرب بايك كل أبطال العدو بشكل علامة (X)، وينتقل بسرعة ويُعدم الأهداف تحت 250–550 (المستوى 1–18) (+80% ضرر الهجوم الإضافي) (+150% قوة الفتك) صحة. يتلقى الأبطال وغير الأبطال الذين يتجاوزون هذا الحد من الصحة، ضررًا ماديًا يساوي 50% من ذلك المقدار (125–275 (المستوى 1–18) (+40% ضرر الهجوم الإضافي) (+75% قوة الفتك)).\nعندما يموت بطل معادٍ داخل علامة (X)، يستطيع بايك إعادة إلقاء هذه القدرة مجانًا خلال 20 ثوان. إذا أَعدم ذلك البطل، فسيحصل آخر حليف مساعد على ذهب القتل أيضًا. حتى وإن لم يَعدم البطل، فسيحصل على ذهب القتل وكأنه قد أعدمه.",
+            "details": "إجمالي الذهب المقتسم مع الحلفاء: @f9@\nإجمالي الذهب المحتفظ به: @f10@",
+            "markup": "يضرب بايك كل أبطال العدو بشكل علامة (X)، وينتقل بسرعة <danger>ويُعدم</danger> الأهداف تحت <scaleAD><number of=\"RDamage\">250–550 (المستوى 1–18) (+80% ضرر الهجوم الإضافي) (+150% قوة الفتك)</number></scaleAD> صحة. يتلقى الأبطال وغير الأبطال الذين يتجاوزون هذا الحد من الصحة، ضررًا ماديًا يساوي <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number> من ذلك المقدار (<physicalDamage><number of=\"ReducedDamageFinal\">125–275 (المستوى 1–18) (+40% ضرر الهجوم الإضافي) (+75% قوة الفتك)</number></physicalDamage>). <br><br>عندما يموت بطل معادٍ داخل علامة (X)، يستطيع بايك <recast>إعادة إلقاء</recast> هذه القدرة مجانًا خلال <number of=\"RRecastDuration\">20</number> ثوان. إذا أَعدم ذلك البطل، فسيحصل آخر حليف مساعد على ذهب القتل أيضًا. حتى وإن لم يَعدم البطل، فسيحصل على ذهب القتل وكأنه قد أعدمه.<br>",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "DamageCap": [
+                    0.5
+                ],
+                "RRecastDuration": [
+                    20
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "RADDamage": {
+                    "text": "80% ضرر الهجوم الإضافي",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "80% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "RBaseDamage": {
+                    "text": "250–550 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        }
+                    ]
+                },
+                "RDamage": {
+                    "text": "250–550 (المستوى 1–18) (+80% ضرر الهجوم الإضافي) (+150% قوة الفتك)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "150% قوة الفتك",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "RLethalityDamage": {
+                    "text": "150% قوة الفتك",
+                    "parts": [
+                        {
+                            "by": "lethality",
+                            "text": "150% قوة الفتك",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "ReducedDamageFinal": {
+                    "text": "125–275 (المستوى 1–18) (+40% ضرر الهجوم الإضافي) (+75% قوة الفتك)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                145,
+                                165,
+                                185,
+                                200,
+                                215,
+                                225,
+                                235,
+                                245,
+                                255,
+                                265,
+                                270,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "75% قوة الفتك",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ReducedDamage": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ReducedDamageFinal": {
+                            "text": "150–330 (المستوى 1–18) (+48% ضرر الهجوم الإضافي) (+90% قوة الفتك)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        174,
+                                        198,
+                                        222,
+                                        240,
+                                        258,
+                                        270,
+                                        282,
+                                        294,
+                                        306,
+                                        318,
+                                        324,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "48% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.48
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "90% قوة الفتك",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يضرب بايك كل أبطال العدو بشكل علامة (X)، وينتقل بسرعة ويُعدم الأهداف تحت 250–550 (المستوى 1–18) (+80% ضرر الهجوم الإضافي) (+150% قوة الفتك) صحة. يتلقى الأبطال وغير الأبطال الذين يتجاوزون هذا الحد من الصحة، ضررًا ماديًا يساوي 60% من ذلك المقدار (150–330 (المستوى 1–18) (+48% ضرر الهجوم الإضافي) (+90% قوة الفتك)).\nعندما يموت بطل معادٍ داخل علامة (X)، يستطيع بايك إعادة إلقاء هذه القدرة مجانًا خلال 20 ثوان. إذا أَعدم ذلك البطل، فسيحصل آخر حليف مساعد على ذهب القتل أيضًا. حتى وإن لم يَعدم البطل، فسيحصل على ذهب القتل وكأنه قد أعدمه.",
+                    "markup": "يضرب بايك كل أبطال العدو بشكل علامة (X)، وينتقل بسرعة <danger>ويُعدم</danger> الأهداف تحت <scaleAD><number of=\"RDamage\">250–550 (المستوى 1–18) (+80% ضرر الهجوم الإضافي) (+150% قوة الفتك)</number></scaleAD> صحة. يتلقى الأبطال وغير الأبطال الذين يتجاوزون هذا الحد من الصحة، ضررًا ماديًا يساوي <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">60%</number> من ذلك المقدار (<physicalDamage><number of=\"ReducedDamageFinal\">150–330 (المستوى 1–18) (+48% ضرر الهجوم الإضافي) (+90% قوة الفتك)</number></physicalDamage>). <br><br>عندما يموت بطل معادٍ داخل علامة (X)، يستطيع بايك <recast>إعادة إلقاء</recast> هذه القدرة مجانًا خلال <number of=\"RRecastDuration\">20</number> ثوان. إذا أَعدم ذلك البطل، فسيحصل آخر حليف مساعد على ذهب القتل أيضًا. حتى وإن لم يَعدم البطل، فسيحصل على ذهب القتل وكأنه قد أعدمه.<br>"
+                }
+            },
+            "live": [
+                "f9",
+                "f10"
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "PykeRSpellPassive",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "PykeRTrail",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "حركة رشيقة",
+        "تخفي"
+    ],
+    "since": "8.11",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03045
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PykeBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "PykeCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "PykeBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,750 @@
+{
+    "id": 60105,
+    "alias": "Jade_Fizz",
+    "name": "Fizz",
+    "title": "Der Gezeitentäuscher",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60105.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 20.1,
+        "armorPerLevel": 3.4,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 86,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.3100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FizzPassive",
+            "name": "Geschickter Kämpfer",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpassive.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Fizz' Geschick erlaubt es ihm, sich durch Einheiten zu bewegen und er erleidet weniger normalen Schaden durch normale Angriffe.",
+            "description": "Fizz' Geschick erlaubt es ihm, sich durch Einheiten zu bewegen und 4/6/8/10/12/14 (Stufe 1/4/7/10/13/16) weniger Schaden durch normale Angriffe zu erleiden.",
+            "markup": "Fizz' Geschick erlaubt es ihm, sich durch Einheiten zu bewegen und <number of=\"DamageReductionCalc\">4/6/8/10/12/14 (Stufe 1/4/7/10/13/16)</number> weniger Schaden durch normale Angriffe zu erleiden.",
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4/6/8/10/12/14 (Stufe 1/4/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                12,
+                                12,
+                                12,
+                                14,
+                                14,
+                                14
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FizzQ",
+            "name": "Seeigelstoß",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpiercingstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Fizz schlägt sein Ziel und bewegt sich dann durch dieses, wobei er magischen Schaden verursacht und Treffereffekte auslöst.",
+            "description": "Fizz springt durch sein Ziel und verursacht dabei normalen Schaden plus 10/40/70/100/130 (+40% AP) magischen Schaden. Diese Fähigkeit kann Treffereffekte auslösen.",
+            "markup": "Fizz springt durch sein Ziel und verursacht dabei normalen Schaden plus <magicDamage><number of=\"QDamage\">10/40/70/100/130 (+40% AP)</number> magischen Schaden</magicDamage>. Diese Fähigkeit kann Treffereffekte auslösen.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "DashDistance": [
+                    600
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/40/70/100/130 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FizzW",
+            "name": "Seestein-Dreizack",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzseastonepassive.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Fizz' Dreizack fügt seinen Gegnern reißende Wunden zu, die magischen Schaden verursachen, der auf dem fehlenden Leben basiert.",
+            "description": "Passiv: Fizz' Angriffe zerfetzen seine Gegner, wodurch diese über die Dauer von 3 Sekunden 30/40/50/60/70 (+35% AP) plus 4/5/6/7/8% des fehlenden Lebens des Ziels als magischen Schaden erleiden. (Max. 300 gegen Vasallen).\nAktiv: Fizz' Angriffe verursachen 5 Sekunden lang zusätzlich 10/15/20/25/30 (+20% AP) magischen Schaden bei Treffern und belegen sein Ziel mit Klaffenden Wunden, wodurch die eingehende Heilung um 50% verringert wird.",
+            "details": "Klaffende Wunden: Verringert die Effektivität von Heil- und Regenerationseffekten.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Fizz' Angriffe zerfetzen seine Gegner, wodurch diese über die Dauer von <number of=\"PassiveDoTDuration\">3</number> Sekunden <magicDamage><number of=\"DoTDamage\">30/40/50/60/70 (+35% AP)</number> plus <number of=\"MaxHealthScaling\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></magicDamage> des fehlenden Lebens des Ziels als <magicDamage>magischen Schaden</magicDamage> erleiden. (Max. <number of=\"MaxMonsterDamage\">300</number> gegen Vasallen).<br><br><spellActive>Aktiv:</spellActive> Fizz' Angriffe verursachen <number of=\"ActiveDuration\">5</number> Sekunden lang zusätzlich <magicDamage><number of=\"ActiveDamage\">10/15/20/25/30 (+20% AP)</number> magischen Schaden</magicDamage> bei Treffern und belegen sein Ziel mit <status>Klaffenden Wunden</status>, wodurch die eingehende Heilung um <number of=\"GrievousWounds\" times=\"100\" unit=\"%\">50%</number> verringert wird.",
+            "levelUp": [
+                {
+                    "name": "Schaden (Passiv)",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Schaden abhängig vom fehlenden Leben",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "Schaden (Aktiv)",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ActiveDuration": [
+                    5
+                ],
+                "ActiveRatio": [
+                    0.2
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "DoTRatio": [
+                    0.35
+                ],
+                "DotRate": [
+                    0.5
+                ],
+                "GrievousWounds": [
+                    0.5
+                ],
+                "MaxHealthScaling": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxMonsterDamage": [
+                    300
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "WoundsDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "10/15/20/25/30 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/40/50/60/70 (+35% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FizzE",
+            "name": "Verspielt / Täuscher",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzjump.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Fizz hüpft in die Luft, landet geschickt auf seinem Speer und kann nicht anvisiert werden. Aus dieser Position heraus kann Fizz schwungvoll auf den Boden krachen oder noch ein weiteres Mal springen.",
+            "description": "Fizz hüpft auf seinem Speer in Richtung deines Mauszeigers, wird dabei unangreifbar und schlägt dann auf den Boden, wodurch er Gegnern in der Nähe 70/120/170/220/270 (+75% AP) magischen Schaden zufügt und sie 2 Sekunden lang um 40/45/50/55/60% verlangsamt.\nWird diese Fähigkeit erneut aktiviert, solange sich Fizz auf seinem Speer befindet, springt er erneut in Richtung des Mauszeigers und fügt Gegnern in der Nähe in einem kleineren Bereich 70/120/170/220/270 (+75% AP) magischen Schaden zu, anstatt auf den Boden zu schlagen.",
+            "markup": "Fizz hüpft auf seinem Speer in Richtung deines Mauszeigers, wird dabei unangreifbar und schlägt dann auf den Boden, wodurch er Gegnern in der Nähe <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% AP)</number> magischen Schaden</magicDamage> zufügt und sie <number of=\"SlowDuration\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> <status>verlangsamt</status>.<br><br>Wird diese Fähigkeit erneut aktiviert, solange sich Fizz auf seinem Speer befindet, springt er erneut in Richtung des Mauszeigers und fügt Gegnern in der Nähe in einem kleineren Bereich <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% AP)</number> magischen Schaden</magicDamage> zu, anstatt auf den Boden zu schlagen.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "70/120/170/220/270 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "Fizz hüpft auf seinem Speer in Richtung deines Mauszeigers, wird dabei unangreifbar und schlägt dann auf den Boden, wodurch er Gegnern in der Nähe 70/120/170/220/270 (+75% AP) magischen Schaden zufügt und sie 2 Sekunden lang um 50/55/60/65/70% verlangsamt.\nWird diese Fähigkeit erneut aktiviert, solange sich Fizz auf seinem Speer befindet, springt er erneut in Richtung des Mauszeigers und fügt Gegnern in der Nähe in einem kleineren Bereich 70/120/170/220/270 (+75% AP) magischen Schaden zu, anstatt auf den Boden zu schlagen.",
+                    "markup": "Fizz hüpft auf seinem Speer in Richtung deines Mauszeigers, wird dabei unangreifbar und schlägt dann auf den Boden, wodurch er Gegnern in der Nähe <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% AP)</number> magischen Schaden</magicDamage> zufügt und sie <number of=\"SlowDuration\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number> <status>verlangsamt</status>.<br><br>Wird diese Fähigkeit erneut aktiviert, solange sich Fizz auf seinem Speer befindet, springt er erneut in Richtung des Mauszeigers und fügt Gegnern in der Nähe in einem kleineren Bereich <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% AP)</number> magischen Schaden</magicDamage> zu, anstatt auf den Boden zu schlagen."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FizzR",
+            "name": "Köder auswerfen",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzmarinerdoom.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1275
+            ],
+            "summary": "Fizz entfesselt einen magischen Fisch, der sich an Gegner heftet oder über Terrain schwebt und Champions verlangsamt, wenn er sich an sie geheftet hat. Nach einer kurzen Verzögerung bricht ein Hai aus dem Boden hervor, fügt Gegnern um den Fisch herum Schaden zu und stößt sie zur Seite.",
+            "description": "Fizz lässt einen magischen Fisch an einen Ort schwimmen, der sich an gegnerische Champions heften kann, wodurch ihr Lauftempo 1.5 Sekunden lang um 50/60/70% verlangsamt wird. Verfehlt der Fisch einen gegnerischen Champion, bleibt er kurzzeitig am Boden liegen und heftet sich an den ersten gegnerischen Champion, der über ihn läuft.\nNach 1.5 Sekunden bricht ein Hai aus dem Boden hervor, der in einem großen Bereich 200/325/450 (+100% AP) magischen Schaden verursacht, das Ziel, an dem der Fisch haftet, hochschleudert, andere Gegner zur Seite stößt und alle getroffenen Gegner 1.5 Sekunden lang um 50/60/70% verlangsamt.",
+            "markup": "Fizz lässt einen magischen Fisch an einen Ort schwimmen, der sich an gegnerische Champions heften kann, wodurch ihr Lauftempo <number of=\"SlowDuration\">1.5</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number> <status>verlangsamt</status> wird. Verfehlt der Fisch einen gegnerischen Champion, bleibt er kurzzeitig am Boden liegen und heftet sich an den ersten gegnerischen Champion, der über ihn läuft.<br><br>Nach <number of=\"DetonationTime\">1.5</number> Sekunden bricht ein Hai aus dem Boden hervor, der in einem großen Bereich <magicDamage><number of=\"TotalDamage\">200/325/450 (+100% AP)</number> magischen Schaden </magicDamage> verursacht, das Ziel, an dem der Fisch haftet, <status>hochschleudert</status>, andere Gegner <status>zur Seite stößt</status> und alle getroffenen Gegner <number of=\"SlowDuration\">1.5</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number> <status>verlangsamt</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "AOESize": [
+                    350
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DetonationTime": [
+                    1.5
+                ],
+                "KnockDistance": [
+                    150
+                ],
+                "KnockModifier": [
+                    150
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SnagDistance": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_FizzRMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1275
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Burst",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzWBasicAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

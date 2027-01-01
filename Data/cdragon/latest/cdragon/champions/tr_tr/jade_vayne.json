@@ -1,0 +1,642 @@
+{
+    "id": 60067,
+    "alias": "Jade_Vayne",
+    "name": "Vayne",
+    "title": "Gece Avcısı",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60067.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 16.7,
+        "armorPerLevel": 3.4,
+        "attackDamage": 53.25,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 442,
+        "healthPerLevel": 83,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VaynePassive",
+            "name": "Gece Avcısı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_nighthunter.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "Vayne kötülük yapanları acımasızca avlar. Yakındaki rakip şampiyonlara doğru ilerlerken ilave hareket hızı kazanır.",
+            "description": "Vayne kötülük yapanları acımasızca avlar. Yakındaki rakip şampiyonlara doğru ilerlerken 30 Hareket Hızı kazanır.",
+            "markup": "Vayne kötülük yapanları acımasızca avlar. Yakındaki rakip şampiyonlara doğru ilerlerken <speed><number of=\"MovementSpeed\">30</number> Hareket Hızı</speed> kazanır.",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VayneQ",
+            "name": "Takla",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_tumble.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Vayne bir sonraki atışında hedefi tutturmak için yuvarlanarak dikkatle pozisyon alır. Bir sonraki saldırısı ilave hasar verir.",
+            "description": "Kısa bir mesafe yuvarlanır. 7 saniye içinde gerçekleştirdiği bir sonraki normal saldırı 30/35/40/45/50% SG İlave Fiziksel Hasar verir.",
+            "markup": "Kısa bir mesafe yuvarlanır. <number of=\"BuffDuration\">7</number> saniye içinde gerçekleştirdiği bir sonraki normal saldırı <physicalDamage><number of=\"{7f17b837}\">30/35/40/45/50% SG</number> İlave Fiziksel Hasar</physicalDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "Saldırı Gücü Oranı",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "Cooldown": [
+                    6,
+                    5,
+                    4,
+                    3,
+                    2
+                ],
+                "ScalingDamage": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "scalingDamageUlt": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "500 (+100% Hareket Hızı)",
+                    "parts": [
+                        {
+                            "values": [
+                                500
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Hareket Hızı",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{7f17b837}": {
+                    "text": "30/35/40/45/50% SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30/35/40/45/50% SG",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_Attack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VayneW",
+            "name": "Gümüş Ok",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_silveredbolts.png",
+            "ranks": 5,
+            "costText": "Pasif",
+            "range": [
+                750
+            ],
+            "summary": "Vayne oklarının ucunu kötü varlıklara karşı zehirli olan, nadir bir madenle kaplar. Aynı hedefe yönelik art arda her üçüncü saldırı veya yetenek, hedefin azami canının yüzdelik bir bölümüne eşdeğer miktarda ilave gerçek hasar verir.",
+            "description": "Bir rakibe yönelik art arda her üçüncü saldırı veya yetenek 20/30/40/50/60 artı rakibin azami canının %4/5/6/7/8 kadarına eşdeğer miktarda fazladan gerçek hasar verir. Canavarlara en fazla 200 Hasar verir.",
+            "markup": "Bir rakibe yönelik art arda her üçüncü saldırı veya yetenek <number of=\"BaseDamage\">20/30/40/50/60</number> artı rakibin azami canının %<number of=\"MaxHealthRatio\" times=\"100\">4/5/6/7/8</number> kadarına eşdeğer miktarda fazladan <trueDamage>gerçek hasar</trueDamage> verir. Canavarlara en fazla <number of=\"MonsterDamageCap\">200</number> Hasar verir.",
+            "levelUp": [
+                {
+                    "name": "Taban Hasar",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Azami Can Hasarı",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MonsterDamageCap": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/30/40/50/60 (+4/5/6/7/8% hedefin azami canı)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "4/5/6/7/8% hedefin azami canı",
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VayneE",
+            "name": "Kazıkatar",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_condemn.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Vayne sırtındaki ağır arbeleti çeker ve fırlattığı devasa okla hedefine hasar verip onu geri savurur. Hedef bir yüzey şekline çarparsa mıhlanarak ilave hasar alır ve sersemler.",
+            "description": "45/80/115/150/185 (+50% ilave SG) Fiziksel Hasar veren ve rakibi geri savuran bir ok fırlatır. Yüzey şekline çarpan rakipler 45/80/115/150/185 (+50% ilave SG) İlave Fiziksel Hasar alır ve 1.5 saniyeliğine sersemler.",
+            "markup": "<physicalDamage><number of=\"TotalDamage\">45/80/115/150/185 (+50% ilave SG)</number> Fiziksel Hasar</physicalDamage> veren ve rakibi geri savuran bir ok fırlatır. Yüzey şekline çarpan rakipler <physicalDamage><number of=\"{d1c3872a}\">45/80/115/150/185 (+50% ilave SG)</number> İlave Fiziksel Hasar</physicalDamage> alır ve <number of=\"StunDuration\">1.5</number> saniyeliğine <status>sersemler</status>.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Taban Hasar",
+                    "text": "45/80/115/150/185"
+                }
+            ],
+            "values": {
+                "FirstHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "SecondHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "45/80/115/150/185 (+50% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ilave SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{d1c3872a}": {
+                    "text": "45/80/115/150/185 (+50% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ilave SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneE_Missile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VayneR",
+            "name": "Son Hazırlık",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_inquisition.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Destansı bir hesaplaşmaya hazırlanan Vayne saldırı gücü kazanır, Takla yeteneğini kullandığı sırada görünmez olur ve şampiyonun Gece Avcısı'ndan yüksek miktarda ilave hareket hızı elde eder.",
+            "description": "Destansı bir çatışmaya hazırlanan Vayne 8/10/12 saniyeliğine 25/40/55 İlave Saldırı Gücü kazanır. Takla etkinken 1 saniyeliğine görünmezlik kazandırır ve Gece Avcısı'nın hareket hızı ilavesi artarak 90 olur.",
+            "details": "Görünmez birimler, yalnızca kuleler ve Gerçek Görüş tarafından açığa çıkarılabilir.",
+            "markup": "Destansı bir çatışmaya hazırlanan Vayne <number of=\"Duration\">8/10/12</number> saniyeliğine <physicalDamage><number of=\"ADMod\">25/40/55</number> İlave Saldırı Gücü</physicalDamage> kazanır. Takla etkinken <number of=\"InvisibilityDuration\">1</number> saniyeliğine <keywordStealth>görünmezlik</keywordStealth> kazandırır ve <spellName>Gece Avcısı</spellName>'nın <speed>hareket hızı</speed> ilavesi artarak <number of=\"UltimateMovementSpeed\">90</number> olur.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Süre",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "Saldırı Gücü",
+                    "text": "25/40/55"
+                }
+            ],
+            "values": {
+                "ADMod": [
+                    25,
+                    40,
+                    55
+                ],
+                "Duration": [
+                    8,
+                    10,
+                    12
+                ],
+                "InvisibilityDuration": [
+                    1
+                ],
+                "UltimateMovementSpeed": [
+                    90
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_VayneR_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hiper Taşıyıcı",
+        "Görünmezlik"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

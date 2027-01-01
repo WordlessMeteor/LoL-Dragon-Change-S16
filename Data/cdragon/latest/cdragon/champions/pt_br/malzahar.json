@@ -1,0 +1,1166 @@
+{
+    "id": 90,
+    "alias": "Malzahar",
+    "name": "Malzahar",
+    "title": "o Profeta do Vazio",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/90.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 101,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 375,
+        "manaPerLevel": 28,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MalzaharPassive",
+            "name": "Oscilação do Vazio",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_passive.png",
+            "ranks": 1,
+            "summary": "Caso não tenha sofrido dano ou efeitos de Controle de Grupo recentemente, Malzahar recebe uma enorme redução de dano e imunidade a Controles de Grupo, que duram um curto período após sofrer dano.",
+            "description": "Malzahar recebe 90% de redução de dano e imunidade contra efeitos Debilitantes e Imobilizadores, perdurando por 0.25s após sofrer dano ou bloquear um desses efeitos. O efeito tem um Tempo de Recarga de 30/24/18/12 (Nível 1/6/11/16)s.",
+            "details": "Sofrer dano redefinirá o Tempo de Recarga.\nO dano causado por tropas não é reduzido, mas não ativa nem redefine o Tempo de Recarga.",
+            "markup": "Malzahar recebe <number of=\"DRPercent\" unit=\"%\">90%</number> de redução de dano e imunidade contra efeitos <status>Debilitantes</status> e <status>Imobilizadores</status>, perdurando por <number of=\"LingerDuration\">0.25</number>s após sofrer dano ou bloquear um desses efeitos. O efeito tem um Tempo de Recarga de <number of=\"ShieldCooldown\">30/24/18/12 (Nível 1/6/11/16)</number>s.",
+            "values": {
+                "DRPercent": [
+                    90
+                ],
+                "LingerDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "30/24/18/12 (Nível 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                24,
+                                24,
+                                24,
+                                24,
+                                24,
+                                18,
+                                18,
+                                18,
+                                18,
+                                18,
+                                12,
+                                12,
+                                12
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MalzaharQ",
+            "name": "Chamado do Vazio",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Malzahar abre dois portais para o Vazio. Depois de um breve intervalo, eles disparam projéteis que causam Dano Mágico e silenciam Campeões inimigos.",
+            "description": "Malzahar abre dois portais para o Vazio que disparam projéteis entre si, causando 70/105/140/175/210 (+55% PdH) de Dano Mágico e Silenciando por 1/1.25/1.5/1.75/2s.",
+            "markup": "Malzahar abre dois portais para o Vazio que disparam projéteis entre si, causando <magicDamage><number of=\"TotalDamageTooltip\">70/105/140/175/210 (+55% PdH)</number> de Dano Mágico</magicDamage> e <status>Silenciando</status> por <number of=\"SilenceDuration\">1/1.25/1.5/1.75/2</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Duração do silêncio",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "DelayPostCast": [
+                    0.4
+                ],
+                "SilenceDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "70/105/140/175/210 (+55% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PdH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MalzaharQMissile",
+                    "speed": 1600,
+                    "width": 85,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MalzaharW",
+            "name": "Enxame do Vazio",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                150
+            ],
+            "summary": "Malzahar invoca Voidlings para atacar inimigos próximos.",
+            "description": "Passivo: as outras Habilidades de Malzahar concedem um acúmulo quando conjuradas (máximo de 2).\nAtivo: Malzahar invoca um Voidling e mais um Voidling adicional por acúmulo. Voidlings duram 8/8/9/9/10s e causam 17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Nível 1–18) (+20% PdH) (+40% DdA adicional) de Dano Mágico a cada acerto.",
+            "details": "Voidlings causam 300% de dano a tropas afetadas por Visões Maléficas.\nVoidlings causam 50% de dano a monstros épicos.",
+            "markup": "<spellPassive>Passivo:</spellPassive> as outras Habilidades de Malzahar concedem um acúmulo quando conjuradas (máximo de <number of=\"StackCap\">2</number>).<br><br><spellActive>Ativo:</spellActive> Malzahar invoca um Voidling e mais um Voidling adicional por acúmulo. Voidlings duram <number of=\"VoidlingDuration\">8/8/9/9/10</number>s e causam <magicDamage><number of=\"VoidlingBonusDamageTooltip\">17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Nível 1–18) (+20% PdH) (+40% DdA adicional)</number> de Dano Mágico</magicDamage> a cada acerto.",
+            "levelUp": [
+                {
+                    "name": "Dano do Voidling",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "Duração de Voidling",
+                    "text": "8/8/9/9/10"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "APRatio": [
+                    0.2
+                ],
+                "EpicMonsterMod": [
+                    0.5
+                ],
+                "LaneMinionMod": [
+                    3
+                ],
+                "MaxStacks": [
+                    2
+                ],
+                "StackCap": [
+                    2
+                ],
+                "StackDuration": [
+                    25000
+                ],
+                "SummonDelay": [
+                    0.5
+                ],
+                "VoidlingBaseDamage": [
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "VoidlingDuration": [
+                    8,
+                    8,
+                    9,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "VoidlingBonusDamageTooltip": {
+                    "text": "17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Nível 1–18) (+20% PdH) (+40% DdA adicional)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    17,
+                                    19.52,
+                                    22.1625,
+                                    24.9275,
+                                    27.815,
+                                    30.825,
+                                    33.9575,
+                                    37.2125,
+                                    40.59,
+                                    44.09,
+                                    47.7125,
+                                    51.4575,
+                                    55.325,
+                                    59.315,
+                                    63.4275,
+                                    67.6625,
+                                    72.02,
+                                    76.5
+                                ],
+                                [
+                                    19,
+                                    21.52,
+                                    24.1625,
+                                    26.9275,
+                                    29.815,
+                                    32.825,
+                                    35.9575,
+                                    39.2125,
+                                    42.59,
+                                    46.09,
+                                    49.7125,
+                                    53.4575,
+                                    57.325,
+                                    61.315,
+                                    65.4275,
+                                    69.6625,
+                                    74.02,
+                                    78.5
+                                ],
+                                [
+                                    21,
+                                    23.52,
+                                    26.1625,
+                                    28.9275,
+                                    31.815,
+                                    34.825,
+                                    37.9575,
+                                    41.2125,
+                                    44.59,
+                                    48.09,
+                                    51.7125,
+                                    55.4575,
+                                    59.325,
+                                    63.315,
+                                    67.4275,
+                                    71.6625,
+                                    76.02,
+                                    80.5
+                                ],
+                                [
+                                    23,
+                                    25.52,
+                                    28.1625,
+                                    30.9275,
+                                    33.815,
+                                    36.825,
+                                    39.9575,
+                                    43.2125,
+                                    46.59,
+                                    50.09,
+                                    53.7125,
+                                    57.4575,
+                                    61.325,
+                                    65.315,
+                                    69.4275,
+                                    73.6625,
+                                    78.02,
+                                    82.5
+                                ],
+                                [
+                                    25,
+                                    27.52,
+                                    30.1625,
+                                    32.9275,
+                                    35.815,
+                                    38.825,
+                                    41.9575,
+                                    45.2125,
+                                    48.59,
+                                    52.09,
+                                    55.7125,
+                                    59.4575,
+                                    63.325,
+                                    67.315,
+                                    71.4275,
+                                    75.6625,
+                                    80.02,
+                                    84.5
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PdH",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% DdA adicional",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{c2505620}": {
+                    "text": "5–64.5 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.52,
+                                10.1625,
+                                12.9275,
+                                15.815,
+                                18.825,
+                                21.9575,
+                                25.2125,
+                                28.59,
+                                32.09,
+                                35.7125,
+                                39.4575,
+                                43.325,
+                                47.315,
+                                51.4275,
+                                55.6625,
+                                60.02,
+                                64.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.6
+                        ],
+                        "MaxStacks": [
+                            6
+                        ],
+                        "StackCap": [
+                            6
+                        ]
+                    },
+                    "formulas": {
+                        "VoidlingBonusDamageTooltip": {
+                            "text": "17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Nível 1–18) (+20% PdH) (+60% DdA adicional)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            17,
+                                            19.52,
+                                            22.1625,
+                                            24.9275,
+                                            27.815,
+                                            30.825,
+                                            33.9575,
+                                            37.2125,
+                                            40.59,
+                                            44.09,
+                                            47.7125,
+                                            51.4575,
+                                            55.325,
+                                            59.315,
+                                            63.4275,
+                                            67.6625,
+                                            72.02,
+                                            76.5
+                                        ],
+                                        [
+                                            19,
+                                            21.52,
+                                            24.1625,
+                                            26.9275,
+                                            29.815,
+                                            32.825,
+                                            35.9575,
+                                            39.2125,
+                                            42.59,
+                                            46.09,
+                                            49.7125,
+                                            53.4575,
+                                            57.325,
+                                            61.315,
+                                            65.4275,
+                                            69.6625,
+                                            74.02,
+                                            78.5
+                                        ],
+                                        [
+                                            21,
+                                            23.52,
+                                            26.1625,
+                                            28.9275,
+                                            31.815,
+                                            34.825,
+                                            37.9575,
+                                            41.2125,
+                                            44.59,
+                                            48.09,
+                                            51.7125,
+                                            55.4575,
+                                            59.325,
+                                            63.315,
+                                            67.4275,
+                                            71.6625,
+                                            76.02,
+                                            80.5
+                                        ],
+                                        [
+                                            23,
+                                            25.52,
+                                            28.1625,
+                                            30.9275,
+                                            33.815,
+                                            36.825,
+                                            39.9575,
+                                            43.2125,
+                                            46.59,
+                                            50.09,
+                                            53.7125,
+                                            57.4575,
+                                            61.325,
+                                            65.315,
+                                            69.4275,
+                                            73.6625,
+                                            78.02,
+                                            82.5
+                                        ],
+                                        [
+                                            25,
+                                            27.52,
+                                            30.1625,
+                                            32.9275,
+                                            35.815,
+                                            38.825,
+                                            41.9575,
+                                            45.2125,
+                                            48.59,
+                                            52.09,
+                                            55.7125,
+                                            59.4575,
+                                            63.325,
+                                            67.315,
+                                            71.4275,
+                                            75.6625,
+                                            80.02,
+                                            84.5
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% PdH",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% DdA adicional",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passivo: as outras Habilidades de Malzahar concedem um acúmulo quando conjuradas (máximo de 6).\nAtivo: Malzahar invoca um Voidling e mais um Voidling adicional por acúmulo. Voidlings duram 8/8/9/9/10s e causam 17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Nível 1–18) (+20% PdH) (+60% DdA adicional) de Dano Mágico a cada acerto.",
+                    "markup": "<spellPassive>Passivo:</spellPassive> as outras Habilidades de Malzahar concedem um acúmulo quando conjuradas (máximo de <number of=\"StackCap\">6</number>).<br><br><spellActive>Ativo:</spellActive> Malzahar invoca um Voidling e mais um Voidling adicional por acúmulo. Voidlings duram <number of=\"VoidlingDuration\">8/8/9/9/10</number>s e causam <magicDamage><number of=\"VoidlingBonusDamageTooltip\">17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Nível 1–18) (+20% PdH) (+60% DdA adicional)</number> de Dano Mágico</magicDamage> a cada acerto."
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "VoidlingBonusDamageTooltip": {
+                            "text": "17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Nível 1–18) (+15% PdH) (+40% DdA adicional)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            17,
+                                            19.52,
+                                            22.1625,
+                                            24.9275,
+                                            27.815,
+                                            30.825,
+                                            33.9575,
+                                            37.2125,
+                                            40.59,
+                                            44.09,
+                                            47.7125,
+                                            51.4575,
+                                            55.325,
+                                            59.315,
+                                            63.4275,
+                                            67.6625,
+                                            72.02,
+                                            76.5
+                                        ],
+                                        [
+                                            19,
+                                            21.52,
+                                            24.1625,
+                                            26.9275,
+                                            29.815,
+                                            32.825,
+                                            35.9575,
+                                            39.2125,
+                                            42.59,
+                                            46.09,
+                                            49.7125,
+                                            53.4575,
+                                            57.325,
+                                            61.315,
+                                            65.4275,
+                                            69.6625,
+                                            74.02,
+                                            78.5
+                                        ],
+                                        [
+                                            21,
+                                            23.52,
+                                            26.1625,
+                                            28.9275,
+                                            31.815,
+                                            34.825,
+                                            37.9575,
+                                            41.2125,
+                                            44.59,
+                                            48.09,
+                                            51.7125,
+                                            55.4575,
+                                            59.325,
+                                            63.315,
+                                            67.4275,
+                                            71.6625,
+                                            76.02,
+                                            80.5
+                                        ],
+                                        [
+                                            23,
+                                            25.52,
+                                            28.1625,
+                                            30.9275,
+                                            33.815,
+                                            36.825,
+                                            39.9575,
+                                            43.2125,
+                                            46.59,
+                                            50.09,
+                                            53.7125,
+                                            57.4575,
+                                            61.325,
+                                            65.315,
+                                            69.4275,
+                                            73.6625,
+                                            78.02,
+                                            82.5
+                                        ],
+                                        [
+                                            25,
+                                            27.52,
+                                            30.1625,
+                                            32.9275,
+                                            35.815,
+                                            38.825,
+                                            41.9575,
+                                            45.2125,
+                                            48.59,
+                                            52.09,
+                                            55.7125,
+                                            59.4575,
+                                            63.325,
+                                            67.315,
+                                            71.4275,
+                                            75.6625,
+                                            80.02,
+                                            84.5
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% PdH",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% DdA adicional",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passivo: as outras Habilidades de Malzahar concedem um acúmulo quando conjuradas (máximo de 2).\nAtivo: Malzahar invoca um Voidling e mais um Voidling adicional por acúmulo. Voidlings duram 8/8/9/9/10s e causam 17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Nível 1–18) (+15% PdH) (+40% DdA adicional) de Dano Mágico a cada acerto.",
+                    "markup": "<spellPassive>Passivo:</spellPassive> as outras Habilidades de Malzahar concedem um acúmulo quando conjuradas (máximo de <number of=\"StackCap\">2</number>).<br><br><spellActive>Ativo:</spellActive> Malzahar invoca um Voidling e mais um Voidling adicional por acúmulo. Voidlings duram <number of=\"VoidlingDuration\">8/8/9/9/10</number>s e causam <magicDamage><number of=\"VoidlingBonusDamageTooltip\">17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (Nível 1–18) (+15% PdH) (+40% DdA adicional)</number> de Dano Mágico</magicDamage> a cada acerto."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                150
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MalzaharE",
+            "name": "Visões Maléficas",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Malzahar infecta a mente de seu alvo com visões cruéis de sua própria morte, causando dano ao longo do tempo. Usar as outras habilidades de Malzahar no alvo reiniciará o efeito.\nSe o alvo for abatido enquanto afligido pelas visões, elas são transmitidas para uma unidade inimiga próxima e Malzahar recebe Mana. Os Voidlings de Malzahar são atraídos para as unidades afetadas.",
+            "description": "Malzahar inflige visões terríveis, causando 80/115/150/185/220 (+80% PdH) de Dano Mágico ao longo de 4s. Aplicar Chamado do Vazio ou Aperto Ínfero à vítima durante esse período reinicia as visões.\nSe a vítima morrer, Malzahar recebe 2% Mana máximo de Mana e as visões se propagam para o inimigo mais próximo.\nVisões Maléficas executa tropas com menos de 10–44 (Nível 1–18) de Vida.",
+            "markup": "Malzahar inflige visões terríveis, causando <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+80% PdH)</number> de Dano Mágico</magicDamage> ao longo de <number of=\"Duration\">4</number>s. Aplicar <spellName>Chamado do Vazio</spellName> ou <spellName>Aperto Ínfero</spellName> à vítima durante esse período reinicia as visões.<br><br>Se a vítima morrer, Malzahar recebe <scaleMana><number of=\"ManaRestore\">2% Mana máximo</number> de Mana</scaleMana> e as visões se propagam para o inimigo mais próximo.<br><br><rules>Visões Maléficas executa tropas com menos de <number of=\"MinionExecuteThreshold\">10–44 (Nível 1–18)</number> de Vida.</rules>",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "Duration": [
+                    4
+                ],
+                "SecondsPerTick": [
+                    0.25
+                ],
+                "UnnamedEffectAmount2": [
+                    0
+                ]
+            },
+            "formulas": {
+                "ManaRestore": {
+                    "text": "2% Mana máximo",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% Mana máximo",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "MinionExecuteThreshold": {
+                    "text": "10–44 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                22,
+                                24,
+                                26,
+                                28,
+                                30,
+                                32,
+                                34,
+                                36,
+                                38,
+                                40,
+                                42,
+                                44
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/115/150/185/220 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MalzaharR",
+            "name": "Aperto Ínfero",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Malzahar canaliza a essência do Vazio para suprimir o Campeão-alvo sobre uma área de energia negativa.",
+            "description": "Malzahar Suprime um Campeão inimigo, causando 125/200/275 (+80% PdH) de Dano Mágico ao longo de 2.5s. Ele cria uma zona de energia negativa ao redor do alvo, causando 10/15/20% (+2.5% / 100 PdH) da Vida máxima como Dano Mágico ao longo de 5s.",
+            "details": "Esta Habilidade Derruba os inimigos.",
+            "markup": "Malzahar <status>Suprime</status> um Campeão inimigo, causando <magicDamage><number of=\"TotalDamageTooltip\">125/200/275 (+80% PdH)</number> de Dano Mágico</magicDamage> ao longo de <number of=\"CCDuration\">2.5</number>s. Ele cria uma zona de energia negativa ao redor do alvo, causando <magicDamage><number of=\"ZoneDamageTooltip\" times=\"100\" unit=\"%\">10/15/20% (+2.5% / 100 PdH)</number> da Vida máxima como Dano Mágico</magicDamage> ao longo de <number of=\"PoolDuration\">5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano do Aperto Ínfero",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Dano de Zona Nula por segundo",
+                    "text": "2/3/4%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BeamAPRatio": [
+                    0.8
+                ],
+                "BeamDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BeamDamageTicks": [
+                    10
+                ],
+                "BeamTetherRange": [
+                    1250
+                ],
+                "CCDuration": [
+                    2.5
+                ],
+                "MaxHealthDamage": [
+                    2,
+                    3,
+                    4
+                ],
+                "MaxHealthRatio": [
+                    0.005
+                ],
+                "NeutralMonsterDamageCap": [
+                    120
+                ],
+                "PoolDuration": [
+                    5
+                ],
+                "SuppressDuration": [
+                    2.5
+                ],
+                "ZoneDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "125/200/275 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "ZoneDamageTooltip": {
+                    "text": "10/15/20% (+2.5% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.15,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% / 100 PdH",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BeamAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "125/200/275 (+60% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PdH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Malzahar Suprime um Campeão inimigo, causando 125/200/275 (+60% PdH) de Dano Mágico ao longo de 2.5s. Ele cria uma zona de energia negativa ao redor do alvo, causando 10/15/20% (+2.5% / 100 PdH) da Vida máxima como Dano Mágico ao longo de 5s.",
+                    "markup": "Malzahar <status>Suprime</status> um Campeão inimigo, causando <magicDamage><number of=\"TotalDamageTooltip\">125/200/275 (+60% PdH)</number> de Dano Mágico</magicDamage> ao longo de <number of=\"CCDuration\">2.5</number>s. Ele cria uma zona de energia negativa ao redor do alvo, causando <magicDamage><number of=\"ZoneDamageTooltip\" times=\"100\" unit=\"%\">10/15/20% (+2.5% / 100 PdH)</number> da Vida máxima como Dano Mágico</magicDamage> ao longo de <number of=\"PoolDuration\">5</number>s."
+                }
+            },
+            "castTime": 0.005,
+            "castRange": [
+                700
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Dano ao longo do tempo",
+        "Invocar"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02346
+        }
+    ],
+    "attack": {
+        "castTime": 0.304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MalzaharBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "MalzaharCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "MalzaharBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

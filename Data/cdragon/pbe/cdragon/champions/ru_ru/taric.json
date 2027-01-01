@@ -1,0 +1,773 @@
+{
+    "id": 44,
+    "alias": "Taric",
+    "name": "Тарик",
+    "title": "Щит Валорана",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/44.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 40,
+        "armorPerLevel": 4.3,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 99,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaricPassive",
+            "name": "Бравада",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_passive.png",
+            "ranks": 1,
+            "summary": "После каждого использования умения Тарик проводит 2 следующие автоатаки в быстрой последовательности. Также эти автоатаки усилены: они дополнительно наносят магический урон и сокращают перезарядку базовых умений.",
+            "description": "Когда Тарик применяет умение, скорость атаки его 2 следующих автоатак, примененных в течение 5 сек., увеличивается на 100%. Кроме того, они дополнительно наносят 25–93 (Уровень 1–18) (+15% доп. брони) магического урона и сокращают перезарядку базовых умений Тарика на 1 сек.",
+            "markup": "Когда Тарик применяет умение, <attackSpeed>скорость атаки</attackSpeed> его 2 следующих автоатак, примененных в течение <number of=\"Duration\">5</number> сек., увеличивается на 100%. Кроме того, они дополнительно наносят <magicDamage><number of=\"TotalDamage\">25–93 (Уровень 1–18) (+15% доп. брони)</number> магического урона</magicDamage> и сокращают перезарядку базовых умений Тарика на <number of=\"CDR\">1</number> сек.",
+            "values": {
+                "ArmorDamageValue": [
+                    0.15
+                ],
+                "BaseDamageMultiplierForModesBalance": [
+                    1
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "CDR": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25–93 (Уровень 1–18) (+15% доп. брони)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                29,
+                                33,
+                                37,
+                                41,
+                                45,
+                                49,
+                                53,
+                                57,
+                                61,
+                                65,
+                                69,
+                                73,
+                                77,
+                                81,
+                                85,
+                                89,
+                                93
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "15% доп. брони",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaricQ",
+            "name": "Прикосновение звезд",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 маны, все заряды",
+            "recharge": [
+                15
+            ],
+            "range": [
+                325
+            ],
+            "summary": "Тарик восстанавливает окружающим союзным чемпионам здоровье на величину, зависящую от количества накопленных зарядов. Усиленные Бравадой автоатаки дают заряд Прикосновения звезд.",
+            "description": "Пассивно: раз в 15 сек. или при применении автоатаки, усиленной Бравадой, Тарик получает заряд (макс. 1/2/3/4/5 зар.).\nАктивно: Тарик поглощает все заряды и восстанавливает 25 (+15% силы умений) (+1% макс. здоровья) здоровья за заряд союзным чемпионам поблизости (25/50/75/100/125 (+15/30/45/60/75% силы умений) (+1/2/3/4/5% макс. здоровья) здоровья при 1/2/3/4/5 зар.).",
+            "markup": "<spellPassive>Пассивно:</spellPassive> раз в <number of=\"StackCooldown\">15</number> сек. или при применении автоатаки, усиленной <spellName>Бравадой</spellName>, Тарик получает заряд (макс. <number of=\"MaxCharges\">1/2/3/4/5</number> зар.).<br><br><spellActive>Активно:</spellActive> Тарик поглощает все заряды и восстанавливает <healing><number of=\"HealingPerStack\">25 (+15% силы умений) (+1% макс. здоровья)</number> здоровья</healing> за заряд союзным чемпионам поблизости (<healing><number of=\"MaxStackHealing\">25/50/75/100/125 (+15/30/45/60/75% силы умений) (+1/2/3/4/5% макс. здоровья)</number></healing> здоровья при <number of=\"MaxCharges\">1/2/3/4/5</number> зар.).",
+            "levelUp": [
+                {
+                    "name": "Максимальное количество зарядов",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "Максимальное лечение",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "BaseHealMax": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "HealingAPRatio": [
+                    0.15
+                ],
+                "HealingHPRatio": [
+                    0.01
+                ],
+                "HealingPerStackBase": [
+                    25
+                ],
+                "MaxCharges": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "Recharge": [
+                    15
+                ]
+            },
+            "formulas": {
+                "HealingPerStack": {
+                    "text": "25 (+15% силы умений) (+1% макс. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% силы умений",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% макс. здоровья",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MaxStackHealing": {
+                    "text": "25/50/75/100/125 (+15/30/45/60/75% силы умений) (+1/2/3/4/5% макс. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15/30/45/60/75% силы умений",
+                            "values": [
+                                0.15,
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1/2/3/4/5% макс. здоровья",
+                            "values": [
+                                0.01,
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StackCooldown": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealingAPRatio": [
+                            0.07
+                        ],
+                        "HealingHPRatio": [
+                            0.005
+                        ],
+                        "HealingPerStackBase": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingPerStack": {
+                            "text": "20 (+7% силы умений) (+0.5% макс. здоровья)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7% силы умений",
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5% макс. здоровья",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxStackHealing": {
+                            "text": "20/40/60/80/100 (+7/14/21/28/35% силы умений) (+0.5/1/1.5/2/2.5% макс. здоровья)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7/14/21/28/35% силы умений",
+                                    "values": [
+                                        0.07,
+                                        0.14,
+                                        0.21,
+                                        0.28,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5/1/1.5/2/2.5% макс. здоровья",
+                                    "values": [
+                                        0.005,
+                                        0.01,
+                                        0.015,
+                                        0.02,
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Пассивно: раз в 15 сек. или при применении автоатаки, усиленной Бравадой, Тарик получает заряд (макс. 1/2/3/4/5 зар.).\nАктивно: Тарик поглощает все заряды и восстанавливает 20 (+7% силы умений) (+0.5% макс. здоровья) здоровья за заряд союзным чемпионам поблизости (20/40/60/80/100 (+7/14/21/28/35% силы умений) (+0.5/1/1.5/2/2.5% макс. здоровья) здоровья при 1/2/3/4/5 зар.).",
+                    "markup": "<spellPassive>Пассивно:</spellPassive> раз в <number of=\"StackCooldown\">15</number> сек. или при применении автоатаки, усиленной <spellName>Бравадой</spellName>, Тарик получает заряд (макс. <number of=\"MaxCharges\">1/2/3/4/5</number> зар.).<br><br><spellActive>Активно:</spellActive> Тарик поглощает все заряды и восстанавливает <healing><number of=\"HealingPerStack\">20 (+7% силы умений) (+0.5% макс. здоровья)</number> здоровья</healing> за заряд союзным чемпионам поблизости (<healing><number of=\"MaxStackHealing\">20/40/60/80/100 (+7/14/21/28/35% силы умений) (+0.5/1/1.5/2/2.5% макс. здоровья)</number></healing> здоровья при <number of=\"MaxCharges\">1/2/3/4/5</number> зар.)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaricW",
+            "name": "Бастион",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Мана",
+            "range": [
+                800
+            ],
+            "summary": "Пассивно увеличивает броню Тарика и союзника, на которого наложен Бастион.\nПри активации умения Тарик накладывает Бастион на союзного чемпиона, укрывая его от урона щитом. Бастион остается на союзнике до тех пор, пока чемпионы не разойдутся достаточно далеко, чтобы разорвать связь. Все умения Тарика одновременно используются и им, и союзником с Бастионом.",
+            "description": "Пассивно: броня Тарика выше на 6/7/8/9/10% брони; он поддерживает связь между собой и союзником, помеченным этим умением. Пока они друг около друга, все умения Тарика одновременно использует и он, и этот союзник, а броня союзника выше на 6/7/8/9/10% брони.\nАктивно: Тарик помечает союзного чемпиона, накладывая на него щит прочностью 7/8/9/10/11% от макс. здоровья на 2.5 сек.",
+            "details": "Эффекты копий умений не суммируются.\nОдновременно может быть помечен лишь один союзник.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> <scaleArmor>броня Тарика выше на <number of=\"BonusArmor\">6/7/8/9/10% брони</number></scaleArmor>; он поддерживает связь между собой и союзником, помеченным этим умением. Пока они друг около друга, все умения Тарика одновременно использует и он, и этот союзник, а <scaleArmor>броня союзника выше на <number of=\"BonusArmor\">6/7/8/9/10% брони</number></scaleArmor>.<br><br><spellPassive>Активно:</spellPassive> Тарик помечает союзного чемпиона, накладывая на него <shield>щит прочностью <number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> от макс. здоровья</shield> на <number of=\"ShieldDuration\">2.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Пассивное увеличение брони",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Коэффициент прочности щита",
+                    "text": "7/8/9/10/11%"
+                }
+            ],
+            "values": {
+                "ArmorBonusPercentage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "LeashBreakActualRange": [
+                    1300
+                ],
+                "LeashBreakWarningRange": [
+                    1000
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldHPRatio": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "6/7/8/9/10% брони",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "6/7/8/9/10% брони",
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorBonusPercentage": [
+                            0.045,
+                            0.05,
+                            0.055,
+                            0.06,
+                            0.065
+                        ]
+                    },
+                    "formulas": {
+                        "BonusArmor": {
+                            "text": "4.5/5/5.5/6/6.5% брони",
+                            "parts": [
+                                {
+                                    "by": "armor",
+                                    "text": "4.5/5/5.5/6/6.5% брони",
+                                    "values": [
+                                        0.045,
+                                        0.05,
+                                        0.055,
+                                        0.06,
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Пассивно: броня Тарика выше на 4.5/5/5.5/6/6.5% брони; он поддерживает связь между собой и союзником, помеченным этим умением. Пока они друг около друга, все умения Тарика одновременно использует и он, и этот союзник, а броня союзника выше на 4.5/5/5.5/6/6.5% брони.\nАктивно: Тарик помечает союзного чемпиона, накладывая на него щит прочностью 7/8/9/10/11% от макс. здоровья на 2.5 сек.",
+                    "markup": "<spellPassive>Пассивно:</spellPassive> <scaleArmor>броня Тарика выше на <number of=\"BonusArmor\">4.5/5/5.5/6/6.5% брони</number></scaleArmor>; он поддерживает связь между собой и союзником, помеченным этим умением. Пока они друг около друга, все умения Тарика одновременно использует и он, и этот союзник, а <scaleArmor>броня союзника выше на <number of=\"BonusArmor\">4.5/5/5.5/6/6.5% брони</number></scaleArmor>.<br><br><spellPassive>Активно:</spellPassive> Тарик помечает союзного чемпиона, накладывая на него <shield>щит прочностью <number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> от макс. здоровья</shield> на <number of=\"ShieldDuration\">2.5</number> сек."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaricWAllyBuffMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaricE",
+            "name": "Ослепление",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                610
+            ],
+            "summary": "Тарик подготавливает к использованию луч звездного света, который после короткой задержки наносит магический урон и оглушает противников.",
+            "description": "Тарик подготавливает луч звездного света, по истечении 1 сек. наносящий врагам 90/130/170/210/250 (+50% силы умений) (+50% доп. брони) ед. маг. урона и оглушающий их на 1.5 сек.",
+            "details": "Это умение не копируется союзниками, исчезающими во время действия своих умений.",
+            "markup": "Тарик подготавливает луч звездного света, по истечении <number of=\"ChargeDuration\">1</number> сек. наносящий врагам <magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+50% силы умений) (+50% доп. брони)</number> ед. маг. урона</magicDamage> и <status>оглушающий</status> их на <number of=\"StunDuration\">1.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ChargeDuration": [
+                    1
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+50% силы умений) (+50% доп. брони)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "50% доп. брони",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaricR",
+            "name": "Космическое сияние",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "summary": "После некоторой задержки Тарик направляет космическую энергию на окружающих союзных чемпионов, делая их на короткое время неуязвимыми.",
+            "description": "Тарик призывает защитную энергию небес. Через 2.5 сек. союзные чемпионы поблизости становятся неуязвимыми на 2.5 сек.",
+            "markup": "Тарик призывает защитную энергию небес. Через <number of=\"InitialDelay\">2.5</number> сек. союзные чемпионы поблизости становятся неуязвимыми на <number of=\"InvulnDuration\">2.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "InitialDelay": [
+                    2.5
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InvulnDuration": [
+                            2
+                        ]
+                    },
+                    "description": "Тарик призывает защитную энергию небес. Через 2.5 сек. союзные чемпионы поблизости становятся неуязвимыми на 2 сек.",
+                    "markup": "Тарик призывает защитную энергию небес. Через <number of=\"InitialDelay\">2.5</number> сек. союзные чемпионы поблизости становятся неуязвимыми на <number of=\"InvulnDuration\">2</number> сек."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Живучесть",
+        "Защита"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00618
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaricBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

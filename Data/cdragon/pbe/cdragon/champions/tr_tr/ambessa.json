@@ -1,0 +1,1359 @@
+{
+    "id": 799,
+    "alias": "Ambessa",
+    "name": "Ambessa",
+    "title": "Savaş Maderşahı",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/799.png",
+    "resource": "Enerji",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.9,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmbessaPassive",
+            "name": "Ejderan Adımı",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_passive.png",
+            "ranks": 1,
+            "range": [
+                350
+            ],
+            "summary": "Bir yetenek kullanırken saldırı veya hareket komutu vermek, yetenek kullanıldığında Ambessa'nın kısa bir mesafe atılmasını sağlar. Ayrıca bir sonraki saldırısı hem ilave menzil, hasar ve saldırı hızı kazanır hem de enerji iade eder.",
+            "description": "Ambessa bir yetenek kullanırken saldırı veya hareket komutu verilirse yeteneği tamamlandığında o yöne doğru atılır.\nHer kullanım başlangıcı 4 saniyeliğine bir yük sağlar. En fazla 3 yük birikebilir. Ambessa bir yüke sahipken 75 Saldırı Menzili ve 50% Saldırı Hızı kazanır. Saldırıları bir yük tüketerek 5–25 (Seviye 1–18) (+20% ilave SG) Fiziksel Hasar verir ve 40/55/70 (Seviye 1/7/13) Enerji yeniler.",
+            "details": "Kullanım süresi esnasında veya yetenek ya da saldırı süresince verilen komutlar saklanır. Yetenek veya saldırı tamamlandığında en son saklanan komut gerçekleştirilir. Yüklenmiş saldırıların hazırlığı iptal edilemez. Yetenek kullanımı esnasında saldırı komutu verdikten sonra durma komutu vermek, Ambessa'nın atılmasını iptal eder ancak hedef menzil içindeyse saldırı komutunun gerçekleşmesini sağlar.",
+            "markup": "Ambessa bir yetenek kullanırken saldırı veya hareket komutu verilirse yeteneği tamamlandığında o yöne doğru atılır.<br><br>Her kullanım başlangıcı <number of=\"Attack_Buff_Duration\">4</number> saniyeliğine bir yük sağlar. En fazla <number of=\"Attack_Buff_Max_Stacks\">3</number> yük birikebilir. Ambessa bir yüke sahipken <attention><number of=\"Attack_Range_Amount\">75</number>  Saldırı Menzili</attention> ve <attackSpeed><number of=\"Calc_Attack_Speed\" times=\"100\" unit=\"%\">50%</number>  Saldırı Hızı</attackSpeed> kazanır. Saldırıları bir yük tüketerek <physicalDamage><number of=\"Calc_OnHit_Damage_Flat\">5–25 (Seviye 1–18) (+20% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir ve <keywordMajor><number of=\"Calc_OnHit_Energy_Refund\">40/55/70 (Seviye 1/7/13)</number> Enerji</keywordMajor> yeniler.",
+            "values": {
+                "Attack_Buff_Duration": [
+                    4
+                ],
+                "Attack_Buff_Max_Stacks": [
+                    3
+                ],
+                "Attack_Range_Amount": [
+                    75
+                ],
+                "Attack_Range_Total": [
+                    200
+                ],
+                "Attack_Speed": [
+                    0.5
+                ],
+                "Buffer_Dash_Distance": [
+                    350
+                ],
+                "Buffer_Dash_Forgiveness_Window": [
+                    0.275
+                ],
+                "Buffer_Dash_Min_Distance": [
+                    175
+                ],
+                "Buffer_Dash_Time": [
+                    0.3
+                ],
+                "Buffer_Dash_W_Forgiveness_Window": [
+                    0.25
+                ],
+                "Buffer_Dash_Wall_Forgiveness": [
+                    500
+                ]
+            },
+            "formulas": {
+                "Calc_Attack_Speed": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Damage_Flat": {
+                    "text": "5–25 (Seviye 1–18) (+20% ilave SG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% ilave SG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Energy_Refund": {
+                    "text": "40/55/70 (Seviye 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70
+                            ]
+                        }
+                    ]
+                },
+                "{01a5d393}": {
+                    "text": "10–50 (Seviye 1–18) (+40% ilave SG)",
+                    "parts": [
+                        {
+                            "by": "bonus ad*crit damage",
+                            "text": "40% ilave SG",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10–50 (Seviye 1–18)",
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "770/830/890/950 (Seviye 1/6/11/16) (+100% Hareket Hızı)",
+                    "parts": [
+                        {
+                            "levels": [
+                                770,
+                                770,
+                                770,
+                                770,
+                                770,
+                                830,
+                                830,
+                                830,
+                                830,
+                                830,
+                                890,
+                                890,
+                                890,
+                                890,
+                                890,
+                                950,
+                                950,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Hareket Hızı",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{d87d470b}": {
+                    "text": "0",
+                    "parts": []
+                }
+            },
+            "castRange": [
+                350
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AmbessaQ",
+            "name": "Kurnaz Hücum / Sarsan Vuruş",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Enerji",
+            "range": [
+                650
+            ],
+            "summary": "Ambessa ikiz ejderanlarını önündeki yarım daire şeklindeki alana doğru savurarak isabet alan rakiplere ilave hasar verir. Bu yeteneği bir rakibe isabet ettirmek kısa süreliğine bir sonraki kullanımını dönüştürerek ikiz ejderanlarını önündeki bir hat üstünde yere vurmasını sağlar. İsabet alan ilk rakip ilave hasar alır.",
+            "description": "Kurnaz Hücum: Ambessa silahlarını ileri savurarak saldırının ucundaki rakiplere 40/60/80/100/120 (+60% ilave SG) + azami canın 4/4.5/5/5.5/6% (+3% / 100 ilave SG) kadarına eşdeğer miktarda fiziksel hasar verir. Diğer rakipler 50% Hasar alır. Bu yeteneği bir rakibe isabet ettirmek Sarsan Vuruş yeteneğini hazırlar.\nSarsan Vuruş: Ambessa silahlarını yere vurarak isabet alan ilk rakibe 50/75/100/125/150 (+90% ilave SG) + azami canın 4/4.5/5/5.5/6% (+4% / 100 ilave SG) kadarına eşdeğer miktarda fiziksel hasar verir. Diğer rakipler 50% Hasar alır.",
+            "details": "Canavarlara fazladan 75 Fiziksel Hasar verir.\nCanavarlara yönelik yüzdelik can hasarı en fazla 100–300 (Seviye 1–18) olabilir.",
+            "markup": "<spellActive>Kurnaz Hücum</spellActive>: Ambessa silahlarını ileri savurarak saldırının ucundaki rakiplere <physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+60% ilave SG)</number> + azami canın <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+3% / 100 ilave SG)</number> kadarına eşdeğer miktarda fiziksel hasar</physicalDamage> verir. Diğer rakipler <number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> Hasar alır. Bu yeteneği bir rakibe isabet ettirmek <spellActive>Sarsan Vuruş</spellActive> yeteneğini hazırlar.<br><br><spellActive>Sarsan Vuruş</spellActive>: Ambessa silahlarını yere vurarak isabet alan ilk rakibe <physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+90% ilave SG)</number> + azami canın <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+4% / 100 ilave SG)</number> kadarına eşdeğer miktarda fiziksel hasar</physicalDamage> verir. Diğer rakipler <number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> Hasar alır.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Kurnaz Hücum | Hasar",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Kurnaz Hücum | Azami Can Hasarı",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "Sarsan Vuruş | Hasar",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Sarsan Vuruş | Azami Can Hasarı",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "Damage_1_BAD_Ratio": [
+                    0.6
+                ],
+                "Damage_1_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Damage_1_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_1_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Damage_2_BAD_Ratio": [
+                    0.9
+                ],
+                "Damage_2_Base": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Damage_2_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_2_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Swap_Duration": [
+                    4
+                ],
+                "Swap_Static_Cooldown": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_1_Max": {
+                    "text": "40/60/80/100/120 (+60% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% ilave SG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+3% / 100 ilave SG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 ilave SG",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Max": {
+                    "text": "50/75/100/125/150 (+90% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% ilave SG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+4% / 100 ilave SG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 ilave SG",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Flat_Bonus": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Percent_Cap": {
+                    "text": "100–300 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "{1442dbe0}": {
+                    "text": "2/2.25/2.5/2.75/3% (+2% / 100 ilave SG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 ilave SG",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "{17768f39}": {
+                    "text": "2/2.25/2.5/2.75/3% (+1.5% / 100 ilave SG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.5% / 100 ilave SG",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "{3ce89b9e}": {
+                    "text": "25/37.5/50/62.5/75 (+45% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                37.5,
+                                50,
+                                62.5,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% ilave SG",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{a7907b77}": {
+                    "text": "20/30/40/50/60 (+30% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% ilave SG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage_1_BAD_Ratio": [
+                            0.45
+                        ],
+                        "Damage_1_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ],
+                        "Damage_2_BAD_Ratio": [
+                            0.7
+                        ],
+                        "Damage_2_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage_1_Max": {
+                            "text": "40/60/80/100/120 (+45% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "45% ilave SG",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_1_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+3% / 100 ilave SG)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 ilave SG",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Max": {
+                            "text": "50/75/100/125/150 (+70% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% ilave SG",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+4% / 100 ilave SG)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "4% / 100 ilave SG",
+                                    "values": [
+                                        0.0004
+                                    ]
+                                }
+                            ]
+                        },
+                        "{1442dbe0}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+2% / 100 ilave SG)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 ilave SG",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "{17768f39}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+1.5% / 100 ilave SG)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 ilave SG",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "{3ce89b9e}": {
+                            "text": "25/37.5/50/62.5/75 (+35% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        37.5,
+                                        50,
+                                        62.5,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% ilave SG",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a7907b77}": {
+                            "text": "20/30/40/50/60 (+22.5% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "22.5% ilave SG",
+                                    "values": [
+                                        0.225
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kurnaz Hücum: Ambessa silahlarını ileri savurarak saldırının ucundaki rakiplere 40/60/80/100/120 (+45% ilave SG) + azami canın 2/2.75/3.5/4.25/5% (+3% / 100 ilave SG) kadarına eşdeğer miktarda fiziksel hasar verir. Diğer rakipler 50% Hasar alır. Bu yeteneği bir rakibe isabet ettirmek Sarsan Vuruş yeteneğini hazırlar.\nSarsan Vuruş: Ambessa silahlarını yere vurarak isabet alan ilk rakibe 50/75/100/125/150 (+70% ilave SG) + azami canın 2/2.75/3.5/4.25/5% (+4% / 100 ilave SG) kadarına eşdeğer miktarda fiziksel hasar verir. Diğer rakipler 50% Hasar alır.",
+                    "markup": "<spellActive>Kurnaz Hücum</spellActive>: Ambessa silahlarını ileri savurarak saldırının ucundaki rakiplere <physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+45% ilave SG)</number> + azami canın <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+3% / 100 ilave SG)</number> kadarına eşdeğer miktarda fiziksel hasar</physicalDamage> verir. Diğer rakipler <number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> Hasar alır. Bu yeteneği bir rakibe isabet ettirmek <spellActive>Sarsan Vuruş</spellActive> yeteneğini hazırlar.<br><br><spellActive>Sarsan Vuruş</spellActive>: Ambessa silahlarını yere vurarak isabet alan ilk rakibe <physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+70% ilave SG)</number> + azami canın <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+4% / 100 ilave SG)</number> kadarına eşdeğer miktarda fiziksel hasar</physicalDamage> verir. Diğer rakipler <number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> Hasar alır."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AmbessaW",
+            "name": "İnkâr",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Enerji",
+            "range": [
+                325
+            ],
+            "summary": "Ambessa bir kalkan kazanır, kısa süreliğine kendisini hazırlar ve ardından yere vurarak yakınındaki rakiplere hasar verir. Kendisini hazırlarken minyonlar dışındaki birimlerden gelen bir hasarı engellerse bu yetenek fazladan hasar verir.",
+            "description": "Ambessa 1.5 saniyeliğine 50–320 (Seviye 1–18) (+150% ilave SG) Kalkan kazanır ve 0.5 saniye boyunca kendisini hazırlar. Ardından yere vurarak yakınındaki rakiplere 50/75/100/125/150 (+50% ilave SG) Fiziksel Hasar verir. Kendisini hazırlarken bir rakip şampiyon, büyük canavar veya yapıdan hasar alırsa bu hasar artarak 75/112.5/150/187.5/225 (+75% ilave SG) Fiziksel Hasar olur.",
+            "markup": "Ambessa <number of=\"Shield_Duration\">1.5</number> saniyeliğine <shield><number of=\"Calc_Shield\">50–320 (Seviye 1–18) (+150% ilave SG)</number> Kalkan</shield> kazanır ve <number of=\"Buff_Duration\">0.5</number> saniye boyunca kendisini hazırlar. Ardından yere vurarak yakınındaki rakiplere <physicalDamage><number of=\"Calc_Damage_Low\">50/75/100/125/150 (+50% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir. Kendisini hazırlarken bir rakip şampiyon, büyük canavar veya yapıdan hasar alırsa bu hasar artarak <physicalDamage><number of=\"Calc_Damage_High\">75/112.5/150/187.5/225 (+75% ilave SG)</number> Fiziksel Hasar</physicalDamage> olur.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Buff_Duration": [
+                    0.5
+                ],
+                "DamageADRatio": [
+                    0.5
+                ],
+                "Dash_Delay": [
+                    0.225
+                ],
+                "HighDamageMultiplier": [
+                    1.5
+                ],
+                "Shield_Duration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_High": {
+                    "text": "75/112.5/150/187.5/225 (+75% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% ilave SG",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Low": {
+                    "text": "50/75/100/125/150 (+50% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ilave SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield": {
+                    "text": "50–320 (Seviye 1–18) (+150% ilave SG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65.8824,
+                                81.7647,
+                                97.6471,
+                                113.529,
+                                129.412,
+                                145.294,
+                                161.176,
+                                177.059,
+                                192.941,
+                                208.824,
+                                224.706,
+                                240.588,
+                                256.471,
+                                272.353,
+                                288.235,
+                                304.118,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% ilave SG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AmbessaE",
+            "name": "Paramparça",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Enerji",
+            "range": [
+                325
+            ],
+            "summary": "Ambessa ikiz ejderanlarını etrafında kırbaç gibi savurarak yakınındaki rakiplere hasar verir ve onları yavaşlatır. Bu yetenekle Ejderan Adımı'nı kullanmak atılmanın sonunda bu yeteneğin bir daha tetiklenmesini sağlar.",
+            "description": "Ambessa zincirlerini etrafında savurarak rakiplere 40/60/80/100/120 (+50% ilave SG) Fiziksel Hasar verir ve onları 1 saniye içinde azalarak kaybolacak şekilde %99 yavaşlatır. Bu yetenekle Ejderan Adımı yeteneğini kullanmak ikinci bir saldırı tetikler.",
+            "markup": "Ambessa zincirlerini etrafında savurarak rakiplere <physicalDamage><number of=\"Calc_Damage_Flat\">40/60/80/100/120 (+50% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir ve onları <number of=\"Slow_Duration\">1</number> saniye içinde azalarak kaybolacak şekilde <status>%<number of=\"Slow_Amount\" times=\"100\">99</number></status> <status>yavaşlatır</status>. Bu yetenekle <spellName>Ejderan Adımı</spellName> yeteneğini kullanmak ikinci bir saldırı tetikler.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "Damage_Flat_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Slow_Amount": [
+                    0.99
+                ],
+                "Slow_Duration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_Flat": {
+                    "text": "40/60/80/100/120 (+50% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ilave SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.225,
+            "castRange": [
+                325
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AmbessaR",
+            "name": "Mutlak İnfaz",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                1250
+            ],
+            "summary": "Ambessa seçtiği bir hat üstündeki en uzak rakip şampiyona ışınlanır ve hedefine ulaştığında onu sindirir. Ardından rakibi yere çarparak sersemletir ve ona hasar verir.",
+            "description": "Pasif: Ambessa %10/20/30 Zırh Delme kazanır ve yetenekleriyle verdiği hasarın 15/17.5/20% (+50% × Can Çalma) kadarına eşdeğer miktarda can yeniler.\nAktif: Ambessa durdurulamaz hale gelip bir hat üstündeki en uzak rakip şampiyona ışınlanarak onu 0.75 saniyeliğine sindirir. Ardından hedefini yere çarparak 0.4 saniyeliğine sersemletir ve ona 150/250/350 (+80% ilave SG) Fiziksel Hasar verir.",
+            "details": "İyileştirme minyonlara karşı %25, canavarlara karşı %25 etkilidir.",
+            "markup": "<spellPassive>Pasif</spellPassive>: Ambessa <armorPen>%<number of=\"Armor_Penetration\" times=\"100\">10/20/30</number>  Zırh Delme</armorPen> kazanır ve yetenekleriyle <healing>verdiği hasarın <number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × Can Çalma)</number> kadarına eşdeğer miktarda can yeniler</healing>.<br><br><spellActive>Aktif</spellActive>: Ambessa <attention>durdurulamaz</attention> hale gelip bir hat üstündeki en uzak rakip şampiyona ışınlanarak onu <number of=\"Suppress_Duration\">0.75</number> saniyeliğine <status>sindirir</status>. Ardından hedefini yere çarparak <number of=\"Stun_Duration\">0.4</number> saniyeliğine <status>sersemletir</status> ve ona <physicalDamage><number of=\"Calc_Damage\">150/250/350 (+80% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Zırh Delme",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "İyileştirme",
+                    "text": "15/17.5/20%"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "Armor_Penetration": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Omnivamp": [
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "Omnivamp_LifeStealScaling": [
+                    0.5
+                ],
+                "Omnivamp_MinionMod": [
+                    0.25
+                ],
+                "Omnivamp_MonsterMod": [
+                    0.25
+                ],
+                "Stun_Duration": [
+                    0.4
+                ],
+                "Suppress_Duration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Calc_Damage": {
+                    "text": "150/250/350 (+80% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% ilave SG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Omnivamp": {
+                    "text": "15/17.5/20% (+50% × Can Çalma)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "life steal",
+                            "text": "50% × Can Çalma",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ],
+                        "Armor_Penetration": [
+                            0.075,
+                            0.15,
+                            0.225
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage": {
+                            "text": "150/250/350 (+70% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% ilave SG",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Ambessa %7.5/15/22.5 Zırh Delme kazanır ve yetenekleriyle verdiği hasarın 15/17.5/20% (+50% × Can Çalma) kadarına eşdeğer miktarda can yeniler.\nAktif: Ambessa durdurulamaz hale gelip bir hat üstündeki en uzak rakip şampiyona ışınlanarak onu 0.75 saniyeliğine sindirir. Ardından hedefini yere çarparak 0.4 saniyeliğine sersemletir ve ona 150/250/350 (+70% ilave SG) Fiziksel Hasar verir.",
+                    "markup": "<spellPassive>Pasif</spellPassive>: Ambessa <armorPen>%<number of=\"Armor_Penetration\" times=\"100\">7.5/15/22.5</number>  Zırh Delme</armorPen> kazanır ve yetenekleriyle <healing>verdiği hasarın <number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × Can Çalma)</number> kadarına eşdeğer miktarda can yeniler</healing>.<br><br><spellActive>Aktif</spellActive>: Ambessa <attention>durdurulamaz</attention> hale gelip bir hat üstündeki en uzak rakip şampiyona ışınlanarak onu <number of=\"Suppress_Duration\">0.75</number> saniyeliğine <status>sindirir</status>. Ardından hedefini yere çarparak <number of=\"Stun_Duration\">0.4</number> saniyeliğine <status>sersemletir</status> ve ona <physicalDamage><number of=\"Calc_Damage\">150/250/350 (+70% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir."
+                }
+            },
+            "castTime": 0.7,
+            "castRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hareketli",
+        "Akıncı"
+    ],
+    "since": "14.22",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01975
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmbessaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

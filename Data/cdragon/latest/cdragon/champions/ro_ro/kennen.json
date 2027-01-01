@@ -1,0 +1,941 @@
+{
+    "id": 85,
+    "alias": "Kennen",
+    "name": "Kennen",
+    "title": "inima furtunii",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/85.png",
+    "resource": "Energie",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 29,
+        "armorPerLevel": 4.95,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 580,
+        "healthPerLevel": 98,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KennenPassive",
+            "name": "Însemnul furtunii",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_passive.png",
+            "ranks": 1,
+            "summary": "Kennen amețește inamicii pe care îi lovește de 3 ori cu abilitățile sale.",
+            "description": "Abilitățile lui Kennen aplică un cumul timp de 6 secunde. La 3 cumuluri, inamicii sunt amețiți timp de 1.25 secunde, iar Kennen primește 25 energie.",
+            "details": "Dacă un inamic este amețit de mai multe ori de această abilitate în decurs de 6 secunde, este amețit în schimb timp de 0.5 secunde.",
+            "markup": "Abilitățile lui Kennen aplică un cumul timp de <number of=\"MarkDuration\">6</number> secunde. La 3 cumuluri, inamicii sunt <status>amețiți</status> timp de <number of=\"StunDuration\">1.25</number> secunde, iar Kennen primește <keywordMajor><number of=\"EnergyRestore\">25</number> energie</keywordMajor>.",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KennenShurikenHurlMissile1",
+            "name": "Shuriken",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.25,
+                5.5,
+                4.75,
+                4
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 Energie",
+            "range": [
+                950
+            ],
+            "summary": "Kennen aruncă o stea ninja rapidă către o locație, provocând daune și aplicând un ''Însemn al furtunii'' oricărui adversar lovit.",
+            "description": "Kennen aruncă o stea ninja, provocându-i 75/125/175/225/275 (+75% AP) daune magice primului inamic lovit.",
+            "markup": "Kennen aruncă o stea ninja, provocându-i <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+75% AP)</number> daune magice</magicDamage> primului inamic lovit.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "7/6.25/5.5/4.75/4"
+                },
+                {
+                    "name": "Cost de Energie",
+                    "text": "60/55/50/45/40"
+                },
+                {
+                    "name": "Daune",
+                    "text": "75/125/175/225/275"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "KennenShurikenHurlMissile1",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KennenBringTheLight",
+            "name": "Supratensiune electrică",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Energie",
+            "range": [
+                725
+            ],
+            "summary": "Kennen provoacă în mod pasiv daune suplimentare și aplică un ''Însemn al furtunii'' țintei sale la fiecare câteva atacuri; poate activa această abilitate pentru a provoca daune și a aplica încă un ''Însemn al furtunii'' țintelor deja marcate.",
+            "description": "Pasivă: fiecare al 5-lea atac provoacă încă 35/45/55/65/75 (+35% AP) (+80/90/100/110/120% AD bonus) daune magice la impact.\nActivă: Kennen lansează o explozie de electricitate, provocându-le 70/95/120/145/170 (+80% AP) daune magice inamicilor din apropiere afectați de ''Însemnul furtunii''.",
+            "details": "Pasiva aplică și ''Însemnul furtunii'' și poate lovi critic, provocând în schimb 49/63/77/91/105 (+49% AP) (+112/126/140/154/168% AD bonus) (+14/18/22/26/30 × daune bonus din lovitură critică) (+14% AP × daune bonus din lovitură critică) (+32/36/40/44/48% AD bonus × daune bonus din lovitură critică) daune.\nAtacurile împotriva structurilor oferă cumuluri ale pasivei, dar nu o declanșează. Activa lovește automat inamicii din interiorul ''Vortexului tăios''.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> fiecare al 5-lea atac provoacă încă <magicDamage><number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% AP) (+80/90/100/110/120% AD bonus)</number> daune magice</magicDamage>  <OnHit>la impact</OnHit>.<br><br><spellActive>Activă:</spellActive> Kennen lansează o explozie de electricitate, provocându-le <magicDamage><number of=\"TotalDamageActive\">70/95/120/145/170 (+80% AP)</number> daune magice</magicDamage> inamicilor din apropiere afectați de <spellName>''Însemnul furtunii''</spellName>.<br>",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "13/11.25/9.5/7.75/6"
+                },
+                {
+                    "name": "Raport daune bonus din atac",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Daune (pasivă)",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Daune (activă)",
+                    "text": "70/95/120/145/170"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.8
+                ],
+                "BaseDamageActive": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BaseOnHitDamage": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "bADRatio": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "70/95/120/145/170 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "35/45/55/65/75 (+35% AP) (+80/90/100/110/120% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80/90/100/110/120% AD bonus",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassiveCrit": {
+                    "text": "49/63/77/91/105 (+49% AP) (+112/126/140/154/168% AD bonus) (+14/18/22/26/30 × daune bonus din lovitură critică) (+14% AP × daune bonus din lovitură critică) (+32/36/40/44/48% AD bonus × daune bonus din lovitură critică)",
+                    "parts": [
+                        {
+                            "values": [
+                                49,
+                                63,
+                                77,
+                                91,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "49% AP",
+                            "values": [
+                                0.49
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus crit damage",
+                            "text": "14% AP × daune bonus din lovitură critică",
+                            "values": [
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "112/126/140/154/168% AD bonus",
+                            "values": [
+                                1.12,
+                                1.26,
+                                1.4,
+                                1.54,
+                                1.68
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus crit damage",
+                            "text": "32/36/40/44/48% AD bonus × daune bonus din lovitură critică",
+                            "values": [
+                                0.32,
+                                0.36,
+                                0.4,
+                                0.44,
+                                0.48
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "14/18/22/26/30 × daune bonus din lovitură critică",
+                            "values": [
+                                14,
+                                18,
+                                22,
+                                26,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioActive": [
+                            0.6
+                        ],
+                        "BaseDamageActive": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ],
+                        "bADRatio": [
+                            1.1,
+                            1.2,
+                            1.3,
+                            1.4,
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageActive": {
+                            "text": "70/90/110/130/150 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassive": {
+                            "text": "35/45/55/65/75 (+35% AP) (+110/120/130/140/150% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% AP",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110/120/130/140/150% AD bonus",
+                                    "values": [
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassiveCrit": {
+                            "text": "49/63/77/91/105 (+49% AP) (+154/168/182/196/210% AD bonus) (+14/18/22/26/30 × daune bonus din lovitură critică) (+14% AP × daune bonus din lovitură critică) (+44/48/52/56/60% AD bonus × daune bonus din lovitură critică)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        49,
+                                        63,
+                                        77,
+                                        91,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "49% AP",
+                                    "values": [
+                                        0.49
+                                    ]
+                                },
+                                {
+                                    "by": "ap*bonus crit damage",
+                                    "text": "14% AP × daune bonus din lovitură critică",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "154/168/182/196/210% AD bonus",
+                                    "values": [
+                                        1.54,
+                                        1.68,
+                                        1.82,
+                                        1.96,
+                                        2.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "44/48/52/56/60% AD bonus × daune bonus din lovitură critică",
+                                    "values": [
+                                        0.44,
+                                        0.48,
+                                        0.52,
+                                        0.56,
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "14/18/22/26/30 × daune bonus din lovitură critică",
+                                    "values": [
+                                        14,
+                                        18,
+                                        22,
+                                        26,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: fiecare al 5-lea atac provoacă încă 35/45/55/65/75 (+35% AP) (+110/120/130/140/150% AD bonus) daune magice la impact.\nActivă: Kennen lansează o explozie de electricitate, provocându-le 70/90/110/130/150 (+60% AP) daune magice inamicilor din apropiere afectați de ''Însemnul furtunii''.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> fiecare al 5-lea atac provoacă încă <magicDamage><number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% AP) (+110/120/130/140/150% AD bonus)</number> daune magice</magicDamage>  <OnHit>la impact</OnHit>.<br><br><spellActive>Activă:</spellActive> Kennen lansează o explozie de electricitate, provocându-le <magicDamage><number of=\"TotalDamageActive\">70/90/110/130/150 (+60% AP)</number> daune magice</magicDamage> inamicilor din apropiere afectați de <spellName>''Însemnul furtunii''</spellName>.<br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KennenLightningRush",
+            "name": "Goană fulgerătoare",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Energie",
+            "range": [
+                170
+            ],
+            "summary": "Kennen se transformă în fulger, putând să treacă prin unități, cărora le aplică un ''Însemn al furtunii''. Kennen primește viteză de mișcare bonus când intră în această stare și apoi viteză de atac bonus după încheierea efectului.",
+            "description": "Kennen se transformă într-o minge de fulgere, primind 100% viteză de mișcare, provocându-le 80/120/160/200/240 (+80% AP) daune magice inamicilor prin care trece și primind efectul ''Fantomă'' timp de 2 secunde. În cazul în care Kennen îi provoacă daune cel puțin unui inamic, primește 40 energie.\nDupă ce abilitatea se încheie, Kennen primește 50/65/80/95/110% viteză de atac timp de 5 secunde. Loviturile critice extind această durată cu 1 sec. Kennen poate refolosi abilitatea pentru a o încheia mai devreme.",
+            "details": "Unitățile cu efectul ''Fantomă'' pot trece prin alte unități.\nProvoacă 65% daune împotriva minionilor și monștrilor din junglă.\nDurata nu poate fi extinsă mai mult de valoarea inițială.",
+            "markup": "Kennen se transformă într-o minge de fulgere, primind <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number> viteză de mișcare</speed>, provocându-le <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% AP)</number> daune magice</magicDamage> inamicilor prin care trece și primind efectul ''Fantomă'' timp de <number of=\"DurationAsBall\">2</number> secunde. În cazul în care Kennen îi provoacă daune cel puțin unui inamic, primește <number of=\"EnergyRefund\">40</number> energie. <br><br>După ce abilitatea se încheie, Kennen primește <attackSpeed><number of=\"TotalAS\" times=\"100\" unit=\"%\">50/65/80/95/110%</number> viteză de atac</attackSpeed> timp de <number of=\"DurationAfterBall\">5</number> secunde. Loviturile critice extind această durată cu <number of=\"CritDurationBonus\">1</number> sec. Kennen poate <recast>refolosi</recast> abilitatea pentru a o încheia mai devreme.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Daune",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Viteză de atac",
+                    "text": "50/65/80/95/110%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CritDurationBonus": [
+                    1
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.65
+                ],
+                "DurationAfterBall": [
+                    5
+                ],
+                "DurationAsBall": [
+                    2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "TotalAS": [
+                    0.5,
+                    0.65,
+                    0.8,
+                    0.95,
+                    1.1
+                ],
+                "defenses": [
+                    0
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "KennenLRCancel",
+                    "name": "Anularea ''Goanei fulgerătoare''",
+                    "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "Poți activa din nou ''Goana fulgerătoare'' chiar acum pentru a anula vraja actuală.",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KennenShurikenStorm",
+            "name": "Vortex tăios",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "Fără cost",
+            "range": [
+                550
+            ],
+            "summary": "Kennen invocă o furtună care lovește campionii inamici din apropiere și le provoacă daune magice.",
+            "description": "Kennen dezlănțuie o furtună magică, provocându-le 50/85/120 (+25% AP) daune magice tuturor inamicilor din apropiere la fiecare 0.5 secunde și primind 25/50/75 armură și 25/50/75 rezistență la magie timp de 3 secunde. Loviturile consecutive provoacă daune mai mari cu 10% pentru fiecare lovitură pe care inamicul a suferit-o deja.",
+            "details": "Inamicii pot primi doar 3 cumuluri de ''Însemnul furtunii'' din această abilitate.",
+            "markup": "Kennen dezlănțuie o furtună magică, provocându-le <magicDamage><number of=\"PerTickDamageCalculated\">50/85/120 (+25% AP)</number> daune magice</magicDamage> tuturor inamicilor din apropiere la fiecare <number of=\"KennenRTickRate\">0.5</number> secunde și primind <scaleArmor><number of=\"KennenRDefenses\">25/50/75</number> armură</scaleArmor> și <scaleMR><number of=\"KennenRDefenses\">25/50/75</number> rezistență la magie</scaleMR> timp de <number of=\"KennenRDuration\">3</number> secunde. Loviturile consecutive provoacă daune mai mari cu <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> pentru fiecare lovitură pe care inamicul a suferit-o deja.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "50/85/120"
+                },
+                {
+                    "name": "Bonus armură",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "Bonus rezistență la magie",
+                    "text": "25/50/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "KennenRDefenses": [
+                    25,
+                    50,
+                    75
+                ],
+                "KennenRDuration": [
+                    3
+                ],
+                "KennenRTickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "50/85/120 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.18
+                        ],
+                        "BaseDamage": [
+                            30,
+                            55,
+                            80
+                        ],
+                        "KennenRDefenses": [
+                            20,
+                            30,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "PerTickDamageCalculated": {
+                            "text": "30/55/80 (+18% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        55,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "18% AP",
+                                    "values": [
+                                        0.18
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kennen dezlănțuie o furtună magică, provocându-le 30/55/80 (+18% AP) daune magice tuturor inamicilor din apropiere la fiecare 0.5 secunde și primind 20/30/40 armură și 20/30/40 rezistență la magie timp de 3 secunde. Loviturile consecutive provoacă daune mai mari cu 10% pentru fiecare lovitură pe care inamicul a suferit-o deja.",
+                    "markup": "Kennen dezlănțuie o furtună magică, provocându-le <magicDamage><number of=\"PerTickDamageCalculated\">30/55/80 (+18% AP)</number> daune magice</magicDamage> tuturor inamicilor din apropiere la fiecare <number of=\"KennenRTickRate\">0.5</number> secunde și primind <scaleArmor><number of=\"KennenRDefenses\">20/30/40</number> armură</scaleArmor> și <scaleMR><number of=\"KennenRDefenses\">20/30/40</number> rezistență la magie</scaleMR> timp de <number of=\"KennenRDuration\">3</number> secunde. Loviturile consecutive provoacă daune mai mari cu <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> pentru fiecare lovitură pe care inamicul a suferit-o deja."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Daune pe termen scurt",
+        "AoE"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00896
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,712 @@
+{
+    "id": 23,
+    "alias": "Tryndamere",
+    "name": "泰达米尔",
+    "title": "蛮族之王",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+    "resource": "怒气",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 5.1,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.725,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 696,
+        "healthPerLevel": 108,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TryndamerePassive",
+            "name": "战斗狂怒",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_passive.png",
+            "ranks": 1,
+            "description": "泰达米尔的攻击会为他提供5怒气或在暴击时提供10怒气，并在击杀一个单位后提供10怒气。在脱离战斗状态8秒后，泰达米尔会每秒损失5怒气。\n每点怒气提供0.5%暴击几率。",
+            "markup": "泰达米尔的攻击会为他提供<keywordMajor>5怒气</keywordMajor>或在暴击时提供<keywordMajor>10怒气</keywordMajor>，并在击杀一个单位后提供<keywordMajor>10怒气</keywordMajor>。在脱离战斗状态8秒后，泰达米尔会每秒损失<keywordMajor>5怒气</keywordMajor>。<br><br>每点<keywordMajor>怒气</keywordMajor>提供<number of=\"PassiveCritConversionTooltip\" unit=\"%\">0.5%</number>暴击几率。",
+            "values": {
+                "CherryFuryModifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveCritConversionTooltip": {
+                    "text": "0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{dc63b617}": {
+                    "text": "0.005",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TryndamereQ",
+            "name": "嗜血杀戮",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "无消耗",
+            "summary": "泰达米尔对战斗极度饥渴，他受伤程度越高，攻击力越强。他能通过释放【Q嗜血杀戮】消耗怒气并治疗自己。",
+            "description": "被动：泰达米尔嗜血成性，获得至多20/35/50/65/80攻击力，基于他的已损失生命值。\n主动：泰达米尔消耗他的怒气，回复30/40/50/60/70 (+30% 法术强度)外加0.5/0.95/1.4/1.85/2.3 (+1.2% 法术强度)x怒气的生命值(最大值：30/40/50/60/70 (+30% 法术强度) (+50/95/140/185/230% 最大法力值) (+1.2% 法术强度 × 最大法力值))。",
+            "details": "在10%剩余生命值时即可获取最大攻击力。",
+            "markup": "<spellPassive>被动：</spellPassive>泰达米尔嗜血成性，获得至多<scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number>攻击力</scaleAD>，基于他的已损失生命值。<br><br><spellActive>主动：</spellActive>泰达米尔消耗他的<keywordMajor>怒气</keywordMajor>，回复<healing><number of=\"BaseHeal\">30/40/50/60/70 (+30% 法术强度)</number>外加<number of=\"HealPerFury\">0.5/0.95/1.4/1.85/2.3 (+1.2% 法术强度)</number>x怒气的生命值(最大值：<number of=\"MaximumHeal\">30/40/50/60/70 (+30% 法术强度) (+50/95/140/185/230% 最大法力值) (+1.2% 法术强度 × 最大法力值)</number>)</healing>。",
+            "levelUp": [
+                {
+                    "name": "最大伤害",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "治疗效果",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "每点怒气的治疗量",
+                    "text": "0.5/0.95/1.4/1.85/2.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "APRatioPerFury": [
+                    0.012
+                ],
+                "BaseHealing": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BonusHealPerFury": [
+                    0.5,
+                    0.95,
+                    1.4,
+                    1.85,
+                    2.3
+                ],
+                "MaximumBonusAD": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "RemainingHealthThreshold": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "BaseHeal": {
+                    "text": "30/40/50/60/70 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HealPerFury": {
+                    "text": "0.5/0.95/1.4/1.85/2.3 (+1.2% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.2% 法术强度",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "MaximumHeal": {
+                    "text": "30/40/50/60/70 (+30% 法术强度) (+50/95/140/185/230% 最大法力值) (+1.2% 法术强度 × 最大法力值)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap*mana",
+                            "text": "1.2% 法术强度 × 最大法力值",
+                            "values": [
+                                0.012
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "50/95/140/185/230% 最大法力值",
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "APRatioPerFury": [
+                            0.02
+                        ],
+                        "BaseHealing": [
+                            60,
+                            80,
+                            100,
+                            120,
+                            140
+                        ],
+                        "BonusHealPerFury": [
+                            1,
+                            1.75,
+                            2.5,
+                            3.25,
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHeal": {
+                            "text": "60/80/100/120/140 (+50% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealPerFury": {
+                            "text": "1/1.75/2.5/3.25/4 (+2% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% 法术强度",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaximumHeal": {
+                            "text": "60/80/100/120/140 (+50% 法术强度) (+100/175/250/325/400% 最大法力值) (+2% 法术强度 × 最大法力值)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*mana",
+                                    "text": "2% 法术强度 × 最大法力值",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "100/175/250/325/400% 最大法力值",
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：泰达米尔嗜血成性，获得至多20/35/50/65/80攻击力，基于他的已损失生命值。\n主动：泰达米尔消耗他的怒气，回复60/80/100/120/140 (+50% 法术强度)外加1/1.75/2.5/3.25/4 (+2% 法术强度)x怒气的生命值(最大值：60/80/100/120/140 (+50% 法术强度) (+100/175/250/325/400% 最大法力值) (+2% 法术强度 × 最大法力值))。",
+                    "markup": "<spellPassive>被动：</spellPassive>泰达米尔嗜血成性，获得至多<scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number>攻击力</scaleAD>，基于他的已损失生命值。<br><br><spellActive>主动：</spellActive>泰达米尔消耗他的<keywordMajor>怒气</keywordMajor>，回复<healing><number of=\"BaseHeal\">60/80/100/120/140 (+50% 法术强度)</number>外加<number of=\"HealPerFury\">1/1.75/2.5/3.25/4 (+2% 法术强度)</number>x怒气的生命值(最大值：<number of=\"MaximumHeal\">60/80/100/120/140 (+50% 法术强度) (+100/175/250/325/400% 最大法力值) (+2% 法术强度 × 最大法力值)</number>)</healing>。"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TryndamereW",
+            "name": "蔑视",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "无消耗",
+            "range": [
+                850
+            ],
+            "summary": "泰达米尔嘲笑敌人，减少身边敌方英雄的攻击力。背对泰达米尔的敌人还会被减速。",
+            "description": "泰达米尔抛出羞辱之语，使英雄们降低20/35/50/65/80攻击力，持续4秒，并且对逃离泰达米尔的敌人造成30/35/40/45/50%减速，持续3.25秒。",
+            "markup": "泰达米尔抛出羞辱之语，使英雄们降低<number of=\"ADReduction\" times=\"-1\">20/35/50/65/80</number>攻击力，持续<number of=\"ReductionDuration\">4</number>秒，并且对逃离泰达米尔的敌人造成<number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number><status>减速</status>，持续<number of=\"SlowDuration\">3.25</number>秒。",
+            "levelUp": [
+                {
+                    "name": "物理伤害削减",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "减速",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -35,
+                    -50,
+                    -65,
+                    -80
+                ],
+                "ReductionDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    3.25
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                850
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TryndamereE",
+            "name": "旋风斩",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "无消耗",
+            "range": [
+                650
+            ],
+            "summary": "泰达米尔挥舞大剑冲向目标，对冲锋路线上所有敌人造成伤害。",
+            "description": "泰达米尔旋转并穿过他的敌人，造成80/120/160/200/240 (+80% 法术强度) (+100% 额外攻击力)物理伤害并且每命中一个敌人就会生成2怒气，在命中敌方英雄时提升至5怒气。\n这个技能的冷却时间会在泰达米尔暴击时缩短0.75秒，并在对英雄暴击时缩短1.5秒。",
+            "markup": "泰达米尔旋转并穿过他的敌人，造成<physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% 法术强度) (+100% 额外攻击力)</number>物理伤害</physicalDamage>并且每命中一个敌人就会生成<keywordMajor><number of=\"NonChampFuryGain\">2</number>怒气</keywordMajor>，在命中敌方英雄时提升至<keywordMajor><number of=\"ChampFuryGain\">5</number>怒气</keywordMajor>。<br><br>这个技能的冷却时间会在泰达米尔暴击时缩短<number of=\"NonChampCDRefund\">0.75</number>秒，并在对英雄暴击时缩短<number of=\"ChampCDRefund\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "ChampCDRefund": [
+                    1.5
+                ],
+                "ChampFuryGain": [
+                    5
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "NonChampCDRefund": [
+                    0.75
+                ],
+                "NonChampFuryGain": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% 法术强度) (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UndyingRage",
+            "name": "无尽怒火",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "无消耗",
+            "summary": "泰达米尔是如此渴望战斗，以至于承受再多的伤害也不会死亡。",
+            "description": "泰达米尔变得对死亡完全免疫，持续5秒，拒绝将生命值降至30/50/70以下，并瞬间获得50/75/100怒气。",
+            "details": "这个技能可以在被限制时施放。",
+            "markup": "泰达米尔变得对死亡完全免疫，持续<number of=\"TryndRDuration\">5</number>秒，拒绝将生命值降至<number of=\"TryndRMinHealth\">30/50/70</number>以下，并瞬间获得<keywordMajor><number of=\"TryndRFuryGain\">50/75/100</number>怒气</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "最小生命值",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "怒气获取",
+                    "text": "50/75/100"
+                }
+            ],
+            "values": {
+                "TryndRDuration": [
+                    5
+                ],
+                "TryndRFuryGain": [
+                    50,
+                    75,
+                    100
+                ],
+                "TryndRMinHealth": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "单挑",
+        "普攻"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01379
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

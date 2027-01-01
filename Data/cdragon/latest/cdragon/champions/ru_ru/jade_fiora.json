@@ -1,0 +1,617 @@
+{
+    "id": 60114,
+    "alias": "Jade_Fiora",
+    "name": "Фиора",
+    "title": "Бесподобный дуэлянт",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60114.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.7,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.672,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.672,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 535,
+        "healthPerLevel": 85,
+        "healthRegen": 1.26,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FioraPassive",
+            "name": "Дуэлянт",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_duelist.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "Нанося урон, Фиора постепенно восстанавливает здоровье. При нанесении урона чемпионам эффект суммируется несколько раз.",
+            "description": "Нанося физ. урон, Фиора восстанавливает 8–25 (Уровень 1–18) здоровья за 6 сек.\nПри нанесении урона чемпионам эффект суммируется до 4 р.",
+            "markup": "Нанося <physicalDamage>физ. урон</physicalDamage>, Фиора <healing>восстанавливает <number of=\"PassiveHealAmount\">8–25 (Уровень 1–18)</number> здоровья</healing> за <number of=\"HealDuration\">6</number> сек.<br><br>При нанесении урона чемпионам эффект суммируется до <number of=\"MaxHealStacks\">4</number> р.",
+            "values": {
+                "HealDuration": [
+                    6
+                ],
+                "MaxHealStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PassiveHealAmount": {
+                    "text": "8–25 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FioraQ",
+            "name": "Выпад",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_lunge.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Мана",
+            "range": [
+                600
+            ],
+            "summary": "Фиора совершает рывок и делает выпад, нанося физ. урон цели. Рывок можно совершить повторно без затрат маны в течение пары секунд.",
+            "description": "Фиора делает выпад в указанном направлении, нанося пораженному врагу 40/65/90/115/140 (+60% доп. силы атаки) ед. физ. урона.\nФиора может повторно применить умение в пределах 4 сек. без затрат маны.",
+            "markup": "Фиора делает выпад в указанном направлении, нанося пораженному врагу <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+60% доп. силы атаки)</number> ед. физ. урона</physicalDamage>.<br><br>Фиора может <recast>повторно применить</recast> умение в пределах <number of=\"RecastWindow\">4</number> сек. без затрат <scaleMana>маны</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DashMovespeedBonus": [
+                    1200
+                ],
+                "MSBonus": [
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13,
+                    0.15
+                ],
+                "RecastWindow": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+60% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% доп. силы атаки",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FioraW",
+            "name": "Парирование",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_parry.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Мана",
+            "range": [
+                750
+            ],
+            "summary": "Сила атаки Фиоры повышена. В течение краткого срока Фиора парирует следующую автоатаку и отражает маг. урон в нападающего (действует против чемпионов, монстров и больших миньонов).",
+            "description": "Пассивно: сила атаки Фиоры выше на 10/15/20/25/30.\nАктивно: в течение 1.5 сек. Фиора парирует следующую автоатаку, возвращая атакующему 60/110/160/210/260 (+100% силы умений) ед. маг. урона. Действует против чемпионов, монстров и больших миньонов.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> <physicalDamage>сила атаки</physicalDamage> Фиоры выше на <physicalDamage><number of=\"BonusAD\">10/15/20/25/30</number></physicalDamage>.<br><br><spellActive>Активно:</spellActive> в течение <number of=\"ParryDuration\">1.5</number> сек. Фиора парирует следующую автоатаку, возвращая атакующему <magicDamage><number of=\"{ec09df95}\">60/110/160/210/260 (+100% силы умений)</number> ед. маг. урона</magicDamage>. Действует против чемпионов, монстров и больших миньонов.",
+            "levelUp": [
+                {
+                    "name": "Доп. сила атаки",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Урон",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "BonusAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ParryDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{ec09df95}": {
+                    "text": "60/110/160/210/260 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_FioraW_Missile",
+                    "speed": 1400,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FioraE",
+            "name": "Всплеск скорости",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_burstofspeed.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Мана",
+            "range": [
+                500
+            ],
+            "summary": "Фиора временно получает доп. скорость атаки. Каждая атака и Выпад во время действия этого умения дают ей скорость передвижения. Убийство чемпиона сбрасывает перезарядку этого умения.",
+            "description": "Фиора получает 60/75/90/105/120% скорости атаки на 3 сек. Каждая автоатака и Выпад во время действия этого умения дают ей 7/9/11/13/15% скорости передвижения на 3 сек. (суммир. до 3 р.).\nУбийство чемпиона сбрасывает перезарядку этого умения, содействие – сокращает на 7.5/7/6.5/6/5.5 сек.",
+            "markup": "Фиора получает <attackSpeed><number of=\"ASBonus\" times=\"100\" unit=\"%\">60/75/90/105/120%</number> скорости атаки</attackSpeed> на <number of=\"BuffDuration\">3</number> сек. Каждая автоатака и <spellName>Выпад</spellName> во время действия этого умения дают ей <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">7/9/11/13/15%</number> скорости передвижения</speed> на <number of=\"BuffDuration\">3</number> сек. (суммир. до <number of=\"MaxStacks\">3</number> р.).<br><br>Убийство чемпиона сбрасывает перезарядку этого умения, содействие – сокращает на <number of=\"HalfCooldown\">7.5/7/6.5/6/5.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Скорость атаки",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "7/9/11/13/15%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "HalfCooldown": [
+                    7.5,
+                    7,
+                    6.5,
+                    6,
+                    5.5
+                ],
+                "MSBonus": [
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13,
+                    0.15
+                ],
+                "MaxStacks": [
+                    3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FioraR",
+            "name": "Вальс клинков",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_danceofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "summary": "Фиора мечется по полю боя, нанося физ. урон вражеским чемпионам. Последовательные удары по одной и той же цели наносят меньше урона.",
+            "description": "Фиора мечется по полю боя, нанося 125/255/385 (+85% доп. силы атаки) ед. физ. урона случ. чемпионам 5 раз. Последовательные удары по одной цели наносят 50/102/154 (+34% доп. силы атаки) ед. физ урона.\nПервый и последний удары будут нанесены одной цели. Каждый удар накладывает эффекты при попадании.",
+            "markup": "Фиора мечется по полю боя, нанося <physicalDamage><number of=\"TotalDamage\">125/255/385 (+85% доп. силы атаки)</number> ед. физ. урона</physicalDamage> случ. чемпионам 5 раз. Последовательные удары по одной цели наносят <physicalDamage><number of=\"{819bcbb6}\">50/102/154 (+34% доп. силы атаки)</number> ед. физ урона</physicalDamage>.<br><br>Первый и последний удары будут нанесены одной цели. Каждый удар накладывает эффекты при попадании.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "125/255/385"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "150/130/110"
+                }
+            ],
+            "values": {
+                "AttackRadius": [
+                    600
+                ],
+                "Damage": [
+                    125,
+                    255,
+                    385
+                ],
+                "ExtraHitDmgAmount": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "125/255/385 (+85% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                255,
+                                385
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% доп. силы атаки",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "{819bcbb6}": {
+                    "text": "50/102/154 (+34% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                102,
+                                154
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "34% доп. силы атаки",
+                            "values": [
+                                0.34
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FioraR_Strike"
+                }
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Дуэлянт",
+        "Подвижность"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

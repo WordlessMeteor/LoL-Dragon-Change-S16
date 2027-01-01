@@ -1,0 +1,1342 @@
+{
+    "id": 60,
+    "alias": "Elise",
+    "name": "Elise",
+    "title": "La Reina de las Arañas",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 30,
+        "armorPerLevel": 4.5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 109,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 324,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ElisePassive",
+            "name": "Reina de las arañas",
+            "icon": "game/assets/characters/elise/hud/icons2d/elisepassive.png",
+            "ranks": 1,
+            "summary": "Forma humana: Cuando Elise alcanza a un enemigo con una habilidad, convoca una araña durmiente.\nForma de araña: Los ataques básicos infligen daño mágico adicional y le devuelven vida a Elise.",
+            "description": "Elise comienza la partida con un punto en su habilidad definitiva, lo que le permite cambiar de forma entre su forma humana y su forma de araña.\nForma humana: Los impactos de las habilidades de Elise le otorgan una araña, hasta un máximo de 2/3/4/5.\nForma de araña: Los ataques infligen 14/24/34/44 (+15% PH) de daño mágico adicional y restauran 6/8/10/12 (+8% PH) de vida.",
+            "markup": "Elise comienza la partida con un punto en su habilidad definitiva, lo que le permite cambiar de forma entre su <keywordMajor>forma humana</keywordMajor> y su <keywordMajor>forma de araña</keywordMajor>.<br><br><keywordMajor>Forma humana</keywordMajor>: Los impactos de las habilidades de Elise le otorgan una <keywordMajor>araña</keywordMajor>, hasta un máximo de <number of=\"EliseR:BaseSpiderlingsStored\">2/3/4/5</number>.<br><br><keywordMajor>Forma de araña</keywordMajor>: Los ataques infligen <magicDamage><number of=\"EliseR:PassiveTotalDamage\">14/24/34/44 (+15% PH)</number> de daño mágico</magicDamage> adicional y restauran <healing><number of=\"EliseR:PassiveTotalHealing\">6/8/10/12 (+8% PH)</number> de vida</healing>.",
+            "values": {
+                "SpiderlingAPRatio": [
+                    0.15
+                ],
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "EliseR:PassiveTotalDamage": {
+                    "text": "14/24/34/44 (+15% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                24,
+                                34,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PH",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "EliseR:PassiveTotalHealing": {
+                    "text": "6/8/10/12 (+8% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                8,
+                                10,
+                                12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% PH",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{38943004}": {
+                    "text": "5–305 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45,
+                                55,
+                                65,
+                                80,
+                                95,
+                                110,
+                                130,
+                                150,
+                                170,
+                                195,
+                                220,
+                                245,
+                                275,
+                                305
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "EliseR:BaseSpiderlingsStored": {
+                            "text": "4/6/8/10",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4,
+                                        6,
+                                        8,
+                                        10
+                                    ]
+                                }
+                            ]
+                        },
+                        "EliseR:PassiveTotalHealing": {
+                            "text": "10/15/20/25 (+8% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% PH",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Elise comienza la partida con un punto en su habilidad definitiva, lo que le permite cambiar de forma entre su forma humana y su forma de araña.\nForma humana: Los impactos de las habilidades de Elise le otorgan una araña, hasta un máximo de 4/6/8/10.\nForma de araña: Los ataques infligen 14/24/34/44 (+15% PH) de daño mágico adicional y restauran 10/15/20/25 (+8% PH) de vida.",
+                    "markup": "Elise comienza la partida con un punto en su habilidad definitiva, lo que le permite cambiar de forma entre su <keywordMajor>forma humana</keywordMajor> y su <keywordMajor>forma de araña</keywordMajor>.<br><br><keywordMajor>Forma humana</keywordMajor>: Los impactos de las habilidades de Elise le otorgan una <keywordMajor>araña</keywordMajor>, hasta un máximo de <number of=\"EliseR:BaseSpiderlingsStored\">4/6/8/10</number>.<br><br><keywordMajor>Forma de araña</keywordMajor>: Los ataques infligen <magicDamage><number of=\"EliseR:PassiveTotalDamage\">14/24/34/44 (+15% PH)</number> de daño mágico</magicDamage> adicional y restauran <healing><number of=\"EliseR:PassiveTotalHealing\">10/15/20/25 (+8% PH)</number> de vida</healing>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EliseHumanQ",
+            "name": "Neurotoxina / Mordisco venenoso",
+            "icon": "game/assets/characters/elise/hud/icons2d/elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Maná",
+            "range": [
+                615
+            ],
+            "summary": "Forma humana: Inflige daño según la cantidad de vida que tenga el objetivo.\nForma de araña: Embiste a un enemigo e inflige daño según la cantidad de vida que tenga.",
+            "description": "Forma humana: Elise inyecta neurotoxinas, lo que inflige 40/70/100/130/160 más un 4% (+3% / 100 PH) de su vida actual como daño mágico.",
+            "details": "El daño según el porcentaje de vida de la forma humana y la forma de araña tiene un límite de 65/85/105/125/145 (+90% PH) contra monstruos.",
+            "markup": "<keywordMajor>Forma humana</keywordMajor>: Elise inyecta neurotoxinas, lo que inflige <magicDamage><number of=\"BaseDamage\">40/70/100/130/160</number> más un <number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">4% (+3% / 100 PH)</number> de su vida actual como daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño de Neurotoxina",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Daño de Mordisco venenoso",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Límite del daño a monstruos",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "Coste de maná (Neurotoxina)",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "MonsterCapDamage": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "SpiderBaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "TargetHPDamage": [
+                    4
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "4% (+3% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 PH",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "65/85/105/125/145 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "EliseSpiderQCast",
+                    "name": "Mordisco venenoso / Neurotoxina",
+                    "icon": "game/assets/characters/elise/hud/icons2d/elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "Sin coste",
+                    "range": [
+                        475
+                    ],
+                    "summary": "Forma de araña: Embiste a un objetivo e inflige daño según lo baja que sea su vida.\nForma humana: Inflige daño según lo alta que sea la vida del objetivo.",
+                    "description": "Forma de araña: Elise embiste con un mordisco venenoso que inflige 50/80/110/140/170 más un 8% (+3% / 100 PH) de la vida que le falte al enemigo como daño mágico.",
+                    "details": "Mordisco venenoso aplicará efectos de impacto una vez al objetivo.",
+                    "markup": "<keywordMajor>Forma de araña</keywordMajor>: Elise embiste con un mordisco venenoso que inflige <magicDamage><number of=\"BaseDamage\">50/80/110/140/170</number> más un <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 PH)</number> de la vida que le falte al enemigo como daño mágico</magicDamage>.",
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ],
+                        "DashSpeed": [
+                            1150
+                        ],
+                        "MonsterCapDamage": [
+                            65,
+                            85,
+                            105,
+                            125,
+                            145
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ],
+                        "UnnamedEffectAmount5": [
+                            0
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 PH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 PH",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "65/85/105/125/145 (+90% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% PH",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EliseHumanQ",
+                    "speed": 2200,
+                    "castRange": [
+                        575
+                    ]
+                }
+            ],
+            "castRange": [
+                575
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EliseHumanW",
+            "name": "Araña volátil / Frenesí arácnido",
+            "icon": "game/assets/characters/elise/hud/icons2d/elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                950
+            ],
+            "summary": "Forma humana: Libera una araña cargada de veneno que explota al acercarse a un objetivo.\nForma de araña: Elise y sus arañas aumentan su velocidad de ataque.",
+            "description": "Forma humana: Elise invoca una araña explosiva que se desplaza hacia una ubicación y explota cuando se acerca a un enemigo o tras 3 s. La araña inflige 60/100/140/180/220 (+75% PH) de daño mágico.",
+            "details": "Pasiva de la forma de araña: Las arañas obtienen un 5/10/15/20/25% de velocidad de ataque.\nActiva de la forma de araña: Elise se otorga a sí misma y sus arañas un 70/85/100/115/130% de velocidad de ataque durante 3 s.",
+            "markup": "<keywordMajor>Forma humana</keywordMajor>: Elise invoca una araña explosiva que se desplaza hacia una ubicación y explota cuando se acerca a un enemigo o tras 3 s. La araña inflige <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+75% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "ExplosionSize": [
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ],
+                "UnnamedEffectAmount2": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/100/140/180/220 (+75% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "EliseSpiderW",
+                    "name": "Frenesí arácnido / Araña volátil",
+                    "icon": "game/assets/characters/elise/hud/icons2d/elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "Sin coste",
+                    "range": [
+                        700
+                    ],
+                    "summary": "Elise y sus arañas obtienen un aumento de velocidad de ataque.",
+                    "description": "Pasiva de la forma de araña: Las arañas obtienen un 5/10/15/20/25% de velocidad de ataque.\nActiva de la forma de araña: Elise se otorga a sí misma y sus arañas un 70/85/100/115/130% de velocidad de ataque durante 3 s.",
+                    "details": "Forma humana: Elise invoca una araña explosiva que se desplaza hacia una ubicación y explota cuando se acerca a un enemigo o tras 3 s. La araña inflige 60/100/140/180/220 (+75% PH) de daño mágico.",
+                    "markup": "<spellPassive>Pasiva</spellPassive> de la <keywordMajor>forma de araña</keywordMajor>: Las <keywordMajor>arañas</keywordMajor> obtienen un <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> de velocidad de ataque</attackSpeed>.<br><br><spellActive>Activa</spellActive> de la <keywordMajor>forma de araña</keywordMajor>: Elise se otorga a sí misma y sus <keywordMajor>arañas</keywordMajor> un <attackSpeed><number of=\"ActiveAttackSpeed\" times=\"100\" unit=\"%\">70/85/100/115/130%</number> de velocidad de ataque</attackSpeed> durante <number of=\"BuffDuration\">3</number> s.",
+                    "levelUp": [
+                        {
+                            "name": "Velocidad de ataque pasiva de las arañas",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "Velocidad de ataque de la activa",
+                            "text": "70/85/100/115/130%"
+                        }
+                    ],
+                    "values": {
+                        "ActiveAttackSpeed": [
+                            0.7,
+                            0.85,
+                            1,
+                            1.15,
+                            1.3
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EliseHumanE",
+            "name": "Maraña / Rápel",
+            "icon": "game/assets/characters/elise/hud/icons2d/elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "range": [
+                1075
+            ],
+            "summary": "Forma humana: Aturde a la primera unidad enemiga impactada y la revela si no se halla en sigilo.\nForma de araña: Elise y sus arañas ascienden en el aire y luego descienden sobre un objetivo enemigo. Una vez ha descendido, el daño y la curación adicionales de Reina de las arañas aumentan.",
+            "description": "Forma humana: Elise dispara una maraña que aturde y revela al primer enemigo alcanzado durante 1.6/1.8/2/2.2/2.4 s.",
+            "details": "Forma de araña: Elise y sus arañas ascienden en el aire y se vuelven inalcanzables durante un máximo de 2 s y, después, descienden sobre el objetivo de Elise. Al descender, el daño adicional y la curación de Reina de las arañas aumentan un 40/55/70/85/100% durante 5 s.",
+            "markup": "<keywordMajor>Forma humana</keywordMajor>: Elise dispara una maraña que <status>aturde</status> y revela al primer enemigo alcanzado durante <number of=\"TotalStunDuration\">1.6/1.8/2/2.2/2.4</number> s.",
+            "levelUp": [
+                {
+                    "name": "Duración del aturdimiento",
+                    "text": "1.6/1.8/2/2.2/2.4"
+                },
+                {
+                    "name": "Enfriamiento (Maraña)",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Enfriamiento (Rápel)",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Aumentan el daño y la curación.",
+                    "text": "40/55/70/85/100%"
+                }
+            ],
+            "values": {
+                "BaseStunDuration": [
+                    1.6,
+                    1.8,
+                    2,
+                    2.2,
+                    2.4
+                ],
+                "RappelCooldown": [
+                    22,
+                    21,
+                    20,
+                    19,
+                    18
+                ],
+                "RappelDamageAmp": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalStunDuration": {
+                    "text": "1.6/1.8/2/2.2/2.4",
+                    "parts": [
+                        {
+                            "values": [
+                                1.6,
+                                1.8,
+                                2,
+                                2.2,
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseStunDuration": [
+                            1.9,
+                            2.05,
+                            2.2,
+                            2.35,
+                            2.5
+                        ],
+                        "RappelCooldown": [
+                            17,
+                            16,
+                            15,
+                            14,
+                            13
+                        ],
+                        "RappelDamageAmp": [
+                            60,
+                            75,
+                            90,
+                            105,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "TotalStunDuration": {
+                            "text": "1.9/2.05/2.2/2.35/2.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.9,
+                                        2.05,
+                                        2.2,
+                                        2.35,
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Forma humana: Elise dispara una maraña que aturde y revela al primer enemigo alcanzado durante 1.9/2.05/2.2/2.35/2.5 s.",
+                    "markup": "<keywordMajor>Forma humana</keywordMajor>: Elise dispara una maraña que <status>aturde</status> y revela al primer enemigo alcanzado durante <number of=\"TotalStunDuration\">1.9/2.05/2.2/2.35/2.5</number> s."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "EliseSpiderE",
+                    "name": "Rápel / Maraña",
+                    "icon": "game/assets/characters/elise/hud/icons2d/elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        22,
+                        21,
+                        20,
+                        19,
+                        18
+                    ],
+                    "costText": "Sin coste",
+                    "range": [
+                        200
+                    ],
+                    "summary": "Asciende en el aire para volverse inalcanzable durante un tiempo y luego desciende sobre un enemigo.",
+                    "description": "Forma de araña: Elise y sus arañas ascienden en el aire y se vuelven inalcanzables durante un máximo de 2 s y, después, descienden sobre el objetivo de Elise. Al descender, el daño adicional y la curación de Reina de las arañas aumentan un 40/55/70/85/100% durante 5 s.",
+                    "markup": "<keywordMajor>Forma de araña</keywordMajor>: Elise y sus <keywordMajor>arañas</keywordMajor> ascienden en el aire y se vuelven inalcanzables durante un máximo de 2 s y, después, descienden sobre el objetivo de Elise. Al descender, el daño adicional y la curación de <spellName>Reina de las arañas</spellName> aumentan un <number of=\"PBonusIncrease\" times=\"100\" unit=\"%\">40/55/70/85/100%</number> durante <number of=\"BuffDuration\">5</number> s.<br>",
+                    "levelUp": [
+                        {
+                            "name": "Enfriamiento",
+                            "text": "22/21/20/19/18"
+                        },
+                        {
+                            "name": "Amplificación de Reina de las arañas",
+                            "text": "0.4/0.55/0.7/0.85/1%"
+                        }
+                    ],
+                    "values": {
+                        "BuffDuration": [
+                            5
+                        ],
+                        "PBonusIncrease": [
+                            0.4,
+                            0.55,
+                            0.7,
+                            0.85,
+                            1
+                        ]
+                    },
+                    "modes": {
+                        "CHERRY": {
+                            "values": {
+                                "PBonusIncrease": [
+                                    0.6,
+                                    0.75,
+                                    0.9,
+                                    1.05,
+                                    1.2
+                                ]
+                            },
+                            "description": "Forma de araña: Elise y sus arañas ascienden en el aire y se vuelven inalcanzables durante un máximo de 2 s y, después, descienden sobre el objetivo de Elise. Al descender, el daño adicional y la curación de Reina de las arañas aumentan un 60/75/90/105/120% durante 5 s.",
+                            "markup": "<keywordMajor>Forma de araña</keywordMajor>: Elise y sus <keywordMajor>arañas</keywordMajor> ascienden en el aire y se vuelven inalcanzables durante un máximo de 2 s y, después, descienden sobre el objetivo de Elise. Al descender, el daño adicional y la curación de <spellName>Reina de las arañas</spellName> aumentan un <number of=\"PBonusIncrease\" times=\"100\" unit=\"%\">60/75/90/105/120%</number> durante <number of=\"BuffDuration\">5</number> s.<br>"
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        900
+                    ],
+                    "displayRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EliseHumanEMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EliseR",
+            "name": "Forma de araña",
+            "icon": "game/assets/characters/elise/hud/icons2d/eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                3
+            ],
+            "costText": "Sin coste",
+            "range": [
+                20
+            ],
+            "summary": "Se transforma en una amenazadora araña, lo que reduce su alcance de ataque pero le proporciona velocidad de movimiento, nuevas habilidades y un enjambre de arañas que ataca a sus enemigos.",
+            "description": "Forma humana: Elise se transforma en una araña peligrosa, se convierte en un campeón cuerpo a cuerpo, obtiene acceso a las habilidades de la forma de araña y despierta a todas sus crías de araña.",
+            "details": "Las arañas infligen 10/20/30/40 (+15% PH) de daño y reciben un 25% menos de daño de habilidades de múltiples objetivos.\nForma de araña: Elise vuelve a la forma humana y todas las arañas restantes se ocultan.",
+            "markup": "<keywordMajor>Forma humana</keywordMajor>: Elise se transforma en una araña peligrosa, se convierte en un campeón cuerpo a cuerpo, obtiene acceso a las habilidades de la <keywordMajor>forma de araña</keywordMajor> y despierta a todas sus <keywordMajor>crías de araña</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Daño del mordisco en forma de araña",
+                    "text": "14/24/34/44"
+                },
+                {
+                    "name": "Daño adicional de las arañas",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Número máximo de arañas",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "Armadura de las arañas",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "Resistencia mágica de las arañas",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "PassiveBonusDamage": [
+                    14,
+                    24,
+                    34,
+                    44
+                ],
+                "PassiveHealing": [
+                    6,
+                    8,
+                    10,
+                    12
+                ],
+                "PassiveMSOnHit": [
+                    0.1
+                ],
+                "SpiderlingAPRatio": [
+                    0.15
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingBonusResist": [
+                    0,
+                    20,
+                    40,
+                    60
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "SpiderlingsStoredCap": [
+                    20
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "14/24/34/44 (+15% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                24,
+                                34,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PH",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "PassiveTotalHealing": {
+                    "text": "6/8/10/12 (+8% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                8,
+                                10,
+                                12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% PH",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+15% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PH",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{60195651}": {
+                    "text": "14/24/34/44 (+15% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                24,
+                                34,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PH",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{84a53877}": {
+                    "text": "14/24/34/44 (+15% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                24,
+                                34,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PH",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{e5407a95}": {
+                    "text": "19.6/37.2/57.8/81.4/88 (+21/23.25/25.5/27.75/30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                19.6,
+                                37.2,
+                                57.8,
+                                81.4,
+                                88
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "21/23.25/25.5/27.75/30% PH",
+                            "values": [
+                                0.21,
+                                0.2325,
+                                0.255,
+                                0.2775,
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseSpiderlingsStored": [
+                            4,
+                            6,
+                            8,
+                            10
+                        ],
+                        "PassiveHealing": [
+                            10,
+                            15,
+                            20,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveTotalHealing": {
+                            "text": "10/15/20/25 (+8% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% PH",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "{e5407a95}": {
+                            "text": "22.4/42/64.6/90.2/96.8 (+24/26.25/28.5/30.75/33% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22.4,
+                                        42,
+                                        64.6,
+                                        90.2,
+                                        96.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24/26.25/28.5/30.75/33% PH",
+                                    "values": [
+                                        0.24,
+                                        0.2625,
+                                        0.285,
+                                        0.3075,
+                                        0.33
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "EliseRSpider",
+                    "name": "Forma humana",
+                    "icon": "game/assets/characters/elise/hud/icons2d/eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        3
+                    ],
+                    "costText": "Sin coste",
+                    "range": [
+                        20
+                    ],
+                    "summary": "Se transforma en su forma humana, lo que elimina las bonificaciones de la forma de araña, pero otorga la habilidad de generar nuevas arañas lanzando hechizos.",
+                    "description": "Forma de araña: Elise vuelve a la forma humana y todas las arañas restantes se ocultan.",
+                    "details": "Las arañas infligen 10/20/30/40 (+15% PH) de daño y reciben un 25% menos de daño de habilidades de múltiples objetivos.\nForma humana: Elise se transforma en una araña peligrosa, se convierte en un campeón cuerpo a cuerpo, obtiene acceso a las habilidades de la forma de araña y despierta a todas sus crías de araña.",
+                    "markup": "<keywordMajor>Forma de araña</keywordMajor>: Elise vuelve a la <keywordMajor>forma humana</keywordMajor> y todas las <keywordMajor>arañas</keywordMajor> restantes se ocultan.",
+                    "levelUp": [
+                        {
+                            "name": "Daño del mordisco en forma de araña",
+                            "text": "12/22/32/42"
+                        },
+                        {
+                            "name": "Daño adicional de las arañas",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Número máximo de arañas",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "Armadura de las arañas",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "Resistencia mágica de las arañas",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "modes": {
+                        "CHERRY": {
+                            "values": {
+                                "SpiderlingCap": [
+                                    4,
+                                    6,
+                                    8,
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Cambiaformas",
+        "Daño explosivo"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01305
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

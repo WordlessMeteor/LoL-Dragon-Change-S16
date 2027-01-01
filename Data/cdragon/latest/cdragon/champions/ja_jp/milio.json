@@ -1,0 +1,901 @@
+{
+    "id": 902,
+    "alias": "Milio",
+    "name": "ミリオ",
+    "title": "やさしき炎",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/902.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 560,
+        "healthPerLevel": 88,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 365,
+        "manaPerLevel": 43,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MilioPassive",
+            "name": "ファイヤーアップ！",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_p.png",
+            "ranks": 1,
+            "range": [
+                25000
+            ],
+            "summary": "ミリオのスキルに触れた味方は、次の攻撃で追加のバーストダメージを与え、対象を炎上させる。",
+            "description": "ミリオのスキルに触れた味方チャンピオンは、次の通常攻撃またはスキルで、その攻撃力の7/11/15% (レベル 1/6/9)にあたる追加魔法ダメージを与え、さらに1.5秒かけて10–50 (レベル 1–18) (+20% 魔力)の魔法ダメージを与える。",
+            "details": "複数回命中させても、炎上ダメージはスタックしない。",
+            "markup": "ミリオのスキルに触れた味方チャンピオンは、次の通常攻撃またはスキルで、<physicalDamage>その攻撃力の<number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (レベル 1/6/9)</number></physicalDamage>にあたる追加<magicDamage>魔法ダメージ</magicDamage>を与え、さらに<number of=\"BurnDuration\">1.5</number>秒かけて<magicDamage><number of=\"BurnDamage\">10–50 (レベル 1–18) (+20% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "values": {
+                "BaseDamageEnd": [
+                    50
+                ],
+                "BaseDamageStart": [
+                    10
+                ],
+                "BurnDuration": [
+                    1.5
+                ],
+                "MaxMonsterDamage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "ADBurstRatio": {
+                    "text": "7/11/15% (レベル 1/6/9)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.11,
+                                0.11,
+                                0.11,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "BurnDamage": {
+                    "text": "10–50 (レベル 1–18) (+20% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamageEnd": [
+                            100
+                        ],
+                        "BaseDamageStart": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "BurnDamage": {
+                            "text": "20–100 (レベル 1–18) (+20% 魔力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        24.7059,
+                                        29.4118,
+                                        34.1176,
+                                        38.8235,
+                                        43.5294,
+                                        48.2353,
+                                        52.9412,
+                                        57.6471,
+                                        62.3529,
+                                        67.0588,
+                                        71.7647,
+                                        76.4706,
+                                        81.1765,
+                                        85.8824,
+                                        90.5882,
+                                        95.2941,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 魔力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ミリオのスキルに触れた味方チャンピオンは、次の通常攻撃またはスキルで、その攻撃力の7/11/15% (レベル 1/6/9)にあたる追加魔法ダメージを与え、さらに1.5秒かけて20–100 (レベル 1–18) (+20% 魔力)の魔法ダメージを与える。",
+                    "markup": "ミリオのスキルに触れた味方チャンピオンは、次の通常攻撃またはスキルで、<physicalDamage>その攻撃力の<number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (レベル 1/6/9)</number></physicalDamage>にあたる追加<magicDamage>魔法ダメージ</magicDamage>を与え、さらに<number of=\"BurnDuration\">1.5</number>秒かけて<magicDamage><number of=\"BurnDamage\">20–100 (レベル 1–18) (+20% 魔力)</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "MilioQ",
+            "name": "ウルトラメガファイヤーキック",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                1200
+            ],
+            "summary": "敵1体をノックバックさせるボールをキックする。ボールは敵に命中すると、跳ね上がってから対象に向かって落下し、着地時に範囲内の敵にダメージとスロウ効果を与える。",
+            "description": "炎のボールをキックして、最初に命中した敵をノックバックさせる。命中したボールは対象を跳び越えて爆発し、周囲の敵に80/140/200/260/320 (+120% 魔力)の魔法ダメージを与え、1.5秒間40/45/50/55/60% (+5% / 100 魔力)のスロウ効果を付与する。\n「ウルトラメガファイヤーキック」が1体でも敵チャンピオンに命中すると、そのマナコストの50%が回復する。",
+            "details": "対象がミニオンまたはモンスターの場合は、ノックバックの距離が増加して、より大きな爆発が発生する。",
+            "markup": "炎のボールをキックして、最初に命中した敵を<status>ノックバック</status>させる。命中したボールは対象を跳び越えて爆発し、周囲の敵に<magicDamage><number of=\"Damage\">80/140/200/260/320 (+120% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">1.5</number>秒間<number of=\"SlowAmountPercent\" times=\"100\" unit=\"%\">40/45/50/55/60% (+5% / 100 魔力)</number>の<status>スロウ効果</status>を付与する。<br><br>「<spellName>ウルトラメガファイヤーキック</spellName>」が1体でも敵チャンピオンに命中すると、そのマナコストの<number of=\"RefundRatio\" times=\"100\" unit=\"%\">50%</number>が回復する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ExtraVisionDuration": [
+                    1.25
+                ],
+                "FallDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "FallRadius": [
+                    250
+                ],
+                "FallTime": [
+                    0.8
+                ],
+                "ImpactAdjustment": [
+                    50
+                ],
+                "KnockbackDistance": [
+                    140
+                ],
+                "KnockbackMinionDistance": [
+                    340
+                ],
+                "MinionFallRadius": [
+                    275
+                ],
+                "MinionFallTime": [
+                    0.9
+                ],
+                "RefundRatio": [
+                    0.5
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+120% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 魔力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountPercent": {
+                    "text": "40/45/50/55/60% (+5% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 魔力",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MilioQ",
+                    "speed": 1200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "MilioQHit",
+                    "movement": "time",
+                    "travelTime": 0.8,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "MilioQHitMinion",
+                    "movement": "time",
+                    "travelTime": 0.9,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MilioW",
+            "name": "癒しの焚き火",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                29,
+                27,
+                25,
+                23,
+                21
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 マナ",
+            "range": [
+                350
+            ],
+            "summary": "範囲内の味方の体力を回復し、その射程距離を延長するゾーンを作り出す。このゾーンは発動地点から一番近い味方を追従する。",
+            "description": "6秒間、味方チャンピオンを追いかける焚き火を作り出す。その近くにいる味方チャンピオンは射程距離が10/12.5/15/17.5/20%増加し、効果時間をかけて体力が70/90/110/130/150 (+15% 魔力)回復する。また、焚き火は3秒ごとに「ファイヤーアップ！」を適用する。\n再発動: 焚き火が追いかける味方を変更する。",
+            "markup": "<number of=\"ZoneDuration\">6</number>秒間、味方チャンピオンを追いかける焚き火を作り出す。その近くにいる味方チャンピオンは射程距離が<number of=\"RangePercent\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number>増加し、効果時間をかけて<healing>体力が<number of=\"HealingOverTime\">70/90/110/130/150 (+15% 魔力)</number></healing>回復する。また、焚き火は<number of=\"HealFrequencySeconds\">3</number>秒ごとに<spellName>「ファイヤーアップ！」</spellName>を適用する。<br><br><recast>再発動:</recast> 焚き火が追いかける味方を変更する。",
+            "levelUp": [
+                {
+                    "name": "射程",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "体力回復量",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "29/27/25/23/21"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.15
+                ],
+                "HealFrequencySeconds": [
+                    3
+                ],
+                "Radius": [
+                    350
+                ],
+                "RangePctIncrease": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "TotalHealingOverTime": [
+                    70,
+                    90,
+                    110,
+                    130,
+                    150
+                ],
+                "ZoneDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "HealingOverTime": {
+                    "text": "70/90/110/130/150 (+15% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                90,
+                                110,
+                                130,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 魔力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "RangePercent": {
+                    "text": "10/12.5/15/17.5/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "MilioWRetarget",
+                    "name": "追って！",
+                    "icon": "game/assets/characters/milio/hud/icons2d/milio_w2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "range": [
+                        400
+                    ],
+                    "summary": "新たな対象を追うようにバフゾーンに指示を出す。",
+                    "description": "焚き火が追いかける対象を変更する。",
+                    "castTime": 0,
+                    "castRange": [
+                        3000
+                    ],
+                    "displayRange": [
+                        400
+                    ],
+                    "queueThreshold": 0.25,
+                    "canMoveWhileChanneling": true
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                350
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MilioE",
+            "name": "抱擁のぬくもり",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 マナ",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                650
+            ],
+            "summary": "味方1体にシールドを付与し、一時的に対象の移動速度を上昇させる。このスキルは2回までチャージできる。",
+            "description": "味方チャンピオンを防御の炎で包み、2.5秒間、耐久値45/75/105/135/165 (+45% 魔力)のシールドを付与し、移動速度を12/14/16/18/20%増加させる。\nこのスキルは2回までチャージ可能で、同じ対象にその効果をスタックさせることができる。",
+            "markup": "味方チャンピオンを防御の炎で包み、<number of=\"MoveSpeedDuration\">2.5</number>秒間、<shield>耐久値<number of=\"ShieldCalc\">45/75/105/135/165 (+45% 魔力)</number>のシールド</shield>を付与し、<speed>移動速度を<number of=\"MoveSpeedAmount\" times=\"100\" unit=\"%\">12/14/16/18/20%</number></speed>増加させる。<br><br>このスキルは2回までチャージ可能で、同じ対象にその効果をスタックさせることができる。",
+            "levelUp": [
+                {
+                    "name": "シールド量",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "リチャージ時間",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "DecayDelay": [
+                    0.15
+                ],
+                "MoveSpeedAmount": [
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18,
+                    0.2
+                ],
+                "MoveSpeedDuration": [
+                    2.5
+                ],
+                "ShieldBase": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "45/75/105/135/165 (+45% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔力",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MilioR",
+            "name": "生命の息吹",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                700
+            ],
+            "summary": "穏やかな炎の波動を放ち、範囲内の味方の体力を回復して、行動妨害効果を除去する。",
+            "description": "穏やかな炎の波動を放ち、周囲の味方チャンピオンから行動妨害効果と移動不能効果を除去して、対象の体力を150/250/350 (+50% 魔力)回復し、3秒間65%の行動妨害耐性を付与する。",
+            "details": "ノックアップは除去できない。",
+            "markup": "穏やかな炎の波動を放ち、周囲の味方チャンピオンから<status>行動妨害効果</status>と<status>移動不能効果</status>を除去して、対象の<healing>体力を<number of=\"HealCalc\">150/250/350 (+50% 魔力)</number></healing>回復し、<number of=\"TenacityDuration\">3</number>秒間<number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number>の行動妨害耐性を付与する。",
+            "levelUp": [
+                {
+                    "name": "体力回復量",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "160/145/130"
+                }
+            ],
+            "values": {
+                "HealBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "HealFXDelay": [
+                    0.1
+                ],
+                "TenacityAmount": [
+                    0.65
+                ],
+                "TenacityDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "HealCalc": {
+                    "text": "150/250/350 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealBase": [
+                            200,
+                            350,
+                            500
+                        ]
+                    },
+                    "formulas": {
+                        "HealCalc": {
+                            "text": "200/350/500 (+50% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        350,
+                                        500
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "穏やかな炎の波動を放ち、周囲の味方チャンピオンから行動妨害効果と移動不能効果を除去して、対象の体力を200/350/500 (+50% 魔力)回復し、3秒間65%の行動妨害耐性を付与する。",
+                    "markup": "穏やかな炎の波動を放ち、周囲の味方チャンピオンから<status>行動妨害効果</status>と<status>移動不能効果</status>を除去して、対象の<healing>体力を<number of=\"HealCalc\">200/350/500 (+50% 魔力)</number></healing>回復し、<number of=\"TenacityDuration\">3</number>秒間<number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number>の行動妨害耐性を付与する。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "味方保護",
+        "範囲効果"
+    ],
+    "since": "13.6",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02779
+        }
+    ],
+    "attack": {
+        "castTime": 0.2742857,
+        "missileSpeed": 1900
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MilioBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "critical",
+            "spell": "MilioCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "extra",
+            "spell": "MilioBasicAttack2",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,907 @@
+{
+    "id": 29,
+    "alias": "Twitch",
+    "name": "Twitch",
+    "title": "the Plague Rat",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/29.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 27,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 98,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 120,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TwitchDeadlyVenomMarker",
+            "name": "Deadly Venom",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_passive.png",
+            "ranks": 1,
+            "summary": "Twitch's basic attacks infect the target On-Hit, dealing true damage each second.",
+            "description": "Twitch's Attacks infect his target On-Hit, dealing 1/2/3/4/5 (level 1/5/9/13/17) (+3% AP) true damage per second for 6 seconds, stacking up to 6 times.\nMax Damage Per Second: 6/12/18/24/30 (level 1/5/9/13/17) (+18% AP)",
+            "markup": "Twitch's Attacks infect his target  <OnHit>On-Hit</OnHit>, dealing <trueDamage><number of=\"DamagePerSecond\">1/2/3/4/5 (level 1/5/9/13/17) (+3% AP)</number> true damage</trueDamage> per second for <number of=\"Duration\">6</number> seconds, stacking up to <number of=\"MaxStacks\">6</number> times. <br><br>Max Damage Per Second: <number of=\"DamagePerSecondMax\">6/12/18/24/30 (level 1/5/9/13/17) (+18% AP)</number>",
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "Duration": [
+                    6
+                ],
+                "MaxStacks": [
+                    6
+                ]
+            },
+            "formulas": {
+                "DamageMaxTotal": {
+                    "text": "36/72/108/144/180 (level 1/5/9/13/17) (+108% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                36,
+                                36,
+                                36,
+                                36,
+                                72,
+                                72,
+                                72,
+                                72,
+                                108,
+                                108,
+                                108,
+                                108,
+                                144,
+                                144,
+                                144,
+                                144,
+                                180,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "108% AP",
+                            "values": [
+                                1.08
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "1/2/3/4/5 (level 1/5/9/13/17) (+3% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                3,
+                                3,
+                                4,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% AP",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecondMax": {
+                    "text": "6/12/18/24/30 (level 1/5/9/13/17) (+18% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                12,
+                                12,
+                                12,
+                                12,
+                                18,
+                                18,
+                                18,
+                                18,
+                                24,
+                                24,
+                                24,
+                                24,
+                                30,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "18% AP",
+                            "values": [
+                                0.18
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.04
+                        ]
+                    },
+                    "formulas": {
+                        "DamageMaxTotal": {
+                            "text": "36/72/108/144/180 (level 1/5/9/13/17) (+144% AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        36,
+                                        36,
+                                        36,
+                                        36,
+                                        72,
+                                        72,
+                                        72,
+                                        72,
+                                        108,
+                                        108,
+                                        108,
+                                        108,
+                                        144,
+                                        144,
+                                        144,
+                                        144,
+                                        180,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "144% AP",
+                                    "values": [
+                                        1.44
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "1/2/3/4/5 (level 1/5/9/13/17) (+4% AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        1,
+                                        1,
+                                        1,
+                                        1,
+                                        2,
+                                        2,
+                                        2,
+                                        2,
+                                        3,
+                                        3,
+                                        3,
+                                        3,
+                                        4,
+                                        4,
+                                        4,
+                                        4,
+                                        5,
+                                        5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% AP",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecondMax": {
+                            "text": "6/12/18/24/30 (level 1/5/9/13/17) (+24% AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        6,
+                                        6,
+                                        6,
+                                        6,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        18,
+                                        18,
+                                        18,
+                                        18,
+                                        24,
+                                        24,
+                                        24,
+                                        24,
+                                        30,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24% AP",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Twitch's Attacks infect his target On-Hit, dealing 1/2/3/4/5 (level 1/5/9/13/17) (+4% AP) true damage per second for 6 seconds, stacking up to 6 times.\nMax Damage Per Second: 6/12/18/24/30 (level 1/5/9/13/17) (+24% AP)",
+                    "markup": "Twitch's Attacks infect his target  <OnHit>On-Hit</OnHit>, dealing <trueDamage><number of=\"DamagePerSecond\">1/2/3/4/5 (level 1/5/9/13/17) (+4% AP)</number> true damage</trueDamage> per second for <number of=\"Duration\">6</number> seconds, stacking up to <number of=\"MaxStacks\">6</number> times. <br><br>Max Damage Per Second: <number of=\"DamagePerSecondMax\">6/12/18/24/30 (level 1/5/9/13/17) (+24% AP)</number>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TwitchHideInShadows",
+            "name": "Ambush",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Twitch becomes Camouflaged for a short duration and gains Move Speed. When leaving Camouflage, Twitch gains Attack Speed for a short duration.\nWhen an enemy champion with Deadly Venom dies, Ambush's cooldown is reset.",
+            "description": "Twitch Camouflages and gains 10% Move Speed for 10/11/12/13/14 seconds. The Move Speed increases to 30% while near an enemy champion that can't see him. After exiting Camouflage, Twitch gains 40/45/50/55/60% Attack Speed for 6 seconds.\nWhen an enemy champion dies while afflicted with Venom, this Ability's Cooldown is refreshed.",
+            "details": "Camouflaged units cannot be seen unless an enemy champion is inside their detection radius.",
+            "markup": "Twitch <keywordStealth>Camouflages</keywordStealth> and gains <speed><number of=\"MoveSpeedMod\" unit=\"%\">10%</number> Move Speed</speed> for <number of=\"StealthDuration\">10/11/12/13/14</number> seconds. The Move Speed increases to <number of=\"HiddenSpeed\" unit=\"%\">30%</number> while near an enemy champion that can't see him. After exiting <keywordStealth>Camouflage</keywordStealth>, Twitch gains <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> Attack Speed</attackSpeed> for <number of=\"AttackSpeedDuration\">6</number> seconds.<br><br>When an enemy champion dies while afflicted with <keywordMajor>Venom</keywordMajor>, this Ability's Cooldown is refreshed.",
+            "levelUp": [
+                {
+                    "name": "Camouflage Duration",
+                    "text": "10/11/12/13/14"
+                },
+                {
+                    "name": "Attack Speed",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "AttackSpeedDuration": [
+                    6
+                ],
+                "AttackSpeedMod": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "HiddenSpeed": [
+                    30
+                ],
+                "MaxFadeTime": [
+                    1
+                ],
+                "MoveBonusRange": [
+                    1000
+                ],
+                "MoveSpeedMod": [
+                    10
+                ],
+                "StealthDetectionRange": [
+                    500
+                ],
+                "StealthDuration": [
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TwitchVenomCask",
+            "name": "Venom Cask",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Twitch hurls a cask of venom that explodes in an area, slowing targets and applying deadly venom to the target.",
+            "description": "Twitch hurls a cask that adds a stack of Deadly Venom to all enemies struck and leaves behind a toxic cloud that persists for 3 seconds.\nEnemies that remain within the cloud are Slowed by 30/35/40/45/50% (+6% / 100 AP) and receive an additional stack of Deadly Venom each second.",
+            "markup": "Twitch hurls a cask that adds a stack of <spellName>Deadly Venom</spellName> to all enemies struck and leaves behind a toxic cloud that persists for <number of=\"Duration\">3</number> seconds.<br><br>Enemies that remain within the cloud are <status>Slowed</status> by <number of=\"TotalSlowAmount\" unit=\"%\">30/35/40/45/50% (+6% / 100 AP)</number> and receive an additional stack of <spellName>Deadly Venom</spellName> each second.",
+            "levelUp": [
+                {
+                    "name": "Move Speed Slow",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    300
+                ],
+                "BaseSlowAmount": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "Duration": [
+                    3
+                ],
+                "SlowAPRatio": [
+                    0.06
+                ]
+            },
+            "formulas": {
+                "TotalSlowAmount": {
+                    "text": "30/35/40/45/50 (+6% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                35,
+                                40,
+                                45,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% AP",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TwitchVenomCaskMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TwitchExpunge",
+            "name": "Contaminate",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Twitch wreaks further havoc on poisoned enemies with a blast of his vile diseases.",
+            "description": "Deals 20/30/40/50/60 physical damage to all nearby enemies affected by Deadly Venom, plus an additional 15/20/25/30/35 (+35% bonus AD) physical damage and 35% AP magical damage per stack of Deadly Venom.\nMax Damage: 110/150/190/230/270 (+210% bonus AD) physical damage and 210% AP magical damage.",
+            "markup": "Deals <physicalDamage><number of=\"BaseDamage\">20/30/40/50/60</number> physical damage</physicalDamage> to all nearby enemies affected by <spellName>Deadly Venom</spellName>, plus an additional <physicalDamage><number of=\"PhysicalDamagePerStack\">15/20/25/30/35 (+35% bonus AD)</number> physical damage</physicalDamage> and <magicDamage><number of=\"MagicDamagePerStack\">35% AP</number> magical damage</magicDamage> per stack of <spellName>Deadly Venom</spellName>.<br><br>Max Damage: <physicalDamage><number of=\"MaxPhysicalDamage\">110/150/190/230/270 (+210% bonus AD)</number> physical damage</physicalDamage> and <magicDamage><number of=\"MaxMagicDamage\">210% AP</number> magical damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Damage per Stack",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "APRatioPerStack": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "BasePhysicalDamagePerStack": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "MaxStacks": [
+                    6
+                ],
+                "bADRatioPerStack": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "MagicDamagePerStack": {
+                    "text": "35% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "MaxMagicDamage": {
+                    "text": "210% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "210% AP",
+                            "values": [
+                                2.1
+                            ]
+                        }
+                    ]
+                },
+                "MaxPhysicalDamage": {
+                    "text": "110/150/190/230/270 (+210% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "210% bonus AD",
+                            "values": [
+                                2.1
+                            ]
+                        }
+                    ]
+                },
+                "PhysicalDamagePerStack": {
+                    "text": "15/20/25/30/35 (+35% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% bonus AD",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerStack": [
+                            0.35
+                        ],
+                        "bADRatioPerStack": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "MaxPhysicalDamage": {
+                            "text": "110/150/190/230/270 (+240% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        150,
+                                        190,
+                                        230,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "240% bonus AD",
+                                    "values": [
+                                        2.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "PhysicalDamagePerStack": {
+                            "text": "15/20/25/30/35 (+40% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% bonus AD",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Deals 20/30/40/50/60 physical damage to all nearby enemies affected by Deadly Venom, plus an additional 15/20/25/30/35 (+40% bonus AD) physical damage and 35% AP magical damage per stack of Deadly Venom.\nMax Damage: 110/150/190/230/270 (+240% bonus AD) physical damage and 210% AP magical damage.",
+                    "markup": "Deals <physicalDamage><number of=\"BaseDamage\">20/30/40/50/60</number> physical damage</physicalDamage> to all nearby enemies affected by <spellName>Deadly Venom</spellName>, plus an additional <physicalDamage><number of=\"PhysicalDamagePerStack\">15/20/25/30/35 (+40% bonus AD)</number> physical damage</physicalDamage> and <magicDamage><number of=\"MagicDamagePerStack\">35% AP</number> magical damage</magicDamage> per stack of <spellName>Deadly Venom</spellName>.<br><br>Max Damage: <physicalDamage><number of=\"MaxPhysicalDamage\">110/150/190/230/270 (+240% bonus AD)</number> physical damage</physicalDamage> and <magicDamage><number of=\"MaxMagicDamage\">210% AP</number> magical damage</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TwitchEParticle",
+                    "speed": 3000,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TwitchFullAutomatic",
+            "name": "Spray and Pray",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_r.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Twitch unleashes the full power of his crossbow, shooting bolts over a great distance that pierce all enemies caught in their path.",
+            "description": "Twitch unleashes his crossbow, gaining 300 Attack Range and 30/45/60 Attack Damage, and causing his Attacks to become piercing bolts for 6 seconds. These bolts hit all enemies they pass through, but deal 10% less damage to subsequent targets, down to a minimum of 60% damage.",
+            "details": "Using this Ability does not break Camouflage, but Attacking still does.",
+            "markup": "Twitch unleashes his crossbow, gaining <number of=\"BonusRange\">300</number> Attack Range and <scaleAD><number of=\"BonusAD\">30/45/60</number> Attack Damage</scaleAD>, and causing his Attacks to become piercing bolts for <number of=\"Duration\">6</number> seconds. These bolts hit all enemies they pass through, but deal <number of=\"FallOffDamage\" times=\"100\" unit=\"%\">10%</number> less damage to subsequent targets, down to a minimum of <number of=\"MinimumFallOffDamage\" times=\"100\" unit=\"%\">60%</number> damage.<br>",
+            "levelUp": [
+                {
+                    "name": "Attack Damage",
+                    "text": "30/45/60"
+                }
+            ],
+            "values": {
+                "BonusAD": [
+                    30,
+                    45,
+                    60
+                ],
+                "BonusRange": [
+                    300
+                ],
+                "Duration": [
+                    6
+                ],
+                "FallOffDamage": [
+                    0.1
+                ],
+                "MinimumFallOffDamage": [
+                    0.6
+                ],
+                "OvershootMin": [
+                    250
+                ],
+                "OvershootMult": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "TwitchSprayAndPrayAttack",
+                    "speed": 5000,
+                    "width": 60,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Stealth"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02456
+        }
+    ],
+    "attack": {
+        "castTime": 0.29737258,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwitchBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwitchCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwitchBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwitchBasicAttack3",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

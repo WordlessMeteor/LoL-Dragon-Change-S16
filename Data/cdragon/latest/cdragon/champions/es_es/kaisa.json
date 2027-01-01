@@ -1,0 +1,1408 @@
+{
+    "id": 145,
+    "alias": "Kaisa",
+    "name": "Kai'Sa",
+    "title": "La Hija del Vacío",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/145.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.8,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 102,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 345,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaisaPassive",
+            "name": "Segunda piel",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_passive.png",
+            "ranks": 1,
+            "summary": "Los ataques básicos de Kai'Sa acumulan Plasma, lo que inflige daño mágico adicional en aumento. Los efectos de inmovilización de los aliados ayudan a acumular Plasma. Además, los objetos que Kai'Sa compre mejoran sus hechizos básicos y les otorgan propiedades más potentes.",
+            "description": "Los ataques de Kai'Sa acumulan Plasma durante 4 s e infligen 4–30 (Nivel 1–18) (+12% PH) más de daño mágico por 1–8 (Nivel 1–18) (+3% PH) acumulación. Atacar a un enemigo con 4 acumulaciones consume Plasma e inflige un 15% (+6% / 100 PH) de la vida que le falte como daño mágico adicional. Los aliados cercanos aplican 1 acumulación(es) a los campeones que inmovilizan.\nEl traje de Kai'Sa evoluciona sus habilidades básicas según sus estadísticas.\nLluvia de Icathia: @f1.1@/100 de daño de ataque adicional\nBuscador del Vacío: @f2.1@/100 de poder de habilidad\nSupercarga: @f3.1@%/100% de velocidad de ataque adicional",
+            "details": "Al consumir Plasma se inflige un máximo de 400 de daño mágico a los monstruos.\nEl daño de ataque y la velocidad de ataque obtenidos por subir de nivel hace que progresen la evolución de Lluvia de Icathia y Supercarga, respectivamente.",
+            "markup": "Los ataques de Kai'Sa acumulan <keywordMajor>Plasma</keywordMajor> durante <number of=\"PDuration\">4</number> s e infligen <magicDamage><number of=\"PBaseDamage\">4–30 (Nivel 1–18) (+12% PH)</number> más de daño mágico por <number of=\"PCurrentPerStackDamage\">1–8 (Nivel 1–18) (+3% PH)</number> acumulación</magicDamage>. Atacar a un enemigo con <number of=\"PMaxStacks\">4</number> acumulaciones consume <keywordMajor>Plasma</keywordMajor> e inflige un <magicDamage><number of=\"PExecutePercentage\" times=\"100\" unit=\"%\">15% (+6% / 100 PH)</number> de la vida que le falte como daño mágico adicional</magicDamage>. Los aliados cercanos aplican <number of=\"PAllyStacks\">1</number> acumulación(es) a los campeones que <status>inmovilizan</status>.<br><br>El traje de Kai'Sa evoluciona sus habilidades básicas según sus estadísticas.<br><spellName>Lluvia de Icathia</spellName>: <physicalDamage>@f1.1@/100 de daño de ataque adicional</physicalDamage><br><spellName>Buscador del Vacío</spellName>: <scaleAP>@f2.1@/100 de poder de habilidad</scaleAP><br><spellName>Supercarga</spellName>: <attackSpeed>@f3.1@%/100% de velocidad de ataque adicional</attackSpeed>",
+            "values": {
+                "PAPRatioBase": [
+                    0.12
+                ],
+                "PAPRatioPerStack": [
+                    0.03
+                ],
+                "PAllyStacks": [
+                    1
+                ],
+                "PCoefficient": [
+                    0.25
+                ],
+                "PDamageCap": [
+                    400
+                ],
+                "PDuration": [
+                    4
+                ],
+                "PExecuteAPRatio": [
+                    0.0006
+                ],
+                "PExecuteRatio": [
+                    0.15
+                ],
+                "PMaxStacks": [
+                    4
+                ],
+                "PTotalDamageMultiplier_ForModesBalance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "PBaseDamage": {
+                    "text": "4–30 (Nivel 1–18) (+12% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% PH",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "PCurrentPerStackDamage": {
+                    "text": "1–8 (Nivel 1–18) (+3% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.41176,
+                                1.82353,
+                                2.23529,
+                                2.64706,
+                                3.05882,
+                                3.47059,
+                                3.88235,
+                                4.29412,
+                                4.70588,
+                                5.11765,
+                                5.52941,
+                                5.94118,
+                                6.35294,
+                                6.76471,
+                                7.17647,
+                                7.58824,
+                                8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% PH",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "PExecutePercentage": {
+                    "text": "15% (+6% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 PH",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1.1",
+                "f2.1",
+                "f3.1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KaisaPAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KaisaQ",
+            "name": "Lluvia de Icathia",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Kai'Sa libera una ráfaga de proyectiles que buscan campeones enemigos cercanos.\nArma viviente: Lluvia de Icathia mejora y dispara más misiles.",
+            "description": "Kai'Sa libera 6 proyectiles que se reparten entre los enemigos cercanos. Cada proyectil inflige 35/50/65/80/95 (+15% PH) (+55% DA adicional) de daño físico, hasta un máximo de 78.75/112.5/146.25/180/213.75 (+33.75% PH) (+123.75% DA adicional). Los impactos de proyectiles adicionales contra campeones o monstruos infligen un 25% de daño.\nEvolucionada: Kai'Sa dispara 12 misiles.\nActual: @f11.1@/100 de daño de ataque adicional",
+            "details": "Los súbditos por debajo del 35% de vida reciben un 200% del daño.",
+            "markup": "Kai'Sa libera 6 proyectiles que se reparten entre los enemigos cercanos. Cada proyectil inflige <physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% PH) (+55% DA adicional)</number> de daño físico</physicalDamage>, hasta un máximo de <number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% PH) (+123.75% DA adicional)</number>. Los impactos de proyectiles adicionales contra campeones o monstruos infligen un <number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number> de daño.<br><br><keywordMajor>Evolucionada</keywordMajor>: Kai'Sa dispara 12 misiles.<br>Actual: <physicalDamage>@f11.1@/100 de daño de ataque adicional</physicalDamage>",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Daño por proyectil",
+                    "text": "35/50/65/80/95"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.15
+                ],
+                "BaseDamage": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "BonusADRatio": [
+                    0.55
+                ],
+                "ExtraHitReduction": [
+                    0.25
+                ],
+                "MaxDamage": [
+                    78.75,
+                    112.5,
+                    146.25,
+                    180,
+                    213.75
+                ],
+                "MaxDamageEvolved": [
+                    131.25,
+                    187.5,
+                    243.75,
+                    300,
+                    356.25
+                ],
+                "MaxDamageEvolvedNL": [
+                    187.5,
+                    243.75,
+                    300,
+                    356.25,
+                    412.5
+                ],
+                "MaxDamageNL": [
+                    112.5,
+                    146.25,
+                    180,
+                    213.75,
+                    247.5
+                ],
+                "MinionDamageMultiplier": [
+                    2
+                ],
+                "MinionHPThreshold": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "MaxDamageDisplay": {
+                    "text": "78.75/112.5/146.25/180/213.75 (+33.75% PH) (+123.75% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                78.75,
+                                112.5,
+                                146.25,
+                                180,
+                                213.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33.75% PH",
+                            "values": [
+                                0.3375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "123.75% DA adicional",
+                            "values": [
+                                1.2375
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTotal": {
+                    "text": "78.75/112.5/146.25/180/213.75 (+33.75% PH) (+123.75% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                78.75,
+                                112.5,
+                                146.25,
+                                180,
+                                213.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33.75% PH",
+                            "values": [
+                                0.3375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "123.75% DA adicional",
+                            "values": [
+                                1.2375
+                            ]
+                        }
+                    ]
+                },
+                "TotalIndividualMissileDamage": {
+                    "text": "35/50/65/80/95 (+15% PH) (+55% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PH",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% DA adicional",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{b2bd0d2f}": {
+                    "text": "131.25/187.5/243.75/300/356.25 (+56.25% PH) (+206.25% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                131.25,
+                                187.5,
+                                243.75,
+                                300,
+                                356.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "56.25% PH",
+                            "values": [
+                                0.5625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "206.25% DA adicional",
+                            "values": [
+                                2.0625
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageDisplay": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% PH) (+146.25% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% PH",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% DA adicional",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTotal": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% PH) (+146.25% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% PH",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% DA adicional",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalIndividualMissileDamage": {
+                            "text": "35/50/65/80/95 (+15% PH) (+65% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% PH",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% DA adicional",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b2bd0d2f}": {
+                            "text": "131.25/187.5/243.75/300/356.25 (+56.25% PH) (+243.75% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        131.25,
+                                        187.5,
+                                        243.75,
+                                        300,
+                                        356.25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "56.25% PH",
+                                    "values": [
+                                        0.5625
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "243.75% DA adicional",
+                                    "values": [
+                                        2.4375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kai'Sa libera 6 proyectiles que se reparten entre los enemigos cercanos. Cada proyectil inflige 35/50/65/80/95 (+15% PH) (+65% DA adicional) de daño físico, hasta un máximo de 78.75/112.5/146.25/180/213.75 (+33.75% PH) (+146.25% DA adicional). Los impactos de proyectiles adicionales contra campeones o monstruos infligen un 25% de daño.\nEvolucionada: Kai'Sa dispara 12 misiles.\nActual: @f11.1@/100 de daño de ataque adicional",
+                    "markup": "Kai'Sa libera 6 proyectiles que se reparten entre los enemigos cercanos. Cada proyectil inflige <physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% PH) (+65% DA adicional)</number> de daño físico</physicalDamage>, hasta un máximo de <number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% PH) (+146.25% DA adicional)</number>. Los impactos de proyectiles adicionales contra campeones o monstruos infligen un <number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number> de daño.<br><br><keywordMajor>Evolucionada</keywordMajor>: Kai'Sa dispara 12 misiles.<br>Actual: <physicalDamage>@f11.1@/100 de daño de ataque adicional</physicalDamage>"
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageDisplay": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% PH) (+146.25% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% PH",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% DA adicional",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTotal": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% PH) (+146.25% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% PH",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% DA adicional",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalIndividualMissileDamage": {
+                            "text": "35/50/65/80/95 (+15% PH) (+65% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% PH",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% DA adicional",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b2bd0d2f}": {
+                            "text": "131.25/187.5/243.75/300/356.25 (+56.25% PH) (+243.75% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        131.25,
+                                        187.5,
+                                        243.75,
+                                        300,
+                                        356.25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "56.25% PH",
+                                    "values": [
+                                        0.5625
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "243.75% DA adicional",
+                                    "values": [
+                                        2.4375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kai'Sa libera 6 proyectiles que se reparten entre los enemigos cercanos. Cada proyectil inflige 35/50/65/80/95 (+15% PH) (+65% DA adicional) de daño físico, hasta un máximo de 78.75/112.5/146.25/180/213.75 (+33.75% PH) (+146.25% DA adicional). Los impactos de proyectiles adicionales contra campeones o monstruos infligen un 25% de daño.\nEvolucionada: Kai'Sa dispara 12 misiles.\nActual: @f11.1@/100 de daño de ataque adicional",
+                    "markup": "Kai'Sa libera 6 proyectiles que se reparten entre los enemigos cercanos. Cada proyectil inflige <physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% PH) (+65% DA adicional)</number> de daño físico</physicalDamage>, hasta un máximo de <number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% PH) (+146.25% DA adicional)</number>. Los impactos de proyectiles adicionales contra campeones o monstruos infligen un <number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number> de daño.<br><br><keywordMajor>Evolucionada</keywordMajor>: Kai'Sa dispara 12 misiles.<br>Actual: <physicalDamage>@f11.1@/100 de daño de ataque adicional</physicalDamage>"
+                }
+            },
+            "live": [
+                "f11.1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KaisaQLeftMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile5",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile6",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile5",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile6",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KaisaW",
+            "name": "Buscador del Vacío",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18.5,
+                17,
+                15.5,
+                14
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Maná",
+            "range": [
+                3000
+            ],
+            "summary": "Kai'Sa dispara un misil de largo alcance y marca a los enemigos con la pasiva.\nArma viviente: Buscador del Vacío mejora y aplica más acumulaciones de la pasiva, además de reducir el enfriamiento al golpear a un campeón.",
+            "description": "Kai'Sa lanza una explosión del Vacío que inflige 30/55/80/105/130 (+130% DA) (+45% PH) de daño mágico, aplica 2 acumulaciones de Plasma y otorga visión verdadera del primer enemigo golpeado durante 4 s.\nEvolucionada: Kai'Sa aplica 3 acumulaciones de Plasma en su lugar, y golpear a un campeón reduce el enfriamiento un 75%.\nActual: @f2.1@/100 de poder de habilidad",
+            "details": "El Plasma aplicado por esta habilidad inflige el daño de Segunda piel.",
+            "markup": "Kai'Sa lanza una explosión del Vacío que inflige <magicDamage><number of=\"TotalDamage\">30/55/80/105/130 (+130% DA) (+45% PH)</number> de daño mágico</magicDamage>, aplica 2 acumulaciones de <keywordMajor>Plasma</keywordMajor> y otorga <keywordStealth>visión verdadera</keywordStealth> del primer enemigo golpeado durante <number of=\"KaisaPassive:PDuration\">4</number> s.<br><br><keywordMajor>Evolucionada</keywordMajor>: Kai'Sa aplica 3 acumulaciones de <keywordMajor>Plasma</keywordMajor> en su lugar, y golpear a un campeón reduce el enfriamiento un 75%.<br>Actual: <scaleAP>@f2.1@/100 de poder de habilidad</scaleAP>",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "20/18.5/17/15.5/14"
+                },
+                {
+                    "name": "Daño",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Coste de maná",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "formulas": {
+                "KaisaPassive:PDuration": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+130% DA) (+45% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "130% DA",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1"
+            ],
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "KaisaW",
+                    "speed": 1750,
+                    "width": 100,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KaisaE",
+            "name": "Supercarga",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Maná",
+            "range": [
+                1
+            ],
+            "summary": "Kai'Sa aumenta brevemente su velocidad de movimiento y después su velocidad de ataque.\nArma viviente: Supercarga mejora y otorga brevemente invisibilidad.",
+            "description": "Kai'Sa supercarga su energía del Vacío, obtiene un 55/60/65/70/75% (+55/60/65/70/75% × velocidad de ataque adicional) de velocidad de movimiento y se vuelve fantasmal mientras la carga. Tras esto, obtiene un 40/50/60/70/80% de velocidad de ataque durante 4 s.\nLos ataques reducen el enfriamiento de esta habilidad en 0.5 s.\nEvolucionada: Kai'Sa también se vuelve invisible durante 0.5 s.\nActual: @f10.1@%/100% de velocidad de ataque adicional",
+            "details": "Las unidades en estado fantasmal pueden atravesar otras unidades.\nLas unidades invisibles no se pueden revelar excepto por las torretas o la visión verdadera.\nEl tiempo de carga progresa con la velocidad de ataque (actual: 1.2 (-0.4 × velocidad de ataque)).",
+            "markup": "Kai'Sa supercarga su energía del Vacío, obtiene un <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">55/60/65/70/75% (+55/60/65/70/75% × velocidad de ataque adicional)</number> de velocidad de movimiento</speed> y se vuelve fantasmal mientras la carga. Tras esto, obtiene un <attackSpeed>40/50/60/70/80% de velocidad de ataque</attackSpeed> durante 4 s.<br><br>Los ataques reducen el enfriamiento de esta habilidad en 0.5 s.<br><br><keywordMajor>Evolucionada</keywordMajor>: Kai'Sa también se vuelve <keywordStealth>invisible</keywordStealth> durante 0.5 s.<br>Actual: <attackSpeed>@f10.1@%/100% de velocidad de ataque adicional</attackSpeed>",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "16/14.5/13/11.5/10"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "55/60/65/70/75%"
+                },
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "formulas": {
+                "TotalCastTime": {
+                    "text": "1.2 (-0.4 × velocidad de ataque)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "attack speed",
+                            "text": "-0.4 × velocidad de ataque",
+                            "values": [
+                                -0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalMovespeed": {
+                    "text": "55/60/65/70/75% (+55/60/65/70/75% × velocidad de ataque adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.55,
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "55/60/65/70/75% × velocidad de ataque adicional",
+                            "values": [
+                                0.55,
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f10.1"
+            ],
+            "castTime": 1.5,
+            "missiles": [
+                {
+                    "spell": "KaisaEAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack2",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack3",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack4",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack5",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack2",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack3",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack4",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack5",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEPAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KaisaR",
+            "name": "Instinto asesino",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                100,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "Kai'Sa se desliza cerca de un campeón enemigo.",
+            "description": "Kai'Sa aparece cerca de un campeón enemigo afectado por Plasma y obtiene 100/150/200 (+90/135/180% DA) (+120% PH) de escudo durante 2 s.",
+            "markup": "Kai'Sa aparece cerca de un campeón enemigo afectado por <keywordMajor>Plasma</keywordMajor> y obtiene <shield><number of=\"RCalculatedShieldValue\">100/150/200 (+90/135/180% DA) (+120% PH)</number> de escudo</shield> durante <number of=\"RShieldDuration\">2</number> s.",
+            "levelUp": [
+                {
+                    "name": "Alcance",
+                    "text": "2000/2500/3000"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "130/100/70"
+                },
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Relación del daño de ataque",
+                    "text": "90/135/180%"
+                }
+            ],
+            "values": {
+                "RAPRatio": [
+                    1.2
+                ],
+                "RBaseValue": [
+                    100,
+                    150,
+                    200
+                ],
+                "RRange": [
+                    2000,
+                    2500,
+                    3000
+                ],
+                "RShieldDuration": [
+                    2
+                ],
+                "RTotalADRatio": [
+                    0.9,
+                    1.35,
+                    1.8
+                ]
+            },
+            "formulas": {
+                "RCalculatedShieldValue": {
+                    "text": "100/150/200 (+90/135/180% DA) (+120% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90/135/180% DA",
+                            "values": [
+                                0.9,
+                                1.35,
+                                1.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% PH",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Incursión (divear)",
+        "Autoataque"
+    ],
+    "since": "8.5",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.09994
+        }
+    ],
+    "attack": {
+        "castTime": 0.25012806,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KaisaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.552,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack2",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack3",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack4",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack5",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack2",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack3",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack4",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack5",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaPAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEPAttack",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

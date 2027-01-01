@@ -1,0 +1,948 @@
+{
+    "id": 147,
+    "alias": "Seraphine",
+    "name": "Seraphine",
+    "title": "Ca Sĩ Mộng Mơ",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/147.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 95,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 360,
+        "manaPerLevel": 40,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SeraphinePassive",
+            "name": "Nữ Hoàng Sân Khấu",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_passive.png",
+            "ranks": 1,
+            "range": [
+                800
+            ],
+            "summary": "Mỗi kỹ năng cơ bản thứ ba sẽ khiến Seraphine thi triển nó hai lần. Thêm vào đó, thi triển kỹ năng khi có đồng minh ở gần sẽ giúp đòn đánh kế tiếp của cô nàng được tăng tầm và thêm sát thương phép.",
+            "description": "Mỗi Kỹ năng cơ bản thứ ba mà Seraphine thi triển sẽ được vọng lại, tự động dùng lần thứ hai.\nThêm vào đó, Seraphine lấy cảm hứng âm nhạc từ các đồng minh của mình, tạo cho mỗi đồng minh ở gần một Nốt Nhạc khi thi triển Kỹ năng. Với mỗi Nốt Nhạc, Đòn đánh của Seraphine được tăng thêm 25 Tầm Đánh, 4–25 (Cấp độ 1–18) (+4% SMPT) sát thương phép và sẽ tiêu hao Nốt Nhạc.",
+            "details": "Mỗi kỹ năng cơ bản thứ ba mà Seraphine thi triển sẽ vọng lại, tự động dùng lần thứ hai.\nThêm vào đó, Seraphine lấy cảm hứng âm nhạc từ các đồng minh của mình, tạo ra Nốt Nhạc trên mỗi đồng minh ở gần mỗi khi thi triển kỹ năng (Nốt Nhạc tồn tại trong 6 giây và cộng dồn tới 4 lần với mỗi đồng minh). Với mỗi Nốt Nhạc, Đòn Đánh của Seraphine được tăng thêm 25 Tầm Đánh, gây thêm 4–25 (Cấp độ 1–18) (+4% SMPT) sát thương phép và sẽ tiêu hao tất cả Nốt Nhạc.\nNốt Nhạc từ đồng minh gây 25% sát thương.",
+            "markup": "Mỗi Kỹ năng cơ bản thứ ba mà Seraphine thi triển sẽ được vọng lại, tự động dùng lần thứ hai.<br><br>Thêm vào đó, Seraphine lấy cảm hứng âm nhạc từ các đồng minh của mình, tạo cho mỗi đồng minh ở gần một <keywordMajor>Nốt Nhạc</keywordMajor> khi thi triển Kỹ năng. Với mỗi <keywordMajor>Nốt Nhạc</keywordMajor>, Đòn đánh của Seraphine được tăng thêm <number of=\"BonusAARange\">25</number> Tầm Đánh, <magicDamage><number of=\"AutoDamage\">4–25 (Cấp độ 1–18) (+4% SMPT)</number> sát thương phép</magicDamage> và sẽ tiêu hao <keywordMajor>Nốt Nhạc</keywordMajor>.",
+            "values": {
+                "AllyNoteDamagePercent": [
+                    0.25
+                ],
+                "AutoAPRatio": [
+                    0.075
+                ],
+                "BonusAARange": [
+                    25
+                ],
+                "DelayBetweenNoteCasts": [
+                    0.075
+                ],
+                "DelayBetweenNoteCastsDecayRate": [
+                    0.95
+                ],
+                "EchoCastDelay": [
+                    0.01
+                ],
+                "MaxNotes": [
+                    4
+                ],
+                "MinionDamageMultiplier": [
+                    1
+                ],
+                "NoteAPRatio": [
+                    0.04
+                ],
+                "NoteDuration": [
+                    6
+                ],
+                "NoteRadius": [
+                    100
+                ]
+            },
+            "formulas": {
+                "AutoDamage": {
+                    "text": "4–25 (Cấp độ 1–18) (+4% SMPT)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.23529,
+                                6.47059,
+                                7.70588,
+                                8.94118,
+                                10.1765,
+                                11.4118,
+                                12.6471,
+                                13.8824,
+                                15.1176,
+                                16.3529,
+                                17.5882,
+                                18.8235,
+                                20.0588,
+                                21.2941,
+                                22.5294,
+                                23.7647,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% SMPT",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                800
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SeraphineQ",
+            "name": "Nốt Cao",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Năng Lượng",
+            "range": [
+                900
+            ],
+            "summary": "Seraphine gây sát thương trong một khu vực",
+            "description": "Seraphine tung ra một nốt nhạc thuần khiết, gây 60/85/110/135/160 (+40% SMPT) sát thương phép, sát thương này lên tướng và quái sẽ tăng thêm dựa trên phần trăm Máu đã mất của mục tiêu, tối đa 105/148.75/192.5/236.25/280 (+70% SMPT) sát thương khi còn dưới 25% Máu.",
+            "markup": "Seraphine tung ra một nốt nhạc thuần khiết, gây <magicDamage><number of=\"ExplosionDamage\">60/85/110/135/160 (+40% SMPT)</number> sát thương phép</magicDamage>, sát thương này lên tướng và quái sẽ tăng thêm dựa trên phần trăm Máu đã mất của mục tiêu, tối đa <magicDamage><number of=\"TotalEmpoweredDamage\">105/148.75/192.5/236.25/280 (+70% SMPT)</number> sát thương</magicDamage> khi còn dưới <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">25%</number> Máu.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Khởi Đầu",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DamageAmp": [
+                    75
+                ],
+                "ExecuteThreshold": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "60/85/110/135/160 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "105/148.75/192.5/236.25/280 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                105,
+                                148.75,
+                                192.5,
+                                236.25,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ExplosionDamage": {
+                            "text": "60/85/110/135/160 (+50% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% SMPT",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "105/148.75/192.5/236.25/280 (+87.5% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        148.75,
+                                        192.5,
+                                        236.25,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "87.5% SMPT",
+                                    "values": [
+                                        0.875
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Seraphine tung ra một nốt nhạc thuần khiết, gây 60/85/110/135/160 (+50% SMPT) sát thương phép, sát thương này lên tướng và quái sẽ tăng thêm dựa trên phần trăm Máu đã mất của mục tiêu, tối đa 105/148.75/192.5/236.25/280 (+87.5% SMPT) sát thương khi còn dưới 25% Máu.",
+                    "markup": "Seraphine tung ra một nốt nhạc thuần khiết, gây <magicDamage><number of=\"ExplosionDamage\">60/85/110/135/160 (+50% SMPT)</number> sát thương phép</magicDamage>, sát thương này lên tướng và quái sẽ tăng thêm dựa trên phần trăm Máu đã mất của mục tiêu, tối đa <magicDamage><number of=\"TotalEmpoweredDamage\">105/148.75/192.5/236.25/280 (+87.5% SMPT)</number> sát thương</magicDamage> khi còn dưới <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">25%</number> Máu."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SeraphineQInitialMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SeraphineQSecondaryMissile",
+                    "speed": 600,
+                    "width": 50,
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SeraphineW",
+            "name": "Thanh Âm Bao Phủ",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                22
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Năng Lượng",
+            "range": [
+                800
+            ],
+            "summary": "Seraphine tạo Lá chắn và Tăng tốc cho đồng minh ở gần. Nếu như cô nàng đã có Lá chắn thì sẽ Hồi máu cho cả đồng minh xung quanh.",
+            "description": "Seraphine ngân vang khúc ca khích lệ các tướng đồng minh ở gần, trao 8% (+0.8% / 100 SMPT) Tốc Độ Di Chuyển cho đồng minh, trao 20% (+2% / 100 SMPT) Tốc Độ Di Chuyển giảm dần cho bản thân và trao 60/80/100/120/140 (+20% SMPT) Lá Chắn cho cả hai trong 2.5 giây.\nNếu Seraphine đã có sẵn Lá Chắn, cô ấy sẽ kêu gọi đồng minh hát cùng mình, hồi 8/10/12/14/16% Máu đã mất cho họ sau thời gian chờ 2.5 giây.",
+            "details": "Kỹ năng này chỉ hồi máu một lần, cho dù có được thi triển hai lần.",
+            "markup": "Seraphine ngân vang khúc ca khích lệ các tướng đồng minh ở gần, trao <speed><number of=\"HasteValueAllies\" times=\"100\" unit=\"%\">8% (+0.8% / 100 SMPT)</number> Tốc Độ Di Chuyển</speed> cho đồng minh, trao <speed><number of=\"WMSBonusTotal\" times=\"100\" unit=\"%\">20% (+2% / 100 SMPT)</number> Tốc Độ Di Chuyển giảm dần</speed> cho bản thân và trao <shield><number of=\"ShieldValueSeraphine\">60/80/100/120/140 (+20% SMPT)</number> Lá Chắn</shield> cho cả hai trong <number of=\"ShieldDuration\">2.5</number> giây.<br><br>Nếu Seraphine đã có sẵn <shield>Lá Chắn</shield>, cô ấy sẽ kêu gọi đồng minh hát cùng mình, hồi <healing><number of=\"WMissingHPHeal\" unit=\"%\">8/10/12/14/16%</number> Máu đã mất</healing> cho họ sau thời gian chờ <number of=\"WHealSplitDelay\">2.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Lá chắn",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Hồi máu theo phần trăm",
+                    "text": "8/10/12/14/16"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "HasteValueForAllies": [
+                    0.4
+                ],
+                "ShieldAPRatio": [
+                    0.2
+                ],
+                "ShieldAmpForSeraphine": [
+                    1
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldStrength": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "WHealSplitDelay": [
+                    2.5
+                ],
+                "WMSBonus": [
+                    0.2
+                ],
+                "WMSBonusAPRatio": [
+                    0.0002
+                ],
+                "WMissingHPBase": [
+                    8,
+                    10,
+                    12,
+                    14,
+                    16
+                ],
+                "WMissingHPPer100AP": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HasteValueAllies": {
+                    "text": "8% (+0.8% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.8% / 100 SMPT",
+                            "values": [
+                                8e-05
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValueSeraphine": {
+                    "text": "60/80/100/120/140 (+20% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldStrength": {
+                    "text": "60/80/100/120/140 (+20% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "WMSBonusTotal": {
+                    "text": "20% (+2% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 SMPT",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "WMissingHPHeal": {
+                    "text": "8/10/12/14/16",
+                    "parts": [
+                        {
+                            "values": [
+                                8,
+                                10,
+                                12,
+                                14,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValueSeraphine": {
+                            "text": "60/80/100/120/140 (+15% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% SMPT",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalShieldStrength": {
+                            "text": "60/80/100/120/140 (+15% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% SMPT",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Seraphine ngân vang khúc ca khích lệ các tướng đồng minh ở gần, trao 8% (+0.8% / 100 SMPT) Tốc Độ Di Chuyển cho đồng minh, trao 20% (+2% / 100 SMPT) Tốc Độ Di Chuyển giảm dần cho bản thân và trao 60/80/100/120/140 (+15% SMPT) Lá Chắn cho cả hai trong 2.5 giây.\nNếu Seraphine đã có sẵn Lá Chắn, cô ấy sẽ kêu gọi đồng minh hát cùng mình, hồi 8/10/12/14/16% Máu đã mất cho họ sau thời gian chờ 2.5 giây.",
+                    "markup": "Seraphine ngân vang khúc ca khích lệ các tướng đồng minh ở gần, trao <speed><number of=\"HasteValueAllies\" times=\"100\" unit=\"%\">8% (+0.8% / 100 SMPT)</number> Tốc Độ Di Chuyển</speed> cho đồng minh, trao <speed><number of=\"WMSBonusTotal\" times=\"100\" unit=\"%\">20% (+2% / 100 SMPT)</number> Tốc Độ Di Chuyển giảm dần</speed> cho bản thân và trao <shield><number of=\"ShieldValueSeraphine\">60/80/100/120/140 (+15% SMPT)</number> Lá Chắn</shield> cho cả hai trong <number of=\"ShieldDuration\">2.5</number> giây.<br><br>Nếu Seraphine đã có sẵn <shield>Lá Chắn</shield>, cô ấy sẽ kêu gọi đồng minh hát cùng mình, hồi <healing><number of=\"WMissingHPHeal\" unit=\"%\">8/10/12/14/16%</number> Máu đã mất</healing> cho họ sau thời gian chờ <number of=\"WHealSplitDelay\">2.5</number> giây."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SeraphineE",
+            "name": "Đổi Nhịp",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                1300
+            ],
+            "summary": "Seraphine gây sát thương và làm suy yếu hành động di chuyển của kẻ địch trên một đường thẳng.",
+            "description": "Seraphine giải phóng luồng sóng âm thanh mạnh mẽ, gây 70/100/130/160/190 (+50% SMPT) sát thương phép lên kẻ địch trên một đường thẳng và Làm Chậm chúng đi 99% trong 1.1/1.2/1.3/1.4/1.5 giây.\nNhững kẻ địch đã bị Làm Chậm sẽ bị Trói Chân, và những kẻ địch Bất Động sẽ bị Làm Choáng.",
+            "details": "Gây 70% sát thương lên lính.",
+            "markup": "Seraphine giải phóng luồng sóng âm thanh mạnh mẽ, gây <magicDamage><number of=\"FinalDamage\">70/100/130/160/190 (+50% SMPT)</number> sát thương phép</magicDamage> lên kẻ địch trên một đường thẳng và <status>Làm Chậm</status> chúng đi <number of=\"SlowValue\" unit=\"%\">99%</number> trong <number of=\"SlowDuration\">1.1/1.2/1.3/1.4/1.5</number> giây.<br><br>Những kẻ địch đã bị <status>Làm Chậm</status> sẽ bị <status>Trói Chân</status>, và những kẻ địch <status>Bất Động</status> sẽ bị <status>Làm Choáng</status>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Thời gian làm chậm",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MinionDamageMod": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ],
+                "SlowValue": [
+                    99
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "70/100/130/160/190 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            105,
+                            140,
+                            175,
+                            210
+                        ]
+                    },
+                    "formulas": {
+                        "FinalDamage": {
+                            "text": "70/105/140/175/210 (+60% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        105,
+                                        140,
+                                        175,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SMPT",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Seraphine giải phóng luồng sóng âm thanh mạnh mẽ, gây 70/105/140/175/210 (+60% SMPT) sát thương phép lên kẻ địch trên một đường thẳng và Làm Chậm chúng đi 99% trong 1.1/1.2/1.3/1.4/1.5 giây.\nNhững kẻ địch đã bị Làm Chậm sẽ bị Trói Chân, và những kẻ địch Bất Động sẽ bị Làm Choáng.",
+                    "markup": "Seraphine giải phóng luồng sóng âm thanh mạnh mẽ, gây <magicDamage><number of=\"FinalDamage\">70/105/140/175/210 (+60% SMPT)</number> sát thương phép</magicDamage> lên kẻ địch trên một đường thẳng và <status>Làm Chậm</status> chúng đi <number of=\"SlowValue\" unit=\"%\">99%</number> trong <number of=\"SlowDuration\">1.1/1.2/1.3/1.4/1.5</number> giây.<br><br>Những kẻ địch đã bị <status>Làm Chậm</status> sẽ bị <status>Trói Chân</status>, và những kẻ địch <status>Bất Động</status> sẽ bị <status>Làm Choáng</status>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SeraphineEMissile",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SeraphineR",
+            "name": "Khúc Ca Lan Tỏa",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                25000
+            ],
+            "summary": "Seraphine gây sát thương và mê hoặc kẻ địch trúng chiêu, tái tạo lại tầm thi triển với mỗi đồng minh hoặc tướng địch trúng phải.",
+            "description": "Seraphine làm chủ sân khấu, phát ra một luồng mị lực sẽ Mê Hoặc kẻ địch trong 1.25/1.5/1.75 giây và khiến chúng chịu 150/200/250 (+40% SMPT) sát thương phép.\nVới mỗi tướng trúng chiêu (bao gồm cả đồng minh) và trở thành một phần của màn biểu diễn, phạm vi tác động của Kỹ năng sẽ được kéo dài. Đồng thời, tướng đồng minh sẽ nhận tối đa nội tại Nốt Nhạc.",
+            "markup": "Seraphine làm chủ sân khấu, phát ra một luồng mị lực sẽ <status>Mê Hoặc</status> kẻ địch trong <number of=\"RChannelDuration\">1.25/1.5/1.75</number> giây và khiến chúng chịu <magicDamage><number of=\"R1TotalDamage\">150/200/250 (+40% SMPT)</number> sát thương phép</magicDamage>.<br><br>Với mỗi tướng trúng chiêu (bao gồm cả đồng minh) và trở thành một phần của màn biểu diễn, phạm vi tác động của Kỹ năng sẽ được kéo dài. Đồng thời, tướng đồng minh sẽ nhận tối đa nội tại <keywordMajor>Nốt Nhạc</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Khởi Đầu",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "Thời Gian Mê Hoặc",
+                    "text": "1.25/1.5/1.75"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "R1APRatio": [
+                    0.4
+                ],
+                "R1BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "RChannelDuration": [
+                    1.25,
+                    1.5,
+                    1.75
+                ],
+                "RMaxSlow": [
+                    -0.99
+                ],
+                "RMinSlow": [
+                    -0.4
+                ],
+                "RRange": [
+                    1200
+                ]
+            },
+            "formulas": {
+                "R1TotalDamage": {
+                    "text": "150/200/250 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "SeraphineR",
+                    "speed": 1600,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Hiệu Ứng Diện Rộng",
+        "Bảo Hộ Đồng Đội"
+    ],
+    "since": "10.22",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03537
+        }
+    ],
+    "attack": {
+        "castTime": 0.27952167,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SeraphineBasicAttack",
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

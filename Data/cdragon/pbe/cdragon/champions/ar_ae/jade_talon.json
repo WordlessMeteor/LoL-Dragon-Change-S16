@@ -1,0 +1,604 @@
+{
+    "id": 60091,
+    "alias": "Jade_Talon",
+    "name": "تالون",
+    "title": "ظل النصل",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60091.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53.1,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.6684492,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.6684492,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 525,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TalonPassive",
+            "name": "الرحمة",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonp.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "تلحق هجمات تالون ضررًا إضافيًا بالأعداء الخاضعين لتأثيرات إعاقة تحكم معينة.",
+            "description": "تلحق هجمات تالون 10% ضرر إضافي بالأعداء الخاضعين لتأثير الإبطاء أو الصعق أو التثبيت أو القمع.",
+            "markup": "تلحق هجمات تالون <physicalDamage><number of=\"BonusDamage\" times=\"100\" unit=\"%\">10%</number> ضرر إضافي</physicalDamage> بالأعداء الخاضعين لتأثير <status>الإبطاء</status> أو <status>الصعق</status> أو <status>التثبيت</status> أو <status>القمع</status>.",
+            "values": {
+                "BonusDamage": [
+                    0.1
+                ]
+            },
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TalonQ",
+            "name": "دبلوماسية نوكسوس",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 المانا",
+            "range": [
+                300
+            ],
+            "summary": "يلحق هجوم تالون التالي ضررًا إضافيًا ويتسبب في إصابة أبطال العدو بالنزيف ويكشفهم.",
+            "description": "يلحق هجوم تالون التالي خلال 5ث 30/60/90/120/150 (+100% ضرر الهجوم) (+30% ضرر الهجوم الإضافي) ضرر مادي.\nتلحق إصابة بطل أيضًا 12/24/36/48/60 (+100% ضرر الهجوم الإضافي) ضرر مادي لمدة 5ث وتكشفه لمدة 6ث.",
+            "markup": "يلحق هجوم تالون التالي خلال <number of=\"ReadyDuration\">5</number>ث <physicalDamage><number of=\"TotalAttackDamage\">30/60/90/120/150 (+100% ضرر الهجوم) (+30% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage>.<br><br>تلحق إصابة بطل أيضًا <physicalDamage><number of=\"TotalBleedDamage\">12/24/36/48/60 (+100% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> لمدة <number of=\"BleedDuration\">5</number>ث وتكشفه لمدة <number of=\"RevealDuration\">6</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "ضرر النزيف",
+                    "text": "12/24/36/48/60"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BleedBaseDamage": [
+                    12,
+                    24,
+                    36,
+                    48,
+                    60
+                ],
+                "BleedBonusADRatio": [
+                    1
+                ],
+                "BleedDuration": [
+                    5
+                ],
+                "BonusADRatio": [
+                    0.3
+                ],
+                "ReadyDuration": [
+                    5
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalAttackDamage": {
+                    "text": "30/60/90/120/150 (+100% ضرر الهجوم) (+30% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalBleedDamage": {
+                    "text": "12/24/36/48/60 (+100% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                24,
+                                36,
+                                48,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+30% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TalonW",
+            "name": "الكنس",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "range": [
+                650
+            ],
+            "summary": "يرمي تالون نصالًا تعود إليه، فيلحق الضرر بالأعداء ويبطئهم في كلا الاتجاهين.",
+            "description": "يرمي تالون نصالًا تعود إليه بسرعة، فيلحق 30/55/80/105/130 (+60% ضرر الهجوم الإضافي) ضرر مادي في كلا الاتجاهين ويبطئ الأعداء بنسبة 20/25/30/35/40% لمدة 2ث.",
+            "markup": "يرمي تالون نصالًا تعود إليه بسرعة، فيلحق <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+60% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> في كلا الاتجاهين و<status>يبطئ</status> الأعداء بنسبة <scaleBonus><number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></scaleBonus> لمدة <number of=\"WSlowDuration\">2</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WSlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+60% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TalonE",
+            "name": "السفّاك",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talone.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 المانا",
+            "range": [
+                600
+            ],
+            "summary": "ينتقل تالون بومضة خلف هدف. يسكت الأعداء ويلحق بهم ضررًا إضافيًا.",
+            "description": "ينتقل تالون بومضة خلف هدف. إذا كان الهدف عدوًا، يسكته لمدة 1ث ويلحق به 3/6/9/12/15% ضرر إضافي لمدة 3ث.",
+            "markup": "ينتقل تالون بومضة خلف هدف. إذا كان الهدف عدوًا، <status>يسكته</status> لمدة <number of=\"SilenceDuration\">1</number>ث ويلحق به <scaleBonus><number of=\"DamageAmp\" times=\"100\" unit=\"%\">3/6/9/12/15%</number></scaleBonus> ضرر إضافي لمدة <number of=\"AmpDuration\">3</number>ث.",
+            "levelUp": [
+                {
+                    "name": "زيادة الضرر",
+                    "text": "3/6/9/12/15%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AmpDuration": [
+                    3
+                ],
+                "DamageAmp": [
+                    0.03,
+                    0.06,
+                    0.09,
+                    0.12,
+                    0.15
+                ],
+                "SilenceDuration": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TalonR",
+            "name": "هجوم الشبح",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonr.png",
+            "ranks": 3,
+            "cooldown": [
+                75,
+                65,
+                55
+            ],
+            "cost": [
+                80,
+                90,
+                100
+            ],
+            "costText": "80/90/100 المانا",
+            "range": [
+                600
+            ],
+            "summary": "ينثر تالون النصال ويدخل في طور التخفي ويكسب سرعة حركة إضافية. تعود النصال عند ظهوره مجددًا.",
+            "description": "ينثر تالون النصال فيلحق 120/170/220 (+75% ضرر الهجوم الإضافي) ضرر مادي ويدخل في طور التخفي ويكسب 40% سرعة حركة لمدة 2.5ث.\nعند انتهاء طور التخفي، تعود النصال وتلحق 120/170/220 (+75% ضرر الهجوم الإضافي) ضرر مادي مرة أخرى.\nأعد الإلقاء أو نفذ هجومًا أو استخدم قدرة لإنهاء التخفي مبكرًا.",
+            "markup": "ينثر تالون النصال فيلحق <physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> ويدخل في طور <keywordStealth>التخفي</keywordStealth> ويكسب <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">40%</number> سرعة حركة</speed> لمدة <number of=\"RStealthDuration\">2.5</number>ث.<br><br>عند انتهاء طور التخفي، تعود النصال وتلحق <physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> مرة أخرى.<br><br><recast>أعد الإلقاء</recast> أو نفذ هجومًا أو استخدم قدرة لإنهاء التخفي مبكرًا.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "120/170/220"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "75/65/55"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    120,
+                    170,
+                    220
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "MoveSpeed": [
+                    0.4
+                ],
+                "RStealthDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220 (+75% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "حركة رشيقة",
+        "دفقات ضرر"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TalonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TalonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TalonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

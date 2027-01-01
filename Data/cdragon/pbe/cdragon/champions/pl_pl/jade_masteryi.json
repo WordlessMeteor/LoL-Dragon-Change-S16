@@ -1,0 +1,572 @@
+{
+    "id": 60011,
+    "alias": "Jade_MasterYi",
+    "name": "Master Yi",
+    "title": "Szermierz Wuju",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60011.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.98,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 530,
+        "healthPerLevel": 86,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 36,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MasterYiPassive",
+            "name": "Podwójne Uderzenie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_doublestrike.png",
+            "ranks": 1,
+            "summary": "Master Yi czasami uderza dwukrotnie.",
+            "description": "Master Yi ma 15% szansy na uderzenie dwukrotnie.",
+            "markup": "Master Yi ma <number of=\"DoubleStrikeChance\" unit=\"%\">15%</number> szansy na uderzenie dwukrotnie.",
+            "values": {
+                "DoubleStrikeChance": [
+                    15
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MasterYiAlphaStrike",
+            "name": "Cios Alfa",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_leapstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Master Yi teleportuje się po polu bitwy z niewiarygodną szybkością, zadając obrażenia fizyczne wielu jednostkom na swojej drodze. Cios Alfa może trafić krytycznie i zadaje dodatkowe obrażenia fizyczne stworom i potworom. Ataki podstawowe skracają czas odnowienia Ciosu Alfa.",
+            "description": "Master Yi teleportuje się po polu bitwy, uderzając maksymalnie 4 wrogów i zadając każdemu z nich 100/150/200/250/300 (+100% mocy umiejętności) pkt. obrażeń magicznych. Ma 50% szansy na zadanie 260/320/380/440/500 pkt. dodatkowych obrażeń magicznych stworom i potworom.",
+            "markup": "Master Yi teleportuje się po polu bitwy, uderzając maksymalnie 4 wrogów i zadając każdemu z nich <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Ma <number of=\"MonsterDamageProcChance\" times=\"100\" unit=\"%\">50%</number> szansy na zadanie <magicDamage><number of=\"TotalMonsterDamage\">260/320/380/440/500</number> pkt. dodatkowych obrażeń magicznych</magicDamage> stworom i potworom.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Dodatkowe obrażenia przeciwko potworom",
+                    "text": "260/320/380/440/500"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "MonsterDamageProcChance": [
+                    0.5
+                ],
+                "TotalMonsterDamage": [
+                    260,
+                    320,
+                    380,
+                    440,
+                    500
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCalc": {
+                    "text": "360/470/580/690/800 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                360,
+                                470,
+                                580,
+                                690,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "missiles": [
+                {
+                    "spell": "Jade_MasterYiAlphaStrike",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_MasterYiAlphaStrikeBounce",
+                    "speed": 2000,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MasterYiMeditate",
+            "name": "Medytacja",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus.png",
+            "ranks": 5,
+            "cooldown": [
+                35
+            ],
+            "cost": [
+                50,
+                65,
+                80,
+                95,
+                110
+            ],
+            "costText": "50/65/80/95/110 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi skupia się, dzięki czemu przez pewien czas leczy się oraz otrzymuje mniejsze obrażenia.",
+            "description": "Master Yi koncentruje się, przywracając sobie 200/350/500/650/800 (+200% mocy umiejętności) pkt. zdrowia w ciągu 5 sek. Podczas trwania koncentracji Master Yi zyskuje 100/150/200/250/300 pkt. pancerza i odporności na magię.",
+            "markup": "Master Yi koncentruje się, przywracając sobie <healing><number of=\"TotalHeal\">200/350/500/650/800 (+200% mocy umiejętności)</number> pkt. zdrowia</healing> w ciągu <number of=\"Duration\">5</number> sek. Podczas trwania koncentracji Master Yi zyskuje <scaleArmor><number of=\"DefenseStat\">100/150/200/250/300</number> pkt. pancerza</scaleArmor> i <scaleMR>odporności na magię</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Przywrócone zdrowie",
+                    "text": "200/350/500/650/800"
+                },
+                {
+                    "name": "Pancerz i odporność na magię",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "BaseHeal": [
+                    200,
+                    350,
+                    500,
+                    650,
+                    800
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DefenseStat": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    5
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "200/350/500/650/800 (+200% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500,
+                                650,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% mocy umiejętności",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MasterYiWujuStyle",
+            "name": "Styl Wuju",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_sunderingstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi staje się bieglejszy w sztuce Wuju, biernie zwiększając swoje obrażenia od ataku. Korzystanie ze Stylu Wuju sprawia, że ataki podstawowe zadają dodatkowe obrażenia nieuchronne, ale bierna premia zanika podczas odnawiania się umiejętności.",
+            "description": "Biernie: Master Yi zyskuje 15/20/25/30/35 pkt. obrażeń od ataku.\nUżycie: Master Yi zyskuje 30/40/50/60/70 pkt. obrażeń od ataku na 10 sek., ale traci bierną premię, dopóki umiejętność się nie odnowi.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Master Yi zyskuje <physicalDamage><number of=\"PassiveAD\">15/20/25/30/35</number> pkt. obrażeń od ataku</physicalDamage>.<br><br><spellActive>Użycie:</spellActive> Master Yi zyskuje <physicalDamage><number of=\"PassiveAD\" times=\"2\">30/40/50/60/70</number> pkt. obrażeń od ataku</physicalDamage> na <number of=\"Duration\">10</number> sek., ale traci bierną premię, dopóki umiejętność się nie odnowi.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia od ataku",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    10
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ],
+                "PassiveAD": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MasterYiHighlander",
+            "name": "Nieśmiertelny",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus2.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Master Yi porusza się z niezrównaną zręcznością, co chwilowo zwiększa jego prędkość ruchu i ataku oraz całkowicie uodparnia go na efekty spowalniające. Gdy umiejętność jest aktywna, zabójstwa i asysty w zabójstwach bohaterów wydłużają czas działania Nieśmiertelnego. Biernie skraca czas odnowienia innych umiejętności przy zabójstwie lub asyście w zabójstwie.",
+            "description": "Zwiększa prędkość ruchu Mastera Yi o 40% i jego prędkość ataku o 40/60/80%. Master Yi staje się niewrażliwy na wszystkie efekty spowalniające na 8/10/12 sek.\nGdy umiejętność jest aktywna, zabicie bohatera resetuje wszystkie czasy odnowienia Mastera Yi (asysty skracają je o połowę podstawowego czasu odnowienia).",
+            "markup": "Zwiększa <speed>prędkość ruchu</speed> Mastera Yi o <number of=\"RMSBonus\" times=\"100\" unit=\"%\">40%</number> i jego <attackSpeed>prędkość ataku</attackSpeed> o <number of=\"RASBonus\" times=\"100\" unit=\"%\">40/60/80%</number>. Master Yi staje się niewrażliwy na wszystkie efekty spowalniające na <number of=\"RDuration\">8/10/12</number> sek. <br><br>Gdy umiejętność jest aktywna, zabicie bohatera resetuje wszystkie czasy odnowienia Mastera Yi (asysty skracają je o połowę podstawowego czasu odnowienia).",
+            "levelUp": [
+                {
+                    "name": "Prędkość ataku",
+                    "text": "40/60/80%"
+                },
+                {
+                    "name": "Czas działania",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "RDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "RMSBonus": [
+                    0.4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Atak podstawowy",
+        "Hiperprowadzący"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

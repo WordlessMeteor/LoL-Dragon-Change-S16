@@ -1,0 +1,831 @@
+{
+    "id": 78,
+    "alias": "Poppy",
+    "name": "Poppy",
+    "title": "Gardienne du marteau",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/78.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 5,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 4,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 610,
+        "healthPerLevel": 110,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PoppyPassive",
+            "name": "Ambassadrice de fer",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_passive.png",
+            "ranks": 1,
+            "summary": "Poppy lance son écu et le fait rebondir sur sa cible. Poppy peut le ramasser pour obtenir un bouclier temporaire.",
+            "description": "Toutes les 16/12/8 (Niveau 1/7/13) sec, la prochaine attaque de Poppy lance son écu, ce qui augmente sa portée de 350 et inflige 20–180 (Niveau 1–18) pts de dégâts magiques supplémentaires. L'écu rebondit sur la cible et atterrit à côté. Poppy peut le ramasser pour gagner un bouclier de 11–20% (Niveau 1–18) PV max PV et les ennemis peuvent marcher dessus pour le détruire.\nL'écu revient automatiquement à Poppy si l'attaque tue la cible.",
+            "markup": "Toutes les <number of=\"ActualCooldown\">16/12/8 (Niveau 1/7/13)</number> sec, la prochaine attaque de Poppy lance son écu, ce qui augmente sa portée de <number of=\"BonusRange\">350</number> et inflige <magicDamage><number of=\"TotalDamage\">20–180 (Niveau 1–18)</number> pts de dégâts magiques</magicDamage> supplémentaires. L'écu rebondit sur la cible et atterrit à côté. Poppy peut le ramasser pour gagner un <shield>bouclier de <number of=\"ShieldValue\">11–20% (Niveau 1–18) PV max</number> PV</shield> et les ennemis peuvent marcher dessus pour le détruire.<br><br>L'écu revient automatiquement à Poppy si l'attaque tue la cible.",
+            "values": {
+                "BonusRange": [
+                    350
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldPickUpTime": [
+                    4
+                ]
+            },
+            "formulas": {
+                "ActualCooldown": {
+                    "text": "16/12/8 (Niveau 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "11–20% (Niveau 1–18) PV max",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "11–20% (Niveau 1–18) PV max",
+                            "levels": [
+                                0.11,
+                                0.115294,
+                                0.120588,
+                                0.125882,
+                                0.131176,
+                                0.136471,
+                                0.141765,
+                                0.147059,
+                                0.152353,
+                                0.157647,
+                                0.162941,
+                                0.168235,
+                                0.173529,
+                                0.178824,
+                                0.184118,
+                                0.189412,
+                                0.194706,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20–180 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                29.4118,
+                                38.8235,
+                                48.2353,
+                                57.6471,
+                                67.0588,
+                                76.4706,
+                                85.8824,
+                                95.2941,
+                                104.706,
+                                114.118,
+                                123.529,
+                                132.941,
+                                142.353,
+                                151.765,
+                                161.176,
+                                170.588,
+                                180
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "PoppyPassiveAttack",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "PoppyPassiveBounce",
+                    "movement": "time",
+                    "travelTime": 1,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "PoppyPassiveKillBounce",
+                    "speed": 1600,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "PoppyQ",
+            "name": "Commotion",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 Mana",
+            "range": [
+                430
+            ],
+            "summary": "Poppy balance son marteau, infligeant des dégâts et créant une zone qui ralentira les ennemis et explosera après un délai.",
+            "description": "Poppy frappe le sol, infligeant 30/55/80/105/130 (+75% dégâts d'attaque supplémentaires) plus 7/7.5/8/8.5/9% des PV max en dégâts physiques et créant une zone instable.\nLa zone instable ralentit les ennemis de 20/23/26/29/32% (+0.8% / 100 PV supplémentaires) et explose au bout de 1 sec, infligeant à nouveau 30/55/80/105/130 (+75% dégâts d'attaque supplémentaires) plus 7/7.5/8/8.5/9% des PV max en dégâts physiques.",
+            "details": "Les dégâts selon les PV max sont limités à 70/105/140/175/210 par coup contre les sbires et les monstres.",
+            "markup": "Poppy frappe le sol, infligeant <physicalDamage><number of=\"BaseDamage\">30/55/80/105/130 (+75% dégâts d'attaque supplémentaires)</number></physicalDamage> plus <physicalDamage><number of=\"HealthDamagePercent\" unit=\"%\">7/7.5/8/8.5/9%</number> des PV max en dégâts physiques</physicalDamage> et créant une zone instable. <br><br>La zone instable <status>ralentit</status> les ennemis de <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20/23/26/29/32% (+0.8% / 100 PV supplémentaires)</number> et explose au bout de <number of=\"DelayBetweenTwoHits\">1</number> sec, infligeant à nouveau <physicalDamage><number of=\"BaseDamage\">30/55/80/105/130 (+75% dégâts d'attaque supplémentaires)</number></physicalDamage> plus <physicalDamage><number of=\"HealthDamagePercent\" unit=\"%\">7/7.5/8/8.5/9%</number> des PV max en dégâts physiques</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Pourcentage des PV max",
+                    "text": "7/7.5/8/8.5/9%"
+                },
+                {
+                    "name": "Ralentissement",
+                    "text": "20/23/26/29/32%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "35/40/45/50/55"
+                },
+                {
+                    "name": "Limite contre les monstres",
+                    "text": "70/105/140/175/210"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "BaseMoveSpeedMod": [
+                    0.2,
+                    0.23,
+                    0.26,
+                    0.29,
+                    0.32
+                ],
+                "DelayBetweenTwoHits": [
+                    1
+                ],
+                "HealthDamagePercent": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "MaxHealthDamageToNonHeroes": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "SlowDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "30/55/80/105/130 (+75% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedMod": {
+                    "text": "20/23/26/29/32% (+0.8% / 100 PV supplémentaires)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.23,
+                                0.26,
+                                0.29,
+                                0.32
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.8% / 100 PV supplémentaires",
+                            "values": [
+                                8e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PoppyW",
+            "name": "Présence immuable",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "summary": "Poppy obtient passivement de l'armure et de la résistance magique. Ce bonus augmente quand il lui reste peu de PV. Poppy peut activer Présence immuable pour augmenter sa vitesse de déplacement et arrêter les ruées ennemies autour d'elle. Si elle arrête une ruée, l'ennemi est ralenti et inerte.",
+            "description": "Passive : Poppy gagne 16% armure armure et 16% résistance magique résistance magique. Ce bonus est doublé si Poppy possède moins de 40% de ses PV.\nActive : Poppy gagne 40% de vitesse de déplacement et crée autour d'elle un champ qui arrête les ruées ennemies pendant 2 sec. Les ennemis qui sont arrêtés par le champ sont rendus inertes et sont ralentis de 25% pendant 2 sec, et ils subissent 70/110/150/190/230 (+70% AP) pts de dégâts magiques.",
+            "markup": "<spellPassive>Passive :</spellPassive> Poppy gagne <scaleArmor><number of=\"BonusArmor\">16% armure</number> armure</scaleArmor> et <scaleMR><number of=\"BonusMR\">16% résistance magique</number> résistance magique</scaleMR>. Ce bonus est doublé si Poppy possède moins de <number of=\"PassiveEmpoweredHealthPercent\" times=\"100\" unit=\"%\">40%</number> de ses PV.<br><br><spellActive>Active :</spellActive> Poppy gagne <speed><number of=\"Haste\" unit=\"%\">40%</number> de vitesse de déplacement</speed> et crée autour d'elle un champ qui arrête les ruées ennemies pendant <number of=\"Duration\">2</number> sec. Les ennemis qui sont arrêtés par le champ sont rendus <status>inertes</status> et sont <status>ralentis</status> de <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">25%</number> pendant <number of=\"GroundingDuration\">2</number> sec, et ils subissent <magicDamage><number of=\"InterruptDamage\">70/110/150/190/230 (+70% AP)</number> pts de dégâts magiques</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "70/110/150/190/230"
+                }
+            ],
+            "values": {
+                "DamageValue": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Duration": [
+                    2
+                ],
+                "GroundingDuration": [
+                    2
+                ],
+                "Haste": [
+                    40
+                ],
+                "KnockupDuration": [
+                    0.5
+                ],
+                "PassiveEmpoweredHealthPercent": [
+                    0.4
+                ],
+                "PassiveResistPercent": [
+                    0.16
+                ],
+                "SlowAmount": [
+                    -0.25
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "16% armure",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "16% armure",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "BonusMR": {
+                    "text": "16% résistance magique",
+                    "parts": [
+                        {
+                            "by": "magic resist",
+                            "text": "16% résistance magique",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "InterruptDamage": {
+                    "text": "70/110/150/190/230 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PoppyE",
+            "name": "Charge héroïque",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                475
+            ],
+            "summary": "Poppy charge la cible et la repousse. Si la cible est repoussée contre un mur, elle est étourdie.",
+            "description": "Poppy se précipite sur un ennemi, lui infligeant 40/60/80/100/120 (+60% dégâts d'attaque supplémentaires) pts de dégâts physiques et le traînant sur une courte distance. Si Poppy le plaque contre un obstacle, l'ennemi est étourdi pendant 1.6/1.7/1.8/1.9/2 sec et subit 40/60/80/100/120 (+60% dégâts d'attaque supplémentaires) pts de dégâts physiques bonus.",
+            "markup": "Poppy se précipite sur un ennemi, lui infligeant <physicalDamage><number of=\"TackleDamage\">40/60/80/100/120 (+60% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> et le traînant sur une courte distance. Si Poppy le plaque contre un obstacle, l'ennemi est <status>étourdi</status> pendant <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number> sec et subit <physicalDamage><number of=\"TackleDamage\">40/60/80/100/120 (+60% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> bonus.",
+            "levelUp": [
+                {
+                    "name": "Dégâts initiaux",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Dégâts contre un mur",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Durée de l'étourdissement ",
+                    "text": "1.6/1.7/1.8/1.9/2"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "MaxEnemyPushbackDistance": [
+                    400
+                ],
+                "StunDuration": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "WallDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ]
+            },
+            "formulas": {
+                "TackleDamage": {
+                    "text": "40/60/80/100/120 (+60% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PoppyR",
+            "name": "Verdict de la gardienne",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Poppy canalise un coup de marteau qui projette les ennemis très loin.",
+            "description": "Début de l'activation : Poppy commence à charger son marteau pendant un maximum de 4 sec, ce qui la ralentit de 15%.\nRelâchement : Poppy frappe le sol, créant une onde de choc qui inflige 200/300/400 (+90% dégâts d'attaque supplémentaires) pts de dégâts physiques au premier champion touché ainsi qu'aux ennemis proches, les repousse vers leur Nexus et les rend impossibles à cibler pendant qu'ils sont en l'air. La portée et la distance du repoussement augmentent avec la durée de la charge.\nUne frappe non chargée inflige 100/150/200 (+45% dégâts d'attaque supplémentaires) pts de dégâts physiques et projette dans les airs pendant 1 sec.",
+            "details": "Les unités impossibles à cibler ne sont pas affectées par les attaques et compétences ennemies, sauf si elles ont déjà été touchées par ces attaques et compétences.",
+            "markup": "<charge>Début de l'activation :</charge> Poppy commence à charger son marteau pendant un maximum de <number of=\"ChannelMaxDuration\">4</number> sec, ce qui la <status>ralentit</status> de <number of=\"SelfSlow\" unit=\"%\">15%</number>.<br><br><release>Relâchement :</release> Poppy frappe le sol, créant une onde de choc qui inflige <physicalDamage><number of=\"Damage\">200/300/400 (+90% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> au premier champion touché ainsi qu'aux ennemis proches, les <status>repousse</status> vers leur Nexus et les rend impossibles à cibler pendant qu'ils sont en l'air. La portée et la distance du <status>repoussement</status> augmentent avec la durée de la charge.<br><br>Une frappe non chargée inflige <physicalDamage><number of=\"HalfDamage\">100/150/200 (+45% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> et <status>projette dans les airs</status> pendant <number of=\"KnockupDurationSnap\">1</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "CancelCDRefund": [
+                    30
+                ],
+                "ChannelDistanceUpdateTick": [
+                    0.25
+                ],
+                "ChannelMaxDuration": [
+                    4
+                ],
+                "DurationUntilFullyCharged": [
+                    1
+                ],
+                "KnockupDurationCharged": [
+                    2
+                ],
+                "KnockupDurationSnap": [
+                    1
+                ],
+                "MaxKnockbackDistance": [
+                    3400
+                ],
+                "SelfSlow": [
+                    15
+                ],
+                "SnapCastDamageRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/300/400 (+90% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "HalfDamage": {
+                    "text": "100/150/200 (+45% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "CancelCDRefund": [
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "PoppyRMissile",
+                    "speed": 2500,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Durable",
+        "Dive"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00962
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

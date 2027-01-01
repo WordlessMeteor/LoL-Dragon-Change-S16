@@ -1,0 +1,787 @@
+{
+    "id": 517,
+    "alias": "Sylas",
+    "name": "사일러스",
+    "title": "해방된 자",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/517.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 5.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.645,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.645,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 122,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.55,
+        "mana": 400,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SylasPassive",
+            "name": "페트리사이트 폭발",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasp.png",
+            "ranks": 1,
+            "range": [
+                300
+            ],
+            "summary": "스킬 사용 후 사일러스가 페트리사이트 폭발을 1회 충전합니다. 다음 기본 공격 시 충전량을 하나 소모하여 사슬을 세차게 휘두르며 적중한 적들에게 추가 마법 피해를 입힙니다. 페트리사이트 폭발이 충전되어 있으면 사일러스의 공격 속도가 증가합니다.",
+            "description": "스킬 사용 후 사일러스가 1회 충전합니다. (최대 충전량 3회) 다음 기본 공격 시 충전량을 하나 소모하여 사슬을 휘두르며 적중당한 대상에게 130% 공격력 (+30% 주문력)의 마법 피해를 입히고 대상 주변의 모든 적에게 40% 공격력 (+20% 주문력)의 마법 피해를 입힙니다.\n충전이 하나라도 되어 있으면 사일러스의 공격 속도가 125% 증가합니다.",
+            "details": "강화된 기본 공격은 체력이 낮은 미니언을 즉시 처치합니다.\n몬스터에게는 115%의 피해를 입힙니다.",
+            "markup": "스킬 사용 후 사일러스가 1회 충전합니다. (최대 충전량 <number of=\"PassiveCharges\">3</number>회) 다음 기본 공격 시 충전량을 하나 소모하여 사슬을 휘두르며 적중당한 대상에게 <magicDamage><number of=\"PassiveDamage\">130% 공격력 (+30% 주문력)</number>의 마법 피해</magicDamage>를 입히고 대상 주변의 모든 적에게 <magicDamage><number of=\"PassiveAoEDamage\">40% 공격력 (+20% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>충전이 하나라도 되어 있으면 사일러스의 <attackSpeed>공격 속도가 <number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">125%</number></attackSpeed> 증가합니다.",
+            "values": {
+                "AoE": [
+                    300
+                ],
+                "CheatingThreshold": [
+                    25
+                ],
+                "MonsterDamageMulti": [
+                    1.15
+                ],
+                "PassiveAttackSpeed": [
+                    1.25
+                ],
+                "PassiveCharges": [
+                    3
+                ],
+                "PassiveDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PassiveAoEDamage": {
+                    "text": "40% 공격력 (+20% 주문력)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40% 공격력",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 주문력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "130% 공격력 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "130% 공격력",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "displayRange": [
+                300
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "SylasQ",
+            "name": "사슬 후려치기",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 마나",
+            "range": [
+                775
+            ],
+            "summary": "사일러스가 사슬을 후려쳐 교차시키며 대상 지점에 있는 적에게 피해를 입히고 이동 속도를 늦춥니다.\n잠시 후 사슬이 교차한 지점에서 마력이 폭발해 피해를 입힙니다.",
+            "description": "사일러스가 사슬을 후려쳐 40/60/80/100/120 (+40% 주문력)의 마법 피해를 입히고 1.5초 동안 15/20/25/30/35% 둔화시킵니다. 사슬이 교차하는 지점은 폭발해 60/115/170/225/280 (+80% 주문력)의 마법 피해를 추가로 입힙니다.",
+            "details": "폭발 범위 안에 있는 미니언은 40%의 피해를 입습니다.",
+            "markup": "사일러스가 사슬을 후려쳐 <magicDamage><number of=\"Damage\">40/60/80/100/120 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">1.5</number>초 동안 <number of=\"SlowAmountCalc\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> <status>둔화</status>시킵니다. 사슬이 교차하는 지점은 폭발해 <magicDamage><number of=\"ExplosionDamage\">60/115/170/225/280 (+80% 주문력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "폭발 피해량",
+                    "text": "60/115/170/225/280"
+                },
+                {
+                    "name": "둔화",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio1": [
+                    0.4
+                ],
+                "APRatio2": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DetonationDelay": [
+                    0.6
+                ],
+                "ExplosionBaseDamage": [
+                    60,
+                    115,
+                    170,
+                    225,
+                    280
+                ],
+                "MinionMod": [
+                    0.4
+                ],
+                "MonsterMod": [
+                    1
+                ],
+                "Q2AoE": [
+                    180
+                ],
+                "SlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "40/60/80/100/120 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ExplosionDamage": {
+                    "text": "60/115/170/225/280 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                115,
+                                170,
+                                225,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountCalc": {
+                    "text": "15/20/25/30/35%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "SylasQ",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                775
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SylasW",
+            "name": "국왕시해자",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 마나",
+            "summary": "사일러스가 마법의 힘으로 적에게 돌진해 피해를 입히며 적 챔피언을 공격하면 체력을 회복합니다.",
+            "description": "사일러스가 마법의 힘으로 적에게 돌진해 75/110/145/180/215 (+60% 주문력)의 마법 피해를 입힙니다. 챔피언에게 사용하면 사일러스가 잃은 체력에 비례해 20/40/60/80/100 (+30% 주문력) (+5% 추가 체력)~40/80/120/160/200 (+60% 주문력) (+10% 추가 체력)의 체력을 회복합니다. (체력이 40% 이하일 때 최대 회복량 적용)",
+            "markup": "사일러스가 마법의 힘으로 적에게 돌진해 <magicDamage><number of=\"MinDamage\">75/110/145/180/215 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 챔피언에게 사용하면 사일러스가 잃은 체력에 비례해 <healing><number of=\"MinHealing\">20/40/60/80/100 (+30% 주문력) (+5% 추가 체력)</number></healing>~<healing><number of=\"MaxHealing\">40/80/120/160/200 (+60% 주문력) (+10% 추가 체력)</number>의 체력</healing>을 회복합니다. (체력이 <number of=\"MaxExecuteThreshold\" times=\"100\" unit=\"%\">40%</number> 이하일 때 최대 회복량 적용)",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "회복량",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "HealMinAPRatio": [
+                    0.3
+                ],
+                "HealMinHPRatio": [
+                    0.05
+                ],
+                "Healing": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "MaxExecuteThreshold": [
+                    0.4
+                ],
+                "MaxHealingPercentAmp": [
+                    2
+                ]
+            },
+            "formulas": {
+                "MaxHealing": {
+                    "text": "40/80/120/160/200 (+60% 주문력) (+10% 추가 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% 추가 체력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "75/110/145/180/215 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinHealing": {
+                    "text": "20/40/60/80/100 (+30% 주문력) (+5% 추가 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% 추가 체력",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SylasE",
+            "name": "도주 / 억압",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylase.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 마나",
+            "summary": "사일러스가 지정한 위치로 돌진합니다. 스킬을 다시 사용하면 사슬을 던져 적중한 적 방향으로 이동합니다.",
+            "description": "사일러스가 재빨리 돌진한 후 3.5초 동안 재사용을 준비합니다.\n재사용 시: 사일러스가 사슬을 던져 적에게 적중하면 사슬을 끌어당겨 적 방향으로 이동하며 80/130/180/230/280 (+80% 주문력)의 마법 피해를 입히고 0.5초 동안 공중으로 띄워 올립니다.",
+            "markup": "사일러스가 재빨리 돌진한 후 3.5초 동안 <recast>재사용</recast>을 준비합니다.<br><br><recast>재사용 시:</recast> 사일러스가 사슬을 던져 적에게 적중하면 사슬을 끌어당겨 적 방향으로 이동하며 <magicDamage><number of=\"Damage\">80/130/180/230/280 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"KnockUpDuration\">0.5</number>초 동안 <status>공중으로 띄워 올립니다</status>.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "KnockUpDuration": [
+                    0.5
+                ],
+                "PullDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/130/180/230/280 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SylasE",
+                    "speed": 1600,
+                    "width": 60
+                },
+                {
+                    "spell": "SylasE2",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 60,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SylasR",
+            "name": "강탈",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasr.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                55,
+                30
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 마나",
+            "range": [
+                950
+            ],
+            "summary": "사일러스가 적의 궁극기를 강탈해 자유롭게 사용합니다.",
+            "description": "사일러스가 적 챔피언의 궁극기를 강탈해 적과 똑같이 사용합니다. 효과는 사일러스의 궁극기 레벨과 능력치에 비례합니다.\n적의 궁극기를 강탈하면 해당 궁극기 재사용 대기시간의 200%(사일러스의 스킬 가속 적용)만큼 재사용 대기시간이 적용되어 사일러스가 그동안 해당 적의 궁극기를 다시 강탈할 수 없습니다. (최소 40초)",
+            "details": "사일러스가 순수한 공격력 계수를 주문력 계수로 전환해 추가 공격력 1당 주문력 0.4, 총 공격력당 주문력 0.6씩을 얻습니다.",
+            "markup": "사일러스가 적 챔피언의 궁극기를 강탈해 적과 똑같이 사용합니다. 효과는 사일러스의 궁극기 레벨과 능력치에 비례합니다.<br><br>적의 궁극기를 강탈하면 해당 궁극기 재사용 대기시간의 <number of=\"PerTargetCooldown\" unit=\"%\">200%</number>(사일러스의 스킬 가속 적용)만큼 재사용 대기시간이 적용되어 사일러스가 그동안 해당 적의 궁극기를 다시 강탈할 수 없습니다. (최소 <number of=\"MinimumEnemyCooldown\">40</number>초)",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "80/55/30"
+                }
+            ],
+            "values": {
+                "EnemyCooldownPercent": [
+                    2
+                ],
+                "EnemyCooldownTooltip": [
+                    200
+                ],
+                "MinimumEnemyCooldown": [
+                    40
+                ],
+                "UltHoldDuration": [
+                    90
+                ]
+            },
+            "formulas": {
+                "PerTargetCooldown": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SylasR",
+                    "speed": 2200,
+                    "width": 100,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "결투가",
+        "전투 마법사"
+    ],
+    "since": "9.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03249
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.03007
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SylasBasicAttack",
+            "probability": 1,
+            "castTime": 0.26,
+            "totalTime": 1.55,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SylasCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SylasBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

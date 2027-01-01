@@ -1,0 +1,829 @@
+{
+    "id": 164,
+    "alias": "Camille",
+    "name": "카밀",
+    "title": "강철의 그림자",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/164.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 375,
+        "manaPerLevel": 52,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 280,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CamillePassive",
+            "name": "적응형 방어 체계",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_passive.png",
+            "ranks": 1,
+            "summary": "챔피언에게 기본 공격 시 잠시 동안 카밀 최대 체력의 일부에 해당하는 피해를 흡수하는 보호막이 생깁니다. 적 챔피언이 어떤 피해를 주는지에 따라 물리 혹은 마법 보호막 중 하나만 생성됩니다.",
+            "description": "카밀이 챔피언을 기본 공격하면 피해 유형(물리 또는 마법)에 따라 2초 동안 10/15/20% (레벨 1/7/13) 최대 체력의 피해를 흡수하는 보호막이 생깁니다. 이 효과의 재사용 대기시간은 14/11/8 (레벨 1/7/13)초입니다.",
+            "markup": "카밀이 챔피언을 기본 공격하면 피해 유형(<physicalDamage>물리</physicalDamage> 또는 <magicDamage>마법</magicDamage>)에 따라 <number of=\"ShieldDuration\">2</number>초 동안 <shield><number of=\"ShieldAmount\">10/15/20% (레벨 1/7/13) 최대 체력</number>의 피해를 흡수하는 보호막</shield>이 생깁니다. 이 효과의 재사용 대기시간은 <number of=\"PassiveCooldown\">14/11/8 (레벨 1/7/13)</number>초입니다.",
+            "values": {
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "14/11/8 (레벨 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAmount": {
+                    "text": "10/15/20% (레벨 1/7/13) 최대 체력",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10/15/20% (레벨 1/7/13) 최대 체력",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "CamilleQ",
+            "name": "정확성 프로토콜",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 마나",
+            "range": [
+                325
+            ],
+            "summary": "카밀이 다음 기본 공격 시 추가 피해를 입히고 이동 속도가 증가합니다. 이 스킬은 사용 후 일정 시간 동안 재사용할 수 있으며, 잠시 기다렸다가 재사용하면 추가 피해량이 크게 증가합니다.",
+            "description": "카밀이 다음 기본 공격 시 20/25/30/35/40% 공격력의 추가 물리 피해를 입히고 1초 동안 이동 속도가 25/30/35/40/45% 증가합니다. 3.5초 후에 스킬을 재사용할 수 있습니다.\n첫 번째 기본 공격 후 1.5초가 지난 뒤 스킬을 재사용하여 공격 시 추가 피해량이 증가해 40/50/60/70/80% 공격력의 피해를 입히고, 이 중 40–108% (레벨 1–18)는 고정 피해로 적용됩니다.\n이 스킬은 피해를 입힐 때 효과가 발동합니다.",
+            "markup": "카밀이 다음 기본 공격 시 <physicalDamage><number of=\"BonusDamage\">20/25/30/35/40% 공격력</number>의 추가 물리 피해</physicalDamage>를 입히고 <number of=\"MSDuration\">1</number>초 동안 <speed>이동 속도가 <number of=\"MSBonus\" times=\"100\" unit=\"%\">25/30/35/40/45%</number></speed> 증가합니다. <number of=\"QTotalRecastTime\">3.5</number>초 후에 스킬을 <recast>재사용</recast>할 수 있습니다.<br><br>첫 번째 기본 공격 후 <number of=\"QRampUpTime\">1.5</number>초가 지난 뒤 스킬을 <recast>재사용</recast>하여 공격 시 추가 피해량이 증가해 <physicalDamage><number of=\"EmpoweredBonusDamage\">40/50/60/70/80% 공격력</number></physicalDamage>의 피해를 입히고, 이 중 <number of=\"DamageConversionPercentage\" times=\"100\" unit=\"%\">40–108% (레벨 1–18)</number>는 <trueDamage>고정 피해</trueDamage>로 적용됩니다.<br><br><rules>이 스킬은 피해를 입힐 때 효과가 발동합니다.</rules>",
+            "levelUp": [
+                {
+                    "name": "총 공격력 %",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "BonusAARange": [
+                    50
+                ],
+                "MSBonus": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "MSDuration": [
+                    1
+                ],
+                "Q2Duration": [
+                    2
+                ],
+                "QEmpoweredAmp": [
+                    2
+                ],
+                "QRampUpTime": [
+                    1.5
+                ],
+                "QTotalRecastTime": [
+                    3.5
+                ],
+                "TADRatio": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "20/25/30/35/40% 공격력",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20/25/30/35/40% 공격력",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "DamageConversionPercentage": {
+                    "text": "40–108% (레벨 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.44,
+                                0.48,
+                                0.52,
+                                0.56,
+                                0.6,
+                                0.64,
+                                0.68,
+                                0.72,
+                                0.76,
+                                0.8,
+                                0.84,
+                                0.88,
+                                0.92,
+                                0.96,
+                                1,
+                                1.04,
+                                1.08
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredBonusDamage": {
+                    "text": "40/50/60/70/80% 공격력",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/50/60/70/80% 공격력",
+                            "values": [
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CamilleW",
+            "name": "전술적 휩쓸기",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                610
+            ],
+            "summary": "카밀이 잠시 후 전방을 원뿔형으로 휩쓸어 피해를 입힙니다. 원뿔의 바깥쪽 절반에 있는 적은 이동 속도가 느려지고 추가 피해를 입으며, 카밀의 체력을 회복시킵니다.",
+            "description": "카밀이 다리를 감아올려 휩쓸며 60/85/110/135/160 (+60% 추가 공격력)의 물리 피해를 입힙니다.\n바깥쪽 절반에서 맞은 적은 이동 속도가 80% 느려졌다가 2초에 걸쳐 원래대로 돌아오며, 추가로 최대 체력에 비례해 7/7.5/8/8.5/9% (+2.5% / 100 추가 공격력)의 물리 피해를 입습니다. 이때 카밀은 챔피언에게 입힌 추가 피해량의 100%만큼 체력을 회복합니다.",
+            "details": "대상이 에픽 정글 몬스터가 아닐 경우, 피해량이 50% 감소합니다.\n정글 몬스터의 경우 최대 체력 비례 피해는 300까지만 입힐 수 있습니다.",
+            "markup": "카밀이 다리를 감아올려 휩쓸며 <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>바깥쪽 절반에서 맞은 적은 이동 속도가 <number of=\"SlowPercentage\" unit=\"%\">80%</number> <status>느려졌다가</status> <number of=\"SlowDuration\">2</number>초에 걸쳐 원래대로 돌아오며, 추가로 <physicalDamage>최대 체력에 비례해 <number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+2.5% / 100 추가 공격력)</number>의 물리 피해</physicalDamage>를 입습니다. 이때 카밀은 <healing>챔피언에게 입힌 추가 피해량의 <number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number>만큼 체력</healing>을 회복합니다.",
+            "levelUp": [
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "피해량",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "적 최대 체력 비례 피해량",
+                    "text": "7/7.5/8/8.5/9%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "ADRequiredFor1PercentDamage": [
+                    40
+                ],
+                "ADRequiredTooltipOnly": [
+                    0.00025
+                ],
+                "BADRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BlastLength": [
+                    650
+                ],
+                "ChargeDuration": [
+                    0.75
+                ],
+                "ConeAngle": [
+                    35
+                ],
+                "MonsterDamageReduction": [
+                    50
+                ],
+                "OuterConeHealingRatio": [
+                    100
+                ],
+                "OuterConeMaxHPDamage": [
+                    0.07,
+                    0.075,
+                    0.08,
+                    0.085,
+                    0.09
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercentage": [
+                    80
+                ]
+            },
+            "formulas": {
+                "BaseDamageTotal": {
+                    "text": "60/85/110/135/160 (+60% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 추가 공격력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealthDamageCap": {
+                    "text": "300",
+                    "parts": [
+                        {
+                            "values": [
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "OuterEdgeTooltip": {
+                    "text": "7/7.5/8/8.5/9% (+2.5% / 100 추가 공격력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 추가 공격력",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRequiredTooltipOnly": [
+                            0.0003
+                        ]
+                    },
+                    "formulas": {
+                        "OuterEdgeTooltip": {
+                            "text": "7/7.5/8/8.5/9% (+3% / 100 추가 공격력)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085,
+                                        0.09
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 추가 공격력",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "카밀이 다리를 감아올려 휩쓸며 60/85/110/135/160 (+60% 추가 공격력)의 물리 피해를 입힙니다.\n바깥쪽 절반에서 맞은 적은 이동 속도가 80% 느려졌다가 2초에 걸쳐 원래대로 돌아오며, 추가로 최대 체력에 비례해 7/7.5/8/8.5/9% (+3% / 100 추가 공격력)의 물리 피해를 입습니다. 이때 카밀은 챔피언에게 입힌 추가 피해량의 100%만큼 체력을 회복합니다.",
+                    "markup": "카밀이 다리를 감아올려 휩쓸며 <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>바깥쪽 절반에서 맞은 적은 이동 속도가 <number of=\"SlowPercentage\" unit=\"%\">80%</number> <status>느려졌다가</status> <number of=\"SlowDuration\">2</number>초에 걸쳐 원래대로 돌아오며, 추가로 <physicalDamage>최대 체력에 비례해 <number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+3% / 100 추가 공격력)</number>의 물리 피해</physicalDamage>를 입습니다. 이때 카밀은 <healing>챔피언에게 입힌 추가 피해량의 <number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number>만큼 체력</healing>을 회복합니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CamilleE",
+            "name": "갈고리 발사",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 마나",
+            "range": [
+                800
+            ],
+            "summary": "카밀이 벽으로 자신을 끌어당겼다가 다시 도약해 착지 시 적 챔피언들을 기절시킵니다.",
+            "description": "카밀이 지형에 걸리는 갈고리를 발사해 1초 동안 자신을 지형으로 끌어당깁니다. 이 스킬은 재사용할 수 있습니다.\n재사용 시: 카밀이 지형으로부터 도약해 처음 마주치는 적 챔피언과 충돌합니다. 충돌 시 5초 동안 공격 속도가 40/45/50/55/60% 증가하고 주변 적에게 60/90/120/150/180 (+75% 추가 공격력)의 물리 피해를 입히며 적 챔피언을 0.75초 동안 기절시킵니다. 적 챔피언을 향해 도약할 경우 도약 거리가 두 배로 증가합니다.",
+            "markup": "카밀이 지형에 걸리는 갈고리를 발사해 1초 동안 자신을 지형으로 끌어당깁니다. 이 스킬은 <recast>재사용</recast>할 수 있습니다.<br><br><recast>재사용 시:</recast> 카밀이 지형으로부터 도약해 처음 마주치는 적 챔피언과 충돌합니다. 충돌 시 <number of=\"ASDuration\">5</number>초 동안 <attackSpeed>공격 속도가 <number of=\"ASBuff\" times=\"100\" unit=\"%\">40/45/50/55/60%</number></attackSpeed> 증가하고 주변 적에게 <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+75% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히며 적 챔피언을 <number of=\"KnockupDuration\">0.75</number>초 동안 <status>기절</status>시킵니다. 적 챔피언을 향해 도약할 경우 도약 거리가 두 배로 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "피해량",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "ASBuff": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BADRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "E2LongDashRange": [
+                    800
+                ],
+                "E2ShortDashRange": [
+                    400
+                ],
+                "ECollisionRange": [
+                    130
+                ],
+                "EMinionMonsterGhostDuration": [
+                    3
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "WallHangDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+75% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 추가 공격력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "CamilleELeftMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleEMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleERightMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CamilleR",
+            "name": "마법공학 최후통첩",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                475
+            ],
+            "summary": "카밀이 대상 챔피언에게 돌진해 일정 지역 내에 가둡니다. 대상에게 기본 공격 시 추가 마법 피해를 입힙니다.",
+            "description": "카밀이 잠시 대상으로 지정할 수 없게 되며 적 챔피언에게 도약해 2.5/3.25/4초 동안 어떤 방법으로도 탈출할 수 없도록 일정 지역 내에 가두고 정신 집중을 방해합니다. 근처의 다른 적은 뒤로 밀려납니다. 갇힌 적에 대한 카밀의 기본 공격은 대상 현재 체력의 4/6/8%에 해당하는 마법 피해를 추가로 입힙니다.",
+            "details": "카밀이 해당 지역을 벗어나면 스킬 효과가 끝납니다.",
+            "markup": "카밀이 잠시 대상으로 지정할 수 없게 되며 적 챔피언에게 도약해 <number of=\"RDuration\">2.5/3.25/4</number>초 동안 어떤 방법으로도 탈출할 수 없도록 일정 지역 내에 가두고 정신 집중을 방해합니다. 근처의 다른 적은 <status>뒤로 밀려납니다</status>. 갇힌 적에 대한 카밀의 기본 공격은 <magicDamage>대상 현재 체력의 <number of=\"RPercentCurrentHPDamage\" unit=\"%\">4/6/8%</number>에 해당하는 마법 피해</magicDamage>를 추가로 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "적 현재 체력 비례 피해량",
+                    "text": "4/6/8%"
+                },
+                {
+                    "name": "지속시간",
+                    "text": "2.5/3.25/4"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RCircleRadius": [
+                    425
+                ],
+                "RDuration": [
+                    2.5,
+                    3.25,
+                    4
+                ],
+                "ROnHitDamage": [
+                    0
+                ],
+                "RPercentCurrentHPDamage": [
+                    4,
+                    6,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "다이브",
+        "결투가"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02267
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CamilleBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.552,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "CamilleCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack3",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

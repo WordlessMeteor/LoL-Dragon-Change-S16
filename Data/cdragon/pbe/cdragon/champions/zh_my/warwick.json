@@ -1,0 +1,755 @@
+{
+    "id": 19,
+    "alias": "Warwick",
+    "name": "沃维克",
+    "title": "嗜血狂怒",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.4,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 99,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "WarwickP",
+            "name": "永恒饥渴",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickp.png",
+            "ranks": 1,
+            "summary": "沃维克的基本攻击造成额外魔法伤害。如果沃维克的生命低于一半，还会吸取等量的生命。如果沃维克的生命值低于四分之一，吸取量变为三倍。",
+            "description": "沃维克的普攻造成额外 6–55 (等级 1–18) (+10% 法术强度) (+15% 额外攻击力) 命中魔法伤害。\n如果沃维克的生命低于 50%，他也会治愈等同于 100% 永恒饥渴造成伤害的生命。如果沃维克的生命低于 25%，治愈量将提升至 250% 造成伤害。",
+            "markup": "沃维克的普攻造成额外 <magicDamage><number of=\"OnHitDamage\">6–55 (等级 1–18) (+10% 法术强度) (+15% 额外攻击力)</number> 命中魔法伤害</magicDamage>。<br><br>如果沃维克的生命低于 <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number>，他也会治愈等同于 <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> <keywordMajor>永恒饥渴</keywordMajor>造成伤害的生命</healing>。如果沃维克的生命低于 <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number>，治愈量将提升至 <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">250%</number> 造成伤害</healing>。",
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "APRatio": [
+                    0.1
+                ],
+                "EmpoweredHealingRatio": [
+                    2.5
+                ],
+                "EmpoweredHealingThreshold": [
+                    0.25
+                ],
+                "HealingRatio": [
+                    1
+                ],
+                "HealingThreshold": [
+                    0.5
+                ],
+                "HealthRestoreSlushTime": [
+                    1.55
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "6–55 (等级 1–18) (+10% 法术强度) (+15% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                8.88235,
+                                11.7647,
+                                14.6471,
+                                17.5294,
+                                20.4118,
+                                23.2941,
+                                26.1765,
+                                29.0588,
+                                31.9412,
+                                34.8235,
+                                37.7059,
+                                40.5882,
+                                43.4706,
+                                46.3529,
+                                49.2353,
+                                52.1176,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% 额外攻击力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EmpoweredHealingRatio": [
+                            3
+                        ]
+                    },
+                    "description": "沃维克的普攻造成额外 6–55 (等级 1–18) (+10% 法术强度) (+15% 额外攻击力) 命中魔法伤害。\n如果沃维克的生命低于 50%，他也会治愈等同于 100% 永恒饥渴造成伤害的生命。如果沃维克的生命低于 25%，治愈量将提升至 300% 造成伤害。",
+                    "markup": "沃维克的普攻造成额外 <magicDamage><number of=\"OnHitDamage\">6–55 (等级 1–18) (+10% 法术强度) (+15% 额外攻击力)</number> 命中魔法伤害</magicDamage>。<br><br>如果沃维克的生命低于 <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number>，他也会治愈等同于 <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> <keywordMajor>永恒饥渴</keywordMajor>造成伤害的生命</healing>。如果沃维克的生命低于 <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number>，治愈量将提升至 <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">300%</number> 造成伤害</healing>。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "WarwickQ",
+            "name": "猛兽狂颚",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 魔力",
+            "range": [
+                365
+            ],
+            "summary": "沃维克向前突进并啃咬目标，造成基于目标最大生命值的伤害并吸取生命。",
+            "description": "点击：沃维克向前突进，造成120% 攻击力 (+100% 法术强度)外加6/7/8/9/10%目标最大生命值的魔法伤害，并获得相当于造成伤害25/37.5/50/62.5/75%的治疗效果。\n长按：沃维克猛扑并用利齿钳住目标，跃到目标身后。钳住目标时，沃维克会跟随目标移动。松开后，他会造成等量伤害和治疗效果。",
+            "details": "此技能附加命中及普攻命中效果，且无法造成暴击。\n在紧咬目标时，沃维克会免疫控场效果。",
+            "markup": "<tap>点击：</tap>沃维克向前突进，造成<magicDamage><number of=\"BaseBiteDamage\">120% 攻击力 (+100% 法术强度)</number>外加<number of=\"TargetPercentHPDamage\" unit=\"%\">6/7/8/9/10%</number>目标最大生命值的魔法伤害</magicDamage>，并获得<healing>相当于造成伤害<number of=\"LifestealPercent\" unit=\"%\">25/37.5/50/62.5/75%</number>的治疗效果</healing>。<br><br><hold>长按：</hold>沃维克猛扑并用利齿钳住目标，跃到目标身后。钳住目标时，沃维克会跟随目标移动。松开后，他会造成等量伤害和治疗效果。",
+            "levelUp": [
+                {
+                    "name": "治愈",
+                    "text": "25/37.5/50/62.5/75%"
+                },
+                {
+                    "name": "%生命值伤害",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BiteZoneLength": [
+                    450
+                ],
+                "CheatLength": [
+                    200
+                ],
+                "CheatLengthMoveBlock": [
+                    300
+                ],
+                "HPDamageCap": [
+                    150,
+                    165,
+                    180,
+                    195,
+                    210
+                ],
+                "LifestealPercent": [
+                    25,
+                    37.5,
+                    50,
+                    62.5,
+                    75
+                ],
+                "QCastRangeOverride": [
+                    425
+                ],
+                "TargetPercentHPDamage": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "120% 攻击力 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% 攻击力",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.5
+            ],
+            "castRange": [
+                365
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "WarwickW",
+            "name": "血迹猎踪",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickw.png",
+            "ranks": 5,
+            "cooldown": [
+                80,
+                70,
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 魔力",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                3
+            ],
+            "range": [
+                4000
+            ],
+            "summary": "沃维克察觉生命值低于50%的敌人，向敌人移动时获得额外移速，攻击目标时获得额外攻速。敌人生命值低于25%时，沃维克进入狂暴状态，加成效果提升为3倍。",
+            "description": "被动：沃维克可以感知到生命值低于50%的敌方英雄，朝他们移动时获得35/42.5/50/57.5/65%移动速度。对生命值低于50%的敌人进行施法或普攻时，获得70/80/90/100/110%攻击速度。当敌人的生命值低于25%时，这些加成会提升至200%。\n主动：沃维克可以暂时感知到所有敌人，并在对抗距离最近的敌人时获得这个技能的被动效果，持续8秒，无论该目标有多少生命值。如果未发现敌方英雄，则此技能的冷却时间减少30%。",
+            "details": "沃维克只能被动感知因受友军攻击而生命值低于50%的敌人。",
+            "markup": "<spellPassive>被动：</spellPassive>沃维克可以感知到生命值低于50%的敌方英雄，朝他们移动时获得<speed><number of=\"PassiveMSBonus\" unit=\"%\">35/42.5/50/57.5/65%</number>移动速度</speed>。对生命值低于50%的敌人进行施法或普攻时，获得<speed><number of=\"PassiveASBonus\" unit=\"%\">70/80/90/100/110%</number>攻击速度</speed>。当敌人的生命值低于25%时，这些加成会提升至200%。<br><br><spellActive>主动：</spellActive>沃维克可以暂时感知到所有敌人，并在对抗距离最近的敌人时获得这个技能的被动效果，持续8秒，无论该目标有多少生命值。如果未发现敌方英雄，则此技能的冷却时间减少30%。",
+            "levelUp": [
+                {
+                    "name": "移动速度",
+                    "text": "35/42.5/50/57.5/65%"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "70/80/90/100/110%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "80/70/60/50/40"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "Duration": [
+                    8
+                ],
+                "FirstHPThreshold": [
+                    0.5
+                ],
+                "MSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "MoveSpeedBonus": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "NoTargetCDReduction": [
+                    0.7
+                ],
+                "PassiveASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "PassiveASDuration": [
+                    1.25
+                ],
+                "PassiveMSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "SecondHPThreshold": [
+                    0.25
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                4000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WarwickE",
+            "name": "本能怒嚎",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwicke.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                375
+            ],
+            "summary": "沃维克在 2.5 秒内受到的伤害降低。持续时间结束，或是重启技能时他会嚎叫，让周遭的敌方溃逃 1 秒。",
+            "description": "沃维克获得35/40/45/50/55%伤害减免，持续2.75秒。效果结束后，沃维克发出嚎叫，恐惧附近的敌人1秒。沃维克可以再次施放来提前结束该技能。",
+            "markup": "沃维克获得<number of=\"DRAmount\" unit=\"%\">35/40/45/50/55%</number>伤害减免，持续<number of=\"DRDuration\">2.75</number>秒。效果结束后，沃维克发出嚎叫，<status>恐惧</status>附近的敌人<number of=\"FearDuration\">1</number>秒。沃维克可以<recast>再次施放</recast>来提前结束该技能。",
+            "levelUp": [
+                {
+                    "name": "伤害减免",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "DRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "DRDuration": [
+                    2.75
+                ],
+                "DRDurationTooltipOnly": [
+                    2.5
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "RecastDelay": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DRAmount": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "沃维克获得40/45/50/55/60%伤害减免，持续2.75秒。效果结束后，沃维克发出嚎叫，恐惧附近的敌人1秒。沃维克可以再次施放来提前结束该技能。",
+                    "markup": "沃维克获得<number of=\"DRAmount\" unit=\"%\">40/45/50/55/60%</number>伤害减免，持续<number of=\"DRDuration\">2.75</number>秒。效果结束后，沃维克发出嚎叫，<status>恐惧</status>附近的敌人<number of=\"FearDuration\">1</number>秒。沃维克可以<recast>再次施放</recast>来提前结束该技能。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                375
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "WarwickR",
+            "name": "无尽束缚",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "沃维克扑向前方（扑击距离会随着额外移动速度叠加），压制他第一位碰触的英雄 1.5 秒。",
+            "description": "沃维克进行长距离的飞扑，飞扑距离会随着他的移动速度提升，压制碰撞的第一名敌方英雄，同时进入 1.5 秒的吟唱状态。在此期间他会普攻该英雄 3 次，造成 175/350/525 (+167% 额外攻击力) 魔法伤害。沃维克会治愈等同于吟唱期间所有造成伤害 100% 的生命。",
+            "details": "此技能附加命中及普攻命中效果，且无法造成暴击。\n此技能会 击倒 敌人。",
+            "markup": "沃维克进行长距离的飞扑，飞扑距离会随着他的<speed>移动速度</speed>提升，<status>压制</status>碰撞的第一名敌方英雄，同时进入 <number of=\"RDuration\">1.5</number> 秒的吟唱状态。在此期间他会普攻该英雄 3 次，造成 <magicDamage><number of=\"DamageCumulative\">175/350/525 (+167% 额外攻击力)</number> 魔法伤害</magicDamage>。沃维克会<healing>治愈等同于吟唱期间所有造成伤害 100% 的生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "110/90/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCumulative": {
+                    "text": "175/350/525 (+167% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "167% 额外攻击力",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "自我治疗",
+        "决斗型"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01581
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

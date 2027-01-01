@@ -1,0 +1,1359 @@
+{
+    "id": 799,
+    "alias": "Ambessa",
+    "name": "Ambessa",
+    "title": "Válečná matriarcha",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/799.png",
+    "resource": "Energie",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.9,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmbessaPassive",
+            "name": "Chrtí krok",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_passive.png",
+            "ranks": 1,
+            "range": [
+                350
+            ],
+            "summary": "Když Ambessa dostane během sesílání schopnosti příkaz k útoku či přesunu, po seslání popoběhne na krátkou vzdálenost. Její příští útok získá bonus k dosahu, poškození a rychlosti útoků a vrátí jí energii.",
+            "description": "Když Ambessa sesílá schopnost a obdrží zároveň příkaz k přesunu nebo útoku, po dokončení sesílání popoběhne daným směrem.\nKaždá iniciace seslání jí poskytne na 4 sek. jedno nabití (maximálně: 3). Pokud má Ambessa k dispozici nějaké nabití, získává 75 k dosahu útoků a 50% k rychlosti útoků. Útoky spotřebují jedno nabití, čímž způsobí 5–25 (Úroveň 1–18) (+20% bonusového ÚP) bodů fyzického poškození a obnoví 40/55/70 (Úroveň 1/7/13) energie.",
+            "details": "Příkazy vydané během sesílání nebo působení schopností či útoků se ukládají. Jakmile schopnost nebo útok doběhnou do konce, vykoná se naposledy vydaný příkaz. Přípravu nabitých útoků nelze zrušit. Pokud vydáš příkaz k zastavení poté, co byl během sesílání schopnosti vydán příkaz k útoku, Ambessin přeběh se zruší, ale příkaz k útoku zůstane zachován, je-li cíl v jeho dosahu.",
+            "markup": "Když Ambessa sesílá schopnost a obdrží zároveň příkaz k přesunu nebo útoku, po dokončení sesílání popoběhne daným směrem.<br><br>Každá iniciace seslání jí poskytne na <number of=\"Attack_Buff_Duration\">4</number> sek. jedno nabití (maximálně: <number of=\"Attack_Buff_Max_Stacks\">3</number>). Pokud má Ambessa k dispozici nějaké nabití, získává <attention><number of=\"Attack_Range_Amount\">75</number>  k dosahu útoků</attention> a <attackSpeed><number of=\"Calc_Attack_Speed\" times=\"100\" unit=\"%\">50%</number>  k rychlosti útoků</attackSpeed>. Útoky spotřebují jedno nabití, čímž způsobí <physicalDamage><number of=\"Calc_OnHit_Damage_Flat\">5–25 (Úroveň 1–18) (+20% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a obnoví <keywordMajor><number of=\"Calc_OnHit_Energy_Refund\">40/55/70 (Úroveň 1/7/13)</number> energie</keywordMajor>.",
+            "values": {
+                "Attack_Buff_Duration": [
+                    4
+                ],
+                "Attack_Buff_Max_Stacks": [
+                    3
+                ],
+                "Attack_Range_Amount": [
+                    75
+                ],
+                "Attack_Range_Total": [
+                    200
+                ],
+                "Attack_Speed": [
+                    0.5
+                ],
+                "Buffer_Dash_Distance": [
+                    350
+                ],
+                "Buffer_Dash_Forgiveness_Window": [
+                    0.275
+                ],
+                "Buffer_Dash_Min_Distance": [
+                    175
+                ],
+                "Buffer_Dash_Time": [
+                    0.3
+                ],
+                "Buffer_Dash_W_Forgiveness_Window": [
+                    0.25
+                ],
+                "Buffer_Dash_Wall_Forgiveness": [
+                    500
+                ]
+            },
+            "formulas": {
+                "Calc_Attack_Speed": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Damage_Flat": {
+                    "text": "5–25 (Úroveň 1–18) (+20% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bonusového ÚP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Energy_Refund": {
+                    "text": "40/55/70 (Úroveň 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70
+                            ]
+                        }
+                    ]
+                },
+                "{01a5d393}": {
+                    "text": "10–50 (Úroveň 1–18) (+40% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "by": "bonus ad*crit damage",
+                            "text": "40% bonusového ÚP",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10–50 (Úroveň 1–18)",
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "770/830/890/950 (Úroveň 1/6/11/16) (+100% rychlosti pohybu)",
+                    "parts": [
+                        {
+                            "levels": [
+                                770,
+                                770,
+                                770,
+                                770,
+                                770,
+                                830,
+                                830,
+                                830,
+                                830,
+                                830,
+                                890,
+                                890,
+                                890,
+                                890,
+                                890,
+                                950,
+                                950,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% rychlosti pohybu",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{d87d470b}": {
+                    "text": "0",
+                    "parts": []
+                }
+            },
+            "castRange": [
+                350
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AmbessaQ",
+            "name": "Lstivý švih / Rozpolcení",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Energie",
+            "range": [
+                650
+            ],
+            "summary": "Ambessa máchne v půlkruhu před sebou svými dvěma dračími chrty a nepřátelům zasaženým čepelemi způsobí bonusové poškození. Když zasáhne nepřítele, její příští seslání této schopnosti se na krátkou chvíli promění, takže svými dvěma dračími chrty udeří v přímce před sebou, čímž způsobí bonusové poškození prvnímu zasaženému nepříteli.",
+            "description": "Lstivý švih: Ambessa před sebou máchne svými čepelemi a nepřátelům, které zasáhne okraj oblouku, způsobí fyzické poškození ve výši 40/60/80/100/120 (+60% bonusového ÚP) bodů + 4/4.5/5/5.5/6% (+3% / 100 bonusového ÚP) maximálního zdraví. Všichni ostatní protivníci utrpí 50% bodů poškození. Pokud zasáhne alespoň jednoho nepřítele, připraví si Rozpolcení.\nRozpolcení: Ambessa udeří svými zbraněmi do země a prvnímu zasaženému nepříteli tak způsobí znovu fyzické poškození ve výši 50/75/100/125/150 (+90% bonusového ÚP) bodů + 4/4.5/5/5.5/6% (+4% / 100 bonusového ÚP) maximálního zdraví. Všichni ostatní protivníci utrpí 50% bodů poškození.",
+            "details": "Příšerám je způsobováno dodatečných 75 bodů fyzického poškození.\nPoškození odvíjející se od procenta maximálního zdraví nemůže u příšer překročit hodnotu 100–300 (Úroveň 1–18) bodů.",
+            "markup": "<spellActive>Lstivý švih</spellActive>: Ambessa před sebou máchne svými čepelemi a nepřátelům, které zasáhne okraj oblouku, způsobí <physicalDamage>fyzické poškození ve výši <number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+60% bonusového ÚP)</number> bodů + <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+3% / 100 bonusového ÚP)</number> maximálního zdraví</physicalDamage>. Všichni ostatní protivníci utrpí <number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> bodů poškození. Pokud zasáhne alespoň jednoho nepřítele, připraví si <spellActive>Rozpolcení</spellActive>.<br><br><spellActive>Rozpolcení</spellActive>: Ambessa udeří svými zbraněmi do země a prvnímu zasaženému nepříteli tak způsobí znovu <physicalDamage>fyzické poškození ve výši <number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+90% bonusového ÚP)</number> bodů + <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+4% / 100 bonusového ÚP)</number> maximálního zdraví</physicalDamage>. Všichni ostatní protivníci utrpí <number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> bodů poškození.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Lstivý švih | Poškození",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Lstivý švih | Poškození dle maximálního zdraví",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "Rozpolcení | Poškození",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Rozpolcení | Poškození dle maximálního zdraví",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "Damage_1_BAD_Ratio": [
+                    0.6
+                ],
+                "Damage_1_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Damage_1_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_1_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Damage_2_BAD_Ratio": [
+                    0.9
+                ],
+                "Damage_2_Base": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Damage_2_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_2_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Swap_Duration": [
+                    4
+                ],
+                "Swap_Static_Cooldown": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_1_Max": {
+                    "text": "40/60/80/100/120 (+60% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bonusového ÚP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+3% / 100 bonusového ÚP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 bonusového ÚP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Max": {
+                    "text": "50/75/100/125/150 (+90% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bonusového ÚP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+4% / 100 bonusového ÚP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 bonusového ÚP",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Flat_Bonus": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Percent_Cap": {
+                    "text": "100–300 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "{1442dbe0}": {
+                    "text": "2/2.25/2.5/2.75/3% (+2% / 100 bonusového ÚP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 bonusového ÚP",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "{17768f39}": {
+                    "text": "2/2.25/2.5/2.75/3% (+1.5% / 100 bonusového ÚP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.5% / 100 bonusového ÚP",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "{3ce89b9e}": {
+                    "text": "25/37.5/50/62.5/75 (+45% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                37.5,
+                                50,
+                                62.5,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% bonusového ÚP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{a7907b77}": {
+                    "text": "20/30/40/50/60 (+30% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% bonusového ÚP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage_1_BAD_Ratio": [
+                            0.45
+                        ],
+                        "Damage_1_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ],
+                        "Damage_2_BAD_Ratio": [
+                            0.7
+                        ],
+                        "Damage_2_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage_1_Max": {
+                            "text": "40/60/80/100/120 (+45% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "45% bonusového ÚP",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_1_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+3% / 100 bonusového ÚP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 bonusového ÚP",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Max": {
+                            "text": "50/75/100/125/150 (+70% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% bonusového ÚP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+4% / 100 bonusového ÚP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "4% / 100 bonusového ÚP",
+                                    "values": [
+                                        0.0004
+                                    ]
+                                }
+                            ]
+                        },
+                        "{1442dbe0}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+2% / 100 bonusového ÚP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 bonusového ÚP",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "{17768f39}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+1.5% / 100 bonusového ÚP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 bonusového ÚP",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "{3ce89b9e}": {
+                            "text": "25/37.5/50/62.5/75 (+35% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        37.5,
+                                        50,
+                                        62.5,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% bonusového ÚP",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a7907b77}": {
+                            "text": "20/30/40/50/60 (+22.5% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "22.5% bonusového ÚP",
+                                    "values": [
+                                        0.225
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lstivý švih: Ambessa před sebou máchne svými čepelemi a nepřátelům, které zasáhne okraj oblouku, způsobí fyzické poškození ve výši 40/60/80/100/120 (+45% bonusového ÚP) bodů + 2/2.75/3.5/4.25/5% (+3% / 100 bonusového ÚP) maximálního zdraví. Všichni ostatní protivníci utrpí 50% bodů poškození. Pokud zasáhne alespoň jednoho nepřítele, připraví si Rozpolcení.\nRozpolcení: Ambessa udeří svými zbraněmi do země a prvnímu zasaženému nepříteli tak způsobí znovu fyzické poškození ve výši 50/75/100/125/150 (+70% bonusového ÚP) bodů + 2/2.75/3.5/4.25/5% (+4% / 100 bonusového ÚP) maximálního zdraví. Všichni ostatní protivníci utrpí 50% bodů poškození.",
+                    "markup": "<spellActive>Lstivý švih</spellActive>: Ambessa před sebou máchne svými čepelemi a nepřátelům, které zasáhne okraj oblouku, způsobí <physicalDamage>fyzické poškození ve výši <number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+45% bonusového ÚP)</number> bodů + <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+3% / 100 bonusového ÚP)</number> maximálního zdraví</physicalDamage>. Všichni ostatní protivníci utrpí <number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> bodů poškození. Pokud zasáhne alespoň jednoho nepřítele, připraví si <spellActive>Rozpolcení</spellActive>.<br><br><spellActive>Rozpolcení</spellActive>: Ambessa udeří svými zbraněmi do země a prvnímu zasaženému nepříteli tak způsobí znovu <physicalDamage>fyzické poškození ve výši <number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+70% bonusového ÚP)</number> bodů + <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+4% / 100 bonusového ÚP)</number> maximálního zdraví</physicalDamage>. Všichni ostatní protivníci utrpí <number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> bodů poškození."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AmbessaW",
+            "name": "Zamítnutí",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Energie",
+            "range": [
+                325
+            ],
+            "summary": "Ambessa získá štít, nakrátko se zapře a pak udeří do země, čímž poškodí okolní nepřátele. Pokud během zapření zablokuje jakékoliv poškození kromě od poskoků, způsobí tato schopnost zvýšené poškození.",
+            "description": "Ambessa získá na 1.5 sek. štít o síle 50–320 (Úroveň 1–18) (+150% bonusového ÚP) bodů a na 0.5 sek. se zapře. Poté udeří do země a způsobí tak okolním nepřátelům 50/75/100/125/150 (+50% bonusového ÚP) bodů fyzického poškození. Pokud zapřením zablokovala poškození od nepřátelského šampiona, velké příšery nebo budovy, zvyšuje se tato hodnota na 75/112.5/150/187.5/225 (+75% bonusového ÚP) bodů fyzického poškození.",
+            "markup": "Ambessa získá na <number of=\"Shield_Duration\">1.5</number> sek. <shield>štít o síle <number of=\"Calc_Shield\">50–320 (Úroveň 1–18) (+150% bonusového ÚP)</number> bodů</shield> a na <number of=\"Buff_Duration\">0.5</number> sek. se zapře. Poté udeří do země a způsobí tak okolním nepřátelům <physicalDamage><number of=\"Calc_Damage_Low\">50/75/100/125/150 (+50% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>. Pokud zapřením zablokovala poškození od nepřátelského šampiona, velké příšery nebo budovy, zvyšuje se tato hodnota na <physicalDamage><number of=\"Calc_Damage_High\">75/112.5/150/187.5/225 (+75% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Buff_Duration": [
+                    0.5
+                ],
+                "DamageADRatio": [
+                    0.5
+                ],
+                "Dash_Delay": [
+                    0.225
+                ],
+                "HighDamageMultiplier": [
+                    1.5
+                ],
+                "Shield_Duration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_High": {
+                    "text": "75/112.5/150/187.5/225 (+75% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% bonusového ÚP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Low": {
+                    "text": "50/75/100/125/150 (+50% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonusového ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield": {
+                    "text": "50–320 (Úroveň 1–18) (+150% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65.8824,
+                                81.7647,
+                                97.6471,
+                                113.529,
+                                129.412,
+                                145.294,
+                                161.176,
+                                177.059,
+                                192.941,
+                                208.824,
+                                224.706,
+                                240.588,
+                                256.471,
+                                272.353,
+                                288.235,
+                                304.118,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% bonusového ÚP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AmbessaE",
+            "name": "Rozsápání",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Energie",
+            "range": [
+                325
+            ],
+            "summary": "Ambessa máchne svými dvěma dračími chrty kolem sebe, čímž poškodí a zpomalí okolní nepřátele. Pokud během této schopnosti zahájí Chrtí krok, udeří na konci popoběhnutí podruhé.",
+            "description": "Ambessa kolem sebe máchne řetězy, nepřátelům tak způsobí 40/60/80/100/120 (+50% bonusového ÚP) bodů fyzického poškození a zpomalí je o 99%, tento postih během 1 sek. postupně odeznívá. Pokud tato schopnost aktivuje efekt Chrtí krok, zopakuje se pak tento úder ještě jednou.",
+            "markup": "Ambessa kolem sebe máchne řetězy, nepřátelům tak způsobí <physicalDamage><number of=\"Calc_Damage_Flat\">40/60/80/100/120 (+50% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a <status>zpomalí</status> je o <status><number of=\"Slow_Amount\" times=\"100\" unit=\"%\">99%</number></status>, tento postih během <number of=\"Slow_Duration\">1</number> sek. postupně odeznívá. Pokud tato schopnost aktivuje efekt <spellName>Chrtí krok</spellName>, zopakuje se pak tento úder ještě jednou.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "Damage_Flat_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Slow_Amount": [
+                    0.99
+                ],
+                "Slow_Duration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_Flat": {
+                    "text": "40/60/80/100/120 (+50% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonusového ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.225,
+            "castRange": [
+                325
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AmbessaR",
+            "name": "Veřejná poprava",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                1250
+            ],
+            "summary": "Ambessa se teleportuje k nejvzdálenějšímu nepříteli ve zvolené přímce, a jakmile se u něj objeví, potlačí ho. Pak nepřítele zarazí do země, čímž mu způsobí poškození a omráčení.",
+            "description": "Pasivní efekt: Ambessa získá 10/20/30% k průraznosti brněním a její schopnosti ji léčí ve výši 15/17.5/20% (+50% × léčení útoky) způsobeného poškození.\nAktivace: Ambessa se stane nezastavitelnou a přenese se k nejvzdálenějšímu nepřátelskému šampionovi v řadě, potlačí cíl na 0.75 sek. a poté ho zarazí do země, čímž mu způsobí 150/250/350 (+80% bonusového ÚP) bodů fyzického poškození a na 0.4 sek. ho omráčí.",
+            "details": "Při použití proti poskokům má léčení 25% účinnost, proti příšerám je účinnost 25%.",
+            "markup": "<spellPassive>Pasivní efekt</spellPassive>: Ambessa získá <armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">10/20/30%</number> k  průraznosti brněním</armorPen> a její schopnosti <healing>ji léčí ve výši <number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × léčení útoky)</number> způsobeného poškození</healing>.<br><br><spellActive>Aktivace</spellActive>: Ambessa se stane <attention>nezastavitelnou</attention> a přenese se k nejvzdálenějšímu nepřátelskému šampionovi v řadě, <status>potlačí</status> cíl na <number of=\"Suppress_Duration\">0.75</number> sek. a poté ho zarazí do země, čímž mu způsobí <physicalDamage><number of=\"Calc_Damage\">150/250/350 (+80% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a na <number of=\"Stun_Duration\">0.4</number> sek. ho <status>omráčí</status>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Průraznost brněním",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "Léčení",
+                    "text": "15/17.5/20%"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "Armor_Penetration": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Omnivamp": [
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "Omnivamp_LifeStealScaling": [
+                    0.5
+                ],
+                "Omnivamp_MinionMod": [
+                    0.25
+                ],
+                "Omnivamp_MonsterMod": [
+                    0.25
+                ],
+                "Stun_Duration": [
+                    0.4
+                ],
+                "Suppress_Duration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Calc_Damage": {
+                    "text": "150/250/350 (+80% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% bonusového ÚP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Omnivamp": {
+                    "text": "15/17.5/20% (+50% × léčení útoky)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "life steal",
+                            "text": "50% × léčení útoky",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ],
+                        "Armor_Penetration": [
+                            0.075,
+                            0.15,
+                            0.225
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage": {
+                            "text": "150/250/350 (+70% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% bonusového ÚP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Ambessa získá 7.5/15/22.5% k průraznosti brněním a její schopnosti ji léčí ve výši 15/17.5/20% (+50% × léčení útoky) způsobeného poškození.\nAktivace: Ambessa se stane nezastavitelnou a přenese se k nejvzdálenějšímu nepřátelskému šampionovi v řadě, potlačí cíl na 0.75 sek. a poté ho zarazí do země, čímž mu způsobí 150/250/350 (+70% bonusového ÚP) bodů fyzického poškození a na 0.4 sek. ho omráčí.",
+                    "markup": "<spellPassive>Pasivní efekt</spellPassive>: Ambessa získá <armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">7.5/15/22.5%</number> k  průraznosti brněním</armorPen> a její schopnosti <healing>ji léčí ve výši <number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × léčení útoky)</number> způsobeného poškození</healing>.<br><br><spellActive>Aktivace</spellActive>: Ambessa se stane <attention>nezastavitelnou</attention> a přenese se k nejvzdálenějšímu nepřátelskému šampionovi v řadě, <status>potlačí</status> cíl na <number of=\"Suppress_Duration\">0.75</number> sek. a poté ho zarazí do země, čímž mu způsobí <physicalDamage><number of=\"Calc_Damage\">150/250/350 (+70% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a na <number of=\"Stun_Duration\">0.4</number> sek. ho <status>omráčí</status>."
+                }
+            },
+            "castTime": 0.7,
+            "castRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilní",
+        "Výpady"
+    ],
+    "since": "14.22",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0204
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmbessaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,708 @@
+{
+    "id": 60044,
+    "alias": "Jade_Taric",
+    "name": "Taric",
+    "title": "El Caballero de las Gemas",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60044.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 23.7,
+        "armorPerLevel": 3.2,
+        "attackDamage": 55.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.02,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 558,
+        "healthPerLevel": 90,
+        "healthRegen": 1.52,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 311,
+        "manaPerLevel": 56,
+        "manaRegen": 0.9,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TaricPassive",
+            "name": "Joyería",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_gemcraft.png",
+            "ranks": 1,
+            "summary": "A Taric le encanta incrustar gemas mágicas en las armas, lo que provoca que sus ataques básicos inflijan daño mágico adicional según su maná máximo.",
+            "description": "Los ataques básicos de Taric infligen 2% maná máximo de daño mágico adicional. Inflige 4% maná máximo de daño mágico a campeones.",
+            "markup": "<mainText>Los ataques básicos de Taric infligen <magicDamage><number of=\"{0f379d64}\">2% maná máximo</number> de daño mágico adicional</magicDamage>. Inflige <magicDamage><number of=\"{321779cc}\">4% maná máximo</number> de daño mágico</magicDamage> a campeones.</mainText>",
+            "values": {
+                "ChampionRatioTT": [
+                    0.04
+                ],
+                "RatioTT": [
+                    0.02
+                ]
+            },
+            "formulas": {
+                "{0f379d64}": {
+                    "text": "2% maná máximo",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% maná máximo",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{321779cc}": {
+                    "text": "4% maná máximo",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "4% maná máximo",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TaricQ",
+            "name": "Imbuir",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_imbue.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                80,
+                95,
+                110,
+                125,
+                140
+            ],
+            "costText": "80/95/110/125/140 Maná",
+            "recharge": [
+                15
+            ],
+            "range": [
+                750
+            ],
+            "summary": "Taric invoca energía terrenal para curarse a sí mismo y a un aliado. Esta curación es más potente cuando Taric solo se cura a sí mismo. Además, los ataques básicos de Taric reducen el enfriamiento de Imbuir.",
+            "description": "Taric invoca energía terrenal, lo que le restaura 60/100/140/180/220 (+60% PH) de Vida a un aliado y a sí mismo. Si se elige a sí mismo como objetivo, aumenta la curación a 84/140/196/252/308 (+84% PH) de Vida.\nLos ataques básicos de Taric reducen el enfriamiento de Imbuir 1 seg (3 seg si el objetivo es un campeón enemigo).",
+            "markup": "Taric invoca energía terrenal, lo que le restaura <healing><number of=\"HealAmount\">60/100/140/180/220 (+60% PH)</number> de Vida</healing> a un aliado y a sí mismo. Si se elige a sí mismo como objetivo, aumenta la curación a <healing><number of=\"{41769c81}\">84/140/196/252/308 (+84% PH)</number> de Vida</healing>.<br><br>Los ataques básicos de Taric reducen el enfriamiento de <spellName>Imbuir</spellName> <number of=\"BasicAttackCooldownReduction\">1</number> seg (<number of=\"ChampionBasicAttackCooldownReduction\">3</number> seg si el objetivo es un campeón enemigo).",
+            "levelUp": [
+                {
+                    "name": "Curación",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseHeal": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BasicAttackCooldownReduction": [
+                    1
+                ],
+                "ChampionBasicAttackCooldownReduction": [
+                    3
+                ],
+                "SelfCastHealMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "60/100/140/180/220 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{41769c81}": {
+                    "text": "84/140/196/252/308 (+84% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                84,
+                                140,
+                                196,
+                                252,
+                                308
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "84% PH",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TaricW",
+            "name": "Fragmentación",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_shatter.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "summary": "Taric se protege con un aura acorazante que aumenta su armadura y la de los campeones aliados cercanos. Puede elegir fragmentar las rocas encantadas que lo rodean para infligir daño y reducir la armadura de los enemigos cercanos a costa de parte de su armadura por un breve lapso de tiempo.",
+            "description": "Pasiva: Las gemas de Taric aumentan su Armadura en 10/15/20/25/30. Además, los campeones aliados cercanos obtienen 10% armadura de Armadura (10% de la Armadura de Taric).\nActiva: Taric hace añicos su armadura, lo que inflige 50/90/130/170/210 (+60% PH) (+20% armadura) de daño mágico a los enemigos cercanos y les reduce 10/15/20/25/30 de Armadura durante 4 seg. Taric pierde 10/15/20/25/30 de Armadura mientras Fragmentación está en enfriamiento.",
+            "markup": "<spellPassive>Pasiva: </spellPassive>Las gemas de Taric aumentan su <scaleArmor>Armadura en <number of=\"ArmorBonus\">10/15/20/25/30</number></scaleArmor>. Además, los campeones aliados cercanos obtienen <scaleArmor><number of=\"{6d035af7}\">10% armadura</number> de Armadura</scaleArmor> (<number of=\"ArmorBonusCoefficient\" times=\"100\" unit=\"%\">10%</number> de la Armadura de Taric).<br><br><spellActive>Activa: </spellActive>Taric hace añicos su armadura, lo que inflige <magicDamage><number of=\"TotalDamage\">50/90/130/170/210 (+60% PH) (+20% armadura)</number> de daño mágico</magicDamage> a los enemigos cercanos y les reduce <scaleArmor><number of=\"ArmorShred\" times=\"-1\">10/15/20/25/30</number> de Armadura</scaleArmor> durante <number of=\"ArmorShredDuration\">4</number> seg. Taric pierde <scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number> de Armadura</scaleArmor> mientras <spellName>Fragmentación</spellName> está en enfriamiento.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Bonificación de Armadura",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Reducción de armadura",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "ArmorBonus": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ArmorBonusCoefficient": [
+                    0.1
+                ],
+                "ArmorRatio": [
+                    0.2
+                ],
+                "ArmorShred": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "ArmorShredDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/90/130/170/210 (+60% PH) (+20% armadura)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "20% armadura",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{6d035af7}": {
+                    "text": "10% armadura",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "10% armadura",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TaricE",
+            "name": "Deslumbramiento",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_dazzle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Maná",
+            "range": [
+                650
+            ],
+            "summary": "Taric emite una esfera de luz prismática brillante desde su escudo enjoyado, lo que aturde a su objetivo y le inflige daño según lo cerca que esté de su objetivo.",
+            "description": "Taric dispara una esfera prismática a un enemigo objetivo, lo que le inflige entre 35/65/95/125/155 (+40% PH) y 70/130/190/250/310 (+80% PH) de daño mágico y lo aturde entre 1 y 2 seg.\nEl daño de Deslumbramiento aumenta cuanto más cerca esté Taric del objetivo, y la duración del aturdimiento aumenta cuanto más lejos esté.",
+            "markup": "Taric dispara una esfera prismática a un enemigo objetivo, lo que le inflige entre <magicDamage><number of=\"TotalDamage\">35/65/95/125/155 (+40% PH)</number></magicDamage> y <magicDamage><number of=\"{14982b14}\">70/130/190/250/310 (+80% PH)</number> de daño mágico</magicDamage> y lo <status>aturde</status> entre <number of=\"MinStunLength\">1</number> y <number of=\"MaxStunLength\">2</number> seg.<br><br>El daño de Deslumbramiento aumenta cuanto más cerca esté Taric del objetivo, y la duración del aturdimiento aumenta cuanto más lejos esté.",
+            "levelUp": [
+                {
+                    "name": "Daño mínimo",
+                    "text": "35/65/95/125/155"
+                },
+                {
+                    "name": "Daño máximo",
+                    "text": "70/130/190/250/310"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "MaxAPRatio": [
+                    0.8
+                ],
+                "MaxDmageTT": [
+                    70,
+                    130,
+                    190,
+                    250,
+                    310
+                ],
+                "MaxStunLength": [
+                    2
+                ],
+                "MinAPRatio": [
+                    0.4
+                ],
+                "MinDamage": [
+                    35,
+                    65,
+                    95,
+                    125,
+                    155
+                ],
+                "MinStunLength": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/65/95/125/155 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                65,
+                                95,
+                                125,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{14982b14}": {
+                    "text": "70/130/190/250/310 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                130,
+                                190,
+                                250,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TaricE",
+                    "speed": 1050,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TaricR",
+            "name": "Resplandor",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_radiance.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "summary": "Taric golpea el suelo con su martillo, lo que inflige daño a los enemigos cercanos. Durante un lapso de tiempo breve tras lanzar la habilidad, las gemas de Taric irradian energía, lo que les otorga daño de ataque y poder de habilidad adicionales tanto a él como a sus aliados.",
+            "description": "Taric golpea el suelo con su martillo, lo que inflige 150/250/350 (+70% PH) de daño mágico a los enemigos cercanos.\nDurante los siguientes 10 seg, las gemas de Taric irradian energía, lo que le otorga 20/40/60 de Daño de Ataque y Poder de Habilidad. Además, los aliados que estén cerca de él obtienen 10/20/30 de Daño de Ataque y Poder de Habilidad.",
+            "markup": "Taric golpea el suelo con su martillo, lo que inflige <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos.<br><br>Durante los siguientes <number of=\"RadianceDuration\">10</number> seg, las gemas de Taric irradian energía, lo que le otorga <physicalDamage><number of=\"DamageIncrease\">20/40/60</number> de Daño de Ataque</physicalDamage> y <magicDamage>Poder de Habilidad</magicDamage>. Además, los aliados que estén cerca de él obtienen <physicalDamage><number of=\"AllyBonus\">10/20/30</number> de Daño de Ataque</physicalDamage> y <magicDamage>Poder de Habilidad</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Daño de Ataque",
+                    "text": "20/40/60"
+                },
+                {
+                    "name": "Poder de habilidad",
+                    "text": "20/40/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AllyBonus": [
+                    10,
+                    20,
+                    30
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DamageIncrease": [
+                    20,
+                    40,
+                    60
+                ],
+                "RadianceDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Resistente",
+        "Protector de aliados"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TaricBasicAttack",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricBasicAttack2",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricBasicAttack3",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

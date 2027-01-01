@@ -1,0 +1,615 @@
+{
+    "id": 60018,
+    "alias": "Jade_Tristana",
+    "name": "Tristana",
+    "title": "țintașul Megling",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60018.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 22,
+        "armorPerLevel": 3,
+        "attackDamage": 49.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 497,
+        "healthPerLevel": 82,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 225,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 325,
+        "selectionHeight": 110,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TristanaPassive",
+            "name": "Cu ținta pe ei",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_drawabead.png",
+            "ranks": 1,
+            "summary": "Raza de atac a Tristanei crește odată cu nivelul ei.",
+            "description": "Tristana își permanent raza de atac și raza de folosire a ''Loviturii explozive'' cu 0–153 (Nivel 1–18).",
+            "markup": "<mainText>Tristana își permanent raza de atac și raza de folosire a <spellName>''Loviturii explozive''</spellName> cu <number of=\"BonusPassiveRange\">0–153 (Nivel 1–18)</number>.</mainText>",
+            "formulas": {
+                "BonusPassiveRange": {
+                    "text": "0–153 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                9,
+                                18,
+                                27,
+                                36,
+                                45,
+                                54,
+                                63,
+                                72,
+                                81,
+                                90,
+                                99,
+                                108,
+                                117,
+                                126,
+                                135,
+                                144,
+                                153
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TristanaQ",
+            "name": "Foc rapid",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_headshot.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mană",
+            "range": [
+                20
+            ],
+            "summary": "Tristana trage rapid, mărindu-și pentru scurt timp viteza de atac.",
+            "description": "Tristana primește 30/45/60/75/90% viteză de atac timp de 7 secunde.",
+            "markup": "Tristana primește <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/45/60/75/90%</number> viteză de atac</attackSpeed> timp de <number of=\"BuffDuration\">7</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Viteză de atac",
+                    "text": "30/45/60/75/90%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.45,
+                    0.6,
+                    0.75,
+                    0.9
+                ],
+                "BuffDuration": [
+                    7
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TristanaW",
+            "name": "Săritura rachetei",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_rendingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mană",
+            "range": [
+                900
+            ],
+            "summary": "Tristana trage spre sol pentru a se propulsa către o locație-țintă, provocând daune și încetinind inamicii din locul de aterizare.",
+            "description": "Tristana trage spre sol pentru a se propulsa către o locație-țintă, provocând 70/115/160/205/250 (+80% AP) daune magice și încetinind cu 60% unitățile din jurul locului de aterizare timp de 2.5 secunde. Când ucide sau participă la uciderea unui campion, timpul de reactivare al ''Săriturii rachetei'' este reîmprospătat.",
+            "markup": "Tristana trage spre sol pentru a se propulsa către o locație-țintă, provocând <magicDamage><number of=\"LandingDamage\">70/115/160/205/250 (+80% AP)</number> daune magice</magicDamage> și <status>încetinind</status> cu <number of=\"Slow\" unit=\"%\">60%</number> unitățile din jurul locului de aterizare timp de <number of=\"SlowDuration\">2.5</number> secunde. Când ucide sau participă la uciderea unui campion, timpul de reactivare al ''Săriturii rachetei'' este reîmprospătat.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "Slow": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "LandingDamage": {
+                    "text": "70/115/160/205/250 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TristanaE",
+            "name": "Proiectil exploziv",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_explosiveshot.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mană",
+            "range": [
+                550
+            ],
+            "summary": "Când Tristana ucide o unitate, obuzele ei explodează și împrăștie șrapnel, provocându-le daune inamicilor din zonă. Abilitatea poate fi folosită pentru a provoca daune în timp unității țintă și pentru a reduce vindecarea primită.",
+            "description": "Pasivă: inamicii uciși de atacurile de bază ale Tristanei explodează, provocându-le 50/75/100/125/150 (+25% AP) daune magice inamicilor din apropiere.\nActivă: sfâșie inamicul-țintă, aplicând ''Răni grave'' de 50% și provocând 110/150/190/230/270 (+100% AP) daune magice de-a lungul a 5 secunde.",
+            "details": "Răni grave: reduce eficiență efectelor de vindecare și regenerare.",
+            "markup": "<spellPassive>Pasivă: </spellPassive>inamicii uciși de atacurile de bază ale Tristanei explodează, provocându-le <magicDamage><number of=\"PassiveDamage\">50/75/100/125/150 (+25% AP)</number> daune magice</magicDamage> inamicilor din apropiere.<br><br><spellActive>Activă: </spellActive>sfâșie inamicul-țintă, aplicând <keyword>''Răni grave'' de 50%</keyword> și provocând <magicDamage><number of=\"{8b3077db}\">110/150/190/230/270 (+100% AP)</number> daune magice</magicDamage> de-a lungul a <number of=\"GrievousDuration\">5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune pasive din explozie",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Daune în timp",
+                    "text": "110/150/190/230/270"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveDot": [
+                    110,
+                    150,
+                    190,
+                    230,
+                    270
+                ],
+                "GrievousAmount": [
+                    0.5
+                ],
+                "GrievousDuration": [
+                    5
+                ],
+                "PassiveAPRatio": [
+                    0.25
+                ],
+                "PassiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "50/75/100/125/150 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{5948c87d}": {
+                    "text": "22/30/38/46/54 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                30,
+                                38,
+                                46,
+                                54
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{8b3077db}": {
+                    "text": "110/150/190/230/270 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_TristanaE",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TristanaR",
+            "name": "Ghiuleaua",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_bustershot.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                550
+            ],
+            "summary": "Tristana își încarcă arma cu o ghiulea uriașă și trage într-o unitate inamică. Aceasta provoacă daune magice și aruncă în spate ținta.",
+            "description": "Tristana lansează o ghiulea uriașă împotriva unei unități inamice, provocând 300/400/500 (+150% AP) daune magice și aruncând unitățile din apropiere în spate, pe o distanță de 600/800/1000.",
+            "markup": "<mainText>Tristana lansează o ghiulea uriașă împotriva unei unități inamice, provocând <magicDamage><number of=\"DamageCalc\">300/400/500 (+150% AP)</number> daune magice</magicDamage> și <status>aruncând</status> unitățile din apropiere în spate, pe o distanță de <number of=\"KnockbackDistance\">600/800/1000</number>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "Distanță aruncare înapoi",
+                    "text": "600/800/1000"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    300,
+                    400,
+                    500
+                ],
+                "KnockbackDistance": [
+                    600,
+                    800,
+                    1000
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "300/400/500 (+150% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TristanaR",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Atacuri automate"
+    ],
+    "attack": {
+        "castTime": 0.22560975,
+        "missileSpeed": 2250
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TristanaBasicAttack",
+            "probability": 0.85,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TristanaCritAttack",
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TristanaBasicAttack2",
+            "probability": 0.15,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

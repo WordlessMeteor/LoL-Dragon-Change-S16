@@ -1,0 +1,809 @@
+{
+    "id": 61,
+    "alias": "Orianna",
+    "name": "Orianna",
+    "title": "La Dama Mecánica",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/61.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 20,
+        "armorPerLevel": 4.2,
+        "attackDamage": 44,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 565,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 26,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OriannaP",
+            "name": "Dando cuerda",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannap.png",
+            "ranks": 1,
+            "summary": "Los ataques de Orianna infligen daño mágico adicional. El daño aumenta conforme Orianna sigue atacando al mismo objetivo.",
+            "description": "Las habilidades de Orianna se originan en su bola. La bola de Orianna vuelve automáticamente a ella si está demasiado lejos.\nLos ataques de Orianna infligen 10–50 (Nivel 1–18) (+15% PH) de daño mágico adicional. Los ataques consecutivos contra el mismo objetivo en un periodo de 4 s infligen 1.5–7.5 (Nivel 1–18) (+2.25% PH) de daño mágico adicional (máximo 3–15 (Nivel 1–18) (+4.5% PH) de daño).",
+            "markup": "Las habilidades de Orianna se originan en su <keywordMajor>bola</keywordMajor>. <keywordMajor>La bola</keywordMajor> de Orianna vuelve automáticamente a ella si está demasiado lejos.<br><br>Los ataques de Orianna infligen <magicDamage><number of=\"TotalDamage\">10–50 (Nivel 1–18) (+15% PH)</number> de daño mágico</magicDamage> adicional. Los ataques consecutivos contra el mismo objetivo en un periodo de <number of=\"StackDuration\">4</number> s infligen <magicDamage><number of=\"StackDamage\">1.5–7.5 (Nivel 1–18) (+2.25% PH)</number> de daño mágico</magicDamage> adicional (máximo <magicDamage><number of=\"StackDamageMax\">3–15 (Nivel 1–18) (+4.5% PH)</number> de daño</magicDamage>).",
+            "values": {
+                "APRatio": [
+                    0.15
+                ],
+                "StackCount": [
+                    2
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackMult": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "StackDamage": {
+                    "text": "1.5–7.5 (Nivel 1–18) (+2.25% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.85294,
+                                2.20588,
+                                2.55882,
+                                2.91176,
+                                3.26471,
+                                3.61765,
+                                3.97059,
+                                4.32353,
+                                4.67647,
+                                5.02941,
+                                5.38235,
+                                5.73529,
+                                6.08824,
+                                6.44118,
+                                6.79412,
+                                7.14706,
+                                7.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.25% PH",
+                            "values": [
+                                0.0225
+                            ]
+                        }
+                    ]
+                },
+                "StackDamageMax": {
+                    "text": "3–15 (Nivel 1–18) (+4.5% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.70588,
+                                4.41176,
+                                5.11765,
+                                5.82353,
+                                6.52941,
+                                7.23529,
+                                7.94118,
+                                8.64706,
+                                9.35294,
+                                10.0588,
+                                10.7647,
+                                11.4706,
+                                12.1765,
+                                12.8824,
+                                13.5882,
+                                14.2941,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.5% PH",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "10–50 (Nivel 1–18) (+15% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PH",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "OrianaIzunaCommand",
+            "name": "Orden: atacar",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Maná",
+            "range": [
+                815
+            ],
+            "summary": "Orianna ordena a la bola que salga disparada hacia una ubicación, lo que inflige daño mágico a los objetivos que encuentre en el camino (inflige menos daño a cada objetivo subsiguiente). Después, la bola permanece en esa ubicación.",
+            "description": "Orianna ordena a la bola que se mueva a una zona, lo que inflige 60/90/120/150/180 (+60% PH) de daño mágico a los enemigos que atraviesa y a los enemigos cercanos al destino de la bola.\nEl daño se reduce a 42/63/84/105/126 (+42% PH) de daño mágico tras el primer impacto.",
+            "markup": "Orianna ordena a la <keywordMajor>bola</keywordMajor> que se mueva a una zona, lo que inflige <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+60% PH)</number> de daño mágico</magicDamage> a los enemigos que atraviesa y a los enemigos cercanos al destino de la bola.<br><br>El daño se reduce a <magicDamage><number of=\"ReducedDamage\">42/63/84/105/126 (+42% PH)</number> de daño mágico</magicDamage> tras el primer impacto.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ReducedDamagePercent": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "42/63/84/105/126 (+42% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                63,
+                                84,
+                                105,
+                                126
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42% PH",
+                            "values": [
+                                0.42
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaIzuna",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "displayRange": [
+                815
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OrianaDissonanceCommand",
+            "name": "Orden: disonancia",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Maná",
+            "range": [
+                225
+            ],
+            "summary": "Orianna ordena a la bola que libere un pulso de energía que inflige daño mágico a su alrededor, lo cual crea una zona que acelera a los aliados y ralentiza a los enemigos.",
+            "description": "Orianna ordena a la bola que libere un pulso eléctrico que inflige 70/110/150/190/230 (+85% PH) de daño mágico a los enemigos cercanos.\nEl pulso deja tras de sí un campo de energía durante 3 s que ralentiza a los enemigos en un 20/25/30/35/40% y aumenta la velocidad de movimiento de los aliados en un 20/25/30/35/40%, que disminuye a lo largo de 2 s.",
+            "markup": "Orianna ordena a la <keywordMajor>bola</keywordMajor> que libere un pulso eléctrico que inflige <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+85% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos.<br><br>El pulso deja tras de sí un campo de energía durante <number of=\"FieldDuration\">3</number> s que <status>ralentiza</status> a los enemigos en un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> y aumenta la <speed>velocidad de movimiento</speed> de los aliados en un <number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>, que disminuye a lo largo de <number of=\"SlowAndHasteDuration\">2</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "FieldDuration": [
+                    3
+                ],
+                "HasteAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAndHasteDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+85% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% PH",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+60% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Orianna ordena a la bola que libere un pulso eléctrico que inflige 70/110/150/190/230 (+60% PH) de daño mágico a los enemigos cercanos.\nEl pulso deja tras de sí un campo de energía durante 3 s que ralentiza a los enemigos en un 20/25/30/35/40% y aumenta la velocidad de movimiento de los aliados en un 20/25/30/35/40%, que disminuye a lo largo de 2 s.",
+                    "markup": "Orianna ordena a la <keywordMajor>bola</keywordMajor> que libere un pulso eléctrico que inflige <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos.<br><br>El pulso deja tras de sí un campo de energía durante <number of=\"FieldDuration\">3</number> s que <status>ralentiza</status> a los enemigos en un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> y aumenta la <speed>velocidad de movimiento</speed> de los aliados en un <number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>, que disminuye a lo largo de <number of=\"SlowAndHasteDuration\">2</number> s."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OrianaRedactCommand",
+            "name": "Orden: proteger",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannae.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "range": [
+                1095
+            ],
+            "summary": "Orianna ordena a la bola que se adhiera a un campeón aliado, le otorga un escudo e inflige daño mágico a los enemigos que atraviese a su paso. Además, la bola otorga armadura y resistencia mágica adicional al campeón que protege.",
+            "description": "Pasiva: La bola aumenta en 6/12/18/24/30 la armadura y en 6/12/18/24/30 la resistencia mágica del campeón aliado al que se pega.\nActiva: Orianna ordena a la bola que se adhiera a un campeón aliado, lo que otorga 55/90/125/160/195 (+45% PH) de escudo durante 2.5 s. Los enemigos por los que pase la bola reciben 60/90/120/150/180 (+30% PH) de daño mágico.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> La <keywordMajor>bola</keywordMajor> aumenta en <scaleArmor><number of=\"DefenseBonus\">6/12/18/24/30</number> la armadura</scaleArmor> y en <scaleMR><number of=\"DefenseBonus\">6/12/18/24/30</number> la resistencia mágica</scaleMR> del campeón aliado al que se pega.<br><br><spellActive>Activa:</spellActive> Orianna ordena a la <keywordMajor>bola</keywordMajor> que se adhiera a un campeón aliado, lo que otorga <shield><number of=\"TotalShieldTooltip\">55/90/125/160/195 (+45% PH)</number> de escudo</shield> durante <number of=\"ShieldDuration\">2.5</number> s. Los enemigos por los que pase la <keywordMajor>bola</keywordMajor> reciben <magicDamage><number of=\"TotalDamageTooltip\">60/90/120/150/180 (+30% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Bonificación de armadura",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Resistencia mágica adicional",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "55/90/125/160/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DefenseBonus": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "ShieldAmount": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/90/120/150/180 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldTooltip": {
+                    "text": "55/90/125/160/195 (+45% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaRedact",
+                    "speed": 1850,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1120
+            ],
+            "displayRange": [
+                1095
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OrianaDetonateCommand",
+            "name": "Orden: onda de choque",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannar.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                410
+            ],
+            "summary": "Orianna ordena a la bola que desencadene una onda de choque que inflige daño mágico y lanza a los enemigos cercanos hacia esta última después de unos instantes.",
+            "description": "Orianna ordena a la bola que desate una onda de choque. Inflige 225/350/475 (+110% PH) de daño mágico a los enemigos cercanos, los derriba y los atrae hacia la bola.",
+            "markup": "Orianna ordena a <keywordMajor>la bola</keywordMajor> que desate una onda de choque. Inflige <magicDamage><number of=\"TotalDamage\">225/350/475 (+110% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos, los <status>derriba</status> y los atrae hacia <keywordMajor>la bola</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "225/350/475"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    415
+                ],
+                "Damage": [
+                    225,
+                    350,
+                    475
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "225/350/475 (+110% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                350,
+                                475
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% PH",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                410
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Área de efecto",
+        "Gran alcance"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02247
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OriannaBasicAttack",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "OriannaCritAttack",
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,809 @@
+{
+    "id": 61,
+    "alias": "Orianna",
+    "name": "Orianna",
+    "title": "Mechaniczna Baletnica",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/61.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 20,
+        "armorPerLevel": 4.2,
+        "attackDamage": 44,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 565,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 26,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OriannaP",
+            "name": "Nakręcanie",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannap.png",
+            "ranks": 1,
+            "summary": "Ataki Orianny zadają dodatkowe obrażenia magiczne. Obrażenia rosną, gdy Orianna atakuje ten sam cel.",
+            "description": "Umiejętności Orianny pochodzą z jej Kuli. Kula Orianny automatycznie do niej wraca, jeśli jest od niej zbyt daleko.\nAtaki Orianny zadają dodatkowo 10–50 (Poziom 1–18) (+15% mocy umiejętności) pkt. obrażeń magicznych. Kolejne ataki trafiające ten sam cel w przeciągu 4 sek. zadają o 1.5–7.5 (Poziom 1–18) (+2.25% mocy umiejętności) pkt. obrażeń magicznych więcej (maks. 3–15 (Poziom 1–18) (+4.5% mocy umiejętności) pkt. obrażeń).",
+            "markup": "Umiejętności Orianny pochodzą z jej <keywordMajor>Kuli</keywordMajor>. <keywordMajor>Kula</keywordMajor> Orianny automatycznie do niej wraca, jeśli jest od niej zbyt daleko.<br><br>Ataki Orianny zadają dodatkowo <magicDamage><number of=\"TotalDamage\">10–50 (Poziom 1–18) (+15% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Kolejne ataki trafiające ten sam cel w przeciągu <number of=\"StackDuration\">4</number> sek. zadają o <magicDamage><number of=\"StackDamage\">1.5–7.5 (Poziom 1–18) (+2.25% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> więcej (maks. <magicDamage><number of=\"StackDamageMax\">3–15 (Poziom 1–18) (+4.5% mocy umiejętności)</number> pkt. obrażeń</magicDamage>).",
+            "values": {
+                "APRatio": [
+                    0.15
+                ],
+                "StackCount": [
+                    2
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackMult": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "StackDamage": {
+                    "text": "1.5–7.5 (Poziom 1–18) (+2.25% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.85294,
+                                2.20588,
+                                2.55882,
+                                2.91176,
+                                3.26471,
+                                3.61765,
+                                3.97059,
+                                4.32353,
+                                4.67647,
+                                5.02941,
+                                5.38235,
+                                5.73529,
+                                6.08824,
+                                6.44118,
+                                6.79412,
+                                7.14706,
+                                7.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.25% mocy umiejętności",
+                            "values": [
+                                0.0225
+                            ]
+                        }
+                    ]
+                },
+                "StackDamageMax": {
+                    "text": "3–15 (Poziom 1–18) (+4.5% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.70588,
+                                4.41176,
+                                5.11765,
+                                5.82353,
+                                6.52941,
+                                7.23529,
+                                7.94118,
+                                8.64706,
+                                9.35294,
+                                10.0588,
+                                10.7647,
+                                11.4706,
+                                12.1765,
+                                12.8824,
+                                13.5882,
+                                14.2941,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.5% mocy umiejętności",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "10–50 (Poziom 1–18) (+15% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% mocy umiejętności",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "OrianaIzunaCommand",
+            "name": "Rozkaz: Atak",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                815
+            ],
+            "summary": "Orianna rozkazuje Kuli uderzyć w dane miejsce, zadając celom po drodze obrażenia magiczne (zmniejszające się z każdym kolejnym wrogiem). Kula następnie pozostaje w wybranym miejscu.",
+            "description": "Orianna rozkazuje swojej Kuli, by ruszyła się na dany obszar, zadając 60/90/120/150/180 (+60% mocy umiejętności) pkt. obrażeń magicznych wrogom na swojej drodze i pobliskim wrogom w miejscu docelowym.\nObrażenia zadawane kolejnym trafionym wrogom są zmniejszone do 42/63/84/105/126 (+42% mocy umiejętności) pkt. obrażeń magicznych.",
+            "markup": "Orianna rozkazuje swojej <keywordMajor>Kuli</keywordMajor>, by ruszyła się na dany obszar, zadając <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wrogom na swojej drodze i pobliskim wrogom w miejscu docelowym.<br>Obrażenia zadawane kolejnym trafionym wrogom są zmniejszone do <magicDamage><number of=\"ReducedDamage\">42/63/84/105/126 (+42% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ReducedDamagePercent": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "42/63/84/105/126 (+42% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                63,
+                                84,
+                                105,
+                                126
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42% mocy umiejętności",
+                            "values": [
+                                0.42
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaIzuna",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "displayRange": [
+                815
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OrianaDissonanceCommand",
+            "name": "Rozkaz: Dysonans",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                225
+            ],
+            "summary": "Orianna rozkazuje swojej Kuli, by wypuściła impuls energetyczny, który zadaje obrażenia magiczne wokoło. Pozostawia po sobie pole, które przyspiesza sojuszników i spowalnia wrogów.",
+            "description": "Orianna rozkazuje swojej Kuli wytworzyć impuls elektryczny, który zadaje 70/110/150/190/230 (+85% mocy umiejętności) pkt. obrażeń magicznych pobliskim wrogom.\nImpuls pozostawia na 3 sek. pole energii, które spowalnia wrogów o 20/25/30/35/40%, a sojusznikom daje 20/25/30/35/40% prędkości ruchu zanikającej w czasie 2 sek.",
+            "markup": "Orianna rozkazuje swojej <keywordMajor>Kuli</keywordMajor> wytworzyć impuls elektryczny, który zadaje <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+85% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pobliskim wrogom.<br><br>Impuls pozostawia na <number of=\"FieldDuration\">3</number> sek. pole energii, które <status>spowalnia</status> wrogów o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>, a sojusznikom daje <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> prędkości ruchu</speed> zanikającej w czasie <number of=\"SlowAndHasteDuration\">2</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "FieldDuration": [
+                    3
+                ],
+                "HasteAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAndHasteDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+85% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% mocy umiejętności",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+60% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% mocy umiejętności",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Orianna rozkazuje swojej Kuli wytworzyć impuls elektryczny, który zadaje 70/110/150/190/230 (+60% mocy umiejętności) pkt. obrażeń magicznych pobliskim wrogom.\nImpuls pozostawia na 3 sek. pole energii, które spowalnia wrogów o 20/25/30/35/40%, a sojusznikom daje 20/25/30/35/40% prędkości ruchu zanikającej w czasie 2 sek.",
+                    "markup": "Orianna rozkazuje swojej <keywordMajor>Kuli</keywordMajor> wytworzyć impuls elektryczny, który zadaje <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pobliskim wrogom.<br><br>Impuls pozostawia na <number of=\"FieldDuration\">3</number> sek. pole energii, które <status>spowalnia</status> wrogów o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>, a sojusznikom daje <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> prędkości ruchu</speed> zanikającej w czasie <number of=\"SlowAndHasteDuration\">2</number> sek."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OrianaRedactCommand",
+            "name": "Rozkaz: Chroń",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannae.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1095
+            ],
+            "summary": "Orianna rozkazuje swojej Kuli, by przyczepiła się do wybranego sojusznika, zapewniając mu ochronną tarczę i zadając obrażenia magiczne wrogom, przez których przeniknie. Ponadto daje premię do pancerza i odporności na magię bohaterowi, do którego jest przyczepiona.",
+            "description": "Biernie: Kula daje premię w wysokości 6/12/18/24/30 pkt. pancerza i 6/12/18/24/30 pkt. odporności na magię sojuszniczemu bohaterowi, do którego jest przyczepiona.\nUżycie: Orianna rozkazuje swojej Kuli, by przyczepiła się do sojuszniczego bohatera, zapewniając mu 55/90/125/160/195 (+45% mocy umiejętności) pkt. tarczy na 2.5 sek. Wrogowie na drodze Kuli otrzymują 60/90/120/150/180 (+30% mocy umiejętności) pkt. obrażeń magicznych.",
+            "markup": "<spellPassive>Biernie: </spellPassive><keywordMajor>Kula</keywordMajor> daje premię w wysokości <scaleArmor><number of=\"DefenseBonus\">6/12/18/24/30</number> pkt. pancerza</scaleArmor> i <scaleMR><number of=\"DefenseBonus\">6/12/18/24/30</number> pkt. odporności na magię</scaleMR> sojuszniczemu bohaterowi, do którego jest przyczepiona.<br><br><spellActive>Użycie: </spellActive>Orianna rozkazuje swojej <keywordMajor>Kuli</keywordMajor>, by przyczepiła się do sojuszniczego bohatera, zapewniając mu <shield><number of=\"TotalShieldTooltip\">55/90/125/160/195 (+45% mocy umiejętności)</number> pkt. tarczy</shield> na <number of=\"ShieldDuration\">2.5</number> sek. Wrogowie na drodze <keywordMajor>Kuli</keywordMajor> otrzymują <magicDamage><number of=\"TotalDamageTooltip\">60/90/120/150/180 (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Premia do pancerza",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Premia do odporności na magię",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Wytrzymałość tarczy",
+                    "text": "55/90/125/160/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DefenseBonus": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "ShieldAmount": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/90/120/150/180 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldTooltip": {
+                    "text": "55/90/125/160/195 (+45% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% mocy umiejętności",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaRedact",
+                    "speed": 1850,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1120
+            ],
+            "displayRange": [
+                1095
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OrianaDetonateCommand",
+            "name": "Rozkaz: Fala Uderzeniowa",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannar.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                410
+            ],
+            "summary": "Orianna rozkazuje Kuli stworzenie fali uderzeniowej, która zada obrażenia magiczne i po krótkiej chwili przyciągnie pobliskich wrogów.",
+            "description": "Orianna rozkazuje swojej Kuli, by wypuściła falę uderzeniową, zadającą 225/350/475 (+110% mocy umiejętności) pkt. obrażeń magicznych pobliskim wrogom i podrzucającą ich w kierunku Kuli.",
+            "markup": "Orianna rozkazuje swojej <keywordMajor>Kuli</keywordMajor>, by wypuściła falę uderzeniową, zadającą <magicDamage><number of=\"TotalDamage\">225/350/475 (+110% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pobliskim wrogom i <status>podrzucającą</status> ich w kierunku <keywordMajor>Kuli</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "225/350/475"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    415
+                ],
+                "Damage": [
+                    225,
+                    350,
+                    475
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "225/350/475 (+110% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                350,
+                                475
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% mocy umiejętności",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                410
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Efekty obszarowe",
+        "Daleki zasięg"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02247
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OriannaBasicAttack",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "OriannaCritAttack",
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

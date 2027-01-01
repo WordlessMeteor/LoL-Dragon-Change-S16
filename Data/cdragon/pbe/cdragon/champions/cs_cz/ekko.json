@@ -1,0 +1,1007 @@
+{
+    "id": 245,
+    "alias": "Ekko",
+    "name": "Ekko",
+    "title": "Mladičký pán střípků času",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/245.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 99,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EkkoPassive",
+            "name": "Rezonance Z-pohonu",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_p.png",
+            "ranks": 1,
+            "summary": "Každý třetí útok nebo útočné kouzlo vedené proti témuž cíli způsobí bonusové magické poškození, a je-li oním cílem šampion, získá Ekko krátký bonus k rychlosti pohybu.",
+            "description": "Každý třetí útok nebo útočná schopnost, které mají tentýž cíl, způsobí dodatečných 30–140 (Úroveň 1–18) (+80% SS) bodů magického poškození. Pokud je cílem šampion, získá Ekko na 2/2.5/3 (Úroveň 1/6/11) sek. 50/60/70/80% (Úroveň 1/6/11/16) bonus k rychlosti pohybu. Tento efekt nelze na téhož nepřítele použít častěji než jednou za 4 sek.",
+            "details": "Příšerám způsobuje tento efekt 270% poškození.",
+            "markup": "Každý třetí útok nebo útočná schopnost, které mají tentýž cíl, způsobí dodatečných <magicDamage><number of=\"ThreeHitDamage\">30–140 (Úroveň 1–18) (+80% SS)</number> bodů magického poškození</magicDamage>. Pokud je cílem šampion, získá Ekko na <number of=\"SpeedDuration\">2/2.5/3 (Úroveň 1/6/11)</number> sek. <speed><number of=\"BonusMS\" times=\"100\" unit=\"%\">50/60/70/80% (Úroveň 1/6/11/16)</number> bonus k rychlosti pohybu</speed>. Tento efekt nelze na téhož nepřítele použít častěji než jednou za <number of=\"LockoutTime\">4</number> sek.",
+            "values": {
+                "LockoutTime": [
+                    4
+                ],
+                "ModesMultiplier": [
+                    1
+                ],
+                "MonsterMod": [
+                    2.7
+                ]
+            },
+            "formulas": {
+                "BonusMS": {
+                    "text": "50/60/70/80% (Úroveň 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SpeedDuration": {
+                    "text": "2/2.5/3 (Úroveň 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "ThreeHitDamage": {
+                    "text": "30–140 (Úroveň 1–18) (+80% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ModesMultiplier": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "ThreeHitDamage": {
+                            "text": "33–154 (Úroveň 1–18) (+88% SS)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        33,
+                                        44,
+                                        55,
+                                        66,
+                                        77,
+                                        88,
+                                        93.5,
+                                        99,
+                                        104.5,
+                                        110,
+                                        115.5,
+                                        121,
+                                        126.5,
+                                        132,
+                                        137.5,
+                                        143,
+                                        148.5,
+                                        154
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "88% SS",
+                                    "values": [
+                                        0.88
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Každý třetí útok nebo útočná schopnost, které mají tentýž cíl, způsobí dodatečných 33–154 (Úroveň 1–18) (+88% SS) bodů magického poškození. Pokud je cílem šampion, získá Ekko na 2/2.5/3 (Úroveň 1/6/11) sek. 50/60/70/80% (Úroveň 1/6/11/16) bonus k rychlosti pohybu. Tento efekt nelze na téhož nepřítele použít častěji než jednou za 4 sek.",
+                    "markup": "Každý třetí útok nebo útočná schopnost, které mají tentýž cíl, způsobí dodatečných <magicDamage><number of=\"ThreeHitDamage\">33–154 (Úroveň 1–18) (+88% SS)</number> bodů magického poškození</magicDamage>. Pokud je cílem šampion, získá Ekko na <number of=\"SpeedDuration\">2/2.5/3 (Úroveň 1/6/11)</number> sek. <speed><number of=\"BonusMS\" times=\"100\" unit=\"%\">50/60/70/80% (Úroveň 1/6/11/16)</number> bonus k rychlosti pohybu</speed>. Tento efekt nelze na téhož nepřítele použít častěji než jednou za <number of=\"LockoutTime\">4</number> sek."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EkkoQ",
+            "name": "Časostroj",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Ekko hodí časový granát, který po zasažení nepřátelského šampiona vytvoří pole narušující tok času, jež zpomaluje a poškozuje všechny jednotky lapené uvnitř. Po krátké prodlevě se granát vrátí zpět k Ekkovi a způsobí poškození všem jednotkám, kterých se během letu dotkne.",
+            "description": "Ekko hodí zařízení, které způsobí 80/95/110/125/140 (+30% SS) bodů magického poškození. Po zasažení šampiona či dosažení konce dostřelu se projektil rozšíří na pole, jež zpomaluje o 40/45/50/55/60% nepřátele, kteří se v něm nacházejí. Po tomto rozšíření jej Ekko přivolá zpět k sobě a způsobí tak 40/65/90/115/140 (+70% SS) bodů magického poškození.",
+            "markup": "Ekko hodí zařízení, které způsobí <magicDamage><number of=\"InitialDamage\">80/95/110/125/140 (+30% SS)</number> bodů magického poškození</magicDamage>. Po zasažení šampiona či dosažení konce dostřelu se projektil rozšíří na pole, jež <status>zpomaluje</status> o <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">40/45/50/55/60%</number> nepřátele, kteří se v něm nacházejí. Po tomto rozšíření jej Ekko přivolá zpět k sobě a způsobí tak <magicDamage><number of=\"RecallDamage\">40/65/90/115/140 (+70% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "Poškození při hození",
+                    "text": "80/95/110/125/140"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Poškození při návratu",
+                    "text": "40/65/90/115/140"
+                }
+            ],
+            "values": {
+                "ExpandDuration": [
+                    1.75
+                ],
+                "OutgoingDamage": [
+                    80,
+                    95,
+                    110,
+                    125,
+                    140
+                ],
+                "ReturnDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "SlowAPRatio": [
+                    0
+                ],
+                "SlowPercent": [
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowZoneRadius": [
+                    165
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "80/95/110/125/140 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110,
+                                125,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RecallDamage": {
+                    "text": "40/65/90/115/140 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OutgoingDamage": [
+                            90,
+                            105,
+                            120,
+                            135,
+                            150
+                        ],
+                        "ReturnDamage": [
+                            50,
+                            75,
+                            100,
+                            125,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "90/105/120/135/150 (+30% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        105,
+                                        120,
+                                        135,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SS",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecallDamage": {
+                            "text": "50/75/100/125/150 (+70% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% SS",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ekko hodí zařízení, které způsobí 90/105/120/135/150 (+30% SS) bodů magického poškození. Po zasažení šampiona či dosažení konce dostřelu se projektil rozšíří na pole, jež zpomaluje o 40/45/50/55/60% nepřátele, kteří se v něm nacházejí. Po tomto rozšíření jej Ekko přivolá zpět k sobě a způsobí tak 50/75/100/125/150 (+70% SS) bodů magického poškození.",
+                    "markup": "Ekko hodí zařízení, které způsobí <magicDamage><number of=\"InitialDamage\">90/105/120/135/150 (+30% SS)</number> bodů magického poškození</magicDamage>. Po zasažení šampiona či dosažení konce dostřelu se projektil rozšíří na pole, jež <status>zpomaluje</status> o <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">40/45/50/55/60%</number> nepřátele, kteří se v něm nacházejí. Po tomto rozšíření jej Ekko přivolá zpět k sobě a způsobí tak <magicDamage><number of=\"RecallDamage\">50/75/100/125/150 (+70% SS)</number> bodů magického poškození</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EkkoQMis",
+                    "speed": 1650,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "EkkoQReturn",
+                    "speed": 2300,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "EkkoQReturnDead",
+                    "speed": 2300,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EkkoW",
+            "name": "Paralelní konvergence",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Mana",
+            "range": [
+                1600
+            ],
+            "summary": "Ekkovy základní útoky způsobují nepřátelům s nízkou hodnotou zdraví bonusové magické poškození. Sesláním Paralelní konvergence může přetrhnout časovou linii a po několika sekundách vytvořit anomálii, jež zpomalí nepřátele, kteří se v ní nacházejí. Pokud Ekko do této anomálie vstoupí, získá štít a uvězní protivníky v čase, čímž je omráčí.",
+            "description": "Pasivní schopnost: Ekkovy útoky proti nepřátelům s méně než 30% zdraví jim způsobí magické poškození ve výši 3% (+3% / 100 SS) chybějícího zdraví.\nAktivace: Ekko po krátké prodlevě vypustí chronosféru, která po dobu 1.5 sek. zpomaluje nepřátele uvnitř o 40%. Pokud do této sféry vstoupí Ekko, odpálí ji, čímž nepřátele uvnitř ní na 2.25 sek. omráčí a sám získá 100/120/140/160/180 (+150% SS) štít.",
+            "details": "Bonusové útočné poškození způsobuje poskokům a příšerám přinejmenším 15 bodů poškození a maximálně 150 bodů poškození.",
+            "markup": "<spellPassive>Pasivní schopnost:</spellPassive> Ekkovy útoky proti nepřátelům s méně než <number of=\"BelowHealthThreshold\" times=\"100\" unit=\"%\">30%</number> zdraví jim způsobí <magicDamage>magické poškození ve výši <number of=\"MissingHealthPercent\" times=\"100\" unit=\"%\">3% (+3% / 100 SS)</number> chybějícího zdraví</magicDamage>.<br><br><spellActive>Aktivace:</spellActive> Ekko po krátké prodlevě vypustí chronosféru, která po dobu <number of=\"SlowZoneDuration\">1.5</number> sek. <status>zpomaluje</status> nepřátele uvnitř o <number of=\"SlowPercent\" unit=\"%\">40%</number>. Pokud do této sféry vstoupí Ekko, odpálí ji, čímž nepřátele uvnitř ní na <number of=\"StunDuration\">2.25</number> sek. <status>omráčí</status> a sám získá <shield><number of=\"TotalShield\">100/120/140/160/180 (+150% SS)</number> štít</shield>.",
+            "levelUp": [
+                {
+                    "name": "Síla štítu",
+                    "text": "100/120/140/160/180"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    375
+                ],
+                "BaseOnHitDamage": [
+                    3
+                ],
+                "BelowHealthThreshold": [
+                    0.3
+                ],
+                "DelayBeforeDetonation": [
+                    3
+                ],
+                "DelayBeforeEnemyCanSee": [
+                    2
+                ],
+                "OnHitMaxMinionDamage": [
+                    150
+                ],
+                "OnHitMinMinionDamage": [
+                    15
+                ],
+                "ShieldBase": [
+                    100,
+                    120,
+                    140,
+                    160,
+                    180
+                ],
+                "SlowPercent": [
+                    40
+                ],
+                "SlowZoneDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    2.25
+                ]
+            },
+            "formulas": {
+                "MissingHealthPercent": {
+                    "text": "3% (+3% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 SS",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "100/120/140/160/180 (+150% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                120,
+                                140,
+                                160,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% SS",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "{79b6144b}": {
+                    "text": "300% / 100 chybějícího zdraví cíle (+3% / 100 SS × chybějícího zdraví cíle)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ap*target's missing health",
+                            "text": "3% / 100 SS × chybějícího zdraví cíle",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's missing health",
+                            "text": "300% / 100 chybějícího zdraví cíle",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseOnHitDamage": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHealthPercent": {
+                            "text": "4% (+3% / 100 SS)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 SS",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "{79b6144b}": {
+                            "text": "400% / 100 chybějícího zdraví cíle (+3% / 100 SS × chybějícího zdraví cíle)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "3% / 100 SS × chybějícího zdraví cíle",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "400% / 100 chybějícího zdraví cíle",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní schopnost: Ekkovy útoky proti nepřátelům s méně než 30% zdraví jim způsobí magické poškození ve výši 4% (+3% / 100 SS) chybějícího zdraví.\nAktivace: Ekko po krátké prodlevě vypustí chronosféru, která po dobu 1.5 sek. zpomaluje nepřátele uvnitř o 40%. Pokud do této sféry vstoupí Ekko, odpálí ji, čímž nepřátele uvnitř ní na 2.25 sek. omráčí a sám získá 100/120/140/160/180 (+150% SS) štít.",
+                    "markup": "<spellPassive>Pasivní schopnost:</spellPassive> Ekkovy útoky proti nepřátelům s méně než <number of=\"BelowHealthThreshold\" times=\"100\" unit=\"%\">30%</number> zdraví jim způsobí <magicDamage>magické poškození ve výši <number of=\"MissingHealthPercent\" times=\"100\" unit=\"%\">4% (+3% / 100 SS)</number> chybějícího zdraví</magicDamage>.<br><br><spellActive>Aktivace:</spellActive> Ekko po krátké prodlevě vypustí chronosféru, která po dobu <number of=\"SlowZoneDuration\">1.5</number> sek. <status>zpomaluje</status> nepřátele uvnitř o <number of=\"SlowPercent\" unit=\"%\">40%</number>. Pokud do této sféry vstoupí Ekko, odpálí ji, čímž nepřátele uvnitř ní na <number of=\"StunDuration\">2.25</number> sek. <status>omráčí</status> a sám získá <shield><number of=\"TotalShield\">100/120/140/160/180 (+150% SS)</number> štít</shield>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EkkoE",
+            "name": "Fázový výpad",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Ekko se rychle překulí zvoleným směrem a nabije svůj Z-pohon. Dalším útokem způsobí bonusové poškození, pokřiví realitu a teleportuje se ke svému cíli.",
+            "description": "Ekko o kus popoběhne a posílí svůj příští útok, takže bude mít bonusový dosah, teleportuje ho k cíli a způsobí dodatečných 50/75/100/125/150 (+40% SS) bodů magického poškození.",
+            "details": "Ekko může během sprintu použít kteroukoliv ze svých ostatních schopností.",
+            "markup": "Ekko o kus popoběhne a posílí svůj příští útok, takže bude mít bonusový dosah, teleportuje ho k cíli a způsobí dodatečných <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+40% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    300
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "DashDistance": [
+                    350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+40% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EkkoR",
+            "name": "Chronopauza",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                80,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Ekko roztříští svou časovou linii, takže jej nelze zaměřit, a vrátí se zpět do vhodnějšího okamžiku. Objeví se na místě, kde se nacházel před několika sekundami, a vyléčí se za určité množství poškození, které během této doby utrpěl. Nepřátelé, kteří se nacházejí v okolí místa, kde se Ekko objeví, utrpí mohutné poškození.",
+            "description": "Ekko otočí tok času, ocitne se ve stázi a teleportuje se tam, kde byl před 4 sekundami. Okolním nepřátelům přitom způsobí 200/350/500 (+175% SS) bodů magického poškození. Ekko si navíc vyléčí 100/150/200 (+60% SS) zdraví, což se zvyšuje o 3% za každé 1 % zdraví, o které přišel v posledních 4 sekundách.",
+            "details": "Pokud Ekko projde chronosférou ze schopnosti Paralelní konvergence [W], dojde k jejímu odpálení.\nJednotky ve stázi se nemohou pohybovat ani provádět žádné akce, zároveň jsou ale nezranitelné a nezaměřitelné.",
+            "markup": "Ekko otočí tok času, ocitne se ve stázi a teleportuje se tam, kde byl před 4 sekundami. Okolním nepřátelům přitom způsobí <magicDamage><number of=\"TotalDamage\">200/350/500 (+175% SS)</number> bodů magického poškození</magicDamage>. Ekko si navíc vyléčí <healing><number of=\"TotalBaseHeal\">100/150/200 (+60% SS)</number> zdraví</healing>, což se zvyšuje o <number of=\"PercentHealAmpPerPercentMissingHealth\" unit=\"%\">3%</number> za každé 1 % zdraví, o které přišel v posledních 4 sekundách.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Léčení",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "110/80/50"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    375
+                ],
+                "Damage": [
+                    200,
+                    350,
+                    500
+                ],
+                "FlatHeal": [
+                    100,
+                    150,
+                    200
+                ],
+                "PercentHealAmpPerPercentMissingHealth": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalBaseHeal": {
+                    "text": "100/150/200 (+60% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "200/350/500 (+175% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "175% SS",
+                            "values": [
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Nárazové poškození",
+        "Mobilní"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02422
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.01975
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EkkoBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.26,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "EkkoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "EkkoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

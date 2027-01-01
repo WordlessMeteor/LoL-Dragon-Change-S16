@@ -1,0 +1,865 @@
+{
+    "id": 223,
+    "alias": "TahmKench",
+    "name": "Tahm Kench",
+    "title": "Rzeczny Król",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/223.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 4.7,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 103,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 325,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TahmKenchPassive",
+            "name": "Smakosz",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchp.png",
+            "ranks": 1,
+            "summary": "Tahm Kench korzysta ze swojego masywnego cielska, by wzmocnić swoje ataki, co zapewnia mu dodatkowe obrażenia zależne od jego całkowitego zdrowia. Zadawanie obrażeń wrogim bohaterom kumuluje ładunki Smakosza. Przy 3 ładunkach może użyć Pożarcia na wrogim bohaterze.",
+            "description": "Ataki zadają 5–95 (Poziom 1–18) (+4% dodatkowego zdrowia) (+0.0125% mocy umiejętności × dodatkowego zdrowia) pkt. dodatkowych obrażeń magicznych. Jeśli są wymierzone w bohaterów, na 5 sek. nakładają ładunek umiejętności biernej Smakosz, do maks. 3 ładunków.\nPo nałożeniu 3 ładunków, Smagnięcie Językiem oraz Pożarcie zostają wzmocnione przeciwko temu bohaterowi.",
+            "details": "Współczynnik jest równy 1.25% na 100 pkt. dodatkowego",
+            "markup": "Ataki zadają <magicDamage><number of=\"TotalDamage\">5–95 (Poziom 1–18) (+4% dodatkowego zdrowia) (+0.0125% mocy umiejętności × dodatkowego zdrowia)</number> pkt. dodatkowych obrażeń magicznych</magicDamage>. Jeśli są wymierzone w bohaterów, na <number of=\"Duration\">5</number> sek. nakładają ładunek umiejętności biernej <spellName>Smakosz</spellName>, do maks. <number of=\"MaxStacks\">3</number> ładunków.<br><br>Po nałożeniu <number of=\"MaxStacks\">3</number> ładunków, <spellName>Smagnięcie Językiem</spellName> oraz <font color='#0bf7de'>Pożarcie</font> zostają wzmocnione przeciwko temu bohaterowi.",
+            "values": {
+                "APRatioPer100BonusHP": [
+                    0.0125
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "PerStackDecayTimer": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "5–95 (Poziom 1–18) (+4% dodatkowego zdrowia) (+0.0125% mocy umiejętności × dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% mocy umiejętności × dodatkowego zdrowia",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% dodatkowego zdrowia",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TahmKenchQ",
+            "name": "Smagnięcie Językiem",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                50,
+                46,
+                42,
+                38,
+                34
+            ],
+            "costText": "50/46/42/38/34 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Tahm Kench smaga swoim jęzorem, zadając obrażenia i spowalniając pierwszą trafioną jednostkę. Ponadto leczy się, jeśli trafi wrogiego bohatera.\nNakłada ładunek Smakosza na wrogich bohaterów. Jeśli bohater ma już na sobie 3 ładunki Smakosza, zostanie ogłuszony, a ładunki zużyją się.",
+            "description": "Zadaje 75/120/165/210/255 (+100% mocy umiejętności) pkt. obrażeń magicznych pierwszemu trafionemu wrogowi i spowalnia go o 50% na 2 sek.\nJeśli trafiony zostanie bohater, Tahm uleczy się o 10/20/30/40/50 pkt. + 5/5.5/6/6.5/7% swojego brakującego zdrowia i nałoży ładunek umiejętności biernej Smakosz, zadając dodatkowo 5–95 (Poziom 1–18) (+4% dodatkowego zdrowia) (+0.0125% mocy umiejętności × dodatkowego zdrowia) pkt. obrażeń magicznych. Jeśli ten bohater miał już na sobie 3 ładunki umiejętności biernej Smakosz, zostanie również ogłuszony na 1.5 sek., a ładunki zostaną zużyte.\nUżyj Pożarcia, gdy język jest w locie, aby po trafieniu wrogich bohaterów, którzy mają już na sobie 3 ładunki umiejętności biernej Smakosz, pożreć ich z daleka.",
+            "details": "Zasięg umiejętności Smagnięcie Językiem zwiększa się wraz z rozmiarem Tahma Kencha.",
+            "markup": "Zadaje <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pierwszemu trafionemu wrogowi i <status>spowalnia</status> go o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> na <number of=\"SlowDuration\">2</number> sek. <br><br>Jeśli trafiony zostanie bohater, Tahm uleczy się o <healing><number of=\"BaseHeal\">10/20/30/40/50</number> pkt. + <number of=\"PercentHealthHealing\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7%</number> swojego brakującego zdrowia</healing> i nałoży ładunek umiejętności biernej <spellName>Smakosz</spellName>, zadając dodatkowo <magicDamage><number of=\"TahmKenchPassive:TotalDamage\">5–95 (Poziom 1–18) (+4% dodatkowego zdrowia) (+0.0125% mocy umiejętności × dodatkowego zdrowia)</number> pkt. obrażeń magicznych</magicDamage>. Jeśli ten bohater miał już na sobie 3 ładunki umiejętności biernej <spellName>Smakosz</spellName>, zostanie również <status>ogłuszony</status> na <number of=\"StunDuration\">1.5</number> sek., a ładunki zostaną zużyte.<br><br>Użyj <font color='#0bf7de'>Pożarcia</font>, gdy język jest w locie, aby po trafieniu wrogich bohaterów, którzy mają już na sobie 3 ładunki umiejętności biernej <spellName>Smakosz</spellName>, pożreć ich z daleka.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Leczenie",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Procentowe przywracanie brakującego zdrowia",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/46/42/38/34"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "BaseHeal": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "PercentHealthHealing": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TahmKenchPassive:TotalDamage": {
+                    "text": "5–95 (Poziom 1–18) (+4% dodatkowego zdrowia) (+0.0125% mocy umiejętności × dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% mocy umiejętności × dodatkowego zdrowia",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% dodatkowego zdrowia",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TahmKenchQ",
+                    "speed": 2800,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TahmKenchW",
+            "name": "Nur w Otchłań",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchw.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Mana",
+            "range": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "summary": "Tahm Kench nurkuje i ponownie pojawia się w wybranym miejscu, zadając obrażenia oraz podrzucając wszystkich wrogów znajdujących się na danym obszarze.",
+            "description": "Tahm Kench nurkuje i ponownie pojawia się w wybranym miejscu, zadając 100/135/170/205/240 (+150% mocy umiejętności) pkt. obrażeń magicznych oraz podrzucając wszystkich wrogów znajdujących się na danym obszarze na 1 sek. Trafienie co najmniej jednego wrogiego bohatera zmniejsza czas odnowienia i koszt many o 40/42.5/45/47.5/50%.\nSojusznicy, na których rzucone zostało Pożarcie, mogą zabrać się razem z nim, a także wyskoczyć wcześniej.",
+            "details": "Wrogowie nie widzą, dokąd zmierzasz, dopóki nie upłynie czas 0.75 sek. od początku przygotowywania umiejętności.\n„Mój młodzieńcze, świat to jedna rzeka, a ja jej królem. Nie ma miejsca, w którym nie byłem, ani miejsca, do którego wrócić nie zdołam”.",
+            "markup": "Tahm Kench nurkuje i ponownie pojawia się w wybranym miejscu, zadając <magicDamage><number of=\"TotalDamage\">100/135/170/205/240 (+150% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> oraz <status>podrzucając</status> wszystkich wrogów znajdujących się na danym obszarze na <number of=\"KnockUpDuration\">1</number> sek. Trafienie co najmniej jednego wrogiego bohatera zmniejsza czas odnowienia i koszt <scaleMana>many</scaleMana> o <number of=\"ChampRefund\" times=\"100\" unit=\"%\">40/42.5/45/47.5/50%</number>. <br><br>Sojusznicy, na których rzucone zostało <font color='#0bf7de'>Pożarcie</font>, mogą zabrać się razem z nim, a także wyskoczyć wcześniej.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "Zasięg",
+                    "text": "1000/1050/1100/1150/1200"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/75/90/105/120"
+                },
+                {
+                    "name": "Zwrot czasu odnowienia",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "AoEDelayFromChannelStart": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "ChampRefund": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "ChannelTime": [
+                    1.35
+                ],
+                "EnemyWarningDelayFromChannelStart": [
+                    0.75
+                ],
+                "KnockUpDuration": [
+                    1
+                ],
+                "TotalTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+150% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% mocy umiejętności",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.35
+            ],
+            "castRange": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TahmKenchE",
+            "name": "Gruba Skóra",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenche.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                2400
+            ],
+            "summary": "Biernie: Tahm Kench przechowuje procent otrzymywanych obrażeń i leczy się na jego podstawie, kiedy przebywa poza walką.\nUżycie: Zamienia całe przechowane obrażenia w tymczasową tarczę.",
+            "description": "Biernie: Wartość równa 15/23/31/39/47% obrażeń otrzymywanych przez Tahma Kencha jest przechowywana w jego Grubej Skórze. Zostaje ona zwiększona do 42/44/46/48/50%, jeśli w pobliżu znajduje się co najmniej 2 wrogich bohaterów. Jeśli Tahm Kench nie otrzymał obrażeń w ciągu 4 sek., Gruba Skóra zostaje szybko zużyta, by uleczyć go o 60–100% (Poziom 1–18) jej wartości.\nUżycie: Zamienia obrażenia przechowane w Grubej Skórze w tarczę utrzymującą się przez 2.5 sek.",
+            "details": "Limit szarego zdrowia wynosi 300% maksymalnego zdrowia pkt.",
+            "markup": "<passive>Biernie:</passive> Wartość równa <number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">15/23/31/39/47%</number> obrażeń otrzymywanych przez Tahma Kencha jest przechowywana w jego <spellName>Grubej Skórze</spellName>. Zostaje ona zwiększona do <number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number>, jeśli w pobliżu znajduje się co najmniej <number of=\"EnhancedThreshold\">2</number> wrogich bohaterów. Jeśli Tahm Kench nie otrzymał obrażeń w ciągu <number of=\"OOCTimer\">4</number> sek., <spellName>Gruba Skóra</spellName> zostaje szybko zużyta, by uleczyć go o <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (Poziom 1–18)</number> jej wartości.<br><br><active>Użycie:</active> Zamienia obrażenia przechowane w <spellName>Grubej Skórze</spellName> w <shield>tarczę</shield> utrzymującą się przez <number of=\"ShieldDuration\">2.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "% obrażeń w Grubej Skórze",
+                    "text": "15/23/31/39/47%"
+                },
+                {
+                    "name": "Wzmocniony % obrażeń w Grubej Skórze",
+                    "text": "42/44/46/48/50%"
+                }
+            ],
+            "values": {
+                "EnhancedThreshold": [
+                    2
+                ],
+                "GreyHealthRatio": [
+                    0.15,
+                    0.23,
+                    0.31,
+                    0.39,
+                    0.47
+                ],
+                "GreyHealthRatioEnhanced": [
+                    0.42,
+                    0.44,
+                    0.46,
+                    0.48,
+                    0.5
+                ],
+                "MaxHPHealRatio": [
+                    0.1
+                ],
+                "OOCTimer": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ThresholdRadius": [
+                    2400
+                ]
+            },
+            "formulas": {
+                "GreyHealthHealingRatio": {
+                    "text": "60–100% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.6,
+                                0.623529,
+                                0.647059,
+                                0.670588,
+                                0.694118,
+                                0.717647,
+                                0.741176,
+                                0.764706,
+                                0.788235,
+                                0.811765,
+                                0.835294,
+                                0.858824,
+                                0.882353,
+                                0.905882,
+                                0.929412,
+                                0.952941,
+                                0.976471,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "GreyHealthMaximum": {
+                    "text": "300% maksymalnego zdrowia",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "300% maksymalnego zdrowia",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GreyHealthRatio": [
+                            0.23,
+                            0.29,
+                            0.35,
+                            0.41,
+                            0.47
+                        ],
+                        "OOCTimer": [
+                            2
+                        ]
+                    },
+                    "description": "Biernie: Wartość równa 23/29/35/41/47% obrażeń otrzymywanych przez Tahma Kencha jest przechowywana w jego Grubej Skórze. Zostaje ona zwiększona do 42/44/46/48/50%, jeśli w pobliżu znajduje się co najmniej 2 wrogich bohaterów. Jeśli Tahm Kench nie otrzymał obrażeń w ciągu 2 sek., Gruba Skóra zostaje szybko zużyta, by uleczyć go o 60–100% (Poziom 1–18) jej wartości.\nUżycie: Zamienia obrażenia przechowane w Grubej Skórze w tarczę utrzymującą się przez 2.5 sek.",
+                    "markup": "<passive>Biernie:</passive> Wartość równa <number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">23/29/35/41/47%</number> obrażeń otrzymywanych przez Tahma Kencha jest przechowywana w jego <spellName>Grubej Skórze</spellName>. Zostaje ona zwiększona do <number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number>, jeśli w pobliżu znajduje się co najmniej <number of=\"EnhancedThreshold\">2</number> wrogich bohaterów. Jeśli Tahm Kench nie otrzymał obrażeń w ciągu <number of=\"OOCTimer\">2</number> sek., <spellName>Gruba Skóra</spellName> zostaje szybko zużyta, by uleczyć go o <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (Poziom 1–18)</number> jej wartości.<br><br><active>Użycie:</active> Zamienia obrażenia przechowane w <spellName>Grubej Skórze</spellName> w <shield>tarczę</shield> utrzymującą się przez <number of=\"ShieldDuration\">2.5</number> sek."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                2400
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TahmKenchRWrapper",
+            "name": "Pożarcie",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchrwrapper.png",
+            "ranks": 3,
+            "cost": [
+                100
+            ],
+            "costText": "100 pkt. many",
+            "range": [
+                25000
+            ],
+            "summary": "Tahm Kench pożera bohatera na kilka sekund, zadając mu obrażenia magiczne, jeśli jest on wrogiem, lub zapewniając mu tarczę, jeśli jest sojusznikiem.",
+            "description": "Tahm Kench pożera bohatera na kilka sekund. Umiejętność może zostać użyta ponownie, by wypluć bohatera.\nWrodzy bohaterowie: Wymagane 3 ładunki Smakosza. Zostają pożarci na maks. 3 sek. i otrzymują 100/250/400 pkt. (+15% (+7% / 100 mocy umiejętności) ich maks. zdrowia) obrażeń magicznych. Na czas trwania tego efektu Tahm Kench zostaje spowolniony o 40% i uziemiony.\nSojuszniczy bohaterowie: Zostają pożarci na maks. 3 sek. oraz otrzymują 650/800/950 (+100% mocy umiejętności) pkt. tarczy, która stopniowo zanika po wypluciu. Sojusznicy mogą również zdecydować się na wcześniejsze wyjście. W czasie trwania tego efektu Tahm Kench zostaje uziemiony, ale może użyć umiejętności Nur w Otchłań i zyskuje 60% prędkości ruchu na 3 sek.",
+            "details": "Informacja o gotowości tego zaklęcia wyświetla się sojusznikom obok twojego paska zdrowia (wrogowie jej nie widzą).\nWytrzymałość tarczy zmniejsza się o 200 pkt. na sekundę.",
+            "markup": "Tahm Kench pożera bohatera na kilka sekund. Umiejętność może zostać <recast>użyta ponownie</recast>, by wypluć bohatera.<br><br><specialRules>Wrodzy bohaterowie:</specialRules> Wymagane 3 ładunki <spellName>Smakosza</spellName>. Zostają pożarci na maks. <number of=\"EnemyDuration\">3</number> sek. i otrzymują <magicDamage><number of=\"BaseDamage\">100/250/400</number> pkt. (+<number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">15% (+7% / 100 mocy umiejętności)</number> ich maks. zdrowia) obrażeń magicznych</magicDamage>. Na czas trwania tego efektu Tahm Kench zostaje <status>spowolniony</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> i <keywordName>uziemiony</keywordName>.<br><br><specialRules>Sojuszniczy bohaterowie:</specialRules> Zostają pożarci na maks. <number of=\"AllyDuration\">3</number> sek. oraz otrzymują <shield><number of=\"TotalShield\">650/800/950 (+100% mocy umiejętności)</number> pkt. tarczy</shield>, która stopniowo zanika po wypluciu. Sojusznicy mogą również zdecydować się na wcześniejsze wyjście. W czasie trwania tego efektu Tahm Kench zostaje <status>uziemiony</status>, ale może użyć umiejętności <keywordName>Nur w Otchłań</keywordName> i zyskuje <speed><number of=\"AllySpeedAmount\" times=\"100\" unit=\"%\">60%</number> prędkości ruchu</speed> na <number of=\"AllyDuration\">3</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "Wytrzymałość tarczy",
+                    "text": "650/800/950"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AllyDuration": [
+                    3
+                ],
+                "AllySpeedAmount": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    100,
+                    250,
+                    400
+                ],
+                "BasePercentHPDamage": [
+                    0.15
+                ],
+                "BaseShield": [
+                    650,
+                    800,
+                    950
+                ],
+                "CastTime": [
+                    0.25
+                ],
+                "DataCooldown": [
+                    120,
+                    100,
+                    80
+                ],
+                "DataManaCost": [
+                    100
+                ],
+                "EnemyDuration": [
+                    3
+                ],
+                "MinimumAllyDuration": [
+                    1
+                ],
+                "ShieldDecayPerSecond": [
+                    200
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SpitOutRangeAlly": [
+                    300
+                ],
+                "SpitOutRangeEnemy": [
+                    300
+                ]
+            },
+            "formulas": {
+                "CDCalc": {
+                    "text": "120/100/80",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                100,
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "15% (+7% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% / 100 mocy umiejętności",
+                            "values": [
+                                0.0007
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "650/800/950 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                650,
+                                800,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "TahmKenchR2",
+                    "name": "Wyplucie",
+                    "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchr2.png",
+                    "ranks": 3,
+                    "range": [
+                        300
+                    ],
+                    "summary": "Tahm Kench wypluwa Pożarty cel.",
+                    "description": "Tahm Kench wypluwa Pożarty cel.",
+                    "castTime": 0,
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Kontrola tłumu",
+        "Ochrona sojusznika"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01248
+        },
+        {
+            "position": "TOP",
+            "share": 0.01023
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TahmKenchBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.38,
+            "totalTime": 1.519
+        },
+        {
+            "kind": "critical",
+            "spell": "TahmKenchCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

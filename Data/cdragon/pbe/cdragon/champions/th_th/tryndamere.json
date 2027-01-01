@@ -1,0 +1,712 @@
+{
+    "id": 23,
+    "alias": "Tryndamere",
+    "name": "Tryndamere",
+    "title": "ราชาคนเถื่อน",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+    "resource": "Fury",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 5.1,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.725,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 696,
+        "healthPerLevel": 108,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TryndamerePassive",
+            "name": "Battle Fury",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_passive.png",
+            "ranks": 1,
+            "description": "การโจมตีของ Tryndamere จะมอบค่าโกรธา 5 หน่วย หรือโกรธา 10 หน่วยเมื่อติดคริติคอล และโกรธา 10 หน่วยสำหรับการสังหารยูนิต หลังจาก 8 วินาทีที่ออกจากการต่อสู้ Tryndamere จะเสียค่าโกรธา 5 หน่วยทุก ๆ วินาที\nทุก ๆ แต้มโกรธาจะเพิ่มโอกาสคริติคอล 0.5%",
+            "markup": "การโจมตีของ Tryndamere จะมอบค่า<keywordMajor>โกรธา 5 หน่วย</keywordMajor> หรือ<keywordMajor>โกรธา 10 หน่วย</keywordMajor>เมื่อติดคริติคอล และ<keywordMajor>โกรธา 10 หน่วย</keywordMajor>สำหรับการสังหารยูนิต หลังจาก 8 วินาทีที่ออกจากการต่อสู้ Tryndamere จะเสียค่า<keywordMajor>โกรธา 5 หน่วย</keywordMajor>ทุก ๆ วินาที<br><br>ทุก ๆ แต้ม<keywordMajor>โกรธา</keywordMajor>จะเพิ่มโอกาสคริติคอล <number of=\"PassiveCritConversionTooltip\" unit=\"%\">0.5%</number>",
+            "values": {
+                "CherryFuryModifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveCritConversionTooltip": {
+                    "text": "0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{dc63b617}": {
+                    "text": "0.005",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TryndamereQ",
+            "name": "Bloodlust",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "summary": "Tryndamere มีพลังมากขึ้นตามความตื่นเต้นของการต่อสู้ ทำให้พลังโจมตีของเขาเพิ่มตามบาดแผลบนร่างของเขา และเขาสามารถใช้ Bloodlust เพื่อใช้แต้ม Fury ฟื้นฟูพลังชีวิตตนเองได้",
+            "description": "ติดตัว: Tryndamere กระหายเลือด ได้รับพลังโจมตี 20/35/50/65/80 หน่วยตามพลังชีวิตที่หายไปของเขา\nกดใช้: Tryndamere จะใช้แต้ม Fury เพื่อฟื้นฟูพลังชีวิต 30/40/50/60/70 (+30% พลังเวท) หน่วย บวกกับ 0.5/0.95/1.4/1.85/2.3 (+1.2% พลังเวท) หน่วยต่อค่า Fury (ฟื้นฟูสูงสุด 30/40/50/60/70 (+30% พลังเวท) (+50/95/140/185/230% มานาสูงสุด) (+1.2% พลังเวท × มานาสูงสุด) หน่วย)",
+            "details": "ได้รับพลังโจมตีสูงสุดเมื่อเหลือพลังชีวิต 10%",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> Tryndamere กระหายเลือด ได้รับ<scaleAD>พลังโจมตี <number of=\"MaximumBonusAD\">20/35/50/65/80</number> หน่วย</scaleAD>ตามพลังชีวิตที่หายไปของเขา<br><br><spellActive>กดใช้:</spellActive> Tryndamere จะใช้แต้ม <keywordMajor>Fury</keywordMajor> เพื่อฟื้นฟู<healing>พลังชีวิต <number of=\"BaseHeal\">30/40/50/60/70 (+30% พลังเวท)</number> หน่วย บวกกับ <number of=\"HealPerFury\">0.5/0.95/1.4/1.85/2.3 (+1.2% พลังเวท)</number> หน่วยต่อค่า Fury (ฟื้นฟูสูงสุด <number of=\"MaximumHeal\">30/40/50/60/70 (+30% พลังเวท) (+50/95/140/185/230% มานาสูงสุด) (+1.2% พลังเวท × มานาสูงสุด)</number> หน่วย)</healing>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายสูงสุด",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "ฮีล",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "การฮีลต่อ Fury",
+                    "text": "0.5/0.95/1.4/1.85/2.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "APRatioPerFury": [
+                    0.012
+                ],
+                "BaseHealing": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BonusHealPerFury": [
+                    0.5,
+                    0.95,
+                    1.4,
+                    1.85,
+                    2.3
+                ],
+                "MaximumBonusAD": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "RemainingHealthThreshold": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "BaseHeal": {
+                    "text": "30/40/50/60/70 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HealPerFury": {
+                    "text": "0.5/0.95/1.4/1.85/2.3 (+1.2% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.2% พลังเวท",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "MaximumHeal": {
+                    "text": "30/40/50/60/70 (+30% พลังเวท) (+50/95/140/185/230% มานาสูงสุด) (+1.2% พลังเวท × มานาสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap*mana",
+                            "text": "1.2% พลังเวท × มานาสูงสุด",
+                            "values": [
+                                0.012
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "50/95/140/185/230% มานาสูงสุด",
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "APRatioPerFury": [
+                            0.02
+                        ],
+                        "BaseHealing": [
+                            60,
+                            80,
+                            100,
+                            120,
+                            140
+                        ],
+                        "BonusHealPerFury": [
+                            1,
+                            1.75,
+                            2.5,
+                            3.25,
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHeal": {
+                            "text": "60/80/100/120/140 (+50% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% พลังเวท",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealPerFury": {
+                            "text": "1/1.75/2.5/3.25/4 (+2% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% พลังเวท",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaximumHeal": {
+                            "text": "60/80/100/120/140 (+50% พลังเวท) (+100/175/250/325/400% มานาสูงสุด) (+2% พลังเวท × มานาสูงสุด)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% พลังเวท",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*mana",
+                                    "text": "2% พลังเวท × มานาสูงสุด",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "100/175/250/325/400% มานาสูงสุด",
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: Tryndamere กระหายเลือด ได้รับพลังโจมตี 20/35/50/65/80 หน่วยตามพลังชีวิตที่หายไปของเขา\nกดใช้: Tryndamere จะใช้แต้ม Fury เพื่อฟื้นฟูพลังชีวิต 60/80/100/120/140 (+50% พลังเวท) หน่วย บวกกับ 1/1.75/2.5/3.25/4 (+2% พลังเวท) หน่วยต่อค่า Fury (ฟื้นฟูสูงสุด 60/80/100/120/140 (+50% พลังเวท) (+100/175/250/325/400% มานาสูงสุด) (+2% พลังเวท × มานาสูงสุด) หน่วย)",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> Tryndamere กระหายเลือด ได้รับ<scaleAD>พลังโจมตี <number of=\"MaximumBonusAD\">20/35/50/65/80</number> หน่วย</scaleAD>ตามพลังชีวิตที่หายไปของเขา<br><br><spellActive>กดใช้:</spellActive> Tryndamere จะใช้แต้ม <keywordMajor>Fury</keywordMajor> เพื่อฟื้นฟู<healing>พลังชีวิต <number of=\"BaseHeal\">60/80/100/120/140 (+50% พลังเวท)</number> หน่วย บวกกับ <number of=\"HealPerFury\">1/1.75/2.5/3.25/4 (+2% พลังเวท)</number> หน่วยต่อค่า Fury (ฟื้นฟูสูงสุด <number of=\"MaximumHeal\">60/80/100/120/140 (+50% พลังเวท) (+100/175/250/325/400% มานาสูงสุด) (+2% พลังเวท × มานาสูงสุด)</number> หน่วย)</healing>"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TryndamereW",
+            "name": "Mocking Shout",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                850
+            ],
+            "summary": "Tryndamere ตะโกนออกมาเย้ยหยันเหล่าศัตรู ทำให้แชมเปี้ยนรอบข้างมีพลังโจมตีลดลง ศัตรูที่หันหลังให้กับ Tryndamere จะโดนลดความเร็วเคลื่อนที่ด้วย",
+            "description": "Tryndamere ตะโกนเยาะเย้ย ลดพลังโจมตีของแชมเปี้ยน 20/35/50/65/80 หน่วยเป็นเวลา 4 วินาที พร้อมทั้งสโลว์ 30/35/40/45/50% หากศัตรูหันหลังให้เขาเป็นเวลา 3.25 วินาที",
+            "markup": "Tryndamere ตะโกนเยาะเย้ย ลดพลังโจมตีของแชมเปี้ยน <number of=\"ADReduction\" times=\"-1\">20/35/50/65/80</number> หน่วยเป็นเวลา <number of=\"ReductionDuration\">4</number> วินาที พร้อมทั้ง<status>สโลว์</status> <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> หากศัตรูหันหลังให้เขาเป็นเวลา <number of=\"SlowDuration\">3.25</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ลดความเสียหายกายภาพ",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -35,
+                    -50,
+                    -65,
+                    -80
+                ],
+                "ReductionDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    3.25
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                850
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TryndamereE",
+            "name": "Spinning Slash",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                650
+            ],
+            "summary": "Tryndamere หมุนฟันใส่เป้าหมายฝ่ายศัตรู สร้างความเสียหายให้แก่ศัตรูที่อยู่ในเส้นทาง",
+            "description": "Tryndamere หมุนตัวผ่านศัตรู สร้างความเสียหายกายภาพ 80/120/160/200/240 (+80% พลังเวท) (+100% โบนัสพลังโจมตี) หน่วย และเพิ่มค่า Fury 2 หน่วยต่อศัตรูที่โดน เพิ่มเป็น 5 หน่วยหากเป็นแชมเปี้ยนศัตรู\nคูลดาวน์ของสกิลจะลดลง 0.75 วินาทีเมื่อ Tryndamere โจมตีติดคริติคอล และลดลง 1.5 วินาทีเมื่อติดคริติคอลกับแชมเปี้ยน",
+            "markup": "Tryndamere หมุนตัวผ่านศัตรู สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">80/120/160/200/240 (+80% พลังเวท) (+100% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และเพิ่มค่า <keywordMajor>Fury <number of=\"NonChampFuryGain\">2</number> หน่วย</keywordMajor>ต่อศัตรูที่โดน เพิ่มเป็น <keywordMajor><number of=\"ChampFuryGain\">5</number> หน่วย</keywordMajor>หากเป็นแชมเปี้ยนศัตรู<br><br>คูลดาวน์ของสกิลจะลดลง <number of=\"NonChampCDRefund\">0.75</number> วินาทีเมื่อ Tryndamere โจมตีติดคริติคอล และลดลง <number of=\"ChampCDRefund\">1.5</number> วินาทีเมื่อติดคริติคอลกับแชมเปี้ยน",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "ChampCDRefund": [
+                    1.5
+                ],
+                "ChampFuryGain": [
+                    5
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "NonChampCDRefund": [
+                    0.75
+                ],
+                "NonChampFuryGain": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% พลังเวท) (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UndyingRage",
+            "name": "Undying Rage",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "summary": "ความทะเยอทะยานในการต่อสู้ของ Tryndamere นั้นแข็งแกร่งมากจนเขาไม่สามารถตายได้ไม่ว่าเขาจะบาดเจ็บแค่ไหน",
+            "description": "Tryndamere จะอยู่ในสถานะไม่มีวันตายเป็นเวลา 5 วินาที โดยพลังชีวิตจะไม่มีทางต่ำกว่า 30/50/70 หน่วย และได้รับ Fury 50/75/100 หน่วย",
+            "details": "สกิลนี้สามารถถูกใช้งานได้ในขณะที่ถูกปิดใช้งาน",
+            "markup": "Tryndamere จะอยู่ในสถานะไม่มีวันตายเป็นเวลา <number of=\"TryndRDuration\">5</number> วินาที โดยพลังชีวิตจะไม่มีทางต่ำกว่า <number of=\"TryndRMinHealth\">30/50/70</number> หน่วย และได้รับ <keywordMajor>Fury <number of=\"TryndRFuryGain\">50/75/100</number> หน่วย</keywordMajor>",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "พลังชีวิตขั้นต่ำ",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Fury ที่ได้รับ",
+                    "text": "50/75/100"
+                }
+            ],
+            "values": {
+                "TryndRDuration": [
+                    5
+                ],
+                "TryndRFuryGain": [
+                    50,
+                    75,
+                    100
+                ],
+                "TryndRMinHealth": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "นักดวล",
+        "โจมตีปกติ"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01379
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

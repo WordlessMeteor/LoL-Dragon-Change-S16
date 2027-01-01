@@ -1,0 +1,797 @@
+{
+    "id": 79,
+    "alias": "Gragas",
+    "name": "Gragas",
+    "title": "ขี้เมาจอมหาเรื่อง",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/79.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.675,
+        "attackSpeedPerLevel": 2.05,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 115,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 185,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GragasPassive",
+            "name": "Happy Hour",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragaspassiveheal.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "Gragas จะได้รับฮีลในช่วงเวลาหนึ่งหลังจากที่ใช้สกิล",
+            "description": "เมื่อ Gragas ใช้สกิล Gragas จะดื่มเครื่องดื่ม ซึ่งจะฟื้นฟูพลังชีวิต 5.5% พลังชีวิตสูงสุด หน่วย",
+            "markup": "เมื่อ Gragas ใช้สกิล Gragas จะดื่มเครื่องดื่ม ซึ่งจะฟื้นฟู<healing>พลังชีวิต <number of=\"HealAmount\">5.5% พลังชีวิตสูงสุด</number> หน่วย</healing>",
+            "values": {
+                "AdditionalBonusAtThisLevel": [
+                    -2
+                ],
+                "BonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "HealRatio": [
+                    0.055
+                ],
+                "Level1Value": [
+                    12
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "5.5% พลังชีวิตสูงสุด",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5.5% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.055
+                            ]
+                        }
+                    ]
+                },
+                "HealCooldown": {
+                    "text": "12/10/8/6 (เลเวล 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonusAtThisLevel": [
+                            -1.5
+                        ],
+                        "Level1Value": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "HealCooldown": {
+                            "text": "8/6.5/5/3.5 (เลเวล 1/6/11/16)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        3.5,
+                                        3.5,
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GragasQ",
+            "name": "Barrel Roll",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbarrelroll.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 มานา",
+            "range": [
+                850
+            ],
+            "summary": "Gragas กลิ้งถังไม้ของเขาไปยังพื้นที่ที่กำหนด เขาสามารถกดสั่งให้ถังระเบิดได้ หรือจะระเบิดเองเมื่อเวลาผ่านไป 4 วินาที ความแรงของการระเบิดจะเพิ่มขึ้นตามช่วงเวลา ศัตรูที่โดนระเบิดจะถูกสโลว์ความเร็วเคลื่อนที่ชั่วคราว",
+            "description": "Gragas กลิ้งถังระเบิดหลังจาก 4 วินาที สร้างความเสียหายเวทระหว่าง 80/120/160/200/240 (+80% พลังเวท) หน่วย ถึง 120/180/240/300/360 (+120% พลังเวท) หน่วย และสโลว์ศัตรูระหว่าง 40/45/50/55/60 และ 60/67.5/75/82.5/90% เป็นเวลา 2 วินาที โดยความเสียหายและสโลว์จะเพิ่มขึ้นตามระยะเวลาก่อนที่ถังจะระเบิด\nGragas สามารถกดใช้ซ้ำเพื่อระเบิดถังก่อนเวลาได้",
+            "details": "สร้างความเสียหาย 70% แก่มินเนี่ยน",
+            "markup": "Gragas กลิ้งถังระเบิดหลังจาก <number of=\"BarrelMaxDuration\">4</number> วินาที สร้าง<magicDamage>ความเสียหายเวทระหว่าง <number of=\"MinDamage\">80/120/160/200/240 (+80% พลังเวท)</number> หน่วย</magicDamage> ถึง <magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+120% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status>ศัตรูระหว่าง <number of=\"SlowPercent\">40/45/50/55/60</number> และ <number of=\"SlowPercent\" times=\"1.5\" unit=\"%\">60/67.5/75/82.5/90%</number> เป็นเวลา <number of=\"SlowDuration\">2</number> วินาที โดยความเสียหายและ<status>สโลว์</status>จะเพิ่มขึ้นตามระยะเวลาก่อนที่ถังจะระเบิด<br><br>Gragas สามารถ<recast>กดใช้ซ้ำ</recast>เพื่อระเบิดถังก่อนเวลาได้",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BarrelCookMaxAmp": [
+                    150
+                ],
+                "BarrelCookMaxTime": [
+                    2
+                ],
+                "BarrelMaxDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "MinionDamageMod": [
+                    70
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+120% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% พลังเวท",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "80/120/160/200/240 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasQMissile",
+                    "speed": 1000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GragasW",
+            "name": "Drunken Rage",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasdrunkenrage.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 มานา",
+            "range": [
+                20
+            ],
+            "summary": "Gragas ดื่มเบียร์ต้มล่าสุดเป็นเวลา 1 วินาที หลังจากที่ดื่มเสร็จ เขาจะส่งเสียงเอะอะและก้าวร้าว การโจมตีปกติครั้งถัดไปของเขาจะสร้างความเสียหายเวทให้กับศัตรูทุกตัวในบริเวณรอบข้าง และเขาจะได้รับความเสียหายลดลง",
+            "description": "Gragas ดื่มเบียร์ของเขา ลดความเสียหายที่จะได้รับ 10/14/18/22/26% (+4% / 100 พลังเวท) เป็นเวลา 2.5 วินาที และเสริมพลังให้การโจมตีครั้งถัดไปสร้างความเสียหายเวทเพิ่มเติม 20/50/80/110/140 (+70% พลังเวท) หน่วย บวก 7% ของพลังชีวิตสูงสุดให้กับเป้าหมายและศัตรูที่อยู่รอบ ๆ",
+            "details": "ความเสียหายจากพลังชีวิตสูงสุดจะทำได้มากถึง 300 หน่วยเมื่อเป้าหมายเป็นมอนสเตอร์ป่า\nสร้างความเสียหาย 50% ให้กับสิ่งปลูกสร้าง",
+            "markup": "Gragas ดื่มเบียร์ของเขา ลดความเสียหายที่จะได้รับ <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 พลังเวท)</number> เป็นเวลา <number of=\"DefenseDuration\">2.5</number> วินาที และเสริมพลังให้การโจมตีครั้งถัดไปสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"TotalDamage\">20/50/80/110/140 (+70% พลังเวท)</number> หน่วย</magicDamage> บวก <magicDamage><number of=\"MaxHPPercentDamage\" unit=\"%\">7%</number> ของพลังชีวิตสูงสุด</magicDamage>ให้กับเป้าหมายและศัตรูที่อยู่รอบ ๆ",
+            "levelUp": [
+                {
+                    "name": "ลดความเสียหาย",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "20/50/80/110/140"
+                }
+            ],
+            "values": {
+                "AttackDuration": [
+                    5
+                ],
+                "AttackRangeBuff": [
+                    50
+                ],
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "BaseDamageAP": [
+                    0.7
+                ],
+                "BaseDamageReduction": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "DamageReductionAP": [
+                    0.04
+                ],
+                "DefenseDuration": [
+                    2.5
+                ],
+                "MaxHPPercentDamage": [
+                    7
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "TurretDamageMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "10/14/18/22/26% (+4% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.14,
+                                0.18,
+                                0.22,
+                                0.26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 พลังเวท",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPPercentDamage": [
+                            9
+                        ]
+                    },
+                    "description": "Gragas ดื่มเบียร์ของเขา ลดความเสียหายที่จะได้รับ 10/14/18/22/26% (+4% / 100 พลังเวท) เป็นเวลา 2.5 วินาที และเสริมพลังให้การโจมตีครั้งถัดไปสร้างความเสียหายเวทเพิ่มเติม 20/50/80/110/140 (+70% พลังเวท) หน่วย บวก 9% ของพลังชีวิตสูงสุดให้กับเป้าหมายและศัตรูที่อยู่รอบ ๆ",
+                    "markup": "Gragas ดื่มเบียร์ของเขา ลดความเสียหายที่จะได้รับ <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 พลังเวท)</number> เป็นเวลา <number of=\"DefenseDuration\">2.5</number> วินาที และเสริมพลังให้การโจมตีครั้งถัดไปสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"TotalDamage\">20/50/80/110/140 (+70% พลังเวท)</number> หน่วย</magicDamage> บวก <magicDamage><number of=\"MaxHPPercentDamage\" unit=\"%\">9%</number> ของพลังชีวิตสูงสุด</magicDamage>ให้กับเป้าหมายและศัตรูที่อยู่รอบ ๆ"
+                }
+            },
+            "castTime": 0.001,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "GragasE",
+            "name": "Body Slam",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbodyslam.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                600
+            ],
+            "summary": "Gragas พุ่งไปยังพื้นที่เป้าหมายและชนกับศัตรูตัวแรกในเส้นทาง สร้างความเสียหายให้กับยูนิตศัตรูทุกตัวที่อยู่ในบริเวณใกล้เคียง และสตันพวกเขา",
+            "description": "Gragas พุ่งไปข้างหน้าและชนกับยูนิตศัตรูตัวแรกในเส้นทาง กระแทกศัตรูรอบข้างให้ลอยขึ้น เป็นเวลา 1 วินาที และสร้างความเสียหายเวท 80/125/170/215/260 (+60% พลังเวท) หน่วยให้กับพวกเขา\nคูลดาวน์ของสกิลนี้จะลดลง 40% หาก Gragas ชนกับศัตรู",
+            "markup": "Gragas พุ่งไปข้างหน้าและชนกับยูนิตศัตรูตัวแรกในเส้นทาง <status>กระแทกศัตรู</status>รอบข้างให้ลอยขึ้น เป็นเวลา <number of=\"StunDuration\">1</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/125/170/215/260 (+60% พลังเวท)</number> หน่วย</magicDamage>ให้กับพวกเขา<br><br>คูลดาวน์ของสกิลนี้จะลดลง <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">40%</number> หาก Gragas ชนกับศัตรู",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "CooldownRefund": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "ForwardHitbox": [
+                    40
+                ],
+                "HitboxArea": [
+                    180
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+60% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas พุ่งไปข้างหน้าและชนกับยูนิตศัตรูตัวแรกในเส้นทาง กระแทกศัตรูรอบข้างให้ลอยขึ้น เป็นเวลา 1 วินาที และสร้างความเสียหายเวท 80/125/170/215/260 (+60% พลังเวท) หน่วยให้กับพวกเขา\nคูลดาวน์ของสกิลนี้จะลดลง 25% หาก Gragas ชนกับศัตรู",
+                    "markup": "Gragas พุ่งไปข้างหน้าและชนกับยูนิตศัตรูตัวแรกในเส้นทาง <status>กระแทกศัตรู</status>รอบข้างให้ลอยขึ้น เป็นเวลา <number of=\"StunDuration\">1</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/125/170/215/260 (+60% พลังเวท)</number> หน่วย</magicDamage>ให้กับพวกเขา<br><br>คูลดาวน์ของสกิลนี้จะลดลง <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number> หาก Gragas ชนกับศัตรู"
+                },
+                "URF": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas พุ่งไปข้างหน้าและชนกับยูนิตศัตรูตัวแรกในเส้นทาง กระแทกศัตรูรอบข้างให้ลอยขึ้น เป็นเวลา 1 วินาที และสร้างความเสียหายเวท 80/125/170/215/260 (+60% พลังเวท) หน่วยให้กับพวกเขา\nคูลดาวน์ของสกิลนี้จะลดลง 25% หาก Gragas ชนกับศัตรู",
+                    "markup": "Gragas พุ่งไปข้างหน้าและชนกับยูนิตศัตรูตัวแรกในเส้นทาง <status>กระแทกศัตรู</status>รอบข้างให้ลอยขึ้น เป็นเวลา <number of=\"StunDuration\">1</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/125/170/215/260 (+60% พลังเวท)</number> หน่วย</magicDamage>ให้กับพวกเขา<br><br>คูลดาวน์ของสกิลนี้จะลดลง <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number> หาก Gragas ชนกับศัตรู"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GragasR",
+            "name": "Explosive Cask",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasexplosivecask.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "Gragas โยนถังของเขาไปที่พื้นที่เป้าหมาย สร้างความเสียหายและกระแทกศัตรูที่อยู่ในระยะระเบิดให้กระเด็นไปข้างหลัง",
+            "description": "Gragas เขวี้ยงถังของเขา สร้างความเสียหายเวท 200/300/400 (+80% พลังเวท) หน่วย และกระแทกศัตรูให้กระเด็นออกจากจุดที่ระเบิด",
+            "details": "ศัตรูจะไม่กระเด็นข้ามกำแพงด้วยสกิลนี้",
+            "markup": "Gragas เขวี้ยงถังของเขา สร้าง<magicDamage>ความเสียหายเวท <number of=\"DamageDone\">200/300/400 (+80% พลังเวท)</number> หน่วย</magicDamage> และ<status>กระแทกศัตรูให้กระเด็นออก</status>จากจุดที่ระเบิด",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockbackDistance": [
+                    900
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "200/300/400 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasRBoom",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "ความเสียหายฉับพลัน",
+        "ควบคุมการเคลื่อนไหว"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01247
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GragasBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GragasCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "GragasBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

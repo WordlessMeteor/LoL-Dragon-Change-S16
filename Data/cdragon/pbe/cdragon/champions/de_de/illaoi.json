@@ -1,0 +1,1172 @@
+{
+    "id": 420,
+    "alias": "Illaoi",
+    "name": "Illaoi",
+    "title": "die Krakenpriesterin",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/420.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 656,
+        "healthPerLevel": 115,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 350,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "IllaoiPassive",
+            "name": "Prophetin eines alten Gottes",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_p.png",
+            "ranks": 1,
+            "summary": "Illaoi und die Gefäße, die sie erschafft, lassen auf nahem unpassierbaren Terrain Tentakel entstehen. Tentakel schlagen nach Geistern, Gefäßen und Opfern von Illaois „Harter Lektion“ aus. Tentakel fügen getroffenen Gegnern normalen Schaden zu und heilen Illaoi, wenn sie einen Champion treffen.",
+            "description": "Illaoi beschwört die Manifestation ihrer Gottheit, wodurch aus nahem Terrain Tentakel erwachsen, falls sich in der Nähe keine weiteren Tentakel befinden (18–7 (Stufe 1–18) Sekunden Abklingzeit). Tentakel greifen nicht von selbst an, können aber durch Illaois Fähigkeiten zuschlagen.\nSchläge verursachen 9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (Stufe 1–18) (+121/126.5/132/137.5/143% AD) (+44/46/48/50/52% AP) (+3.3/3.45/3.6/3.75/3.9% zusätzliches Leben) normalen Schaden. Trifft Illaoi mindestens einen gegnerischen Champion, werden 5% ihres fehlenden Lebens wiederhergestellt.",
+            "details": "Gegner, die von mehreren Schlägen gleichzeitig getroffen werden, erleiden durch den zweiten Schlag 50 % Schaden und durch alle weiteren Schläge 25 % Schaden.\nTentakel bleiben bestehen, bis sie getötet werden oder bis Illaoi 30 Sekunden lang außer Reichweite ist.",
+            "markup": "Illaoi beschwört die Manifestation ihrer Gottheit, wodurch aus nahem Terrain Tentakel erwachsen, falls sich in der Nähe keine weiteren Tentakel befinden (<scaleLevel><number of=\"SpawnCD\">18–7 (Stufe 1–18)</number></scaleLevel> Sekunden Abklingzeit). Tentakel greifen nicht von selbst an, können aber durch Illaois Fähigkeiten <keywordMajor>zuschlagen</keywordMajor>.<br><br><keywordMajor>Schläge</keywordMajor> verursachen <physicalDamage><number of=\"IllaoiQ:TentacleDamageTotal\">9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (Stufe 1–18) (+121/126.5/132/137.5/143% AD) (+44/46/48/50/52% AP) (+3.3/3.45/3.6/3.75/3.9% zusätzliches Leben)</number> normalen Schaden</physicalDamage>. Trifft Illaoi mindestens einen gegnerischen Champion, werden <healing><number of=\"MissingHPPercentHeal\" times=\"100\" unit=\"%\">5%</number> ihres fehlenden Lebens</healing> wiederhergestellt.",
+            "values": {
+                "MissingHPPercentHeal": [
+                    0.05
+                ],
+                "PassiveTentacleLength": [
+                    925
+                ],
+                "PassiveTentacleWidth": [
+                    200
+                ],
+                "SpawnDensity": [
+                    1000
+                ],
+                "SpawnRadius": [
+                    1200
+                ],
+                "TentacleDisabledLifetime": [
+                    30
+                ]
+            },
+            "formulas": {
+                "IllaoiQ:TentacleDamageTotal": {
+                    "text": "9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (Stufe 1–18) (+121/126.5/132/137.5/143% AD) (+44/46/48/50/52% AP) (+3.3/3.45/3.6/3.75/3.9% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    9.9,
+                                    19.6706,
+                                    29.4412,
+                                    39.2118,
+                                    48.9824,
+                                    58.7529,
+                                    68.5235,
+                                    78.2941,
+                                    88.0647,
+                                    97.8353,
+                                    107.606,
+                                    117.376,
+                                    127.147,
+                                    136.918,
+                                    146.688,
+                                    156.459,
+                                    166.229,
+                                    176
+                                ],
+                                [
+                                    10.35,
+                                    20.5647,
+                                    30.7794,
+                                    40.9941,
+                                    51.2088,
+                                    61.4235,
+                                    71.6382,
+                                    81.8529,
+                                    92.0676,
+                                    102.282,
+                                    112.497,
+                                    122.712,
+                                    132.926,
+                                    143.141,
+                                    153.356,
+                                    163.571,
+                                    173.785,
+                                    184
+                                ],
+                                [
+                                    10.8,
+                                    21.4588,
+                                    32.1176,
+                                    42.7765,
+                                    53.4353,
+                                    64.0941,
+                                    74.7529,
+                                    85.4118,
+                                    96.0706,
+                                    106.729,
+                                    117.388,
+                                    128.047,
+                                    138.706,
+                                    149.365,
+                                    160.024,
+                                    170.682,
+                                    181.341,
+                                    192
+                                ],
+                                [
+                                    11.25,
+                                    22.3529,
+                                    33.4559,
+                                    44.5588,
+                                    55.6618,
+                                    66.7647,
+                                    77.8676,
+                                    88.9706,
+                                    100.074,
+                                    111.176,
+                                    122.279,
+                                    133.382,
+                                    144.485,
+                                    155.588,
+                                    166.691,
+                                    177.794,
+                                    188.897,
+                                    200
+                                ],
+                                [
+                                    11.7,
+                                    23.2471,
+                                    34.7941,
+                                    46.3412,
+                                    57.8882,
+                                    69.4353,
+                                    80.9824,
+                                    92.5294,
+                                    104.076,
+                                    115.624,
+                                    127.171,
+                                    138.718,
+                                    150.265,
+                                    161.812,
+                                    173.359,
+                                    184.906,
+                                    196.453,
+                                    208
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "121/126.5/132/137.5/143% AD",
+                            "values": [
+                                1.21,
+                                1.265,
+                                1.32,
+                                1.375,
+                                1.43
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "44/46/48/50/52% AP",
+                            "values": [
+                                0.44,
+                                0.46,
+                                0.48,
+                                0.5,
+                                0.52
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3.3/3.45/3.6/3.75/3.9% zusätzliches Leben",
+                            "values": [
+                                0.033,
+                                0.0345,
+                                0.036,
+                                0.0375,
+                                0.039
+                            ]
+                        }
+                    ]
+                },
+                "SpawnCD": {
+                    "text": "18–7 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                18,
+                                17.3529,
+                                16.7059,
+                                16.0588,
+                                15.4118,
+                                14.7647,
+                                14.1176,
+                                13.4706,
+                                12.8235,
+                                12.1765,
+                                11.5294,
+                                10.8824,
+                                10.2353,
+                                9.58824,
+                                8.94118,
+                                8.29412,
+                                7.64706,
+                                7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MissingHPPercentHeal": [
+                            0.025
+                        ]
+                    },
+                    "description": "Illaoi beschwört die Manifestation ihrer Gottheit, wodurch aus nahem Terrain Tentakel erwachsen, falls sich in der Nähe keine weiteren Tentakel befinden (18–7 (Stufe 1–18) Sekunden Abklingzeit). Tentakel greifen nicht von selbst an, können aber durch Illaois Fähigkeiten zuschlagen.\nSchläge verursachen 9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (Stufe 1–18) (+121/126.5/132/137.5/143% AD) (+44/46/48/50/52% AP) (+3.3/3.45/3.6/3.75/3.9% zusätzliches Leben) normalen Schaden. Trifft Illaoi mindestens einen gegnerischen Champion, werden 2.5% ihres fehlenden Lebens wiederhergestellt.",
+                    "markup": "Illaoi beschwört die Manifestation ihrer Gottheit, wodurch aus nahem Terrain Tentakel erwachsen, falls sich in der Nähe keine weiteren Tentakel befinden (<scaleLevel><number of=\"SpawnCD\">18–7 (Stufe 1–18)</number></scaleLevel> Sekunden Abklingzeit). Tentakel greifen nicht von selbst an, können aber durch Illaois Fähigkeiten <keywordMajor>zuschlagen</keywordMajor>.<br><br><keywordMajor>Schläge</keywordMajor> verursachen <physicalDamage><number of=\"IllaoiQ:TentacleDamageTotal\">9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (Stufe 1–18) (+121/126.5/132/137.5/143% AD) (+44/46/48/50/52% AP) (+3.3/3.45/3.6/3.75/3.9% zusätzliches Leben)</number> normalen Schaden</physicalDamage>. Trifft Illaoi mindestens einen gegnerischen Champion, werden <healing><number of=\"MissingHPPercentHeal\" times=\"100\" unit=\"%\">2.5%</number> ihres fehlenden Lebens</healing> wiederhergestellt."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "IllaoiQ",
+            "name": "Tentakelschlag",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Erhöht den von Tentakeln veursachten Schaden. Wenn die Fähigkeit aktiviert wird, lässt Illaoi einen Tentakel ausschlagen, der normalen Schaden verursacht.",
+            "description": "Passiv: Der Schlagschaden wird um 10/15/20/25/30% erhöht (aktuell 9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (Stufe 1–18) (+121/126.5/132/137.5/143% AD) (+44/46/48/50/52% AP) (+3.3/3.45/3.6/3.75/3.9% zusätzliches Leben) normaler Schaden).\nAktiv: Illaoi schwingt ihren Götzen und lässt einen Tentakel nach vorne schlagen.",
+            "markup": "<passive>Passiv:</passive> Der <keywordMajor>Schlagschaden</keywordMajor> wird um <physicalDamage><number of=\"TentacleDamageAmp\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></physicalDamage> erhöht (aktuell <physicalDamage><number of=\"TentacleDamageTotal\">9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (Stufe 1–18) (+121/126.5/132/137.5/143% AD) (+44/46/48/50/52% AP) (+3.3/3.45/3.6/3.75/3.9% zusätzliches Leben)</number> normaler Schaden</physicalDamage>).<br><br><active>Aktiv:</active> Illaoi schwingt ihren Götzen und lässt einen Tentakel nach vorne <keywordMajor>schlagen</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Zusätzlicher Schlagschaden",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "TentacleDamageAmp": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "TentacleLength": [
+                    800
+                ],
+                "TentacleWidth": [
+                    200
+                ],
+                "TotalADRatio": [
+                    1.1
+                ]
+            },
+            "formulas": {
+                "DamageIncreaseTooltip": {
+                    "text": "0.9–16.2/1.35–24.3/1.8–32.4/2.25–40.5/2.7–48.6 (Stufe 1–18) (+11/16.5/22/27.5/33% AD) (+4/6/8/10/12% AP)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    0.9,
+                                    1.8,
+                                    2.7,
+                                    3.6,
+                                    4.5,
+                                    5.4,
+                                    6.3,
+                                    7.2,
+                                    8.1,
+                                    9,
+                                    9.9,
+                                    10.8,
+                                    11.7,
+                                    12.6,
+                                    13.5,
+                                    14.4,
+                                    15.3,
+                                    16.2
+                                ],
+                                [
+                                    1.35,
+                                    2.7,
+                                    4.05,
+                                    5.4,
+                                    6.75,
+                                    8.1,
+                                    9.45,
+                                    10.8,
+                                    12.15,
+                                    13.5,
+                                    14.85,
+                                    16.2,
+                                    17.55,
+                                    18.9,
+                                    20.25,
+                                    21.6,
+                                    22.95,
+                                    24.3
+                                ],
+                                [
+                                    1.8,
+                                    3.6,
+                                    5.4,
+                                    7.2,
+                                    9,
+                                    10.8,
+                                    12.6,
+                                    14.4,
+                                    16.2,
+                                    18,
+                                    19.8,
+                                    21.6,
+                                    23.4,
+                                    25.2,
+                                    27,
+                                    28.8,
+                                    30.6,
+                                    32.4
+                                ],
+                                [
+                                    2.25,
+                                    4.5,
+                                    6.75,
+                                    9,
+                                    11.25,
+                                    13.5,
+                                    15.75,
+                                    18,
+                                    20.25,
+                                    22.5,
+                                    24.75,
+                                    27,
+                                    29.25,
+                                    31.5,
+                                    33.75,
+                                    36,
+                                    38.25,
+                                    40.5
+                                ],
+                                [
+                                    2.7,
+                                    5.4,
+                                    8.1,
+                                    10.8,
+                                    13.5,
+                                    16.2,
+                                    18.9,
+                                    21.6,
+                                    24.3,
+                                    27,
+                                    29.7,
+                                    32.4,
+                                    35.1,
+                                    37.8,
+                                    40.5,
+                                    43.2,
+                                    45.9,
+                                    48.6
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "11/16.5/22/27.5/33% AD",
+                            "values": [
+                                0.11,
+                                0.165,
+                                0.22,
+                                0.275,
+                                0.33
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4/6/8/10/12% AP",
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08,
+                                0.1,
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TentacleDamageTotal": {
+                    "text": "9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (Stufe 1–18) (+121/126.5/132/137.5/143% AD) (+44/46/48/50/52% AP) (+3.3/3.45/3.6/3.75/3.9% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    9.9,
+                                    19.6706,
+                                    29.4412,
+                                    39.2118,
+                                    48.9824,
+                                    58.7529,
+                                    68.5235,
+                                    78.2941,
+                                    88.0647,
+                                    97.8353,
+                                    107.606,
+                                    117.376,
+                                    127.147,
+                                    136.918,
+                                    146.688,
+                                    156.459,
+                                    166.229,
+                                    176
+                                ],
+                                [
+                                    10.35,
+                                    20.5647,
+                                    30.7794,
+                                    40.9941,
+                                    51.2088,
+                                    61.4235,
+                                    71.6382,
+                                    81.8529,
+                                    92.0676,
+                                    102.282,
+                                    112.497,
+                                    122.712,
+                                    132.926,
+                                    143.141,
+                                    153.356,
+                                    163.571,
+                                    173.785,
+                                    184
+                                ],
+                                [
+                                    10.8,
+                                    21.4588,
+                                    32.1176,
+                                    42.7765,
+                                    53.4353,
+                                    64.0941,
+                                    74.7529,
+                                    85.4118,
+                                    96.0706,
+                                    106.729,
+                                    117.388,
+                                    128.047,
+                                    138.706,
+                                    149.365,
+                                    160.024,
+                                    170.682,
+                                    181.341,
+                                    192
+                                ],
+                                [
+                                    11.25,
+                                    22.3529,
+                                    33.4559,
+                                    44.5588,
+                                    55.6618,
+                                    66.7647,
+                                    77.8676,
+                                    88.9706,
+                                    100.074,
+                                    111.176,
+                                    122.279,
+                                    133.382,
+                                    144.485,
+                                    155.588,
+                                    166.691,
+                                    177.794,
+                                    188.897,
+                                    200
+                                ],
+                                [
+                                    11.7,
+                                    23.2471,
+                                    34.7941,
+                                    46.3412,
+                                    57.8882,
+                                    69.4353,
+                                    80.9824,
+                                    92.5294,
+                                    104.076,
+                                    115.624,
+                                    127.171,
+                                    138.718,
+                                    150.265,
+                                    161.812,
+                                    173.359,
+                                    184.906,
+                                    196.453,
+                                    208
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "121/126.5/132/137.5/143% AD",
+                            "values": [
+                                1.21,
+                                1.265,
+                                1.32,
+                                1.375,
+                                1.43
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "44/46/48/50/52% AP",
+                            "values": [
+                                0.44,
+                                0.46,
+                                0.48,
+                                0.5,
+                                0.52
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3.3/3.45/3.6/3.75/3.9% zusätzliches Leben",
+                            "values": [
+                                0.033,
+                                0.0345,
+                                0.036,
+                                0.0375,
+                                0.039
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "IllaoiW",
+            "name": "Harte Lektion",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_w.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Illaoi springt zu ihrem Ziel und verursacht normalen Schaden. Tentakel in der Nähe schlagen auch nach dem Ziel aus.",
+            "description": "Illaois nächster Angriff lässt sie zum Ziel springen und fügt ihm 3/3.5/4/4.5/5% (+3.5% / 100 AD) seines max. Lebens als zusätzlichen normalen Schaden zu. Wenn sie angreift, schlagen nahe Tentakel auf das Ziel.",
+            "details": "Der Schaden in Höhe eines Prozentsatzes des Lebens beträgt mindestens 20/30/40/50/60. Dschungelmonster erleiden maximal 300 Schaden.\nDiese Fähigkeit löst Zaubereffekte aus, wenn sie Schaden verursacht.",
+            "markup": "Illaois nächster Angriff lässt sie zum Ziel springen und fügt ihm <physicalDamage><number of=\"HealthPercentTotal\" times=\"100\" unit=\"%\">3/3.5/4/4.5/5% (+3.5% / 100 AD)</number> seines max. Lebens als zusätzlichen normalen Schaden</physicalDamage> zu. Wenn sie angreift, <keywordMajor>schlagen</keywordMajor> nahe Tentakel auf das Ziel.",
+            "levelUp": [
+                {
+                    "name": "Schaden abhängig vom maximalen Leben",
+                    "text": "3/3.5/4/4.5/5%"
+                },
+                {
+                    "name": "Mindestschaden",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    6
+                ],
+                "CooldownDuringR": [
+                    2
+                ],
+                "DashSpeedBonus": [
+                    600
+                ],
+                "HealthDamageADRatio": [
+                    0.035
+                ],
+                "HealthPercentDamage": [
+                    3,
+                    3.5,
+                    4,
+                    4.5,
+                    5
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "WMinDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "600 (+100% Lauftempo)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Lauftempo",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "HealthPercentTotal": {
+                    "text": "3/3.5/4/4.5/5% (+3.5% / 100 AD)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "3.5% / 100 AD",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                400
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "IllaoiE",
+            "name": "Seelenprüfung",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Illaoi entreißt dem Leib eines Widersachers dessen Seele und zwingt diese, sich vor ihr aufzurichten. Seelen lassen einen Prozentsatz des Schadens, den sie erleiden, am ursprünglichen Ziel widerhallen. Wird die Seele getötet oder gerät das Ziel außer Reichweite der Seele, wird das Ziel zum Gefäß und beginnt, Tentakel erwachsen zu lassen.",
+            "description": "Illaoi zieht die Seele aus dem Leib eines gegnerischen Champions und hält sie 7 Sekunden lang fest. Die Seele kann wie ein Champion Schaden erleiden, wobei ihr Besitzer 25/30/35/40/45% (+8% / 100 AD) des erlittenen Schaden erleidet.\nStirbt die Seele oder gerät das Ziel außer Reichweite, wird das Ziel 4 Sekunden lang markiert und 1.5 Sekunden lang um 80% verlangsamt. Markierte Gegner lassen nach Möglichkeit Tentakel erscheinen.\nTentakel schlagen alle 4/3.5/3 (Stufe 1/7/13) Sekunden nach Seelen und markierten Gegnern aus.",
+            "details": "Markierte Gegner werden für kurze Zeit aufgedeckt.",
+            "markup": "Illaoi zieht die Seele aus dem Leib eines gegnerischen Champions und hält sie <number of=\"SpiritDuration\">7</number> Sekunden lang fest. Die Seele kann wie ein Champion Schaden erleiden, wobei ihr Besitzer <number of=\"EchoPercent\" times=\"100\" unit=\"%\">25/30/35/40/45% (+8% / 100 AD)</number> des erlittenen Schaden erleidet.<br><br>Stirbt die Seele oder gerät das Ziel außer Reichweite, wird das Ziel <number of=\"VesselDuration\">4</number> Sekunden lang markiert und <number of=\"SlowDuration\">1.5</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">80%</number> <status>verlangsamt</status>. Markierte Gegner lassen nach Möglichkeit Tentakel erscheinen.<br><br>Tentakel <keywordMajor>schlagen</keywordMajor> alle <number of=\"TimeBetweenVesselTentacleSlams\">4/3.5/3 (Stufe 1/7/13)</number> Sekunden nach Seelen und markierten Gegnern aus.",
+            "levelUp": [
+                {
+                    "name": "Schadensecho",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "35/40/45/50/55"
+                }
+            ],
+            "values": {
+                "BaseDamageTransferPercent": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "Density": [
+                    700
+                ],
+                "EchoTADScalar": [
+                    0.0008
+                ],
+                "GraceBeforeDormantAfterELand": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.8
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SpiritDuration": [
+                    7
+                ],
+                "SpiritLeashRange": [
+                    1500
+                ],
+                "VesselDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "EchoPercent": {
+                    "text": "25/30/35/40/45% (+8% / 100 AD)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "8% / 100 AD",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "TimeBetweenVesselTentacleSlams": {
+                    "text": "4/3.5/3 (Stufe 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{87aff6dd}": {
+                    "text": "5/4/3 (Stufe 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "IllaoiEMis",
+                    "speed": 1900,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "IllaoiESpiritMissile",
+                    "movement": "time",
+                    "travelTime": 0.75,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "IllaoiR",
+            "name": "Erschütternder Glaube",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                95,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Illaoi rammt ihren Götzen in den Boden, wodurch sie an Gegnern in der Nähe normalen Schaden verursacht. Pro getroffenem gegnerischen Champion wächst ein Tentakel.",
+            "description": "Illaoi rammt ihren Götzen in den Boden, wodurch sie an Gegnern in der Nähe 150/250/350 (+50% zusätzlicher Angriffsschaden) normalen Schaden verursacht und pro getroffenem gegnerischen Champion ein Tentakel wachsen lässt.\nIn den nächsten 8 Sekunden können Tentakel nicht anvisiert werden und schlagen 50 % schneller aus, während Harte Lektion eine Abklingzeit von 2 Sekunden hat.",
+            "details": "Seelen von der Seelenprüfung erzeugen ebenfalls einen Tentakel, wenn sie von dieser Fähigkeit getroffen werden.",
+            "markup": "Illaoi rammt ihren Götzen in den Boden, wodurch sie an Gegnern in der Nähe <physicalDamage><number of=\"DamageCalc\">150/250/350 (+50% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht und pro getroffenem gegnerischen Champion ein Tentakel wachsen lässt.<br><br>In den nächsten <number of=\"Duration\">8</number> Sekunden können Tentakel nicht anvisiert werden und <keywordMajor>schlagen</keywordMajor> 50 % schneller aus, während <spellName>Harte Lektion</spellName> eine Abklingzeit von <number of=\"IllaoiW:CooldownDuringR\">2</number> Sekunden hat.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/95/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "BuffRadius": [
+                    500
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "150/250/350 (+50% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "IllaoiW:CooldownDuringR": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                450
+            ],
+            "displayRange": [
+                450
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedArea",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Selbstheilung",
+        "Duellant"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01295
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "IllaoiBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.75,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "IllaoiCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "IllaoiBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "IllaoiBasicAttack3",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "IllaoiBasicAttackTurret",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,744 @@
+{
+    "id": 60117,
+    "alias": "Jade_Lulu",
+    "name": "Lulu",
+    "title": "แม่มดน้อยขี้เล่น",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60117.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16.7,
+        "armorPerLevel": 3.7,
+        "attackDamage": 46.6,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 497,
+        "healthPerLevel": 82,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 255,
+        "manaPerLevel": 55,
+        "manaRegen": 1.1,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LuluPassive",
+            "name": "Pix, Faerie Companion",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_pixfaeriecompanion.png",
+            "ranks": 1,
+            "summary": "Pix ยิงลูกศรเวทมนตร์ออกไป ทุก ๆ ครั้งที่แชมเปี้ยนที่มันติดตามโจมตียูนิตศัตรูตัวอื่น โดยลูกศรเหล่านี้จะติดตามเป้าหมาย แต่ยูนิตอื่นสามารถเข้ามาขวางได้",
+            "description": "Lulu ได้รับความช่วยเหลือจากภูตจิ๋ว Pix โดยเมื่อ Lulu โจมตี Pix จะยิงลูกศรเวทมนตร์ 3 ลูกออกไปหาเป้าหมายของเธอ สร้างความเสียหายเวท 9–105 (เลเวล 1–18) หน่วยให้กับศัตรูตัวแรกที่โดน",
+            "markup": "Lulu ได้รับความช่วยเหลือจากภูตจิ๋ว Pix โดยเมื่อ Lulu โจมตี Pix จะยิงลูกศรเวทมนตร์ 3 ลูกออกไปหาเป้าหมายของเธอ สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamageCalc\">9–105 (เลเวล 1–18)</number> หน่วย</magicDamage>ให้กับศัตรูตัวแรกที่โดน",
+            "formulas": {
+                "TotalDamageCalc": {
+                    "text": "9–105 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                9,
+                                9,
+                                21,
+                                21,
+                                33,
+                                33,
+                                45,
+                                45,
+                                57,
+                                57,
+                                69,
+                                69,
+                                81,
+                                81,
+                                93,
+                                93,
+                                105,
+                                105
+                            ]
+                        }
+                    ]
+                },
+                "{7816c04b}": {
+                    "text": "3–35 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3,
+                                7,
+                                7,
+                                11,
+                                11,
+                                15,
+                                15,
+                                19,
+                                19,
+                                23,
+                                23,
+                                27,
+                                27,
+                                31,
+                                31,
+                                35,
+                                35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_LuluPassiveMissile",
+                    "movement": "accelerating",
+                    "speed": 900,
+                    "width": 30,
+                    "minSpeed": 900,
+                    "maxSpeed": 2600,
+                    "acceleration": 5200,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_LuluPassiveMissileController",
+                    "speed": 1000,
+                    "width": 1,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LuluQ",
+            "name": "Glitterlance",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_glitterbolt.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 มานา",
+            "range": [
+                925
+            ],
+            "summary": "Pix และ Lulu ปล่อยลูกศรพลังเวทมนตร์ออกไปทั้งคู่ สโลว์ศัตรูทุกตัวที่โดนอย่างมาก ศัตรูสามารถได้รับความเสียหายจากลูกศรเพียงเส้นเดียวเท่านั้น",
+            "description": "Lulu และ Pix ยิงลูกศรเวทมนตร์ออกไปทั้งคู่ สร้างความเสียหายเวท 80/125/170/215/260 (+50% พลังเวท) หน่วย และสโลว์ศัตรูที่โดน 80% ซึ่งผลสโลว์จะค่อย ๆ ลดลงเป็นเวลา 1/1.25/1.5/1.75/2 วินาที\nศัตรูสามารถได้รับความเสียหายจากลูกศรเพียงเส้นเดียวเท่านั้น",
+            "markup": "Lulu และ Pix ยิงลูกศรเวทมนตร์ออกไปทั้งคู่ สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/125/170/215/260 (+50% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status>ศัตรูที่โดน <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">80%</number> ซึ่งผลสโลว์จะค่อย ๆ ลดลงเป็นเวลา <number of=\"SlowDuration\">1/1.25/1.5/1.75/2</number> วินาที<br><br>ศัตรูสามารถได้รับความเสียหายจากลูกศรเพียงเส้นเดียวเท่านั้น",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "ระยะเวลาสโลว์",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "SlowAmount": [
+                    -0.8
+                ],
+                "SlowDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuluQMissile",
+                    "speed": 1450,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_LuluQMissileTwo",
+                    "speed": 1450,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LuluW",
+            "name": "Whimsy",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_whimsy.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 มานา",
+            "range": [
+                650
+            ],
+            "summary": "หากร่ายใส่เพื่อนร่วมทีม มอบความเร็วเคลื่อนที่และพลังเวทให้พวกเขาชั่วครู่ หากร่ายใส่ศัตรู เสกพวกเขาให้กลายเป็นสัตว์ตัวเล็กน่ารักที่ไม่สามารถโจมตีหรือใช้สกิลได้",
+            "description": "ร่ายใส่เพื่อนร่วมทีม: เพื่อนร่วมทีมเป้าหมายได้รับความเร็วเคลื่อนที่ 35% และ พลังเวท 20/30/40/50/60 หน่วยเป็นเวลา 5 วินาที\nร่ายใส่ศัตรู: เสกแปลงร่างแชมเปี้ยนศัตรูเป็นเวลา 1.5/1.75/2/2.25/2.5 วินาที ทำให้พวกเขาไม่สามารถโจมตีหรือร่ายสกิลได้ รวมถึงสโลว์ความเร็วเคลื่อนที่ 60 หน่วย",
+            "details": "เป้าหมายที่ถูกเสกแปลงร่างจะติดสถานะใบ้ ปลดอาวุธ และสโลว์ @Effect4Amount*-1@ หน่วย",
+            "markup": "<mainText>ร่ายใส่เพื่อนร่วมทีม: เพื่อนร่วมทีมเป้าหมายได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MSBoost\" times=\"100\" unit=\"%\">35%</number></speed> และ <magicDamage>พลังเวท <number of=\"APBoost\">20/30/40/50/60</number> หน่วย</magicDamage>เป็นเวลา <number of=\"BuffDuration\">5</number> วินาที<br><br>ร่ายใส่ศัตรู: <status>เสกแปลงร่าง</status>แชมเปี้ยนศัตรูเป็นเวลา <number of=\"PolymorphDuration\">1.5/1.75/2/2.25/2.5</number> วินาที ทำให้พวกเขาไม่สามารถโจมตีหรือร่ายสกิลได้ รวมถึง<status>สโลว์</status>ความเร็วเคลื่อนที่ 60 หน่วย</mainText>",
+            "levelUp": [
+                {
+                    "name": "โบนัสพลังเวท",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "ระยะเวลากลายร่าง",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APBoost": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "MSBoost": [
+                    0.35
+                ],
+                "PolymorphDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "{62954ee2}": {
+                    "text": "0.35 (+0.1% โบนัสพลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "0.1% โบนัสพลังเวท",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "Effect4Amount"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_LuluWDebuff",
+                    "speed": 2250,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LuluWTwo",
+                    "speed": 2250,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LuluE",
+            "name": "Help, Pix!",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_commandpix.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 มานา",
+            "range": [
+                650
+            ],
+            "summary": "หากร่ายใส่เพื่อนร่วมทีม Pix จะกระโดดไปเกาะพวกเขาและมอบโล่ป้องกันให้ จากนั้นมันจะติดตาม และช่วยพวกเขาโจมตี หากร่ายใส่ศัตรู Pix จะกระโดดไปเกาะศัตรูและสร้างความเสียหาย จากนั้นมันจะติดตามศัตรู และเปิดเผยตำแหน่งของศัตรูตัวนั้นให้เห็น",
+            "description": "ร่ายใส่เพื่อนร่วมทีม: สั่งให้ Pix กระโดดไปเกาะเพื่อนร่วมทีม ติดตามและช่วยสนับสนุนการโจมตีของแชมเปี้ยนตัวนั้นแทน Lulu เป็นเวลา 6 วินาที โดยเมื่อไปถึง Pix จะมอบโล่ป้องกัน 60/105/150/195/240 (+40% พลังเวท) หน่วยให้พวกเขาเป็นเวลา 6 วินาที\nร่ายใส่ศัตรู: Pix สร้างความเสียหายเวท 80/130/180/230/280 (+60% พลังเวท) หน่วยแก่ยูนิตศัตรู จากนั้น Pix จะติดตามเป้าหมาย และเปิดเผยตำแหน่งของพวกเขาเป็นเวลา 6 วินาที",
+            "markup": "ร่ายใส่เพื่อนร่วมทีม: สั่งให้ Pix กระโดดไปเกาะเพื่อนร่วมทีม ติดตามและช่วยสนับสนุนการโจมตีของแชมเปี้ยนตัวนั้นแทน Lulu เป็นเวลา <number of=\"AllyFollowDuration\">6</number> วินาที โดยเมื่อไปถึง Pix จะมอบ<shield>โล่ป้องกัน <number of=\"TotalShield\">60/105/150/195/240 (+40% พลังเวท)</number> หน่วย</shield>ให้พวกเขาเป็นเวลา <number of=\"ShieldDuration\">6</number> วินาที<br><br>ร่ายใส่ศัตรู: Pix สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/130/180/230/280 (+60% พลังเวท)</number> หน่วย</magicDamage>แก่ยูนิตศัตรู จากนั้น Pix จะติดตามเป้าหมาย และเปิดเผยตำแหน่งของพวกเขาเป็นเวลา <number of=\"EnemyFollowDuration\">6</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "พลังของโล่",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "10"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "AllyFollowDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "BaseShield": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "EnemyFollowDuration": [
+                    6
+                ],
+                "ShieldAPRatio": [
+                    0.4
+                ],
+                "ShieldDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+60% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "60/105/150/195/240 (+40% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% พลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LuluR",
+            "name": "Wild Growth",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_giantgrowth.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 มานา",
+            "range": [
+                900
+            ],
+            "summary": "Lulu ขยายร่างเพื่อนร่วมทีม กระแทกศัตรูใกล้เคียงให้ลอยขึ้น และมอบโบนัสพลังชีวิตจำนวนมากให้กับพันธมิตร โดยในระหว่างนี้ เพื่อนร่วมทีมเป้าหมายจะได้รับออร่าที่สโลว์ศัตรูใกล้เคียงรอบตัว",
+            "description": "Lulu ขยายร่างเพื่อนร่วมทีม กระแทกศัตรูใกล้เคียงให้ลอยขึ้น จากนั้นในช่วง 7 วินาทีถัดไป เพื่อนร่วมทีมจะได้รับโบนัสพลังชีวิต 300/450/600 (+50% พลังเวท) หน่วย และสโลว์ศัตรูใกล้เคียง 30/45/60%",
+            "markup": "Lulu ขยายร่างเพื่อนร่วมทีม <status>กระแทก</status>ศัตรูใกล้เคียงให้ลอยขึ้น จากนั้นในช่วง <number of=\"BuffDuration\">7</number> วินาทีถัดไป เพื่อนร่วมทีมจะได้รับ<scaleHealth>โบนัสพลังชีวิต <number of=\"TotalBonusHealth\">300/450/600 (+50% พลังเวท)</number> หน่วย</scaleHealth> และ<status>สโลว์</status>ศัตรูใกล้เคียง <number of=\"SlowPercent\" unit=\"%\">30/45/60%</number>",
+            "levelUp": [
+                {
+                    "name": "โบนัสพลังชีวิต",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    400
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "KnockbackDistance": [
+                    275
+                ],
+                "KnockbackDuration": [
+                    1
+                ],
+                "MSMod": [
+                    -0.3,
+                    -0.45,
+                    -0.6
+                ],
+                "SlowPercent": [
+                    30,
+                    45,
+                    60
+                ]
+            },
+            "formulas": {
+                "TotalBonusHealth": {
+                    "text": "300/450/600 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "ปกป้องเพื่อนร่วมทีม",
+        "ควบคุมการเคลื่อนไหว"
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1450
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LuluBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1450,
+            "missileSpeed": 1450
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LuluCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LuluBasicAttack2",
+            "spellSpeed": 1450,
+            "missileSpeed": 1450
+        },
+        {
+            "kind": "extra",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

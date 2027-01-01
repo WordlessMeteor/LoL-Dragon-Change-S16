@@ -1,0 +1,1039 @@
+{
+    "id": 4,
+    "alias": "TwistedFate",
+    "name": "Twisted Fate",
+    "title": "a hamiskártyás",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/4.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4.35,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 604,
+        "healthPerLevel": 108,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 333,
+        "manaPerLevel": 39,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SecondSight",
+            "name": "Cinkelt kocka",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_sealfate.png",
+            "ranks": 1,
+            "summary": "Egy egység megölésekor Twisted Fate véletlenszerűen 1–6 bónusz aranyat kap.",
+            "description": "Egy egység megölésekor Twisted Fate véletlenszerűen 1–6 bónusz aranyat kap.",
+            "details": "Összes megszerzett arany: @f1@\nÖsszes kritikus csapással megszerzett arany: @f2@\nEz a képesség képes kritikus csapást okozni.",
+            "values": {
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldRatioMaxCherry": [
+                    0.08
+                ],
+                "GoldRatioMinCherry": [
+                    0.02
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Twisted Fate az ellenséges hősök megsebzésekor az okozott sebzés 2–8%-ával egyenlő, véletlenszerű mértékű aranyra tesz szert.",
+                    "markup": "Twisted Fate az ellenséges hősök megsebzésekor az okozott sebzés <number of=\"GoldRatioMinCherry\" times=\"100\">2</number>–<number of=\"GoldRatioMaxCherry\" times=\"100\" unit=\"%\">8%</number>-ával egyenlő, véletlenszerű mértékű aranyra tesz szert."
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "WildCards",
+            "name": "Ütőkártyák",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.75,
+                5.5,
+                5.25,
+                5
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                10000
+            ],
+            "summary": "Twisted Fate eldob három kártyát, amelyek sebzést okoznak minden útjukba kerülő ellenséges egységnek.",
+            "description": "Twisted Fate eldob három kártyát, amelyek mindegyike 60/105/150/195/240 (+85% varázserő) (+50% bónusz sebzés) varázssebzést okoz.",
+            "details": "Egy ellenfelet csak egy kártya sebezhet meg.",
+            "markup": "Twisted Fate eldob három kártyát, amelyek mindegyike <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+85% varázserő) (+50% bónusz sebzés)</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "6/5.75/5.5/5.25/5"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+85% varázserő) (+50% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% varázserő",
+                            "values": [
+                                0.85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bónusz sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "BaseDamage": [
+                            70,
+                            120,
+                            170,
+                            220,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/120/170/220/270 (+100% varázserő) (+50% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        120,
+                                        170,
+                                        220,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% varázserő",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% bónusz sebzés",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Twisted Fate eldob három kártyát, amelyek mindegyike 70/120/170/220/270 (+100% varázserő) (+50% bónusz sebzés) varázssebzést okoz.",
+                    "markup": "Twisted Fate eldob három kártyát, amelyek mindegyike <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% varázserő) (+50% bónusz sebzés)</number> varázssebzést</magicDamage> okoz."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PickACard",
+            "name": "Húzz egy lapot",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                200
+            ],
+            "summary": "Twisted Fate kiválaszt egy varázskártyát a paklijából, amelynek használata a következő támadásnál bónusz hatásokat vált ki.",
+            "description": "Twisted Fate elkezdi keverni a pakliját, ami lehetővé teszi neki az újraaktiválást a három kártya egyikének véglegesítéséhez, valamint a következő támadásának felerősítéséhez.\n• A Kék kártya 40/60/80/100/120 (+100% sebzés) (+100% varázserő) (+23/34.5/46/57.5/69 × kritikus csapási esély) (+57.5% sebzés × kritikus csapási esély) (+57.5% varázserő × kritikus csapási esély) varázssebzést okoz, és visszatölt 70/90/110/130/150 manát.\n• A Piros kártya 30/45/60/75/90 (+100% sebzés) (+70% varázserő) (+10.5/15.75/21/26.25/31.5 × kritikus csapási esély) (+35% sebzés × kritikus csapási esély) (+24.5% varázserő × kritikus csapási esély) varázssebzést okoz a közelben lévő ellenfeleknek, és 2,5 másodpercre 30/35/40/45/50%-kal lelassítja őket.\n• Az Arany kártya 15/22.5/30/37.5/45 (+100% sebzés) (+50% varázserő) (+3.75/5.63/7.5/9.38/11.25 × kritikus csapási esély) (+25% sebzés × kritikus csapási esély) (+12.5% varázserő × kritikus csapási esély) varázssebzést okoz, és 1/1.25/1.5/1.75/2 másodpercre elkábítja a célpontot.",
+            "details": "Twisted Fate elkezdi keverni a pakliját, ami lehetővé teszi neki az újraaktiválást a három kártya egyikének véglegesítéséhez, valamint a következő támadásának felerősítéséhez.\n• A Kék kártya 40/60/80/100/120 (+100% sebzés) (+100% varázserő) (+23/34.5/46/57.5/69 × kritikus csapási esély) (+57.5% sebzés × kritikus csapási esély) (+57.5% varázserő × kritikus csapási esély) = (40/60/80/100/120 +100% +100%) varázssebzést okoz, amelyet legfeljebb 57.5%-kal növel a , és visszatölt 70/90/110/130/150 manát.\n• A Piros kártya 30/45/60/75/90 (+100% sebzés) (+70% varázserő) (+10.5/15.75/21/26.25/31.5 × kritikus csapási esély) (+35% sebzés × kritikus csapási esély) (+24.5% varázserő × kritikus csapási esély) = (30/45/60/75/90 +100% +70%) varázssebzést okoz a közelben lévő ellenfeleknek, amelyet legfeljebb 35%-kal növel a , és 2,5 másodpercre 30/35/40/45/50%-kal lelassítja őket.\n• Az Arany kártya 15/22.5/30/37.5/45 (+100% sebzés) (+50% varázserő) (+3.75/5.63/7.5/9.38/11.25 × kritikus csapási esély) (+25% sebzés × kritikus csapási esély) (+12.5% varázserő × kritikus csapási esély) = (15/22.5/30/37.5/45 +100% +50%) varázssebzést okoz, amelyet legfeljebb 25%-kal növel a , és 1/1.25/1.5/1.75/2 másodpercre elkábítja a célpontot.",
+            "markup": "Twisted Fate elkezdi keverni a pakliját, ami lehetővé teszi neki az <recast>újraaktiválást</recast> a három kártya egyikének véglegesítéséhez, valamint a következő támadásának felerősítéséhez.<br><li>A Kék kártya <magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% sebzés) (+100% varázserő) (+23/34.5/46/57.5/69 × kritikus csapási esély) (+57.5% sebzés × kritikus csapási esély) (+57.5% varázserő × kritikus csapási esély)</number> varázssebzést</magicDamage> okoz, és visszatölt <scaleMana>70/90/110/130/150 manát</scaleMana>.<li>A Piros kártya <magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% sebzés) (+70% varázserő) (+10.5/15.75/21/26.25/31.5 × kritikus csapási esély) (+35% sebzés × kritikus csapási esély) (+24.5% varázserő × kritikus csapási esély)</number></magicDamage> varázssebzést okoz a közelben lévő ellenfeleknek, és 2,5 másodpercre 30/35/40/45/50%-kal <status>lelassítja</status> őket.<li>Az Arany kártya <magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% sebzés) (+50% varázserő) (+3.75/5.63/7.5/9.38/11.25 × kritikus csapási esély) (+25% sebzés × kritikus csapási esély) (+12.5% varázserő × kritikus csapási esély)</number></magicDamage> varázssebzést okoz, és 1/1.25/1.5/1.75/2 másodpercre <status>elkábítja</status> a célpontot.",
+            "levelUp": [
+                {
+                    "name": "Kék kártya sebzése",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Kék kártya manavisszatöltése",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Piros kártya sebzése",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Piros kártya lassítása (%)",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Arany kártya sebzése",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Arany kártya kábításának időtartama",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BlueCritMultiplier": [
+                    0.575
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "GoldCritMultiplier": [
+                    0.25
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "RedCritMultiplier": [
+                    0.35
+                ],
+                "ttAD": [
+                    1
+                ],
+                "ttBlueAP": [
+                    1
+                ],
+                "ttGoldAP": [
+                    0.5
+                ],
+                "ttRedAP": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% sebzés) (+100% varázserő) (+23/34.5/46/57.5/69 × kritikus csapási esély) (+57.5% sebzés × kritikus csapási esély) (+57.5% varázserő × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% sebzés × kritikus csapási esély",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% varázserő × kritikus csapási esély",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × kritikus csapási esély",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% sebzés) (+50% varázserő) (+3.75/5.63/7.5/9.38/11.25 × kritikus csapási esély) (+25% sebzés × kritikus csapási esély) (+12.5% varázserő × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% sebzés × kritikus csapási esély",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% varázserő × kritikus csapási esély",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × kritikus csapási esély",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% sebzés) (+70% varázserő) (+10.5/15.75/21/26.25/31.5 × kritikus csapási esély) (+35% sebzés × kritikus csapási esély) (+24.5% varázserő × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% sebzés × kritikus csapási esély",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% varázserő × kritikus csapási esély",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × kritikus csapási esély",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                },
+                "ttBlueDamage": {
+                    "text": "40/60/80/100/120 (+100% sebzés) (+100% varázserő) (+23/34.5/46/57.5/69 × kritikus csapási esély) (+57.5% sebzés × kritikus csapási esély) (+57.5% varázserő × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% sebzés × kritikus csapási esély",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% varázserő × kritikus csapási esély",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × kritikus csapási esély",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "ttGoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% sebzés) (+50% varázserő) (+3.75/5.63/7.5/9.38/11.25 × kritikus csapási esély) (+25% sebzés × kritikus csapási esély) (+12.5% varázserő × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% sebzés × kritikus csapási esély",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% varázserő × kritikus csapási esély",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × kritikus csapási esély",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "ttRedDamage": {
+                    "text": "30/45/60/75/90 (+100% sebzés) (+70% varázserő) (+10.5/15.75/21/26.25/31.5 × kritikus csapási esély) (+35% sebzés × kritikus csapási esély) (+24.5% varázserő × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% sebzés × kritikus csapási esély",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% varázserő × kritikus csapási esély",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × kritikus csapási esély",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CardmasterStack",
+            "name": "Betárazott pakli",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_rapidtoss.png",
+            "ranks": 5,
+            "costText": "Passzív",
+            "summary": "Twisted Fate minden 4. támadása bónusz sebzést okoz. Ezenkívül megnő a támadási sebessége.",
+            "description": "Passzív: Twisted Fate 15/25/35/45/55% támadási sebességre tesz szert, és minden 4. támadás további 65/90/115/140/165 (+40% varázserő) (+20% bónusz sebzés) varázssebzést okoz.",
+            "details": "Építmények ellen 50%-os hatékonyságú.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Twisted Fate <attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> támadási sebességre</attackSpeed> tesz szert, és minden 4. támadás további <magicDamage><number of=\"BonusDamage\">65/90/115/140/165 (+40% varázserő) (+20% bónusz sebzés)</number> varázssebzést okoz</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Bónusz sebzés",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Támadási sebesség",
+                    "text": "15/25/35/45/55%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedBonus": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "BonusADRatio": [
+                    0.2
+                ],
+                "Damage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "TowerEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "65/90/115/140/165 (+40% varázserő) (+20% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bónusz sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "Damage": [
+                            65,
+                            115,
+                            165,
+                            215,
+                            265
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "65/115/165/215/265 (+40% varázserő) (+20% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        115,
+                                        165,
+                                        215,
+                                        265
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% varázserő",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% bónusz sebzés",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: Twisted Fate 15/25/35/45/55% támadási sebességre tesz szert, és minden 4. támadás további 65/115/165/215/265 (+40% varázserő) (+20% bónusz sebzés) varázssebzést okoz.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> Twisted Fate <attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> támadási sebességre</attackSpeed> tesz szert, és minden 4. támadás további <magicDamage><number of=\"BonusDamage\">65/115/165/215/265 (+40% varázserő) (+20% bónusz sebzés)</number> varázssebzést okoz</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Destiny",
+            "name": "Végzet",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                140,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Twisted Fate megjósolja ellenfelei sorsát, felfedve az összes ellenséges hős tartózkodási helyét. Eközben lehetősége nyílik a Kapu képesség használatára, amely 1,5 másodperc alatt bármely kijelölt helyre odateleportálhatja őt.",
+            "description": "Twisted Fate a kártyáira koncentrál, ezzel 6/8/10 másodpercre Igazlátással felfed minden ellenséges hőst a térképen, és lehetőséget kap a képesség újraaktiválására.\nÚjraaktiválás: Twisted Fate elteleportálhat 5500 egység távolságra.",
+            "details": "A bénító hatások megakadályozzák a teleportálást.",
+            "markup": "Twisted Fate a kártyáira koncentrál, ezzel 6/8/10 másodpercre <keywordStealth>Igazlátással</keywordStealth> felfed minden ellenséges hőst a térképen, és lehetőséget kap a képesség <recast>újraaktiválására</recast>.<br><br><recast>Újraaktiválás</recast>: Twisted Fate elteleportálhat 5500 egység távolságra.",
+            "levelUp": [
+                {
+                    "name": "Időtartam",
+                    "text": "6/8/10"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "170/140/110"
+                }
+            ],
+            "values": {
+                "RecastDuration": [
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RecastDuration": [
+                            3,
+                            4,
+                            5
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Gate",
+                    "name": "Kapu",
+                    "icon": "game/assets/spells/icons2d/cardmaster_premonition.png",
+                    "ranks": 3,
+                    "range": [
+                        5500
+                    ],
+                    "description": "Twisted Fate-et 1,5 másodperc alatt a kijelölt helyre teleportálja.",
+                    "castTime": 0,
+                    "castRange": [
+                        5500
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                5500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Hirtelen sebzés",
+        "Alaptámadás"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0318
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

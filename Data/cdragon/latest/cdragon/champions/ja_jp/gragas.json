@@ -1,0 +1,797 @@
+{
+    "id": 79,
+    "alias": "Gragas",
+    "name": "グラガス",
+    "title": "騒乱の飲んだくれ",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/79.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.675,
+        "attackSpeedPerLevel": 2.05,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 115,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 185,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GragasPassive",
+            "name": "ハッピーアワー",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragaspassiveheal.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "一定時間ごとにスキル使用時に体力を回復する。",
+            "description": "スキルを使用すると酒を飲み、体力を5.5% 最大体力回復する。",
+            "markup": "スキルを使用すると酒を飲み、<healing>体力を<number of=\"HealAmount\">5.5% 最大体力</number></healing>回復する。",
+            "values": {
+                "AdditionalBonusAtThisLevel": [
+                    -2
+                ],
+                "BonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "HealRatio": [
+                    0.055
+                ],
+                "Level1Value": [
+                    12
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "5.5% 最大体力",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5.5% 最大体力",
+                            "values": [
+                                0.055
+                            ]
+                        }
+                    ]
+                },
+                "HealCooldown": {
+                    "text": "12/10/8/6 (レベル 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonusAtThisLevel": [
+                            -1.5
+                        ],
+                        "Level1Value": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "HealCooldown": {
+                            "text": "8/6.5/5/3.5 (レベル 1/6/11/16)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        3.5,
+                                        3.5,
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GragasQ",
+            "name": "タル転がし",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbarrelroll.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 マナ",
+            "range": [
+                850
+            ],
+            "summary": "指定地点にタルを転がし、4秒後に爆発させる。タルは自分で起爆させることもできる。時間経過とともに爆発の威力が増加する。爆風を浴びた敵はスロウ状態になる。",
+            "description": "タルを転がす。タルは4秒経つと爆発し、80/120/160/200/240 (+80% 魔力) - 120/180/240/300/360 (+120% 魔力)の魔法ダメージを与えて、2秒間40/45/50/55/60 - 60/67.5/75/82.5/90%のスロウ効果を付与する。このダメージとスロウ効果は、タルが爆発するまでの時間に応じて増加する。\n再発動するとタルを早めに爆発できる。",
+            "details": "ミニオンには70%のダメージを与える。",
+            "markup": "タルを転がす。タルは<number of=\"BarrelMaxDuration\">4</number>秒経つと爆発し、<magicDamage><number of=\"MinDamage\">80/120/160/200/240 (+80% 魔力)</number></magicDamage> - <magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+120% 魔力)</number>の魔法ダメージ</magicDamage>を与えて、<number of=\"SlowDuration\">2</number>秒間<number of=\"SlowPercent\">40/45/50/55/60</number> - <number of=\"SlowPercent\" times=\"1.5\" unit=\"%\">60/67.5/75/82.5/90%</number>の<status>スロウ効果</status>を付与する。このダメージと<status>スロウ効果</status>は、タルが爆発するまでの時間に応じて増加する。<br><br><recast>再発動</recast>するとタルを早めに爆発できる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BarrelCookMaxAmp": [
+                    150
+                ],
+                "BarrelCookMaxTime": [
+                    2
+                ],
+                "BarrelMaxDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "MinionDamageMod": [
+                    70
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+120% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 魔力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "80/120/160/200/240 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasQMissile",
+                    "speed": 1000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GragasW",
+            "name": "飲みすぎ注意",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasdrunkenrage.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 マナ",
+            "range": [
+                20
+            ],
+            "summary": "最新の醸造酒を1秒間試飲し、飲み終えると騒々しく好戦的になる。効果時間中は受けるダメージが軽減され、次の通常攻撃で付近のすべての敵に魔法ダメージを与える。",
+            "description": "酒を試飲し、2.5秒間被ダメージを10/14/18/22/26% (+4% / 100 魔力)軽減する。次の通常攻撃が強化され、対象と周囲の敵に20/50/80/110/140 (+70% 魔力)(+最大体力の7%)の魔法ダメージを追加で与えるようになる。",
+            "details": "ジャングルモンスターに対する最大体力に応じたダメージは300が上限。\n建造物には50%のダメージを与える。",
+            "markup": "酒を試飲し、<number of=\"DefenseDuration\">2.5</number>秒間被ダメージを<number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 魔力)</number>軽減する。次の通常攻撃が強化され、対象と周囲の敵に<magicDamage><number of=\"TotalDamage\">20/50/80/110/140 (+70% 魔力)</number></magicDamage><magicDamage>(+最大体力の<number of=\"MaxHPPercentDamage\" unit=\"%\">7%</number>)の魔法ダメージ</magicDamage>を追加で与えるようになる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ軽減",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "20/50/80/110/140"
+                }
+            ],
+            "values": {
+                "AttackDuration": [
+                    5
+                ],
+                "AttackRangeBuff": [
+                    50
+                ],
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "BaseDamageAP": [
+                    0.7
+                ],
+                "BaseDamageReduction": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "DamageReductionAP": [
+                    0.04
+                ],
+                "DefenseDuration": [
+                    2.5
+                ],
+                "MaxHPPercentDamage": [
+                    7
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "TurretDamageMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "10/14/18/22/26% (+4% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.14,
+                                0.18,
+                                0.22,
+                                0.26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 魔力",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPPercentDamage": [
+                            9
+                        ]
+                    },
+                    "description": "酒を試飲し、2.5秒間被ダメージを10/14/18/22/26% (+4% / 100 魔力)軽減する。次の通常攻撃が強化され、対象と周囲の敵に20/50/80/110/140 (+70% 魔力)(+最大体力の9%)の魔法ダメージを追加で与えるようになる。",
+                    "markup": "酒を試飲し、<number of=\"DefenseDuration\">2.5</number>秒間被ダメージを<number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 魔力)</number>軽減する。次の通常攻撃が強化され、対象と周囲の敵に<magicDamage><number of=\"TotalDamage\">20/50/80/110/140 (+70% 魔力)</number></magicDamage><magicDamage>(+最大体力の<number of=\"MaxHPPercentDamage\" unit=\"%\">9%</number>)の魔法ダメージ</magicDamage>を追加で与えるようになる。"
+                }
+            },
+            "castTime": 0.001,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "GragasE",
+            "name": "ボディスラム",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbodyslam.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                600
+            ],
+            "summary": "指定方向へ突進し、最初に衝突した敵ユニットとその周囲の敵にダメージを与え、ノックバックとスタンを付与する。",
+            "description": "前方に突進して、最初に接触した敵を含む周囲の敵を1秒間ノックアップさせて、80/125/170/215/260 (+60% 魔力)の魔法ダメージを与える。\n敵に接触した場合、このスキルのクールダウンが40%短縮される。",
+            "markup": "前方に突進して、最初に接触した敵を含む周囲の敵を<number of=\"StunDuration\">1</number>秒間<status>ノックアップ</status>させて、<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>敵に接触した場合、このスキルのクールダウンが<number of=\"CooldownRefund\" times=\"100\" unit=\"%\">40%</number>短縮される。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "CooldownRefund": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "ForwardHitbox": [
+                    40
+                ],
+                "HitboxArea": [
+                    180
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "前方に突進して、最初に接触した敵を含む周囲の敵を1秒間ノックアップさせて、80/125/170/215/260 (+60% 魔力)の魔法ダメージを与える。\n敵に接触した場合、このスキルのクールダウンが25%短縮される。",
+                    "markup": "前方に突進して、最初に接触した敵を含む周囲の敵を<number of=\"StunDuration\">1</number>秒間<status>ノックアップ</status>させて、<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>敵に接触した場合、このスキルのクールダウンが<number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number>短縮される。"
+                },
+                "URF": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "前方に突進して、最初に接触した敵を含む周囲の敵を1秒間ノックアップさせて、80/125/170/215/260 (+60% 魔力)の魔法ダメージを与える。\n敵に接触した場合、このスキルのクールダウンが25%短縮される。",
+                    "markup": "前方に突進して、最初に接触した敵を含む周囲の敵を<number of=\"StunDuration\">1</number>秒間<status>ノックアップ</status>させて、<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>敵に接触した場合、このスキルのクールダウンが<number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number>短縮される。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GragasR",
+            "name": "ワシの奢りじゃ！",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasexplosivecask.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                1000
+            ],
+            "summary": "指定地点にタルを放り投げる。着弾したタルは大爆発し、爆発範囲内の敵ユニットにダメージを与えてノックバックさせる。",
+            "description": "タルを放り投げて200/300/400 (+80% 魔力)の魔法ダメージを与え、着弾地点から敵をノックバックさせる。",
+            "details": "このスキルで壁を越えて敵をノックバックさせることはできない。",
+            "markup": "タルを放り投げて<magicDamage><number of=\"DamageDone\">200/300/400 (+80% 魔力)</number>の魔法ダメージ</magicDamage>を与え、着弾地点から敵を<status>ノックバック</status>させる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockbackDistance": [
+                    900
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "200/300/400 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasRBoom",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "バースト",
+        "行動妨害"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01247
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GragasBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GragasCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "GragasBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,687 @@
+{
+    "id": 60012,
+    "alias": "Jade_Alistar",
+    "name": "Alistar",
+    "title": "Der Minotaurus",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60012.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 3.5,
+        "attackDamage": 58.649998,
+        "attackDamagePerLevel": 3.62,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 544,
+        "healthPerLevel": 102,
+        "healthRegen": 1.62,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AlistarPassive",
+            "name": "Trampeln",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_colossalstrength.png",
+            "ranks": 1,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                365
+            ],
+            "summary": "Wenn Alistar eine Fähigkeit einsetzt, beginnt er zu trampeln und fügt dabei Einheiten und Türmen in seiner Nähe Schaden zu.",
+            "description": "Nach dem Einsatz einer Fähigkeit erhält Alistar „Geist“ und fügt gegnerischen Einheiten und Gebäuden in der Nähe 3 Sekunden lang 21–72 (Stufe 1–18) (+30% AP) magischen Schaden zu.",
+            "details": "Einheiten mit „Geist“ ignorieren Zusammenstöße mit anderen Einheiten.\nVerursacht 200% Schaden an Vasallen und Monstern.",
+            "markup": "Nach dem Einsatz einer Fähigkeit erhält Alistar <status>„Geist“</status> und fügt gegnerischen Einheiten und Gebäuden in der Nähe <number of=\"Duration\">3</number> Sekunden lang <magicDamage><number of=\"{9ce452fe}\">21–72 (Stufe 1–18) (+30% AP)</number> magischen Schaden</magicDamage> zu.",
+            "values": {
+                "APRatio": [
+                    0.1
+                ],
+                "Duration": [
+                    3
+                ],
+                "MinionMonsterDamageMod": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "7–24 (Stufe 1–18) (+10% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{9ce452fe}": {
+                    "text": "21–72 (Stufe 1–18) (+30% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                21,
+                                24,
+                                27,
+                                30,
+                                33,
+                                36,
+                                39,
+                                42,
+                                45,
+                                48,
+                                51,
+                                54,
+                                57,
+                                60,
+                                63,
+                                66,
+                                69,
+                                72
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                365
+            ],
+            "displayRange": [
+                365
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AlistarQ",
+            "name": "Pulverisieren",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_pulverize.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                365
+            ],
+            "summary": "Alistar schlägt auf den Boden, fügt allen nahen Gegnern Schaden zu und schleudert sie in die Luft. Bei der Landung werden Gegner betäubt.",
+            "description": "Alistar schlägt auf den Boden, schleudert Gegner 1.5 Sekunden lang in die Luft und fügt ihnen 60/105/150/195/240 (+80% AP) magischen Schaden zu.",
+            "markup": "Alistar schlägt auf den Boden, <status>schleudert</status> Gegner <number of=\"KnockupDuration\">1.5</number> Sekunden lang in die Luft und fügt ihnen <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% AP)</number> magischen Schaden</magicDamage> zu.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "17/16/15/14/13"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AoERadius": [
+                    375
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                365
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AlistarW",
+            "name": "Kopfstoß",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_headbutt.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Alistar rammt ein Ziel mit seinem Kopf, wobei er ihm Schaden zufügt und es zurückstößt.",
+            "description": "Alistar stürmt auf einen Gegner zu und rammt ihn. Dabei fügt er ihm 55/110/165/220/275 (+100% AP) magischen Schaden zu und stößt ihn zurück.",
+            "markup": "Alistar stürmt auf einen Gegner zu und rammt ihn. Dabei fügt er ihm <magicDamage><number of=\"TotalDamage\">55/110/165/220/275 (+100% AP)</number> magischen Schaden</magicDamage> zu und <status>stößt</status> ihn <status>zurück</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "DashSpeed": [
+                    1200
+                ],
+                "KnockBackDistance": [
+                    700
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/110/165/220/275 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                110,
+                                165,
+                                220,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AlistarE",
+            "name": "Siegesschrei",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_triumphantroar.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                575
+            ],
+            "summary": "Alistar stößt einen Kriegsschrei aus, der ihn und alle verbündeten Einheiten in der Nähe heilt. Tode von Gegnern in der Nähe verkürzen die Abklingzeit.",
+            "description": "Alistar brüllt und stellt bei sich selbst 60/90/120/150/180 (+25% AP) Leben sowie bei nahen Verbündeten 45/67.5/90/112.5/135 (+18.75% AP) Leben wieder her.\nWenn Gegner in der Nähe sterben, wird die Abklingzeit dieser Fähigkeit um 2 Sekunden verkürzt.",
+            "markup": "Alistar brüllt und stellt bei sich selbst <healing><number of=\"TotalHeal\">60/90/120/150/180 (+25% AP)</number> Leben</healing> sowie bei nahen Verbündeten <healing><number of=\"AllyHeal\">45/67.5/90/112.5/135 (+18.75% AP)</number> Leben</healing> wieder her.<br><br>Wenn Gegner in der Nähe sterben, wird die Abklingzeit dieser Fähigkeit um <number of=\"NearbyDeathCDR\">2</number> Sekunden verkürzt.",
+            "levelUp": [
+                {
+                    "name": "Heilung",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "AllyHealMod": [
+                    0.75
+                ],
+                "BaseHealAmount": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "NearbyDeathCDR": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AllyHeal": {
+                    "text": "45/67.5/90/112.5/135 (+18.75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                67.5,
+                                90,
+                                112.5,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "18.75% AP",
+                            "values": [
+                                0.1875
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "60/90/120/150/180 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                575
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AlistarR",
+            "name": "Unbeugsamer Wille",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_ferocioushowl.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Alistar stößt ein lautes Gebrüll aus, das zusätzlichen Schaden verursacht, alle Massenkontrolleffekte von ihm entfernt und erhaltenen normalen und magischen Schaden während der Wirkungsdauer verringert.",
+            "description": "Alistar entfernt sofort alle kampfunfähig machenden Effekte, erhält 60/75/90 Angriffsschaden und erleidet 7 Sekunden lang um 50/60/70% verringerten Schaden.",
+            "markup": "Alistar entfernt sofort alle <status>kampfunfähig</status> machenden Effekte, erhält <physicalDamage><number of=\"BonusDamage\">60/75/90</number> Angriffsschaden</physicalDamage> und erleidet <number of=\"RDuration\">7</number> Sekunden lang um <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> verringerten Schaden.",
+            "levelUp": [
+                {
+                    "name": "Angriffsschaden",
+                    "text": "60/75/90"
+                },
+                {
+                    "name": "Schadensverringerung",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    60,
+                    75,
+                    90
+                ],
+                "RDamageReduction": [
+                    50,
+                    60,
+                    70
+                ],
+                "RDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RDamageReduction": [
+                            50,
+                            60,
+                            70
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "RDuration": [
+                            3.5
+                        ]
+                    },
+                    "description": "Alistar entfernt sofort alle kampfunfähig machenden Effekte, erhält 60/75/90 Angriffsschaden und erleidet 3.5 Sekunden lang um 50/60/70% verringerten Schaden.",
+                    "markup": "Alistar entfernt sofort alle <status>kampfunfähig</status> machenden Effekte, erhält <physicalDamage><number of=\"BonusDamage\">60/75/90</number> Angriffsschaden</physicalDamage> und erleidet <number of=\"RDuration\">3.5</number> Sekunden lang um <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> verringerten Schaden."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Massenkontrolle",
+        "Initiator"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AlistarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AlistarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AlistarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,507 @@
+{
+    "id": 60015,
+    "alias": "Jade_Sivir",
+    "name": "Sivir",
+    "title": "războinica",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60015.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 20,
+        "armorPerLevel": 3.25,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 425,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 3.28,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 82,
+        "healthRegen": 0.96000004,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 246,
+        "manaPerLevel": 43,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 160,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SivirPassive",
+            "name": "Grabă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_sprint.png",
+            "ranks": 1,
+            "summary": "Sivir primește un bonus scurt la viteza de mișcare când atacă un campion inamic.",
+            "description": "Când Sivir lovește un campion inamic cu un atac de bază sau o abilitate, primește un bonus de 50 la viteza de mișcare timp de 2 secunde.",
+            "markup": "Când Sivir lovește un campion inamic cu un atac de bază sau o abilitate, primește un bonus de <speed><number of=\"MoveSpeed\">50</number> la viteza de mișcare</speed> timp de <number of=\"HasteDuration\">2</number> secunde.",
+            "values": {
+                "HasteDuration": [
+                    2
+                ],
+                "MoveSpeed": [
+                    50
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SivirQ",
+            "name": "Bumerang în cruce",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_spiralblade.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mană",
+            "range": [
+                1200
+            ],
+            "summary": "Sivir își aruncă lama ca pe un bumerang, provocând daune și la dus și la întors.",
+            "description": "Sivir își lansează arma ca pe un bumerang, provocându-i 80/125/170/215/260 (+75% AP) (+100% AD bonus) daune magice primei unități lovite și daune reduse cu 20% fiecărei ținte lovite ulterior, până la minimum 40%.",
+            "markup": "Sivir își lansează arma ca pe un bumerang, provocându-i <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+75% AP) (+100% AD bonus)</number> daune magice</magicDamage> primei unități lovite și daune reduse cu <number of=\"FallOffRatio\" times=\"100\" unit=\"%\">20%</number> fiecărei ținte lovite ulterior, până la minimum <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Cost de mană",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "FallOffMinimum": [
+                    0.4
+                ],
+                "FallOffRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+75% AP) (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SivirQMissile",
+                    "speed": 1350,
+                    "width": 90,
+                    "castRange": [
+                        1250
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SivirW",
+            "name": "Ricoșeu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_ricochet.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Următorul atac de bază al lui Sivir va ricoșa de la o țintă la alta, provocând daune reduse după fiecare lovitură succesivă.",
+            "description": "Atacul de bază al lui Sivir va ricoșa către 1/2/3/4/5 ținte suplimentare, provocând cu 22% mai puține daune după fiecare ricoșeu.",
+            "markup": "Atacul de bază al lui Sivir va ricoșa către <attention><number of=\"MaxBounces\">1/2/3/4/5</number></attention> ținte suplimentare, provocând cu <number of=\"FallOffRatio\" times=\"100\" unit=\"%\">22%</number> mai puține daune după fiecare ricoșeu.",
+            "levelUp": [
+                {
+                    "name": "Număr maxim ricoșeuri",
+                    "text": "1/2/3/4/5"
+                }
+            ],
+            "values": {
+                "BounceRadius": [
+                    500
+                ],
+                "Cost": [
+                    6
+                ],
+                "FallOffRatio": [
+                    0.22
+                ],
+                "MaxBounces": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SivirWAttack",
+                    "speed": 1200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_SivirWAttackBounce",
+                    "speed": 900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SivirE",
+            "name": "Scut anti-vrăji",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_spellblock.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mană",
+            "range": [
+                20
+            ],
+            "summary": "Sivir creează o barieră magică asupra ei însăși, care blochează o singură abilitate folosită de un adversar. Ea recuperează mană dacă o abilitate este blocată cu succes.",
+            "description": "Sivir creează un scut anti-vrăji timp de 3 secunde, care blochează următoarea abilitate inamică ce o lovește. Dacă scutul blochează o abilitate, Sivir își reface 150 mană.",
+            "markup": "Sivir creează un scut anti-vrăji timp de <number of=\"Duration\">3</number> secunde, care blochează următoarea abilitate inamică ce o lovește. Dacă scutul blochează o abilitate, Sivir își reface <scaleMana><number of=\"ManaReturn\">150</number> mană</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "ManaReturn": [
+                    150
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SivirR",
+            "name": "La vânătoare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_deadeye.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                1000
+            ],
+            "summary": "Sivir își conduce aliații în luptă, oferindu-le un bonus la vitezele de mișcare și de atac pentru o anumită perioadă.",
+            "description": "Priceperea în luptă a lui Sivir se răspândește timp de 15 secunde, crescându-i viteza de atac cu 25/45/65% și viteza de mișcare cu 25%. Aliații din apropiere primesc 50% din beneficiile lui Sivir pe durata efectului.",
+            "markup": "Priceperea în luptă a lui Sivir se răspândește timp de <number of=\"UltDuration\">15</number> secunde, crescându-i <attackSpeed>viteza de atac cu <number of=\"HuntAttackSpeed\" times=\"100\" unit=\"%\">25/45/65%</number></attackSpeed> și <speed>viteza de mișcare cu <number of=\"MS\" times=\"100\" unit=\"%\">25%</number></speed>. Aliații din apropiere primesc <number of=\"AlliedEffectiveness\" times=\"100\" unit=\"%\">50%</number> din beneficiile lui Sivir pe durata efectului.",
+            "levelUp": [
+                {
+                    "name": "% viteză de atac",
+                    "text": "25/45/65%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "AlliedEffectiveness": [
+                    0.5
+                ],
+                "AuraRange": [
+                    1000
+                ],
+                "HuntAttackSpeed": [
+                    0.25,
+                    0.45,
+                    0.65
+                ],
+                "MS": [
+                    0.25
+                ],
+                "UltDuration": [
+                    15
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "AoE",
+        "Atacuri automate"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.17673048,
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SivirBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SivirCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SivirBasicAttack2",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

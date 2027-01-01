@@ -1,0 +1,1041 @@
+{
+    "id": 4,
+    "alias": "TwistedFate",
+    "name": "Twisted Fate",
+    "title": "Maître des cartes",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/4.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4.35,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 604,
+        "healthPerLevel": 108,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 333,
+        "manaPerLevel": 39,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SecondSight",
+            "name": "Dé pipé",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_sealfate.png",
+            "ranks": 1,
+            "summary": "Quand il tue une unité, Twisted Fate lance son dé « porte-bonheur » et reçoit entre 1 et 6 PO supplémentaires.",
+            "description": "Quand il tue une unité, Twisted Fate lance son dé « porte-bonheur » et reçoit entre 1 et 6 PO supplémentaires.",
+            "details": "Total des PO gagnées : @f1@.\nTotal des PO gagnées lors d'un coup critique : @f2@.\nCette compétence peut infliger un coup critique.",
+            "markup": "Quand il tue une unité, Twisted Fate lance son dé « porte-bonheur » et reçoit entre 1 et 6 PO supplémentaires.",
+            "values": {
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldRatioMaxCherry": [
+                    0.08
+                ],
+                "GoldRatioMinCherry": [
+                    0.02
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Twisted Fate reçoit des PO bonus lorsqu'il blesse des champions ennemis. La valeur est aléatoire, et varie entre 2% et 8% des dégâts infligés.",
+                    "markup": "Twisted Fate reçoit des PO bonus lorsqu'il blesse des champions ennemis. La valeur est aléatoire, et varie entre <number of=\"GoldRatioMinCherry\" times=\"100\" unit=\"%\">2%</number> et <number of=\"GoldRatioMaxCherry\" times=\"100\" unit=\"%\">8%</number> des dégâts infligés."
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "WildCards",
+            "name": "Atouts",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.75,
+                5.5,
+                5.25,
+                5
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                10000
+            ],
+            "summary": "Twisted Fate tire trois cartes qui infligent des dégâts à toutes les unités qu'elles transpercent.",
+            "description": "Twisted Fate lance trois cartes qui infligent 60/105/150/195/240 (+85% AP) (+50% dégâts d'attaque supplémentaires) pts de dégâts magiques chacune.",
+            "details": "Les ennemis ne peuvent être blessés que par une seule carte.",
+            "markup": "Twisted Fate lance trois cartes qui infligent <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+85% AP) (+50% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> chacune.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "6/5.75/5.5/5.25/5"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+85% AP) (+50% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% AP",
+                            "values": [
+                                0.85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "BaseDamage": [
+                            70,
+                            120,
+                            170,
+                            220,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/120/170/220/270 (+100% AP) (+50% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        120,
+                                        170,
+                                        220,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Twisted Fate lance trois cartes qui infligent 70/120/170/220/270 (+100% AP) (+50% dégâts d'attaque supplémentaires) pts de dégâts magiques chacune.",
+                    "markup": "Twisted Fate lance trois cartes qui infligent <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% AP) (+50% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> chacune."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PickACard",
+            "name": "Bonne pioche",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                200
+            ],
+            "summary": "Twisted Fate choisit une carte dans son paquet et l'utilise pour l'attaque suivante, gagnant des effets supplémentaires.",
+            "description": "Twisted Fate bat ses cartes, ce qui lui permet de réactiver cette compétence pour verrouiller l'une des trois cartes proposées et renforcer sa prochaine attaque.\n• La carte bleue inflige 40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × chances de coup critique) (+57.5% AD × chances de coup critique) (+57.5% AP × chances de coup critique) pts de dégâts magiques et lui rend 70/90/110/130/150 pts de mana.\n• La carte rouge inflige 30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × chances de coup critique) (+35% AD × chances de coup critique) (+24.5% AP × chances de coup critique) pts de dégâts magiques aux ennemis proches et les ralentit de 30/35/40/45/50% pendant 2.5 sec.\n• La carte or inflige 15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × chances de coup critique) (+25% AD × chances de coup critique) (+12.5% AP × chances de coup critique) pts de dégâts magiques et étourdit pendant 1/1.25/1.5/1.75/2 sec.",
+            "details": "Twisted Fate bat ses cartes, ce qui lui permet de réactiver cette compétence pour verrouiller l'une des trois cartes proposées et renforcer sa prochaine attaque.\n• La carte bleue inflige 40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × chances de coup critique) (+57.5% AD × chances de coup critique) (+57.5% AP × chances de coup critique) = (40/60/80/100/120 +100% +100%) pts de dégâts magiques (ces dégâts augmentent d'un maximum de 57.5%) et lui rend 70/90/110/130/150 pts de mana.\n• La carte rouge inflige 30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × chances de coup critique) (+35% AD × chances de coup critique) (+24.5% AP × chances de coup critique) = (30/45/60/75/90 +100% +70%) pts de dégâts magiques (ces dégâts augmentent d'un maximum de 35%) aux ennemis proches et les ralentit de 30/35/40/45/50% pendant 2.5 sec.\n• La carte or inflige 15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × chances de coup critique) (+25% AD × chances de coup critique) (+12.5% AP × chances de coup critique) = (15/22.5/30/37.5/45 +100% +50%) pts de dégâts magiques (ces dégâts augmentent d'un maximum de 25%) et étourdit pendant 1/1.25/1.5/1.75/2 sec.",
+            "markup": "Twisted Fate bat ses cartes, ce qui lui permet de <recast>réactiver</recast> cette compétence pour verrouiller l'une des trois cartes proposées et renforcer sa prochaine attaque.<br><li>La carte bleue inflige <magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × chances de coup critique) (+57.5% AD × chances de coup critique) (+57.5% AP × chances de coup critique)</number> pts de dégâts magiques</magicDamage> et lui rend <scaleMana>70/90/110/130/150 pts de mana</scaleMana>.<li>La carte rouge inflige <magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × chances de coup critique) (+35% AD × chances de coup critique) (+24.5% AP × chances de coup critique)</number> pts de dégâts magiques</magicDamage> aux ennemis proches et les <status>ralentit</status> de 30/35/40/45/50% pendant 2.5 sec.<li>La carte or inflige <magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × chances de coup critique) (+25% AD × chances de coup critique) (+12.5% AP × chances de coup critique)</number> pts de dégâts magiques</magicDamage> et <status>étourdit</status> pendant 1/1.25/1.5/1.75/2 sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts de la carte bleue",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Récupération de mana de la carte bleue",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Dégâts de la carte rouge",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Ralentissement de la carte rouge",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Dégâts de la carte or",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Durée d'étourdissement de la carte or",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BlueCritMultiplier": [
+                    0.575
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "GoldCritMultiplier": [
+                    0.25
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "RedCritMultiplier": [
+                    0.35
+                ],
+                "ttAD": [
+                    1
+                ],
+                "ttBlueAP": [
+                    1
+                ],
+                "ttGoldAP": [
+                    0.5
+                ],
+                "ttRedAP": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × chances de coup critique) (+57.5% AD × chances de coup critique) (+57.5% AP × chances de coup critique)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% AD × chances de coup critique",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% AP × chances de coup critique",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × chances de coup critique",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × chances de coup critique) (+25% AD × chances de coup critique) (+12.5% AP × chances de coup critique)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% AD × chances de coup critique",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% AP × chances de coup critique",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × chances de coup critique",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × chances de coup critique) (+35% AD × chances de coup critique) (+24.5% AP × chances de coup critique)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% AD × chances de coup critique",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% AP × chances de coup critique",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × chances de coup critique",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                },
+                "ttBlueDamage": {
+                    "text": "40/60/80/100/120 (+100% AD) (+100% AP) (+23/34.5/46/57.5/69 × chances de coup critique) (+57.5% AD × chances de coup critique) (+57.5% AP × chances de coup critique)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% AD × chances de coup critique",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% AP × chances de coup critique",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × chances de coup critique",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "ttGoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% AD) (+50% AP) (+3.75/5.63/7.5/9.38/11.25 × chances de coup critique) (+25% AD × chances de coup critique) (+12.5% AP × chances de coup critique)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% AD × chances de coup critique",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% AP × chances de coup critique",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × chances de coup critique",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "ttRedDamage": {
+                    "text": "30/45/60/75/90 (+100% AD) (+70% AP) (+10.5/15.75/21/26.25/31.5 × chances de coup critique) (+35% AD × chances de coup critique) (+24.5% AP × chances de coup critique)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% AD × chances de coup critique",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% AP × chances de coup critique",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × chances de coup critique",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CardmasterStack",
+            "name": "Paquet",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_rapidtoss.png",
+            "ranks": 5,
+            "costText": "Compétence passive",
+            "summary": "Twisted Fate inflige des dégâts supplémentaires toutes les 4 attaques. En outre, sa vitesse d'attaque est augmentée.",
+            "description": "Passive : Twisted Fate gagne +15/25/35/45/55% de vitesse d'attaque, et toutes les 4 attaques, il inflige 65/90/115/140/165 (+40% AP) (+20% dégâts d'attaque supplémentaires) pts de dégâts magiques bonus.",
+            "details": "50% d'efficacité contre les bâtiments.",
+            "markup": "<spellPassive>Passive :</spellPassive> Twisted Fate gagne +<attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> de vitesse d'attaque</attackSpeed>, et toutes les 4 attaques, il inflige <magicDamage><number of=\"BonusDamage\">65/90/115/140/165 (+40% AP) (+20% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> bonus.",
+            "levelUp": [
+                {
+                    "name": "Dégâts bonus",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Vitesse d'attaque",
+                    "text": "15/25/35/45/55%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedBonus": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "BonusADRatio": [
+                    0.2
+                ],
+                "Damage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "TowerEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "65/90/115/140/165 (+40% AP) (+20% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "Damage": [
+                            65,
+                            115,
+                            165,
+                            215,
+                            265
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "65/115/165/215/265 (+40% AP) (+20% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        115,
+                                        165,
+                                        215,
+                                        265
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive : Twisted Fate gagne +15/25/35/45/55% de vitesse d'attaque, et toutes les 4 attaques, il inflige 65/115/165/215/265 (+40% AP) (+20% dégâts d'attaque supplémentaires) pts de dégâts magiques bonus.",
+                    "markup": "<spellPassive>Passive :</spellPassive> Twisted Fate gagne +<attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> de vitesse d'attaque</attackSpeed>, et toutes les 4 attaques, il inflige <magicDamage><number of=\"BonusDamage\">65/115/165/215/265 (+40% AP) (+20% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> bonus."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Destiny",
+            "name": "Destinée",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                140,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Twisted Fate prédit le destin de ses ennemis, révélant les champions ennemis et permettant d'utiliser Portail, ce qui téléporte Twisted Fate à un endroit de la carte en 1.5 sec.",
+            "description": "Twisted Fate se concentre sur ses cartes, ce qui lui donne une vision pure de tous les champions ennemis pendant 6/8/10 sec et lui permet de réactiver cette compétence.\nRéactivation : Twisted Fate se téléporte jusqu'à 5500 unités de distance.",
+            "details": "Les effets entravants interrompront la téléportation.",
+            "markup": "Twisted Fate se concentre sur ses cartes, ce qui lui donne une <keywordStealth>vision pure</keywordStealth> de tous les champions ennemis pendant 6/8/10 sec et lui permet de <recast>réactiver</recast> cette compétence.<br><br><recast>Réactivation</recast> : Twisted Fate se téléporte jusqu'à 5500 unités de distance.",
+            "levelUp": [
+                {
+                    "name": "Durée",
+                    "text": "6/8/10"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "170/140/110"
+                }
+            ],
+            "values": {
+                "RecastDuration": [
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RecastDuration": [
+                            3,
+                            4,
+                            5
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Gate",
+                    "name": "Portail",
+                    "icon": "game/assets/spells/icons2d/cardmaster_premonition.png",
+                    "ranks": 3,
+                    "range": [
+                        5500
+                    ],
+                    "description": "Téléporte Twisted Fate jusqu'à l'endroit visé en 1.5 sec.",
+                    "markup": "Téléporte Twisted Fate jusqu'à l'endroit visé en 1.5 sec.",
+                    "castTime": 0,
+                    "castRange": [
+                        5500
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                5500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Burst",
+        "Attaque auto"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02834
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

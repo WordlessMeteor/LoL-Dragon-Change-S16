@@ -1,0 +1,1414 @@
+{
+    "id": 350,
+    "alias": "Yuumi",
+    "name": "ユーミ",
+    "title": "マジカルキャット",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/350.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 425,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 69,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 25,
+        "magicResistPerLevel": 1.1,
+        "mana": 440,
+        "manaPerLevel": 45,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YuumiP",
+            "name": "ネコはトモダチ",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip2.png",
+            "ranks": 1,
+            "summary": "一定時間ごとに、通常攻撃またはスキルをチャンピオンに命中させると、自身および次にくっつく味方の体力が回復する。\nくっついている間は、その味方との間に特別な絆が生まれる。絆が最も強い味方にくっついている間は、自身のスキルが強化される。",
+            "description": "通常攻撃またはスキルをチャンピオンに命中させると、体力が20–110 (レベル 1–18) (+30% 魔力)回復する。その後4秒以内に味方にくっつくと、味方も体力が回復する。この効果には20–3 (レベル 1–18)秒間のクールダウンがある。\nくっついている味方がチャンピオンまたはミニオンをキルするたびに、その味方に対する「フレンドシップ」を獲得する。「フレンドシップ」が最も多い味方は「ベストフレンド」になる。その味方にくっついていると、自身のスキルが追加効果を獲得する。\nすでに味方にくっついている状態だと、体力回復効果は自動的に発動する。",
+            "markup": "通常攻撃またはスキルをチャンピオンに命中させると、<healing><health>体力が<number of=\"HealAmount\">20–110 (レベル 1–18) (+30% 魔力)</number></health></healing>回復する。その後<number of=\"HealDelayTime\">4</number>秒以内に味方に<keywordMajor>くっつくと</keywordMajor>、味方も体力が<heal>回復</heal>する。この効果には<number of=\"PassiveCooldown\">20–3 (レベル 1–18)</number>秒間のクールダウンがある。<br><br><keywordMajor>くっついて</keywordMajor>いる味方がチャンピオンまたはミニオンをキルするたびに、その味方に対する<keywordMajor>「フレンドシップ」</keywordMajor>を獲得する。<keywordMajor>「フレンドシップ」</keywordMajor>が最も多い味方は<keywordMajor>「ベストフレンド」</keywordMajor>になる。その味方に<keywordMajor>くっついて</keywordMajor>いると、自身のスキルが追加効果を獲得する。<br><br><rules>すでに味方にくっついている状態だと、体力回復効果は自動的に発動する。</rules>",
+            "values": {
+                "HealDelayTime": [
+                    4
+                ],
+                "MinionKillCompanionship": [
+                    2
+                ],
+                "PityTimer": [
+                    6
+                ],
+                "TakedownCompanionship": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "20–110 (レベル 1–18) (+30% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                25.2941,
+                                30.5882,
+                                35.8824,
+                                41.1765,
+                                46.4706,
+                                51.7647,
+                                57.0588,
+                                62.3529,
+                                67.6471,
+                                72.9412,
+                                78.2353,
+                                83.5294,
+                                88.8235,
+                                94.1176,
+                                99.4118,
+                                104.706,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "20–3 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                19,
+                                18,
+                                17,
+                                16,
+                                15,
+                                14,
+                                13,
+                                12,
+                                11,
+                                10,
+                                9,
+                                8,
+                                7,
+                                6,
+                                5,
+                                4,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{656dde8a}": {
+                    "text": "50",
+                    "parts": [
+                        {
+                            "values": [
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YuumiPHealMis",
+                    "speed": 1500,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YuumiQ",
+            "name": "きまぐれミサイル",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiq.png",
+            "ranks": 6,
+            "cooldown": [
+                6.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "50/55/60/65/70/75 マナ",
+            "range": [
+                25000
+            ],
+            "summary": "ミサイルを発射し、最初に当たった対象にダメージとスロウ効果を与える。発射後1.35秒以上経過すると、与えるダメージとスロウ効果が強化される。「ベストフレンド」にくっついている間は、ミサイルのスロウ効果が常に強化され、味方は通常攻撃時効果で追加ダメージを与えるようになる。\nくっついている間は少しの間だけミサイルをマウスカーソルで操作できる。",
+            "description": "気まぐれなミサイルを召喚し、最初に当たった敵に60/95/130/165/200/235 (+20% 魔力)の魔法ダメージと20%のスロウ効果を与える。\nくっついている間に発動すると、少しの間だけミサイルをマウスで操作することができる。その後、ミサイルは加速して真っすぐ飛んでいく。加速したミサイルは、代わりに80/135/190/245/300/355 (+30% 魔力)の魔法ダメージを与え、対象に2秒間50/53/56/59/62/65%のスロウ効果を付与する。\n「ベストフレンド」ボーナス: 「きまぐれミサイル」のスロウ効果が常に強化され、ミサイルが敵チャンピオンに命中すると5秒間、「ベストフレンド」が通常攻撃時効果で10/12/14/16/18/20 (+5% 魔力)の魔法ダメージを与える。\n通常攻撃時効果の追加ダメージは味方のクリティカル率に応じて75%増加する。",
+            "markup": "気まぐれなミサイルを召喚し、最初に当たった敵に<magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+20% 魔力)</number>の魔法ダメージ</magicDamage>と<number of=\"SlowAmount\" unit=\"%\">20%</number>の<status>スロウ効果</status>を与える。<br><br><keywordMajor>くっついて</keywordMajor>いる間に発動すると、少しの間だけミサイルをマウスで操作することができる。その後、ミサイルは加速して真っすぐ飛んでいく。加速したミサイルは、代わりに<magicDamage><number of=\"TotalMissileDamageEmpowered\">80/135/190/245/300/355 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与え、対象に<number of=\"EmpoweredSlowDuration\">2</number>秒間<number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number>の<status>スロウ効果</status>を付与する。<br><br><keywordMajor>「ベストフレンド」ボーナス:</keywordMajor> <spellName>「きまぐれミサイル」</spellName>の<status>スロウ効果</status>が常に強化され、ミサイルが敵チャンピオンに命中すると<number of=\"BuffDuration\">5</number>秒間、「ベストフレンド」が<OnHit>通常攻撃時効果</OnHit>で<magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br><rules>通常攻撃時効果の追加ダメージは味方のクリティカル率に応じて<number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number>増加する。</rules>",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "60/95/130/165/200/235"
+                },
+                {
+                    "name": "強化時のダメージ",
+                    "text": "80/135/190/245/300/355"
+                },
+                {
+                    "name": "強化時のスロウ効果",
+                    "text": "50/53/56/59/62/65%"
+                },
+                {
+                    "name": "通常攻撃時ダメージ",
+                    "text": "10/12/14/16/18/20"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "AfterburnerSpeed": [
+                    950
+                ],
+                "AllyCritChanceMaxAmp": [
+                    0.75
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "EmpoweredAPRatio": [
+                    0.3
+                ],
+                "EmpoweredMissileDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300,
+                    355
+                ],
+                "EmpoweredSlowAmount": [
+                    50,
+                    53,
+                    56,
+                    59,
+                    62,
+                    65
+                ],
+                "EmpoweredSlowDuration": [
+                    2
+                ],
+                "InitialTimeDelay": [
+                    0.2
+                ],
+                "MissileDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200,
+                    235
+                ],
+                "MissileLifetime": [
+                    1.85
+                ],
+                "MissileStartingOffset": [
+                    75
+                ],
+                "OnHitBase": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "SlowAmount": [
+                    20
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "StartingSpeed": [
+                    650
+                ],
+                "TimeToAfterburners": [
+                    1.35
+                ]
+            },
+            "formulas": {
+                "OnHitDamageCalc": {
+                    "text": "10/12/14/16/18/20 (+5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "60/95/130/165/200/235 (+20% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamageEmpowered": {
+                    "text": "80/135/190/245/300/355 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300,
+                                355
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.6
+                        ],
+                        "EmpoweredMissileDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMissileDamage": {
+                            "text": "60/95/130/165/200/235 (+40% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 魔力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalMissileDamageEmpowered": {
+                            "text": "100/160/220/280/340/400 (+60% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 魔力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "気まぐれなミサイルを召喚し、最初に当たった敵に60/95/130/165/200/235 (+40% 魔力)の魔法ダメージと20%のスロウ効果を与える。\nくっついている間に発動すると、少しの間だけミサイルをマウスで操作することができる。その後、ミサイルは加速して真っすぐ飛んでいく。加速したミサイルは、代わりに100/160/220/280/340/400 (+60% 魔力)の魔法ダメージを与え、対象に2秒間50/53/56/59/62/65%のスロウ効果を付与する。\n「ベストフレンド」ボーナス: 「きまぐれミサイル」のスロウ効果が常に強化され、ミサイルが敵チャンピオンに命中すると5秒間、「ベストフレンド」が通常攻撃時効果で10/12/14/16/18/20 (+5% 魔力)の魔法ダメージを与える。\n通常攻撃時効果の追加ダメージは味方のクリティカル率に応じて75%増加する。",
+                    "markup": "気まぐれなミサイルを召喚し、最初に当たった敵に<magicDamage><number of=\"TotalMissileDamage\">60/95/130/165/200/235 (+40% 魔力)</number>の魔法ダメージ</magicDamage>と<number of=\"SlowAmount\" unit=\"%\">20%</number>の<status>スロウ効果</status>を与える。<br><br><keywordMajor>くっついて</keywordMajor>いる間に発動すると、少しの間だけミサイルをマウスで操作することができる。その後、ミサイルは加速して真っすぐ飛んでいく。加速したミサイルは、代わりに<magicDamage><number of=\"TotalMissileDamageEmpowered\">100/160/220/280/340/400 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与え、対象に<number of=\"EmpoweredSlowDuration\">2</number>秒間<number of=\"EmpoweredSlowAmount\" unit=\"%\">50/53/56/59/62/65%</number>の<status>スロウ効果</status>を付与する。<br><br><keywordMajor>「ベストフレンド」ボーナス:</keywordMajor> <spellName>「きまぐれミサイル」</spellName>の<status>スロウ効果</status>が常に強化され、ミサイルが敵チャンピオンに命中すると<number of=\"BuffDuration\">5</number>秒間、「ベストフレンド」が<OnHit>通常攻撃時効果</OnHit>で<magicDamage><number of=\"OnHitDamageCalc\">10/12/14/16/18/20 (+5% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br><rules>通常攻撃時効果の追加ダメージは味方のクリティカル率に応じて<number of=\"AllyCritChanceMaxAmp\" times=\"100\" unit=\"%\">75%</number>増加する。</rules>"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YuumiQRelease",
+                    "name": "行け！",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "charges": [
+                        1
+                    ],
+                    "recharge": [
+                        14,
+                        13,
+                        12,
+                        11,
+                        10
+                    ],
+                    "range": [
+                        25000
+                    ],
+                    "summary": "ミサイルの操作を終了する",
+                    "description": "スキルを再使用するとミサイルが現在向かっている方向に真っ直ぐ飛んでいく。",
+                    "levelUp": [
+                        {
+                            "name": "移動速度",
+                            "text": "35/40/45/50/55"
+                        },
+                        {
+                            "name": "最小基本回復量",
+                            "text": "35/45/55/65/75"
+                        },
+                        {
+                            "name": "リチャージ時間",
+                            "text": "14/13/12/11/10"
+                        }
+                    ],
+                    "values": {
+                        "HealAmountMin": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ],
+                        "HealAmountMultiplier": [
+                            2
+                        ],
+                        "MSAmount": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ],
+                        "MSDuration": [
+                            2
+                        ],
+                        "MaxHealThreshold": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "MinAmountToHeal": {
+                            "text": "35/45/55/65/75 (+20% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 魔力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "YuumiQCast",
+                            "movement": "guided",
+                            "speed": 100,
+                            "width": 60,
+                            "minSpeed": 50,
+                            "maxSpeed": 1200,
+                            "acceleration": 30,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "YuumiQSkillShot",
+                            "speed": 100,
+                            "width": 35,
+                            "castRange": [
+                                1150
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "YuumiQCast",
+                    "movement": "guided",
+                    "speed": 100,
+                    "width": 60,
+                    "minSpeed": 50,
+                    "maxSpeed": 1200,
+                    "acceleration": 30,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "YuumiQSkillShot",
+                    "speed": 100,
+                    "width": 35,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YuumiW",
+            "name": "ユー＆ミー！",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+            "ranks": 5,
+            "costText": "コスト無し",
+            "range": [
+                25000
+            ],
+            "summary": "対象の味方までダッシュして、タワー以外のすべてから対象指定不可状態になる。「ベストフレンド」にくっついている間は自身の体力回復/シールド効果が増加し、味方は通常攻撃時効果で体力が回復する。",
+            "description": "自動効果: 「ベストフレンド」にくっついている間は、自身の体力回復/シールド効果が4/5/6/7/8%増加し、その味方が通常攻撃時効果で3/4/5/6/7 (+3% 魔力)の体力を回復する。\n発動効果: 味方のチャンピオンのところまでダッシュしてくっつく。くっついている間はパートナーの動きに合わせて付いていき、タワー以外からは対象指定不可になる。\n自身が移動不能効果を受けると、このスキルは5秒間のクールダウンに入る。",
+            "details": "このスキルには10/5/0 (レベル 1/6/11)秒のクールダウンがあるが、すでにくっついている場合はいつでも再使用して別の味方に乗り換えるか離れることができる。\nユーミのスキルは自身ではなく、くっついた味方の位置から使用される。\n味方がサモナースペルの「テレポート」を使用するとユーミは離れる。",
+            "markup": "<spellPassive>自動効果:</spellPassive> <keywordMajor>「ベストフレンド」</keywordMajor>にくっついている間は、<keywordMajor>自身の体力回復/シールド効果が<number of=\"HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></keywordMajor>増加し、その味方が<OnHit>通常攻撃時効果</OnHit>で<healing><number of=\"HealthOnHit\">3/4/5/6/7 (+3% 魔力)</number>の体力</healing>を回復する。<br><br><spellActive>発動効果:</spellActive> 味方のチャンピオンのところまでダッシュして<keywordMajor>くっつく</keywordMajor>。<keywordMajor>くっついて</keywordMajor>いる間はパートナーの動きに合わせて付いていき、タワー以外からは対象指定不可になる。<br><br>自身が<status>移動不能効果</status>を受けると、このスキルは<number of=\"CCAttachLockout\">5</number>秒間のクールダウンに入る。",
+            "levelUp": [
+                {
+                    "name": "通常攻撃時効果の体力回復量",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "体力回復/シールド効果の増加量",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseHealthOnHit": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "CastForgivenessRange": [
+                    200
+                ],
+                "CastRange": [
+                    700
+                ],
+                "DashSpeed": [
+                    1300,
+                    1350,
+                    1400,
+                    1450,
+                    1500
+                ],
+                "HealAndShieldPower": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxBonusHealShieldPower": [
+                    0.15
+                ],
+                "MinBonusHealShieldPower": [
+                    0.05
+                ]
+            },
+            "formulas": {
+                "AttachCooldown": {
+                    "text": "10/5/0 (レベル 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    ]
+                },
+                "CCAttachLockout": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealthOnHit": {
+                    "text": "3/4/5/6/7 (+3% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% 魔力",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "YuumiWAlly",
+                    "name": "計画変更",
+                    "icon": "game/assets/characters/yuumi/hud/icons2d/yuumiw.png",
+                    "ranks": 5,
+                    "range": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "summary": "スキルを再使用すると、別の味方チャンピオンのところまでダッシュするか、現在の味方から離れることができる。",
+                    "description": "自動効果: 「ベストフレンド」にくっついている間は、自身の体力回復/シールド効果が4/5/6/7/8%増加する。\nさらに、「ベストフレンド」が通常攻撃時効果で3/4/5/6/7 (+3% 魔力)の体力を回復する。\n発動効果: 別の味方チャンピオンのところまでダッシュするか、現在の味方から離れる。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> 「ベストフレンド」にくっついている間は、自身の<keywordMajor>体力回復/シールド効果</keywordMajor>が<keywordMajor><number of=\"YuumiW:HealAndShieldPower\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></keywordMajor>増加する。<br><br>さらに、<keywordMajor>「ベストフレンド」</keywordMajor>が通常攻撃時効果で<healing><number of=\"YuumiW:HealthOnHit\">3/4/5/6/7 (+3% 魔力)</number>の体力</healing>を回復する。<br><br><spellActive>発動効果:</spellActive> 別の味方チャンピオンのところまでダッシュするか、現在の味方から離れる。",
+                    "formulas": {
+                        "YuumiW:HealAndShieldPower": {
+                            "text": "0.04/0.05/0.06/0.07/0.08",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04,
+                                        0.05,
+                                        0.06,
+                                        0.07,
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "YuumiW:HealthOnHit": {
+                            "text": "3/4/5/6/7 (+3% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        4,
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% 魔力",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700,
+                        750,
+                        800,
+                        850,
+                        900
+                    ],
+                    "targeting": "targetOrLocation"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YuumiE",
+            "name": "バビューン！",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumip.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 マナ",
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                500
+            ],
+            "summary": "シールドを獲得して、移動速度と攻撃速度が増加する。くっついている場合は、自身ではなく味方にこの効果を与える。",
+            "description": "シールドを獲得して65/90/115/140/165 (+40% 魔力)のダメージをブロックし、3秒間、攻撃速度が25/27.5/30/32.5/35% (+8% / 100 魔力)増加する。シールドが持続している間は、対象も移動速度が20%増加する。\n味方にくっついている場合、このスキルの効果は自身ではなくその味方に付与され、さらに対象のマナを20/24/28/32/36回復する。このマナ回復量は対象の減少マナに応じて最大100%増加する。",
+            "markup": "シールドを獲得して<shield><number of=\"TotalShielding\">65/90/115/140/165 (+40% 魔力)</number>のダメージ</shield>をブロックし、<number of=\"MSDuration\">3</number>秒間、<attackSpeed>攻撃速度が<number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 魔力)</number></attackSpeed>増加する。シールドが持続している間は、対象も<speed>移動速度が<number of=\"MSAmount\" unit=\"%\">20%</number></speed>増加する。<br><br>味方に<keywordMajor>くっついて</keywordMajor>いる場合、このスキルの効果は自身ではなくその味方に付与され、さらに対象の<magicDamage>マナを<number of=\"ManaRestore\">20/24/28/32/36</number></magicDamage>回復する。このマナ回復量は対象の減少マナに応じて最大<number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number>増加する。",
+            "levelUp": [
+                {
+                    "name": "シールド量",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "攻撃速度",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "マナ回復",
+                    "text": "20/24/28/32/36"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedAmount": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "BaseShielding": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "MSAmount": [
+                    20
+                ],
+                "MSDuration": [
+                    3
+                ],
+                "ManaRestore": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ],
+                "MaxManaPercIncrease": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalAttackSpeed": {
+                    "text": "25/27.5/30/32.5/35 (+8% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                27.5,
+                                30,
+                                32.5,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% 魔力",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalShielding": {
+                    "text": "65/90/115/140/165 (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "BaseShielding": [
+                            100,
+                            125,
+                            150,
+                            175,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShielding": {
+                            "text": "100/125/150/175/200 (+40% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        125,
+                                        150,
+                                        175,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 魔力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "シールドを獲得して100/125/150/175/200 (+40% 魔力)のダメージをブロックし、3秒間、攻撃速度が25/27.5/30/32.5/35% (+8% / 100 魔力)増加する。シールドが持続している間は、対象も移動速度が20%増加する。\n味方にくっついている場合、このスキルの効果は自身ではなくその味方に付与され、さらに対象のマナを20/24/28/32/36回復する。このマナ回復量は対象の減少マナに応じて最大100%増加する。",
+                    "markup": "シールドを獲得して<shield><number of=\"TotalShielding\">100/125/150/175/200 (+40% 魔力)</number>のダメージ</shield>をブロックし、<number of=\"MSDuration\">3</number>秒間、<attackSpeed>攻撃速度が<number of=\"TotalAttackSpeed\" unit=\"%\">25/27.5/30/32.5/35% (+8% / 100 魔力)</number></attackSpeed>増加する。シールドが持続している間は、対象も<speed>移動速度が<number of=\"MSAmount\" unit=\"%\">20%</number></speed>増加する。<br><br>味方に<keywordMajor>くっついて</keywordMajor>いる場合、このスキルの効果は自身ではなくその味方に付与され、さらに対象の<magicDamage>マナを<number of=\"ManaRestore\">20/24/28/32/36</number></magicDamage>回復する。このマナ回復量は対象の減少マナに応じて最大<number of=\"MaxManaPercIncrease\" times=\"100\" unit=\"%\">100%</number>増加する。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "R",
+            "spell": "YuumiR",
+            "name": "ファイナルチャプター",
+            "icon": "game/assets/characters/yuumi/hud/icons2d/yuumir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                1100
+            ],
+            "summary": "詠唱してウェーブを5回発射する。ウェーブは対象が敵の場合はダメージを与えて、味方の場合は体力を回復する。詠唱中も移動と「バビューン！」の発動が可能で、味方にくっつくこともできる。「ベストフレンド」にくっついている間は、このスキルの発射方向をマウスで操作できる。",
+            "description": "3.5秒間詠唱して魔法のウェーブを5回発射する。このウェーブは両チームに影響を与える。くっついている間に初めて発動した時、マウスでウェーブの発射方向を操作できる。\n敵に命中すると75/125/175 (+25% 魔力)の魔法ダメージを与え、1.25秒間10%のスロウ効果を付与する。命中したウェーブの数ごとにスロウ効果が10%増加する。\n味方チャンピオンはウェーブごとに30/50/70 (+12% 魔力)の体力を回復する。余剰の回復量はシールドに変換される。\n「ベストフレンド」ボーナス: 「ベストフレンド」は、回復量が39–57/65–95/91–133 (レベル 1–18) (+15.6–22.8% (レベル 1–18) 魔力)の体力まで増加する。\n「ユー＆ミー！」を詠唱すると、ウェーブの進行方向が現在の方向で固定される。\n詠唱中も移動したり、「バビューン！」を使用できる。",
+            "details": "2回目以降のウェーブは18.75/31.25/43.75 (+6.25% 魔力)の魔法ダメージを与える。1体の敵に対して最大で150/250/350 (+50% 魔力)の魔法ダメージを与える。",
+            "markup": "<number of=\"UltDuration\">3.5</number>秒間詠唱して魔法のウェーブを<number of=\"NumberOfWaves\">5</number>回発射する。このウェーブは両チームに影響を与える。<keywordMajor>くっついている</keywordMajor>間に初めて発動した時、マウスでウェーブの発射方向を操作できる。<br><br>敵に命中すると<magicDamage><number of=\"TotalMissileDamage\">75/125/175 (+25% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"CCDuration\">1.25</number>秒間<number of=\"BaseSlow\" times=\"-100\" unit=\"%\">10%</number>の<status>スロウ効果</status>を付与する。命中したウェーブの数ごとにスロウ効果が<number of=\"BonusSlowPerWave\" times=\"-100\" unit=\"%\">10%</number>増加する。<br><br>味方チャンピオンはウェーブごとに<healing><number of=\"TotalHealPerWave\">30/50/70 (+12% 魔力)</number>の体力</healing>を回復する。余剰の回復量は<shield>シールド</shield>に変換される。<br><br><keywordMajor>「ベストフレンド」ボーナス: </keywordMajor><keywordMajor>「ベストフレンド」</keywordMajor>は、回復量が<healing><number of=\"EnhancedHealPerWave\">39–57/65–95/91–133 (レベル 1–18) (+15.6–22.8% (レベル 1–18) 魔力)</number>の体力</healing>まで増加する。<br><br><rules><spellName>「ユー＆ミー！」</spellName>を詠唱すると、ウェーブの進行方向が現在の方向で固定される。<br>詠唱中も移動したり、<spellName>「バビューン！」</spellName>を使用できる。</rules><br>",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "ミサイルごとの基本ダメージ",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "ウェーブごとの基本体力回復量",
+                    "text": "30/50/70"
+                }
+            ],
+            "values": {
+                "BaseHealPerWave": [
+                    30,
+                    50,
+                    70
+                ],
+                "BaseMissileDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "BaseSlow": [
+                    -0.1
+                ],
+                "BonusSlowPerWave": [
+                    -0.1
+                ],
+                "CCDuration": [
+                    1.25
+                ],
+                "DegreesPerTick": [
+                    10
+                ],
+                "MissileSlowPercent": [
+                    -0.4
+                ],
+                "MultiMissileReduction": [
+                    0.25
+                ],
+                "NumberOfWaves": [
+                    5
+                ],
+                "OvershieldBonusDuration": [
+                    1.5
+                ],
+                "SpaceBehindWave": [
+                    200
+                ],
+                "TimeBetweenWaves": [
+                    0.75
+                ],
+                "UltDuration": [
+                    3.5
+                ],
+                "UltLength": [
+                    1300
+                ],
+                "WavesToRoot": [
+                    3
+                ]
+            },
+            "formulas": {
+                "AllyHealingPerc": {
+                    "text": "1.3–1.9 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.35,
+                                1.4,
+                                1.45,
+                                1.5,
+                                1.55,
+                                1.6,
+                                1.65,
+                                1.7,
+                                1.75,
+                                1.8,
+                                1.85,
+                                1.9
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedHealPerWave": {
+                    "text": "39–57/65–95/91–133 (レベル 1–18) (+15.6–22.8% (レベル 1–18) 魔力)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    39,
+                                    40.5,
+                                    42,
+                                    43.5,
+                                    45,
+                                    46.5,
+                                    48,
+                                    49.5,
+                                    51,
+                                    52.5,
+                                    54,
+                                    55.5,
+                                    57
+                                ],
+                                [
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    67.5,
+                                    70,
+                                    72.5,
+                                    75,
+                                    77.5,
+                                    80,
+                                    82.5,
+                                    85,
+                                    87.5,
+                                    90,
+                                    92.5,
+                                    95
+                                ],
+                                [
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    91,
+                                    94.5,
+                                    98,
+                                    101.5,
+                                    105,
+                                    108.5,
+                                    112,
+                                    115.5,
+                                    119,
+                                    122.5,
+                                    126,
+                                    129.5,
+                                    133
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15.6–22.8% (レベル 1–18) 魔力",
+                            "levels": [
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.156,
+                                0.162,
+                                0.168,
+                                0.174,
+                                0.18,
+                                0.186,
+                                0.192,
+                                0.198,
+                                0.204,
+                                0.21,
+                                0.216,
+                                0.222,
+                                0.228
+                            ]
+                        }
+                    ]
+                },
+                "MultiMissileTotal": {
+                    "text": "18.75/31.25/43.75 (+6.25% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                18.75,
+                                31.25,
+                                43.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6.25% 魔力",
+                            "values": [
+                                0.0625
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealPerWave": {
+                    "text": "30/50/70 (+12% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% 魔力",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TotalMissileDamage": {
+                    "text": "75/125/175 (+25% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalSingleTargetDamage": {
+                    "text": "150/250/350 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                3.5
+            ],
+            "missiles": [
+                {
+                    "spell": "YuumiRMissile",
+                    "speed": 3000,
+                    "width": 225,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 3
+    },
+    "tags": [
+        "味方保護",
+        "範囲効果"
+    ],
+    "since": "9.10",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02853
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YuumiBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "YuumiCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttackPassive"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "YuumiBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

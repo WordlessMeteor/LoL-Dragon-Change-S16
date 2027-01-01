@@ -1,0 +1,554 @@
+{
+    "id": 60033,
+    "alias": "Jade_Rammus",
+    "name": "ラムス",
+    "title": "アーマージロ",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60033.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.8,
+        "attackDamage": 53.5,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 86,
+        "healthRegen": 1.51,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 288,
+        "manaPerLevel": 33,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RammusPassive",
+            "name": "トゲトゲ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scavengearmor.png",
+            "ranks": 1,
+            "summary": "甲羅が強化されて追加ダメージを与えるようになり、自身の物理防御の一部が攻撃力に変換される。",
+            "description": "自身の物理防御の25%を攻撃力に変換する。\n増加攻撃力: @f1@",
+            "markup": "自身の物理防御の<number of=\"ArmorRatio\" times=\"100\" unit=\"%\">25%</number>を<physicalDamage>攻撃力</physicalDamage>に変換する。<br><br><physicalDamage>増加攻撃力: @f1@</physicalDamage>",
+            "values": {
+                "ArmorRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "DamageIncrease": {
+                    "text": "25% 物理防御",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "25% 物理防御",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RammusQ",
+            "name": "ころころ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 マナ",
+            "range": [
+                300
+            ],
+            "summary": "体を丸めて高速回転し、移動速度が増加する。突進して衝突した敵にダメージを与え、スロウ効果を付与する。",
+            "description": "7秒間、体を丸めて加速し、敵に向かって転がる。衝突時に周囲の敵に100/150/200/250/300 (+100% 魔力)の魔法ダメージを与え、3秒間20/25/30/35/40%のスロウ効果を付与する。\n再発動するとこの効果が解除される。",
+            "details": "オケ",
+            "markup": "<number of=\"Duration\">7</number>秒間、体を丸めて加速し、敵に向かって転がる。衝突時に周囲の敵に<magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">3</number>秒間<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number>の<status>スロウ効果</status>を付与する。<br><br><recast>再発動</recast>するとこの効果が解除される。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AOEDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "MoveSpeedMod": [
+                    0.03
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                8
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RammusW",
+            "name": "かたくなる",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                300
+            ],
+            "summary": "防御体勢を取って物理防御と魔法防御を大幅に増加させ、通常攻撃を行ってきた相手にダメージを跳ね返す。",
+            "description": "6秒間、防御体勢を取って物理防御と魔法防御を40/60/80/100/120増加させ、通常攻撃を行ってきた相手に15/25/35/45/55 (+10% 物理防御)の魔法ダメージを跳ね返す。\n再発動するとこの効果が解除される。",
+            "details": "オケ",
+            "markup": "<number of=\"Duration\">6</number>秒間、防御体勢を取って<scaleArmor>物理防御</scaleArmor>と<scaleMR>魔法防御</scaleMR>を<number of=\"Armour\">40/60/80/100/120</number>増加させ、通常攻撃を行ってきた相手に<magicDamage><number of=\"TotalDamage\">15/25/35/45/55 (+10% 物理防御)</number>の魔法ダメージ</magicDamage>を跳ね返す。<br><br><recast>再発動</recast>するとこの効果が解除される。",
+            "levelUp": [
+                {
+                    "name": "復路ダメージ",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "増加物理防御",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "増加魔法防御",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "Armour": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "Duration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/25/35/45/55 (+10% 物理防御)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% 物理防御",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RammusE",
+            "name": "ちくちく",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 マナ",
+            "range": [
+                325
+            ],
+            "summary": "敵チャンピオンまたは中立モンスターをタウントし、固い甲羅に無謀な攻撃をさせ、物理防御を一時的に低下させる。",
+            "description": "1/1.5/2/2.5/3秒間、敵チャンピオンまたはモンスターをタウントして無謀な攻撃を仕掛けさせ、対象の物理防御を10/15/20/25/30低下させて、自身を攻撃させる。",
+            "details": "オケ",
+            "markup": "<mainText><number of=\"Duration\">1/1.5/2/2.5/3</number>秒間、敵チャンピオンまたはモンスターを<status>タウント</status>して無謀な攻撃を仕掛けさせ、対象の物理防御を<number of=\"ArmourReduction\" times=\"-1\">10/15/20/25/30</number>低下させて、自身を攻撃させる。</mainText>",
+            "levelUp": [
+                {
+                    "name": "効果時間",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "物理防御低下",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "Duration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RammusR",
+            "name": "ドスンドスン",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 マナ",
+            "range": [
+                25000
+            ],
+            "summary": "地面を伝わる衝撃波を発生させ、周囲の敵ユニットと建造物にダメージとスロウ効果を与える。",
+            "description": "足元に地震を発生させて、8秒間、周囲のユニットと建造物に毎秒65/130/195 (+30% 魔力)の魔法ダメージを与える。",
+            "details": "オケ",
+            "markup": "足元に地震を発生させて、<number of=\"Duration\">8</number>秒間、周囲のユニットと建造物に毎秒<magicDamage><number of=\"TotalDamage\">65/130/195 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "65/130/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    130,
+                    195
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/130/195 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                130,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "機動性",
+        "行動妨害"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

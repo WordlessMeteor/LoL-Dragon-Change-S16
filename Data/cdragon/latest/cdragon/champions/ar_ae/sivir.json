@@ -1,0 +1,890 @@
+{
+    "id": 15,
+    "alias": "Sivir",
+    "name": "سيفير",
+    "title": "سيدة المعارك",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/15.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 104,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 160,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SivirPassive",
+            "name": "على قدم السرعة",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_passive.png",
+            "ranks": 1,
+            "summary": "تكسب سيفير دفقة قصيرة في سرعة الحركة عندما تهاجم بطلًا معاديًا.",
+            "description": "هجمات وقدرات سيفير تُكسبها دفقة من 55/60/65/70/75 (المستوى 1/6/11/16/18) سرعة الحركة المتلاشية لمدة 1.5 من الثواني عندما تلحق الضرر بأبطال الأعداء.",
+            "markup": "هجمات وقدرات سيفير تُكسبها دفقة من <speed><number of=\"FlatMS\">55/60/65/70/75 (المستوى 1/6/11/16/18)</number> سرعة الحركة المتلاشية</speed> لمدة <number of=\"HasteDuration\">1.5</number> من الثواني عندما تلحق الضرر بأبطال الأعداء.<br>",
+            "values": {
+                "HasteDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatMS": {
+                    "text": "55/60/65/70/75 (المستوى 1/6/11/16/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                65,
+                                65,
+                                65,
+                                65,
+                                65,
+                                70,
+                                70,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SivirQ",
+            "name": "نصل البومرانغ",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 المانا",
+            "range": [
+                1200
+            ],
+            "summary": "تقذف سيفير نصلها المصلّب كالبوميرانج فيلحق الضرر في ذهابه وإيابه.",
+            "description": "تقذف سيفير نصلها المصلّب كالبومرانغ ملحقةً 60/85/110/135/160 (+60% قوة القدرة) (+70% ضرر الهجوم الإضافي) (+24/34/44/54/64 × فرصة الضربة الحرجة) (+24% قوة القدرة × فرصة الضربة الحرجة) (+28% ضرر الهجوم الإضافي × فرصة الضربة الحرجة) بجميع الأعداء الذين يخترقهم. تؤدي إصابة الغير أبطال إلى تقليص الضرر لدى الأهداف اللاحقة إلى ما يصل إلى 40% كحدٍ أدنى.",
+            "details": "تتم إعادة ضبط تداعي الضرر عند بدء عودة النصل.\nيتزايد الضرر مع فرصة الضربة الحرجة وضرر الضربة الحرجة بنسبة فعالية قدرها 40%.\nينخفض وقت الإلقاء مع سرعة الهجوم.",
+            "markup": "تقذف سيفير نصلها المصلّب كالبومرانغ ملحقةً <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% قوة القدرة) (+70% ضرر الهجوم الإضافي) (+24/34/44/54/64 × فرصة الضربة الحرجة) (+24% قوة القدرة × فرصة الضربة الحرجة) (+28% ضرر الهجوم الإضافي × فرصة الضربة الحرجة)</number></physicalDamage> بجميع الأعداء الذين يخترقهم. تؤدي إصابة الغير أبطال إلى تقليص الضرر لدى الأهداف اللاحقة إلى ما يصل إلى <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number> كحدٍ أدنى.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "CritRatio": [
+                    0.4
+                ],
+                "FallOffMinimum": [
+                    0.4
+                ],
+                "FallOffRatio": [
+                    0.15
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.5
+                ],
+                "QBaseCastTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritScaling": {
+                    "text": "40% × فرصة الضربة الحرجة",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "40% × فرصة الضربة الحرجة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PreCritDamage": {
+                    "text": "60/85/110/135/160 (+60% قوة القدرة) (+70% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% قوة القدرة) (+70% ضرر الهجوم الإضافي) (+24/34/44/54/64 × فرصة الضربة الحرجة) (+24% قوة القدرة × فرصة الضربة الحرجة) (+28% ضرر الهجوم الإضافي × فرصة الضربة الحرجة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-24% قوة القدرة × فرصة الضربة الحرجة",
+                            "values": [
+                                -0.24
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "48% قوة القدرة × فرصة الضربة الحرجة",
+                            "values": [
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-28% ضرر الهجوم الإضافي × فرصة الضربة الحرجة",
+                            "values": [
+                                -0.28
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "56% ضرر الهجوم الإضافي × فرصة الضربة الحرجة",
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-24/-34/-44/-54/-64 × فرصة الضربة الحرجة",
+                            "values": [
+                                -24,
+                                -34,
+                                -44,
+                                -54,
+                                -64
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "48/68/88/108/128 × فرصة الضربة الحرجة",
+                            "values": [
+                                24,
+                                34,
+                                44,
+                                54,
+                                64
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/85/110/135/160 (+80% قوة القدرة) (+70% ضرر الهجوم الإضافي) (+24/34/44/54/64 × فرصة الضربة الحرجة) (+32% قوة القدرة × فرصة الضربة الحرجة) (+28% ضرر الهجوم الإضافي × فرصة الضربة الحرجة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% قوة القدرة",
+                                    "values": [
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-32% قوة القدرة × فرصة الضربة الحرجة",
+                                    "values": [
+                                        -0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "64% قوة القدرة × فرصة الضربة الحرجة",
+                                    "values": [
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-28% ضرر الهجوم الإضافي × فرصة الضربة الحرجة",
+                                    "values": [
+                                        -0.28
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "56% ضرر الهجوم الإضافي × فرصة الضربة الحرجة",
+                                    "values": [
+                                        0.28
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-24/-34/-44/-54/-64 × فرصة الضربة الحرجة",
+                                    "values": [
+                                        -24,
+                                        -34,
+                                        -44,
+                                        -54,
+                                        -64
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "48/68/88/108/128 × فرصة الضربة الحرجة",
+                                    "values": [
+                                        24,
+                                        34,
+                                        44,
+                                        54,
+                                        64
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تقذف سيفير نصلها المصلّب كالبومرانغ ملحقةً 60/85/110/135/160 (+80% قوة القدرة) (+70% ضرر الهجوم الإضافي) (+24/34/44/54/64 × فرصة الضربة الحرجة) (+32% قوة القدرة × فرصة الضربة الحرجة) (+28% ضرر الهجوم الإضافي × فرصة الضربة الحرجة) بجميع الأعداء الذين يخترقهم. تؤدي إصابة الغير أبطال إلى تقليص الضرر لدى الأهداف اللاحقة إلى ما يصل إلى 40% كحدٍ أدنى.",
+                    "markup": "تقذف سيفير نصلها المصلّب كالبومرانغ ملحقةً <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+80% قوة القدرة) (+70% ضرر الهجوم الإضافي) (+24/34/44/54/64 × فرصة الضربة الحرجة) (+32% قوة القدرة × فرصة الضربة الحرجة) (+28% ضرر الهجوم الإضافي × فرصة الضربة الحرجة)</number></physicalDamage> بجميع الأعداء الذين يخترقهم. تؤدي إصابة الغير أبطال إلى تقليص الضرر لدى الأهداف اللاحقة إلى ما يصل إلى <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number> كحدٍ أدنى."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SivirQMissile",
+                    "speed": 1450,
+                    "width": 90,
+                    "castRange": [
+                        1250
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SivirW",
+            "name": "الارتداد",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                20
+            ],
+            "summary": "تكسب هجمات سيفير الأساسية القليلة التالية سرعة هجوم إضافية، وترتد على الأهداف المجاورة، ملحقةً ضررًا مخفضًا أثناء الإرتداد.",
+            "description": "للثواني الـ 4 القادمة، تكسب سيفير 20/25/30/35/40% سرعة هجوم ويتم تعزيز هجماتها التلقائية لترتد باتجاه المزيد من الأعداء المحيطين فتلحق 40/42.5/45/47.5/50% ضرر الهجوم ضرر مادي في كل ارتداد لما يصل إلى 8 من الارتدادات.\nتسبب هذه الارتدادات إصابة حرجة إذا كانت هذه سمة الهجوم الذي تنتج عنه.",
+            "details": "تعطي الإرتدادات الأولوية للأهداف الجديدة قبل العودة إلى الأهداف التي سبق وتم ضربها. يمكن أن تصيب كل هدف مرتين فقط كحدٍ أقصى.\nتلحق الإرتدادات 65% ضرر بالأتباع.\nتقتل هذه القدرة الأتباع ذوي الصحة المنخفضة.",
+            "markup": "للثواني الـ <number of=\"BuffDuration\">4</number> القادمة، تكسب سيفير <attackSpeed><number of=\"RicochetAttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> سرعة هجوم</attackSpeed> ويتم تعزيز هجماتها التلقائية لترتد باتجاه المزيد من الأعداء المحيطين فتلحق <physicalDamage><number of=\"BounceDamage\">40/42.5/45/47.5/50% ضرر الهجوم</number> ضرر مادي</physicalDamage> في كل ارتداد لما يصل إلى <number of=\"MaxBounces\">8</number> من الارتدادات.<br><br>تسبب هذه الارتدادات إصابة حرجة إذا كانت هذه سمة الهجوم الذي تنتج عنه.",
+            "levelUp": [
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "معدل ضرر الهجوم الإجمالي",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "BounceADRatio": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "BounceAttacks": [
+                    3
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "MaxBounces": [
+                    8
+                ],
+                "MinionDamageMod": [
+                    0.65
+                ],
+                "RicochetAttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BounceDamage": {
+                    "text": "40/42.5/45/47.5/50% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/42.5/45/47.5/50% ضرر الهجوم",
+                            "values": [
+                                0.4,
+                                0.425,
+                                0.45,
+                                0.475,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FirstTargetDamage": {
+                    "text": "100% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "420/440/460/480/500% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "420/440/460/480/500% ضرر الهجوم",
+                            "values": [
+                                4.2,
+                                4.4,
+                                4.6,
+                                4.8,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "SivirE",
+            "name": "درع التعويذة",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "range": [
+                20
+            ],
+            "summary": "تنشئ حاجزًا سحريًا يعترض قدرة عدو واحد تم إلقاءها على سيفير. وتتلقى صحة ودفقة من سرعة الحركة إن تم صد التعويذة.",
+            "description": "تُنشئ سيفير حاجزًا سحريًا لمدة 1.5ث يصد قدرة العدو التالية. إن تم صد قدرة، تستعيد سيفير 60/65/70/75/80% ضرر الهجوم (+50% قوة القدرة) صحة وتفعّل على قدم السرعة.",
+            "details": "يصد هذا الدرع قدرات البطل وقدرات العناصر على حد سواء.",
+            "markup": "تُنشئ سيفير حاجزًا سحريًا لمدة <number of=\"SpellShieldDuration\">1.5</number>ث يصد قدرة العدو التالية. إن تم صد قدرة، تستعيد سيفير <healing><number of=\"TotalHeal\">60/65/70/75/80% ضرر الهجوم (+50% قوة القدرة)</number> صحة</healing> وتفعّل على قدم السرعة.",
+            "levelUp": [
+                {
+                    "name": "معدل ضرر الهجوم الإجمالي",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "24/22.5/21/19.5/18"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.5
+                ],
+                "HealRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "SpellShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "60/65/70/75/80% ضرر الهجوم (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/65/70/75/80% ضرر الهجوم",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "60/65/70/75/80% ضرر الهجوم (+120% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "60/65/70/75/80% ضرر الهجوم",
+                                    "values": [
+                                        0.6,
+                                        0.65,
+                                        0.7,
+                                        0.75,
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% قوة القدرة",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تُنشئ سيفير حاجزًا سحريًا لمدة 1.5ث يصد قدرة العدو التالية. إن تم صد قدرة، تستعيد سيفير 60/65/70/75/80% ضرر الهجوم (+120% قوة القدرة) صحة وتفعّل على قدم السرعة.",
+                    "markup": "تُنشئ سيفير حاجزًا سحريًا لمدة <number of=\"SpellShieldDuration\">1.5</number>ث يصد قدرة العدو التالية. إن تم صد قدرة، تستعيد سيفير <healing><number of=\"TotalHeal\">60/65/70/75/80% ضرر الهجوم (+120% قوة القدرة)</number> صحة</healing> وتفعّل على قدم السرعة."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SivirR",
+            "name": "في مطاردة",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "تقود سيفير حلفاءها في القتال، فتمنحهم دفقة سرعة حركة لفترة محددة من الوقت. بالإضافة إلى ذلك، تقلّص هجمات سيفير فترات تبريد التعويذات الخاصة بها.",
+            "description": "تستنفر سيفير حلفاءها القريبين وتمنحهم 20/25/30% سرعة حركة لمدة 8/10/12ث.\nتؤدي هجمات سيفير على الأبطال أثناء قدرة \"في مطاردة\" إلى تقليص فترات تبريد قدراتها الأساسية بمقدار 0.5ث.\nتجدّد عمليات الإطاحة بالأعداء الذين تضرروا منها مؤخرًا مدة المطاردة.",
+            "markup": "تستنفر سيفير حلفاءها القريبين وتمنحهم <speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">20/25/30%</number> سرعة حركة</speed> لمدة <number of=\"UltDuration\">8/10/12</number>ث.<br><br>تؤدي هجمات سيفير على الأبطال أثناء قدرة \"في مطاردة\" إلى تقليص فترات تبريد قدراتها الأساسية بمقدار <number of=\"AttackCooldownRefund\">0.5</number>ث.<br><br>تجدّد عمليات الإطاحة بالأعداء الذين تضرروا منها مؤخرًا مدة المطاردة.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "سرعة الحركة القصوى",
+                    "text": "20/25/30%"
+                },
+                {
+                    "name": "المدة",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "AttackCooldownRefund": [
+                    0.5
+                ],
+                "AuraRange": [
+                    1000
+                ],
+                "BuffExtension": [
+                    8,
+                    10,
+                    12
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "HuntAttackSpeed": [
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "MaxMS": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MaxMSDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "MinMS": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "UltDuration": [
+                    8,
+                    10,
+                    12
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "تأثير منطقة",
+        "هجوم تلقائي"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0212
+        }
+    ],
+    "attack": {
+        "castTime": 0.192,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SivirBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SivirCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack4"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

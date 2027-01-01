@@ -1,0 +1,901 @@
+{
+    "id": 902,
+    "alias": "Milio",
+    "name": "Milio",
+    "title": "A gyengéd láng",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/902.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 560,
+        "healthPerLevel": 88,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 365,
+        "manaPerLevel": 43,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MilioPassive",
+            "name": "Tüzes!",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_p.png",
+            "ranks": 1,
+            "range": [
+                25000
+            ],
+            "summary": "Milio képességei érintésre felerősítik a szövetségeseket, így a következő találatuk további sebzést okoz, és megégeti a célpontot.",
+            "description": "Ha Milio képességei szövetséges hőst érnek, annak következő támadása vagy képessége 7/11/15% (Szint 1/6/9) szövetségesi sebzést okoz további varázssebzésként, plusz 10–50 (Szint 1–18) (+20% varázserő) varázssebzést 1.5 másodperc alatt.",
+            "details": "Az égetéses sebzés több találat esetén nem halmozódik.",
+            "markup": "Ha Milio képességei szövetséges hőst érnek, annak következő támadása vagy képessége <physicalDamage><number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (Szint 1/6/9)</number> szövetségesi sebzést</physicalDamage> okoz további <magicDamage>varázssebzésként</magicDamage>, plusz <magicDamage><number of=\"BurnDamage\">10–50 (Szint 1–18) (+20% varázserő)</number> varázssebzést</magicDamage> <number of=\"BurnDuration\">1.5</number> másodperc alatt.",
+            "values": {
+                "BaseDamageEnd": [
+                    50
+                ],
+                "BaseDamageStart": [
+                    10
+                ],
+                "BurnDuration": [
+                    1.5
+                ],
+                "MaxMonsterDamage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "ADBurstRatio": {
+                    "text": "7/11/15% (Szint 1/6/9)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.11,
+                                0.11,
+                                0.11,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "BurnDamage": {
+                    "text": "10–50 (Szint 1–18) (+20% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% varázserő",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamageEnd": [
+                            100
+                        ],
+                        "BaseDamageStart": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "BurnDamage": {
+                            "text": "20–100 (Szint 1–18) (+20% varázserő)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        24.7059,
+                                        29.4118,
+                                        34.1176,
+                                        38.8235,
+                                        43.5294,
+                                        48.2353,
+                                        52.9412,
+                                        57.6471,
+                                        62.3529,
+                                        67.0588,
+                                        71.7647,
+                                        76.4706,
+                                        81.1765,
+                                        85.8824,
+                                        90.5882,
+                                        95.2941,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% varázserő",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ha Milio képességei szövetséges hőst érnek, annak következő támadása vagy képessége 7/11/15% (Szint 1/6/9) szövetségesi sebzést okoz további varázssebzésként, plusz 20–100 (Szint 1–18) (+20% varázserő) varázssebzést 1.5 másodperc alatt.",
+                    "markup": "Ha Milio képességei szövetséges hőst érnek, annak következő támadása vagy képessége <physicalDamage><number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (Szint 1/6/9)</number> szövetségesi sebzést</physicalDamage> okoz további <magicDamage>varázssebzésként</magicDamage>, plusz <magicDamage><number of=\"BurnDamage\">20–100 (Szint 1–18) (+20% varázserő)</number> varázssebzést</magicDamage> <number of=\"BurnDuration\">1.5</number> másodperc alatt."
+                }
+            },
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "MilioQ",
+            "name": "Ultramega tűzrúgás",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Elrúghatsz egy labdát, amely hátralök egy ellenfelet. A találat után a labda felpattan a levegőbe, majd visszazuhan, megsebezve és lelassítva a közeli ellenfeleket.",
+            "description": "Milio elrúg egy tűzlabdát, amely hátralöki az első eltalált ellenfelet. Ha a labda betalál, visszapattan, és felrobban, amivel 80/140/200/260/320 (+120% varázserő) varázssebzést okoz a közelben álló ellenfeleknek, és 1.5 másodpercre 40/45/50/55/60% (+5% / 100 varázserő) egységgel lassítja őket.\nHa a Ultramega tűzrúgás legalább egy ellenséges hőst eltalál, Milio visszakapja a manaköltség 50%-át.",
+            "details": "A minionok és szörnyek esetében a lökési távolság és a robbanás is nagyobb.",
+            "markup": "Milio elrúg egy tűzlabdát, amely <status>hátralöki</status> az első eltalált ellenfelet. Ha a labda betalál, visszapattan, és felrobban, amivel <magicDamage><number of=\"Damage\">80/140/200/260/320 (+120% varázserő)</number> varázssebzést</magicDamage> okoz a közelben álló ellenfeleknek, és <number of=\"SlowDuration\">1.5</number> másodpercre <number of=\"SlowAmountPercent\" times=\"100\" unit=\"%\">40/45/50/55/60% (+5% / 100 varázserő)</number> egységgel <status>lassítja</status> őket.<br><br>Ha a <spellName>Ultramega tűzrúgás</spellName> legalább egy ellenséges hőst eltalál, Milio visszakapja a manaköltség <number of=\"RefundRatio\" times=\"100\" unit=\"%\">50%</number>-át.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ExtraVisionDuration": [
+                    1.25
+                ],
+                "FallDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "FallRadius": [
+                    250
+                ],
+                "FallTime": [
+                    0.8
+                ],
+                "ImpactAdjustment": [
+                    50
+                ],
+                "KnockbackDistance": [
+                    140
+                ],
+                "KnockbackMinionDistance": [
+                    340
+                ],
+                "MinionFallRadius": [
+                    275
+                ],
+                "MinionFallTime": [
+                    0.9
+                ],
+                "RefundRatio": [
+                    0.5
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+120% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% varázserő",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountPercent": {
+                    "text": "40/45/50/55/60% (+5% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 varázserő",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MilioQ",
+                    "speed": 1200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "MilioQHit",
+                    "movement": "time",
+                    "travelTime": 0.8,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "MilioQHitMinion",
+                    "movement": "time",
+                    "travelTime": 0.9,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MilioW",
+            "name": "Békés tábortűz",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                29,
+                27,
+                25,
+                23,
+                21
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Egy erősítő zónát hoz létre, amely gyógyítja a szövetségeseket, és megnöveli a támadási hatótávjukat. A zóna követni kezdi az elsütés pontjához legközelebbi szövetségest.",
+            "description": "Milio létrehoz egy tűzhelyet, amely 6 másodpercig követi a szövetséges hősöket. A közeli szövetséges hősök 10/12.5/15/17.5/20% támadási hatótávot kapnak, és 70/90/110/130/150 (+15% varázserő) életerőt nyernek vissza a hatóidő alatt. A tűzhely egy Tüzes! varázslatot is alkalmaz minden 3. másodpercben.\nIsmételt elsütés: módosítja, hogy a tűzhely melyik szövetségest kövesse.",
+            "markup": "Milio létrehoz egy tűzhelyet, amely <number of=\"ZoneDuration\">6</number> másodpercig követi a szövetséges hősöket. A közeli szövetséges hősök <number of=\"RangePercent\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number> támadási hatótávot kapnak, és <healing><number of=\"HealingOverTime\">70/90/110/130/150 (+15% varázserő)</number> életerőt</healing> nyernek vissza a hatóidő alatt. A tűzhely egy <spellName>Tüzes!</spellName> varázslatot is alkalmaz minden <number of=\"HealFrequencySeconds\">3</number>. másodpercben.<br><br><recast>Ismételt elsütés:</recast> módosítja, hogy a tűzhely melyik szövetségest kövesse.",
+            "levelUp": [
+                {
+                    "name": "Hatótáv",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Gyógyítás",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "29/27/25/23/21"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.15
+                ],
+                "HealFrequencySeconds": [
+                    3
+                ],
+                "Radius": [
+                    350
+                ],
+                "RangePctIncrease": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "TotalHealingOverTime": [
+                    70,
+                    90,
+                    110,
+                    130,
+                    150
+                ],
+                "ZoneDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "HealingOverTime": {
+                    "text": "70/90/110/130/150 (+15% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                90,
+                                110,
+                                130,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% varázserő",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "RangePercent": {
+                    "text": "10/12.5/15/17.5/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "MilioWRetarget",
+                    "name": "Gyerünk utána!",
+                    "icon": "game/assets/characters/milio/hud/icons2d/milio_w2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "range": [
+                        400
+                    ],
+                    "summary": "Milio egy új célpont követésére utasítja az erősítő zónát.",
+                    "description": "Módosítja, hogy a tűzhely kit kövessen.",
+                    "castTime": 0,
+                    "castRange": [
+                        3000
+                    ],
+                    "displayRange": [
+                        400
+                    ],
+                    "queueThreshold": 0.25,
+                    "canMoveWhileChanneling": true
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                350
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MilioE",
+            "name": "Meleg ölelés",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                650
+            ],
+            "summary": "Milio pajzsot von egy szövetséges köré, ideiglenesen megnövelve a célpont mozgási sebességét. A képességnek 2 töltete van.",
+            "description": "Milio védelmező lángokba burkol egy szövetséges hőst, akinek így 45/75/105/135/165 (+45% varázserő) pajzsot és 12/14/16/18/20% mozgási sebességet biztosít 2.5 másodpercre.\nA képességnek 2 töltete van, és a hatások a többször megcélzott hősökön halmozódnak.",
+            "markup": "Milio védelmező lángokba burkol egy szövetséges hőst, akinek így <shield><number of=\"ShieldCalc\">45/75/105/135/165 (+45% varázserő)</number> pajzsot</shield> és <speed><number of=\"MoveSpeedAmount\" times=\"100\" unit=\"%\">12/14/16/18/20%</number> mozgási sebességet</speed> biztosít <number of=\"MoveSpeedDuration\">2.5</number> másodpercre.<br><br>A képességnek 2 töltete van, és a hatások a többször megcélzott hősökön halmozódnak.",
+            "levelUp": [
+                {
+                    "name": "Pajzs mértéke",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Újratöltési idő",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "DecayDelay": [
+                    0.15
+                ],
+                "MoveSpeedAmount": [
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18,
+                    0.2
+                ],
+                "MoveSpeedDuration": [
+                    2.5
+                ],
+                "ShieldBase": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "45/75/105/135/165 (+45% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% varázserő",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MilioR",
+            "name": "Éltető tűz",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Milio szabadjára engedi az enyhet adó lángokat, amivel gyógyítja a hatótávolságon belüli szövetségeseket, és eltávolít róluk minden tömegirányító hatást.",
+            "description": "Milio enyhítő lángokat bocsát a közeli szövetséges hősökre, ezáltal eltávolítja a bénító és mozgásképtelenné tevő hatásokat, visszatölt 150/250/350 (+50% varázserő) életerőt, és 65% kitartást biztosít 3 másodpercre.",
+            "details": "A levegőbe lökés hatását nem érvényteleníti.",
+            "markup": "Milio enyhítő lángokat bocsát a közeli szövetséges hősökre, ezáltal eltávolítja a <status>bénító</status> és <status>mozgásképtelenné tevő</status> hatásokat, visszatölt <healing><number of=\"HealCalc\">150/250/350 (+50% varázserő)</number> életerőt</healing>, és <number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number> kitartást biztosít <number of=\"TenacityDuration\">3</number> másodpercre.",
+            "levelUp": [
+                {
+                    "name": "Gyógyítás",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "160/145/130"
+                }
+            ],
+            "values": {
+                "HealBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "HealFXDelay": [
+                    0.1
+                ],
+                "TenacityAmount": [
+                    0.65
+                ],
+                "TenacityDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "HealCalc": {
+                    "text": "150/250/350 (+50% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealBase": [
+                            200,
+                            350,
+                            500
+                        ]
+                    },
+                    "formulas": {
+                        "HealCalc": {
+                            "text": "200/350/500 (+50% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        350,
+                                        500
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% varázserő",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Milio enyhítő lángokat bocsát a közeli szövetséges hősökre, ezáltal eltávolítja a bénító és mozgásképtelenné tevő hatásokat, visszatölt 200/350/500 (+50% varázserő) életerőt, és 65% kitartást biztosít 3 másodpercre.",
+                    "markup": "Milio enyhítő lángokat bocsát a közeli szövetséges hősökre, ezáltal eltávolítja a <status>bénító</status> és <status>mozgásképtelenné tevő</status> hatásokat, visszatölt <healing><number of=\"HealCalc\">200/350/500 (+50% varázserő)</number> életerőt</healing>, és <number of=\"TenacityAmount\" times=\"100\" unit=\"%\">65%</number> kitartást biztosít <number of=\"TenacityDuration\">3</number> másodpercre."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Oltalmazó",
+        "Területre ható képesség"
+    ],
+    "since": "13.6",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02725
+        }
+    ],
+    "attack": {
+        "castTime": 0.2742857,
+        "missileSpeed": 1900
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MilioBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "critical",
+            "spell": "MilioCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "extra",
+            "spell": "MilioBasicAttack2",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

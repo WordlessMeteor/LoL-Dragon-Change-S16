@@ -1,0 +1,755 @@
+{
+    "id": 19,
+    "alias": "Warwick",
+    "name": "Warwick",
+    "title": "Fureur déchaînée de Zaun",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.4,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 99,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "WarwickP",
+            "name": "Soif inextinguible",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickp.png",
+            "ranks": 1,
+            "summary": "Les attaques de base de Warwick infligent des dégâts magiques supplémentaires. Si Warwick a moins de 50% de ses PV, il récupère des PV équivalents à ces dégâts. Si Warwick a moins de 25% de ses PV, le montant rendu est triplé.",
+            "description": "Les attaques de Warwick infligent 6–55 (Niveau 1–18) (+10% AP) (+15% dégâts d'attaque supplémentaires) pts de dégâts magiques supplémentaires à l'impact.\nSi Warwick a moins de 50% de ses PV, il récupère aussi des PV équivalents à 100% des dégâts infligés par Soif inextinguible. Si Warwick a moins de 25% de ses PV, les PV récupérés sont augmentés à 250% des dégâts infligés.",
+            "markup": "Les attaques de Warwick infligent <magicDamage><number of=\"OnHitDamage\">6–55 (Niveau 1–18) (+10% AP) (+15% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> supplémentaires à l'impact.<br><br>Si Warwick a moins de <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> de ses PV, il récupère aussi des PV équivalents à <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> des dégâts infligés par <keywordMajor>Soif inextinguible</keywordMajor></healing>. Si Warwick a moins de <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> de ses PV, les PV récupérés sont augmentés à <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">250%</number> des dégâts infligés</healing>.",
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "APRatio": [
+                    0.1
+                ],
+                "EmpoweredHealingRatio": [
+                    2.5
+                ],
+                "EmpoweredHealingThreshold": [
+                    0.25
+                ],
+                "HealingRatio": [
+                    1
+                ],
+                "HealingThreshold": [
+                    0.5
+                ],
+                "HealthRestoreSlushTime": [
+                    1.55
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "6–55 (Niveau 1–18) (+10% AP) (+15% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                8.88235,
+                                11.7647,
+                                14.6471,
+                                17.5294,
+                                20.4118,
+                                23.2941,
+                                26.1765,
+                                29.0588,
+                                31.9412,
+                                34.8235,
+                                37.7059,
+                                40.5882,
+                                43.4706,
+                                46.3529,
+                                49.2353,
+                                52.1176,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EmpoweredHealingRatio": [
+                            3
+                        ]
+                    },
+                    "description": "Les attaques de Warwick infligent 6–55 (Niveau 1–18) (+10% AP) (+15% dégâts d'attaque supplémentaires) pts de dégâts magiques supplémentaires à l'impact.\nSi Warwick a moins de 50% de ses PV, il récupère aussi des PV équivalents à 100% des dégâts infligés par Soif inextinguible. Si Warwick a moins de 25% de ses PV, les PV récupérés sont augmentés à 300% des dégâts infligés.",
+                    "markup": "Les attaques de Warwick infligent <magicDamage><number of=\"OnHitDamage\">6–55 (Niveau 1–18) (+10% AP) (+15% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> supplémentaires à l'impact.<br><br>Si Warwick a moins de <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> de ses PV, il récupère aussi des PV équivalents à <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> des dégâts infligés par <keywordMajor>Soif inextinguible</keywordMajor></healing>. Si Warwick a moins de <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> de ses PV, les PV récupérés sont augmentés à <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">300%</number> des dégâts infligés</healing>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "WarwickQ",
+            "name": "Dents de la bête",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                365
+            ],
+            "summary": "Warwick se jette en avant et mord sa cible, infligeant des dégâts en fonction des PV max de cette cible et récupérant des PV équivalents à une partie des dégâts infligés.",
+            "description": "Appuyer : Warwick se jette en avant et mord sa cible, infligeant 120% AD (+100% AP) plus 6/7/8/9/10% des PV max en dégâts magiques et récupérant des PV équivalents à 25/37.5/50/62.5/75% des dégâts infligés.\nMaintenir : Warwick se jette sur sa cible et referme sa mâchoire sur elle avant de bondir derrière elle. Tant que sa mâchoire est refermée, Warwick suit tous les déplacements de sa cible. Après le relâchement, il inflige les mêmes dégâts et récupère le même nombre de PV.",
+            "details": "Cette compétence applique les effets à l'impact et à l'attaque, mais ne peut pas infliger de coup critique.\nTant que sa mâchoire est refermée, Warwick est immunisé contre les effets de déplacement.",
+            "markup": "<tap>Appuyer :</tap> Warwick se jette en avant et mord sa cible, infligeant <magicDamage><number of=\"BaseBiteDamage\">120% AD (+100% AP)</number> plus <number of=\"TargetPercentHPDamage\" unit=\"%\">6/7/8/9/10%</number> des PV max en dégâts magiques</magicDamage> et <healing>récupérant des PV équivalents à <number of=\"LifestealPercent\" unit=\"%\">25/37.5/50/62.5/75%</number> des dégâts infligés</healing>.<br><br><hold>Maintenir :</hold> Warwick se jette sur sa cible et referme sa mâchoire sur elle avant de bondir derrière elle. Tant que sa mâchoire est refermée, Warwick suit tous les déplacements de sa cible. Après le relâchement, il inflige les mêmes dégâts et récupère le même nombre de PV.",
+            "levelUp": [
+                {
+                    "name": "Soins",
+                    "text": "25/37.5/50/62.5/75%"
+                },
+                {
+                    "name": "% des PV en dégâts",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BiteZoneLength": [
+                    450
+                ],
+                "CheatLength": [
+                    200
+                ],
+                "CheatLengthMoveBlock": [
+                    300
+                ],
+                "HPDamageCap": [
+                    150,
+                    165,
+                    180,
+                    195,
+                    210
+                ],
+                "LifestealPercent": [
+                    25,
+                    37.5,
+                    50,
+                    62.5,
+                    75
+                ],
+                "QCastRangeOverride": [
+                    425
+                ],
+                "TargetPercentHPDamage": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "120% AD (+100% AP)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.5
+            ],
+            "castRange": [
+                365
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "WarwickW",
+            "name": "Traque sanguinaire",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickw.png",
+            "ranks": 5,
+            "cooldown": [
+                80,
+                70,
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                3
+            ],
+            "range": [
+                4000
+            ],
+            "summary": "Warwick repère les ennemis qui ont moins de 50% de leurs PV et obtient contre eux des bonus en vitesse de déplacement et en vitesse d'attaque. Contre les ennemis qui ont moins de 25% de leurs PV, ces bonus sont triplés.",
+            "description": "Passive : Warwick peut sentir les champions qui ont moins de 50% de leurs PV, gagnant alors +35/42.5/50/57.5/65% de vitesse de déplacement dans leur direction. Les compétences et les attaques effectuées contre des ennemis qui ont moins de 50% de leurs PV octroient +70/80/90/100/110% de vitesse d'attaque à Warwick. Ces effets sont augmentés de 200% contre les ennemis qui ont moins de 25% de leurs PV.\nActive : Warwick peut brièvement sentir tous les ennemis et, pendant 8 sec, il gagne les bonus passifs de cette compétence contre le champion le plus proche, quels que soient ses PV. Si aucun champion n'est trouvé, le délai de récupération de cette compétence est réduit de 30%.",
+            "details": "Warwick ne peut sentir passivement des ennemis que s'ils sont tombés sous 50% de leurs PV à cause de ses alliés.",
+            "markup": "<spellPassive>Passive :</spellPassive> Warwick peut sentir les champions qui ont moins de 50% de leurs PV, gagnant alors <speed>+<number of=\"PassiveMSBonus\" unit=\"%\">35/42.5/50/57.5/65%</number> de vitesse de déplacement</speed> dans leur direction. Les compétences et les attaques effectuées contre des ennemis qui ont moins de 50% de leurs PV octroient <speed>+<number of=\"PassiveASBonus\" unit=\"%\">70/80/90/100/110%</number> de vitesse d'attaque</speed> à Warwick. Ces effets sont augmentés de 200% contre les ennemis qui ont moins de 25% de leurs PV. <br><br><spellActive>Active :</spellActive> Warwick peut brièvement sentir tous les ennemis et, pendant 8 sec, il gagne les bonus passifs de cette compétence contre le champion le plus proche, quels que soient ses PV. Si aucun champion n'est trouvé, le délai de récupération de cette compétence est réduit de 30%.",
+            "levelUp": [
+                {
+                    "name": "Vitesse de déplacement",
+                    "text": "35/42.5/50/57.5/65%"
+                },
+                {
+                    "name": "Vitesse d'attaque",
+                    "text": "70/80/90/100/110%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "80/70/60/50/40"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "Duration": [
+                    8
+                ],
+                "FirstHPThreshold": [
+                    0.5
+                ],
+                "MSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "MoveSpeedBonus": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "NoTargetCDReduction": [
+                    0.7
+                ],
+                "PassiveASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "PassiveASDuration": [
+                    1.25
+                ],
+                "PassiveMSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "SecondHPThreshold": [
+                    0.25
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                4000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WarwickE",
+            "name": "Hurlement bestial",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwicke.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                375
+            ],
+            "summary": "Warwick gagne de la réduction des dégâts pendant 2.5 sec. À la fin, ou si la compétence est réactivée, il hurle, ce qui fait fuir les ennemis proches pendant 1 sec.",
+            "description": "Warwick gagne 35/40/45/50/55% de réduction des dégâts pendant 2.75 sec. À la fin de l'effet, Warwick pousse un hurlement, effrayant les ennemis proches pendant 1 sec. Warwick peut réactiver cette compétence pour y mettre un terme prématurément.",
+            "markup": "Warwick gagne <number of=\"DRAmount\" unit=\"%\">35/40/45/50/55%</number> de réduction des dégâts pendant <number of=\"DRDuration\">2.75</number> sec. À la fin de l'effet, Warwick pousse un hurlement, <status>effrayant</status> les ennemis proches pendant <number of=\"FearDuration\">1</number> sec. Warwick peut <recast>réactiver</recast> cette compétence pour y mettre un terme prématurément.",
+            "levelUp": [
+                {
+                    "name": "Réduction des dégâts",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "DRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "DRDuration": [
+                    2.75
+                ],
+                "DRDurationTooltipOnly": [
+                    2.5
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "RecastDelay": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DRAmount": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "Warwick gagne 40/45/50/55/60% de réduction des dégâts pendant 2.75 sec. À la fin de l'effet, Warwick pousse un hurlement, effrayant les ennemis proches pendant 1 sec. Warwick peut réactiver cette compétence pour y mettre un terme prématurément.",
+                    "markup": "Warwick gagne <number of=\"DRAmount\" unit=\"%\">40/45/50/55/60%</number> de réduction des dégâts pendant <number of=\"DRDuration\">2.75</number> sec. À la fin de l'effet, Warwick pousse un hurlement, <status>effrayant</status> les ennemis proches pendant <number of=\"FearDuration\">1</number> sec. Warwick peut <recast>réactiver</recast> cette compétence pour y mettre un terme prématurément."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                375
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "WarwickR",
+            "name": "Contrainte infinie",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Warwick bondit dans une direction (la distance augmente avec sa vitesse de déplacement bonus), neutralisant le premier champion touché pendant 1.5 sec.",
+            "description": "Warwick bondit sur une énorme distance qui augmente avec sa vitesse de déplacement, neutralisant le premier champion touché pendant 1.5 sec de canalisation. Il attaque ce champion 3 fois sur la durée, infligeant 175/350/525 (+167% dégâts d'attaque supplémentaires) pts de dégâts magiques. Warwick récupère des PV équivalents à 100% de tous les dégâts infligés pendant la canalisation.",
+            "details": "Cette compétence applique les effets à l'impact et à l'attaque 3 fois sur la durée, mais ne peut pas infliger de coup critique.\nCette compétence cloue au sol les ennemis.",
+            "markup": "Warwick bondit sur une énorme distance qui augmente avec sa <speed>vitesse de déplacement</speed>, <status>neutralisant</status> le premier champion touché pendant <number of=\"RDuration\">1.5</number> sec de canalisation. Il attaque ce champion 3 fois sur la durée, infligeant <magicDamage><number of=\"DamageCumulative\">175/350/525 (+167% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage>. Warwick <healing>récupère des PV équivalents à 100% de tous les dégâts infligés</healing> pendant la canalisation.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "110/90/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCumulative": {
+                    "text": "175/350/525 (+167% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "167% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Soins personnels",
+        "Duelliste"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01581
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

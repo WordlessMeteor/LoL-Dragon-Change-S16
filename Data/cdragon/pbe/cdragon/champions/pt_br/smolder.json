@@ -1,0 +1,1173 @@
+{
+    "id": 901,
+    "alias": "Smolder",
+    "name": "Smolder",
+    "title": "o Filhote Flamejante",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/901.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.3,
+        "attackRange": 550,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SmolderP",
+            "name": "Treinamento Dracônico",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_passive.png",
+            "ranks": 1,
+            "summary": "Acertar Campeões com habilidades e abater inimigos com Super-Hálito Flamejante concede um acúmulo de Treinamento Dracônico. Os acúmulos aumentam o dano das habilidades básicas de Smolder.",
+            "description": "Acertar Campeões com habilidades e abater inimigos com Super-Hálito Flamejante concede um acúmulo de Treinamento Dracônico, que melhora as habilidades básicas do Smolder.\n• Super-Hálito Flamejante Causa 0.25 por acúmulo (+0.35 × Chance de Acerto Crítico por acúmulo) de Dano Mágico adicional e recebe novos efeitos com 25, 125 e 225 acúmulos.\n• Atchim!: explosões causam 0.55 por acúmulo de Dano Mágico adicional.\n• Voa, Voa, Voa: cada acerto causa 0.08 por acúmulo (+0.06 × Chance de Acerto Crítico por acúmulo) de Dano Mágico adicional e concede um raio extra a cada 100 acúmulos.\nSmolder recebeu Treinamento Dracônico: @f1.0@.",
+            "details": "Acertar Campeões com habilidades e abater inimigos com Super-Hálito Flamejante concede a Smolder um acúmulo de Treinamento Dracônico. Acúmulos aumentam o dano das Habilidades básicas de Smolder.\n• Super-Hálito Flamejante: causa 0.25 por acúmulo (+0.35 × Chance de Acerto Crítico por acúmulo) = (25% por acúmulo * (1 + 140% por acúmulo)) de Dano Mágico adicional e, com @Tier3_Breakpoint@ acúmulos de Treinamento Dracônico, a queimadura dele causa @Q_tier3_bonus_burn@ da Vida máxima como Dano Verdadeiro.\n• Atchim!: Explosões causam 0.55 por acúmulo de Dano Mágico adicional.\n• Voa, Voa, Voa: cada acerto causa 0.08 por acúmulo (+0.06 × Chance de Acerto Crítico por acúmulo) de Dano Mágico adicional.\nSmolder obteve Treinamento Dracônico: @f1.0@.",
+            "markup": "Acertar Campeões com habilidades e abater inimigos com <spellName>Super-Hálito Flamejante</spellName> concede um acúmulo de <spellName>Treinamento Dracônico</spellName>, que melhora as habilidades básicas do Smolder.<br><li><spellName>Super-Hálito Flamejante</spellName> Causa <magicDamage><number of=\"Passive_QDamageIncrease\">0.25 por acúmulo (+0.35 × Chance de Acerto Crítico por acúmulo)</number> de Dano Mágico adicional</magicDamage> e recebe novos efeitos com <number of=\"SmolderQ:StackTier1\">25</number>, <number of=\"SmolderQ:StackTier2\">125</number> e <number of=\"SmolderQ:StackTier3\">225</number> acúmulos.<li><spellName>Atchim!</spellName>: explosões causam <magicDamage><number of=\"Passive_WDamageIncrease\">0.55 por acúmulo</number> de Dano Mágico adicional</magicDamage>.<li><spellName>Voa, Voa, Voa</spellName>: cada acerto causa <magicDamage><number of=\"EBonusDamage\">0.08 por acúmulo (+0.06 × Chance de Acerto Crítico por acúmulo)</number> de Dano Mágico</magicDamage> adicional e concede um raio extra a cada <number of=\"EStacksPerAttackTooltip\">100</number> acúmulos.<br><br><rules>Smolder recebeu <font color='#c93c3c'>Treinamento Dracônico:</font> <font color='#c93c3c'>@f1.0@</font>.</rules>",
+            "values": {
+                "EDamagePerStack": [
+                    0.08
+                ],
+                "EStacksPerAttackTooltip": [
+                    100
+                ],
+                "QCritRatio": [
+                    1.4
+                ],
+                "QDamagePerStack": [
+                    0.25
+                ],
+                "WDamagePerStack": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "EBonusDamage": {
+                    "text": "0.08 por acúmulo (+0.06 × Chance de Acerto Crítico por acúmulo)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08 por acúmulo",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Passive_QDamageIncrease": {
+                    "text": "0.25 por acúmulo (+0.35 × Chance de Acerto Crítico por acúmulo)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25 por acúmulo",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Passive_WDamageIncrease": {
+                    "text": "0.55 por acúmulo",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55 por acúmulo",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier1": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier2": {
+                    "text": "125",
+                    "parts": [
+                        {
+                            "values": [
+                                125
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier3": {
+                    "text": "225",
+                    "parts": [
+                        {
+                            "values": [
+                                225
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QCritMultiplier": {
+                    "text": "140% por acúmulo",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "140% por acúmulo",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QStacks": {
+                    "text": "25% por acúmulo",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "25% por acúmulo",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1.0",
+                "Tier3_Breakpoint",
+                "Q_tier3_bonus_burn"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SmolderQ",
+            "name": "Super-Hálito Flamejante",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                5.5,
+                5,
+                4.5,
+                4,
+                3.5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Smolder cospe fogo em um inimigo. Conforme obtém mais acúmulos, a Habilidade se torna ainda mais poderosa.",
+            "description": "Smolder cospe chamas, causando 60/70/80/90/100 (+130% DdA adicional) (+45/52.5/60/67.5/75 × Chance de Acerto Crítico) (+97.5% DdA adicional × Chance de Acerto Crítico) de Dano Físico + 0.25 por acúmulo (+0.35 × Chance de Acerto Crítico por acúmulo) de Dano Mágico. Se o alvo morre, Smolder restitui 15 de Mana, uma vez por conjuração.\nCom base nos acúmulos de Treinamento Dracônico, a Habilidade evolui e recebe os seguintes efeitos:\n• 25 acúmulos: causa dano a todos os inimigos ao redor do alvo.\n• 125 acúmulos: provoca 2 (+0.008 por acúmulo) explosões atrás do alvo que causam 50% do dano desta Habilidade.\n• 225 acúmulos: queima o alvo, causando 2.5% / 100 DdA adicional (+0.005% por acúmulo) da Vida máxima como Dano Verdadeiro ao longo de 3s. Campeões inimigos que ficarem com menos de 6.5% de Vida total enquanto estiverem queimando serão abatidos instantaneamente.",
+            "details": "Super-Hálito Flamejante é considerado um Ataque básico, aplica efeitos ao contato e Roubo de Vida com 50% de eficácia.\nO dano é aumentado pela Chance de Acerto Crítico e Dano de Acerto Crítico com 75% de eficácia.\nEsta Habilidade só pode atingir cada alvo uma vez por conjuração.",
+            "markup": "Smolder cospe chamas, causando <physicalDamage><number of=\"TotalDamage\">60/70/80/90/100 (+130% DdA adicional) (+45/52.5/60/67.5/75 × Chance de Acerto Crítico) (+97.5% DdA adicional × Chance de Acerto Crítico)</number> de Dano Físico</physicalDamage> + <magicDamage><number of=\"SmolderP:Passive_QDamageIncrease\">0.25 por acúmulo (+0.35 × Chance de Acerto Crítico por acúmulo)</number> de Dano Mágico</magicDamage>. Se o alvo morre, Smolder restitui <scaleMana><number of=\"ManaRestore\">15</number> de Mana</scaleMana>, uma vez por conjuração.<br><br>Com base nos acúmulos de <spellName>Treinamento Dracônico</spellName>, a Habilidade evolui e recebe os seguintes efeitos:<li><keywordMajor><number of=\"StackTier1\">25</number> acúmulos</keywordMajor>: causa dano a todos os inimigos ao redor do alvo.<li><keywordMajor><number of=\"StackTier2\">125</number> acúmulos</keywordMajor>: provoca <spellName><number of=\"Tier2_NumberOfBlowback\">2 (+0.008 por acúmulo)</number></spellName> explosões atrás do alvo que causam <number of=\"Tier2_BlowbackPercentageDamage\" unit=\"%\">50%</number> do dano desta Habilidade.<li><keywordMajor><number of=\"StackTier3\">225</number> acúmulos</keywordMajor>: queima o alvo, causando <trueDamage><number of=\"Tier3_Burn\" times=\"100\" unit=\"%\">2.5% / 100 DdA adicional (+0.005% por acúmulo)</number> da Vida máxima como Dano Verdadeiro</trueDamage> ao longo de <number of=\"Tier3_DotLength\">3</number>s. Campeões inimigos que ficarem com menos de <trueDamage><number of=\"Tier3_ExecuteThreshold\" times=\"100\" unit=\"%\">6.5%</number></trueDamage> de Vida total enquanto estiverem queimando serão abatidos instantaneamente.",
+            "levelUp": [
+                {
+                    "name": "Dano base",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "5.5/5/4.5/4/3.5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.3
+                ],
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "CritRatio": [
+                    0.75
+                ],
+                "LifestealMod": [
+                    0.5
+                ],
+                "ManaRestore": [
+                    15
+                ],
+                "StackTier1": [
+                    25
+                ],
+                "StackTier2": [
+                    125
+                ],
+                "StackTier3": [
+                    225
+                ],
+                "Tier1_ExplosionRadius": [
+                    285
+                ],
+                "Tier2_BlowbackAmountBase": [
+                    2
+                ],
+                "Tier2_BlowbackDistance": [
+                    500
+                ],
+                "Tier2_BlowbackExplosionRadius": [
+                    150
+                ],
+                "Tier2_BlowbackPercentageDamage": [
+                    50
+                ],
+                "Tier2_BlowbackSpreadAngle": [
+                    15
+                ],
+                "Tier3_Burn_Stack_Mult": [
+                    5e-05
+                ],
+                "Tier3_DotLength": [
+                    3
+                ],
+                "Tier3_ExecuteThresholdStart": [
+                    6.5
+                ],
+                "Tier3_MonsterCap": [
+                    300
+                ],
+                "Tier3_TrueDamagePercent": [
+                    0.01
+                ],
+                "minionmod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "SmolderP:Passive_QDamageIncrease": {
+                    "text": "0.25 por acúmulo (+0.35 × Chance de Acerto Crítico por acúmulo)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25 por acúmulo",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Tier2_NumberOfBlowback": {
+                    "text": "2 (+0.008 por acúmulo)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.008 por acúmulo",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_Burn": {
+                    "text": "2.5% / 100 DdA adicional (+0.005% por acúmulo)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 DdA adicional",
+                            "values": [
+                                0.00025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.005% por acúmulo",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_ExecuteThreshold": {
+                    "text": "6.5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.065
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/70/80/90/100 (+130% DdA adicional) (+45/52.5/60/67.5/75 × Chance de Acerto Crítico) (+97.5% DdA adicional × Chance de Acerto Crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "130% DdA adicional",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-97.5% DdA adicional × Chance de Acerto Crítico",
+                            "values": [
+                                -0.975
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "195% DdA adicional × Chance de Acerto Crítico",
+                            "values": [
+                                0.975
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-45/-52.5/-60/-67.5/-75 × Chance de Acerto Crítico",
+                            "values": [
+                                -45,
+                                -52.5,
+                                -60,
+                                -67.5,
+                                -75
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "90/105/120/135/150 × Chance de Acerto Crítico",
+                            "values": [
+                                45,
+                                52.5,
+                                60,
+                                67.5,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SmolderQ",
+                    "speed": 1800,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileA",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileB",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.36,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileC",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.21,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SmolderW",
+            "name": "Atchim!",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1500
+            ],
+            "summary": "Smolder dá um adorável espirro flamejante que explode ao atingir Campeões inimigos.",
+            "description": "Smolder dá um adorável espirro flamejante, causando 60/70/80/90/100 (+60% DdA adicional) de Dano Físico e 35% de Lentidão aos inimigos atingidos por 1.5s.\nAtingir Campeões gera uma explosão, causando 25/50/75/100/125 (+80% PdH) (+50% DdA adicional) de Dano Físico + 0.55 por acúmulo de Dano Mágico.",
+            "details": "Cada explosão consecutiva causa 75% de dano.\nSmolder recebe apenas um acúmulo de Treinamento Dracônico por Campeão atingido.",
+            "markup": "Smolder dá um adorável espirro flamejante, causando <physicalDamage><number of=\"InitialDamage\">60/70/80/90/100 (+60% DdA adicional)</number> de Dano Físico</physicalDamage> e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number> de <status>Lentidão</status> aos inimigos atingidos por <number of=\"SlowDuration\">1.5</number>s.<br><br>Atingir Campeões gera uma explosão, causando <physicalDamage><number of=\"ExplosionDamage\">25/50/75/100/125 (+80% PdH) (+50% DdA adicional)</number> de Dano Físico</physicalDamage> + <magicDamage><number of=\"SmolderP:Passive_WDamageIncrease\">0.55 por acúmulo</number> de Dano Mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Dano da explosão",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "ExplosionBaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "ExplosionDamageMult": [
+                    1
+                ],
+                "ExplosionDamageMultihitPenalty": [
+                    0.75
+                ],
+                "ExplosionRadius": [
+                    385
+                ],
+                "HitADRatio": [
+                    0.6
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.35
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "25/50/75/100/125 (+80% PdH) (+50% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% DdA adicional",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/70/80/90/100 (+60% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% DdA adicional",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:Passive_WDamageIncrease": {
+                    "text": "0.55 por acúmulo",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55 por acúmulo",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "SmolderW",
+                    "movement": "slowing",
+                    "speed": 2000,
+                    "width": 115,
+                    "minSpeed": 400,
+                    "maxSpeed": 2000,
+                    "acceleration": -1600,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                1500
+            ],
+            "displayRange": [
+                1500
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SmolderE",
+            "name": "Voa, Voa, Voa",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Smolder voa, ignorando os terrenos e bombardeando o inimigo com a Vida mais baixa.",
+            "description": "Smolder levanta voo, recebendo 75% de Velocidade de Movimento e ignorando os terrenos por 1.25s.\nDurante o voo, Smolder bombardeia o inimigo com a Vida mais baixa 5 (+0.01 por acúmulo)x (arredondando para baixo), causando 10/15/20/25/30 (+30% DdA) de Dano Físico + 0.08 por acúmulo (+0.06 × Chance de Acerto Crítico por acúmulo) de Dano Mágico por acerto.",
+            "details": "Esta Habilidade prioriza Campeões.\nDurante o voo, Smolder recebe visão expandida.",
+            "markup": "Smolder levanta voo, recebendo <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">75%</number> de Velocidade de Movimento</speed> e ignorando os terrenos por <number of=\"Duration\">1.25</number>s.<br><br>Durante o voo, Smolder bombardeia o inimigo com a Vida mais baixa <spellName><number of=\"TotalNumberOfAttacks\">5 (+0.01 por acúmulo)</number>x</spellName> (arredondando para baixo), causando <physicalDamage><number of=\"DamagePerHit\">10/15/20/25/30 (+30% DdA)</number> de Dano Físico</physicalDamage> + <magicDamage><number of=\"SmolderP:EBonusDamage\">0.08 por acúmulo (+0.06 × Chance de Acerto Crítico por acúmulo)</number> de Dano Mágico</magicDamage> por acerto.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "24/22/20/18/16"
+                },
+                {
+                    "name": "Dano base",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    1.25
+                ],
+                "MoveSpeed": [
+                    0.75
+                ],
+                "NumAttackStackRatio": [
+                    0.01
+                ],
+                "NumOfAttacksBase": [
+                    5
+                ],
+                "Range": [
+                    700
+                ]
+            },
+            "formulas": {
+                "DamagePerHit": {
+                    "text": "10/15/20/25/30 (+30% DdA)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% DdA",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:EBonusDamage": {
+                    "text": "0.08 por acúmulo (+0.06 × Chance de Acerto Crítico por acúmulo)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × Chance de Acerto Crítico por acúmulo",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08 por acúmulo",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumberOfAttacks": {
+                    "text": "5 (+0.01 por acúmulo)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.01 por acúmulo",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SmolderEAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SmolderR",
+            "name": "MANHÊÊÊ!",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                4200
+            ],
+            "summary": "Smolder chama sua mãe para cuspir fogo das alturas, causando dano adicional e Lentidão aos inimigos no centro das chamas.",
+            "description": "A mãe de Smolder sopra fogo das alturas, causando 150/250/350 (+100% PdH) (+100% DdA adicional) de Dano Físico. Inimigos no centro sofrem 225/375/525 (+150% PdH) (+150% DdA adicional) de Dano Físico e 40% de Lentidão por 2s.\nA mãe de Smolder cura o filho em 100/175/250 (+75% PdH) (+75% DdA adicional) de Vida se o atingir.",
+            "details": "Causa 50% de dano a tropas e monstros.",
+            "markup": "A mãe de Smolder sopra fogo das alturas, causando <physicalDamage><number of=\"TotalDamage\">150/250/350 (+100% PdH) (+100% DdA adicional)</number> de Dano Físico</physicalDamage>. Inimigos no centro sofrem <physicalDamage><number of=\"TooltipOnly_TotalSweetspotDamage\">225/375/525 (+150% PdH) (+150% DdA adicional)</number> de Dano Físico</physicalDamage> e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">2</number>s.<br><br>A mãe de Smolder cura o filho em <healing><number of=\"MomHealCalc\">100/175/250 (+75% PdH) (+75% DdA adicional)</number> de Vida</healing> se o atingir.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Cura",
+                    "text": "100/175/250"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "LingeringSimmerSoundAmount": [
+                    3
+                ],
+                "LingeringSimmerSoundDebug": [
+                    0
+                ],
+                "LingeringSimmerSoundDelay": [
+                    1
+                ],
+                "LingeringSimmerSoundOffset": [
+                    1500
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "MissileLandingSound": [
+                    500
+                ],
+                "MomDistBehindOffset": [
+                    600
+                ],
+                "MomHeal": [
+                    100,
+                    175,
+                    250
+                ],
+                "MomSpawnDelay": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SoundDistanceBehindSmolder": [
+                    100
+                ],
+                "SoundDistanceBehindSmolderSelfOnly": [
+                    1000
+                ],
+                "SweetspotPercentageIncrease": [
+                    1.5
+                ],
+                "VFXNorthAngleReplacement": [
+                    90
+                ]
+            },
+            "formulas": {
+                "MomHealCalc": {
+                    "text": "100/175/250 (+75% PdH) (+75% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                175,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PdH",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% DdA adicional",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_TotalSweetspotDamage": {
+                    "text": "225/375/525 (+150% PdH) (+150% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% PdH",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% DdA adicional",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% PdH) (+100% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PdH",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "SmolderRMomMissile",
+                    "speed": 1700,
+                    "width": 300,
+                    "castRange": [
+                        4250
+                    ]
+                },
+                {
+                    "spell": "SmolderRMomMissileSweetspot",
+                    "speed": 1700,
+                    "width": 125,
+                    "castRange": [
+                        4250
+                    ]
+                }
+            ],
+            "castRange": [
+                4200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Área de ação"
+    ],
+    "since": "14.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.03337
+        }
+    ],
+    "attack": {
+        "castTime": 0.2500635,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SmolderBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "SmolderCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "SmolderBasicAttack2",
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

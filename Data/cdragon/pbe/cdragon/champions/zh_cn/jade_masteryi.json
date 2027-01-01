@@ -1,0 +1,572 @@
+{
+    "id": 60011,
+    "alias": "Jade_MasterYi",
+    "name": "易",
+    "title": "无极剑圣",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60011.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.98,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 530,
+        "healthPerLevel": 86,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 36,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MasterYiPassive",
+            "name": "双重打击",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_doublestrike.png",
+            "ranks": 1,
+            "summary": "易有时会连续攻击两次。",
+            "description": "易有15%几率进行两次打击。",
+            "markup": "易有<number of=\"DoubleStrikeChance\" unit=\"%\">15%</number>几率进行两次打击。",
+            "values": {
+                "DoubleStrikeChance": [
+                    15
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MasterYiAlphaStrike",
+            "name": "阿尔法突袭",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_leapstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 法力",
+            "range": [
+                600
+            ],
+            "summary": "易以肉眼难以发觉的速度穿梭于战场，对沿途多个敌人造成物理伤害。【阿尔法突袭】可触发暴击，对小兵和野怪造成额外物理伤害。普通攻击可缩短阿尔法突袭的冷却时间。",
+            "description": "易穿梭于战场，攻击至多4名敌人，对每名敌人造成100/150/200/250/300 (+100% 法术强度)魔法伤害 ，并有50%几率对小兵和野怪造成260/320/380/440/500额外魔法伤害 。",
+            "markup": "易穿梭于战场，攻击至多4名敌人，对每名敌人造成<magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% 法术强度)</number>魔法伤害</magicDamage> ，并有<number of=\"MonsterDamageProcChance\" times=\"100\" unit=\"%\">50%</number>几率对小兵和野怪造成<magicDamage><number of=\"TotalMonsterDamage\">260/320/380/440/500</number>额外魔法伤害</magicDamage> 。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "额外野怪伤害",
+                    "text": "260/320/380/440/500"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "MonsterDamageProcChance": [
+                    0.5
+                ],
+                "TotalMonsterDamage": [
+                    260,
+                    320,
+                    380,
+                    440,
+                    500
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCalc": {
+                    "text": "360/470/580/690/800 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                360,
+                                470,
+                                580,
+                                690,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "missiles": [
+                {
+                    "spell": "Jade_MasterYiAlphaStrike",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_MasterYiAlphaStrikeBounce",
+                    "speed": 2000,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MasterYiMeditate",
+            "name": "冥想",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus.png",
+            "ranks": 5,
+            "cooldown": [
+                35
+            ],
+            "cost": [
+                50,
+                65,
+                80,
+                95,
+                110
+            ],
+            "costText": "50/65/80/95/110 法力",
+            "range": [
+                20
+            ],
+            "summary": "易集中念力、活化身体，短时间内回复生命值并减少所受的伤害。",
+            "description": "易开始引导，5秒内持续回复共200/350/500/650/800 (+200% 法术强度)生命值。引导期间，易获得100/150/200/250/300护甲和魔法抗性。",
+            "markup": "易开始引导，<number of=\"Duration\">5</number>秒内持续回复共<healing><number of=\"TotalHeal\">200/350/500/650/800 (+200% 法术强度)</number>生命值</healing>。引导期间，易获得<scaleArmor><number of=\"DefenseStat\">100/150/200/250/300</number>护甲</scaleArmor>和<scaleMR>魔法抗性</scaleMR>。",
+            "levelUp": [
+                {
+                    "name": "生命值已回复",
+                    "text": "200/350/500/650/800"
+                },
+                {
+                    "name": "护甲和魔法抗性",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "BaseHeal": [
+                    200,
+                    350,
+                    500,
+                    650,
+                    800
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DefenseStat": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    5
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "200/350/500/650/800 (+200% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500,
+                                650,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% 法术强度",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MasterYiWujuStyle",
+            "name": "无极剑道",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_sunderingstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                20
+            ],
+            "summary": "易的无极技艺变得更加熟练，被动提升攻击力。激活【无极剑道】会让易的普通攻击附带真实伤害，但技能冷却期间会失去被动效果的加成。",
+            "description": "被动：易获得15/20/25/30/35攻击力。\n主动：易获得持续10秒的30/40/50/60/70攻击力，但在冷却时间结束前失去被动效果。",
+            "markup": "<spellPassive>被动：</spellPassive>易获得<physicalDamage><number of=\"PassiveAD\">15/20/25/30/35</number>攻击力</physicalDamage>。<br><br><spellActive>主动：</spellActive>易获得持续<number of=\"Duration\">10</number>秒的<physicalDamage><number of=\"PassiveAD\" times=\"2\">30/40/50/60/70</number>攻击力</physicalDamage>，但在冷却时间结束前失去被动效果。",
+            "levelUp": [
+                {
+                    "name": "攻击力",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    10
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ],
+                "PassiveAD": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MasterYiHighlander",
+            "name": "高原血统",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus2.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                1
+            ],
+            "summary": "易以超乎想象的身法进行移动，短时间内提升移动速度和攻击速度，并免疫减速效果。技能持续期间，对英雄的击杀或助攻会延长该技能持续时间。完成对英雄的击杀或助攻时，被动效果会使其他技能的冷却时间缩短。",
+            "description": "易获得40%移动速度和40/60/80%攻击速度，并免疫所有减速效果，持续8/10/12秒。\n技能持续期间，击杀一个敌方英雄会刷新易所有技能的冷却时间（助攻则缩短一半基础冷却时间）。",
+            "markup": "易获得<number of=\"RMSBonus\" times=\"100\" unit=\"%\">40%</number><speed>移动速度</speed>和<number of=\"RASBonus\" times=\"100\" unit=\"%\">40/60/80%</number><attackSpeed>攻击速度</attackSpeed>，并免疫所有减速效果，持续<number of=\"RDuration\">8/10/12</number>秒。<br><br>技能持续期间，击杀一个敌方英雄会刷新易所有技能的冷却时间（助攻则缩短一半基础冷却时间）。",
+            "levelUp": [
+                {
+                    "name": "攻击速度",
+                    "text": "40/60/80%"
+                },
+                {
+                    "name": "持续时间",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "RDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "RMSBonus": [
+                    0.4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "普攻",
+        "大后期"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

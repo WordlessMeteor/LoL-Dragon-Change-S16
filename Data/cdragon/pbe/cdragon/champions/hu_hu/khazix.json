@@ -1,0 +1,884 @@
+{
+    "id": 121,
+    "alias": "Khazix",
+    "name": "Kha'Zix",
+    "title": "az Üresség ragadozója",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/121.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 643,
+        "healthPerLevel": 99,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 327,
+        "manaPerLevel": 40,
+        "manaRegen": 1.518,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KhazixPassive",
+            "name": "Láthatatlan fenyegetés",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_p.png",
+            "ranks": 1,
+            "summary": "Megjelöli a közeli, szövetségeseiktől elszigetelődött ellenfeleket. Kha'Zix képességei más módon hatnak az elszigetelődött célpontokra.\nAmikor Kha'Zix nem látható az ellenséges csapat számára, megkapja a Láthatatlan fenyegetés képességét, így a következő ellenséges hős ellen indított alaptámadása bónusz varázssebzést okoz, és néhány másodpercre lelassítja a célpontot.",
+            "description": "Amikor Kha'Zix nem látható az ellenséges csapat számára, a következő ellenséges hős ellen indított alaptámadása további 22–141 (Szint 1–18) (+50% bónusz sebzés) varázssebzést okoz, és 2 másodpercre 25%-kal lelassítja a célpontot.\nAzok az ellenségek, akiknek nincs szövetséges a közelükben, elszigeteltté válnak.",
+            "markup": "Amikor Kha'Zix nem látható az ellenséges csapat számára, a következő ellenséges hős ellen indított alaptámadása további <magicDamage> <number of=\"TotalDamage\">22–141 (Szint 1–18) (+50% bónusz sebzés)</number> varázssebzést</magicDamage> okoz, és <number of=\"SlowDuration\">2</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number>-kal <status>lelassítja</status> a célpontot.<br><br>Azok az ellenségek, akiknek nincs szövetséges a közelükben, <keywordMajor>elszigeteltté</keywordMajor> válnak.",
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "IsolationRange": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "22–141 (Szint 1–18) (+50% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                29,
+                                36,
+                                43,
+                                50,
+                                57,
+                                64,
+                                71,
+                                78,
+                                85,
+                                92,
+                                99,
+                                106,
+                                113,
+                                120,
+                                127,
+                                134,
+                                141
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bónusz sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.55
+                        ],
+                        "SlowAmount": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "22–141 (Szint 1–18) (+55% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        22,
+                                        29,
+                                        36,
+                                        43,
+                                        50,
+                                        57,
+                                        64,
+                                        71,
+                                        78,
+                                        85,
+                                        92,
+                                        99,
+                                        106,
+                                        113,
+                                        120,
+                                        127,
+                                        134,
+                                        141
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% bónusz sebzés",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Amikor Kha'Zix nem látható az ellenséges csapat számára, a következő ellenséges hős ellen indított alaptámadása további 22–141 (Szint 1–18) (+55% bónusz sebzés) varázssebzést okoz, és 2 másodpercre 35%-kal lelassítja a célpontot.\nAzok az ellenségek, akiknek nincs szövetséges a közelükben, elszigeteltté válnak.",
+                    "markup": "Amikor Kha'Zix nem látható az ellenséges csapat számára, a következő ellenséges hős ellen indított alaptámadása további <magicDamage> <number of=\"TotalDamage\">22–141 (Szint 1–18) (+55% bónusz sebzés)</number> varázssebzést</magicDamage> okoz, és <number of=\"SlowDuration\">2</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number>-kal <status>lelassítja</status> a célpontot.<br><br>Azok az ellenségek, akiknek nincs szövetséges a közelükben, <keywordMajor>elszigeteltté</keywordMajor> válnak."
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "KhazixQ",
+            "name": "A félelem íze",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Fizikai sebzést okoz a célpontnak. A sebzés az elszigetelődött ellenfelek esetében nagyobb. Ha a Fejlesztés – Hatalmas karmok lehetőséget választja, az elszigetelődött célpontok ellen bevetve rövidebb lesz a képesség töltési ideje. A hatótávolság Kha'Zix alaptámadásai és a Félelem íze képesség esetében is megnő.",
+            "description": "Kha'Zix egy közeli ellenfélre támad, 80/105/130/155/180 (+105% bónusz sebzés) fizikai sebzést okozva neki. A szövetségeseitől elszigetelődött célpontoknak megnövelt, 168/220.5/273/325.5/378 (+220.5% bónusz sebzés) sebzést okoz a támadással.",
+            "details": "Fejlesztett képesség – Passzív: Kha'Zix megnöveli a képesség és a támadásai hatótávját.\nFejlesztett képesség – Aktív: Kha'Zix még erősebb karmokat növeszt, amelyekkel 80/105/130/155/180 (+105% bónusz sebzés) sebzést okoz. Az elszigetelt célpontok ellen ehelyett 168/220.5/273/325.5/378 (+220.5% bónusz sebzés) sebzést okoz, és 45%-kal csökken a töltési idő.",
+            "markup": "Kha'Zix egy közeli ellenfélre támad, <physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+105% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okozva neki. A szövetségeseitől <keywordMajor>elszigetelődött</keywordMajor> célpontoknak megnövelt, <physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+220.5% bónusz sebzés)</number> sebzést</physicalDamage> okoz a támadással.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/105/130/155/180"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    1.05
+                ],
+                "EvolutionIsolationCDRPercentage": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/105/130/155/180 (+105% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "105% bónusz sebzés",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "IsoDamage": {
+                    "text": "168/220.5/273/325.5/378 (+220.5% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                168,
+                                220.5,
+                                273,
+                                325.5,
+                                378
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "220.5% bónusz sebzés",
+                            "values": [
+                                2.205
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ],
+                        "EvolutionIsolationCDRPercentage": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/105/130/155/180 (+115% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        105,
+                                        130,
+                                        155,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% bónusz sebzés",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "IsoDamage": {
+                            "text": "168/220.5/273/325.5/378 (+241.5% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        168,
+                                        220.5,
+                                        273,
+                                        325.5,
+                                        378
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "241.5% bónusz sebzés",
+                                    "values": [
+                                        2.415
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kha'Zix egy közeli ellenfélre támad, 80/105/130/155/180 (+115% bónusz sebzés) fizikai sebzést okozva neki. A szövetségeseitől elszigetelődött célpontoknak megnövelt, 168/220.5/273/325.5/378 (+241.5% bónusz sebzés) sebzést okoz a támadással.",
+                    "markup": "Kha'Zix egy közeli ellenfélre támad, <physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+115% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okozva neki. A szövetségeseitől <keywordMajor>elszigetelődött</keywordMajor> célpontoknak megnövelt, <physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+241.5% bónusz sebzés)</number> sebzést</physicalDamage> okoz a támadással."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KhazixW",
+            "name": "Ürességtüske",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Kha'Zix robbanó tüskéket lő ki, amelyek fizikai sebzést okoznak az eltalált ellenfeleknek. Ha Kha'Zix is a robbanás hatókörében van, gyógyul. Ha a Fejlesztés – Tüskesorozat lehetőséget választja, az Ürességtüske három tüskét lő ki tölcsér alakban, és 2 másodpercre lelassítja, illetve felfedi az eltalált ellenséges hősöket. Az elszigetelődött célpontokat még jobban lelassítja.",
+            "description": "Kha'Zix kilő egy tüskét, amely 75/105/135/165/195 (+100% bónusz sebzés) fizikai sebzést okoz az első eltalált ellenfélnek egy kis területen belül. Ha Kha'Zix ezen a területen tartózkodik, 55/75/95/115/135 (+50% varázserő) életerőt nyer vissza",
+            "details": "Fejlesztett képesség: Kha'Zix kilő 3 tüskét, amelyek egyenként 75/105/135/165/195 (+100% bónusz sebzés) sebzést okoznak az első eltalált célpontnak egy adott területen belül, illetve felfedik és 2.25 másodpercre 40%-kal lelassítják őket. Kha'Zix 55/75/95/115/135 (+50% varázserő) életerőt nyer vissza, ha a hatás hatókörében van. Az elszigetelt ellenfelek ehelyett 60%-kal lelassulnak.",
+            "markup": "Kha'Zix kilő egy tüskét, amely <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek egy kis területen belül. Ha Kha'Zix ezen a területen tartózkodik, <healing><number of=\"HealAmount\">55/75/95/115/135 (+50% varázserő)</number> életerőt</healing> nyer vissza",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "75/105/135/165/195"
+                },
+                {
+                    "name": "Gyógyítás",
+                    "text": "55/75/95/115/135"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    55,
+                    75,
+                    95,
+                    115,
+                    135
+                ],
+                "HealAPRatio": [
+                    0.5
+                ],
+                "IsolatedSlowDuration": [
+                    2.25
+                ],
+                "IsolatedSlowPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.25
+                ],
+                "SlowPercentage": [
+                    40
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "75/105/135/165/195 (+100% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "55/75/95/115/135 (+50% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                75,
+                                95,
+                                115,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseHeal": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "HealAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HealAmount": {
+                            "text": "70/110/150/190/230 (+100% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% varázserő",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kha'Zix kilő egy tüskét, amely 75/105/135/165/195 (+100% bónusz sebzés) fizikai sebzést okoz az első eltalált ellenfélnek egy kis területen belül. Ha Kha'Zix ezen a területen tartózkodik, 70/110/150/190/230 (+100% varázserő) életerőt nyer vissza",
+                    "markup": "Kha'Zix kilő egy tüskét, amely <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek egy kis területen belül. Ha Kha'Zix ezen a területen tartózkodik, <healing><number of=\"HealAmount\">70/110/150/190/230 (+100% varázserő)</number> életerőt</healing> nyer vissza"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KhazixWMissile",
+                    "speed": 1700,
+                    "width": 70,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KhazixE",
+            "name": "Ugrás",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Kha'Zix a kijelölt területre ugrik, és földet éréskor fizikai sebzést okoz. Ha a Fejlesztés – szárny lehetőséget választja, az Ugrás hatótávolsága megnő, és a hősök megölése, illetve az asszisztok azonnal nullázzák a képesség töltési idejét.",
+            "description": "Kha'Zix felugrik, és földet éréskor 65/100/135/170/205 (+40% bónusz sebzés) fizikai sebzést okoz.",
+            "details": "Fejlesztett képesség: Kha'Zix távolabbra tud ugrani, és 65/100/135/170/205 (+40% bónusz sebzés) fizikai sebzést okoz földet éréskor. A hősök kiiktatása nullázza a képesség töltési idejét.",
+            "markup": "Kha'Zix felugrik, és földet éréskor <physicalDamage><number of=\"TotalDamage\">65/100/135/170/205 (+40% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "65/100/135/170/205"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    65,
+                    100,
+                    135,
+                    170,
+                    205
+                ],
+                "EvolvedLeapRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "65/100/135/170/205 (+40% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                100,
+                                135,
+                                170,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% bónusz sebzés",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KhazixEInvisMissile",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KhazixR",
+            "name": "Ürességtámadás",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Mindegyik szint lehetővé teszi, hogy Kha'Zix továbbfejlessze valamelyik képességét, amely így egy újabb egyedi hatással gyarapodik. Aktiváláskor Kha'Zix lopakodni kezd, ami aktiválja a Láthatatlan fenyegetés hatást, és megnöveli a mozgási sebességét. Ha a Fejlesztés – Aktív álca lehetőséget választja, az Ürességtámadás hosszabb ideig tartó Lopakodást kap, és egy további alkalommal felhasználható.",
+            "description": "Aktív: Kha'Zix 1.25 másodpercre lopakodni kezd, és 40% mozgási sebességre tesz szert. Kha'Zix 12 másodpercen belül egyszer újraaktiválhatja a képességet.\nPasszív: a képesség szintjének növelésével Kha'zix fejlesztheti valamelyik másik képességét, további hatásokat biztosítva annak.\n• A félelem íze: megnövelt képességhatótáv, támadási hatótáv és 45%-kal csökkentett töltési idő elszigetelt célpontok ellen.\n• Ürességtüske: 3 tüskét lő ki, és 40%-kal lelassítja a célpontokat. Az elszigetelt célpontok ellen megnövelt lassítást biztosít.\n• Ugrás: megnövelt hatótávolság, és a hősök kiiktatása nullázza a töltési időt.\n• Ürességtámadás: a lopakodás 2 másodpercig tart, és a képesség másodszor is újraaktiválható.",
+            "details": "A lopakodó egységeket csak tornyok vagy az Igazlátás fedheti fel.",
+            "markup": "<spellActive>Aktív:</spellActive> Kha'Zix <number of=\"StealthDuration\">1.25</number> másodpercre <keywordStealth>lopakodni</keywordStealth> kezd, és <speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number> mozgási sebességre</speed> tesz szert. Kha'Zix <number of=\"RecastWindow\">12</number> másodpercen belül egyszer <recast>újraaktiválhatja</recast> a képességet.<br><br><spellPassive>Passzív:</spellPassive> a képesség szintjének növelésével Kha'zix <evolve>fejlesztheti</evolve> valamelyik másik képességét, további hatásokat biztosítva annak.<li><spellName>A félelem íze:</spellName> megnövelt képességhatótáv, támadási hatótáv és 45%-kal csökkentett töltési idő <keywordMajor>elszigetelt</keywordMajor> célpontok ellen.<li><spellName>Ürességtüske:</spellName> 3 tüskét lő ki, és 40%-kal <status>lelassítja</status> a célpontokat. Az <keywordMajor>elszigetelt</keywordMajor> célpontok ellen megnövelt lassítást biztosít.<li><spellName>Ugrás:</spellName> megnövelt hatótávolság, és a hősök kiiktatása nullázza a töltési időt.<li><spellName>Ürességtámadás:</spellName> a <keywordStealth>lopakodás</keywordStealth> <number of=\"EvolvedStealthDuration\">2</number> másodpercig tart, és a képesség másodszor is <recast>újraaktiválható</recast>.",
+            "levelUp": [
+                {
+                    "name": "Elérhető fejlesztések",
+                    "text": "1/2/3"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "BonusMovementSpeedPercent": [
+                    0.4
+                ],
+                "EvolutionsAvailable": [
+                    1,
+                    2,
+                    3
+                ],
+                "EvolvedNumberOfCasts": [
+                    3
+                ],
+                "EvolvedStealthDuration": [
+                    2
+                ],
+                "NumberOfCasts": [
+                    2
+                ],
+                "RecastCD": [
+                    2
+                ],
+                "RecastWindow": [
+                    12
+                ],
+                "StealthDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EvolvedNumberOfCasts": [
+                            4
+                        ],
+                        "EvolvedStealthDuration": [
+                            3
+                        ],
+                        "RecastWindow": [
+                            18
+                        ]
+                    },
+                    "description": "Aktív: Kha'Zix 1.25 másodpercre lopakodni kezd, és 40% mozgási sebességre tesz szert. Kha'Zix 18 másodpercen belül egyszer újraaktiválhatja a képességet.\nPasszív: a képesség szintjének növelésével Kha'zix fejlesztheti valamelyik másik képességét, további hatásokat biztosítva annak.\n• A félelem íze: megnövelt képességhatótáv, támadási hatótáv és 45%-kal csökkentett töltési idő elszigetelt célpontok ellen.\n• Ürességtüske: 3 tüskét lő ki, és 40%-kal lelassítja a célpontokat. Az elszigetelt célpontok ellen megnövelt lassítást biztosít.\n• Ugrás: megnövelt hatótávolság, és a hősök kiiktatása nullázza a töltési időt.\n• Ürességtámadás: a lopakodás 3 másodpercig tart, és a képesség másodszor is újraaktiválható.",
+                    "markup": "<spellActive>Aktív:</spellActive> Kha'Zix <number of=\"StealthDuration\">1.25</number> másodpercre <keywordStealth>lopakodni</keywordStealth> kezd, és <speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number> mozgási sebességre</speed> tesz szert. Kha'Zix <number of=\"RecastWindow\">18</number> másodpercen belül egyszer <recast>újraaktiválhatja</recast> a képességet.<br><br><spellPassive>Passzív:</spellPassive> a képesség szintjének növelésével Kha'zix <evolve>fejlesztheti</evolve> valamelyik másik képességét, további hatásokat biztosítva annak.<li><spellName>A félelem íze:</spellName> megnövelt képességhatótáv, támadási hatótáv és 45%-kal csökkentett töltési idő <keywordMajor>elszigetelt</keywordMajor> célpontok ellen.<li><spellName>Ürességtüske:</spellName> 3 tüskét lő ki, és 40%-kal <status>lelassítja</status> a célpontokat. Az <keywordMajor>elszigetelt</keywordMajor> célpontok ellen megnövelt lassítást biztosít.<li><spellName>Ugrás:</spellName> megnövelt hatótávolság, és a hősök kiiktatása nullázza a töltési időt.<li><spellName>Ürességtámadás:</spellName> a <keywordStealth>lopakodás</keywordStealth> <number of=\"EvolvedStealthDuration\">3</number> másodpercig tart, és a képesség másodszor is <recast>újraaktiválható</recast>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hirtelen sebzés",
+        "Láthatatlanság"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02645
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KhazixBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "KhazixCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "KhazixBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

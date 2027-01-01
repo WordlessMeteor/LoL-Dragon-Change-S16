@@ -1,0 +1,642 @@
+{
+    "id": 60025,
+    "alias": "Jade_Morgana",
+    "name": "Morgana",
+    "title": "Gefallener Engel",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60025.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 55.08,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 425,
+        "attackSpeed": 0.579,
+        "attackSpeedPerLevel": 1.53,
+        "attackSpeedRatio": 0.579,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 489,
+        "healthPerLevel": 86,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MorganaPassive",
+            "name": "Seelenabzug",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_empathize.png",
+            "ranks": 1,
+            "summary": "Morgana besitzt Zaubervampir und heilt sich jedes Mal, wenn sie mit ihren Zaubern Schaden verursacht.",
+            "description": "Sie erhält 10/15/20% (Stufe 1/7/13) zusätzlichen Zaubervampir.",
+            "markup": "<mainText>Sie erhält <number of=\"{149ecef1}\" unit=\"%\">10/15/20% (Stufe 1/7/13)</number> zusätzlichen Zaubervampir.</mainText>",
+            "values": {
+                "BaseVampPercent": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{149ecef1}": {
+                    "text": "10/15/20 (Stufe 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "{5d3d6dea}": {
+                    "text": "0.1/0.15/0.2 (Stufe 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MorganaQ",
+            "name": "Dunkle Bindung",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_darkbinding.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1175
+            ],
+            "summary": "Morgana entfesselt eine Sphäre dunkler Magie. Sobald eine gegnerische Einheit sie berührt, verursacht die Sphäre magischen Schaden und macht die Einheit eine Zeit lang bewegungsunfähig.",
+            "description": "Feuert einen dunklen Energiestoß ab, der den ersten getroffenen Gegner 2/2.25/2.5/2.75/3 Sekunden lang festhält und 80/135/190/245/300 (+90% AP) magischen Schaden verursacht.",
+            "markup": "<mainText>Feuert einen dunklen Energiestoß ab, der den ersten getroffenen Gegner <number of=\"RootDuration\">2/2.25/2.5/2.75/3</number> Sekunden lang <status>festhält</status> und <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+90% AP)</number> magischen Schaden</magicDamage> verursacht.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Festhaltedauer",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "Manakosten",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "RootDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MorganaQ",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1175
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MorganaW",
+            "name": "Gepeinigte Erde",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_tormentedsoil.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                80,
+                100,
+                120,
+                140,
+                160
+            ],
+            "costText": "80/100/120/140/160 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Infiziert einen Bereich mit entweihter Erde, sodass gegnerische Einheiten, die an diesem Ort stehen, Magieresistenz verlieren und fortwährenden Schaden erleiden.",
+            "description": "Verflucht einen Bereich für 5 Sekunden. Gegner auf dem verfluchten Boden erleiden jede Sekunde 25/40/55/70/85 (+20% AP) magischen Schaden und ihre Magieresistenz wird um 4/5/6/7/8 verringert.",
+            "markup": "<mainText>Verflucht einen Bereich für <number of=\"Duration\">5</number> Sekunden. Gegner auf dem verfluchten Boden erleiden jede Sekunde <magicDamage><number of=\"TotalDamage\">25/40/55/70/85 (+20% AP)</number> magischen Schaden</magicDamage> und ihre <scaleMR>Magieresistenz</scaleMR> wird um <number of=\"MRShredTooltip\">4/5/6/7/8</number> verringert.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Schaden pro Sekunde",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Verringerung der Magieresistenz",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Manakosten",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "BaseAPRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "Duration": [
+                    5
+                ],
+                "MRShred": [
+                    -4,
+                    -5,
+                    -6,
+                    -7,
+                    -8
+                ]
+            },
+            "formulas": {
+                "MRShredTooltip": {
+                    "text": "4/5/6/7/8",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                5,
+                                6,
+                                7,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MorganaE",
+            "name": "Schwarzer Schild",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_blackshield.png",
+            "ranks": 5,
+            "cooldown": [
+                23,
+                21,
+                19,
+                17,
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Baut um einen verbündeten Champion eine Schutzbarriere auf, die magischen Schaden absorbiert und kampfunfähig machende Effekte abfängt, bis sie durchdrungen wird oder der Schild verschwindet.",
+            "description": "Beschützt einen verbündeten Champion 5 Sekunden lang mit einem Schild. Er absorbiert 100/150/200/250/300 (+70% AP) magischen Schaden und verhindert kampfunfähig machende Effekte, bis er sich auflöst.",
+            "markup": "<mainText>Beschützt einen verbündeten Champion <number of=\"ShieldDuration\">5</number> Sekunden lang mit einem Schild. Er absorbiert <shield><number of=\"TotalShieldStrength\">100/150/200/250/300 (+70% AP)</number></shield> <magicDamage>magischen Schaden</magicDamage> und verhindert <status>kampfunfähig machende Effekte</status>, bis er sich auflöst.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Schildstärke",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "23/21/19/17/15"
+                }
+            ],
+            "values": {
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldStrength": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ]
+            },
+            "formulas": {
+                "TotalShieldStrength": {
+                    "text": "100/150/200/250/300 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MorganaR",
+            "name": "Seelenfessel",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_purgatory.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Wirft Energieketten auf gegnerische Champions in der Nähe, um ihnen Schaden zuzufügen und ihr Lauftempo zu verringern und anschließend den Schmerz einige Sekunden später zurückzuwerfen. Wenn die Gegner sich nach dieser Zeit noch in der Nähe von Morgana befinden, erleiden sie nochmals Schaden und werden kurz betäubt.",
+            "description": "Dunkle Fesseln legen sich um gegnerische Champions in der Nähe, fügen ihnen 175/250/325 (+70% AP) magischen Schaden zu und verlangsamen sie um 20%. Nach 3 Sekunden erleiden sie zusätzlich 175/250/325 (+70% AP) magischen Schaden und werden 1.5 Sekunden lang betäubt.\nGegnerische Champions können sich von den Fesseln befreien, indem sie sich von Morgana entfernen.",
+            "markup": "Dunkle Fesseln legen sich um gegnerische Champions in der Nähe, fügen ihnen <magicDamage><number of=\"TotalDamage\">175/250/325 (+70% AP)</number> magischen Schaden</magicDamage> zu und <status>verlangsamen</status> sie um <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20%</number>. Nach <number of=\"ChainDuration\">3</number> Sekunden erleiden sie zusätzlich <magicDamage><number of=\"TotalDamage\">175/250/325 (+70% AP)</number> magischen Schaden</magicDamage> und werden <number of=\"StunDuration\">1.5</number> Sekunden lang betäubt.<br><br>Gegnerische Champions können sich von den Fesseln befreien, indem sie sich von Morgana entfernen.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "175/250/325"
+                }
+            ],
+            "values": {
+                "ChainDuration": [
+                    3
+                ],
+                "Damage": [
+                    175,
+                    250,
+                    325
+                ],
+                "SlowPercent": [
+                    -0.2
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "175/250/325 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                250,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Massenkontrolle",
+        "Schutz von Verbündeten"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2417962,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MorganaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MorganaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MorganaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

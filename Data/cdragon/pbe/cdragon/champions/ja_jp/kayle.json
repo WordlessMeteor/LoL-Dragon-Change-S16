@@ -1,0 +1,1086 @@
+{
+    "id": 10,
+    "alias": "Kayle",
+    "name": "ケイル",
+    "title": "天空の正義",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/10.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 92,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 22,
+        "magicResistPerLevel": 1.3,
+        "mana": 330,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 240,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaylePassive",
+            "name": "聖なる上昇",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_p.png",
+            "ranks": 1,
+            "summary": "レベルアップしてスキルポイントを使用すると、通常攻撃が天界の力により強化されていく。強化段階にしたがってケイルの翼が炎を帯び、攻撃速度、移動速度、射程距離、通常攻撃時の炎の波動が強化される。",
+            "description": "レベルが上がってスキルポイントを使用するにつれて通常攻撃が強化される。\n• レベル1 - ゼレス: 通常攻撃を行うと5秒間、攻撃速度が6%上昇する(最大5スタック)。最大スタックに到達すると「崇高」状態となり、移動速度が10%上昇する。\n• レベル6 - アライズン: 通常攻撃の射程距離が525まで延びる。\n• レベル11 - アフレイム: 「崇高」状態で通常攻撃を行うと20–41 (レベル 1–18) (+25% 魔力) (+10% 増加攻撃力)の魔法ダメージを与える炎の波動を発射する。\n• レベル16 - トランセンデント: 常に「崇高」状態となる。射程距離が625になる。",
+            "details": "炎の波動はスキル命中時効果を適用し、クリティカル判定を持つ。",
+            "markup": "レベルが上がってスキルポイントを使用するにつれて通常攻撃が強化される。<br><br><ul><li><scaleLevel>レベル<number of=\"LevelForPassiveRank0\">1</number> - ゼレス:</scaleLevel> 通常攻撃を行うと<number of=\"EnrageDuration\">5</number>秒間、<attackSpeed>攻撃速度が<number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number></attackSpeed>上昇する(最大5スタック)。最大スタックに到達すると「崇高」状態となり、<speed>移動速度が<number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number></speed>上昇する。<br></li><li><scaleLevel>レベル<number of=\"LevelForPassiveRank1\">6</number> - アライズン: </scaleLevel>通常攻撃の射程距離が<number of=\"UpgradedAttackRange\">525</number>まで延びる。<br></li><li><scaleLevel>レベル<number of=\"LevelForPassiveRank2\">11</number> - アフレイム:</scaleLevel> 「崇高」状態で通常攻撃を行うと<magicDamage><number of=\"PassiveWaveDamage\">20–41 (レベル 1–18) (+25% 魔力) (+10% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与える炎の波動を発射する。<br></li><li><scaleLevel>レベル<number of=\"LevelForPassiveRank3\">16</number> - トランセンデント:</scaleLevel> 常に「崇高」状態となる。射程距離が<number of=\"FinalAttackRange\">625</number>になる。</li></ul>",
+            "values": {
+                "EnrageASPerStack": [
+                    6
+                ],
+                "EnrageDuration": [
+                    5
+                ],
+                "EnrageMaxStacks": [
+                    5
+                ],
+                "FinalAttackRange": [
+                    625
+                ],
+                "LevelForPassiveRank0": [
+                    1
+                ],
+                "LevelForPassiveRank1": [
+                    6
+                ],
+                "LevelForPassiveRank2": [
+                    11
+                ],
+                "LevelForPassiveRank3": [
+                    16
+                ],
+                "MSTowardsEnemy": [
+                    0.1
+                ],
+                "MSTowardsEnemyRadius": [
+                    2000
+                ],
+                "PassiveWaveAPRatio": [
+                    0.25
+                ],
+                "PassiveWaveBonusADRatio": [
+                    0.1
+                ],
+                "UpgradedAttackRange": [
+                    525
+                ]
+            },
+            "formulas": {
+                "EnrageTotalASPerStack": {
+                    "text": "6",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PassiveWaveDamage": {
+                    "text": "20–41 (レベル 1–18) (+25% 魔力) (+10% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                41
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔力",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% 増加攻撃力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveWaveAPRatio": [
+                            0.17
+                        ],
+                        "PassiveWaveBonusADRatio": [
+                            0.07
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveWaveDamage": {
+                            "text": "20–41 (レベル 1–18) (+17% 魔力) (+7% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        23,
+                                        26,
+                                        29,
+                                        32,
+                                        35,
+                                        38,
+                                        41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "17% 魔力",
+                                    "values": [
+                                        0.17
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% 増加攻撃力",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "レベルが上がってスキルポイントを使用するにつれて通常攻撃が強化される。\n• レベル1 - ゼレス: 通常攻撃を行うと5秒間、攻撃速度が6%上昇する(最大5スタック)。最大スタックに到達すると「崇高」状態となり、移動速度が10%上昇する。\n• レベル6 - アライズン: 通常攻撃の射程距離が525まで延びる。\n• レベル11 - アフレイム: 「崇高」状態で通常攻撃を行うと20–41 (レベル 1–18) (+17% 魔力) (+7% 増加攻撃力)の魔法ダメージを与える炎の波動を発射する。\n• レベル16 - トランセンデント: 常に「崇高」状態となる。射程距離が625になる。",
+                    "markup": "レベルが上がってスキルポイントを使用するにつれて通常攻撃が強化される。<br><br><ul><li><scaleLevel>レベル<number of=\"LevelForPassiveRank0\">1</number> - ゼレス:</scaleLevel> 通常攻撃を行うと<number of=\"EnrageDuration\">5</number>秒間、<attackSpeed>攻撃速度が<number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number></attackSpeed>上昇する(最大5スタック)。最大スタックに到達すると「崇高」状態となり、<speed>移動速度が<number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number></speed>上昇する。<br></li><li><scaleLevel>レベル<number of=\"LevelForPassiveRank1\">6</number> - アライズン: </scaleLevel>通常攻撃の射程距離が<number of=\"UpgradedAttackRange\">525</number>まで延びる。<br></li><li><scaleLevel>レベル<number of=\"LevelForPassiveRank2\">11</number> - アフレイム:</scaleLevel> 「崇高」状態で通常攻撃を行うと<magicDamage><number of=\"PassiveWaveDamage\">20–41 (レベル 1–18) (+17% 魔力) (+7% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与える炎の波動を発射する。<br></li><li><scaleLevel>レベル<number of=\"LevelForPassiveRank3\">16</number> - トランセンデント:</scaleLevel> 常に「崇高」状態となる。射程距離が<number of=\"FinalAttackRange\">625</number>になる。</li></ul>"
+                }
+            },
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "KayleQ",
+            "name": "裁きの射光",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 マナ",
+            "range": [
+                900
+            ],
+            "summary": "次元の門を作り出し、敵を貫通する天界の剣を召喚する。この剣は命中するごとに敵にダメージを与え、スロウ効果を付与し、防御力を低下させる。",
+            "description": "敵に当たると停止する天界の剣を飛ばす。天界の剣は対象とその後ろにいる敵に60/90/120/150/180 (+50% 魔力) (+60% 増加攻撃力)の魔法ダメージを与え、2秒間25/30/35/40/45%のスロウ効果を付与する。さらに4秒間、魔法防御と物理防御を15%低下させる。",
+            "markup": "敵に当たると停止する天界の剣を飛ばす。天界の剣は対象とその後ろにいる敵に<magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+50% 魔力) (+60% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">2</number>秒間<number of=\"SlowPercent\" unit=\"%\">25/30/35/40/45%</number>の<status>スロウ効果</status>を付与する。さらに<number of=\"ShredDuration\">4</number>秒間、<scaleMR>魔法防御</scaleMR>と<scaleArmor>物理防御を<number of=\"ShredPercent\" unit=\"%\">15%</number></scaleArmor>低下させる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "CastDelay": [
+                    0.25
+                ],
+                "Damage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ExplosionBackwardDist": [
+                    100
+                ],
+                "ExplosionCenterAoERadius": [
+                    100
+                ],
+                "ExplosionForwardBackWidth": [
+                    90
+                ],
+                "ExplosionForwardDist": [
+                    400
+                ],
+                "ExplosionForwardOffset": [
+                    100
+                ],
+                "ExplosionLeftRightDist": [
+                    150
+                ],
+                "ExplosionLeftRightWidth": [
+                    125
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MissileSpawnOffset": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "ShredPercent": [
+                    15
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+50% 魔力) (+60% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 増加攻撃力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Damage": [
+                            60,
+                            95,
+                            130,
+                            165,
+                            200
+                        ],
+                        "SlowPercent": [
+                            25,
+                            29,
+                            33,
+                            37,
+                            41
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/95/130/165/200 (+50% 魔力) (+60% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 増加攻撃力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "敵に当たると停止する天界の剣を飛ばす。天界の剣は対象とその後ろにいる敵に60/95/130/165/200 (+50% 魔力) (+60% 増加攻撃力)の魔法ダメージを与え、2秒間25/29/33/37/41%のスロウ効果を付与する。さらに4秒間、魔法防御と物理防御を15%低下させる。",
+                    "markup": "敵に当たると停止する天界の剣を飛ばす。天界の剣は対象とその後ろにいる敵に<magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% 魔力) (+60% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">2</number>秒間<number of=\"SlowPercent\" unit=\"%\">25/29/33/37/41%</number>の<status>スロウ効果</status>を付与する。さらに<number of=\"ShredDuration\">4</number>秒間、<scaleMR>魔法防御</scaleMR>と<scaleArmor>物理防御を<number of=\"ShredPercent\" unit=\"%\">15%</number></scaleArmor>低下させる。"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KayleQMis",
+                    "speed": 1600,
+                    "width": 75,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KayleW",
+            "name": "天の祝福",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 マナ",
+            "range": [
+                900
+            ],
+            "summary": "神の祝福によって自身と近くの味方チャンピオン1体の体力を回復し、移動速度を上昇させる。",
+            "description": "自身および味方チャンピオン1体を光で満たし、55/80/105/130/155 (+25% 魔力)の体力を回復して、2秒間、移動速度を24/28/32/36/40% (+8% / 100 魔力)上昇させる。",
+            "details": "対象を指定しないで使用した場合は、射程内の最もダメージを受けている味方を回復する。",
+            "markup": "自身および味方チャンピオン1体を光で満たし、<healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% 魔力)</number>の体力</healing>を回復して、<number of=\"HasteDuration\">2</number>秒間、<speed>移動速度を<number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/28/32/36/40% (+8% / 100 魔力)</number></speed>上昇させる。",
+            "levelUp": [
+                {
+                    "name": "体力回復量",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Haste": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "Heal": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "TotalHaste": {
+                    "text": "24/28/32/36/40% (+8% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% / 100 魔力",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "55/80/105/130/155 (+25% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Haste": [
+                            0.24,
+                            0.26,
+                            0.28,
+                            0.3,
+                            0.32
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHaste": {
+                            "text": "24/26/28/30/32% (+8% / 100 魔力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.24,
+                                        0.26,
+                                        0.28,
+                                        0.3,
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 魔力",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自身および味方チャンピオン1体を光で満たし、55/80/105/130/155 (+25% 魔力)の体力を回復して、2秒間、移動速度を24/26/28/30/32% (+8% / 100 魔力)上昇させる。",
+                    "markup": "自身および味方チャンピオン1体を光で満たし、<healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% 魔力)</number>の体力</healing>を回復して、<number of=\"HasteDuration\">2</number>秒間、<speed>移動速度を<number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/26/28/30/32% (+8% / 100 魔力)</number></speed>上昇させる。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "targetOrLocation",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KayleE",
+            "name": "星炎の刃",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_e.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "costText": "コスト無し",
+            "range": [
+                550
+            ],
+            "summary": "自動効果: 手にした天界の剣で通常攻撃時に追加魔法ダメージを与える。\n発動効果: 次の通常攻撃で対象を天界の炎で打ち抜き、その対象の減少体力に比例した追加ダメージを与える。",
+            "description": "自動効果: 通常攻撃時に15/20/25/30/35 (+20% 魔力) (+10% 増加攻撃力)の魔法ダメージを追加で与える。\n発動効果: 次の通常攻撃が遠隔攻撃になり、減少体力の8/8.5/9/9.5/10% (+1.5% / 100 魔力)にあたる魔法ダメージを追加で与える。この通常攻撃はケイルがレベル11になるとアップグレードされ、命中時に爆発して対象の周囲の敵にダメージを与えるようになる。",
+            "details": "このスキルは通常攻撃時効果とスキル命中時効果を付与する。ジャングルモンスターに対しては最大400の追加ダメージを与える。",
+            "markup": "<spellPassive>自動効果:</spellPassive> 通常攻撃時に<magicDamage><number of=\"EPassiveTotalDamage\">15/20/25/30/35 (+20% 魔力) (+10% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を追加で与える。<br><br><spellActive>発動効果:</spellActive> 次の通常攻撃が遠隔攻撃になり、<magicDamage>減少体力の<number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">8/8.5/9/9.5/10% (+1.5% / 100 魔力)</number>にあたる魔法ダメージ</magicDamage>を追加で与える。この通常攻撃はケイルが<scaleLevel>レベル<number of=\"KaylePassive:LevelForPassiveRank2\">11</number></scaleLevel>になるとアップグレードされ、命中時に爆発して対象の周囲の敵にダメージを与えるようになる。",
+            "levelUp": [
+                {
+                    "name": "自動効果ダメージ",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "減少体力ダメージ",
+                    "text": "8/8.5/9/9.5/10%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "ActiveExecutePercent": [
+                    8,
+                    8.5,
+                    9,
+                    9.5,
+                    10
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "ExplosionRadius": [
+                    350
+                ],
+                "MaxExecuteVsMonsters": [
+                    400
+                ],
+                "PassiveAPRatio": [
+                    0.2
+                ],
+                "PassiveBonusADRatio": [
+                    0.1
+                ],
+                "PassiveDamage": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "formulas": {
+                "ActiveTotalExecuteDamage": {
+                    "text": "8/8.5/9/9.5/10% (+1.5% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.095,
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 魔力",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "EPassiveTotalDamage": {
+                    "text": "15/20/25/30/35 (+20% 魔力) (+10% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% 増加攻撃力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "KaylePassive:LevelForPassiveRank2": {
+                    "text": "11",
+                    "parts": [
+                        {
+                            "values": [
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "{266027bf}": {
+                    "text": "100% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveExecutePercent": [
+                            6.5,
+                            7,
+                            7.5,
+                            8,
+                            8.5
+                        ],
+                        "PassiveAPRatio": [
+                            0.14
+                        ],
+                        "PassiveBonusADRatio": [
+                            0.07
+                        ],
+                        "PassiveDamage": [
+                            5,
+                            10,
+                            15,
+                            20,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveTotalExecuteDamage": {
+                            "text": "6.5/7/7.5/8/8.5% (+1.5% / 100 魔力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.065,
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 魔力",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "EPassiveTotalDamage": {
+                            "text": "5/10/15/20/25 (+14% 魔力) (+7% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        10,
+                                        15,
+                                        20,
+                                        25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "14% 魔力",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% 増加攻撃力",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 通常攻撃時に5/10/15/20/25 (+14% 魔力) (+7% 増加攻撃力)の魔法ダメージを追加で与える。\n発動効果: 次の通常攻撃が遠隔攻撃になり、減少体力の6.5/7/7.5/8/8.5% (+1.5% / 100 魔力)にあたる魔法ダメージを追加で与える。この通常攻撃はケイルがレベル11になるとアップグレードされ、命中時に爆発して対象の周囲の敵にダメージを与えるようになる。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> 通常攻撃時に<magicDamage><number of=\"EPassiveTotalDamage\">5/10/15/20/25 (+14% 魔力) (+7% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を追加で与える。<br><br><spellActive>発動効果:</spellActive> 次の通常攻撃が遠隔攻撃になり、<magicDamage>減少体力の<number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">6.5/7/7.5/8/8.5% (+1.5% / 100 魔力)</number>にあたる魔法ダメージ</magicDamage>を追加で与える。この通常攻撃はケイルが<scaleLevel>レベル<number of=\"KaylePassive:LevelForPassiveRank2\">11</number></scaleLevel>になるとアップグレードされ、命中時に爆発して対象の周囲の敵にダメージを与えるようになる。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KayleR",
+            "name": "聖なる審判",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100,
+                50,
+                0
+            ],
+            "costText": "100/50/0 マナ",
+            "range": [
+                900
+            ],
+            "summary": "味方チャンピオンを無敵状態にし、前代の「正義の神髄」の力を借りて対象の周囲を聖なる剣の雨で浄化する。",
+            "description": "2.5秒間、味方チャンピオンを無敵状態する。その後、そのチャンピオンの周囲にいる敵に200/300/400 (+70% 魔力) (+100% 増加攻撃力)の魔法ダメージを与える。",
+            "markup": "<number of=\"InvulnDuration\">2.5</number>秒間、味方チャンピオンを無敵状態する。その後、そのチャンピオンの周囲にいる敵に<magicDamage><number of=\"TotalDamage\">200/300/400 (+70% 魔力) (+100% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "効果範囲の大きさ",
+                    "text": "675/675/775"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "140/110/80"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "100/50/0"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    675,
+                    675,
+                    775
+                ],
+                "Damage": [
+                    200,
+                    300,
+                    400
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+70% 魔力) (+100% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            150,
+                            225,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/225/300 (+70% 魔力) (+100% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 魔力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 増加攻撃力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "2.5秒間、味方チャンピオンを無敵状態する。その後、そのチャンピオンの周囲にいる敵に150/225/300 (+70% 魔力) (+100% 増加攻撃力)の魔法ダメージを与える。",
+                    "markup": "<number of=\"InvulnDuration\">2.5</number>秒間、味方チャンピオンを無敵状態する。その後、そのチャンピオンの周囲にいる敵に<magicDamage><number of=\"TotalDamage\">150/225/300 (+70% 魔力) (+100% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                900
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "ハイパーキャリー",
+        "通常攻撃"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0127
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KayleBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KayleCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

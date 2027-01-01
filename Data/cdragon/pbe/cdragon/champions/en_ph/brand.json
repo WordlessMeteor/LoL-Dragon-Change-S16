@@ -1,0 +1,915 @@
+{
+    "id": 63,
+    "alias": "Brand",
+    "name": "Brand",
+    "title": "the Burning Vengeance",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/63.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.681,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 105,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 469,
+        "manaPerLevel": 21,
+        "manaRegen": 2.2,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BrandPassive",
+            "name": "Blaze",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandp.png",
+            "ranks": 1,
+            "summary": "Brand's spells light his targets ablaze, dealing damage over 4 seconds, stacking up to 3 times. If Brand kills an enemy while it is ablaze he regains mana. When Blaze reaches max stacks on a Champion or large monster, it becomes unstable. It detonates in 2 seconds, applying spell effects and dealing massive damage in an area around the victim.",
+            "description": "Brand's Abilities light his targets Ablaze, dealing 2% max Health magic damage over 4 seconds. If Brand kills a unit that is Ablaze, he regains 20–40 (level 1–18) mana. Blaze can stack up to 3 times.\nWhen a champion or large jungle monster reaches 3 stacks, the Blaze will detonate after 2 seconds, dealing 6–12% (level 1–18) (+2% / 100 AP) max Health magic damage to surrounding enemies.",
+            "details": "This Ability does increased damage to monsters, up to 50 damage per second increased to 80 against epic jungle monsters.\nThe explosion caused by the third stack of Ablaze is capped at 270/355/440/525 (level 1/6/11/16) against jungle monsters",
+            "markup": "Brand's Abilities light his targets <keywordMajor>Ablaze</keywordMajor>, dealing <magicDamage><number of=\"PercentHealthDamage\" unit=\"%\">2%</number> max Health magic damage</magicDamage> over 4 seconds. If Brand kills a unit that is <keywordMajor>Ablaze</keywordMajor>, he regains <scaleMana><number of=\"ManaRestore\">20–40 (level 1–18)</number> mana</scaleMana>. <keywordMajor>Blaze</keywordMajor> can stack up to 3 times.<br><br>When a champion or large jungle monster reaches 3 stacks, the <keywordMajor>Blaze</keywordMajor> will detonate after 2 seconds, dealing <magicDamage><number of=\"ExplosionDamage\" times=\"100\" unit=\"%\">6–12% (level 1–18) (+2% / 100 AP)</number> max Health magic damage</magicDamage> to surrounding enemies.",
+            "values": {
+                "EpicMonsterDPSCap": [
+                    80
+                ],
+                "JungleMonsterDPSCap": [
+                    50
+                ],
+                "ManaRestoration": [
+                    20
+                ],
+                "MonsterMod": [
+                    270
+                ],
+                "PercentHealthDamage": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "6–12% (level 1–18) (+2% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.06,
+                                0.0635294,
+                                0.0670588,
+                                0.0705882,
+                                0.0741176,
+                                0.0776471,
+                                0.0811765,
+                                0.0847059,
+                                0.0882353,
+                                0.0917647,
+                                0.0952941,
+                                0.0988235,
+                                0.102353,
+                                0.105882,
+                                0.109412,
+                                0.112941,
+                                0.116471,
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 AP",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "JungleMonsterExplosionFlatCap": {
+                    "text": "270/355/440/525 (level 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                270,
+                                270,
+                                270,
+                                270,
+                                270,
+                                355,
+                                355,
+                                355,
+                                355,
+                                355,
+                                440,
+                                440,
+                                440,
+                                440,
+                                440,
+                                525,
+                                525,
+                                525
+                            ]
+                        }
+                    ]
+                },
+                "ManaRestore": {
+                    "text": "20–40 (level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                23.33,
+                                23.33,
+                                23.33,
+                                26.66,
+                                26.66,
+                                26.66,
+                                29.99,
+                                29.99,
+                                29.99,
+                                33.32,
+                                33.32,
+                                33.32,
+                                36.653,
+                                36.653,
+                                36.653,
+                                39.983
+                            ]
+                        }
+                    ]
+                },
+                "{4124b2bf}": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "{afbf404a}": {
+                    "text": "12.5",
+                    "parts": [
+                        {
+                            "values": [
+                                12.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHealthDamage": [
+                            1.5
+                        ]
+                    },
+                    "description": "Brand's Abilities light his targets Ablaze, dealing 1.5% max Health magic damage over 4 seconds. If Brand kills a unit that is Ablaze, he regains 20–40 (level 1–18) mana. Blaze can stack up to 3 times.\nWhen a champion or large jungle monster reaches 3 stacks, the Blaze will detonate after 2 seconds, dealing 6–12% (level 1–18) (+2% / 100 AP) max Health magic damage to surrounding enemies.",
+                    "markup": "Brand's Abilities light his targets <keywordMajor>Ablaze</keywordMajor>, dealing <magicDamage><number of=\"PercentHealthDamage\" unit=\"%\">1.5%</number> max Health magic damage</magicDamage> over 4 seconds. If Brand kills a unit that is <keywordMajor>Ablaze</keywordMajor>, he regains <scaleMana><number of=\"ManaRestore\">20–40 (level 1–18)</number> mana</scaleMana>. <keywordMajor>Blaze</keywordMajor> can stack up to 3 times.<br><br>When a champion or large jungle monster reaches 3 stacks, the <keywordMajor>Blaze</keywordMajor> will detonate after 2 seconds, dealing <magicDamage><number of=\"ExplosionDamage\" times=\"100\" unit=\"%\">6–12% (level 1–18) (+2% / 100 AP)</number> max Health magic damage</magicDamage> to surrounding enemies."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BrandQ",
+            "name": "Sear",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Brand launches a ball of fire forward that deals magic damage. If the target is ablaze, Sear will stun the target.",
+            "description": "Brand launches a fireball that deals 70/100/130/160/190 (+65% AP) magic damage to the first enemy hit.\nIf the target is Ablaze, they will be Stunned for 1.75 seconds.",
+            "markup": "Brand launches a fireball that deals <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% AP)</number> magic damage</magicDamage> to the first enemy hit.<br><br>If the target is <keywordMajor>Ablaze</keywordMajor>, they will be <status>Stunned</status> for <number of=\"StunDuration\">1.75</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "SpellBaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "StunDuration": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StunDuration": [
+                            1.5
+                        ]
+                    },
+                    "description": "Brand launches a fireball that deals 70/100/130/160/190 (+65% AP) magic damage to the first enemy hit.\nIf the target is Ablaze, they will be Stunned for 1.5 seconds.",
+                    "markup": "Brand launches a fireball that deals <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% AP)</number> magic damage</magicDamage> to the first enemy hit.<br><br>If the target is <keywordMajor>Ablaze</keywordMajor>, they will be <status>Stunned</status> for <number of=\"StunDuration\">1.5</number> seconds."
+                },
+                "URF": {
+                    "values": {
+                        "StunDuration": [
+                            1
+                        ]
+                    },
+                    "description": "Brand launches a fireball that deals 70/100/130/160/190 (+65% AP) magic damage to the first enemy hit.\nIf the target is Ablaze, they will be Stunned for 1 seconds.",
+                    "markup": "Brand launches a fireball that deals <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% AP)</number> magic damage</magicDamage> to the first enemy hit.<br><br>If the target is <keywordMajor>Ablaze</keywordMajor>, they will be <status>Stunned</status> for <number of=\"StunDuration\">1</number> seconds."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandQMissile",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BrandW",
+            "name": "Pillar of Flame",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandw.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "After a short delay, Brand creates a Pillar of Flame at a target area, dealing magic damage to enemy units within the area. Units that are ablaze take an additional 25% damage.",
+            "description": "Brand creates a pillar of pure fire, dealing 75/120/165/210/255 (+70% AP) magic damage.\nUnits that are Ablaze take 93.75/150/206.25/262.5/318.75 (+87.5% AP) damage instead.",
+            "markup": "Brand creates a pillar of pure fire, dealing <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+70% AP)</number> magic damage</magicDamage>.<br><br>Units that are <keywordMajor>Ablaze</keywordMajor> take <magicDamage><number of=\"EmpoweredDamage\">93.75/150/206.25/262.5/318.75 (+87.5% AP)</number> damage</magicDamage> instead.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "PDamageBonus": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "93.75/150/206.25/262.5/318.75 (+87.5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                93.75,
+                                150,
+                                206.25,
+                                262.5,
+                                318.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "87.5% AP",
+                            "values": [
+                                0.875
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "87.5/137.5/187.5/237.5/287.5 (+62.5% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        87.5,
+                                        137.5,
+                                        187.5,
+                                        237.5,
+                                        287.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "62.5% AP",
+                                    "values": [
+                                        0.625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Brand creates a pillar of pure fire, dealing 70/110/150/190/230 (+50% AP) magic damage.\nUnits that are Ablaze take 87.5/137.5/187.5/237.5/287.5 (+62.5% AP) damage instead.",
+                    "markup": "Brand creates a pillar of pure fire, dealing <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% AP)</number> magic damage</magicDamage>.<br><br>Units that are <keywordMajor>Ablaze</keywordMajor> take <magicDamage><number of=\"EmpoweredDamage\">87.5/137.5/187.5/237.5/287.5 (+62.5% AP)</number> damage</magicDamage> instead."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BrandE",
+            "name": "Conflagration",
+            "icon": "game/assets/characters/brand/hud/icons2d/brande.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Brand conjures a powerful blast at his target that spreads to nearby enemies, dealing magic damage. If the target is ablaze, Conflagration's spread is doubled.",
+            "description": "Brand conjures a powerful blast at his target, dealing 55/80/105/130/155 (+60% AP) magic damage to surrounding units.\nIf the target is Ablaze, the spread range is doubled.",
+            "markup": "Brand conjures a powerful blast at his target, dealing <magicDamage><number of=\"EDamageCalc\">55/80/105/130/155 (+60% AP)</number> magic damage</magicDamage> to surrounding units.<br><br>If the target is <keywordMajor>Ablaze</keywordMajor>, the spread range is doubled.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "55/80/105/130/155 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.45
+                        ]
+                    },
+                    "formulas": {
+                        "EDamageCalc": {
+                            "text": "55/80/105/130/155 (+45% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        80,
+                                        105,
+                                        130,
+                                        155
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% AP",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Brand conjures a powerful blast at his target, dealing 55/80/105/130/155 (+45% AP) magic damage to surrounding units.\nIf the target is Ablaze, the spread range is doubled.",
+                    "markup": "Brand conjures a powerful blast at his target, dealing <magicDamage><number of=\"EDamageCalc\">55/80/105/130/155 (+45% AP)</number> magic damage</magicDamage> to surrounding units.<br><br>If the target is <keywordMajor>Ablaze</keywordMajor>, the spread range is doubled."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandEMissile",
+                    "speed": 900,
+                    "castRange": [
+                        675
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BrandR",
+            "name": "Pyroclasm",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Brand unleashes a devastating torrent of fire that bounces up to 5 times off of Brand and nearby enemies, dealing magic damage to enemies each time bounce. Bounces prioritize stacking Blaze to max on Champions. If a target is ablaze, Pyroclasm will briefly slow them.",
+            "description": "Brand unleashes a devastating torrent of fire that can bounce to Brand or another enemy up to 5 times, dealing 100/175/250 (+30% AP) magic damage to enemies each bounce. Bounces prioritize stacking Blaze to max on champions.\nIf the target is Ablaze, they are briefly Slowed by 30/45/60%.",
+            "markup": "Brand unleashes a devastating torrent of fire that can bounce to Brand or another enemy up to 5 times, dealing <magicDamage><number of=\"TotalDamage\">100/175/250 (+30% AP)</number> magic damage</magicDamage> to enemies each bounce. Bounces prioritize stacking <keywordMajor>Blaze</keywordMajor> to max on champions.<br><br>If the target is <keywordMajor>Ablaze</keywordMajor>, they are briefly <status>Slowed</status> by <number of=\"SlowAmount\" unit=\"%\">30/45/60%</number>.",
+            "levelUp": [
+                {
+                    "name": "Damage per Bounce",
+                    "text": "100/175/250"
+                },
+                {
+                    "name": "Slow",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    100,
+                    175,
+                    250
+                ],
+                "SlowAmount": [
+                    30,
+                    45,
+                    60
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/175/250 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                175,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            100,
+                            150,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/150/200 (+20% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% AP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Brand unleashes a devastating torrent of fire that can bounce to Brand or another enemy up to 5 times, dealing 100/150/200 (+20% AP) magic damage to enemies each bounce. Bounces prioritize stacking Blaze to max on champions.\nIf the target is Ablaze, they are briefly Slowed by 30/45/60%.",
+                    "markup": "Brand unleashes a devastating torrent of fire that can bounce to Brand or another enemy up to 5 times, dealing <magicDamage><number of=\"TotalDamage\">100/150/200 (+20% AP)</number> magic damage</magicDamage> to enemies each bounce. Bounces prioritize stacking <keywordMajor>Blaze</keywordMajor> to max on champions.<br><br>If the target is <keywordMajor>Ablaze</keywordMajor>, they are briefly <status>Slowed</status> by <number of=\"SlowAmount\" unit=\"%\">30/45/60%</number>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandR",
+                    "movement": "accelerating",
+                    "speed": 1000,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 1000,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "BrandRMissile",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Damage-over-Time",
+        "AoE"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01123
+        }
+    ],
+    "attack": {
+        "castTime": 0.2753304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BrandBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BrandCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BrandBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

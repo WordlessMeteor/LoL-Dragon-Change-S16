@@ -1,0 +1,1144 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "伊莉絲",
+    "title": "蜘蛛女王",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "蜘蛛女王",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "人類形態：技能命中可儲備待命的小蜘蛛。蜘蛛形態：普攻造成額外魔法傷害，小蜘蛛會與你一起攻擊。",
+            "description": "人類形態：技能命中可儲備待命的小蜘蛛，最多2/3/4/5隻。\n蜘蛛形態：普攻造成額外10/20/30/40 (+30% 魔法攻擊)魔法傷害，小蜘蛛會攻擊鄰近敵軍，每隻造成10/20/30/40 (+10% 魔法攻擊)物理傷害。",
+            "details": "小蜘蛛擁有90–260 (等級 1–18)生命、30/50/70/90物防、50/70/90/110魔防，僅受到75%的範圍傷害。",
+            "markup": "<keywordMajor>人類形態</keywordMajor>：技能命中可儲備待命的<keywordMajor>小蜘蛛</keywordMajor>，最多<scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus>隻。<br><br><keywordMajor>蜘蛛形態</keywordMajor>：普攻造成額外<magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% 魔法攻擊)</number>魔法傷害</magicDamage>，<keywordMajor>小蜘蛛</keywordMajor>會攻擊鄰近敵軍，每隻造成<physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% 魔法攻擊)</number>物理傷害</physicalDamage>。",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "神經毒素 / 毒咬",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 魔力",
+            "range": [
+                615
+            ],
+            "summary": "人類形態：傷害隨敵軍當前生命提高。蜘蛛形態：撲向敵軍，對方生命越低，造成的傷害越高。",
+            "description": "人類形態：吐出神經毒素，造成40/80/120/160/200加上目標當前生命值8% (+3% / 100 魔法攻擊)的魔法傷害。依生命計算的傷害對野怪最多造成60/120/180/240/300傷害。",
+            "details": "蜘蛛形態：撲向敵軍，造成60/110/160/210/260加上目標已損失生命8% (+3% / 100 魔法攻擊)的魔法傷害。依生命計算的傷害對野怪最多造成60/120/180/240/300傷害。",
+            "markup": "<keywordMajor>人類形態</keywordMajor>：吐出神經毒素，造成<magicDamage><number of=\"BaseDamage\">40/80/120/160/200</number>加上目標當前生命值<number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 魔法攻擊)</number>的魔法傷害</magicDamage>。依生命計算的傷害對野怪最多造成<scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus>傷害。",
+            "levelUp": [
+                {
+                    "name": "「神經毒素」傷害",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "「神經毒素」對野怪傷害上限",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "「毒咬」傷害",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "「毒咬」對野怪傷害上限",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 魔法攻擊",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% 目標當前生命) (+0.03% 魔法攻擊 × 目標當前生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% 魔法攻擊 × 目標當前生命",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% 目標當前生命",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "毒咬 / 神經毒素",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "撲向敵軍，對方生命越低，造成的傷害越高。",
+                    "description": "蜘蛛形態：撲向敵軍，造成60/110/160/210/260加上目標已損失生命8% (+3% / 100 魔法攻擊)的魔法傷害。依生命計算的傷害對野怪最多造成60/120/180/240/300傷害。",
+                    "details": "人類形態：吐出神經毒素，造成40/80/120/160/200加上目標當前生命值8% (+3% / 100 魔法攻擊)的魔法傷害。依生命計算的傷害對野怪最多造成60/120/180/240/300傷害。",
+                    "markup": "<keywordMajor>蜘蛛形態</keywordMajor>：撲向敵軍，造成<magicDamage><number of=\"BaseDamage\">60/110/160/210/260</number>加上目標已損失生命<number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 魔法攻擊)</number>的魔法傷害</magicDamage>。依生命計算的傷害對野怪最多造成<scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus>傷害。",
+                    "levelUp": [
+                        {
+                            "name": "「神經毒素」傷害",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "「神經毒素」對野怪傷害上限",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "消耗魔力",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "「毒咬」傷害",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "「毒咬」對野怪傷害上限",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 魔法攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 魔法攻擊",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% 目標已損失生命) (+0.03% 魔法攻擊 × 目標已損失生命)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% 魔法攻擊 × 目標已損失生命",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% 目標已損失生命",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "爆裂毒蛛 / 掠食者的狂喜",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                950
+            ],
+            "summary": "放出一隻會追擊鄰近敵軍的爆裂小蜘蛛。",
+            "description": "人類形態：召喚一隻會追擊鄰近敵軍的爆裂小蜘蛛，接觸到目標時或3秒後爆炸，造成75/125/175/225/275 (+80% 魔法攻擊)魔法傷害。",
+            "details": "蜘蛛形態被動：小蜘蛛獲得5/10/15/20/25%攻速。\n主動：你和小蜘蛛獲得60/80/100/120/140%攻速，持續3秒。狂喜期間，你和小蜘蛛的攻擊會為你回復4 (+4% 魔法攻擊)生命。",
+            "markup": "<keywordMajor>人類形態</keywordMajor>：召喚一隻會追擊鄰近敵軍的爆裂小蜘蛛，接觸到目標時或<number of=\"TimeToExplode\">3</number>秒後爆炸，造成<magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "「爆裂毒蛛」傷害",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "「爆裂毒蛛」魔力消耗",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "小蜘蛛被動攻速",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "「掠食者的狂喜」攻速",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "掠食者的狂喜",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "小蜘蛛獲得被動攻速。發動後可提高伊莉絲和小蜘蛛的攻速，小蜘蛛攻擊時會治療伊莉絲。",
+                    "description": "蜘蛛形態被動：小蜘蛛獲得5/10/15/20/25%攻速。\n主動：你和小蜘蛛獲得60/80/100/120/140%攻速，持續3秒。狂喜期間，你和小蜘蛛的攻擊會為你回復4 (+4% 魔法攻擊)生命。",
+                    "details": "人類形態：召喚一隻會追擊鄰近敵軍的爆裂小蜘蛛，接觸到目標時或3秒後爆炸，造成75/125/175/225/275 (+80% 魔法攻擊)魔法傷害。",
+                    "markup": "<keywordMajor>蜘蛛形態</keywordMajor><spellPassive>被動：</spellPassive><keywordMajor>小蜘蛛</keywordMajor>獲得<attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number>攻速</attackSpeed>。<br><br><spellActive>主動：</spellActive>你和<keywordMajor>小蜘蛛</keywordMajor>獲得<attackSpeed><number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number>攻速</attackSpeed>，持續<number of=\"SpiderWDuration\">3</number>秒。狂喜期間，你和小蜘蛛的攻擊會為你回復<healing><number of=\"TotalHealing\">4 (+4% 魔法攻擊)</number>生命</healing>。",
+                    "levelUp": [
+                        {
+                            "name": "「爆裂毒蛛」傷害",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "「爆裂毒蛛」魔力消耗",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "小蜘蛛被動攻速",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "「掠食者的狂喜」攻速",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% 魔法攻擊",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "盤纏蛛絲 / 韌絲飛躍",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                1075
+            ],
+            "summary": "射出一團蛛絲，暈眩第一位命中的敵軍，若對方為可見狀態則揭露其行蹤。",
+            "description": "人類形態：發射一個繭，暈眩目標1.5秒並揭露目標。",
+            "details": "盤纏蛛絲不會揭露隱形單位。",
+            "markup": "<keywordMajor>人類形態</keywordMajor>：發射一個繭，<status>暈眩</status>目標<number of=\"HumanEDuration\">1.5</number>秒並<status>揭露</status>目標。",
+            "levelUp": [
+                {
+                    "name": "盤纏蛛絲冷卻時間",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "韌絲飛躍冷卻時間",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "韌絲飛躍 / 盤纏蛛絲",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "與小蜘蛛躍升空中，此期間無法被指定，然後飛降在敵軍身上。",
+                    "description": "蜘蛛形態：與小蜘蛛躍升空中，此期間無法被指定，並揭露鄰近敵軍的行蹤。對敵軍重施技能，即可飛降在對方身上。",
+                    "details": "人類形態：發射一個繭，暈眩目標1.5秒並揭露目標。",
+                    "markup": "<keywordMajor>蜘蛛形態</keywordMajor>：與<keywordMajor>小蜘蛛</keywordMajor>躍升空中，此期間無法被指定，並揭露鄰近敵軍的行蹤。對敵軍<recast>重施技能</recast>，即可飛降在對方身上。",
+                    "levelUp": [
+                        {
+                            "name": "盤纏蛛絲冷卻時間",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "韌絲飛躍冷卻時間",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "蜘蛛形態",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "變身為蜘蛛，獲得近戰普攻、跑速、全新技能以及待命的小蜘蛛。",
+            "description": "變為蜘蛛形態，轉為近戰，普攻命中時額外造成10/20/30/40 (+30% 魔法攻擊)魔法傷害，並召喚待命的小蜘蛛，每隻造成10/20/30/40 (+10% 魔法攻擊)物理傷害。",
+            "details": "回到人類形態。小蜘蛛變為待命狀態。",
+            "markup": "變為<keywordMajor>蜘蛛形態</keywordMajor>，轉為近戰，普攻命中時額外造成<magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% 魔法攻擊)</number>魔法傷害</magicDamage>，並召喚待命的<keywordMajor>小蜘蛛</keywordMajor>，每隻造成<physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% 魔法攻擊)</number>物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "蜘蛛形態物理傷害",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "小蜘蛛物攻",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "小蜘蛛數量上限",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "小蜘蛛物防",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "小蜘蛛魔防",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "人類形態",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "回到人類形態，並儲備小蜘蛛供下次變身使用。",
+                    "description": "回到人類形態。小蜘蛛變為待命狀態。",
+                    "details": "變為蜘蛛形態，轉為近戰，普攻命中時額外造成10/20/30/40 (+30% 魔法攻擊)魔法傷害，並召喚待命的小蜘蛛，每隻造成10/20/30/40 (+10% 魔法攻擊)物理傷害。",
+                    "markup": "回到<keywordMajor>人類形態</keywordMajor>。<keywordMajor>小蜘蛛</keywordMajor>變為待命狀態。",
+                    "levelUp": [
+                        {
+                            "name": "蜘蛛形態物理傷害",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "小蜘蛛物攻",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "小蜘蛛數量上限",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "小蜘蛛物防",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "小蜘蛛魔防",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "變形",
+        "爆發"
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

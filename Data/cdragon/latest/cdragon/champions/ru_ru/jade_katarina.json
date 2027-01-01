@@ -1,0 +1,695 @@
+{
+    "id": 60055,
+    "alias": "Jade_Katarina",
+    "name": "Катарина",
+    "title": "Гибельный клинок",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60055.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 56.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.74,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 505,
+        "healthPerLevel": 80,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KatarinaPassive",
+            "name": "Ненасытность",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_voracity2.png",
+            "ranks": 1,
+            "range": [
+                340
+            ],
+            "summary": "Участия в убийствах чемпионов сокращают перезарядку умений Катарины.",
+            "description": "Участия в убийствах чемпионов сокращают перезарядку умений Катарины на 15 сек.",
+            "markup": "Участия в убийствах чемпионов сокращают перезарядку умений Катарины на <number of=\"CooldownRefund\">15</number> сек.",
+            "values": {
+                "CooldownRefund": [
+                    15
+                ]
+            },
+            "castRange": [
+                340
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KatarinaQ",
+            "name": "Танцующий клинок",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_bouncingblade.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                675
+            ],
+            "summary": "Катарина мечет во врага кинжал, рикошетом поражающий еще несколько целей, нанося маг. урон.",
+            "description": "Мечет кинжал, нанося 60/85/110/135/160 (+45% силы умений) ед. маг. урона. Кинжал отскакивает еще 4 р., нанося на 10% меньше урона за отскок.\nПораженные враги получают метку на 4.25 сек. Автоатаки и умения Катарины снимают метку, дополнительно нанося 15/30/45/60/75 (+15% силы умений) ед. маг. урона.",
+            "markup": "Мечет кинжал, нанося <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+45% силы умений)</number></magicDamage> ед. маг. урона. Кинжал отскакивает еще <number of=\"MaxBounces\">4</number> р., нанося на <number of=\"DamageFalloff\" times=\"100\" unit=\"%\">10%</number> меньше урона за отскок.<br><br>Пораженные враги получают метку на <number of=\"MarkDuration\">4.25</number> сек. Автоатаки и умения Катарины снимают метку, дополнительно нанося <magicDamage><number of=\"{af87ec29}\">15/30/45/60/75 (+15% силы умений)</number></magicDamage> ед. маг. урона.",
+            "levelUp": [
+                {
+                    "name": "Базовый урон",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Урон от метки",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BounceOffset": [
+                    350
+                ],
+                "BounceRadius": [
+                    450
+                ],
+                "DamageFalloff": [
+                    0.1
+                ],
+                "MarkAPRatio": [
+                    0.15
+                ],
+                "MarkDuration": [
+                    4.25
+                ],
+                "MaxBounces": [
+                    4
+                ],
+                "ProcDamage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "QAPRatio": [
+                    0.45
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+45% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% силы умений",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{af87ec29}": {
+                    "text": "15/30/45/60/75 (+15% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45,
+                                60,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% силы умений",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KatarinaQ",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        675
+                    ]
+                },
+                {
+                    "spell": "Jade_KatarinaQMis",
+                    "movement": "time",
+                    "travelTime": 0.15,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KatarinaW",
+            "name": "Зловещая сталь",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_killerinstincts.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Без стоимости",
+            "summary": "Катарина создает вокруг себя вихрь клинков, нанося маг. урон всем врагам поблизости. Поразив вражеского чемпиона, она ненадолго получает скорость передвижения.",
+            "description": "Создает вокруг себя вихрь клинков, нанося 40/75/110/145/180 (+25% силы умений) (+60% доп. силы атаки) ед. маг. урона врагам вокруг. Поразив вражеского чемпиона, она получит 15/20/25/30/35% скорости передвижения на 1 сек.",
+            "markup": "Создает вокруг себя вихрь клинков, нанося <number of=\"TotalDamage\">40/75/110/145/180 (+25% силы умений) (+60% доп. силы атаки)</number> ед. маг. урона врагам вокруг. Поразив вражеского чемпиона, она получит <number of=\"Haste\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> <speed>скорости передвижения</speed> на <number of=\"BuffDuration\">1</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "40/75/110/145/180"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "APRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    40,
+                    75,
+                    110,
+                    145,
+                    180
+                ],
+                "BuffDuration": [
+                    1
+                ],
+                "Haste": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "QHealingReductionDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/75/110/145/180 (+25% силы умений) (+60% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                75,
+                                110,
+                                145,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% силы умений",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% доп. силы атаки",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KatarinaE",
+            "name": "Шунпо",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_shunpo.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                725
+            ],
+            "summary": "Катарина телепортируется к цели, в течение некоторого времени после этого получая сниженный урон. Если целью окажется враг, она нанесет ему урон.",
+            "description": "Телепортируется к цели, нанося 60/85/110/135/160 (+40% силы умений) ед. маг. урона, если целью оказывается враг.\nПосле применения умения Шунпо, Катарина получает на 15% меньше урона в течение 1.5 сек.",
+            "markup": "Телепортируется к цели, нанося <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% силы умений)</number> ед. маг. урона</magicDamage>, если целью оказывается враг.<br><br>После применения умения Шунпо, Катарина получает на <number of=\"DamageReduction\" unit=\"%\">15%</number> меньше урона в течение <number of=\"DamageReductionDuration\">1.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "12/10.5/9/7.5/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DamageReduction": [
+                    15
+                ],
+                "DamageReductionDuration": [
+                    1.5
+                ],
+                "EAPRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KatarinaETrail",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KatarinaR",
+            "name": "Цветок смерти",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_deathlotus.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                52.5,
+                45
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                550
+            ],
+            "summary": "Катарина становится вихрем клинков и с непостижимой скоростью начинает метать кинжалы во вражеских чемпионов поблизости, нанося им существенный урон и накладывая Страшные раны.",
+            "description": "Становится вихрем клинков и с непостижимой скоростью начинает метать их в 3 вражеских чемпионов поблизости, нанося 400/575/750 (+375% доп. силы атаки) (+250% доп. силы умений) ед. маг. урона в течение 2.5 сек. На пораженных врагов накладываются Страшные раны (50%) на 3 сек.",
+            "details": "Страшные раны: снижают силу эффектов лечения и восст. здоровья.",
+            "markup": "Становится вихрем клинков и с непостижимой скоростью начинает метать их в <number of=\"MaxTargets\">3</number> вражеских чемпионов поблизости, нанося <magicDamage><number of=\"{3dd8ef4a}\">400/575/750 (+375% доп. силы атаки) (+250% доп. силы умений)</number> ед. маг. урона</magicDamage> в течение <number of=\"ChannelDuration\">2.5</number> сек. На пораженных врагов накладываются <status>Страшные раны</status> (<number of=\"GrievousWoundsAmount\" times=\"100\" unit=\"%\">50%</number>) на <number of=\"GrievousWoundsDuration\">3</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "400/575/750"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "60/52.5/45"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.375
+                ],
+                "APRatio": [
+                    0.25
+                ],
+                "ChannelDuration": [
+                    2.5
+                ],
+                "DamageInstance": [
+                    40,
+                    57.5,
+                    75
+                ],
+                "Duration": [
+                    2.5
+                ],
+                "GrievousWoundsAmount": [
+                    0.5
+                ],
+                "GrievousWoundsDuration": [
+                    3
+                ],
+                "MaxTargets": [
+                    3
+                ],
+                "MaximumHits": [
+                    10
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "40/57.5/75 (+37.5% доп. силы атаки) (+25% доп. силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                57.5,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "37.5% доп. силы атаки",
+                            "values": [
+                                0.375
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "25% доп. силы умений",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{3dd8ef4a}": {
+                    "text": "400/575/750 (+375% доп. силы атаки) (+250% доп. силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                400,
+                                575,
+                                750
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "375% доп. силы атаки",
+                            "values": [
+                                3.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "250% доп. силы умений",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KatarinaRMis",
+                    "speed": 1450,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_KatarinaRTrigger",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        11100
+                    ]
+                },
+                {
+                    "spell": "Jade_KatarinaRTriggerSound",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        11100
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Подвижность",
+        "Взрывной"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KatarinaBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KatarinaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KatarinaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

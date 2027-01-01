@@ -1,0 +1,630 @@
+{
+    "id": 60003,
+    "alias": "Jade_Galio",
+    "name": "Galio",
+    "title": "Kolos",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60003.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 1.2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.64,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "mana": 285,
+        "manaPerLevel": 50,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GalioPassive",
+            "name": "Runová kůže",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_runicskin.png",
+            "ranks": 1,
+            "summary": "Galio si převádí odolnost vůči magii na sílu schopností.",
+            "description": "Galio si převádí odolnost vůči magii na 50% odolnosti vůči magii k síle schopností.",
+            "markup": "Galio si převádí <scaleMR>odolnost vůči magii</scaleMR> na <magicDamage><number of=\"{80ed5c28}\">50% odolnosti vůči magii</number> k síle schopností</magicDamage>.",
+            "values": {
+                "ConversionRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{80ed5c28}": {
+                    "text": "50% odolnosti vůči magii",
+                    "parts": [
+                        {
+                            "by": "magic resist",
+                            "text": "50% odolnosti vůči magii",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GalioQ",
+            "name": "Rázný úder",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_resolutesmite.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Galio vystřelí z očí omračující výboj, čímž zpomalí a poškodí nepřátele, kteří se nacházejí blízko zasaženého místa.",
+            "description": "Galio vystřelí z očí omračující výboj, který nepřátelům poblíž zasaženého místa způsobí 80/135/190/245/300 (+60% SS) bodů magického poškození a na 2.5 sek. je zpomalí o 24/28/32/36/40%.",
+            "markup": "Galio vystřelí z očí omračující výboj, který nepřátelům poblíž zasaženého místa způsobí <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+60% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">2.5</number> sek. je <status>zpomalí</status> o <number of=\"SlowPercent\" unit=\"%\">24/28/32/36/40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Základní poškození",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "Coefficient": [
+                    0.6
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SlowPercent": [
+                    24,
+                    28,
+                    32,
+                    36,
+                    40
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+60% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioQ",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GalioW",
+            "name": "Opevnění",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_bulwark.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Galio zaštítí spojeneckého šampiona, čímž mu zvýší brnění a odolnost vůči magii a sám sobě obnoví zdraví pokaždé, když šampion utrpí poškození.",
+            "description": "Galio posílí spojeneckého šampiona nebo sám sebe a poskytne cíli na 4 sek. 30/45/60/75/90 k brnění a 30/45/60/75/90 k odolnosti vůči magii. Galio si při každém utrpěném poškození vyléčí 25/40/55/70/85 (+30% SS) zdraví.",
+            "details": "Každý další po sobě jdoucí zásah sníží léčení o 20%.",
+            "markup": "Galio posílí spojeneckého šampiona nebo sám sebe a poskytne cíli na <number of=\"BuffDuration\">4</number> sek. <scaleArmor><number of=\"BonusDefense\">30/45/60/75/90</number> k brnění</scaleArmor> a <scaleMR><number of=\"BonusDefense\">30/45/60/75/90</number> k odolnosti vůči magii</scaleMR>. Galio si při každém utrpěném poškození vyléčí <healing><number of=\"TotalHeal\">25/40/55/70/85 (+30% SS)</number></healing> zdraví.",
+            "levelUp": [
+                {
+                    "name": "Brnění a odolnost vůči magii",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Základní léčení",
+                    "text": "25/40/55/70/85"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BonusDefense": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "ConsecutiveHealReduction": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "25/40/55/70/85 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GalioE",
+            "name": "Spravedlivý vír",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_righteousgust.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                1125
+            ],
+            "summary": "Galio mávne křídly, čímž vyvolá mocný poryv větru, který nepřátele poškodí a ve své stopě zanechá proud vzduchu, jenž spojencům zvyšuje rychlost pohybu.",
+            "description": "Galio vyšle poryv omračujícího větru, který všem nepřátelům v cestě způsobí 60/105/150/195/240 (+50% SS) bodů magického poškození. Směrový proud přetrvává 5 sek. Spojenci, kteří se v něm pohybují daným směrem, získají 20/28/36/44/52% k rychlosti pohybu.",
+            "markup": "Galio vyšle poryv omračujícího větru, který všem nepřátelům v cestě způsobí <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+50% SS)</number> bodů magického poškození</magicDamage>. Směrový proud přetrvává <number of=\"DraftDuration\">5</number> sek. Spojenci, kteří se v něm pohybují daným směrem, získají <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20/28/36/44/52%</number> k rychlosti pohybu</speed>.",
+            "levelUp": [
+                {
+                    "name": "Základní poškození",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Maximální rychlost pohybu",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DraftDuration": [
+                    5
+                ],
+                "MoveSpeedMod": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioE_Missile",
+                    "speed": 1300,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1175
+            ],
+            "displayRange": [
+                1125
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GalioR",
+            "name": "Durandova modla",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_idolofdurand.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Galio zaujme podobu sochy, ve které bude provokovat okolní nepřátele a ukládat si omračující energii z jejich útoků. Pak svůj ochranný krunýř rozbije, čímž nashromážděnou energii uvolní a poškodí okolní protivníky.",
+            "description": "Galio se 2 sek. soustředí, provokuje okolní nepřátele a je mu způsobováno o 50% nižší poškození.\nPo dokončení soustředění způsobí Galio okolním nepřátelům 220/330/440 (+60% SS) bodů magického poškození. Za každý útok, který během soustředění utrpěl, navíc způsobí o 5% vyšší poškození.",
+            "details": "Maximální poškození: 308/462/616 (+84% SS).",
+            "markup": "Galio se <number of=\"ChannelDuration\">2</number> sek. soustředí, provokuje okolní nepřátele a je mu způsobováno o <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number> nižší poškození.<br><br>Po dokončení soustředění způsobí Galio okolním nepřátelům <magicDamage><number of=\"TotalDamage\">220/330/440 (+60% SS)</number> bodů magického poškození</magicDamage>. Za každý útok, který během soustředění utrpěl, navíc způsobí o <number of=\"PercentPerHitIncrease\" times=\"100\" unit=\"%\">5%</number> vyšší poškození.",
+            "levelUp": [
+                {
+                    "name": "Základní poškození",
+                    "text": "220/330/440"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    220,
+                    330,
+                    440
+                ],
+                "ChannelDuration": [
+                    2
+                ],
+                "MaxNumberOfHits": [
+                    8
+                ],
+                "PercentPerHitIncrease": [
+                    0.05
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "220/330/440 (+60% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                220,
+                                330,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "308/462/616 (+84% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                308,
+                                462,
+                                616
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "84% SS",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Bojový sesilatel",
+        "Omezující efekty"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

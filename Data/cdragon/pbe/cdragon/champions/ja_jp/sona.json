@@ -1,0 +1,1103 @@
+{
+    "id": 37,
+    "alias": "Sona",
+    "name": "ソナ",
+    "title": "沈黙の弦奏師",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/37.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 91,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SonaPassive",
+            "name": "パワーコード",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_passive_charged.png",
+            "ranks": 1,
+            "summary": "アッチェレランド: 通常スキルを使用し条件を満たすたびに、恒久的に通常スキルヘイストを獲得する。獲得可能な上限を超えると、スキルの使用成功時にアルティメットの残りクールダウン時間が短縮されるようになる。\nパワーコード: スキルを数回発動するたびに、次の通常攻撃で追加魔法ダメージを与え、さらに最後に発動した通常スキルに応じた追加効果が発生する。",
+            "description": "アッチェレランド: 通常スキルを使用し条件を満たすたびに「アッチェレランド」のスタックを獲得する。1スタックごとに通常スキルヘイストが恒久的に0.5増加する(最大で通常スキルヘイスト60)。通常スキルヘイストが上限の60に達してからは、スタック獲得時にアルティメットスキルの現在のクールダウンが1.5秒短縮される。\nパワーコード: 通常スキルを3回使用すると、次の通常攻撃が追加で20–240 (レベル 1–18) (+20% 魔力)の魔法ダメージを与え、最後に発動した旋律に応じた追加効果を獲得する。\n• ヒム・オブ・ヴァロー: その通常攻撃が代わりに30–360 (レベル 1–18) (+30% 魔力)の魔法ダメージを与える。\n• パーセヴァランス: 対象の与えるダメージが3秒間25% (+4% / 100 魔力)減少する。\n• セレリティ: 対象に2秒間、50% (+4% / 100 魔力)のスロウ効果を与える。",
+            "markup": "<passive>アッチェレランド</passive>: 通常スキルを使用し条件を満たすたびに「アッチェレランド」のスタックを獲得する。1スタックごとに通常スキルヘイストが恒久的に<number of=\"AccelerandoAHPerStack\">0.5</number>増加する(最大で通常スキルヘイスト<number of=\"AccelerandoCap\">60</number>)。通常スキルヘイストが上限の<number of=\"AccelerandoCap\">60</number>に達してからは、スタック獲得時に<keywordMajor>アルティメットスキル</keywordMajor>の現在のクールダウンが<number of=\"AccelerandoUltCDR\">1.5</number>秒短縮される。<br><br><passive>パワーコード</passive>: 通常スキルを<number of=\"PowerChordPassiveCountMax\">3</number>回使用すると、次の通常攻撃が追加で<magicDamage><number of=\"PowerChordDamage\">20–240 (レベル 1–18) (+20% 魔力)</number>の魔法ダメージ</magicDamage>を与え、最後に発動した旋律に応じた追加効果を獲得する。<br><li><spellName>ヒム・オブ・ヴァロー:</spellName> その通常攻撃が代わりに<magicDamage><number of=\"SonaQ:TotalStaccatoDamage\">30–360 (レベル 1–18) (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<li><spellName>パーセヴァランス:</spellName> 対象の与えるダメージが<number of=\"SonaW:DiminuendoDuration\">3</number>秒間<number of=\"SonaW:TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 魔力)</number>減少する。<li><spellName>セレリティ:</spellName> 対象に<number of=\"SonaE:TempoDuration\">2</number>秒間、<number of=\"SonaE:TotalTempoMoveSpeedSlow\" times=\"100\" unit=\"%\">50% (+4% / 100 魔力)</number>の<status>スロウ効果</status>を与える。",
+            "values": {
+                "AccelerandoAHPerStack": [
+                    0.5
+                ],
+                "AccelerandoCap": [
+                    60
+                ],
+                "AccelerandoUltCDR": [
+                    1.5
+                ],
+                "PowerChordPassiveCountMax": [
+                    3
+                ],
+                "TempoDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AccelerandoAHCurrent": {
+                    "text": "0.5/スタック",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.5/スタック",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PowerChordDamage": {
+                    "text": "20–240 (レベル 1–18) (+20% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                105,
+                                120,
+                                135,
+                                150,
+                                165,
+                                180,
+                                195,
+                                210,
+                                225,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SonaE:TempoDuration": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "SonaE:TotalTempoMoveSpeedSlow": {
+                    "text": "50% (+4% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 魔力",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "SonaQ:TotalStaccatoDamage": {
+                    "text": "30–360 (レベル 1–18) (+30% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90,
+                                105,
+                                120,
+                                135,
+                                157.5,
+                                180,
+                                202.5,
+                                225,
+                                247.5,
+                                270,
+                                292.5,
+                                315,
+                                337.5,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SonaW:DiminuendoDuration": {
+                    "text": "3",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "SonaW:TotalDiminuendoWeakenPercent": {
+                    "text": "25% (+4% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 魔力",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AccelerandoCap": [
+                            30
+                        ],
+                        "AccelerandoUltCDR": [
+                            1
+                        ]
+                    },
+                    "description": "アッチェレランド: 通常スキルを使用し条件を満たすたびに「アッチェレランド」のスタックを獲得する。1スタックごとに通常スキルヘイストが恒久的に0.5増加する(最大で通常スキルヘイスト30)。通常スキルヘイストが上限の30に達してからは、スタック獲得時にアルティメットスキルの現在のクールダウンが1秒短縮される。\nパワーコード: 通常スキルを3回使用すると、次の通常攻撃が追加で20–240 (レベル 1–18) (+20% 魔力)の魔法ダメージを与え、最後に発動した旋律に応じた追加効果を獲得する。\n• ヒム・オブ・ヴァロー: その通常攻撃が代わりに30–360 (レベル 1–18) (+30% 魔力)の魔法ダメージを与える。\n• パーセヴァランス: 対象の与えるダメージが3秒間25% (+4% / 100 魔力)減少する。\n• セレリティ: 対象に2秒間、50% (+4% / 100 魔力)のスロウ効果を与える。",
+                    "markup": "<passive>アッチェレランド</passive>: 通常スキルを使用し条件を満たすたびに「アッチェレランド」のスタックを獲得する。1スタックごとに通常スキルヘイストが恒久的に<number of=\"AccelerandoAHPerStack\">0.5</number>増加する(最大で通常スキルヘイスト<number of=\"AccelerandoCap\">30</number>)。通常スキルヘイストが上限の<number of=\"AccelerandoCap\">30</number>に達してからは、スタック獲得時に<keywordMajor>アルティメットスキル</keywordMajor>の現在のクールダウンが<number of=\"AccelerandoUltCDR\">1</number>秒短縮される。<br><br><passive>パワーコード</passive>: 通常スキルを<number of=\"PowerChordPassiveCountMax\">3</number>回使用すると、次の通常攻撃が追加で<magicDamage><number of=\"PowerChordDamage\">20–240 (レベル 1–18) (+20% 魔力)</number>の魔法ダメージ</magicDamage>を与え、最後に発動した旋律に応じた追加効果を獲得する。<br><li><spellName>ヒム・オブ・ヴァロー:</spellName> その通常攻撃が代わりに<magicDamage><number of=\"SonaQ:TotalStaccatoDamage\">30–360 (レベル 1–18) (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<li><spellName>パーセヴァランス:</spellName> 対象の与えるダメージが<number of=\"SonaW:DiminuendoDuration\">3</number>秒間<number of=\"SonaW:TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 魔力)</number>減少する。<li><spellName>セレリティ:</spellName> 対象に<number of=\"SonaE:TempoDuration\">2</number>秒間、<number of=\"SonaE:TotalTempoMoveSpeedSlow\" times=\"100\" unit=\"%\">50% (+4% / 100 魔力)</number>の<status>スロウ効果</status>を与える。"
+                },
+                "KIWI": {
+                    "values": {
+                        "AccelerandoCap": [
+                            30
+                        ],
+                        "AccelerandoUltCDR": [
+                            1
+                        ]
+                    },
+                    "description": "アッチェレランド: 通常スキルを使用し条件を満たすたびに「アッチェレランド」のスタックを獲得する。1スタックごとに通常スキルヘイストが恒久的に0.5増加する(最大で通常スキルヘイスト30)。通常スキルヘイストが上限の30に達してからは、スタック獲得時にアルティメットスキルの現在のクールダウンが1秒短縮される。\nパワーコード: 通常スキルを3回使用すると、次の通常攻撃が追加で20–240 (レベル 1–18) (+20% 魔力)の魔法ダメージを与え、最後に発動した旋律に応じた追加効果を獲得する。\n• ヒム・オブ・ヴァロー: その通常攻撃が代わりに30–360 (レベル 1–18) (+30% 魔力)の魔法ダメージを与える。\n• パーセヴァランス: 対象の与えるダメージが3秒間25% (+4% / 100 魔力)減少する。\n• セレリティ: 対象に2秒間、50% (+4% / 100 魔力)のスロウ効果を与える。",
+                    "markup": "<passive>アッチェレランド</passive>: 通常スキルを使用し条件を満たすたびに「アッチェレランド」のスタックを獲得する。1スタックごとに通常スキルヘイストが恒久的に<number of=\"AccelerandoAHPerStack\">0.5</number>増加する(最大で通常スキルヘイスト<number of=\"AccelerandoCap\">30</number>)。通常スキルヘイストが上限の<number of=\"AccelerandoCap\">30</number>に達してからは、スタック獲得時に<keywordMajor>アルティメットスキル</keywordMajor>の現在のクールダウンが<number of=\"AccelerandoUltCDR\">1</number>秒短縮される。<br><br><passive>パワーコード</passive>: 通常スキルを<number of=\"PowerChordPassiveCountMax\">3</number>回使用すると、次の通常攻撃が追加で<magicDamage><number of=\"PowerChordDamage\">20–240 (レベル 1–18) (+20% 魔力)</number>の魔法ダメージ</magicDamage>を与え、最後に発動した旋律に応じた追加効果を獲得する。<br><li><spellName>ヒム・オブ・ヴァロー:</spellName> その通常攻撃が代わりに<magicDamage><number of=\"SonaQ:TotalStaccatoDamage\">30–360 (レベル 1–18) (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<li><spellName>パーセヴァランス:</spellName> 対象の与えるダメージが<number of=\"SonaW:DiminuendoDuration\">3</number>秒間<number of=\"SonaW:TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 魔力)</number>減少する。<li><spellName>セレリティ:</spellName> 対象に<number of=\"SonaE:TempoDuration\">2</number>秒間、<number of=\"SonaE:TotalTempoMoveSpeedSlow\" times=\"100\" unit=\"%\">50% (+4% / 100 魔力)</number>の<status>スロウ効果</status>を与える。"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SonaPMissile",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SonaPMissile2",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SonaPMissile3",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SonaPassiveAttack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SonaQ",
+            "name": "ヒム・オブ・ヴァロー",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                825
+            ],
+            "summary": "ソナが「ヒム・オブ・ヴァロー」を演奏し、音波を放って周囲の敵2体(チャンピオンか中立モンスターを優先)に魔法ダメージを与え、さらに一時的にオーラをまとって、接触した味方の次の攻撃に追加ダメージを付与する。",
+            "description": "周囲の敵2体(チャンピオンを優先)に50/85/120/155/190 (+40% 魔力)の魔法ダメージを与え、その後新たなメロディーを開始する。ダメージを与えたチャンピオンの数だけアッチェレランドのスタックを獲得する。\nメロディー: 3秒間オーラを獲得する。オーラは味方チャンピオンを強化し、5秒内の次の通常攻撃が追加で10/15/20/25/30 (+10% 魔力)の魔法ダメージを与えるようになる。\nパワーコード - スタッカート: 「パワーコード」が追加ダメージを与える(合計30–360 (レベル 1–18) (+30% 魔力)の魔法ダメージ)。",
+            "markup": "周囲の敵2体(チャンピオンを優先)に<magicDamage><number of=\"TotalDamage\">50/85/120/155/190 (+40% 魔力)</number>の魔法ダメージ</magicDamage>を与え、その後新たな<keywordMajor>メロディー</keywordMajor>を開始する。ダメージを与えたチャンピオンの数だけ<keywordMajor>アッチェレランド</keywordMajor>のスタックを獲得する。<br><br><keywordMajor>メロディー:</keywordMajor> <number of=\"AuraDuration\">3</number>秒間オーラを獲得する。オーラは味方チャンピオンを強化し、<number of=\"OnHitDuration\">5</number>秒内の次の通常攻撃が追加で<magicDamage><number of=\"TotalOnHitDamage\">10/15/20/25/30 (+10% 魔力)</number>の魔法ダメージ</magicDamage>を与えるようになる。<br><br><keywordMajor>パワーコード - スタッカート:</keywordMajor> 「パワーコード」が追加ダメージを与える(<magicDamage>合計<number of=\"TotalStaccatoDamage\">30–360 (レベル 1–18) (+30% 魔力)</number>の魔法ダメージ</magicDamage>)。",
+            "levelUp": [
+                {
+                    "name": "ダメージ(発動効果)",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "ダメージ(メロディー)",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AuraDuration": [
+                    3
+                ],
+                "AuraRange": [
+                    400
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "BaseGlobalCD": [
+                    0.5
+                ],
+                "BaseOnHitDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "EnemiesToHit": [
+                    2
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitProcs": [
+                    1
+                ],
+                "OnHitRatio": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalOnHitDamage": {
+                    "text": "10/15/20/25/30 (+10% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalStaccatoDamage": {
+                    "text": "30–360 (レベル 1–18) (+30% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90,
+                                105,
+                                120,
+                                135,
+                                157.5,
+                                180,
+                                202.5,
+                                225,
+                                247.5,
+                                270,
+                                292.5,
+                                315,
+                                337.5,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SonaQMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "SonaQPassiveAttack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SonaW",
+            "name": "パーセヴァランス",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 マナ",
+            "range": [
+                1000
+            ],
+            "summary": "ソナが「パーセヴァランス」を演奏し、癒しの旋律によって自身と周囲の味方の体力を回復する。さらにしばらくオーラをまとい、接触した味方に一時的なシールドを与える。",
+            "description": "発動効果: 自身および近くにいる味方チャンピオン1体の体力を30/45/60/75/90 (+30% 魔力)回復する(現在体力が最も少ない味方を優先)。その後、新たなメロディーを始める。\nメロディー: 3秒間オーラを獲得する。オーラは味方チャンピオンに1.5秒間、耐久値25/45/65/85/105 (+25% 魔力)のシールドを付与する。\nダメージを受けた味方を回復するか、シールドで他の味方のダメージを25/45/65/85/105以上防ぐたびに、アッチェレランドのスタックを1獲得する。\nパワーコード - ディミヌエンド: 「パワーコード」が追加で、対象の与える物理および魔法ダメージを3秒間25% (+4% / 100 魔力)減少させる。",
+            "markup": "<spellPassive>発動効果:</spellPassive> 自身および近くにいる味方チャンピオン1体の<healing>体力を<number of=\"TotalHeal\">30/45/60/75/90 (+30% 魔力)</number></healing>回復する(現在体力が最も少ない味方を優先)。その後、新たな<keywordMajor>メロディー</keywordMajor>を始める。<br><br><keywordMajor>メロディー:</keywordMajor> <number of=\"AuraDuration\">3</number>秒間オーラを獲得する。オーラは味方チャンピオンに<number of=\"ShieldDuration\">1.5</number>秒間、<shield>耐久値<number of=\"TotalShield\">25/45/65/85/105 (+25% 魔力)</number>のシールド</shield>を付与する。<br><br>ダメージを受けた味方を回復するか、シールドで他の味方のダメージを<number of=\"AccelerandoShieldBreakpoint\">25/45/65/85/105</number>以上防ぐたびに、<keywordMajor>アッチェレランド</keywordMajor>のスタックを1獲得する。<br><br><keywordMajor>パワーコード - ディミヌエンド:</keywordMajor> 「パワーコード」が追加で、対象の与える物理および魔法ダメージを<number of=\"DiminuendoDuration\">3</number>秒間<number of=\"TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 魔力)</number>減少させる。",
+            "levelUp": [
+                {
+                    "name": "体力回復量(発動効果)",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "シールド量(メロディー)",
+                    "text": "25/45/65/85/105"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "AccelerandoShieldBreakpoint": [
+                    25,
+                    45,
+                    65,
+                    85,
+                    105
+                ],
+                "AuraDuration": [
+                    3
+                ],
+                "AuraRange": [
+                    400
+                ],
+                "BaseGlobalCD": [
+                    0.5
+                ],
+                "BaseHeal": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BaseShield": [
+                    25,
+                    45,
+                    65,
+                    85,
+                    105
+                ],
+                "DiminuendoDuration": [
+                    3
+                ],
+                "HealRange": [
+                    1000
+                ],
+                "HealRatio": [
+                    0.3
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDiminuendoWeakenPercent": {
+                    "text": "25% (+4% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 魔力",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "30/45/60/75/90 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "25/45/65/85/105 (+25% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                45,
+                                65,
+                                85,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseShield": [
+                            65,
+                            75,
+                            85,
+                            95,
+                            105
+                        ],
+                        "HealRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "30/45/60/75/90 (+20% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        45,
+                                        60,
+                                        75,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 魔力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalShield": {
+                            "text": "65/75/85/95/105 (+25% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        75,
+                                        85,
+                                        95,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% 魔力",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "発動効果: 自身および近くにいる味方チャンピオン1体の体力を30/45/60/75/90 (+20% 魔力)回復する(現在体力が最も少ない味方を優先)。その後、新たなメロディーを始める。\nメロディー: 3秒間オーラを獲得する。オーラは味方チャンピオンに1.5秒間、耐久値65/75/85/95/105 (+25% 魔力)のシールドを付与する。\nダメージを受けた味方を回復するか、シールドで他の味方のダメージを25/45/65/85/105以上防ぐたびに、アッチェレランドのスタックを1獲得する。\nパワーコード - ディミヌエンド: 「パワーコード」が追加で、対象の与える物理および魔法ダメージを3秒間25% (+4% / 100 魔力)減少させる。",
+                    "markup": "<spellPassive>発動効果:</spellPassive> 自身および近くにいる味方チャンピオン1体の<healing>体力を<number of=\"TotalHeal\">30/45/60/75/90 (+20% 魔力)</number></healing>回復する(現在体力が最も少ない味方を優先)。その後、新たな<keywordMajor>メロディー</keywordMajor>を始める。<br><br><keywordMajor>メロディー:</keywordMajor> <number of=\"AuraDuration\">3</number>秒間オーラを獲得する。オーラは味方チャンピオンに<number of=\"ShieldDuration\">1.5</number>秒間、<shield>耐久値<number of=\"TotalShield\">65/75/85/95/105 (+25% 魔力)</number>のシールド</shield>を付与する。<br><br>ダメージを受けた味方を回復するか、シールドで他の味方のダメージを<number of=\"AccelerandoShieldBreakpoint\">25/45/65/85/105</number>以上防ぐたびに、<keywordMajor>アッチェレランド</keywordMajor>のスタックを1獲得する。<br><br><keywordMajor>パワーコード - ディミヌエンド:</keywordMajor> 「パワーコード」が追加で、対象の与える物理および魔法ダメージを<number of=\"DiminuendoDuration\">3</number>秒間<number of=\"TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 魔力)</number>減少させる。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "HealRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "30/45/60/75/90 (+20% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        45,
+                                        60,
+                                        75,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 魔力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "発動効果: 自身および近くにいる味方チャンピオン1体の体力を30/45/60/75/90 (+20% 魔力)回復する(現在体力が最も少ない味方を優先)。その後、新たなメロディーを始める。\nメロディー: 3秒間オーラを獲得する。オーラは味方チャンピオンに1.5秒間、耐久値25/45/65/85/105 (+25% 魔力)のシールドを付与する。\nダメージを受けた味方を回復するか、シールドで他の味方のダメージを25/45/65/85/105以上防ぐたびに、アッチェレランドのスタックを1獲得する。\nパワーコード - ディミヌエンド: 「パワーコード」が追加で、対象の与える物理および魔法ダメージを3秒間25% (+4% / 100 魔力)減少させる。",
+                    "markup": "<spellPassive>発動効果:</spellPassive> 自身および近くにいる味方チャンピオン1体の<healing>体力を<number of=\"TotalHeal\">30/45/60/75/90 (+20% 魔力)</number></healing>回復する(現在体力が最も少ない味方を優先)。その後、新たな<keywordMajor>メロディー</keywordMajor>を始める。<br><br><keywordMajor>メロディー:</keywordMajor> <number of=\"AuraDuration\">3</number>秒間オーラを獲得する。オーラは味方チャンピオンに<number of=\"ShieldDuration\">1.5</number>秒間、<shield>耐久値<number of=\"TotalShield\">25/45/65/85/105 (+25% 魔力)</number>のシールド</shield>を付与する。<br><br>ダメージを受けた味方を回復するか、シールドで他の味方のダメージを<number of=\"AccelerandoShieldBreakpoint\">25/45/65/85/105</number>以上防ぐたびに、<keywordMajor>アッチェレランド</keywordMajor>のスタックを1獲得する。<br><br><keywordMajor>パワーコード - ディミヌエンド:</keywordMajor> 「パワーコード」が追加で、対象の与える物理および魔法ダメージを<number of=\"DiminuendoDuration\">3</number>秒間<number of=\"TotalDiminuendoWeakenPercent\" times=\"100\" unit=\"%\">25% (+4% / 100 魔力)</number>減少させる。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SonaWMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "SonaWPassiveAttack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SonaE",
+            "name": "セレリティ",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 マナ",
+            "range": [
+                430
+            ],
+            "summary": "ソナが「セレリティ」を演奏して周囲の味方の移動速度を増加させる。さらに一時的にオーラをまとって、接触した味方チャンピオンの移動速度を増加させる。",
+            "description": "発動効果: 新たなメロディーを始め、3秒間移動速度が20% (+2% / 100 魔力)増加する。ダメージを受けなければ、この効果時間は最大7秒間まで延長される。\nメロディー: 3秒間オーラを獲得する。オーラは味方チャンピオンに3秒間、10/12/14/16/18% (+2% / 100 魔力)の移動速度を付与する。\nパワーコード - テンポ: 「パワーコード」が追加で、対象に2秒間50% (+4% / 100 魔力)のスロウ効果を与える。",
+            "markup": "<spellPassive>発動効果:</spellPassive> 新たな<keywordMajor>メロディー</keywordMajor>を始め、<number of=\"SelfMovementSpeedDurationMin\">3</number>秒間<speed>移動速度が<number of=\"TotalSelfMovementSpeed\" times=\"100\" unit=\"%\">20% (+2% / 100 魔力)</number></speed>増加する。ダメージを受けなければ、この効果時間は最大<number of=\"SelfMovementSpeedDurationMax\">7</number>秒間まで延長される。<br><br><keywordMajor>メロディー:</keywordMajor> <number of=\"AuraDuration\">3</number>秒間オーラを獲得する。オーラは味方チャンピオンに<number of=\"AllyMovementSpeedDuration\">3</number>秒間、<speed><number of=\"TotalAllyMovementSpeed\" times=\"100\" unit=\"%\">10/12/14/16/18% (+2% / 100 魔力)</number>の移動速度</speed>を付与する。<br><br><keywordMajor>パワーコード - テンポ:</keywordMajor> 「パワーコード」が追加で、対象に<number of=\"TempoDuration\">2</number>秒間<number of=\"TotalTempoMoveSpeedSlow\" times=\"100\" unit=\"%\">50% (+4% / 100 魔力)</number>の<status>スロウ効果</status>を与える。",
+            "levelUp": [
+                {
+                    "name": "移動速度",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "AllyBaseMovementSpeed": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "AllyMovementSpeedDuration": [
+                    3
+                ],
+                "AuraDuration": [
+                    3
+                ],
+                "AuraRange": [
+                    400
+                ],
+                "BaseGlobalCD": [
+                    0.5
+                ],
+                "SelfBaseMovementSpeed": [
+                    0.2
+                ],
+                "SelfMovementSpeedDurationMax": [
+                    7
+                ],
+                "SelfMovementSpeedDurationMin": [
+                    3
+                ],
+                "TempoDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalAllyMovementSpeed": {
+                    "text": "10/12/14/16/18% (+2% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.12,
+                                0.14,
+                                0.16,
+                                0.18
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 魔力",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalSelfMovementSpeed": {
+                    "text": "20% (+2% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 魔力",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalTempoMoveSpeedSlow": {
+                    "text": "50% (+4% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 魔力",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SonaEPassiveAttack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                430
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SonaR",
+            "name": "クレッシェンド",
+            "icon": "game/assets/characters/sona/hud/icons2d/sona_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                900
+            ],
+            "summary": "ソナが究極の和音を演奏し、触れた敵チャンピオンに魔法ダメージを与え、強制的に踊らせてスタン効果を付与する。",
+            "description": "魅惑的な和音を演奏し、敵を1.5秒間スタンさせ、150/250/350 (+50% 魔力)の魔法ダメージを与える。",
+            "details": "ダンスが得意な敵は、スタン中に踊る。",
+            "markup": "魅惑的な和音を演奏し、敵を<number of=\"StunDuration\">1.5</number>秒間<status>スタン</status>させ、<magicDamage><number of=\"TotalDamage\">150/250/350 (+50% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SonaR",
+                    "speed": 2400,
+                    "width": 140,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "味方保護",
+        "行動妨害"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01615
+        }
+    ],
+    "attack": {
+        "castTime": 0.26680326,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "SonaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "SonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

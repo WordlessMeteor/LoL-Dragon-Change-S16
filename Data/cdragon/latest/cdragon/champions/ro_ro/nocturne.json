@@ -1,0 +1,779 @@
+{
+    "id": 56,
+    "alias": "Nocturne",
+    "name": "Nocturne",
+    "title": "eternul coșmar",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/56.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.6,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.721,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.721,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 275,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NocturneP",
+            "name": "Tăișuri de coșmar",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_umbrablades.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "La fiecare câteva secunde, următorul atac îl va vindeca pe Nocturne și le va provoca inamicilor din jur daune fizice bonus.\nAtacurile de bază ale lui Nocturne reduc timpul de reactivare al abilității.",
+            "description": "La fiecare 12 secunde, următorul atac al lui Nocturne lovește toți inamicii din apropiere, provocându-le 120% AD daune magice. Atacul îi reface 13–32 (Nivel 1–18) (+30% AP) viață pentru fiecare țintă lovită.\nAtacurile lui Nocturne reduc timpul de reactivare al abilității cu 1 secundă, valoare ce crește la 3 împotriva campionilor și monștrilor din junglă.",
+            "details": "La fiecare 12 secunde, următorul atac al lui Nocturne lovește toți inamicii din apropiere, provocându-le 120% AD daune fizice și refăcând 13–32 (Nivel 1–18) (+30% AP) viață per țintă lovită.\nAtacurile lui Nocturne reduc timpul de reactivare al abilității cu 1 secundă, valoare ce crește la 3 împotriva campionilor și monștrilor din junglă.\n''Tăișurile de coșmar'' provoacă cu 50% mai puține daune împotriva minionilor și refac cu 50% mai puțină viață din minionii de pe culoar.",
+            "markup": "La fiecare 12 secunde, următorul atac al lui Nocturne lovește toți inamicii din apropiere, provocându-le <physicalDamage><number of=\"TotalDamageNoCrit\">120% AD</number> daune magice</physicalDamage>. Atacul îi reface <healing><number of=\"TotalHealing\">13–32 (Nivel 1–18) (+30% AP)</number> viață</healing> pentru fiecare țintă lovită.<br><br>Atacurile lui Nocturne reduc timpul de reactivare al abilității cu <number of=\"AACDR\">1</number> secundă, valoare ce crește la <number of=\"AAChampMonsterCDR\">3</number> împotriva campionilor și monștrilor din junglă.",
+            "values": {
+                "AACDR": [
+                    1
+                ],
+                "AAChampMonsterCDR": [
+                    3
+                ],
+                "Cooldown": [
+                    12
+                ],
+                "DamageMinionMod": [
+                    0.5
+                ],
+                "HealLevel18Value": [
+                    32
+                ],
+                "HealLevel1Value": [
+                    13
+                ],
+                "HealMinionMod": [
+                    0.5
+                ],
+                "HealingAPRatio": [
+                    0.3
+                ],
+                "Radius": [
+                    360
+                ],
+                "TotalDamageCritADRatio": [
+                    1.1
+                ],
+                "TotalDamageNoCritADRatio": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamageCrit": {
+                    "text": "110% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110% AD",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageNoCrit": {
+                    "text": "120% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "13–32 (Nivel 1–18) (+30% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                13,
+                                14.1176,
+                                15.2353,
+                                16.3529,
+                                17.4706,
+                                18.5882,
+                                19.7059,
+                                20.8235,
+                                21.9412,
+                                23.0588,
+                                24.1765,
+                                25.2941,
+                                26.4118,
+                                27.5294,
+                                28.6471,
+                                29.7647,
+                                30.8824,
+                                32
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            9
+                        ],
+                        "HealLevel18Value": [
+                            50
+                        ],
+                        "HealLevel1Value": [
+                            15
+                        ],
+                        "TotalDamageCritADRatio": [
+                            1.2
+                        ],
+                        "TotalDamageNoCritADRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageCrit": {
+                            "text": "120% AD",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "120% AD",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageNoCrit": {
+                            "text": "130% AD",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "130% AD",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHealing": {
+                            "text": "15–50 (Nivel 1–18) (+30% AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        17.0588,
+                                        19.1176,
+                                        21.1765,
+                                        23.2353,
+                                        25.2941,
+                                        27.3529,
+                                        29.4118,
+                                        31.4706,
+                                        33.5294,
+                                        35.5882,
+                                        37.6471,
+                                        39.7059,
+                                        41.7647,
+                                        43.8235,
+                                        45.8824,
+                                        47.9412,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "La fiecare 12 secunde, următorul atac al lui Nocturne lovește toți inamicii din apropiere, provocându-le 130% AD daune magice. Atacul îi reface 15–50 (Nivel 1–18) (+30% AP) viață pentru fiecare țintă lovită.\nAtacurile lui Nocturne reduc timpul de reactivare al abilității cu 1 secundă, valoare ce crește la 3 împotriva campionilor și monștrilor din junglă.",
+                    "markup": "La fiecare 12 secunde, următorul atac al lui Nocturne lovește toți inamicii din apropiere, provocându-le <physicalDamage><number of=\"TotalDamageNoCrit\">130% AD</number> daune magice</physicalDamage>. Atacul îi reface <healing><number of=\"TotalHealing\">15–50 (Nivel 1–18) (+30% AP)</number> viață</healing> pentru fiecare țintă lovită.<br><br>Atacurile lui Nocturne reduc timpul de reactivare al abilității cu <number of=\"AACDR\">1</number> secundă, valoare ce crește la <number of=\"AAChampMonsterCDR\">3</number> împotriva campionilor și monștrilor din junglă."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NocturneDuskbringer",
+            "name": "Amurg macabru",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_duskbringer.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mană",
+            "range": [
+                1125
+            ],
+            "summary": "Nocturne aruncă un tăiș întunecat care provoacă daune, lăsând în urmă o ''Dâră tenebroasă'' și făcând campionii să lase și ei o ''Dâră tenebroasă''. Cât timp plutește deasupra dârei, Nocturne se poate deplasa prin unități și are viteza de mișcare și daunele din atac mărite.",
+            "description": "Nocturne aruncă un tăiș întunecat, provocând 65/105/145/185/225 (+85% AD bonus) daune fizice și lăsând în urmă o dâră tenebroasă care durează 5 secunde. Și campionii inamici loviți lasă în urmă o dâră.\nCând plutește deasupra dârei, Nocturne are efectul ''Fantomă'' și primește 20/25/30/35/40% viteză de mișcare și 15/25/35/45/55 daune din atac.",
+            "details": "Unitățile cu efectul ''Fantomă'' pot trece prin alte unități.",
+            "markup": "Nocturne aruncă un tăiș întunecat, provocând <physicalDamage><number of=\"TotalDamage\">65/105/145/185/225 (+85% AD bonus)</number> daune fizice</physicalDamage> și lăsând în urmă o dâră tenebroasă care durează <number of=\"TrailDuration\">5</number> secunde. Și campionii inamici loviți lasă în urmă o dâră. <br><br>Când plutește deasupra dârei, Nocturne are efectul ''Fantomă'' și primește <speed><number of=\"MoveSpeed\" unit=\"%\">20/25/30/35/40%</number> viteză de mișcare</speed> și <physicalDamage><number of=\"BonusTrailAD\">15/25/35/45/55</number> daune din atac</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "65/105/145/185/225"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Daune bonus din atac",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "BonusTrailAD": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "MoveSpeed": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "TrailDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/105/145/185/225 (+85% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% AD bonus",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NocturneDuskbringer",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1125
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NocturneShroudofDarkness",
+            "name": "Văl de întuneric",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_shroudofdarkness.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                20
+            ],
+            "summary": "Nocturne își îmbunătățește tăișurile, primind în mod pasiv viteză de atac. Activarea ''Vălului de întuneric'' îi permite lui Nocturne să se piardă în umbre, creând o barieră magică ce blochează abilitatea unui inamic. Dacă reușește să blocheze o abilitate, își dublează viteza de atac pasivă.",
+            "description": "Pasivă: Nocturne primește 30/35/40/45/50% viteză de atac.\nActivă: Nocturne creează un scut din umbre timp de 1,5 secunde care blochează următoarea abilitate a inamicului. Dacă blochează o abilitate, efectul pasiv al acestei abilități crește la 60/70/80/90/100% viteză de atac timp de 5 secunde.",
+            "details": "Această abilitate rămâne activă pe durata zborului ''Paranoiei''.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> Nocturne primește <attackSpeed><number of=\"ActiveAS\" unit=\"%\">30/35/40/45/50%</number> viteză de atac</attackSpeed>.<br><br><spellActive>Activă:</spellActive> Nocturne creează un scut din umbre timp de 1,5 secunde care blochează următoarea abilitate a inamicului. Dacă blochează o abilitate, efectul pasiv al acestei abilități crește la <attackSpeed><number of=\"ActiveAS\" times=\"2\" unit=\"%\">60/70/80/90/100%</number> viteză de atac</attackSpeed> timp de <number of=\"DoubleASDuration\">5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Viteză de atac bonus",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ActiveAS": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "DoubleASDuration": [
+                    5
+                ],
+                "PassiveAS": [
+                    0.3,
+                    0.05,
+                    0.05,
+                    0.05,
+                    0.05
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NocturneUnspeakableHorror",
+            "name": "Groază de nedescris",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_unspeakablehorror.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mană",
+            "range": [
+                425
+            ],
+            "summary": "Nocturne sădește un coșmar în mintea țintei, provocându-i daune în fiecare secundă și înspăimântând-o dacă nu iese din raza de acțiune înainte să expire durata.",
+            "description": "Pasivă: Nocturne primește 90% viteză de mișcare spre inamicii terifiați.\nActivă: Nocturne stabilește o legătură de coșmar cu ținta, provocându-i 80/125/170/215/260 (+100% AP) daune magice de-a lungul a 2 secunde. Dacă legătura nu se rupe, ținta este terifiată timp de 1.25/1.5/1.75/2/2.25 sec.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> Nocturne primește <speed><number of=\"TooltipFearMS\" times=\"100\" unit=\"%\">90%</number> viteză de mișcare</speed> spre inamicii <status>terifiați</status>.<br><br><spellActive>Activă:</spellActive> Nocturne stabilește o legătură de coșmar cu ținta, provocându-i <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% AP)</number> daune magice</magicDamage> de-a lungul a <number of=\"LeashDuration\">2</number> secunde. Dacă legătura nu se rupe, ținta este <status>terifiată</status> timp de <number of=\"CCDuration\">1.25/1.5/1.75/2/2.25</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Durată a terifierii",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "DamageToDeal": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "LeashBreakRange": [
+                    465
+                ],
+                "LeashDuration": [
+                    2
+                ],
+                "TooltipFearMS": [
+                    0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NocturneParanoia",
+            "name": "Paranoia",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_paranoia.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                2500,
+                3250,
+                4000
+            ],
+            "summary": "Nocturne reduce vizibilitatea tuturor campionilor inamici și îi face să nu-și mai vadă aliații. Apoi, se poate repezi la unui campion inamic din apropiere.",
+            "description": "Nocturne întunecă harta, reducând raza de vizibilitate a tuturor campionilor inamici și făcându-i să nu-și mai vadă aliații timp de 6 secunde. Nocturne poate refolosi abilitatea în acest timp pentru a se năpusti spre un campion inamic, provocându-i 150/275/400 (+120% AD bonus) daune fizice.",
+            "markup": "Nocturne întunecă harta, reducând raza de vizibilitate a tuturor campionilor inamici și făcându-i să nu-și mai vadă aliații timp de <number of=\"ParanoiaDuration\">6</number> secunde. Nocturne poate <recast>refolosi</recast> abilitatea în acest timp pentru a se năpusti spre un campion inamic, provocându-i <physicalDamage><number of=\"Damage\">150/275/400 (+120% AD bonus)</number> daune fizice</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "150/275/400"
+                },
+                {
+                    "name": "Rază",
+                    "text": "2500/3250/4000"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "ParanoiaDuration": [
+                    6
+                ],
+                "TrackDistance": [
+                    3500,
+                    4250,
+                    5000
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/275/400 (+120% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% AD bonus",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                2500,
+                3250,
+                4000
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Înaintare",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02096
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NocturneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "NocturneCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NocturneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NocturneBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NocturneUmbraBladesAttack",
+            "spellSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

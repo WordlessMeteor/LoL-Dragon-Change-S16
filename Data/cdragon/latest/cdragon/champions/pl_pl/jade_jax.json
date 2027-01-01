@@ -1,0 +1,641 @@
+{
+    "id": 60024,
+    "alias": "Jade_Jax",
+    "name": "Jax",
+    "title": "Mistrz Broni",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60024.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.5,
+        "armorPerLevel": 3.2,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 83,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 265,
+        "manaPerLevel": 35,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 350,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JaxPassive",
+            "name": "Maestria Wyposażenia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_masterofarms.png",
+            "ranks": 1,
+            "summary": "Jax zyskuje dodatkowe zdrowie w oparciu o dodatkowe obrażenia od ataku i dodatkową moc umiejętności z jego przedmiotów.",
+            "description": "Jax zyskuje z przedmiotów 3 pkt. maks. zdrowia za każdy pkt. dodatkowych obrażeń od ataku i 2 pkt. maks. zdrowia za każdy pkt. dodatkowej mocy umiejętności.\nObecna premia: @f1.0@ pkt. maksymalnego zdrowia.",
+            "markup": "Jax zyskuje z przedmiotów <healing><number of=\"HealthPerAD\">3</number> pkt. maks. zdrowia</healing> za każdy pkt. dodatkowych obrażeń od ataku i <healing><number of=\"HealthPerAP\">2</number> pkt. maks. zdrowia</healing> za każdy pkt. dodatkowej mocy umiejętności.<br><br>Obecna premia: <healing>@f1.0@ pkt. maksymalnego zdrowia</healing>.",
+            "values": {
+                "HealthPerAD": [
+                    3
+                ],
+                "HealthPerAP": [
+                    2
+                ]
+            },
+            "live": [
+                "f1.0"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JaxQ",
+            "name": "Cios z Wyskoku",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_relentlessassault.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                14,
+                11,
+                8,
+                5
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Jax skacze i uderza.",
+            "description": "Jax skacze do wybranej jednostki. Jeśli to wróg, Jax zadaje mu 50/75/100/125/150 (+80% mocy umiejętności) (+100% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych.",
+            "markup": "Jax skacze do wybranej jednostki. Jeśli to wróg, Jax zadaje mu <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+80% mocy umiejętności) (+100% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "17/14/11/8/5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+80% mocy umiejętności) (+100% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JaxW",
+            "name": "Wzmocnienie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_empower.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Następny atak lub Cios z Wyskoku Jaxa zada dodatkowe obrażenia i trafi też pobliskich wrogów.",
+            "description": "Jax ładuje broń energią, przez co jego następny podstawowy atak lub Cios z Wyskoku zadaje dodatkowo 40/60/80/100/120 (+20% mocy umiejętności) (+20% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych celowi i znajdującym się blisko niego wrogom.",
+            "markup": "Jax ładuje broń energią, przez co jego następny podstawowy atak lub Cios z Wyskoku zadaje dodatkowo <magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+20% mocy umiejętności) (+20% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage> celowi i znajdującym się blisko niego wrogom.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.2
+                ],
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "40/60/80/100/120 (+20% mocy umiejętności) (+20% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% mocy umiejętności",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+20% mocy umiejętności) (+20% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% mocy umiejętności",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JaxE",
+            "name": "Kontratak",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_disarm.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Jax przyjmuje postawę obronną, unikając wszystkich nadchodzących ataków podstawowych i otrzymując zmniejszone obrażenia od umiejętności obszarowych. Następnie ogłusza otaczających go wrogów i zadaje im obrażenia.",
+            "description": "Jax przyjmuje postawę obronną na maks. 2 sek., unikając wymierzonych w niego ataków i zmniejszając obrażenia otrzymywane od umiejętności obszarowych o 25%. Po upływie czasu działania ta umiejętność zostaje automatycznie użyta ponownie.\nPonowne użycie: Jax zadaje 50/75/100/125/150 (+50% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i ogłusza pobliskich wrogów na 1 sek.\nObrażenia zwiększają się o 20% za każdy uniknięty atak, maksymalnie o 100/150/200/250/300 (+100% dodatkowych obrażeń od ataku) pkt.",
+            "markup": "Jax przyjmuje postawę obronną na maks. <number of=\"DodgeDuration\">2</number> sek., unikając wymierzonych w niego ataków i zmniejszając obrażenia otrzymywane od umiejętności obszarowych o <number of=\"AoEDamageReduction\" unit=\"%\">25%</number>. Po upływie czasu działania ta umiejętność zostaje automatycznie <recast>użyta ponownie</recast>.<br><br><recast>Ponowne użycie</recast>: Jax zadaje <physicalDamage><number of=\"TotalDamage\">50/75/100/125/150 (+50% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <status>ogłusza</status> pobliskich wrogów na <number of=\"StunDuration\">1</number> sek. <br><br>Obrażenia zwiększają się o <number of=\"PercentIncreasedPerDodge\" times=\"100\" unit=\"%\">20%</number> za każdy uniknięty atak, maksymalnie o <physicalDamage><number of=\"MaxDamage\">100/150/200/250/300 (+100% dodatkowych obrażeń od ataku)</number></physicalDamage> pkt.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AoEDamageReduction": [
+                    25
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "DamageRadius": [
+                    375
+                ],
+                "DodgeDuration": [
+                    2
+                ],
+                "MaxDodgesForDamageIncrease": [
+                    5
+                ],
+                "PercentIncreasedPerDodge": [
+                    0.2
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "100/150/200/250/300 (+100% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+50% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JaxR",
+            "name": "Niezłomny Szturm",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_coupdegrace.png",
+            "ranks": 3,
+            "costText": "Biernie",
+            "summary": "Jax zyskuje prędkość ataku, gdy uderza. Każdy co trzeci atak z rzędu zadaje dodatkowe obrażenia.",
+            "description": "Biernie: Jax zyskuje za każde uderzenie 6/10/14% prędkości ataku. Efekt ten kumuluje się do 10 razy. Każdy co trzeci atak z rzędu zadaje dodatkowo 140/170/200 (+70% mocy umiejętności) pkt. obrażeń magicznych.",
+            "markup": "<spellPassive>Biernie</spellPassive>: Jax zyskuje za każde uderzenie <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">6/10/14%</number> prędkości ataku</attackSpeed>. Efekt ten kumuluje się do <number of=\"MaxStacks\">10</number> razy. Każdy co trzeci atak z rzędu zadaje dodatkowo <magicDamage><number of=\"OnHitDamage\">140/170/200 (+70% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Prędkość ataku",
+                    "text": "6/10/14%"
+                },
+                {
+                    "name": "Obrażenia bierne",
+                    "text": "140/170/200"
+                }
+            ],
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.06,
+                    0.1,
+                    0.14
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveAPRatio": [
+                    0.7
+                ],
+                "PassiveBaseDamage": [
+                    140,
+                    170,
+                    200
+                ],
+                "PassiveFallOffTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "140/170/200 (+70% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% mocy umiejętności",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Pojedynkowicz",
+        "Atak podstawowy"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JaxBasicAttack",
+            "probability": 1,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JaxCritAttack",
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower2",
+            "spellSpeed": 400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

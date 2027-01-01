@@ -1,0 +1,1125 @@
+{
+    "id": 134,
+    "alias": "Syndra",
+    "name": "سيندرا",
+    "title": "حاكمة الظلام",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/134.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 25,
+        "armorPerLevel": 4,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 583,
+        "healthPerLevel": 100,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 480,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SyndraPassive",
+            "name": "التسامي",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_p1.png",
+            "ranks": 1,
+            "summary": "تقوم سيندرا بجمع شظايا الغضب وعند انتقالها لمستويات أعلى وعندما تلحق الضرر بالأبطال مما يؤدي إلى ترقية قدراتها.\nالكرة المظلمة: تستطيع سيندرا أن تحمل شحنة إضافية.\nقوة الإرادة: ضرر حقيقي إضافي.\nتفريق الضعفاء: تقوم بزيادة النطاق وتبطئ جميع الأهداف\nالقوة المنفلتة: تعدم بالأهداف المنخفضي الصحة",
+            "description": "تستطيع سيندرا جمع حتى 120 من شظايا الغضب. تعمل هذه على تعزيز قدرات سيندرا واستعادة 20–199 (المستوى 1–18) المانا في كل مرة تكسب فيها واحدة من عدو ما.\nتجمع سيندرا شظايا الغضب مما يلي:\n• 1/2/3 (المستوى 1/11/18) شظية/شظايا عند إلحاق الضرر بأبطال العدو بقدرتين خلال 4 ثانية (8ث فترة تبريد)\n• 5 شظايا عند إنفاق نقاط القدرة\n• 1 شظية عند قتل الأتباع الكبار\nعند 120 شظايا الغضب، تزيد سيندرا من قوة القدرة الخاصة بها بنسبة 15%.",
+            "markup": "تستطيع سيندرا جمع حتى <number of=\"MaxStackAmount\">120</number> <evolve>من شظايا الغضب</evolve>. تعمل هذه على تعزيز قدرات سيندرا واستعادة <scaleMana><number of=\"ManaPerProc\">20–199 (المستوى 1–18)</number> المانا</scaleMana> في كل مرة تكسب فيها واحدة من عدو ما. <br><br>تجمع سيندرا <evolve>شظايا الغضب</evolve> مما يلي:<li><evolve><number of=\"StacksPerProc\">1/2/3 (المستوى 1/11/18)</number> شظية/شظايا</evolve> عند إلحاق الضرر بأبطال العدو بقدرتين خلال <number of=\"MarkDuration\">4</number> ثانية (<number of=\"PassiveMarkCooldown\">8</number>ث فترة تبريد)<li><evolve><number of=\"PassiveStacksPerLevel\">5</number> شظايا</evolve> عند إنفاق نقاط القدرة<li><evolve><number of=\"StackPerSiege\">1</number> شظية</evolve> عند قتل الأتباع الكبار<br><br>عند <number of=\"MaxStackAmount\">120</number> <evolve>شظايا الغضب</evolve>، تزيد سيندرا من <scaleAP> قوة القدرة الخاصة بها بنسبة <number of=\"CapstoneAPPerc\" times=\"100\" unit=\"%\">15%</number></scaleAP>.<br>",
+            "values": {
+                "CapstoneAPPerc": [
+                    0.15
+                ],
+                "EUpgradeThreshold": [
+                    80
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxStackAmount": [
+                    120
+                ],
+                "PassiveMarkCooldown": [
+                    8
+                ],
+                "PassiveStacksPerLevel": [
+                    5
+                ],
+                "Q1UpgradeThreshold": [
+                    40
+                ],
+                "RUpgradeThreshold": [
+                    100
+                ],
+                "StackPerSiege": [
+                    1
+                ],
+                "WUpgradeThreshold": [
+                    60
+                ]
+            },
+            "formulas": {
+                "ManaPerProc": {
+                    "text": "20–199 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                46,
+                                52,
+                                58,
+                                64,
+                                79,
+                                94,
+                                109,
+                                124,
+                                139,
+                                159,
+                                179,
+                                199
+                            ]
+                        }
+                    ]
+                },
+                "StacksPerProc": {
+                    "text": "1/2/3 (المستوى 1/11/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SyndraPassiveMissile",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SyndraQ",
+            "name": "الكرة المظلمة",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 المانا",
+            "range": [
+                800
+            ],
+            "summary": "تستحضر سيندرا كرة مظلمة تلحق ضرر سحر. تبقى الكرة موجودة، كما يمكن التلاعب بها بواسطة قواها الأخرى.",
+            "description": "تستحضر سيندرا كرة مظلمة، تلحق 90/125/160/195/230 (+70% قوة القدرة) ضرر سحر. تبقى الكرة المظلمة لمدة 6 ثانية ويمكن استغلالها عبر قدرات سيندرا الأخرى.\n40 شظايا الغضب: يمكن أن تخزن سيندرا 2 من شحنات الكرة المظلمة.",
+            "details": "يمكن إلقاء هذه القدرة أثناء الحركة.",
+            "markup": "تستحضر سيندرا <keywordMajor>كرة مظلمة</keywordMajor>، تلحق <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% قوة القدرة)</number> ضرر سحر</magicDamage>. تبقى <keywordMajor>الكرة المظلمة</keywordMajor> لمدة <number of=\"SphereDuration\">6</number> ثانية ويمكن استغلالها عبر قدرات سيندرا الأخرى.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> شظايا الغضب</evolve>: يمكن أن تخزن سيندرا <number of=\"Upgrade1MaxAmmo\">2</number> من شحنات <keywordMajor>الكرة المظلمة</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "تكلفة المانا",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "90/125/160/195/230"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    125,
+                    160,
+                    195,
+                    230
+                ],
+                "SphereDuration": [
+                    6
+                ],
+                "Upgrade1MaxAmmo": [
+                    2
+                ],
+                "Upgrade2MaxAmmo": [
+                    3
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:Q1UpgradeThreshold": {
+                    "text": "40",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/125/160/195/230 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                125,
+                                160,
+                                195,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% قوة القدرة",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تستحضر سيندرا كرة مظلمة، تلحق 100/145/190/235/280 (+70% قوة القدرة) ضرر سحر. تبقى الكرة المظلمة لمدة 6 ثانية ويمكن استغلالها عبر قدرات سيندرا الأخرى.\n40 شظايا الغضب: يمكن أن تخزن سيندرا 2 من شحنات الكرة المظلمة.",
+                    "markup": "تستحضر سيندرا <keywordMajor>كرة مظلمة</keywordMajor>، تلحق <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% قوة القدرة)</number> ضرر سحر</magicDamage>. تبقى <keywordMajor>الكرة المظلمة</keywordMajor> لمدة <number of=\"SphereDuration\">6</number> ثانية ويمكن استغلالها عبر قدرات سيندرا الأخرى.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> شظايا الغضب</evolve>: يمكن أن تخزن سيندرا <number of=\"Upgrade1MaxAmmo\">2</number> من شحنات <keywordMajor>الكرة المظلمة</keywordMajor>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% قوة القدرة",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تستحضر سيندرا كرة مظلمة، تلحق 100/145/190/235/280 (+70% قوة القدرة) ضرر سحر. تبقى الكرة المظلمة لمدة 6 ثانية ويمكن استغلالها عبر قدرات سيندرا الأخرى.\n40 شظايا الغضب: يمكن أن تخزن سيندرا 2 من شحنات الكرة المظلمة.",
+                    "markup": "تستحضر سيندرا <keywordMajor>كرة مظلمة</keywordMajor>، تلحق <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% قوة القدرة)</number> ضرر سحر</magicDamage>. تبقى <keywordMajor>الكرة المظلمة</keywordMajor> لمدة <number of=\"SphereDuration\">6</number> ثانية ويمكن استغلالها عبر قدرات سيندرا الأخرى.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> شظايا الغضب</evolve>: يمكن أن تخزن سيندرا <number of=\"Upgrade1MaxAmmo\">2</number> من شحنات <keywordMajor>الكرة المظلمة</keywordMajor>."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "SyndraQUpgrade",
+                    "name": "الكرة المظلمة",
+                    "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        1.25
+                    ],
+                    "cost": [
+                        40,
+                        45,
+                        50,
+                        55,
+                        60
+                    ],
+                    "costText": "40/45/50/55/60 المانا",
+                    "charges": [
+                        2
+                    ],
+                    "recharge": [
+                        7
+                    ],
+                    "range": [
+                        800
+                    ],
+                    "summary": "تستحضر سيندرا كرة مظلمة تلحق ضرر سحر. تبقى الكرة موجودة، كما يمكن التلاعب بها بواسطة قواها الأخرى.",
+                    "description": "تستحضر سيندرا كرة مظلمة، تلحق 90/125/160/195/230 (+70% قوة القدرة) ضرر سحر. تبقى الكرة لمدة 6 ثانية ويمكن استغلالها عبر قدرات سيندرا الأخرى.\n40 شظايا الغضب: يمكن أن تخزن سيندرا 2 من شحنات الكرة المظلمة.\nتولد سيندرا شحنة كرة مظلمة كل 7 ثانية (يتم التقليص بتسارع القدرة).",
+                    "details": "يمكن إلقاء هذه القدرة أثناء الحركة.",
+                    "markup": "تستحضر سيندرا <keywordMajor>كرة مظلمة</keywordMajor>، تلحق <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% قوة القدرة)</number> ضرر سحر</magicDamage>. تبقى <keywordMajor>الكرة</keywordMajor> لمدة <number of=\"SyndraQ:SphereDuration\">6</number> ثانية ويمكن استغلالها عبر قدرات سيندرا الأخرى.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> شظايا الغضب</evolve>: يمكن أن تخزن سيندرا <number of=\"Upgrade1MaxAmmo\">2</number> من شحنات <keywordMajor>الكرة المظلمة</keywordMajor>.<br><br><rules>تولد سيندرا شحنة <keywordMajor>كرة مظلمة</keywordMajor> كل 7 ثانية (يتم التقليص بتسارع القدرة).</rules>",
+                    "levelUp": [
+                        {
+                            "name": "تكلفة المانا",
+                            "text": "40/45/50/55/60"
+                        },
+                        {
+                            "name": "الضرر",
+                            "text": "90/125/160/195/230"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "Upgrade1MaxAmmo": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "SyndraPassive:Q1UpgradeThreshold": {
+                            "text": "40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "SyndraQ:SphereDuration": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+70% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% قوة القدرة",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SyndraQSpell",
+                            "movement": "time",
+                            "width": 10,
+                            "travelTime": 0.6,
+                            "castRange": [
+                                1100
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "displayRange": [
+                        800
+                    ],
+                    "targeting": "clampedArea",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraQSpell",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 0.6,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SyndraW",
+            "name": "قوة الإرادة",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 المانا",
+            "range": [
+                925
+            ],
+            "summary": "تلتقط سيندرا وترمي كرة مظلمة أو تابعًا معاديًا لتلحق ضرر السحر وتبطئ سرعة حركة الأعداء.",
+            "description": "تمسك سيندرا كرة مظلمة أو تابع معادٍ أو وحش غير ملحمي. تقوم بسحب ما تمسكه معها ويمكنها إعادة الإلقاء لمدة تصل إلى 5 ثوانٍ.\nإعادة الإلقاء: تقذفه سيندرا، وتلحق 70/100/130/160/190 (+65% قوة القدرة) ضرر سحر و تبطئ بمقدار 25% لمدة @f2@ ثانية.\n60 شظايا الغضب: تلحق هذه القدرة قدرًا إضافيًا من 12% (+2% / 100 قوة القدرة) الضرر الحقيقي.",
+            "details": "وإذا لم يتم اختيار أي هدف، تمسك بأقرب كرة مظلمة.\nيمكن إلقاء هذه القدرة أثناء الحركة.",
+            "markup": "تمسك سيندرا <keywordMajor>كرة مظلمة</keywordMajor> أو تابع معادٍ أو وحش غير ملحمي. تقوم بسحب ما تمسكه معها ويمكنها <recast>إعادة الإلقاء</recast> لمدة تصل إلى 5 ثوانٍ.<br><br><recast>إعادة الإلقاء</recast>: تقذفه سيندرا، وتلحق <magicDamage><number of=\"ThrowDamage\">70/100/130/160/190 (+65% قوة القدرة)</number> ضرر سحر</magicDamage> و <status>تبطئ</status> بمقدار <number of=\"TotalSlowAmount\" unit=\"%\">25%</number> لمدة @f2@ ثانية.<br><br><evolve><number of=\"SyndraPassive:WUpgradeThreshold\">60</number> شظايا الغضب</evolve>: تلحق هذه القدرة قدرًا إضافيًا من <trueDamage><number of=\"TOOLTIPONLYPassiveBonusPercent\" times=\"100\" unit=\"%\">12% (+2% / 100 قوة القدرة)</number> الضرر الحقيقي</trueDamage>.<br>",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "BaseSlow": [
+                    25
+                ],
+                "ExtraSpherePickupRadius": [
+                    450
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveBonusDamage": {
+                    "text": "8.4/12/15.6/19.2/22.8 (+9.2/9.8/10.4/11/11.6% قوة القدرة) (+0.013% قوة القدرة × قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                8.4,
+                                12,
+                                15.6,
+                                19.2,
+                                22.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9.2/9.8/10.4/11/11.6% قوة القدرة",
+                            "values": [
+                                0.092,
+                                0.098,
+                                0.104,
+                                0.11,
+                                0.116
+                            ]
+                        },
+                        {
+                            "by": "ap*ap",
+                            "text": "0.013% قوة القدرة × قوة القدرة",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:WUpgradeThreshold": {
+                    "text": "60",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TOOLTIPONLYPassiveBonusPercent": {
+                    "text": "12% (+2% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 قوة القدرة",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "ThrowDamage": {
+                    "text": "70/100/130/160/190 (+65% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% قوة القدرة",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraWCDTimer",
+                    "speed": 100,
+                    "width": 120,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "SyndraWCast",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "SyndraWDebuff",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SyndraE",
+            "name": "تفريق الضعفاء",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                650
+            ],
+            "summary": "تطيح سيندرا بالأعداء والكرات المظلمة إلى الخلف ملحقةً ضرر سحر. يصبح الأعداء المصابون بالكرات المظلمة مصعوقين.",
+            "description": "تطلق سيندرا موجة من القوة، و تطيح إلى الخلف الأعداء و الكرات المظلمة وتلحق 60/95/130/165/200 (+60% قوة القدرة) من ضرر السحر.إن\nالكرات المظلمة التي يتم دفعها تصعق الأعداء لمدة 1.25 ثانية وتلحق 60/95/130/165/200 (+60% قوة القدرة) من ضرر السحر.\n80 شظايا الغضب: يتم زيادة نطاق هذه القدرة و تبطئ الأعداء بنسبة 70% لمدة 1.25 ثانية.",
+            "details": "يمكن للأعداء تلقي الضرر وأن تتم الإطاحة بهم إلى الخلف بسبب هذه القدرة مرة واحدة فقط لكل إلقاء.",
+            "markup": "تطلق سيندرا موجة من القوة، و <status>تطيح إلى الخلف</status> الأعداء و <keywordMajor>الكرات المظلمة</keywordMajor> وتلحق <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% قوة القدرة)</number> من ضرر السحر</magicDamage>.إن <br><br><keywordMajor>الكرات المظلمة</keywordMajor> التي يتم دفعها <status>تصعق</status> الأعداء لمدة <number of=\"StunDuration\">1.25</number> ثانية وتلحق <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% قوة القدرة)</number> من ضرر السحر</magicDamage>.<br><br><evolve><number of=\"SyndraPassive:EUpgradeThreshold\">80</number> شظايا الغضب</evolve>: يتم زيادة نطاق هذه القدرة و <status>تبطئ</status> الأعداء بنسبة <status><number of=\"UpgradedSlowAmount\" times=\"100\" unit=\"%\">70%</number></status> لمدة <number of=\"UpgradedSlowDuration\">1.25</number> ثانية.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "ConeAngle": [
+                    56
+                ],
+                "StunDuration": [
+                    1.25
+                ],
+                "UpgradedConeAngle": [
+                    84
+                ],
+                "UpgradedSlowAmount": [
+                    0.7
+                ],
+                "UpgradedSlowDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:EUpgradeThreshold": {
+                    "text": "80",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SyndraE5Sound",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEDebuff",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile2",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile3",
+                    "speed": 1100,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraESound",
+                    "speed": 1500,
+                    "width": 300,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraESphereMissile",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SyndraR",
+            "name": "القوة المنفلتة",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                675
+            ],
+            "summary": "تقصف سيندرا بطلًا معاديًا بكل ما لديها من الكرات المظلمة.",
+            "description": "تأثير كامن: تكسب قدرة الكرة المظلمة 10 تسارع قدرة إضافي لكل تصنيف من القوة المنفلتة.\nتعتمد سيندرا على قوتها الكارثية الكاملة، وتطلق الكرات المظلمة الثلاث التي تدور حولها بالإضافة إلى ما يصل إلى 4 أخرى قريبة على بطل معادٍ. تلحق كل كرة مظلمة 80/120/160 (+20% قوة القدرة) ضرر سحر (بحد أقصى 560/840/1120 (+140% قوة القدرة) ضرر سحر).\n100 شظايا الغضب: تجهز هذه القدرة على الأعداء الذين تقل صحتهم عن 15%.",
+            "markup": "<spellPassive>تأثير كامن</spellPassive>: تكسب قدرة <spellName>الكرة المظلمة</spellName> <number of=\"QHastePerRank\">10</number> تسارع قدرة إضافي لكل تصنيف من <spellName>القوة المنفلتة</spellName>.<br><br>تعتمد سيندرا على قوتها الكارثية الكاملة، وتطلق <keywordMajor>الكرات المظلمة</keywordMajor> الثلاث التي تدور حولها بالإضافة إلى ما يصل إلى 4 أخرى قريبة على بطل معادٍ. تلحق كل <keywordMajor>كرة مظلمة</keywordMajor> <magicDamage><number of=\"DamageCalc\">80/120/160 (+20% قوة القدرة)</number> ضرر سحر</magicDamage> (بحد أقصى <magicDamage><number of=\"MaxDamageCalc\">560/840/1120 (+140% قوة القدرة)</number> ضرر سحر</magicDamage>).<br><br><evolve><number of=\"SyndraPassive:RUpgradeThreshold\">100</number> شظايا الغضب</evolve>: <danger>تجهز</danger> هذه القدرة على الأعداء الذين تقل صحتهم عن <number of=\"UpgradeExecuteThreshold\" times=\"100\" unit=\"%\">15%</number>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "تسارع قدرة الكرة المظلمة",
+                    "text": "10/20/30"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "DamagePerSphere": [
+                    80,
+                    120,
+                    160
+                ],
+                "MaxSpheresToUse": [
+                    7
+                ],
+                "MinSpheresToUse": [
+                    3
+                ],
+                "QHastePerRank": [
+                    10
+                ],
+                "TOOLTIPONLYTotalQHaste": [
+                    10,
+                    20,
+                    30
+                ],
+                "UpgradeExecuteThreshold": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160 (+20% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% قوة القدرة",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "560/840/1120 (+140% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                560,
+                                840,
+                                1120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "140% قوة القدرة",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageCalc": {
+                    "text": "240/360/480 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                360,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:RUpgradeThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraRSpell",
+                    "movement": "accelerating",
+                    "speed": 1,
+                    "minSpeed": 1,
+                    "maxSpeed": 10000,
+                    "acceleration": 7500,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "دفقات ضرر",
+        "بعيد المدى"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03478
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SyndraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SyndraCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "SyndraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

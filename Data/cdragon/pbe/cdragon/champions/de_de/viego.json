@@ -1,0 +1,1001 @@
+{
+    "id": 234,
+    "alias": "Viego",
+    "name": "Viego",
+    "title": "der gestürzte König",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/234.png",
+    "stats": {
+        "acquisitionRange": 775,
+        "armor": 34,
+        "armorPerLevel": 4.6,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4,
+        "attackRange": 200,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViegoPassive",
+            "name": "Verfügung des Herrschers",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_passive.png",
+            "ranks": 1,
+            "summary": "Mit Viegos Hilfe getötete Gegner werden zu Geistern. Greift er einen Geist an, übernimmt er vorübergehend die Kontrolle über den Körper des Gegners, heilt sich um einen Prozentsatz des maximalen Lebens des Ziels und erhält Zugriff auf dessen Grundfähigkeiten und Gegenstände. Er ersetzt die ultimative Fähigkeit seines Opfers mit einer kostenlosen Aktivierung seiner eigenen.",
+            "description": "Wenn ein gegnerischer Champion innerhalb von 3 Sekunden stirbt, nachdem er von Viego getroffen wurde, wird seine Seele zu einem Geist. Viego kann Geister angreifen, um von ihnen Besitz zu ergreifen, wodurch er Leben in Höhe von 2% (+2% / 100 AP) (+2.5% / 100 zusätzlicher Angriffsschaden) (+5% × zusätzliches Angriffstempo) (+0.4% / 100 zusätzliches Leben) des max. Lebens des Gegners wiederherstellt und 10 Sekunden lang Zugriff auf ihre Fähigkeiten (außer der ultimativen), Angriffe und Gegenstände erhält. Während dieser Zeit ersetzt er die ultimative Fähigkeit des Champions mit einer kostenlosen Aktivierung seiner eigenen und erhält 10% Lauftempo, wenn er sich auf gegnerische Champions zubewegt.",
+            "details": "Viego behält seine Beschwörerzauber, Runen und Schmuckstücke, während er von einem Gegner Besitz ergriffen hat, und kann keine aktiven oder Verbrauchsgegenstände verwenden. Die Abklingzeiten für passive Gegenstände werden über die Besitzergreifungen verteilt.",
+            "markup": "Wenn ein gegnerischer Champion innerhalb von <number of=\"TakedownWindow\">3</number> Sekunden stirbt, nachdem er von Viego getroffen wurde, wird seine Seele zu einem Geist. Viego kann Geister angreifen, um von ihnen <keywordMajor>Besitz zu ergreifen</keywordMajor>, wodurch er <healing>Leben in Höhe von <number of=\"PercentHealthHeal\" unit=\"%\">2% (+2% / 100 AP) (+2.5% / 100 zusätzlicher Angriffsschaden) (+5% × zusätzliches Angriffstempo) (+0.4% / 100 zusätzliches Leben)</number></healing> des max. Lebens des Gegners wiederherstellt und <number of=\"TransformDuration\">10</number> Sekunden lang Zugriff auf ihre Fähigkeiten (außer der ultimativen), Angriffe und Gegenstände erhält. Während dieser Zeit ersetzt er die ultimative Fähigkeit des Champions mit einer kostenlosen Aktivierung seiner eigenen und erhält <speed><number of=\"MoveSpeedPercent\" times=\"100\" unit=\"%\">10%</number> Lauftempo</speed>, wenn er sich auf gegnerische Champions zubewegt.",
+            "values": {
+                "BaseHealPercent": [
+                    2
+                ],
+                "InvulnTimeWhileAttackingSoul": [
+                    1
+                ],
+                "MoveSpeedPercent": [
+                    0.1
+                ],
+                "SoulDuration": [
+                    8
+                ],
+                "TakedownWindow": [
+                    3
+                ],
+                "TransformDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PercentHealthHeal": {
+                    "text": "2 (+2% AP) (+2.5% zusätzlicher Angriffsschaden) (+5 × zusätzliches Angriffstempo) (+0.4% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% AP",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "5 × zusätzliches Angriffstempo",
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% zusätzliches Leben",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViegoQ",
+            "name": "Klinge des gestürzten Königs",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                600
+            ],
+            "summary": "Viegos Geisterklinge verursacht passiv bei einem Treffer einen Prozentsatz des aktuellen Lebens als zusätzlichen Schaden. Außerdem trifft er Gegner doppelt, die er kürzlich mit einer Fähigkeit getroffen hat, und raubt ihnen Leben.\nViego kann diese Fähigkeit aktivieren, um seinen Zweihänder nach vorne zu stoßen und Gegner vor ihm aufzuspießen.",
+            "description": "Passiv: Viegos Angriffe verursachen zusätzlich normalen Schaden in Höhe von 2/3/4/5/6% des aktuellen Lebens. Wenn er einem Gegner kürzlich mit einer Fähigkeit Schaden zugefügt hat, trifft sein erster Angriff ein zweites Mal, verursacht 20% AD (+15% AP) normalen Schaden und heilt Viego in Höhe von 150% des verursachten Schadens. Diese Boni bleiben erhalten, während er von einem Gegner Besitz ergreift.\nAktiv: Viego schlägt nach vorn zu und verursacht 25/40/55/70/85 (+70% AD) (+15/24/33/42/51 × Chance auf kritische Treffer) (+42% AD × Chance auf kritische Treffer) normalen Schaden.",
+            "details": "Der zweite Schlag kann kritisch treffen und löst Treffereffekte aus, solange er nicht von einem Champion Besitz ergriffen hat. Die Heilung wird gegen Dschungelmonster auf 125% und gegen Vasallen auf 100% verringert.\nDer zusätzliche Trefferschaden kann kritischen Schaden in Höhe von 3.4/5.1/6.8/8.5/10.2% des aktuellen Lebens verursachen und verursacht mindestens 10/15/20/25/30 Schaden. Dschungelmonster erleiden maximal 80 Schaden.\nDie Ausführungsdauer dieser Fähigkeit verringert sich mit dem Angriffstempo. Der Schaden skaliert mit einer Effektivität von 60% mit der Chance auf kritische Treffer und dem kritischen Schaden.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Viegos Angriffe verursachen zusätzlich <physicalDamage>normalen Schaden</physicalDamage> in Höhe von <number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> des aktuellen Lebens. Wenn er einem Gegner kürzlich mit einer Fähigkeit Schaden zugefügt hat, trifft sein erster Angriff ein zweites Mal, verursacht <physicalDamage><number of=\"SecondAttackDamage\">20% AD (+15% AP)</number> normalen Schaden</physicalDamage> und heilt Viego in Höhe von <healing><number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> des verursachten Schadens</healing>. Diese Boni bleiben erhalten, während er von einem Gegner <keywordMajor>Besitz ergreift</keywordMajor>.<br><br><spellActive>Aktiv: </spellActive>Viego schlägt nach vorn zu und verursacht <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% AD) (+15/24/33/42/51 × Chance auf kritische Treffer) (+42% AD × Chance auf kritische Treffer)</number> normalen Schaden</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Aktuelles Leben %",
+                    "text": "2/3/4/5/6%"
+                },
+                {
+                    "name": "Aktueller Mindestschaden (Leben)",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    0.7
+                ],
+                "ActiveCritMod": [
+                    0.6
+                ],
+                "BonusDamageVsMonsters": [
+                    0
+                ],
+                "Damage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "HealModVsChamps": [
+                    1.5
+                ],
+                "HealModVsMinions": [
+                    1
+                ],
+                "HealModVsMonsters": [
+                    1.25
+                ],
+                "HealthCritMod": [
+                    0.7
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MinDamageOnHit": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MonsterCapOnHit": [
+                    80
+                ],
+                "PercentHealthOnHit": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "RectangleRange": [
+                    600
+                ],
+                "RectangleWidth": [
+                    125
+                ],
+                "SecondAttackAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "HealthCritDamage": {
+                    "text": "3.4/5.1/6.8/8.5/10.2%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.006,
+                                0.009,
+                                0.012,
+                                0.015,
+                                0.018
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.8/4.2/5.6/7/8.4%",
+                            "values": [
+                                0.014,
+                                0.021,
+                                0.028,
+                                0.035,
+                                0.042
+                            ]
+                        }
+                    ]
+                },
+                "SecondAttackDamage": {
+                    "text": "20% AD (+15% AP)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% AD",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+70% AD) (+15/24/33/42/51 × Chance auf kritische Treffer) (+42% AD × Chance auf kritische Treffer)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% AD",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-42% AD × Chance auf kritische Treffer",
+                            "values": [
+                                -0.42
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "84% AD × Chance auf kritische Treffer",
+                            "values": [
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-15/-24/-33/-42/-51 × Chance auf kritische Treffer",
+                            "values": [
+                                -15,
+                                -24,
+                                -33,
+                                -42,
+                                -51
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "30/48/66/84/102 × Chance auf kritische Treffer",
+                            "values": [
+                                15,
+                                24,
+                                33,
+                                42,
+                                51
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealthOnHit": {
+                    "text": "2/3/4/5/6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondAttackAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "SecondAttackDamage": {
+                            "text": "20% AD (+30% AP)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "20% AD",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Viegos Angriffe verursachen zusätzlich normalen Schaden in Höhe von 2/3/4/5/6% des aktuellen Lebens. Wenn er einem Gegner kürzlich mit einer Fähigkeit Schaden zugefügt hat, trifft sein erster Angriff ein zweites Mal, verursacht 20% AD (+30% AP) normalen Schaden und heilt Viego in Höhe von 150% des verursachten Schadens. Diese Boni bleiben erhalten, während er von einem Gegner Besitz ergreift.\nAktiv: Viego schlägt nach vorn zu und verursacht 25/40/55/70/85 (+70% AD) (+15/24/33/42/51 × Chance auf kritische Treffer) (+42% AD × Chance auf kritische Treffer) normalen Schaden.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Viegos Angriffe verursachen zusätzlich <physicalDamage>normalen Schaden</physicalDamage> in Höhe von <number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> des aktuellen Lebens. Wenn er einem Gegner kürzlich mit einer Fähigkeit Schaden zugefügt hat, trifft sein erster Angriff ein zweites Mal, verursacht <physicalDamage><number of=\"SecondAttackDamage\">20% AD (+30% AP)</number> normalen Schaden</physicalDamage> und heilt Viego in Höhe von <healing><number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> des verursachten Schadens</healing>. Diese Boni bleiben erhalten, während er von einem Gegner <keywordMajor>Besitz ergreift</keywordMajor>.<br><br><spellActive>Aktiv: </spellActive>Viego schlägt nach vorn zu und verursacht <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% AD) (+15/24/33/42/51 × Chance auf kritische Treffer) (+42% AD × Chance auf kritische Treffer)</number> normalen Schaden</physicalDamage>."
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViegoW",
+            "name": "Spektralschleier",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Keine Kosten",
+            "summary": "Viego sammelt sich, springt dann nach vorn und entfesselt eine Kugel aus konzentriertem schwarzen Nebel, die den ersten getroffenen Gegner betäubt.",
+            "description": "Aufladungsbeginn: Viego zieht den Nebel zu sich und verlangsamt sich dabei selbst um 10%.\nLoslassen: Viego springt nach vorn und entfesselt den gesammelten Nebel. Er verursacht 80/135/190/245/300 (+100% AP) magischen Schaden und betäubt den ersten getroffenen Gegner abhängig von der Aufladungsdauer zwischen 0.25 und 1.25 Sekunden lang.",
+            "details": "Die Abklingzeit dieser Fähigkeit wird auf 3 Sekunde(n) gesetzt, wenn sie unterbrochen wird.",
+            "markup": "<charge>Aufladungsbeginn:</charge> Viego zieht den Nebel zu sich und <status>verlangsamt</status> sich dabei selbst um <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>Loslassen:</release> Viego springt nach vorn und entfesselt den gesammelten Nebel. Er verursacht <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+100% AP)</number> magischen Schaden</magicDamage> und <status>betäubt</status> den ersten getroffenen Gegner abhängig von der Aufladungsdauer zwischen <number of=\"StunDuration\">0.25</number> und <number of=\"MaxStunTT\">1.25</number> Sekunden lang.<br>",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "CDWheninterrupted": [
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DashDistance": [
+                    300
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "MaxBonusMissileRange": [
+                    400
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxStunTT": [
+                    1.25
+                ],
+                "MinMissileRange": [
+                    500
+                ],
+                "SelfSlowPercent": [
+                    0.1
+                ],
+                "StunDuration": [
+                    0.25
+                ],
+                "StunMultPercent": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/135/190/245/300 (+150% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        135,
+                                        190,
+                                        245,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% AP",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Aufladungsbeginn: Viego zieht den Nebel zu sich und verlangsamt sich dabei selbst um 10%.\nLoslassen: Viego springt nach vorn und entfesselt den gesammelten Nebel. Er verursacht 80/135/190/245/300 (+150% AP) magischen Schaden und betäubt den ersten getroffenen Gegner abhängig von der Aufladungsdauer zwischen 0.25 und 1.25 Sekunden lang.",
+                    "markup": "<charge>Aufladungsbeginn:</charge> Viego zieht den Nebel zu sich und <status>verlangsamt</status> sich dabei selbst um <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>Loslassen:</release> Viego springt nach vorn und entfesselt den gesammelten Nebel. Er verursacht <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+150% AP)</number> magischen Schaden</magicDamage> und <status>betäubt</status> den ersten getroffenen Gegner abhängig von der Aufladungsdauer zwischen <number of=\"StunDuration\">0.25</number> und <number of=\"MaxStunTT\">1.25</number> Sekunden lang.<br>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "ViegoWMis",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViegoE",
+            "name": "Pfad des Leids",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                750
+            ],
+            "summary": "Viego befiehlt dem schwarzen Nebel, einen Teil des Terrains heimzusuchen und einzuhüllen. Viego kann sich im Nebel als Geist verstecken, um Camouflage, Lauftempo und Angriffstempo zu erhalten.",
+            "description": "Viego sendet einen Spukgeist aus, der das erste getroffene Terrain heimsucht und es 8 Sekunden lang in Nebel hüllt. Viego erhält Camouflage, 25/27.5/30/32.5/35% (+4% / 100 AP) Lauftempo und 30/35/40/45/50% Angriffstempo, während er sich im Nebel befindet.",
+            "details": "Camouflierte Einheiten können nicht gesehen werden, solange sich kein gegnerischer Champion innerhalb ihres Detektionsradius befindet.\nViego wird 0.6 Sekunden lang aufgedeckt, wenn er angreift oder eine Fähigkeit einsetzt.",
+            "markup": "Viego sendet einen Spukgeist aus, der das erste getroffene Terrain heimsucht und es <number of=\"MistDuration\">8</number> Sekunden lang in Nebel hüllt. Viego erhält <keywordStealth>Camouflage</keywordStealth>, <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+4% / 100 AP)</number> Lauftempo</speed> und <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> Angriffstempo</attackSpeed>, während er sich im Nebel befindet.",
+            "levelUp": [
+                {
+                    "name": "Lauftempo",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Angriffstempo",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "CamoRadius": [
+                    450
+                ],
+                "MSAPRatio": [
+                    0.0004
+                ],
+                "MistDuration": [
+                    8
+                ],
+                "MoveSpeed": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "RestealthTime": [
+                    0.6
+                ],
+                "RestealthTimeAfterHittingLargeMonster": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalMovespeed": {
+                    "text": "25/27.5/30/32.5/35% (+4% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.275,
+                                0.3,
+                                0.325,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 AP",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSAPRatio": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMovespeed": {
+                            "text": "25/27.5/30/32.5/35% (+5% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 AP",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Viego sendet einen Spukgeist aus, der das erste getroffene Terrain heimsucht und es 8 Sekunden lang in Nebel hüllt. Viego erhält Camouflage, 25/27.5/30/32.5/35% (+5% / 100 AP) Lauftempo und 30/35/40/45/50% Angriffstempo, während er sich im Nebel befindet.",
+                    "markup": "Viego sendet einen Spukgeist aus, der das erste getroffene Terrain heimsucht und es <number of=\"MistDuration\">8</number> Sekunden lang in Nebel hüllt. Viego erhält <keywordStealth>Camouflage</keywordStealth>, <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+5% / 100 AP)</number> Lauftempo</speed> und <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> Angriffstempo</attackSpeed>, während er sich im Nebel befindet."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ViegoEMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        775
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMis",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwise",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwiseHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViegoR",
+            "name": "Herzensbrecher",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                500
+            ],
+            "summary": "Viego teleportiert sich an einen nahegelegenen Ort. Bei seiner Ankunft exekutiert er einen gegnerischen Champion und löst eine zerstörerische Schockwelle aus, die andere Gegner wegstößt.",
+            "description": "Viego entledigt sich jeglicher Seelen, falls er aktuell von einer Besitz ergriffen hat, und teleportiert sich über eine kurze Distanz. Bei der Ankunft greift er den Champion mit dem niedrigsten prozentualen Leben an, verlangsamt ihn kurzzeitig um 99% und fügt ihm normalen Schaden in Höhe von 120% AD (+84% AD × Chance auf kritische Treffer) + 12/16/20% (+5% / 100 zusätzlicher Angriffsschaden) des fehlenden Lebens zu. Andere Gegner in der Nähe werden zurückgestoßen und erleiden 120% AD (+84% AD × Chance auf kritische Treffer) normalen Schaden.",
+            "details": "Diese Fähigkeit löst am Primärziel Treffereffekte und an allen anderen Zielen Zaubereffekte aus.\nDer Schaden skaliert mit einer Effektivität von 70% mit der Chance auf kritische Treffer und dem kritischen Schaden.",
+            "markup": "Viego entledigt sich jeglicher Seelen, falls er aktuell von einer <keywordMajor>Besitz ergriffen</keywordMajor> hat, und teleportiert sich über eine kurze Distanz. Bei der Ankunft greift er den Champion mit dem niedrigsten prozentualen Leben an, <status>verlangsamt</status> ihn kurzzeitig um <number of=\"SlowPercent\" times=\"100\" unit=\"%\">99%</number> und fügt ihm <physicalDamage>normalen Schaden</physicalDamage> in Höhe von <number of=\"TotalDamage\">120% AD (+84% AD × Chance auf kritische Treffer)</number> + <number of=\"TotalPercentHealth\" unit=\"%\">12/16/20% (+5% / 100 zusätzlicher Angriffsschaden)</number> des fehlenden Lebens zu. Andere Gegner in der Nähe werden <status>zurückgestoßen</status> und erleiden <physicalDamage><number of=\"TotalDamage\">120% AD (+84% AD × Chance auf kritische Treffer)</number> normalen Schaden</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden abhängig vom fehlenden Leben",
+                    "text": "12/16/20%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "CritMod": [
+                    0.7
+                ],
+                "KnockbackBonusRange": [
+                    100
+                ],
+                "KnockbackGravity": [
+                    15
+                ],
+                "KnockbackSpeed": [
+                    1000
+                ],
+                "LockoutTime": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    12,
+                    16,
+                    20
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120% AD (+84% AD × Chance auf kritische Treffer)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-84% AD × Chance auf kritische Treffer",
+                            "values": [
+                                -0.84
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "168% AD × Chance auf kritische Treffer",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "12/16/20 (+5% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                16,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6666667,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Gestaltwandler",
+        "Duellant"
+    ],
+    "since": "11.2",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.04173
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViegoBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

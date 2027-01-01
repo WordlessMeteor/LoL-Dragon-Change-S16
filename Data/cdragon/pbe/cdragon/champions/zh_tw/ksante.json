@@ -1,0 +1,1321 @@
+{
+    "id": 897,
+    "alias": "KSante",
+    "name": "卡桑帝",
+    "title": "納祖瑪之傲",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/897.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 625,
+        "healthPerLevel": 120,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 30,
+        "magicResistPerLevel": 2.1,
+        "mana": 320,
+        "manaPerLevel": 60,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 225,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KSanteP",
+            "name": "無畏本能",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_p.png",
+            "ranks": 1,
+            "summary": "卡桑帝的技能會標記目標，使他的下一次普攻對其造成更多傷害。\n在「拼死一搏」狀態時，卡桑帝的所有普攻跟技能將造成更多傷害。",
+            "description": "卡桑帝的傷害性技能命中時會標記敵軍，對被標記的敵軍進行普攻會造成12外加1–2% (等級 1–18)最大生命的物理傷害並消耗標記。\n拼死一搏：卡桑帝的普攻、技能，以及被動額外造成1% (+1% / 100 額外物理防禦) (+1% / 100 額外魔法防禦)最大生命的物理傷害。",
+            "details": "對士兵最小傷害為15-100 (取決於等級)。\n對野怪最大傷害為20-105 (取決於等級)。",
+            "markup": "卡桑帝的傷害性技能命中時會標記敵軍，對被標記的敵軍進行普攻會造成<physicalDamage><number of=\"FlatDamage\">12</number>外加<number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">1–2% (等級 1–18)</number>最大生命的物理傷害</physicalDamage>並消耗標記。<br><br><keywordMajor>拼死一搏</keywordMajor>：卡桑帝的普攻、技能，以及被動額外造成<number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1% (+1% / 100 額外物理防禦) (+1% / 100 額外魔法防禦)</number>最大生命的物理傷害。",
+            "values": {
+                "ArmorMRMultiplier": [
+                    0.002
+                ],
+                "BonusRange": [
+                    0
+                ],
+                "FlatDamage": [
+                    12
+                ],
+                "MarkDamagePercentMax": [
+                    0.02
+                ],
+                "MarkDamagePercentMin": [
+                    0.01
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamagePercentBase": [
+                    0.01
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0001
+                ],
+                "PassiveStartingDamage": [
+                    0.0035
+                ],
+                "RecoveryPercent": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamagePercent": {
+                    "text": "1% (+1% / 100 額外物理防禦) (+1% / 100 額外魔法防禦)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "1% / 100 額外物理防禦",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "1% / 100 額外魔法防禦",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamage": {
+                    "text": "1–2% (等級 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0105882,
+                                0.0111765,
+                                0.0117647,
+                                0.0123529,
+                                0.0129412,
+                                0.0135294,
+                                0.0141176,
+                                0.0147059,
+                                0.0152941,
+                                0.0158824,
+                                0.0164706,
+                                0.0170588,
+                                0.0176471,
+                                0.0182353,
+                                0.0188235,
+                                0.0194118,
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{281dd874}": {
+                    "text": "10/13/16/19% (等級 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.19,
+                                0.19,
+                                0.19
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MarkDamagePercentMax": [
+                            0.03
+                        ],
+                        "MarkDamagePercentMin": [
+                            0.02
+                        ],
+                        "MaxHealthDamagePercentBase": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthDamagePercent": {
+                            "text": "1.5% (+1% / 100 額外物理防禦) (+1% / 100 額外魔法防禦)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "1% / 100 額外物理防禦",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "1% / 100 額外魔法防禦",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthDamage": {
+                            "text": "2–3% (等級 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.02,
+                                        0.0205882,
+                                        0.0211765,
+                                        0.0217647,
+                                        0.0223529,
+                                        0.0229412,
+                                        0.0235294,
+                                        0.0241176,
+                                        0.0247059,
+                                        0.0252941,
+                                        0.0258824,
+                                        0.0264706,
+                                        0.0270588,
+                                        0.0276471,
+                                        0.0282353,
+                                        0.0288235,
+                                        0.0294118,
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "卡桑帝的傷害性技能命中時會標記敵軍，對被標記的敵軍進行普攻會造成12外加2–3% (等級 1–18)最大生命的物理傷害並消耗標記。\n拼死一搏：卡桑帝的普攻、技能，以及被動額外造成1.5% (+1% / 100 額外物理防禦) (+1% / 100 額外魔法防禦)最大生命的物理傷害。",
+                    "markup": "卡桑帝的傷害性技能命中時會標記敵軍，對被標記的敵軍進行普攻會造成<physicalDamage><number of=\"FlatDamage\">12</number>外加<number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">2–3% (等級 1–18)</number>最大生命的物理傷害</physicalDamage>並消耗標記。<br><br><keywordMajor>拼死一搏</keywordMajor>：卡桑帝的普攻、技能，以及被動額外造成<number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1.5% (+1% / 100 額外物理防禦) (+1% / 100 額外魔法防禦)</number>最大生命的物理傷害。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KSanteQ",
+            "name": "恩屠浮強擊",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 魔力",
+            "range": [
+                450
+            ],
+            "summary": "卡桑帝猛擊，對短距離直線上的敵軍造成傷害與緩速。\n命中時，賦予1層恩屠浮強擊。堆滿2層時，卡桑帝打出一道衝擊波將敵軍往回拉曳。\n在「拼死一搏」狀態時，將縮短冷卻時間。",
+            "description": "卡桑帝利用武器猛擊，造成70/100/130/160/190 (+40% 額外物理防禦) (+40% 額外魔法防禦)物理傷害，並緩速敵軍80%，持續0.5秒。若命中敵軍，則卡桑帝會獲得1層恩屠浮強擊，持續6秒。堆滿2層時，卡桑帝將改為打出一道衝擊波，暈眩並拉曳敵軍1秒。\n拼死一搏：此技能的冷卻時間縮短33.33%。",
+            "details": "根據額外物理防禦和魔法防禦縮短的冷卻時間及施放時間：@f2@ / 120。",
+            "markup": "卡桑帝利用武器猛擊，造成<physicalDamage><number of=\"BaseDamage\">70/100/130/160/190 (+40% 額外物理防禦) (+40% 額外魔法防禦)</number>物理傷害</physicalDamage>，並<status>緩速</status>敵軍<number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number>，持續<number of=\"SlowDuration\">0.5</number>秒。若命中敵軍，則卡桑帝會獲得1層恩屠浮強擊，持續<number of=\"RecastWindow\">6</number>秒。堆滿2層時，卡桑帝將改為打出一道衝擊波，<status>暈眩</status>並<status>拉曳</status>敵軍<number of=\"StunDuration\">1</number>秒。<br><br><keywordMajor>拼死一搏：</keywordMajor>此技能的冷卻時間縮短<number of=\"RCooldownReduction\" times=\"100\" unit=\"%\">33.33%</number>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseCD": [
+                    3.5
+                ],
+                "CAST_TIME_AND_COOLDOWN": [
+                    0
+                ],
+                "DefenseCapforCooldown": [
+                    120
+                ],
+                "FlatDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "KnockGrav": [
+                    30
+                ],
+                "KnockupDuration": [
+                    0.65
+                ],
+                "LifetimeMax": [
+                    0.45
+                ],
+                "MaxCastTime": [
+                    0.45
+                ],
+                "MinCD": [
+                    2
+                ],
+                "MinCastTime": [
+                    0.35
+                ],
+                "MinCastTimeQ3": [
+                    0.35
+                ],
+                "MissileOffset": [
+                    0
+                ],
+                "PullDistance": [
+                    300
+                ],
+                "PullDistanceMax": [
+                    400
+                ],
+                "PullDistanceMin": [
+                    100
+                ],
+                "PullSpeed": [
+                    500
+                ],
+                "PullSpeedMax": [
+                    600
+                ],
+                "PullSpeedMin": [
+                    110
+                ],
+                "Q3_VARS": [
+                    0
+                ],
+                "RCooldownReduction": [
+                    0.33333
+                ],
+                "Range": [
+                    700
+                ],
+                "RecastLockoutAO": [
+                    1.25
+                ],
+                "RecastWindow": [
+                    6
+                ],
+                "RectangleLength": [
+                    465
+                ],
+                "RectangleWidth": [
+                    100
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "70/100/130/160/190 (+40% 額外物理防禦) (+40% 額外魔法防禦)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "40% 額外物理防禦",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "40% 額外魔法防禦",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{9c9367bc}": {
+                    "text": "2/層",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "2/層",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseCD": [
+                            2.75
+                        ],
+                        "FlatDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "40/80/120/160/200 (+40% 額外物理防禦) (+40% 額外魔法防禦)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "40% 額外物理防禦",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "40% 額外魔法防禦",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "卡桑帝利用武器猛擊，造成40/80/120/160/200 (+40% 額外物理防禦) (+40% 額外魔法防禦)物理傷害，並緩速敵軍80%，持續0.5秒。若命中敵軍，則卡桑帝會獲得1層恩屠浮強擊，持續6秒。堆滿2層時，卡桑帝將改為打出一道衝擊波，暈眩並拉曳敵軍1秒。\n拼死一搏：此技能的冷卻時間縮短33.33%。",
+                    "markup": "卡桑帝利用武器猛擊，造成<physicalDamage><number of=\"BaseDamage\">40/80/120/160/200 (+40% 額外物理防禦) (+40% 額外魔法防禦)</number>物理傷害</physicalDamage>，並<status>緩速</status>敵軍<number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number>，持續<number of=\"SlowDuration\">0.5</number>秒。若命中敵軍，則卡桑帝會獲得1層恩屠浮強擊，持續<number of=\"RecastWindow\">6</number>秒。堆滿2層時，卡桑帝將改為打出一道衝擊波，<status>暈眩</status>並<status>拉曳</status>敵軍<number of=\"StunDuration\">1</number>秒。<br><br><keywordMajor>拼死一搏：</keywordMajor>此技能的冷卻時間縮短<number of=\"RCooldownReduction\" times=\"100\" unit=\"%\">33.33%</number>。"
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "KSanteQ3Missile",
+                    "speed": 1600,
+                    "width": 70,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KSanteW",
+            "name": "開山闢路",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 魔力",
+            "range": [
+                600
+            ],
+            "summary": "卡桑帝開始蓄力，減少所受傷害，接著向前衝刺，擊退並暈眩敵軍。\n在「拼死一搏」狀態時，造成的傷害提升，但不會再造成擊退或暈眩效果。",
+            "description": "卡桑帝舉起武器擺出防禦架式，持續0.4-1秒，並進入無法阻擋狀態，使受到的傷害減少25%。接著，卡桑帝向前猛撞，造成45/85/125/165/205 + 8% (+2% / 100 額外物理防禦) (+2% / 100 額外魔法防禦)最大生命的物理傷害。命中的敵軍將被擊退並暈眩，持續0.5-1.75秒(根據蓄力時間而定)。\n拼死一搏：重置冷卻時間。造成額外10-75%真實傷害(根據蓄力時間而定)，傷害減免提升至70%且衝刺速度也會提升，但不再造成擊退或暈眩。",
+            "details": "效果於90%充能時間達到上限。\n對野怪最多可造成180/260/340/420/500傷害。",
+            "markup": "卡桑帝舉起武器擺出防禦架式，持續<number of=\"MinDurationTOOLTIP\">0.4</number>-<number of=\"MaxDuration\">1</number>秒，並進入無法阻擋狀態，使受到的傷害減少<number of=\"DamageReduction\" times=\"100\" unit=\"%\">25%</number>。接著，卡桑帝向前猛撞，造成<physicalDamage><number of=\"BaseDamage\">45/85/125/165/205</number> + <number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 額外物理防禦) (+2% / 100 額外魔法防禦)</number>最大生命的物理傷害</physicalDamage>。命中的敵軍將被<status>擊退</status>並<status>暈眩</status>，持續<number of=\"MinKnockbackDuration\">0.5</number>-<number of=\"MaxKnockbackDuration\">1.75</number>秒(根據蓄力時間而定)。<br><br><keywordMajor>拼死一搏：</keywordMajor>重置冷卻時間。造成額外<number of=\"RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number><trueDamage>真實傷害</trueDamage>(根據蓄力時間而定)，傷害減免提升至<number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number>且衝刺速度也會提升，但不再造成<status>擊退</status>或<status>暈眩</status>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "45/85/125/165/205"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AOMinDurationTOOLTIP": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    45,
+                    85,
+                    125,
+                    165,
+                    205
+                ],
+                "DamageReduction": [
+                    0.25
+                ],
+                "DashSpeedAO": [
+                    1800
+                ],
+                "DashSpeedBase": [
+                    1400
+                ],
+                "HexflashBugfixLockout": [
+                    0.35
+                ],
+                "KnockbackDist": [
+                    125
+                ],
+                "KnockbackDistOnTopOfMod": [
+                    0.6
+                ],
+                "KnockbackSpeed": [
+                    800
+                ],
+                "MaxDashBase": [
+                    450
+                ],
+                "MaxDuration": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0002
+                ],
+                "MaxKnockbackDuration": [
+                    1.75
+                ],
+                "MaxMonsterDamage": [
+                    180,
+                    260,
+                    340,
+                    420,
+                    500
+                ],
+                "MinChargeTime": [
+                    0.4
+                ],
+                "MinDashBase": [
+                    100
+                ],
+                "MinDurationTOOLTIP": [
+                    0.4
+                ],
+                "MinKnockbackDuration": [
+                    0.5
+                ],
+                "MinimumMinionDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "RDamageIncreaseMax": [
+                    0.75
+                ],
+                "RDamageIncreaseMin": [
+                    0.1
+                ],
+                "RDamageReduction": [
+                    0.7
+                ],
+                "TimeToFullCharge": [
+                    0.9
+                ],
+                "VictimDashMod": [
+                    1.3
+                ]
+            },
+            "formulas": {
+                "TotalMaxHealthDamage": {
+                    "text": "8% (+2% / 100 額外物理防禦) (+2% / 100 額外魔法防禦)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "2% / 100 額外物理防禦",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "2% / 100 額外魔法防禦",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "DamageReduction": [
+                            0.45
+                        ]
+                    },
+                    "description": "卡桑帝舉起武器擺出防禦架式，持續0.4-1秒，並進入無法阻擋狀態，使受到的傷害減少45%。接著，卡桑帝向前猛撞，造成45/85/125/165/205 + 8% (+2% / 100 額外物理防禦) (+2% / 100 額外魔法防禦)最大生命的物理傷害。命中的敵軍將被擊退並暈眩，持續0.5-1.75秒(根據蓄力時間而定)。\n拼死一搏：重置冷卻時間。造成額外10-75%真實傷害(根據蓄力時間而定)，傷害減免提升至70%且衝刺速度也會提升，但不再造成擊退或暈眩。",
+                    "markup": "卡桑帝舉起武器擺出防禦架式，持續<number of=\"MinDurationTOOLTIP\">0.4</number>-<number of=\"MaxDuration\">1</number>秒，並進入無法阻擋狀態，使受到的傷害減少<number of=\"DamageReduction\" times=\"100\" unit=\"%\">45%</number>。接著，卡桑帝向前猛撞，造成<physicalDamage><number of=\"BaseDamage\">45/85/125/165/205</number> + <number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 額外物理防禦) (+2% / 100 額外魔法防禦)</number>最大生命的物理傷害</physicalDamage>。命中的敵軍將被<status>擊退</status>並<status>暈眩</status>，持續<number of=\"MinKnockbackDuration\">0.5</number>-<number of=\"MaxKnockbackDuration\">1.75</number>秒(根據蓄力時間而定)。<br><br><keywordMajor>拼死一搏：</keywordMajor>重置冷卻時間。造成額外<number of=\"RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number><trueDamage>真實傷害</trueDamage>(根據蓄力時間而定)，傷害減免提升至<number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number>且衝刺速度也會提升，但不再造成<status>擊退</status>或<status>暈眩</status>。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "castRange": [
+                250
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "KSanteE",
+            "name": "精熟腳步",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 魔力",
+            "range": [
+                525
+            ],
+            "summary": "卡桑帝向前衝刺並獲得護盾。若指定友軍為目標，則卡桑帝衝刺的距離增加，且雙方皆會獲得護盾。\n在「拼死一搏」狀態時，會縮短技能的冷卻時間並提升衝刺的速度。",
+            "description": "卡桑帝衝刺，獲得70/112.5/155/197.5/240 (+13.5% 額外生命)護盾，持續2秒。如果是朝著一名友軍衝刺，則衝刺距離將大幅提升，且該友軍也會獲得護盾。\n拼死一搏：縮短此技能的冷卻時間50%，並提升衝刺速度。",
+            "markup": "卡桑帝衝刺，獲得<shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+13.5% 額外生命)</number>護盾</shield>，持續<number of=\"ShieldDuration\">2</number>秒。如果是朝著一名友軍衝刺，則衝刺距離將大幅提升，且該友軍也會獲得<shield>護盾</shield>。<br><br><keywordMajor>拼死一搏</keywordMajor>：縮短此技能的冷卻時間<number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number>，並提升衝刺速度。",
+            "levelUp": [
+                {
+                    "name": "護盾",
+                    "text": "70/112.5/155/197.5/240"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "AllySpeedAO": [
+                    1400
+                ],
+                "AllySpeedBase": [
+                    1100
+                ],
+                "BASE_FORM": [
+                    0
+                ],
+                "CooldownModAO": [
+                    0.5
+                ],
+                "DashArrivial": [
+                    500
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "FreeTargetRangeAO": [
+                    400
+                ],
+                "FreeTargetRangeBase": [
+                    250
+                ],
+                "FreeTargetSpeedAO": [
+                    1250
+                ],
+                "FreeTargetSpeedBase": [
+                    550
+                ],
+                "ShieldBaseAmountFast": [
+                    70,
+                    112.5,
+                    155,
+                    197.5,
+                    240
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldHealthRatio": [
+                    0.135
+                ],
+                "TargetingForgiveness": [
+                    150
+                ],
+                "ULT_FORM": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/112.5/155/197.5/240 (+13.5% 額外生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                112.5,
+                                155,
+                                197.5,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "13.5% 額外生命",
+                            "values": [
+                                0.135
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% 額外生命)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% 額外生命",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "卡桑帝衝刺，獲得70/112.5/155/197.5/240 (+15% 額外生命)護盾，持續2秒。如果是朝著一名友軍衝刺，則衝刺距離將大幅提升，且該友軍也會獲得護盾。\n拼死一搏：縮短此技能的冷卻時間50%，並提升衝刺速度。",
+                    "markup": "卡桑帝衝刺，獲得<shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% 額外生命)</number>護盾</shield>，持續<number of=\"ShieldDuration\">2</number>秒。如果是朝著一名友軍衝刺，則衝刺距離將大幅提升，且該友軍也會獲得<shield>護盾</shield>。<br><br><keywordMajor>拼死一搏</keywordMajor>：縮短此技能的冷卻時間<number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number>，並提升衝刺速度。"
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% 額外生命)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% 額外生命",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "卡桑帝衝刺，獲得70/112.5/155/197.5/240 (+15% 額外生命)護盾，持續2秒。如果是朝著一名友軍衝刺，則衝刺距離將大幅提升，且該友軍也會獲得護盾。\n拼死一搏：縮短此技能的冷卻時間50%，並提升衝刺速度。",
+                    "markup": "卡桑帝衝刺，獲得<shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% 額外生命)</number>護盾</shield>，持續<number of=\"ShieldDuration\">2</number>秒。如果是朝著一名友軍衝刺，則衝刺距離將大幅提升，且該友軍也會獲得<shield>護盾</shield>。<br><br><keywordMajor>拼死一搏</keywordMajor>：縮短此技能的冷卻時間<number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number>，並提升衝刺速度。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                525
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KSanteR",
+            "name": "拼死一搏",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                250
+            ],
+            "summary": "卡桑帝擊退一名敵軍，若路徑中碰到牆面則會將敵軍推至牆後。接著卡桑帝進入拼死一搏狀態，朝敵軍衝刺，提升傷害和治療量，並切換技能組，但必須以降低自身防禦力為代價。",
+            "description": "卡桑帝擊碎自己的恩屠浮以擊退一名敵方英雄，造成80/115/150物理傷害，接著快速衝到其背後，進入拼死一搏狀態，持續15秒。如果被擊退的敵軍會撞到牆面，他們將被擊退至牆面後方，且卡桑帝將再次對他們發起攻擊，造成80/115/150 (+5% 額外生命)物理傷害。\n在拼死一搏狀態時，卡桑帝的技能將會升級，且他會增加40/60/80%攻速、50%額外物理穿透，以及20%全能吸血，但會失去35%最大生命、85%額外物理防禦，以及85%額外魔法防禦。",
+            "details": "施放此技能時，卡桑帝處於無法阻擋狀態且會定身目標。",
+            "markup": "卡桑帝擊碎自己的恩屠浮以<status>擊退</status>一名敵方英雄，造成<physicalDamage><number of=\"BaseDamage\">80/115/150</number>物理傷害</physicalDamage>，接著快速衝到其背後，進入<keywordMajor>拼死一搏</keywordMajor>狀態，持續<number of=\"AllOutDuration\">15</number>秒。如果被擊退的敵軍會撞到牆面，他們將被<status>擊退</status>至牆面後方，且卡桑帝將再次對他們發起攻擊，造成<physicalDamage><number of=\"TotalDamageSlamDown\">80/115/150 (+5% 額外生命)</number>物理傷害</physicalDamage>。<br><br><keywordMajor>在拼死一搏</keywordMajor>狀態時，卡桑帝的技能將會升級，且他會增加<attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">40/60/80%</number>攻速</attackSpeed>、<number of=\"ArmorPenPercent\" times=\"100\" unit=\"%\">50%</number>額外物理穿透，以及<omnivamp><number of=\"Omnivamp\" times=\"100\" unit=\"%\">20%</number>全能吸血</omnivamp>，但會失去<healing><number of=\"HealthLost\" times=\"100\" unit=\"%\">35%</number>最大生命</healing>、<scaleArmor><number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number>額外物理防禦</scaleArmor>，以及<scaleMR><number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number>額外魔法防禦</scaleMR>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "後續傷害",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "攻擊速度",
+                    "text": "40/60/80%"
+                }
+            ],
+            "values": {
+                "AfterImageArrivesFirstBySec": [
+                    0.2
+                ],
+                "AllOutDuration": [
+                    15
+                ],
+                "AnimationDashTime": [
+                    0.3
+                ],
+                "ArmorPenPercent": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "AuraOffset": [
+                    200
+                ],
+                "BaseDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "CameraHoldRatioMax": [
+                    0.7
+                ],
+                "CameraHoldRatioMin": [
+                    0.2
+                ],
+                "CarrySpeed": [
+                    1000
+                ],
+                "CarrySpeedNoWall": [
+                    800
+                ],
+                "CarrySpeedRatioMax": [
+                    1700
+                ],
+                "CarrySpeedRatioMin": [
+                    900
+                ],
+                "CarrySpeedUnderstatedNoWall": [
+                    1600
+                ],
+                "CastTime": [
+                    0.35
+                ],
+                "DebugWallExplosions": [
+                    0
+                ],
+                "DefensesLost": [
+                    0.85
+                ],
+                "DelayToStartSlamDown": [
+                    0
+                ],
+                "DistanceRatioMax": [
+                    2000
+                ],
+                "DistanceRatioMin": [
+                    600
+                ],
+                "DistanceTriggerFasterCarrySpeed": [
+                    1400
+                ],
+                "FasterCarrySpeed": [
+                    1500
+                ],
+                "HealthLost": [
+                    0.35
+                ],
+                "InitialAnimHoldMax": [
+                    0.27
+                ],
+                "InitialAnimHoldMin": [
+                    0
+                ],
+                "KSanteLandingOffset": [
+                    250
+                ],
+                "KnockGrav": [
+                    14
+                ],
+                "KsanteAnimLockNoWall": [
+                    0
+                ],
+                "KsanteAnimLockWall": [
+                    1
+                ],
+                "KsanteArrivesFirstBySec": [
+                    1
+                ],
+                "LingeringPerceptionPostStun": [
+                    1.5
+                ],
+                "MOVEMENT_VARS": [
+                    0
+                ],
+                "ManaRegenPercent": [
+                    5
+                ],
+                "MaxSuppressTime": [
+                    10
+                ],
+                "MaxWallCarry": [
+                    25000
+                ],
+                "MaxWallCarrySR": [
+                    5000
+                ],
+                "NoWallStunDuration": [
+                    0.25
+                ],
+                "Omnivamp": [
+                    0.2
+                ],
+                "STAT_CHANGE_VARS": [
+                    0
+                ],
+                "SlamDownStrikeDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "TackleRange": [
+                    300
+                ],
+                "TackleRangeOverstatedNoWall": [
+                    3000
+                ],
+                "TackleSpeed": [
+                    2000
+                ],
+                "TimeToLast": [
+                    0.18
+                ],
+                "VfxInWallPerDistance": [
+                    200
+                ],
+                "VictimCameraZoomMax": [
+                    0.8
+                ],
+                "VictimCameraZoomMin": [
+                    0.5
+                ],
+                "WallBuffer": [
+                    350
+                ],
+                "WallBufferFailCase": [
+                    100
+                ],
+                "WallCheckDist": [
+                    -25
+                ],
+                "WallLookAhead": [
+                    100
+                ],
+                "WallStunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageSlamDown": {
+                    "text": "80/115/150 (+5% 額外生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% 額外生命",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxWallCarry": [
+                            2000
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KSanteREndEarly",
+                    "name": "拼死一搏",
+                    "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        1.5
+                    ],
+                    "costText": "無消耗",
+                    "range": [
+                        20
+                    ],
+                    "description": "重新施放：提前結束此技能。",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "KSanteRMissile1",
+                            "speed": 2400,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        },
+                        {
+                            "spell": "KSanteRMissile2",
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "KSanteRMissile1",
+                    "speed": 2400,
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "KSanteRMissile2",
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                250
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "耐戰型",
+        "決鬥者"
+    ],
+    "since": "12.21",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01958
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KSanteBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KSanteCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack4",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

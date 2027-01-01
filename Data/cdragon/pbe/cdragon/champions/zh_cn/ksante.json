@@ -1,0 +1,1588 @@
+{
+    "id": 897,
+    "alias": "KSante",
+    "name": "奎桑提",
+    "title": "纳祖芒荣耀",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/897.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 625,
+        "healthPerLevel": 120,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 30,
+        "magicResistPerLevel": 2.1,
+        "mana": 320,
+        "manaPerLevel": 60,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 225,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KSanteP",
+            "name": "血性本能",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_p.png",
+            "ranks": 1,
+            "summary": "奎桑提的技能会标记目标来使他的下一次攻击对其造成更多伤害。\n在全盛姿态下，奎桑提的所有攻击和技能造成更多伤害。",
+            "description": "奎桑提的伤害型技能会标记命中的敌人。攻击被标记的敌人可以造成12外加1–2% (等级 1–18)最大生命值的物理伤害并消耗掉该标记。\n全盛姿态：奎桑提的攻击、技能和被动造成额外的1% (+1% / 100 额外护甲) (+1% / 100 额外魔法抗性)最大生命值的物理伤害。",
+            "details": "对小兵的伤害下限为15-100(基于等级)。\n对野怪的伤害上限为20-105(基于等级)。",
+            "markup": "奎桑提的伤害型技能会标记命中的敌人。攻击被标记的敌人可以造成<physicalDamage><number of=\"FlatDamage\">12</number>外加<number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">1–2% (等级 1–18)</number>最大生命值的物理伤害</physicalDamage>并消耗掉该标记。<br><br><keywordMajor>全盛姿态</keywordMajor>：奎桑提的攻击、技能和被动造成额外的<number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1% (+1% / 100 额外护甲) (+1% / 100 额外魔法抗性)</number>最大生命值的物理伤害。",
+            "values": {
+                "ArmorMRMultiplier": [
+                    0.002
+                ],
+                "BonusRange": [
+                    0
+                ],
+                "FlatDamage": [
+                    12
+                ],
+                "MarkDamagePercentMax": [
+                    0.02
+                ],
+                "MarkDamagePercentMin": [
+                    0.01
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamagePercentBase": [
+                    0.01
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0001
+                ],
+                "PassiveStartingDamage": [
+                    0.0035
+                ],
+                "RecoveryPercent": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamagePercent": {
+                    "text": "1% (+1% / 100 额外护甲) (+1% / 100 额外魔法抗性)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "1% / 100 额外护甲",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "1% / 100 额外魔法抗性",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamage": {
+                    "text": "1–2% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0105882,
+                                0.0111765,
+                                0.0117647,
+                                0.0123529,
+                                0.0129412,
+                                0.0135294,
+                                0.0141176,
+                                0.0147059,
+                                0.0152941,
+                                0.0158824,
+                                0.0164706,
+                                0.0170588,
+                                0.0176471,
+                                0.0182353,
+                                0.0188235,
+                                0.0194118,
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{281dd874}": {
+                    "text": "10/13/16/19% (等级 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.19,
+                                0.19,
+                                0.19
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MarkDamagePercentMax": [
+                            0.03
+                        ],
+                        "MarkDamagePercentMin": [
+                            0.02
+                        ],
+                        "MaxHealthDamagePercentBase": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthDamagePercent": {
+                            "text": "1.5% (+1% / 100 额外护甲) (+1% / 100 额外魔法抗性)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "1% / 100 额外护甲",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "1% / 100 额外魔法抗性",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthDamage": {
+                            "text": "2–3% (等级 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.02,
+                                        0.0205882,
+                                        0.0211765,
+                                        0.0217647,
+                                        0.0223529,
+                                        0.0229412,
+                                        0.0235294,
+                                        0.0241176,
+                                        0.0247059,
+                                        0.0252941,
+                                        0.0258824,
+                                        0.0264706,
+                                        0.0270588,
+                                        0.0276471,
+                                        0.0282353,
+                                        0.0288235,
+                                        0.0294118,
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "奎桑提的伤害型技能会标记命中的敌人。攻击被标记的敌人可以造成12外加2–3% (等级 1–18)最大生命值的物理伤害并消耗掉该标记。\n全盛姿态：奎桑提的攻击、技能和被动造成额外的1.5% (+1% / 100 额外护甲) (+1% / 100 额外魔法抗性)最大生命值的物理伤害。",
+                    "markup": "奎桑提的伤害型技能会标记命中的敌人。攻击被标记的敌人可以造成<physicalDamage><number of=\"FlatDamage\">12</number>外加<number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">2–3% (等级 1–18)</number>最大生命值的物理伤害</physicalDamage>并消耗掉该标记。<br><br><keywordMajor>全盛姿态</keywordMajor>：奎桑提的攻击、技能和被动造成额外的<number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1.5% (+1% / 100 额外护甲) (+1% / 100 额外魔法抗性)</number>最大生命值的物理伤害。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KSanteQ",
+            "name": "无双陀斧",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 法力",
+            "range": [
+                450
+            ],
+            "summary": "奎桑提进行打击，对一条较短直线内的所有敌人造成伤害和减速效果。\n命中敌人时会提供一层【无双陀斧】。在2层时，奎桑提会发射一道可将敌人拉近的冲击波。\n在全盛姿态下，冷却时间会缩短。",
+            "description": "奎桑提猛击他的武器，对敌人们造成70/100/130/160/190 (+40% 额外护甲) (+40% 额外魔法抗性)物理伤害和持续0.5秒的80%减速。如果他命中了敌人，那么他会获得一层持续6秒的【无双陀斧】。在2层时，他会转而发射一道冲击波来对敌人们造成持续1秒的晕眩和拉拽。\n全盛姿态：冷却时间缩短33.33%。",
+            "details": "冷却时间和施放时间已根据额外护甲和魔法抗性缩短：@f2@ / 120。",
+            "markup": "奎桑提猛击他的武器，对敌人们造成<physicalDamage><number of=\"BaseDamage\">70/100/130/160/190 (+40% 额外护甲) (+40% 额外魔法抗性)</number>物理伤害</physicalDamage>和持续<number of=\"SlowDuration\">0.5</number>秒的<number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number><status>减速</status>。如果他命中了敌人，那么他会获得一层持续<number of=\"RecastWindow\">6</number>秒的【无双陀斧】。在2层时，他会转而发射一道冲击波来对敌人们造成持续<number of=\"StunDuration\">1</number>秒的<status>晕眩</status>和<status>拉拽</status>。<br><br><keywordMajor>全盛姿态</keywordMajor>：冷却时间缩短<number of=\"RCooldownReduction\" times=\"100\" unit=\"%\">33.33%</number>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseCD": [
+                    3.5
+                ],
+                "CAST_TIME_AND_COOLDOWN": [
+                    0
+                ],
+                "DefenseCapforCooldown": [
+                    120
+                ],
+                "FlatDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "KnockGrav": [
+                    30
+                ],
+                "KnockupDuration": [
+                    0.65
+                ],
+                "LifetimeMax": [
+                    0.45
+                ],
+                "MaxCastTime": [
+                    0.45
+                ],
+                "MinCD": [
+                    2
+                ],
+                "MinCastTime": [
+                    0.35
+                ],
+                "MinCastTimeQ3": [
+                    0.35
+                ],
+                "MissileOffset": [
+                    0
+                ],
+                "PullDistance": [
+                    300
+                ],
+                "PullDistanceMax": [
+                    400
+                ],
+                "PullDistanceMin": [
+                    100
+                ],
+                "PullSpeed": [
+                    500
+                ],
+                "PullSpeedMax": [
+                    600
+                ],
+                "PullSpeedMin": [
+                    110
+                ],
+                "Q3_VARS": [
+                    0
+                ],
+                "RCooldownReduction": [
+                    0.33333
+                ],
+                "Range": [
+                    700
+                ],
+                "RecastLockoutAO": [
+                    1.25
+                ],
+                "RecastWindow": [
+                    6
+                ],
+                "RectangleLength": [
+                    465
+                ],
+                "RectangleWidth": [
+                    100
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "70/100/130/160/190 (+40% 额外护甲) (+40% 额外魔法抗性)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "40% 额外护甲",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "40% 额外魔法抗性",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{9c9367bc}": {
+                    "text": "2/层",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "2/层",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseCD": [
+                            2.75
+                        ],
+                        "FlatDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "40/80/120/160/200 (+40% 额外护甲) (+40% 额外魔法抗性)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "40% 额外护甲",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "40% 额外魔法抗性",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "奎桑提猛击他的武器，对敌人们造成40/80/120/160/200 (+40% 额外护甲) (+40% 额外魔法抗性)物理伤害和持续0.5秒的80%减速。如果他命中了敌人，那么他会获得一层持续6秒的【无双陀斧】。在2层时，他会转而发射一道冲击波来对敌人们造成持续1秒的晕眩和拉拽。\n全盛姿态：冷却时间缩短33.33%。",
+                    "markup": "奎桑提猛击他的武器，对敌人们造成<physicalDamage><number of=\"BaseDamage\">40/80/120/160/200 (+40% 额外护甲) (+40% 额外魔法抗性)</number>物理伤害</physicalDamage>和持续<number of=\"SlowDuration\">0.5</number>秒的<number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number><status>减速</status>。如果他命中了敌人，那么他会获得一层持续<number of=\"RecastWindow\">6</number>秒的【无双陀斧】。在2层时，他会转而发射一道冲击波来对敌人们造成持续<number of=\"StunDuration\">1</number>秒的<status>晕眩</status>和<status>拉拽</status>。<br><br><keywordMajor>全盛姿态</keywordMajor>：冷却时间缩短<number of=\"RCooldownReduction\" times=\"100\" unit=\"%\">33.33%</number>。"
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "KSanteQ3Missile",
+                    "speed": 1600,
+                    "width": 70,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KSanteW",
+            "name": "辟路先锋",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 法力",
+            "range": [
+                600
+            ],
+            "summary": "奎桑提进行蓄力，期间获得伤害减免，然后进行冲刺，对敌人造成击退和晕眩。\n在全盛姿态下，造成提升过的伤害并且不再造成击退或晕眩。",
+            "description": "奎桑提架起武器0.4-1秒，变为不可阻挡，并使即将到来的伤害降低25%。然后，他会向前猛撞，造成45/85/125/165/205 + 8% (+2% / 100 额外护甲) (+2% / 100 额外魔法抗性)最大生命值的物理伤害。会对命中的敌人们造成击退和0.5-1.75秒晕眩(基于蓄力时间)。\n全盛姿态：冷却时间会刷新。造成额外的10-75%伤害(伤害类型为真实伤害，幅度基于蓄力时间)，伤害减免提升至70%并且冲刺速度提升，但不再造成击退或晕眩。",
+            "details": "在90%蓄力时间时达到最大效果。\n对野怪的最大伤害为180/260/340/420/500。",
+            "markup": "奎桑提架起武器<number of=\"MinDurationTOOLTIP\">0.4</number>-<number of=\"MaxDuration\">1</number>秒，变为不可阻挡，并使即将到来的伤害降低<number of=\"DamageReduction\" times=\"100\" unit=\"%\">25%</number>。然后，他会向前猛撞，造成<physicalDamage><number of=\"BaseDamage\">45/85/125/165/205</number> + <number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 额外护甲) (+2% / 100 额外魔法抗性)</number>最大生命值的物理伤害</physicalDamage>。会对命中的敌人们造成<status>击退</status>和<number of=\"MinKnockbackDuration\">0.5</number>-<number of=\"MaxKnockbackDuration\">1.75</number>秒<status>晕眩</status>(基于蓄力时间)。<br><br><keywordMajor>全盛姿态：</keywordMajor>冷却时间会刷新。造成额外的<number of=\"RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number>伤害(伤害类型为<trueDamage>真实伤害</trueDamage>，幅度基于蓄力时间)，伤害减免提升至<number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number>并且冲刺速度提升，但不再造成<status>击退</status>或<status>晕眩</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "45/85/125/165/205"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AOMinDurationTOOLTIP": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    45,
+                    85,
+                    125,
+                    165,
+                    205
+                ],
+                "DamageReduction": [
+                    0.25
+                ],
+                "DashSpeedAO": [
+                    1800
+                ],
+                "DashSpeedBase": [
+                    1400
+                ],
+                "HexflashBugfixLockout": [
+                    0.35
+                ],
+                "KnockbackDist": [
+                    125
+                ],
+                "KnockbackDistOnTopOfMod": [
+                    0.6
+                ],
+                "KnockbackSpeed": [
+                    800
+                ],
+                "MaxDashBase": [
+                    450
+                ],
+                "MaxDuration": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0002
+                ],
+                "MaxKnockbackDuration": [
+                    1.75
+                ],
+                "MaxMonsterDamage": [
+                    180,
+                    260,
+                    340,
+                    420,
+                    500
+                ],
+                "MinChargeTime": [
+                    0.4
+                ],
+                "MinDashBase": [
+                    100
+                ],
+                "MinDurationTOOLTIP": [
+                    0.4
+                ],
+                "MinKnockbackDuration": [
+                    0.5
+                ],
+                "MinimumMinionDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "RDamageIncreaseMax": [
+                    0.75
+                ],
+                "RDamageIncreaseMin": [
+                    0.1
+                ],
+                "RDamageReduction": [
+                    0.7
+                ],
+                "TimeToFullCharge": [
+                    0.9
+                ],
+                "VictimDashMod": [
+                    1.3
+                ]
+            },
+            "formulas": {
+                "TotalMaxHealthDamage": {
+                    "text": "8% (+2% / 100 额外护甲) (+2% / 100 额外魔法抗性)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "2% / 100 额外护甲",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "2% / 100 额外魔法抗性",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "DamageReduction": [
+                            0.45
+                        ]
+                    },
+                    "description": "奎桑提架起武器0.4-1秒，变为不可阻挡，并使即将到来的伤害降低45%。然后，他会向前猛撞，造成45/85/125/165/205 + 8% (+2% / 100 额外护甲) (+2% / 100 额外魔法抗性)最大生命值的物理伤害。会对命中的敌人们造成击退和0.5-1.75秒晕眩(基于蓄力时间)。\n全盛姿态：冷却时间会刷新。造成额外的10-75%伤害(伤害类型为真实伤害，幅度基于蓄力时间)，伤害减免提升至70%并且冲刺速度提升，但不再造成击退或晕眩。",
+                    "markup": "奎桑提架起武器<number of=\"MinDurationTOOLTIP\">0.4</number>-<number of=\"MaxDuration\">1</number>秒，变为不可阻挡，并使即将到来的伤害降低<number of=\"DamageReduction\" times=\"100\" unit=\"%\">45%</number>。然后，他会向前猛撞，造成<physicalDamage><number of=\"BaseDamage\">45/85/125/165/205</number> + <number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 额外护甲) (+2% / 100 额外魔法抗性)</number>最大生命值的物理伤害</physicalDamage>。会对命中的敌人们造成<status>击退</status>和<number of=\"MinKnockbackDuration\">0.5</number>-<number of=\"MaxKnockbackDuration\">1.75</number>秒<status>晕眩</status>(基于蓄力时间)。<br><br><keywordMajor>全盛姿态：</keywordMajor>冷却时间会刷新。造成额外的<number of=\"RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number>伤害(伤害类型为<trueDamage>真实伤害</trueDamage>，幅度基于蓄力时间)，伤害减免提升至<number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number>并且冲刺速度提升，但不再造成<status>击退</status>或<status>晕眩</status>。"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "KSanteW_AllOut",
+                    "name": "辟路先锋",
+                    "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_w.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        14,
+                        13,
+                        12,
+                        11,
+                        10
+                    ],
+                    "cost": [
+                        100
+                    ],
+                    "costText": "100 法力",
+                    "range": [
+                        250
+                    ],
+                    "summary": "奎桑提进行蓄力，期间获得伤害减免，然后进行冲刺，对敌人造成击退和晕眩。\n在全盛姿态下，造成提升过的伤害并且不再造成击退或晕眩。",
+                    "description": "奎桑提架起武器0.4-1秒，变为不可阻挡，并使即将到来的伤害降低25%。然后，他会向前猛撞，造成45/85/125/165/205 + 8% (+2% / 100 额外护甲) (+2% / 100 额外魔法抗性)最大生命值的物理伤害。会对命中的敌人们造成击退和0.5-1.75秒晕眩(基于蓄力时间)。\n全盛姿态：冷却时间会刷新。造成额外的10-75%伤害(伤害类型为真实，幅度基于蓄力时间)，伤害减免提升至70%并且冲刺速度提升，但不再造成击退或晕眩。",
+                    "markup": "奎桑提架起武器<number of=\"KSanteW:MinDurationTOOLTIP\">0.4</number>-<number of=\"KSanteW:MaxDuration\">1</number>秒，变为不可阻挡，并使即将到来的伤害降低<number of=\"KSanteW:DamageReduction\" times=\"100\" unit=\"%\">25%</number>。然后，他会向前猛撞，造成<physicalDamage><number of=\"KSanteW:BaseDamage\">45/85/125/165/205</number> + <number of=\"KSanteW:TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 额外护甲) (+2% / 100 额外魔法抗性)</number>最大生命值的物理伤害</physicalDamage>。会对命中的敌人们造成<status>击退</status>和<number of=\"KSanteW:MinKnockbackDuration\">0.5</number>-<number of=\"KSanteW:MaxKnockbackDuration\">1.75</number>秒<status>晕眩</status>(基于蓄力时间)。<br><br><keywordMajor>全盛姿态：</keywordMajor>冷却时间会刷新。造成额外的<number of=\"KSanteW:RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"KSanteW:RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number>伤害(伤害类型为真实，幅度基于蓄力时间)，伤害减免提升至<number of=\"KSanteW:RDamageReduction\" times=\"100\" unit=\"%\">70%</number>并且冲刺速度提升，但不再造成<status>击退</status>或<status>晕眩</status>。",
+                    "levelUp": [
+                        {
+                            "name": "冷却时间",
+                            "text": "14/13/12/11/10"
+                        }
+                    ],
+                    "values": {
+                        "DashSpeedBase": [
+                            1000
+                        ],
+                        "KnockbackDist": [
+                            125
+                        ],
+                        "KnockbackDistOnTopOfMod": [
+                            0.6
+                        ],
+                        "KnockbackSpeed": [
+                            800
+                        ],
+                        "MaxDashBase": [
+                            450
+                        ],
+                        "MaxDuration": [
+                            1
+                        ],
+                        "MinDashBase": [
+                            100
+                        ],
+                        "TimeToFullCharge": [
+                            0.95
+                        ],
+                        "VictimDashMod": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "KSanteW:BaseDamage": {
+                            "text": "45/85/125/165/205",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        85,
+                                        125,
+                                        165,
+                                        205
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:DamageReduction": {
+                            "text": "0.25",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:MaxDuration": {
+                            "text": "1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:MaxKnockbackDuration": {
+                            "text": "1.75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:MinDurationTOOLTIP": {
+                            "text": "0.4",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:MinKnockbackDuration": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:RDamageIncreaseMax": {
+                            "text": "0.75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:RDamageIncreaseMin": {
+                            "text": "0.1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:RDamageReduction": {
+                            "text": "0.7",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:TotalMaxHealthDamage": {
+                            "text": "8% (+2% / 100 额外护甲) (+2% / 100 额外魔法抗性)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "2% / 100 额外护甲",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "2% / 100 额外魔法抗性",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxMonsterDamage": {
+                            "text": "50–475 (等级 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150,
+                                        175,
+                                        200,
+                                        225,
+                                        250,
+                                        275,
+                                        300,
+                                        325,
+                                        350,
+                                        375,
+                                        400,
+                                        425,
+                                        450,
+                                        475
+                                    ]
+                                }
+                            ]
+                        },
+                        "{98da435c}": {
+                            "text": "40–244 (等级 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        52,
+                                        64,
+                                        76,
+                                        88,
+                                        100,
+                                        112,
+                                        124,
+                                        136,
+                                        148,
+                                        160,
+                                        172,
+                                        184,
+                                        196,
+                                        208,
+                                        220,
+                                        232,
+                                        244
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "KIWI": {
+                            "values": {},
+                            "formulas": {
+                                "KSanteW:DamageReduction": {
+                                    "text": "0.45",
+                                    "parts": [
+                                        {
+                                            "values": [
+                                                0.45
+                                            ]
+                                        }
+                                    ]
+                                }
+                            },
+                            "description": "奎桑提架起武器0.4-1秒，变为不可阻挡，并使即将到来的伤害降低45%。然后，他会向前猛撞，造成45/85/125/165/205 + 8% (+2% / 100 额外护甲) (+2% / 100 额外魔法抗性)最大生命值的物理伤害。会对命中的敌人们造成击退和0.5-1.75秒晕眩(基于蓄力时间)。\n全盛姿态：冷却时间会刷新。造成额外的10-75%伤害(伤害类型为真实，幅度基于蓄力时间)，伤害减免提升至70%并且冲刺速度提升，但不再造成击退或晕眩。",
+                            "markup": "奎桑提架起武器<number of=\"KSanteW:MinDurationTOOLTIP\">0.4</number>-<number of=\"KSanteW:MaxDuration\">1</number>秒，变为不可阻挡，并使即将到来的伤害降低<number of=\"KSanteW:DamageReduction\" times=\"100\" unit=\"%\">45%</number>。然后，他会向前猛撞，造成<physicalDamage><number of=\"KSanteW:BaseDamage\">45/85/125/165/205</number> + <number of=\"KSanteW:TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 额外护甲) (+2% / 100 额外魔法抗性)</number>最大生命值的物理伤害</physicalDamage>。会对命中的敌人们造成<status>击退</status>和<number of=\"KSanteW:MinKnockbackDuration\">0.5</number>-<number of=\"KSanteW:MaxKnockbackDuration\">1.75</number>秒<status>晕眩</status>(基于蓄力时间)。<br><br><keywordMajor>全盛姿态：</keywordMajor>冷却时间会刷新。造成额外的<number of=\"KSanteW:RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"KSanteW:RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number>伤害(伤害类型为真实，幅度基于蓄力时间)，伤害减免提升至<number of=\"KSanteW:RDamageReduction\" times=\"100\" unit=\"%\">70%</number>并且冲刺速度提升，但不再造成<status>击退</status>或<status>晕眩</status>。"
+                        }
+                    },
+                    "castTime": 0,
+                    "channel": [
+                        1
+                    ],
+                    "castRange": [
+                        250
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "direction",
+                    "isChannel": true,
+                    "canMoveWhileChanneling": true,
+                    "canCancelChannel": false
+                }
+            ],
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "castRange": [
+                250
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "KSanteE",
+            "name": "大步驰援",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 法力",
+            "range": [
+                525
+            ],
+            "summary": "奎桑提进行冲刺并获得一个护盾。如果以一个友军为目标，则奎桑提的冲刺距离会提升并冲刺至该友军处，两人都会获得一个护盾。\n在全盛姿态下，冷却时间会缩短，并且速度会提升。",
+            "description": "奎桑提进行冲刺，获得持续2秒的70/112.5/155/197.5/240 (+13.5% 额外生命值)护盾值。如果冲刺至一名友方英雄处，那么冲刺距离会显著提升并且该友方英雄也会获得护盾值。\n全盛姿态：冷却时间缩短50%并且冲刺速度提升。",
+            "markup": "奎桑提进行冲刺，获得持续<number of=\"ShieldDuration\">2</number>秒的<shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+13.5% 额外生命值)</number>护盾值</shield>。如果冲刺至一名友方英雄处，那么冲刺距离会显著提升并且该友方英雄也会<shield>获得护盾值</shield>。<br><br><keywordMajor>全盛姿态</keywordMajor>：冷却时间缩短<number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number>并且冲刺速度提升。",
+            "levelUp": [
+                {
+                    "name": "护盾",
+                    "text": "70/112.5/155/197.5/240"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "AllySpeedAO": [
+                    1400
+                ],
+                "AllySpeedBase": [
+                    1100
+                ],
+                "BASE_FORM": [
+                    0
+                ],
+                "CooldownModAO": [
+                    0.5
+                ],
+                "DashArrivial": [
+                    500
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "FreeTargetRangeAO": [
+                    400
+                ],
+                "FreeTargetRangeBase": [
+                    250
+                ],
+                "FreeTargetSpeedAO": [
+                    1250
+                ],
+                "FreeTargetSpeedBase": [
+                    550
+                ],
+                "ShieldBaseAmountFast": [
+                    70,
+                    112.5,
+                    155,
+                    197.5,
+                    240
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldHealthRatio": [
+                    0.135
+                ],
+                "TargetingForgiveness": [
+                    150
+                ],
+                "ULT_FORM": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/112.5/155/197.5/240 (+13.5% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                112.5,
+                                155,
+                                197.5,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "13.5% 额外生命值",
+                            "values": [
+                                0.135
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% 额外生命值)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% 额外生命值",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "奎桑提进行冲刺，获得持续2秒的70/112.5/155/197.5/240 (+15% 额外生命值)护盾值。如果冲刺至一名友方英雄处，那么冲刺距离会显著提升并且该友方英雄也会获得护盾值。\n全盛姿态：冷却时间缩短50%并且冲刺速度提升。",
+                    "markup": "奎桑提进行冲刺，获得持续<number of=\"ShieldDuration\">2</number>秒的<shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% 额外生命值)</number>护盾值</shield>。如果冲刺至一名友方英雄处，那么冲刺距离会显著提升并且该友方英雄也会<shield>获得护盾值</shield>。<br><br><keywordMajor>全盛姿态</keywordMajor>：冷却时间缩短<number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number>并且冲刺速度提升。"
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% 额外生命值)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% 额外生命值",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "奎桑提进行冲刺，获得持续2秒的70/112.5/155/197.5/240 (+15% 额外生命值)护盾值。如果冲刺至一名友方英雄处，那么冲刺距离会显著提升并且该友方英雄也会获得护盾值。\n全盛姿态：冷却时间缩短50%并且冲刺速度提升。",
+                    "markup": "奎桑提进行冲刺，获得持续<number of=\"ShieldDuration\">2</number>秒的<shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% 额外生命值)</number>护盾值</shield>。如果冲刺至一名友方英雄处，那么冲刺距离会显著提升并且该友方英雄也会<shield>获得护盾值</shield>。<br><br><keywordMajor>全盛姿态</keywordMajor>：冷却时间缩短<number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number>并且冲刺速度提升。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                525
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KSanteR",
+            "name": "傲岸雄姿",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                250
+            ],
+            "summary": "奎桑提将一个敌人击退，并带其翻越沿途的任何墙体。然后，奎桑提进入【全盛姿态】并冲刺至其身后，获得提升过的伤害、治疗效果、以及转化过的各个技能，但代价是各防御属性降低。",
+            "description": "奎桑提分开他的陀斧以击退一名敌方英雄，造成80/115/150物理伤害，然后冲刺至其后方并获得持续15秒的全盛姿态。如果该敌人将要命中一段墙体，则会被击退至墙体后，并且奎桑提会对其再次造成80/115/150 (+5% 额外生命值)物理伤害。\n在全盛姿态下，奎桑提的技能会获得升级并且他获得40/60/80%攻击速度、50%额外护甲穿透、以及20%全能吸血，但失去35%最大生命值、85%额外护甲、以及85%额外魔法抗性。",
+            "details": "奎桑提在施放这个技能时，会处于不可阻挡状态并会禁锢他的目标。",
+            "markup": "奎桑提分开他的陀斧以<status>击退</status>一名敌方英雄，造成<physicalDamage><number of=\"BaseDamage\">80/115/150</number>物理伤害</physicalDamage>，然后冲刺至其后方并获得持续<number of=\"AllOutDuration\">15</number>秒的<keywordMajor>全盛姿态</keywordMajor>。如果该敌人将要命中一段墙体，则会被<status>击退</status>至墙体后，并且奎桑提会对其再次造成<physicalDamage><number of=\"TotalDamageSlamDown\">80/115/150 (+5% 额外生命值)</number>物理伤害</physicalDamage>。<br><br>在<keywordMajor>全盛姿态</keywordMajor>下，奎桑提的技能会获得升级并且他获得<attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">40/60/80%</number>攻击速度</attackSpeed>、<number of=\"ArmorPenPercent\" times=\"100\" unit=\"%\">50%</number>额外护甲穿透、以及<omnivamp><number of=\"Omnivamp\" times=\"100\" unit=\"%\">20%</number>全能吸血</omnivamp>，但失去<healing><number of=\"HealthLost\" times=\"100\" unit=\"%\">35%</number>最大生命值</healing>、<scaleArmor><number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number>额外护甲</scaleArmor>、以及<scaleMR><number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number>额外魔法抗性</scaleMR>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "追加伤害",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "40/60/80%"
+                }
+            ],
+            "values": {
+                "AfterImageArrivesFirstBySec": [
+                    0.2
+                ],
+                "AllOutDuration": [
+                    15
+                ],
+                "AnimationDashTime": [
+                    0.3
+                ],
+                "ArmorPenPercent": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "AuraOffset": [
+                    200
+                ],
+                "BaseDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "CameraHoldRatioMax": [
+                    0.7
+                ],
+                "CameraHoldRatioMin": [
+                    0.2
+                ],
+                "CarrySpeed": [
+                    1000
+                ],
+                "CarrySpeedNoWall": [
+                    800
+                ],
+                "CarrySpeedRatioMax": [
+                    1700
+                ],
+                "CarrySpeedRatioMin": [
+                    900
+                ],
+                "CarrySpeedUnderstatedNoWall": [
+                    1600
+                ],
+                "CastTime": [
+                    0.35
+                ],
+                "DebugWallExplosions": [
+                    0
+                ],
+                "DefensesLost": [
+                    0.85
+                ],
+                "DelayToStartSlamDown": [
+                    0
+                ],
+                "DistanceRatioMax": [
+                    2000
+                ],
+                "DistanceRatioMin": [
+                    600
+                ],
+                "DistanceTriggerFasterCarrySpeed": [
+                    1400
+                ],
+                "FasterCarrySpeed": [
+                    1500
+                ],
+                "HealthLost": [
+                    0.35
+                ],
+                "InitialAnimHoldMax": [
+                    0.27
+                ],
+                "InitialAnimHoldMin": [
+                    0
+                ],
+                "KSanteLandingOffset": [
+                    250
+                ],
+                "KnockGrav": [
+                    14
+                ],
+                "KsanteAnimLockNoWall": [
+                    0
+                ],
+                "KsanteAnimLockWall": [
+                    1
+                ],
+                "KsanteArrivesFirstBySec": [
+                    1
+                ],
+                "LingeringPerceptionPostStun": [
+                    1.5
+                ],
+                "MOVEMENT_VARS": [
+                    0
+                ],
+                "ManaRegenPercent": [
+                    5
+                ],
+                "MaxSuppressTime": [
+                    10
+                ],
+                "MaxWallCarry": [
+                    25000
+                ],
+                "MaxWallCarrySR": [
+                    5000
+                ],
+                "NoWallStunDuration": [
+                    0.25
+                ],
+                "Omnivamp": [
+                    0.2
+                ],
+                "STAT_CHANGE_VARS": [
+                    0
+                ],
+                "SlamDownStrikeDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "TackleRange": [
+                    300
+                ],
+                "TackleRangeOverstatedNoWall": [
+                    3000
+                ],
+                "TackleSpeed": [
+                    2000
+                ],
+                "TimeToLast": [
+                    0.18
+                ],
+                "VfxInWallPerDistance": [
+                    200
+                ],
+                "VictimCameraZoomMax": [
+                    0.8
+                ],
+                "VictimCameraZoomMin": [
+                    0.5
+                ],
+                "WallBuffer": [
+                    350
+                ],
+                "WallBufferFailCase": [
+                    100
+                ],
+                "WallCheckDist": [
+                    -25
+                ],
+                "WallLookAhead": [
+                    100
+                ],
+                "WallStunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageSlamDown": {
+                    "text": "80/115/150 (+5% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% 额外生命值",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxWallCarry": [
+                            2000
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KSanteREndEarly",
+                    "name": "傲岸雄姿",
+                    "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        1.5
+                    ],
+                    "costText": "无消耗",
+                    "range": [
+                        20
+                    ],
+                    "description": "再次施放：提前结束这个技能。",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "KSanteRMissile1",
+                            "speed": 2400,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        },
+                        {
+                            "spell": "KSanteRMissile2",
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "KSanteRMissile1",
+                    "speed": 2400,
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "KSanteRMissile2",
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                250
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "耐久",
+        "单挑"
+    ],
+    "since": "12.21",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01958
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KSanteBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KSanteCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack4",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

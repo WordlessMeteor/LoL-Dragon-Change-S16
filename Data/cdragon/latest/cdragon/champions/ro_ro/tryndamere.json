@@ -1,0 +1,712 @@
+{
+    "id": 23,
+    "alias": "Tryndamere",
+    "name": "Tryndamere",
+    "title": "regele barbar",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+    "resource": "Furie",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.8,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.725,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 696,
+        "healthPerLevel": 108,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TryndamerePassive",
+            "name": "Furia războinicului",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_passive.png",
+            "ranks": 1,
+            "description": "Atacurile lui Tryndamere îi oferă 5 furie sau 10 furie pentru o lovitură critică și 10 furie pentru uciderea unei unități. După 8 secunde petrecute în afara luptei, Tryndamere pierde 5 furie pe secundă.\nFiecare punct de furie îi oferă 0.5% șanse de lovitură critică.",
+            "markup": "Atacurile lui Tryndamere îi oferă <keywordMajor>5 furie</keywordMajor> sau <keywordMajor>10 furie</keywordMajor> pentru o lovitură critică și <keywordMajor>10 furie</keywordMajor> pentru uciderea unei unități. După 8 secunde petrecute în afara luptei, Tryndamere pierde <keywordMajor>5 furie</keywordMajor> pe secundă.<br><br>Fiecare punct de <keywordMajor>furie</keywordMajor> îi oferă <number of=\"PassiveCritConversionTooltip\" unit=\"%\">0.5%</number> șanse de lovitură critică.",
+            "values": {
+                "CherryFuryModifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveCritConversionTooltip": {
+                    "text": "0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{dc63b617}": {
+                    "text": "0.005",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TryndamereQ",
+            "name": "Sânge învolburat",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "Fără cost",
+            "summary": "Tryndamere se hrănește cu energia luptei și, cu cât este mai grav rănit, cu atât daunele sale din atac cresc. Poate folosi ''Sânge învolburat'' pentru a-și potoli furia și a se vindeca.",
+            "description": "Pasivă: Tryndamere devine însetat de sânge, primind până la 20/35/50/65/80 daune din atac în funcție de viața lipsă.\nActivă: Tryndamere își consumă furia și își reface 30/40/50/60/70 (+30% AP) plus 0.5/0.95/1.4/1.85/2.3 (+1.2% AP) viață pentru fiecare punct de furie (maximum: 30/40/50/60/70 (+30% AP) (+50/95/140/185/230% mană maximă) (+1.2% AP × mană maximă)).",
+            "details": "Daunele din atac maxime sunt obținute la 10% viață rămasă.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> Tryndamere devine însetat de sânge, primind până la <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> daune din atac</scaleAD> în funcție de viața lipsă.<br><br><spellActive>Activă:</spellActive> Tryndamere își consumă <keywordMajor>furia</keywordMajor> și își reface <healing><number of=\"BaseHeal\">30/40/50/60/70 (+30% AP)</number> plus <number of=\"HealPerFury\">0.5/0.95/1.4/1.85/2.3 (+1.2% AP)</number> viață pentru fiecare punct de furie (maximum: <number of=\"MaximumHeal\">30/40/50/60/70 (+30% AP) (+50/95/140/185/230% mană maximă) (+1.2% AP × mană maximă)</number>)</healing>.",
+            "levelUp": [
+                {
+                    "name": "Daune maxime",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Vindecare",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Vindecare per ''Furie''",
+                    "text": "0.5/0.95/1.4/1.85/2.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "APRatioPerFury": [
+                    0.012
+                ],
+                "BaseHealing": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BonusHealPerFury": [
+                    0.5,
+                    0.95,
+                    1.4,
+                    1.85,
+                    2.3
+                ],
+                "MaximumBonusAD": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "RemainingHealthThreshold": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "BaseHeal": {
+                    "text": "30/40/50/60/70 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HealPerFury": {
+                    "text": "0.5/0.95/1.4/1.85/2.3 (+1.2% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.2% AP",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "MaximumHeal": {
+                    "text": "30/40/50/60/70 (+30% AP) (+50/95/140/185/230% mană maximă) (+1.2% AP × mană maximă)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap*mana",
+                            "text": "1.2% AP × mană maximă",
+                            "values": [
+                                0.012
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "50/95/140/185/230% mană maximă",
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "APRatioPerFury": [
+                            0.02
+                        ],
+                        "BaseHealing": [
+                            60,
+                            80,
+                            100,
+                            120,
+                            140
+                        ],
+                        "BonusHealPerFury": [
+                            1,
+                            1.75,
+                            2.5,
+                            3.25,
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHeal": {
+                            "text": "60/80/100/120/140 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealPerFury": {
+                            "text": "1/1.75/2.5/3.25/4 (+2% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% AP",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaximumHeal": {
+                            "text": "60/80/100/120/140 (+50% AP) (+100/175/250/325/400% mană maximă) (+2% AP × mană maximă)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*mana",
+                                    "text": "2% AP × mană maximă",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "100/175/250/325/400% mană maximă",
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: Tryndamere devine însetat de sânge, primind până la 20/35/50/65/80 daune din atac în funcție de viața lipsă.\nActivă: Tryndamere își consumă furia și își reface 60/80/100/120/140 (+50% AP) plus 1/1.75/2.5/3.25/4 (+2% AP) viață pentru fiecare punct de furie (maximum: 60/80/100/120/140 (+50% AP) (+100/175/250/325/400% mană maximă) (+2% AP × mană maximă)).",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> Tryndamere devine însetat de sânge, primind până la <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> daune din atac</scaleAD> în funcție de viața lipsă.<br><br><spellActive>Activă:</spellActive> Tryndamere își consumă <keywordMajor>furia</keywordMajor> și își reface <healing><number of=\"BaseHeal\">60/80/100/120/140 (+50% AP)</number> plus <number of=\"HealPerFury\">1/1.75/2.5/3.25/4 (+2% AP)</number> viață pentru fiecare punct de furie (maximum: <number of=\"MaximumHeal\">60/80/100/120/140 (+50% AP) (+100/175/250/325/400% mană maximă) (+2% AP × mană maximă)</number>)</healing>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TryndamereW",
+            "name": "Strigăt zeflemitor",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Fără cost",
+            "range": [
+                850
+            ],
+            "summary": "Tryndamere scoate un răget asurzitor, reducând daunele din atac ale campionilor din preajmă. Inamicilor care stau cu spatele la Tryndamere le este redusă și viteza de mișcare.",
+            "description": "Tryndamere insultă campionii inamici, reducându-le daunele din atac cu 20/35/50/65/80 timp de 4 secunde și încetinindu-i cu 30/35/40/45/50% timp de 3.25 secunde dacă se află cu spatele la el.",
+            "markup": "Tryndamere insultă campionii inamici, reducându-le daunele din atac cu <number of=\"ADReduction\" times=\"-1\">20/35/50/65/80</number> timp de <number of=\"ReductionDuration\">4</number> secunde și <status>încetinindu-i</status> cu <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> timp de <number of=\"SlowDuration\">3.25</number> secunde dacă se află cu spatele la el.",
+            "levelUp": [
+                {
+                    "name": "Reducere daune fizice",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -35,
+                    -50,
+                    -65,
+                    -80
+                ],
+                "ReductionDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    3.25
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                850
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TryndamereE",
+            "name": "Lovitură rotită",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Fără cost",
+            "range": [
+                650
+            ],
+            "summary": "Tryndamere se îndreaptă către o țintă, provocând daune tuturor inamicilor din calea sa.",
+            "description": "Tryndamere se rotește prin inamici, provocându-le 80/120/160/200/240 (+80% AP) (+100% AD bonus) daune fizice și generând 2 furie per inamic lovit. Valoarea crește la 5 furie împotriva campionilor inamici.\nTimpul de reactivare al acestei abilități este redus cu 0.75 secunde ori de câte ori Tryndamere execută o lovitură critică și cu 1.5 secunde când lovește critic un campion.",
+            "markup": "Tryndamere se rotește prin inamici, provocându-le <physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% AP) (+100% AD bonus)</number> daune fizice</physicalDamage> și generând <keywordMajor><number of=\"NonChampFuryGain\">2</number> furie</keywordMajor> per inamic lovit. Valoarea crește la <keywordMajor><number of=\"ChampFuryGain\">5</number> furie</keywordMajor> împotriva campionilor inamici.<br><br>Timpul de reactivare al acestei abilități este redus cu <number of=\"NonChampCDRefund\">0.75</number> secunde ori de câte ori Tryndamere execută o lovitură critică și cu <number of=\"ChampCDRefund\">1.5</number> secunde când lovește critic un campion.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "ChampCDRefund": [
+                    1.5
+                ],
+                "ChampFuryGain": [
+                    5
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "NonChampCDRefund": [
+                    0.75
+                ],
+                "NonChampFuryGain": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% AP) (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UndyingRage",
+            "name": "Furie nemuritoare",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Fără cost",
+            "summary": "Tryndamere devine atât de însetat de luptă încât nu mai poate să moară, oricât de grav rănit ar fi.",
+            "description": "Tryndamere nu poate muri timp de 5 secunde; viața nu-i poate scădea sub 30/50/70 și primește instantaneu 50/75/100 furie.",
+            "details": "Această abilitate poate fi folosită în timpul efectelor de neutralizare.",
+            "markup": "Tryndamere nu poate muri timp de <number of=\"TryndRDuration\">5</number> secunde; viața nu-i poate scădea sub <number of=\"TryndRMinHealth\">30/50/70</number> și primește instantaneu <keywordMajor><number of=\"TryndRFuryGain\">50/75/100</number> furie</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Viață minimă",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "''Furie'' obținută",
+                    "text": "50/75/100"
+                }
+            ],
+            "values": {
+                "TryndRDuration": [
+                    5
+                ],
+                "TryndRFuryGain": [
+                    50,
+                    75,
+                    100
+                ],
+                "TryndRMinHealth": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duelist",
+        "Atacuri automate"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01379
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,2762 @@
+{
+    "id": 910,
+    "alias": "Hwei",
+    "name": "Hwei",
+    "title": "the Visionary",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/910.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21,
+        "armorPerLevel": 4.7,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 109,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 480,
+        "manaPerLevel": 30,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 330,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HweiPassive",
+            "name": "Signature of the Visionary",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweipassive.png",
+            "ranks": 1,
+            "summary": "Hwei primes enemy champions he damages with his abilities for his signature finishing touch.\nHitting an enemy with a second damaging spell completes his signature, leaving it beneath them. The signature detonates after a short delay, dealing magic damage to all enemies in range.",
+            "description": "Hwei's damaging Abilities against enemy champions mark them for 4 seconds.\nHitting marked enemies with a second damaging Ability creates an explosion underneath them dealing 40–285 (level 1–18) (+35% AP) magic damage to all enemies in range.",
+            "details": "Each Ability can only trigger this effect once per target.\nSlows from Hwei's abilities stack with each other at a diminishing rate (but not items or other sources)",
+            "markup": "Hwei's damaging Abilities against enemy champions mark them for <number of=\"Duration\">4</number> seconds.<br><br>Hitting marked enemies with a second damaging Ability creates an explosion underneath them dealing <magicDamage><number of=\"TotalDamage\">40–285 (level 1–18) (+35% AP)</number> magic damage</magicDamage> to all enemies in range.",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "InkTimeout": [
+                    25000
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40–285 (level 1–18) (+35% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                54.4118,
+                                68.8235,
+                                83.2353,
+                                97.6471,
+                                112.059,
+                                126.471,
+                                140.882,
+                                155.294,
+                                169.706,
+                                184.118,
+                                198.529,
+                                212.941,
+                                227.353,
+                                241.765,
+                                256.176,
+                                270.588,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HweiQ",
+            "name": "Subject: Disaster",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweiq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "summary": "Hwei envisions a series of disasters, allowing him to paint a devastating blow.\nThis ability replaces Hwei's abilities with damaging abilities: Devastating Fire, Severing Bolt, and Molten Fissure.",
+            "description": "Hwei paints visions of disaster that deal large damage to enemies.\nDevastating Fire\nHwei launches a blazing fast fireball that explodes on the first enemy hit, dealing 50/80/110/140/170 (+80% AP) plus 3/4/5/6/7% max health magic damage.\nSevering Bolt\nHwei strikes over far distances with a delayed lightning bolt, dealing 60/85/110/135/160 (+30% AP) magic damage. Hitting an Isolated or Immobilized target increases the damage up to 120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% AP) magic damage, based on the target's missing health.\nMolten Fissure\nHwei unleashes a path of eruptions, dealing 20/35/50/65/80 (+30% AP) magic damage in an area and leaving behind pools of lava that Slow enemies by 35% and deal 20/35/50/65/80 (+24% AP) magic damage per second for 2.5 seconds.",
+            "details": "Hwei paints visions of disaster that deal large damage to enemies.\nDevastating Fire\nHwei paints a blazing fireball that flies out in the target direction. It explodes on the first enemy hit, dealing 50/80/110/140/170 (+80% AP) plus 3/4/5/6/7% max health magic damage to all enemies in an area.\nSevering Bolt\nHwei paints a long-range, delayed lightning bolt at the target location, dealing 60/85/110/135/160 (+30% AP) magic damage. Isolated or Immobilized enemies take increased damage based on missing health, up to 120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% AP) magic damage.\nMolten Fissure\nHwei paints a field of exploding volcanic eruptions, creating lingering lava in its path. Every eruption deals 20/35/50/65/80 (+30% AP) magic damage to enemies hit. Enemies in the lava area are dealt 20/35/50/65/80 (+24% AP) magic damage per second and Slowed by 35%. Each lava pool lasts 2.5 seconds.",
+            "markup": "Hwei paints visions of disaster that deal large damage to enemies.<br><br><spellName>Devastating Fire</spellName><br>Hwei launches a blazing fast fireball that explodes on the first enemy hit, dealing <magicDamage><number of=\"Tooltip_QQDamage\">50/80/110/140/170 (+80% AP)</number> plus <number of=\"Tooltip_QQBonusDamage\" unit=\"%\">3/4/5/6/7%</number> max health magic damage</magicDamage>.<br><br><spellName>Severing Bolt</spellName><br>Hwei strikes over far distances with a delayed lightning bolt, dealing <magicDamage><number of=\"Tooltip_QWDamage\">60/85/110/135/160 (+30% AP)</number> magic damage</magicDamage>. Hitting an Isolated or <status>Immobilized</status> target increases the damage up to <magicDamage><number of=\"Tooltip_QWBonusDamage\">120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% AP)</number> magic damage</magicDamage>, based on the target's missing health.<br><br><spellName>Molten Fissure</spellName><br>Hwei unleashes a path of eruptions, dealing <magicDamage><number of=\"Tooltip_QEDamage\">20/35/50/65/80 (+30% AP)</number> magic damage</magicDamage> in an area and leaving behind pools of lava that <status>Slow</status> enemies by <number of=\"HweiQE:SlowPercent\" unit=\"%\">35%</number> and deal <magicDamage><number of=\"Tooltip_QEDamagePerSecond\">20/35/50/65/80 (+24% AP)</number> magic damage per second</magicDamage> for <number of=\"HweiQE:Duration\">2.5</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Devastating Fire | Damage",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Devastating Fire | Maximum Health Damage",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "Severing Bolt | Damage",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Severing Bolt | Maximum Bonus Damage",
+                    "text": "200/237.5/275/312.5/350%"
+                },
+                {
+                    "name": "Molten Fissure | Explosion Damage",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Molten Fissure | Damage Per Second",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "Tooltip_QEBaseDPS": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "Tooltip_QEBaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "Tooltip_QQBaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "Tooltip_QQBonusDamage": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "Tooltip_QWBaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "Tooltip_QWBonusDamageMult": [
+                    2,
+                    2.375,
+                    2.75,
+                    3.125,
+                    3.5
+                ]
+            },
+            "formulas": {
+                "HweiQE:Duration": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "HweiQE:SlowPercent": {
+                    "text": "35",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QEDamage": {
+                    "text": "20/35/50/65/80 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QEDamagePerSecond": {
+                    "text": "20/35/50/65/80 (+24% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "24% AP",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QQDamage": {
+                    "text": "50/80/110/140/170 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QWBonusDamage": {
+                    "text": "120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                201.875,
+                                302.5,
+                                421.875,
+                                560
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60/71.25/82.5/93.75/105% AP",
+                            "values": [
+                                0.6,
+                                0.7125,
+                                0.825,
+                                0.9375,
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QWDamage": {
+                    "text": "60/85/110/135/160 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "HweiQE",
+                    "name": "Molten Fissure",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiqe.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "cost": [
+                        80,
+                        90,
+                        100,
+                        110,
+                        120
+                    ],
+                    "costText": "80/90/100/110/120 Mana",
+                    "range": [
+                        1200
+                    ],
+                    "summary": "Hwei paints a field of volcanic eruptions that leaves lava in its path.",
+                    "description": "Hwei paints a field of exploding volcanic eruptions, creating lingering lava in its path. Every eruption deals 20/35/50/65/80 (+30% AP) magic damage to enemies hit. Enemies in the lava area are dealt 20/35/50/65/80 (+24% AP) magic damage per second and Slowed by 35%. Each lava pool lasts 2.5 seconds.",
+                    "details": "Minions take 60% damage; jungle monsters take 135% damage.",
+                    "markup": "Hwei paints a field of exploding volcanic eruptions, creating lingering lava in its path. Every eruption deals <magicDamage><number of=\"HweiQ:Tooltip_QEDamage\">20/35/50/65/80 (+30% AP)</number> magic damage</magicDamage> to enemies hit. Enemies in the lava area are dealt <magicDamage><number of=\"HweiQ:Tooltip_QEDamagePerSecond\">20/35/50/65/80 (+24% AP)</number> magic damage per second</magicDamage> and <status>Slowed</status> by <number of=\"SlowPercent\" unit=\"%\">35%</number>. Each lava pool lasts <number of=\"Duration\">2.5</number> seconds.",
+                    "levelUp": [
+                        {
+                            "name": "Explosion Damage",
+                            "text": "20/35/50/65/80"
+                        },
+                        {
+                            "name": "Damage Per Second",
+                            "text": "20/35/50/65/80"
+                        },
+                        {
+                            "name": "Cooldown",
+                            "text": "10/9/8/7/6"
+                        },
+                        {
+                            "name": "Mana Cost",
+                            "text": "80/90/100/110/120"
+                        }
+                    ],
+                    "values": {
+                        "BaseDPS": [
+                            20,
+                            35,
+                            50,
+                            65,
+                            80
+                        ],
+                        "BaseDamage": [
+                            20,
+                            35,
+                            50,
+                            65,
+                            80
+                        ],
+                        "DamageDuration": [
+                            0.5
+                        ],
+                        "Duration": [
+                            2.5
+                        ],
+                        "JungleDamageRatio": [
+                            1.35
+                        ],
+                        "MinionDamageRatio": [
+                            0.6
+                        ],
+                        "Radius": [
+                            225
+                        ],
+                        "SlowPercent": [
+                            35
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "20/35/50/65/80 (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "20/35/50/65/80 (+24% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24% AP",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QEDamage": {
+                            "text": "20/35/50/65/80 (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QEDamagePerSecond": {
+                            "text": "20/35/50/65/80 (+24% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24% AP",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a8f705ac}": {
+                            "text": "15–30 (level 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        15.8824,
+                                        16.7647,
+                                        17.6471,
+                                        18.5294,
+                                        19.4118,
+                                        20.2941,
+                                        21.1765,
+                                        22.0588,
+                                        22.9412,
+                                        23.8235,
+                                        24.7059,
+                                        25.5882,
+                                        26.4706,
+                                        27.3529,
+                                        28.2353,
+                                        29.1176,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.35,
+                    "missiles": [
+                        {
+                            "spell": "HweiQE",
+                            "speed": 800,
+                            "width": 90,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiQETell",
+                            "speed": 1500,
+                            "width": 90,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiQQ",
+                            "speed": 2000,
+                            "width": 70,
+                            "castRange": [
+                                800
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1200
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "Q",
+                    "spell": "HweiQQ",
+                    "name": "Devastating Fire",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiqq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "cost": [
+                        80,
+                        90,
+                        100,
+                        110,
+                        120
+                    ],
+                    "costText": "80/90/100/110/120 Mana",
+                    "range": [
+                        800
+                    ],
+                    "summary": "Hwei paints a blazing fireball that explodes upon hitting an enemy unit or at the end of its path.",
+                    "description": "Hwei paints a blazing fireball that flies out in the target direction. It explodes on the first enemy hit, dealing 50/80/110/140/170 (+80% AP) plus 3/4/5/6/7% max health magic damage to all enemies in an area.",
+                    "details": "Maximum 250 magic damage bonus damage versus monsters.",
+                    "markup": "Hwei paints a blazing fireball that flies out in the target direction. It explodes on the first enemy hit, dealing <magicDamage><number of=\"HweiQ:Tooltip_QQDamage\">50/80/110/140/170 (+80% AP)</number> plus <number of=\"HweiQ:Tooltip_QQBonusDamage\" unit=\"%\">3/4/5/6/7%</number> max health magic damage</magicDamage> to all enemies in an area.",
+                    "levelUp": [
+                        {
+                            "name": "Damage",
+                            "text": "50/80/110/140/170"
+                        },
+                        {
+                            "name": "Maximum Health Damage",
+                            "text": "3/4/5/6/7%"
+                        },
+                        {
+                            "name": "Cooldown",
+                            "text": "10/9/8/7/6"
+                        },
+                        {
+                            "name": "Mana Cost",
+                            "text": "80/90/100/110/120"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ],
+                        "BonusDamage": [
+                            3,
+                            4,
+                            5,
+                            6,
+                            7
+                        ],
+                        "MaxBonusDamage": [
+                            250
+                        ],
+                        "Radius": [
+                            175
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/80/110/140/170 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QQBonusDamage": {
+                            "text": "3/4/5/6/7",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        4,
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QQDamage": {
+                            "text": "50/80/110/140/170 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiQE",
+                            "speed": 800,
+                            "width": 90,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiQETell",
+                            "speed": 1500,
+                            "width": 90,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiQQ",
+                            "speed": 2000,
+                            "width": 70,
+                            "castRange": [
+                                800
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "Q",
+                    "spell": "HweiQW",
+                    "name": "Severing Bolt",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiqw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "cost": [
+                        80,
+                        90,
+                        100,
+                        110,
+                        120
+                    ],
+                    "costText": "80/90/100/110/120 Mana",
+                    "range": [
+                        1900
+                    ],
+                    "summary": "Hwei paints a long-distance, long wind-up lightning bolt that deals extra damage to immobilized or isolated targets at low health.",
+                    "description": "Hwei paints a long-range, delayed lightning bolt at the target location, dealing 60/85/110/135/160 (+30% AP) magic damage. Isolated or Immobilized enemies take increased damage based on missing health, up to 120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% AP) magic damage.",
+                    "details": "Deals 50% damage to minions and non-epic monsters.\nMaximum 300 bonus magic damage versus monsters.",
+                    "markup": "Hwei paints a long-range, delayed lightning bolt at the target location, dealing <magicDamage><number of=\"HweiQ:Tooltip_QWDamage\">60/85/110/135/160 (+30% AP)</number> magic damage</magicDamage>. Isolated or <status>Immobilized</status> enemies take increased damage based on missing health, up to <magicDamage><number of=\"HweiQ:Tooltip_QWBonusDamage\">120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% AP)</number> magic damage</magicDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Damage",
+                            "text": "60/85/110/135/160"
+                        },
+                        {
+                            "name": "Maximum Bonus Damage",
+                            "text": "200/237.5/275/312.5/350%"
+                        },
+                        {
+                            "name": "Cooldown",
+                            "text": "10/9/8/7/6"
+                        },
+                        {
+                            "name": "Mana Cost",
+                            "text": "80/90/100/110/120"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            60,
+                            85,
+                            110,
+                            135,
+                            160
+                        ],
+                        "BonusDamageMult": [
+                            2,
+                            2.375,
+                            2.75,
+                            3.125,
+                            3.5
+                        ],
+                        "Delay": [
+                            1
+                        ],
+                        "MinionDamageMod": [
+                            0.5
+                        ],
+                        "Radius": [
+                            225
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        201.875,
+                                        302.5,
+                                        421.875,
+                                        560
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60/71.25/82.5/93.75/105% AP",
+                                    "values": [
+                                        0.6,
+                                        0.7125,
+                                        0.825,
+                                        0.9375,
+                                        1.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "Damage": {
+                            "text": "60/85/110/135/160 (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QWBonusDamage": {
+                            "text": "120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        201.875,
+                                        302.5,
+                                        421.875,
+                                        560
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60/71.25/82.5/93.75/105% AP",
+                                    "values": [
+                                        0.6,
+                                        0.7125,
+                                        0.825,
+                                        0.9375,
+                                        1.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QWDamage": {
+                            "text": "60/85/110/135/160 (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.5,
+                    "missiles": [
+                        {
+                            "spell": "HweiQE",
+                            "speed": 800,
+                            "width": 90,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiQETell",
+                            "speed": 1500,
+                            "width": 90,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiQQ",
+                            "speed": 2000,
+                            "width": 70,
+                            "castRange": [
+                                800
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1900
+                    ],
+                    "queueThreshold": 0.35,
+                    "targeting": "area",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiQE",
+                    "speed": 800,
+                    "width": 90,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "HweiQETell",
+                    "speed": 1500,
+                    "width": 90,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "HweiQQ",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HweiW",
+            "name": "Subject: Serenity",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweiw.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17.5,
+                17,
+                16.5,
+                16
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 Mana",
+            "summary": "Hwei envisions a series of serenities, allowing him to paint invigorating settings.\nThis ability replaces Hwei's abilities with utility abilities: Fleeting Current, Pool of Reflection, and Stirring Lights.",
+            "description": "Hwei paints visions of serenity that provide utility for himself and allied champions.\nFleeting Current\nHwei launches a current of swift waters in a line that grants allies 30/32.5/35/37.5/40% (+3% / 100 AP) Move Speed.\nPool of Reflection\nHwei forms a protective pool that grants 100/140/180/220/260 (+60% AP) Shields over time to allied champions inside reduced by 15% for allies.\nStirring Lights\nHwei creates three swirling lights that empower his next three Abilities or Attacks to deal an additional 20/30/40/50/60 (+15% AP) magic damage and restore 45/50/55/60/65 Mana each.",
+            "details": "Hwei paints visions of serenity that provide utility for himself and allied champions.\nFleeting Current\nHwei paints a current of swift waters in a line for 4/4.5/5/5.5/6 seconds that grants 30/32.5/35/37.5/40% (+3% / 100 AP) Move Speed to himself and allied champions.\nPool of Reflection\nHwei paints a protective pool at the target location that lasts for 3 seconds granting an immediate 50/70/90/110/130 (+30% AP) Shields, increasing up to 100/140/180/220/260 (+60% AP) Shields over 3 seconds to allied champions in the area reduced by 15% for allies.\nStirring Lights\nHwei paints three swirling lights that circle him causing his next three Abilities or Attacks to deal an additional 20/30/40/50/60 (+15% AP) magic damage and grant 45/50/55/60/65 Mana on hit.",
+            "markup": "Hwei paints visions of serenity that provide utility for himself and allied champions.<br><br><spellName>Fleeting Current</spellName><br>Hwei launches a current of swift waters in a line that grants allies <speed><number of=\"Tooltip_WQMoveSpeed\" times=\"100\" unit=\"%\">30/32.5/35/37.5/40% (+3% / 100 AP)</number> Move Speed</speed>.<br><br><spellName>Pool of Reflection</spellName><br>Hwei forms a protective pool that grants <shield><number of=\"Tooltip_WWShieldAmount\">100/140/180/220/260 (+60% AP)</number> Shields</shield> over time to allied champions inside reduced by <number of=\"HweiWW:ToolTipAllyMod\" times=\"100\" unit=\"%\">15%</number> for allies.<br><br><spellName>Stirring Lights</spellName><br>Hwei creates three swirling lights that empower his next three Abilities or Attacks to deal an additional <magicDamage><number of=\"Tooltip_WEOnHitDamage\">20/30/40/50/60 (+15% AP)</number> magic damage</magicDamage> and restore <scaleMana><number of=\"Tooltip_WEOnHitManaRestore\">45/50/55/60/65</number> Mana</scaleMana> each.",
+            "levelUp": [
+                {
+                    "name": "Fleeting Current | Move Speed",
+                    "text": "30/32.5/35/37.5/40%"
+                },
+                {
+                    "name": "Fleeting Current | Duration",
+                    "text": "4/4.5/5/5.5/6"
+                },
+                {
+                    "name": "Pool of Reflection | Shield Amount",
+                    "text": "100/140/180/220/260"
+                },
+                {
+                    "name": "Stirring Lights | Damage",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Stirring Lights | Total Mana Restore",
+                    "text": "135/150/165/180/195"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "18/17.5/17/16.5/16"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "Tooltip_WEBaseOnHitDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "Tooltip_WEOnHitManaRestore": [
+                    45,
+                    50,
+                    55,
+                    60,
+                    65
+                ],
+                "Tooltip_WQAreaDuration": [
+                    4,
+                    4.5,
+                    5,
+                    5.5,
+                    6
+                ],
+                "Tooltip_WQBaseMoveSpeed": [
+                    30,
+                    32.5,
+                    35,
+                    37.5,
+                    40
+                ],
+                "Tooltip_WWShieldAmountBase": [
+                    100,
+                    140,
+                    180,
+                    220,
+                    260
+                ]
+            },
+            "formulas": {
+                "HweiWW:ToolTipAllyMod": {
+                    "text": "0.15",
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WEOnHitDamage": {
+                    "text": "20/30/40/50/60 (+15% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WQMoveSpeed": {
+                    "text": "30/32.5/35/37.5/40% (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.325,
+                                0.35,
+                                0.375,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WWShieldAmount": {
+                    "text": "100/140/180/220/260 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180,
+                                220,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WWStartShieldAmount": {
+                    "text": "50/70/90/110/130 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "HweiWE",
+                    "name": "Stirring Lights",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiwe.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        18,
+                        17.5,
+                        17,
+                        16.5,
+                        16
+                    ],
+                    "cost": [
+                        90,
+                        95,
+                        100,
+                        105,
+                        110
+                    ],
+                    "costText": "90/95/100/105/110 Mana",
+                    "range": [
+                        500
+                    ],
+                    "summary": "Hwei paints three swirling lights that grant his next three spells or attacks bonus magic damage and mana restoration.",
+                    "description": "Hwei paints three swirling lights that circle him causing his next three Abilities or Attacks to deal an additional 20/30/40/50/60 (+15% AP) magic damage and grant 45/50/55/60/65 Mana on hit.",
+                    "details": "Only basic attacks can apply or detonate Signature of the Visionary from this Ability.\nAdditional damage to minions and monsters from Abilities with area effects is reduced by 50%.",
+                    "markup": "Hwei paints three swirling lights that circle him causing his next three Abilities or Attacks to deal an additional <magicDamage><number of=\"HweiW:Tooltip_WEOnHitDamage\">20/30/40/50/60 (+15% AP)</number> magic damage</magicDamage> and grant <scaleMana><number of=\"HweiW:Tooltip_WEOnHitManaRestore\">45/50/55/60/65</number> Mana</scaleMana> on hit.",
+                    "levelUp": [
+                        {
+                            "name": "Damage",
+                            "text": "20/30/40/50/60"
+                        },
+                        {
+                            "name": "Total Mana Restore",
+                            "text": "135/150/165/180/195"
+                        },
+                        {
+                            "name": "Cooldown",
+                            "text": "18/17.5/17/16.5/16"
+                        },
+                        {
+                            "name": "Mana Cost",
+                            "text": "90/95/100/105/110"
+                        }
+                    ],
+                    "values": {
+                        "BaseOnHitDamage": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "Duration": [
+                            9
+                        ],
+                        "ManaCostHelper": [
+                            -90,
+                            -95,
+                            -100,
+                            -105,
+                            -110
+                        ],
+                        "OnHitManaRestore": [
+                            45,
+                            50,
+                            55,
+                            60,
+                            65
+                        ]
+                    },
+                    "formulas": {
+                        "HweiW:Tooltip_WEOnHitDamage": {
+                            "text": "20/30/40/50/60 (+15% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% AP",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiW:Tooltip_WEOnHitManaRestore": {
+                            "text": "45/50/55/60/65",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        50,
+                                        55,
+                                        60,
+                                        65
+                                    ]
+                                }
+                            ]
+                        },
+                        "OnHitDamage": {
+                            "text": "20/30/40/50/60 (+15% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% AP",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalOnHitDamage": {
+                            "text": "60/90/120/150/180 (+45% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% AP",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a14e3318}": {
+                            "text": "48/53/58/63/68",
+                            "parts": [
+                                {
+                                    "values": [
+                                        48,
+                                        53,
+                                        58,
+                                        63,
+                                        68
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "HweiWEFoxfireMis",
+                            "movement": "circle",
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "HweiWQ",
+                            "speed": 1700,
+                            "width": 145,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiWW",
+                            "speed": 0.5,
+                            "castRange": [
+                                650
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        500
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "W",
+                    "spell": "HweiWQ",
+                    "name": "Fleeting Current",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiwq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        18,
+                        17.5,
+                        17,
+                        16.5,
+                        16
+                    ],
+                    "cost": [
+                        90,
+                        95,
+                        100,
+                        105,
+                        110
+                    ],
+                    "costText": "90/95/100/105/110 Mana",
+                    "range": [
+                        1200
+                    ],
+                    "summary": "Hwei paints a current of swift waters in a line that grants movement speed to himself and allies.",
+                    "description": "Hwei paints a current of swift waters in a line for 4/4.5/5/5.5/6 seconds that grants 30/32.5/35/37.5/40% (+3% / 100 AP) Move Speed to himself and allied champions.",
+                    "markup": "Hwei paints a current of swift waters in a line for <number of=\"HweiW:Tooltip_WQAreaDuration\">4/4.5/5/5.5/6</number> seconds that grants <speed><number of=\"HweiW:Tooltip_WQMoveSpeed\" times=\"100\" unit=\"%\">30/32.5/35/37.5/40% (+3% / 100 AP)</number> Move Speed</speed> to himself and allied champions.",
+                    "levelUp": [
+                        {
+                            "name": "Move Speed",
+                            "text": "30/32.5/35/37.5/40%"
+                        },
+                        {
+                            "name": "Duration",
+                            "text": "4/4.5/5/5.5/6"
+                        },
+                        {
+                            "name": "Cooldown",
+                            "text": "18/17.5/17/16.5/16"
+                        },
+                        {
+                            "name": "Mana Cost",
+                            "text": "90/95/100/105/110"
+                        }
+                    ],
+                    "values": {
+                        "AreaDuration": [
+                            4,
+                            4.5,
+                            5,
+                            5.5,
+                            6
+                        ],
+                        "AreaWidth": [
+                            300
+                        ],
+                        "BaseMoveSpeed": [
+                            30,
+                            32.5,
+                            35,
+                            37.5,
+                            40
+                        ],
+                        "Duration": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HweiW:Tooltip_WQAreaDuration": {
+                            "text": "4/4.5/5/5.5/6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4,
+                                        4.5,
+                                        5,
+                                        5.5,
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiW:Tooltip_WQMoveSpeed": {
+                            "text": "30/32.5/35/37.5/40% (+3% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3,
+                                        0.325,
+                                        0.35,
+                                        0.375,
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 AP",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MoveSpeed": {
+                            "text": "30/32.5/35/37.5/40% (+3% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3,
+                                        0.325,
+                                        0.35,
+                                        0.375,
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 AP",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiWEFoxfireMis",
+                            "movement": "circle",
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "HweiWQ",
+                            "speed": 1700,
+                            "width": 145,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiWW",
+                            "speed": 0.5,
+                            "castRange": [
+                                650
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1200
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "clampedLocation",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "W",
+                    "spell": "HweiWW",
+                    "name": "Pool of Reflection",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiww.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        18,
+                        17.5,
+                        17,
+                        16.5,
+                        16
+                    ],
+                    "cost": [
+                        90,
+                        95,
+                        100,
+                        105,
+                        110
+                    ],
+                    "costText": "90/95/100/105/110 Mana",
+                    "range": [
+                        650
+                    ],
+                    "summary": "Hwei paints a protective pool at a location that grants shields to allies.",
+                    "description": "Hwei paints a protective pool at the target location that lasts for 3 seconds granting an immediate 50/70/90/110/130 (+30% AP) Shields, increasing up to 100/140/180/220/260 (+60% AP) Shields over 3 seconds to allied champions in the area reduced by 15% for allies.",
+                    "markup": "Hwei paints a protective pool at the target location that lasts for <number of=\"AreaDuration\">3</number> seconds granting an immediate <shield><number of=\"HweiW:Tooltip_WWStartShieldAmount\">50/70/90/110/130 (+30% AP)</number> Shields</shield>, increasing up to <shield><number of=\"HweiW:Tooltip_WWShieldAmount\">100/140/180/220/260 (+60% AP)</number> Shields</shield> over <number of=\"SecsToFullStack\">3</number> seconds to allied champions in the area reduced by <number of=\"ToolTipAllyMod\" times=\"100\" unit=\"%\">15%</number> for allies.",
+                    "levelUp": [
+                        {
+                            "name": "Shield Amount",
+                            "text": "100/140/180/220/260"
+                        },
+                        {
+                            "name": "Cooldown",
+                            "text": "18/17.5/17/16.5/16"
+                        },
+                        {
+                            "name": "Mana Cost",
+                            "text": "90/95/100/105/110"
+                        }
+                    ],
+                    "values": {
+                        "AllyMod": [
+                            0.85
+                        ],
+                        "AreaDuration": [
+                            3
+                        ],
+                        "SecsToFullStack": [
+                            3
+                        ],
+                        "ShieldAPRatio": [
+                            0.6
+                        ],
+                        "ShieldAmountBase": [
+                            100,
+                            140,
+                            180,
+                            220,
+                            260
+                        ],
+                        "ShieldDuration": [
+                            1
+                        ],
+                        "ToolTipAllyMod": [
+                            0.15
+                        ],
+                        "ZoneRadius": [
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "HweiW:Tooltip_WWShieldAmount": {
+                            "text": "100/140/180/220/260 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiW:Tooltip_WWStartShieldAmount": {
+                            "text": "50/70/90/110/130 (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ShieldAmount": {
+                            "text": "100/140/180/220/260 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "{20a3d822}": {
+                            "text": "50/70/90/110/130 (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.3,
+                    "missiles": [
+                        {
+                            "spell": "HweiWEFoxfireMis",
+                            "movement": "circle",
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "HweiWQ",
+                            "speed": 1700,
+                            "width": 145,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiWW",
+                            "speed": 0.5,
+                            "castRange": [
+                                650
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        650
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiWEFoxfireMis",
+                    "movement": "circle",
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "HweiWQ",
+                    "speed": 1700,
+                    "width": 145,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "HweiWW",
+                    "speed": 0.5,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HweiE",
+            "name": "Subject: Torment",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweie.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "summary": "Hwei envisions a series of torments, allowing him to paint controlling visages.\nThis ability replaces Hwei's abilities with crowd control abilities: Grim Visage, Gaze of the Abyss, and Crushing Maw.",
+            "description": "Hwei paints visions of torment that control enemies.\nGrim Visage\nHwei launches a terrifying face that causes the first enemy hit to Flee for 1/1.13/1.25/1.38/1.5 second(s) and take 70/110/150/190/230 (+65% AP) magic damage.\nGaze of the Abyss\nHwei forms an eye that lingers and provides vision locking onto the first enemy champion that enters and launching a homing missile that Roots the first enemy hit for 1.2/1.4/1.6/1.8/2 seconds dealing 70/110/150/190/230 (+65% AP) magic damage.\nCrushing Maw\nHwei paints a set of jaws at a target location that Drags enemies to the center dealing 70/110/150/190/230 (+65% AP) magic damage and Slowing enemies caught by 40/47.5/55/62.5/70% decaying over 1.25 seconds.",
+            "details": "Hwei paints visions of torment that control enemies.\nGrim Visage\nHwei launches a terrifying face that strikes the first enemy hit, causing them to Flee for 1/1.13/1.25/1.38/1.5 second(s) and dealing 70/110/150/190/230 (+65% AP) magic damage.\nGaze of the Abyss\nHwei paints an abyssal eye at the target location that grants vision, locking onto the nearest enemy champion and launches a homing missile at them Rooting the first enemy in its path for 1.2/1.4/1.6/1.8/2 seconds and dealing 70/110/150/190/230 (+65% AP) magic damage.\nCrushing Maw\nHwei paints crushing jaws that deal 70/110/150/190/230 (+65% AP) magic damage to enemies hit and Drags them toward the center, Slowing them by 40/47.5/55/62.5/70% that decays over 1.25 seconds.",
+            "markup": "Hwei paints visions of torment that control enemies.<br><br><spellName>Grim Visage</spellName><br>Hwei launches a terrifying face that causes the first enemy hit to <status>Flee</status> for <number of=\"Tooltip_EQFleeDuration\">1/1.13/1.25/1.38/1.5</number> second(s) and take <magicDamage><number of=\"Tooltip_EQDamage\">70/110/150/190/230 (+65% AP)</number> magic damage</magicDamage>.<br><br><spellName>Gaze of the Abyss</spellName><br>Hwei forms an eye that lingers and provides vision locking onto the first enemy champion that enters and launching a homing missile that <status>Roots</status> the first enemy hit for <number of=\"Tooltip_EWRootDuration\">1.2/1.4/1.6/1.8/2</number> seconds dealing <magicDamage><number of=\"Tooltip_EWDamage\">70/110/150/190/230 (+65% AP)</number> magic damage</magicDamage>.<br><br><spellName>Crushing Maw</spellName><br>Hwei paints a set of jaws at a target location that <status>Drags</status> enemies to the center dealing <magicDamage><number of=\"Tooltip_EEDamage\">70/110/150/190/230 (+65% AP)</number> magic damage</magicDamage> and <status>Slowing</status> enemies caught by <number of=\"Tooltip_EESlowAmount\" unit=\"%\">40/47.5/55/62.5/70%</number> decaying over 1.25 seconds.",
+            "levelUp": [
+                {
+                    "name": "Grim Visage | Damage",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Grim Visage | Duration",
+                    "text": "1/1.13/1.25/1.38/1.5"
+                },
+                {
+                    "name": "Gaze of the Abyss | Damage",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Gaze of the Abyss | Root Duration",
+                    "text": "1.2/1.4/1.6/1.8/2"
+                },
+                {
+                    "name": "Crushing Maw | Damage",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Crushing Maw | Slow Amount",
+                    "text": "40/47.5/55/62.5/70%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "Tooltip_EEBaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Tooltip_EESlowAmount": [
+                    40,
+                    47.5,
+                    55,
+                    62.5,
+                    70
+                ],
+                "Tooltip_EQBaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Tooltip_EQFleeDuration": [
+                    1,
+                    1.125,
+                    1.25,
+                    1.375,
+                    1.5
+                ],
+                "Tooltip_EWBaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Tooltip_EWRootDuration": [
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8,
+                    2
+                ]
+            },
+            "formulas": {
+                "Tooltip_EEDamage": {
+                    "text": "70/110/150/190/230 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_EQDamage": {
+                    "text": "70/110/150/190/230 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_EWDamage": {
+                    "text": "70/110/150/190/230 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "HweiEE",
+                    "name": "Crushing Maw",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiee.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "cost": [
+                        50,
+                        55,
+                        60,
+                        65,
+                        70
+                    ],
+                    "costText": "50/55/60/65/70 Mana",
+                    "range": [
+                        800
+                    ],
+                    "summary": "Hwei paints a set of jaws that bites down on enemies, dragging them to the center and slowing them.",
+                    "description": "Hwei paints crushing jaws that deal 70/110/150/190/230 (+65% AP) magic damage to enemies hit and Drags them toward the center, Slowing them by 40/47.5/55/62.5/70% that decays over 1.25 seconds.",
+                    "markup": "Hwei paints crushing jaws that deal <magicDamage><number of=\"HweiE:Tooltip_EEDamage\">70/110/150/190/230 (+65% AP)</number> magic damage</magicDamage> to enemies hit and <status>Drags</status> them toward the center, <status>Slowing</status> them by <number of=\"HweiE:Tooltip_EESlowAmount\" unit=\"%\">40/47.5/55/62.5/70%</number> that decays over 1.25 seconds.",
+                    "levelUp": [
+                        {
+                            "name": "Damage",
+                            "text": "70/110/150/190/230"
+                        },
+                        {
+                            "name": "Slow Amount",
+                            "text": "40/47.5/55/62.5/70%"
+                        },
+                        {
+                            "name": "Cooldown",
+                            "text": "12/11.5/11/10.5/10"
+                        },
+                        {
+                            "name": "Mana Cost",
+                            "text": "50/55/60/65/70"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "Delay": [
+                            0.6
+                        ],
+                        "Depth": [
+                            340
+                        ],
+                        "SlowAmount": [
+                            40,
+                            47.5,
+                            55,
+                            62.5,
+                            70
+                        ],
+                        "Width": [
+                            320
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/110/150/190/230 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EEDamage": {
+                            "text": "70/110/150/190/230 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EESlowAmount": {
+                            "text": "40/47.5/55/62.5/70",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        47.5,
+                                        55,
+                                        62.5,
+                                        70
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.35,
+                    "missiles": [
+                        {
+                            "spell": "HweiEQ",
+                            "speed": 1300,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiEW",
+                            "speed": 1700,
+                            "castRange": [
+                                900
+                            ]
+                        },
+                        {
+                            "spell": "HweiEWTriggerMissile",
+                            "movement": "accelerating",
+                            "speed": 1300,
+                            "width": 30,
+                            "minSpeed": 1300,
+                            "maxSpeed": 2100,
+                            "acceleration": 2100,
+                            "castRange": [
+                                600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "area",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "E",
+                    "spell": "HweiEQ",
+                    "name": "Grim Visage",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweieq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "cost": [
+                        50,
+                        55,
+                        60,
+                        65,
+                        70
+                    ],
+                    "costText": "50/55/60/65/70 Mana",
+                    "range": [
+                        1100
+                    ],
+                    "summary": "Hwei paints a terrifying face that damages the first enemy it hits and causes them to flee.",
+                    "description": "Hwei launches a terrifying face that strikes the first enemy hit, causing them to Flee for 1/1.13/1.25/1.38/1.5 second(s) and dealing 70/110/150/190/230 (+65% AP) magic damage.",
+                    "markup": "Hwei launches a terrifying face that strikes the first enemy hit, causing them to <status>Flee</status> for <number of=\"FleeDuration\">1/1.13/1.25/1.38/1.5</number> second(s) and dealing <magicDamage><number of=\"HweiE:Tooltip_EQDamage\">70/110/150/190/230 (+65% AP)</number> magic damage</magicDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Damage",
+                            "text": "70/110/150/190/230"
+                        },
+                        {
+                            "name": "Duration",
+                            "text": "1/1.13/1.25/1.38/1.5"
+                        },
+                        {
+                            "name": "Cooldown",
+                            "text": "12/11.5/11/10.5/10"
+                        },
+                        {
+                            "name": "Mana Cost",
+                            "text": "50/55/60/65/70"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "FleeDuration": [
+                            1,
+                            1.125,
+                            1.25,
+                            1.375,
+                            1.5
+                        ],
+                        "MaxSlow": [
+                            99
+                        ],
+                        "MinSlow": [
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/110/150/190/230 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EQDamage": {
+                            "text": "70/110/150/190/230 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiEQ",
+                            "speed": 1300,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiEW",
+                            "speed": 1700,
+                            "castRange": [
+                                900
+                            ]
+                        },
+                        {
+                            "spell": "HweiEWTriggerMissile",
+                            "movement": "accelerating",
+                            "speed": 1300,
+                            "width": 30,
+                            "minSpeed": 1300,
+                            "maxSpeed": 2100,
+                            "acceleration": 2100,
+                            "castRange": [
+                                600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1100
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "E",
+                    "spell": "HweiEW",
+                    "name": "Gaze of the Abyss",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiew.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "cost": [
+                        50,
+                        55,
+                        60,
+                        65,
+                        70
+                    ],
+                    "costText": "50/55/60/65/70 Mana",
+                    "range": [
+                        900
+                    ],
+                    "summary": "Hwei paints an eye at the target location that grants vision and stares at the first enemy champion that enters its range. The eye then launches at them, rooting the first enemy hit.",
+                    "description": "Hwei paints an abyssal eye at the target location that grants vision, locking onto the nearest enemy champion and launches a homing missile at them Rooting the first enemy in its path for 1.2/1.4/1.6/1.8/2 seconds and dealing 70/110/150/190/230 (+65% AP) magic damage.",
+                    "markup": "Hwei paints an abyssal eye at the target location that grants vision, locking onto the nearest enemy champion and launches a homing missile at them <status>Rooting</status> the first enemy in its path for <number of=\"HweiE:Tooltip_EWRootDuration\">1.2/1.4/1.6/1.8/2</number> seconds and dealing <magicDamage><number of=\"HweiE:Tooltip_EWDamage\">70/110/150/190/230 (+65% AP)</number> magic damage</magicDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Damage",
+                            "text": "70/110/150/190/230"
+                        },
+                        {
+                            "name": "Root Duration",
+                            "text": "1.2/1.4/1.6/1.8/2"
+                        },
+                        {
+                            "name": "Cooldown",
+                            "text": "12/11.5/11/10.5/10"
+                        },
+                        {
+                            "name": "Mana Cost",
+                            "text": "50/55/60/65/70"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "FireDelay": [
+                            0.3
+                        ],
+                        "MinSetupDelay": [
+                            0.65
+                        ],
+                        "MinStareDuration": [
+                            3
+                        ],
+                        "RootDuration": [
+                            1.2,
+                            1.4,
+                            1.6,
+                            1.8,
+                            2
+                        ],
+                        "SetupDelay": [
+                            0.65
+                        ],
+                        "StareDuration": [
+                            3
+                        ],
+                        "StareRadius": [
+                            350
+                        ],
+                        "VisibilityRadius": [
+                            450
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/110/150/190/230 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EWDamage": {
+                            "text": "70/110/150/190/230 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EWRootDuration": {
+                            "text": "1.2/1.4/1.6/1.8/2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.2,
+                                        1.4,
+                                        1.6,
+                                        1.8,
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiEQ",
+                            "speed": 1300,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiEW",
+                            "speed": 1700,
+                            "castRange": [
+                                900
+                            ]
+                        },
+                        {
+                            "spell": "HweiEWTriggerMissile",
+                            "movement": "accelerating",
+                            "speed": 1300,
+                            "width": 30,
+                            "minSpeed": 1300,
+                            "maxSpeed": 2100,
+                            "acceleration": 2100,
+                            "castRange": [
+                                600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        900
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiEQ",
+                    "speed": 1300,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "HweiEW",
+                    "speed": 1700,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "HweiEWTriggerMissile",
+                    "movement": "accelerating",
+                    "speed": 1300,
+                    "width": 30,
+                    "minSpeed": 1300,
+                    "maxSpeed": 2100,
+                    "acceleration": 2100,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HweiR",
+            "name": "Spiraling Despair",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Hwei paints a vision of pure despair. The first enemy champion struck becomes the center of an expanding painting that slows and damages nearby enemies. The vision explodes after reaching its maximum size or when the champion dies.",
+            "description": "Hwei launches a vision of pure despair that sticks to an enemy champion for 3 seconds. The vision expands over time applying a Slow to enemies for 10% stacking every 0.25 seconds, and dealing 10/20/30 (+5% AP) magic damage per second.\nUpon completion, the vision shatters, dealing 200/325/450 (+80% AP) magic damage.",
+            "details": "Maximum damage possible is 230/385/540 (+95% AP) magic damage.",
+            "markup": "Hwei launches a vision of pure despair that sticks to an enemy champion for <number of=\"Duration\">3</number> seconds. The vision expands over time applying a <status>Slow</status> to enemies for <number of=\"SlowPercentPerStack\" unit=\"%\">10%</number> stacking every 0.25 seconds, and dealing <magicDamage><number of=\"DamageOverTime\">10/20/30 (+5% AP)</number> magic damage per second</magicDamage>.<br><br>Upon completion, the vision shatters, dealing <magicDamage><number of=\"Damage\">200/325/450 (+80% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Damage Per Second",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BaseDamageOverTime": [
+                    10,
+                    20,
+                    30
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxDamageHelper": [
+                    230,
+                    360,
+                    490
+                ],
+                "RBaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "SlowDuration": [
+                    0.35
+                ],
+                "SlowPercentPerStack": [
+                    10
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/325/450 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "DamageOverTime": {
+                    "text": "10/20/30 (+5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "230/385/540 (+95% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                230,
+                                385,
+                                540
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% AP",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "HweiWashBrush",
+                    "name": "Wash Brush",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiwashbrush.png",
+                    "ranks": 3,
+                    "summary": "Hwei clears his paintbrush and returns to base abilities without using mana or cooldowns. Only available while Subject: Disaster, Subject: Serenity, or Subject: Torment are active.",
+                    "description": "Hwei clears his paintbrush and returns to base Abilities. Does not cost Mana or Cooldowns.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "HweiR",
+                            "speed": 1400,
+                            "width": 90,
+                            "castRange": [
+                                1300
+                            ]
+                        }
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiR",
+                    "speed": 1400,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1300
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "AoE",
+        "Long Range"
+    ],
+    "since": "13.24",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0177
+        }
+    ],
+    "attack": {
+        "castTime": 0.27143618,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HweiBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.495,
+            "spellSpeed": 347.8,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "HweiCritAttack",
+            "castTime": 0.28,
+            "totalTime": 1.8,
+            "spellSpeed": 347.8,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "HweiBasicAttack2",
+            "spellSpeed": 347.8,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

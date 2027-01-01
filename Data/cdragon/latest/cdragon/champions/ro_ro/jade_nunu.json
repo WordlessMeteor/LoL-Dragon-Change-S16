@@ -1,0 +1,638 @@
+{
+    "id": 60020,
+    "alias": "Jade_Nunu",
+    "name": "Nunu și Willump",
+    "title": "îmbânzitorul de Yeti",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60020.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.510002,
+        "attackDamagePerLevel": 3.45,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 533,
+        "healthPerLevel": 96,
+        "healthRegen": 1.5699999,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 42,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NunuPassive",
+            "name": "Vizionar",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_frostnova.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "range": [
+                20
+            ],
+            "summary": "Nunu poate folosi o vrajă fără să consume mană după câteva atacuri.",
+            "description": "După 5 atacuri de bază, următoarea vrajă a lui Nunu nu va costa mană.",
+            "markup": "<mainText>După <number of=\"AttacksRequired\">5</number> atacuri de bază, următoarea vrajă a lui Nunu nu va costa mană.</mainText>",
+            "values": {
+                "ADRatioForAOE": [
+                    0.3
+                ],
+                "ASIncrease": [
+                    0.2
+                ],
+                "AttacksRequired": [
+                    5
+                ],
+                "BloodBoilBaseDuration": [
+                    4
+                ],
+                "LargeRadius": [
+                    1000
+                ],
+                "MSIncrease": [
+                    0.1
+                ],
+                "MonsterRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "CleaveDamage": {
+                    "text": "30% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% AD",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NunuQ",
+            "name": "Hap",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_consume.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                15,
+                13,
+                11,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                125
+            ],
+            "summary": "Nunu îi poruncește yeti-ului să muște din minionul sau monstrul țintă, producându-i daune majore și vindecându-se pe sine.",
+            "description": "Îi poruncești yeti-ului să muște un minion sau un monstru, provocându-i 500/625/750/875/1000 daune reale țintei și vindecându-se cu 90/130/170/210/250 (+75% AP).\nNunu primește bonusuri timp de 120/150/180/210/240 secunde, în funcție de ceea ce a consumat.\nLupi sau reptile: atacurile și vrăjile tale provoacă 1% viață maximă daune magice suplimentare.\nGolemi: dimensiune crescută cu 5% și viață maximă crescută cu 10%.\nSpectre: uciderea unei unități îți oferă 15% viteză de mișcare timp de 3 secunde.",
+            "markup": "<mainText>Îi poruncești yeti-ului să muște un minion sau un monstru, provocându-i <trueDamage><number of=\"BaseDamage\">500/625/750/875/1000</number> daune reale</trueDamage> țintei și <healing>vindecându-se</healing> cu <number of=\"TotalHealing\">90/130/170/210/250 (+75% AP)</number>.<br><br>Nunu primește bonusuri timp de <number of=\"ConsumeDuration\">120/150/180/210/240</number> secunde, în funcție de ceea ce a consumat.<br><br><attention>Lupi</attention> sau <attention>reptile: </attention>atacurile și vrăjile tale provoacă <magicDamage><number of=\"{de93d4e5}\">1% viață maximă</number> daune magice</magicDamage> suplimentare.<br><attention>Golemi:</attention> dimensiune crescută cu <number of=\"GolemSizeBonus\" times=\"100\" unit=\"%\">5%</number> și <scaleHealth>viață maximă crescută cu <number of=\"GolemHealthBonus\" times=\"100\" unit=\"%\">10%</number></scaleHealth>.<br><attention>Spectre:</attention> uciderea unei unități îți oferă <speed><number of=\"WraithMoveSpeed\" times=\"100\" unit=\"%\">15%</number> viteză de mișcare</speed> timp de <number of=\"WraithMoveSpeedDuration\">3</number> secunde.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "500/625/750/875/1000"
+                },
+                {
+                    "name": "Vindecare",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "17/15/13/11/9"
+                },
+                {
+                    "name": "Durată buff consumat",
+                    "text": "120/150/180/210/240"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    500,
+                    625,
+                    750,
+                    875,
+                    1000
+                ],
+                "BaseHealing": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ConsumeDuration": [
+                    120,
+                    150,
+                    180,
+                    210,
+                    240
+                ],
+                "GolemHealthBonus": [
+                    0.1
+                ],
+                "GolemSizeBonus": [
+                    0.05
+                ],
+                "WraithMoveSpeed": [
+                    0.15
+                ],
+                "WraithMoveSpeedDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/130/170/210/250 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{de93d4e5}": {
+                    "text": "1% viață maximă",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1% viață maximă",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3,
+            "castRange": [
+                125
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NunuW",
+            "name": "Clocotul sângelui",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_yetismash.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                700
+            ],
+            "summary": "Nunu și un aliat se înviorează, încălzindu-și sângele și mărindu-și vitezele de mișcare și de atac.",
+            "description": "Sângele lui Nunu și al unui aliat se înfierbântă, crescându-și viteza de mișcare cu 8/9/10/11/12% și viteza de atac cu 25/30/35/40/45% timp de 12 secunde. Nunu se poate ținti pe sine.",
+            "markup": "<mainText>Sângele lui Nunu și al unui aliat se înfierbântă, crescându-și <speed>viteza de mișcare cu <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">8/9/10/11/12%</number></speed> și <attackSpeed>viteza de atac cu <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">25/30/35/40/45%</number></attackSpeed> timp de <number of=\"BuffDuration\">12</number> secunde. Nunu se poate ținti pe sine.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Viteză de atac",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "BuffDuration": [
+                    12
+                ],
+                "MoveSpeed": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "castRange": [
+                700
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NunuE",
+            "name": "Explozie de gheață",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_iceblast.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                75,
+                85,
+                95,
+                105,
+                115
+            ],
+            "costText": "75/85/95/105/115 Mană",
+            "range": [
+                550
+            ],
+            "summary": "Nunu lansează o minge de gheață asupra unei unități inamice, provocându-i daune și reducându-i temporar viteza de atac și viteza de mișcare.",
+            "description": "Nunu lansează o minge de gheață asupra unei unități inamice, provocându-i 85/130/175/225/275 (+100% AP) daune magice și încetinindu-i viteza de mișcare cu 20/30/40/50/60% și viteza de atac cu 25% timp de 3 secunde.",
+            "markup": "<mainText>Nunu lansează o minge de gheață asupra unei unități inamice, provocându-i <magicDamage><number of=\"TotalDamage\">85/130/175/225/275 (+100% AP)</number> daune magice</magicDamage> și <status>încetinindu-i</status> viteza de mișcare cu <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/30/40/50/60%</number> și viteza de atac cu <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number> timp de <number of=\"SlowDuration\">3</number> secunde.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "85/130/175/225/275"
+                },
+                {
+                    "name": "Cost de mană",
+                    "text": "75/85/95/105/115"
+                },
+                {
+                    "name": "Reducere a vitezei de mișcare",
+                    "text": "20/30/40/50/60%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    225,
+                    275
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/225/275 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NunuE",
+                    "speed": 1000,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NunuR",
+            "name": "Zero absolut",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_shatter.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                650
+            ],
+            "summary": "Nunu absoarbe toată căldura din zonă, încetinindu-și toți inamicii aflați în apropiere. După ce vraja lui a încetat, Nunu le provoacă daune masive tuturor inamicilor prinși în zonă.",
+            "description": "Nunu absoarbe toată căldura din zonă, pregătindu-se în timp ce inamicii din acea zonă sunt încetiniți cu 50% și li se reduce viteza de atac cu 25%.\nInamicii prinși în zonă când vraja se încheie suferă până la 625/875/1125 (+250% AP) daune magice, în funcție de timpul de pregătire.",
+            "markup": "<mainText>Nunu absoarbe toată căldura din zonă, pregătindu-se în timp ce inamicii din acea zonă sunt <status>încetiniți</status> cu <number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">50%</number> și li se reduce <attackSpeed>viteza de atac</attackSpeed> cu <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number>.<br><br>Inamicii prinși în zonă când vraja se încheie suferă până la <magicDamage><number of=\"TotalDamage\">625/875/1125 (+250% AP)</number> daune magice</magicDamage>, în funcție de timpul de pregătire.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "625/875/1125"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    625,
+                    875,
+                    1125
+                ],
+                "MovementSpeedMod": [
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "625/875/1125 (+250% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                625,
+                                875,
+                                1125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% AP",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Inițiator",
+        "Mag de bătălie"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NunuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NunuCritAttack",
+            "probability": 1
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack1",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack2",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

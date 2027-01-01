@@ -1,0 +1,648 @@
+{
+    "id": 60050,
+    "alias": "Jade_Swain",
+    "name": "Σουέιν",
+    "title": "Ο Τρανός Στρατηγός",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60050.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 16,
+        "armorPerLevel": 4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 463,
+        "healthPerLevel": 78,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SwainPassive",
+            "name": "Αναγέννηση Αρπακτικού",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaincarrionrenewal.png",
+            "ranks": 1,
+            "summary": "Ο Σουέιν αναπληρώνει Mάνα κάθε φορά που εκτελεί μια μονάδα. Αυτό το ποσό αυξάνεται με κάθε επίπεδο.",
+            "description": "Ο Σουέιν αναπληρώνει 10–27 (Επίπεδο 1–18) Μάνα κάθε φορά που εκτελεί μια μονάδα.",
+            "markup": "Ο Σουέιν αναπληρώνει <scaleMana><number of=\"ManaRestore\">10–27 (Επίπεδο 1–18)</number> Μάνα</scaleMana> κάθε φορά που εκτελεί μια μονάδα.",
+            "formulas": {
+                "ManaRestore": {
+                    "text": "10–27 (Επίπεδο 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25,
+                                26,
+                                27
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SwainQ",
+            "name": "Συμφόρηση",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaindecrepify.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Μάνα",
+            "range": [
+                625
+            ],
+            "summary": "Ο Σουέιν στέλνει το κοράκι του για να εξουθενώσει έναν εχθρό. Για τα επόμενα μερικά δευτερόλεπτα, ο στόχος δέχεται ζημιά σε βάθος χρόνου και επιβραδύνεται.",
+            "description": "Ο Σουέιν στέλνει το κοράκι του για να εξουθενώσει έναν εχθρό. Για τα επόμενα 3 δευτ., ο στόχος δέχεται 25/40/55/70/85 (+30% Ισχύος Ικανότητας) Μαγική Ζημιά ανά δευτ. (Μέγ.: 75/120/165/210/255 (+90% Ισχύος Ικανότητας) ζημιά) και επιβραδύνεται κατά 20/25/30/35/40%.",
+            "markup": "<mainText>Ο Σουέιν στέλνει το κοράκι του για να εξουθενώσει έναν εχθρό. Για τα επόμενα <number of=\"Duration\">3</number> δευτ., ο στόχος δέχεται <magicDamage><number of=\"DamagePerSecond\">25/40/55/70/85 (+30% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> ανά δευτ. (Μέγ.: <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+90% Ισχύος Ικανότητας)</number> ζημιά</magicDamage>) και <status>επιβραδύνεται</status> κατά <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "Duration": [
+                    3
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "25/40/55/70/85 (+30% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+90% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% Ισχύος Ικανότητας",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SwainW",
+            "name": "Χείρα Βοηθείας",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainnevermove.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Μάνα",
+            "range": [
+                900
+            ],
+            "summary": "Ο Σουέιν σημαδεύει μια στοχευμένη περιοχή. Μετά από μικρή καθυστέρηση, πανίσχυρα νύχια επιτίθενται στις εχθρικές μονάδες προκαλώντας τους ζημιά και Ριζώνοντάς τες.",
+            "description": "Ο Σουέιν σημαδεύει μια στοχευμένη περιοχή. Μετά από σύντομη καθυστέρηση, τα νύχια αρπάζουν τις εχθρικές μονάδες, προκαλώντας 80/120/160/200/240 (+70% Ισχύος Ικανότητας) Μαγική Ζημιά και Ριζώνοντάς τες για 2 δευτ.",
+            "markup": "<mainText>Ο Σουέιν σημαδεύει μια στοχευμένη περιοχή. Μετά από σύντομη καθυστέρηση, τα νύχια αρπάζουν τις εχθρικές μονάδες, προκαλώντας <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+70% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>Ριζώνοντάς</status> τες για <number of=\"RootDuration\">2</number> δευτ.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RootDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+70% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% Ισχύος Ικανότητας",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SwainE",
+            "name": "Βασανισμός",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swaintorment.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Μάνα",
+            "range": [
+                625
+            ],
+            "summary": "Ο Σουέιν χτυπά το στόχο του, προκαλώντας του ζημιά σε βάθος χρόνου και αυξάνοντας τη ζημιά που δέχεται από τις επιθέσεις του Σουέιν.",
+            "description": "Ο Σουέιν μολύνει τον στόχο του, προκαλώντας του 75/115/155/195/235 (+80% Ισχύος Ικανότητας) Μαγική Ζημιά σε διάρκεια 4 δευτ. Όσο διαρκεί η μόλυνση, ο στόχος δέχεται ζημιά αυξημένη κατά 8/11/14/17/20% από τις επιθέσεις του Σουέιν.",
+            "markup": "<mainText>Ο Σουέιν μολύνει τον στόχο του, προκαλώντας του <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+80% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε διάρκεια <number of=\"Duration\">4</number> δευτ. Όσο διαρκεί η μόλυνση, ο στόχος δέχεται ζημιά αυξημένη κατά <number of=\"TTAmp\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> από τις επιθέσεις του Σουέιν.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "Ενίσχυση Ζημιάς",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "DoTDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "Duration": [
+                    4
+                ],
+                "TTAmp": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+80% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% Ισχύος Ικανότητας",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainE",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SwainR",
+            "name": "Αδηφάγα Αρπακτικά",
+            "icon": "game/assets/ux/jade/s3icons/samesized/swainravenousflock.png",
+            "ranks": 3,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Μάνα",
+            "range": [
+                625
+            ],
+            "summary": "Ο Σουέιν προκαλεί τρόμο στους εχθρούς του παίρνοντας προσωρινά τη μορφή κορακιού. Σε αυτό το χρονικό διάστημα, εμφανίζονται κοράκια που επιτίθενται σε κοντινούς εχθρούς. Κάθε κοράκι προκαλεί ζημιά και θεραπεύει τον Σουέιν ανάλογα με τη ζημιά που προκαλεί.",
+            "description": "ΕναλλαγήΕναλλαγή: Ο Σουέιν μεταμορφώνεται σε κοράκι. Σε αυτό το χρονικό διάστημα, έως και 3 μικρότερα κοράκια επιτίθενται σε κοντινούς εχθρούς κάθε 1 δευτερόλεπτο, δίνοντας προτεραιότητα στους Ήρωες. Κάθε κοράκι προκαλεί 50/70/90 (+20% Ισχύος Ικανότητας) Μαγική Ζημιά και θεραπεύει τον Σουέιν για το 75% της ζημιάς που προκαλεί σε Ήρωες και για το 25% της ζημιάς που προκαλεί σε υπηρέτες.\nΤο κόστος διατήρησης των Αδηφάγων Αρπακτικών αυξάνεται κατά 5/6/7 Μάνα κάθε 1 δευτ.",
+            "markup": "Εναλλαγή<mainText><toggle>Εναλλαγή: </toggle>Ο Σουέιν μεταμορφώνεται σε κοράκι. Σε αυτό το χρονικό διάστημα, έως και <number of=\"MaxRavens\">3</number> μικρότερα κοράκια επιτίθενται σε κοντινούς εχθρούς κάθε <number of=\"TickInterval\">1</number> δευτερόλεπτο, δίνοντας προτεραιότητα στους Ήρωες. Κάθε κοράκι προκαλεί <magicDamage><number of=\"TotalDamage\">50/70/90 (+20% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <healing>θεραπεύει</healing> τον Σουέιν για το <healing><number of=\"ChampionHealPercent\" times=\"100\" unit=\"%\">75%</number></healing> της ζημιάς που προκαλεί σε Ήρωες και για το <healing><number of=\"MinionHealPercent\" times=\"100\" unit=\"%\">25%</number></healing> της ζημιάς που προκαλεί σε υπηρέτες.<br><br>Το κόστος διατήρησης των Αδηφάγων Αρπακτικών αυξάνεται κατά <scaleMana><number of=\"ManaCostInc\">5/6/7</number> Μάνα</scaleMana> κάθε <number of=\"TickInterval\">1</number> δευτ.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "50/70/90"
+                },
+                {
+                    "name": "Κόστος Μάνα ανά Δευτερόλεπτο",
+                    "text": "5/6/7"
+                }
+            ],
+            "values": {
+                "ChampionHealPercent": [
+                    0.75
+                ],
+                "Damage": [
+                    50,
+                    70,
+                    90
+                ],
+                "ManaCost": [
+                    30,
+                    32,
+                    34
+                ],
+                "ManaCostInc": [
+                    5,
+                    6,
+                    7
+                ],
+                "MaxRavens": [
+                    3
+                ],
+                "MinionHealPercent": [
+                    0.25
+                ],
+                "TickInterval": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/70/90 (+20% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% Ισχύος Ικανότητας",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SwainR_HealTorment",
+                    "speed": 1000,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_SwainR_Nuke",
+                    "speed": 900,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                625
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Μάγος Πολεμιστής",
+        "Αυτοθεραπεία"
+    ],
+    "attack": {
+        "castTime": 0.20266667,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SwainCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

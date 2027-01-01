@@ -1,0 +1,1100 @@
+{
+    "id": 96,
+    "alias": "KogMaw",
+    "name": "Kog'Maw",
+    "title": "a Boca do Abismo",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/96.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 4.45,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 500,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.65,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 635,
+        "healthPerLevel": 99,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 325,
+        "manaPerLevel": 40,
+        "manaRegen": 1.75,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KogMawIcathianSurpriseReady",
+            "name": "Surpresa Icathiana",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_icathiansurprise.png",
+            "ranks": 1,
+            "summary": "Ao morrer, Kog'Maw explode depois de 4s, causando Dano Verdadeiro a inimigos próximos.",
+            "description": "Por 4s depois de morrer, Kog'Maw pode continuar se movendo, atravessa unidades e recebe 10% de Velocidade de Movimento, que aumenta para 50% de Velocidade de Movimento ao longo da duração. Ele explode e causa 140–650 (Nível 1–18) de Dano Verdadeiro a inimigos próximos ao final da duração.",
+            "markup": "Por <number of=\"TooltipPassiveDuration\">4</number>s depois de morrer, Kog'Maw pode continuar se movendo, atravessa unidades e recebe <speed>10% de Velocidade de Movimento</speed>, que aumenta para <speed><number of=\"TooltipPassiveMS\" times=\"100\" unit=\"%\">50%</number> de Velocidade de Movimento</speed> ao longo da duração. Ele explode e causa <trueDamage><number of=\"PassiveDamage\">140–650 (Nível 1–18)</number> de Dano Verdadeiro</trueDamage> a inimigos próximos ao final da duração.",
+            "values": {
+                "TooltipPassiveDuration": [
+                    4
+                ],
+                "TooltipPassiveMS": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "140–650 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                140,
+                                170,
+                                200,
+                                230,
+                                260,
+                                290,
+                                320,
+                                350,
+                                380,
+                                410,
+                                440,
+                                470,
+                                500,
+                                530,
+                                560,
+                                590,
+                                620,
+                                650
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KogMawIcathianSurprise",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KogMawQ",
+            "name": "Cusparada Cáustica",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_causticspittle.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                1175
+            ],
+            "summary": "Kog'Maw dispara um projétil corrosivo que causa Dano Mágico, corroendo a Armadura e Resistência Mágica do alvo por um curto período de tempo. Kog'Maw também recebe Velocidade de Ataque adicional.",
+            "description": "Passivo: Kog'Maw recebe 5/10/15/20/25% de Velocidade de Ataque.\nAtivo: Kog'Maw vomita um projétil corrosivo que causa 80/125/170/215/260 (+90% PdH) de Dano Mágico ao primeiro inimigo atingido e fragmenta 16/20/24/28/32% de Armadura e Resistência Mágica por 4s.",
+            "markup": "<spellPassive>Passivo:</spellPassive> Kog'Maw recebe <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> de Velocidade de Ataque</attackSpeed>.<br><br><spellActive>Ativo:</spellActive> Kog'Maw vomita um projétil corrosivo que causa <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% PdH)</number> de Dano Mágico</magicDamage> ao primeiro inimigo atingido e fragmenta <scaleArmor><number of=\"ShredAmount\" unit=\"%\">16/20/24/28/32%</number> de Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR> por <number of=\"ShredDuration\">4</number>s.",
+            "levelUp": [
+                {
+                    "name": "Velocidade de Ataque",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Dano",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Destruição de Armadura e de Resistência Mágica",
+                    "text": "16/20/24/28/32%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "AttackSpeed": [
+                    0.05,
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "ShredAmount": [
+                    16,
+                    20,
+                    24,
+                    28,
+                    32
+                ],
+                "ShredDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+90% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PdH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShredAmount": [
+                            15,
+                            18,
+                            21,
+                            24,
+                            27
+                        ]
+                    },
+                    "description": "Passivo: Kog'Maw recebe 5/10/15/20/25% de Velocidade de Ataque.\nAtivo: Kog'Maw vomita um projétil corrosivo que causa 80/125/170/215/260 (+90% PdH) de Dano Mágico ao primeiro inimigo atingido e fragmenta 15/18/21/24/27% de Armadura e Resistência Mágica por 4s.",
+                    "markup": "<spellPassive>Passivo:</spellPassive> Kog'Maw recebe <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> de Velocidade de Ataque</attackSpeed>.<br><br><spellActive>Ativo:</spellActive> Kog'Maw vomita um projétil corrosivo que causa <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% PdH)</number> de Dano Mágico</magicDamage> ao primeiro inimigo atingido e fragmenta <scaleArmor><number of=\"ShredAmount\" unit=\"%\">15/18/21/24/27%</number> de Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR> por <number of=\"ShredDuration\">4</number>s."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "ShredAmount": [
+                            15,
+                            17.5,
+                            20,
+                            22.5,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+100% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% PdH",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passivo: Kog'Maw recebe 5/10/15/20/25% de Velocidade de Ataque.\nAtivo: Kog'Maw vomita um projétil corrosivo que causa 80/125/170/215/260 (+100% PdH) de Dano Mágico ao primeiro inimigo atingido e fragmenta 15/17.5/20/22.5/25% de Armadura e Resistência Mágica por 4s.",
+                    "markup": "<spellPassive>Passivo:</spellPassive> Kog'Maw recebe <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> de Velocidade de Ataque</attackSpeed>.<br><br><spellActive>Ativo:</spellActive> Kog'Maw vomita um projétil corrosivo que causa <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% PdH)</number> de Dano Mágico</magicDamage> ao primeiro inimigo atingido e fragmenta <scaleArmor><number of=\"ShredAmount\" unit=\"%\">15/17.5/20/22.5/25%</number> de Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR> por <number of=\"ShredDuration\">4</number>s."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShredAmount": [
+                            15,
+                            18,
+                            21,
+                            24,
+                            27
+                        ]
+                    },
+                    "description": "Passivo: Kog'Maw recebe 5/10/15/20/25% de Velocidade de Ataque.\nAtivo: Kog'Maw vomita um projétil corrosivo que causa 80/125/170/215/260 (+90% PdH) de Dano Mágico ao primeiro inimigo atingido e fragmenta 15/18/21/24/27% de Armadura e Resistência Mágica por 4s.",
+                    "markup": "<spellPassive>Passivo:</spellPassive> Kog'Maw recebe <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> de Velocidade de Ataque</attackSpeed>.<br><br><spellActive>Ativo:</spellActive> Kog'Maw vomita um projétil corrosivo que causa <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% PdH)</number> de Dano Mágico</magicDamage> ao primeiro inimigo atingido e fragmenta <scaleArmor><number of=\"ShredAmount\" unit=\"%\">15/18/21/24/27%</number> de Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR> por <number of=\"ShredDuration\">4</number>s."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KogMawCausticSpittle",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                },
+                {
+                    "spell": "KogMawQ",
+                    "speed": 1650,
+                    "width": 70,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KogMawQMis",
+                    "speed": 1650,
+                    "width": 70,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KogMawBioArcaneBarrage",
+            "name": "Barragem Bio-Arcana",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_bioarcanebarrage.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                530
+            ],
+            "summary": "Os ataques de Kog'Maw recebem alcance e causam um percentual da Vida máxima do alvo como Dano Mágico ao contato.",
+            "description": "Kog'Maw recebe 130/150/170/190/210 de Alcance de Ataque e seus Ataques causam 3/3.75/4.5/5.25/6% (+1.5% / 100 PdH) da Vida máxima como Dano Mágico ao contato adicional por 8s.",
+            "details": "Causa até 100 de Dano Mágico a monstros.",
+            "markup": "Kog'Maw recebe <number of=\"Range\">130/150/170/190/210</number> de Alcance de Ataque e seus Ataques causam <magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">3/3.75/4.5/5.25/6% (+1.5% / 100 PdH)</number> da Vida máxima como Dano Mágico</magicDamage>  <OnHit>ao contato</OnHit> adicional por <number of=\"Duration\">8</number>s.",
+            "levelUp": [
+                {
+                    "name": "Alcance",
+                    "text": "130/150/170/190/210"
+                },
+                {
+                    "name": "Dano por Vida máxima",
+                    "text": "3/3.75/4.5/5.25/6%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.015
+                ],
+                "Duration": [
+                    8
+                ],
+                "MaxHealthDamage": [
+                    3,
+                    3.75,
+                    4.5,
+                    5.25,
+                    6
+                ],
+                "MonsterDamageCap": [
+                    100
+                ],
+                "Range": [
+                    130,
+                    150,
+                    170,
+                    190,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "3/3.75/4.5/5.25/6% (+1.5% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.0375,
+                                0.045,
+                                0.0525,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 PdH",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2.5,
+                            3,
+                            3.5,
+                            4,
+                            4.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2.5/3/3.5/4/4.5% (+1.5% / 100 PdH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.025,
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 PdH",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw recebe 130/150/170/190/210 de Alcance de Ataque e seus Ataques causam 2.5/3/3.5/4/4.5% (+1.5% / 100 PdH) da Vida máxima como Dano Mágico ao contato adicional por 8s.",
+                    "markup": "Kog'Maw recebe <number of=\"Range\">130/150/170/190/210</number> de Alcance de Ataque e seus Ataques causam <magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.5% / 100 PdH)</number> da Vida máxima como Dano Mágico</magicDamage>  <OnHit>ao contato</OnHit> adicional por <number of=\"Duration\">8</number>s."
+                },
+                "CHERRY": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2,
+                            2.75,
+                            3.5,
+                            4.25,
+                            5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2/2.75/3.5/4.25/5% (+1.5% / 100 PdH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 PdH",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw recebe 130/150/170/190/210 de Alcance de Ataque e seus Ataques causam 2/2.75/3.5/4.25/5% (+1.5% / 100 PdH) da Vida máxima como Dano Mágico ao contato adicional por 8s.",
+                    "markup": "Kog'Maw recebe <number of=\"Range\">130/150/170/190/210</number> de Alcance de Ataque e seus Ataques causam <magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+1.5% / 100 PdH)</number> da Vida máxima como Dano Mágico</magicDamage>  <OnHit>ao contato</OnHit> adicional por <number of=\"Duration\">8</number>s."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2.5,
+                            3,
+                            3.5,
+                            4,
+                            4.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2.5/3/3.5/4/4.5% (+1.5% / 100 PdH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.025,
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 PdH",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw recebe 130/150/170/190/210 de Alcance de Ataque e seus Ataques causam 2.5/3/3.5/4/4.5% (+1.5% / 100 PdH) da Vida máxima como Dano Mágico ao contato adicional por 8s.",
+                    "markup": "Kog'Maw recebe <number of=\"Range\">130/150/170/190/210</number> de Alcance de Ataque e seus Ataques causam <magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.5% / 100 PdH)</number> da Vida máxima como Dano Mágico</magicDamage>  <OnHit>ao contato</OnHit> adicional por <number of=\"Duration\">8</number>s."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KogMawBioArcaneBarrageAttack",
+                    "speed": 1800,
+                    "width": 100,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                530
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KogMawVoidOoze",
+            "name": "Gosma do Vazio",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_voidooze.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                55,
+                70,
+                85,
+                100
+            ],
+            "costText": "40/55/70/85/100 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Kog'Maw lança uma gosma que causa dano em todos os inimigos pelos quais ela passa, deixando um rastro que reduz a velocidade de inimigos que ficarem sobre ela.",
+            "description": "Kog'Maw cospe bile, causando 70/110/150/190/230 (+65% PdH) de Dano Mágico e deixando um rastro de gosma por 3s. Inimigos que estiverem na gosma sofrem 40/45/50/55/60% de Lentidão.",
+            "markup": "Kog'Maw cospe bile, causando <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+65% PdH)</number> de Dano Mágico</magicDamage> e deixando um rastro de gosma por <number of=\"TrailDuration\">3</number>s. Inimigos que estiverem na gosma sofrem <number of=\"SlowAmount\" unit=\"%\">40/45/50/55/60%</number> de <status>Lentidão</status>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "40/55/70/85/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "SlowAmount": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+65% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% PdH",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "SlowAmount": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+100% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% PdH",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw cospe bile, causando 70/110/150/190/230 (+100% PdH) de Dano Mágico e deixando um rastro de gosma por 3s. Inimigos que estiverem na gosma sofrem 20/30/40/50/60% de Lentidão.",
+                    "markup": "Kog'Maw cospe bile, causando <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+100% PdH)</number> de Dano Mágico</magicDamage> e deixando um rastro de gosma por <number of=\"TrailDuration\">3</number>s. Inimigos que estiverem na gosma sofrem <number of=\"SlowAmount\" unit=\"%\">20/30/40/50/60%</number> de <status>Lentidão</status>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KogMawVoidOozeMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1360
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KogMawLivingArtillery",
+            "name": "Artilharia Viva",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_livingartillery.png",
+            "ranks": 3,
+            "cooldown": [
+                2,
+                1.5,
+                1
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                1300,
+                1550,
+                1800
+            ],
+            "summary": "Kog'Maw dispara uma cápsula de artilharia a uma grande distância, causando Dano Mágico (aumentado drasticamente em inimigos com pouca Vida) e revelando alvos não invisíveis. Além disso, mais de uma Artilharia Viva em um curto período de tempo faz com que custem Mana adicional.",
+            "description": "Kog'Maw dispara ácido em uma área, causando 100/140/180 (+35/40/45% PdH) (+75% DdA adicional) mais 0.833% a cada 1% da Vida perdida como Dano Mágico e revelando inimigos atingidos por 2s. Inimigos com menos de 40% de Vida sofrem 200/280/360 (+70/80/90% PdH) (+150% DdA adicional) de Dano Mágico.\nDisparos subsequentes dentro de 8s custam 40 de Mana adicional (máximo de 400 de Mana).",
+            "markup": "Kog'Maw dispara ácido em uma área, causando <magicDamage><number of=\"BaseDamageCalc\">100/140/180 (+35/40/45% PdH) (+75% DdA adicional)</number> mais <number of=\"TooltipMissingHealthDamageAmp\" unit=\"%\">0.833%</number> a cada 1% da Vida perdida como Dano Mágico</magicDamage> e revelando inimigos atingidos por 2s. Inimigos com menos de <healing>40% de Vida</healing> sofrem <magicDamage><number of=\"MaxDamageCalc\">200/280/360 (+70/80/90% PdH) (+150% DdA adicional)</number> de Dano Mágico</magicDamage>.<br><br>Disparos subsequentes dentro de <number of=\"ManaCostDuration\">8</number>s custam <scaleMana><number of=\"BaseCost\">40</number> de Mana</scaleMana> adicional (máximo de <scaleMana><number of=\"ManaCostCap\">400</number> de Mana</scaleMana>).",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "Alcance",
+                    "text": "1300/1550/1800"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "2/1.5/1"
+                },
+                {
+                    "name": "Total de Multiplicador de PdH",
+                    "text": "35/40/45%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "BaseCost": [
+                    40
+                ],
+                "Damage": [
+                    100,
+                    140,
+                    180
+                ],
+                "FinalDamageMult": [
+                    2
+                ],
+                "ManaCostCap": [
+                    400
+                ],
+                "ManaCostDuration": [
+                    8
+                ],
+                "MaxExtraCost": [
+                    360
+                ],
+                "MidDamageMult": [
+                    1.5
+                ],
+                "Range": [
+                    130,
+                    155,
+                    180
+                ],
+                "TooltipMissingHealthDamageAmp": [
+                    0.83333
+                ],
+                "VisionDebuffDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "BaseDamageCalc": {
+                    "text": "100/140/180 (+35/40/45% PdH) (+75% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35/40/45% PdH",
+                            "values": [
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% DdA adicional",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "200/280/360 (+70/80/90% PdH) (+150% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                280,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/80/90% PdH",
+                            "values": [
+                                0.7,
+                                0.8,
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% DdA adicional",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MidDamageCalc": {
+                    "text": "150/210/270 (+52.5/60/67.5% PdH) (+112.5% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                210,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "52.5/60/67.5% PdH",
+                            "values": [
+                                0.525,
+                                0.6,
+                                0.675
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "112.5% DdA adicional",
+                            "values": [
+                                1.125
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.55,
+                            0.6,
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamageCalc": {
+                            "text": "100/140/180 (+55/60/65% PdH) (+75% DdA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55/60/65% PdH",
+                                    "values": [
+                                        0.55,
+                                        0.6,
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% DdA adicional",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageCalc": {
+                            "text": "200/280/360 (+110/120/130% PdH) (+150% DdA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        280,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110/120/130% PdH",
+                                    "values": [
+                                        1.1,
+                                        1.2,
+                                        1.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% DdA adicional",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MidDamageCalc": {
+                            "text": "150/210/270 (+82.5/90/97.5% PdH) (+112.5% DdA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        210,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "82.5/90/97.5% PdH",
+                                    "values": [
+                                        0.825,
+                                        0.9,
+                                        0.975
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "112.5% DdA adicional",
+                                    "values": [
+                                        1.125
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw dispara ácido em uma área, causando 100/140/180 (+55/60/65% PdH) (+75% DdA adicional) mais 0.833% a cada 1% da Vida perdida como Dano Mágico e revelando inimigos atingidos por 2s. Inimigos com menos de 40% de Vida sofrem 200/280/360 (+110/120/130% PdH) (+150% DdA adicional) de Dano Mágico.\nDisparos subsequentes dentro de 8s custam 40 de Mana adicional (máximo de 400 de Mana).",
+                    "markup": "Kog'Maw dispara ácido em uma área, causando <magicDamage><number of=\"BaseDamageCalc\">100/140/180 (+55/60/65% PdH) (+75% DdA adicional)</number> mais <number of=\"TooltipMissingHealthDamageAmp\" unit=\"%\">0.833%</number> a cada 1% da Vida perdida como Dano Mágico</magicDamage> e revelando inimigos atingidos por 2s. Inimigos com menos de <healing>40% de Vida</healing> sofrem <magicDamage><number of=\"MaxDamageCalc\">200/280/360 (+110/120/130% PdH) (+150% DdA adicional)</number> de Dano Mágico</magicDamage>.<br><br>Disparos subsequentes dentro de <number of=\"ManaCostDuration\">8</number>s custam <scaleMana><number of=\"BaseCost\">40</number> de Mana</scaleMana> adicional (máximo de <scaleMana><number of=\"ManaCostCap\">400</number> de Mana</scaleMana>)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1300,
+                1550,
+                1800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Ataque automático"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01211
+        }
+    ],
+    "attack": {
+        "castTime": 0.24996002,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KogMawBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "KogMawCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "KogMawBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

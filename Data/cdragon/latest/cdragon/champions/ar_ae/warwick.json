@@ -1,0 +1,755 @@
+{
+    "id": 19,
+    "alias": "Warwick",
+    "name": "وارويك",
+    "title": "غضب زون المتحرر",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.4,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 99,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "WarwickP",
+            "name": "الجوع الأزلي",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickp.png",
+            "ranks": 1,
+            "summary": "تلحق هجمات وارويك الأساسية ضرر سحري إضافي. إذا كانت صحة وارويك تحت 50%، يعالج بذات المقدار. إذا كانت صحة وارويك تقل عن 25%، يتضاعف علاجه ثلاث مرات.",
+            "description": "تتسبب هجمات وارويك في إلحاق 6–55 (المستوى 1–18) (+10% قوة القدرة) (+15% ضرر الهجوم الإضافي) ضرر سحر إضافي عند الإصابة.\nعندما تكون لدى وارويك نسبة أقل من 50% من الصحة، فإنه يشفي نسبة 100% من الضرر الملحق باستخدام الجوع الأبدي. عندما تكون لدى وارويك نسبة أقل من 25% من الصحة، يزيد العلاج إلى 250% من الضرر الملحق.",
+            "markup": "تتسبب هجمات وارويك في إلحاق <magicDamage><number of=\"OnHitDamage\">6–55 (المستوى 1–18) (+10% قوة القدرة) (+15% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage> إضافي عند الإصابة.<br><br>عندما تكون لدى وارويك نسبة أقل من <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> من الصحة، فإنه يشفي نسبة <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> من الضرر الملحق باستخدام <keywordMajor>الجوع الأبدي</keywordMajor></healing>. عندما تكون لدى وارويك نسبة أقل من <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> من الصحة، يزيد العلاج إلى <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">250%</number> من الضرر الملحق.</healing>",
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "APRatio": [
+                    0.1
+                ],
+                "EmpoweredHealingRatio": [
+                    2.5
+                ],
+                "EmpoweredHealingThreshold": [
+                    0.25
+                ],
+                "HealingRatio": [
+                    1
+                ],
+                "HealingThreshold": [
+                    0.5
+                ],
+                "HealthRestoreSlushTime": [
+                    1.55
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "6–55 (المستوى 1–18) (+10% قوة القدرة) (+15% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                8.88235,
+                                11.7647,
+                                14.6471,
+                                17.5294,
+                                20.4118,
+                                23.2941,
+                                26.1765,
+                                29.0588,
+                                31.9412,
+                                34.8235,
+                                37.7059,
+                                40.5882,
+                                43.4706,
+                                46.3529,
+                                49.2353,
+                                52.1176,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% قوة القدرة",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EmpoweredHealingRatio": [
+                            3
+                        ]
+                    },
+                    "description": "تتسبب هجمات وارويك في إلحاق 6–55 (المستوى 1–18) (+10% قوة القدرة) (+15% ضرر الهجوم الإضافي) ضرر سحر إضافي عند الإصابة.\nعندما تكون لدى وارويك نسبة أقل من 50% من الصحة، فإنه يشفي نسبة 100% من الضرر الملحق باستخدام الجوع الأبدي. عندما تكون لدى وارويك نسبة أقل من 25% من الصحة، يزيد العلاج إلى 300% من الضرر الملحق.",
+                    "markup": "تتسبب هجمات وارويك في إلحاق <magicDamage><number of=\"OnHitDamage\">6–55 (المستوى 1–18) (+10% قوة القدرة) (+15% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage> إضافي عند الإصابة.<br><br>عندما تكون لدى وارويك نسبة أقل من <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> من الصحة، فإنه يشفي نسبة <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> من الضرر الملحق باستخدام <keywordMajor>الجوع الأبدي</keywordMajor></healing>. عندما تكون لدى وارويك نسبة أقل من <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> من الصحة، يزيد العلاج إلى <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">300%</number> من الضرر الملحق.</healing>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "WarwickQ",
+            "name": "الفك المفترس",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 المانا",
+            "range": [
+                365
+            ],
+            "summary": "يندفع وارويك نحو الأمام ويعُض هدفه؛ مما يلحق ضررًا يعتمد على صحته القصوى ويعالج مقابل الضرر الملحق.",
+            "description": "النقر: ينقضّ وارويك إلى الأمام ويعض الهدف، فيلحق 120% ضرر الهجوم (+100% قوة القدرة) إضافة إلى 6/7/8/9/10% من الصحة القصوى على شكل ضرر سحر كما يعالج 25/37.5/50/62.5/75% من الضرر الملحق.\nالضغط المستمر: ينقضّ وارويك ويطبق فكيه على الهدف، فيقفز خلفه. أثناء إطباق فكيه، يتبع وارويك كل حركات الهدف. بعد فتح فكيه، يلحق القدر نفسه من الضرر والعلاج.",
+            "details": "تطبق هذه القدرة تأثيرات لدى الإصابة ولدى الهجوم، ولا تطبق ضربة حرجة.\nبينما مخالبه مثبتة، يكون وارويك منيعًا ضد الإطاحة.",
+            "markup": "<tap>النقر:</tap> ينقضّ وارويك إلى الأمام ويعض الهدف، فيلحق <magicDamage><number of=\"BaseBiteDamage\">120% ضرر الهجوم (+100% قوة القدرة)</number> إضافة إلى <number of=\"TargetPercentHPDamage\" unit=\"%\">6/7/8/9/10%</number> من الصحة القصوى على شكل ضرر سحر</magicDamage> كما <healing>يعالج <number of=\"LifestealPercent\" unit=\"%\">25/37.5/50/62.5/75%</number> من الضرر الملحق</healing>.<br><br><hold>الضغط المستمر:</hold> ينقضّ وارويك ويطبق فكيه على الهدف، فيقفز خلفه. أثناء إطباق فكيه، يتبع وارويك كل حركات الهدف. بعد فتح فكيه، يلحق القدر نفسه من الضرر والعلاج.",
+            "levelUp": [
+                {
+                    "name": "العلاج",
+                    "text": "25/37.5/50/62.5/75%"
+                },
+                {
+                    "name": "% ضرر صحة",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BiteZoneLength": [
+                    450
+                ],
+                "CheatLength": [
+                    200
+                ],
+                "CheatLengthMoveBlock": [
+                    300
+                ],
+                "HPDamageCap": [
+                    150,
+                    165,
+                    180,
+                    195,
+                    210
+                ],
+                "LifestealPercent": [
+                    25,
+                    37.5,
+                    50,
+                    62.5,
+                    75
+                ],
+                "QCastRangeOverride": [
+                    425
+                ],
+                "TargetPercentHPDamage": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "120% ضرر الهجوم (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% ضرر الهجوم",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.5
+            ],
+            "castRange": [
+                365
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "WarwickW",
+            "name": "صيد الدم",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickw.png",
+            "ranks": 5,
+            "cooldown": [
+                80,
+                70,
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 المانا",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                3
+            ],
+            "range": [
+                4000
+            ],
+            "summary": "يستشعر وارويك الأعداء الذين تقل صحتهم عن 50%، فيكسب سرعة حركة باتجاههم وسرعة هجوم عليهم. عند انخفاض صحتهم عن 25%، يدخل في طور الجنون وتتضاعف هذه الزيادات ثلاث مرات.",
+            "description": "تأثير كامن: يستشعر وارويك الأبطال ممن تقل صحتهم عن 50%، ليكسب 35/42.5/50/57.5/65% سرعة هجوم نحوهم. تمنح التعويذات والهجمات ضد الأعداء الذين تقل صحتهم عن 50% 70/80/90/100/110% سرعة هجوم. تزداد التأثيرات بنسبة 200% ضد الأعداء الذين يمتلكون أقل من 25% صحة.\nتأثير نشط: يستشعر وارويك لفترة وجيزة كل الأعداء، ويكسب التأثير الكامن لهذه القدرة ضد البطل الأقرب إليه لمدة 8 ثوانِ، بغض النظر عن صحته. إذا لم يتم العثور على أبطال، يتم خفض فترة تبريد هذه القدرة بنسبة 30%.",
+            "details": "يمكن أن يستشعر وارويك بشكل كامن الأعداء الذين أصبحت صحتهم أقل من 50% على يد الحلفاء فقط.",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> يستشعر وارويك الأبطال ممن تقل صحتهم عن 50%، ليكسب <speed><number of=\"PassiveMSBonus\" unit=\"%\">35/42.5/50/57.5/65%</number> سرعة هجوم</speed> نحوهم. تمنح التعويذات والهجمات ضد الأعداء الذين تقل صحتهم عن 50% <speed><number of=\"PassiveASBonus\" unit=\"%\">70/80/90/100/110%</number> سرعة هجوم</speed>. تزداد التأثيرات بنسبة 200% ضد الأعداء الذين يمتلكون أقل من 25% صحة. <br><br><spellActive>تأثير نشط:</spellActive> يستشعر وارويك لفترة وجيزة كل الأعداء، ويكسب التأثير الكامن لهذه القدرة ضد البطل الأقرب إليه لمدة 8 ثوانِ، بغض النظر عن صحته. إذا لم يتم العثور على أبطال، يتم خفض فترة تبريد هذه القدرة بنسبة 30%.",
+            "levelUp": [
+                {
+                    "name": "سرعة الحركة",
+                    "text": "35/42.5/50/57.5/65%"
+                },
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "70/80/90/100/110%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "80/70/60/50/40"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "Duration": [
+                    8
+                ],
+                "FirstHPThreshold": [
+                    0.5
+                ],
+                "MSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "MoveSpeedBonus": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "NoTargetCDReduction": [
+                    0.7
+                ],
+                "PassiveASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "PassiveASDuration": [
+                    1.25
+                ],
+                "PassiveMSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "SecondHPThreshold": [
+                    0.25
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                4000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WarwickE",
+            "name": "عواء بدائي",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwicke.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                375
+            ],
+            "summary": "يكسب وارويك تقليص ضرر لمدة 2.5 ثانية. وفي النهاية، أو في حال إعادة التفعيل، يطلق عواءً يتسبب بهرب الأعداء المجاورين لثانية واحدة.",
+            "description": "يكسب وارويك 35/40/45/50/55% تقليص ضرر لمدة 2.75ث. بعد الانتهاء، يعوي وارويك، فيخيف الأعداء المحيطين به لمدة 1ث. يستطيع وارويك إعادة الإلقاء لإنهاء القدرة مبكرًا.",
+            "markup": "يكسب وارويك <number of=\"DRAmount\" unit=\"%\">35/40/45/50/55%</number> تقليص ضرر لمدة <number of=\"DRDuration\">2.75</number>ث. بعد الانتهاء، يعوي وارويك، <status>فيخيف</status> الأعداء المحيطين به لمدة <number of=\"FearDuration\">1</number>ث. يستطيع وارويك <recast>إعادة الإلقاء</recast> لإنهاء القدرة مبكرًا.",
+            "levelUp": [
+                {
+                    "name": "تقليص الضرر",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "DRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "DRDuration": [
+                    2.75
+                ],
+                "DRDurationTooltipOnly": [
+                    2.5
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "RecastDelay": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DRAmount": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "يكسب وارويك 40/45/50/55/60% تقليص ضرر لمدة 2.75ث. بعد الانتهاء، يعوي وارويك، فيخيف الأعداء المحيطين به لمدة 1ث. يستطيع وارويك إعادة الإلقاء لإنهاء القدرة مبكرًا.",
+                    "markup": "يكسب وارويك <number of=\"DRAmount\" unit=\"%\">40/45/50/55/60%</number> تقليص ضرر لمدة <number of=\"DRDuration\">2.75</number>ث. بعد الانتهاء، يعوي وارويك، <status>فيخيف</status> الأعداء المحيطين به لمدة <number of=\"FearDuration\">1</number>ث. يستطيع وارويك <recast>إعادة الإلقاء</recast> لإنهاء القدرة مبكرًا."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                375
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "WarwickR",
+            "name": "إجبار بلا نهاية",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                25000
+            ],
+            "summary": "يقفز وارويك في اتجاه معين (يتناسب مع سرعة حركته الإضافية)، فيقمع أول بطل معادٍ يرتطم به لمدة 1.5 ثانية.",
+            "description": "يثب وارويك مسافة كبيرة تتناسب مع سرعة حركته، قامعًا أول بطل يصطدم به في أثناء شق طريقه لمدة 1.5ث. يهاجم ذلك البطل 3 مرات خلال المدة، ملحقًا 175/350/525 (+167% ضرر الهجوم الإضافي) ضرر سحر. وارويك يتعالج بنسبة 100% من كل الضرر الملحق خلال التوجيه.",
+            "details": "تطبق هذه القدرة تأثيرات لدى الإصابة وعند الهجوم 3 مرات مختلفة خلال مدتها، ولا تطبق ضربة حرجة.\nهذه القدرة تقضي على الأعداء.",
+            "markup": "يثب وارويك مسافة كبيرة تتناسب مع <speed>سرعة حركته</speed>، <status>قامعًا</status> أول بطل يصطدم به في أثناء شق طريقه لمدة <number of=\"RDuration\">1.5</number>ث. يهاجم ذلك البطل 3 مرات خلال المدة، ملحقًا <magicDamage><number of=\"DamageCumulative\">175/350/525 (+167% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage>. وارويك <healing>يتعالج بنسبة 100% من كل الضرر الملحق</healing> خلال التوجيه.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "110/90/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCumulative": {
+                    "text": "175/350/525 (+167% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "167% ضرر الهجوم الإضافي",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "علاج ذاتي",
+        "فئة مبارز"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01529
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

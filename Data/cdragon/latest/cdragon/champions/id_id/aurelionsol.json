@@ -1,0 +1,1261 @@
+{
+    "id": 136,
+    "alias": "AurelionSol",
+    "name": "Aurelion Sol",
+    "title": "The Star Forger",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 530,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 0,
+        "selectionRadius": 150
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AurelionSolPassive",
+            "name": "Cosmic Creator",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolp.png",
+            "ranks": 1,
+            "summary": "Ability penghasil damage Aurelion Sol akan menghancurkan musuh menjadi stack Stardust, yang secara permanen meningkatkan tiap ability-nya.",
+            "description": "Ability penghasil damage Aurelion Sol akan menghancurkan musuh menjadi Stardust, yang meningkatkan Ability-nya.\n• Breath of Light: Burst menghasilkan tambahan 0.031% per stack magic damage dari Health maksimum\n• Astral Flight: @f2.1@% peningkatan jarak.\n• Singularity: @f3.1@% peningkatan area dan 0.026 per stack bonus batas eksekusi.\n• Falling Star dan The Skies Descend: @f4.1@% peningkatan area.\nAurelion Sol mendapatkan Stardust: @f1@",
+            "markup": "Ability penghasil damage Aurelion Sol akan menghancurkan musuh menjadi <font color='#3458eb'>Stardust</font>, yang meningkatkan Ability-nya.<li><spellName>Breath of Light</spellName>: Burst menghasilkan tambahan <magicDamage><number of=\"QPassiveScaling\" times=\"100\" unit=\"%\">0.031% per stack</number> magic damage dari Health maksimum</magicDamage></li><li><spellName>Astral Flight</spellName>: @f2.1@% peningkatan jarak.</li><li><spellName>Singularity</spellName>: @f3.1@% peningkatan area dan <scaleHealth><number of=\"EPassiveScalingExecute\">0.026 per stack</number></scaleHealth> bonus batas eksekusi.</li><li><spellName>Falling Star dan The Skies Descend</spellName>: @f4.1@% peningkatan area.</li><br><rules>Aurelion Sol mendapatkan <font color='#3458eb'>Stardust</font>: <font color='#3458eb'>@f1@</font></rules>",
+            "values": {
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ]
+            },
+            "formulas": {
+                "EPassiveScalingExecute": {
+                    "text": "0.026 per stack",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.026 per stack",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteHealthThreshold": {
+                    "text": "5% health maksimum target (+0.026% health maksimum target per stack)",
+                    "parts": [
+                        {
+                            "by": "stacks*target's health",
+                            "text": "0.026% health maksimum target per stack",
+                            "values": [
+                                0.00026
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "5% health maksimum target",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QPassiveScaling": {
+                    "text": "0.031% per stack",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% per stack",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1",
+                "f3.1",
+                "f4.1",
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AurelionSolQ",
+            "name": "Breath of Light",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolq.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Mana per detik",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol channeling napas naganya selama beberapa detik, memberi damage pada musuh pertama yang terkena serta memercikkan damage yang berkurang pada musuh di sekitar. Tiap detik napas di-channeling secara langsung ke musuh akan menghasilkan damage bonus, yang meningkat sesuai jumlah Stardust yang sudah terkumpul. Ability ini mengumpulkan Stardust jika targetnya adalah champion.",
+            "description": "Aurelion Sol mengembuskan starfire selama hingga 3.25/3.25/3.25/3.25/9999 detik, menghasilkan 45/60/75/90/105 (+55% AP) magic damage per detik pada musuh pertama yang terkena dan 50% dari damage ke musuh di sekitar.\nSetiap napas kedua pada musuh yang sama akan menghasilkan burst 60/70/80/90/100 (+30% AP) magic damage plus 0.031% per stack magic damage dari Health maksimum dan menyerap 2 Stardust jika mereka adalah champion.",
+            "details": "Range Ability ini adalah 750–920 (Level 1–18).\nMembatalkan Ability ini dalam waktu 0,25 detik setelah cast akan mengunci Ability selama 1 detik.\nBiaya mana minimal 30/35/40/45/50 per cast.\nPersentase damage memberikan maksimum 300 magic damage ke monster jungle.",
+            "markup": "Aurelion Sol mengembuskan starfire selama hingga <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> detik, menghasilkan <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% AP)</number> magic damage</magicDamage> per detik pada musuh pertama yang terkena dan <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> dari damage ke musuh di sekitar.<br><br>Setiap napas kedua pada musuh yang sama akan menghasilkan burst <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% AP)</number> magic damage</magicDamage> plus <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% per stack</number> magic damage dari Health maksimum</magicDamage> dan menyerap <font color='#3458eb'><number of=\"QMassStolen\">2</number> Stardust</font> jika mereka adalah champion.",
+            "levelUp": [
+                {
+                    "name": "Mana Cost",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Damage Per Detik",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Burst Damage",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Durasi Channeling Maksimum",
+                    "text": "3.25/3.25/3.25/3.25/9999"
+                }
+            ],
+            "values": {
+                "AOEModifier": [
+                    0.5
+                ],
+                "APPerSecond": [
+                    0.55
+                ],
+                "AngularDegreesPerSec": [
+                    180
+                ],
+                "BeamSegments": [
+                    6
+                ],
+                "BeamWidth": [
+                    140
+                ],
+                "BurstAPRatio": [
+                    0.3
+                ],
+                "BurstAfter": [
+                    1
+                ],
+                "DistancePerMass": [
+                    0.375
+                ],
+                "ManaCostPerSecond": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MaxChannelDuration": [
+                    3.25,
+                    3.25,
+                    3.25,
+                    3.25,
+                    9999
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "QMassStolen": [
+                    2
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ],
+                "RankBurstDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "RankDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "WProcCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BurstBonusTrueDamageToChamps": {
+                    "text": "0.031% per stack",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% per stack",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                },
+                "BurstDamage": {
+                    "text": "60/70/80/90/100 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "45/60/75/90/105 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "description": "Aurelion Sol mengembuskan starfire selama hingga 3.25/3.25/3.25/3.25/9999 detik, menghasilkan 45/60/75/90/105 (+55% AP) magic damage per detik pada musuh pertama yang terkena dan 50% dari damage ke musuh di sekitar.\nSetiap napas kedua pada musuh yang sama akan menghasilkan burst 60/70/80/90/100 (+30% AP) magic damage plus 0.031% per stack magic damage dari Health maksimum dan menyerap 4 Stardust jika mereka adalah champion.",
+                    "markup": "Aurelion Sol mengembuskan starfire selama hingga <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> detik, menghasilkan <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% AP)</number> magic damage</magicDamage> per detik pada musuh pertama yang terkena dan <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> dari damage ke musuh di sekitar.<br><br>Setiap napas kedua pada musuh yang sama akan menghasilkan burst <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% AP)</number> magic damage</magicDamage> plus <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% per stack</number> magic damage dari Health maksimum</magicDamage> dan menyerap <font color='#3458eb'><number of=\"QMassStolen\">4</number> Stardust</font> jika mereka adalah champion."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APPerSecond": [
+                            0.6
+                        ],
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecond": {
+                            "text": "45/60/75/90/105 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Aurelion Sol mengembuskan starfire selama hingga 3.25/3.25/3.25/3.25/9999 detik, menghasilkan 45/60/75/90/105 (+60% AP) magic damage per detik pada musuh pertama yang terkena dan 50% dari damage ke musuh di sekitar.\nSetiap napas kedua pada musuh yang sama akan menghasilkan burst 60/70/80/90/100 (+30% AP) magic damage plus 0.031% per stack magic damage dari Health maksimum dan menyerap 4 Stardust jika mereka adalah champion.",
+                    "markup": "Aurelion Sol mengembuskan starfire selama hingga <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> detik, menghasilkan <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+60% AP)</number> magic damage</magicDamage> per detik pada musuh pertama yang terkena dan <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> dari damage ke musuh di sekitar.<br><br>Setiap napas kedua pada musuh yang sama akan menghasilkan burst <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% AP)</number> magic damage</magicDamage> plus <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% per stack</number> magic damage dari Health maksimum</magicDamage> dan menyerap <font color='#3458eb'><number of=\"QMassStolen\">4</number> Stardust</font> jika mereka adalah champion."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3.25
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AurelionSolW",
+            "name": "Astral Flight",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolw1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1500
+            ],
+            "summary": "Aurelion Sol terbang melintasi medan ke arah yang ditargetkan. Saat berada dalam kondisi ini, dia bisa cast ability lainnya. Breath of Light tidak lagi memiliki cooldown atau durasi channeling maksimum dan menghasilkan damage yang meningkat saat terbang.\nSisa cooldown Astral Flight berkurang setiap kali champion musuh mati setelah baru saja terkena damage dari Aurelion Sol.\nStardust meningkatkan range maksimum Astral Flight",
+            "description": "Aurelion Sol terbang ke satu arah. Saat terbang, Breath of Light tidak memiliki Cooldown, tidak ada durasi channeling maksimum, dan flat damage-nya meningkat sebanyak 8/9/10/11/12%.\nTakedown pada champion dalam waktu 3 detik saat memberi mereka damage akan mengembalikan 90% dari Cooldown Ability ini.\nRecast: Turun lebih awal.",
+            "details": "Casting Breath of Light saat terbang mengurangi kecepatan terbang sebanyak 50%.\nKecepatan terbang adalah 340 (+100% move speed).",
+            "markup": "Aurelion Sol terbang ke satu arah. Saat terbang, <spellName>Breath of Light</spellName> tidak memiliki Cooldown, tidak ada durasi channeling maksimum, dan flat damage-nya meningkat sebanyak <number of=\"TrueDamageBonus\" times=\"100\" unit=\"%\">8/9/10/11/12%</number>.<br><br>Takedown pada champion dalam waktu <number of=\"ResetWindow\">3</number> detik saat memberi mereka damage akan mengembalikan <number of=\"TooltipTakedownCooldownMultiplier\" unit=\"%\">90%</number> dari Cooldown Ability ini.<br><br><recast>Recast:</recast> Turun lebih awal.",
+            "levelUp": [
+                {
+                    "name": "Persentase Magic Damage Bonus",
+                    "text": "8/9/10/11/12%"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "BaseCruiseMS": [
+                    340
+                ],
+                "BaseMS": [
+                    340
+                ],
+                "CD": [
+                    22,
+                    20.5,
+                    19,
+                    17.5,
+                    16
+                ],
+                "DistancePerMass": [
+                    7.5
+                ],
+                "FakeCastTime": [
+                    0.375
+                ],
+                "OverrideECastRange": [
+                    1100
+                ],
+                "ResetWindow": [
+                    3
+                ],
+                "TakedownCooldownMultiplier": [
+                    0.1
+                ],
+                "TooltipTakedownCooldownMultiplier": [
+                    90
+                ],
+                "TrueDamageBonus": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "340 (+100% move speed)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% move speed",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{70212d39}": {
+                    "text": "170 (+50% move speed)",
+                    "parts": [
+                        {
+                            "values": [
+                                170
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "50% move speed",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{e3ddb2ca}": {
+                    "text": "0.8–1.2 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.823529,
+                                0.847059,
+                                0.870588,
+                                0.894118,
+                                0.917647,
+                                0.941176,
+                                0.964706,
+                                0.988235,
+                                1.01176,
+                                1.03529,
+                                1.05882,
+                                1.08235,
+                                1.10588,
+                                1.12941,
+                                1.15294,
+                                1.17647,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{ffd78035}": {
+                    "text": "340 (+100% move speed)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% move speed",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.375,
+            "castRange": [
+                1500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AurelionSolE",
+            "name": "Singularity",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsole.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol memanggil black hole, menghasilkan damage pada musuh dan menarik mereka perlahan ke pusatnya. Ability ini memberikan Stardust setiap kali musuh mati di dalam black hole dan untuk setiap detik champion musuh yang terperangkap di dalamnya. Pusat black hole mengeksekusi musuh dengan Health maksimum di bawah persentase tertentu. Stardust meningkatkan area Singularity serta batas eksekusi.",
+            "description": "Aurelion Sol memanggil black hole, menghasilkan 10/16/22/28/34 (+12/13/14/15/16% AP) magic damage per detik dan Drag musuh ke tengah selama 5 detik. Musuh di tengah dengan kondisi Health maksimum di bawah 5% (+0.026% per stack) akan langsung mati.\nBlack hole menyerap Stardust saat musuh mati di dalamnya dan setiap detik champion musuh ada di dalamnya.",
+            "details": "Range cast Ability ini adalah 750–920 (Level 1–18).\nMinion lane dan monster jungle di dalamnya memiliki 0 Movement Speed.\nMonster epik tidak bisa dieksekusi.\nMenyerap 1 Stardust per detik dari Champion.\nMenyerap Stardust dari unit yang mati dalam black hole:\n• Champion: 2 Stardust\n• Monster epik: 2 Stardust\n• Monster besar: 2 Stardust\n• Minion siege: 2 Stardust\n• Minion dan monster kecil: 1 Stardust",
+            "markup": "Aurelion Sol memanggil black hole, menghasilkan <magicDamage><number of=\"DamagePerSecond\">10/16/22/28/34 (+12/13/14/15/16% AP)</number> magic damage</magicDamage> per detik dan <status>Drag</status> musuh ke tengah selama <number of=\"Duration\">5</number> detik. Musuh di tengah dengan kondisi <scaleHealth>Health maksimum di bawah <number of=\"CurrentExecutionThreshold\" unit=\"%\">5% (+0.026% per stack)</number></scaleHealth> akan langsung mati.<br><br>Black hole menyerap <font color='#3458eb'>Stardust</font> saat musuh mati di dalamnya dan setiap detik champion musuh ada di dalamnya.",
+            "levelUp": [
+                {
+                    "name": "Damage Per Detik",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "Rasio Total AP",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ChampionCountBonus": [
+                    2
+                ],
+                "ChampionMassPerSecond": [
+                    1
+                ],
+                "DamageAPRatioTT": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageperSecondAPRatio": [
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15,
+                    0.16
+                ],
+                "Duration": [
+                    5
+                ],
+                "EpicMonsterCountBonus": [
+                    2
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "GravityIncPerBreakpoint": [
+                    0
+                ],
+                "GrowthBreakPoint": [
+                    1
+                ],
+                "InnerRadiusAreaPerStack": [
+                    180
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "LargeMinionCountBonus": [
+                    2
+                ],
+                "LargeMonsterCountBonus": [
+                    2
+                ],
+                "MinionMassDeath": [
+                    1
+                ],
+                "NonChampGravity": [
+                    300
+                ],
+                "OuterRadiusAreaPerStack": [
+                    900
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "StartingGravity": [
+                    150
+                ],
+                "StartingInnerRadius": [
+                    120
+                ],
+                "StartingRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "CurrentExecutionThreshold": {
+                    "text": "5 (+0.026 per stack)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.026 per stack",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "10/16/22/28/34 (+12/13/14/15/16% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                16,
+                                22,
+                                28,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12/13/14/15/16% AP",
+                            "values": [
+                                0.12,
+                                0.13,
+                                0.14,
+                                0.15,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                },
+                "{57c521f0}": {
+                    "text": "150",
+                    "parts": [
+                        {
+                            "values": [
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{5dfac189}": {
+                    "text": "75625 (+286.48 per stack)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 per stack",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                },
+                "{7741d788}": {
+                    "text": "120/130/140/150 (Level 1/6/7/8)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                120,
+                                120,
+                                120,
+                                120,
+                                130,
+                                140,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{94f76880}": {
+                    "text": "15125 (+57.3 per stack)",
+                    "parts": [
+                        {
+                            "values": [
+                                15125
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "57.3 per stack",
+                            "values": [
+                                57.2958
+                            ]
+                        }
+                    ]
+                },
+                "{b0a79c98}": {
+                    "text": "275 (+1 per stack)",
+                    "parts": [
+                        {
+                            "values": [
+                                275
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 per stack",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "ChampionCountBonus": [
+                            4
+                        ],
+                        "ChampionMassPerSecond": [
+                            2
+                        ],
+                        "LargeMinionCountBonus": [
+                            4
+                        ],
+                        "LargeMonsterCountBonus": [
+                            4
+                        ],
+                        "MinionMassDeath": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.2,
+            "missiles": [
+                {
+                    "spell": "AurelionSolE",
+                    "speed": 2500000,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AurelionSolR",
+            "name": "Falling Star / The Skies Descend",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolr1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Falling Star: Aurelion Sol menjatuhkan bintang ke bumi. Dampaknya menghasilkan magic damage dan menerapkan Stun pada musuh sekaligus memberi Stardust untuk tiap champion musuh yang terkena. Mengumpulkan Stardust yang cukup akan mengubah Falling Star Aurelion Sol berikutnya menjadi The Skies Descend.\nThe Skies Descend: Aurelion Sol menarik bintang besar dari langit dengan zona dampak dan damage yang meningkat, membuat musuh Knock Up, bukan menerapkan Stun. Shockwave kemudian menyebar dari tepi zona dampak, menghasilkan damage dan menerapkan Slow pada musuh yang terkena. Stardust meningkatkan area dampak Falling Star dan The Skies Descend.",
+            "description": "Aurelion Sol memetik bintang dari langit dan menjatuhkannya ke bumi, menghasilkan 150/250/350 (+75% AP) magic damage, menerapkan Stun pada musuh selama 1 detik, dan menyerap 5 Stardust untuk setiap champion yang terkena.\nMengumpulkan 75 Stardust akan mengubah Falling Star berikutnya menjadi The Skies Descend.\nThe Skies Descend Aurelion Sol menarik amarah konstelasi dari alam semesta, menghasilkan 187.5/312.5/437.5 (+93.75% AP) magic damage di area yang lebih besar, Knock Up musuh yang terkena selama 1 detik, dan melepaskan shockwave dahsyat yang menghasilkan 135/225/315 (+67.5% AP) magic damage pada champion dan Monster Epik, juga menerapkan Slow ke semua musuh yang terkena sebanyak 50% selama 1 detik.",
+            "details": "Stardust dikumpulkan untuk The Skies Descend: @f1@/75.",
+            "markup": "Aurelion Sol memetik bintang dari langit dan menjatuhkannya ke bumi, menghasilkan <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% AP)</number> magic damage</magicDamage>, menerapkan <status>Stun</status> pada musuh selama <number of=\"StunDuration\">1</number> detik, dan menyerap <font color='#3458eb'><number of=\"MassStolen\">5</number> Stardust</font> untuk setiap champion yang terkena.<br><br>Mengumpulkan <font color='#3458eb'><number of=\"CalamityStacks\">75</number> Stardust</font> akan mengubah <spellName>Falling Star</spellName> berikutnya menjadi <spellName>The Skies Descend</spellName>.<br><br><spellName>The Skies Descend</spellName> Aurelion Sol menarik amarah konstelasi dari alam semesta, menghasilkan <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% AP)</number> magic damage</magicDamage> di area yang lebih besar, <status>Knock Up</status> musuh yang terkena selama <number of=\"StunDuration\">1</number> detik, dan melepaskan shockwave dahsyat yang menghasilkan <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% AP)</number> magic damage</magicDamage> pada champion dan Monster Epik, juga menerapkan <status>Slow</status> ke semua musuh yang terkena sebanyak <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> selama 1 detik.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Damage",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Damage yang Diperkuat",
+                    "text": "187.5/312.5/437.5"
+                },
+                {
+                    "name": "Damage Shockwave",
+                    "text": "135/225/315"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "AreaPerPassiveStack": [
+                    900
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "CalamitySizeBonus": [
+                    2
+                ],
+                "CalamityStacks": [
+                    75
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "MassStolen": [
+                    5
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "R2DamageRatio": [
+                    1.25
+                ],
+                "ShockwaveDamageRatio": [
+                    0.9
+                ],
+                "ShockwaveSlow": [
+                    0.5
+                ],
+                "SkiesDescendStartingRadius": [
+                    550
+                ],
+                "StartingRadius": [
+                    275
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "150/250/350 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "R2Damage": {
+                    "text": "187.5/312.5/437.5 (+93.75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                187.5,
+                                312.5,
+                                437.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "93.75% AP",
+                            "values": [
+                                0.9375
+                            ]
+                        }
+                    ]
+                },
+                "ShockwaveDamage": {
+                    "text": "135/225/315 (+67.5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                225,
+                                315
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "67.5% AP",
+                            "values": [
+                                0.675
+                            ]
+                        }
+                    ]
+                },
+                "{1d7ce9ef}": {
+                    "text": "75625 (+286.48 per stack)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 per stack",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "MassStolen": [
+                            10
+                        ]
+                    },
+                    "description": "Aurelion Sol memetik bintang dari langit dan menjatuhkannya ke bumi, menghasilkan 150/250/350 (+75% AP) magic damage, menerapkan Stun pada musuh selama 1 detik, dan menyerap 10 Stardust untuk setiap champion yang terkena.\nMengumpulkan 75 Stardust akan mengubah Falling Star berikutnya menjadi The Skies Descend.\nThe Skies Descend Aurelion Sol menarik amarah konstelasi dari alam semesta, menghasilkan 187.5/312.5/437.5 (+93.75% AP) magic damage di area yang lebih besar, Knock Up musuh yang terkena selama 1 detik, dan melepaskan shockwave dahsyat yang menghasilkan 135/225/315 (+67.5% AP) magic damage pada champion dan Monster Epik, juga menerapkan Slow ke semua musuh yang terkena sebanyak 50% selama 1 detik.",
+                    "markup": "Aurelion Sol memetik bintang dari langit dan menjatuhkannya ke bumi, menghasilkan <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% AP)</number> magic damage</magicDamage>, menerapkan <status>Stun</status> pada musuh selama <number of=\"StunDuration\">1</number> detik, dan menyerap <font color='#3458eb'><number of=\"MassStolen\">10</number> Stardust</font> untuk setiap champion yang terkena.<br><br>Mengumpulkan <font color='#3458eb'><number of=\"CalamityStacks\">75</number> Stardust</font> akan mengubah <spellName>Falling Star</spellName> berikutnya menjadi <spellName>The Skies Descend</spellName>.<br><br><spellName>The Skies Descend</spellName> Aurelion Sol menarik amarah konstelasi dari alam semesta, menghasilkan <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% AP)</number> magic damage</magicDamage> di area yang lebih besar, <status>Knock Up</status> musuh yang terkena selama <number of=\"StunDuration\">1</number> detik, dan melepaskan shockwave dahsyat yang menghasilkan <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% AP)</number> magic damage</magicDamage> pada champion dan Monster Epik, juga menerapkan <status>Slow</status> ke semua musuh yang terkena sebanyak <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> selama 1 detik."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AurelionSolR",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2Missile",
+                    "movement": "time",
+                    "travelTime": 2,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2SFXMissile",
+                    "movement": "time",
+                    "travelTime": 3,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolRMissile",
+                    "movement": "time",
+                    "travelTime": 1.25,
+                    "castRange": [
+                        400000
+                    ]
+                }
+            ],
+            "castRange": [
+                1250
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "AoE"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00883
+        }
+    ],
+    "attack": {
+        "castTime": 0.24533333,
+        "missileSpeed": 4000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AurelionSolBasicAttack",
+            "probability": 1,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        },
+        {
+            "kind": "critical",
+            "spell": "AurelionSolCritAttack",
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

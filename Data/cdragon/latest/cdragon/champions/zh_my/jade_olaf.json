@@ -1,0 +1,561 @@
+{
+    "id": 60002,
+    "alias": "Jade_Olaf",
+    "name": "欧拉夫",
+    "title": "狂战士",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60002.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 3,
+        "attackDamage": 57.6,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 534,
+        "healthPerLevel": 93,
+        "healthRegen": 1.58,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 45,
+        "manaRegen": 1.415,
+        "manaRegenPerLevel": 0.115,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_OlafPassive",
+            "name": "狂战之怒",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olaf_passive.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "欧拉夫的攻击速度会随着生命值降低而提升。",
+            "description": "欧拉夫根据自身已损失生命值，最多可获得100%攻击速度。",
+            "markup": "欧拉夫根据自身已损失生命值，最多可获得<attackSpeed><number of=\"AttackSpeedPerMissingHPPerc\" times=\"10000\" unit=\"%\">100%</number>攻击速度</attackSpeed>。",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.01
+                ]
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_OlafQ",
+            "name": "逆流投掷",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafaxethrow.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "欧拉夫朝目标位置扔出一柄战斧，对沿途经过的单位造成伤害并降低其移动速度。如果欧拉夫捡起斧头，那么这个技能的冷却时间就会缩短。",
+            "description": "欧拉夫朝目标位置扔出一柄战斧，对沿途经过的单位造成80/125/170/215/260 (+100% 额外攻击力)物理伤害，并使其减速24/28/32/36/40%，持续2.5秒。\n如果欧拉夫捡起斧头，那么这个技能的冷却时间就会缩短4.5秒。",
+            "markup": "欧拉夫朝目标位置扔出一柄战斧，对沿途经过的单位造成<physicalDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% 额外攻击力)</number>物理伤害</physicalDamage>，并使其<status>减速</status><number of=\"SlowAmount\" times=\"100\" unit=\"%\">24/28/32/36/40%</number>，持续<number of=\"DebuffDuration\">2.5</number>秒。<br><br>如果欧拉夫捡起斧头，那么这个技能的冷却时间就会缩短<number of=\"CooldownRefund\">4.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "缓速",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "CooldownRefund": [
+                    4.5
+                ],
+                "DebuffDuration": [
+                    2.5
+                ],
+                "MinCastRange": [
+                    250
+                ],
+                "SlowAmount": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_OlafQThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_OlafQThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_OlafW",
+            "name": "残暴打击",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafviciousstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 魔力",
+            "range": [
+                700
+            ],
+            "summary": "欧拉夫的物理攻击会根据自身生命值而提升，并获得大量的普攻吸血和技能吸血。",
+            "description": "欧拉夫获得10/17/24/31/38 (+1% 最大生命值)物理攻击、9/12/15/18/21%普攻吸血和技能吸血，持续6秒。",
+            "markup": "欧拉夫获得<physicalDamage><number of=\"{5a63f2d3}\">10/17/24/31/38 (+1% 最大生命值)</number>物理攻击</physicalDamage>、<number of=\"LifeStealAmount\" times=\"100\" unit=\"%\">9/12/15/18/21%</number>普攻吸血和技能吸血，持续<number of=\"Duration\">6</number>秒。",
+            "levelUp": [
+                {
+                    "name": "物理攻击",
+                    "text": "10/17/24/31/38"
+                },
+                {
+                    "name": "普攻吸血/技能吸血百分比",
+                    "text": "9/12/15/18/21%"
+                }
+            ],
+            "values": {
+                "AttackDamage": [
+                    10,
+                    17,
+                    24,
+                    31,
+                    38
+                ],
+                "Duration": [
+                    6
+                ],
+                "HealthPercent": [
+                    0.01
+                ],
+                "LifeStealAmount": [
+                    0.09,
+                    0.12,
+                    0.15,
+                    0.18,
+                    0.21
+                ]
+            },
+            "formulas": {
+                "{5a63f2d3}": {
+                    "text": "10/17/24/31/38 (+1% 最大生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                17,
+                                24,
+                                31,
+                                38
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% 最大生命值",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_OlafE",
+            "name": "鲁莽挥击",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafrecklessswing.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "消耗40/64/88/112/136生命值",
+            "range": [
+                325
+            ],
+            "summary": "欧拉夫以破釜沉舟之势发动攻击，对目标和自己造成真实伤害。",
+            "description": "欧拉夫猛烈挥动双斧，对目标造成100/160/220/280/340真实伤害。",
+            "markup": "欧拉夫猛烈挥动双斧，对目标造成<trueDamage><number of=\"TotalDamage\">100/160/220/280/340</number>真实伤害</trueDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "100/160/220/280/340"
+                },
+                {
+                    "name": "生命值消耗",
+                    "text": "40/64/88/112/136"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    160,
+                    220,
+                    280,
+                    340
+                ],
+                "BaseHealthCost": [
+                    40,
+                    64,
+                    88,
+                    112,
+                    136
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/160/220/280/340",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                160,
+                                220,
+                                280,
+                                340
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_OlafR",
+            "name": "诸神黄昏",
+            "icon": "game/assets/ux/jade/s3icons/samesized/olafragnarok.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                100,
+                75,
+                50
+            ],
+            "costText": "100/75/50 魔力",
+            "summary": "欧拉夫短暂免疫控制效果，并获得额外的物理防御、魔法防御和物理致命。",
+            "description": "主动：欧拉夫会净化自身所有定身和控制效果，并在接下来的6秒内免疫这些效果。在此期间，欧拉夫获得30/45/60物理防御、30/45/60魔法防御。\n被动： 欧拉夫获得额外10/20/30物理致命。",
+            "markup": "<spellActive>主动：</spellActive>欧拉夫会净化自身所有<status>定身</status>和<status>控制</status>效果，并在接下来的<number of=\"Duration\">6</number>秒内免疫这些效果。在此期间，欧拉夫获得<scaleArmor><number of=\"Resists\">30/45/60</number>物理防御</scaleArmor>、<scaleMR><number of=\"Resists\">30/45/60</number>魔法防御</scaleMR>。<br><br><spellPassive>被动：</spellPassive> 欧拉夫获得额外<number of=\"ArmorPen\">10/20/30</number>物理致命。",
+            "levelUp": [
+                {
+                    "name": "物理防御和魔法防御",
+                    "text": "30/45/60"
+                },
+                {
+                    "name": "物理致命",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "ArmorPen": [
+                    10,
+                    20,
+                    30
+                ],
+                "Duration": [
+                    6
+                ],
+                "Resists": [
+                    30,
+                    45,
+                    60
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "决斗型",
+        "自我治疗"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

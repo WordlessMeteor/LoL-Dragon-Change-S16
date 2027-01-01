@@ -1,0 +1,641 @@
+{
+    "id": 60029,
+    "alias": "Jade_Twitch",
+    "name": "Twitch",
+    "title": "Szczur Zarazy",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60029.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 21,
+        "armorPerLevel": 3,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 455,
+        "healthPerLevel": 81,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 120,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TwitchPassive",
+            "name": "Śmiertelny Jad",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_deadlyvenom_temp.png",
+            "ranks": 1,
+            "summary": "Podstawowe ataki Twitcha zatruwają cel, zadając dodatkowe obrażenia w czasie.",
+            "description": "Podstawowe ataki Twitcha zatruwają jego cel, zadając 2/4/6/8 (Poziom 1/6/11/16) pkt. obrażeń na sekundę przez 6 sek. Efekt ten kumuluje się do 6 razy.",
+            "markup": "<mainText>Podstawowe ataki Twitcha zatruwają jego cel, zadając <trueDamage><number of=\"DamagePerSecond\">2/4/6/8 (Poziom 1/6/11/16)</number> pkt. obrażeń na sekundę</trueDamage> przez <number of=\"Duration\">6</number> sek. Efekt ten kumuluje się do <number of=\"MaxStacks\">6</number> razy.</mainText>",
+            "values": {
+                "Duration": [
+                    6
+                ],
+                "MaxStacks": [
+                    6
+                ]
+            },
+            "formulas": {
+                "DamageMaxTotal": {
+                    "text": "72/144/216/288 (Poziom 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                72,
+                                72,
+                                72,
+                                72,
+                                72,
+                                144,
+                                144,
+                                144,
+                                144,
+                                144,
+                                216,
+                                216,
+                                216,
+                                216,
+                                216,
+                                288,
+                                288,
+                                288
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "2/4/6/8 (Poziom 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecondMax": {
+                    "text": "12/24/36/48 (Poziom 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                24,
+                                24,
+                                24,
+                                24,
+                                24,
+                                36,
+                                36,
+                                36,
+                                36,
+                                36,
+                                48,
+                                48,
+                                48
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TwitchQ",
+            "name": "Zasadzka",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_alterego.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Twitch staje się niewidzialny na kilka sekund i zyskuje prędkość ruchu. Następnie zyskuje prędkość ataku po wyjściu z ukrycia.",
+            "description": "Po 1.25 sek. bez otrzymania obrażeń lub po 3 sek. Twitch staje się niewidzialny na 4/5/6/7/8 sek., zyskując 20% prędkości ruchu.\nPo wyjściu z ukrycia Twitch zyskuje 30/40/50/60/70% prędkości ataku na 5 sek.",
+            "markup": "Po <number of=\"MaxFadeTime\">1.25</number> sek. bez otrzymania obrażeń lub po <number of=\"MaxDelayTime\">3</number> sek. Twitch staje się <keywordStealth>niewidzialny</keywordStealth> na <number of=\"StealthDuration\">4/5/6/7/8</number> sek., zyskując <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20%</number> prędkości ruchu</speed>.<br><br>Po wyjściu z <keywordStealth>ukrycia</keywordStealth> Twitch zyskuje <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> prędkości ataku</attackSpeed> na <number of=\"AttackSpeedDuration\">5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Czas trwania niewidzialności",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Prędkość ataku",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "AttackSpeedMod": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxDelayTime": [
+                    3
+                ],
+                "MaxFadeTime": [
+                    1.25
+                ],
+                "MoveSpeedMod": [
+                    0.2
+                ],
+                "StealthDuration": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TwitchW",
+            "name": "Beczka Jadu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_venomcask.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Twitch rzuca beczką jadu, która wybucha, nakładając Śmiertelny Jad i spowalniając wrogów na danym obszarze.",
+            "description": "Twitch rzuca wybuchającą beczką jadu, nakładając następującą liczbę ładunków: 2 Śmiertelnego Jadu i spowalniając wrogów o 25/30/35/40/45% na 3 sek.",
+            "markup": "Twitch rzuca wybuchającą beczką jadu, nakładając następującą liczbę ładunków: <number of=\"StacksAdded\">2</number> <keywordMajor>Śmiertelnego Jadu</keywordMajor> i <status>spowalniając</status> wrogów o <number of=\"BaseSlowAmount\" unit=\"%\">25/30/35/40/45%</number> na <number of=\"Duration\">3</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Spowolnienie prędkości ruchu",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    275
+                ],
+                "BaseSlowAmount": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "Duration": [
+                    3
+                ],
+                "StacksAdded": [
+                    2
+                ]
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TwitchWMissile",
+                    "speed": 1300,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TwitchE",
+            "name": "Skażenie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_expunge_old.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Wszyscy pobliscy wrogowie wydzielają ze swoich ciał toksyczny jad Twitcha, który zadaje obrażenia za każdy ładunek.",
+            "description": "Twitch zadaje 20/35/50/65/80 pkt. obrażeń fizycznych plus 15/20/25/30/35 (+20% mocy umiejętności) (+25% dodatkowych obrażeń od ataku) pkt. za każdy ładunek Śmiertelnego Jadu wszystkim oznaczonym pobliskim wrogom.",
+            "markup": "Twitch zadaje <physicalDamage><number of=\"BaseDamage\">20/35/50/65/80</number> pkt. obrażeń fizycznych</physicalDamage> plus <physicalDamage><number of=\"{b8a38f76}\">15/20/25/30/35 (+20% mocy umiejętności) (+25% dodatkowych obrażeń od ataku)</number></physicalDamage> pkt. za każdy ładunek <keywordMajor>Śmiertelnego Jadu</keywordMajor> wszystkim oznaczonym pobliskim wrogom.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Obrażenia za ładunek",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatioPerStack": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BasePhysicalDamagePerStack": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "MaxStacks": [
+                    6
+                ],
+                "bADRatioPerStack": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "{b8a38f76}": {
+                    "text": "15/20/25/30/35 (+20% mocy umiejętności) (+25% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% mocy umiejętności",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TwitchR",
+            "name": "Walę na Oślep",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_clone.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Twitch zamyka oczy i strzela z kuszy, gwałtownie rozrzucając przed sobą potężne, przeszywające bełty.",
+            "description": "Na 7 sek. Twitch otrzymuje 300 jedn. zasięgu ataku oraz 20/28/36 pkt. obrażeń od ataku, a jego ataki podstawowe zamieniają się w przebijające pociski, które zadają każdemu kolejnemu wrogowi na linii strzału o 20% mniej obrażeń, aż do minimalnej ilości 40% obrażeń.",
+            "markup": "Na <number of=\"Duration\">7</number> sek. Twitch otrzymuje <number of=\"BonusRange\">300</number> jedn. zasięgu ataku oraz <physicalDamage><number of=\"BonusAD\">20/28/36</number> pkt. obrażeń od ataku</physicalDamage>, a jego ataki podstawowe zamieniają się w przebijające pociski, które zadają każdemu kolejnemu wrogowi na linii strzału o <number of=\"FallOffDamage\" times=\"100\" unit=\"%\">20%</number> mniej obrażeń, aż do minimalnej ilości <number of=\"MinimumFallOffDamage\" times=\"100\" unit=\"%\">40%</number> obrażeń.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia od ataku",
+                    "text": "20/28/36"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "100/125/150"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "BonusAD": [
+                    20,
+                    28,
+                    36
+                ],
+                "BonusRange": [
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "FallOffDamage": [
+                    0.2
+                ],
+                "MinimumFallOffDamage": [
+                    0.4
+                ],
+                "OvershootMin": [
+                    250
+                ],
+                "OvershootMult": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_TwitchR_Attack",
+                    "speed": 4000,
+                    "width": 60,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hiperprowadzący",
+        "Ukrywanie się"
+    ],
+    "attack": {
+        "castTime": 0.3068632,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TwitchBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TwitchCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwitchBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwitchBasicAttack3",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

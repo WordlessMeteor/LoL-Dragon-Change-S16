@@ -1,0 +1,926 @@
+{
+    "id": 31,
+    "alias": "Chogath",
+    "name": "Cho'Gath",
+    "title": "Hrůza z Prázdnoty",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/31.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 4.5,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.44,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 644,
+        "healthPerLevel": 94,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 270,
+        "manaPerLevel": 60,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Carnivore",
+            "name": "Masožravec",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_tailspike.png",
+            "ranks": 1,
+            "summary": "Když Cho'Gath někoho zabije, obnoví se mu část zdraví a many. Čím má Cho'Gath vyšší úroveň, tím je tato hodnota větší.",
+            "description": "Zabití nepřítele obnoví 18–52 (Úroveň 1–18) bodů zdraví a 4.72–9.48 (Úroveň 1–18) bodů many.",
+            "markup": "Zabití nepřítele obnoví <scaleLevel><number of=\"ChogathCarnivoreHeal\">18–52 (Úroveň 1–18)</number></scaleLevel> bodů zdraví a <scaleLevel><number of=\"ChogathCarnivoreMana\">4.72–9.48 (Úroveň 1–18)</number></scaleLevel> bodů many.",
+            "formulas": {
+                "ChogathCarnivoreHeal": {
+                    "text": "18–52 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                18,
+                                20,
+                                22,
+                                24,
+                                26,
+                                28,
+                                30,
+                                32,
+                                34,
+                                36,
+                                38,
+                                40,
+                                42,
+                                44,
+                                46,
+                                48,
+                                50,
+                                52
+                            ]
+                        }
+                    ]
+                },
+                "ChogathCarnivoreMana": {
+                    "text": "4.72–9.48 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4.72,
+                                5,
+                                5.28,
+                                5.56,
+                                5.84,
+                                6.12,
+                                6.4,
+                                6.68,
+                                6.96,
+                                7.24,
+                                7.52,
+                                7.8,
+                                8.08,
+                                8.36,
+                                8.64,
+                                8.92,
+                                9.2,
+                                9.48
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Rupture",
+            "name": "Protržení",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_spikeslam.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Na zaměřené pozici popraská zem. Nepřátelské jednotky kouzlo vyhodí do vzduchu, způsobí jim poškození a zpomalí je.",
+            "description": "Cho'Gath protrhne zem, na 1 sek. vyhodí do vzduchu nepřátele, způsobí jim 80/135/190/245/300 (+100% SS) bodů magického poškození a na 1.5 sek. je zpomalí o 60%.",
+            "markup": "Cho'Gath protrhne zem, na 1 sek. <status>vyhodí do vzduchu</status> nepřátele, způsobí jim <magicDamage><number of=\"TotalDamageTooltip\">80/135/190/245/300 (+100% SS)</number> bodů magického poškození</magicDamage> a na 1.5 sek. je <status>zpomalí</status> o 60%.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "80/135/190/245/300 (+100% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340
+                        ],
+                        "SlowAmountPercentage": [
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "100/160/220/280/340 (+100% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% SS",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cho'Gath protrhne zem, na 1 sek. vyhodí do vzduchu nepřátele, způsobí jim 100/160/220/280/340 (+100% SS) bodů magického poškození a na 1.5 sek. je zpomalí o 60%.",
+                    "markup": "Cho'Gath protrhne zem, na 1 sek. <status>vyhodí do vzduchu</status> nepřátele, způsobí jim <magicDamage><number of=\"TotalDamageTooltip\">100/160/220/280/340 (+100% SS)</number> bodů magického poškození</magicDamage> a na 1.5 sek. je <status>zpomalí</status> o 60%."
+                }
+            },
+            "castTime": 0.672,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FeralScream",
+            "name": "Divoký výkřik",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_feralscream.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Cho'Gath ze sebe vydá děsivý řev, který způsobí magické poškození nepřátelům v kuželové výseči a také nepřátele na pár sekund umlčí.",
+            "description": "Cho'Gath zařve, čímž zasažené nepřátele na 1.6/1.7/1.8/1.9/2 sek. umlčí a způsobí jim 80/130/180/230/280 (+70% SS) bodů magického poškození.",
+            "markup": "Cho'Gath zařve, čímž zasažené nepřátele na 1.6/1.7/1.8/1.9/2 sek. <status>umlčí</status> a způsobí jim <magicDamage><number of=\"TotalDamageTooltip\">80/130/180/230/280 (+70% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Trvání umlčení",
+                    "text": "1.6/1.7/1.8/1.9/2"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "80/130/180/230/280 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.64166665,
+            "castRange": [
+                300
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VorpalSpikes",
+            "name": "Vorpálové bodáky",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_chitinousexoplates.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "recharge": [
+                6
+            ],
+            "range": [
+                40
+            ],
+            "summary": "Cho'Gathovy útoky pasivně vysílají smrtící bodce, které způsobují poškození všem nepřátelským jednotkám před ním a zpomalují je.",
+            "description": "Cho'Gathovy následující 3 útoky vystřelí bodáky, které zasaženým nepřátelům způsobí magické poškození ve výši 30/50/70/90/110 (+30% SS) bodů plus 2.5/2.85/3.2/3.55/3.9% (+0.5% za stupeň) maximálního zdraví cíle a zpomalí je o 30/35/40/45/50%, tento postih během 1.5 sek. postupně vyprchá.",
+            "details": "Stupně schopnosti Hodovat zvětšují šířku bodáků a poškození odvislé od maximálního zdraví o 0.5% za každý stupeň.\nPři použití proti příšerám má poškození odvislé od procenta zdraví hodnotu 80/110/140/170/200.",
+            "markup": "Cho'Gathovy následující 3 útoky vystřelí bodáky, které zasaženým nepřátelům způsobí <magicDamage>magické poškození ve výši <number of=\"FlatDamageCalc\">30/50/70/90/110 (+30% SS)</number> bodů plus <number of=\"MaxHealthPercentCalc\" times=\"100\" unit=\"%\">2.5/2.85/3.2/3.55/3.9% (+0.5% za stupeň)</number> maximálního zdraví cíle</magicDamage> a <status>zpomalí</status> je o <number of=\"SlowAmountPercentage\" unit=\"%\">30/35/40/45/50%</number>, tento postih během <number of=\"SlowDuration\">1.5</number> sek. postupně vyprchá.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Poškození v závislosti na maximálním zdraví",
+                    "text": "2.5/2.85/3.2/3.55/3.9%"
+                },
+                {
+                    "name": "Poškození příšerám",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "FeastStackMultiplier": [
+                    0.5
+                ],
+                "MaximumAttacks": [
+                    3
+                ],
+                "ModifiedMonsterCap": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCap": [
+                    200
+                ],
+                "PercentHealthDamage": [
+                    2.5,
+                    2.85,
+                    3.2,
+                    3.55,
+                    3.9
+                ],
+                "SlowAmountPercentage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "30/50/70/90/110 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthPercentCalc": {
+                    "text": "2.5/2.85/3.2/3.55/3.9% (+0.5% za stupeň)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.0285,
+                                0.032,
+                                0.0355,
+                                0.039
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5% za stupeň",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            32,
+                            44,
+                            56,
+                            68,
+                            80
+                        ],
+                        "SlowAmountPercentage": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "FlatDamageCalc": {
+                            "text": "32/44/56/68/80 (+30% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        32,
+                                        44,
+                                        56,
+                                        68,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SS",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cho'Gathovy následující 3 útoky vystřelí bodáky, které zasaženým nepřátelům způsobí magické poškození ve výši 32/44/56/68/80 (+30% SS) bodů plus 2.5/2.85/3.2/3.55/3.9% (+0.5% za stupeň) maximálního zdraví cíle a zpomalí je o 40/45/50/55/60%, tento postih během 1.5 sek. postupně vyprchá.",
+                    "markup": "Cho'Gathovy následující 3 útoky vystřelí bodáky, které zasaženým nepřátelům způsobí <magicDamage>magické poškození ve výši <number of=\"FlatDamageCalc\">32/44/56/68/80 (+30% SS)</number> bodů plus <number of=\"MaxHealthPercentCalc\" times=\"100\" unit=\"%\">2.5/2.85/3.2/3.55/3.9% (+0.5% za stupeň)</number> maximálního zdraví cíle</magicDamage> a <status>zpomalí</status> je o <number of=\"SlowAmountPercentage\" unit=\"%\">40/45/50/55/60%</number>, tento postih během <number of=\"SlowDuration\">1.5</number> sek. postupně vyprchá."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "VorpalSpikesMissle",
+                    "speed": 1475,
+                    "width": 170,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle2",
+                    "speed": 1475,
+                    "width": 185,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle3",
+                    "speed": 1475,
+                    "width": 190,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle4",
+                    "speed": 1475,
+                    "width": 205,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle5",
+                    "speed": 1475,
+                    "width": 220,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle6",
+                    "speed": 1475,
+                    "width": 235,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle7",
+                    "speed": 1475,
+                    "width": 250,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                40
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Feast",
+            "name": "Hodovat",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_feast.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                70,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                175
+            ],
+            "summary": "Spolkne nepřátelskou jednotku, čímž jí způsobí vysoké přímé poškození. Pokud tím jednotku zabije, Cho'Gath vyroste a zvýší se mu maximální zdraví.",
+            "description": "Cho'Gath se hladově zakousne do nepřítele, čímž mu způsobí přímé poškození, a to ve výši 300/475/650 (+50% SS) (+10% bonusového zdraví) bodů šampionům nebo 1200 (+50% SS) (+10% bonusového zdraví) bodů poskokům či příšerám v džungli. Pokud tím cíl zabije, získá Cho'Gath jeden stupeň efektu, díky čemuž vyroste a získá 80/120/160 bodů k maximálnímu zdraví. Z poskoků a neepických příšer v džungli lze získat maximálně 6 stupňů.",
+            "details": "Aktuální počet stupňů z poskoků a neepických příšer v džungli: @f3@/6\nCho'Gath získává bonus k dosahu útoků a seslání schopnosti Hodovat, který se odvíjí od počtu stupňů:\n4.7/6.2/7.7 k dosahu útoků za každý stupeň (maximálně 75).\n2.5 k dosahu seslání za každý stupeň (maximálně 25).",
+            "markup": "Cho'Gath se hladově zakousne do nepřítele, čímž mu způsobí <trueDamage>přímé poškození</trueDamage>, a to ve výši <number of=\"RDamage\">300/475/650 (+50% SS) (+10% bonusového zdraví)</number> bodů šampionům nebo <trueDamage><number of=\"RMonsterDamage\">1200 (+50% SS) (+10% bonusového zdraví)</number></trueDamage> bodů poskokům či příšerám v džungli. Pokud tím cíl zabije, získá Cho'Gath jeden stupeň efektu, díky čemuž vyroste a získá <healing><number of=\"RHealthPerStack\">80/120/160</number> bodů k maximálnímu zdraví</healing>. Z poskoků a neepických příšer v džungli lze získat maximálně <number of=\"RMinionMaxStacks\">6</number> stupňů.",
+            "levelUp": [
+                {
+                    "name": "Poškození šampionovi",
+                    "text": "300/475/650"
+                },
+                {
+                    "name": "Zdraví za každý stupeň",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Dosah útoků za každý stupeň",
+                    "text": "4.7/6.2/7.7"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "80/70/60"
+                }
+            ],
+            "values": {
+                "AttackRangePerStack": [
+                    4.7,
+                    6.2,
+                    7.7
+                ],
+                "CastRangePerStack": [
+                    2.5
+                ],
+                "MaxBonusAttackRange": [
+                    75
+                ],
+                "MaxBonusCastRange": [
+                    25
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ],
+                "RBaseMonsterDamage": [
+                    1200
+                ],
+                "RHealthPerStack": [
+                    80,
+                    120,
+                    160
+                ],
+                "RMinionMaxStacks": [
+                    6
+                ],
+                "RStoneplateRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BonusAttackRange": {
+                    "text": "4.7/6.2/7.7 za stupeň",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "4.7/6.2/7.7 za stupeň",
+                            "values": [
+                                4.7,
+                                6.2,
+                                7.7
+                            ]
+                        }
+                    ]
+                },
+                "RDamage": {
+                    "text": "300/475/650 (+50% SS) (+10% bonusového zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% bonusového zdraví",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "RMonsterDamage": {
+                    "text": "1200 (+50% SS) (+10% bonusového zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% bonusového zdraví",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{9f798bd0}": {
+                    "text": "2.5 za stupeň",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "2.5 za stupeň",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            300,
+                            450,
+                            600
+                        ]
+                    },
+                    "formulas": {
+                        "RDamage": {
+                            "text": "300/450/600 (+50% SS) (+10% bonusového zdraví)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        450,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% SS",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% bonusového zdraví",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cho'Gath se hladově zakousne do nepřítele, čímž mu způsobí přímé poškození, a to ve výši 300/450/600 (+50% SS) (+10% bonusového zdraví) bodů šampionům nebo 1200 (+50% SS) (+10% bonusového zdraví) bodů poskokům či příšerám v džungli. Pokud tím cíl zabije, získá Cho'Gath jeden stupeň efektu, díky čemuž vyroste a získá 80/120/160 bodů k maximálnímu zdraví. Z poskoků a neepických příšer v džungli lze získat maximálně 6 stupňů.",
+                    "markup": "Cho'Gath se hladově zakousne do nepřítele, čímž mu způsobí <trueDamage>přímé poškození</trueDamage>, a to ve výši <number of=\"RDamage\">300/450/600 (+50% SS) (+10% bonusového zdraví)</number> bodů šampionům nebo <trueDamage><number of=\"RMonsterDamage\">1200 (+50% SS) (+10% bonusového zdraví)</number></trueDamage> bodů poskokům či příšerám v džungli. Pokud tím cíl zabije, získá Cho'Gath jeden stupeň efektu, díky čemuž vyroste a získá <healing><number of=\"RHealthPerStack\">80/120/160</number> bodů k maximálnímu zdraví</healing>. Z poskoků a neepických příšer v džungli lze získat maximálně <number of=\"RMinionMaxStacks\">6</number> stupňů."
+                }
+            },
+            "live": [
+                "f3"
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                175
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Odolnost",
+        "Omezující efekty"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02524
+        },
+        {
+            "position": "TOP",
+            "share": 0.01427
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ChogathBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "ChogathCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "ChogathBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

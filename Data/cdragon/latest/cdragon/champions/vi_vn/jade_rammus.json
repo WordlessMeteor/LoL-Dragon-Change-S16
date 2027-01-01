@@ -1,0 +1,554 @@
+{
+    "id": 60033,
+    "alias": "Jade_Rammus",
+    "name": "Rammus",
+    "title": "Tê Tê Gai",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60033.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.8,
+        "attackDamage": 53.5,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 86,
+        "healthRegen": 1.51,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 288,
+        "manaPerLevel": 33,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RammusPassive",
+            "name": "Vỏ Gai",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scavengearmor.png",
+            "ranks": 1,
+            "summary": "Rammus nhận thêm sát thương khi lớp vỏ của hắn được gia cố, chuyển hóa một phần Giáp của hắn thành Sức Mạnh Công Kích.",
+            "description": "Rammus chuyển hóa 25% Giáp của hắn thành Sức Mạnh Công Kích.\nSức Mạnh Công Kích Cộng Thêm: @f1@",
+            "markup": "Rammus chuyển hóa <number of=\"ArmorRatio\" times=\"100\" unit=\"%\">25%</number> Giáp của hắn thành <physicalDamage>Sức Mạnh Công Kích</physicalDamage>.<br><br><physicalDamage>Sức Mạnh Công Kích Cộng Thêm: @f1@</physicalDamage>",
+            "values": {
+                "ArmorRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "DamageIncrease": {
+                    "text": "25% Giáp",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "25% Giáp",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RammusQ",
+            "name": "Quả Cầu Tốc Độ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Năng Lượng",
+            "range": [
+                300
+            ],
+            "summary": "Rammus hóa thành quả bóng, tăng tốc lăn đến kẻ địch, tông vào chúng gây sát thương và làm chậm.",
+            "description": "Rammus tăng tốc dưới dạng quả cầu trong 7 giây hướng về phía kẻ địch, gây 100/150/200/250/300 (+100% SMPT) sát thương phép lên những kẻ địch ở gần khi va chạm và Làm Chậm chúng đi 20/25/30/35/40% trong 3 giây.\nTái kích hoạt để loại bỏ hiệu ứng này.",
+            "details": "ok",
+            "markup": "Rammus tăng tốc dưới dạng quả cầu trong <number of=\"Duration\">7</number> giây hướng về phía kẻ địch, gây <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% SMPT)</number> sát thương phép</magicDamage> lên những kẻ địch ở gần khi va chạm và <status>Làm Chậm</status> chúng đi <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number> trong <number of=\"SlowDuration\">3</number> giây.<br><br><recast>Tái kích hoạt</recast> để loại bỏ hiệu ứng này.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AOEDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "MoveSpeedMod": [
+                    0.03
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                8
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RammusW",
+            "name": "Thế Thủ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Năng Lượng",
+            "range": [
+                300
+            ],
+            "summary": "Rammus tiến vào thế thủ, tăng mạnh giáp và kháng phép của bản thân, đồng thời phản lại sát thương lên những kẻ tấn công.",
+            "description": "Rammus tiến vào thế thủ trong 6 giây, tăng Giáp và Kháng Phép của hắn thêm 40/60/80/100/120 và phản lại 15/25/35/45/55 (+10% Giáp) sát thương phép lên những kẻ tấn công.\nTái kích hoạt để loại bỏ hiệu ứng này.",
+            "details": "ok",
+            "markup": "Rammus tiến vào thế thủ trong <number of=\"Duration\">6</number> giây, tăng <scaleArmor>Giáp</scaleArmor> và <scaleMR>Kháng Phép</scaleMR> của hắn thêm <number of=\"Armour\">40/60/80/100/120</number> và phản lại <magicDamage><number of=\"TotalDamage\">15/25/35/45/55 (+10% Giáp)</number> sát thương phép</magicDamage> lên những kẻ tấn công.<br><br><recast>Tái kích hoạt</recast> để loại bỏ hiệu ứng này.",
+            "levelUp": [
+                {
+                    "name": "Sát thương Thu về",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Giáp cộng thêm",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Kháng phép cộng thêm",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "Armour": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "Duration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/25/35/45/55 (+10% Giáp)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% Giáp",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RammusE",
+            "name": "Khiêu Khích",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Năng Lượng",
+            "range": [
+                325
+            ],
+            "summary": "Rammus khiêu khích một tướng địch hoặc quái để chúng xông lên tấn công Rammus một cách bất chấp, tạm thời làm giảm Giáp.",
+            "description": "Rammus Khiêu Khích tướng địch hoặc quái vật, khiến chúng tấn công bất chấp, giảm Giáp của chúng đi 10/15/20/25/30 và buộc chúng tấn công Rammus trong 1/1.5/2/2.5/3 giây.",
+            "details": "ok",
+            "markup": "<mainText>Rammus <status>Khiêu Khích</status> tướng địch hoặc quái vật, khiến chúng tấn công bất chấp, giảm Giáp của chúng đi <number of=\"ArmourReduction\" times=\"-1\">10/15/20/25/30</number> và buộc chúng tấn công Rammus trong <number of=\"Duration\">1/1.5/2/2.5/3</number> giây.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Tiêu hao",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Giảm Giáp",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "Duration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RammusR",
+            "name": "Động Đất",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Năng Lượng",
+            "range": [
+                25000
+            ],
+            "summary": "Rammus tạo ra nhiều làn sóng hủy diệt lan truyền qua mặt đất, gây sát thương lên các đơn vị và công trình gần hắn.",
+            "description": "Rammus tạo ra những cơn địa chấn bên dưới hắn, gây 65/130/195 (+30% SMPT) sát thương phép mỗi giây lên các đơn vị và công trình ở gần trong 8 giây.",
+            "details": "ok",
+            "markup": "Rammus tạo ra những cơn địa chấn bên dưới hắn, gây <magicDamage><number of=\"TotalDamage\">65/130/195 (+30% SMPT)</number> sát thương phép</magicDamage> mỗi giây lên các đơn vị và công trình ở gần trong <number of=\"Duration\">8</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "65/130/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    130,
+                    195
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/130/195 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                130,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Cơ Động",
+        "Khống Chế"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

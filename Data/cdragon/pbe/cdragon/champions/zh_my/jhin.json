@@ -1,0 +1,1071 @@
+{
+    "id": 202,
+    "alias": "Jhin",
+    "name": "烬",
+    "title": "炫技大师",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/202.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 24,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 4.4,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedRatio": 0,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 107,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JhinPassive",
+            "name": "低语",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_p.png",
+            "ranks": 1,
+            "description": "烬的手枪攻速固定，发射 4 次后需要重新装填。第 4 发射击总是暴击 且造成目标已失去生命的额外 15/20/25% (等级 1/6/11) 物理伤害。\n烬获得4–44% (等级 1–18) (+30% × 额外攻击速度) (+35% × 暴击几率) 额外攻击速度\n• 烬的暴击伤害减少 25%，但给予烬 14% (+44% × 额外攻击速度) 移动速度 ，持续 2 秒。",
+            "details": "物理攻击会随着暴击机率与额外攻速而成长。\n移动速度会随着额外攻速而成长。\n对野怪的已损失生命值伤害上限为800。",
+            "markup": "烬的手枪攻速固定，发射 <number of=\"MaxAmmo\">4</number> 次后需要重新装填。第 <number of=\"MaxAmmo\">4</number> 发射击总是暴击 且造成目标已失去生命的额外 <physicalDamage><number of=\"FourthShotExecutePercent\" times=\"100\" unit=\"%\">15/20/25% (等级 1/6/11)</number> 物理伤害</physicalDamage>。<br><br> 烬获得<physicalDamage><number of=\"TotalADPercent\" times=\"100\" unit=\"%\">4–44% (等级 1–18) (+30% × 额外攻击速度) (+35% × 暴击几率)</number> 额外攻击速度</physicalDamage><li> 烬的暴击伤害减少 <number of=\"CritReductionPercent\" times=\"100\" unit=\"%\">25%</number>，但给予烬 <speed><number of=\"CritMoveSpeedPercent\" times=\"100\" unit=\"%\">14% (+44% × 额外攻击速度)</number> 移动速度</speed> ，持续 <number of=\"HasteDuration\">2</number> 秒。",
+            "values": {
+                "BaseAttackSpeed": [
+                    0.625
+                ],
+                "CritMoveSpeedPercentASRatio": [
+                    0.44
+                ],
+                "CritReductionPercent": [
+                    0.25
+                ],
+                "FourthShotDamageMult": [
+                    1.5
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "MaxAmmo": [
+                    4
+                ],
+                "OutOfCombatTimeBeforeReload": [
+                    8
+                ],
+                "PercentAttackSpeedPerLevel": [
+                    0.03
+                ],
+                "ReloadTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CritMoveSpeedPercent": {
+                    "text": "14% (+44% × 额外攻击速度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "44% × 额外攻击速度",
+                            "values": [
+                                0.44
+                            ]
+                        }
+                    ]
+                },
+                "FourthShotExecutePercent": {
+                    "text": "15/20/25% (等级 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalADPercent": {
+                    "text": "4–44% (等级 1–18) (+30% × 额外攻击速度) (+35% × 暴击几率)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12,
+                                0.14,
+                                0.16,
+                                0.2,
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36,
+                                0.4,
+                                0.44
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "30% × 额外攻击速度",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "35% × 暴击几率",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CritMoveSpeedPercentASRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "CritMoveSpeedPercent": {
+                            "text": "14% (+60% × 额外攻击速度)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "60% × 额外攻击速度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "烬的手枪攻速固定，发射 4 次后需要重新装填。第 4 发射击总是暴击 且造成目标已失去生命的额外 15/20/25% (等级 1/6/11) 物理伤害。\n烬获得4–44% (等级 1–18) (+30% × 额外攻击速度) (+35% × 暴击几率) 额外攻击速度\n• 烬的暴击伤害减少 25%，但给予烬 14% (+60% × 额外攻击速度) 移动速度 ，持续 2 秒。",
+                    "markup": "烬的手枪攻速固定，发射 <number of=\"MaxAmmo\">4</number> 次后需要重新装填。第 <number of=\"MaxAmmo\">4</number> 发射击总是暴击 且造成目标已失去生命的额外 <physicalDamage><number of=\"FourthShotExecutePercent\" times=\"100\" unit=\"%\">15/20/25% (等级 1/6/11)</number> 物理伤害</physicalDamage>。<br><br> 烬获得<physicalDamage><number of=\"TotalADPercent\" times=\"100\" unit=\"%\">4–44% (等级 1–18) (+30% × 额外攻击速度) (+35% × 暴击几率)</number> 额外攻击速度</physicalDamage><li> 烬的暴击伤害减少 <number of=\"CritReductionPercent\" times=\"100\" unit=\"%\">25%</number>，但给予烬 <speed><number of=\"CritMoveSpeedPercent\" times=\"100\" unit=\"%\">14% (+60% × 额外攻击速度)</number> 移动速度</speed> ，持续 <number of=\"HasteDuration\">2</number> 秒。"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "JhinPassiveAttack",
+                    "speed": 3000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JhinQ",
+            "name": "狂舞手雷",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 魔力",
+            "range": [
+                550
+            ],
+            "summary": "烬对敌人射出一枚魔法充能的高压钢瓶。最多能够击中四个敌人，每次弹跳中击杀目标时，下次弹跳造成伤害增加。",
+            "description": "烬掷出高压钢瓶，造成 44/69/94/119/144 (+44/51.5/59/66.5/74% 攻击力) (+60% 法术强度) 物理伤害，并会弹跳到下一个未被击中过的邻近敌人。\n此高压钢瓶最多能够造成 4 次伤害。被钢瓶命中后不久死亡的目标会增加该轮剩余弹跳的攻击力 35%。",
+            "markup": "烬掷出高压钢瓶，造成 <physicalDamage><number of=\"TotalDamage\">44/69/94/119/144 (+44/51.5/59/66.5/74% 攻击力) (+60% 法术强度)</number> 物理伤害</physicalDamage>，并会弹跳到下一个未被击中过的邻近敌人。<br><br>此高压钢瓶最多能够造成 <number of=\"TooltipMaxTargetsHit\">4</number> 次伤害。被钢瓶命中后不久死亡的目标会增加该轮剩余弹跳的攻击力 <number of=\"PercentAmpOnKill\" times=\"100\" unit=\"%\">35%</number>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "44/69/94/119/144"
+                },
+                {
+                    "name": "总物理攻击系数",
+                    "text": "44/51.5/59/66.5/74%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.44,
+                    0.515,
+                    0.59,
+                    0.665,
+                    0.74
+                ],
+                "BaseDamage": [
+                    44,
+                    69,
+                    94,
+                    119,
+                    144
+                ],
+                "BounceRange": [
+                    450
+                ],
+                "NumberOfBounces": [
+                    3
+                ],
+                "PercentAmpOnKill": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "TooltipMaxTargetsHit": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "44/69/94/119/144 (+44/51.5/59/66.5/74% 攻击力) (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                44,
+                                69,
+                                94,
+                                119,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "44/51.5/59/66.5/74% 攻击力",
+                            "values": [
+                                0.44,
+                                0.515,
+                                0.59,
+                                0.665,
+                                0.74
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7,
+                            0.8,
+                            0.9,
+                            1,
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            65,
+                            110,
+                            155,
+                            200,
+                            245
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "65/110/155/200/245 (+70/80/90/100/110% 攻击力) (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        110,
+                                        155,
+                                        200,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70/80/90/100/110% 攻击力",
+                                    "values": [
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "烬掷出高压钢瓶，造成 65/110/155/200/245 (+70/80/90/100/110% 攻击力) (+60% 法术强度) 物理伤害，并会弹跳到下一个未被击中过的邻近敌人。\n此高压钢瓶最多能够造成 4 次伤害。被钢瓶命中后不久死亡的目标会增加该轮剩余弹跳的攻击力 35%。",
+                    "markup": "烬掷出高压钢瓶，造成 <physicalDamage><number of=\"TotalDamage\">65/110/155/200/245 (+70/80/90/100/110% 攻击力) (+60% 法术强度)</number> 物理伤害</physicalDamage>，并会弹跳到下一个未被击中过的邻近敌人。<br><br>此高压钢瓶最多能够造成 <number of=\"TooltipMaxTargetsHit\">4</number> 次伤害。被钢瓶命中后不久死亡的目标会增加该轮剩余弹跳的攻击力 <number of=\"PercentAmpOnKill\" times=\"100\" unit=\"%\">35%</number>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "JhinQ",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "JhinQMisBounce",
+                    "movement": "accelerating",
+                    "speed": 600,
+                    "minSpeed": 600,
+                    "maxSpeed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JhinW",
+            "name": "致命伏笔",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                3000
+            ],
+            "summary": "烬挥舞他的枪管，发射出超远距离的一发子弹。这发子弹能够穿透士兵和野怪，但会在击中的第一个英雄停止。如果目标近期曾被烬的队友、莲华之罠或烬伤害的话将暂时被定身。",
+            "description": "烬发射一发远距离的子弹，对第一个命中的英雄以及途中穿过的其他敌人造成 70/105/140/175/210 (+50% 攻击力) 物理伤害。\n如果此技能击中的英雄曾在过去 4 秒内受到一名友军英雄的伤害，则会将其定身 1.25/1.5/1.75/2/2.25 秒，并给予烬低语的移动速度。",
+            "details": "此技能对小兵造成 75% 伤害。\n踩到一个魔幻时刻陷阱的英雄也可以被定身。",
+            "markup": "烬发射一发远距离的子弹，对第一个命中的英雄以及途中穿过的其他敌人造成 <physicalDamage><number of=\"TotalDamage\">70/105/140/175/210 (+50% 攻击力)</number> 物理伤害</physicalDamage>。<br><br>如果此技能击中的英雄曾在过去 <number of=\"SpottingDuration\">4</number> 秒内受到一名友军英雄的伤害，则会将其<status>定身</status> <number of=\"RootDuration\">1.25/1.5/1.75/2/2.25</number> 秒，并给予烬<spellName>低语</spellName>的移动速度。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "束缚持续时间",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MinionMod": [
+                    0.75
+                ],
+                "RootDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "SpottingDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+50% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% 攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            115,
+                            160,
+                            205,
+                            250
+                        ],
+                        "RootDuration": [
+                            1.75,
+                            2.125,
+                            2.5,
+                            2.875,
+                            3.25
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/115/160/205/250 (+50% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        115,
+                                        160,
+                                        205,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% 攻击力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "烬发射一发远距离的子弹，对第一个命中的英雄以及途中穿过的其他敌人造成 70/115/160/205/250 (+50% 攻击力) 物理伤害。\n如果此技能击中的英雄曾在过去 4 秒内受到一名友军英雄的伤害，则会将其定身 1.75/2.13/2.5/2.88/3.25 秒，并给予烬低语的移动速度。",
+                    "markup": "烬发射一发远距离的子弹，对第一个命中的英雄以及途中穿过的其他敌人造成 <physicalDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% 攻击力)</number> 物理伤害</physicalDamage>。<br><br>如果此技能击中的英雄曾在过去 <number of=\"SpottingDuration\">4</number> 秒内受到一名友军英雄的伤害，则会将其<status>定身</status> <number of=\"RootDuration\">1.75/2.13/2.5/2.88/3.25</number> 秒，并给予烬<spellName>低语</spellName>的移动速度。"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JhinE",
+            "name": "魔幻时刻",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 魔力",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                24,
+                21.5,
+                19,
+                16.5,
+                14
+            ],
+            "range": [
+                750
+            ],
+            "summary": "烬放置一个隐形的莲华之罠，当有人走过时陷阱会绽放。对附近敌人造成缓速，随后爆炸放射出锯齿花瓣造成伤害。\n死之华－ 当烬击杀敌方英雄时，莲华之罠会在他们的尸体附近绽放。",
+            "description": "被动：烬所击杀的英雄会在他们死亡处创造并引爆一个莲华之罠。\n主动： 烬放置一个隐形，持续 3 分钟的莲华之罠，其可以创造一个会使得踩踏在上面的敌人缓速 35% 的领域。2 秒后，此陷阱会引爆，造成 20/80/140/200/260 (+120% 攻击力) (+100% 法术强度) 魔法伤害。\n此技能有 2 次充能（24/21.5/19/16.5/14 秒刷新时间）。",
+            "details": "莲华之罠命中时对小兵以及近期曾被其他莲华之罠命中过的敌人造成 65% 伤害。",
+            "markup": "<passive>被动：</passive>烬所击杀的英雄会在他们死亡处创造并引爆一个莲华之罠。<br><br><active>主动：</active> 烬放置一个隐形，持续 <number of=\"TrapDuration\">3</number> 分钟的莲华之罠，其可以创造一个会使得踩踏在上面的敌人<status>缓速</status> <number of=\"TrapSlowAmount\" times=\"100\" unit=\"%\">35%</number> 的领域。<number of=\"TrapDetonationTime\">2</number> 秒后，此陷阱会引爆，造成 <magicDamage><number of=\"TotalDamage\">20/80/140/200/260 (+120% 攻击力) (+100% 法术强度)</number> 魔法伤害</magicDamage>。<br><br>此技能有 2 次充能（<number of=\"AmmoRechargeRateTooltip\">24/21.5/19/16.5/14</number> 秒刷新时间）。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "20/80/140/200/260"
+                },
+                {
+                    "name": "充能时间",
+                    "text": "24/21.5/19/16.5/14"
+                }
+            ],
+            "values": {
+                "AmmoRechargeRateBaseTooltip": [
+                    24,
+                    21.5,
+                    19,
+                    16.5,
+                    14
+                ],
+                "BaseDamage": [
+                    20,
+                    80,
+                    140,
+                    200,
+                    260
+                ],
+                "ReducedDamagePercent": [
+                    0.65
+                ],
+                "TrapAoERadius": [
+                    260
+                ],
+                "TrapArmTime": [
+                    0.75
+                ],
+                "TrapDetonationTime": [
+                    2
+                ],
+                "TrapDuration": [
+                    3
+                ],
+                "TrapRevealDuration": [
+                    4
+                ],
+                "TrapSlowAmount": [
+                    0.35
+                ],
+                "TrapTriggerRadius": [
+                    160
+                ]
+            },
+            "formulas": {
+                "AmmoRechargeRateTooltip": {
+                    "text": "24/21.5/19/16.5/14",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                21.5,
+                                19,
+                                16.5,
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/80/140/200/260 (+120% 攻击力) (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                80,
+                                140,
+                                200,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% 攻击力",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TrapSlowAmount": [
+                            0.5
+                        ]
+                    },
+                    "description": "被动：烬所击杀的英雄会在他们死亡处创造并引爆一个莲华之罠。\n主动： 烬放置一个隐形，持续 3 分钟的莲华之罠，其可以创造一个会使得踩踏在上面的敌人缓速 50% 的领域。2 秒后，此陷阱会引爆，造成 20/80/140/200/260 (+120% 攻击力) (+100% 法术强度) 魔法伤害。\n此技能有 2 次充能（24/21.5/19/16.5/14 秒刷新时间）。",
+                    "markup": "<passive>被动：</passive>烬所击杀的英雄会在他们死亡处创造并引爆一个莲华之罠。<br><br><active>主动：</active> 烬放置一个隐形，持续 <number of=\"TrapDuration\">3</number> 分钟的莲华之罠，其可以创造一个会使得踩踏在上面的敌人<status>缓速</status> <number of=\"TrapSlowAmount\" times=\"100\" unit=\"%\">50%</number> 的领域。<number of=\"TrapDetonationTime\">2</number> 秒后，此陷阱会引爆，造成 <magicDamage><number of=\"TotalDamage\">20/80/140/200/260 (+120% 攻击力) (+100% 法术强度)</number> 魔法伤害</magicDamage>。<br><br>此技能有 2 次充能（<number of=\"AmmoRechargeRateTooltip\">24/21.5/19/16.5/14</number> 秒刷新时间）。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "JhinETrap",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JhinR",
+            "name": "华丽谢幕",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "烬准备施放技能，将低语完整组装为肩射式的超级大炮。能够在极限范围内发射能够穿透士兵和野怪的四发强化子弹，但在遇到英雄时停止。低语能够致残击中的敌人，对他们造成缓速和斩杀伤害。第四发子弹经过完美的强化，必定造成暴击。",
+            "description": "烬架好武器并开始射击，可以射出四发强化子弹。每颗子弹可以对第一个命中的敌人根据已损失的生命百分比造成64/128/192 (+25% 攻击力) 到 256/512/768 (+100% 攻击力) 物理伤害 并对其造成 80% 的 缓速 效果，持续 0.5 秒。第四发子弹会暴击造成 200% 伤害。",
+            "markup": "烬架好武器并开始射击，可以射出四发强化子弹。每颗子弹可以对第一个命中的敌人根据已损失的生命百分比造成<physicalDamage><number of=\"DamageCalc\">64/128/192 (+25% 攻击力)</number></physicalDamage> 到 <physicalDamage><number of=\"MaxIncreaseCalc\">256/512/768 (+100% 攻击力)</number> 物理伤害</physicalDamage> 并对其造成 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> 的 <status>缓速</status> 效果，持续 <number of=\"SlowDuration\">0.5</number> 秒。第四发子弹会暴击造成 <number of=\"FourthShotMultiplier\" times=\"100\" unit=\"%\">200%</number> 伤害。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "64/128/192"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.25
+                ],
+                "Damage": [
+                    64,
+                    128,
+                    192
+                ],
+                "FourthShotMultiplier": [
+                    2
+                ],
+                "MInimumDelayBetweenShots": [
+                    1
+                ],
+                "PercentMissingAmp": [
+                    3
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "64/128/192 (+25% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                64,
+                                128,
+                                192
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% 攻击力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "MaxIncreaseCalc": {
+                    "text": "256/512/768 (+100% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                256,
+                                512,
+                                768
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.44
+                        ],
+                        "Damage": [
+                            144,
+                            294,
+                            444
+                        ]
+                    },
+                    "formulas": {
+                        "DamageCalc": {
+                            "text": "144/294/444 (+44% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        144,
+                                        294,
+                                        444
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "44% 攻击力",
+                                    "values": [
+                                        0.44
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxIncreaseCalc": {
+                            "text": "576/1176/1776 (+176% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        576,
+                                        1176,
+                                        1776
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "176% 攻击力",
+                                    "values": [
+                                        1.76
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "烬架好武器并开始射击，可以射出四发强化子弹。每颗子弹可以对第一个命中的敌人根据已损失的生命百分比造成144/294/444 (+44% 攻击力) 到 576/1176/1776 (+176% 攻击力) 物理伤害 并对其造成 80% 的 缓速 效果，持续 0.5 秒。第四发子弹会暴击造成 200% 伤害。",
+                    "markup": "烬架好武器并开始射击，可以射出四发强化子弹。每颗子弹可以对第一个命中的敌人根据已损失的生命百分比造成<physicalDamage><number of=\"DamageCalc\">144/294/444 (+44% 攻击力)</number></physicalDamage> 到 <physicalDamage><number of=\"MaxIncreaseCalc\">576/1176/1776 (+176% 攻击力)</number> 物理伤害</physicalDamage> 并对其造成 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> 的 <status>缓速</status> 效果，持续 <number of=\"SlowDuration\">0.5</number> 秒。第四发子弹会暴击造成 <number of=\"FourthShotMultiplier\" times=\"100\" unit=\"%\">200%</number> 伤害。"
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "JhinRShotMis",
+                    "speed": 5000,
+                    "width": 80,
+                    "castRange": [
+                        3500
+                    ]
+                },
+                {
+                    "spell": "JhinRShotMis4",
+                    "speed": 5000,
+                    "width": 80,
+                    "castRange": [
+                        3500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "长射程",
+        "爆发型"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.08938
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 2600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JhinBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "JhinCritAttack",
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "extra",
+            "spell": "JhinBasicAttack2",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "JhinBasicAttack3",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

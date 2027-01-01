@@ -1,0 +1,635 @@
+{
+    "id": 60004,
+    "alias": "Jade_TwistedFate",
+    "name": "崔斯特",
+    "title": "卡牌大师",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60004.png",
+    "resource": "法力",
+    "stats": {
+        "armor": 18.4,
+        "armorPerLevel": 3.15,
+        "attackDamage": 49.71,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.22,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 466,
+        "healthPerLevel": 82,
+        "healthRegen": 1.02,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 38,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TwistedFateSecondSight",
+            "name": "灌铅骰子",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_sealfate.png",
+            "ranks": 1,
+            "summary": "崔斯特与友军每次击杀可额外获得金币。",
+            "description": "崔斯特与友军每次击杀可额外获得2金币。",
+            "markup": "崔斯特与友军每次击杀可额外获得<gold><number of=\"GoldToGain\">2</number>金币</gold>。",
+            "values": {
+                "GoldToGain": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TwistedFateWildCards",
+            "name": "万能牌",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 法力",
+            "range": [
+                10000
+            ],
+            "summary": "崔斯特扔出三张卡牌，卡牌会对它们途经的每个敌方单位造成伤害。",
+            "description": "扔出三张卡牌，这些卡牌会对它们途经的每个敌人造成60/110/160/210/260 (+65% 法术强度)魔法伤害。",
+            "markup": "<mainText>扔出三张卡牌，这些卡牌会对它们途经的每个敌人造成<magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+65% 法术强度)</number>魔法伤害</magicDamage>。</mainText>",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+65% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 法术强度",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TwistedFatePickACard",
+            "name": "选牌",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                40,
+                55,
+                70,
+                85,
+                100
+            ],
+            "costText": "40/55/70/85/100 法力",
+            "range": [
+                200
+            ],
+            "summary": "崔斯特挑选一张魔法卡牌，并用在他的下次攻击，从而造成额外效果。",
+            "description": "崔斯特开始洗牌，允许他再次施放来从3张牌中锁定一张，并且强化他的下次攻击。\n蓝牌造成40/60/80/100/120 (+100% 攻击力) (+40% 法术强度)魔法伤害并回复50/75/100/125/150法力。\n红牌对附近的敌人造成30/45/60/75/90 (+100% 攻击力) (+40% 法术强度)魔法伤害和持续2.5秒的30/35/40/45/50%减速。\n金牌造成15/22.5/30/37.5/45 (+100% 攻击力) (+40% 法术强度)魔法伤害和1/1.25/1.5/1.75/2秒晕眩。",
+            "markup": "崔斯特开始洗牌，允许他<recast>再次施放</recast>来从3张牌中锁定一张，并且强化他的下次攻击。<br><br><font color='#0000FF'>蓝牌</font>造成<magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% 攻击力) (+40% 法术强度)</number>魔法伤害</magicDamage>并回复<scaleMana><number of=\"ManaRestore\">50/75/100/125/150</number>法力</scaleMana>。<br><br><font color='#FF0000'>红牌</font>对附近的敌人造成<magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% 攻击力) (+40% 法术强度)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDuration\">2.5</number>秒的<number of=\"Slow\" unit=\"%\">30/35/40/45/50%</number><status>减速</status>。<br><br><font color='#FFD700'>金牌</font>造成<magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% 攻击力) (+40% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"Stun\">1/1.25/1.5/1.75/2</number>秒<status>晕眩</status>。",
+            "levelUp": [
+                {
+                    "name": "蓝色卡牌 伤害",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "蓝色卡牌 法力回复",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "红色卡牌 伤害",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "红色卡牌 减速幅度",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "金色卡牌 伤害",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "金色卡牌 晕眩时长",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "40/55/70/85/100"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "ManaRestore": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "Slow": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "Stun": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% 攻击力) (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% 攻击力) (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% 攻击力) (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TwistedFateE",
+            "name": "传送之门",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_premonition.png",
+            "ranks": 5,
+            "cooldown": [
+                135,
+                120,
+                105,
+                90,
+                75
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 法力",
+            "range": [
+                20000
+            ],
+            "summary": "引导结束后，崔斯特传送至任意目标位置。",
+            "description": "在引导3秒后，崔斯特传送至任意目标位置。",
+            "markup": "在引导<number of=\"ChannelDuration\">3</number>秒后，崔斯特传送至任意目标位置。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "135/120/105/90/75"
+                }
+            ],
+            "values": {
+                "ChannelDuration": [
+                    3
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_TwistedFateEMarker",
+                    "name": "传送之门",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_premonition.png",
+                    "ranks": 5,
+                    "range": [
+                        20000
+                    ],
+                    "description": "在引导1.5秒后将崔斯特传送到地图任意位置。",
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                20000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TwistedFateDestiny",
+            "name": "命运",
+            "icon": "game/assets/ux/jade/s3icons/samesized/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                150,
+                125,
+                100
+            ],
+            "costText": "150/125/100 法力",
+            "range": [
+                20000
+            ],
+            "summary": "崔斯特为敌人算卜命运，短时间内显示所有敌方英雄的位置并使其减速。在此期间，传送之门的引导时间也会缩短。",
+            "description": "崔斯特显形所有敌方英雄的位置并造成持续4/5/6秒的30%减速。激活时，传送之门的引导时间缩短至1.5秒。",
+            "markup": "崔斯特<keywordStealth>显形</keywordStealth>所有敌方英雄的位置并造成持续<number of=\"DebuffDuration\">4/5/6</number>秒的<number of=\"SlowAmount\" times=\"100\" unit=\"%\">30%</number><status>减速</status>。激活时，<spellName>传送之门</spellName>的引导时间缩短至<number of=\"ReducedChannelTime\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "持续时间",
+                    "text": "4/5/6"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "180/150/120"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "150/125/100"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    4,
+                    5,
+                    6
+                ],
+                "ReducedChannelTime": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "爆发",
+        "普攻"
+    ],
+    "attack": {
+        "castTime": 0.30721965,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack3",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack4",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

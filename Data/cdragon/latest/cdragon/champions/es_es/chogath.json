@@ -1,0 +1,926 @@
+{
+    "id": 31,
+    "alias": "Chogath",
+    "name": "Cho'Gath",
+    "title": "El Terror del Vacío",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/31.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 4.5,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.44,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 644,
+        "healthPerLevel": 94,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 270,
+        "manaPerLevel": 60,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Carnivore",
+            "name": "Carnívoro",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_tailspike.png",
+            "ranks": 1,
+            "summary": "Cho'Gath recupera vida y maná cada vez que elimina a un enemigo. La cantidad aumenta con el nivel de Cho'Gath.",
+            "description": "Matar a un enemigo restaura 18–52 (Nivel 1–18) de vida y 4.72–9.48 (Nivel 1–18) de maná.",
+            "markup": "Matar a un enemigo restaura <scaleLevel><number of=\"ChogathCarnivoreHeal\">18–52 (Nivel 1–18)</number></scaleLevel> de vida y <scaleLevel><number of=\"ChogathCarnivoreMana\">4.72–9.48 (Nivel 1–18)</number></scaleLevel> de maná.",
+            "formulas": {
+                "ChogathCarnivoreHeal": {
+                    "text": "18–52 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                18,
+                                20,
+                                22,
+                                24,
+                                26,
+                                28,
+                                30,
+                                32,
+                                34,
+                                36,
+                                38,
+                                40,
+                                42,
+                                44,
+                                46,
+                                48,
+                                50,
+                                52
+                            ]
+                        }
+                    ]
+                },
+                "ChogathCarnivoreMana": {
+                    "text": "4.72–9.48 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4.72,
+                                5,
+                                5.28,
+                                5.56,
+                                5.84,
+                                6.12,
+                                6.4,
+                                6.68,
+                                6.96,
+                                7.24,
+                                7.52,
+                                7.8,
+                                8.08,
+                                8.36,
+                                8.64,
+                                8.92,
+                                9.2,
+                                9.48
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Rupture",
+            "name": "Ruptura",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_spikeslam.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "range": [
+                950
+            ],
+            "summary": "Resquebraja el suelo de un lugar determinado y lanza por los aires a los enemigos, lo que les inflige daño y les ralentiza.",
+            "description": "Cho'Gath resquebraja el suelo y levanta por los aires a los enemigos durante 1 s, lo que inflige 80/135/190/245/300 (+100% PH) de daño mágico y ralentiza un 60% durante 1.5 s.",
+            "markup": "Cho'Gath resquebraja el suelo y <status>levanta por los aires</status> a los enemigos durante 1 s, lo que inflige <magicDamage><number of=\"TotalDamageTooltip\">80/135/190/245/300 (+100% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un 60% durante 1.5 s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "80/135/190/245/300 (+100% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            160,
+                            220,
+                            280,
+                            340
+                        ],
+                        "SlowAmountPercentage": [
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "100/160/220/280/340 (+100% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        160,
+                                        220,
+                                        280,
+                                        340
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% PH",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cho'Gath resquebraja el suelo y levanta por los aires a los enemigos durante 1 s, lo que inflige 100/160/220/280/340 (+100% PH) de daño mágico y ralentiza un 60% durante 1.5 s.",
+                    "markup": "Cho'Gath resquebraja el suelo y <status>levanta por los aires</status> a los enemigos durante 1 s, lo que inflige <magicDamage><number of=\"TotalDamageTooltip\">100/160/220/280/340 (+100% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un 60% durante 1.5 s."
+                }
+            },
+            "castTime": 0.672,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FeralScream",
+            "name": "Grito salvaje",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_feralscream.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Maná",
+            "range": [
+                300
+            ],
+            "summary": "Cho'Gath lanza un terrible grito a los enemigos en un cono, lo que les inflige daño mágico y los silencia durante unos pocos segundos.",
+            "description": "Cho'Gath ruge, silencia a los enemigos durante 1.6/1.7/1.8/1.9/2 s e inflige 80/130/180/230/280 (+70% PH) de daño mágico.",
+            "markup": "Cho'Gath ruge, <status>silencia</status> a los enemigos durante 1.6/1.7/1.8/1.9/2 s e inflige <magicDamage><number of=\"TotalDamageTooltip\">80/130/180/230/280 (+70% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Duración del silencio",
+                    "text": "1.6/1.7/1.8/1.9/2"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "80/130/180/230/280 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.64166665,
+            "castRange": [
+                300
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VorpalSpikes",
+            "name": "Pinchos mortíferos",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_chitinousexoplates.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Maná",
+            "recharge": [
+                6
+            ],
+            "range": [
+                40
+            ],
+            "summary": "Los ataques de Cho'Gath liberan pinchos mortales que dañan y ralentizan a todas las unidades enemigas frente a él.",
+            "description": "Los siguientes 3 ataques de Cho'Gath lanzan pinchos que infligen 30/50/70/90/110 (+30% PH) más un 2.5/2.85/3.2/3.55/3.9% (+0.5% por acumulación) de la vida máxima del objetivo como daño mágico y ralentizan un 30/35/40/45/50%, que disminuye a lo largo de 1.5 s.",
+            "details": "Las acumulaciones de Festín aumentan el ancho de los pinchos y el daño según la vida máxima un 0.5% por acumulación.\nEl daño según el porcentaje de vida contra monstruos de la jungla se reemplaza por 80/110/140/170/200.",
+            "markup": "Los siguientes 3 ataques de Cho'Gath lanzan pinchos que infligen <magicDamage><number of=\"FlatDamageCalc\">30/50/70/90/110 (+30% PH)</number> más un <number of=\"MaxHealthPercentCalc\" times=\"100\" unit=\"%\">2.5/2.85/3.2/3.55/3.9% (+0.5% por acumulación)</number> de la vida máxima del objetivo como daño mágico</magicDamage> y <status>ralentizan</status> un <number of=\"SlowAmountPercentage\" unit=\"%\">30/35/40/45/50%</number>, que disminuye a lo largo de <number of=\"SlowDuration\">1.5</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Daño por vida máxima",
+                    "text": "2.5/2.85/3.2/3.55/3.9%"
+                },
+                {
+                    "name": "Daño a monstruos",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "FeastStackMultiplier": [
+                    0.5
+                ],
+                "MaximumAttacks": [
+                    3
+                ],
+                "ModifiedMonsterCap": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCap": [
+                    200
+                ],
+                "PercentHealthDamage": [
+                    2.5,
+                    2.85,
+                    3.2,
+                    3.55,
+                    3.9
+                ],
+                "SlowAmountPercentage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "30/50/70/90/110 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthPercentCalc": {
+                    "text": "2.5/2.85/3.2/3.55/3.9% (+0.5% por acumulación)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.0285,
+                                0.032,
+                                0.0355,
+                                0.039
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5% por acumulación",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            32,
+                            44,
+                            56,
+                            68,
+                            80
+                        ],
+                        "SlowAmountPercentage": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "FlatDamageCalc": {
+                            "text": "32/44/56/68/80 (+30% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        32,
+                                        44,
+                                        56,
+                                        68,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% PH",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Los siguientes 3 ataques de Cho'Gath lanzan pinchos que infligen 32/44/56/68/80 (+30% PH) más un 2.5/2.85/3.2/3.55/3.9% (+0.5% por acumulación) de la vida máxima del objetivo como daño mágico y ralentizan un 40/45/50/55/60%, que disminuye a lo largo de 1.5 s.",
+                    "markup": "Los siguientes 3 ataques de Cho'Gath lanzan pinchos que infligen <magicDamage><number of=\"FlatDamageCalc\">32/44/56/68/80 (+30% PH)</number> más un <number of=\"MaxHealthPercentCalc\" times=\"100\" unit=\"%\">2.5/2.85/3.2/3.55/3.9% (+0.5% por acumulación)</number> de la vida máxima del objetivo como daño mágico</magicDamage> y <status>ralentizan</status> un <number of=\"SlowAmountPercentage\" unit=\"%\">40/45/50/55/60%</number>, que disminuye a lo largo de <number of=\"SlowDuration\">1.5</number> s."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "VorpalSpikesMissle",
+                    "speed": 1475,
+                    "width": 170,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle2",
+                    "speed": 1475,
+                    "width": 185,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle3",
+                    "speed": 1475,
+                    "width": 190,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle4",
+                    "speed": 1475,
+                    "width": 205,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle5",
+                    "speed": 1475,
+                    "width": 220,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle6",
+                    "speed": 1475,
+                    "width": 235,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "VorpalSpikesMissle7",
+                    "speed": 1475,
+                    "width": 250,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                40
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Feast",
+            "name": "Festín",
+            "icon": "game/assets/characters/chogath/hud/icons2d/greenterror_feast.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                70,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                175
+            ],
+            "summary": "Devora a una unidad enemiga e inflige una gran cantidad de daño verdadero. Si el objetivo muere, Cho'Gath crece y aumenta su vida máxima.",
+            "description": "Cho'Gath devora con avidez a un enemigo y le inflige 300/475/650 (+50% PH) (+10% vida adicional) de daño verdadero si es un campeón, o 1200 (+50% PH) (+10% vida adicional) si es un súbdito o monstruo de la jungla. Si el objetivo muere, Cho'Gath gana una acumulación que, además de hacerlo crecer, le proporciona 80/120/160 de vida máxima. Solo se pueden obtener 6 acumulaciones de súbditos y monstruos de la jungla no épicos.",
+            "details": "Acumulaciones de súbditos y monstruos de la jungla actuales: @f3@/6.\nCho'Gath obtiene alcance de ataque y de lanzamiento adicionales de Festín según sus acumulaciones:\n4.7/6.2/7.7 de alcance de ataque por acumulación (máximo 75).\n2.5 de alcance de lanzamiento por acumulación (máximo 25).",
+            "markup": "Cho'Gath devora con avidez a un enemigo y le inflige <trueDamage><number of=\"RDamage\">300/475/650 (+50% PH) (+10% vida adicional)</number> de daño verdadero</trueDamage> si es un campeón, o <trueDamage><number of=\"RMonsterDamage\">1200 (+50% PH) (+10% vida adicional)</number></trueDamage> si es un súbdito o monstruo de la jungla. Si el objetivo muere, Cho'Gath gana una acumulación que, además de hacerlo crecer, le proporciona <healing><number of=\"RHealthPerStack\">80/120/160</number></healing> de vida máxima. Solo se pueden obtener <number of=\"RMinionMaxStacks\">6</number> acumulaciones de súbditos y monstruos de la jungla no épicos.",
+            "levelUp": [
+                {
+                    "name": "Daño contra campeones",
+                    "text": "300/475/650"
+                },
+                {
+                    "name": "Vida por acumulación",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Alcance de ataque por acumulación",
+                    "text": "4.7/6.2/7.7"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "80/70/60"
+                }
+            ],
+            "values": {
+                "AttackRangePerStack": [
+                    4.7,
+                    6.2,
+                    7.7
+                ],
+                "CastRangePerStack": [
+                    2.5
+                ],
+                "MaxBonusAttackRange": [
+                    75
+                ],
+                "MaxBonusCastRange": [
+                    25
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ],
+                "RBaseMonsterDamage": [
+                    1200
+                ],
+                "RHealthPerStack": [
+                    80,
+                    120,
+                    160
+                ],
+                "RMinionMaxStacks": [
+                    6
+                ],
+                "RStoneplateRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BonusAttackRange": {
+                    "text": "4.7/6.2/7.7 por acumulación",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "4.7/6.2/7.7 por acumulación",
+                            "values": [
+                                4.7,
+                                6.2,
+                                7.7
+                            ]
+                        }
+                    ]
+                },
+                "RDamage": {
+                    "text": "300/475/650 (+50% PH) (+10% vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% vida adicional",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "RMonsterDamage": {
+                    "text": "1200 (+50% PH) (+10% vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% vida adicional",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{9f798bd0}": {
+                    "text": "2.5 por acumulación",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "2.5 por acumulación",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            300,
+                            450,
+                            600
+                        ]
+                    },
+                    "formulas": {
+                        "RDamage": {
+                            "text": "300/450/600 (+50% PH) (+10% vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        450,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% vida adicional",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cho'Gath devora con avidez a un enemigo y le inflige 300/450/600 (+50% PH) (+10% vida adicional) de daño verdadero si es un campeón, o 1200 (+50% PH) (+10% vida adicional) si es un súbdito o monstruo de la jungla. Si el objetivo muere, Cho'Gath gana una acumulación que, además de hacerlo crecer, le proporciona 80/120/160 de vida máxima. Solo se pueden obtener 6 acumulaciones de súbditos y monstruos de la jungla no épicos.",
+                    "markup": "Cho'Gath devora con avidez a un enemigo y le inflige <trueDamage><number of=\"RDamage\">300/450/600 (+50% PH) (+10% vida adicional)</number> de daño verdadero</trueDamage> si es un campeón, o <trueDamage><number of=\"RMonsterDamage\">1200 (+50% PH) (+10% vida adicional)</number></trueDamage> si es un súbdito o monstruo de la jungla. Si el objetivo muere, Cho'Gath gana una acumulación que, además de hacerlo crecer, le proporciona <healing><number of=\"RHealthPerStack\">80/120/160</number></healing> de vida máxima. Solo se pueden obtener <number of=\"RMinionMaxStacks\">6</number> acumulaciones de súbditos y monstruos de la jungla no épicos."
+                }
+            },
+            "live": [
+                "f3"
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                175
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Durabilidad",
+        "Control de adversario"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02524
+        },
+        {
+            "position": "TOP",
+            "share": 0.01427
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ChogathBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "ChogathCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "ChogathBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

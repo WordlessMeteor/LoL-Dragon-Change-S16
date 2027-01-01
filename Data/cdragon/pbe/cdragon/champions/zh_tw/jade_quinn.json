@@ -1,0 +1,725 @@
+{
+    "id": 60133,
+    "alias": "Jade_Quinn",
+    "name": "葵恩",
+    "title": "蒂瑪西亞之翼",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60133.png",
+    "resource": "魔力",
+    "stats": {
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 85,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 245,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_QuinnPassive",
+            "name": "追獵印記",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_passive.png",
+            "ranks": 1,
+            "summary": "威洛會定期標記敵軍為易傷，葵恩普攻這些目標時會造成額外傷害。",
+            "description": "威洛會定期將附近一名敵軍標記為易傷，持續4.5秒。葵恩普攻易傷敵軍時，會額外造成25–215 (等級 1–18) (+50% 額外物理攻擊)物理傷害。",
+            "details": "冷卻時間為10秒，若葵恩消耗標記則縮短為7.5–4.5 (等級 1–18)秒。",
+            "markup": "威洛會定期將附近一名敵軍標記為<keywordMajor>易傷</keywordMajor>，持續<number of=\"MarkDuration\">4.5</number>秒。葵恩普攻<keywordMajor>易傷</keywordMajor>敵軍時，會額外造成<physicalDamage><number of=\"BonusDamage\">25–215 (等級 1–18) (+50% 額外物理攻擊)</number>物理傷害</physicalDamage>。",
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "MarkCooldownPassive": [
+                    10
+                ],
+                "MarkCooldownRandomAdd": [
+                    2
+                ],
+                "MarkDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "25–215 (等級 1–18) (+50% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 額外物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{66b382eb}": {
+                    "text": "7.5–4.5 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7.5,
+                                7.32353,
+                                7.14706,
+                                6.97059,
+                                6.79412,
+                                6.61765,
+                                6.44118,
+                                6.26471,
+                                6.08824,
+                                5.91176,
+                                5.73529,
+                                5.55882,
+                                5.38235,
+                                5.20588,
+                                5.02941,
+                                4.85294,
+                                4.67647,
+                                4.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_QuinnQ",
+            "name": "飛鷹突擊",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                1025
+            ],
+            "summary": "威洛飛出並攻擊路徑上的第一個敵軍，對該位置附近的所有敵軍造成傷害並致盲。",
+            "description": "操控葵恩時：威洛飛出並攻擊路徑上的第一個敵軍。接著他會普攻所有鄰近敵軍，造成70/110/150/190/230 (+50% 魔法攻擊) (+65% 額外物理攻擊)物理傷害和致盲效果，持續1.5秒。\n操控威洛時：普攻所有鄰近敵軍，造成70/110/150/190/230 (+50% 魔法攻擊) (+65% 額外物理攻擊)物理傷害和致盲效果，持續1.5秒。",
+            "markup": "<keywordMajor>操控葵恩時</keywordMajor>：威洛飛出並攻擊路徑上的第一個敵軍。接著他會普攻所有鄰近敵軍，造成<physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% 魔法攻擊) (+65% 額外物理攻擊)</number>物理傷害</physicalDamage>和<status>致盲</status>效果，持續<number of=\"BlindDuration\">1.5</number>秒。<br><br><keywordMajor>操控威洛時</keywordMajor>：普攻所有鄰近敵軍，造成<physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% 魔法攻擊) (+65% 額外物理攻擊)</number>物理傷害</physicalDamage>和<status>致盲</status>效果，持續<number of=\"BlindDuration\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.65
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BlindDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% 魔法攻擊) (+65% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% 額外物理攻擊",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnQ",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        1050
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnQMelee",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        275
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_QuinnW",
+            "name": "強化感知",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "無消耗",
+            "range": [
+                2100
+            ],
+            "summary": "操控葵恩時的被動：觸發追獵印記時，獲得攻速和跑速，持續數秒。\n操控威洛時的被動：獲得攻速。\n主動：揭示葵恩與威洛周圍一大片區域。",
+            "description": "操控葵恩時的被動：普攻易傷目標時，葵恩會獲得20/25/30/35/40%攻速和20/30/40/50/60跑速，持續3秒。\n操控威洛時的被動：獲得40/50/60/70/80%攻速。\n主動：威洛揭示附近的一大片區域，持續2秒。",
+            "markup": "<keywordMajor>操控葵恩時的被動</keywordMajor>：普攻<keywordMajor>易傷</keywordMajor>目標時，葵恩會獲得<speed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>攻速</speed>和<speed><number of=\"MovespeedAmount\">20/30/40/50/60</number>跑速</speed>，持續<number of=\"BuffDuration\">3</number>秒。<br><br><keywordMajor>操控威洛時的被動</keywordMajor>：獲得<speed><number of=\"ValorAttackSpeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number>攻速</speed>。<br><br><keywordMajor>主動：</keywordMajor>威洛揭示附近的一大片區域，持續<number of=\"VisionDuration\">2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "攻擊速度",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "跑速",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "攻擊速度",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "AttackSpeedBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "MovespeedAmount": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ValorAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "VisionDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    1950
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnWEnhanced",
+                    "speed": 2000,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnWTimingMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        150
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                2100
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_QuinnE",
+            "name": "完美奇襲",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                700
+            ],
+            "summary": "葵恩或威洛衝向一名敵軍，對目標造成傷害、擊退和緩速效果。若由葵恩施放，則她會從目標身上向後彈跳，拉開距離，同時威洛會用追獵印記標記目標。",
+            "description": "操控葵恩或威洛時：衝向一名敵軍，造成40/70/100/130/160 (+20% 額外物理攻擊)物理傷害，擊退目標並造成50%緩速效果，效果會在2秒內衰減。\n操控葵恩時：還會飛躍離開目標，且威洛會將其標記為易傷。",
+            "details": "如果葵恩起初靠近目標，她會衝刺得更遠。",
+            "markup": "<keywordMajor>操控葵恩或威洛時</keywordMajor>：衝向一名敵軍，造成<physicalDamage><number of=\"TotalDamage\">40/70/100/130/160 (+20% 額外物理攻擊)</number>物理傷害</physicalDamage>，<status>擊退</status>目標並造成<number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number><status>緩速</status>效果，效果會在<number of=\"SlowDecayTime\">2</number>秒內衰減。<br><br><keywordMajor>操控葵恩時</keywordMajor>：還會飛躍離開目標，且威洛會將其標記為<keywordMajor>易傷</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDecayTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/70/100/130/160 (+20% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 額外物理攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                725
+            ],
+            "displayRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_QuinnR",
+            "name": "雙人配合",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                700
+            ],
+            "summary": "威洛在戰場上取代葵恩，變為一名擁有高機動性的近戰普攻輸出，獲得額外跑速並改變她的技能。再次施放以發動「天空強襲」，對所有鄰近敵軍造成傷害。",
+            "description": "操控葵恩時：威洛在戰場上取代葵恩，變為一名擁有高機動性的近戰普攻輸出，持續20秒。威洛進入鬼步 狀態，並獲得80/90/100%跑速，進入戰鬥時會逐漸降至20/30/40%。威洛接著可以施放天空強襲。\n操控威洛時：天空強襲：葵恩返回戰場，對大範圍內所有敵軍造成100/150/200 (+50% 額外物理攻擊)至200/300/400 (+100% 額外物理攻擊)物理傷害 ，傷害量取決於他們已損失生命。",
+            "details": "如果在此技能結束前尚未施放「天空強襲」，將會自動施放。\n當前生命為25%時達到最大傷害。",
+            "markup": "<keywordMajor>操控葵恩時</keywordMajor>：威洛在戰場上取代葵恩，變為一名擁有高機動性的近戰普攻輸出，持續<number of=\"TransformDuration\">20</number>秒。威洛進入<status>鬼步</status> 狀態，並獲得<speed><number of=\"OoCMoveSpeed\" times=\"100\" unit=\"%\">80/90/100%</number>跑速</speed>，進入戰鬥時會逐漸降至<number of=\"CombatMoveSpeed\" times=\"100\" unit=\"%\">20/30/40%</number>。威洛接著可以施放<keywordMajor>天空強襲</keywordMajor>。<br><br><keywordMajor>操控威洛時：天空強襲</keywordMajor>：葵恩返回戰場，對大範圍內所有敵軍造成<physicalDamage><number of=\"TotalDamage\">100/150/200 (+50% 額外物理攻擊)</number>至<number of=\"{ea331176}\">200/300/400 (+100% 額外物理攻擊)</number>物理傷害</physicalDamage> ，傷害量取決於他們已損失生命。",
+            "levelUp": [
+                {
+                    "name": "跑速",
+                    "text": "80/90/100%"
+                },
+                {
+                    "name": "最低跑速",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "最小傷害",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "BonusAttackRange": [
+                    -400
+                ],
+                "CombatMoveSpeed": [
+                    0.2,
+                    0.3,
+                    0.4
+                ],
+                "MSLossPerSecond": [
+                    0.5
+                ],
+                "MaximumDamageMod": [
+                    2
+                ],
+                "OoCMoveSpeed": [
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "OoCTimer": [
+                    4
+                ],
+                "TargetHPforMaxDamage": [
+                    0.25
+                ],
+                "TransformDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+50% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 額外物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{ea331176}": {
+                    "text": "200/300/400 (+100% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "高機動性",
+        "決鬥者"
+    ],
+    "attack": {
+        "castTime": 0.26263264,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_QuinnBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_QuinnCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

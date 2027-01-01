@@ -1,0 +1,866 @@
+{
+    "id": 58,
+    "alias": "Renekton",
+    "name": "Ρένεκτον",
+    "title": "ο Χασάπης της Ερήμου",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/58.png",
+    "resource": "Οργή",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.15,
+        "attackRange": 125,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 660,
+        "healthPerLevel": 111,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenektonPredator",
+            "name": "Κυριαρχία του Θυμού",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_passive.png",
+            "ranks": 1,
+            "summary": "Οι επιθέσεις του Ρένεκτον δημιουργούν Οργή, η οποία αυξάνεται όταν έχει λίγη Ζωή. Η Οργή αυτή μπορεί να ενδυναμώσει τις υπόλοιπες ικανότητες με μπόνους επιδράσεις.",
+            "description": "Ο Ρένεκτον αποκτά 5 Οργή με κάθε επίθεση. Όταν έχει πάνω από 50 Οργή, η επόμενη ικανότητά του την ξοδεύει για να ενισχυθεί. Η Οργή μειώνεται σταδιακά έξω από τη μάχη.\nΌταν ο Ρένεκτον έχει Ζωή κάτω από 50%, κερδίζει 50% αυξημένη Οργή.",
+            "markup": "Ο Ρένεκτον αποκτά <keywordMajor><number of=\"FuryPerAttack\">5</number> Οργή</keywordMajor> με κάθε επίθεση. Όταν έχει πάνω από <keywordMajor><number of=\"FuryCost\">50</number> Οργή</keywordMajor>, η επόμενη ικανότητά του την ξοδεύει για να ενισχυθεί. Η <keywordMajor>Οργή</keywordMajor> μειώνεται σταδιακά έξω από τη μάχη.<br><br>Όταν ο Ρένεκτον έχει Ζωή κάτω από <number of=\"LowHealthPercentThreshold\" times=\"100\" unit=\"%\">50%</number>, κερδίζει <number of=\"FuryIncreasePercent\" times=\"100\" unit=\"%\">50%</number> αυξημένη <keywordMajor>Οργή</keywordMajor>.",
+            "values": {
+                "FuryCost": [
+                    50
+                ],
+                "FuryIncreasePercent": [
+                    0.5
+                ],
+                "FuryPerAttack": [
+                    5
+                ],
+                "InCombatDuration": [
+                    12
+                ],
+                "LowHealthPercentThreshold": [
+                    0.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RenektonCleave",
+            "name": "Θανάτωση Θυμάτων",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                325
+            ],
+            "summary": "Ο Ρένεκτον κουνά τη λεπίδα του και προκαλεί μέτρια σωματική ζημιά σε όλους τους στόχους γύρω του, ενώ θεραπεύεται βάσει ενός μικρού ποσοστού της ζημιάς που προκαλεί. Αν η Οργή του ξεπερνά τους 50 πόντους, η ζημιά και η θεραπεία αυξάνονται.",
+            "description": "Ο Ρένεκτον στριφογυρίζει τη λεπίδα του, προκαλώντας 60/90/120/150/180 (+100% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά και αναπληρώνοντας 2/3/4/5/6 (+2% μπόνους Ζημιάς Επίθεσης) Ζωή ανά μονάδα εκτός Ηρώων που χτυπά και 12/20/28/36/44 (+17% μπόνους Ζημιάς Επίθεσης) Ζωή ανά Ήρωα που χτυπά. Δημιουργεί επίσης 2.5 Οργή ανά μονάδα εκτός Ηρώων που χτυπά και 10 Οργή ανά Ήρωα που χτυπά.\nΜπόνους Οργής: Η ζημιά αυξάνεται σε 90/135/180/225/270 (+140% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά και η Θεραπεία αυξάνεται σε 6/9/12/15/18 (+6% μπόνους Ζημιάς Επίθεσης) Ζωή εναντίον μονάδων εκτός Ηρώων και σε 36/60/84/108/132 (+51% μπόνους Ζημιάς Επίθεσης) Ζωή εναντίον Ηρώων. Δεν δημιουργεί καθόλου Οργή.",
+            "details": "Μέγιστη 30 Οργή ανά χρήση.\nΑνακτά έως 50/75/100/125/150 Ζωή σε βασικές χρήσεις.\nΑνακτά έως 200/300/400/500/600 Ζωή σε ενδυναμωμένες χρήσεις.",
+            "markup": "Ο Ρένεκτον στριφογυρίζει τη λεπίδα του, προκαλώντας <physicalDamage><number of=\"BasicDamage\">60/90/120/150/180 (+100% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> και αναπληρώνοντας <healing><number of=\"NonChampHealing\">2/3/4/5/6 (+2% μπόνους Ζημιάς Επίθεσης)</number> Ζωή</healing> ανά μονάδα εκτός Ηρώων που χτυπά και <healing><number of=\"ChampHealing\">12/20/28/36/44 (+17% μπόνους Ζημιάς Επίθεσης)</number></healing> Ζωή ανά Ήρωα που χτυπά. Δημιουργεί επίσης <keywordMajor><number of=\"MinionFuryGain\">2.5</number> Οργή</keywordMajor> ανά μονάδα εκτός Ηρώων που χτυπά και <keywordMajor><number of=\"ChampionFuryGain\">10</number> Οργή</keywordMajor> ανά Ήρωα που χτυπά.<br><br><keywordMajor>Μπόνους Οργής</keywordMajor>: Η ζημιά αυξάνεται σε <physicalDamage><number of=\"EmpDamage\">90/135/180/225/270 (+140% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> και η Θεραπεία αυξάνεται σε <healing><number of=\"EmpNonChampHealing\">6/9/12/15/18 (+6% μπόνους Ζημιάς Επίθεσης)</number> Ζωή</healing> εναντίον μονάδων εκτός Ηρώων και σε <healing><number of=\"EmpChampHealing\">36/60/84/108/132 (+51% μπόνους Ζημιάς Επίθεσης)</number> Ζωή</healing> εναντίον Ηρώων. Δεν δημιουργεί καθόλου <keywordMajor>Οργή</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Θεραπεία ανά Ήρωα",
+                    "text": "12/20/28/36/44"
+                },
+                {
+                    "name": "Θεραπεία ανά μη Ήρωα",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Μέγιστη Θεραπεία",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BaseMinionHeal": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "BasicHealCap": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampHeal": [
+                    12,
+                    20,
+                    28,
+                    36,
+                    44
+                ],
+                "ChampionFuryGain": [
+                    10
+                ],
+                "ChampionHealADRatio": [
+                    0.17
+                ],
+                "EmpoweredADRatio": [
+                    1.4
+                ],
+                "EmpoweredBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ],
+                "EmpoweredHealCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600
+                ],
+                "EmpoweredHealMultiplier": [
+                    3
+                ],
+                "FuryGainCap": [
+                    30
+                ],
+                "MinionFuryGain": [
+                    2.5
+                ],
+                "MinionHealADRatio": [
+                    0.02
+                ],
+                "Range": [
+                    400
+                ],
+                "UltimateRangeMod": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "60/90/120/150/180 (+100% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ChampHealing": {
+                    "text": "12/20/28/36/44 (+17% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                20,
+                                28,
+                                36,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "17% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "EmpChampHealing": {
+                    "text": "36/60/84/108/132 (+51% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                60,
+                                84,
+                                108,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "51% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.51
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "90/135/180/225/270 (+140% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "EmpNonChampHealing": {
+                    "text": "6/9/12/15/18 (+6% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                9,
+                                12,
+                                15,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "6% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "NonChampHealing": {
+                    "text": "2/3/4/5/6 (+2% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenektonPreExecute",
+            "name": "Ανελέητο Αρπακτικό",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_w.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                300
+            ],
+            "summary": "Ο Ρένεκτον κόβει δύο φορές τον στόχο του και προκαλεί μέτρια Σωματική Ζημιά, ενώ τον ακινητοποιεί για 0,75 δευτ. Αν η Οργή του Ρένεκτον ξεπεράσει το 50, κόβει τον στόχο τρεις φορές, καταστρέφοντας ασπίδες ζημιάς στον στόχο και προκαλώντας μεγάλη Σωματική Ζημιά, ενώ τον ακινητοποιεί για 1,5 δευτ.",
+            "description": "Η επόμενη επίθεση του Ρένεκτον χτυπά δύο φορές, προκαλώντας Ακινητοποίηση για 0.75 δευτ. και συνολικά 10/40/70/100/130 (+150% Ζημιάς Επίθεσης) Σωματική Ζημιά. Αν χτυπήσει έναν Ήρωα, δημιουργεί επιπλέον 10 Οργή.\nΜπόνους Οργής: Ο Ρένεκτον επιτίθεται 3 φορές, καταστρέφοντας τις Ασπίδες προτού προκαλέσει 15/60/105/150/195 (+225% Ζημιάς Επίθεσης) Σωματική Ζημιά και Ακινητοποίηση για 1.5 δευτ. Δεν δημιουργεί καθόλου Οργή.",
+            "details": "Όλες οι επιθέσεις εφαρμόζονται κατά το χτύπημα και ξεχωριστά.\nΔεν σπάει ασπίδες σε τέρατα.",
+            "markup": "Η επόμενη επίθεση του Ρένεκτον χτυπά δύο φορές, προκαλώντας <status>Ακινητοποίηση</status> για <number of=\"StunDuration\">0.75</number> δευτ. και συνολικά <physicalDamage><number of=\"BasicTotalDamage\">10/40/70/100/130 (+150% Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage>. Αν χτυπήσει έναν Ήρωα, δημιουργεί επιπλέον <keywordMajor><number of=\"BonusFuryVsChamps\">10</number> Οργή</keywordMajor>.<br><br><keywordMajor>Μπόνους Οργής</keywordMajor>: Ο Ρένεκτον επιτίθεται 3 φορές, καταστρέφοντας τις <shield>Ασπίδες</shield> προτού προκαλέσει <physicalDamage><number of=\"EmpTotalDamage\">15/60/105/150/195 (+225% Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> και <status>Ακινητοποίηση</status> για <number of=\"EnragedStunDuration\">1.5</number> δευτ. Δεν δημιουργεί καθόλου <keywordMajor>Οργή</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Ενισχυμένη Ζημιά",
+                    "text": "15/60/105/150/195"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "BaseDamagePerHit": [
+                    5,
+                    20,
+                    35,
+                    50,
+                    65
+                ],
+                "BonusFuryVsChamps": [
+                    10
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "EnragedStunDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    0.75
+                ],
+                "TotalADPerHit": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "BasicTotalDamage": {
+                    "text": "10/40/70/100/130 (+150% Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% Ζημιάς Επίθεσης",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "EmpTotalDamage": {
+                    "text": "15/60/105/150/195 (+225% Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                60,
+                                105,
+                                150,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "225% Ζημιάς Επίθεσης",
+                            "values": [
+                                2.25
+                            ]
+                        }
+                    ]
+                },
+                "HitDamage": {
+                    "text": "5/20/35/50/65 (+75% Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                20,
+                                35,
+                                50,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% Ζημιάς Επίθεσης",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenektonSliceAndDice",
+            "name": "Κόψιμο και Σκίσιμο",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                450
+            ],
+            "summary": "Ο Ρένεκτον εφορμά και προκαλεί ζημιά στις μονάδες που βρίσκονται στο δρόμο του. Ενδυναμωμένος, ο Ρένεκτον προκαλεί επιπλέον ζημιά και μειώνει τη Θωράκιση των μονάδων που χτυπά.",
+            "description": "Ο Ρένεκτον εφορμά, προκαλώντας 40/70/100/130/160 (+90% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά. Δημιουργεί 2 Οργή ανά μονάδα εκτός Ηρώων που χτυπά και 10 Οργή ανά Ήρωα που χτυπά. Αν χτυπήσει τουλάχιστον έναν Ήρωα, ο Ρένεκτον αποκτά τη δυνατότητα να κάνει Νέα Χρήση αυτής της ικανότητας μία φορά για 4 δευτ.\nΜπόνους Οργής: Η εφόρμηση με Νέα Χρήση προκαλεί 70/115/160/205/250 (+135% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά και αφαιρεί 25/27.5/30/32.5/35% Θωράκιση για 4 δευτ. Δεν δημιουργεί Οργή.",
+            "details": "Έως 30 Οργή ανά χρήση.",
+            "markup": "Ο Ρένεκτον εφορμά, προκαλώντας <physicalDamage><number of=\"BasicDamage\">40/70/100/130/160 (+90% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage>. Δημιουργεί <keywordMajor><number of=\"MinionRageGeneration\">2</number> Οργή</keywordMajor> ανά μονάδα εκτός Ηρώων που χτυπά και <keywordMajor><number of=\"ChampionRageGeneration\">10</number> Οργή</keywordMajor> ανά Ήρωα που χτυπά. Αν χτυπήσει τουλάχιστον έναν Ήρωα, ο Ρένεκτον αποκτά τη δυνατότητα να κάνει <recast>Νέα Χρήση</recast> αυτής της ικανότητας μία φορά για <number of=\"DiceTimer\">4</number> δευτ. <br><br><keywordMajor>Μπόνους Οργής</keywordMajor>: Η εφόρμηση με <recast>Νέα Χρήση</recast> προκαλεί <physicalDamage><number of=\"EmpDamage\">70/115/160/205/250 (+135% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> και αφαιρεί <scaleArmor><number of=\"EnragedArmorShred\" unit=\"%\">25/27.5/30/32.5/35%</number> Θωράκιση</scaleArmor> για <number of=\"ShredTimer\">4</number> δευτ. Δεν δημιουργεί <keywordMajor>Οργή</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Ενισχυμένη Ζημιά",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Μείωση Θωράκισης %",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "ChampionRageGeneration": [
+                    10
+                ],
+                "DiceTimer": [
+                    4
+                ],
+                "EnragedADRatio": [
+                    1.35
+                ],
+                "EnragedArmorShred": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "EnragedBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "FuryMax": [
+                    30
+                ],
+                "MinionRageGeneration": [
+                    2
+                ],
+                "ShredTimer": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "40/70/100/130/160 (+90% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "750 (+100% Ταχύτητας Κίνησης)",
+                    "parts": [
+                        {
+                            "values": [
+                                750
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Ταχύτητας Κίνησης",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "70/115/160/205/250 (+135% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenektonReignOfTheTyrant",
+            "name": "Γιγάντωση",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                20
+            ],
+            "summary": "Ο Ρένεκτον παίρνει τη μορφή του Τάιραντ και κερδίζει επιπλέον Ζωή, ενώ προκαλεί ζημιά στους εχθρούς που βρίσκονται γύρω του. Όσο ο Ρένεκτον έχει αυτήν τη μορφή, κερδίζει Οργή ανά τακτά χρονικά διαστήματα.",
+            "description": "Ο Ρένεκτον περιβάλλει τον εαυτό του με σκοτεινή ενέργεια για 15 δευτ. και αποκτά 300/500/700 μέγιστη Ζωή και 20 Οργή. Όσο είναι ενεργή η ικανότητα, προκαλεί 60/150/240 (+10% Ισχύος Ικανότητας) (+10% μπόνους Ζημιάς Επίθεσης) Μαγική Ζημιά και αποκτά 5 Οργή ανά δευτερόλεπτο.",
+            "markup": "Ο Ρένεκτον περιβάλλει τον εαυτό του με σκοτεινή ενέργεια για <number of=\"BuffDuration\">15</number> δευτ. και αποκτά <healing><number of=\"HealthGain\">300/500/700</number> μέγιστη Ζωή</healing> και <keywordMajor><number of=\"FuryOnCast\">20</number> Οργή</keywordMajor>. Όσο είναι ενεργή η ικανότητα, προκαλεί <magicDamage><number of=\"TotalDamagePerSecond\">60/150/240 (+10% Ισχύος Ικανότητας) (+10% μπόνους Ζημιάς Επίθεσης)</number> Μαγική Ζημιά</magicDamage> και αποκτά <keywordMajor><number of=\"FuryPerSecond\">5</number> Οργή</keywordMajor> ανά δευτερόλεπτο.",
+            "levelUp": [
+                {
+                    "name": "Μπόνους Ζωή",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "Ζημιά ανά δευτερόλεπτο",
+                    "text": "60/150/240"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AuraDamagePerSecond": [
+                    60,
+                    150,
+                    240
+                ],
+                "BuffDuration": [
+                    15
+                ],
+                "FuryOnCast": [
+                    20
+                ],
+                "FuryPerSecond": [
+                    5
+                ],
+                "HealthGain": [
+                    300,
+                    500,
+                    700
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamagePerSecond": {
+                    "text": "60/150/240 (+10% Ισχύος Ικανότητας) (+10% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                150,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% Ισχύος Ικανότητας",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Μονομαχία",
+        "Ανθεκτικότητα"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02931
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenektonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RenektonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RenektonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

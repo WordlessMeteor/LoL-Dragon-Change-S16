@@ -1,0 +1,642 @@
+{
+    "id": 60080,
+    "alias": "Jade_Pantheon",
+    "name": "Pantheon",
+    "title": "Savaş Üstadı",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60080.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.9,
+        "attackDamage": 53.600002,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 150,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.95,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 87,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 244,
+        "manaPerLevel": 34,
+        "manaRegen": 1.4100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 175,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PantheonPassive",
+            "name": "Kalkan Koruması",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_aoz.png",
+            "ranks": 1,
+            "summary": "Pantheon her 4 saldırı veya yetenek kullanımının ardından bir sonraki saldırıya karşı koruma kazanır.",
+            "description": "Pantheon birkaç saldırı veya yetenek kullanımının ardından bir sonraki normal saldırıya veya kule saldırısına karşı koruma kazanır.",
+            "details": "Pantheon her 4 saldırı veya yetenek kullanımının ardından bir sonraki saldırıya karşı koruma kazanır.\nPantheon sadece 40–100 (Seviye 1–18) değerini aşan azaltma etkisi öncesi hasarları önler.\nPantheon şampiyonlardan, kulelerden, minyonlardan veya canavarlardan gelen saldırıları önleyebilir.",
+            "values": {
+                "AttacksRequired": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{3499c457}": {
+                    "text": "40–100 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                43.5294,
+                                47.0588,
+                                50.5882,
+                                54.1176,
+                                57.6471,
+                                61.1765,
+                                64.7059,
+                                68.2353,
+                                71.7647,
+                                75.2941,
+                                78.8235,
+                                82.3529,
+                                85.8824,
+                                89.4118,
+                                92.9412,
+                                96.4706,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PantheonQ",
+            "name": "Mızrak Atışı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_spearshot.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Pantheon mızrağını rakibine fırlatarak hasar verir.",
+            "description": "Pantheon mızrağını rakibine fırlatarak 65/105/145/185/225 (+140% ilave SG) Fiziksel Hasar verir.",
+            "details": "Zarif, sade, kusursuz...",
+            "markup": "Pantheon mızrağını rakibine fırlatarak <physicalDamage><number of=\"TotalDamage\">65/105/145/185/225 (+140% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "65/105/145/185/225"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "BonusADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/105/145/185/225 (+140% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% ilave SG",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_PantheonQ",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PantheonW",
+            "name": "Zeonia Kalkanı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_leapbash.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Pantheon bir rakibin üstüne atılır ve kalkanıyla rakibe vurarak onu sersemletir. Saldırıyı tamamladıktan sonra Pantheon, bir sonraki saldırıyı engellemeye hazırlanır.",
+            "description": "Pantheon hedef rakibin üstüne atılarak 50/75/100/125/150 (+100% YG) Büyü Hasarı verir ve onu 1 saniyeliğine sersemletir. Pantheon ayrıca Kalkan Koruması'nı anında yeniler.",
+            "markup": "Pantheon hedef rakibin üstüne atılarak <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+100% YG)</number> Büyü Hasarı</magicDamage> verir ve onu <number of=\"StunDuration\">1</number> saniyeliğine <status>sersemletir</status>. Pantheon ayrıca <spellName>Kalkan Koruması</spellName>'nı anında yeniler.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PantheonE",
+            "name": "Yürek Deşen",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_hss.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Pantheon odaklanır ve önündeki alana hızlı vuruşlar yaparak şampiyonlara fazladan hasar verir. Pantheon ayrıca rakibinin hayati noktalarını daha iyi sezer ve yaralı rakiplere kritik vuruş yapabilir.",
+            "description": "Pasif: Mızrak Atışı, Yürek Deşen ve Pantheon'un normal saldırıları; canı %15 değerinin altındaki hedeflere karşı kritik vuruş yapar.\nAktif: Pantheon yoğunlaşarak önündeki alana 3 hızlı vuruş yapar ve her bir vuruş 26/46/66/86/106 (+120% ilave SG) Fiziksel Hasar verir (toplam 78/138/198/258/318 (+360% ilave SG)).",
+            "details": "Minyonlara verilen hasar %50 azalır.",
+            "markup": "<spellPassive>Pasif:</spellPassive> <spellName>Mızrak Atışı</spellName>, <spellName>Yürek Deşen</spellName> ve Pantheon'un normal saldırıları; canı %<number of=\"PassiveCritThreshold\" times=\"100\">15</number> değerinin altındaki hedeflere karşı kritik vuruş yapar.<br><br><spellActive>Aktif:</spellActive> Pantheon yoğunlaşarak önündeki alana <number of=\"NumberOfStrikes\">3</number> hızlı vuruş yapar ve her bir vuruş <physicalDamage><number of=\"TotalDamage\">26/46/66/86/106 (+120% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir (toplam <physicalDamage><number of=\"{442d07f7}\">78/138/198/258/318 (+360% ilave SG)</number></physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "26/46/66/86/106"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    26,
+                    46,
+                    66,
+                    86,
+                    106
+                ],
+                "MinionDamageReduction": [
+                    0.5
+                ],
+                "NumberOfStrikes": [
+                    3
+                ],
+                "PassiveCritThreshold": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "26/46/66/86/106 (+120% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                26,
+                                46,
+                                66,
+                                86,
+                                106
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% ilave SG",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "78/138/198/258/318 (+360% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                78,
+                                138,
+                                198,
+                                258,
+                                318
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "360% ilave SG",
+                            "values": [
+                                3.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                1.5
+            ],
+            "displayRange": [
+                400
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PantheonR",
+            "name": "Tepeden İnme",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_grandskyfall.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Pantheon hazırlanıp havaya sıçrayarak hedef konuma sert bir iniş yapar ve bölgedeki bütün rakip birimlere saldırır. Rakipler iniş noktasına ne kadar yakınsa o kadar çok hasar alır.",
+            "description": "Pantheon güç toplayıp havaya sıçrar ve birkaç saniye sonra hedef konuma sert bir iniş yapar. Merkezdeki birimlere en fazla 400/700/1000 (+100% YG) Büyü Hasarı (kenarlardakilere en az 200/350/500 (+50% YG) Büyü Hasarı) verir ve onları 1 saniyeliğine %35 yavaşlatır.",
+            "markup": "Pantheon güç toplayıp havaya sıçrar ve birkaç saniye sonra hedef konuma sert bir iniş yapar. Merkezdeki birimlere en fazla <magicDamage><number of=\"MaxDamage\">400/700/1000 (+100% YG)</number> Büyü Hasarı</magicDamage> (kenarlardakilere en az <magicDamage><number of=\"MinDamage\">200/350/500 (+50% YG)</number> Büyü Hasarı</magicDamage>) verir ve onları <number of=\"SlowDuration\">1</number> saniyeliğine %<number of=\"SlowAmount\" times=\"100\">35</number> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "400/700/1000"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    400,
+                    700,
+                    1000
+                ],
+                "CenterRadius": [
+                    250
+                ],
+                "EdgeDamageReduction": [
+                    0.5
+                ],
+                "ManaRefund": [
+                    0.65
+                ],
+                "SlowAmount": [
+                    0.35
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "UltimateRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "400/700/1000 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                400,
+                                700,
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "200/350/500 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "channel": [
+                5
+            ],
+            "castRange": [
+                5500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Akıncı",
+        "Düellocu"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PantheonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PantheonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_PantheonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

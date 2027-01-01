@@ -1,0 +1,804 @@
+{
+    "id": 86,
+    "alias": "Garen",
+    "name": "Garen",
+    "title": "Demacia'nın Kudreti",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/86.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.65,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 690,
+        "healthPerLevel": 98,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "moveSpeed": 340,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GarenPassive",
+            "name": "Metanet",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_passive.png",
+            "ranks": 1,
+            "summary": "Garen bir süre hasar görmez veya rakiplerin yeteneklerinden isabet almazsa, her saniye toplam canının yüzdelik bir kısmını geri kazanır.",
+            "description": "Garen son 8 saniye içinde hasar görmemişse veya rakiplerin yeteneklerinden isabet almamışsa, her 5 saniyede bir azami canının 1.5–10.1% (Seviye 1–18) kadarını yeniler.",
+            "details": "Minyonlardan ve destansı olmayan orman canavarlarından alınan hasar, yenilenme etkisini durdurmaz.",
+            "markup": "Garen son <number of=\"DamageTimer\">8</number> saniye içinde hasar görmemişse veya rakiplerin yeteneklerinden isabet almamışsa, her 5 saniyede bir <healing>azami canının <number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (Seviye 1–18)</number> kadarını</healing> yeniler.",
+            "values": {
+                "DamageTimer": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RegenCalc": {
+                    "text": "1.5–10.1% (Seviye 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023,
+                                0.025,
+                                0.033,
+                                0.041,
+                                0.049,
+                                0.057,
+                                0.065,
+                                0.073,
+                                0.081,
+                                0.085,
+                                0.089,
+                                0.093,
+                                0.097,
+                                0.101
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageTimer": [
+                            4
+                        ]
+                    },
+                    "description": "Garen son 4 saniye içinde hasar görmemişse veya rakiplerin yeteneklerinden isabet almamışsa, her 5 saniyede bir azami canının 1.5–10.1% (Seviye 1–18) kadarını yeniler.",
+                    "markup": "Garen son <number of=\"DamageTimer\">4</number> saniye içinde hasar görmemişse veya rakiplerin yeteneklerinden isabet almamışsa, her 5 saniyede bir <healing>azami canının <number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (Seviye 1–18)</number> kadarını</healing> yeniler."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GarenQ",
+            "name": "Amansız Hücum",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                300
+            ],
+            "summary": "Garen'in hareket hızında artış meydana gelir ve kendisini etkileyen tüm yavaşlatma etkilerinden kurtulur. Bir sonraki saldırısı rakibinin hayati bir organına denk gelerek ek hasar verir ve rakibi susturur.",
+            "description": "Garen üstündeki tüm yavaşlatma etkilerini kaldırır ve 1.4/1.95/2.5/3.05/3.6 saniyeliğine %35 Hareket Hızı kazanır.\nBir sonraki saldırısı, hedefi 1.5 saniyeliğine susturur ve ona 30/60/90/120/150 (+150% SG) Fiziksel Hasar verir.",
+            "details": "Güçlendirilmiş saldırının süresi 4.5 saniyedir.\nBu yetenek hasar verdiğinde yetenek etkilerini tetikler.",
+            "markup": "Garen üstündeki tüm <status>yavaşlatma</status> etkilerini kaldırır ve <number of=\"MovementSpeedDuration\">1.4/1.95/2.5/3.05/3.6</number> saniyeliğine <speed>%<number of=\"MovementSpeedAmount\" times=\"100\">35</number> Hareket Hızı</speed> kazanır.<br><br>Bir sonraki saldırısı, hedefi <number of=\"SilenceDuration\">1.5</number> saniyeliğine <status>susturur</status> ve ona <physicalDamage><number of=\"TotalDamage\">30/60/90/120/150 (+150% SG)</number> Fiziksel Hasar</physicalDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Hareket Hızı Süresi",
+                    "text": "1.4/1.95/2.5/3.05/3.6"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.4,
+                    1.95,
+                    2.5,
+                    3.05,
+                    3.6
+                ],
+                "SilenceDuration": [
+                    1.5
+                ],
+                "tADRatio": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+150% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% SG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GarenW",
+            "name": "Cesaret",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19.5,
+                17,
+                14.5,
+                12
+            ],
+            "costText": "Bedelsiz",
+            "summary": "Garen rakiplerini katlettikçe zırh ve büyü direncini pasif olarak arttırır. Ek olarak bu yeteneği etkinleştirdiğinde kısa süreliğine kalkan ve sıvışma kazanır. Ardından daha uzun bir süre etkili olan daha az miktarda hasar azaltma elde eder.",
+            "description": "Pasif: Garen 0.2/yük İlave Zırh ve 0.2/yük İlave Büyü Direnci kazanır. Rakip birimleri katletmek, kalıcı olarak 0.2 Zırh ve Büyü Direnci kazandırır. Kazanılan zırh ve büyü direnci en fazla 30 olabilir.\nAktif: Garen 4 saniye boyunca cesaretinin zirvesine ulaşarak alınan hasarı %25/29/33/37/41 azaltır. Ayrıca 0.75 saniyeliğine 65/85/105/125/145 (+18% ilave can) Kalkan ve %60 Sıvışma kazanır.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Garen <scaleArmor><number of=\"ResistsForTooltip\">0.2/yük</number> İlave Zırh</scaleArmor> ve <scaleMR><number of=\"ResistsForTooltip\">0.2/yük</number> İlave Büyü Direnci</scaleMR> kazanır. Rakip birimleri katletmek, kalıcı olarak <attention><number of=\"ResistGainOnKillTooltip\">0.2</number> Zırh ve Büyü Direnci</attention> kazandırır. Kazanılan zırh ve büyü direnci en fazla <attention><number of=\"ResistMax\">30</number></attention> olabilir.<br><br><spellActive>Aktif:</spellActive> Garen <number of=\"DRDuration\">4</number> saniye boyunca cesaretinin zirvesine ulaşarak alınan hasarı %<number of=\"DRPercent\" times=\"100\">25/29/33/37/41</number> azaltır. Ayrıca <number of=\"UpfrontDuration\">0.75</number> saniyeliğine <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% ilave can)</number> Kalkan</shield> ve <slow>%<number of=\"UpfrontTenacity\" times=\"100\">60</number> Sıvışma</slow> kazanır.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "Hasar Azaltma",
+                    "text": "25/29/33/37/41%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "22/19.5/17/14.5/12"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "BuffCounterPerKill": [
+                    1
+                ],
+                "DRDuration": [
+                    4
+                ],
+                "DRPercent": [
+                    0.25,
+                    0.29,
+                    0.33,
+                    0.37,
+                    0.41
+                ],
+                "EpicMonsterStacks": [
+                    1
+                ],
+                "LargeMonsterStacks": [
+                    1
+                ],
+                "NormalResistKillValue": [
+                    0
+                ],
+                "ResistGainOnKill": [
+                    0.2
+                ],
+                "ResistGainOnKillTooltip": [
+                    0.2
+                ],
+                "ResistMax": [
+                    30
+                ],
+                "ShieldHealthRatio": [
+                    0.18
+                ],
+                "UpfrontDuration": [
+                    0.75
+                ],
+                "UpfrontTenacity": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "ResistsForTooltip": {
+                    "text": "0.2/yük",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.2/yük",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "65/85/105/125/145 (+18% ilave can)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "18% ilave can",
+                            "values": [
+                                0.18
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.4
+                        ]
+                    },
+                    "description": "Pasif: Garen 0.2/yük İlave Zırh ve 0.2/yük İlave Büyü Direnci kazanır. Rakip birimleri katletmek, kalıcı olarak 0.4 Zırh ve Büyü Direnci kazandırır. Kazanılan zırh ve büyü direnci en fazla 30 olabilir.\nAktif: Garen 4 saniye boyunca cesaretinin zirvesine ulaşarak alınan hasarı %25/29/33/37/41 azaltır. Ayrıca 0.75 saniyeliğine 65/85/105/125/145 (+18% ilave can) Kalkan ve %60 Sıvışma kazanır.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Garen <scaleArmor><number of=\"ResistsForTooltip\">0.2/yük</number> İlave Zırh</scaleArmor> ve <scaleMR><number of=\"ResistsForTooltip\">0.2/yük</number> İlave Büyü Direnci</scaleMR> kazanır. Rakip birimleri katletmek, kalıcı olarak <attention><number of=\"ResistGainOnKillTooltip\">0.4</number> Zırh ve Büyü Direnci</attention> kazandırır. Kazanılan zırh ve büyü direnci en fazla <attention><number of=\"ResistMax\">30</number></attention> olabilir.<br><br><spellActive>Aktif:</spellActive> Garen <number of=\"DRDuration\">4</number> saniye boyunca cesaretinin zirvesine ulaşarak alınan hasarı %<number of=\"DRPercent\" times=\"100\">25/29/33/37/41</number> azaltır. Ayrıca <number of=\"UpfrontDuration\">0.75</number> saniyeliğine <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% ilave can)</number> Kalkan</shield> ve <slow>%<number of=\"UpfrontTenacity\" times=\"100\">60</number> Sıvışma</slow> kazanır."
+                },
+                "CHERRY": {
+                    "values": {
+                        "ResistGainOnKill": [
+                            0.5
+                        ],
+                        "ResistGainOnKillTooltip": [
+                            0.5
+                        ],
+                        "ResistMax": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "ResistsForTooltip": {
+                            "text": "0.5/yük",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5/yük",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Garen 0.5/yük İlave Zırh ve 0.5/yük İlave Büyü Direnci kazanır. Rakip birimleri katletmek, kalıcı olarak 0.5 Zırh ve Büyü Direnci kazandırır. Kazanılan zırh ve büyü direnci en fazla 60 olabilir.\nAktif: Garen 4 saniye boyunca cesaretinin zirvesine ulaşarak alınan hasarı %25/29/33/37/41 azaltır. Ayrıca 0.75 saniyeliğine 65/85/105/125/145 (+18% ilave can) Kalkan ve %60 Sıvışma kazanır.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Garen <scaleArmor><number of=\"ResistsForTooltip\">0.5/yük</number> İlave Zırh</scaleArmor> ve <scaleMR><number of=\"ResistsForTooltip\">0.5/yük</number> İlave Büyü Direnci</scaleMR> kazanır. Rakip birimleri katletmek, kalıcı olarak <attention><number of=\"ResistGainOnKillTooltip\">0.5</number> Zırh ve Büyü Direnci</attention> kazandırır. Kazanılan zırh ve büyü direnci en fazla <attention><number of=\"ResistMax\">60</number></attention> olabilir.<br><br><spellActive>Aktif:</spellActive> Garen <number of=\"DRDuration\">4</number> saniye boyunca cesaretinin zirvesine ulaşarak alınan hasarı %<number of=\"DRPercent\" times=\"100\">25/29/33/37/41</number> azaltır. Ayrıca <number of=\"UpfrontDuration\">0.75</number> saniyeliğine <shield><number of=\"TotalShield\">65/85/105/125/145 (+18% ilave can)</number> Kalkan</shield> ve <slow>%<number of=\"UpfrontTenacity\" times=\"100\">60</number> Sıvışma</slow> kazanır."
+                },
+                "KIWI": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.75
+                        ],
+                        "ShieldHealthRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "65/85/105/125/145 (+20% ilave can)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "20% ilave can",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Garen 0.2/yük İlave Zırh ve 0.2/yük İlave Büyü Direnci kazanır. Rakip birimleri katletmek, kalıcı olarak 0.75 Zırh ve Büyü Direnci kazandırır. Kazanılan zırh ve büyü direnci en fazla 30 olabilir.\nAktif: Garen 4 saniye boyunca cesaretinin zirvesine ulaşarak alınan hasarı %25/29/33/37/41 azaltır. Ayrıca 0.75 saniyeliğine 65/85/105/125/145 (+20% ilave can) Kalkan ve %60 Sıvışma kazanır.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Garen <scaleArmor><number of=\"ResistsForTooltip\">0.2/yük</number> İlave Zırh</scaleArmor> ve <scaleMR><number of=\"ResistsForTooltip\">0.2/yük</number> İlave Büyü Direnci</scaleMR> kazanır. Rakip birimleri katletmek, kalıcı olarak <attention><number of=\"ResistGainOnKillTooltip\">0.75</number> Zırh ve Büyü Direnci</attention> kazandırır. Kazanılan zırh ve büyü direnci en fazla <attention><number of=\"ResistMax\">30</number></attention> olabilir.<br><br><spellActive>Aktif:</spellActive> Garen <number of=\"DRDuration\">4</number> saniye boyunca cesaretinin zirvesine ulaşarak alınan hasarı %<number of=\"DRPercent\" times=\"100\">25/29/33/37/41</number> azaltır. Ayrıca <number of=\"UpfrontDuration\">0.75</number> saniyeliğine <shield><number of=\"TotalShield\">65/85/105/125/145 (+20% ilave can)</number> Kalkan</shield> ve <slow>%<number of=\"UpfrontTenacity\" times=\"100\">60</number> Sıvışma</slow> kazanır."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GarenE",
+            "name": "Yargı",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                325
+            ],
+            "summary": "Garen kılıcını hızla çevirerek yakındaki rakiplere fiziksel hasar verir.",
+            "description": "Garen 3 saniyeliğine kılıcını hızla çevirerek rakiplere süre boyunca @f1@ defa 4/7/10/13/16 (+38/40/42/44/46% SG) (+2.5% ilave can) Fiziksel Hasar verir. En yakınındaki rakip %25 daha fazla hasar alır. 6 saldırıdan isabet alan şampiyonlar 6 saniyeliğine %25 Zırh kaybeder.\nYeniden Kullanım: Garen bu yeteneği erken sonlandırır.",
+            "details": "Eşya ve seviyelerden kazanılan her %25 Saldırı Hızı başına bir saldırı kazanır.\nKritik vuruş yaparak 5.2/9.1/13/16.9/20.8 (+49.4/52/54.6/57.2/59.8% SG) (+3.25% ilave can) Fiziksel Hasar verebilir.",
+            "markup": "Garen <number of=\"Duration\">3</number> saniyeliğine kılıcını hızla çevirerek rakiplere süre boyunca @f1@ defa <physicalDamage><number of=\"TotalDamage\">4/7/10/13/16 (+38/40/42/44/46% SG) (+2.5% ilave can)</number> Fiziksel Hasar</physicalDamage> verir. En yakınındaki rakip <physicalDamage>%<number of=\"NearestEnemyBonus\" times=\"100\">25</number> daha fazla hasar</physicalDamage> alır. <number of=\"StacksToShred\">6</number> saldırıdan isabet alan şampiyonlar <number of=\"ShredDuration\">6</number> saniyeliğine <scaleArmor>%<number of=\"ShredAmount\" times=\"100\">25</number> Zırh</scaleArmor> kaybeder.<br><br><recast>Yeniden Kullanım</recast>: Garen bu yeteneği erken sonlandırır.",
+            "levelUp": [
+                {
+                    "name": "Dönüş Başına Taban Hasar",
+                    "text": "4/7/10/13/16"
+                },
+                {
+                    "name": "Dönme Başına Saldırı Gücü Artışı",
+                    "text": "38/40/42/44/46%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "9/8.25/7.5/6.75/6"
+                }
+            ],
+            "values": {
+                "ADRatioPerTick": [
+                    0.38,
+                    0.4,
+                    0.42,
+                    0.44,
+                    0.46
+                ],
+                "ASPerTick": [
+                    0.25
+                ],
+                "BaseDamagePerTick": [
+                    4,
+                    7,
+                    10,
+                    13,
+                    16
+                ],
+                "CritMod": [
+                    0.3
+                ],
+                "Duration": [
+                    3
+                ],
+                "NearestEnemyBonus": [
+                    0.25
+                ],
+                "NumTicks": [
+                    7
+                ],
+                "ShredAmount": [
+                    0.25
+                ],
+                "ShredDuration": [
+                    6
+                ],
+                "StacksToShred": [
+                    6
+                ]
+            },
+            "formulas": {
+                "CriticalDamage": {
+                    "text": "5.2/9.1/13/16.9/20.8 (+49.4/52/54.6/57.2/59.8% SG) (+3.25% ilave can)",
+                    "parts": [
+                        {
+                            "values": [
+                                2.8,
+                                4.9,
+                                7,
+                                9.1,
+                                11.2
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "26.6/28/29.4/30.8/32.2% SG",
+                            "values": [
+                                0.266,
+                                0.28,
+                                0.294,
+                                0.308,
+                                0.322
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "22.8/24/25.2/26.4/27.6% SG",
+                            "values": [
+                                0.114,
+                                0.12,
+                                0.126,
+                                0.132,
+                                0.138
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.75% ilave can",
+                            "values": [
+                                0.0175
+                            ]
+                        },
+                        {
+                            "by": "bonus health*crit damage",
+                            "text": "1.5% ilave can",
+                            "values": [
+                                0.0075
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.4/4.2/6/7.8/9.6",
+                            "values": [
+                                1.2,
+                                2.1,
+                                3,
+                                3.9,
+                                4.8
+                            ]
+                        }
+                    ]
+                },
+                "NumberOfStrikes": {
+                    "text": "7",
+                    "parts": [
+                        {
+                            "values": [
+                                7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "4/7/10/13/16 (+38/40/42/44/46% SG) (+2.5% ilave can)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10,
+                                13,
+                                16
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "38/40/42/44/46% SG",
+                            "values": [
+                                0.38,
+                                0.4,
+                                0.42,
+                                0.44,
+                                0.46
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% ilave can",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "GarenECancel",
+                    "name": "Yargı'yı İptal Et",
+                    "icon": "game/assets/characters/garen/hud/icons2d/garen_e2.png",
+                    "ranks": 5,
+                    "costText": "Bedelsiz",
+                    "description": "Garen bu yeteneği kullanmayı bırakır.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GarenR",
+            "name": "Demacia'nın Adaleti",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Bedelsiz",
+            "summary": "Garen bir rakip şampiyonu infaz etmek için Demacia'dan güç alır.",
+            "description": "Garen rakibini katletmek için Demacia'dan güç alarak ona 125/200/275 artı hedefin eksik canının %25/30/35 kadarına eşdeğer gerçek hasar verir.",
+            "markup": "Garen rakibini katletmek için Demacia'dan güç alarak ona <trueDamage><number of=\"BaseDamage\">125/200/275</number> artı hedefin eksik canının %<number of=\"ExecuteDamage\" times=\"100\">25/30/35</number> kadarına eşdeğer gerçek hasar</trueDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Eksik Can Yüzde Hasarı",
+                    "text": "25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "ExecuteDamage": [
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Dayanıklı",
+        "Sürekli Hasar"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03787
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

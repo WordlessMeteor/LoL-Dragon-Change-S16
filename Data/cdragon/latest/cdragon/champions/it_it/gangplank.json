@@ -1,0 +1,852 @@
+{
+    "id": 41,
+    "alias": "Gangplank",
+    "name": "Gangplank",
+    "title": "il flagello dei mari",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/41.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GangplankPassive",
+            "name": "Prova del fuoco",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_passive.png",
+            "ranks": 1,
+            "summary": "Ogni manciata di secondi, i colpi in mischia di Gangplank incendiano gli avversari.",
+            "description": "Gli attacchi in mischia di Gangplank incendiano il bersaglio, infliggendo 50–250 (Livello 1–18) (+100% attacco fisico bonus) danni puri aggiuntivi nell'arco di 2.5 secondi e conferendo a Gangplank 15–30% (Livello 1–18) velocità di movimento per 2 secondi.\nDistruggere un Barile di polvere da sparo ripristina la ricarica e fornisce a Gangplank la stessa velocità di movimento.",
+            "details": "Infligge un 50% di danni alle torri.\nParrrlé non applica questa abilità.",
+            "markup": "Gli attacchi in mischia di Gangplank incendiano il bersaglio, infliggendo <trueDamage><number of=\"TotalDamage\">50–250 (Livello 1–18) (+100% attacco fisico bonus)</number> danni puri</trueDamage> aggiuntivi nell'arco di <number of=\"DoTDuration\">2.5</number> secondi e conferendo a Gangplank <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15–30% (Livello 1–18)</number> velocità di movimento</speed> per <number of=\"MoveSpeedDuration\">2</number> secondi.<br><br>Distruggere un <keywordMajor>Barile di polvere da sparo</keywordMajor> ripristina la ricarica e fornisce a Gangplank la stessa <speed>velocità di movimento</speed>.",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Cooldown": [
+                    15
+                ],
+                "DoTDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "TurretDamageMult": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "15–30% (Livello 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.158824,
+                                0.167647,
+                                0.176471,
+                                0.185294,
+                                0.194118,
+                                0.202941,
+                                0.211765,
+                                0.220588,
+                                0.229412,
+                                0.238235,
+                                0.247059,
+                                0.255882,
+                                0.264706,
+                                0.273529,
+                                0.282353,
+                                0.291176,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–250 (Livello 1–18) (+100% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                61.7647,
+                                73.5294,
+                                85.2941,
+                                97.0588,
+                                108.824,
+                                120.588,
+                                132.353,
+                                144.118,
+                                155.882,
+                                167.647,
+                                179.412,
+                                191.176,
+                                202.941,
+                                214.706,
+                                226.471,
+                                238.235,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% attacco fisico bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            10
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GangplankQWrapper",
+            "name": "Parrrlé",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4.5
+            ],
+            "cost": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "50/45/40/35/30 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Spara al bersaglio, razziando oro per ogni unità nemica uccisa.",
+            "description": "Gangplank spara un proiettile che infligge 10/40/70/100/130 (+100% attacco fisico) danni fisici. Se uccide il bersaglio, Gangplank ottiene 3/4/5/6/7 oro e 4/5/6/7/8 Serpenti d'argento aggiuntivi.\nGangplank può investire Serpenti d'argento nel negozio per potenziare Sbarramento d'artiglieria.",
+            "details": "Il proiettile applica gli effetti sul colpo (tranne Prova del fuoco) e può infliggere colpi critici per 20/80/140/200/260 (+200% attacco fisico) danni fisici.",
+            "markup": "Gangplank spara un proiettile che infligge <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% attacco fisico)</number> danni fisici</physicalDamage>. Se uccide il bersaglio, Gangplank ottiene 3/4/5/6/7 oro e 4/5/6/7/8 Serpenti d'argento aggiuntivi.<br><br>Gangplank può investire Serpenti d'argento nel negozio per potenziare <spellName>Sbarramento d'artiglieria</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Saccheggio oro",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "Saccheggio Serpenti d'argento",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "CherryRatio": [
+                    0.07
+                ],
+                "CritDamageMod": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldProc": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "ManaRefundPercent": [
+                    0
+                ],
+                "PlunderThreshold": [
+                    500
+                ],
+                "SSProc": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "SpellDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "ShotCrit": {
+                    "text": "20/80/140/200/260 (+200% attacco fisico)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/80/140/200/260",
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "ShotDamage": {
+                    "text": "10/40/70/100/130 (+100% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Gangplank spara un proiettile che infligge 10/40/70/100/130 (+100% attacco fisico) danni fisici. Contro i campioni, Gangplank ottiene un 7% dei danni inflitti come oro e Serpenti d'argento. Se uccide il bersaglio, Gangplank ottiene 3/4/5/6/7 oro e 4/5/6/7/8 Serpenti d'argento aggiuntivi.\nGangplank può investire Serpenti d'argento nel negozio per potenziare Sbarramento d'artiglieria.",
+                    "markup": "Gangplank spara un proiettile che infligge <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% attacco fisico)</number> danni fisici</physicalDamage>. Contro i campioni, Gangplank ottiene un <number of=\"CherryRatio\" times=\"100\" unit=\"%\">7%</number> dei danni inflitti come oro e Serpenti d'argento. Se uccide il bersaglio, Gangplank ottiene 3/4/5/6/7 oro e 4/5/6/7/8 Serpenti d'argento aggiuntivi.<br><br>Gangplank può investire Serpenti d'argento nel negozio per potenziare <spellName>Sbarramento d'artiglieria</spellName>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "GangplankQProceed",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                },
+                {
+                    "spell": "GangplankQProceedCrit",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "GangplankW",
+            "name": "Rimuovi scorbuto",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "summary": "Mangiare arance cura gli effetti di controllo e ripristina salute.",
+            "description": "Gangplank consuma una grande quantità di arance che rimuove qualsiasi effetto di impedimento e guarisce 45/70/95/120/145 (+90% potere magico) più 13% della sua salute mancante.",
+            "markup": "Gangplank consuma una grande quantità di arance che rimuove qualsiasi effetto di <status>impedimento</status> e guarisce <healing><number of=\"BaseHealth\">45/70/95/120/145 (+90% potere magico)</number> più <number of=\"PercentHeal\" unit=\"%\">13%</number> della sua salute mancante</healing>.",
+            "levelUp": [
+                {
+                    "name": "Guarigione",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BuffDuration_unused": [
+                    0.25
+                ],
+                "HasteAmount": [
+                    200
+                ],
+                "PercentHeal": [
+                    13
+                ],
+                "SteroidAmount_unused": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ]
+            },
+            "formulas": {
+                "BaseHealth": {
+                    "text": "45/70/95/120/145 (+90% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% potere magico",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GangplankE",
+            "name": "Barile di polvere da sparo",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_e.png",
+            "ranks": 5,
+            "costText": "Nessun costo",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Gangplank svela un Barile di polvere da sparo nella posizione bersaglio. Se lo attacca, esplode, diffondendo i danni dell'attacco ai nemici nell'area e rallentandoli.",
+            "description": "Gangplank piazza un barile di polvere da sparo che può essere attaccato da lui e dai campioni nemici per 25 secondi. Se un nemico lo distrugge, il barile viene disinnescato. Se è Gangplank a distruggerlo, il barile esplode, rallentando i nemici di un 40/50/60/70/80% per 2 secondi e infliggendo attacco fisico, che ignora 40% di armatura. I campioni subiscono 75/95/115/135/155 danni fisici aggiuntivi.\nLa salute del barile decresce ogni 2/1/0.5 (Livello 1/7/13) secondi. La detonazione di un barile fa scoppiare gli altri coinvolti nell'esplosione, che però non infliggono danni allo stesso bersaglio più di una volta. Le esplosioni dei barili innescate da Parrrlé conferiscono oro bonus per i bersagli uccisi.",
+            "details": "Il tasso di decrescita dei barili aumenta ai livelli 7 e 13.",
+            "markup": "Gangplank piazza un barile di polvere da sparo che può essere attaccato da lui e dai campioni nemici per <number of=\"BarrelDuration\">25</number> secondi. Se un nemico lo distrugge, il barile viene disinnescato. Se è Gangplank a distruggerlo, il barile esplode, <status>rallentando</status> i nemici di un <number of=\"FinalSlowAmount\" unit=\"%\">40/50/60/70/80%</number> per <number of=\"DebuffDuration\">2</number> secondi e infliggendo <physicalDamage>attacco fisico</physicalDamage>, che ignora <number of=\"BarrelArmorPenetration\" unit=\"%\">40%</number> di armatura. I campioni subiscono <physicalDamage><number of=\"BonusDamageToChampions\">75/95/115/135/155</number> danni fisici</physicalDamage> aggiuntivi.<br><br>La salute del barile decresce ogni <number of=\"BarrelDecayTime\">2/1/0.5 (Livello 1/7/13)</number> secondi. La detonazione di un barile fa scoppiare gli altri coinvolti nell'esplosione, che però non infliggono danni allo stesso bersaglio più di una volta. Le esplosioni dei barili innescate da <spellName>Parrrlé</spellName> conferiscono oro bonus per i bersagli uccisi.",
+            "levelUp": [
+                {
+                    "name": "Danni bonus contro i campioni",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Cariche massime",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Tempo di ricarica",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "BarrelArmorPenetration": [
+                    40
+                ],
+                "BarrelBaseDecay": [
+                    2
+                ],
+                "BarrelDuration": [
+                    25
+                ],
+                "BarrelEnemyGoldBounty": [
+                    10
+                ],
+                "BarrelSlow": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "BonusDamageToChampions": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "CooldownBetweenBarrels": [
+                    0.5
+                ],
+                "DebuffDuration": [
+                    2
+                ],
+                "MaxBarrels": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MinionDamagePercentage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BarrelDecayTime": {
+                    "text": "2/1/0.5 (Livello 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FinalSlowAmount": {
+                    "text": "40/50/60/70/80",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GangplankEBarrelFuseMissile",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GangplankR",
+            "name": "Sbarramento d'artiglieria",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                30000
+            ],
+            "summary": "Gangplank ordina alla sua nave di aprire il fuoco su un'area, rallentando e danneggiando i nemici.",
+            "description": "Gangplank segnala alla sua nave di sparare 12 bordate di palle di cannone in un'area qualsiasi della mappa per 8 secondi. Ciascuna bordata rallenta di un 30% per 0.5 secondi e infligge 40/70/100 (+10% potere magico) danni magici. Danni massimi: 480/840/1200 (+120% potere magico)\nQuesta abilità può essere potenziata nell'emporio usando Parrrlé.\nFuoco a volontà: Spara 6 ulteriori bordate di palle di cannone.\nFiglia della Morte: Spara una mega palla di cannone che infligge 120/210/300 (+30% potere magico) danni puri e 75% rallentamento per 1 secondo/i.\nMorale alto: Gli alleati all'interno di Sbarramento d'artiglieria ottengono 40% velocità di movimento per 2 secondi.",
+            "markup": "Gangplank segnala alla sua nave di sparare <number of=\"TotalWavesTooltip\">12</number> bordate di palle di cannone in un'area qualsiasi della mappa per <number of=\"ZoneDuration\">8</number> secondi. Ciascuna bordata <status>rallenta</status> di un <number of=\"SlowPercent\" unit=\"%\">30%</number> per <number of=\"SlowDuration\">0.5</number> secondi e infligge <magicDamage><number of=\"OneWaveDamage\">40/70/100 (+10% potere magico)</number> danni magici</magicDamage>. Danni massimi: <number of=\"TotalDamageTooltip\">480/840/1200 (+120% potere magico)</number><br><br>Questa abilità può essere potenziata nell'emporio usando <spellName>Parrrlé</spellName>.<br><br><spellName>Fuoco a volontà</spellName>: Spara 6 ulteriori bordate di palle di cannone.<br><spellName>Figlia della Morte</spellName>: Spara una mega palla di cannone che infligge <trueDamage><number of=\"DeathsDaughterDamage\">120/210/300 (+30% potere magico)</number> danni puri</trueDamage> e <number of=\"DeathsDaughterSlow\" unit=\"%\">75%</number> <status>rallentamento</status> per <number of=\"DeathsDaughterSlowDuration\">1</number> secondo/i.<br><spellName>Morale alto</spellName>: Gli alleati all'interno di Sbarramento d'artiglieria ottengono <speed><number of=\"RaiseMoraleHaste\" unit=\"%\">40%</number> velocità di movimento</speed> per <number of=\"RaiseMoraleHasteDuration\">2</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Danni per ondata",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "CannonDelay": [
+                    0.5
+                ],
+                "CannonInterval": [
+                    2
+                ],
+                "DamagePerWave": [
+                    40,
+                    70,
+                    100
+                ],
+                "DeathsDaughterBaseDamage": [
+                    120,
+                    210,
+                    300
+                ],
+                "DeathsDaughterSlow": [
+                    75
+                ],
+                "DeathsDaughterSlowDuration": [
+                    1
+                ],
+                "RaiseMoraleHaste": [
+                    40
+                ],
+                "RaiseMoraleHasteDuration": [
+                    2
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    30
+                ],
+                "TotalWavesTooltip": [
+                    12
+                ],
+                "ZoneDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DeathsDaughterDamage": {
+                    "text": "120/210/300 (+30% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "OneWaveDamage": {
+                    "text": "40/70/100 (+10% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% potere magico",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "480/840/1200 (+120% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                480,
+                                840,
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% potere magico",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                30000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Effetto ad area",
+        "Raffica"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02443
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

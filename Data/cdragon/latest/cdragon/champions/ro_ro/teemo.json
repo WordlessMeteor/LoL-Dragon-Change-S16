@@ -1,0 +1,1187 @@
+{
+    "id": 17,
+    "alias": "Teemo",
+    "name": "Teemo",
+    "title": "cercetașul ager",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/17.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 24,
+        "armorPerLevel": 4.5,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 615,
+        "healthPerLevel": 104,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 334,
+        "manaPerLevel": 25,
+        "manaRegen": 1.92,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TeemoPassive",
+            "name": "Tactici de gherilă",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemopassive.png",
+            "ranks": 1,
+            "summary": "Dacă Teemo stă nemișcat și nu face nicio acțiune pentru un scurt timp, devine invizibil pe termen nedefinit. Cât timp se află în tufișuri, poate deveni și rămâne invizibil chiar dacă se mișcă. După ce devine vizibil, Teemo câștigă ''Elementul surpriză'', care-i dă un bonus la viteza de atac timp de câteva secunde.",
+            "description": "Dacă Teemo stă nemișcat timp de 1.5 secunde fără a suferi daune, devine invizibil până când se mișcă. Cât timp se află în tufișuri, își păstrează invizibilitatea și dacă se mișcă.\nDupă ce nu mai este invizibil, Teemo primește 20/40/60/80% (Nivel 1/5/10/15) viteză de atac timp de 5 secunde.",
+            "details": "Unitățile invizibile nu pot fi dezvăluite decât de turnuri sau prin ''viziune supranaturală''.",
+            "markup": "Dacă Teemo stă nemișcat timp de <number of=\"StealthCooldownDuration\">1.5</number> secunde fără a suferi daune, devine <keywordStealth>invizibil</keywordStealth> până când se mișcă. Cât timp se află în tufișuri, își păstrează <keywordStealth>invizibilitatea</keywordStealth> și dacă se mișcă.<br><br>După ce nu mai este <keywordStealth>invizibil</keywordStealth>, Teemo primește <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">20/40/60/80% (Nivel 1/5/10/15)</number> viteză de atac</attackSpeed> timp de <number of=\"AttackSpeedDuration\">5</number> secunde.",
+            "values": {
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "StealthCooldownDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "20/40/60/80% (Nivel 1/5/10/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "TeemoQ",
+            "name": "Săgeată orbitoare",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemoq.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mană",
+            "range": [
+                680
+            ],
+            "summary": "Aplică un venin puternic, provocând daune unității inamice țintă și orbind-o pe întreaga durată a efectului.",
+            "description": "Teemo lansează o săgeată, orbind ținta timp de 2/2.25/2.5/2.75/3 secunde și provocându-i 80/125/170/215/260 (+70% AP) daune magice.",
+            "details": "Minionii și monștrii din junglă sunt orbiți cu 200% mai mult timp.",
+            "markup": "Teemo lansează o săgeată, <status>orbind</status> ținta timp de <number of=\"BlindDuration\">2/2.25/2.5/2.75/3</number> secunde și provocându-i <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% AP)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "Durată",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "Daune",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "MinionMonsterDurationMod": [
+                    2
+                ],
+                "MissChance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{0f87e4ba}": {
+                    "text": "4/4.5/5/5.5/6",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                4.5,
+                                5,
+                                5.5,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BlindDuration": [
+                            1.5,
+                            1.75,
+                            2,
+                            2.25,
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "{0f87e4ba}": {
+                            "text": "3/3.5/4/4.5/5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        3.5,
+                                        4,
+                                        4.5,
+                                        5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo lansează o săgeată, orbind ținta timp de 1.5/1.75/2/2.25/2.5 secunde și provocându-i 80/125/170/215/260 (+70% AP) daune magice.",
+                    "markup": "Teemo lansează o săgeată, <status>orbind</status> ținta timp de <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number> secunde și provocându-i <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% AP)</number> daune magice</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TeemoW",
+            "name": "Țopăială",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemow.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "range": [
+                20
+            ],
+            "summary": "Teemo țopăie de jur împrejur, mărindu-și în mod pasiv viteza de mișcare până când e lovit de un campion inamic sau de un turn. Teemo poate sprinta, câștigând viteză de mișcare bonus pentru scurt timp; aceasta nu va fi anulată dacă e lovit.",
+            "description": "Pasivă: Teemo primește 12/16/20/24/28% viteză de mișcare dacă nu a suferit daune din partea unui campion sau turn în ultimele 5 secunde.\nActivă: Teemo sprintează, primind 24/32/40/48/56% viteză de mișcare timp de 3 pe care nu o pierde dacă este lovit.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> Teemo primește <speed><number of=\"PassiveMoveSpeedBonus\" times=\"100\" unit=\"%\">12/16/20/24/28%</number> viteză de mișcare</speed> dacă nu a suferit daune din partea unui campion sau turn în ultimele <number of=\"PassiveCooldownOnDamageTaken\">5</number> secunde.<br><br><spellActive>Activă:</spellActive> Teemo sprintează, primind <speed><number of=\"ActiveMoveSpeedBonus\" times=\"100\" unit=\"%\">24/32/40/48/56%</number> viteză de mișcare</speed> timp de <number of=\"ActiveMoveSpeedBuffDuration\">3</number> pe care nu o pierde dacă este lovit.",
+            "levelUp": [
+                {
+                    "name": "Viteză de mișcare pasivă",
+                    "text": "12/16/20/24/28%"
+                },
+                {
+                    "name": "Viteză de mișcare activă",
+                    "text": "24/32/40/48/56%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.24,
+                    0.32,
+                    0.4,
+                    0.48,
+                    0.56
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.12,
+                    0.16,
+                    0.2,
+                    0.24,
+                    0.28
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "TeemoE",
+            "name": "Lovitură toxică",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemoe.png",
+            "ranks": 5,
+            "costText": "Pasivă",
+            "range": [
+                680
+            ],
+            "summary": "Fiecare atac al lui Teemo otrăvește ținta, provocând daune la impact și în fiecare secundă după aceea, timp de 4 secunde.",
+            "description": "Pasivă: atacurile lui Teemo otrăvesc ținta la impact, provocându-i încă 9/23/37/51/65 (+30% AP) (+5% AD bonus) daune magice plus 24/48/72/96/120 (+40% AP) (+10% AD bonus) daune magice de-a lungul a 4 secunde.",
+            "details": "Otrava provoacă 160% daune împotriva monștrilor din junglă.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> atacurile lui Teemo otrăvesc ținta  <OnHit>la impact</OnHit>, provocându-i încă <magicDamage><number of=\"ImpactCalculatedDamage\">9/23/37/51/65 (+30% AP) (+5% AD bonus)</number> daune magice</magicDamage> plus <magicDamage><number of=\"TotalDotDamage\">24/48/72/96/120 (+40% AP) (+10% AD bonus)</number> daune magice</magicDamage> de-a lungul a <number of=\"PoisonDuration\">4</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune la impact",
+                    "text": "9/23/37/51/65"
+                },
+                {
+                    "name": "Daune pe secundă",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    9,
+                    23,
+                    37,
+                    51,
+                    65
+                ],
+                "ImpactBonusADRatio": [
+                    0.05
+                ],
+                "MonsterMod": [
+                    1.6
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickBonusADRatio": [
+                    0.025
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "9/23/37/51/65 (+30% AP) (+5% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                9,
+                                23,
+                                37,
+                                51,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% AD bonus",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% AP) (+2.5% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% AD bonus",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% AP) (+10% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% AD bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{8b70cfd6}": {
+                    "text": "14.4/36.8/59.2/81.6/104 (+48% AP) (+8% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                14.4,
+                                36.8,
+                                59.2,
+                                81.6,
+                                104
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% AP",
+                            "values": [
+                                0.48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "8% AD bonus",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{938cba49}": {
+                    "text": "9.6/19.2/28.8/38.4/48 (+16% AP) (+4% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                9.6,
+                                19.2,
+                                28.8,
+                                38.4,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% AP",
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% AD bonus",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ImpactBonusADRatio": [
+                            0.1
+                        ],
+                        "TickBonusADRatio": [
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "ImpactCalculatedDamage": {
+                            "text": "9/23/37/51/65 (+30% AP) (+10% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9,
+                                        23,
+                                        37,
+                                        51,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% AD bonus",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TickCalculatedDamage": {
+                            "text": "6/12/18/24/30 (+10% AP) (+5% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6,
+                                        12,
+                                        18,
+                                        24,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% AP",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "5% AD bonus",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDotDamage": {
+                            "text": "24/48/72/96/120 (+40% AP) (+20% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        24,
+                                        48,
+                                        72,
+                                        96,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% AD bonus",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{8b70cfd6}": {
+                            "text": "14.4/36.8/59.2/81.6/104 (+48% AP) (+16% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14.4,
+                                        36.8,
+                                        59.2,
+                                        81.6,
+                                        104
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "48% AP",
+                                    "values": [
+                                        0.48
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "16% AD bonus",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "{938cba49}": {
+                            "text": "9.6/19.2/28.8/38.4/48 (+16% AP) (+8% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9.6,
+                                        19.2,
+                                        28.8,
+                                        38.4,
+                                        48
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "16% AP",
+                                    "values": [
+                                        0.16
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% AD bonus",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: atacurile lui Teemo otrăvesc ținta la impact, provocându-i încă 9/23/37/51/65 (+30% AP) (+10% AD bonus) daune magice plus 24/48/72/96/120 (+40% AP) (+20% AD bonus) daune magice de-a lungul a 4 secunde.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> atacurile lui Teemo otrăvesc ținta  <OnHit>la impact</OnHit>, provocându-i încă <magicDamage><number of=\"ImpactCalculatedDamage\">9/23/37/51/65 (+30% AP) (+10% AD bonus)</number> daune magice</magicDamage> plus <magicDamage><number of=\"TotalDotDamage\">24/48/72/96/120 (+40% AP) (+20% AD bonus)</number> daune magice</magicDamage> de-a lungul a <number of=\"PoisonDuration\">4</number> secunde."
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "TeemoEAttack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "TeemoECrit",
+                    "speed": 1500,
+                    "castRange": [
+                        200
+                    ]
+                },
+                {
+                    "spell": "TeemoEDot",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TeemoR",
+            "name": "Capcană otrăvitoare",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemor.png",
+            "ranks": 3,
+            "cooldown": [
+                0.25
+            ],
+            "cost": [
+                75,
+                55,
+                35
+            ],
+            "costText": "75/55/35 Mană",
+            "charges": [
+                3,
+                4,
+                5
+            ],
+            "recharge": [
+                35,
+                30,
+                25
+            ],
+            "range": [
+                600,
+                750,
+                900
+            ],
+            "summary": "Teemo aruncă o capcană otrăvitoare, folosind una dintre ciupercile pe care le are în rucsac. Atunci când un inamic calcă pe o capcană, aceasta degajează un nor otrăvitor care încetinește inamicii și le provoacă daune în timp. Dacă Teemo aruncă o ciupercă peste altă ciupercă, aceasta ricoșează și căpătă o rază de acțiune mai mare.",
+            "description": "Teemo aruncă o ciupercă care se detonează când un inamic calcă pe ea. Ciupercile încetinesc inamicii cu 30/40/50% și le provoacă 200/325/450 (+50% AP) daune magice de-a lungul a 4 secunde. Inamicii sunt dezvăluiți pe durata efectului.\nCiupercile rezistă 5 minute și au prezența mascată. O ciupercă aruncată peste altă ciupercă ricoșează înainte să aterizeze în poziția sa. Această abilitate are 3/4/5 cumuluri (timp de reîncărcare: 35/30/25 sec.).",
+            "markup": "Teemo aruncă o ciupercă care se detonează când un inamic calcă pe ea. Ciupercile <status>încetinesc</status> inamicii cu <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> și le provoacă <magicDamage><number of=\"TotalDamage\">200/325/450 (+50% AP)</number> daune magice</magicDamage> de-a lungul a <number of=\"DebuffDuration\">4</number> secunde. Inamicii sunt dezvăluiți pe durata efectului.<br><br>Ciupercile rezistă <number of=\"MushroomDuration\">5</number> minute și au prezența mascată. O ciupercă aruncată peste altă ciupercă ricoșează înainte să aterizeze în poziția sa. Această abilitate are 3/4/5 cumuluri (timp de reîncărcare: 35/30/25 sec.).<br>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Rază aruncare",
+                    "text": "600/750/900"
+                },
+                {
+                    "name": "Distanță maximă ricoșeu",
+                    "text": "360/440/550"
+                },
+                {
+                    "name": "Număr maxim de capcane",
+                    "text": "3/4/5"
+                },
+                {
+                    "name": "Cost de mană",
+                    "text": "75/55/35"
+                }
+            ],
+            "values": {
+                "APRatioPerTick": [
+                    0.5
+                ],
+                "ArmTime": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "ExplosionRadius": [
+                    450
+                ],
+                "MaxAmmo": [
+                    3,
+                    4,
+                    5
+                ],
+                "MaxBounceDistance": [
+                    360,
+                    440,
+                    550
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "MinTossDistanceBounceThreshold": [
+                    220,
+                    500,
+                    500
+                ],
+                "MushroomDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ],
+                "TriggerRadius": [
+                    160
+                ],
+                "VisionRadius": [
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            180,
+                            290,
+                            400
+                        ],
+                        "MushroomDuration": [
+                            3
+                        ],
+                        "SlowAmount": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "180/290/400 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        290,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo aruncă o ciupercă care se detonează când un inamic calcă pe ea. Ciupercile încetinesc inamicii cu 20% și le provoacă 180/290/400 (+40% AP) daune magice de-a lungul a 4 secunde. Inamicii sunt dezvăluiți pe durata efectului.\nCiupercile rezistă 3 minute și au prezența mascată. O ciupercă aruncată peste altă ciupercă ricoșează înainte să aterizeze în poziția sa. Această abilitate are 3/4/5 cumuluri (timp de reîncărcare: 35/30/25 sec.).",
+                    "markup": "Teemo aruncă o ciupercă care se detonează când un inamic calcă pe ea. Ciupercile <status>încetinesc</status> inamicii cu <number of=\"SlowAmount\" unit=\"%\">20%</number> și le provoacă <magicDamage><number of=\"TotalDamage\">180/290/400 (+40% AP)</number> daune magice</magicDamage> de-a lungul a <number of=\"DebuffDuration\">4</number> secunde. Inamicii sunt dezvăluiți pe durata efectului.<br><br>Ciupercile rezistă <number of=\"MushroomDuration\">3</number> minute și au prezența mascată. O ciupercă aruncată peste altă ciupercă ricoșează înainte să aterizeze în poziția sa. Această abilitate are 3/4/5 cumuluri (timp de reîncărcare: 35/30/25 sec.).<br>"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.45
+                        ],
+                        "BaseDamage": [
+                            150,
+                            250,
+                            350
+                        ],
+                        "SlowAmount": [
+                            20,
+                            30,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/250/350 (+45% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% AP",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo aruncă o ciupercă care se detonează când un inamic calcă pe ea. Ciupercile încetinesc inamicii cu 20/30/40% și le provoacă 150/250/350 (+45% AP) daune magice de-a lungul a 4 secunde. Inamicii sunt dezvăluiți pe durata efectului.\nCiupercile rezistă 5 minute și au prezența mascată. O ciupercă aruncată peste altă ciupercă ricoșează înainte să aterizeze în poziția sa. Această abilitate are 3/4/5 cumuluri (timp de reîncărcare: 35/30/25 sec.).",
+                    "markup": "Teemo aruncă o ciupercă care se detonează când un inamic calcă pe ea. Ciupercile <status>încetinesc</status> inamicii cu <number of=\"SlowAmount\" unit=\"%\">20/30/40%</number> și le provoacă <magicDamage><number of=\"TotalDamage\">150/250/350 (+45% AP)</number> daune magice</magicDamage> de-a lungul a <number of=\"DebuffDuration\">4</number> secunde. Inamicii sunt dezvăluiți pe durata efectului.<br><br>Ciupercile rezistă <number of=\"MushroomDuration\">5</number> minute și au prezența mascată. O ciupercă aruncată peste altă ciupercă ricoșează înainte să aterizeze în poziția sa. Această abilitate are 3/4/5 cumuluri (timp de reîncărcare: 35/30/25 sec.).<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            180,
+                            290,
+                            400
+                        ],
+                        "MushroomDuration": [
+                            3
+                        ],
+                        "SlowAmount": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "180/290/400 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        290,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo aruncă o ciupercă care se detonează când un inamic calcă pe ea. Ciupercile încetinesc inamicii cu 20% și le provoacă 180/290/400 (+40% AP) daune magice de-a lungul a 4 secunde. Inamicii sunt dezvăluiți pe durata efectului.\nCiupercile rezistă 3 minute și au prezența mascată. O ciupercă aruncată peste altă ciupercă ricoșează înainte să aterizeze în poziția sa. Această abilitate are 3/4/5 cumuluri (timp de reîncărcare: 35/30/25 sec.).",
+                    "markup": "Teemo aruncă o ciupercă care se detonează când un inamic calcă pe ea. Ciupercile <status>încetinesc</status> inamicii cu <number of=\"SlowAmount\" unit=\"%\">20%</number> și le provoacă <magicDamage><number of=\"TotalDamage\">180/290/400 (+40% AP)</number> daune magice</magicDamage> de-a lungul a <number of=\"DebuffDuration\">4</number> secunde. Inamicii sunt dezvăluiți pe durata efectului.<br><br>Ciupercile rezistă <number of=\"MushroomDuration\">3</number> minute și au prezența mascată. O ciupercă aruncată peste altă ciupercă ricoșează înainte să aterizeze în poziția sa. Această abilitate are 3/4/5 cumuluri (timp de reîncărcare: 35/30/25 sec.).<br>"
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.45
+                        ],
+                        "BaseDamage": [
+                            200,
+                            300,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "200/300/400 (+45% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        300,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% AP",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo aruncă o ciupercă care se detonează când un inamic calcă pe ea. Ciupercile încetinesc inamicii cu 30/40/50% și le provoacă 200/300/400 (+45% AP) daune magice de-a lungul a 4 secunde. Inamicii sunt dezvăluiți pe durata efectului.\nCiupercile rezistă 5 minute și au prezența mascată. O ciupercă aruncată peste altă ciupercă ricoșează înainte să aterizeze în poziția sa. Această abilitate are 3/4/5 cumuluri (timp de reîncărcare: 35/30/25 sec.).",
+                    "markup": "Teemo aruncă o ciupercă care se detonează când un inamic calcă pe ea. Ciupercile <status>încetinesc</status> inamicii cu <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> și le provoacă <magicDamage><number of=\"TotalDamage\">200/300/400 (+45% AP)</number> daune magice</magicDamage> de-a lungul a <number of=\"DebuffDuration\">4</number> secunde. Inamicii sunt dezvăluiți pe durata efectului.<br><br>Ciupercile rezistă <number of=\"MushroomDuration\">5</number> minute și au prezența mascată. O ciupercă aruncată peste altă ciupercă ricoșează înainte să aterizeze în poziția sa. Această abilitate are 3/4/5 cumuluri (timp de reîncărcare: 35/30/25 sec.).<br>"
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            12
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TeemoRTrap",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                600,
+                750,
+                900
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Daune în timp",
+        "Camuflare"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01998
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

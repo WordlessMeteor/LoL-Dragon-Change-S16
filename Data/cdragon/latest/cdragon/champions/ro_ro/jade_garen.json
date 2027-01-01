@@ -1,0 +1,608 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "Garen",
+    "title": "măreția Demaciei",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "Perseverență",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "Dacă Garen nu a suferit recent daune și nu a fost lovit recent de abilitățile inamicilor, își regenerează o parte din viața totală în fiecare secundă.",
+            "description": "Dacă Garen nu a suferit daune și nu a fost lovit de abilitățile inamicilor în ultimele 9 secunde, își regenerează 0.5% viață maximă viață în fiecare secundă. Daunele provocate de minioni nu blochează efectul ''Perseverenței''.",
+            "markup": "Dacă Garen nu a suferit daune și nu a fost lovit de abilitățile inamicilor în ultimele <number of=\"DamageTimer\">9</number> secunde, își <healing>regenerează <number of=\"{ee20c691}\">0.5% viață maximă</number></healing> viață în fiecare secundă. Daunele provocate de minioni nu blochează efectul <spellName>''Perseverenței''</spellName>.",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% viață maximă",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% viață maximă",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "Lovitură decisivă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Fără cost",
+            "range": [
+                300
+            ],
+            "summary": "Garen primește un bonus scurt la viteza de mișcare și scapă de toate efectele de încetinire care îl afectează. Următorul atac lovește o zonă vitală a inamicului, provoacă daune bonus și amuțește ținta.",
+            "description": "Garen se eliberează de toate efectele de încetinire și primește un bonus de 35% la viteza de mișcare timp de 1.5/2.25/3/3.75/4.5 secunde.\nUrmătorul său atac de bază provoacă 30/55/80/105/130 (+140% AD) daune fizice și amuțește ținta timp de 1.5/1.75/2/2.25/2.5 secunde.",
+            "markup": "Garen se eliberează de toate efectele de încetinire și primește un bonus de <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> la viteza de mișcare</speed> timp de <number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number> secunde.<br><br>Următorul său atac de bază provoacă <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% AD)</number> daune fizice</physicalDamage> și <status>amuțește</status> ținta timp de <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Durată viteză de mișcare",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "Durată amuțire",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% AD",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "Curaj",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "Fără cost",
+            "summary": "Garen primește în mod pasiv valoare suplimentară din armura și rezistența la magie bonus.\nActivă: Garen reduce temporar daunele primite și câștigă tenacitate.",
+            "description": "Pasivă: Garen primește cu 30% mai mult din valoarea bonus de armură și rezistență la magie.\nActivă: timp de 2/3/4/5/6 secunde, Garen se apără cu un scut care reduce cu 30% daunele provocate și-i oferă 30% reducere a efectelor de control al maselor.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> Garen primește cu <number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number> mai mult din valoarea bonus de <scaleArmor>armură</scaleArmor> și <scaleMR>rezistență la magie</scaleMR>.<br><br><spellActive>Activă: </spellActive>timp de <number of=\"BuffDuration\">2/3/4/5/6</number> secunde, Garen se apără cu un scut care reduce cu <number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number> daunele provocate și-i oferă <number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number> reducere a efectelor de control al maselor.",
+            "levelUp": [
+                {
+                    "name": "Durată",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "Judecată",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Fără cost",
+            "range": [
+                325
+            ],
+            "summary": "Garen își rotește rapid sabia în jurul corpului, provocându-le daune inamicilor din apropiere.",
+            "description": "Garen își rotește rapid sabia în jurul corpului timp de 3 secunde, provocând 20/45/70/95/120 (+80/90/100/110/120% AD) daune fizice inamicilor din apropiere în fiecare secundă. (Daune maxime: 60/135/210/285/360 (+240/270/300/330/360% AD))",
+            "details": "Garen poate să se miște prin unități în timp ce se învârte, dar se mișcă cu 20% mai încet în acest timp.\n''Judecata'' poate lovi critic, provocând 40/45/50/55/60% AD (+80/90/100/110/120% AD × daune bonus din lovitură critică) daune bonus pe secundă.\n''Judecata'' provoacă 75% daune împotriva minionilor și monștrilor.",
+            "markup": "Garen își rotește rapid sabia în jurul corpului timp de <number of=\"Duration\">3</number> secunde, provocând <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% AD)</number> daune fizice</physicalDamage> inamicilor din apropiere în fiecare secundă. (Daune maxime: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% AD)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "Daune de bază pe secundă",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Raport daune totale din atac",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% AD",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% AD",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% AD (+80/90/100/110/120% AD × daune bonus din lovitură critică)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% AD",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% AD × daune bonus din lovitură critică",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "Anulează ''Judecata''",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "Fără cost",
+                    "description": "Garen se oprește din folosirea acestei abilități.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "Dreptate demaciană",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "Fără cost",
+            "summary": "Garen invocă măreția Demaciei pentru a încerca să execute un campion inamic.",
+            "description": "Garen invocă măreția Demaciei pentru a încerca să execute un campion inamic, provocând 175/350/525 daune magice plus 1 daune pentru fiecare 3.5/3/2.5 din viața lipsă a țintei.",
+            "markup": "Garen invocă măreția Demaciei pentru a încerca să execute un campion inamic, provocând <magicDamage><number of=\"BaseDamage\">175/350/525</number> daune magice</magicDamage> plus 1 daune pentru fiecare <number of=\"ExecuteDamage\">3.5/3/2.5</number> din viața lipsă a țintei.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Daune în funcție de viața lipsă",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Rezistent",
+        "Daune susținute"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

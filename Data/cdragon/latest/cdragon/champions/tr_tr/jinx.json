@@ -1,0 +1,769 @@
+{
+    "id": 222,
+    "alias": "Jinx",
+    "name": "Jinx",
+    "title": "Delifişek",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/222.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 105,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 260,
+        "manaPerLevel": 50,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JinxPassiveMarker",
+            "name": "Ay Çok Heyecanlı!",
+            "icon": "game/assets/characters/jinx/hud/icons2d/jinx_passive.png",
+            "ranks": 1,
+            "summary": "Jinx bir rakip şampiyonun, destansı orman canavarının veya yapının katledilmesine, kesilmesine veya yıkılmasına yardım ettiğinde büyük bir hareket hızı ve saldırı hızı artışı kazanır.",
+            "description": "Jinx'in hasar verdiği bir şampiyon, destansı canavar veya yapı 3 saniye içerisinde katledilir, kesilir veya yıkılırsa Jinx 6 saniyeliğine %25 Saldırı Hızı ve azalarak kaybolacak şekilde %175 Hareket Hızı kazanır.\nAlt edilen her şampiyon saldırı hızı etkisini tetikler. Bu etki en fazla 5 defa birikir.",
+            "details": "Jinx heyecanlıyken saldırı hızı sınırını aşabilir.",
+            "markup": "Jinx'in hasar verdiği bir şampiyon, destansı canavar veya yapı <number of=\"AssistMarkerDuration\">3</number> saniye içerisinde katledilir, kesilir veya yıkılırsa Jinx <number of=\"BuffDuration\">6</number> saniyeliğine <attackSpeed>%<number of=\"ASBuff\">25</number> Saldırı Hızı</attackSpeed> ve <speed>azalarak kaybolacak şekilde %<number of=\"MSBuff\">175</number> Hareket Hızı</speed> kazanır.<br><br>Alt edilen her şampiyon <attackSpeed>saldırı hızı</attackSpeed> etkisini tetikler. Bu etki en fazla 5 defa birikir.",
+            "values": {
+                "ASBuff": [
+                    25
+                ],
+                "AssistMarkerDuration": [
+                    3
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "MSBuff": [
+                    175
+                ],
+                "MSDecayRate": [
+                    0.875
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "JinxQ",
+            "name": "Değiştir!",
+            "icon": "game/assets/characters/jinx/hud/icons2d/jinx_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                0.9
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "Roket Başına 20 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Jinx, makinelisi Dan Dan ve roketatarı Kılçık arasında geçiş yaparak normal saldırılarına farklı özellikler kazandırır. Dan Dan'la yapılan saldırılar saldırı hızı sağlarken, Kılçık'la yapılan saldırılar alan etkili hasar ile menzil artışı verir; fakat mana tüketir ve daha yavaştır.",
+            "description": "Jinx roketatar Kılçık ve makineli Dan Dan arasında geçiş yapar.\nJinx roketatarı kullanırken saldırıları hedefe ve onun yakınındaki rakiplere 110% SG Fiziksel Hasar verir, 100/125/150/175/200 menzil kazanır, mana tüketir ve ilave saldırı hızından %10 daha az faydalanır.\nJinx makinelisini kullanırken saldırıları 2.5 saniyeliğine saldırı hızı kazanır. Bu etki en fazla 3 defa birikir (en fazla +%30/55/80/105/130 ).",
+            "details": "Makineli yükleri tek tek kaybolur ve yalnızca Jinx'in roketatara geçtikten sonra gerçekleştirdiği ilk saldırıya fayda sağlar.",
+            "markup": "Jinx roketatar Kılçık ve makineli Dan Dan arasında geçiş yapar.<br><br>Jinx roketatarı kullanırken saldırıları hedefe ve onun yakınındaki rakiplere <physicalDamage><number of=\"RocketDamage\">110% SG</number> Fiziksel Hasar</physicalDamage> verir, <number of=\"RocketBonusRange\">100/125/150/175/200</number> menzil kazanır, mana tüketir ve ilave saldırı hızından %<number of=\"RocketASPDPenalty\" times=\"100\">10</number> daha az faydalanır.<br><br>Jinx makinelisini kullanırken saldırıları <number of=\"MinigunAttackSpeedDuration\">2.5</number> saniyeliğine <attackSpeed>saldırı hızı</attackSpeed> kazanır. Bu etki en fazla <number of=\"MinigunAttackSpeedStacks\">3</number> defa birikir (en fazla <attackSpeed>+%<number of=\"MinigunAttackSpeedMax\">30/55/80/105/130</number> </attackSpeed>).",
+            "levelUp": [
+                {
+                    "name": "Roket İlave Menzili",
+                    "text": "100/125/150/175/200"
+                },
+                {
+                    "name": "Makineli Toplam Saldırı Hızı",
+                    "text": "30/55/80/105/130%"
+                }
+            ],
+            "values": {
+                "MinigunAttackSpeedDuration": [
+                    2.5
+                ],
+                "MinigunAttackSpeedMax": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MinigunAttackSpeedStacks": [
+                    3
+                ],
+                "RocketASPDPenalty": [
+                    0.1
+                ],
+                "RocketAoERadius": [
+                    250
+                ],
+                "RocketBonusRange": [
+                    100,
+                    125,
+                    150,
+                    175,
+                    200
+                ],
+                "RocketTAD": [
+                    1.1
+                ]
+            },
+            "formulas": {
+                "RocketDamage": {
+                    "text": "110% SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110% SG",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "JinxQAttack",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "JinxQAttack2",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "JinxQCritAttack",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JinxW",
+            "name": "Cızzt!",
+            "icon": "game/assets/characters/jinx/hud/icons2d/jinx_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                1450
+            ],
+            "summary": "Jinx, şok tabancası Cızbız'la ateş ettiği ilk rakip şampiyona hasar verir, şampiyonu yavaşlatır ve açığa çıkarır.",
+            "description": "Jinx'in gönderdiği şok patlaması isabet ettiği ilk rakibin 10/60/110/160/210 (+140% SG) Fiziksel Hasar almasına, 2 saniyeliğine %40/50/60/70/80 yavaşlamasına ve açığa çıkmasına yol açar.",
+            "details": "Cızzt! yeteneğinin kullanım süresi, Jinx saldırı hızı kazandıkça azalır.",
+            "markup": "Jinx'in gönderdiği şok patlaması isabet ettiği ilk rakibin <physicalDamage><number of=\"TotalDamage\">10/60/110/160/210 (+140% SG)</number> Fiziksel Hasar</physicalDamage> almasına, <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"SlowPercent\">40/50/60/70/80</number> <status>yavaşlamasına</status> ve açığa çıkmasına yol açar.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "10/60/110/160/210"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.4
+                ],
+                "Damage": [
+                    10,
+                    60,
+                    110,
+                    160,
+                    210
+                ],
+                "JinxLowEndWCastTime": [
+                    0.4
+                ],
+                "JinxWASpeedCastTimeScalarPerHundrethSecond": [
+                    0.08
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/60/110/160/210 (+140% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                60,
+                                110,
+                                160,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% SG",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            2
+                        ],
+                        "Damage": [
+                            10,
+                            70,
+                            130,
+                            190,
+                            250
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "10/70/130/190/250 (+200% SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        70,
+                                        130,
+                                        190,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "200% SG",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jinx'in gönderdiği şok patlaması isabet ettiği ilk rakibin 10/70/130/190/250 (+200% SG) Fiziksel Hasar almasına, 2 saniyeliğine %40/50/60/70/80 yavaşlamasına ve açığa çıkmasına yol açar.",
+                    "markup": "Jinx'in gönderdiği şok patlaması isabet ettiği ilk rakibin <physicalDamage><number of=\"TotalDamage\">10/70/130/190/250 (+200% SG)</number> Fiziksel Hasar</physicalDamage> almasına, <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"SlowPercent\">40/50/60/70/80</number> <status>yavaşlamasına</status> ve açığa çıkmasına yol açar."
+                }
+            },
+            "castTime": 0.6,
+            "missiles": [
+                {
+                    "spell": "JinxWMissile",
+                    "speed": 3300,
+                    "width": 60,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JinxE",
+            "name": "Patlangaç!",
+            "icon": "game/assets/characters/jinx/hud/icons2d/jinx_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                20.5,
+                17,
+                13.5,
+                10
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Jinx'in bir hat üzerinde attığı bombalı kapanlar 5 saniye sonra patlayarak rakipleri ateşe verir. Patlangaçlar, üzerlerinden geçen rakip şampiyonları sabitler.",
+            "description": "Jinx 5 saniyeliğine varlığını koruyan 3 bombalı kapan fırlatır. Kapanlar rakip şampiyonlarla temas halinde patlayarak onları 1.5 saniyeliğine sabitler ve yakındaki rakiplere 90/140/190/240/290 (+100% YG) Büyü Hasarı verir.",
+            "details": "Bu yetenek rakipleri yere savurur.",
+            "markup": "Jinx <number of=\"GrenadeDuration\">5</number> saniyeliğine varlığını koruyan 3 bombalı kapan fırlatır. Kapanlar rakip şampiyonlarla temas halinde patlayarak onları <number of=\"RootDuration\">1.5</number> saniyeliğine <status>sabitler</status> ve yakındaki rakiplere <magicDamage><number of=\"TotalDamage\">90/140/190/240/290 (+100% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "90/140/190/240/290"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "24/20.5/17/13.5/10"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    90,
+                    140,
+                    190,
+                    240,
+                    290
+                ],
+                "GrenadeArmTime": [
+                    0.5
+                ],
+                "GrenadeDuration": [
+                    5
+                ],
+                "RootDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/140/190/240/290 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                140,
+                                190,
+                                240,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "JinxEHit",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JinxR",
+            "name": "Manyak Güçlü Ölüm Roketi!",
+            "icon": "game/assets/characters/jinx/hud/icons2d/jinx_r.png",
+            "ranks": 3,
+            "cooldown": [
+                85,
+                65,
+                45
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Jinx'in ateşlediği süper roket harita boyunca yol alırken hasar elde eder. Roket bir rakip şampiyona çarptığında patlayarak ona ve çevredeki rakiplere eksik Can değerlerine göre hasar verir.",
+            "description": "Jinx'in ateşlediği roket, isabet ettiği ilk rakip şampiyonun üstünde infilak ederek ona 20/35/50 (+12% ilave SG) ila 200/350/500 (+120% ilave SG) artı eksik canının %25/30/35 kadarına eşdeğer fiziksel hasar verir. Roket ilerlemeye başladığı ilk saniyeden itibaren hasar kazanmaya devam eder. Yakındaki rakipler bunun %80 kadarına eşdeğer miktarda hasar alır.\nCanavarlara verilen eksik can hasarı en fazla 1200 olabilir.",
+            "markup": "Jinx'in ateşlediği roket, isabet ettiği ilk rakip şampiyonun üstünde infilak ederek ona <physicalDamage><number of=\"DamageFloor\">20/35/50 (+12% ilave SG)</number> ila <number of=\"DamageMax\">200/350/500 (+120% ilave SG)</number> artı eksik canının %<number of=\"PercentDamage\">25/30/35</number> kadarına eşdeğer fiziksel hasar</physicalDamage> verir. Roket ilerlemeye başladığı ilk saniyeden itibaren hasar kazanmaya devam eder. Yakındaki rakipler bunun %<number of=\"AoEDamageMult\" times=\"100\">80</number> kadarına eşdeğer miktarda hasar alır.<br><br><rules>Canavarlara verilen eksik can hasarı en fazla <number of=\"MonsterExecuteMax\">1200</number> olabilir.</rules>",
+            "levelUp": [
+                {
+                    "name": "En Az Hasar",
+                    "text": "20/35/50"
+                },
+                {
+                    "name": "En Fazla Hasar",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Eksik Can Yüzde Hasarı",
+                    "text": "25/30/35%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "85/65/45"
+                }
+            ],
+            "values": {
+                "AoEDamageMult": [
+                    0.8
+                ],
+                "AoERadius": [
+                    400
+                ],
+                "BaseDamage": [
+                    20,
+                    35,
+                    50
+                ],
+                "MaxDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "MonsterExecuteMax": [
+                    1200
+                ],
+                "PercentDamage": [
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "formulas": {
+                "DamageFloor": {
+                    "text": "20/35/50 (+12% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "12% ilave SG",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "DamageMax": {
+                    "text": "200/350/500 (+120% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% ilave SG",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6,
+            "missiles": [
+                {
+                    "spell": "JinxR",
+                    "speed": 1700,
+                    "width": 140,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Normal Saldırı",
+        "Hiper Taşıyıcı"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.04552
+        }
+    ],
+    "attack": {
+        "castTime": 0.28333,
+        "missileSpeed": 2750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JinxBasicAttack",
+            "probability": 1,
+            "castTime": 0.28333,
+            "totalTime": 1.6,
+            "spellSpeed": 2750,
+            "missileSpeed": 2750
+        },
+        {
+            "kind": "critical",
+            "spell": "JinxCritAttack",
+            "spellSpeed": 2750,
+            "missileSpeed": 2750
+        },
+        {
+            "kind": "critical",
+            "spell": "JinxQCritAttack",
+            "castTime": 0.27,
+            "totalTime": 1.6,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "JinxBasicAttack2",
+            "spellSpeed": 2750,
+            "missileSpeed": 2750
+        },
+        {
+            "kind": "extra"
+        },
+        {
+            "kind": "extra"
+        },
+        {
+            "kind": "extra"
+        },
+        {
+            "kind": "extra"
+        },
+        {
+            "kind": "extra",
+            "spell": "JinxQAttack2",
+            "castTime": 0.27,
+            "totalTime": 1.6,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "JinxQAttack",
+            "castTime": 0.27,
+            "totalTime": 1.6,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

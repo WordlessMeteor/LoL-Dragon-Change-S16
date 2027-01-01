@@ -1,0 +1,1243 @@
+{
+    "id": 800,
+    "alias": "Mel",
+    "name": "梅爾",
+    "title": "映魂祕使",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 107,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 455,
+        "manaPerLevel": 38,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.18,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MelPassive",
+            "name": "炙灼耀輝",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_passive.png",
+            "ranks": 1,
+            "summary": "每當梅爾使用技能，下次普攻會額外射出三發射彈，最多可累積九發。\n梅爾使用技能或普攻造成傷害後，會附加奪目堆層，可無限累積。梅爾對敵人造成的奪目傷害足夠，便會消耗堆層處決敵人。",
+            "description": "梅爾每次使用技能和普攻造成傷害後，會附加奪目疊層，持續5秒，並刷新層數，儲存60/70/80 (+10% 魔法攻擊) + 每層額外3/4/5 (+0.75% 魔法攻擊)魔法傷害。附加時，若儲存量超出敵軍的護盾和生命總和，則會將其處決。\n施放技能後，梅爾下次普攻會額外射出3發飛彈，每發造成4–30 (等級 1–18) (+4% 魔法攻擊)魔法傷害。此效果最多可累加9發額外飛彈。",
+            "details": "第一層奪目對士兵造成55%傷害。",
+            "markup": "梅爾每次使用技能和普攻造成傷害後，會附加<keywordMajor>奪目</keywordMajor>疊層，持續<number of=\"OverwhelmDuration\">5</number>秒，並刷新層數，儲存<magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% 魔法攻擊)</number> + 每層額外<number of=\"MelR:PassiveStackDamage\">3/4/5 (+0.75% 魔法攻擊)</number>魔法傷害</magicDamage>。附加時，若儲存量超出敵軍的護盾和生命總和，則會將其處決。<br><br>施放技能後，梅爾下次普攻會額外射出<number of=\"PassiveBonusMissiles\">3</number>發飛彈，每發造成<magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (等級 1–18) (+4% 魔法攻擊)</number>魔法傷害</magicDamage>。此效果最多可累加<number of=\"MaxPassiveBonusMissiles\">9</number>發額外飛彈。",
+            "values": {
+                "BonusAttackDuration": [
+                    5
+                ],
+                "MaxPassiveBonusMissiles": [
+                    9
+                ],
+                "OverwhelmDuration": [
+                    5
+                ],
+                "PassiveBonusMissiles": [
+                    3
+                ]
+            },
+            "formulas": {
+                "MelR:PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MelR:PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% 魔法攻擊",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusMissileDamage": {
+                    "text": "4–30 (等級 1–18) (+4% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 魔法攻擊",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "MelR:PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% 魔法攻擊",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "梅爾每次使用技能和普攻造成傷害後，會附加奪目疊層，持續5秒，並刷新層數，儲存60/70/80 (+10% 魔法攻擊) + 每層額外5/6/7 (+0.75% 魔法攻擊)魔法傷害。附加時，若儲存量超出敵軍的護盾和生命總和，則會將其處決。\n施放技能後，梅爾下次普攻會額外射出3發飛彈，每發造成4–30 (等級 1–18) (+4% 魔法攻擊)魔法傷害。此效果最多可累加9發額外飛彈。",
+                    "markup": "梅爾每次使用技能和普攻造成傷害後，會附加<keywordMajor>奪目</keywordMajor>疊層，持續<number of=\"OverwhelmDuration\">5</number>秒，並刷新層數，儲存<magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% 魔法攻擊)</number> + 每層額外<number of=\"MelR:PassiveStackDamage\">5/6/7 (+0.75% 魔法攻擊)</number>魔法傷害</magicDamage>。附加時，若儲存量超出敵軍的護盾和生命總和，則會將其處決。<br><br>施放技能後，梅爾下次普攻會額外射出<number of=\"PassiveBonusMissiles\">3</number>發飛彈，每發造成<magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (等級 1–18) (+4% 魔法攻擊)</number>魔法傷害</magicDamage>。此效果最多可累加<number of=\"MaxPassiveBonusMissiles\">9</number>發額外飛彈。"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MelPassiveBonusMissileLeft",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelPassiveBonusMissileRight",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MelQ",
+            "name": "絢輝轟炸",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                950
+            ],
+            "summary": "梅爾釋放大量射彈，造成魔法傷害。命中敵方英雄會縮短此技能的冷卻時間。",
+            "description": "梅爾快速射出6/7/8/9/10枚飛彈，於目標位置爆炸。每位敵人首次遭擊中時，會受到60 (+25% 魔法攻擊)魔法傷害，之後每次命中則受到6/11/16/21/26 (+9% 魔法攻擊)魔法傷害，最多可造成90/126/172/228/294 (+70/79/88/97/106% 魔法攻擊)魔法傷害。\n如果轟炸時至少命中一名敵方英雄，此技能冷卻時間縮短0.5–1 (等級 1–18)秒。",
+            "markup": "梅爾快速射出<number of=\"Count\">6/7/8/9/10</number>枚飛彈，於目標位置爆炸。每位敵人首次遭擊中時，會受到<magicDamage><number of=\"InitialDamage\">60 (+25% 魔法攻擊)</number>魔法傷害</magicDamage>，之後每次命中則受到<magicDamage><number of=\"{1baafc99}\">6/11/16/21/26 (+9% 魔法攻擊)</number>魔法傷害</magicDamage>，最多可造成<magicDamage><number of=\"TotalDamageTT\">90/126/172/228/294 (+70/79/88/97/106% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br>如果轟炸時至少命中一名敵方英雄，此技能冷卻時間縮短<number of=\"{b7b202ec}\">0.5–1 (等級 1–18)</number>秒。",
+            "levelUp": [
+                {
+                    "name": "後續傷害",
+                    "text": "6/11/16/21/26"
+                },
+                {
+                    "name": "飛彈數",
+                    "text": "6/7/8/9/10"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatioInitial": [
+                    0.25
+                ],
+                "APRatioSubsuquent": [
+                    0.09
+                ],
+                "BaseDamageInitial": [
+                    60
+                ],
+                "BaseDamageSubsequent": [
+                    6,
+                    11,
+                    16,
+                    21,
+                    26
+                ],
+                "Count": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "PostCastTime": [
+                    0.5
+                ],
+                "Radius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60 (+25% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔法攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "90/126/172/228/294 (+70/79/88/97/106% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                126,
+                                172,
+                                228,
+                                294
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/79/88/97/106% 魔法攻擊",
+                            "values": [
+                                0.7,
+                                0.79,
+                                0.88,
+                                0.97,
+                                1.06
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "6/11/16/21/26 (+9% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                11,
+                                16,
+                                21,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% 魔法攻擊",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "{b7b202ec}": {
+                    "text": "0.5–1 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.529412,
+                                0.558824,
+                                0.588235,
+                                0.617647,
+                                0.647059,
+                                0.676471,
+                                0.705882,
+                                0.735294,
+                                0.764706,
+                                0.794118,
+                                0.823529,
+                                0.852941,
+                                0.882353,
+                                0.911765,
+                                0.941176,
+                                0.970588,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "MelQMissile1",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile10",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile2",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile3",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile4",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile5",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile6",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile7",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile8",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile9",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissileBase",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.75,
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MelW",
+            "name": "叱返金身",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                28.5,
+                27,
+                25.5,
+                24
+            ],
+            "cost": [
+                100,
+                75,
+                50,
+                25,
+                0
+            ],
+            "costText": "100/75/50/25/0 魔力",
+            "range": [
+                250
+            ],
+            "summary": "梅爾釋放折射新星，摧毀碰撞到的敵軍射彈，並以魔法彈反擊。\n新星同時會為梅爾及其友軍提供護盾並提升跑速。",
+            "description": "梅爾釋放折射新星，摧毀碰撞到的敵軍射彈並反擊，造成35/45/55/65/75 (+10% 魔法攻擊)魔法傷害。對同一名敵軍的後續反擊，改為造成5/10/15/20/25 (+5% 魔法攻擊)魔法傷害。\n新星同時會為梅爾及其友軍提供50/90/130/170/210 (+50% 魔法攻擊)護盾並提升10–30% (等級 1–18) (+4% / 100 魔法攻擊)跑速，持續2秒。",
+            "details": "對每位敵軍最多只能反擊7次",
+            "markup": "梅爾釋放折射新星，摧毀碰撞到的敵軍射彈並反擊，造成<magicDamage><number of=\"InitialDamage\">35/45/55/65/75 (+10% 魔法攻擊)</number>魔法傷害</magicDamage>。對同一名敵軍的後續反擊，改為造成<magicDamage><number of=\"{1baafc99}\">5/10/15/20/25 (+5% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br>新星同時會為梅爾及其友軍提供<shield><number of=\"TotalShield\">50/90/130/170/210 (+50% 魔法攻擊)</number>護盾</shield>並提升<speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10–30% (等級 1–18) (+4% / 100 魔法攻擊)</number>跑速</speed>，持續<number of=\"BuffDuration\">2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "30/28.5/27/25.5/24"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "100/75/50/25/0"
+                },
+                {
+                    "name": "護盾值",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "起始傷害",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "後續傷害",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamageInitial": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "BaseDamageSubsequent": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseShield": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "MaxRetaliation": [
+                    7
+                ],
+                "Radius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/45/55/65/75 (+10% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "10–30% (等級 1–18) (+4% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.111765,
+                                0.123529,
+                                0.135294,
+                                0.147059,
+                                0.158824,
+                                0.170588,
+                                0.182353,
+                                0.194118,
+                                0.205882,
+                                0.217647,
+                                0.229412,
+                                0.241176,
+                                0.252941,
+                                0.264706,
+                                0.276471,
+                                0.288235,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 魔法攻擊",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "50/90/130/170/210 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "5/10/15/20/25 (+5% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔法攻擊",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MelWAbsorbMis",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis3",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis4",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis5",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "MelE",
+            "name": "烈陽羅網",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "梅爾向前方射出光球，定身位於光球中心的敵人，並對周圍的敵人造成持續傷害和緩速效果。",
+            "description": "梅爾射出光球，定身位於光球中心的敵人0.8/0.85/0.9/0.95/1至1.6/1.75/1.9/2.05/2.2秒(視光球移動距離而定)，並對周圍的敵人造成60/105/150/195/240 (+70% 魔法攻擊)魔法傷害。\n光球周圍的敵人會緩速20/25/30/35/40%，且每秒受到16/28/40/52/64 (+8% 魔法攻擊)魔法傷害。",
+            "details": "敵人離開光球周圍後，在短時間內依然會受到緩速效果和持續傷害。\n對士兵只能造成50%傷害。",
+            "markup": "梅爾射出光球，<status>定身</status>位於光球中心的敵人<number of=\"RootDurationMin\">0.8/0.85/0.9/0.95/1</number>至<number of=\"RootDurationMax\">1.6/1.75/1.9/2.05/2.2</number>秒(視光球移動距離而定)，並對周圍的敵人造成<magicDamage><number of=\"Damage\">60/105/150/195/240 (+70% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br>光球周圍的敵人會<status>緩速</status><number of=\"AreaSlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>，且每秒受到<magicDamage><number of=\"AreaDamagePerSecond\">16/28/40/52/64 (+8% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "每秒造成傷害",
+                    "text": "16/28/40/52/64"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "緩速",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "最大定身時間",
+                    "text": "1.6/1.75/1.9/2.05/2.2"
+                }
+            ],
+            "values": {
+                "AreaAPRatio": [
+                    0.08
+                ],
+                "AreaSlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AreaSlowDuration": [
+                    0.25
+                ],
+                "AreaTicksPerSecond": [
+                    8
+                ],
+                "BaseAreaDamage": [
+                    16,
+                    28,
+                    40,
+                    52,
+                    64
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DoTDuration": [
+                    0.5
+                ],
+                "MaxAreaRadius": [
+                    230
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RootDurationMax": [
+                    1.6,
+                    1.75,
+                    1.9,
+                    2.05,
+                    2.2
+                ],
+                "RootDurationMin": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "TimeToMaxRadius": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AreaDamagePerSecond": {
+                    "text": "16/28/40/52/64 (+8% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                28,
+                                40,
+                                52,
+                                64
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% 魔法攻擊",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "60/105/150/195/240 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MinionModTooltip": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MelE",
+                    "speed": 1100,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MelR",
+            "name": "無垠天照",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "梅爾無視距離，打擊所有身上有奪目標記的敵人，奪目層數越高，造成的傷害越高。\n「無垠天照」等級提升後，會增加奪目的傷害。",
+            "description": "被動：奪目傷害增加至60/70/80 (+10% 魔法攻擊)魔法傷害 + 每層額外3/4/5 (+0.75% 魔法攻擊)魔法傷害。\n主動：梅爾釋放力量，對所有受奪目影響的敵人造成125/200/275 (+30% 魔法攻擊)魔法傷害 + 每層奪目額外4/7/10 (+4% 魔法攻擊)魔法傷害。\n有敵方英雄受到奪目影響時才能施放。",
+            "markup": "<spellPassive>被動</spellPassive>：<keywordMajor>奪目</keywordMajor>傷害增加至<magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% 魔法攻擊)</number>魔法傷害 + 每層額外<number of=\"PassiveStackDamage\">3/4/5 (+0.75% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br><spellActive>主動</spellActive>：梅爾釋放力量，對所有受<keywordMajor>奪目</keywordMajor>影響的敵人造成<magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% 魔法攻擊)</number>魔法傷害 + 每層<keywordMajor>奪目</keywordMajor>額外<number of=\"UltStackDamage\">4/7/10 (+4% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br><rules>有敵方英雄受到<keywordMajor>奪目</keywordMajor>影響時才能施放。</rules>",
+            "levelUp": [
+                {
+                    "name": "無垠天照固定傷害",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "無垠天照堆層傷害",
+                    "text": "4/7/10"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "奪目固定傷害",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "奪目堆層傷害",
+                    "text": "3/4/5"
+                }
+            ],
+            "values": {
+                "BasePassiveFlatDamage": [
+                    60,
+                    70,
+                    80
+                ],
+                "BasePassiveStackDamage": [
+                    3,
+                    4,
+                    5
+                ],
+                "BaseUltFlatDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseUltStackDamage": [
+                    4,
+                    7,
+                    10
+                ],
+                "DisintegrateDelay": [
+                    0.9
+                ],
+                "FlatMinionMod": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% 魔法攻擊",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "UltFlatDamage": {
+                    "text": "125/200/275 (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "UltStackDamage": {
+                    "text": "4/7/10 (+4% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 魔法攻擊",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePassiveStackDamage": [
+                            5,
+                            6,
+                            7
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% 魔法攻擊",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：奪目傷害增加至60/70/80 (+10% 魔法攻擊)魔法傷害 + 每層額外5/6/7 (+0.75% 魔法攻擊)魔法傷害。\n主動：梅爾釋放力量，對所有受奪目影響的敵人造成125/200/275 (+30% 魔法攻擊)魔法傷害 + 每層奪目額外4/7/10 (+4% 魔法攻擊)魔法傷害。\n有敵方英雄受到奪目影響時才能施放。",
+                    "markup": "<spellPassive>被動</spellPassive>：<keywordMajor>奪目</keywordMajor>傷害增加至<magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% 魔法攻擊)</number>魔法傷害 + 每層額外<number of=\"PassiveStackDamage\">5/6/7 (+0.75% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br><spellActive>主動</spellActive>：梅爾釋放力量，對所有受<keywordMajor>奪目</keywordMajor>影響的敵人造成<magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% 魔法攻擊)</number>魔法傷害 + 每層<keywordMajor>奪目</keywordMajor>額外<number of=\"UltStackDamage\">4/7/10 (+4% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br><rules>有敵方英雄受到<keywordMajor>奪目</keywordMajor>影響時才能施放。</rules>"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "遠距攻擊",
+        "範圍"
+    ],
+    "since": "15.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01026
+        }
+    ],
+    "attack": {
+        "castTime": 0.2496,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MelBasicAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MelCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

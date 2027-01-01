@@ -1,0 +1,1090 @@
+{
+    "id": 60076,
+    "alias": "Jade_Nidalee",
+    "name": "Nidalee",
+    "title": "La cacciatrice bestiale",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60076.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 52.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 525,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.22,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 90,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 265,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 120,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NidaleeProwl",
+            "name": "A caccia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_ontheprowl.png",
+            "ranks": 1,
+            "range": [
+                1400
+            ],
+            "summary": "Muoversi nell'erba alta aumenta la velocità di movimento di Nidalee.",
+            "description": "Muoversi nell'erba alta aumenta la velocità di movimento di Nidalee di un 15% per 2 secondo/i.",
+            "markup": "Muoversi nell'erba alta aumenta la <speed>velocità di movimento di Nidalee di un <number of=\"BrushMoveSpeed\" times=\"100\" unit=\"%\">15%</number></speed> per <number of=\"MoveSpeedDuration\">2</number> secondo/i.",
+            "values": {
+                "BrushMoveSpeed": [
+                    0.15
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ]
+            },
+            "castRange": [
+                1400
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NidaleeJavelinToss",
+            "name": "Lancio del giavellotto/Colpo fatale",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_javelinthrow.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1500
+            ],
+            "summary": "Nella sua forma umana, Nidalee lancia un giavellotto contro il suo bersaglio. I danni del giavellotto aumentano mentre è in volo. In forma di puma, il suo prossimo attacco cercherà di ferire fatalmente infliggendo danni in misura inversamente proporzionale alla salute del bersaglio.",
+            "description": "Forma umana: Nidalee lancia il suo giavellotto, infliggendo tra 55/95/140/185/230 (+65% potere magico) e 137.5/237.5/350/462.5/575 (+162.5% potere magico) danni magici all'impatto in base alla distanza tra Nidalee e il bersaglio.\nPuma: il prossimo attacco di Nidalee infligge da 40/70/100 (+100% attacco fisico) a 120/210/300 (+300% attacco fisico) danni fisici in base alla salute mancante del bersaglio.",
+            "markup": "<keywordMajor>Forma umana:</keywordMajor> Nidalee lancia il suo giavellotto, infliggendo tra <magicDamage><number of=\"{d2b61fd4}\">55/95/140/185/230 (+65% potere magico)</number></magicDamage> e <magicDamage><number of=\"MaxDamage\">137.5/237.5/350/462.5/575 (+162.5% potere magico)</number> danni magici</magicDamage> all'impatto in base alla distanza tra Nidalee e il bersaglio. <br><br><keywordMajor>Puma:</keywordMajor> il prossimo attacco di Nidalee infligge da <physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage\">40/70/100 (+100% attacco fisico)</number></physicalDamage> a <physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:{ee8e64b1}\">120/210/300 (+300% attacco fisico)</number> danni fisici</physicalDamage> in base alla salute mancante del bersaglio.",
+            "levelUp": [
+                {
+                    "name": "Costo in mana giavellotto",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Danni",
+                    "text": "55/95/140/185/230"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "Damage": [
+                    55,
+                    95,
+                    140,
+                    185,
+                    230
+                ],
+                "MaxDamageMultiplier": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage": {
+                    "text": "40/70/100 (+100% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Jade_NidaleeAspectOfTheCougar:{ee8e64b1}": {
+                    "text": "120/210/300 (+300% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "300% attacco fisico",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "137.5/237.5/350/462.5/575 (+162.5% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                137.5,
+                                237.5,
+                                350,
+                                462.5,
+                                575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "162.5% potere magico",
+                            "values": [
+                                1.625
+                            ]
+                        }
+                    ]
+                },
+                "{d2b61fd4}": {
+                    "text": "55/95/140/185/230 (+65% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                140,
+                                185,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% potere magico",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_NidaleeTakedown",
+                    "name": "Lancio del giavellotto/Colpo fatale",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_takedown.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "range": [
+                        500
+                    ],
+                    "summary": "Nella sua forma umana, Nidalee lancia un giavellotto contro il suo bersaglio i cui danni aumentano mentre il giavellotto è in volo. Come puma, il suo prossimo attacco cercherà di ferire fatalmente il proprio bersaglio infliggendo danni in misura inversamente proporzionale alla salute del bersaglio.",
+                    "description": "Puma: il prossimo attacco di Nidalee infligge da 40/70/100 (+100% attacco fisico) a 120/210/300 (+300% attacco fisico) danni fisici in base alla salute mancante del bersaglio.\nForma umana: Nidalee lancia il suo giavellotto, infliggendo tra 55/95/140/185/230 (+65% potere magico) e 137.5/237.5/350/462.5/575 (+162.5% potere magico) danni magici all'impatto in base alla distanza tra Nidalee e il bersaglio.",
+                    "markup": "<keywordMajor>Puma: </keywordMajor> il prossimo attacco di Nidalee infligge da <physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage\">40/70/100 (+100% attacco fisico)</number></physicalDamage> a <physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:{ee8e64b1}\">120/210/300 (+300% attacco fisico)</number> danni fisici</physicalDamage> in base alla salute mancante del bersaglio.<br><br><keywordMajor>Forma umana:</keywordMajor> Nidalee lancia il suo giavellotto, infliggendo tra <magicDamage><number of=\"Jade_NidaleeJavelinToss:{d2b61fd4}\">55/95/140/185/230 (+65% potere magico)</number></magicDamage> e <magicDamage><number of=\"Jade_NidaleeJavelinToss:MaxDamage\">137.5/237.5/350/462.5/575 (+162.5% potere magico)</number> danni magici</magicDamage> all'impatto in base alla distanza tra Nidalee e il bersaglio.",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage": {
+                            "text": "40/70/100 (+100% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        70,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% attacco fisico",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeAspectOfTheCougar:{ee8e64b1}": {
+                            "text": "120/210/300 (+300% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        210,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "300% attacco fisico",
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeJavelinToss:MaxDamage": {
+                            "text": "137.5/237.5/350/462.5/575 (+162.5% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        137.5,
+                                        237.5,
+                                        350,
+                                        462.5,
+                                        575
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "162.5% potere magico",
+                                    "values": [
+                                        1.625
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeJavelinToss:{d2b61fd4}": {
+                            "text": "55/95/140/185/230 (+65% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% potere magico",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        500
+                    ],
+                    "targeting": "self",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NidaleeJavelinToss",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                1500
+            ],
+            "displayRange": [
+                1500
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NidaleeBushwhack",
+            "name": "Trappola dannosa/Balzo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_bushwhack.png",
+            "ranks": 5,
+            "cooldown": [
+                18
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Mana",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                900
+            ],
+            "summary": "In forma umana, Nidalee piazza una trappola dannosa per gli avversari distratti che, una volta attivata, danneggia il bersaglio, lo rivela e ne riduce l'armatura e la resistenza magica. In forma di puma, balza in avanti, infliggendo una piccola quantità di danni all'atterraggio.",
+            "description": "Forma umana: Nidalee piazza una trappola che infligge 80/125/170/215/260 (+40% potere magico) danni magici nell'arco di 2.5 secondi, rivela il bersaglio e ne riduce armatura e resistenza magica di un 20/25/30/35/40% per 12 secondo/i. Le trappole restano attive per 4 minuti.\nForma puma: Nidalee balza in avanti, infliggendo 125/175/225 (+40% potere magico) danni magici ai nemici circostanti.",
+            "markup": "<keywordMajor>Forma umana: </keywordMajor>Nidalee piazza una trappola che infligge <magicDamage><number of=\"DamagePerSecond\">80/125/170/215/260 (+40% potere magico)</number> danni magici</magicDamage> nell'arco di <number of=\"DamageDuration\">2.5</number> secondi, rivela il bersaglio e ne <status>riduce</status> <scaleArmor>armatura</scaleArmor> e <scaleMR>resistenza magica</scaleMR> di un <number of=\"ResistDecreases\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> per <number of=\"ShredDuration\">12</number> secondo/i. Le trappole restano attive per <number of=\"TrapDurationMins\">4</number> minuti. <br><br><keywordMajor>Forma puma: </keywordMajor>Nidalee balza in avanti, infliggendo <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalPounceDamage\">125/175/225 (+40% potere magico)</number> danni magici</magicDamage> ai nemici circostanti.",
+            "levelUp": [
+                {
+                    "name": "Danni trappola",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Debuff armatura/resistenza magica trappola",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DamageDuration": [
+                    2.5
+                ],
+                "DamagePerSecondData": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "ResistDecreases": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ShredDuration": [
+                    12
+                ],
+                "TrapDurationMins": [
+                    4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "80/125/170/215/260 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTick": {
+                    "text": "20/31.25/42.5/53.75/65 (+10% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                31.25,
+                                42.5,
+                                53.75,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% potere magico",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "Jade_NidaleeAspectOfTheCougar:TotalPounceDamage": {
+                    "text": "125/175/225 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_NidaleePounce",
+                    "name": "Trappola dannosa/Balzo",
+                    "icon": "game/assets/characters/nidalee/hud/icons2d/nidalee_w2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        3.5
+                    ],
+                    "costText": "Nessun costo",
+                    "range": [
+                        400
+                    ],
+                    "summary": "In forma umana, Nidalee piazza una trappola dannosa per gli avversari distratti che, una volta attivata, danneggia il bersaglio, lo rivela e ne riduce l'armatura e la resistenza magica. In forma di puma, balza in avanti, infliggendo una piccola quantità di danni all'atterraggio.",
+                    "description": "Forma puma: Nidalee balza in avanti, infliggendo 125/175/225 (+40% potere magico) danni magici ai nemici circostanti.\nForma umana: Nidalee piazza una trappola che infligge 80/125/170/215/260 (+40% potere magico) danni magici nell'arco di 2.5 secondi, rivela il bersaglio e ne riduce armatura e resistenza magica di un 20/25/30/35/40% per 12 secondo/i.",
+                    "markup": "<keywordMajor>Forma puma: </keywordMajor>Nidalee balza in avanti, infliggendo <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalPounceDamage\">125/175/225 (+40% potere magico)</number> danni magici</magicDamage> ai nemici circostanti.<br><br><keywordMajor>Forma umana: </keywordMajor>Nidalee piazza una trappola che infligge <magicDamage><number of=\"Jade_NidaleeBushwhack:DamagePerSecond\">80/125/170/215/260 (+40% potere magico)</number> danni magici</magicDamage> nell'arco di <number of=\"Jade_NidaleeBushwhack:DamageDuration\">2.5</number> secondi, rivela il bersaglio e ne <status>riduce</status> <scaleArmor>armatura</scaleArmor> e <scaleMR>resistenza magica di un <number of=\"Jade_NidaleeBushwhack:ResistDecreases\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></scaleMR> per <number of=\"Jade_NidaleeBushwhack:ShredDuration\">12</number> secondo/i.",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalPounceDamage": {
+                            "text": "125/175/225 (+40% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        175,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% potere magico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:DamageDuration": {
+                            "text": "2.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:DamagePerSecond": {
+                            "text": "80/125/170/215/260 (+40% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% potere magico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:ResistDecreases": {
+                            "text": "0.2/0.25/0.3/0.35/0.4",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.35,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:ShredDuration": {
+                            "text": "12",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        400
+                    ],
+                    "targeting": "area",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NidaleePrimalSurge",
+            "name": "Spirito primitivo/Artiglio",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_primalsurge.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                80,
+                100,
+                120,
+                140
+            ],
+            "costText": "60/80/100/120/140 Mana",
+            "range": [
+                575
+            ],
+            "summary": "Nella sua forma umana, Nidalee richiama lo spirito del puma per guarire i suoi alleati e infonderli di velocità d'attacco per un breve periodo. Come puma, si scaglia con i suoi artigli verso i nemici davanti a lei.",
+            "description": "Forma umana: Nidalee cura un campione alleato di 50/85/120/155/190 (+70% potere magico) e gli fornisce 20/30/40/50/60% velocità d'attacco per 7 secondo/i.\nForma puma: Nidalee squarcia i nemici davanti a sé, infliggendo 150/225/300 (+60% potere magico) danni magici.",
+            "markup": "<keywordMajor>Forma umana: </keywordMajor>Nidalee cura un campione alleato di <healing><number of=\"TotalHealing\">50/85/120/155/190 (+70% potere magico)</number></healing> e gli fornisce <attackSpeed><number of=\"BonusAS\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> velocità d'attacco</attackSpeed> per <number of=\"ASDuration\">7</number> secondo/i.<br><br><keywordMajor>Forma puma: </keywordMajor>Nidalee squarcia i nemici davanti a sé, infliggendo <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage\">150/225/300 (+60% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Guarigione Spirito primitivo",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "Velocità d'attacco Spirito primitivo",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Costo in mana Spirito primitivo",
+                    "text": "60/80/100/120/140"
+                }
+            ],
+            "values": {
+                "ASDuration": [
+                    7
+                ],
+                "BaseHeal": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "BonusAS": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage": {
+                    "text": "150/225/300 (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "50/85/120/155/190 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_NidaleeSwipe",
+                    "name": "Spirito primitivo/Artiglio",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_swipe.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        350
+                    ],
+                    "summary": "Nella sua forma umana, Nidalee richiama lo spirito del puma per guarire i suoi alleati e infonderli di velocità d'attacco per un breve periodo. Come puma, si scaglia con i suoi artigli verso i nemici davanti a lei.",
+                    "description": "Forma puma: Nidalee squarcia i nemici davanti a sé, infliggendo 150/225/300 (+60% potere magico) danni magici.\nForma umana: Nidalee cura un campione alleato di 50/85/120/155/190 (+70% potere magico) e gli fornisce 20/30/40/50/60% velocità d'attacco per 7 secondo/i.",
+                    "markup": "<keywordMajor>Forma puma: </keywordMajor>Nidalee squarcia i nemici davanti a sé, infliggendo <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage\">150/225/300 (+60% potere magico)</number> danni magici</magicDamage>.<br><br><keywordMajor>Forma umana: </keywordMajor>Nidalee cura un campione alleato di <healing><number of=\"Jade_NidaleePrimalSurge:TotalHealing\">50/85/120/155/190 (+70% potere magico)</number></healing> e gli fornisce <attackSpeed><number of=\"Jade_NidaleePrimalSurge:BonusAS\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> velocità d'attacco</attackSpeed> per <number of=\"Jade_NidaleePrimalSurge:ASDuration\">7</number> secondo/i.",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage": {
+                            "text": "150/225/300 (+60% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% potere magico",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:ASDuration": {
+                            "text": "7",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:BonusAS": {
+                            "text": "0.2/0.3/0.4/0.5/0.6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.3,
+                                        0.4,
+                                        0.5,
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:TotalHealing": {
+                            "text": "50/85/120/155/190 (+70% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        85,
+                                        120,
+                                        155,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% potere magico",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        350
+                    ],
+                    "targeting": "cone",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                575
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NidaleeAspectOfTheCougar",
+            "name": "Aspetto del puma",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_aspectofthecougar.png",
+            "ranks": 3,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Nidalee si trasforma in un puma, ottenendo nuove abilità e velocità di movimento aumentata.",
+            "description": "Forma umana: Nidalee si trasforma in un feroce puma, ottenendo 20 velocità di movimento e le sue abilità di base diventano Colpo fatale, Balzo e Artiglio.\nPuma: Nidalee torna alla forma umana.",
+            "markup": "<keywordMajor>Forma umana: </keywordMajor>Nidalee si trasforma in un feroce puma, ottenendo <speed><number of=\"CougarMoveSpeed\">20</number> velocità di movimento</speed> e le sue abilità di base diventano <spellName>Colpo fatale</spellName>, <spellName>Balzo</spellName> e <spellName>Artiglio</spellName>.<br><br><keywordMajor>Puma: </keywordMajor>Nidalee torna alla forma umana.",
+            "levelUp": [
+                {
+                    "name": "Danni Colpo fatale",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "Danni Balzo",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "Danni Artiglio",
+                    "text": "150/225/300"
+                }
+            ],
+            "values": {
+                "CougarMoveSpeed": [
+                    20
+                ],
+                "PounceAPRatio": [
+                    0.4
+                ],
+                "PounceDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "SwipeADRatio": [
+                    0.7
+                ],
+                "SwipeAPRatio": [
+                    0.6
+                ],
+                "SwipeDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "TakedownADRatio": [
+                    1
+                ],
+                "TakedownBaseDamage": [
+                    40,
+                    70,
+                    100
+                ],
+                "TakedownMaxDamageMultiplier": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalPounceDamage": {
+                    "text": "125/175/225 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalSwipeDamage": {
+                    "text": "150/225/300 (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalTakedownDamage": {
+                    "text": "40/70/100 (+100% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{ee8e64b1}": {
+                    "text": "120/210/300 (+300% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "300% attacco fisico",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Mutaforma",
+        "Mobilità"
+    ],
+    "attack": {
+        "castTime": 0.29850745,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NidaleeBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NidaleeCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NidaleeCougarCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeCougarBasicAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeCougarBasicAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

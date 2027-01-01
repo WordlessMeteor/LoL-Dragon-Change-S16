@@ -1,0 +1,943 @@
+{
+    "id": 68,
+    "alias": "Rumble",
+    "name": "럼블",
+    "title": "기계 악동",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/68.png",
+    "resource": "열기",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.85,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.55,
+        "mana": 150,
+        "moveSpeed": 345,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RumbleHeatSystem",
+            "name": "고철장 거인",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_junkyardtitan1.png",
+            "ranks": 1,
+            "summary": "럼블은 스킬을 사용할 때마다 열기를 얻습니다. 열기가 50%에 달하면 럼블은 위험 상태에 들어갑니다. 위험 상태가 되면 럼블의 모든 스킬은 추가 효과를 얻습니다. 열기가 100%에 달하면 과열 상태가 되어 공격 속도가 증가하고 기본 공격에 마법 피해가 추가되며 몇 초간 스킬을 사용할 수 없게 됩니다.",
+            "description": "럼블은 스킬을 사용할 때마다 열기를 얻습니다. 열기가 50에 도달하면 럼블이 위험 상태가 되어 모든 기본 스킬이 추가 효과를 얻습니다. 열기가 150에 도달하면 4초 동안 과열 상태가 됩니다.\n과열되면 침묵 상태가 되지만 공격 속도가 30–100% (레벨 1–18) 증가하며 기본 공격 시 5–40 (레벨 1–18) (+25% 주문력)+최대 체력의 4%에 해당하는 마법 피해를 추가로 입힙니다.\n체력 비례 피해량은 몬스터에게 최대 90–175 (레벨 1–18)의 피해를 입힙니다.",
+            "markup": "럼블은 스킬을 사용할 때마다 <keywordMajor>열기</keywordMajor>를 얻습니다. <keywordMajor>열기가 <number of=\"DangerZoneHeat\">50</number></keywordMajor>에 도달하면 럼블이 <keywordMajor>위험 상태</keywordMajor>가 되어 모든 기본 스킬이 추가 효과를 얻습니다. <keywordMajor>열기가 <number of=\"OverheatingHeat\">150</number></keywordMajor>에 도달하면 <number of=\"OverheatDuration\">4</number>초 동안 과열 상태가 됩니다. <br><br>과열되면 <status>침묵</status> 상태가 되지만 <attackSpeed>공격 속도가 <number of=\"OverheatAS\" times=\"100\" unit=\"%\">30–100% (레벨 1–18)</number></attackSpeed> 증가하며 기본 공격 시 <magicDamage><number of=\"TotalBaseDamage\">5–40 (레벨 1–18) (+25% 주문력)</number>+최대 체력의 <number of=\"OverheatPercBonusDamage\" times=\"100\" unit=\"%\">4%</number>에 해당하는 마법 피해</magicDamage>를 추가로 입힙니다.<br><br><rules>체력 비례 피해량은 몬스터에게 최대 <number of=\"MonsterCapScaling\">90–175 (레벨 1–18)</number>의 피해를 입힙니다. </rules>",
+            "values": {
+                "DangerZoneHeat": [
+                    50
+                ],
+                "HeatDecayPerS": [
+                    -10
+                ],
+                "MonsterCap": [
+                    80
+                ],
+                "OverheatDuration": [
+                    4
+                ],
+                "OverheatPercBonusDamage": [
+                    0.04
+                ],
+                "OverheatingHeat": [
+                    150
+                ]
+            },
+            "formulas": {
+                "MonsterCapScaling": {
+                    "text": "90–175 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                93.6,
+                                97.375,
+                                101.325,
+                                105.45,
+                                109.75,
+                                114.225,
+                                118.875,
+                                123.7,
+                                128.7,
+                                133.875,
+                                139.225,
+                                144.75,
+                                150.45,
+                                156.325,
+                                162.375,
+                                168.6,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "OverheatAS": {
+                    "text": "30–100% (레벨 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.329647,
+                                0.360735,
+                                0.393265,
+                                0.427235,
+                                0.462647,
+                                0.4995,
+                                0.537794,
+                                0.577529,
+                                0.618706,
+                                0.661324,
+                                0.705382,
+                                0.750882,
+                                0.797824,
+                                0.846206,
+                                0.896029,
+                                0.947294,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalBaseDamage": {
+                    "text": "5–40 (레벨 1–18) (+25% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.05882,
+                                9.11765,
+                                11.1765,
+                                13.2353,
+                                15.2941,
+                                17.3529,
+                                19.4118,
+                                21.4706,
+                                23.5294,
+                                25.5882,
+                                27.6471,
+                                29.7059,
+                                31.7647,
+                                33.8235,
+                                35.8824,
+                                37.9412,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 주문력",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RumbleFlameThrower",
+            "name": "화염방사기",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_flamespitter.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 열기",
+            "range": [
+                600
+            ],
+            "summary": "럼블이 3초 동안 정면을 향해 원뿔 형태의 공격을 가하며 적에게 불을 붙이고 마법 피해를 입힙니다. 위험 상태일 경우 피해가 증가합니다.",
+            "description": "럼블이 화염방사기를 사용해 3초 동안 50/75/100/125/150 (+105% 주문력) +최대 체력의 6/6.5/7/7.5/8%에 해당하는 마법 피해를 입힙니다. 미니언 공격 시 피해량이 70%로 감소합니다.\n위험 상태: 마법 피해량이 75/112.5/150/187.5/225 (+157.5% 주문력) +최대 체력의 9/9.75/10.5/11.25/12%만큼 증가합니다.\n체력 비례 피해량은 몬스터에게 최대 65–300 (레벨 1–18)의 피해를 입힙니다.",
+            "markup": "럼블이 화염방사기를 사용해 <number of=\"FlamespitterDuration\">3</number>초 동안 <magicDamage><number of=\"FlatDamage\">50/75/100/125/150 (+105% 주문력)</number> +최대 체력의 <number of=\"HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8%</number>에 해당하는 마법 피해</magicDamage>를 입힙니다. 미니언 공격 시 피해량이 <attention><number of=\"MinionMod\" times=\"100\" unit=\"%\">70%</number></attention>로 감소합니다.<br><br><keywordMajor>위험 상태:</keywordMajor> 마법 피해량이 <magicDamage><number of=\"EmpoweredDamage\">75/112.5/150/187.5/225 (+157.5% 주문력)</number> +최대 체력의 <number of=\"EmpoweredHealth\" times=\"100\" unit=\"%\">9/9.75/10.5/11.25/12%</number></magicDamage>만큼 증가합니다.<br><br><rules>체력 비례 피해량은 몬스터에게 최대 <number of=\"MonsterCap\">65–300 (레벨 1–18)</number>의 피해를 입힙니다. </rules>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "최대 체력 %",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BurnDuration": [
+                    0.6
+                ],
+                "DebuffTicks": [
+                    3
+                ],
+                "FlamespitterDuration": [
+                    3
+                ],
+                "HealthDamage": [
+                    0.06,
+                    0.065,
+                    0.07,
+                    0.075,
+                    0.08
+                ],
+                "InitialHeatCost": [
+                    20
+                ],
+                "MinionMod": [
+                    0.7
+                ],
+                "OverheatMulti": [
+                    1.5
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TotalTicks": [
+                    12
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "75/112.5/150/187.5/225 (+157.5% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "157.5% 주문력",
+                            "values": [
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredHealth": {
+                    "text": "9/9.75/10.5/11.25/12%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09,
+                                0.0975,
+                                0.105,
+                                0.1125,
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamage": {
+                    "text": "50/75/100/125/150 (+105% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% 주문력",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "35/52.5/70/87.5/105 (+73.5% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                52.5,
+                                70,
+                                87.5,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "73.5% 주문력",
+                            "values": [
+                                0.735
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "65–300 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                74.9529,
+                                85.3897,
+                                96.3103,
+                                107.715,
+                                119.603,
+                                131.975,
+                                144.831,
+                                158.171,
+                                171.994,
+                                186.301,
+                                201.093,
+                                216.368,
+                                232.126,
+                                248.369,
+                                265.096,
+                                282.306,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RumbleShield",
+            "name": "고철 방패",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_scrapshield.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 열기",
+            "range": [
+                20
+            ],
+            "summary": "럼블이 방어막을 전개하여 피해를 입지 않도록 자신을 보호하고 순간적으로 이동 속도를 높입니다. 위험 상태에서는 방어막의 내구력과 럼블의 이동 속도 증가량이 증가합니다.",
+            "description": "럼블이 방어막을 전개하여 1.5초 동안 25/55/85/115/145 (+30% 주문력) (+4% 최대 체력)의 피해를 흡수하는 보호막을 얻고 1초 동안 이동 속도가 10/15/20/25/30% 증가합니다.\n위험 상태: 37.5/82.5/127.5/172.5/217.5 (+45% 주문력) (+6% 최대 체력)의 피해를 흡수하는 보호막을 얻고 이동 속도가 15/22.5/30/37.5/45% 증가합니다.",
+            "markup": "럼블이 방어막을 전개하여 <number of=\"ShieldDuration\">1.5</number>초 동안 <shield><number of=\"TotalShield\">25/55/85/115/145 (+30% 주문력) (+4% 최대 체력)</number>의 피해를 흡수하는 보호막</shield>을 얻고 <number of=\"MoveSpeedDuration\">1</number>초 동안 이동 속도가 <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></speed> 증가합니다.<br><br><keywordMajor>위험 상태:</keywordMajor> <shield><number of=\"EmpoweredShield\">37.5/82.5/127.5/172.5/217.5 (+45% 주문력) (+6% 최대 체력)</number>의 피해를 흡수하는 보호막</shield>을 얻고 <speed>이동 속도가 <number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">15/22.5/30/37.5/45%</number></speed> 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "보호막 흡수량",
+                    "text": "25/55/85/115/145"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "10/15/20/25/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseShield": [
+                    25,
+                    55,
+                    85,
+                    115,
+                    145
+                ],
+                "HealthShield": [
+                    0.04
+                ],
+                "HeatCost": [
+                    20
+                ],
+                "MoveSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "15/22.5/30/37.5/45%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.225,
+                                0.3,
+                                0.375,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredShield": {
+                    "text": "37.5/82.5/127.5/172.5/217.5 (+45% 주문력) (+6% 최대 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                37.5,
+                                82.5,
+                                127.5,
+                                172.5,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 주문력",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% 최대 체력",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "25/55/85/115/145 (+30% 주문력) (+4% 최대 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                55,
+                                85,
+                                115,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% 최대 체력",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RumbleGrenade",
+            "name": "전기 작살",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_electroharpoon.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 열기",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                6
+            ],
+            "range": [
+                850
+            ],
+            "summary": "럼블이 작살을 발사하여 대상을 감전시키고 마법 피해를 입히면서 이동 속도와 마법 저항력을 감소시킵니다. 럼블은 최대 2개의 작살을 보유할 수 있습니다. 위험 상태일 경우 피해량과 적 둔화율이 증가합니다.",
+            "description": "럼블이 전기 작살을 발사하여 55/80/105/130/155 (+50% 주문력)의 마법 피해를 입히고 2초 동안 15/20/25/30/35% 둔화시키며 4초 동안 마법 저항력을 10/12/14/16/18% 감소시킵니다.\n이미 둔화 상태인 적을 이 스킬로 공격하면 둔화 효과가 30/40/50/60/70%로 증가하며 적의 마법 저항력이 20/24/28/32/36% 감소합니다.\n위험 상태: 82.5/120/157.5/195/232.5 (+75% 주문력)의 마법 피해를 입히고 둔화 효과와 마법 저항력 감소 효과가 50% 증가합니다.",
+            "markup": "럼블이 전기 작살을 발사하여 <magicDamage><number of=\"TotalDamage\">55/80/105/130/155 (+50% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"BaseSlowAmount\" unit=\"%\">15/20/25/30/35%</number> <status>둔화</status>시키며 <number of=\"ShredDuration\">4</number>초 동안 <scaleMR>마법 저항력</scaleMR>을 <number of=\"PercMagicPen\" times=\"100\" unit=\"%\">10/12/14/16/18%</number> 감소시킵니다.<br><br>이미 <status>둔화</status> 상태인 적을 이 스킬로 공격하면 <status>둔화</status> 효과가 <number of=\"EmpoweredSlowAmount\" unit=\"%\">30/40/50/60/70%</number>로 증가하며 적의 <scaleMR>마법 저항력</scaleMR>이 <number of=\"EnhancedMagicPen\" times=\"100\" unit=\"%\">20/24/28/32/36%</number> 감소합니다.<br><br><keywordMajor>위험 상태:</keywordMajor> <magicDamage><number of=\"EmpDamage\">82.5/120/157.5/195/232.5 (+75% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <status>둔화</status> 효과와 <scaleMR>마법 저항력</scaleMR> 감소 효과가 50% 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "둔화",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "마법 저항력 감소",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ],
+                "BaseSlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "EmpoweredSlowAmount": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "EnhancedMagicPen": [
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36
+                ],
+                "FirstCastHeatCost": [
+                    20
+                ],
+                "PercMagicPen": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "SecondCastHeatCost": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "EmpDamage": {
+                    "text": "82.5/120/157.5/195/232.5 (+75% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                82.5,
+                                120,
+                                157.5,
+                                195,
+                                232.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 주문력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/80/105/130/155 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RumbleGrenadeMissile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "RumbleGrenadeMissileDangerZone",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RumbleCarpetBomb",
+            "name": "이퀄라이저 미사일",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                105,
+                80
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                1750
+            ],
+            "summary": "럼블이 로켓을 한꺼번에 발사하여 화염의 벽을 만들면, 해당 지점을 지나는 적은 피해를 입고 속도가 느려집니다.",
+            "description": "럼블이 일직선으로 로켓을 발사하여 4.5초 동안 지속되는 불타는 궤적을 만듭니다. 궤적은 적을 35% 둔화시키고 초당 120/200/280 (+48% 주문력)의 마법 피해를 입힙니다.\n이 스킬을 사용하는 동안 클릭하고 드래그하여 궤적의 방향을 지정할 수 있습니다.",
+            "markup": "럼블이 일직선으로 로켓을 발사하여 <number of=\"TrailDuration\">4.5</number>초 동안 지속되는 불타는 궤적을 만듭니다. 궤적은 적을 <number of=\"SlowAmount\" unit=\"%\">35%</number> <status>둔화</status>시키고 초당 <magicDamage><number of=\"DamagePerSecond\">120/200/280 (+48% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>이 스킬을 사용하는 동안 클릭하고 드래그하여 궤적의 방향을 지정할 수 있습니다.",
+            "levelUp": [
+                {
+                    "name": "초당 피해량",
+                    "text": "120/200/280"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "130/105/80"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    120,
+                    200,
+                    280
+                ],
+                "BurnLingerTime": [
+                    1
+                ],
+                "MaxBurnSeconds": [
+                    5
+                ],
+                "NumMissiles": [
+                    6
+                ],
+                "SlowAmount": [
+                    35
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "120/200/280 (+48% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% 주문력",
+                            "values": [
+                                0.48
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "540/900/1260 (+216% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                540,
+                                900,
+                                1260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "216% 주문력",
+                            "values": [
+                                2.16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RumbleCarpetBombMissile",
+                    "speed": 1600,
+                    "width": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1700
+            ],
+            "displayRange": [
+                1750
+            ],
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "지속 피해",
+        "전투 마법사"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0074
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RumbleBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RumbleCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RumbleBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

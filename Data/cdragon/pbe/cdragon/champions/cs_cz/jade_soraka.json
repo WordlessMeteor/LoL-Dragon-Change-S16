@@ -1,0 +1,580 @@
+{
+    "id": 60016,
+    "alias": "Jade_Soraka",
+    "name": "Soraka",
+    "title": "Dítě hvězd",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60016.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 15.2,
+        "armorPerLevel": 3.8,
+        "attackDamage": 51.8,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.14,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 44.2,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 71,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SorakaPassive",
+            "name": "Posvěcení",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_consecration.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "Zvyšuje okolním spojencům odolnost vůči magii.",
+            "description": "Soraka udělí sobě a okolním spojeneckým šampionům 16 k odolnosti vůči magii.",
+            "markup": "Soraka udělí sobě a okolním spojeneckým šampionům <scaleMR><number of=\"MagicResist\">16</number> k odolnosti vůči magii</scaleMR>.",
+            "values": {
+                "MagicResist": [
+                    16
+                ]
+            },
+            "castRange": [
+                1000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SorakaQ",
+            "name": "Svolání hvězd",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_starcall.png",
+            "ranks": 5,
+            "cooldown": [
+                2.5
+            ],
+            "cost": [
+                20,
+                35,
+                50,
+                65,
+                80
+            ],
+            "costText": "20/35/50/65/80 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Z nebe spadne sprška hvězd, které zasáhnou všechny okolní nepřátele, způsobí jim magické poškození a na krátkou dobu jim sníží odolnost vůči magii.",
+            "description": "Soraka přivolá moc hvězd, která zasáhne všechny okolní nepřátele, způsobí jim 60/85/110/135/160 (+40% SS) bodů magického poškození a na 5 sek. jim sníží odolnost vůči magii o 8/9/10/11/12. Tento efekt se může nasčítat až 10x.",
+            "markup": "Soraka přivolá moc hvězd, která zasáhne všechny okolní nepřátele, způsobí jim <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"DebuffDuration\">5</number> sek. jim sníží <scaleMR>odolnost vůči magii</scaleMR> o <number of=\"Shred\" times=\"-1\">8/9/10/11/12</number>. Tento efekt se může nasčítat až <number of=\"MaxStacks\">10</number>x.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Snížení odolnosti vůči magii",
+                    "text": "8/9/10/11/12"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "20/35/50/65/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DebuffDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "Shred": [
+                    -8,
+                    -9,
+                    -10,
+                    -11,
+                    -12
+                ],
+                "TargetRadius": [
+                    675
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SorakaW",
+            "name": "Požehnání hvězd",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_bless.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                80,
+                110,
+                140,
+                170,
+                200
+            ],
+            "costText": "80/110/140/170/200 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Soraka požehná spojenecké jednotce, čímž jí obnoví zdraví a na chvíli jí zvýší hodnotu brnění.",
+            "description": "Soraka obnoví spojenci 70/140/210/280/350 (+45% SS) zdraví a na 5 sek. mu poskytne 25/50/75/100/125 k brnění.",
+            "markup": "Soraka obnoví spojenci <healing><number of=\"TotalHeal\">70/140/210/280/350 (+45% SS)</number> zdraví</healing> a na <number of=\"BuffDuration\">5</number> sek. mu poskytne <scaleArmor><number of=\"Armour\">25/50/75/100/125</number> k brnění</scaleArmor>.",
+            "levelUp": [
+                {
+                    "name": "Léčení",
+                    "text": "70/140/210/280/350"
+                },
+                {
+                    "name": "Brnění",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "80/110/140/170/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "Armour": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BaseHeal": [
+                    70,
+                    140,
+                    210,
+                    280,
+                    350
+                ],
+                "BuffDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "70/140/210/280/350 (+45% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                140,
+                                210,
+                                280,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SS",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SorakaE",
+            "name": "Nabití",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_wish.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "range": [
+                725
+            ],
+            "summary": "Doplní spojenci manu nebo způsobí poškození nepříteli a na krátkou dobu ho umlčí.",
+            "description": "Sesláním na spojeneckého šampiona mu obnovíš 40/80/120/160/200 many (schopnost nelze seslat na sebe).\nSesláním na nepřítele mu způsobíš 50/100/150/200/250 (+60% SS) bodů magického poškození a na 1.5/1.75/2/2.25/2.5 sek. ho umlčíš.",
+            "markup": "Sesláním na spojeneckého šampiona mu obnovíš <scaleMana><number of=\"Mana\">40/80/120/160/200</number> many</scaleMana> (schopnost nelze seslat na sebe).<br><br>Sesláním na nepřítele mu způsobíš <magicDamage><number of=\"TotalDamage\">50/100/150/200/250 (+60% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"Duration\">1.5/1.75/2/2.25/2.5</number> sek. ho <status>umlčíš</status>.",
+            "levelUp": [
+                {
+                    "name": "Obnovení many",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "Trvání umlčení",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "Damage": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "Duration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "Mana": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/100/150/200/250 (+60% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SorakaR",
+            "name": "Přání",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_purify.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100,
+                175,
+                250
+            ],
+            "costText": "100/175/250 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Soraka naplní své spojence nadějí a okamžitě sobě i všem spojeneckým šampionům doplní zdraví.",
+            "description": "Přivolá posvátné síly, které všem spojeneckým šampionům okamžitě obnoví 200/320/440 (+70% SS) zdraví.",
+            "markup": "<mainText>Přivolá posvátné síly, které všem spojeneckým šampionům okamžitě obnoví <healing><number of=\"HealingCalc\">200/320/440 (+70% SS)</number> zdraví</healing>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Léčení",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "160/145/130"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "100/175/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseHeal": [
+                    200,
+                    320,
+                    440
+                ]
+            },
+            "formulas": {
+                "HealingCalc": {
+                    "text": "200/320/440 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Ochrana spojence",
+        "Omezující efekty"
+    ],
+    "attack": {
+        "castTime": 0.2992,
+        "missileSpeed": 1000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SorakaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SorakaCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SorakaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

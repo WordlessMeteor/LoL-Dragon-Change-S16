@@ -1,0 +1,712 @@
+{
+    "id": 23,
+    "alias": "Tryndamere",
+    "name": "تريندامير",
+    "title": "الملك البربري",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+    "resource": "الفورة",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.8,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.725,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 696,
+        "healthPerLevel": 108,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TryndamerePassive",
+            "name": "فورة القتال",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_passive.png",
+            "ranks": 1,
+            "description": "هجمات تريندامير تمنحه 5 فورات أو 10 فورات مقابل ضربة حرجة، و10 فورات مقابل قتل وحدة. وبعد 8 ثوانٍ من التواجد خارج القتال، يخسر تريندامير 5 فورات كل ثانية.\nوتمنح كل نقطة فورة 0.5% من فرصة الضربة الحرجة.",
+            "markup": "هجمات تريندامير تمنحه <keywordMajor>5 فورات</keywordMajor> أو <keywordMajor>10 فورات</keywordMajor> مقابل ضربة حرجة، و<keywordMajor>10 فورات</keywordMajor> مقابل قتل وحدة. وبعد 8 ثوانٍ من التواجد خارج القتال، يخسر تريندامير <keywordMajor>5 فورات</keywordMajor> كل ثانية.<br><br>وتمنح كل نقطة <keywordMajor>فورة</keywordMajor> <number of=\"PassiveCritConversionTooltip\" unit=\"%\">0.5%</number> من فرصة الضربة الحرجة.",
+            "values": {
+                "CherryFuryModifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveCritConversionTooltip": {
+                    "text": "0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{dc63b617}": {
+                    "text": "0.005",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TryndamereQ",
+            "name": "التعطش للدماء",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "بلا تكاليف",
+            "summary": "يعيش تريندامير على إثارة المعارك، مما يزيد ضرر هجومه مع ازدياد عدد جروحه. يستطيع إلقاء تعويذة تعطش للدماء لاستهلاك فورته وعلاج نفسه.",
+            "description": "تأثير كامن: يتعطش تريندامير للدماء، فيكسب ما يصل إلى 20/35/50/65/80 ضرر هجوم بناءً على مقدار الصحة الناقصة لديه.\nتأثير نشط: يستهلك تريندامير الفورة لديه، مستعيدًا 30/40/50/60/70 (+30% قوة القدرة) إضافةً إلى 0.5/0.95/1.4/1.85/2.3 (+1.2% قوة القدرة) صحة لكل فورة (الحد الأقصى: 30/40/50/60/70 (+30% قوة القدرة) (+50/95/140/185/230% المانا القصوى) (+1.2% قوة القدرة × المانا القصوى)).",
+            "details": "يبلغ ضرر الهجوم الذي المكتسب ذروته عند نسبة 10% من الصحة المتبقية.",
+            "markup": "<spellPassive>تأثير كامن</spellPassive>: يتعطش تريندامير للدماء، فيكسب ما يصل إلى <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> ضرر هجوم</scaleAD> بناءً على مقدار الصحة الناقصة لديه.<br><br><spellActive>تأثير نشط</spellActive>: يستهلك تريندامير <keywordMajor>الفورة</keywordMajor> لديه، مستعيدًا <healing><number of=\"BaseHeal\">30/40/50/60/70 (+30% قوة القدرة)</number> إضافةً إلى <number of=\"HealPerFury\">0.5/0.95/1.4/1.85/2.3 (+1.2% قوة القدرة)</number> صحة لكل فورة (الحد الأقصى: <number of=\"MaximumHeal\">30/40/50/60/70 (+30% قوة القدرة) (+50/95/140/185/230% المانا القصوى) (+1.2% قوة القدرة × المانا القصوى)</number>)</healing>.",
+            "levelUp": [
+                {
+                    "name": "الضرر الأقصى",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "العلاج",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "العلاج لكل فورة",
+                    "text": "0.5/0.95/1.4/1.85/2.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "APRatioPerFury": [
+                    0.012
+                ],
+                "BaseHealing": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BonusHealPerFury": [
+                    0.5,
+                    0.95,
+                    1.4,
+                    1.85,
+                    2.3
+                ],
+                "MaximumBonusAD": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "RemainingHealthThreshold": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "BaseHeal": {
+                    "text": "30/40/50/60/70 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HealPerFury": {
+                    "text": "0.5/0.95/1.4/1.85/2.3 (+1.2% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.2% قوة القدرة",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "MaximumHeal": {
+                    "text": "30/40/50/60/70 (+30% قوة القدرة) (+50/95/140/185/230% المانا القصوى) (+1.2% قوة القدرة × المانا القصوى)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap*mana",
+                            "text": "1.2% قوة القدرة × المانا القصوى",
+                            "values": [
+                                0.012
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "50/95/140/185/230% المانا القصوى",
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "APRatioPerFury": [
+                            0.02
+                        ],
+                        "BaseHealing": [
+                            60,
+                            80,
+                            100,
+                            120,
+                            140
+                        ],
+                        "BonusHealPerFury": [
+                            1,
+                            1.75,
+                            2.5,
+                            3.25,
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHeal": {
+                            "text": "60/80/100/120/140 (+50% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% قوة القدرة",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealPerFury": {
+                            "text": "1/1.75/2.5/3.25/4 (+2% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% قوة القدرة",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaximumHeal": {
+                            "text": "60/80/100/120/140 (+50% قوة القدرة) (+100/175/250/325/400% المانا القصوى) (+2% قوة القدرة × المانا القصوى)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% قوة القدرة",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*mana",
+                                    "text": "2% قوة القدرة × المانا القصوى",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "100/175/250/325/400% المانا القصوى",
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تأثير كامن: يتعطش تريندامير للدماء، فيكسب ما يصل إلى 20/35/50/65/80 ضرر هجوم بناءً على مقدار الصحة الناقصة لديه.\nتأثير نشط: يستهلك تريندامير الفورة لديه، مستعيدًا 60/80/100/120/140 (+50% قوة القدرة) إضافةً إلى 1/1.75/2.5/3.25/4 (+2% قوة القدرة) صحة لكل فورة (الحد الأقصى: 60/80/100/120/140 (+50% قوة القدرة) (+100/175/250/325/400% المانا القصوى) (+2% قوة القدرة × المانا القصوى)).",
+                    "markup": "<spellPassive>تأثير كامن</spellPassive>: يتعطش تريندامير للدماء، فيكسب ما يصل إلى <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> ضرر هجوم</scaleAD> بناءً على مقدار الصحة الناقصة لديه.<br><br><spellActive>تأثير نشط</spellActive>: يستهلك تريندامير <keywordMajor>الفورة</keywordMajor> لديه، مستعيدًا <healing><number of=\"BaseHeal\">60/80/100/120/140 (+50% قوة القدرة)</number> إضافةً إلى <number of=\"HealPerFury\">1/1.75/2.5/3.25/4 (+2% قوة القدرة)</number> صحة لكل فورة (الحد الأقصى: <number of=\"MaximumHeal\">60/80/100/120/140 (+50% قوة القدرة) (+100/175/250/325/400% المانا القصوى) (+2% قوة القدرة × المانا القصوى)</number>)</healing>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TryndamereW",
+            "name": "الصيحة الساخرة",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                850
+            ],
+            "summary": "يطلق تريندامير صرخة مهينة، مما يضائل ضرر هجوم الأبطال المحيطين. كما يبطئ سرعة حركة الأعداء الذين يديرون ظهرهم لتريندامير.",
+            "description": "يطلق تريندامير الإهانات، فيقلص ضرر هجوم الأبطال بمقدار 20/35/50/65/80 لمدة 4ث ويسبب لهم الإبطاء بنسبة 30/35/40/45/50%، بينما يرتعدون منه لمدة 3.25ث.",
+            "markup": "يطلق تريندامير الإهانات، فيقلص ضرر هجوم الأبطال بمقدار <number of=\"ADReduction\" times=\"-1\">20/35/50/65/80</number> لمدة <number of=\"ReductionDuration\">4</number>ث ويسبب لهم <status>الإبطاء</status> بنسبة <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>، بينما يرتعدون منه لمدة <number of=\"SlowDuration\">3.25</number>ث.",
+            "levelUp": [
+                {
+                    "name": "تقليص الضرر المادي",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -35,
+                    -50,
+                    -65,
+                    -80
+                ],
+                "ReductionDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    3.25
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                850
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TryndamereE",
+            "name": "الحزة الدوارة",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                650
+            ],
+            "summary": "يشق تريندامير طريقه نحو وحدة معادية، فيلحق الضرر بالأعداء في طريقه.",
+            "description": "يدور تريندامير عبر أعدائه، فيلحق 80/120/160/200/240 (+80% قوة القدرة) (+100% ضرر الهجوم الإضافي) ضرر مادي ويولد 2 فورة لكل عدو يصيبه، تزداد إلى 5 فورة ضد الأبطال المعادين.\nتتقلص فترة تبريد هذه القدرة لمدة 0.75ث عندما يحقق تريندامير ضربة حرجة، وتتقلص لمدة 1.5ث عند إلحاق ضربة حرجة ببطل.",
+            "markup": "يدور تريندامير عبر أعدائه، فيلحق <physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% قوة القدرة) (+100% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> ويولد <keywordMajor><number of=\"NonChampFuryGain\">2</number> فورة</keywordMajor> لكل عدو يصيبه، تزداد إلى <keywordMajor><number of=\"ChampFuryGain\">5</number> فورة</keywordMajor> ضد الأبطال المعادين.<br><br>تتقلص فترة تبريد هذه القدرة لمدة <number of=\"NonChampCDRefund\">0.75</number>ث عندما يحقق تريندامير ضربة حرجة، وتتقلص لمدة <number of=\"ChampCDRefund\">1.5</number>ث عند إلحاق ضربة حرجة ببطل.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "ChampCDRefund": [
+                    1.5
+                ],
+                "ChampFuryGain": [
+                    5
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "NonChampCDRefund": [
+                    0.75
+                ],
+                "NonChampFuryGain": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% قوة القدرة) (+100% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UndyingRage",
+            "name": "غضب لا يموت",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "بلا تكاليف",
+            "summary": "يصبح تلهف تريندامير للقتال كبيرًا لدرجة يصبح معها عصيًا على الموت، بغض النظر عن مدى خطورة إصاباته.",
+            "description": "يصبح تريندامير منيعًا تمامًا ضد الموت لمدة 5ث، ويرفض خفض صحته دون 30/50/70، ويكسب بشكل فوري 50/75/100 فورة.",
+            "details": "يمكن استخدام هذه القدرة بينما تكون معطلة.",
+            "markup": "يصبح تريندامير منيعًا تمامًا ضد الموت لمدة <number of=\"TryndRDuration\">5</number>ث، ويرفض خفض صحته دون <number of=\"TryndRMinHealth\">30/50/70</number>، ويكسب بشكل فوري <keywordMajor><number of=\"TryndRFuryGain\">50/75/100</number> فورة</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "الصحة الدنيا",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "مكاسب الفورة",
+                    "text": "50/75/100"
+                }
+            ],
+            "values": {
+                "TryndRDuration": [
+                    5
+                ],
+                "TryndRFuryGain": [
+                    50,
+                    75,
+                    100
+                ],
+                "TryndRMinHealth": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "فئة مبارز",
+        "هجوم تلقائي"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01379
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1261 @@
+{
+    "id": 136,
+    "alias": "AurelionSol",
+    "name": "Aurelion Sol",
+    "title": "El Forjador de Estrellas",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 530,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 0,
+        "selectionRadius": 150
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AurelionSolPassive",
+            "name": "Creador cósmico",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolp.png",
+            "ranks": 1,
+            "summary": "Las habilidades de daño de Aurelion Sol cosechan acumulaciones de polvo estelar de sus enemigos, lo que mejora permanentemente cada habilidad.",
+            "description": "Las habilidades de daño de Aurelion Sol reducen a los enemigos a polvo estelar, lo que mejora sus habilidades.\n• El aliento de los dioses: Las cargas infligen un 0.031% por acumulación de daño mágico según la vida máxima.\n• Vuelo astral: Aumenta la distancia en un @f2.1@%.\n• Singularidad: Aumenta la zona en un @f3.1@% y el umbral de ejecución obtiene 0.026 por acumulación adicional.\n• Estrella fugaz y Ocaso celeste: Aumenta la zona en un @f4.1@%.\nAurelion Sol ha conseguido polvo estelar: @f1@",
+            "markup": "Las habilidades de daño de Aurelion Sol reducen a los enemigos a <font color='#3458eb'>polvo estelar</font>, lo que mejora sus habilidades.<li><spellName>El aliento de los dioses</spellName>: Las cargas infligen un <magicDamage><number of=\"QPassiveScaling\" times=\"100\" unit=\"%\">0.031% por acumulación</number> de daño mágico según la vida máxima</magicDamage>.</li><li><spellName>Vuelo astral</spellName>: Aumenta la distancia en un @f2.1@%.</li><li><spellName>Singularidad</spellName>: Aumenta la zona en un @f3.1@% y el umbral de ejecución obtiene <scaleHealth><number of=\"EPassiveScalingExecute\">0.026 por acumulación</number></scaleHealth> adicional.</li><li><spellName>Estrella fugaz y Ocaso celeste</spellName>: Aumenta la zona en un @f4.1@%.</li><br><rules>Aurelion Sol ha conseguido <font color='#3458eb'>polvo estelar</font>: <font color='#3458eb'>@f1@</font></rules>",
+            "values": {
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ]
+            },
+            "formulas": {
+                "EPassiveScalingExecute": {
+                    "text": "0.026 por acumulación",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.026 por acumulación",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteHealthThreshold": {
+                    "text": "5% vida máxima del objetivo (+0.026% vida máxima del objetivo por acumulación)",
+                    "parts": [
+                        {
+                            "by": "stacks*target's health",
+                            "text": "0.026% vida máxima del objetivo por acumulación",
+                            "values": [
+                                0.00026
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "5% vida máxima del objetivo",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QPassiveScaling": {
+                    "text": "0.031% por acumulación",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% por acumulación",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1",
+                "f3.1",
+                "f4.1",
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AurelionSolQ",
+            "name": "El aliento de los dioses",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolq.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 de maná por s",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol canaliza su aliento de dragón durante unos segundos, lo que inflige daño al primer enemigo golpeado y daño reducido a los enemigos cercanos. Cada segundo que el aliento se canalice directamente a un enemigo, infligirá daño adicional, que mejora según la cantidad de polvo estelar conseguido. Esta habilidad otorga polvo estelar si el objetivo es un campeón.",
+            "description": "Aurelion Sol exhala fuego estelar hasta 3.25/3.25/3.25/3.25/9999 s, e inflige 45/60/75/90/105 (+55% PH) de daño mágico por segundo al primer enemigo golpeado y un 50% del daño a los enemigos cercanos.\nCada segundo aliento que se lance al mismo enemigo resulta en una explosión de 60/70/80/90/100 (+30% PH) de daño mágico más un 0.031% por acumulación de daño mágico según la vida máxima. Además, absorbe 2 de polvo estelar si el enemigo es un campeón.",
+            "details": "El alcance de esta habilidad es 750–920 (Nivel 1–18).\nCancelar esta habilidad a los 0,25 s de lanzarla hará que se bloquee durante 1 s.\nCoste de maná mínimo de 30/35/40/45/50 por lanzamiento.\nEl daño porcentual inflige un máximo de 300 de daño mágico contra monstruos de la jungla.",
+            "markup": "Aurelion Sol exhala fuego estelar hasta <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> s, e inflige <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% PH)</number> de daño mágico</magicDamage> por segundo al primer enemigo golpeado y un <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> del daño a los enemigos cercanos.<br><br>Cada segundo aliento que se lance al mismo enemigo resulta en una explosión de <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% PH)</number> de daño mágico</magicDamage> más un <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% por acumulación</number> de daño mágico según la vida máxima</magicDamage>. Además, absorbe <font color='#3458eb'><number of=\"QMassStolen\">2</number> de polvo estelar</font> si el enemigo es un campeón.",
+            "levelUp": [
+                {
+                    "name": "Coste de Maná",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Daño por segundo",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Daño explosivo",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Duración máxima de la canalización",
+                    "text": "3.25/3.25/3.25/3.25/9999"
+                }
+            ],
+            "values": {
+                "AOEModifier": [
+                    0.5
+                ],
+                "APPerSecond": [
+                    0.55
+                ],
+                "AngularDegreesPerSec": [
+                    180
+                ],
+                "BeamSegments": [
+                    6
+                ],
+                "BeamWidth": [
+                    140
+                ],
+                "BurstAPRatio": [
+                    0.3
+                ],
+                "BurstAfter": [
+                    1
+                ],
+                "DistancePerMass": [
+                    0.375
+                ],
+                "ManaCostPerSecond": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MaxChannelDuration": [
+                    3.25,
+                    3.25,
+                    3.25,
+                    3.25,
+                    9999
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "QMassStolen": [
+                    2
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ],
+                "RankBurstDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "RankDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "WProcCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BurstBonusTrueDamageToChamps": {
+                    "text": "0.031% por acumulación",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% por acumulación",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                },
+                "BurstDamage": {
+                    "text": "60/70/80/90/100 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "45/60/75/90/105 (+55% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "description": "Aurelion Sol exhala fuego estelar hasta 3.25/3.25/3.25/3.25/9999 s, e inflige 45/60/75/90/105 (+55% PH) de daño mágico por segundo al primer enemigo golpeado y un 50% del daño a los enemigos cercanos.\nCada segundo aliento que se lance al mismo enemigo resulta en una explosión de 60/70/80/90/100 (+30% PH) de daño mágico más un 0.031% por acumulación de daño mágico según la vida máxima. Además, absorbe 4 de polvo estelar si el enemigo es un campeón.",
+                    "markup": "Aurelion Sol exhala fuego estelar hasta <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> s, e inflige <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% PH)</number> de daño mágico</magicDamage> por segundo al primer enemigo golpeado y un <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> del daño a los enemigos cercanos.<br><br>Cada segundo aliento que se lance al mismo enemigo resulta en una explosión de <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% PH)</number> de daño mágico</magicDamage> más un <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% por acumulación</number> de daño mágico según la vida máxima</magicDamage>. Además, absorbe <font color='#3458eb'><number of=\"QMassStolen\">4</number> de polvo estelar</font> si el enemigo es un campeón."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APPerSecond": [
+                            0.6
+                        ],
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecond": {
+                            "text": "45/60/75/90/105 (+60% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Aurelion Sol exhala fuego estelar hasta 3.25/3.25/3.25/3.25/9999 s, e inflige 45/60/75/90/105 (+60% PH) de daño mágico por segundo al primer enemigo golpeado y un 50% del daño a los enemigos cercanos.\nCada segundo aliento que se lance al mismo enemigo resulta en una explosión de 60/70/80/90/100 (+30% PH) de daño mágico más un 0.031% por acumulación de daño mágico según la vida máxima. Además, absorbe 4 de polvo estelar si el enemigo es un campeón.",
+                    "markup": "Aurelion Sol exhala fuego estelar hasta <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> s, e inflige <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+60% PH)</number> de daño mágico</magicDamage> por segundo al primer enemigo golpeado y un <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> del daño a los enemigos cercanos.<br><br>Cada segundo aliento que se lance al mismo enemigo resulta en una explosión de <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% PH)</number> de daño mágico</magicDamage> más un <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% por acumulación</number> de daño mágico según la vida máxima</magicDamage>. Además, absorbe <font color='#3458eb'><number of=\"QMassStolen\">4</number> de polvo estelar</font> si el enemigo es un campeón."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3.25
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AurelionSolW",
+            "name": "Vuelo astral",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolw1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "range": [
+                1500
+            ],
+            "summary": "Aurelion Sol sobrevuela el terreno en la dirección indicada. En este estado, puede lanzar otras habilidades. El aliento de los dioses ya no tiene enfriamiento, la puede canalizar sin límite de tiempo e inflige daño adicional mientras vuela.\nEl enfriamiento restante de Vuelo astral se reduce cada vez que muere un campeón tras recibir daño de Aurelion Sol.\nEl polvo estelar aumenta el alcance máximo de Vuelo astral.",
+            "description": "Aurelion Sol vuela en una dirección. Mientras vuela, El aliento de los dioses no tiene enfriamiento ni tiempo de canalización máximo, y el daño fijo aumenta en un 8/9/10/11/12%.\nLas asistencias o asesinatos de campeones en un periodo de 3 s tras infligirles daño devuelven un 90% del enfriamiento de esta habilidad.\nReactivación: Acaba el vuelo antes.",
+            "details": "Lanzar El aliento de los dioses mientras vuela reduce la velocidad de vuelo un 50%.\nLa velocidad del vuelo es 340 (+100% velocidad de movimiento).",
+            "markup": "Aurelion Sol vuela en una dirección. Mientras vuela, <spellName>El aliento de los dioses</spellName> no tiene enfriamiento ni tiempo de canalización máximo, y el daño fijo aumenta en un <number of=\"TrueDamageBonus\" times=\"100\" unit=\"%\">8/9/10/11/12%</number>.<br><br>Las asistencias o asesinatos de campeones en un periodo de <number of=\"ResetWindow\">3</number> s tras infligirles daño devuelven un <number of=\"TooltipTakedownCooldownMultiplier\" unit=\"%\">90%</number> del enfriamiento de esta habilidad.<br><br><recast>Reactivación:</recast> Acaba el vuelo antes.",
+            "levelUp": [
+                {
+                    "name": "Porcentaje de daño mágico adicional",
+                    "text": "8/9/10/11/12%"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "BaseCruiseMS": [
+                    340
+                ],
+                "BaseMS": [
+                    340
+                ],
+                "CD": [
+                    22,
+                    20.5,
+                    19,
+                    17.5,
+                    16
+                ],
+                "DistancePerMass": [
+                    7.5
+                ],
+                "FakeCastTime": [
+                    0.375
+                ],
+                "OverrideECastRange": [
+                    1100
+                ],
+                "ResetWindow": [
+                    3
+                ],
+                "TakedownCooldownMultiplier": [
+                    0.1
+                ],
+                "TooltipTakedownCooldownMultiplier": [
+                    90
+                ],
+                "TrueDamageBonus": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "340 (+100% velocidad de movimiento)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% velocidad de movimiento",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{70212d39}": {
+                    "text": "170 (+50% velocidad de movimiento)",
+                    "parts": [
+                        {
+                            "values": [
+                                170
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "50% velocidad de movimiento",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{e3ddb2ca}": {
+                    "text": "0.8–1.2 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.823529,
+                                0.847059,
+                                0.870588,
+                                0.894118,
+                                0.917647,
+                                0.941176,
+                                0.964706,
+                                0.988235,
+                                1.01176,
+                                1.03529,
+                                1.05882,
+                                1.08235,
+                                1.10588,
+                                1.12941,
+                                1.15294,
+                                1.17647,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{ffd78035}": {
+                    "text": "340 (+100% velocidad de movimiento)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% velocidad de movimiento",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.375,
+            "castRange": [
+                1500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AurelionSolE",
+            "name": "Singularidad",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsole.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Maná",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol invoca un agujero negro, lo que inflige daño a los enemigos y los atrae lentamente hacia su centro. Esta habilidad otorga polvo estelar cada vez que muere un enemigo en el agujero negro y por cada segundo que haya un campeón enemigo en su interior. El centro del agujero negro ejecuta a los enemigos que estén por debajo de cierto porcentaje de su vida máxima. El polvo estelar aumenta la zona de Singularidad y el umbral de ejecución.",
+            "description": "Aurelion Sol invoca un agujero negro que inflige 10/16/22/28/34 (+12/13/14/15/16% PH) de daño mágico por segundo y arrastra a los enemigos hacia el centro durante 5 s. Los enemigos que estén en el centro y tengan menos del 5% (+0.026% por acumulación) de su vida máxima mueren al instante.\nEl agujero negro absorbe polvo estelar por cada segundo que haya un campeón enemigo en su interior y cuando los enemigos mueren en él.",
+            "details": "El alcance de lanzamiento de esta habilidad es 750–920 (Nivel 1–18).\nLos súbditos de las calles y los monstruos de la jungla tienen 0 de velocidad de movimiento en su interior.\nNo ejecuta a monstruos épicos.\nAbsorbe 1 de polvo estelar de campeones por segundo.\nAbsorbe polvo estelar de las unidades que mueren en el agujero negro:\n• Campeones: 2 de polvo estelar\n• Monstruos épicos: 2 de polvo estelar\n• Monstruos gigantes: 2 de polvo estelar\n• Súbditos de asedio: 2 de polvo estelar\n• Súbditos y monstruos pequeños: 1 de polvo estelar",
+            "markup": "Aurelion Sol invoca un agujero negro que inflige <magicDamage><number of=\"DamagePerSecond\">10/16/22/28/34 (+12/13/14/15/16% PH)</number> de daño mágico</magicDamage> por segundo y <status>arrastra</status> a los enemigos hacia el centro durante <number of=\"Duration\">5</number> s. Los enemigos que estén en el centro y tengan menos del <scaleHealth><number of=\"CurrentExecutionThreshold\" unit=\"%\">5% (+0.026% por acumulación)</number> de su vida máxima</scaleHealth> mueren al instante.<br><br>El agujero negro absorbe <font color='#3458eb'>polvo estelar</font> por cada segundo que haya un campeón enemigo en su interior y cuando los enemigos mueren en él.",
+            "levelUp": [
+                {
+                    "name": "Daño por segundo",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "Relación de PH total",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ChampionCountBonus": [
+                    2
+                ],
+                "ChampionMassPerSecond": [
+                    1
+                ],
+                "DamageAPRatioTT": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageperSecondAPRatio": [
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15,
+                    0.16
+                ],
+                "Duration": [
+                    5
+                ],
+                "EpicMonsterCountBonus": [
+                    2
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "GravityIncPerBreakpoint": [
+                    0
+                ],
+                "GrowthBreakPoint": [
+                    1
+                ],
+                "InnerRadiusAreaPerStack": [
+                    180
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "LargeMinionCountBonus": [
+                    2
+                ],
+                "LargeMonsterCountBonus": [
+                    2
+                ],
+                "MinionMassDeath": [
+                    1
+                ],
+                "NonChampGravity": [
+                    300
+                ],
+                "OuterRadiusAreaPerStack": [
+                    900
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "StartingGravity": [
+                    150
+                ],
+                "StartingInnerRadius": [
+                    120
+                ],
+                "StartingRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "CurrentExecutionThreshold": {
+                    "text": "5 (+0.026 por acumulación)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.026 por acumulación",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "10/16/22/28/34 (+12/13/14/15/16% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                16,
+                                22,
+                                28,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12/13/14/15/16% PH",
+                            "values": [
+                                0.12,
+                                0.13,
+                                0.14,
+                                0.15,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                },
+                "{57c521f0}": {
+                    "text": "150",
+                    "parts": [
+                        {
+                            "values": [
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{5dfac189}": {
+                    "text": "75625 (+286.48 por acumulación)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 por acumulación",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                },
+                "{7741d788}": {
+                    "text": "120/130/140/150 (Nivel 1/6/7/8)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                120,
+                                120,
+                                120,
+                                120,
+                                130,
+                                140,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{94f76880}": {
+                    "text": "15125 (+57.3 por acumulación)",
+                    "parts": [
+                        {
+                            "values": [
+                                15125
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "57.3 por acumulación",
+                            "values": [
+                                57.2958
+                            ]
+                        }
+                    ]
+                },
+                "{b0a79c98}": {
+                    "text": "275 (+1 por acumulación)",
+                    "parts": [
+                        {
+                            "values": [
+                                275
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 por acumulación",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "ChampionCountBonus": [
+                            4
+                        ],
+                        "ChampionMassPerSecond": [
+                            2
+                        ],
+                        "LargeMinionCountBonus": [
+                            4
+                        ],
+                        "LargeMonsterCountBonus": [
+                            4
+                        ],
+                        "MinionMassDeath": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.2,
+            "missiles": [
+                {
+                    "spell": "AurelionSolE",
+                    "speed": 2500000,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AurelionSolR",
+            "name": "Estrella fugaz / Ocaso celeste",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolr1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1250
+            ],
+            "summary": "Estrella fugaz: Aurelion Sol provoca que una estrella se estampe contra el suelo. Este impacto inflige daño mágico y aturde a los enemigos. Además, otorga polvo estelar por cada campeón golpeado. Al conseguir polvo estelar suficiente, transforma la siguiente Estrella fugaz de Aurelion Sol en Ocaso celeste.\nOcaso celeste: Aurelion Sol lanza una gigantesca estrella con un área de impacto aumentada, potencia el daño infligido y lanza a los enemigos por los aires, en lugar de aturdirlos. Después, emite una enorme onda de choque desde los bordes del área de impacto, lo que inflige daño y ralentiza a los campeones golpeados. El polvo estelar aumenta el área de impacto de Estrella fugaz y Ocaso celeste.",
+            "description": "Aurelion Sol toma una estrella desde el cielo y la lanza contra la tierra, lo que inflige 150/250/350 (+75% PH) de daño mágico, aturde a los enemigos durante 1 s y absorbe 5 de polvo estelar por cada campeón golpeado.\nAl conseguir 75 de polvo estelar, se transforma Estrella fugaz en Ocaso celeste.\nOcaso celeste: Aurelion Sol arrastra toda una constelación de furia del cosmos, lo que inflige 187.5/312.5/437.5 (+93.75% PH) de daño mágico en una zona más amplia, lanza por los aires a los enemigos golpeados durante 1 s y libera una onda de choque enorme que inflige 135/225/315 (+67.5% PH) de daño mágico a campeones y monstruos épicos, además de ralentizar a los enemigos golpeados un 50% durante 1 s.",
+            "details": "Polvo estelar conseguido de Ocaso celeste: @f1@/75.",
+            "markup": "Aurelion Sol toma una estrella desde el cielo y la lanza contra la tierra, lo que inflige <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% PH)</number> de daño mágico</magicDamage>, <status>aturde</status> a los enemigos durante <number of=\"StunDuration\">1</number> s y absorbe <font color='#3458eb'><number of=\"MassStolen\">5</number> de polvo estelar</font> por cada campeón golpeado.<br><br>Al conseguir <font color='#3458eb'><number of=\"CalamityStacks\">75</number> de polvo estelar</font>, se transforma <spellName>Estrella fugaz</spellName> en <spellName>Ocaso celeste</spellName>.<br><br><spellName>Ocaso celeste</spellName>: Aurelion Sol arrastra toda una constelación de furia del cosmos, lo que inflige <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% PH)</number> de daño mágico</magicDamage> en una zona más amplia, <status>lanza por los aires</status> a los enemigos golpeados durante <number of=\"StunDuration\">1</number> s y libera una onda de choque enorme que inflige <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% PH)</number> de daño mágico</magicDamage> a campeones y monstruos épicos, además de <status>ralentizar</status> a los enemigos golpeados un <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> durante 1 s.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Daño",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Daño potenciado",
+                    "text": "187.5/312.5/437.5"
+                },
+                {
+                    "name": "Daño de Onda de choque",
+                    "text": "135/225/315"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "AreaPerPassiveStack": [
+                    900
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "CalamitySizeBonus": [
+                    2
+                ],
+                "CalamityStacks": [
+                    75
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "MassStolen": [
+                    5
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "R2DamageRatio": [
+                    1.25
+                ],
+                "ShockwaveDamageRatio": [
+                    0.9
+                ],
+                "ShockwaveSlow": [
+                    0.5
+                ],
+                "SkiesDescendStartingRadius": [
+                    550
+                ],
+                "StartingRadius": [
+                    275
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "150/250/350 (+75% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "R2Damage": {
+                    "text": "187.5/312.5/437.5 (+93.75% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                187.5,
+                                312.5,
+                                437.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "93.75% PH",
+                            "values": [
+                                0.9375
+                            ]
+                        }
+                    ]
+                },
+                "ShockwaveDamage": {
+                    "text": "135/225/315 (+67.5% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                225,
+                                315
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "67.5% PH",
+                            "values": [
+                                0.675
+                            ]
+                        }
+                    ]
+                },
+                "{1d7ce9ef}": {
+                    "text": "75625 (+286.48 por acumulación)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 por acumulación",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "MassStolen": [
+                            10
+                        ]
+                    },
+                    "description": "Aurelion Sol toma una estrella desde el cielo y la lanza contra la tierra, lo que inflige 150/250/350 (+75% PH) de daño mágico, aturde a los enemigos durante 1 s y absorbe 10 de polvo estelar por cada campeón golpeado.\nAl conseguir 75 de polvo estelar, se transforma Estrella fugaz en Ocaso celeste.\nOcaso celeste: Aurelion Sol arrastra toda una constelación de furia del cosmos, lo que inflige 187.5/312.5/437.5 (+93.75% PH) de daño mágico en una zona más amplia, lanza por los aires a los enemigos golpeados durante 1 s y libera una onda de choque enorme que inflige 135/225/315 (+67.5% PH) de daño mágico a campeones y monstruos épicos, además de ralentizar a los enemigos golpeados un 50% durante 1 s.",
+                    "markup": "Aurelion Sol toma una estrella desde el cielo y la lanza contra la tierra, lo que inflige <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% PH)</number> de daño mágico</magicDamage>, <status>aturde</status> a los enemigos durante <number of=\"StunDuration\">1</number> s y absorbe <font color='#3458eb'><number of=\"MassStolen\">10</number> de polvo estelar</font> por cada campeón golpeado.<br><br>Al conseguir <font color='#3458eb'><number of=\"CalamityStacks\">75</number> de polvo estelar</font>, se transforma <spellName>Estrella fugaz</spellName> en <spellName>Ocaso celeste</spellName>.<br><br><spellName>Ocaso celeste</spellName>: Aurelion Sol arrastra toda una constelación de furia del cosmos, lo que inflige <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% PH)</number> de daño mágico</magicDamage> en una zona más amplia, <status>lanza por los aires</status> a los enemigos golpeados durante <number of=\"StunDuration\">1</number> s y libera una onda de choque enorme que inflige <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% PH)</number> de daño mágico</magicDamage> a campeones y monstruos épicos, además de <status>ralentizar</status> a los enemigos golpeados un <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> durante 1 s."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AurelionSolR",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2Missile",
+                    "movement": "time",
+                    "travelTime": 2,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2SFXMissile",
+                    "movement": "time",
+                    "travelTime": 3,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolRMissile",
+                    "movement": "time",
+                    "travelTime": 1.25,
+                    "castRange": [
+                        400000
+                    ]
+                }
+            ],
+            "castRange": [
+                1250
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hipercarry",
+        "Área de efecto"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00883
+        }
+    ],
+    "attack": {
+        "castTime": 0.24533333,
+        "missileSpeed": 4000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AurelionSolBasicAttack",
+            "probability": 1,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        },
+        {
+            "kind": "critical",
+            "spell": "AurelionSolCritAttack",
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

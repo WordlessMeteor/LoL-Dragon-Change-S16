@@ -1,0 +1,866 @@
+{
+    "id": 58,
+    "alias": "Renekton",
+    "name": "Renekton",
+    "title": "Đồ Tể Sa Mạc",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/58.png",
+    "resource": "Nộ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.15,
+        "attackRange": 125,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 660,
+        "healthPerLevel": 111,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenektonPredator",
+            "name": "Đế Chế Cuồng Nộ",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_passive.png",
+            "ranks": 1,
+            "summary": "Đòn đánh của Renekton sẽ tăng Nộ, tăng mạnh khi thấp máu. Điểm Nộ có thể cường hóa kỹ năng và cho thêm hiệu ứng mạnh mẽ.",
+            "description": "Renekton tăng 5 Nộ với mỗi Đòn đánh. Khi có trên 50 Nộ, Kỹ năng tiếp theo sẽ tiêu hao lượng tài nguyên này để cường hóa. Nộ sẽ giảm dần khi thoát khỏi giao tranh.\nNếu Renekton còn ít hơn 50% Máu, Nộ nhận vào sẽ được tăng 50%.",
+            "markup": "Renekton tăng <keywordMajor><number of=\"FuryPerAttack\">5</number> Nộ</keywordMajor> với mỗi Đòn đánh. Khi có trên <keywordMajor><number of=\"FuryCost\">50</number> Nộ</keywordMajor>, Kỹ năng tiếp theo sẽ tiêu hao lượng tài nguyên này để cường hóa. <keywordMajor>Nộ</keywordMajor> sẽ giảm dần khi thoát khỏi giao tranh.<br><br>Nếu Renekton còn ít hơn <number of=\"LowHealthPercentThreshold\" times=\"100\" unit=\"%\">50%</number> Máu, <keywordMajor>Nộ</keywordMajor> nhận vào sẽ được tăng <number of=\"FuryIncreasePercent\" times=\"100\" unit=\"%\">50%</number>.",
+            "values": {
+                "FuryCost": [
+                    50
+                ],
+                "FuryIncreasePercent": [
+                    0.5
+                ],
+                "FuryPerAttack": [
+                    5
+                ],
+                "InCombatDuration": [
+                    12
+                ],
+                "LowHealthPercentThreshold": [
+                    0.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RenektonCleave",
+            "name": "Vũ Điệu Cá Sấu",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                325
+            ],
+            "summary": "Renekton vung vũ khí của hắn, gây sát thương vật lí mức độ vừa phải lên các mục tiêu xung quanh và hồi cho hắn một lượng máu nhỏ dựa trên lượng sát thương đã gây ra. Nếu hắn có trên 50 Nộ, sát thương và lượng máu hồi sẽ tăng lên.",
+            "description": "Renekton xoay đao, gây 60/90/120/150/180 (+100% SMCK cộng thêm) sát thương vật lý và hồi lại 2/3/4/5/6 (+2% SMCK cộng thêm) Máu với mỗi mục tiêu không phải tướng và 12/20/28/36/44 (+17% SMCK cộng thêm) với mỗi tướng địch trúng chiêu. Hắn đồng thời nhận được 2.5 Nộ với mỗi mục tiêu không phải tướng và 10 Nộ với mỗi tướng trúng chiêu.\nCường Hóa Nộ: Sát thương tăng thành 90/135/180/225/270 (+140% SMCK cộng thêm) sát thương vật lý và hồi lại 6/9/12/15/18 (+6% SMCK cộng thêm) Máu với mỗi mục tiêu không phải tướng và 36/60/84/108/132 (+51% SMCK cộng thêm) Máu với mỗi tướng địch trúng chiêu. Không cho thêm Nộ.",
+            "details": "Tối đa 30 Nộ mỗi lần thi triển.\nHồi tối đa 50/75/100/125/150 Máu với kỹ năng cơ bản.\nHồi tối đa 200/300/400/500/600 Máu với kỹ năng cường hóa.",
+            "markup": "Renekton xoay đao, gây <physicalDamage><number of=\"BasicDamage\">60/90/120/150/180 (+100% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và hồi lại <healing><number of=\"NonChampHealing\">2/3/4/5/6 (+2% SMCK cộng thêm)</number> Máu</healing> với mỗi mục tiêu không phải tướng và <healing><number of=\"ChampHealing\">12/20/28/36/44 (+17% SMCK cộng thêm)</number></healing> với mỗi tướng địch trúng chiêu. Hắn đồng thời nhận được <keywordMajor><number of=\"MinionFuryGain\">2.5</number> Nộ</keywordMajor> với mỗi mục tiêu không phải tướng và <keywordMajor><number of=\"ChampionFuryGain\">10</number> Nộ</keywordMajor> với mỗi tướng trúng chiêu.<br><br><keywordMajor>Cường Hóa Nộ:</keywordMajor> Sát thương tăng thành <physicalDamage><number of=\"EmpDamage\">90/135/180/225/270 (+140% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và hồi lại <healing><number of=\"EmpNonChampHealing\">6/9/12/15/18 (+6% SMCK cộng thêm)</number> Máu</healing> với mỗi mục tiêu không phải tướng và <healing><number of=\"EmpChampHealing\">36/60/84/108/132 (+51% SMCK cộng thêm)</number> Máu</healing> với mỗi tướng địch trúng chiêu. Không cho thêm <keywordMajor>Nộ</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Hồi Máu Mỗi Tướng",
+                    "text": "12/20/28/36/44"
+                },
+                {
+                    "name": "Hồi Máu Mỗi Mục Tiêu Không Phải Tướng",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Hồi Máu Tối Đa",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BaseMinionHeal": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "BasicHealCap": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampHeal": [
+                    12,
+                    20,
+                    28,
+                    36,
+                    44
+                ],
+                "ChampionFuryGain": [
+                    10
+                ],
+                "ChampionHealADRatio": [
+                    0.17
+                ],
+                "EmpoweredADRatio": [
+                    1.4
+                ],
+                "EmpoweredBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ],
+                "EmpoweredHealCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600
+                ],
+                "EmpoweredHealMultiplier": [
+                    3
+                ],
+                "FuryGainCap": [
+                    30
+                ],
+                "MinionFuryGain": [
+                    2.5
+                ],
+                "MinionHealADRatio": [
+                    0.02
+                ],
+                "Range": [
+                    400
+                ],
+                "UltimateRangeMod": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "60/90/120/150/180 (+100% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ChampHealing": {
+                    "text": "12/20/28/36/44 (+17% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                20,
+                                28,
+                                36,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "17% SMCK cộng thêm",
+                            "values": [
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "EmpChampHealing": {
+                    "text": "36/60/84/108/132 (+51% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                60,
+                                84,
+                                108,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "51% SMCK cộng thêm",
+                            "values": [
+                                0.51
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "90/135/180/225/270 (+140% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% SMCK cộng thêm",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "EmpNonChampHealing": {
+                    "text": "6/9/12/15/18 (+6% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                9,
+                                12,
+                                15,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "6% SMCK cộng thêm",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "NonChampHealing": {
+                    "text": "2/3/4/5/6 (+2% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% SMCK cộng thêm",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenektonPreExecute",
+            "name": "Kẻ Săn Mồi Tàn Nhẫn",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_w.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                300
+            ],
+            "summary": "Renekton chém vào mục tiêu 2 nhát, gây sát thương vật lí mức độ vừa phải và làm choáng nạn nhân trong 0.75 giây. Nếu Renekton có trên 50 Nộ, hắn chém vào mục tiêu 3 nhát, phá lá chắn trên mục tiêu, gây sát thương vật lí mạnh hơn và làm choáng nạn nhân trong 1.5 giây.",
+            "description": "Đòn đánh kế tiếp của Renekton sẽ chém hai lần, Làm Choáng trong 0.75 giây và gây tổng cộng 10/40/70/100/130 (+150% SMCK) sát thương vật lý. Đánh trúng tướng sẽ cho thêm 10 Nộ.\nCường Hóa Nộ: Renekton sẽ chém 3 lần, phá hủy Lá Chắn trước khi gây 15/60/105/150/195 (+225% SMCK) sát thương vật lý và Làm Choáng trong 1.5 giây. Không cho thêm Nộ.",
+            "details": "Mỗi Đòn Đánh đều gây hiệu ứng trên đòn đánh riêng biệt.\nKhông vỡ khiên trên quái.",
+            "markup": "Đòn đánh kế tiếp của Renekton sẽ chém hai lần, <status>Làm Choáng</status> trong <number of=\"StunDuration\">0.75</number> giây và gây tổng cộng <physicalDamage><number of=\"BasicTotalDamage\">10/40/70/100/130 (+150% SMCK)</number> sát thương vật lý</physicalDamage>. Đánh trúng tướng sẽ cho thêm <keywordMajor><number of=\"BonusFuryVsChamps\">10</number> Nộ</keywordMajor>.<br><br><keywordMajor>Cường Hóa Nộ</keywordMajor>: Renekton sẽ chém 3 lần, phá hủy <shield>Lá Chắn</shield> trước khi gây <physicalDamage><number of=\"EmpTotalDamage\">15/60/105/150/195 (+225% SMCK)</number> sát thương vật lý</physicalDamage> và <status>Làm Choáng</status> trong <number of=\"EnragedStunDuration\">1.5</number> giây. Không cho thêm <keywordMajor>Nộ</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Sát thương Cường hóa",
+                    "text": "15/60/105/150/195"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "BaseDamagePerHit": [
+                    5,
+                    20,
+                    35,
+                    50,
+                    65
+                ],
+                "BonusFuryVsChamps": [
+                    10
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "EnragedStunDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    0.75
+                ],
+                "TotalADPerHit": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "BasicTotalDamage": {
+                    "text": "10/40/70/100/130 (+150% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% SMCK",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "EmpTotalDamage": {
+                    "text": "15/60/105/150/195 (+225% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                60,
+                                105,
+                                150,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "225% SMCK",
+                            "values": [
+                                2.25
+                            ]
+                        }
+                    ]
+                },
+                "HitDamage": {
+                    "text": "5/20/35/50/65 (+75% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                20,
+                                35,
+                                50,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% SMCK",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenektonSliceAndDice",
+            "name": "Cắt và Xắt",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                450
+            ],
+            "summary": "Renekton lao tới, gây sát thương lên các đơn vị trên đường đi. Khi được tăng cường sức mạnh, Renekton gây thêm sát thương và giảm giáp đơn vị bị trúng đòn.",
+            "description": "Renekton lướt tới, gây 40/70/100/130/160 (+90% SMCK cộng thêm) sát thương vật lý. Hắn nhận được 2 Nộ với mỗi mục tiêu không phải tướng và 10 Nộ với mỗi tướng trúng chiêu. Lướt trúng ít nhất một kẻ địch cho phép Renekton Tái Kích Hoạt kỹ năng này một lần nữa trong 4 giây.\nCường Hóa Nộ: Cú lướt khi Tái Kích Hoạt sẽ gây 70/115/160/205/250 (+135% SMCK cộng thêm) sát thương vật lý và giảm 25/27.5/30/32.5/35% Giáp của mục tiêu trong 4 giây. Không cho thêm Nộ.",
+            "details": "Tối đa 30 Nộ mỗi lần tung chiêu.",
+            "markup": "Renekton lướt tới, gây <physicalDamage><number of=\"BasicDamage\">40/70/100/130/160 (+90% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>. Hắn nhận được <keywordMajor><number of=\"MinionRageGeneration\">2</number> Nộ</keywordMajor> với mỗi mục tiêu không phải tướng và <keywordMajor><number of=\"ChampionRageGeneration\">10</number> Nộ</keywordMajor> với mỗi tướng trúng chiêu. Lướt trúng ít nhất một kẻ địch cho phép Renekton <recast>Tái Kích Hoạt</recast> kỹ năng này một lần nữa trong <number of=\"DiceTimer\">4</number> giây. <br><br><keywordMajor>Cường Hóa Nộ</keywordMajor>: Cú lướt khi <recast>Tái Kích Hoạt</recast> sẽ gây <physicalDamage><number of=\"EmpDamage\">70/115/160/205/250 (+135% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và giảm <scaleArmor><number of=\"EnragedArmorShred\" unit=\"%\">25/27.5/30/32.5/35%</number> Giáp</scaleArmor> của mục tiêu trong <number of=\"ShredTimer\">4</number> giây. Không cho thêm <keywordMajor>Nộ</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Sát thương Cường hóa",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "% Giáp giảm đi",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "ChampionRageGeneration": [
+                    10
+                ],
+                "DiceTimer": [
+                    4
+                ],
+                "EnragedADRatio": [
+                    1.35
+                ],
+                "EnragedArmorShred": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "EnragedBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "FuryMax": [
+                    30
+                ],
+                "MinionRageGeneration": [
+                    2
+                ],
+                "ShredTimer": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "40/70/100/130/160 (+90% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% SMCK cộng thêm",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "750 (+100% Tốc Độ Di Chuyển)",
+                    "parts": [
+                        {
+                            "values": [
+                                750
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Tốc Độ Di Chuyển",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "70/115/160/205/250 (+135% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% SMCK cộng thêm",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenektonReignOfTheTyrant",
+            "name": "Thần Cá Sấu",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                20
+            ],
+            "summary": "Renekton hóa thành Khổng lồ, tăng thêm Máu và gây sát thương lên các kẻ địch quanh hắn. Khi đang trong dạng này, Renekton được gia tăng Nộ theo thời gian.",
+            "description": "Renekton sử dụng năng lượng bóng tối bao bọc cơ thể trong 15 giây, nhận 300/500/700 Máu tối đa và 20 Nộ. Khi kích hoạt, hắn gây 60/150/240 (+10% SMPT) (+10% SMCK cộng thêm) sát thương phép và nhận 5 Nộ mỗi giây.",
+            "markup": "Renekton sử dụng năng lượng bóng tối bao bọc cơ thể trong <number of=\"BuffDuration\">15</number> giây, nhận <healing><number of=\"HealthGain\">300/500/700</number> Máu tối đa</healing> và <keywordMajor><number of=\"FuryOnCast\">20</number> Nộ</keywordMajor>. Khi kích hoạt, hắn gây <magicDamage><number of=\"TotalDamagePerSecond\">60/150/240 (+10% SMPT) (+10% SMCK cộng thêm)</number> sát thương phép</magicDamage> và nhận <keywordMajor><number of=\"FuryPerSecond\">5</number> Nộ</keywordMajor> mỗi giây.",
+            "levelUp": [
+                {
+                    "name": "Máu Cộng Thêm",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "Sát thương mỗi giây",
+                    "text": "60/150/240"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AuraDamagePerSecond": [
+                    60,
+                    150,
+                    240
+                ],
+                "BuffDuration": [
+                    15
+                ],
+                "FuryOnCast": [
+                    20
+                ],
+                "FuryPerSecond": [
+                    5
+                ],
+                "HealthGain": [
+                    300,
+                    500,
+                    700
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamagePerSecond": {
+                    "text": "60/150/240 (+10% SMPT) (+10% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                150,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SMPT",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% SMCK cộng thêm",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Song Đấu",
+        "Chống Chịu"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02931
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenektonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RenektonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RenektonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

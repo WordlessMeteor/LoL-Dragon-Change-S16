@@ -1,0 +1,603 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "Garen",
+    "title": "Potęga Demacii",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "Wytrwałość",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "Jeśli Garen przez pewien czas nie otrzyma obrażeń od wrogów i nie zostanie trafiony ich umiejętnościami, zaczyna regenerować pewien procent całkowitego zdrowia co sekundę.",
+            "description": "Jeśli Garen nie otrzymał obrażeń ani nie został trafiony wrogą umiejętnością w ciągu ostatnich 9 sek., zaczyna regenerować 0.5% maksymalnego zdrowia pkt. zdrowia co sekundę. Obrażenia od stworów nie przerywają Wytrwałości.",
+            "markup": "Jeśli Garen nie otrzymał obrażeń ani nie został trafiony wrogą umiejętnością w ciągu ostatnich <number of=\"DamageTimer\">9</number> sek., zaczyna <healing>regenerować <number of=\"{ee20c691}\">0.5% maksymalnego zdrowia</number> pkt. zdrowia</healing> co sekundę. Obrażenia od stworów nie przerywają <spellName>Wytrwałości</spellName>.",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% maksymalnego zdrowia",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% maksymalnego zdrowia",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "Rozstrzygające Uderzenie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Darmowa",
+            "range": [
+                300
+            ],
+            "summary": "Garen zyskuje krótkotrwałą premię do prędkości ruchu i uwalnia się od efektów spowalniających, a jego następny atak trafia w czuły punkt, zadając dodatkowe obrażenia i uciszając wroga.",
+            "description": "Garen uwalnia się spod działania wszystkich efektów spowalniających i zyskuje 35% prędkości ruchu na 1.5/2.25/3/3.75/4.5 sek.\nJego kolejny atak podstawowy zadaje 30/55/80/105/130 (+140% obrażeń od ataku) pkt. obrażeń fizycznych i ucisza cel na 1.5/1.75/2/2.25/2.5 sek.",
+            "markup": "Garen uwalnia się spod działania wszystkich efektów spowalniających i zyskuje <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> prędkości ruchu</speed> na <number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number> sek.<br><br>Jego kolejny atak podstawowy zadaje <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <status>ucisza</status> cel na <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Czas działania premii do prędkości ruchu",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "Czas działania uciszenia",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% obrażeń od ataku",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "Odwaga",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "Darmowa",
+            "summary": "Biernie Garen zyskuje dodatkową wartość z bonusowego pancerza i odporności na magię.\nUżycie: Garen tymczasowo zmniejsza otrzymywane obrażenia i zyskuje nieustępliwość.",
+            "description": "Biernie: Garen zyskuje dodatkowe 30% wartości dodatkowego pancerza i odporności na magię.\nUżycie: Garen na 2/3/4/5/6 sek. zyskuje tarczę ochronną, która zmniejsza otrzymywane obrażenia o 30% i skraca czas działania efektów kontroli tłumu o 30%.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Garen zyskuje dodatkowe <number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number> wartości dodatkowego <scaleArmor>pancerza</scaleArmor> i <scaleMR>odporności na magię</scaleMR>.<br><br><spellActive>Użycie:</spellActive> Garen na <number of=\"BuffDuration\">2/3/4/5/6</number> sek. zyskuje tarczę ochronną, która zmniejsza otrzymywane obrażenia o <number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number> i skraca czas działania efektów kontroli tłumu o <number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number>.",
+            "levelUp": [
+                {
+                    "name": "Czas działania",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "Osąd",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Darmowa",
+            "range": [
+                325
+            ],
+            "summary": "Garen szybko obraca się wraz ze swoim mieczem i zadaje obrażenia fizyczne pobliskim wrogom.",
+            "description": "Garen szybko obraca się wraz ze swoim mieczem przez 3 sek., co sekundę zadając pobliskim wrogom 20/45/70/95/120 (+80/90/100/110/120% obrażeń od ataku) pkt. obrażeń fizycznych. Maksymalne obrażenia: 60/135/210/285/360 (+240/270/300/330/360% obrażeń od ataku) pkt.",
+            "details": "Garen może przenikać przez jednostki, gdy się kręci, ale porusza się wtedy o 20% wolniej.\nOsąd może trafić krytycznie, zadając 40/45/50/55/60% obrażeń od ataku (+80/90/100/110/120% obrażeń od ataku × dodatkowe obrażenia trafienia krytycznego) pkt. dodatkowych obrażenia na sekundę.\nOsąd zadaje 75% obrażeń stworom i potworom.",
+            "markup": "Garen szybko obraca się wraz ze swoim mieczem przez <number of=\"Duration\">3</number> sek., co sekundę zadając pobliskim wrogom <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Maksymalne obrażenia: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% obrażeń od ataku)</number></physicalDamage> pkt.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe na sekundę",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Współczynnik całkowitych obrażeń od ataku",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% obrażeń od ataku",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% obrażeń od ataku",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% obrażeń od ataku (+80/90/100/110/120% obrażeń od ataku × dodatkowe obrażenia trafienia krytycznego)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% obrażeń od ataku",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% obrażeń od ataku × dodatkowe obrażenia trafienia krytycznego",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "Anuluj Osąd",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "Darmowa",
+                    "description": "Garen przestaje używać tej umiejętności.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "Demaciańska Sprawiedliwość",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "Darmowa",
+            "summary": "Garen przywołuje potęgę Demacii w celu pokonania wrogiego bohatera.",
+            "description": "Garen wzywa potęgę Demacii, aby wykończyć wrogiego bohatera. Zadaje 175/350/525 pkt. obrażeń magicznych plus 1 pkt. obrażeń za każde 3.5/3/2.5 pkt. brakującego zdrowia celu.",
+            "markup": "Garen wzywa potęgę Demacii, aby wykończyć wrogiego bohatera. Zadaje <magicDamage><number of=\"BaseDamage\">175/350/525</number> pkt. obrażeń magicznych</magicDamage> plus 1 pkt. obrażeń za każde <number of=\"ExecuteDamage\">3.5/3/2.5</number> pkt. brakującego zdrowia celu.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Obrażenia od brakującego zdrowia",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Wytrzymały",
+        "Obrażenia ciągłe"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

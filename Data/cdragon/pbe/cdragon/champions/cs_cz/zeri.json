@@ -1,0 +1,1515 @@
+{
+    "id": 221,
+    "alias": "Zeri",
+    "name": "Zeri",
+    "title": "Jiskra Zaunu",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/221.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 40,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 110,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 250,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZeriPassive",
+            "name": "Živá baterie",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriqpassivecharged.png",
+            "ranks": 1,
+            "summary": "Zeriiny útoky způsobují magické poškození a chovají se jako schopnosti. Pohybem a sesíláním Dávkovače se ukládá energie do Zeriina Jiskrovače. Po plném nabití způsobí její příští útok bonusové poškození.",
+            "description": "Zeriiny útoky se namísto obvyklého způsobu chovají jako schopnosti a pohybováním či sesíláním schopnosti Dávkovač je lze nabíjet energií. Nenabité útoky spotřebují malé množství nabití, způsobí 10–25 (Úroveň 1–18) (+3% SS) bodů magického poškození a popraví nepřátele, kteří mají méně než 70–160 (Úroveň 1–18) (+20% SS) zdraví. Plně nabitý útok způsobí magické poškození ve výši 75–160 (Úroveň 1–18) (+110% SS) bodů + 1–11% (Úroveň 1–18) maximálního zdraví a spotřebuje veškeré nabití.",
+            "details": "Při použití proti příšerám v džungli může poškození odvislé od procenta zdraví dosáhnout maximálně 300 bodů.",
+            "markup": "Zeriiny útoky se namísto obvyklého způsobu chovají jako schopnosti a pohybováním či sesíláním schopnosti <spellName>Dávkovač</spellName> je lze nabíjet energií. Nenabité útoky spotřebují malé množství nabití, způsobí <magicDamage><number of=\"ZeriQ:MinDamage\">10–25 (Úroveň 1–18) (+3% SS)</number> bodů magického poškození</magicDamage> a <danger>popraví</danger> nepřátele, kteří mají méně než <attention><number of=\"ZeriQ:PassiveExecuteThreshold\">70–160 (Úroveň 1–18) (+20% SS)</number> zdraví</attention>. Plně nabitý útok způsobí <magicDamage>magické poškození ve výši <number of=\"ZeriQ:PassiveMaxDamage\">75–160 (Úroveň 1–18) (+110% SS)</number> bodů + <number of=\"ZeriQ:PassiveMaxChargePercentHealth\" times=\"100\" unit=\"%\">1–11% (Úroveň 1–18)</number> maximálního zdraví</magicDamage> a spotřebuje veškeré nabití.",
+            "values": {
+                "ChampHitHasteDuration": [
+                    1.5
+                ],
+                "EnergizedDuration": [
+                    2
+                ],
+                "HastePercent": [
+                    0.1
+                ],
+                "PercentShieldSteal": [
+                    0.45
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PassiveAttackSpeed": {
+                    "text": "0.2/0.25/0.3 (Úroveň 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:MinDamage": {
+                    "text": "10–25 (Úroveň 1–18) (+3% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% SS",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveExecuteThreshold": {
+                    "text": "70–160 (Úroveň 1–18) (+20% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxDamage": {
+                    "text": "75–160 (Úroveň 1–18) (+110% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% SS",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriPShieldMissile",
+                    "movement": "time",
+                    "travelTime": 0.3,
+                    "castRange": [
+                        80000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "ZeriQ",
+            "name": "Dávkovač",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriq.png",
+            "ranks": 5,
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                700
+            ],
+            "summary": "Dávkovač vypálí 7 střel, které prvnímu zasaženému nepříteli způsobí poškození útokem. Tato schopnost se chová jako útok.",
+            "description": "Zeri vystřelí dávku 7 střel, které prvnímu zasaženému nepříteli způsobí 22/26/30/34/38 (+102/104/106/108/110% ÚP) bodů fyzického poškození. Tato schopnost se chová jako útok.",
+            "details": "Tato schopnost může způsobit kritický zásah, na každém cíli aplikuje jednou zásahové efekty a může zasáhnout tytéž cíle jako běžný útok. Přebíjecí doba a doba sesílání se zkracují v závislosti na rychlosti útoků (maximálně 1.5 útoků za sekundu). 60% přebývající rychlosti útoků se převádí na útočné poškození.",
+            "markup": "Zeri vystřelí dávku <number of=\"NumberOfMissiles\">7</number> střel, které prvnímu zasaženému nepříteli způsobí <physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+102/104/106/108/110% ÚP)</number> bodů fyzického poškození</physicalDamage>. Tato schopnost se chová jako útok.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "22/26/30/34/38"
+                },
+                {
+                    "name": "Závislost na celkovém útočném poškození",
+                    "text": "102/104/106/108/110%"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    1.02,
+                    1.04,
+                    1.06,
+                    1.08,
+                    1.1
+                ],
+                "ActivePercentDamageToTowers": [
+                    1
+                ],
+                "AttackSpeedCap": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    22,
+                    26,
+                    30,
+                    34,
+                    38
+                ],
+                "ChargeDistanceMultiplier": [
+                    0.025
+                ],
+                "ChargePerAttack": [
+                    10
+                ],
+                "EnergizedMissiles": [
+                    3
+                ],
+                "ExcessAttackSpeedToADMult": [
+                    0.6
+                ],
+                "MaxPercentHealthToMonsters": [
+                    300
+                ],
+                "MinCooldown": [
+                    0.5
+                ],
+                "NumberOfMissiles": [
+                    7
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "ActiveDamageThatCanCrit": {
+                    "text": "22/26/30/34/38 (+102/104/106/108/110% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                26,
+                                30,
+                                34,
+                                38
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "102/104/106/108/110% ÚP",
+                            "values": [
+                                1.02,
+                                1.04,
+                                1.06,
+                                1.08,
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "CurrentCritDamage": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "10–25 (Úroveň 1–18) (+3% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% SS",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "PassiveExecuteThreshold": {
+                    "text": "70–160 (Úroveň 1–18) (+20% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxDamage": {
+                    "text": "75–160 (Úroveň 1–18) (+110% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% SS",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveADRatio": [
+                            1.07,
+                            1.09,
+                            1.11,
+                            1.13,
+                            1.15
+                        ],
+                        "ExcessAttackSpeedToADMult": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamageThatCanCrit": {
+                            "text": "22/26/30/34/38 (+107/109/111/113/115% ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        26,
+                                        30,
+                                        34,
+                                        38
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "107/109/111/113/115% ÚP",
+                                    "values": [
+                                        1.07,
+                                        1.09,
+                                        1.11,
+                                        1.13,
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri vystřelí dávku 7 střel, které prvnímu zasaženému nepříteli způsobí 22/26/30/34/38 (+107/109/111/113/115% ÚP) bodů fyzického poškození. Tato schopnost se chová jako útok.",
+                    "markup": "Zeri vystřelí dávku <number of=\"NumberOfMissiles\">7</number> střel, které prvnímu zasaženému nepříteli způsobí <physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+107/109/111/113/115% ÚP)</number> bodů fyzického poškození</physicalDamage>. Tato schopnost se chová jako útok."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriQMis",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpowered",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierce",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        825
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierce",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZeriW",
+            "name": "Ultrašokový laser",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Zeri vystřelí elektrický pulz, který zpomalí a poškodí prvního zasaženého nepřítele. Pokud pulz zasáhne zeď, prodlouží se výstřel do podoby dalekonosného laseru.",
+            "description": "Zeri vystřelí elektrický pulz, který způsobí prvnímu zasaženému nepříteli 30/70/110/150/190 (+100% ÚP) (+50% SS) bodů fyzického poškození a na 2 sek. ho zpomalí o 30/35/40/45/50%.\nPokud pulz zasáhne terén, prodlouží se do podoby laseru, který aplikuje tyto efekty v celé zasažené oblasti a šampionům a příšerám způsobí kritický zásah o síle 45/105/165/225/285 (+150% ÚP) (+75% SS) bodů magického poškození.",
+            "details": "Doba sesílání této schopnosti se zkracuje v závislosti na rychlosti útoků.\nPosílené poškození se zvyšuje v závislosti na poškození kritickým zásahem, a to s 50% účinností.",
+            "markup": "Zeri vystřelí elektrický pulz, který způsobí prvnímu zasaženému nepříteli <physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% ÚP) (+50% SS)</number> bodů fyzického poškození</physicalDamage> a na <number of=\"SlowDuration\">2</number> sek. ho <status>zpomalí</status> o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>.<br><br>Pokud pulz zasáhne terén, prodlouží se do podoby laseru, který aplikuje tyto efekty v celé zasažené oblasti a šampionům a příšerám způsobí kritický zásah o síle <physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% ÚP) (+75% SS)</number> bodů magického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "30/70/110/150/190"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "ASpeedCastTimeScalarPerHundrethSecond": [
+                    0.09
+                ],
+                "BaseCastTime": [
+                    0.55
+                ],
+                "BeamCastTime": [
+                    0.85
+                ],
+                "BeamWidth": [
+                    200
+                ],
+                "CriticalEffectiveness": [
+                    0.5
+                ],
+                "Damage": [
+                    30,
+                    70,
+                    110,
+                    150,
+                    190
+                ],
+                "MinCastTime": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "WallBeamRange": [
+                    1500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/70/110/150/190 (+100% ÚP) (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                70,
+                                110,
+                                150,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "WallDamage": {
+                    "text": "45/105/165/225/285 (+150% ÚP) (+75% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SS",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap*crit damage",
+                            "text": "50% SS",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "30/70/110/150/190",
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "30/70/110/150/190 (+100% ÚP) (+100% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        70,
+                                        110,
+                                        150,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% ÚP",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% SS",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "WallDamage": {
+                            "text": "45/105/165/225/285 (+150% ÚP) (+150% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% ÚP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "100% ÚP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% SS",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit damage",
+                                    "text": "100% SS",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "30/70/110/150/190",
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri vystřelí elektrický pulz, který způsobí prvnímu zasaženému nepříteli 30/70/110/150/190 (+100% ÚP) (+100% SS) bodů fyzického poškození a na 2 sek. ho zpomalí o 30/35/40/45/50%.\nPokud pulz zasáhne terén, prodlouží se do podoby laseru, který aplikuje tyto efekty v celé zasažené oblasti a šampionům a příšerám způsobí kritický zásah o síle 45/105/165/225/285 (+150% ÚP) (+150% SS) bodů magického poškození.",
+                    "markup": "Zeri vystřelí elektrický pulz, který způsobí prvnímu zasaženému nepříteli <physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% ÚP) (+100% SS)</number> bodů fyzického poškození</physicalDamage> a na <number of=\"SlowDuration\">2</number> sek. ho <status>zpomalí</status> o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>.<br><br>Pokud pulz zasáhne terén, prodlouží se do podoby laseru, který aplikuje tyto efekty v celé zasažené oblasti a šampionům a příšerám způsobí kritický zásah o síle <physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% ÚP) (+150% SS)</number> bodů magického poškození</physicalDamage>."
+                }
+            },
+            "castTime": 0.55,
+            "missiles": [
+                {
+                    "spell": "ZeriW",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "wallDetection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZeriE",
+            "name": "Nával jisker",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerie.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "cost": [
+                90,
+                85,
+                80,
+                75,
+                70
+            ],
+            "costText": "90/85/80/75/70 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Zeri popoběhne kupředu a posílí Dávkovač energií, díky čemuž budou jeho střely procházet skrz nepřátele. Přeskočí každý terén, kterého se dotkne, nebo sjede po jeho hraně.",
+            "description": "Zeri o kousek popoběhne a přeskočí každý terén, kterého se dotkne, čímž se výrazně prodlouží dosah jejího přeběhu. Na příštích 5 sek. získají výstřely z její schopnosti Dávkovač průrazný efekt, který nepřátelům za prvním zasaženým cílem způsobí 80/85/90/95/100% poškození, a zásah prvního cíle je posílený o 22/24/26/28/30 (+20% SS) (+22/24/26/28/30 × šance na kritický zásah) (+20% SS × šance na kritický zásah) bodů magického poškození.\nPři zasažení nepřítele útokem se přebíjecí doba této schopnosti zkrátí o 0.5 sek. Kritické zásahy zkrátí přebíjecí dobu o 1.5 sek.",
+            "details": "Zásahové poškození se zvyšuje v závislosti na Zerině šanci na kritický zásah a poškození kritickým zásahem, a to s 100% účinností.\nPrůbojný projektil může dodatečným cílům způsobit kritický zásah, ale neaplikuje na ně zásahové efekty.",
+            "markup": "Zeri o kousek popoběhne a přeskočí každý terén, kterého se dotkne, čímž se výrazně prodlouží dosah jejího přeběhu. Na příštích <number of=\"BuffDuration\">5</number> sek. získají výstřely z její schopnosti <spellName>Dávkovač</spellName> průrazný efekt, který nepřátelům za prvním zasaženým cílem způsobí <number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number> poškození, a zásah prvního cíle je posílený o <magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+20% SS) (+22/24/26/28/30 × šance na kritický zásah) (+20% SS × šance na kritický zásah)</number> bodů magického poškození</magicDamage>. <br><br>Při zasažení nepřítele útokem se přebíjecí doba této schopnosti zkrátí o <number of=\"CDReductionPerHit\">0.5</number> sek. Kritické zásahy zkrátí přebíjecí dobu o <number of=\"CritCDReductionPerHit\">1.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Procentní poškození",
+                    "text": "80/85/90/95/100%"
+                },
+                {
+                    "name": "Základní poškození",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "24/22.5/21/19.5/18"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "90/85/80/75/70"
+                }
+            ],
+            "values": {
+                "BonusAPRatio": [
+                    0.2
+                ],
+                "BonusDamageBase": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CDReductionModNonChamp": [
+                    1
+                ],
+                "CDReductionPerHit": [
+                    0.5
+                ],
+                "CritCDReductionPerHit": [
+                    1.5
+                ],
+                "CritScalingMod": [
+                    1
+                ],
+                "IndicatorRevealTime": [
+                    0.75
+                ],
+                "MaxDistance": [
+                    300
+                ],
+                "MaxDistanceOverWalls": [
+                    3000
+                ],
+                "MediumHopAnimCutoff": [
+                    550
+                ],
+                "NumberOfPierceShots": [
+                    3
+                ],
+                "PenDamagePercent": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "RevealRangeOverWalls": [
+                    1500
+                ],
+                "ShortHopAnimCutoff": [
+                    250
+                ]
+            },
+            "formulas": {
+                "BonusDamageTotal": {
+                    "text": "22/24/26/28/30 (+20% SS) (+22/24/26/28/30 × šance na kritický zásah) (+20% SS × šance na kritický zásah)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-20% SS × šance na kritický zásah",
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "40% SS × šance na kritický zásah",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22/-24/-26/-28/-30 × šance na kritický zásah",
+                            "values": [
+                                -22,
+                                -24,
+                                -26,
+                                -28,
+                                -30
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44/48/52/56/60 × šance na kritický zásah",
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "600 (+100% rychlosti pohybu)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% rychlosti pohybu",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{93e3e1a0}": {
+                    "text": "600 (+100% rychlosti pohybu)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% rychlosti pohybu",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusAPRatio": [
+                            0.3
+                        ],
+                        "CDReductionPerHit": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamageTotal": {
+                            "text": "22/24/26/28/30 (+30% SS) (+22/24/26/28/30 × šance na kritický zásah) (+30% SS × šance na kritický zásah)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SS",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-30% SS × šance na kritický zásah",
+                                    "values": [
+                                        -0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "60% SS × šance na kritický zásah",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22/-24/-26/-28/-30 × šance na kritický zásah",
+                                    "values": [
+                                        -22,
+                                        -24,
+                                        -26,
+                                        -28,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "44/48/52/56/60 × šance na kritický zásah",
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri o kousek popoběhne a přeskočí každý terén, kterého se dotkne, čímž se výrazně prodlouží dosah jejího přeběhu. Na příštích 5 sek. získají výstřely z její schopnosti Dávkovač průrazný efekt, který nepřátelům za prvním zasaženým cílem způsobí 80/85/90/95/100% poškození, a zásah prvního cíle je posílený o 22/24/26/28/30 (+30% SS) (+22/24/26/28/30 × šance na kritický zásah) (+30% SS × šance na kritický zásah) bodů magického poškození.\nPři zasažení nepřítele útokem se přebíjecí doba této schopnosti zkrátí o 1 sek. Kritické zásahy zkrátí přebíjecí dobu o 1.5 sek.",
+                    "markup": "Zeri o kousek popoběhne a přeskočí každý terén, kterého se dotkne, čímž se výrazně prodlouží dosah jejího přeběhu. Na příštích <number of=\"BuffDuration\">5</number> sek. získají výstřely z její schopnosti <spellName>Dávkovač</spellName> průrazný efekt, který nepřátelům za prvním zasaženým cílem způsobí <number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number> poškození, a zásah prvního cíle je posílený o <magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+30% SS) (+22/24/26/28/30 × šance na kritický zásah) (+30% SS × šance na kritický zásah)</number> bodů magického poškození</magicDamage>. <br><br>Při zasažení nepřítele útokem se přebíjecí doba této schopnosti zkrátí o <number of=\"CDReductionPerHit\">1</number> sek. Kritické zásahy zkrátí přebíjecí dobu o <number of=\"CritCDReductionPerHit\">1.5</number> sek."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "wallDetection",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ZeriR",
+            "name": "Bleskový výboj",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerir.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                75,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Zeri kolem sebe vyvolá výbuch elektřiny a sama se nabije energií, čímž způsobuje zvýšené poškození a získá nasčítávající se bonus k rychlosti pohybu, který se obnoví a zesílí, kdykoliv zasáhne nepřátelského šampiona. Dokud bude nabitá, poškození z Dávkovače se změní na rychlejší trojitou střelu, která mezi nepřáteli způsobí řetězový blesk.",
+            "description": "Zeri kolem sebe vyvolá výbuch elektřiny, kterým způsobí 150/250/350 (+110% SS) (+60% bonusového ÚP) bodů magického poškození okolním nepřátelům. Pokud zasáhne nepřátelského šampiona, získá Zeri na 5 sek. 30% k rychlosti útoků a 15% k rychlosti pohybu. Zásah nepřátelského šampiona útokem nebo schopností prodlouží trvání této schopnosti a na 2.5 sek. přidá jeden stupeň Přetížení kapacity. Kritické zásahy přidávají 2 dodatečné stupně. Každý stupeň přidává 1.5% k rychlosti pohybu.\nBěhem této doby se schopnost Dávkovač přemění na rychlejší trojitý výstřel, který okolním nepřátelům způsobí řetězovým způsobem 40% ÚP bodů fyzického poškození.",
+            "details": "Bonus k rychlosti útoků zvyšuje Zeri i její maximální rychlost útoků. Řetězový výboj může způsobit kritický zásah, ale neaplikuje zásahové efekty. Nenabité útoky nenasčítávají stupně efektu ani neobnovují trvání schopnosti.\nProdloužení trvání této schopnosti nemůže být delší než původní doba dlouhá 5 sek.",
+            "markup": "Zeri kolem sebe vyvolá výbuch elektřiny, kterým způsobí <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% SS) (+60% bonusového ÚP)</number> bodů magického poškození</magicDamage> okolním nepřátelům. Pokud zasáhne nepřátelského šampiona, získá Zeri na <number of=\"RDuration\">5</number> sek. <attackSpeed><number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number> k rychlosti útoků</attackSpeed> a <speed><number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">15%</number> k rychlosti pohybu</speed>. Zásah nepřátelského šampiona útokem nebo schopností prodlouží trvání této schopnosti a na <number of=\"MaxHyperchargeDuration\">2.5</number> sek. přidá jeden stupeň Přetížení kapacity. Kritické zásahy přidávají 2 dodatečné stupně. Každý stupeň přidává <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">1.5%</number> k rychlosti pohybu</speed>.<br><br>Během této doby se schopnost <spellName>Dávkovač</spellName> přemění na rychlejší trojitý výstřel, který okolním nepřátelům způsobí řetězovým způsobem <physicalDamage><number of=\"ChainPhysicalDamage\">40% ÚP</number> bodů fyzického poškození</physicalDamage>.<br><br>",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "1.5%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "80/75/70"
+                }
+            ],
+            "values": {
+                "ActiveDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "BaseASPercent": [
+                    0.3
+                ],
+                "BaseBonusMS": [
+                    0.15
+                ],
+                "BonusMagicDamage": [
+                    5,
+                    10,
+                    15
+                ],
+                "ChainADRatio": [
+                    0.4
+                ],
+                "DurationIncreasePerHit": [
+                    2.5
+                ],
+                "MSPercent": [
+                    0.015
+                ],
+                "MaxChainTargets": [
+                    5
+                ],
+                "MaxHyperchargeDuration": [
+                    2.5
+                ],
+                "MaxStacks": [
+                    100000
+                ],
+                "NovaRange": [
+                    825
+                ],
+                "RDuration": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ],
+                "StacksPerHit": [
+                    0
+                ]
+            },
+            "formulas": {
+                "ChainPhysicalDamage": {
+                    "text": "40% ÚP",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40% ÚP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalActiveDamage": {
+                    "text": "150/250/350 (+110% SS) (+60% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% SS",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bonusového ÚP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "5/10/15 (+15% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SS",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseBonusMS": [
+                            0.2
+                        ],
+                        "MSPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "Zeri kolem sebe vyvolá výbuch elektřiny, kterým způsobí 150/250/350 (+110% SS) (+60% bonusového ÚP) bodů magického poškození okolním nepřátelům. Pokud zasáhne nepřátelského šampiona, získá Zeri na 5 sek. 30% k rychlosti útoků a 20% k rychlosti pohybu. Zásah nepřátelského šampiona útokem nebo schopností prodlouží trvání této schopnosti a na 2.5 sek. přidá jeden stupeň Přetížení kapacity. Kritické zásahy přidávají 2 dodatečné stupně. Každý stupeň přidává 2% k rychlosti pohybu.\nBěhem této doby se schopnost Dávkovač přemění na rychlejší trojitý výstřel, který okolním nepřátelům způsobí řetězovým způsobem 40% ÚP bodů fyzického poškození.",
+                    "markup": "Zeri kolem sebe vyvolá výbuch elektřiny, kterým způsobí <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% SS) (+60% bonusového ÚP)</number> bodů magického poškození</magicDamage> okolním nepřátelům. Pokud zasáhne nepřátelského šampiona, získá Zeri na <number of=\"RDuration\">5</number> sek. <attackSpeed><number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number> k rychlosti útoků</attackSpeed> a <speed><number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">20%</number> k rychlosti pohybu</speed>. Zásah nepřátelského šampiona útokem nebo schopností prodlouží trvání této schopnosti a na <number of=\"MaxHyperchargeDuration\">2.5</number> sek. přidá jeden stupeň Přetížení kapacity. Kritické zásahy přidávají 2 dodatečné stupně. Každý stupeň přidává <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">2%</number> k rychlosti pohybu</speed>.<br><br>Během této doby se schopnost <spellName>Dávkovač</spellName> přemění na rychlejší trojitý výstřel, který okolním nepřátelům způsobí řetězovým způsobem <physicalDamage><number of=\"ChainPhysicalDamage\">40% ÚP</number> bodů fyzického poškození</physicalDamage>.<br><br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3
+    },
+    "tags": [
+        "Mobilní",
+        "Nárazové poškození"
+    ],
+    "since": "12.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02488
+        }
+    ],
+    "attack": {
+        "castTime": 0.237462
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "critical",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

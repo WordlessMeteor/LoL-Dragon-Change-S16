@@ -1,0 +1,842 @@
+{
+    "id": 36,
+    "alias": "DrMundo",
+    "name": "Dr. Mundo",
+    "title": "o Louco de Zaun",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/36.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 125,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 108,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 29,
+        "magicResistPerLevel": 2.3,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DrMundoP",
+            "name": "Vai Para Onde Quer",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_p.png",
+            "ranks": 1,
+            "summary": "Dr. Mundo resiste ao próximo efeito Imobilizador que o atingir, perdendo Vida e derrubando um recipiente químico nas proximidades. Dr. Mundo pode pegar o recipiente ao passar por cima dele, restaurando Vida e reduzindo o Tempo de Recarga da Habilidade.\nDr. Mundo também tem Regeneração de Vida significativamente mais alta.",
+            "description": "Dr. Mundo resiste ao próximo efeito Imobilizador que o atingir, perdendo 4% da Vida atual e derrubando um recipiente químico nas proximidades por 7s. Passar por cima do recipiente reduz o Tempo de Recarga da Habilidade em 15s e restaura 4% da Vida máxima. Se Campeões inimigos passarem sobre o recipiente, ele será destruído.\nDr. Mundo regenera 0.4–2.3% (Nível 1–18) de Vida máxima a cada 5s.",
+            "markup": "Dr. Mundo resiste ao próximo efeito <status>Imobilizador</status> que o atingir, perdendo <healing><number of=\"CurrentHealthLoss\" times=\"100\" unit=\"%\">4%</number> da Vida atual</healing> e derrubando um recipiente químico nas proximidades por <number of=\"CannisterGroundDuration\">7</number>s. Passar por cima do recipiente reduz o Tempo de Recarga da Habilidade em <number of=\"PassiveCooldownRefund\">15</number>s e restaura <healing><number of=\"MaxHealthGain\" times=\"100\" unit=\"%\">4%</number> da Vida máxima</healing>. Se Campeões inimigos passarem sobre o recipiente, ele será destruído.<br><br>Dr. Mundo regenera <healing><number of=\"MaxHealthRegen\" times=\"100\" unit=\"%\">0.4–2.3% (Nível 1–18)</number> de Vida máxima</healing> a cada 5s.",
+            "values": {
+                "CannisterDistanceAway": [
+                    525
+                ],
+                "CannisterGroundDuration": [
+                    7
+                ],
+                "CannisterMaxAngle": [
+                    70
+                ],
+                "CannisterPickupRadius": [
+                    115
+                ],
+                "CurrentHealthLoss": [
+                    0.04
+                ],
+                "MaxHealthGain": [
+                    0.04
+                ],
+                "PassiveCooldownRefund": [
+                    15
+                ],
+                "VFXLineIndicatorRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "MaxHealthRegen": {
+                    "text": "0.4–2.3% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.004,
+                                0.0045,
+                                0.005,
+                                0.0055,
+                                0.006,
+                                0.0065,
+                                0.0075,
+                                0.0085,
+                                0.0095,
+                                0.0105,
+                                0.0115,
+                                0.0125,
+                                0.014,
+                                0.0155,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "60/51/42/33/24/15 (Nível 1/3/6/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                60,
+                                51,
+                                51,
+                                51,
+                                42,
+                                42,
+                                42,
+                                33,
+                                33,
+                                33,
+                                24,
+                                24,
+                                24,
+                                15,
+                                15,
+                                15,
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "DrMundoPObjectMissile",
+                    "speed": 400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "DrMundoQ",
+            "name": "Serra Infectada",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "50/60/70/80/90 de Vida",
+            "range": [
+                975
+            ],
+            "summary": "Dr. Mundo arremessa uma serra infectada, causando dano ao primeiro inimigo atingido com base na Vida atual do alvo e causando Lentidão a ele.",
+            "description": "Dr. Mundo arremessa sua serra, causando 20/22.5/25/27.5/30% da Vida atual como Dano Mágico e 40% de Lentidão por 2s ao primeiro inimigo que atingir.\nSe a serra atingir um Campeão ou monstro, Dr. Mundo restaurará 50/60/70/80/90 de Vida. Se atingir um não Campeão ou não monstro, Dr. Mundo restaurará 25/30/35/40/45 de Vida.",
+            "details": "Causa um mínimo de 80/130/180/230/280 de Dano Mágico e um máximo de 250/325/400/475/550 de Dano Mágico a monstros da selva.",
+            "markup": "Dr. Mundo arremessa sua serra, causando <magicDamage><number of=\"CurrentHealthDamage\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> da Vida atual como Dano Mágico</magicDamage> e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">2</number>s ao primeiro inimigo que atingir.<br><br>Se a serra atingir um Campeão ou monstro, Dr. Mundo restaurará <healing><number of=\"HealthRestoreOnHitChampionMonster\">50/60/70/80/90</number> de Vida</healing>. Se atingir um não Campeão ou não monstro, Dr. Mundo restaurará <healing><number of=\"HealthRestoreOnHitMinion\">25/30/35/40/45</number> de Vida</healing>.",
+            "levelUp": [
+                {
+                    "name": "Dano por Vida atual",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Dano mínimo",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Limite de dano em monstro",
+                    "text": "250/325/400/475/550"
+                },
+                {
+                    "name": "Custo de Vida",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "CurrentHealthDamage": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "HealthCost": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "HealthRefundOnHitChampionMonsterPercent": [
+                    1
+                ],
+                "HealthRefundOnHitMinionPercent": [
+                    0.5
+                ],
+                "MaximumMonsterDamage": [
+                    250,
+                    325,
+                    400,
+                    475,
+                    550
+                ],
+                "MinimumDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthRestoreOnHitChampionMonster": {
+                    "text": "50/60/70/80/90",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "HealthRestoreOnHitMinion": {
+                    "text": "25/30/35/40/45",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "DrMundoQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DrMundoW",
+            "name": "Choquinho Cardíaco",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "costText": "8% da Vida atual",
+            "range": [
+                325
+            ],
+            "summary": "Dr. Mundo se eletrocuta, causando dano contínuo aos inimigos próximos e acumulando uma parte do dano sofrido. Ele causa uma explosão de dano aos inimigos próximos ao final da duração ou ao Reconjurar. Se atingir um inimigo, Dr. Mundo se curará em uma porcentagem do dano armazenado.",
+            "description": "Dr. Mundo ativa um desfibrilador, causando 20/35/50/65/80 de Dano Mágico por segundo a inimigos próximos por até 3s. Além disso, Mundo armazena 80–95% (Nível 1–18) do dano sofrido nos primeiros 0.75s e 25% pelo restante da duração como Vida cinza e pode Reconjurar.\nReconjuração: detona o desfibrilador, causando 20/35/50/65/80 (+7% Vida adicional) de Dano Mágico a inimigos próximos. Se a Habilidade atingir ao menos um Campeão, Dr. Mundo restaura 100% de Vida cinza, caso contrário, ele restaura 50% da Vida cinza.",
+            "markup": "Dr. Mundo ativa um desfibrilador, causando <magicDamage><number of=\"DamagePerTick\" times=\"4\">20/35/50/65/80</number> de Dano Mágico</magicDamage> por segundo a inimigos próximos por até <number of=\"Duration\">3</number>s. Além disso, Mundo armazena <number of=\"GrayHealthStorageInitial\" times=\"100\" unit=\"%\">80–95% (Nível 1–18)</number> do dano sofrido nos primeiros <number of=\"GrayHealthInitialDuration\">0.75</number>s e <number of=\"GrayHealthStorage\" times=\"100\" unit=\"%\">25%</number> pelo restante da duração como Vida cinza e pode <recast>Reconjurar</recast>.<br><br><recast>Reconjuração:</recast> detona o desfibrilador, causando <magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+7% Vida adicional)</number> de Dano Mágico</magicDamage> a inimigos próximos. Se a Habilidade atingir ao menos um Campeão, Dr. Mundo restaura <healing><number of=\"GrayHealthBigMod\" times=\"100\" unit=\"%\">100%</number> de Vida cinza</healing>, caso contrário, ele restaura <healing><number of=\"GrayHealthSmallMod\" times=\"100\" unit=\"%\">50%</number> da Vida cinza</healing>.",
+            "levelUp": [
+                {
+                    "name": "Dano por ciclo",
+                    "text": "5/8.75/12.5/16.25/20"
+                },
+                {
+                    "name": "Dano da Reconjuração",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "CurrentHealthCost": [
+                    0.08
+                ],
+                "DamagePerTick": [
+                    5,
+                    8.75,
+                    12.5,
+                    16.25,
+                    20
+                ],
+                "Duration": [
+                    3
+                ],
+                "GrayHealthBigMod": [
+                    1
+                ],
+                "GrayHealthInitialDuration": [
+                    0.75
+                ],
+                "GrayHealthSmallMod": [
+                    0.5
+                ],
+                "GrayHealthStorage": [
+                    0.25
+                ],
+                "RecastBaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "SecondCastLockout": [
+                    0.5
+                ],
+                "SecondCastRange": [
+                    325
+                ]
+            },
+            "formulas": {
+                "GrayHealthStorageInitial": {
+                    "text": "80–95% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.808824,
+                                0.817647,
+                                0.826471,
+                                0.835294,
+                                0.844118,
+                                0.852941,
+                                0.861765,
+                                0.870588,
+                                0.879412,
+                                0.888235,
+                                0.897059,
+                                0.905882,
+                                0.914706,
+                                0.923529,
+                                0.932353,
+                                0.941176,
+                                0.95
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+7% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "7% Vida adicional",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "DrMundoE",
+            "name": "Traumatismo",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "10/25/40/55/70 de Vida",
+            "summary": "Passivo: Dr. Mundo recebe Dano de Ataque adicional (que aumenta com base na própria Vida máxima).\nAtivo: Dr. Mundo golpeia o inimigo com sua maleta ''médica'', causando dano adicional com base na própria Vida perdida. Se o inimigo for abatido, será arremessado, causando dano aos inimigos que atravessar.",
+            "description": "Passivo: Dr. Mundo recebe 2/2.3/2.6/2.9/3.2% Vida máxima de Dano de Ataque.\nAtivo: Dr. Mundo golpeia violentamente com a maleta \"médica\", fazendo com que o próximo Ataque cause 5/15/25/35/45 (+5% Vida adicional) de Dano Físico adicional, aumentado em até 40% com base na Vida perdida dele. Se o inimigo for abatido, Mundo o arremessa, causando 5/15/25/35/45 (+5% Vida adicional) de Dano Físico aos inimigos atravessados.",
+            "details": "Os valores adicionais do efeito passivo atingem o máximo com 70% da Vida perdida.\nCausa 140% de dano a tropas. Causa 140% de dano a monstros da selva.",
+            "markup": "<spellPassive>Passivo:</spellPassive> Dr. Mundo recebe <physicalDamage><number of=\"PassiveBonusAD\">2/2.3/2.6/2.9/3.2% Vida máxima</number> de Dano de Ataque</physicalDamage>.<br><br><spellActive>Ativo:</spellActive> Dr. Mundo golpeia violentamente com a maleta \"médica\", fazendo com que o próximo Ataque cause <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% Vida adicional)</number> de Dano Físico</physicalDamage> adicional, aumentado em até <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number> com base na Vida perdida dele. Se o inimigo for abatido, Mundo o arremessa, causando <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% Vida adicional)</number> de Dano Físico</physicalDamage> aos inimigos atravessados.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "9/8.25/7.5/6.75/6"
+                },
+                {
+                    "name": "Dano base",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Custo de Vida",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Vida em Dano de Ataque",
+                    "text": "2/2.3/2.6/2.9/3.2%"
+                }
+            ],
+            "values": {
+                "AttackOverrideDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BonusHealthRatio": [
+                    0.05
+                ],
+                "FlatHealthCost": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "HealthToADRatio": [
+                    2,
+                    2.3,
+                    2.6,
+                    2.9,
+                    3.2
+                ],
+                "MaxDamageAmp": [
+                    1.4
+                ],
+                "MaxMissingHealthThreshold": [
+                    0.7
+                ],
+                "MinionMod": [
+                    1.4
+                ],
+                "MissileDistance": [
+                    800
+                ],
+                "MonsterMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "5/15/25/35/45 (+5% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% Vida adicional",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageAmpTooltip": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusAD": {
+                    "text": "2/2.3/2.6/2.9/3.2% Vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "2/2.3/2.6/2.9/3.2% Vida máxima",
+                            "values": [
+                                0.02,
+                                0.023,
+                                0.026,
+                                0.029,
+                                0.032
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusHealthRatio": [
+                            0.04
+                        ],
+                        "HealthToADRatio": [
+                            1.5,
+                            1.8,
+                            2.1,
+                            2.4,
+                            2.7
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalDamage": {
+                            "text": "5/15/25/35/45 (+4% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        15,
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "4% Vida adicional",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveBonusAD": {
+                            "text": "1.5/1.8/2.1/2.4/2.7% Vida máxima",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "1.5/1.8/2.1/2.4/2.7% Vida máxima",
+                                    "values": [
+                                        0.015,
+                                        0.018,
+                                        0.021,
+                                        0.024,
+                                        0.027
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passivo: Dr. Mundo recebe 1.5/1.8/2.1/2.4/2.7% Vida máxima de Dano de Ataque.\nAtivo: Dr. Mundo golpeia violentamente com a maleta \"médica\", fazendo com que o próximo Ataque cause 5/15/25/35/45 (+4% Vida adicional) de Dano Físico adicional, aumentado em até 40% com base na Vida perdida dele. Se o inimigo for abatido, Mundo o arremessa, causando 5/15/25/35/45 (+4% Vida adicional) de Dano Físico aos inimigos atravessados.",
+                    "markup": "<spellPassive>Passivo:</spellPassive> Dr. Mundo recebe <physicalDamage><number of=\"PassiveBonusAD\">1.5/1.8/2.1/2.4/2.7% Vida máxima</number> de Dano de Ataque</physicalDamage>.<br><br><spellActive>Ativo:</spellActive> Dr. Mundo golpeia violentamente com a maleta \"médica\", fazendo com que o próximo Ataque cause <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% Vida adicional)</number> de Dano Físico</physicalDamage> adicional, aumentado em até <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number> com base na Vida perdida dele. Se o inimigo for abatido, Mundo o arremessa, causando <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% Vida adicional)</number> de Dano Físico</physicalDamage> aos inimigos atravessados."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DrMundoR",
+            "name": "Dosagem Máxima",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "Sem custo",
+            "range": [
+                20
+            ],
+            "summary": "Dr. Mundo enche-se de produtos químicos, curando instantaneamente uma porcentagem da própria Vida perdida. Depois, ele recebe Velocidade de Movimento e regenera parte da própria Vida máxima ao longo da duração.",
+            "description": "Dr. Mundo enche-se de produtos químicos, recebendo 15/20/25% da própria Vida perdida como Vida máxima, 15/25/35% de Velocidade de Movimento e regenerando 20/40/60% da Vida máxima durante 10s.\nNo ranque 3, ambos os efeitos de cura são aumentados em 5% a cada Campeão inimigo próximo.",
+            "markup": "Dr. Mundo enche-se de produtos químicos, recebendo <healing><number of=\"MissingHealthHeal\" times=\"100\" unit=\"%\">15/20/25%</number> da própria Vida perdida como Vida máxima</healing>, <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">15/25/35%</number> de Velocidade de Movimento</speed> e regenerando <healing><number of=\"MaxHealthHoT\" times=\"100\" unit=\"%\">20/40/60%</number> da Vida máxima</healing> durante <number of=\"Duration\">10</number>s.<br><br>No ranque 3, ambos os efeitos de cura são aumentados em <number of=\"BonusPerNearbyChampion\" times=\"100\" unit=\"%\">5%</number> a cada Campeão inimigo próximo.",
+            "levelUp": [
+                {
+                    "name": "Vida adicional",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Velocidade de Movimento",
+                    "text": "15/25/35%"
+                },
+                {
+                    "name": "Percentual de Vida máxima",
+                    "text": "20/40/60%"
+                }
+            ],
+            "values": {
+                "BonusPerNearbyChampion": [
+                    0.05
+                ],
+                "Duration": [
+                    10
+                ],
+                "MaxHealthHoT": [
+                    0.2,
+                    0.4,
+                    0.6
+                ],
+                "MissingHealthHeal": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "SpeedBoostAmount": [
+                    0.15,
+                    0.25,
+                    0.35
+                ],
+                "TakedownDurationExtension": [
+                    2
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Durável",
+        "Autocura"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01719
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DrMundoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "DrMundoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack3",
+            "probability": 0.34,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttackTower",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

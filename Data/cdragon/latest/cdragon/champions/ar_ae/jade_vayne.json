@@ -1,0 +1,642 @@
+{
+    "id": 60067,
+    "alias": "Jade_Vayne",
+    "name": "فاين",
+    "title": "صيادة الليل",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60067.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 16.7,
+        "armorPerLevel": 3.4,
+        "attackDamage": 53.25,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 442,
+        "healthPerLevel": 83,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VaynePassive",
+            "name": "صيادة الليل",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_nighthunter.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "تطارد فاين الأشرار بلا رحمة. تكسب سرعة حركة إضافية عند التحرك باتجاه أبطال العدو في الجوار.",
+            "description": "تطارد فاين الأشرار بلا رحمة. تكسب 30 سرعة حركة عند التحرك باتجاه أبطال العدو في الجوار.",
+            "markup": "تطارد فاين الأشرار بلا رحمة. تكسب <speed><number of=\"MovementSpeed\">30</number> سرعة حركة</speed> عند التحرك باتجاه أبطال العدو في الجوار.",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VayneQ",
+            "name": "الدحرجة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_tumble.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 المانا",
+            "range": [
+                300
+            ],
+            "summary": "تتدحرج فاين في مناورة لاختيار موضع رميتها التالية بعناية. يلحق هجومها التالي ضررًا إضافيًا.",
+            "description": "تتدحرج لمسافة قصيرة. يلحق الهجوم الأساسي التالي خلال 7ث 30/35/40/45/50% ضرر الهجوم ضرر مادي إضافي.",
+            "markup": "تتدحرج لمسافة قصيرة. يلحق الهجوم الأساسي التالي خلال <number of=\"BuffDuration\">7</number>ث <physicalDamage><number of=\"{7f17b837}\">30/35/40/45/50% ضرر الهجوم</number> ضرر مادي إضافي</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "معدل ضرر الهجوم",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "Cooldown": [
+                    6,
+                    5,
+                    4,
+                    3,
+                    2
+                ],
+                "ScalingDamage": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "scalingDamageUlt": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "500 (+100% سرعة الحركة)",
+                    "parts": [
+                        {
+                            "values": [
+                                500
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% سرعة الحركة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{7f17b837}": {
+                    "text": "30/35/40/45/50% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30/35/40/45/50% ضرر الهجوم",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_Attack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VayneW",
+            "name": "السهام الفضية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_silveredbolts.png",
+            "ranks": 5,
+            "costText": "تأثير كامن",
+            "range": [
+                750
+            ],
+            "summary": "تضيف فاين إلى رؤوس سهامها معدنًا نادرًا يتميز بقدرته على تسميم الأشرار. ويؤدي ثالث هجوم أو قدرة على التوالي ضد الهدف ذاته إلى إلحاق نسبة مئوية من صحة الهدف القصوى كضرر حقيقي إضافي.",
+            "description": "يلحق كل ثالث هجوم أو قدرة على التوالي 20/30/40/50/60 إضافة إلى 4/5/6/7/8% من صحة الهدف القصوى على شكل ضرر حقيقي. (الحد الأقصى: 200 ضرر ضد الوحوش)",
+            "markup": "يلحق كل ثالث هجوم أو قدرة على التوالي <number of=\"BaseDamage\">20/30/40/50/60</number> إضافة إلى <number of=\"MaxHealthRatio\" times=\"100\" unit=\"%\">4/5/6/7/8%</number> من صحة الهدف القصوى على شكل <trueDamage>ضرر حقيقي</trueDamage>. (الحد الأقصى: <number of=\"MonsterDamageCap\">200</number> ضرر ضد الوحوش)",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "ضرر الصحة القصوى",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MonsterDamageCap": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/30/40/50/60 (+4/5/6/7/8% صحة الهدف القصوى)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "4/5/6/7/8% صحة الهدف القصوى",
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VayneE",
+            "name": "الإدانة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_condemn.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 المانا",
+            "range": [
+                550
+            ],
+            "summary": "تسحب فاين قوسًا ثقيلًا من ظهرها، وتطلق سهمًا ضخمًا على هدفها، فتلحق به الضرر وتطيح به إلى الخلف. إذا ارتطم بالتضاريس، يتم اختراقه، مما يلحق به ضررًا إضافيًا ويصعقه.",
+            "description": "تطلق سهمًا يلحق 45/80/115/150/185 (+50% ضرر الهجوم الإضافي) ضرر مادي ويطيح بالأعداء إلى الخلف. يتلقى الأعداء الذين يصطدمون بالتضاريس 45/80/115/150/185 (+50% ضرر الهجوم الإضافي) ضرر مادي إضافي ويصبحون مصعوقين لمدة 1.5ث.",
+            "markup": "تطلق سهمًا يلحق <physicalDamage><number of=\"TotalDamage\">45/80/115/150/185 (+50% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> ويطيح بالأعداء إلى الخلف. يتلقى الأعداء الذين يصطدمون بالتضاريس <physicalDamage><number of=\"{d1c3872a}\">45/80/115/150/185 (+50% ضرر الهجوم الإضافي)</number> ضرر مادي إضافي</physicalDamage> ويصبحون <status>مصعوقين</status> لمدة <number of=\"StunDuration\">1.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "45/80/115/150/185"
+                }
+            ],
+            "values": {
+                "FirstHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "SecondHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "45/80/115/150/185 (+50% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{d1c3872a}": {
+                    "text": "45/80/115/150/185 (+50% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneE_Missile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VayneR",
+            "name": "الساعة الأخيرة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_inquisition.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 المانا",
+            "range": [
+                1
+            ],
+            "summary": "تستعد فاين لمواجهة بطولية، فتكسب زيادةً في ضرر الهجوم، وطور غير المرئي أثناء الدحرجة، وزيادة كبيرة في سرعة الحركة الإضافية من قدرة صيادة الليل.",
+            "description": "تستعد فاين لمواجهة بطولية، فتكسب 25/40/55 ضرر هجوم إضافي لمدة 8/10/12ث. أثناء التفعيل، تجعلها الدحرجة غير مرئية لمدة 1ث، وتزداد سرعة حركة صيادة الليل الإضافية إلى 90.",
+            "details": "لا يمكن الكشف عن الوحدات الخفية إلا عبر أبراج الحماية أو الرؤية الحقيقية.",
+            "markup": "تستعد فاين لمواجهة بطولية، فتكسب <physicalDamage><number of=\"ADMod\">25/40/55</number> ضرر هجوم إضافي</physicalDamage> لمدة <number of=\"Duration\">8/10/12</number>ث. أثناء التفعيل، تجعلها الدحرجة <keywordStealth>غير مرئية</keywordStealth> لمدة <number of=\"InvisibilityDuration\">1</number>ث، وتزداد <speed>سرعة حركة</speed> <spellName>صيادة الليل</spellName> الإضافية إلى <number of=\"UltimateMovementSpeed\">90</number>.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "المدة",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "ضرر الهجوم",
+                    "text": "25/40/55"
+                }
+            ],
+            "values": {
+                "ADMod": [
+                    25,
+                    40,
+                    55
+                ],
+                "Duration": [
+                    8,
+                    10,
+                    12
+                ],
+                "InvisibilityDuration": [
+                    1
+                ],
+                "UltimateMovementSpeed": [
+                    90
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_VayneR_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "كاري فائق",
+        "تخفي"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

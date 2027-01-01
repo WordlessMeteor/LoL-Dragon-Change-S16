@@ -1,0 +1,782 @@
+{
+    "id": 60074,
+    "alias": "Jade_Heimerdinger",
+    "name": "Heimerdinger",
+    "title": "El Venerable Inventor",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60074.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 14,
+        "armorPerLevel": 3,
+        "attackDamage": 52.24,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.21,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 425,
+        "healthPerLevel": 75,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 65,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 325,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_HeimerdingerPassive",
+            "name": "Bots Tecmatúrgicos de Reparación",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_techmaturgicalrepairbots.png",
+            "ranks": 1,
+            "range": [
+                900
+            ],
+            "summary": "Heimerdinger otorga regeneración de vida adicional tanto a las torretas como a los campeones aliados cercanos.",
+            "description": "Tanto Heimerdinger como las torretas y los campeones aliados cercanos obtienen 10/15/20/25 (Nivel 1/6/11/15) de Regeneración de Vida cada 5 seg.",
+            "markup": "Tanto Heimerdinger como las torretas y los campeones aliados cercanos obtienen <healing><number of=\"{926618a6}\">10/15/20/25 (Nivel 1/6/11/15)</number> de Regeneración de Vida</healing> cada 5 seg.",
+            "formulas": {
+                "HealthRegen": {
+                    "text": "2/3/4/5 (Nivel 1/6/11/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                4,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5,
+                                5,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "{926618a6}": {
+                    "text": "10/15/20/25 (Nivel 1/6/11/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                25,
+                                25,
+                                25,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                900
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_HeimerdingerQ",
+            "name": "Torreta Evolutiva H-28 G",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_h28gevolutionturret.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Maná",
+            "charges": [
+                1,
+                1,
+                2,
+                2,
+                2
+            ],
+            "recharge": [
+                25
+            ],
+            "range": [
+                350
+            ],
+            "summary": "Heimerdinger coloca una torreta ametralladora. Las torretas obtienen habilidades conforme subes de rango la habilidad. Las torretas de Heimerdinger infligen la mitad de daño contra las torretas.",
+            "description": "Heimerdinger construye una torreta ametralladora que inflige 30/38/46/54/62 (+20% PH) de daño mágico por ataque. La torreta obtiene un 50% de Velocidad de Ataque durante los próximos 6 seg tras colocarla. Esta habilidad tiene 1/1/2/2/2 carga(s) (se recarga cada 25 seg).\nCada vez que la habilidad sube de rango, las torretas obtienen una mejora adicional:\nRango 2: Los ataques de las torretas reducen la Armadura y la Resistencia Mágica del objetivo en 1 (máx.: 50)\nRango 3: La cantidad máxima de torretas aumenta a 2\nRango 4: Las torretas obtienen 125 de Vida adicional\nRango 5: Los ataques de las torretas infligen un 40% de daño de área",
+            "details": "Las torretas infligen un 0.5% de daño a torretas.",
+            "markup": "Heimerdinger construye una torreta ametralladora que inflige <magicDamage><number of=\"BonusDamage\">30/38/46/54/62 (+20% PH)</number> de daño mágico</magicDamage> por ataque. La torreta obtiene un <attackSpeed><number of=\"TurretBonusAttackSpeed\" times=\"100\" unit=\"%\">50%</number> de Velocidad de Ataque</attackSpeed> durante los próximos <number of=\"AttackSpeedDuration\">6</number> seg tras colocarla. Esta habilidad tiene 1/1/2/2/2 carga(s) (se recarga cada 25 seg).<br><br>Cada vez que la habilidad sube de rango, las torretas obtienen una mejora adicional:<br><attention>Rango 2:</attention> Los ataques de las torretas reducen la Armadura y la Resistencia Mágica del objetivo en <number of=\"Level2ResistShred\">1</number> (máx.: <number of=\"MaxShredCapTooltip\">50</number>)<br><attention>Rango 3:</attention> La cantidad máxima de torretas aumenta a 2<br><attention>Rango 4:</attention> Las torretas obtienen <scaleHealth><number of=\"Level4HPTooltip\">125</number> de Vida</scaleHealth> adicional<br><attention>Rango 5:</attention> Los ataques de las torretas infligen un <number of=\"AoEDamageMod\" times=\"100\" unit=\"%\">40%</number> de daño de área",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "30/38/46/54/62"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AoEDamageMod": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    30,
+                    38,
+                    46,
+                    54,
+                    62
+                ],
+                "DamageToTurretsMod": [
+                    0.5
+                ],
+                "Level2ResistShred": [
+                    1
+                ],
+                "Level4BonusHP": [
+                    0,
+                    0,
+                    0,
+                    125,
+                    125
+                ],
+                "Level4HPTooltip": [
+                    125
+                ],
+                "MaxShredCapTooltip": [
+                    50
+                ],
+                "TurretBonusAttackSpeed": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30/38/46/54/62 (+20% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                38,
+                                46,
+                                54,
+                                62
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Health": {
+                    "text": "275–530/275–530/275–530/400–655/400–655 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    275,
+                                    290,
+                                    305,
+                                    320,
+                                    335,
+                                    350,
+                                    365,
+                                    380,
+                                    395,
+                                    410,
+                                    425,
+                                    440,
+                                    455,
+                                    470,
+                                    485,
+                                    500,
+                                    515,
+                                    530
+                                ],
+                                [
+                                    275,
+                                    290,
+                                    305,
+                                    320,
+                                    335,
+                                    350,
+                                    365,
+                                    380,
+                                    395,
+                                    410,
+                                    425,
+                                    440,
+                                    455,
+                                    470,
+                                    485,
+                                    500,
+                                    515,
+                                    530
+                                ],
+                                [
+                                    275,
+                                    290,
+                                    305,
+                                    320,
+                                    335,
+                                    350,
+                                    365,
+                                    380,
+                                    395,
+                                    410,
+                                    425,
+                                    440,
+                                    455,
+                                    470,
+                                    485,
+                                    500,
+                                    515,
+                                    530
+                                ],
+                                [
+                                    400,
+                                    415,
+                                    430,
+                                    445,
+                                    460,
+                                    475,
+                                    490,
+                                    505,
+                                    520,
+                                    535,
+                                    550,
+                                    565,
+                                    580,
+                                    595,
+                                    610,
+                                    625,
+                                    640,
+                                    655
+                                ],
+                                [
+                                    400,
+                                    415,
+                                    430,
+                                    445,
+                                    460,
+                                    475,
+                                    490,
+                                    505,
+                                    520,
+                                    535,
+                                    550,
+                                    565,
+                                    580,
+                                    595,
+                                    610,
+                                    625,
+                                    640,
+                                    655
+                                ]
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_HeimerdingerW",
+            "name": "Microcohetes Hextech",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_hextechmicrorockets.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Maná",
+            "range": [
+                950
+            ],
+            "summary": "Heimerdinger dispara proyectiles de largo alcance que impactan a los enemigos más cercanos a él.",
+            "description": "Heimerdinger dispara 3 microcohete(s) guiado(s) que rastrea(n) enemigos (máx.: 1 por unidad) e impactan a los objetivos más cercanos a él. Cada cohete inflige 70/120/170/220/270 (+55% PH) de daño mágico.",
+            "markup": "Heimerdinger dispara <number of=\"MaxTargets\">3</number> microcohete(s) guiado(s) que rastrea(n) enemigos (máx.: 1 por unidad) e impactan a los objetivos más cercanos a él. Cada cohete inflige <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+55% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "60/75/90/105/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "MaxTargets": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+55% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_HeimerdingerW_Missile",
+                    "movement": "accelerating",
+                    "speed": 500,
+                    "minSpeed": 500,
+                    "maxSpeed": 4000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_HeimerdingerE",
+            "name": "Granada de Conmoción CH-1",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_ch1concussiongrenade.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Maná",
+            "range": [
+                920
+            ],
+            "summary": "Heimerdinger lanza una granada a una ubicación objetivo, lo que inflige daño, aturde a quien impacta directamente y ciega a las unidades en el área de explosión.",
+            "description": "Heimerdinger lanza una granada que inflige 80/135/190/245/300 (+60% PH) de daño mágico a las unidades enemigas y las ciega durante 1/1.5/2/2.5/3 seg. Los enemigos que reciben el impacto directo de la granada quedan aturdidos durante 1.5 seg.",
+            "markup": "Heimerdinger lanza una granada que inflige <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+60% PH)</number> de daño mágico</magicDamage> a las unidades enemigas y las <status>ciega</status> durante <number of=\"BlindDuration\">1/1.5/2/2.5/3</number> seg.  Los enemigos que reciben el impacto directo de la granada quedan <status>aturdidos</status> durante <number of=\"StunDuration\">1.5</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Duración de la ceguera",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "80/90/100/110/120"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BlindDuration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_HeimerdingerE_Spell",
+                    "speed": 750,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_HeimerdingerE_Upgrade",
+                    "speed": 1000,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                920
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_HeimerdingerR",
+            "name": "¡¡¡ACTUALIZACIÓN!!!",
+            "icon": "game/assets/ux/jade/s3icons/samesized/heimerdinger_upgrade.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Maná",
+            "range": [
+                1
+            ],
+            "summary": "Pasiva / Activa: El enfriamiento de las habilidades de Heimerdinger se reduce de forma pasiva. Al lanzar la habilidad, Heimerdinger cura a todas las Torretas Evolutivas H-28 G activas y les ordena disparar proyectiles escarchados que reducen la velocidad de movimiento de los enemigos durante un lapso de tiempo breve.",
+            "description": "Pasiva: El enfriamiento de las habilidades de Heimerdinger se reduce un 10/15/20%.\nActiva: Todas las habilidades y las torretas de Heimerdinger se potencian mientras dure el efecto.\nTorretas Evolutivas: Todas las torretas se curan por completo. Cada ataque ralentiza en un 20/25/30%.\nMicrocohetes Hextech: Dispara 5 cohetes.\nGranada de Conmoción CH-1: Se desplaza un 33% más rápido.",
+            "markup": "<spellPassive>Pasiva: </spellPassive>El enfriamiento de las habilidades de Heimerdinger se reduce un <number of=\"CooldownBonus\" times=\"-100\" unit=\"%\">10/15/20%</number>.<br><br><spellActive>Activa: </spellActive>Todas las habilidades y las torretas de Heimerdinger se potencian mientras dure el efecto.<br><br><spellName>Torretas Evolutivas:</spellName> Todas las torretas <healing>se curan</healing> por completo. Cada ataque <status>ralentiza en un <number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">20/25/30%</number></status>.<br><spellName>Microcohetes Hextech:</spellName> Dispara <number of=\"WMaxMissiles\">5</number> cohetes.<br><spellName>Granada de Conmoción CH-1:</spellName> Se desplaza un 33% más rápido.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/105/90"
+                },
+                {
+                    "name": "Reducción de enfriamiento",
+                    "text": "10/15/20%"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "20/25/30%"
+                }
+            ],
+            "values": {
+                "CooldownBonus": [
+                    -0.1,
+                    -0.15,
+                    -0.2
+                ],
+                "MovementSpeedMod": [
+                    -0.2,
+                    -0.25,
+                    -0.3
+                ],
+                "WMaxMissiles": [
+                    5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Invocar",
+        "Daño sostenido"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

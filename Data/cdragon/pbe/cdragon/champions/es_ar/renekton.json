@@ -1,0 +1,866 @@
+{
+    "id": 58,
+    "alias": "Renekton",
+    "name": "Renekton",
+    "title": "el Carnicero de las Arenas",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/58.png",
+    "resource": "Furia",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.15,
+        "attackRange": 125,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 660,
+        "healthPerLevel": 111,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenektonPredator",
+            "name": "Reino de la Ira",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_passive.png",
+            "ranks": 1,
+            "summary": "Los ataques de Renekton generan Furia. El efecto se potencia al tener poca vida. Esta Furia puede potenciar sus habilidades con efectos adicionales.",
+            "description": "Renekton obtiene 5 de Furia por cada ataque. Mientras tenga más de 50 de Furia, su próxima habilidad la consumirá para potenciarla. La Furia decae mientras está fuera de combate.\nAl estar por debajo del 50% de Vida, Renekton obtiene un 50% de Furia aumentada.",
+            "markup": "Renekton obtiene <keywordMajor><number of=\"FuryPerAttack\">5</number> de Furia</keywordMajor> por cada ataque. Mientras tenga más de <keywordMajor><number of=\"FuryCost\">50</number> de Furia</keywordMajor>, su próxima habilidad la consumirá para potenciarla. La <keywordMajor>Furia</keywordMajor> decae mientras está fuera de combate.<br><br>Al estar por debajo del <number of=\"LowHealthPercentThreshold\" times=\"100\" unit=\"%\">50%</number> de Vida, Renekton obtiene un <number of=\"FuryIncreasePercent\" times=\"100\" unit=\"%\">50%</number> de <keywordMajor>Furia</keywordMajor> aumentada.",
+            "values": {
+                "FuryCost": [
+                    50
+                ],
+                "FuryIncreasePercent": [
+                    0.5
+                ],
+                "FuryPerAttack": [
+                    5
+                ],
+                "InCombatDuration": [
+                    12
+                ],
+                "LowHealthPercentThreshold": [
+                    0.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RenektonCleave",
+            "name": "Sacrifica al Débil",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "costText": "Sin costo",
+            "range": [
+                325
+            ],
+            "summary": "Renekton blande su filo, infligiendo una cantidad moderada de daño a todos los objetivos que lo rodean y recibe una curación equivalente a una pequeña parte del daño infligido. Si tiene más de 50 puntos de Furia, aumentan su daño y su curación.",
+            "description": "Renekton blande su arma, lo que inflige 60/90/120/150/180 (+100% DA adicional) de daño físico y se cura 2/3/4/5/6 (+2% DA adicional) de Vida por cada unidad que no sea un campeón y 12/20/28/36/44 (+17% DA adicional) por cada campeón que impacte. También genera 2.5 de Furia por cada unidad que no sea un campeón y 10 de Furia por cada campeón.\nEfecto adicional de Furia: El daño aumenta a 90/135/180/225/270 (+140% DA adicional) de daño físico y la curación aumenta a 6/9/12/15/18 (+6% DA adicional) de Vida contra unidades que no sean campeones y 36/60/84/108/132 (+51% DA adicional) de Vida contra campeones. No genera Furia.",
+            "details": "Hasta 30 de Furia por lanzamiento.\nRestaura hasta un 50/75/100/125/150 de Vida con lanzamientos básicos.\nRestaura hasta un 200/300/400/500/600 de Vida con lanzamientos potenciados.",
+            "markup": "Renekton blande su arma, lo que inflige <physicalDamage><number of=\"BasicDamage\">60/90/120/150/180 (+100% DA adicional)</number> de daño físico</physicalDamage> y se cura <healing><number of=\"NonChampHealing\">2/3/4/5/6 (+2% DA adicional)</number> de Vida</healing> por cada unidad que no sea un campeón y <healing><number of=\"ChampHealing\">12/20/28/36/44 (+17% DA adicional)</number></healing> por cada campeón que impacte. También genera <keywordMajor><number of=\"MinionFuryGain\">2.5</number> de Furia</keywordMajor> por cada unidad que no sea un campeón y <keywordMajor><number of=\"ChampionFuryGain\">10</number> de Furia</keywordMajor> por cada campeón.<br><br><keywordMajor>Efecto adicional de Furia</keywordMajor>: El daño aumenta a <physicalDamage><number of=\"EmpDamage\">90/135/180/225/270 (+140% DA adicional)</number> de daño físico</physicalDamage> y la curación aumenta a <healing><number of=\"EmpNonChampHealing\">6/9/12/15/18 (+6% DA adicional)</number> de Vida</healing> contra unidades que no sean campeones y <healing><number of=\"EmpChampHealing\">36/60/84/108/132 (+51% DA adicional)</number> de Vida</healing> contra campeones. No genera <keywordMajor>Furia</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Curación por campeón",
+                    "text": "12/20/28/36/44"
+                },
+                {
+                    "name": "Curación por cada unidad que no sea campeón",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Curación máxima",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BaseMinionHeal": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "BasicHealCap": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampHeal": [
+                    12,
+                    20,
+                    28,
+                    36,
+                    44
+                ],
+                "ChampionFuryGain": [
+                    10
+                ],
+                "ChampionHealADRatio": [
+                    0.17
+                ],
+                "EmpoweredADRatio": [
+                    1.4
+                ],
+                "EmpoweredBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ],
+                "EmpoweredHealCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600
+                ],
+                "EmpoweredHealMultiplier": [
+                    3
+                ],
+                "FuryGainCap": [
+                    30
+                ],
+                "MinionFuryGain": [
+                    2.5
+                ],
+                "MinionHealADRatio": [
+                    0.02
+                ],
+                "Range": [
+                    400
+                ],
+                "UltimateRangeMod": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "60/90/120/150/180 (+100% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ChampHealing": {
+                    "text": "12/20/28/36/44 (+17% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                20,
+                                28,
+                                36,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "17% DA adicional",
+                            "values": [
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "EmpChampHealing": {
+                    "text": "36/60/84/108/132 (+51% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                60,
+                                84,
+                                108,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "51% DA adicional",
+                            "values": [
+                                0.51
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "90/135/180/225/270 (+140% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% DA adicional",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "EmpNonChampHealing": {
+                    "text": "6/9/12/15/18 (+6% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                9,
+                                12,
+                                15,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "6% DA adicional",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "NonChampHealing": {
+                    "text": "2/3/4/5/6 (+2% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% DA adicional",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenektonPreExecute",
+            "name": "Depredador Implacable",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_w.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "Sin costo",
+            "range": [
+                300
+            ],
+            "summary": "Renekton corta dos veces a su objetivo, lo cual inflige daño físico moderado y lo aturde durante 0.75 seg. Si Renekton tiene más de 50 de Furia, cortará a su objetivo tres veces y destruirá los escudos contra daño del objetivo, lo que infligirá daño físico alto y lo aturdirá durante 1.5 seg.",
+            "description": "El siguiente ataque de Renekton impacta dos veces, aturde durante 0.75 seg e inflige un total de 10/40/70/100/130 (+150% DA) de daño físico. Impactar a un campeón genera 10 de Furia adicional.\nEfecto adicional de Furia:: Renekton ataca 3 veces para destruir escudos antes de infligir 15/60/105/150/195 (+225% DA) de daño físico y aturdir durante 1.5 seg. No genera Furia.",
+            "details": "Todos los ataques aplican efectos al impacto por separado.\nNo rompe escudos en monstruos.",
+            "markup": "El siguiente ataque de Renekton impacta dos veces, <status>aturde</status> durante <number of=\"StunDuration\">0.75</number> seg e inflige un total de <physicalDamage><number of=\"BasicTotalDamage\">10/40/70/100/130 (+150% DA)</number> de daño físico</physicalDamage>. Impactar a un campeón genera <keywordMajor><number of=\"BonusFuryVsChamps\">10</number> de Furia</keywordMajor> adicional.<br><br><keywordMajor>Efecto adicional de Furia:</keywordMajor>: Renekton ataca 3 veces para destruir <shield>escudos</shield> antes de infligir <physicalDamage><number of=\"EmpTotalDamage\">15/60/105/150/195 (+225% DA)</number> de daño físico</physicalDamage> y <status>aturdir</status> durante <number of=\"EnragedStunDuration\">1.5</number> seg. No genera <keywordMajor>Furia</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Daño potenciado",
+                    "text": "15/60/105/150/195"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "BaseDamagePerHit": [
+                    5,
+                    20,
+                    35,
+                    50,
+                    65
+                ],
+                "BonusFuryVsChamps": [
+                    10
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "EnragedStunDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    0.75
+                ],
+                "TotalADPerHit": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "BasicTotalDamage": {
+                    "text": "10/40/70/100/130 (+150% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% DA",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "EmpTotalDamage": {
+                    "text": "15/60/105/150/195 (+225% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                60,
+                                105,
+                                150,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "225% DA",
+                            "values": [
+                                2.25
+                            ]
+                        }
+                    ]
+                },
+                "HitDamage": {
+                    "text": "5/20/35/50/65 (+75% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                20,
+                                35,
+                                50,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% DA",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenektonSliceAndDice",
+            "name": "Cortar y Trocear",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "costText": "Sin costo",
+            "range": [
+                450
+            ],
+            "summary": "Renekton se arroja hacia la dirección marcada, causando daño a todas las unidades que se encuentre en el camino. Si está potenciado, Renekton inflige daño adicional y reduce la Armadura de los enemigos impactados.",
+            "description": "Renekton se desplaza e inflige 40/70/100/130/160 (+90% DA adicional) de daño físico. Genera 2 de Furia por cada unidad que no sea un campeón y 10 de Furia por cada campeón impactado. Impactar al menos a un enemigo le permite a Renekton relanzar esta habilidad una vez durante 4 seg.\nEfecto adicional de Furia: El desplazamiento del relanzamiento inflige 70/115/160/205/250 (+135% DA adicional) de daño físico y reduce un 25/27.5/30/32.5/35% de Armadura durante 4 seg. No genera Furia.",
+            "details": "Máx. 30 de Furia por lanzamiento.",
+            "markup": "Renekton se desplaza e inflige <physicalDamage><number of=\"BasicDamage\">40/70/100/130/160 (+90% DA adicional)</number> de daño físico</physicalDamage>. Genera <keywordMajor><number of=\"MinionRageGeneration\">2</number> de Furia</keywordMajor> por cada unidad que no sea un campeón y <keywordMajor><number of=\"ChampionRageGeneration\">10</number> de Furia</keywordMajor> por cada campeón impactado. Impactar al menos a un enemigo le permite a Renekton <recast>relanzar</recast> esta habilidad una vez durante <number of=\"DiceTimer\">4</number> seg. <br><br><keywordMajor>Efecto adicional de Furia</keywordMajor>: El desplazamiento del <recast>relanzamiento</recast> inflige <physicalDamage><number of=\"EmpDamage\">70/115/160/205/250 (+135% DA adicional)</number> de daño físico</physicalDamage> y reduce un <scaleArmor><number of=\"EnragedArmorShred\" unit=\"%\">25/27.5/30/32.5/35%</number> de Armadura</scaleArmor> durante <number of=\"ShredTimer\">4</number> seg. No genera <keywordMajor>Furia</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Daño potenciado",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "% Reducción de Armadura",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "ChampionRageGeneration": [
+                    10
+                ],
+                "DiceTimer": [
+                    4
+                ],
+                "EnragedADRatio": [
+                    1.35
+                ],
+                "EnragedArmorShred": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "EnragedBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "FuryMax": [
+                    30
+                ],
+                "MinionRageGeneration": [
+                    2
+                ],
+                "ShredTimer": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "40/70/100/130/160 (+90% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% DA adicional",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "750 (+100% velocidad de movimiento)",
+                    "parts": [
+                        {
+                            "values": [
+                                750
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% velocidad de movimiento",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "70/115/160/205/250 (+135% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% DA adicional",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenektonReignOfTheTyrant",
+            "name": "Dominus",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Sin costo",
+            "range": [
+                20
+            ],
+            "summary": "Renekton se transforma en tirano, ganando Vida adicional y causando daño a los enemigos que lo rodean. Mientras está en esta forma, Renekton gana Furia periódicamente.",
+            "description": "Renekton se rodea de energía oscura durante 15 seg, lo que le otorga 300/500/700 de Vida Máxima y 20 de Furia. Mientras el efecto está activo, inflige 60/150/240 (+10% PH) (+10% DA adicional) de daño mágico y obtiene 5 de Furia por segundo.",
+            "markup": "Renekton se rodea de energía oscura durante <number of=\"BuffDuration\">15</number> seg, lo que le otorga <healing><number of=\"HealthGain\">300/500/700</number> de Vida Máxima</healing> y <keywordMajor><number of=\"FuryOnCast\">20</number> de Furia</keywordMajor>. Mientras el efecto está activo, inflige <magicDamage><number of=\"TotalDamagePerSecond\">60/150/240 (+10% PH) (+10% DA adicional)</number> de daño mágico</magicDamage> y obtiene <keywordMajor><number of=\"FuryPerSecond\">5</number> de Furia</keywordMajor> por segundo.",
+            "levelUp": [
+                {
+                    "name": "Vida adicional",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "Daño por segundo",
+                    "text": "60/150/240"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AuraDamagePerSecond": [
+                    60,
+                    150,
+                    240
+                ],
+                "BuffDuration": [
+                    15
+                ],
+                "FuryOnCast": [
+                    20
+                ],
+                "FuryPerSecond": [
+                    5
+                ],
+                "HealthGain": [
+                    300,
+                    500,
+                    700
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamagePerSecond": {
+                    "text": "60/150/240 (+10% PH) (+10% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                150,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% DA adicional",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duelista",
+        "Resistente"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02751
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenektonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RenektonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RenektonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

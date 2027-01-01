@@ -1,0 +1,1588 @@
+{
+    "id": 897,
+    "alias": "KSante",
+    "name": "K'Sante",
+    "title": "the Pride of Nazumah",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/897.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 625,
+        "healthPerLevel": 120,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 30,
+        "magicResistPerLevel": 2.1,
+        "mana": 320,
+        "manaPerLevel": 60,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 225,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KSanteP",
+            "name": "Dauntless Instinct",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_p.png",
+            "ranks": 1,
+            "summary": "K'Sante's Abilities mark targets to take more damage on his next Attack.\nWhen All Out, K'Sante deals more damage with all Attacks and Abilities.",
+            "description": "K'Sante's damaging Abilities mark enemies hit. Attacking a marked enemy deals 12 plus 1–2% (level 1–18) max Health physical damage and consumes the mark.\nAll Out: K'Sante's Attacks, Abilities and Passive deal an additional 1% (+1% / 100 bonus armor) (+1% / 100 bonus magic resist) max Health physical damage.",
+            "details": "Damage against minions has a minimum cap of 15-100 (based on level).\nDamage against monsters has a maximum cap of 20-105 (based on level).",
+            "markup": "K'Sante's damaging Abilities mark enemies hit. Attacking a marked enemy deals <physicalDamage><number of=\"FlatDamage\">12</number> plus <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">1–2% (level 1–18)</number> max Health physical damage</physicalDamage> and consumes the mark.<br><br><keywordMajor>All Out</keywordMajor>: K'Sante's Attacks, Abilities and Passive deal an additional <number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1% (+1% / 100 bonus armor) (+1% / 100 bonus magic resist)</number> max Health physical damage.",
+            "values": {
+                "ArmorMRMultiplier": [
+                    0.002
+                ],
+                "BonusRange": [
+                    0
+                ],
+                "FlatDamage": [
+                    12
+                ],
+                "MarkDamagePercentMax": [
+                    0.02
+                ],
+                "MarkDamagePercentMin": [
+                    0.01
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamagePercentBase": [
+                    0.01
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0001
+                ],
+                "PassiveStartingDamage": [
+                    0.0035
+                ],
+                "RecoveryPercent": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamagePercent": {
+                    "text": "1% (+1% / 100 bonus armor) (+1% / 100 bonus magic resist)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "1% / 100 bonus armor",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "1% / 100 bonus magic resist",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamage": {
+                    "text": "1–2% (level 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0105882,
+                                0.0111765,
+                                0.0117647,
+                                0.0123529,
+                                0.0129412,
+                                0.0135294,
+                                0.0141176,
+                                0.0147059,
+                                0.0152941,
+                                0.0158824,
+                                0.0164706,
+                                0.0170588,
+                                0.0176471,
+                                0.0182353,
+                                0.0188235,
+                                0.0194118,
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{281dd874}": {
+                    "text": "10/13/16/19% (level 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.19,
+                                0.19,
+                                0.19
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MarkDamagePercentMax": [
+                            0.03
+                        ],
+                        "MarkDamagePercentMin": [
+                            0.02
+                        ],
+                        "MaxHealthDamagePercentBase": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthDamagePercent": {
+                            "text": "1.5% (+1% / 100 bonus armor) (+1% / 100 bonus magic resist)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "1% / 100 bonus armor",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "1% / 100 bonus magic resist",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthDamage": {
+                            "text": "2–3% (level 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.02,
+                                        0.0205882,
+                                        0.0211765,
+                                        0.0217647,
+                                        0.0223529,
+                                        0.0229412,
+                                        0.0235294,
+                                        0.0241176,
+                                        0.0247059,
+                                        0.0252941,
+                                        0.0258824,
+                                        0.0264706,
+                                        0.0270588,
+                                        0.0276471,
+                                        0.0282353,
+                                        0.0288235,
+                                        0.0294118,
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Sante's damaging Abilities mark enemies hit. Attacking a marked enemy deals 12 plus 2–3% (level 1–18) max Health physical damage and consumes the mark.\nAll Out: K'Sante's Attacks, Abilities and Passive deal an additional 1.5% (+1% / 100 bonus armor) (+1% / 100 bonus magic resist) max Health physical damage.",
+                    "markup": "K'Sante's damaging Abilities mark enemies hit. Attacking a marked enemy deals <physicalDamage><number of=\"FlatDamage\">12</number> plus <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">2–3% (level 1–18)</number> max Health physical damage</physicalDamage> and consumes the mark.<br><br><keywordMajor>All Out</keywordMajor>: K'Sante's Attacks, Abilities and Passive deal an additional <number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1.5% (+1% / 100 bonus armor) (+1% / 100 bonus magic resist)</number> max Health physical damage."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KSanteQ",
+            "name": "Ntofo Strikes",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                450
+            ],
+            "summary": "K'Sante strikes, damaging and slowing enemies in a short line.\nOn hit, grants a stack of Ntofo Strikes. At 2 stacks, K'Sante fires a shockwave that pulls enemies in.\nWhen All Out, cooldown is reduced.",
+            "description": "K'Sante slams his weapon, dealing 70/100/130/160/190 (+40% bonus armor) (+40% bonus magic resist) physical damage and Slowing enemies by 80% for 0.5s. If he hits, he gains a stack of Ntofo Strikes for 6 seconds. At 2 stacks, he instead fires a shockwave that Stuns and Pulls enemies for 1 second.\nAll Out: Cooldown is reduced by 33.33%.",
+            "details": "Cooldown & cast time reduced by Bonus Armor and Magic Resist: @f2@ / 120.",
+            "markup": "K'Sante slams his weapon, dealing <physicalDamage><number of=\"BaseDamage\">70/100/130/160/190 (+40% bonus armor) (+40% bonus magic resist)</number> physical damage</physicalDamage> and <status>Slowing</status> enemies by <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> for <number of=\"SlowDuration\">0.5</number>s. If he hits, he gains a stack of Ntofo Strikes for <number of=\"RecastWindow\">6</number> seconds. At 2 stacks, he instead fires a shockwave that <status>Stuns</status> and <status>Pulls</status> enemies for <number of=\"StunDuration\">1</number> second.<br><br><keywordMajor>All Out</keywordMajor>: Cooldown is reduced by <number of=\"RCooldownReduction\" times=\"100\" unit=\"%\">33.33%</number>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseCD": [
+                    3.5
+                ],
+                "CAST_TIME_AND_COOLDOWN": [
+                    0
+                ],
+                "DefenseCapforCooldown": [
+                    120
+                ],
+                "FlatDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "KnockGrav": [
+                    30
+                ],
+                "KnockupDuration": [
+                    0.65
+                ],
+                "LifetimeMax": [
+                    0.45
+                ],
+                "MaxCastTime": [
+                    0.45
+                ],
+                "MinCD": [
+                    2
+                ],
+                "MinCastTime": [
+                    0.35
+                ],
+                "MinCastTimeQ3": [
+                    0.35
+                ],
+                "MissileOffset": [
+                    0
+                ],
+                "PullDistance": [
+                    300
+                ],
+                "PullDistanceMax": [
+                    400
+                ],
+                "PullDistanceMin": [
+                    100
+                ],
+                "PullSpeed": [
+                    500
+                ],
+                "PullSpeedMax": [
+                    600
+                ],
+                "PullSpeedMin": [
+                    110
+                ],
+                "Q3_VARS": [
+                    0
+                ],
+                "RCooldownReduction": [
+                    0.33333
+                ],
+                "Range": [
+                    700
+                ],
+                "RecastLockoutAO": [
+                    1.25
+                ],
+                "RecastWindow": [
+                    6
+                ],
+                "RectangleLength": [
+                    465
+                ],
+                "RectangleWidth": [
+                    100
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "70/100/130/160/190 (+40% bonus armor) (+40% bonus magic resist)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "40% bonus armor",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "40% bonus magic resist",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{9c9367bc}": {
+                    "text": "2 per stack",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "2 per stack",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseCD": [
+                            2.75
+                        ],
+                        "FlatDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "40/80/120/160/200 (+40% bonus armor) (+40% bonus magic resist)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "40% bonus armor",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "40% bonus magic resist",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Sante slams his weapon, dealing 40/80/120/160/200 (+40% bonus armor) (+40% bonus magic resist) physical damage and Slowing enemies by 80% for 0.5s. If he hits, he gains a stack of Ntofo Strikes for 6 seconds. At 2 stacks, he instead fires a shockwave that Stuns and Pulls enemies for 1 second.\nAll Out: Cooldown is reduced by 33.33%.",
+                    "markup": "K'Sante slams his weapon, dealing <physicalDamage><number of=\"BaseDamage\">40/80/120/160/200 (+40% bonus armor) (+40% bonus magic resist)</number> physical damage</physicalDamage> and <status>Slowing</status> enemies by <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> for <number of=\"SlowDuration\">0.5</number>s. If he hits, he gains a stack of Ntofo Strikes for <number of=\"RecastWindow\">6</number> seconds. At 2 stacks, he instead fires a shockwave that <status>Stuns</status> and <status>Pulls</status> enemies for <number of=\"StunDuration\">1</number> second.<br><br><keywordMajor>All Out</keywordMajor>: Cooldown is reduced by <number of=\"RCooldownReduction\" times=\"100\" unit=\"%\">33.33%</number>."
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "KSanteQ3Missile",
+                    "speed": 1600,
+                    "width": 70,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KSanteW",
+            "name": "Path Maker",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                600
+            ],
+            "summary": "K'Sante charges up, taking reduced damage, then dashes, knocking back and stunning enemies.\nWhen All Out, deals increased damage and no longer knocks back or stuns.",
+            "description": "K'Sante raises his weapons defensively for 0.4-1s, becoming Unstoppable and reducing incoming damage by 25%. Then, he rams forward, dealing 45/85/125/165/205 + 8% (+2% / 100 bonus armor) (+2% / 100 bonus magic resist) max Health physical damage. Enemies hit are Knocked Back and Stunned for 0.5-1.75s (based on charge time).\nAll Out: Cooldown is refreshed. Deals an additional 10-75% damage as true damage (based on charge time), damage reduction is increased to 70% and dash speed is increased, but no longer Knocks Back or Stuns.",
+            "details": "Maximum effect is reached at 90% charge time.\nMaximum of 180/260/340/420/500 damage against monsters.",
+            "markup": "K'Sante raises his weapons defensively for <number of=\"MinDurationTOOLTIP\">0.4</number>-<number of=\"MaxDuration\">1</number>s, becoming Unstoppable and reducing incoming damage by <number of=\"DamageReduction\" times=\"100\" unit=\"%\">25%</number>. Then, he rams forward, dealing <physicalDamage><number of=\"BaseDamage\">45/85/125/165/205</number> + <number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 bonus armor) (+2% / 100 bonus magic resist)</number> max Health physical damage</physicalDamage>. Enemies hit are <status>Knocked Back</status> and <status>Stunned</status> for <number of=\"MinKnockbackDuration\">0.5</number>-<number of=\"MaxKnockbackDuration\">1.75</number>s (based on charge time).<br><br><keywordMajor>All Out:</keywordMajor> Cooldown is refreshed. Deals an additional <number of=\"RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number> damage as <trueDamage>true damage</trueDamage> (based on charge time), damage reduction is increased to <number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number> and dash speed is increased, but no longer <status>Knocks Back</status> or <status>Stuns</status>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "45/85/125/165/205"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AOMinDurationTOOLTIP": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    45,
+                    85,
+                    125,
+                    165,
+                    205
+                ],
+                "DamageReduction": [
+                    0.25
+                ],
+                "DashSpeedAO": [
+                    1800
+                ],
+                "DashSpeedBase": [
+                    1400
+                ],
+                "HexflashBugfixLockout": [
+                    0.35
+                ],
+                "KnockbackDist": [
+                    125
+                ],
+                "KnockbackDistOnTopOfMod": [
+                    0.6
+                ],
+                "KnockbackSpeed": [
+                    800
+                ],
+                "MaxDashBase": [
+                    450
+                ],
+                "MaxDuration": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0002
+                ],
+                "MaxKnockbackDuration": [
+                    1.75
+                ],
+                "MaxMonsterDamage": [
+                    180,
+                    260,
+                    340,
+                    420,
+                    500
+                ],
+                "MinChargeTime": [
+                    0.4
+                ],
+                "MinDashBase": [
+                    100
+                ],
+                "MinDurationTOOLTIP": [
+                    0.4
+                ],
+                "MinKnockbackDuration": [
+                    0.5
+                ],
+                "MinimumMinionDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "RDamageIncreaseMax": [
+                    0.75
+                ],
+                "RDamageIncreaseMin": [
+                    0.1
+                ],
+                "RDamageReduction": [
+                    0.7
+                ],
+                "TimeToFullCharge": [
+                    0.9
+                ],
+                "VictimDashMod": [
+                    1.3
+                ]
+            },
+            "formulas": {
+                "TotalMaxHealthDamage": {
+                    "text": "8% (+2% / 100 bonus armor) (+2% / 100 bonus magic resist)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "2% / 100 bonus armor",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "2% / 100 bonus magic resist",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "DamageReduction": [
+                            0.45
+                        ]
+                    },
+                    "description": "K'Sante raises his weapons defensively for 0.4-1s, becoming Unstoppable and reducing incoming damage by 45%. Then, he rams forward, dealing 45/85/125/165/205 + 8% (+2% / 100 bonus armor) (+2% / 100 bonus magic resist) max Health physical damage. Enemies hit are Knocked Back and Stunned for 0.5-1.75s (based on charge time).\nAll Out: Cooldown is refreshed. Deals an additional 10-75% damage as true damage (based on charge time), damage reduction is increased to 70% and dash speed is increased, but no longer Knocks Back or Stuns.",
+                    "markup": "K'Sante raises his weapons defensively for <number of=\"MinDurationTOOLTIP\">0.4</number>-<number of=\"MaxDuration\">1</number>s, becoming Unstoppable and reducing incoming damage by <number of=\"DamageReduction\" times=\"100\" unit=\"%\">45%</number>. Then, he rams forward, dealing <physicalDamage><number of=\"BaseDamage\">45/85/125/165/205</number> + <number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 bonus armor) (+2% / 100 bonus magic resist)</number> max Health physical damage</physicalDamage>. Enemies hit are <status>Knocked Back</status> and <status>Stunned</status> for <number of=\"MinKnockbackDuration\">0.5</number>-<number of=\"MaxKnockbackDuration\">1.75</number>s (based on charge time).<br><br><keywordMajor>All Out:</keywordMajor> Cooldown is refreshed. Deals an additional <number of=\"RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number> damage as <trueDamage>true damage</trueDamage> (based on charge time), damage reduction is increased to <number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number> and dash speed is increased, but no longer <status>Knocks Back</status> or <status>Stuns</status>."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "KSanteW_AllOut",
+                    "name": "Path Maker",
+                    "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_w.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        14,
+                        13,
+                        12,
+                        11,
+                        10
+                    ],
+                    "cost": [
+                        100
+                    ],
+                    "costText": "100 Mana",
+                    "range": [
+                        250
+                    ],
+                    "summary": "K'Sante charges up, taking reduced damage, then dashes, knocking back and stunning enemies.\nWhen All Out, deals increased damage and no longer knocks back or stuns.",
+                    "description": "K'Sante raises his weapons defensively for 0.4-1s, becoming Unstoppable and reducing incoming damage by 25%. Then, he rams forward, dealing 45/85/125/165/205 + 8% (+2% / 100 bonus armor) (+2% / 100 bonus magic resist) max Health physical damage. Enemies hit are Knocked Back and Stunned for 0.5-1.75 seconds (based on charge time).\nAll Out: Cooldown is refreshed. Deals an additional 10-75% damage as true damage (based on charge time), damage reduction is increased to 70% and dash speed is increased, but no longer Knocks Back or Stuns.",
+                    "markup": "K'Sante raises his weapons defensively for <number of=\"KSanteW:MinDurationTOOLTIP\">0.4</number>-<number of=\"KSanteW:MaxDuration\">1</number>s, becoming Unstoppable and reducing incoming damage by <number of=\"KSanteW:DamageReduction\" times=\"100\" unit=\"%\">25%</number>. Then, he rams forward, dealing <physicalDamage><number of=\"KSanteW:BaseDamage\">45/85/125/165/205</number> + <number of=\"KSanteW:TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 bonus armor) (+2% / 100 bonus magic resist)</number> max Health physical damage</physicalDamage>. Enemies hit are <status>Knocked Back</status> and <status>Stunned</status> for <number of=\"KSanteW:MinKnockbackDuration\">0.5</number>-<number of=\"KSanteW:MaxKnockbackDuration\">1.75</number> seconds (based on charge time).<br><br><keywordMajor>All Out:</keywordMajor> Cooldown is refreshed. Deals an additional <number of=\"KSanteW:RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"KSanteW:RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number> damage as true damage (based on charge time), damage reduction is increased to <number of=\"KSanteW:RDamageReduction\" times=\"100\" unit=\"%\">70%</number> and dash speed is increased, but no longer <status>Knocks Back</status> or <status>Stuns</status>.",
+                    "levelUp": [
+                        {
+                            "name": "Cooldown",
+                            "text": "14/13/12/11/10"
+                        }
+                    ],
+                    "values": {
+                        "DashSpeedBase": [
+                            1000
+                        ],
+                        "KnockbackDist": [
+                            125
+                        ],
+                        "KnockbackDistOnTopOfMod": [
+                            0.6
+                        ],
+                        "KnockbackSpeed": [
+                            800
+                        ],
+                        "MaxDashBase": [
+                            450
+                        ],
+                        "MaxDuration": [
+                            1
+                        ],
+                        "MinDashBase": [
+                            100
+                        ],
+                        "TimeToFullCharge": [
+                            0.95
+                        ],
+                        "VictimDashMod": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "KSanteW:BaseDamage": {
+                            "text": "45/85/125/165/205",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        85,
+                                        125,
+                                        165,
+                                        205
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:DamageReduction": {
+                            "text": "0.25",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:MaxDuration": {
+                            "text": "1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:MaxKnockbackDuration": {
+                            "text": "1.75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:MinDurationTOOLTIP": {
+                            "text": "0.4",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:MinKnockbackDuration": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:RDamageIncreaseMax": {
+                            "text": "0.75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:RDamageIncreaseMin": {
+                            "text": "0.1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:RDamageReduction": {
+                            "text": "0.7",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:TotalMaxHealthDamage": {
+                            "text": "8% (+2% / 100 bonus armor) (+2% / 100 bonus magic resist)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "2% / 100 bonus armor",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "2% / 100 bonus magic resist",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxMonsterDamage": {
+                            "text": "50–475 (level 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150,
+                                        175,
+                                        200,
+                                        225,
+                                        250,
+                                        275,
+                                        300,
+                                        325,
+                                        350,
+                                        375,
+                                        400,
+                                        425,
+                                        450,
+                                        475
+                                    ]
+                                }
+                            ]
+                        },
+                        "{98da435c}": {
+                            "text": "40–244 (level 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        52,
+                                        64,
+                                        76,
+                                        88,
+                                        100,
+                                        112,
+                                        124,
+                                        136,
+                                        148,
+                                        160,
+                                        172,
+                                        184,
+                                        196,
+                                        208,
+                                        220,
+                                        232,
+                                        244
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "KIWI": {
+                            "values": {},
+                            "formulas": {
+                                "KSanteW:DamageReduction": {
+                                    "text": "0.45",
+                                    "parts": [
+                                        {
+                                            "values": [
+                                                0.45
+                                            ]
+                                        }
+                                    ]
+                                }
+                            },
+                            "description": "K'Sante raises his weapons defensively for 0.4-1s, becoming Unstoppable and reducing incoming damage by 45%. Then, he rams forward, dealing 45/85/125/165/205 + 8% (+2% / 100 bonus armor) (+2% / 100 bonus magic resist) max Health physical damage. Enemies hit are Knocked Back and Stunned for 0.5-1.75 seconds (based on charge time).\nAll Out: Cooldown is refreshed. Deals an additional 10-75% damage as true damage (based on charge time), damage reduction is increased to 70% and dash speed is increased, but no longer Knocks Back or Stuns.",
+                            "markup": "K'Sante raises his weapons defensively for <number of=\"KSanteW:MinDurationTOOLTIP\">0.4</number>-<number of=\"KSanteW:MaxDuration\">1</number>s, becoming Unstoppable and reducing incoming damage by <number of=\"KSanteW:DamageReduction\" times=\"100\" unit=\"%\">45%</number>. Then, he rams forward, dealing <physicalDamage><number of=\"KSanteW:BaseDamage\">45/85/125/165/205</number> + <number of=\"KSanteW:TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 bonus armor) (+2% / 100 bonus magic resist)</number> max Health physical damage</physicalDamage>. Enemies hit are <status>Knocked Back</status> and <status>Stunned</status> for <number of=\"KSanteW:MinKnockbackDuration\">0.5</number>-<number of=\"KSanteW:MaxKnockbackDuration\">1.75</number> seconds (based on charge time).<br><br><keywordMajor>All Out:</keywordMajor> Cooldown is refreshed. Deals an additional <number of=\"KSanteW:RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"KSanteW:RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number> damage as true damage (based on charge time), damage reduction is increased to <number of=\"KSanteW:RDamageReduction\" times=\"100\" unit=\"%\">70%</number> and dash speed is increased, but no longer <status>Knocks Back</status> or <status>Stuns</status>."
+                        }
+                    },
+                    "castTime": 0,
+                    "channel": [
+                        1
+                    ],
+                    "castRange": [
+                        250
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "direction",
+                    "isChannel": true,
+                    "canMoveWhileChanneling": true,
+                    "canCancelChannel": false
+                }
+            ],
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "castRange": [
+                250
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "KSanteE",
+            "name": "Footwork",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                525
+            ],
+            "summary": "K'Sante dashes and gains a shield. If targeting an ally, K'Sante dashes to the ally with increased range and both gain a shield.\nWhen All Out, cooldown is reduced and speed is increased.",
+            "description": "K'Sante dashes, gaining 70/112.5/155/197.5/240 (+13.5% bonus health) Shield for 2 seconds. If dashing to an ally, the distance of the dash is significantly increased and the ally is also Shielded.\nAll Out: Cooldown is decreased by 50% and dash speed is increased.",
+            "markup": "K'Sante dashes, gaining <shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+13.5% bonus health)</number> Shield</shield> for <number of=\"ShieldDuration\">2</number> seconds. If dashing to an ally, the distance of the dash is significantly increased and the ally is also <shield>Shielded</shield>.<br><br><keywordMajor>All Out</keywordMajor>: Cooldown is decreased by <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> and dash speed is increased.",
+            "levelUp": [
+                {
+                    "name": "Shield",
+                    "text": "70/112.5/155/197.5/240"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "AllySpeedAO": [
+                    1400
+                ],
+                "AllySpeedBase": [
+                    1100
+                ],
+                "BASE_FORM": [
+                    0
+                ],
+                "CooldownModAO": [
+                    0.5
+                ],
+                "DashArrivial": [
+                    500
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "FreeTargetRangeAO": [
+                    400
+                ],
+                "FreeTargetRangeBase": [
+                    250
+                ],
+                "FreeTargetSpeedAO": [
+                    1250
+                ],
+                "FreeTargetSpeedBase": [
+                    550
+                ],
+                "ShieldBaseAmountFast": [
+                    70,
+                    112.5,
+                    155,
+                    197.5,
+                    240
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldHealthRatio": [
+                    0.135
+                ],
+                "TargetingForgiveness": [
+                    150
+                ],
+                "ULT_FORM": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/112.5/155/197.5/240 (+13.5% bonus health)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                112.5,
+                                155,
+                                197.5,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "13.5% bonus health",
+                            "values": [
+                                0.135
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% bonus health)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% bonus health",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Sante dashes, gaining 70/112.5/155/197.5/240 (+15% bonus health) Shield for 2 seconds. If dashing to an ally, the distance of the dash is significantly increased and the ally is also Shielded.\nAll Out: Cooldown is decreased by 50% and dash speed is increased.",
+                    "markup": "K'Sante dashes, gaining <shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% bonus health)</number> Shield</shield> for <number of=\"ShieldDuration\">2</number> seconds. If dashing to an ally, the distance of the dash is significantly increased and the ally is also <shield>Shielded</shield>.<br><br><keywordMajor>All Out</keywordMajor>: Cooldown is decreased by <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> and dash speed is increased."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% bonus health)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% bonus health",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Sante dashes, gaining 70/112.5/155/197.5/240 (+15% bonus health) Shield for 2 seconds. If dashing to an ally, the distance of the dash is significantly increased and the ally is also Shielded.\nAll Out: Cooldown is decreased by 50% and dash speed is increased.",
+                    "markup": "K'Sante dashes, gaining <shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% bonus health)</number> Shield</shield> for <number of=\"ShieldDuration\">2</number> seconds. If dashing to an ally, the distance of the dash is significantly increased and the ally is also <shield>Shielded</shield>.<br><br><keywordMajor>All Out</keywordMajor>: Cooldown is decreased by <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> and dash speed is increased."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                525
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KSanteR",
+            "name": "All Out",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                250
+            ],
+            "summary": "K'Sante knocks an enemy back, launching them through any wall in their path. Then, K'Sante goes All Out and dashes after them, gaining increased damage, healing, and transformed abilities at the cost of reduced defenses.",
+            "description": "K'Sante shatters his ntofos to Knock Back an enemy champion, dealing 80/115/150 physical damage, then dashes behind them and goes All Out for 15s. If the enemy would hit a wall, they are Knocked Back through the wall and K'Sante strikes them again for 80/115/150 (+5% bonus health) physical damage.\nWhile All Out, K'Sante's Abilities are upgraded and he gains 40/60/80% Attack Speed, 50% Bonus Armor Penetration, and 20% Omnivamp, but loses 35% max Health, 85% Bonus Armor, and 85% Bonus Magic Resistance.",
+            "details": "K'Sante is Unstoppable and Roots his target while casting this Ability.",
+            "markup": "K'Sante shatters his ntofos to <status>Knock Back</status> an enemy champion, dealing <physicalDamage><number of=\"BaseDamage\">80/115/150</number> physical damage</physicalDamage>, then dashes behind them and goes <keywordMajor>All Out</keywordMajor> for <number of=\"AllOutDuration\">15</number>s. If the enemy would hit a wall, they are <status>Knocked Back</status> through the wall and K'Sante strikes them again for <physicalDamage><number of=\"TotalDamageSlamDown\">80/115/150 (+5% bonus health)</number> physical damage</physicalDamage>.<br><br>While <keywordMajor>All Out</keywordMajor>, K'Sante's Abilities are upgraded and he gains <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">40/60/80%</number> Attack Speed</attackSpeed>, <number of=\"ArmorPenPercent\" times=\"100\" unit=\"%\">50%</number> Bonus Armor Penetration, and <omnivamp><number of=\"Omnivamp\" times=\"100\" unit=\"%\">20%</number> Omnivamp</omnivamp>, but loses <healing><number of=\"HealthLost\" times=\"100\" unit=\"%\">35%</number> max Health</healing>, <scaleArmor><number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number> Bonus Armor</scaleArmor>, and <scaleMR><number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number> Bonus Magic Resistance</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "Follow-Up Damage",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Attack Speed",
+                    "text": "40/60/80%"
+                }
+            ],
+            "values": {
+                "AfterImageArrivesFirstBySec": [
+                    0.2
+                ],
+                "AllOutDuration": [
+                    15
+                ],
+                "AnimationDashTime": [
+                    0.3
+                ],
+                "ArmorPenPercent": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "AuraOffset": [
+                    200
+                ],
+                "BaseDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "CameraHoldRatioMax": [
+                    0.7
+                ],
+                "CameraHoldRatioMin": [
+                    0.2
+                ],
+                "CarrySpeed": [
+                    1000
+                ],
+                "CarrySpeedNoWall": [
+                    800
+                ],
+                "CarrySpeedRatioMax": [
+                    1700
+                ],
+                "CarrySpeedRatioMin": [
+                    900
+                ],
+                "CarrySpeedUnderstatedNoWall": [
+                    1600
+                ],
+                "CastTime": [
+                    0.35
+                ],
+                "DebugWallExplosions": [
+                    0
+                ],
+                "DefensesLost": [
+                    0.85
+                ],
+                "DelayToStartSlamDown": [
+                    0
+                ],
+                "DistanceRatioMax": [
+                    2000
+                ],
+                "DistanceRatioMin": [
+                    600
+                ],
+                "DistanceTriggerFasterCarrySpeed": [
+                    1400
+                ],
+                "FasterCarrySpeed": [
+                    1500
+                ],
+                "HealthLost": [
+                    0.35
+                ],
+                "InitialAnimHoldMax": [
+                    0.27
+                ],
+                "InitialAnimHoldMin": [
+                    0
+                ],
+                "KSanteLandingOffset": [
+                    250
+                ],
+                "KnockGrav": [
+                    14
+                ],
+                "KsanteAnimLockNoWall": [
+                    0
+                ],
+                "KsanteAnimLockWall": [
+                    1
+                ],
+                "KsanteArrivesFirstBySec": [
+                    1
+                ],
+                "LingeringPerceptionPostStun": [
+                    1.5
+                ],
+                "MOVEMENT_VARS": [
+                    0
+                ],
+                "ManaRegenPercent": [
+                    5
+                ],
+                "MaxSuppressTime": [
+                    10
+                ],
+                "MaxWallCarry": [
+                    25000
+                ],
+                "MaxWallCarrySR": [
+                    5000
+                ],
+                "NoWallStunDuration": [
+                    0.25
+                ],
+                "Omnivamp": [
+                    0.2
+                ],
+                "STAT_CHANGE_VARS": [
+                    0
+                ],
+                "SlamDownStrikeDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "TackleRange": [
+                    300
+                ],
+                "TackleRangeOverstatedNoWall": [
+                    3000
+                ],
+                "TackleSpeed": [
+                    2000
+                ],
+                "TimeToLast": [
+                    0.18
+                ],
+                "VfxInWallPerDistance": [
+                    200
+                ],
+                "VictimCameraZoomMax": [
+                    0.8
+                ],
+                "VictimCameraZoomMin": [
+                    0.5
+                ],
+                "WallBuffer": [
+                    350
+                ],
+                "WallBufferFailCase": [
+                    100
+                ],
+                "WallCheckDist": [
+                    -25
+                ],
+                "WallLookAhead": [
+                    100
+                ],
+                "WallStunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageSlamDown": {
+                    "text": "80/115/150 (+5% bonus health)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% bonus health",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxWallCarry": [
+                            2000
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KSanteREndEarly",
+                    "name": "All Out",
+                    "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        1.5
+                    ],
+                    "costText": "No Cost",
+                    "range": [
+                        20
+                    ],
+                    "description": "Recast: Ends this Ability early.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "KSanteRMissile1",
+                            "speed": 2400,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        },
+                        {
+                            "spell": "KSanteRMissile2",
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "KSanteRMissile1",
+                    "speed": 2400,
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "KSanteRMissile2",
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                250
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Durable",
+        "Duelist"
+    ],
+    "since": "12.21",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01958
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KSanteBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KSanteCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack4",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,603 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "Garen",
+    "title": "El Poder de Demacia",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "Perseverancia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "Si Garen no se ha visto afectado recientemente por ataques o habilidades de enemigos, regenera un porcentaje de su vida máxima cada segundo.",
+            "description": "Si Garen no ha recibido daño ni impactos de habilidades enemigas en los últimos 9 s, regenera 0.5% vida máxima de vida cada segundo. El daño de los súbditos no detiene Perseverancia.",
+            "markup": "Si Garen no ha recibido daño ni impactos de habilidades enemigas en los últimos <number of=\"DamageTimer\">9</number> s, <healing>regenera <number of=\"{ee20c691}\">0.5% vida máxima</number></healing> de vida cada segundo. El daño de los súbditos no detiene <spellName>Perseverancia</spellName>.",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% vida máxima",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "Golpe decisivo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Sin coste",
+            "range": [
+                300
+            ],
+            "summary": "Garen obtiene un aumento de velocidad de movimiento y se libra de todas las ralentizaciones. Su siguiente ataque golpea una zona vital de su enemigo, lo que inflige daño adicional y lo silencia.",
+            "description": "Garen se libera de cualquier efecto de ralentización y obtiene un 35% de velocidad de movimiento durante 1.5/2.25/3/3.75/4.5 s.\nSu siguiente ataque básico inflige 30/55/80/105/130 (+140% DA) de daño físico y silencia al objetivo durante 1.5/1.75/2/2.25/2.5 s.",
+            "markup": "Garen se libera de cualquier efecto de ralentización y obtiene un <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> de velocidad de movimiento</speed> durante <number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number> s.<br><br>Su siguiente ataque básico inflige <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% DA)</number> de daño físico</physicalDamage> y <status>silencia</status> al objetivo durante <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Duración de la velocidad de movimiento",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "Duración del silencio",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% DA",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "Coraje",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "Sin coste",
+            "summary": "Garen obtiene valor adicional de la armadura y la resistencia mágica de forma pasiva.\nActiva: Garen reduce temporalmente el daño recibido y obtiene tenacidad.",
+            "description": "Pasiva: Garen obtiene un 30% más de armadura y resistencia mágica adicionales.\nActiva: Garen levanta un escudo defensivo durante 2/3/4/5/6 s, lo que disminuye un 30% el daño recibido y otorga una reducción del control de adversario del 30%.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Garen obtiene un <number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number> más de <scaleArmor>armadura</scaleArmor> y <scaleMR>resistencia mágica</scaleMR> adicionales.<br><br><spellActive>Activa:</spellActive> Garen levanta un escudo defensivo durante <number of=\"BuffDuration\">2/3/4/5/6</number> s, lo que disminuye un <number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number> el daño recibido y otorga una reducción del control de adversario del <number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number>.",
+            "levelUp": [
+                {
+                    "name": "Duración",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "Juicio",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Sin coste",
+            "range": [
+                325
+            ],
+            "summary": "Garen hace girar su espada rápidamente a su alrededor e inflige daño físico a los enemigos cercanos.",
+            "description": "Garen hace girar su espada rápidamente a su alrededor durante 3 s e inflige 20/45/70/95/120 (+80/90/100/110/120% DA) de daño físico a los enemigos cercanos cada segundo (daño máximo: 60/135/210/285/360 (+240/270/300/330/360% DA)).",
+            "details": "Garen puede atravesar unidades mientras gira, pero se mueve un 20% más lento al hacerlo.\nJuicio puede asestar impactos críticos, lo que inflige 40/45/50/55/60% DA (+80/90/100/110/120% DA × daño de impacto crítico adicional) de daño adicional por s.\nJuicio inflige un 75% del daño a súbditos y monstruos.",
+            "markup": "Garen hace girar su espada rápidamente a su alrededor durante <number of=\"Duration\">3</number> s e inflige <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% DA)</number> de daño físico</physicalDamage> a los enemigos cercanos cada segundo (daño máximo: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% DA)</number></physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Daño básico por segundo",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Relación de daño de ataque total",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% DA",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% DA",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% DA (+80/90/100/110/120% DA × daño de impacto crítico adicional)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% DA",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% DA × daño de impacto crítico adicional",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "Cancelar Juicio",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "Sin coste",
+                    "description": "Garen detiene esta habilidad.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "Justicia demaciana",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "Sin coste",
+            "summary": "Garen invoca el poder de Demacia para intentar ejecutar a un campeón enemigo.",
+            "description": "Garen invoca el poder de Demacia para intentar ejecutar a un campeón enemigo, lo que inflige 175/350/525 de daño mágico más 1 de daño por cada 3.5/3/2.5 de vida que le falte al objetivo.",
+            "markup": "Garen invoca el poder de Demacia para intentar ejecutar a un campeón enemigo, lo que inflige <magicDamage><number of=\"BaseDamage\">175/350/525</number> de daño mágico</magicDamage> más 1 de daño por cada <number of=\"ExecuteDamage\">3.5/3/2.5</number> de vida que le falte al objetivo.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Daño por vida que falta",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Durabilidad",
+        "Daño continuo"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}
